@@ -1,0 +1,34 @@
+// Styles for login main
+//----------------------
+
+%login-main {
+
+	.inner-signin {
+		padding: rem-calc(35 40);
+		@include box-shadow(2px 2px 8px $iron);
+	}
+
+	.content-social-register {
+		padding: {
+			bottom: rem-calc(30);
+		}
+	}
+
+	.text-info {
+		line-height: 1;
+	}
+
+	.content-login-inner {
+		[type="submit"] {
+			margin: {
+				bottom: rem-calc(20);
+			}
+		}
+	}
+
+	.advise-login, .advise-register {
+		margin: {
+			bottom: rem-calc(10);
+		}
+	}
+}

@@ -1,0 +1,25 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Styles for side data
+// --------------------
+.data-aside {
+	padding: {
+		top: rem-calc(12);
+	}
+
+	.title-section, .title-section-block {
+		padding: {
+			bottom: rem-calc(10);
+		}
+		border-bottom: 1px solid $hr-border-color;
+		.inner-title-section {
+			margin: 0;
+		}
+	}
+
+	.inner-data-side {
+		padding: rem-calc(12 12 25);
+		background-color: $white;
+		@include box-shadow( $box-shadow-item );
+	}
+}

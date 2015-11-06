@@ -1,0 +1,245 @@
+/**
+* Init Class
+*/
+
+/*global*/
+var app = app || {};
+
+(function ($, window, document, undefined) {
+
+    var InitLanding = function(){
+        var csrf = window.Misc.getCsrf();
+
+        //Init Attributes
+        $.ajaxSetup({
+            cache: false,
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            beforeSend: function(xhr, settings) {
+                if (!csrf.safeMethod(settings.type) && csrf.sameOrigin(settings.url)) {
+                    xhr.setRequestHeader("X-XSRF-TOKEN", csrf.getCookie('XSRF-TOKEN'));
+                }
+            }
+        });
+    }
+
+    InitLanding.prototype = {
+
+        /**
+        * Constructor or Initialize Method
+        */
+        initialize: function () {
+            //Initialize
+            this.initLanding();
+            this.initAnchor();
+            this.configSlick();
+            this.autoOpenModal();
+            this.configScrollbar();
+            // this.startParallaxScroll();
+        },
+
+        /**
+        * Init Landing Backbone Application
+        */
+        initLanding: function () {
+            window.app.LandingRouter.start();
+        },
+
+        /**
+        *  Init interactive anchor
+        */
+        initAnchor: function () {
+            var config = {
+              'anchor-topage' : {
+                    'parentDelegate': 'body',//'#wrapper-land',
+                    'anchorLink': '.anchor-topage',
+                    'duration': 1000,
+                    'gutter': -84
+                }
+            };
+
+            for (var selector in config)
+                window.Misc.anchorJumpTo( config[selector] );
+        },
+
+        /**
+        * Trigger Slick plugin config
+        */
+        configSlick: function () {
+            var config = {
+                '.slick-autoslide': {
+                    dots: false,
+                    slidesToShow: 5,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    autoplay: true,
+                    autoplaySpeed: 1000,
+                    infinite: true,
+                    speed: 12000,
+                    cssEase: 'linear',
+                    arrows: false,
+                    pauseOnHover: true,
+                    responsive: [
+                        {
+                            breakpoint: 1441,
+                            settings: {
+                                slidesToShow: 4
+                            }
+                        },
+                        {
+                            breakpoint: 1025,
+                            settings: {
+                                slidesToShow: 3
+                            }
+                        },
+                        {
+                            breakpoint: 641,
+                            settings: {
+                                slidesToShow: 2,
+                                speed: 10000
+                            }
+                        },
+                        {
+                            breakpoint: 481,
+                            settings: {
+                                slidesToShow: 1,
+                                speed: 8000
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                    // pauseOnDotsHover: true
+                },
+                '.slick-autoslide-md': {
+                    dots: true,
+                    slidesToShow: 3,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '15px',
+                    adaptiveHeight: true,
+                    responsive: [
+                        {
+                            breakpoint: 1025,
+                            settings: {
+                                slidesToShow: 3
+                            }
+                        },
+                        {
+                            breakpoint: 641,
+                            settings: {
+                                slidesToShow: 2,
+                                centerPadding: '0px',
+                                arrows: false
+                            }
+                        },
+                        {
+                            breakpoint: 481,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '0px',
+                                arrows: false
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                    // pauseOnDotsHover: true
+                }
+            };
+
+            for (var selector in config)
+                $(selector).slick(config[selector]);
+        },
+
+        /**
+        *  auto open modal
+        */
+        autoOpenModal: function () {
+            $('.modal-land[data-openauto]').each(function(index, el) {
+                var $el = $(el);
+                $el.foundation('reveal','open');
+            });
+        },
+
+        /**
+        * Init Scrollbar plugin
+        */
+        configScrollbar: function () {
+            var config = {
+                '.scroll-general-h': {
+                    suppressScrollY: true,
+                    minScrollbarLength: 25
+                },
+                '.scroll-general-v': {
+                    suppressScrollX: true,
+                    minScrollbarLength: 25
+                },
+                '.scroll-chosen': {
+                    suppressScrollX: false,
+                    minScrollbarLength: 25
+                },
+                '.scroll-aside': {
+                    suppressScrollX: false
+                },
+                '.scroll-user-likes': {
+                    suppressScrollX: true
+                }
+            }
+            for (var selector in config){
+                $(selector).each(function(index, el) {
+                    var $el = $(el);
+
+                    if( !$el.hasClass('ps-container') )
+                        $el.perfectScrollbar( config[selector] );
+                });
+            }
+        },
+
+        /**
+        * Parallax scrolling
+        */
+        startParallaxScroll: function () {
+
+        }
+    };
+
+    //Init Foundation Plugins
+    //-----------------------
+    $(document).foundation({
+        abide: {
+            timeout: 500,
+            error_labels: false,
+            validators: {
+                onChecked: function(el, required, parent) {
+                    var $el = $(el);
+                    var checked = 0;
+
+                    if ( $el.is( ":checkbox" ) ) {
+                        $( 'input[type="checkbox"].'+ $el.attr('class') +':checked' ).each(function(index, el) {
+                            
+                            checked++;
+                        });
+                    }
+
+                    return checked;
+                }
+            }
+        }
+    });
+
+    //Init App Components
+    //-----------------------
+    $(function() {
+        window.initLanding = new InitLanding();
+        window.initLanding.initialize();
+    });
+
+})(jQuery, this, this.document);

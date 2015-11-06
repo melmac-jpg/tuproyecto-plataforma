@@ -1,0 +1,28 @@
+// Styles for login form
+// ----------------------
+
+%login-form {
+	
+	&#login-section {
+		background: transparent url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/background-img-reg.jpg') center/cover no-repeat;
+		background-attachment: fixed;
+		position: relative;
+		margin: {
+			top: -#{$topbar-height};
+		}
+		padding: {
+			top: $topbar-height + rem-calc(15);
+		}
+		min-height: 100%;
+
+		#terms-policy-login {
+			margin: {
+				bottom: rem-calc(15);
+			}
+		}
+
+		.content-modal & {
+			background-image: none;
+		}
+	}
+}

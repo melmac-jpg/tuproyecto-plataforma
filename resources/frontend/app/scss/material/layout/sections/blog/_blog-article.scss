@@ -1,0 +1,63 @@
+// Styles for blog article
+//-------------------------
+%blog-article {
+
+	.article-detail-content {
+
+		.article-header {
+			position: relative;
+
+			.mask-article-header {
+				position: absolute;
+				width: 100%;
+				left: 0px;
+				bottom: 0px;
+				z-index: 1;
+				padding: rem-calc(10 20 15);
+				margin: rem-calc(20);
+				background-color: $white;
+				@include opacity(.9);
+			}
+		}
+		
+		.article-main-image {
+			position: relative;
+			width: 100%;
+			height: rem-calc(480);
+			margin: 0px;
+			overflow: hidden;
+			@include box-shadow(0px 1px 3px $base);
+
+			img {
+				width: 100%;
+				height: auto;
+				min-height: 100%;
+			}
+		}
+
+		.article-title {
+			margin : {
+				bottom: rem-calc(10);
+			}
+		}
+
+		.article-detail-info {
+			padding: rem-calc(15 0);
+
+			.article-published {
+				position: absolute;
+				right: 0px;
+				bottom: rem-calc(5);
+			}
+		}
+
+		.article-content {
+			padding: rem-calc(20 0);
+			background-color: $white;
+		}
+
+		.article-comments {
+			padding: rem-calc(25 0);
+		}
+	}
+}

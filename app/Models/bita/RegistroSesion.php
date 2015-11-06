@@ -1,6 +1,13 @@
 <?php
 
-class RegistroSesion extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+use Session, Cookie, Config;
+
+class RegistroSesion extends Model {
 
 	/**
 	 * The database table used by the model.

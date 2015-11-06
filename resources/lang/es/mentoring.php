@@ -1,0 +1,68 @@
+<?php
+
+return array(
+	'mentoring' => 'Mentorías',
+	'error.title' => 'Ya hay una mentoría asociada con esta descripción para este proyecto, <a href=":url" target="_blank">Ver</a>.',
+	
+    'new.question.mentoring' => 'Pregunta en mentoría',
+    'new.question' =>'Crear nueva pregunta', 
+
+    'view.mentor' => 'Ver como mentor', 
+    'view.entrepreneur' => 'Ver como emprendedor', 
+
+    'mail.subject' => 'Respuesta en Mentoría',
+    'mail.body' => 'ha realizado un comentario en la mentoría',
+    'mail.body.owner' => 'Tienes un nuevo comentario en tu mentoría',
+    'mail.view' => 'Ver comentarios',
+    'mail.request.subject' => ':user te ha solicitado una sesión de mentoría.',
+    'mail.request.body' => 'te ha solicitado una sesión de mentoría',
+    'mail.body.request.description' => 'Descripción: ',
+    'mail.body.request.objective' => 'Objetivos: ',
+    'mail.request.view' => 'Ver Calendario',
+    'mail.request.confirm' => 'Para confirmar esta asesoria por favor ingresa a tu calendario.',
+
+    'mail.confirm.subject' => ':user ha confirmado tu solicitud de programar una sesión de mentoría.',
+    'mail.confirm.body' => 'ha confirmado tu solicitud de programar una sesión de mentoría:',
+    'mail.body.time.start' => 'Inicio:',
+    'mail.body.time.end' => 'Fin:',
+    'mail.body.site' => 'Lugar:',
+    'mail.body.time.zone' => 'Zona Horaria: América/Bogotá',
+
+    'mail.evaluation.entrepreneur.subject' => 'Calificación Mentoría',
+    'mail.evaluation.entrepreneur.body' => 'Tu solicitud ya ha sido atendida, por favor califica esta mentoría',
+    'evaluation.entrepreneur.success' => 'Tu evaluación fue registrada. Es muy importante conocer tu opinión sobre el mentor.',
+    'calification.mentor.success' => 'Tu Calificación fue registrada.',
+
+    'mail.evaluation.mentor.subject' => 'hola mentor',
+    'mail.evaluation.mentor.body' => 'Ya ha sido calificada tu mentoría',
+    'mail.evaluation.qualification' => 'Calificación',
+
+    'rol.entrepreneur' => 'Emprendedor',
+    'rol.mentor' => 'Mentor',
+
+	'close.confirm' => 'Recuerda: Una vez cerrada no recibirás mas retroalimentación sobre este tema, pero podrías consultarla en cualquier momento.',
+
+    'task.remove.confirm' => 'Recuerda: Una vez eliminada la tarea no la puedes recuperar, debes crear otra tarea.',
+    'request.project.subject' => 'Invitación a ser mentor',
+    'request.project' => 'te han invitado a ser mentor para el emprendimiento',
+    'request.project.confirm' => 'Haz clic en el siguiente enlace para confirmar tu invitación.',
+    'request.project.view' => 'Confirmar',
+    'request.project.message.confirm' => 'Has confirmado ser parte del equipo de mentores para el emprendimiento :project',
+    'request.project.message.confirm.view' => 'Para actualizar los tiempos disponibles en tu agenda ingresa aqui',
+    'request.project.button.schedule' => 'Actualizar agenda',
+
+    'request.entrepreneur.project.subject' => 'Confirmación de invitación del mentor',
+    'request.entrepreneur.project' => 'ha confirmado tu solicitud para hacer parte de los mentores para el emprendimiento',
+    'request.entrepreneur.project.confirm' => 'Ingresa a tu lista de mentorías para agendar una sesión.',
+    'request.entrepreneur.project.view' => 'Ver mis mentorías',
+    'request.view' => 'Estas invitando a este mentor a ser parte de el emprendimiento ',
+    'request.view.body' => 'Escribe un mensaje de invitación para este mentor.',
+    'invite.mentor' => 'Invitar Mentor',
+    'invitation.confirm' => 'Invitación Por Confirmar',
+    'this.mentor' => 'es tu mentor',
+
+    'remove.mentoring.confirm' => 'Recuerda: Una vez cancelada la mentoría, tu sesión de mentoría vuelve a quedar disponible.',
+
+    'notification.schedule' => 'Tu solicitud ha sido agendada para esta fecha.',
+    'notification.schedule.confirm' => 'Solicitud de mentoría ha sido confirmada.'
+);

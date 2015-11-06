@@ -1,6 +1,15 @@
 <?php
 
-class Evento extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+use Input;
+
+use App\ClaseTipoEvento;
+
+class Evento extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -178,8 +187,8 @@ class Evento extends Eloquent {
 
 		if(count($data) > 0) {
 	   		foreach ($data as $event) {
-	   			$object = new stdClass();
-		    	$object->codigo_evento = TuProyecto::encryptSrcParams([$event->codigo_evento]);
+	   			$object = new \stdClass();
+		    	$object->codigo_evento = \TuProyecto::encryptSrcParams([$event->codigo_evento]);
 								
 				switch (Input::get('type')) {
 					// Case schedule

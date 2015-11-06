@@ -1,6 +1,11 @@
 <?php
 
-class TipoContenido extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+class TipoContenido extends Model {
 	/**
 	 * The database table used by the model.
 	 *

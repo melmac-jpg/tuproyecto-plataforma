@@ -1,0 +1,60 @@
+/**
+* Class AppRouter  of Backbone Router
+* @author TuProyecto || Desarrollador : @dropecamargo
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function ($, window, document, undefined) {
+
+    app.LandingRouter = new( Backbone.Router.extend({
+        routes : {
+            '': 'index',
+            ':institution': 'getInstitution',
+        },
+
+        /**
+        * Constructor Method
+        */
+        initialize : function ( opts ){
+            // Initialize landing resources
+            this.socialLoginView = new app.SocialLoginView({
+                el: $('#login-section').find('.social-login'),
+                model: new app.SocialLoginModel()
+            });            
+            this.userSingUpView = new app.UserSingUpView( {} );
+        },
+
+        /**
+        * Start Backbone history
+        */
+        start: function () {
+            var config = { pushState: true };
+
+            if( document.domain.search("localhost") != '-1' )
+                config.root = '/redtuproyecto/public/';
+
+            Backbone.history.start( config );
+        },
+
+        // Routes on Landing
+        // --------------------
+        /**
+        * get landing institution
+        */
+        index : function(institution) {
+            // this.navigate(window.location.pathname.substring(1), {trigger: true, replace: true});
+        },
+
+        /**
+        * get landing institution
+        */
+        getInstitution : function(institution) {
+            //
+        }
+
+    }) );
+
+})(jQuery, this, this.document);

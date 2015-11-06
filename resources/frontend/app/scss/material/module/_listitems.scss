@@ -1,0 +1,682 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Styles list items
+// ----------------------
+
+//
+// @variables
+//
+$padding-browse-list: rem-calc(12 0 0) !default;
+$padding-browse-item: rem-calc(0 10 20) !default;
+$bg-browse-item: $white !default;
+$box-shadow-browse-item: $box-shadow-item !default;
+
+//
+// @mixins
+//
+@mixin browse-list-base( $padding: $padding-browse-list, $padding-item: $padding-browse-item ) {
+
+	padding: $padding;
+	@include redefine-padding-gb( $padding-item );
+}
+
+@mixin browse-item-base( $bg: $bg-browse-item, $box-shadow: $box-shadow-browse-item ){
+	float: left;
+	width: 100%;
+	background-color: $bg;
+	@include box-shadow($box-shadow);
+}
+
+@mixin base-list-grid($width-tb:100%) {
+	width: $width-tb;
+	display: table;
+	list-style: outside none none;
+	margin: 0px;
+
+	> li {
+		display: table-cell;
+		vertical-align: middle;
+		width: auto;
+
+		&.has-image {
+			width: 1%;
+		}
+
+		&:not(:last-of-type) {
+			padding: {
+				right: rem-calc(5);
+			}
+		}
+
+		&.vtop {
+	  	vertical-align: top;
+	  }
+
+	  &.vcenter {
+			vertical-align: middle;
+		}
+
+		&.vbottom {
+			vertical-align: bottom;
+		}
+	}
+
+	&.align-top {
+		> li {
+			vertical-align: top;
+		}
+	}
+
+	&.align-center {
+		> li {
+			vertical-align: middle;
+		}
+	}
+
+	&.align-bottom {
+		> li {
+			vertical-align: bottom;
+		}
+	}
+}
+
+// Style for list icon browse
+// ---------------------------
+ul.list-icons-browse {
+	margin: 0px;
+
+	> li {
+		list-style: outside none none;
+		display: inline-block;
+
+    &:not(:first-child) {
+      margin: {
+        left: rem-calc(10);
+      }
+    }
+	}
+}
+
+// style list as grid
+// ------------------
+ul.inline-list-grid {
+	@include base-list-grid;
+}
+
+// list with separator 
+.list-separator {
+	margin: 0;
+	list-style-position: inside;
+
+	> li {
+		padding: rem-calc(12 0);
+		border-bottom: 1px solid $hr-border-color;
+
+		.content-close {
+			top: auto;
+		}
+	}
+}
+
+// ===========================
+// Styles for list and content
+// ===========================
+.content-data-list {
+	
+	// styles for mask browse list
+	ul.browse-list-mask {
+
+		@include browse-list-base;
+
+		.item-mask-list{
+			@include browse-item-base;
+
+			.top-item-mask{
+				background-color: $white;
+				margin: rem-calc(5);
+
+				&.no-border {
+					margin: 0;
+				}
+			}
+			.content-item-mask{
+				background-color: $white;
+				margin: rem-calc(5);
+				padding: rem-calc(10 12);
+			}
+			.bottom-item-mask{
+				background-color: $white;
+				margin: rem-calc(5);
+				padding: rem-calc(10 12);
+				border-top: 2px solid $light-blue;
+			}
+
+			.mask-thumb {
+				img {
+					width: 100%;
+					height: auto;
+				}
+			}
+
+			.title-item-mask{
+				margin: 0px;
+				height: rem-calc(38);
+				font: {
+					size: rem-calc(14);
+					weight: bold;
+				}
+			}
+
+			ul.list-info-mask{
+				margin: 0px;
+			}
+
+			.foot-info-mask{
+				position: relative;
+				span {
+					font: {
+						size: rem-calc(12);
+					}
+				}
+			}
+			ul.list-icons-mask{
+				display: inline-block;
+				position: absolute;
+				right: 0px;
+				top: rem-calc(-1);
+
+				> li{
+					.icon-circle, .icon-circle-o{
+						font: {
+							size: rem-calc(14);
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	// styles for block browse list
+	ul.browse-list-block {
+
+		@include browse-list-base;
+
+		.item-block-list {
+			@include browse-item-base;
+
+			.picture-item-block {
+				margin: rem-calc(5);
+				img {
+					width: 100%;
+					height: auto;
+				}
+			}
+			.content-item-block {
+				margin: rem-calc(5);
+				padding: rem-calc(12);
+			}
+
+			.title-item-block {
+				border-bottom: 2px solid $smoke;
+			}
+		}
+	}
+	
+	// styles for mask card list
+	ul.browse-list-card {
+		@include browse-list-base;
+
+		.item-card-list {
+			@include browse-item-base;
+
+			.top-item-card {
+				img {
+					width: 100%;
+					height: auto;
+				}
+			}
+
+			.content-item-card {
+				padding: rem-calc(20 25 10);
+			}
+
+			.bottom-item-card {
+				padding: rem-calc(10 25 20);
+			}
+
+			.card-thumb {
+				img {
+					width: 100%;
+					height: auto;
+				}
+			}
+
+			.title-item-card {
+				height: rem-calc(46);
+				font: {
+					weight: 300;
+				}
+			}
+		}
+	}
+	
+	// styles for data browse list
+	ul.browse-list-data {
+		@include browse-list-base($padding: 0, $padding-item: rem-calc(10 0) );
+
+		> li {
+			border-bottom: 1px solid $hr-border-color;
+		}
+
+		.item-data-list {
+			@include browse-item-base($box-shadow: none);
+		}
+
+		.picture-item-data {
+			display: inline-block;
+			vertical-align: top;
+		}
+
+		.content-item-data {
+			display: inline-block;
+			vertical-align: top;
+			padding: {
+				left: rem-calc(10);
+			}
+		}
+
+		.data-thumbnail {
+			img {
+				width: 100%;
+				height: auto;
+			}
+		}
+	}
+	
+	// styles for event browse list
+	ul.browse-list-event {
+		@include browse-list-base($padding: rem-calc(5 0 0));
+
+		.item-event-list {
+			@include browse-item-base;
+
+			.top-item-event {
+				padding: rem-calc(15 15 10);
+			}
+
+			.content-item-event {
+				padding: rem-calc(10 15 15);
+
+				a:hover {
+					color: $sky-blue;
+				}
+			}
+
+			.bottom-item-event {
+				padding: rem-calc(15);
+				background-color: $color-main-wrap-alt;
+				font: {
+					size: rem-calc(14);
+				}
+			}
+
+			.title-item-event {
+				color: $sky-blue;
+				height: rem-calc(70);
+				margin: {
+					top: 0;
+				}
+			}
+
+			.info-basic-event {
+				font: {
+					weight: 900;
+				}
+				text-transform: uppercase;
+				color: $light-purple-blue;
+
+				> span {
+					font: {
+						weight: 300;
+					}
+				}
+			}
+
+			.date-event {
+				text-transform: capitalize;
+			}
+		}
+	}
+	
+	// styles for piece browse list
+  ul.browse-list-piece {
+    @include browse-list-base($padding: 0);
+
+    .item-piece-list {
+      @include browse-item-base;
+
+      .picture-item-piece {
+        padding: rem-calc(15 0 15 15);
+
+        img {
+          width: 100%;
+          height: auto;
+        }
+      }
+
+      .title-item-piece {
+        display: block;
+      }
+
+      .content-item-piece {
+        padding: rem-calc(15);
+
+        .description-piece-content {
+          > p {
+            margin: {
+              bottom: rem-calc(10);
+            }
+          }
+        }
+
+        .footer-piece-content {
+          position: absolute;
+          width: 100%;
+          left: 0px;
+          bottom: 0px;
+          padding: rem-calc(0 15 15);
+        }
+      }
+
+      .list-icons-browse {
+        .item-icon {
+          @extend .icon-circle-o;
+          border: 1px solid transparent;
+        }
+      }
+
+      &:hover {
+        .list-icons-browse {
+          .item-icon {
+            @extend .circle-outline;
+            @include icon-circle(
+              $color: $sky-blue,
+              $bgcolor: transparent,
+              $colors-custom: false
+            );
+
+            &:hover {
+              @include icon-circle(
+                $color: $white,
+                $bgcolor: $sky-blue,
+                $colors-custom: false
+              );
+              @extend .circle-shadow;
+            }
+          }
+        }
+      }
+    }
+  }
+	
+	// styles for user card browse list
+  ul.browse-list-carduser {
+		
+		@include browse-list-base;
+
+		.item-carduser-list {
+			@include browse-item-base;
+
+			.top-item-carduser {
+				padding: rem-calc(12);
+				border-bottom: 1px solid $hr-border-color;
+			}
+
+			.content-item-carduser {
+				padding: rem-calc(5 12);
+			}
+
+			.bottom-item-carduser {
+				padding: rem-calc(10 12);
+			}
+
+			.img-carduser {
+				width: rem-calc(65);
+				height: rem-calc(65);
+				@include radius(50%);
+			}
+
+			.carduser-name {
+				margin: {
+					bottom: 0;
+				}
+			}
+
+			.title-small {
+				font: {
+					size: rem-calc(14);
+				}
+			}
+
+			ul.carduser-info-basic {
+				display: table;
+				list-style: outside none none;
+				margin: 0;
+				
+				> li {
+					display: table-cell;
+					vertical-align: middle;
+
+					&:first-child {
+						width: 30%;
+						padding: {
+							right: rem-calc(5);
+						}
+					}
+
+					> ul {
+						> li {
+							line-height: 1;
+						}
+					}
+				}
+			}
+
+			.inner-sections-carduser {
+
+				> dd {
+					position: relative;
+					margin: 0;
+					padding: rem-calc(10 22);
+
+					&:not(:last-of-type) {
+						border-bottom: 1px solid $hr-border-color;
+					}
+				}
+
+				.icon-info-card {
+					position: absolute;
+					top: rem-calc(10);
+					left: 0px;
+				}
+			}
+
+			.section-description-card {
+				> label {
+					margin: {
+						bottom: rem-calc(5);
+					}
+				}
+				#{headers(all)} {
+					margin: rem-calc(0 0 5);
+					line-height: 1;
+				}
+				p {
+					margin: {
+						bottom: 0;
+					}
+				}
+			}
+
+			.section-detail {
+				height: rem-calc(90);
+			}
+
+			.section-footer {
+				height: rem-calc(70);
+			}
+
+			&:hover, &:active {
+
+				.is-hovered {
+					&:not(.button):not(button){
+						color: $sky-blue;
+					}
+
+					&button, &.button {
+						@extend .sky-blue;
+					}
+				}
+			}
+		}
+  }
+}
+
+// Styles for list
+// ---------------
+ul.list-chip-info {
+	margin: rem-calc(10 0 10);
+	list-style: outside none none;
+
+	> li {
+		display: block;
+		margin: {
+			bottom: rem-calc(10);
+		}
+
+		.item-chip-info {
+			position: relative;
+			background-color: $white;
+			border: 1px solid $gainsboro;
+			padding: rem-calc(1);
+
+			.img-chip-info {
+				display: inline-block;
+				vertical-align: middle;
+				width: auto;
+
+				img {
+					width: 100%;
+					height: auto;
+				}
+			}
+
+			.content-chip-info {
+				display: inline-block;
+				vertical-align: middle;
+				padding: {
+					left: rem-calc(10);
+				}
+				color: $tuatara;
+				font: {
+					family: $font-family-sanfrancisco;
+					weight: 300;
+				}
+			}
+		}
+
+		.info-item-list {
+			list-style: outside none none;
+			margin: 0;
+
+			label {
+				margin: 0;
+				font: {
+					size: rem-calc(14);
+					weight: 500;
+				}
+			}
+			> li {
+				font: {
+					size: rem-calc(13);
+				}
+			}
+		}
+
+		.close {
+			position: absolute;
+			right: rem-calc(10);
+			top: 50%;
+			color: $base;
+			font: {
+				size: rem-calc(18);
+				weight: 600;
+				style: normal;
+			}
+			margin: {
+				top: rem-calc(-13);
+			}
+		}
+	}
+}
+
+// user entrepreneurship
+ul.list-circles-entrepreneurship {
+  margin: 0;
+  list-style: outside none none;
+  
+  > li {
+    display: inline-block;
+    vertical-align: middle;
+    font: {
+      size: rem-calc(15);
+    }
+
+    &:not(:first-child) {
+      margin: {
+        left: rem-calc(15);
+      }
+    }
+
+    
+    .circle-entrepreneurship {
+      @include icon-circle( $color: $white, $bgcolor: $gainsboro );
+    }
+    color: $gainsboro;
+
+    &.investor {
+
+      &.is-entrepreneur, &:hover {
+
+        .circle-entrepreneurship {
+          @include icon-circle( $color: $white, $bgcolor: $color-investor );
+        }
+
+        color: $color-investor;
+      }
+    }
+
+    &.entrepreneur {
+
+      &.is-entrepreneur, &:hover {
+
+        .circle-entrepreneurship {
+            @include icon-circle( $color: $white, $bgcolor: $color-entrepreneur );
+        }
+
+        color: $color-entrepreneur;
+      }
+    }
+
+    &.mentor {
+
+      &.is-entrepreneur, &:hover {
+        .circle-entrepreneurship {
+            @include icon-circle( $color: $white, $bgcolor: $color-mentor );
+        }
+        
+        color: $color-mentor;
+      }
+    }
+  }
+}

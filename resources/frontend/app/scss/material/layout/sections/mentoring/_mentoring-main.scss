@@ -1,0 +1,74 @@
+// Styles for mentoring main
+//-------------------------
+%mentoring-main {
+  
+  // buttons for create onmentoring
+  ul.buttons-create-mentoring {
+    
+    margin: rem-calc(5 0 0);
+    
+     > li {
+        list-style: outside none none;
+        display: inline-block;
+        vertical-align: middle;
+     }
+  }
+  
+  // container main of mentoring
+  #container-sections-mentoring {
+
+    background-color: $white;
+    @include box-shadow(1px 1px 5px $iron);
+    padding: rem-calc(5 25 25);
+  }
+
+  .top-nav-mentoring {
+    padding: rem-calc(15 0);
+  }
+
+  .section-content-mentoring {
+    .content {
+      padding: {
+        top: rem-calc(25);
+      }
+    }
+  }
+  
+  // block filter
+  .block-filters-choice {
+    > label {
+      margin: {
+        bottom: rem-calc(10);
+      }
+    }
+
+    .list-filters-container {
+      margin: {
+        top: rem-calc(20);
+      }
+      
+      ul.v-list-filters {
+        list-style: outside none none;
+      }
+    }
+  }
+
+  .list-ordering {
+    margin:{
+      top: rem-calc(10);
+      bottom: rem-calc(40);
+    }
+  }
+
+  .wrap-avatar-circle-mentoring {
+    position: relative;
+    display: inline-block;
+
+    .circle-entrepreneurship {
+      position: absolute;
+      left: 0px;
+      bottom: -5px;
+      font-size: rem-calc(12);
+    }
+  }
+}

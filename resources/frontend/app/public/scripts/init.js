@@ -1,0 +1,974 @@
+/**
+* Init Class
+*/
+
+/*global*/
+var app = app || {};
+
+(function ($, window, document, undefined) {
+
+    var InitComponent = function(){
+        var csrf = window.Misc.getCsrf();
+
+        //Init Attributes
+        $.ajaxSetup({
+            cache: false,
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            beforeSend: function(xhr, settings) {
+                if (!csrf.safeMethod(settings.type) && csrf.sameOrigin(settings.url)) {
+                    xhr.setRequestHeader("X-XSRF-TOKEN", csrf.getCookie('XSRF-TOKEN'));
+                }
+            }
+        });
+    }
+
+    InitComponent.prototype = {
+
+        /**
+        * Constructor or Initialize Method
+        */
+        initialize: function () {
+            this.initApp();
+            this.disabledButton();
+            this.controlToolNav();
+            this.initConfigForm();
+            this.chosenTrigger();
+            this.tagCloudTrigger();
+            this.datepickerTrigger();
+            this.configSlick();
+            this.calendarTrigger();
+            this.initAnchor();
+            this.configSticky();
+            this.configScrollbar();
+            this.validateFormWithEditor();
+            this.autoOpenModal();
+            this.noCloseModal();
+            this.initModalForm();
+            this.configModalJq();
+            // this.linkShowMore();
+            // this.swfObjectYoutube();
+            this.embedYoutube();
+            this.showBoxContent();
+            this.animatedAccordion();
+            this.editingForm();
+
+            $('[data-tab].tabs-route').on('toggled', function (event, tab) {
+
+                var $elTab = $(event.currentTarget),
+                    refTab = $elTab.find('dd.active a, .tab-title.active a').attr('aria-controls');
+
+                $('#'+refTab).addClass('active')
+                             .siblings('.content').removeClass('active');
+            });
+
+            $(window).stellar();
+        },
+
+        /**
+        * Init Backbone Application
+        */
+        initApp: function () {
+            window.app.AppRouter.start();
+        },
+
+        /**
+        * disabled button
+        */
+        disabledButton: function () {
+            $(document).on('click', 'button.disabled, .button.disabled, a.disabled', function(e) {
+
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+
+                return false;
+            });
+        },
+
+        /*
+        * initialize form validate
+        */
+        initConfigForm: function () {
+
+            // Show maxLength
+            $('[data-maxlen]').each(function(index, el) {
+                var $el = $(el),
+                    textFld = $el.val(),
+                    maxLength = parseInt( $el.data('maxlen') ),
+                    typeLength = $el.data('abide-validator'),
+                    hasLength = 0,
+                    textLen = '',
+                    $elCounter = $el.next('span.count-field-char').length ? $el.next('span.count-field-char') : $('<span>').addClass('count-field-char');
+
+                switch(typeLength){
+                    case 'maxLength':
+                        hasLength = textFld.length;
+                        textLen = ' Carateres';
+                    break;
+
+                    case 'maxWords':
+                        hasLength = textFld.length ? window.Misc.trim(textFld.replace(/\s{2,}|\t/g,' ')).split(' ').length : 0;
+                        textLen = ' Palabras';
+                    break;
+
+                    default: 
+                        hasLength = textFld.length; textLen = ' Carateres';
+                    break;
+                }
+
+                $elCounter.text( (maxLength-hasLength) + textLen );
+                $elCounter.insertAfter($el);
+            });
+        },
+
+        /**
+        * Trigger chosen plugin config
+        */
+        chosenTrigger: function () {
+            var _this = this,
+                config = {
+                  '.chosen-select' : {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' '},
+                  '.chosen-select-nosearch': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', disable_search: true},
+                  '.chosen-select-deselect'  : {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', allow_single_deselect: true},
+                  '.chosen-select-deselect-nosearch': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', allow_single_deselect: true, disable_search: true},
+                  '.chosen-select-no-single' : {disable_search_threshold:10},
+                  '.chosen-select-multiple': {
+                        max_selected_options: 6,
+                        display_selected_options: false,
+                        no_results_text:'¡No se encontrarón resultados! de:'
+                    }
+                };
+
+            // chosen events listener 
+            $(document).off('chosen:ready', 'select[data-chosenopts]', this.getItemsChosen);
+            $(document).on('chosen:ready', 'select[data-chosenopts]', this.getItemsChosen);
+            $(document).on('chosen:ready', 'select[class*=chosen-select]', function (event, params) {
+                var chosen = params.chosen,
+                    $chosenResults = chosen.search_results;
+
+                $chosenResults.addClass('scroll-chosen');
+                _this.configScrollbar();
+            });
+
+            // Instance selects to chosen plugin
+            for (var selector in config){
+
+                $(selector).each(function(index, el) {
+                    var $el = $(el);
+
+                    if( $el.data('chosen') === undefined ){
+                        $el.chosen(config[selector]);
+                    }
+                });
+            }
+
+        },
+
+        /**
+        * event handler chosen:ready by get select items
+        * @param Object e - Event
+        * @param Object params
+        */
+        getItemsChosen: function (e, params) {
+            var $chosenSel = $(e.target),
+                chosen = params.chosen,
+                $searchField = chosen.search_field,
+                $searchResults = chosen.search_results,
+                $selectedItem = chosen.selected_item,
+                dataChosen = $chosenSel.data('chosenopts');
+
+            // console.log('chosen:ready', chosen);
+
+            if( ({}).toString.call(dataChosen).slice(8,-1) !== 'String' && !dataChosen.length )
+                return false;
+
+            var optsChosen = window.Misc.jsonToObject(dataChosen),
+                urlChosen = optsChosen.url,
+                typeSet = optsChosen.type,
+                defaultsAjax = {
+                    url: urlChosen,
+                    type: 'GET',
+                    dataType: 'json',
+                    cache: true
+                };
+
+            optsChosen.setvalue || (optsChosen.setvalue = '');
+            // console.log( optsChosen.data );
+
+            var stuffToItem = {
+                'setitems': function () {
+
+                    var optionsAjax = {
+                        data: optsChosen.data,
+                        complete: function (jqXHR, status) {
+
+                            if(jqXHR.status != 200)
+                                return;
+
+                            var res = jqXHR.responseJSON,
+                                htmlOpts = !optsChosen.noempty ? '<option value=""></option>' : '';
+
+                            $.each(res, function(key, item) {
+                                 htmlOpts += '<option';  
+                                 htmlOpts += optsChosen.setvalue == item.key ? ' selected' : '';
+                                 htmlOpts += ' value="'+ item.key +'">'+ item.value +'</option>';
+                            });
+
+                            $chosenSel.html( htmlOpts );
+                            $chosenSel.trigger('chosen:updated');
+                        }
+                    };
+                    var settingsAjax = $.extend( {}, defaultsAjax, optionsAjax );
+
+                    $.ajax(settingsAjax);
+                },
+                'autocomplete': function () {
+
+                    $searchField.on('keyup', function (e) {
+                        var valorTxt = $searchField.val(),
+                            dataTxt = {
+                                q: valorTxt,
+                                page: 0
+                            };
+                        $.extend( data, dataTxt );
+
+                        var optionsAjax = {
+                            data: data,
+                            beforeSend: function (jqXHR) {
+                                $chosenSel.trigger('chosen:close');
+                            },
+                            complete: function (jqXHR, status) {
+
+                                if(jqXHR.status != 200)
+                                    return;
+
+                                var res = jqXHR.responseJSON,
+                                    htmlOpts = !optsChosen.noempty ? '<option value=""></option>' : '',
+                                    arrayResults = [{
+                                        array_index: 0,
+                                        empty: true,
+                                        options_index: 0,
+                                        search_match: false
+                                    }];
+
+                                $.each(res, function(key, item) {
+                                    htmlOpts += '<option';  
+                                    htmlOpts += optsChosen.setvalue == item.key ? ' selected' : '';
+                                    htmlOpts += ' value="'+ item.key +'">'+ item.value +'</option>';
+                                    arrayResults.push({
+                                        array_index: (key+1),
+                                        classes: '',
+                                        disabled: false,
+                                        html: item.value,
+                                        options_index: (key+1),
+                                        selected: optsChosen.setvalue == item.key ? true : false,
+                                        style: "",
+                                        text: item.value,
+                                        title: undefined,
+                                        value: item.key
+                                    });
+                                });
+
+                                $chosenSel.html( htmlOpts );
+                                chosen.form_field = $chosenSel[0];
+                                chosen.results_data = arrayResults;
+
+                                console.log( chosen );
+                                chosen.form_field_jq.trigger('chosen:hiding_dropdown');
+                                chosen.form_field_jq.trigger('change');
+                                chosen.form_field_jq.trigger('chosen:showing_dropdown');
+                                // $chosenSel.trigger('chosen:close');
+                                chosen.form_field_jq.trigger('chosen:update');
+                                // $chosenSel.trigger('chosen:open');
+                            }
+                        };
+
+                        var settingsAjax = $.extend( {}, defaultsAjax, optionsAjax );
+                        $.ajax(settingsAjax);
+                    });
+                },
+                default: function () {
+                    // body...
+                }
+            };
+    
+            if (stuffToItem[typeSet]) {
+                stuffToItem[typeSet]();
+            } else {
+                stuffToItem['default']();
+            }
+        },
+
+        /**
+        * Trigger Tag Cloud plugin
+        */
+        tagCloudTrigger: function () {
+
+            $(document).ready(function() {
+                var config = {
+                  '.tagcloud-forum' : {
+                        classPattern: 'tag-filter w{n}',
+                        autoResize: true,
+                        delay: 10,
+                        steps: 5,
+                        colors: ["#734C0B", "#0D4322", "#627A49", "#665B22", "#BEAC60", "#322713", "#96AA0B", "#CAC2A7", "#C7C1C5", "#F9FECB"]
+                    }
+                }, words = [];
+
+                for (var selector in config)
+                    $(selector).jQCloud( words, config[selector] );
+
+            });
+        },
+
+        /**
+        * Trigger foundation datepicker plugin
+        */
+        datepickerTrigger: function () {
+
+            var config = {
+                '.fdatepicker' : {
+                    language: 'es',
+                    format: 'yyyy-mm-dd'
+                }
+            };
+
+            var configTp = {
+                '.datetimepk': {
+                    lang: 'es',
+                    timepicker: true,
+                    format: 'Y-m-d H:i',
+                    step: 30,
+                    mask: '9999-19-39 29:59'
+                }
+            }
+
+            // set foundation datapicker
+            for (var selector in config){
+                $(selector).each(function(index, el) {
+                    var $el = $(el);
+
+                    if( $el.data('datepicker') === undefined )
+                        $el.fdatepicker(config[selector]);
+                });
+            }
+
+            // set jQuery datetimepicker
+            for (var selector in configTp){
+                $(selector).each(function(index, el) {
+                    var $el = $(el);
+
+                    if( $el.data('xdsoft_datetimepicker') === undefined )
+                        $el.datetimepicker(configTp[selector]);
+                });
+            }
+        },
+
+        /**
+        * Trigger Slick plugin config
+        */
+        configSlick: function () {
+            var _this = this,
+                config = {
+                '.slick-aside': {
+                    dots: false,
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    autoplay: true,
+                    autoplaySpeed: 8000,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '0px',
+                    adaptiveHeight: true
+                    // prevArrow: '<a href="#" style="background: red"><i class="fa fa-angle-left"></i></a>',
+                    // nextArrow: '<a href="#" style="background: red"><i class="fa fa-angle-right"></i></a>'
+                    // pauseOnDotsHover: true
+                },
+                '.slick-form': {
+                    dots: false,
+                    lazyLoad: 'ondemand',
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    autoplay: false,
+                    autoplaySpeed: 6000,
+                    infinite: false,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '0px',
+                    draggable: false,
+                    adaptiveHeight: true,
+                    accessibility: false
+                    // prevArrow: '<a href="#" style="background: red"><i class="fa fa-angle-left"></i></a>',
+                    // nextArrow: '<a href="#" style="background: red"><i class="fa fa-angle-right"></i></a>'
+                    // pauseOnDotsHover: true
+                },
+                '.slick-medals': {
+                    dots: false,
+                    slidesToShow: 5,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    autoplay: false,
+                    autoplaySpeed: 6000,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '0px',
+                    adaptiveHeight: true,
+                    verticalSwiping: true
+                    // prevArrow: '<a href="#" style="background: red"><i class="fa fa-angle-left"></i></a>',
+                    // nextArrow: '<a href="#" style="background: red"><i class="fa fa-angle-right"></i></a>'
+                    // pauseOnDotsHover: true
+                },
+                '.slick-browse': {
+                    dots: false,
+                    slidesToShow: 5,
+                    slidesToScroll: 5,
+                    centerMode: false,
+                    autoplay: false,
+                    autoplaySpeed: 6000,
+                    infinite: false,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '0px',
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>'
+                    // pauseOnDotsHover: true
+                }
+            };
+
+            for (var selector in config){
+                $(selector).each(function(index, el) {
+                    var $el = $(el);
+
+                    if( !$el.hasClass('slick-initialized') ){
+                        $el.slick(config[selector]);
+
+                        if( $el.length ){
+                            switch(selector){
+                                case '.slick-form': _this.getNavSlick($el); break;
+                            }
+                        }
+                    }
+
+                });
+            }
+        },
+
+        /**
+        * nav's slick
+        * @param Object slick
+        */
+        getNavSlick: function ($slick) {
+
+            var slickObj = $slick.slick('getSlick');
+
+            // On before slide change
+            $slick.on('setPosition', function(event, slick){
+                // console.log('Cambio Slick::', slick, event.currentTarget);
+                $('.menu-carousel-form .to-pos-carousel').removeClass('active')
+                                                         .filter('[href="#'+ slick.currentSlide +'"]')
+                                                         .addClass('active');
+            });
+
+            $slick.parents('.reveal-modal-form').find('.menu-carousel-form .to-pos-carousel').on('click', function (e) {
+                e.preventDefault();
+
+                var posIndx = $(e.currentTarget).attr('href').replace(/^#/,'');
+                slickObj.slickGoTo( posIndx );
+            });
+        },
+
+        /**
+        * Trigger fullcalendar plugin config
+        */
+        calendarTrigger: function () {
+            // 
+        },
+
+        /**
+        * control it to Sub navigation Tool
+        */
+        controlToolNav: function () {
+            $('#main-wrap').on('click', '[class*="sub-nav"] > li > a, [class*="sub-nav"] > dd > a', function (e) {
+                $(e.currentTarget).parent( 'dd, li' )
+                                  .siblings().removeClass('active')
+                                  .end().addClass('active');
+            });
+        },
+
+        /**
+        *  Init interactive anchor
+        */
+        initAnchor: function () {
+            var config = {
+              'anchor-to' : {
+                    'parentDelegate': '#main-wrap',
+                    'anchorLink': '.anchor-to',
+                    'duration': 1000,
+                    'gutter': -80
+                }
+            };
+
+            for (var selector in config)
+                window.Misc.anchorJumpTo( config[selector] );
+        },
+
+        /**
+        * Init sticky plugin
+        */
+        configSticky: function () {
+            var config = {
+                '.sticky-aside-general': {
+                    wrapperClassName: 'sticky-wrapper-general',
+                    topSpacing: 85,
+                },
+                '.sticky-aside': {
+                    wrapperClassName: 'sticky-wrapper-aside',
+                    topSpacing: 85,
+                    getWidthFrom: $('.data-aside-right')
+                },
+                '.sticky-social-btns': {
+                    wrapperClassName: 'sticky-wrapper-social-btns',
+                    topSpacing: 90
+                    // getWidthFrom: $('.v-share-buttons')
+                },
+                '.sticky-side-nav': {
+                    wrapperClassName: 'sticky-wrapper-side-nav',
+                    responsiveWidth: true,
+                    topSpacing: 85
+                },
+                '.sticky-side-menu': {
+                    wrapperClassName: 'sticky-wrapper-side-menu',
+                    responsiveWidth: true,
+                    getWidthFrom: $('.left-off-canvas-menu')
+                }
+            }
+            for (var selector in config){
+                $(selector).each(function(index, el) {
+                    var $el = $(el),
+                        settings = {};
+
+                    if( $el.is('[data-limitscroll]') ){
+                        settings['bottomSpacing'] = $el.data('limitscroll');
+                    }
+
+                    settings = $.extend({}, config[selector], settings);
+                        
+                    if( !$el.parent('[class*="sticky-wrapper"]').length ){
+                        $el.sticky( settings );
+
+                        $(document).on('sticky-update', el, function() { console.log('Update::', this); });
+                    }
+
+                });
+            }
+
+        },
+
+        /**
+        * Init Scrollbar plugin
+        */
+        configScrollbar: function () {
+            var config = {
+                '.scroll-general-h': {
+                    suppressScrollY: true,
+                    minScrollbarLength: 25
+                },
+                '.scroll-general-v': {
+                    suppressScrollX: true,
+                    minScrollbarLength: 25
+                },
+                '.scroll-chosen': {
+                    suppressScrollX: false,
+                    minScrollbarLength: 25
+                },
+                '.scroll-aside': {
+                    suppressScrollX: false
+                },
+                '.scroll-user-likes': {
+                    suppressScrollX: true
+                }
+            }
+            for (var selector in config){
+                $(selector).each(function(index, el) {
+                    var $el = $(el);
+
+                    if( !$el.hasClass('ps-container') )
+                        $el.perfectScrollbar( config[selector] );
+                });
+            }
+        },
+
+        /**
+        * to validate forms with Editor
+        */
+        validateFormWithEditor: function () {
+
+            $(document).on('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]', function (e) {
+
+                var $invalid_fields = $(this).find('[aria-invalid]:not([type="submit"])');
+                // var $invalid_fields = $(this).find('[aria-invalid]');
+                var _return = true;
+
+                $invalid_fields.each(function(index, el) {
+
+                    var $fieldValid = $(el);
+                    var switchClass = window.Misc.strToBool( $fieldValid.attr('aria-invalid') );
+                    $fieldValid.parents('.textarea-post').toggleClass('error', switchClass);
+
+                    if( !switchClass ) _return = switchClass;
+                });
+
+                return _return;
+            });
+        },
+
+        /**
+        * show more link
+        */
+        linkShowMore: function () {
+            window.Misc.showMore();
+        },
+
+        /**
+        * auto open modal
+        */
+        autoOpenModal: function () {
+            $('[data-reveal]').filter('[data-openauto]').each(function(index, el) {
+                var $el = $(el);
+                $el.foundation('reveal','open');
+            });
+        },
+
+        /**
+        * doesn't allow to close modal
+        */
+        noCloseModal: function () {
+            $('[data-reveal]').filter('[data-noclose]').each(function(index, el) {
+                var $el = $(el);
+                $el.foundation('reveal', {close_on_background_click:false, close_on_esc:false});
+            });
+        },
+
+        /**
+        * Init settings forms modal
+        */
+        initModalForm: function  () {
+            $(document).on('open.fndtn.reveal', '[data-reveal].reveal-modal-form', function () {
+                var $modal = $(this);
+                $modal.foundation('reveal', {bg_class:'reveal-modal-bgform', bg:$('.reveal-modal-bgform')});
+
+                if( $modal.hasClass('full') ){
+                    $('body').css('overflow', 'hidden');
+                }
+            });
+
+            $(document).on('closed.fndtn.reveal', '[data-reveal].reveal-modal-form', function () {
+                var $modal = $(this);
+                $('.reveal-modal-bgform').css('display', 'none');
+                $modal.foundation('reveal', {bg_class:'reveal-modal-bg', bg:$('.reveal-modal-bg')});
+
+                $('body').css('overflow', 'auto');
+            });
+        },
+
+        /**
+        * swfObjectYoutube
+        */
+        swfObjectYoutube: function () {
+
+            $(document).on('opened.fndtn.reveal', '[data-reveal]', function () {
+                var $modal = $(this);
+                var $videoSwfobjs = $modal.find('.video-swfobject');
+
+                $videoSwfobjs.each(function(index, el) {
+
+                    var urlVideo = $(el).data('urlvideo');
+                    // var player = el;
+
+                    urlVideo = window.Misc.convertVideoEmbed( urlVideo, 'swfobject' );
+
+                    var params = { allowScriptAccess: "always" };
+                    var atts = { id: $(el).attr('id') };
+
+                    swfobject.embedSWF( urlVideo +"&enablejsapi=1&playerapiid="+ atts.id +"&autoplay=1", atts.id, "560", "400", "8", null, null, params, atts);
+
+
+                });
+            });
+
+            window.onYouTubePlayerReady = function (playerId) {
+                var player = document.getElementById( playerId );
+                player.setVolume(50);
+                player.setPlaybackQuality('large');
+            }
+        },
+
+        /**
+        * embedYoutube
+        */
+        embedYoutube: function () {
+
+            var player = null;
+            var closedModal = false;
+            $(document).on('opened.fndtn.reveal', '[data-reveal]', function () {
+                var $modal = $(this),
+                    $videoObjs = $modal.find('.video-swfobject');
+                    // player = null;
+                closedModal = false;
+
+                var tag = document.createElement('script');
+                tag.src = "https://www.youtube.com/iframe_api";
+                var firstScriptTag = document.getElementsByTagName('script')[0];
+                firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+                window.onYouTubeIframeAPIReady = function () {
+
+                    $videoObjs.each(function(index, el) {
+                        var urlVideo = $(el).data('urlvideo'),
+                            idPlayer = $(el).attr('id'),
+                            videoId = window.Misc.convertVideoEmbed( urlVideo, 'videoid' );
+
+                        player = new YT.Player(idPlayer, {
+                            //Add the player
+                            width: '800',
+                            videoId: videoId,
+                            playerVars: {
+                                rel            : 0,
+                                theme          : 'dark',
+                                showinfo       : 0,
+                                showsearch     : 0,
+                                autoplay       : 1,
+                                autohide       : 1,
+                                modestbranding : 1
+                            },
+                            events: {
+                                'onReady': function (event) {
+                                    event.target.playVideo();
+                                    event.target.setVolume(50);
+                                    event.target.setPlaybackQuality('large');
+                                    if( closedModal ){
+                                        event.target.pauseVideo();
+                                    }
+                                },
+                                'onStateChange': function (event) {
+                                    if (event.data == YT.PlayerState.PLAYING && closedModal) {
+                                        event.target.pauseVideo();
+                                    }
+                                }
+                            }
+                        });
+                    });
+                }
+            });
+
+            $(document).on('close.fndtn.reveal', '[data-reveal]', function () {
+                closedModal = true;
+            });
+        },
+
+        /**
+        * Modal config jquery
+        */
+        configModalJq: function () {
+            var config = {
+                '.modal-img-crop' : {
+                    title: 'selección un área de la imagen',
+                    modal: true,
+                    dialogClass: 'modal-basic-jq',
+                    autoOpen: false,
+                    width: 570,
+                    height: 'auto',
+                    draggable: false,
+                    resizable: false,
+                    closeOnEscape: false,
+                    position: { my: "center center", at: "center center", of: window }
+                },
+                '.modal-adviser-schedule': {
+                    title: 'Descripción de mentoría',
+                    modal: true,
+                    dialogClass: 'modal-basic-jq',
+                    autoOpen: false,
+                    width: 570,
+                    height: 'auto',
+                    draggable: false,
+                    resizable: false,
+                    closeOnEscape: true,
+                    position: { my: "center center", at: "center center", of: window }
+                },
+                '.modal-event-calendar': {
+                    title: 'Crear evento',
+                    modal: true,
+                    dialogClass: 'modal-basic-jq',
+                    autoOpen: false,
+                    width: 570,
+                    height: 'auto',
+                    draggable: false,
+                    resizable: false,
+                    closeOnEscape: true,
+                    position: { my: "center center", at: "center center", of: window }
+                }
+            };
+
+            for (var selector in config)
+                $(selector).dialog( config[selector] );
+        },
+
+        /**
+        * show box content with event click
+        */
+        showBoxContent: function () {
+            $(document).on('click', '.link-showbox', function (e) {
+                e.preventDefault();
+
+                var $linkEl = $(e.currentTarget),
+                    strRef = $linkEl.attr('href'),
+                    patt = new RegExp(/^#/);
+
+                if( patt.test(strRef) ){
+
+                    $(strRef).slideToggle();
+                    $linkEl.toggleClass( 'close-box' );
+                }
+
+                // body...
+            })
+        },
+
+        /**
+        * animate accordion
+        */
+        animatedAccordion: function () {
+            $(document).on('click.fndtn.accordion', '.accordion-theme > dd > a', function (event) {
+                var $link = $(event.currentTarget),
+                    $dd_parent = $link.parent(),
+                    $content = $dd_parent.find('.content-theme');
+
+                $dd_parent.siblings().find('.content-theme').slideUp(100);
+
+                if( $content.hasClass('active') ){
+
+                    $content.removeClass('active');
+                    $content.slideDown(100, function () {
+                         $content.addClass('active');
+                    });
+
+                }else{
+                    $content.slideUp(100);
+                }
+            });
+        },
+
+        // 
+        editingForm: function () {
+            
+            $(document).on('dblclick', '.editable-item .field-for-edit > p', function (event) {
+                event.preventDefault();
+
+                var $fieldEditing = $(event.currentTarget);
+                $fieldEditing.parents('.editable-item').addClass('editing');
+                $fieldEditing.parents('.editable-item').find('.edit-field-text').focus();
+            });
+
+            $(document).on('click', '.editable-item .edit-field-button', function(event) {
+                event.preventDefault();
+
+                var $fieldButton = $(event.currentTarget);
+                $fieldButton.parents('.editable-item').addClass('editing');
+                $fieldButton.parents('.editable-item').find('.edit-field-text').focus();
+            });
+
+            $(document).on('keydown', '.field-editing .edit-field-text', function(event) {
+
+                if (event.which === 27 || event.type == 'focusout' ) {
+
+                    var $fieldOut = $(event.target);
+                    $fieldOut.parents('.editable-item').removeClass('editing');
+                }
+            });
+
+            $(document).on('click', '.editable-item .close-editing', function (event) {
+                event.preventDefault();
+
+                var $fieldOut = $(event.currentTarget);
+                $fieldOut.parents('.editable-item').removeClass('editing');
+            });
+        }
+    };
+
+    //Init Foundation Plugins
+    //-----------------------
+    $(document).foundation({
+        abide: {
+            timeout: 100,
+            error_labels: false,
+            patterns: {
+                'max_char_textarea': /^(.){10,}[^\s]*/,
+                'alpha_numeric_esp': /^[\s\wá-źÁ-Ź]+$/,
+                'alpha_dash': /^[a-zA-Z_-]+$/,
+                'alpha_num_dash': /^[a-zA-Z0-9_-]+$/
+            },
+            validators: {
+                maxLength: function(el, required, parent) {
+                    var $el = $(el),
+                        textFld = $el.val(),
+                        maxLength = parseInt( $el.data('maxlen') ),
+                        $counter = $el.next('span.count-field-char').length ? $el.next('span.count-field-char') : $('<span>').addClass('count-field-char');
+
+                    $counter.text( maxLength-textFld.length +' Caracteres' );
+                    $counter.insertAfter($el);
+
+                    return  textFld.length > maxLength ? false : true;
+                },
+                maxWords: function  (el, required, parent) {
+                    var $el = $(el),
+                        textFld = $el.val(),
+                        maxLength = parseInt( $el.data('maxlen') ),
+                        hasLength = 0,
+                        $counter = $el.next('span.count-field-char').length ? $el.next('span.count-field-char') : $('<span>').addClass('count-field-char');
+
+                    hasLength = textFld.length ? window.Misc.trim(textFld.replace(/\s{2,}|\t/g,' ')).split(' ').length : 0;
+                    $counter.text( (maxLength-hasLength) +' Palabras' );
+                    $counter.insertAfter($el);
+
+                    return  hasLength > maxLength ? false : true;
+                },
+                onChecked: function(el, required, parent) {
+                    var $el = $(el);
+                    var checked = 0;
+
+                    if ( $el.is( ":checkbox" ) ) {
+                        $( 'input[type="checkbox"].'+ $el.attr('class') +':checked' ).each(function(index, el) {
+                            checked++;
+                        });
+                    }
+
+                    return checked;
+                }
+            }
+        },
+        accordion: {
+            multi_expand: false,
+            toggleable: true
+        }
+    });
+
+    //Init App Components
+    //-----------------------
+    $(function() {
+        window.initComponent = new InitComponent();
+        window.initComponent.initialize();
+    });
+
+})(jQuery, this, this.document);

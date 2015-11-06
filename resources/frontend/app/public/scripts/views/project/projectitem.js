@@ -1,0 +1,225 @@
+/**
+* Class ProjectItemView extend of Backbone View
+* @author TuProyecto || Desarrollador : @dropecamargo
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function ($, window, document, undefined) {
+
+    app.ProjectItemView = Backbone.View.extend({
+
+        tagName: 'li',
+        template: _.template( ($('#project-item-list-tpl').html() || '') ),
+        events: {
+            'click .show-user-likes': 'onShowUserLikes',
+            'click .link-edit-project': 'onShowEditProject',
+            'click .on-remove-project': 'onRemove'
+        },
+
+        /**
+        * Constructor Method
+        */
+        initialize: function(){
+
+             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+
+            this.confirmRemove = new app.ConfirmRemoveProjectView({
+                model:this.model,
+                parameters: {
+                   'titleConfirm' : '¿Estás seguro que quieres eliminarlo?'
+                }
+            });
+            this.$modalConfirm = $('#modal-base-confirm-tp');
+            this.configAlert = {
+                'wrapper': '#main-wrap',
+                'closeTime': 6000,
+                'speedOpen': 500,
+                'speedClose': 500
+            };
+
+            var _this = this; 
+            this.render = _.wrap(this.render, function(render) { 
+
+                _this.trigger('beforeRender');
+
+                render(); 
+
+                _this.trigger('afterRender');
+
+                return _this; 
+            });
+
+            //Init Attributes
+            this.projectEditView = app.AppRouter.projectEditView;
+            this.$modalBase = $('#modal-base-material');
+
+            // Events Listener
+            this.listenTo( this.model, "change", this.render );
+            this.listenTo( this.model, 'destroy', this.remove );
+            this.listenTo( this.model, 'sync', this.responseServer );
+            this.on( 'beforeRender', this.beforeRender );
+            this.on( 'afterRender', this.afterRender );
+        },
+
+        /*
+        * Render View Element
+        */
+        render: function(){
+
+            var attributes = this.model.toJSON();
+            if( _.isObject(this.attributes) && this.attributes.viewShow !== undefined ){
+                attributes.viewShow = this.attributes.viewShow;
+            }
+            this.$el.html( this.template(attributes) );
+
+            if( _.has($.fn, 'foundation') )
+                $(document).foundation('dropdown', 'reflow');
+
+            return this;
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        beforeRender: function () {
+            // body...
+        },
+
+        /**
+        * Fires after of run render function
+        */
+        afterRender: function () {
+
+            var _this = this;
+            // reflow foundation plugins
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+                $(document).foundation('dropdown', 'reflow');
+            }
+        },
+
+        /**
+        * show user likes
+        */
+        onShowUserLikes: function (e) {
+            e.preventDefault();
+            // to render view user likes
+            this.viewUserLikes = new window.app.UserLikesListView({
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
+            this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
+            this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
+
+            this.$modalBase.foundation('reveal','open');
+        },
+
+        /**
+        * show form edit project
+        */
+        onShowEditProject: function (e) {
+            e.preventDefault();
+
+            var clase = this.model.get('codigo_clase_emprendimiento');
+           
+             switch (clase) {
+                case window._tp.getClassEntrepreneurship['idea']:
+                    //Init Attributes Idea
+                    this.ideaEditView = app.AppRouter.ideaEditView;
+
+                    this.ideaEditView.model.set(this.model.toJSON(), {silent:true});
+                    this.ideaEditView.render();
+                break;
+                case window._tp.getClassEntrepreneurship['entrepreneurship']:
+                     //Init Attributes Entrepreneurship
+                    this.projectEditView = app.AppRouter.projectEditView;          
+
+                    this.projectEditView.model.set(this.model.toJSON(), {silent:true});
+                    this.projectEditView.render();
+                break;
+                case window._tp.getClassEntrepreneurship['group']:
+                     //Init Attributes Group;
+                    this.groupEditView = app.AppRouter.groupEditView;          
+
+                    this.groupEditView.model.set(this.model.toJSON(), {silent:true});
+                    this.groupEditView.render();
+                break;
+                case window._tp.getClassEntrepreneurship['company']:
+                     //Init Attributes Company
+                    this.companyEditView = app.AppRouter.companyEditView;
+                    this.companyEditView.model.set(this.model.toJSON(), {silent:true});
+                    this.companyEditView.render();
+                break;
+            }
+        },
+
+        /*
+        * Remove View Element
+        */
+        remove: function(){
+            var _this = this;
+            this.$el.fadeOut('slow', function (){
+                $(this).remove();
+            });
+        },
+
+        /**
+        * destroy project
+        */
+        onRemove: function (e) {
+
+            e.preventDefault();
+            this.confirmRemove.render();
+        },
+
+        /**
+        * response of the server
+        */
+        responseServer: function (target, resp, opts) {
+
+            // response success or error
+
+            var text = resp.success ? '' : resp.errors,
+                type = resp.success ? 'success' : 'alert';
+
+            if( _.isObject( resp.errors ) ){
+
+                var listError = '<ul>';
+
+                $.each(resp.errors, function(field, item) {
+                     listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+
+                text = listError;
+            }
+             
+            var config = {
+                'text': text,
+                'type': type
+            };
+            _.extend( this.configAlert, config );
+
+            //complete proccess
+            window.Misc.removeSpinner({
+                'wrap': '#user-content, #project-content',
+                'direct': false,
+                'callback': (function (conf, re, _this) {
+                    return function () {
+                        if( re.success ){
+                            // this.$el.dialog('close');
+                            return;
+                        }
+                        _this.remove();
+                        window.Misc.showAlertBox( conf );
+                    }
+                })(this.configAlert, resp, this)
+            });
+        }    
+    });
+
+})(jQuery, this, this.document);

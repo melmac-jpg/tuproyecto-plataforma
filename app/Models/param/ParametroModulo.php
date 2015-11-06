@@ -1,6 +1,13 @@
 <?php
 
-class ParametroModulo extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+use DB;
+
+class ParametroModulo extends Model {
 
 	/**
 	 * The database table used by the model.

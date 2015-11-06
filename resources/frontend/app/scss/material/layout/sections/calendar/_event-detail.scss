@@ -1,0 +1,96 @@
+// Styles for events detail
+//-------------------------
+%event-detail {
+
+	#content-detail-event {
+		padding: {
+			bottom: rem-calc(100);
+		}
+
+		.wrapper-summary-event{
+			padding: {
+				top: rem-calc(20);
+			}
+
+			.define-summary-event {
+				background-color: $white;
+				padding: rem-calc(10 30 30);
+				margin: {
+					bottom: rem-calc(20);
+				}
+				@include box-shadow($box-shadow-item);
+
+				> dd, li {
+					padding: rem-calc(15 0);
+					border-bottom: 1px solid $hr-border-color; 
+
+					.icon-event-detail {
+						vertical-align: middle;
+						margin: {
+							right: rem-calc(5);
+						}
+						font-size: rem-calc(24);
+					}
+				}
+
+				.info-basic-event {
+					display: block;
+					width: 100%;
+					font: {
+						size: rem-calc(20);
+						weight: 900;
+					}
+					text-transform: uppercase;
+					color: $light-purple-blue;
+					padding: {
+						bottom: rem-calc(15);
+					}
+
+					> span {
+						font: {
+							size: inherit;
+							weight: 300;
+						}
+					}
+				}
+			}
+		}
+
+		.schedule-description-event {
+			background-color: $white;
+			padding: rem-calc(30);
+			@include box-shadow($box-shadow-item);
+
+			.sponsors-event {
+				margin: {
+					top: rem-calc(50);
+				}
+
+				.list-sponsors-event {
+					list-style: outside none none;
+					margin: {
+						top: rem-calc(20);
+						left: 0;
+					}
+
+					> li {
+						display: inline-block;
+						vertical-align: middle;
+
+						&:not(:first-child){
+							margin: {
+								left: rem-calc(30);
+							}
+						}
+
+						img {
+							width: auto;
+							height: auto;
+							max-height: rem-calc(100);
+						}
+					}
+				}
+			}
+		}
+	}
+}

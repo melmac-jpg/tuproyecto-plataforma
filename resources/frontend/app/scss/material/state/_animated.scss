@@ -1,0 +1,196 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Animated custom
+// --------------------
+
+// Table of Contents
+// 01. Animated icons
+// 02. Animated dropdowns
+
+// 
+// Variables
+// 
+$material-animated-duration: 400ms !default;
+$material-animated-timing-function: ease-out !default;
+$material-animated-delay: 0s !default;
+$material-transition-duration: 800ms !default;
+$material-transition-timing-function: ease-out !default;
+$material-transition-delay: 0s !default;
+
+// 01. Animated icons
+// -----------------
+.#{$material-animated-icon-prefix} {
+
+	&.active, &.open {
+		&.bubbleback{
+			&:before {
+				@include scale(45);
+				@include opacity(0);
+				@include transition( all 0.5s ease-out );
+			}
+		}
+	}
+}
+
+// animated for hamburger icon
+// ---------------------------
+.md-hamburger__icon {
+
+	&.active, &.open {
+		.md-hamburger__layer {
+				@include animation-name( md-hamburger__icon--slide );
+				@include animation-fill-mode(forwards);
+			&:before {
+				@include animation-name( md-hamburger__icon--slide-before );
+				@include animation-fill-mode(forwards);
+			}
+
+			&:after {
+				@include animation-name( md-hamburger__icon--slide-after );
+				@include animation-fill-mode(forwards);
+			}
+		}
+	}
+
+	&.no-active {
+		.md-hamburger__layer {
+			@include animation-name( md-hamburger__icon--slide-from );
+
+			&:before {
+				@include animation-name( md-hamburger__icon--slide-before-from );
+			}
+
+			&:after {
+				@include animation-name( md-hamburger__icon--slide-after-from );
+			}
+		}
+	}
+}
+
+@include keyframes( md-hamburger__icon--slide ) {
+	0% {
+	}
+	100% {
+		@include rotate(180deg);
+	}
+}
+
+@include keyframes( md-hamburger__icon--slide-before ) {
+	0% {
+	}
+	100% {
+		@include rotate(45deg);
+		margin: -10% 49%;
+		width: 60%;
+	}
+}
+
+@include keyframes( md-hamburger__icon--slide-after ) {
+	0% {
+	}
+	100% {
+		@include rotate(-45deg);
+		margin: -10% 49%;
+		width: 60%;
+	}
+}
+
+@include keyframes( md-hamburger__icon--slide-from ) {
+	0% {
+		@include rotate(-180deg);
+	}
+	100% {
+	}
+}
+
+@include keyframes( md-hamburger__icon--slide-before-from ) {
+	0% {
+		@include rotate(45deg);
+		margin: -10% 49%;
+    width: 60%;
+	}
+	100% {
+	}
+}
+
+@include keyframes( md-hamburger__icon--slide-after-from ) {
+	0% {
+		@include rotate(-45deg);
+		margin: -10% 49%;
+    width: 60%;
+	}
+	100% {
+	}
+}
+
+// Animated list items
+// -----------------
+.content-data-list {
+	ul[class*=browse-list-] {
+		> li {
+			> [class*=item-] {
+				@include transition(box-shadow 300ms ease-out);
+
+				&:hover {
+					@include box-shadow(1px 4px 8px scale-color($iron, $lightness: -15%));
+				}
+			}
+		}
+	}
+}
+
+// animated for plus icon
+// ----------------------
+.md-plus__icon {
+
+	&.bubbleback {
+		&:before {
+			background-color: $white;
+			z-index: 0;
+			@include opacity(.8);
+			// @include transition( all $material-transition-duration ease-out );
+			@media #{$mobile-only}, #{$small-only} {
+				z-index: -1;
+			}
+		}
+	}
+
+	&.active, &.open {
+		.md-plus__layer {
+			&:before {
+				@include rotate(135deg);
+			}
+			&:after {
+				@include rotate(45deg);
+			}
+		}
+
+		@media #{$mobile-only}, #{$small-only} {
+			&.bubbleback {
+				&:before {
+					@include opacity(.8);
+					@include scale(2500);
+					@include transition(none);
+				}
+			}
+		}
+	}
+}
+
+// 02. Animated dropdowns
+// ---------------------
+
+// animated for dropdown options create plus
+ul.drop-opt-create {
+	max-height: 1px;
+	@include opacity(0);
+	@include transition-property(all);
+	@include transition-duration($material-transition-duration);
+	@include transition-timing-function($material-transition-timing-function);
+	@include transition-delay($material-transition-delay);
+
+	&.active, &.open {
+		@include opacity(1);
+		max-height: rem-calc(500);
+	}
+}

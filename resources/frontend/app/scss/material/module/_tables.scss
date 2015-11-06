@@ -1,0 +1,103 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Styles for tables
+// --------------------------------
+
+
+// =====================
+// Styles for tables
+// =====================
+table {
+	width: 100%;
+
+	tr {
+		th {
+			color: $body-font-color;
+			font: {
+				weight: $font-weight-normal;
+			}
+		}
+		td {
+			color: $purple-blue;
+
+			&.vtop {
+	    	vertical-align: top;
+	    }
+
+			&.vcenter {
+				vertical-align: middle;
+			}
+
+			&.vbottom {
+				vertical-align: bottom;
+			}
+		}
+	}
+
+	&.table-content {
+
+		thead {
+			background: transparent;
+
+			tr {
+				border-bottom: none;
+			}
+		}
+
+		tr {
+			border-bottom: 1px solid $hr-border-color;
+			background: transparent;
+
+			th, td {
+				> i {
+					font: {
+						size: rem-calc(16);
+					}
+				}
+
+				a {
+					font: {
+						size: $table-row-font-size;
+						weight: $font-weight-normal;
+					}
+
+					&.link-title {
+						display: block;
+						color: scale-color($body-font-color, $lightness: -20%);
+					}
+				}
+			}
+
+			th {
+				color: $jumbo;
+				font: {
+					weight: 300;
+				}
+			}
+
+			td {
+				vertical-align: top;
+				color: scale-color($body-font-color, $lightness: -20%);
+				font: {
+					weight: $font-weight-normal;
+				}
+				padding: {
+					top: rem-calc(14);
+					bottom: rem-calc(14);
+				}
+
+				&.vtop {
+		    	vertical-align: top;
+		    }
+
+				&.vcenter {
+					vertical-align: middle;
+				}
+
+				&.vbottom {
+					vertical-align: bottom;
+				}
+			}
+		}
+	}
+}

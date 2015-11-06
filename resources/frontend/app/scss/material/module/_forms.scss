@@ -1,0 +1,187 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Styles forms custom
+// --------------------
+
+// ====================
+// forms general styles
+// ====================
+form {
+	input[type="radio"], input[type="checkbox"] {
+
+		&.check-btn {
+			position: absolute;
+			left: -9999px;
+			@include opacity(0);
+
+			& + label {
+				display: inline-block;
+				margin: rem-calc(10 5);
+			}
+			
+			&:not(:checked) + label.button {
+				@extend .button.sky-blue;
+			}
+
+			&:checked + label.button {
+				@extend .button.white;
+				cursor: $cursor-default-value;
+				@include box-shadow($box-shadow-button-active !important);
+
+				&:hover, &:focus {
+					background-color: $white;
+				}
+			}
+		}
+	}
+
+	// Styles radios stages form
+	ul.list-filter-checks {
+		margin: 0;
+		list-style: outside none none;
+
+		li {
+			display: inline-block;
+			vertical-align: top;
+
+			&:first-of-type {
+
+				input[type="radio"], input[type="checkbox"] {
+					& + label {
+						margin: {
+							left: 0px;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+// ================
+// Entity editable
+// ================
+
+// container item editable
+.editable-item {
+  display: block;
+
+  .close {
+    visibility: hidden;
+    display: none;
+  }
+}
+
+// button editable
+.edit-field {
+	display: inline-block;
+}
+
+.edit-field-button {
+	display: none;
+	visibility: hidden;
+	height: 0;
+	margin: rem-calc(0 5 0 5);
+}
+
+.field-for-edit {
+	width: 100%;
+
+	> p {
+		float: left;
+		width: 94%;
+	}
+}
+
+.field-text {
+	display: inline-block;
+	vertical-align: middle;
+}
+
+.field-editing {
+	display: none;
+
+	&.content-form-editing {
+		background-color: $color-main-wrap-alt;
+		padding: rem-calc(20);
+		margin: {
+			bottom: rem-calc(20);
+		}
+		@include border-radius($global-radius);
+	}
+
+	.edit-field-text {
+		margin: 0;
+		resize: none;
+		border: 1px solid $silver;
+		@include box-shadow( 1px 1px 4px $iron inset );
+
+	}
+
+	.col-equal-height {
+		[type="submit"] {
+			position: absolute;
+			bottom: 0px;
+			left: 0px;
+			margin: {
+				right: $column-gutter / 2;
+				bottom: 0px !important;
+			}
+		}
+	}
+}
+
+// editable container
+.editable {
+
+	.edit-field-button {
+		@include icon-circle(
+	    $font-size: rem-calc(15),
+	    $padding: rem-calc(4),
+	    $color: $iron,
+	    $bgcolor: transparent,
+	    $colors-custom: false
+	  );
+	  visibility: visible;
+	  height: auto;
+	  vertical-align: middle;
+	  border: 1px solid transparent;
+	}
+
+	&:hover, &:focus {
+		.edit-field-button {
+			@include icon-circle(
+				$color: $sky-blue,
+				$bgcolor: transparent,
+				$colors-custom: false
+			);
+			border: 1px solid $sky-blue;
+
+			&:hover, &:focus {
+				@include icon-circle(
+					$color: $white,
+					$bgcolor: $sky-blue,
+					$colors-custom: false
+				);
+				@extend .circle-shadow;
+			}
+		}
+	}
+
+	.editing {
+		width: 100%;
+		
+		.field-for-edit {
+			display: none;
+		}
+
+		.field-editing {
+			display: block;
+		}
+
+		.close {
+			display: inline-block;
+			visibility: visible;
+		}
+	}
+}

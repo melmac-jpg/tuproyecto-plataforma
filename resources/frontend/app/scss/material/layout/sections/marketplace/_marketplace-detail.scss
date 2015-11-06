@@ -1,0 +1,52 @@
+// Styles for marketplace detail
+// -----------------------------
+%marketplace-detail {
+	
+	.wrapper-detail-product {
+
+		.top-product-detail {
+			padding: {
+				bottom: rem-calc(40);
+			}
+
+			.title-detail-product-main {
+				margin: {
+					top: rem-calc(20);
+					bottom: rem-calc(15);
+				}
+			}
+
+			.product-img-main {
+				position: relative;
+				height: rem-calc(335);
+				max-height: rem-calc(335);
+				overflow: hidden;
+				text-align: center;
+				background-color: $white;
+				@include box-shadow(1px 1px 3px $gainsboro);
+
+				img {
+					position: absolute;
+					left: 0px;
+					top: 0px;
+				}
+			}
+
+			ul.product-detail-features {
+				list-style: outside none none;
+				margin: {
+					top: rem-calc(10);
+					left: 0;
+				}
+
+				> li{
+					&:nth-last-of-type(1n+2) {
+						margin: {
+							bottom: rem-calc(10);
+						} 
+					}
+				}
+			}
+		}
+	}
+}

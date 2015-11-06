@@ -1,6 +1,13 @@
 <?php
 
-class Contenido extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+use App\TipoContenido, App\Estado;
+
+class Contenido extends Model {
 
 	/**
 	 * The database table used by the model.

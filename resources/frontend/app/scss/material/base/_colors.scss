@@ -1,0 +1,55 @@
+// =====================
+// Colors of application
+// =====================
+
+// a. color and background-color custom
+.box-bgcolor {
+	@extend %box-bgcolor;
+}
+.inst-color{
+	@extend %inst-color-body;
+}
+.inst-bgcolor{
+	@extend %inst-bgcolor-body;
+}
+.inst-color-invert{
+	@extend %inst-color-body-invert;
+}
+.inst-bgcolor-invert{
+	@extend %inst-bgcolor-body-invert;
+}
+.inst-color-active{
+	@extend %inst-color-body-active;
+}
+.inst-bgcolor-active{
+	@extend %inst-bgcolor-body-active;
+}
+
+// landing customize color
+.landing-color-primary{
+	@extend %landing-color-primary;
+}
+.landing-bgcolor-primary{
+	@extend %landing-bgcolor-primary;
+}
+.landing-color-secondary{
+	@extend %landing-color-secondary;
+}
+.landing-bgcolor-secondary{
+	@extend %landing-bgcolor-secondary;
+}
+
+
+// colors text custom
+.sky-blue-text {
+	color: $sky-blue !important;
+	* {
+		color: $sky-blue;
+	}
+}
+.purple-blue-text {
+	color: $purple-blue !important;
+	* {
+		color: $purple-blue;
+	}
+}

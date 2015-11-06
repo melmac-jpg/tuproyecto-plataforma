@@ -1,0 +1,58 @@
+window._tp = {
+
+    getState: {
+        'progress': 1,
+        'review': 2,
+        'cancelled': 3,
+        'live': 4,
+        'correction': 5,
+        'confirm': 6,
+        'confirmed': 7,
+        'active': 8,
+        'inactive': 9,
+        'feedback': 10,
+        'complete': 11,
+        'qualified': 12,
+        'removed': 13,
+        'pending': 14,
+        'evaluated': 15,
+        'closed': 16
+    },
+
+    getOrientation: {
+
+    },
+
+	typeEvent: {
+        'mentoring': 1,
+        'call': 2,
+        'meeting': 3
+	},
+
+    thumbs: {
+        'avatar': function () {
+            return 'http://static.tuproyecto.com/images/svg/no-user-image.svg';
+        }
+    },
+
+    product: {
+        'class' : {
+            'product': 1,
+            'reward': 2
+        }
+    },
+
+    getClassEntrepreneurship: {
+        'idea': 1,
+        'entrepreneurship': 2,
+        'group': 3,
+        'company': 4
+    },
+
+    getTypeAttached: {
+        'pdf': 1,
+        'youtube': 2,
+        'flash': 3,
+        'vimeo': 4
+    }
+};

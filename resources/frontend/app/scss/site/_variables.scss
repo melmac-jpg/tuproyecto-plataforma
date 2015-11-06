@@ -1,0 +1,140 @@
+// Override Foundation Variables
+// -----------------------------
+$white         : #FFFFFF;
+$ghost         : #FAFAFA;
+$snow          : #F9F9F9;
+$vapor         : #F6F6F6;
+$white-smoke   : #F5F5F5;
+$silver        : #EFEFEF;
+$smoke         : #EEEEEE;
+$gainsboro     : #DDDDDD;
+$iron          : #CCCCCC;
+$base          : #AAAAAA;
+$aluminum      : #999999;
+$jumbo         : #888888;
+$monsoon       : #777777;
+$steel         : #666666;
+$charcoal      : #555555;
+$tuatara       : #444444;
+$oil           : #2E2E2E;
+$jet           : #222222;
+$black         : #000000;
+// $topbar-bg		: $white;
+
+// We use these as default colors throughout
+$primary-color: $black;   // bondi-blue
+$secondary-color: #e7e7e7; // white-lilac
+$alert-color: #EB3F3F;//#f9cd74;     // cinnabar
+$success-color: #53C74E;//#A5D84C;//#43AC6A;   // sea-green
+$warning-color: #E2AC00;//#F0DA24;   // carrot
+$info-color: #a0d3e8;      // cornflower
+$light-yellow: #FBD57F;
+$light-blue: #EEF3F6;//#F0F5F7;
+$water-blue: #D6E3E5;
+$light-purple-blue: #646F93;
+$sky-blue: #3199D3;
+$purple-blue: #2A3670;
+$deep-blue: #0E1332;
+
+
+// transparentize
+$font-weight-bold: bold;
+$font-weight-normal: normal;
+$font-weight-litgher: lighter;
+
+// End Foundation Variables
+
+// Override Fontawesome Variables
+// ------------------------------
+
+$fa-font-path:        "fonts";
+$mdi-css-prefix:      "mdi";
+$mdi-font-path:       "fonts";
+//End Fontawesome Variables
+
+// Custom Application Variables
+// --------------------------------
+
+// 1. Colors
+// ---------
+$light-yellow: #FBD57F !default;
+$light-blue: #EEF3F6 !default;
+$water-blue: #D6E3E5 !default;
+$light-purple-blue: #646F93 !default;
+$sky-blue: #3199D3 !default;
+$purple-blue: #2A3670 !default;
+$deep-blue: #0E1332 !default;
+
+$color-load-spinner: transparent !default;
+$color-alt-form: #ACACAC !default;
+$bgcolor-item: #ECF1F5 !default;
+$link-normal-color: $sky-blue !default;
+$link-hover-color: inherit !default;
+$link-visited-color: $sky-blue !default;
+$bgcolor-main-wrap: #EDEDED !default;
+$color-main-wrap-alt: #F7F7F7 !default;
+
+//Fonts
+$font-family-sanfrancisco: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif !default;
+$font-family-frutiger: Frutiger !default;
+$font-family-frutiger-roman: 'Frutiger Roman' !default;
+$font-family-crimsontext: 'Crimson Text', serif;
+$icon-css-prefix: "icon" !default;
+$social-css-prefix: "social" !default;
+$icon-fontsize-base: 14px !default;
+$facebook-logotype: "f" !default;
+$twitter-logo: "M" !default;
+$youtube-logo: "w" !default;
+
+//Alert Boxes
+$fontsize-icon-alert: 17 !default;
+$bgcolor-alert-primary: #F9CD74 !default;
+
+//images
+$sprite-tuproyecto: image-url('sprite-css-tuproyecto-tmp.png') !default;
+
+/* 
+* Institutions variables for custom 
+*/
+//Variables selector content
+$wrapper-all: '#wrapper-main-all' !default;
+$header-wrap: '#header-wrap' !default;
+$main-wrap:   '#main-wrap' !default;
+$footer-wrap: '#footer-wrap' !default;
+
+//Variables selector content landing 
+$wrapper-land: '#wrapper-land' !default;
+$header-land: '#header-land' !default;
+$banner-land-top: '#banner-land-top' !default;
+$main-land: '#main-land' !default;
+$footer-land: '#footer-land' !default;
+
+//Instituciones
+$color-header:         $white !default;
+$background-header:    $black !default;
+$font-weight-header:   600 !default; 
+$color-active-header:  #FFF500 !default;
+$letterspacing-header: .3px !default;
+$color-body:           $white !default;
+$background-body:      $black !default;
+
+//Landing
+$primary-bg-color: $primary-color !default;
+$secondary-bg-color: $secondary-color !default;
+$color-header-land: $black !default;
+$background-header-land: $white !default;
+$color-hover-header-land: $color-header-land !default;
+$background-hover-header-land: scale-color($background-header-land, $lightness: -10%) !default;
+$fontweight-header-land: 200 !default;
+$color-active-header-land: $base !default;
+$color-barsmenu-land: #152D6D !default;
+$color-title-header-land: #FF2F16 !default;
+$color-gradient-banner-land: $primary-bg-color !default;
+$color-banner-land: $white !default;
+$fontsize-banner-land: 50px !default;
+$fontstyle-banner-land: normal !default;
+$fontweight-banner-land: bold !default;
+$fontfamily-banner-land: $font-family-frutiger-roman !default;
+$color-arrow-banner-land: $secondary-color !default;
+$color-body-land: #16275E !default;
+$background-body-land: #56D1E6 !default;

@@ -1,0 +1,146 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Styles for editors
+// ------------------
+
+// Wysiwyg Editor General Styles
+.textarea-post {
+	position: relative;
+	padding: rem-calc(20 20 10);
+	@include box-shadow( 1px 1px 4px $iron );
+	margin: {
+		bottom: rem-calc(15);
+	}
+	background-color: $white;
+	// @include border-radius(2px);
+
+	&.error{
+		margin: {
+			bottom: rem-calc(35);
+		}
+	}
+
+	& span, & small {
+		&.error{
+			position: absolute;
+			top: 101%;
+			left: 0px;
+			width: 100%;
+		}
+	}
+
+	textarea{
+		resize: none;
+		border-color: transparent;
+		border: none;
+		@include box-shadow( none );
+	}
+
+	.button, button {
+		position: absolute;
+		right: 0px;
+		bottom: 0px;
+
+		font: {
+			weight: 600;
+		}
+		margin: {
+			top: rem-calc(10);
+			right: rem-calc(20);
+			bottom: rem-calc(10);
+			left: rem-calc(10);
+		}
+	}
+}
+
+// Wysiwyg js Library
+.wysiwyg-container {
+	border: none;
+	@include border-radius(0px);
+
+	.wysiwyg-editor{
+    min-height: 3.5em;
+
+		#{headers(all)}{
+			color: $black;
+		}
+
+		a{
+			@include link-colors(
+				$normal: $link-normal-color,
+				$visited: $link-visited-color
+			);
+			@include hover-link;
+			text-decoration: underline;
+			cursor: auto;
+		}
+	}
+}
+.wysiwyg-toolbar {
+	border: 0px;
+	white-space: normal;
+
+	.wysiwyg-toolbar-icon {
+		color: $base !important;
+	}
+}
+
+// Styles for comment field post
+.wrap-field-comment {
+  background-color: $white;
+  min-height: rem-calc(36);
+  border: 1px solid $white;
+
+  &:hover {
+    background-color: $white;
+    border: solid 1px $sky-blue;
+    textarea {
+      background-color: $white;
+    }
+  }
+
+  textarea {
+    height: rem-calc(42);
+    min-height: rem-calc(36);
+    -moz-appearance:none;
+    -webkit-appearance: none;
+    outline: 0px none transparent;
+    margin: 0;
+    border: none;
+    box-shadow: none;
+    padding: rem-calc(9);
+    resize: none;
+    &:focus {
+      background-color: $white;
+    }
+
+    &[aria-invalid*="true"]{
+      margin: {
+        bottom: 0;
+      }
+    }
+  }
+  .button-user-comment {
+    background-color: $purple-blue;
+    color: $white;
+    border: 1px solid $purple-blue;
+    margin-top: rem-calc(7);
+    margin-right: rem-calc(7);
+    padding: {
+      top: rem-calc(5);
+      right: rem-calc(21);
+      bottom: rem-calc(5);
+      left: rem-calc(21);
+    }
+    font: {
+      family: $font-family-sanfrancisco;
+      weight: 100;
+      size: rem-calc(12);
+    }
+    &:hover {
+      border-color: $sky-blue;
+      background-color: $sky-blue;
+      color: $white;
+    }
+  }
+}

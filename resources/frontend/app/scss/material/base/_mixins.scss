@@ -1,0 +1,131 @@
+/**
+* Mixins Custom
+* @author TuProyecto | Frontend: @krobing
+* @link tuproyecto.com
+* ---------------
+*/
+
+//
+// Variables
+//
+
+$breakpoint-sizes:
+	mobile,
+	small,
+	tablet,
+	medium,
+	large,
+	xlarge,
+	xxlarge;
+
+$breakpoint-queries:
+	unquote($mobile-up),
+	unquote($small-up),
+	unquote($tablet-up),
+	unquote($medium-up),
+	unquote($large-up),
+	unquote($xlarge-up),
+	unquote($xxlarge-up);
+
+// Mixin Redifine padding in a Block Grid
+@mixin redefine-padding-gb( $padding, $p-right: false, $p-left: false ) {
+
+	@each $m-short, $m-large  in ( mobile: $mobile-up, small: $small-up, tablet: $tablet-up, medium: $medium-up, large: $large-up ) {
+
+		$p-left: if($p-left, $p-left, nth($padding, 2));
+		$p-right: if($p-right, $p-right, nth($padding, 2));
+
+		@media #{$m-large} {
+
+			@for $i from 1 through $block-grid-elements {
+
+				&.#{$m-short}-block-grid-#{$i} {
+					margin: {
+						left: -#{$p-left};
+						right: -#{$p-right};
+					}
+
+					> li{
+						&:nth-of-type(n){
+							padding: $padding;
+						}
+
+						@if $p-right {
+							&:nth-of-type(#{$i}n+#{$i}){
+								padding: {
+									right: $p-right;
+								}
+							}
+						}
+						@if $p-left {
+							&:nth-of-type(#{$i}n+1){
+								padding: {
+									left: $p-left;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+// Hide last items of block grid list
+@mixin hide-last-items-blockgrid() {
+
+	@each $m-short, $m-large  in ( small: $small-up, medium: $medium-up, large: $large-up) {
+
+		@media #{$m-large} {
+
+			@for $i from 1 through 12 {
+
+				&.#{$m-short}-block-grid-#{$i} {
+
+					> li{
+						&:nth-of-type(n){
+							display: block !important;
+						}
+
+						&:nth-of-type(1n+#{$i+1}){
+							display: none !important;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+// Set color and background color on a element
+@mixin set-color-and-bgcolor($color: false, $bgcolor: false) {
+	@if $bgcolor {
+		background-color: #{$bgcolor};
+	}
+	@if $color {
+		color: #{$color};
+		*{
+			color: #{$color};
+		}
+	}
+}
+
+// reassign classes grid to the resolutions
+@mixin grid-greater-than-other ($sizeUp) {
+
+	@content;
+
+	@each $m-name in $breakpoint-sizes {
+
+		@at-root (with: rule) {
+			@media #{nth($breakpoint-queries, index($breakpoint-sizes, $m-name))} {
+
+				@if index($breakpoint-sizes, $m-name) > index($breakpoint-sizes, $sizeUp) {
+
+					@include grid-html-classes($size:$m-name);
+					@include block-grid-html-classes($size:$m-name, $include-spacing:false);
+				}
+			}
+		}
+	}
+}

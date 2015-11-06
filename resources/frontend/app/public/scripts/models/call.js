@@ -1,0 +1,45 @@
+/**
+* Class CallModel extend of Backbone Model
+* @author TuProyecto || Desarrollador : @krobing
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function (window, document, undefined) {
+
+    app.CallModel = Backbone.Model.extend({
+
+        urlRoot: function () {
+            return window.Misc.urlFull( Route.route('convocatoria.index') );
+        },
+        idAttribute: 'codigo_convocatoria',
+        defaults: {
+            'url_convocatoria': '',
+            'nombre_convocatoria' : '',
+            'imagen_convocatoria' : '',
+            'banner_convocatoria' : '',
+            'descripcion_convocatoria' : '',
+            'tipo_convocatoria': '',
+            'url_externa_convocatoria': '',
+            'terminos_convocatoria' : '',
+            'politicas_convocatoria' : '',
+            'codigo_orientacion_convocatoria': 0,
+            'fases' : [],
+            'documentos' : [],
+            'requirements' : [],
+            'registered': false,
+            'opened': false,
+            'codigo_estado': 0
+        },
+
+        /**
+        * Constructor Method
+        */
+        initialize: function(attrs, opts){
+
+        }
+    });
+
+})(this, this.document);

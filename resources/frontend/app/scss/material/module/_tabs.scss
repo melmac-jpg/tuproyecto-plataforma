@@ -1,0 +1,54 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Styles for tabs navegation
+// --------------------------------
+
+// Styles for base tabs navegation
+.tabs, .tabs-navigation, .tabs-sub-nav {
+
+    dd, .tab-title {
+
+      &:hover, &.active {
+        > a {
+          color: $tabs-navigation-active-font-color;
+          border-bottom: 4px solid $tabs-navigation-active-font-color;
+        }
+      }
+
+      > a {
+        @include box-sizing(border-box);
+        text-decoration: none;
+        
+        &:hover{
+          text-decoration: none;
+        }
+      }
+    }
+}
+
+.tabs-navigation {
+  @extend .tabs !optional;
+}
+
+.tabs-sub-nav {
+	@extend .tabs !optional;
+	border-bottom: 1px solid $hr-border-color;
+
+	dd, .tab-title {
+
+		&:hover, &.active {
+			> a {
+				border-width: 2px;
+			}
+		}
+
+		> a {
+			position: relative;
+			top: 1px;
+			background-color: transparent;
+			font: {
+				weight: $font-weight-bold;
+			}
+		}
+	}
+}

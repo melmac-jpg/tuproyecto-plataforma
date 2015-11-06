@@ -1,0 +1,75 @@
+/**
+* Class UserModel extend of Backbone Model
+* @author TuProyecto || Desarrollador : @krobing
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function (window, document, undefined) {
+
+    app.UserModel = Backbone.Model.extend({
+
+        urlRoot: function () {
+            return window.Misc.urlFull( Route.route('usuario.index') );
+        },
+        idAttribute: 'codigo_usuario',
+        defaults: {
+            'id': 0,
+            'nickname_usuario': '',
+            'identificacion_usuario': '',
+            'nombre_usuario': '',
+            'primer_apellido_usuario': '',
+            'segundo_apellido_usuario': '',
+            'fecha_nacimiento_usuario': '',
+            'codigo_ciudad': 0,
+            'nombre_ciudad': '',
+            'nombre_pais': '',
+            'biografia_usuario': '',
+            'experiencia_usuario': '',
+            'direccion_usuario': '',
+            'barrio_usuario': '',
+            'telefono_usuario': '',
+            'movil_usuario': '',
+            'imagen_usuario': '',
+            'correo_electronico': '',
+            'profesion_usuario': '',
+            'pagina_web_usuario': '',
+            'estado_civil': 0,
+            'nombre_estado_civil': '',
+            'genero_usuario': 0,
+            'nombre_genero': '',
+            'contador_gamification': '',
+            'posicion_gamification': '',
+            'facebook_usuario': '',
+            'twitter_usuario': '',
+            'linkedin_usuario': '',
+            'mentor': false,
+            'entrepreneur': false,
+            'investor': false,
+            'owner': false,
+            'srcparams': ''
+        },
+
+        /**
+        * Constructor Method
+        * @param Object attrs, model attributes
+        * @param Object opts, model options
+        */
+        initialize: function(attrs, opts){
+            //Init attributes
+
+            //Events Listener
+        },
+
+        /**
+        * validate attributes model in the change
+        * @param Object attrs. modified attributes model
+        */
+        validate: function (attrs) {
+        }
+
+    });
+
+})(this, this.document);

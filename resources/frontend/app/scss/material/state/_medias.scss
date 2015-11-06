@@ -1,0 +1,117 @@
+/**
+* Customized Media Queries Base
+* ------------------------------
+*/
+
+// Small Resolution Mobile-only
+@media #{$small-only} {
+
+	/*
+	* Header - topbar
+	* ----------------
+	*/
+	#{$header-wrap}{
+	}
+}
+
+// Medium Resolution Tablet-only
+@media #{$medium-only} {
+
+	/*
+	* Header - topbar
+	* ----------------
+	*/
+	#{$header-wrap}{
+
+		#nav-header {
+			padding: {
+				left: 0;
+				right: 0;
+			};
+			
+			.institution-name {
+				margin: {
+					left: 0;
+				}
+			}
+		}
+	}
+}
+
+// Desktop Resolution Screen-only
+@media #{$large-up} {
+
+	/*
+	* Header - topbar
+	* ----------------
+	*/
+	#{$header-wrap}{
+	}
+}
+
+// Tablet Specific Resolution
+// 641px, 980px
+@media #{$tablet-up} {
+	// grid
+	.row {
+		@include grid-row();
+	}
+	
+	@include grid-greater-than-other($sizeUp:tablet) {
+		// columns grid
+		@include grid-html-classes($size:tablet);
+		// block-grid
+		@include block-grid-html-classes($size:tablet, $include-spacing:false);
+	}
+
+	/*
+	* Header - topbar
+	* ----------------
+	*/
+	#{$header-wrap}{
+	
+		// top menu
+		#nav-header {
+
+			.right-top-menu {
+				margin: {
+					right: rem-calc(60);
+				}
+			}
+		}
+
+		// mobile menu
+		#nav-header-side {
+
+			ul.menu-nav-user {
+				margin: {
+					right: rem-calc(70);
+				}
+			}
+		}
+	}
+}
+@media #{$tablet-only} {
+
+	@include block-grid-html-classes($size:tablet-only,$include-spacing:false);
+}
+
+// Screen less to 480px resolution
+@media #{$mobile-up} {
+	
+	// grid
+	.row {
+		@include grid-row();
+	}
+
+	@include grid-greater-than-other($sizeUp:mobile) {
+		// columns grid
+		@include grid-html-classes($size:mobile);
+		// block-grid
+		@include block-grid-html-classes($size:mobile,$include-spacing:false);
+	}
+}
+@media #{$mobile-only} {
+	
+	@include block-grid-html-classes($size:mobile-only,$include-spacing:false);
+}

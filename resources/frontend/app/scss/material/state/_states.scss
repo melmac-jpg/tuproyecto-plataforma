@@ -1,0 +1,37 @@
+// Styles of stages global
+//------------------------
+.disabled {
+	// color: $aluminum !important;
+	cursor: default !important;
+}
+
+.hidesoft {
+	display: none;
+}
+
+.hidedark {
+	display: none;
+	visibility: hidden;
+	height: 0px;
+}
+
+// .success {
+// 	color: $white;
+// }
+// .alert {
+// 	color: $white;
+// }
+// .warning {
+// 	color: $white;
+// }
+// .info {
+// 	color: $white;
+// }
+// .secondary {
+// 	color: $white;
+// }
+
+// Styles for Sticky plugin
+.sticky-wrapper-aside {
+	height: auto !important;
+}

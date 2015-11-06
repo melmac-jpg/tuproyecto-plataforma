@@ -1,0 +1,538 @@
+@import "site/css3-mixins";
+@import "site/mixins";
+
+//Default Landing Variables
+$primary-color: #000000 !default;
+$secondary-color: #FFFFFF !default;
+$primary-bg-color: $primary-color !default;
+$secondary-bg-color: $secondary-color !default;
+$color-header: #000000 !default;
+$background-header: #FFFFFF !default;
+$color-hover-header: $color-header !default;
+$background-hover-header: scale-color($background-header, $lightness: -10%) !default;
+$fontweight-header: 200 !default;
+$color-active-header-land: #AAAAAA !default;
+$color-barsmenu: $primary-color !default;
+$color-title-header: #FF2F16 !default;
+$color-banner: #FFFFFF !default;
+$background-banner: $primary-bg-color !default;
+$color-gradient-banner: $background-banner !default;
+$fontsize-banner: 50px !default;
+$fontstyle-banner: normal !default;
+$fontweight-banner: bold !default;
+$fontfamily-banner: 'Frutiger Roman' /* $font-family-frutiger-roman */ !default;
+$color-icon-banner: $primary-color !default;
+$color-body: #16275E !default;
+$background-body: #56D1E6 !default;
+$color-footer: false !default;
+$background-footer: false !default;
+//Content's sections variables
+$count-bloque: 5 !default;
+$bloquestexto: () !default;
+$color-cifras: false !default;
+$background-cifras: false !default;
+$color-title-cifras: false !default;
+$color-beneficios: false !default;
+$background-beneficios: false !default;
+$color-aliados: false !default;
+$background-aliados: false !default;
+$color-title-aliados: false !default;
+$background-title-aliados: false !default;
+$fontsize-title-aliados: false !default;
+$color-calendario: false !default;
+$background-calendario: false !default;
+$color-title-calendario: false !default;
+$background-title-calendario: false !default;
+$color-blog: false !default;
+$background-blog: false !default;
+$color-title-blog: false !default;
+$background-title-blog: false !default;
+$color-proyectos: false !default;
+$color-title-proyectos: false !default;
+$background-proyectos: false !default;
+$color-icon-proyectos: false !default;
+$color-sitemap: false !default;
+$background-sitemap: false !default;
+$color-login: false !default;
+$background-login: false !default;
+$color-title-login: false !default;
+$background-title-login: false !default;
+
+//Variables BloqueTexto
+$color-bloquetexto1: false !default;
+$background-bloquetexto1: false !default;
+$fontsize-bloquetexto1: false !default;
+$color-title-bloquetexto1: false !default;
+$background-title-bloquetexto1: false !default;
+$fontsize-title-bloquetexto1: false !default;
+$color-bloquetexto2: false !default;
+$background-bloquetexto2: false !default;
+$fontsize-bloquetexto2: false !default;
+$color-title-bloquetexto2: false !default;
+$background-title-bloquetexto2: false !default;
+$fontsize-title-bloquetexto2: false !default;
+$color-bloquetexto3: false !default;
+$background-bloquetexto3: false !default;
+$fontsize-bloquetexto3: false !default;
+$color-title-bloquetexto3: false !default;
+$background-title-bloquetexto3: false !default;
+$fontsize-title-bloquetexto3: false !default;
+$color-bloquetexto4: false !default;
+$background-bloquetexto4: false !default;
+$fontsize-bloquetexto4: false !default;
+$color-title-bloquetexto4: false !default;
+$background-title-bloquetexto4: false !default;
+$fontsize-title-bloquetexto4: false !default;
+$color-bloquetexto5: false !default;
+$background-bloquetexto5: false !default;
+$fontsize-bloquetexto5: false !default;
+$color-title-bloquetexto5: false !default;
+$background-title-bloquetexto5: false !default;
+$fontsize-title-bloquetexto5: false !default;
+
+
+/**
+* Global
+*/
+//Landing Base color
+%landing-color-primary{
+	color: #{$primary-color} !important;
+	*{
+		color: #{$primary-color};
+	}
+}
+%landing-bgcolor-primary{
+	background-color: #{$primary-bg-color} !important;
+	// *{
+	// 	background-color: #{$background-body};
+	// }
+}
+%landing-color-secondary{
+	color: #{$secondary-color} !important;
+	*{
+		color: #{$secondary-color};
+	}
+}
+%landing-bgcolor-secondary{
+	background-color: #{$secondary-bg-color} !important;
+	// *{
+	// 	background-color: #{$background-body};
+	// }
+}
+
+.landing-color-primary{
+	@extend %landing-color-primary;
+}
+.landing-bgcolor-primary{
+	@extend %landing-bgcolor-primary;
+}
+.landing-color-secondary{
+	@extend %landing-color-secondary;
+}
+.landing-bgcolor-secondary{
+	@extend %landing-bgcolor-secondary;
+}
+
+form {
+	input[type="text"],
+	input[type="password"],
+	input[type="date"],
+	input[type="datetime"],
+	input[type="datetime-local"],
+	input[type="month"],
+	input[type="week"],
+	input[type="email"],
+	input[type="number"],
+	input[type="search"],
+	input[type="tel"],
+	input[type="time"],
+	input[type="url"],
+	input[type="color"], textarea{
+		border-color: scale-color($primary-color, $lightness: -20%);
+		&:focus{
+			border-color: scale-color($primary-color, $lightness: -30%);
+		}
+	}
+}
+
+a{
+	color: #{$primary-color};
+	&.read-more{
+		color: #{$primary-color} !important;
+	}
+}
+
+.button{
+	&:hover, &:focus{
+		color: #{$secondary-color};
+		background: scale-color($primary-color, $lightness: -20%);
+	}
+}
+
+@mixin gradient-inst-land($start-color: #ffffff 10%, $end-color: scale-color($secondary-bg-color, $lightness: 60%) 90%){
+	background-size:100%;
+	@include background-gradient($start-color, $end-color);
+
+}
+%gradient-banner-land{
+	background-size:100%;
+	background-image:-webkit-gradient(linear, 0% 0%, 100% 100%, color-stop(40%, scale-color($color-gradient-banner, $lightness: 60%)),color-stop(60%, $color-gradient-banner));
+	background-image:-moz-linear-gradient(left, scale-color($color-gradient-banner, $lightness: 60%) 40%,$color-gradient-banner 60%);
+	background-image:-webkit-linear-gradient(left, scale-color($color-gradient-banner, $lightness: 60%) 40%,$color-gradient-banner 60%);
+	background-image:linear-gradient(to right bottom, scale-color($color-gradient-banner, $lightness: 60%) 40%,$color-gradient-banner 60%);
+}
+
+.gradient-inst-land{
+	@include gradient-inst-land;
+}
+
+#wrapper-land{
+
+	/*
+	* Header - topbar
+	* ----------------
+	*/
+	#header-land{
+		.icon-bars-menu {
+			a{
+				color: $color-barsmenu;
+			}
+		}
+		
+		.contain-top-bar, .top-bar {
+			background: #{$background-header};
+		}
+
+		.top-bar-section{
+			li:not(.has-form){
+				a:not(.color-register-land){
+					color: #{$color-header};
+					background: #{$background-header};
+					font: {
+						weight: #{$fontweight-header};
+					}
+					&:hover{
+						color: #{$color-hover-header};
+						background: #{$background-hover-header};
+					}
+				}
+			}
+		}
+
+		.color-register-land{
+			color: #{$color-title-header};
+			background: #{$background-header};
+		}
+	}
+
+	/*
+	* Banner landing
+	* ---------------
+	*/
+	#banner-land-top{
+
+		// @extend %gradient-banner-land;
+		background: $background-banner;
+
+		.overlay_video{
+			// @extend %gradient-banner-land;
+			background: $background-banner;
+		}
+
+		.content-banner{
+			color: #{$color-banner};
+			*{
+				font: {
+					family: $fontfamily-banner;
+					style: #{$fontstyle-banner};
+				}
+				color: #{$color-banner};
+			}
+			.title-content-banner{
+				font: {
+					size: $fontsize-banner;
+					weight: #{$fontweight-banner};
+				}
+			}
+		}
+		.arrow-hint{
+			> .a{
+				@include set-color-and-bgcolor($color-icon-banner, false);
+			}
+		}
+	}
+
+	/*
+	* Main Content
+	* -------------
+	*/
+	#main-land{
+
+		// @each $name, $color, $color-title, $background, $imagen, $background-title, $fontsize, $fontsize-title in #{$bloquestexto} {
+
+		// 	.section-land.#{$name}{
+		// 		color: red;
+
+		// 		@if $imagen {
+		// 			background-image: url($imagen);
+		// 			background-repeat: no-repeat;
+		// 			@include background-size(100%);
+		// 		}
+
+		// 		.title-section-land{
+		// 			@include set-color-and-bgcolor($color-title, $background-title);
+		// 			@if $fontsize-title {
+		// 				font: {
+		// 						size: #{$fontsize-title}px;
+		// 				}
+		// 			}
+		// 		}
+		// 		.text-description-land{
+		// 			@include set-color-and-bgcolor($color, $background);
+		// 			@if $fontsize {
+		// 				font: {
+		// 					size: #{$fontsize}px;
+		// 				}
+		// 			}
+		// 		}
+		// 	}
+		// }
+
+		// Personalización bloques de texto
+		.section-land{
+			&.bloquetexto1{
+				@include set-color-and-bgcolor($color-bloquetexto1, $background-bloquetexto1);
+
+				.title-section-land{
+					@include set-color-and-bgcolor($color-title-bloquetexto1, $background-title-bloquetexto1);
+					font: {
+						@if $fontsize-title-bloquetexto1 {
+								font-size: #{$fontsize-title-bloquetexto1}px;
+						}
+					}
+				}
+				.text-description-land{
+					font: {
+						@if $fontsize-bloquetexto1 {
+							font-size: #{$fontsize-bloquetexto1}px;
+						}
+					}
+				}
+			}
+			&.bloquetexto2{
+				@include set-color-and-bgcolor($color-bloquetexto2, $background-bloquetexto2);
+
+				.title-section-land{
+					@include set-color-and-bgcolor($color-title-bloquetexto2, $background-title-bloquetexto2);
+					font: {
+						@if $fontsize-title-bloquetexto2 {
+								font-size: #{$fontsize-title-bloquetexto2}px;
+						}
+					}
+				}
+				.text-description-land{
+					font: {
+						@if $fontsize-bloquetexto2 {
+							font-size: #{$fontsize-bloquetexto2}px;
+						}
+					}
+				}
+			}
+			&.bloquetexto3{
+				@include set-color-and-bgcolor($color-bloquetexto3, $background-bloquetexto3);
+
+				.title-section-land{
+					@include set-color-and-bgcolor($color-title-bloquetexto3, $background-title-bloquetexto3);
+					font: {
+						@if $fontsize-title-bloquetexto3 {
+								font-size: #{$fontsize-title-bloquetexto3}px;
+						}
+					}
+				}
+				.text-description-land{
+					font: {
+						@if $fontsize-bloquetexto3 {
+							font-size: #{$fontsize-bloquetexto3}px;
+						}
+					}
+				}
+			}
+			&.bloquetexto4{
+				@include set-color-and-bgcolor($color-bloquetexto4, $background-bloquetexto4);
+
+				.title-section-land{
+					@include set-color-and-bgcolor($color-title-bloquetexto4, $background-title-bloquetexto4);
+					font: {
+						@if $fontsize-title-bloquetexto4 {
+								font-size: #{$fontsize-title-bloquetexto4}px;
+						}
+					}
+				}
+				.text-description-land{
+					font: {
+						@if $fontsize-bloquetexto4 {
+							font-size: #{$fontsize-bloquetexto4}px;
+						}
+					}
+				}
+			}
+
+			&.bloquetexto5{
+				@include set-color-and-bgcolor($color-bloquetexto5, $background-bloquetexto5);
+
+				.title-section-land{
+					@include set-color-and-bgcolor($color-title-bloquetexto5, $background-title-bloquetexto5);
+					font: {
+						@if $fontsize-title-bloquetexto5 {
+								font-size: #{$fontsize-title-bloquetexto5}px;
+						}
+					}
+				}
+				.text-description-land{
+					font: {
+						@if $fontsize-bloquetexto5 {
+							font-size: #{$fontsize-bloquetexto5}px;
+						}
+					}
+				}
+			}
+		}
+
+		.statistic-count{
+			@include set-color-and-bgcolor($color-cifras, $background-cifras);
+
+			ul.list-statistic-count{
+				> li{
+					label{
+						.light-text{
+							color: $color-title-cifras !important;
+						}
+					}
+					.desct-statistic-count{
+						@include set-color-and-bgcolor($color-title-cifras, false);
+					}
+				}
+			}
+		}
+
+		.business-images{
+			.overlay-image{
+				.desc-overlay-image{
+					@include set-color-and-bgcolor($color-title-proyectos, false);
+				}
+
+				ul.list-icon-overlay{
+					> li{
+						.icon-image-overlay{
+							[class*=trophy]{
+								@include set-color-and-bgcolor($color-icon-proyectos, false);
+							}
+						}
+					}
+				}
+			}
+		}
+
+		.work-info-land{
+			@include set-color-and-bgcolor($color-beneficios, $background-beneficios);
+			@if $background-beneficios{
+
+				@include gradient-inst-land(#ffffff 10%, $background-beneficios 90%);
+			}
+			ul.list-work-info{
+				> li{
+					.desc-work-info{
+						@include set-color-and-bgcolor($color-beneficios, false);
+					}
+				}
+			}
+		}
+
+		.partners-logos{
+			@include set-color-and-bgcolor($color-aliados, $background-aliados);
+			.partner-title{
+				@include set-color-and-bgcolor($color-title-aliados, $background-title-aliados);
+
+				font: {
+					size: $fontsize-title-aliados;
+				}
+			}
+		}
+
+		.events-land{
+			@include set-color-and-bgcolor($color-calendario, $background-calendario);
+			.events-title{
+				@include set-color-and-bgcolor($color-title-calendario, $background-title-calendario);
+			}
+		}
+
+		.news-land{
+			@include set-color-and-bgcolor($color-blog, $background-blog);
+			.news-title{
+				@include set-color-and-bgcolor($color-title-blog, $background-title-blog);
+			}
+			ul.list-news-land{
+				li.item-news{
+					.news-item-land{
+						@if $background-blog {
+							@include set-color-and-bgcolor(false, scale-color($background-blog, $lightness: -25% ));
+						}
+					}
+				}
+			}
+		}
+
+		.register-wrap-land{
+			@include set-color-and-bgcolor($color-login, $background-login);
+
+			.register-title{
+				@include set-color-and-bgcolor($color-title-login, $background-title-login);
+			}
+
+			.note-register-land{
+				.separator-middle{
+					@if lightness($secondary-color) <= 75% {
+						color: $secondary-color;
+					}
+					@else{
+						color: $primary-color;
+					}
+				}
+				.link-register{
+					@include set-color-and-bgcolor($color-title-login, false);
+				}
+			}
+		}
+	}
+
+	/*
+	* footer Container
+	* -----------------
+	*/
+	#footer-land{
+		.menu-bottom-land{
+			@include set-color-and-bgcolor($color-sitemap, $background-sitemap);
+			.menu-nav-bottom{
+				ul.list-menu-bottom{
+					> li{
+						a{
+							@include set-color-and-bgcolor($color-sitemap, false);
+						}
+						&:after{
+							@if lightness($secondary-color) <= 75% {
+								color: $secondary-color;
+							}
+							@else{
+								color: $primary-color;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		.more-info-institution{
+			@include set-color-and-bgcolor($color-footer, $background-footer);
+		}
+	}
+}

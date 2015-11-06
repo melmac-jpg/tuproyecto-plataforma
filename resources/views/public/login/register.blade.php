@@ -1,0 +1,144 @@
+@extends('layout.core.layout')
+
+@section('content')
+<div id="register-section" class="wrapper-signin">
+
+	<div class="row">
+		<div class="small-12 columns">
+			<div class="advise-login text-center">
+				<span class="">Si ya te has registrado antes, </span>
+				<a href="{{ URL::route('login') }}" class="button tiny sky-blue btn-lowerc btn-shadow radius bold-btn">Inicia sesión</a>
+			</div>
+
+			<div id="register-content" class="inner-signin panel-info">
+
+				<div class="row">
+					<div class="mobile-12 tablet-11 tablet-centered columns">
+						<div class="content-social-register text-center">
+							<label class="label title text-center text-md lighter-text">Regístrate a través de:</label>
+
+							<ul class="social-login mobile-block-grid-1 tablet-block-grid-3 list-register-social text-center">
+								<li>
+									<a href="auth/facebook" class="login_facebook button small expand social-btn-facebook btn-lowerc radius btn-shadow btn-bold social-btn-register text-left">
+										Facebook
+										<i class="right mdi mdi-facebook icon-btn"></i>
+									</a>
+								</li>
+								<li>
+									<a href="auth/linkedin" class="login_linkedin button small expand social-btn-linkedin btn-lowerc radius btn-shadow btn-bold social-btn-register text-left">
+										Linkedin
+										<i class="right mdi mdi-linkedin-box icon-btn"></i>
+									</a>
+								</li>
+								<li>
+									<a href="{{ URL::route('auth.twitter') }}" class="login_twitter button small expand btn-lowerc radius btn-shadow btn-bold social-btn-twitter social-btn-register text-left">
+										Twitter
+										<i class="right mdi mdi-twitter icon-btn"></i>
+									</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="small-12 tablet-11 tablet-centered columns">
+						{{-- Alerts --}}
+						@if($errors->any())
+							<div data-alert class="alert-box-tp" style="display:block">
+								<i class="fa fa-times"></i>
+								<span>
+									<ul>
+									@foreach ($errors->all() as $error)
+										<li>{{ $error }}</li>
+									@endforeach
+									</ul>
+								</span>
+								<a href="#" class="close">&times;</a>
+							</div>
+						@endif
+
+						<div class="content-register-inner">
+							<div class="text-center">
+								<label class="label title text-center text-md lighter-text">O crea una cuenta completando los siguientes campos:</label>
+							</div>
+							{{ Form::open(array('route' => 'usuario.store', 'id' => 'form-new-account', 'data-abide' => '')) }}
+								<div class="row">
+									<div class="small-4 columns">
+										{{ Form::text('nombre_usuario', null, array('required' => 'required', 'placeholder' => 'Nombre')) }}
+									</div>
+									<div class="small-4 columns">
+										{{ Form::text('primer_apellido_usuario', null, array('required' => 'required', 'placeholder' => 'Primer apellido')) }}
+									</div>
+									<div class="small-4 columns">
+										{{ Form::text('segundo_apellido_usuario', null, array('placeholder' => 'Segundo apellido')) }}
+									</div>
+								</div>
+								<div class="row">
+									<div class="small-4 columns">
+										{{ Form::text('correo_electronico', null, array(
+											'id' => 'fld-email-register',
+											'required' => 'required',
+											'pattern' => 'email',
+											'placeholder' => 'E-mail'
+										)) }}
+									</div>
+									<div class="small-4 columns">
+										{{ Form::password('password', array(
+											'id' => 'password',
+											'required' => 'required',
+											'pattern' => 'alpha_numeric',
+											'placeholder' => 'Contraseña'
+										)) }}
+									</div>
+									<div class="small-4 columns">
+										{{ Form::password('password_confirmation', array(
+											'required' => 'required',
+											'placeholder' => 'Confirmar contraseña',
+											'pattern' => 'alpha_numeric',
+											'data-equalto' => 'password'
+										)) }}
+									</div>
+								</div>
+								@if(isset($chanels) && count($chanels) > 0)
+									<div class="row">
+										<div class="small-12 columns">
+											{{ Form::select('codigo_canal_registro', ['' => Lang::get('user.select.chanel.register')] + $chanels, '',
+												array(
+													'class' => 'chosen-select',
+													'required' => 'required',
+													'data-placeholder' => 'Elige un canal de registro.'
+												))
+											}}
+										</div>
+									</div>
+								@endif
+								<div class="row">
+									<div class="small-12 columns">
+										<div id="terms-content" class="terms-content text-center">
+											{{ Form::checkbox('aceptacion_terminos', 'yes', false, ['required' => 'required', 'id' => 'aceptacion_terminos']) }}
+											<label for="aceptacion_terminos" class="label-terms dark-text">
+												Acepto los {{ link_to_route('terminos', 'Términos de Uso', null, ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) }} y
+												{{ link_to_route('terminos', 'Políticas de Privacidad', null, ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) }} de
+												<span class="bold-text dark-text">{{{ ucwords( RegistroSesion::getInstitutionName() ) }}}.</span>
+											</label>
+											<small class="error">Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( RegistroSesion::getInstitutionName() ) }}}.</small>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="small-12 tablet-4 tablet-centered columns">
+										{{ Form::submit('Registrarse', array('class' => 'button medium sky-blue expand btn-lowerc btn-shadow radius')) }}
+									</div>
+								</div>
+							{{ Form::close() }}
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+</div>
+@stop

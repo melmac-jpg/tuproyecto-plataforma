@@ -1,0 +1,113 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Styles custom for grid system
+//------------------------------
+
+//
+// @variables
+//
+$tablet-range:	(40.063em, 61.25em) !default; /* 641px, 980px */
+$tablet-up:		"#{$screen} and (min-width:#{lower-bound($tablet-range)})" !default;
+$tablet-only:	"#{$screen} and (min-width:#{lower-bound($tablet-range)}) and (max-width:#{upper-bound($tablet-range)})" !default;
+
+$mobile-range:	(0em, 30em) !default; /* < 480px */
+$mobile-up:		"#{$screen} and (min-width:#{lower-bound($mobile-range)})" !default;
+$mobile-only:	"#{$screen} and (min-width:#{lower-bound($mobile-range)}) and (max-width:#{upper-bound($mobile-range)})" !default;
+
+$breakpoint-grid-sizes:
+	mobile,
+	small,
+	tablet,
+	medium,
+	large,
+	xlarge,
+	xxlarge;
+
+$breakpoint-grid-queries:
+	unquote($mobile-up),
+  unquote($small-up),
+  unquote($tablet-up),
+  unquote($medium-up),
+  unquote($large-up),
+  unquote($xlarge-up),
+  unquote($xxlarge-up);
+
+
+// Style for align columns vertical
+.row {
+	&.valign-middle {
+		width: 100% !important;
+		display: table;
+
+		> .columns {
+			display: table-cell;
+			vertical-align: middle;
+		}
+
+		> .columns, [class*="column"] + [class*="column"]:last-child {
+			float: none;
+		}
+
+		// loop for grid sizes
+		// @each $media-query in $breakpoint-grid-queries {
+		// 	@media #{$media-query} {
+
+		// 		$size: nth($breakpoint-grid-sizes, index($breakpoint-grid-queries, $media-query));
+
+		// 		@for $i from 0 through $total-columns - 1 {
+						// Selectors here
+		// 	  }
+		// 	}
+		// }
+	}
+
+	&.col-equal-height {
+		display: table;
+		width: 100% !important;
+		height: 100% !important;
+		min-height: 100% !important;
+
+		> [class*="column"] {
+			display: table-cell;
+			vertical-align: top;
+			height: 100%;
+		}
+
+		> .columns, [class*="column"] + [class*="column"]:last-child {
+			float: none;
+		}
+
+		// loop for grid sizes
+		// @each $media-query in $breakpoint-grid-queries {
+		// 	@media #{$media-query} {
+
+		// 		$size: nth($breakpoint-grid-sizes, index($breakpoint-grid-queries, $media-query));
+
+		// 		@for $i from 0 through $total-columns - 1 {
+						// Selectors here
+		// 	  }
+		// 	}
+		// }
+	}
+}
+
+$align-class-names:
+  mobile-only,
+  mobile,
+  tablet-only,
+  tablet;
+
+$align-class-breakpoints:
+  $mobile-only,
+  $mobile-up,
+  $tablet-only,
+  $tablet-up;
+
+@for $i from 1 through length($align-class-names) {
+	@media #{(nth($align-class-breakpoints, $i))} {
+	  .#{(nth($align-class-names, $i))}-text-left { text-align: left !important; }
+	  .#{(nth($align-class-names, $i))}-text-right   { text-align: right !important; }
+	  .#{(nth($align-class-names, $i))}-text-center  { text-align: center !important; }
+	  .#{(nth($align-class-names, $i))}-text-justify { text-align: justify !important; }
+	}
+}

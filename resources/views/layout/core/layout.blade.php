@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="es"> <!--<![endif]-->
+<head>
+	@include('public.meta')
+
+	{{ HTML::style('css/jquery.ui.min.css') }}
+	{{ HTML::style('css/vendor.min.css') }}
+	@if( in_array(Request::segment(1), ['aprende', 'blog', 'marketplace', 'calendario', 'usuario', 'mentoria', 'login', 'register']) )
+		{{ HTML::style('css/application.css') }}
+	@else
+		{{ HTML::style('css/app.css') }}
+	@endif
+	{{ HTML::style('css/institution/'.Cookie::get('_inst_slug').'.css') }}
+
+	{{-- Woopra --}}
+	@if (Auth::check() && $app->environment('production'))
+		@include('public.woopra')
+	@endif
+
+	{{-- Modernizr --}}
+	{{ HTML::script('js/vendor/modernizr.min.js') }}
+</head>
+<body>
+	<!--[if lt IE 7]>
+		<p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve yourhttp://open.spotify.com/track/4sFbojhVXQv7dBC9PVCcRn experience.</p>
+	<![endif]-->
+
+	{{-- Header Site --}}
+	<header id="header-wrap" class="fixed">
+		@include('layout.core.header')
+		@if (Auth::check())
+			<div class="row">
+				<div class="small-12 columns">
+					<div class="drop-plus-create">
+						<a data-dropdown="drop-opt-create" data-options="is_hover:false" aria-controls="drop-opt-create" aria-expanded="false" class="btn-plus-create md-animated-icon md-plus__icon bubbleback md-circle circle-shadow inst-bgcolor right" tabindex="-1">
+							<span class="md-plus__layer"></span>
+						</a>
+						<ul id="drop-opt-create" class="drop-opt-create" data-dropdown-content aria-hidden="true">
+							<li>
+								<a href="#" class="create-project" data-reveal-id="modal-create-idea">
+									<label class="label radius">{{Lang::get('project.new.idea')}}</label>
+									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert"><i class="mdi mdi-lightbulb"></i></span>
+								</a>
+							</li>
+							<li>
+								<a href="#" class="create-project" data-reveal-id="modal-create-project">
+									<label class="label radius">{{Lang::get('project.new.project')}}</label>
+									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert"><i class="mdi mdi-clipboard-text"></i></span>
+								</a>
+							</li>
+							<li>
+								<a href="#" class="" data-reveal-id="modal-create-group">
+									<label class="label radius">{{Lang::get('project.new.group')}}</label>
+									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert"><i class="mdi mdi-account-multiple"></i></span>
+								</a>
+							</li>
+							<li>
+								<a href="#" class="" data-reveal-id="modal-create-company">
+									<label class="label radius">{{Lang::get('project.new.company')}}</label>
+									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert"><i class="mdi mdi-briefcase"></i></span>
+								</a>
+							</li>
+							<li>
+								<a href="{{ URL::route('mentoria.{rol?}.preguntas.create', ['rol' => 'emprendedor']) }}">
+									<label class="label radius">{{Lang::get('mentoring.new.question.mentoring')}}</label>
+									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert"><i class="mdi mdi-help-circle"></i></span>
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		@endif
+	</header>
+
+	<div id="wrapper-main-all" class="off-canvas-wrap" data-offcanvas>
+		<div id="wrapper-inner-all" class="inner-wrap">
+
+			{{-- Main Content Site --}}
+			<section id="main-wrap" class="main-section" style="position:relative;">
+				{{-- Alerts --}}
+				<div data-alert class="alert-box-tp">
+					<i class="icon-alert"></i>
+					<span></span>
+					<a href="#" class="close">&times;</a>
+				</div>
+				@yield('content')
+
+				{{-- Templates Js --}}
+				@include('layout.core.templates')
+
+				{{-- Modal base --}}
+				@include('public.modalbase')
+			</section>
+
+			{{-- Footer Site --}}
+			<footer id="footer-wrap" class="row">
+				@include('layout.core.footer')
+			</footer>
+
+			<a class="exit-off-canvas"></a>
+
+		</div>
+		@if (Auth::check())
+			{{-- Show verification data layer --}}
+			@if( (Auth::user()->codigo_estado == Estado::getState('confirm')) || empty(Auth::user()->correo_electronico) || (in_array(Session::get('_user_status'), [Estado::getState('pending'), Estado::getState('pendinginstitution')])) || (Session::get('_user_acceptance_terms') === false) )
+				@include('core.checkaccount')
+			@endif
+
+			{{-- Modal create project --}}
+			{{-- Templates Js --}}
+			@include('core.project.form.templates')
+			@include('core.project.form.createproject')
+			@include('core.project.form.createcompany')
+			@include('core.project.form.creategroup')
+			@include('core.project.form.createidea')
+			@include('core.project.form.form')
+			@include('core.project.form.formidea')
+			@include('core.project.form.formgroup')
+			@include('core.project.form.formcompany')
+		@endif
+	</div>
+
+	{{-- jQuery Library--}}
+	{{-- <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> --}}
+    {{-- <script>window.jQuery || document.write() )</script> --}}
+    {{ HTML::script('js/vendor/jquery.min.js') }}
+    <script>window.document.url = "{{ URL::to('/') }}";</script>
+    {{-- jQuery UI--}}
+    {{ HTML::script('js/vendor/jquery.ui.min.js') }}
+	{{-- Libraries so: foundation, underscore, backbone --}}
+	{{ HTML::script('js/vendor/vendor.min.js') }}
+	{{-- Chosen jQuery Plugin --}}
+	{{-- {{ HTML::script('js/vendor/chosen.jquery.js') }} --}}
+	{{ HTML::script('js/app.min.js') }}
+
+	{{-- Facebook SDK --}}
+	@include('public.initfacebook')
+    {{-- Twitter SDK --}}
+	@include('public.inittwitter')
+	{{-- Linkedin SDK --}}
+	@include('public.initlinkedin')
+
+	@if ($app->environment('production'))
+		{{-- Zendesk SDK --}}
+		@include('public.zendesk')
+		{{-- Google Analytics API --}}
+		@include('public.googleanalytics')
+	@endif
+
+	{{-- Strip of login and register buttons --}}
+	@if( !in_array(Request::segment(1), ['login', 'register']) && Auth::guest() )
+		@include('public.login.stripsignup')
+	@endif
+</body>
+</html>

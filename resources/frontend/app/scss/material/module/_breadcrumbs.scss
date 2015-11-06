@@ -1,0 +1,30 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Styles for breadcrumbs
+// -----------------
+.breadcrumbs{
+	display: inline-block;
+	position: relative;
+	z-index: 3;
+	
+	> li, dd {
+
+		a {
+			&:hover{
+				color: $crumb-font-color;
+			}
+		}
+
+		&.current{
+			a:hover{
+				color: $crumb-font-color-current;
+			}
+		}
+
+		&.unavailable{
+			a:hover{
+				color: $crumb-font-color-current;
+			}
+		}
+	}
+}

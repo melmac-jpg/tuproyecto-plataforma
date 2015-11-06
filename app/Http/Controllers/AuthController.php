@@ -1,6 +1,15 @@
 <?php
 
-class AuthController extends BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+use Request, View, Auth;
+
+use App\Institucion, App\RegistroSesion;
+
+class AuthController extends Controller {
 
 	/*
 	|--------------------------------------------------------------------------

@@ -1,0 +1,192 @@
+// Icons font social
+.#{$social-css-prefix}-facebook-lt:before { 
+	content: $facebook-logotype;
+}
+.#{$social-css-prefix}-twitter-icon:before { 
+	content: $twitter-logo;
+}
+.#{$social-css-prefix}-youtube-icon:before { 
+	content: $youtube-logo;
+}
+
+// Rules for sizing the icon.
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-18, 
+  .#{$icon-css-prefix}.#{$icon-css-prefix}-18 { font-size: rem-calc(18); }
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-21, 
+  .#{$icon-css-prefix}.#{$icon-css-prefix}-21 { font-size: rem-calc(21); }
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-24, 
+  .#{$icon-css-prefix}.#{$icon-css-prefix}-24 { font-size: rem-calc(24); }
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-30, 
+  .#{$icon-css-prefix}.#{$icon-css-prefix}-30 { font-size: rem-calc(30); }
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-36, 
+  .#{$icon-css-prefix}.#{$icon-css-prefix}-36 { font-size: rem-calc(36); }
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-42, 
+  .#{$icon-css-prefix}.#{$icon-css-prefix}-42 { font-size: rem-calc(42); }
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-48, 
+  .#{$icon-css-prefix}.#{$icon-css-prefix}-48 { font-size: rem-calc(48); }
+
+// Rules for using icons as black on a light background.
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-dark, 
+  .#{$icon-css-prefix}.#{$icon-css-prefix}-dark { color: rgba(0, 0, 0, 0.54); }
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-dark.#{$mdi-css-prefix}-inactive, 
+  .#{$icon-css-prefix}.#{$icon-css-prefix}-dark.#{$icon-css-prefix}-inactive { color: rgba(0, 0, 0, 0.26); }
+
+// Rules for using icons as white on a dark background.
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-light, 
+  .#{$icon-css-prefix}.#{$icon-css-prefix}-light { color: rgba(255, 255, 255, 1); }
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-light.#{$mdi-css-prefix}-inactive, 
+  .#{$icon-css-prefix}.#{$icon-css-prefix}-light.#{$icon-css-prefix}-inactive { color: rgba(255, 255, 255, 0.3); }
+
+.#{$mdi-css-prefix}.vtop, 
+  .#{$icon-css-prefix}.vtop { vertical-align: top; }
+.#{$mdi-css-prefix}.vcenter, 
+  .#{$icon-css-prefix}.vcenter { vertical-align: middle; }
+.#{$mdi-css-prefix}.vbottom, 
+  .#{$icon-css-prefix}.vbottom { vertical-align: bottom; }
+
+// Icons font TuProyecto
+[data-icon]:before {
+  @extend .#{$icon-css-prefix};
+  content: attr(data-icon);
+}
+// alias icons
+
+// originals icons
+.#{$icon-css-prefix}-profile-courses:before {
+  content: "\e62d";
+}
+.#{$icon-css-prefix}-add-friend:before {
+  content: "\e600";
+}
+.#{$icon-css-prefix}-add-product:before {
+  content: "\e601";
+}
+.#{$icon-css-prefix}-addfile:before {
+  content: "\e602";
+}
+.#{$icon-css-prefix}-additional-info:before {
+  content: "\e603";
+}
+.#{$icon-css-prefix}-bases:before {
+  content: "\e604";
+}
+.#{$icon-css-prefix}-cam-video:before {
+  content: "\e605";
+}
+.#{$icon-css-prefix}-cam:before {
+  content: "\e606";
+}
+.#{$icon-css-prefix}-comment:before {
+  content: "\e607";
+}
+.#{$icon-css-prefix}-commented:before {
+  content: "\e608";
+}
+.#{$icon-css-prefix}-conso:before {
+  content: "\e609";
+}
+.#{$icon-css-prefix}-diskette:before {
+  content: "\e60a";
+}
+.#{$icon-css-prefix}-dont-like:before {
+  content: "\e60b";
+}
+.#{$icon-css-prefix}-facebook-logo:before {
+  content: "\e60c";
+}
+.#{$icon-css-prefix}-fb-f-neg:before {
+  content: "\e60d";
+}
+.#{$icon-css-prefix}-fb-f-pos:before {
+  content: "\e60e";
+}
+.#{$icon-css-prefix}-file:before {
+  content: "\e60f";
+}
+.#{$icon-css-prefix}-fund-bavaria:before {
+  content: "\e610";
+}
+.#{$icon-css-prefix}-group:before {
+  content: "\e611";
+}
+.#{$icon-css-prefix}-inst:before {
+  content: "\e612";
+}
+.#{$icon-css-prefix}-instagram-logo:before {
+  content: "\e613";
+}
+.#{$icon-css-prefix}-legoflag:before {
+  content: "\e614";
+}
+.#{$icon-css-prefix}-li-logo-neg:before {
+  content: "\e615";
+}
+.#{$icon-css-prefix}-light:before {
+  content: "\e616";
+}
+.#{$icon-css-prefix}-like:before {
+  content: "\e617";
+}
+.#{$icon-css-prefix}-linkedin-logo-pos:before {
+  content: "\e618";
+}
+.#{$icon-css-prefix}-logo-tupro:before {
+  content: "\e619";
+}
+.#{$icon-css-prefix}-logotipo-tupro:before {
+  content: "\e61a";
+}
+.#{$icon-css-prefix}-model:before {
+  content: "\e61b";
+}
+.#{$icon-css-prefix}-money:before {
+  content: "\e61c";
+}
+.#{$icon-css-prefix}-person:before {
+  content: "\e61d";
+}
+.#{$icon-css-prefix}-product-info:before {
+  content: "\e61e";
+}
+.#{$icon-css-prefix}-product:before {
+  content: "\e61f";
+}
+.#{$icon-css-prefix}-profile-edit:before {
+  content: "\e620";
+}
+.#{$icon-css-prefix}-project:before {
+  content: "\e621";
+}
+.#{$icon-css-prefix}-projection:before {
+  content: "\e622";
+}
+.#{$icon-css-prefix}-reward-medal:before {
+  content: "\e623";
+}
+.#{$icon-css-prefix}-seed:before {
+  content: "\e624";
+}
+.#{$icon-css-prefix}-stages:before {
+  content: "\e625";
+}
+.#{$icon-css-prefix}-tw-bird-neg:before {
+  content: "\e626";
+}
+.#{$icon-css-prefix}-tw-bird-pos:before {
+  content: "\e627";
+}
+.#{$icon-css-prefix}-twitter-logo:before {
+  content: "\e628";
+}
+.#{$icon-css-prefix}-video:before {
+  content: "\e629";
+}
+.#{$icon-css-prefix}-youtube-logo:before {
+  content: "\e62a";
+}
+.#{$icon-css-prefix}-yt-neg:before {
+  content: "\e62b";
+}
+.#{$icon-css-prefix}-yt-pos:before {
+  content: "\e62c";
+}

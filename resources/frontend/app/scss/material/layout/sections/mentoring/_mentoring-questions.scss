@@ -1,0 +1,68 @@
+// Styles for mentoring questions
+//-------------------------------
+%mentoring-questions {
+
+  .section-content-mentoring {
+    #mentoring-questions {
+
+    }
+  }
+
+	// table mentoring questions
+  #mentoring-questions-data {
+		.img-project-question-mentoring {
+			width: rem-calc(70);
+			height: auto;//rem-calc(42);
+		}
+
+		ul.card-project-question {
+			img.img-project-card {
+				max-width: rem-calc(75);
+				width: rem-calc(75);
+				height: auto;
+			}
+		}
+  }
+
+  // detail view mentoring question
+  #question-mentoring-detail {
+
+  	#{headers(all)} {
+
+  		&.spacing-top-header {
+				margin: {
+					top: rem-calc(40);
+				}
+  		}
+		}
+
+		.top-mentoring-question {
+			padding: {
+				bottom: rem-calc(10);
+			}
+
+			.container-users-question {
+				margin: {
+					bottom: rem-calc(30);
+				}
+			}
+		}
+
+		.comments-mentoring-question {
+			margin: {
+				top: rem-calc(50);
+			}
+		}
+
+		ul.card-project-question {
+
+			> li{
+				.img-project-question {
+					max-width: rem-calc(135);
+					width: rem-calc(135);
+					height: auto;
+				}
+			}
+		}
+  }
+}

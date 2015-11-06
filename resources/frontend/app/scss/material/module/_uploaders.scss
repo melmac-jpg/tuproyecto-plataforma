@@ -1,0 +1,195 @@
+//
+// Styles for file uploaders
+// @author TuProyecto.co
+// @frontend @krobing
+// -------------------------
+
+// Style for uploader image
+.uploader-image{
+	.qq-uploader-project-img {
+		padding-top: rem-calc(10);
+
+		ul.qq-upload-list-selector{
+			position: absolute;
+			top: 0;
+			left: 0;
+			z-index: 0;
+			@include opacity(0);
+			li{
+				list-style: none none outside;
+			}
+		}
+
+		.qq-upload-button-selector{
+			&.button{
+				margin: 0px;
+				text-transform: normal;
+			}
+		}
+
+		.qq-upload-list-selector{
+
+			> li{
+				position: relative;
+				z-index: 1;
+				background: $white;
+				padding: 0px;
+			}
+			.image-project {
+				width: auto;
+				height: auto;
+				margin: 0px auto;
+			}
+		}
+	}
+}
+
+.uploader-avatar{
+	.qq-uploader-avatar{
+		ul.qq-upload-list-selector{
+			position: absolute;
+			top: 0;
+			left: 0;
+			z-index: 0;
+			@include opacity(0);
+			li{
+				list-style: none none outside;
+			}
+		}
+		.qq-upload-btn-avatar{
+			display: inline-block;
+			vertical-align: top;
+			font: {
+				family: $font-family-sanfrancisco;
+				size: inherit;
+				weight: 200;
+			}
+			color: $sky-blue;
+			&.qq-upload-button-hover{
+				background: transparent;
+				text-decoration: underline;
+			}
+		}
+		.qq-upload-drop-area-selector{
+			@include opacity(0);
+			z-index: 0;
+			&.qq-upload-drop-area-active{
+				background: transparent;
+				border: none;
+				@include border-radius(0px);
+			}
+		}
+	}
+}
+
+// Style for uploader files
+.qq-uploader-attachments {
+		position: relative;
+		border: 1px dashed $iron;
+		padding: rem-calc(20);
+		min-height: rem-calc(250);
+		max-height: rem-calc(400);
+		overflow: visible;
+		background-color: scale-color($white, $lightness: -1%);
+		@include border-radius($global-radius);
+
+		&:before {
+			content: attr(qq-drop-area-text) " ";
+			position: absolute;
+			font-size: 200%;
+			left: 0;
+			width: 100%;
+			text-align: center;
+			top: 45%;
+			@include opacity(.25);
+		}
+
+		// Styles for progess bar
+		.qq-total-progress-bar-container {
+			display: block;
+			background-color: $white;
+			width: 100%;
+			margin: rem-calc(20 0 40);
+			border: 1px solid red; //change to institution color
+			float: none;
+		}
+		.qq-total-progress-bar {
+			background: red;
+			height: 18px;
+			margin: 0;
+			@include border-radius(0px);
+		}
+		
+		.qq-upload-file {
+			width: rem-calc(250);
+			height: auto;
+		}
+		.qq-edit-filename {
+			display: inline-block;
+			width: rem-calc(250);
+			// @include transition(none);
+			
+			&.qq-editing {
+			}
+		}
+		// .qq-upload-drop-area-active
+
+		.content-list-attachments {
+			position: relative;
+			max-height: rem-calc(200);
+		}
+
+		.qq-upload-list-attachments {
+			list-style: outside none none;
+			margin: 0;
+
+			> li {
+				background-color: $white-smoke;
+
+				&:nth-of-type(2n+2) {
+					background-color: $smoke;
+				}
+			}
+		}
+
+		.qq-thumbnail-selector {
+				display: inline-block;
+		}
+
+		/* <dialog> element styles */
+		DIALOG {
+			display: none;
+			
+			& + .backdrop, & ~ .backdrop {
+				@include reveal-bg(false);
+			}
+
+			&[open]{
+				display: block;
+				visibility: visible;
+
+				& + .backdrop, & ~ .backdrop {
+					display: block;
+					z-index: 1004;
+				}
+			}
+
+			.qq-dialog-buttons {
+				text-align: center;
+				padding-top: rem-calc(10);
+
+				BUTTON {
+					margin: {
+						left: rem-calc(5);
+						right: rem-calc(5);
+					}
+				}
+			}
+
+			.qq-dialog-message-selector {
+				padding: {
+					bottom: rem-calc(10);
+				}
+			}
+		}
+}

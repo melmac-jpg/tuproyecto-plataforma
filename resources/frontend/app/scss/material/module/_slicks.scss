@@ -1,0 +1,74 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Styles for slicks
+// ----------------------------
+
+// Styles for slick browse
+.slick-browse {
+	
+	.slick-prev, .slick-next {
+		top: rem-calc(-10);
+		// margin-top: rem-calc(-50); 
+		font-size: rem-calc(25);
+		width: 1em;
+		height: 1em;
+
+		&:before{
+			@include fa-icon;
+			color: $charcoal;
+		}
+	}
+
+	.slick-prev {
+		left: auto;
+		right: rem-calc(70);
+
+		&:before{
+			content: $fa-var-chevron-circle-left;
+		}
+	}
+
+	.slick-next {
+		right: rem-calc(20);
+
+		&:before{
+			content: $fa-var-chevron-circle-right;
+		}
+	}
+
+}
+
+// Style for carousel form's arrows
+.slick-form {
+	.slick-prev, .slick-next{
+		top: 25%;
+		// margin-top: rem-calc(-50); 
+		font-size: rem-calc(100);
+		width: 1em;
+		height: 1em;
+		overflow: hidden;
+
+		&:before{
+			@include fa-icon;
+			color: scale-color($color-alt-form, $lightness: 0%);
+		}
+
+		&:disabled, &.disabled{
+			background: transparent;
+			color: transparent;
+		}
+	}
+	.slick-prev{
+		left: rem-calc(-125);
+		&:before{
+			content: $fa-var-angle-left;
+		}
+	}
+
+	.slick-next{
+		right: rem-calc(-125);
+		&:before{
+			content: $fa-var-angle-right;
+		}
+	}
+}

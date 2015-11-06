@@ -1,6 +1,11 @@
 <?php
 
-class MetricaInstitucion extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+class MetricaInstitucion extends Model {
 
 	/**
 	 * The database table used by the model.

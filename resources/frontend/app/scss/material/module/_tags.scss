@@ -1,0 +1,88 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Styles for tags
+// --------------------------------
+
+// Style for Tags input
+// --------------------
+div.tagsinput {
+	border: {
+		width: $input-border-width;
+		style: $input-border-style;
+		color: $input-border-color;
+	}
+	background: $input-bg-color;
+	padding: rem-calc(5 4);
+	width: 100%;
+	height: auto;
+	overflow-y: auto;
+
+	span.tag {
+		display: block;
+		float: left;
+		padding: rem-calc(1 5);
+		border: 1px solid scale-color( $iron, $lightness: -20% );
+		@include border-radius( 2px );
+		text-decoration:none;
+		background: scale-color($color-alt-form, $lightness: 60%);
+		color: scale-color( $iron, $lightness: -70% );
+		margin: {
+			right: rem-calc(5);
+			bottom: rem-calc(3);
+		}
+		font: {
+			family: $font-family-frutiger-roman;
+			size: rem-calc(13);
+		}
+		a {
+			font-weight: bold;
+			color: scale-color( $iron, $lightness: -70% );
+			text-decoration:none;
+			font-size: rem-calc(12);
+		}
+	}
+
+	input {
+		font: {
+			family: $input-font-family;
+			size: $input-font-size;
+		}
+		color: $input-font-color;
+		width: rem-calc(170);
+		margin:0px;
+		border:1px solid transparent;
+		padding:5px;
+		background: transparent;
+		outline:0px;
+		margin: {
+			right: rem-calc(5);
+		}
+		// margin-bottom:5px;
+	}
+	[data-default]{
+		padding: rem-calc(3);
+		color: $input-placeholder-color;
+		text-transform: $input-placeholder-text-transform;
+		font: {
+			size: $input-placeholder-font-size;
+			weight: $input-placeholder-font-weight;
+		}
+	}
+
+	div {
+		display:block;
+		float: left;
+	}
+}
+.tags_clear { clear: both; width: 100%; height: 0px; }
+.not_valid {
+	background: scale-color( $alert-color, $lightness: 50%) !important;
+	color: $alert-color !important;
+}
+//end Tags input Style
+
+//style Widget JQuery
+.ui-widget{
+	font-size: rem-calc(14);
+}
+//end style Widget jQuery

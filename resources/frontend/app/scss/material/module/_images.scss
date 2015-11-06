@@ -1,0 +1,29 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Styles for images
+// --------------------
+
+// 
+// variables
+// 
+$count-size: 30 !default;
+
+// sizes and rounded of images
+img {
+
+	@while $count-size <= 150 {
+
+		&.size#{$count-size} {
+			max-width: rem-calc($count-size) !important;
+			max-height: rem-calc($count-size) !important;
+			width: rem-calc($count-size) !important;
+			height: rem-calc($count-size) !important;
+		}
+
+		$count-size: $count-size + 5;
+	}
+
+	&.rounded-img {
+		@include border-radius(50% !important);
+	}
+}

@@ -1,0 +1,241 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Alert Box Styles
+// -----------------
+
+// 
+// variables
+// 
+$opacity-alert: 0 !default;
+$lightcolor-alert: -65% !default;
+$bgcolor-alert-primary: #eac300 !default;
+$fontsize-icon-alert: 28px !default;
+$color-icon-alert: #876d00 !default; //#685400
+$bgcolor-icon-alert: $white !default;
+
+.alert-box-tp {
+
+	@include alert( transparentize($bgcolor-alert-primary, $opacity-alert) );
+	@include box-shadow(0px 2px 8px $iron, 0px 1px 8px $iron inset);
+
+	.close {
+		@include alert-close;
+		font: {
+			weight: 100;
+		}
+		&:hover, &:focus {text-decoration: none;} 
+	}
+
+	&.radius { @include radius($alert-radius); }
+	&.round { @include radius($global-rounded); }
+
+	display: none;
+	position: fixed;
+	top: $topbar-height + rem-calc(4);
+	width: $row-width - $column-gutter;
+	z-index: 1010;
+	left: 50%;
+	margin-left: -#{($row-width - $column-gutter)/2};
+	font: {
+		family: $font-family-sanfrancisco;
+	}
+
+	&.inner-alert {
+		display: block;
+		position: relative;
+		top: 0px;
+		width: 100%;
+		left: 0px;
+		float: none;
+		margin: 0px;
+	}
+
+	> span {
+		display: table-cell;
+		vertical-align: top;
+		width: 100%;
+		padding: {
+			left: 10%;
+			right: 10%;
+		}
+		font: {
+			family: $font-family-sanfrancisco;
+			size: $alert-font-size;
+			weight: $alert-font-weight;
+		}
+		text-align: center;
+	}
+
+	ul {
+		margin: {
+			bottom: 0;
+		}
+		li{
+			font: {
+				family: $font-family-sanfrancisco;
+				size: $alert-font-size;
+				weight: $alert-font-weight;
+			}
+			margin-top: rem-calc(8);
+			font-size: $alert-font-size - 1;
+		}
+	}
+
+	> i , i.icon-alert{
+		@extend .mdi;
+		display: table-cell;
+		vertical-align: top;
+		width: auto;
+		font-size: rem-calc($fontsize-icon-alert);
+		text-align: left;
+		color: $color-icon-alert;
+		&:before {
+			@include icon-circle($padding: rem-calc(6),$bgcolor:$bgcolor-icon-alert);
+			color: $color-icon-alert;
+		}
+	}
+	&.success {
+		i.fa, i.icon-alert{
+			&:before{
+				@if function-exists('char') {
+					content: char( nth($hexes, index($names,'account-alert')) );
+				}
+				// content: $fa-var-check;
+				// color: $success-color;
+			}
+		}
+	}
+	&.alert {
+		i.fa, i.icon-alert{
+			&:before{
+				@if function-exists('char') {
+					content: char( nth($hexes, index($names,'account-alert')) );
+				}
+				// content: $fa-var-times;
+				// color: $alert-color;
+			}
+		}
+	}
+	&.secondary {
+	}
+	&.warning {
+		i.fa, i.icon-alert{
+			&:before{
+				@if function-exists('char') {
+					content: char( nth($hexes, index($names,'account-alert')) );
+				}
+				// content: $fa-var-exclamation;
+				// color: $warning-color;
+			}
+		}
+	}
+	&.info {
+		i.fa, i.icon-alert{
+			&:before{
+				@if function-exists('char') {
+					content: char( nth($hexes, index($names,'account-alert')) );
+				}
+				// content: $fa-var-info;
+				// color: $info-color;
+			}
+		}
+	}
+	&.alert-close { opacity: 0}
+}
+
+//customize alerts
+.notice-box-tp {
+	$lightness-per: 30%;
+	$margin-icon: rem-calc(0 0 0 15);
+	$size-icon: rem-calc(18);
+
+	@include alert;
+	font: {
+		family: $font-family-sanfrancisco;
+		size: rem-calc(16);
+		weight: normal;
+	}
+	text-transform: uppercase;
+
+	.close      { @include alert-close; }
+
+	&.radius    { @include radius($alert-radius); }
+	&.round     { @include radius($global-rounded); }
+	
+	.icon-alert{
+		margin: $margin-icon;
+		font: {
+			size: $size-icon;
+		}
+		&:before{
+			@include fa-icon;
+		}
+	}
+	&.success   {
+		@include alert-style($success-color);
+		@include background-image( 
+			linear-gradient(scale-color($success-color, $lightness: $lightness-per), 
+				$success-color) 
+		);
+		.icon-alert{
+			&:before{
+				content: $fa-var-check-square;
+				// color: $warning-color;
+			}
+		}
+	}
+	&.alert     {
+		@include alert-style($alert-color);
+		@include background-image( 
+			linear-gradient(scale-color($alert-color, $lightness: $lightness-per), 
+				$alert-color) 
+		);
+		// @include 
+		.icon-alert{
+			&:before{
+				content: $fa-var-times-circle;
+				// color: $warning-color;
+			}
+		} 
+	}
+	&.secondary { 
+		@include alert-style($secondary-color);
+		@include background-image( 
+			linear-gradient(scale-color($secondary-color, $lightness: $lightness-per), 
+				$secondary-color) 
+		);
+		.icon-alert{
+			&:before{
+				content: $fa-var-times-circle-o;
+				// color: $warning-color;
+			}
+		}
+	}
+	&.warning { 
+		@include alert-style($warning-color);
+		@include background-image( 
+			linear-gradient(scale-color($warning-color, $lightness: $lightness-per), 
+				$warning-color) 
+		);
+		.icon-alert{
+			&:before{
+				content: $fa-var-exclamation-triangle;
+				// color: $warning-color;
+			}
+		}
+	}
+	&.info { 
+		@include alert-style($info-color);
+		@include background-image( 
+			linear-gradient(scale-color($info-color, $lightness: $lightness-per), 
+				$info-color) 
+		);
+		.icon-alert{
+			&:before{
+				content: $fa-var-info-circle;
+				// color: $warning-color;
+			}
+		}
+	}
+	&.alert-close { opacity: 0}
+}

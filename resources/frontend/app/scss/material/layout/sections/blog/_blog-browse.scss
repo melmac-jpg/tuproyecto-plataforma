@@ -1,0 +1,76 @@
+// Styles for blog article
+//-------------------------
+%blog-browse {
+
+	#content-article-main {
+
+		.last-article-blog {
+			position: relative;
+			z-index: 1;
+			height: rem-calc(480);
+			overflow: hidden;
+			margin: {
+				bottom: rem-calc(10);
+			}
+			background-color: $white;
+			@include side-radius(bottom);
+			@include box-shadow(0px 1px 3px $iron);
+
+			.image-last-article{
+				position: absolute;
+				display: inline-block;
+				left: 0px;
+				top: 0px;
+				width: 100%;
+				height: 100%;
+
+				img {
+					width: 100%;
+					height: auto;
+					min-height: 100%;
+				}
+			}
+
+			.mask-last-article {
+				width: 100%;
+				
+				.article-author-details {
+					position: absolute;
+					left: 0px;
+					bottom: 0px;
+					margin: rem-calc(15);
+				}
+			}
+
+
+
+			.detail-last-article {
+				position: absolute;
+				right: 0px;
+				top: 0px;
+				width: rem-calc(325);
+				height: 100%;
+				padding: rem-calc(20 30);
+				background-color: $white;
+				@include opacity(.9);
+
+				.info-author-last-article {
+					padding: rem-calc(7 0);
+					margin: rem-calc(10 0);
+					border-top: 1px solid;
+					border-bottom: 1px solid; 
+					border-color: $hr-border-color;
+				}
+			}
+		}
+
+		.content-articles-list {
+			min-height: rem-calc(680);
+		}
+
+		.content-mostviewed-list {
+			height: auto;
+			max-height: 85%;
+		}
+	}
+}

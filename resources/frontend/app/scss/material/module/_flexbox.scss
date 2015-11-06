@@ -1,0 +1,32 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Styles for flex box
+// ----------------------
+
+.fx-main-content {
+	width: 100%;
+	@include display-flex;
+
+	.fx-col-left {
+		min-width: rem-calc(240);
+		background-color: $white;
+		@include display-flex;
+		@include flex-direction(column);
+		@include box-shadow($box-shadow-item);
+		@include transition(margin-left .3s);
+		z-index: 3;
+
+		&.is-hide {
+			margin: {
+				left: rem-calc(-245);
+			}
+		}
+	}
+
+	.fx-col-content {
+		min-width: 1px;
+		@include display-flex;
+		@include flex-direction(column);
+		@include flex(1);
+	}
+}

@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use App\Usuario;
+use App\Usuario, App\Contenido, App\RegistroSesion;
 
 class Muro extends Model {
 

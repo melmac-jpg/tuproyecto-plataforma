@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Request;
-use View;
-
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+
+use Request, View;
 
 use App\Muro;
 

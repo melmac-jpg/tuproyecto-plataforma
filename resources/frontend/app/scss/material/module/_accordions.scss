@@ -1,0 +1,79 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Styles for accordions
+// ----------------------
+.accordion-theme {
+	@include accordion-container;
+
+	.thumb-icon {
+		display: inline-block;
+		vertical-align: middle;
+		margin: {
+			right: rem-calc(5);
+		}
+		color: $iron;
+		font-size: rem-calc(28);
+	}
+
+	ul.attached-list-theme {
+		margin: 0px;
+		> li {
+			list-style: none none outside;
+			padding: rem-calc(0 0 2);
+
+			&:not(:last-of-type) {
+				border-bottom: 2px solid $light-blue;
+			}
+
+			.link-to-theme-video{
+				color: $monsoon;
+				&:hover{
+					.thumb-icon{
+						color: scale-color($iron, $lightness: -10%);
+					}
+				}
+			}
+		}
+	}
+
+	.state-attached-theme {
+		margin: {
+			top: rem-calc(10);
+		}
+		font-size: rem-calc(9);
+		cursor: pointer;
+	}
+
+	.accordion-navigation-theme {
+		@include accordion-navigation(
+			$bg: $white,
+			$hover-bg: $white,
+			$active-bg: $white,
+			$font-color: $purple-blue
+		);
+
+		border-top: 1px solid $gainsboro;
+
+		> a {
+			padding: rem-calc(15 20);
+			font: {
+				weight: 500
+			}
+			&:hover, &:focus{
+				text-decoration: none;
+			}
+		}
+
+		&.active{
+			> a {
+	      color: $sky-blue;
+	    }
+		} 
+	}
+
+	.content-theme {
+		@include accordion-content;
+		padding: rem-calc(0 20 15);
+		background-color: $white;
+	}
+}

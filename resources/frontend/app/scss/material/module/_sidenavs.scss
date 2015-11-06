@@ -1,0 +1,83 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Styles for side navegation
+// --------------------------------
+
+.wrapper-side-nav {
+	position: relative;
+	width: rem-calc(240);
+	min-height: rem-calc(335);
+	background-color: $white;
+
+	.title-side-nav {
+		display: inline-block;
+		font: {
+			style: italic;
+			weight: 300;
+		}
+		margin: 0;
+		padding: rem-calc(14 74 14 14);
+		@extend .light-text;
+	}
+
+	.side-nav-arrow {
+		position: absolute;
+		display: inline-block;
+		right: rem-calc(15);
+		top: rem-calc(7);
+		font-size: rem-calc(20);
+		text-align: right;
+
+		&:before {
+			@include fa-icon;
+		}
+	}
+
+	.hide-fx-left-btn {
+		width: 100%;
+		position: relative;
+		display: inline-block;
+		background-color: $white;
+		@include transition(right .4s);
+		color: inherit;
+
+		&:hover {
+			color: $sky-blue;
+		}
+
+		&.on {
+			right: rem-calc(-40);
+			@include box-shadow($box-shadow-item);
+
+			.side-nav-arrow {
+				&:before{
+					content: $fa-var-angle-right;
+				}
+			}
+		}
+
+		&:not(.on) {
+			.side-nav-arrow {
+				&:before{
+					content: $fa-var-angle-left;
+				}
+			}
+		}
+	}
+}
+
+.side-nav-slide {
+	@include side-nav;
+
+	> li {
+		&.active {
+			background-color: $sky-blue;
+		}
+
+		a {
+			&:hover, &:focus {
+				text-decoration: none;
+			}
+		}
+	}
+}

@@ -1,0 +1,164 @@
+// ----------------------------------------
+// General styles for platform
+// @author TuProyecto
+// @author Desarrollador fron-end: @krobing
+// @link tuproyecto.co
+// ----------------------------------------
+
+// heights and posotions of main wrappers
+// --------------------------------------
+#wrapper-main-all {
+	min-height: 100%;
+	#wrapper-inner-all{
+		position: static;
+		min-height: 100%;
+	}
+}
+
+// strip of register and login buttons
+// -----------------------------------
+.strip-sign-up {
+	position: fixed;
+	top: $topbar-height + rem-calc(4);
+	left: 0px;
+	background-color: transparentize($white,.3);
+	width: 100%;
+	z-index: 2;
+	padding: rem-calc(21 0);
+
+	ul.buttons-sign-up {
+		button, .button {
+			margin: 0;
+		}
+
+		li {
+			color: $jumbo;
+			a:not(.button) {
+				color: inherit;
+			}
+		}
+	}
+}
+
+/*
+* Main Container
+* --------------
+*/
+#{$main-wrap} {
+	position: relative;
+	min-height: 100%;
+	padding: {
+		top: rem-calc(15);
+	}
+	background-color: $bgcolor-main-wrap;
+
+	/**
+	* =========================
+	* Styles for learns section
+	* =========================
+	*/
+	#course-wrapper {
+
+		@extend %learn-main !optional;
+
+		#course-content{
+			@extend %courses-list !optional;
+			@extend %course-detail !optional;
+			@extend %course-themes !optional;
+		}
+		
+		#lecture-course{
+			height: 100%;
+			// max-height: 100vh;
+		}
+	}
+
+	/**
+	* ============================
+	* Styles for mentoring section
+	* ============================
+	*/
+	#mentoring-wrapper {
+		
+    @extend %mentoring-main !optional;
+
+		#mentoring-content {
+      @extend %mentoring-questions !optional;
+      @extend %mentoring-sessions !optional;
+		}
+	}
+
+	/**
+	* =======================
+	* Styles for blog section
+	* =======================
+	*/
+	#blog-wrapper {
+		
+		@extend %blog-main !optional;
+
+		#blog-content {
+			width: 100%;
+			
+			@extend %blog-browse !optional;
+			@extend %blog-article !optional;
+		}
+	}
+
+	/**
+	* ==============================
+	* Styles for marketplace section
+	* ==============================
+	*/
+	#marketplace-wrapper {
+		
+		@extend %marketplace-main !optional;
+
+		#marketplace-content {
+			
+			@extend %marketplace-browse !optional;
+			@extend %marketplace-detail !optional;
+		}
+	}
+
+	/**
+	* ==========================
+	* Styles for calendar section
+	* ==========================
+	*/
+	#calendar-wrapper {
+
+		@extend %events-main !optional;
+
+		#calendar-content {
+			@extend %events-browse !optional;
+			@extend %event-detail !optional;
+		}
+	}
+
+	/**
+	* ===============================
+	* Styles for user profile section
+	* ===============================
+	*/
+	#user-wrapper {
+		
+		@extend %profile-main !optional;
+
+		#user-content {
+			@extend %profile-user !optional;
+		}
+	}
+}
+
+/**
+* ===================================
+*	Styles for login and register forms
+* ===================================
+*/
+.wrapper-signin {
+	@extend %login-main !optional;
+	
+	@extend %login-form !optional;
+	@extend %register-form !optional;
+}

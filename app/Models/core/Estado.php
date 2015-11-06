@@ -1,6 +1,11 @@
 <?php
 
-class Estado extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+class Estado extends Model {
 
     protected $table = 'core.estado';
 

@@ -1,0 +1,222 @@
+/*
+* Header - topbar
+* ----------------
+*/
+#{$header-wrap}{
+	@include box-shadow(0px 1px 3px $base);
+	border-top: 4px solid #{$background-header};
+	
+	#nav-header, #nav-header-side {
+		a {
+			&:hover {
+				text-decoration: none;
+			}
+		}
+
+		.institution-name {
+			text-transform: $texttransform-header;
+			@extend %inst-color-body-invert;
+		}
+
+		.avatar {
+			position: relative;
+
+			&:after {
+				content: "";
+				position: absolute;
+				display: block;
+				width: 0px;
+				height: 0px;
+				border-width: 0px;
+				border-style: solid inset inset;
+				border-image: none;
+				border-color: $background-header transparent transparent;
+			}
+
+			img {
+				width: rem-calc(45);
+				height: rem-calc(45);
+				@include border-radius(50%);
+				@include box-shadow(1px 1px 1px $aluminum);
+			}
+		}
+	}
+	
+	// styles for top menu
+	#nav-header {
+		padding: {
+			left: rem-calc(15);
+			right: rem-calc(15);
+		}
+
+		.row {
+			max-width: $row-width;
+		}
+
+		.inst-logo {
+			padding: rem-calc(10 0) !important;
+			@include clearfix;
+
+			img{
+				width: auto;
+				height: rem-calc(60);
+				float: left;
+			}
+		}
+
+		.institution-name {
+			font: {
+				size: rem-calc(18);
+			}
+			line-height: $topbar-height;
+			margin: rem-calc(0 0 0 20);
+		}
+
+		.has-dropdown {
+			> a{
+				padding: {
+					right: rem-calc($topbar-link-padding) !important;
+				}
+				&:after{
+					right: rem-calc(-10);
+				}
+
+				&.avatar{
+					margin: 0px;
+					padding: {
+						right: 0px !important;
+					}
+					&:after{
+						right: -1em;
+					}
+				}
+			}
+		}
+
+		.top-bar-section {
+			li:not(.has-form) {
+				a:not(.button) {
+					height: $topbar-height;
+				}
+				a:hover:not(.button):not(.inst-logo),
+				a.active:not(.button):not(.inst-logo) {
+						color: $topbar-link-color-active;
+						border-bottom: 3px solid #{$background-header};
+				}
+			}
+
+			.dropdown {
+				@include box-shadow(0px 1px 2px $iron);
+
+				li {
+					&:not(.has-form) {
+						a:not(.button):not(.inst-logo) {
+							text-transform: none;
+							line-height: $topbar-height / 2;
+							height: $topbar-height / 2;
+							padding: rem-calc(0 10);
+							font: {
+								size: rem-calc(14);
+							}
+
+							&:hover {
+								background-color: $silver;
+								border: none;
+							}
+						}
+						a.active:not(.button):not(.inst-logo) {
+							background-color: $silver;
+							border: none;
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	// tab menu for off canvas menu
+	#nav-header-side {
+		.institution-name {
+			font: {
+				size: rem-calc(18);
+			}
+			line-height: $tabbar-height;
+		}
+
+		.inst-logo {
+			text-align: center;
+
+			img{
+				width: auto;
+				height: rem-calc(40);
+			}
+		}
+
+		ul.menu-nav-user {
+			list-style: outside none none;
+			margin: rem-calc(13 13 0 0);
+
+			> li {
+				&:first-child {
+					margin: {
+						left: 0;
+					}
+				}
+			}
+
+			.avatar {
+				img {
+					width: rem-calc(35);
+					height: rem-calc(35);
+				}
+			}
+		}
+
+		.menu-icon-custom {
+			padding: 0;
+			width: 100%;
+			height: auto;
+			line-height: $tabbar-height;
+			text-align: center;
+			font: {
+				size: rem-calc(28);
+			}
+		}
+	}
+
+	// Styles for wrapper sticky off canvas menu
+	.sticky-wrapper-side-menu {
+		position: fixed;
+		height: 100% !important;
+	}
+	
+	// menu left off canvas
+	#left-side-menu {
+		@include box-shadow(1px 2px 2px $base);
+
+		ul.off-canvas-list {
+			border-top: $off-canvas-link-border-bottom;
+
+			> li {
+				a {
+					&:hover, a:focus {
+						color: $topbar-link-color-active;
+						text-decoration: none;
+					}
+					&.active:not(.button):not(.inst-logo) {
+							color: $topbar-link-color-active;
+							background-color: $off-canvas-bg-hover;
+					}
+				}
+			}
+		}
+
+		&.left-off-canvas-menu {
+			// @include translate3d(-105%, 0px, 0px);
+
+			&.show-right-off-canvas {
+				@include translate3d(0, 0px, 0px);
+			}
+		}
+	}
+}
