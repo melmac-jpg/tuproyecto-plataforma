@@ -1,0 +1,35 @@
+<?php
+
+class TerminosCondiciones extends Eloquent {
+
+	/**
+	 * The database table used by the model.
+	 *
+	 * @var string
+	 */
+    protected $table = 'param.terminos_condiciones';
+
+   	protected $primaryKey = 'codigo_terminos_condiciones';
+
+   	public static function getTypeTerms($type) {
+    	switch ($type) :
+		    case 'terms': return 1;
+		    case 'privacy': return 2;
+			default: return 'Not event identified';
+		endswitch;
+    }
+
+   	public static function termsAndConditions($type)
+   	{
+   		$query = TerminosCondiciones::query();
+        $query->select('titulo_terminos_condiciones','texto_version_terminos','numero_version_terminos','fecha_inicio_terminos', 'version_terminos.codigo_version_terminos');
+		$query->join('param.version_terminos', 'terminos_condiciones.codigo_terminos_condiciones', '=', 'version_terminos.codigo_terminos_condiciones');
+		$query->whereRaw('version_actual_terminos = numero_version_terminos');
+		$query->where('codigo_institucion', RegistroSesion::getInstitution());
+		$query->where('codigo_estado', Estado::getState('active'));
+		$query->where('tipo_terminos', $type);
+
+		return $query->first();
+   	}
+
+}

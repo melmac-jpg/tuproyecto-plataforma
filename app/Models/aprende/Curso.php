@@ -1,0 +1,181 @@
+<?php
+
+class Curso extends Eloquent {
+
+	/**
+	 * The database table used by the model.
+	 *
+	 * @var string
+	 */
+    protected $table = 'aprende.curso';
+
+   	protected $primaryKey = 'codigo_curso';
+
+   	/**
+	* Course data detail from url.
+	*/
+	public static function getCourseUrl($course, $category = null, $theme = null, $class = null )
+	{
+		$query = Curso::query();
+		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'fecha_apertura_curso', 
+			'fecha_cierre_curso', 'url_externa_curso', 'codigo_orientacion_curso', 'nombre_categoria_curso', 'contador_inscritos',
+			(Auth::check() ? 
+			DB::raw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS inscripcion') :
+			DB::raw('false AS inscripcion')) 
+		);
+		$query->join('aprende.categoria_curso', 'curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
+		$query->join('aprende.curso_institucion','curso_institucion.codigo_curso', '=', 'curso.codigo_curso');
+        $query->where('curso_institucion.codigo_institucion', '=', Cookie::get('_inst_key'));
+		if(Auth::check()) {
+			$query->leftjoin('aprende.inscripcion_curso', function($join) {
+				$join->on('inscripcion_curso.codigo_curso', '=', 'curso.codigo_curso')
+					->where('inscripcion_curso.codigo_usuario', '=', Auth::user()->codigo_usuario)
+					->where('inscripcion_curso.codigo_estado', '=', Estado::getState('active'));
+	        }); 
+		}
+
+		if($category){
+			$query->where('url_categoria_curso', '=', strtolower(trim($category)));
+		}
+
+		if($theme){
+			$query->join('aprende.tema_curso', 'curso.codigo_curso','=', 'tema_curso.codigo_curso');
+			$query->leftJoin('aprende.adjunto_tema', 'tema_curso.codigo_tema_curso','=', 'adjunto_tema.codigo_tema_curso');
+			$query->where('tema_curso.url_tema_curso', '=', strtolower(trim($theme)));
+
+			if($class){
+				$query->leftJoin('core.adjunto', 'adjunto_tema.codigo_adjunto','=', 'adjunto.codigo_adjunto');
+				$query->where('adjunto_tema.url_adjunto', '=', strtolower(trim($class)));
+			}
+		}
+		$query->where('url_curso', '=', strtolower(trim($course)));
+		return $query->first();
+	}
+
+	/**
+	* Course data detail from url and url category.
+	*/
+	public static function getCategoryCourseUrl($course, $category)
+	{
+		return Curso::select('curso.*','categoria_curso.nombre_categoria_curso')
+			->join('aprende.categoria_curso', 'aprende.categoria_curso.codigo_categoria_curso','=', 'aprende.curso.codigo_categoria_curso')
+			->where('categoria_curso.url_categoria_curso', '=', strtolower(trim($category)))
+			->where('url_curso', '=', strtolower(trim($course)))->first();
+	}
+
+   	public static function getCourses()
+   	{
+   		$courses = [];
+
+		$query = Curso::query();
+		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso','url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'codigo_orientacion_curso',
+			(Auth::check() ? 
+			DB::raw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS inscripcion') :
+			DB::raw('false AS inscripcion')) 
+		);
+    	$query->join('aprende.categoria_curso', 'curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
+    	$query->join('aprende.curso_institucion','curso_institucion.codigo_curso', '=', 'curso.codigo_curso');
+        $query->where('curso_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+        if(Auth::check()) {
+	        $query->leftjoin('aprende.inscripcion_curso', function($join) {
+				$join->on('inscripcion_curso.codigo_curso', '=', 'curso.codigo_curso')
+					->where('inscripcion_curso.codigo_usuario', '=', Auth::user()->codigo_usuario)
+					->where('inscripcion_curso.codigo_estado', '=', Estado::getState('active'));
+	        });       
+	    }
+
+		// Filters
+		$type = Input::has('type') ? Input::get('type') : 'cursos';
+		if ($type) {
+			switch ($type) {
+			    case 'miscursos':
+			    	if(Auth::check()) {
+		 				$query->whereRaw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN 8 THEN true ELSE false END) = true');
+		 			}
+		 			break;
+			    case 'cursos';
+	    		  	$query->where('curso.codigo_estado', Estado::getState('active'));
+			    	break;
+			}
+		}
+
+		if(Input::has('category')) {
+			$category = Input::get('category');
+ 			$query->whereRaw("trim(lower(url_categoria_curso)) = trim(lower('$category'))");		
+ 		}
+
+   		$query->orderBy('curso.codigo_curso','desc');
+
+		// Get total posts
+		$total_entries = $query->get()->count();
+
+		// Get posts
+		$query->orderBy('curso.codigo_curso', 'desc');
+		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+
+		if(count($data) > 0) {
+			foreach ($data as $course) {
+				$curso = new stdClass();
+				$curso->codigo_curso = $course->codigo_curso;
+				$curso->nombre_curso = $course->nombre_curso;
+				$curso->descripcion_curso = $course->descripcion_curso;
+				$curso->imagen_curso = $course->imagen_curso;
+				$curso->url_curso = $course->url_curso;
+				$curso->url_categoria_curso = $course->url_categoria_curso;
+				$curso->inscripcion = $course->inscripcion;
+				$curso->url_externa_curso = $course->url_externa_curso;
+				$curso->codigo_orientacion_curso = $course->codigo_orientacion_curso;
+				$curso->fecha_apertura_curso = $course->fecha_apertura_curso;
+				$curso->fecha_cierre_curso = $course->fecha_cierre_curso;
+				$curso->nombre_corto_curso = TuProyecto::cutFormatString($course->nombre_curso, 50);
+				$courses[] = $curso;
+			}
+		}
+
+		$response = new stdClass();
+		$response->total_entries = $total_entries;
+		$response->items = $courses;
+   		return $response;
+   	}
+
+   	/**
+	 * Build Course.
+	*/
+   	public static function buildCourse($course)
+   	{
+		$object = new stdClass();
+		$object->codigo_curso = TuProyecto::encryptSrcParams([$course->codigo_curso]);
+		$object->imagen_curso = $course->imagen_curso;
+		
+		$object->nombre_curso = ucfirst(strtolower($course->nombre_curso));
+		$object->nombre_corto_curso =  ucfirst(TuProyecto::cutStrictFormatString($course->nombre_curso, 70));
+		$object->descripcion_curso =  $course->descripcion_curso;
+		$object->contador_inscritos =  $course->contador_inscritos;
+		$object->url_curso = $course->url_curso;
+
+		$object->nombre_categoria_curso = ucfirst(strtolower($course->nombre_categoria_curso));
+		$object->url_categoria_curso = $course->url_categoria_curso;
+		$object->url_externa_curso = $course->url_externa_curso;
+		$object->codigo_orientacion_curso = $course->codigo_orientacion_curso;
+		$object->fecha_apertura_curso = $course->fecha_apertura_curso;
+		$object->fecha_cierre_curso = $course->fecha_cierre_curso;
+		
+		$object->inscripcion = $course->inscripcion;
+		return $object;
+   	}
+
+    /**
+	 * Defining Relations
+	*/
+
+	public function usuario()
+    {
+        return $this->hasOne('Usuario','codigo_usuario','codigo_usuario');
+    }
+
+    public function temas()
+    {
+        return $this->hasMany('TemaCurso','codigo_curso','codigo_curso');
+    }
+
+}

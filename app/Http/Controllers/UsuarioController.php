@@ -1,0 +1,286 @@
+<?php
+
+class UsuarioController extends \BaseController {
+
+    /**
+     * Instantiate a new UsuarioController instance.
+     */
+    public function __construct()
+    {
+        $this->beforeFilter('csrf', ['on' => 'post', 'put', 'patch', 'delete']);
+        $this->beforeFilter('auth', ['except' => ['store', 'showUrl', 'confirmAccount']]);
+    }
+
+	/**
+	 * Display a listing of the resource.
+	 *
+	 * @return Response
+	 */
+	public function index()
+	{
+		if (App::environment('local')) {
+			return View::make('core/user/main');
+		}
+    	App::abort(404);
+	}
+
+
+	/**
+	 * Show the form for creating a new resource.
+	 *
+	 * @return Response
+	 */
+	public function create()
+	{
+		//
+	}
+
+
+	/**
+	 * Store a newly created resource in storage.
+	 *
+	 * @return Response
+	 */
+	public function store()
+	{
+		$data = Input::all();
+		$user = new Usuario;
+
+		// Basic data validate
+		if ($user->isValid($data)) {
+			// Advanced data validation
+			$validator = Validator::make(Input::all(), array(
+				'password' => 'required|alpha_num|min:8|confirmed'
+			));
+			if($validator->fails()) {
+        		return Redirect::to('register')->with('register_open', 'data-openauto')->withErrors($validator->errors())->withInput();
+			}
+
+			try{
+				$user = Usuario::store(Input::all());
+				if(RegistroSesion::getConfirmEmail()) {
+					Usuario::sendConfirmacionEmail($user);
+				}
+			}catch(\Exception $e){
+				return Redirect::to('register')->with('register_open', 'data-openauto')->withErrors($e->getMessage())->withInput();
+			}
+			// Login User
+        	Auth::loginUsingId($user->codigo_usuario);
+			return Redirect::route('home');
+		}
+		return Redirect::to('register')->with('register_open', 'data-openauto')->withErrors($user->errors)->withInput();
+	}
+
+
+	/**
+	 * Display the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function show($id)
+	{
+		//
+	}
+
+
+	/**
+	 * Show the form for editing the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function edit($id)
+	{
+		//
+	}
+
+
+	/**
+	 * Update the specified resource in storage.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function update($id)
+	{
+		if (Request::ajax()) {
+			// Decrypt src-params
+			list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
+			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+				App::abort(403);
+			}
+
+			$user = Usuario::find($codigo_usuario);
+			if(!$user instanceof Usuario) {
+    			App::abort(404);
+			}
+
+			$data = Input::all();
+			if ($user->isValidUpdate($data)) {
+
+				// Validate user update
+				if(Auth::user()->codigo_usuario === $user->codigo_usuario) {
+					DB::beginTransaction();
+		        	try {
+						// Comment wall
+						$user->fill($data);
+						$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario, $user->codigo_institucion);
+						
+						// Role user institution
+						if(Input::has('view')) {
+							switch (Input::get('view')) {
+								case 'rol':
+									// Entrepreneur
+									RolUsuarioInstitucion::updateRolUsuarioInstitucion($userInstitution->codigo_usuario_institucion, RolInstitucion::getRole('entrepreneur'), Input::has('entrepreneur') ? 'active' : 'inactive');
+
+									// Mentor
+									RolUsuarioInstitucion::updateRolUsuarioInstitucion($userInstitution->codigo_usuario_institucion, RolInstitucion::getRole('mentor'), Input::has('mentor') ? 'active' : 'inactive');
+
+									// Investor
+									RolUsuarioInstitucion::updateRolUsuarioInstitucion($userInstitution->codigo_usuario_institucion, RolInstitucion::getRole('investor'), Input::has('investor') ? 'active' : 'inactive');
+								default:
+									break;
+							} 
+						}
+			   			$user->save();
+
+						// Prepare response
+						$response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));
+						$response->success = true;
+
+						if(Input::has('checkaccount') && Input::get('checkaccount')) {
+							$userInstitution->codigo_estado = Estado::getState('active');
+							$userInstitution->save();
+
+							Session::put('_user_status', $userInstitution->codigo_estado);
+						}
+
+						// Commit Transaction
+						DB::commit();
+			   			return Response::json($response);
+					}catch(\Exception $e){
+					    DB::rollback();
+						Log::error($e->getMessage());
+						return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+					}
+				}
+				App::abort(403);
+			}
+			return Response::json(['success' => false, 'errors' => $user->errors]);
+		}
+    	App::abort(404);
+	}
+
+
+	/**
+	 * Send confirmation mail message.
+	 *
+	 * @return Response
+	 */
+	public function sendMailConfirmation()
+	{
+		if (Request::ajax()) {
+        	try {
+        		$user = Usuario::getUserMail(Input::get('correo_electronico'));
+        		if( !$user instanceof Usuario || ($user instanceof Usuario && $user->codigo_usuario == Auth::user()->codigo_usuario) ) {
+	        		if(!$user instanceof Usuario) {
+	        			$user = Auth::user();
+	        		}
+	        		$user->correo_electronico = Input::get('correo_electronico');
+	        		$user->save();
+
+	        		// Send mail confirmation
+					Usuario::sendConfirmacionEmail($user);
+		   			return Response::json(['success' => true, 'message' => Lang::get('app.confirm.mail.success', ['mail' => $user->correo_electronico])]);
+        		}
+	   			return Response::json(['success' => false, 'errors' => Lang::get('validation.unique', ['attribute' => 'Correo electronico'])]);
+			}catch(\Exception $e){
+			    DB::rollback();
+				Log::error($e->getMessage());
+				return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+			}
+		}
+    	App::abort(404);
+	}
+
+	/**
+	 * Send confirmation account mail message.
+	 *
+	 * @return Response
+	 */
+	public function confirmAccount()
+	{
+		$user = Usuario::getUserMail(Input::get('m'));
+		if(!$user instanceof Usuario) {
+			App::abort(404);
+		}
+
+		DB::beginTransaction();
+		try {
+			if($user->codigo_estado == Estado::getState('confirm')) {
+				// Set active state user
+				$user->codigo_estado = Estado::getState('active');
+				$user->save();
+
+				// Commit Transaction
+				DB::commit();
+
+				// Login user
+				Auth::loginUsingId($user->codigo_usuario);
+			}
+			return Redirect::route('home');
+		}catch(\Exception $e){
+			DB::rollback();
+			Log::error($e->getMessage());
+			return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+		}
+	}
+
+	/**
+	 * Remove the specified resource from storage.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function destroy($id)
+	{
+		//
+	}
+
+	/**
+	 * Display the resource from url.
+	 *
+	 * @param  String  $nickname
+	 * @return Response
+	 */
+	public function showUrl($nickname, $tab = null)
+	{
+		$user = Usuario::getUser($nickname);
+		if(!$user instanceof Usuario) {
+            App::abort(404);
+		}
+
+		if (Request::ajax()) {
+			return Response::json( Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario)) );
+		}
+		return View::make('core/user/main');
+	}
+
+	public function teams()
+	{
+		if (Request::ajax()) {
+			return Response::json(Usuario::getTeams());
+		}
+        App::abort(404);
+	}
+
+	public function surveys()
+	{
+		if (Request::ajax()) {
+			return Response::json(Usuario::getSurveys());
+		}
+        App::abort(404);
+	}
+
+}

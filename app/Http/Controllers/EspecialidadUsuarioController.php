@@ -1,0 +1,141 @@
+<?php
+
+class EspecialidadUsuarioController extends \BaseController {
+
+    /**
+     * Instantiate a new EspecialidadUsuarioController instance.
+     */
+    public function __construct()
+    {
+        $this->beforeFilter('csrf', ['except' => ['index']]);
+        $this->beforeFilter('auth', ['except' => ['index']]);
+    }
+
+	/**
+	 * Display a listing of the resource.
+	 *
+	 * @return Response
+	 */
+	public function index()
+	{
+		if(Request::ajax()){
+			return Response::json(EspecialidadUsuario::getSpecialties());
+		}
+		App::abort(404);
+	}
+
+
+	/**
+	 * Show the form for creating a new resource.
+	 *
+	 * @return Response
+	 */
+	public function create()
+	{
+		//
+	}
+
+
+	/**
+	 * Store a newly created resource in storage.
+	 *
+	 * @return Response
+	 */
+	public function store()
+	{
+		//
+	}
+
+
+	/**
+	 * Display the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function show($id)
+	{
+		//
+	}
+
+
+	/**
+	 * Show the form for editing the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function edit($id)
+	{
+		//
+	}
+
+
+	/**
+	 * Update the specified resource in storage.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function update($id)
+	{
+		if (Request::ajax()) {
+			$specialty = Especialidad::find($id);
+			if(!$specialty instanceof Especialidad) {
+				App::abort(404);
+			}
+
+			DB::beginTransaction();
+        	try {
+        		$userSpecialty = EspecialidadUsuario::where('codigo_especialidad', '=', $specialty->codigo_especialidad)->where('codigo_usuario','=',Auth::user()->codigo_usuario)->first();
+				if($userSpecialty instanceof EspecialidadUsuario) {
+	      			if($userSpecialty->codigo_estado != Estado::getState('active')) {
+	      				EspecialidadUsuario::where('codigo_especialidad', '=', $specialty->codigo_especialidad)->where('codigo_usuario', '=', $userSpecialty->codigo_usuario)->update(['codigo_estado' => Estado::getState('active')]);
+	      			}
+	      		}else{
+	      			$userSpecialty = new EspecialidadUsuario;
+		            $userSpecialty->codigo_especialidad = $specialty->codigo_especialidad;
+		           	$userSpecialty->codigo_usuario = Auth::user()->codigo_usuario;
+		  			$userSpecialty->codigo_estado = Estado::getState('active');
+		  			$userSpecialty->save();
+	      		}
+
+				// Commit Transaction
+				DB::commit();
+				return Response::json(['success' => true, 'codigo_especialidad' => $specialty->codigo_especialidad, 'nombre_especialidad' => $specialty->nombre_especialidad]);
+
+			}catch(\Exception $e){
+			    DB::rollback();
+				Log::error($e->getMessage());
+				return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+			}
+		}
+		App::abort(404);
+	}
+
+
+	/**
+	 * Remove the specified resource from storage.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function destroy($id)
+	{
+		if (Request::ajax()) {
+			DB::beginTransaction();
+			try {
+				// Set removed state
+				EspecialidadUsuario::where('codigo_especialidad', '=', $id)->where('codigo_usuario', '=', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('removed')]);
+
+				DB::commit();
+				return Response::json(array('success' => true));
+			}catch(\Exception $e){
+				DB::rollback();
+				Log::error($e->getMessage());
+				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+			}
+		}
+    	App::abort(404);
+	}
+}

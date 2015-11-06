@@ -1,0 +1,51 @@
+<?php
+
+class MentorEmprendimiento extends Eloquent {
+	/**
+	 * The database table used by the model.
+	 *
+	 * @var string
+	 */
+	protected $table = 'aprende.mentor_emprendimiento';
+
+	public $incrementing = false;
+
+	public $timestamps = false;
+
+	public function isValid($data)
+    {
+        $rules = array(
+            'codigo_usuario' => 'required',
+            'codigo_proyecto' => 'required'
+        );
+
+     	$validator = Validator::make($data, $rules);
+        if ($validator->passes()) {
+     		return true;
+        }
+        $this->errors = $validator->errors();
+        return false;
+    }
+
+    public static function getMentorEntrepreneur($user, $project){
+
+        return MentorEmprendimiento::select('mentor_emprendimiento.*')
+            ->where('codigo_usuario', '=', $user)
+            ->where('codigo_proyecto', '=', $project)
+            ->where('codigo_estado', '=', Estado::getState('confirm'))
+            ->first();
+    }
+
+	public static function getMentoringStartup($project)
+    {
+    	$query = MentorEmprendimiento::query();
+        $query->select('mentor_emprendimiento.codigo_usuario as key',DB::raw("(COALESCE(nombre_usuario, '') || ' ' || COALESCE(primer_apellido_usuario, '')) as value"));
+        $query->join('seguridad.usuario', 'mentor_emprendimiento.codigo_usuario', '=', 'usuario.codigo_usuario');
+        $query-> where('mentor_emprendimiento.codigo_proyecto',$project);
+        $query-> where('mentor_emprendimiento.codigo_estado', '=', Estado::getState('active'));
+        $query->orderby('value','asc');
+
+        return TuProyecto::encryptList($query->get());
+    }
+
+}

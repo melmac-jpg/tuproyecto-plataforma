@@ -1,0 +1,174 @@
+<?php
+
+class AprendeController extends \BaseController {
+
+	/**
+     * Instantiate a new ProyectoController instance.
+     */
+    public function __construct()
+    {
+        $this->beforeFilter('csrf', array('on' => ['post','put','patch']));
+        $this->beforeFilter('auth', array('except' => ['index', 'showUrl', 'filterCategory', 'showCategoryCourse']));
+    }
+
+	/**
+	 * Display a listing of the resource.
+	 *
+	 * @return Response
+	 */
+	public function index()
+	{
+		if(Request::ajax()){
+			return Response::json(Curso::getCourses());
+		}
+		return View::make('core/learn/main');
+	}
+
+
+	/**
+	 * Show the form for creating a new resource.
+	 *
+	 * @return Response
+	 */
+	public function create()
+	{
+		//
+	}
+
+
+	/**
+	 * Store a newly created resource in storage.
+	 *
+	 * @return Response
+	 */
+	public function store()
+	{
+		//
+	}
+
+
+	/**
+	 * Display the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function show($url)
+	{
+		if (Request::ajax()) {
+			$course = Curso::getCourseUrl($url);
+
+			if(!$course instanceof Curso) {
+	            App::abort(404);
+			}
+			return Response::json(Curso::buildCourse($course));
+		}
+		App::abort(404);
+	}
+
+
+	/**
+	 * Show the form for editing the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function edit($id)
+	{
+		//
+	}
+
+
+	/**
+	 * Update the specified resource in storage.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function update($id)
+	{
+		//
+	}
+
+
+	/**
+	 * Remove the specified resource from storage.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function destroy($id)
+	{
+		//
+	}
+
+	/**
+	* Display the resource from url.
+	*
+	* @param  String  $course
+	* @return Response
+	*/
+	public function filterCategory($type, $category)
+	{
+		$category = CategoriaCurso::getCategory($category);
+		if(!$category instanceof CategoriaCurso) {
+            App::abort(404);
+		}
+		return View::make('core/learn/main');
+	}
+
+	/**
+	* Display the resource from url.
+	*
+	* @param  String  $course
+	* @return Response
+	*/
+	public function showUrl($course)
+	{
+		$course = Curso::getCourseUrl($course);
+		if(!$course instanceof Curso) {
+            App::abort(404);
+		}
+		if (Request::ajax()) {
+			return Response::json(Curso::buildCourse($course));
+		}
+
+		return View::make('core/learn/main');
+	}
+
+	public function showCategoryCourse($type, $category, $course)
+	{
+		$course = Curso::getCourseUrl($course, $category);
+		if(!$course instanceof Curso) {
+            App::abort(404);
+		}
+		
+		return View::make('core/learn/main');
+	}
+
+	public function showContentCourse($type, $category, $course)
+	{
+		$dataCourse = Curso::getCourseUrl($course, $category);
+		if(!$dataCourse instanceof Curso) {
+            App::abort(404);
+		}
+		$registrationCourse = InscripcionCurso::registrationCourse($dataCourse->codigo_curso, Auth::user()->codigo_usuario );
+		if(!$registrationCourse instanceof InscripcionCurso) {
+            App::abort(403);
+		}
+		return $this->showCategoryCourse($type, $category, $course);
+	}
+
+	public function showCourseThemeClass($type,$category,$course, $theme, $class){
+		
+		$dataCourse = Curso::getCourseUrl($course, $category, $theme, $class);
+		if(!$dataCourse instanceof Curso) {
+            App::abort(404);
+		}
+		$registrationCourse = InscripcionCurso::registrationCourse($dataCourse->codigo_curso, Auth::user()->codigo_usuario );
+		if(!$registrationCourse instanceof InscripcionCurso) {
+            App::abort(403);
+		}
+		return View::make('core/learn/main');
+	}
+}

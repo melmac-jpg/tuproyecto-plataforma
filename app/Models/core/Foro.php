@@ -1,0 +1,374 @@
+<?php
+
+class Foro extends Eloquent {
+
+	/**
+	 * The database table used by the model.
+	 *
+	 * @var string
+	 */
+    protected $table = 'core.foro';
+
+   	protected $primaryKey = 'codigo_foro';
+
+   	public $timestamps = false;
+
+   	protected $fillable = array('titulo_foro', 'descripcion_foro', 'codigo_categoria_foro');
+
+   	/**
+	 * Items by category main forum.
+	 *
+	 * @var Int
+	 */
+   	public static $perCategory = 4;
+
+   	public function isValid($data)
+    {
+        $rules = array(
+            'titulo_foro' => 'required|max:125',
+            'descripcion_foro' => 'required',
+            'codigo_categoria_foro' => 'required'
+        );
+
+     	$validator = Validator::make($data, $rules);
+        if ($validator->passes()) {
+     		return true;
+        }
+        $this->errors = $validator->errors();
+        return false;
+    }
+
+   	public static function getForum($forum)
+   	{
+		return Foro::where('url_foro', '=', strtolower(trim($forum)))->first();
+   	}
+
+    public static function getGlobalData()
+    {
+    	$categories = CategoriaForo::getCategories();
+    	$topCollaborators = RespuestaForo::getTopCollaborators();
+    	$mostCommented = Foro::getMostCommentedPost();
+		$recentComments = RespuestaForo::getRecentComments();		
+    	return array(
+    			'categories' => $categories,
+    			'topCollaborators' => $topCollaborators,
+				'mostCommented' => $mostCommented,
+				'recentComments' => $recentComments				
+    		);
+    }
+
+  	public function getAllowedUsers()
+  	{
+  		$users = [];
+  		if(Auth::check()) {
+			$query = UsuarioGrupo::query();
+			$query->select(DB::raw('DISTINCT(usuario_grupo.codigo_usuario)'));
+			$query->join('core.grupo_foro', function($join) {
+		        $join->on('usuario_grupo.codigo_grupo', '=', 'grupo_foro.codigo_grupo')
+				->where('grupo_foro.codigo_foro', '=', $this->attributes['codigo_foro']);	
+	      	});  	
+			$query->where('usuario_grupo.codigo_estado', Estado::getState('active'));
+			$users = $query->lists('codigo_usuario');
+  		}
+  		return $users;
+  	}
+
+    /**
+	 * Forum Posts grouped by category.
+	 */
+    public static function getLastFaq()
+    {    	
+		$query = Foro::query();
+		$query->select('titulo_foro', 'url_foro', 'url_categoria_foro');
+		$query->join('core.usuario_institucion', function($join) {
+        $join->on('foro.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
+			->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+			if(RegistroSesion::getPrivacy()) {
+    			$join->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+			}
+      	});
+		$query->join('param.institucion', 'usuario_institucion.codigo_institucion', '=', 'institucion.codigo_institucion');
+		$query->where('institucion.privacidad_institucion', '=', RegistroSesion::getPrivacy());
+		$query->join('core.categoria_foro', 'foro.codigo_categoria_foro', '=', 'categoria_foro.codigo_categoria_foro');
+	  	$query->where('foro.codigo_categoria_foro', CategoriaForo::getForumCategory('faq'));
+		$query->orderBy('foro.fecha_apertura_foro','desc');
+		$query->orderBy('foro.hora_apertura_foro','desc');
+		$query->groupBy('foro.codigo_foro','categoria_foro.url_categoria_foro');
+		return $query->take(6)->get();
+    }
+
+   	/**
+	 * Forum Posts grouped by category.
+	 */
+    public static function getLastPost()
+    {
+    	$lastPost = array();
+		$categories = CategoriaForo::where('core.categoria_foro.codigo_estado', Estado::getState('active'))->get();
+		foreach ($categories as $category) {
+			$object = Foro::getPost($category, Foro::$perCategory);
+			if($object != null) {
+				$lastPost[] = $object;
+			}
+		}
+		return $lastPost;
+    }
+
+    /**
+	 * Forum data posts.
+	 */
+	public static function getPost($category, $limit = null)
+	{
+		$object = null;		
+		$posts = $category->foros()->select('foro.codigo_foro', 'foro.titulo_foro', 'foro.url_foro', 'foro.codigo_usuario', 'fecha_apertura_foro', 'hora_apertura_foro', 'contador_comentario')
+		->where('core.foro.codigo_estado', Estado::getState('active'))
+		
+   		// Forum institution 
+		->join('core.foro_institucion', function($join) {
+   			$join->on('foro.codigo_foro', '=', 'foro_institucion.codigo_foro')
+				->where('foro_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('foro_institucion.codigo_estado', '=', Estado::getState('active'));
+  		})
+
+		// Private forum group
+		->whereRaw('
+			(CASE  
+				WHEN foro_grupo = true THEN '.(Auth::check() ? Auth::user()->codigo_usuario : 0).' IN (SELECT DISTINCT(usuario_grupo.codigo_usuario) FROM core.usuario_grupo
+					INNER JOIN core.grupo_foro ON usuario_grupo.codigo_grupo = grupo_foro.codigo_grupo AND grupo_foro.codigo_foro = foro.codigo_foro
+					WHERE usuario_grupo.codigo_estado = '.Estado::getState('active').')
+				ELSE TRUE
+			END)'
+		)
+
+		->orderBy('core.foro.fecha_apertura_foro','desc')
+		->orderBy('core.foro.hora_apertura_foro','desc')
+		->take($limit)->get();
+		
+		/*$query*/
+		if(count($posts) > 0) {
+			$forums = array();
+			foreach ($posts as $post) {
+				$forum = new stdClass();
+				$forum->titulo_foro = $post->titulo_foro;
+				$forum->url_foro = $post->url_foro;
+				$forum->nickname_usuario = $post->usuario->nickname_usuario;
+				$forum->nickname = $post->usuario->nickname();
+				$forum->time_ago = TuProyecto::timeAgo($post->fecha_apertura_foro, $post->hora_apertura_foro);
+				$forum->comments_num = $post->contador_comentario;
+
+				$lastComment = $post->respuestas()->where('core.respuesta_foro.codigo_estado', Estado::getState('active'))->first();
+				if($lastComment instanceof RespuestaForo){
+					$forum->comment_date_time = TuProyecto::postsDateFormat($lastComment->fecha_respuesta_foro, $lastComment->hora_respuesta_foro);
+					$forum->comment_nickname_usuario = $lastComment->usuario->nickname_usuario;
+					$forum->comment_nickname = $lastComment->usuario->nickname();
+				}
+				$forums[] = $forum;
+			}
+
+			$data = DB::table('core.foro')
+				->where('foro.codigo_estado', Estado::getState('active'))
+				->where('foro.codigo_categoria_foro', $category->codigo_categoria_foro)
+				
+		   		// Forum institution 
+				->join('core.foro_institucion', function($join) {
+		   			$join->on('foro.codigo_foro', '=', 'foro_institucion.codigo_foro')
+						->where('foro_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+						->where('foro_institucion.codigo_estado', '=', Estado::getState('active'));
+		  		})
+						
+				// Private forum group
+				->whereRaw('
+					(CASE  
+						WHEN foro_grupo = true THEN '.(Auth::check() ? Auth::user()->codigo_usuario : 0).' IN (SELECT DISTINCT(usuario_grupo.codigo_usuario) FROM core.usuario_grupo
+							INNER JOIN core.grupo_foro ON usuario_grupo.codigo_grupo = grupo_foro.codigo_grupo AND grupo_foro.codigo_foro = foro.codigo_foro
+							WHERE usuario_grupo.codigo_estado = '.Estado::getState('active').')
+						ELSE TRUE
+					END)'
+				)
+				->count();
+
+			$object = new stdClass();
+			$object->codigo_categoria_foro = $category->codigo_categoria_foro;
+			$object->nombre_categoria_foro = $category->nombre_categoria_foro;
+			$object->url_categoria_foro = $category->url_categoria_foro;
+			$object->posts_num = $data;			
+			$object->posts = $forums;
+		}
+		return $object;
+	}
+
+	/**
+	 * Forum most commented posts.
+	 */
+   	public static function getMostCommentedPost()
+   	{
+        return Foro::join('core.categoria_foro', 'core.foro.codigo_categoria_foro', '=', 'core.categoria_foro.codigo_categoria_foro')
+           	->select('core.foro.codigo_foro', 'core.foro.titulo_foro', 'core.foro.url_foro', 'core.categoria_foro.url_categoria_foro', 'core.foro.contador_comentario')	           
+       		// Forum institution 
+			->join('core.foro_institucion', function($join) {
+       			$join->on('foro.codigo_foro', '=', 'foro_institucion.codigo_foro')
+					->where('foro_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+					->where('foro_institucion.codigo_estado', '=', Estado::getState('active'));
+      		})
+
+			// Private forum group
+			->whereRaw('
+				(CASE  
+					WHEN foro_grupo = true THEN '.(Auth::check() ? Auth::user()->codigo_usuario : 0).' IN (SELECT DISTINCT(usuario_grupo.codigo_usuario) FROM core.usuario_grupo
+						INNER JOIN core.grupo_foro ON usuario_grupo.codigo_grupo = grupo_foro.codigo_grupo AND grupo_foro.codigo_foro = foro.codigo_foro
+						WHERE usuario_grupo.codigo_estado = '.Estado::getState('active').')
+					ELSE TRUE
+				END)'
+			)
+
+   			->orderBy('contador_comentario','desc')
+			->take(4)->get();
+   	}
+
+   	/**
+	 * Search forum.
+	 */
+   	public static function search()
+   	{
+   		$posts = [];
+        $query = Foro::query();
+       
+		// Forum institution 
+		$query->join('core.foro_institucion', function($join) {
+			$join->on('foro.codigo_foro', '=', 'foro_institucion.codigo_foro')
+			->where('foro_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+			->where('foro_institucion.codigo_estado', '=', Estado::getState('active'));
+		});
+
+		// Private forum group
+		$query->whereRaw('
+			(CASE  
+				WHEN foro_grupo = true THEN '.(Auth::check() ? Auth::user()->codigo_usuario : 0).' IN (SELECT DISTINCT(usuario_grupo.codigo_usuario) FROM core.usuario_grupo
+					INNER JOIN core.grupo_foro ON usuario_grupo.codigo_grupo = grupo_foro.codigo_grupo AND grupo_foro.codigo_foro = foro.codigo_foro
+					WHERE usuario_grupo.codigo_estado = '.Estado::getState('active').')
+				ELSE TRUE
+			END)'
+		);
+
+        if (Input::has('filter')) {
+        	$filter = Input::get('filter');        	
+         	// Get forums with tag filter
+         	$forumTags = TagForo::join('core.tag', 'tag_foro.codigo_tag', '=', 'tag.codigo_tag')
+     			->where('tag.texto_tag', 'ilike', '%'.$filter.'%')
+     			->select('tag_foro.codigo_foro')
+     			->get()->lists('codigo_foro');
+         
+         	// Get filter forums
+            $query->where(function($query) use ($filter, $forumTags) {
+	         	$query->where('foro.titulo_foro', 'ilike', '%'.$filter.'%');
+	         	if(count($forumTags) > 0) {
+		            $query->orWhere(function($query) use($forumTags) {
+	                 	$query->whereIn('foro.codigo_foro', $forumTags);
+		            });
+		        }
+            });
+
+        	$posts = $query->get();
+        }
+        
+		$forums = array();
+   		if(isset($posts)) {
+   			if(count($posts) > 0) {
+				foreach ($posts as $post) {
+					$forums[] = Foro::buildForum($post);
+				}
+	   		}
+   		}
+   		return $forums;
+   	}
+
+   	/**
+	 * Build forum.
+	 */
+   	public static function buildForum($forum)
+   	{
+		$object = new stdClass();
+		$object->codigo_foro = $forum->codigo_foro;
+		$object->titulo_foro = $forum->titulo_foro;
+		$object->codigo_categoria_foro = $forum->codigo_categoria_foro;
+		$object->url_foro = $forum->url_foro;
+		$object->nombre_categoria_foro = $forum->categoria->nombre_categoria_foro;
+		$object->url_categoria_foro = $forum->categoria->url_categoria_foro;
+		$object->descripcion_foro = $forum->descripcion_foro;
+		$object->time_ago = TuProyecto::timeAgo($forum->fecha_apertura_foro, $forum->hora_apertura_foro);
+		$object->nombre_usuario = $forum->usuario->getName();
+		$object->imagen_usuario = $forum->usuario->imagen_usuario;
+		$object->ciudad_usuario = '';
+		if($forum->usuario->codigo_ciudad){
+			$object->ciudad_usuario = $forum->usuario->ciudad->cityFormat();
+		}
+		$object->comentarios_usuario = $forum->usuario->contador_comentario_foro;
+		$object->nickname_usuario = $forum->usuario->nickname_usuario;
+		$object->nickname = $forum->usuario->nickname();
+		$object->nombre_institucion = $forum->usuario->institucion->nombre_institucion;
+		$object->background_body = Institucion::color($forum->usuario->codigo_institucion);
+		$object->contador_comentario = $forum->contador_comentario;
+		$object->contador_like = $forum->contador_like;
+
+		$labels = $forum->tags()->get();
+		$tags = array();
+		if(count($labels) > 0) {
+			foreach ($labels as $label) {
+				$tag = new stdClass();
+				$tag->codigo_tag = $label->codigo_tag;
+				$tag->texto_tag = $label->tag->texto_tag;
+				$tags[] = $tag;
+			}
+		}
+		$object->tags = $tags;
+
+		// Secure srcparams
+		$object->srcparams = TuProyecto::encryptSrcParams([$forum->codigo_foro, Recurso::getResource('foro.gestion')]);
+		return $object;
+   	}
+
+  	public function getComments()
+   	{
+   		$answers = $this->respuestas()->where('core.respuesta_foro.codigo_estado', Estado::getState('active'))
+   			->orderBy('respuesta_foro.fecha_respuesta_foro','asc')
+   			->orderBy('respuesta_foro.hora_respuesta_foro','asc')
+   			->get();
+		$comments = array();
+		if(count($answers) > 0) {
+			foreach ($answers as $answer) {
+				$comments[] = RespuestaForo::buildComment($answer);
+			}
+		}
+		return $comments;
+   	}
+
+
+   	public function metatitle()
+   	{
+   		$meta_title = "%s / %s: %s";
+		return sprintf($meta_title, Lang::get('forum.forum'), $this->categoria->nombre_categoria_foro, $this->attributes['titulo_foro']);
+   	}
+
+	/**
+	 * Defining Relations
+	*/
+
+	public function usuario()
+    {
+        return $this->hasOne('Usuario','codigo_usuario','codigo_usuario');
+    }
+
+    public function categoria()
+    {
+        return $this->hasOne('CategoriaForo','codigo_categoria_foro','codigo_categoria_foro');
+    }
+
+   	public function respuestas()
+    {
+        return $this->hasMany('RespuestaForo','codigo_foro','codigo_foro');
+    }
+
+    public function tags()
+    {
+        return $this->hasMany('TagForo','codigo_foro','codigo_foro');
+    }
+}

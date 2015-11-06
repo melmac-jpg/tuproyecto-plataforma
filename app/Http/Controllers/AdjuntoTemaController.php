@@ -1,0 +1,127 @@
+<?php
+
+class AdjuntoTemaController extends \BaseController {
+
+	/**
+     * Instantiate a new EstadoAdjuntoUsuarioController instance.
+     */
+    public function __construct()
+    {
+        $this->beforeFilter('csrf', array('on' => ['patch']));
+        $this->beforeFilter('auth');
+    }
+
+
+	public function index()
+	{
+		//
+	}
+
+
+	/**
+	 * Show the form for creating a new resource.
+	 *
+	 * @return Response
+	 */
+	public function create()
+	{
+		//
+	}
+
+
+	/**
+	 * Store a newly created resource in storage.
+	 *
+	 * @return Response
+	 */
+	public function store()
+	{
+		//
+	}
+
+
+	/**
+	 * Display the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function show($id)
+	{
+		//
+	}
+
+
+	/**
+	 * Show the form for editing the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function edit($id)
+	{
+		//
+	}
+
+
+	/**
+	 * Update the specified resource in storage.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function update($id)
+	{
+		if (Request::ajax()) {
+			// Decrypt src-params
+			list($codigo_tema_curso, $codigo_adjunto) = TuProyecto::decryptSrcParams(Input::get('srcparams'));
+			if(!$codigo_tema_curso || !is_numeric($codigo_tema_curso)) {
+				App::abort(403);
+			}
+			if(!$codigo_adjunto || !is_numeric($codigo_adjunto)) {
+				App::abort(403);
+			}
+
+			DB::beginTransaction();
+        	try {
+				// Estado Adjunto Usuario
+        		$attachedUser = EstadoAdjuntoUsuario::stateAttachedUser(Auth::user()->codigo_usuario, $codigo_adjunto, $codigo_tema_curso);
+    			$estado_adjunto = Estado::getState('active');
+        		if($attachedUser instanceof EstadoAdjuntoUsuario) {
+        			if($attachedUser->codigo_estado == Estado::getState('active')){
+    					$estado_adjunto = Estado::getState('inactive');
+        			}
+    				$attachedUser->codigo_estado = $estado_adjunto;
+        		}else{
+        			$attachedUser = new EstadoAdjuntoUsuario;
+					$attachedUser->codigo_adjunto = $codigo_adjunto;
+					$attachedUser->codigo_tema_curso = $codigo_tema_curso;
+		   			$attachedUser->codigo_usuario = Auth::user()->codigo_usuario;
+					$attachedUser->codigo_estado = $estado_adjunto;
+        		}
+	   			$attachedUser->save();
+
+				// Commit Transaction
+				DB::commit();
+	   			return Response::json(array('success' => true, 'state_review' => ($attachedUser->codigo_estado == Estado::getState('active') ? true : false)));
+			}catch(\Exception $e){
+			    DB::rollback();
+				Log::error($e->getMessage());
+				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+			}
+		}
+    	App::abort(404);
+	}
+
+
+	/**
+	 * Remove the specified resource from storage.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function destroy($id)
+	{
+		//
+	}
+}

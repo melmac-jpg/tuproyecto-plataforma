@@ -1,0 +1,62 @@
+<?php
+
+class Ciudad extends Eloquent {
+
+	/**
+	 * The database table used by the model.
+	 *
+	 * @var string
+	 */
+    protected $table = 'core.ciudad';
+
+   	protected $primaryKey = 'codigo_ciudad';
+
+    public $timestamps = false;
+
+   	public function cityFormat()
+   	{
+   		return "{$this->attributes['nombre_ciudad']}, {$this->pais->nombre_pais}";
+   	}
+
+    public static function getCities()
+    {
+        if (Cache::has('_cities')) {
+            return Cache::get('_cities');    
+        }
+
+        return Cache::rememberForever('_cities', function() {
+            $query = Ciudad::query();
+            $query->select('codigo_ciudad as key', DB::raw('upper(nombre_ciudad) as value'));
+            $query->whereRaw("ciudad.codigo_pais = 'COL'");    
+            $query->orderby('nombre_ciudad','asc');
+            return $query->get();      
+        });
+    }
+
+    /**
+    * Cities List.
+    */
+    public static function getCitiesList()
+    {
+        if (Cache::has('_cities_list')) {
+          return Cache::get('_cities_list');    
+        }
+
+        return Cache::rememberForever('_cities_list', function() {
+            $query = Ciudad::query();
+            $query->select('codigo_ciudad', DB::raw('upper(nombre_ciudad) as nombre_ciudad'));
+            $query->whereRaw("ciudad.codigo_pais = 'COL'");
+            $query->orderby('nombre_ciudad', 'asc');
+            return $query->lists('nombre_ciudad','codigo_ciudad');    
+        });
+    }
+
+    /**
+    * Defining Relations
+    */
+
+   	public function pais()
+    {
+        return $this->hasOne('Pais', 'codigo_pais', 'codigo_pais');
+   	}
+}

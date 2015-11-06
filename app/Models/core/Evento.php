@@ -1,0 +1,415 @@
+<?php
+
+class Evento extends Eloquent {
+
+	/**
+	 * The database table used by the model.
+	 *
+	 * @var string
+	 */
+    protected $table = 'core.evento';
+
+   	protected $primaryKey = 'codigo_evento';
+
+   	public $timestamps = false;
+
+   	protected $fillable = ['nombre_evento', 'descripcion_evento', 'lugar_evento', 'codigo_ciudad'];
+
+   	/**
+	* Valid create Event.
+	*/
+   	public function isValid($data)
+    {
+        $rules = array(
+            'nombre_evento' => 'required|string|max:80',
+            'descripcion_evento' => 'required|string|words:0,80',
+        	'fecha_inicio' => 'required',
+        	'fecha_fin' => 'required'
+        );
+
+     	$validator = Validator::make($data, $rules);
+        if ($validator->passes()) {
+     		return true;
+        }
+        $this->errors = $validator->errors();
+        return false;
+    }
+
+   	/**
+	* Get event from from url.
+	*/
+
+    public static function getUrlEvent($event)
+	{
+		$query = Evento::query();
+		$query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento');
+
+
+		$query->join('core.evento_institucion', function($join) {
+       		$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
+				->where('evento_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('evento_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+		$query->join('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
+	
+		$query->whereRaw("trim(lower(url_evento)) = trim(lower('$event'))");
+		$query->whereRaw("trim(lower(url_evento)) != ''");
+		$query->whereNotNull('url_evento');
+		return $query->first();	
+	}
+
+	
+   	/**
+	* Get event from from url.
+	*/
+    public static function getEvent($event)
+	{	
+		$query = Evento::query();
+		$query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento');
+		$query->join('core.evento_institucion', function($join) {
+       		$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
+				->where('evento_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('evento_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+		$query->join('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
+		
+		$query->where('evento.codigo_evento', $event);
+		return $query->first();
+	}
+
+	public static function getEvents($limit = null)
+   	{
+   		$events = [];
+		$query = Evento::query();
+		$query->select('evento.codigo_evento','tipo_evento_calendario.codigo_tipo_evento as codigo_tipo_evento', 'nombre_evento', 'lugar_evento', 'url_evento', 'fecha_evento', 'fecha_fin_evento', 'hora_inicio_evento', 'hora_fin_evento', 'nombre_ciudad', 'evento.codigo_estado', 'evento.codigo_usuario as owner', 'mentoria.codigo_usuario as entrepreneur');
+		$query->join('core.calendario', 'evento.codigo_calendario', '=', 'calendario.codigo_calendario');
+		$query->join('core.ciudad', 'evento.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
+
+		$query->join('core.evento_institucion', function($join) {
+       		$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
+				->where('evento_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('evento_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+		$query->join('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
+		
+		// Left join mentoring
+		$query->leftJoin('aprende.mentoria', 'evento.codigo_evento', '=', 'mentoria.codigo_evento');
+
+		// Validate privacy events institucion
+		$query->join('param.institucion', 'calendario.codigo_institucion', '=', 'institucion.codigo_institucion');
+		$query->where('calendario.codigo_institucion', RegistroSesion::getInstitution());
+
+		// Filters
+		switch (Input::get('type')) {
+
+			// Case calendar module
+		    case 'calendar':
+				// Filter event now without year and month
+				if(!Input::has('year') && !Input::has('month')) {
+		            $query->whereRaw('(CURRENT_DATE between fecha_evento and fecha_fin_evento OR fecha_evento >= CURRENT_DATE)');            
+				}
+
+     			if(Input::has('month')) {
+					$month = Input::get('month');
+			 		$query->whereRaw("EXTRACT(month from fecha_evento) = $month");
+		 		}
+		 		if(Input::has('year')) {
+					$year = Input::get('year');
+			 		$query->whereRaw("EXTRACT(year from fecha_evento) = $year");
+		 		}
+
+		 		if(Input::has('city')) {
+			 		$query->where('evento.codigo_ciudad', Input::get('city'));
+		 		}
+
+		 		if(Input::has('category')) {
+			 		$query->where('tipo_evento_calendario.codigo_tipo_evento', Input::get('category'));
+		 		}
+		 		$query->where('tipo_evento_calendario.codigo_clase_tipo_evento', ClaseTipoEvento::getClass('platform'));
+
+		        // Get posts
+		 		$total_entries = $query->count();
+			
+				$query->orderBy('evento.fecha_evento','asc');
+				$query->orderBy('evento.hora_inicio_evento','asc');
+		   		$query->skip(Input::get('offset'))->take(Input::get('limit'));
+				$data = $query->get();
+		        break;
+
+			// Case schedule
+		    case 'schedule':
+				// Filter Events
+		    	$query->where(function ($query) {
+					$query->where('mentoria.codigo_usuario', '=', Auth::user()->codigo_usuario);
+				    // Decrypt src-params
+			    	if(Input::has('codigo_usuario')){
+						list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
+						if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+							App::abort(403);
+						}
+				    	$query->orWhere('evento.codigo_usuario', '=', $codigo_usuario);
+					}else{
+				    	$query->orWhere('evento.codigo_usuario', '=', Auth::user()->codigo_usuario);
+					}
+				});
+
+				if(Input::has('event') && Input::get('event') == 'mentoring') {
+					$query->where('tipo_evento_calendario.codigo_tipo_evento', TipoEvento::getTypeEvent('mentoring'));
+				}
+				$query->whereBetween('fecha_evento',[Input::get('start'), Input::get('end')]);
+				$query->where('evento.codigo_estado', '!=', Estado::getState('removed'));
+		 		$query->where('tipo_evento_calendario.codigo_clase_tipo_evento', ClaseTipoEvento::getClass('user'));
+		  		$data = $query->get();
+		   		break;
+
+	    	default:
+    			
+    			$query->where('evento.privacidad_evento', false);
+				$query->where('evento.codigo_estado', Estado::getState('active'));
+		 		$query->where('tipo_evento_calendario.codigo_clase_tipo_evento', ClaseTipoEvento::getClass('platform'));
+
+		    	$query->orderBy('evento.fecha_evento','asc');
+				$query->orderBy('evento.hora_inicio_evento','asc');
+		        
+		        // Get posts
+				$data = $query->take($limit)->get();
+				break;	
+		}
+
+		if(count($data) > 0) {
+	   		foreach ($data as $event) {
+	   			$object = new stdClass();
+		    	$object->codigo_evento = TuProyecto::encryptSrcParams([$event->codigo_evento]);
+								
+				switch (Input::get('type')) {
+					// Case schedule
+				    case 'schedule':
+			    		$object->id = $event->codigo_evento;
+						$object->title = $event->nombre_evento;
+						$object->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
+						$object->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
+						switch ($event->codigo_estado) {
+							case Estado::getState('active'):
+								$object->className = 'available';
+								break;
+							case Estado::getState('confirm'):
+								$object->className = sprintf("%s %s", in_array(Auth::getUser()->codigo_usuario, [$event->owner, $event->entrepreneur]) ? '' : 'disabled', 'confirm');
+								break;
+							case Estado::getState('confirmed'):
+								$object->className = sprintf("%s %s", in_array(Auth::getUser()->codigo_usuario, [$event->owner, $event->entrepreneur]) ? '' : 'disabled', 'confirmed');
+								break;
+							default:
+								$object->className = 'disabled';
+								break;
+						}
+						$object->owner = Auth::user()->codigo_usuario == $event->owner ? true : false;
+		   			break;
+
+					default:
+						$object->nombre_evento = strip_tags($event->nombre_evento);
+						$object->lugar_evento = strip_tags($event->lugar_evento);
+						$object->fecha_evento = strip_tags($event->fecha_evento);
+
+						$object->url_evento = $event->url_evento;
+						$object->fecha_evento = $event->fecha_evento;
+						$object->fecha_fin_evento = $event->fecha_fin_evento;
+						$object->hora_inicio_evento = $event->hora_inicio_evento;
+						$object->hora_fin_evento = $event->hora_fin_evento;
+						$object->nombre_ciudad = $event->nombre_ciudad;
+					break;
+				}
+				$events[] = $object;			
+	   		}
+	   	}
+
+		switch (Input::get('type')) {
+			// Case calendar module
+		    case 'calendar':
+     			$response = new stdClass();
+				$response->total_entries = $total_entries;
+				$response->items = $events;
+		   		return $response;
+		   
+		    default:
+			  	return $events;
+		}
+		
+   	}
+
+   	/**
+	 * Build event.
+	 */
+   	public static function buildEvent($event)
+   	{
+		$object = new stdClass();
+		$object->codigo_evento = TuProyecto::encryptSrcParams([$event->codigo_evento]);
+		$object->url_evento = $event->url_evento;
+		$object->url_evento_organizador = $event->url_evento_organizador;
+		$object->nombre_evento = strip_tags($event->nombre_evento);
+		$object->descripcion_evento = $event->descripcion_evento;
+		$object->lugar_evento = $event->lugar_evento;
+		$object->codigo_tipo_evento = $event->codigo_tipo_evento;
+		$object->codigo_ciudad = $event->codigo_ciudad;
+		$object->nombre_ciudad = $event->ciudad->nombre_ciudad;
+		$object->fecha_evento = $event->fecha_evento;
+		$object->fecha_fin_evento = $event->fecha_fin_evento;
+		$object->hora_inicio_evento = $event->hora_inicio_evento;
+		$object->hora_fin_evento = $event->hora_fin_evento;
+		$object->fecha_label_evento = TuProyecto::dateFormat($event->fecha_evento, 'short');
+		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $event->codigo_usuario) ? true : false;
+
+		switch ($event->codigo_tipo_evento) {
+			case TipoEvento::getTypeEvent('mentoring'):
+				$mentoring = Mentoria::getMentoringEvent($event->codigo_evento);
+				if($mentoring instanceof Mentoria) {
+					$object->descripcion_mentoria = $mentoring->descripcion_mentoria;
+
+					$data = $mentoring->objetivos()->get();
+					$objectives = [];
+					if(count($data) > 0) {
+						foreach ($data as $target) {
+							$objective = new stdClass();
+							$objective->texto_tag = $target->descripcion_objetivo_mentoria;
+							$objectives[] = $objective;
+						}
+					}
+					$object->objetivos_mentoria = $objectives;
+				}
+				break;
+			default:
+				$organizers = $event->organizers()->get();
+				$items = [];
+				if(count($organizers) > 0) {
+					foreach ($organizers as $organizer) {
+						$item = new stdClass();
+						$item->nombre_patrocinador = $organizer->organizador->nombre_patrocinador;
+						$item->imagen_patrocinador = $organizer->organizador->imagen_patrocinador;
+						$item->url_patrocinador = $organizer->organizador->url_patrocinador;
+						$items[] = $item;
+					}
+				}
+				$object->organizadores = $items;
+				break;
+		}
+
+		return $object;
+   	}
+
+   	public static function updateEvent(Evento $event)
+   	{
+		$typeEvenCalendar = TipoEventoCalendario::getCalendarInstitution(Input::get('codigo_tipo_evento'));
+		if(!$typeEvenCalendar instanceof TipoEventoCalendario) {
+			App::abort(403);
+		}
+
+		$data = Input::all();
+		if ($event->isValid($data)) {
+
+			$event->fill($data);
+			$event->codigo_calendario = $typeEvenCalendar->codigo_calendario;
+			
+   			// Date start event
+			if(Input::has('fecha_inicio')) {
+				list($date, $time) = explode(' ', Input::get('fecha_inicio'));
+	   			$event->fecha_evento = $date;
+				$event->hora_inicio_evento = $time;
+			}
+
+   			// Date end event
+			if(Input::has('fecha_fin')) {
+				list($date, $time) = explode(' ', Input::get('fecha_fin'));
+	   			$event->fecha_fin_evento = $date;
+				$event->hora_fin_evento = $time;
+			}
+			$event->save();
+			
+			// Update event institution
+			EventoInstitucion::where('codigo_evento', $event->codigo_evento)->where('codigo_institucion', RegistroSesion::getInstitution())
+				->update(['codigo_tipo_evento_calendario' => $typeEvenCalendar->codigo_tipo_evento_calendario]);
+			return;
+		}
+		throw new Exception($event->errors);
+   	}
+
+   	public static function scheduleMentoring(Evento $event)
+   	{
+   		$mentoring = new Mentoria;
+		if ($mentoring->isValid( Input::all() ))
+		{
+			$event->codigo_estado = Estado::getState('confirm');
+			$event->save();
+
+   			$mentoring->codigo_usuario = Auth::user()->codigo_usuario;
+			$mentoring->codigo_estado = Estado::getState('active');
+			$mentoring->descripcion_mentoria = Input::get('descripcion_mentoria');
+   			$mentoring->fecha_mentoria = date('Y-m-d');
+   			$mentoring->hora_mentoria = date('H:i:s');
+   			$mentoring->codigo_evento = $event->codigo_evento;
+   			$mentoring->seg_codigo_usuario = $event->codigo_usuario;
+   			$mentoring->save();
+
+			$mentoringInstitution = new MentoriaInstitucion;
+			$mentoringInstitution->codigo_mentoria = $mentoring->codigo_mentoria;
+			$mentoringInstitution->codigo_institucion = RegistroSesion::getInstitution();
+			$mentoringInstitution->codigo_estado = Estado::getState('active');
+			$mentoringInstitution->save();
+		   			
+   			if(Input::has('objetivos_mentoria')) {
+	   			if(is_array(Input::get('objetivos_mentoria')) && count(Input::get('objetivos_mentoria')) > 1)
+	   			{
+	   				$objectives = Input::get('objetivos_mentoria');
+		   			foreach ($objectives as $objective) {
+		   				$omentoring = new ObjetivoMentoria;
+						$omentoring->codigo_estado = Estado::getState('active');
+						$omentoring->codigo_mentoria = $mentoring->codigo_mentoria;
+			   			$omentoring->descripcion_objetivo_mentoria = $objective;
+			   			$omentoring->save();
+		   			}
+		   		}else{
+	   				$omentoring = new ObjetivoMentoria;
+					$omentoring->codigo_estado = Estado::getState('active');
+					$omentoring->codigo_mentoria = $mentoring->codigo_mentoria;
+		   			$omentoring->descripcion_objetivo_mentoria = Input::get('objetivos_mentoria');
+		   			$omentoring->save();
+		   		}
+		   	}
+
+   			// Mail notification
+			Queue::push('Mentoria@notification', ['codigo_mentoria' => $mentoring->codigo_mentoria, 'codigo_evento' => $event->codigo_evento]);
+			return Lang::get('mentoring.notification.schedule');
+		}
+		throw new Exception($mentoring->errors);
+   	}
+
+   	public static function confirmMentoring(Evento $event)
+   	{
+   		$mentoring = Mentoria::getMentoringEvent($event->codigo_evento);
+		if($mentoring instanceof Mentoria) {
+			$event->codigo_estado = Estado::getState('confirmed');
+			$event->save();
+
+			// Mail notification Confirm
+			Queue::push('Mentoria@notificationConfirm', ['codigo_mentoria' => $mentoring->codigo_mentoria, 'codigo_evento' => $event->codigo_evento]);
+			return Lang::get('mentoring.notification.schedule.confirm');
+		}
+		throw new Exception('Mentoring not found');
+   	}
+
+   	/**
+	 * Defining Relations
+	*/
+	public function usuario()
+    {
+        return $this->hasOne('Usuario','codigo_usuario','codigo_usuario');
+    }
+
+    public function ciudad()
+    {
+        return $this->hasOne('Ciudad','codigo_ciudad','codigo_ciudad');
+    }
+
+    public function organizers()
+    {
+        return $this->hasMany('OrganizadorEvento','codigo_evento','codigo_evento');
+    }
+}

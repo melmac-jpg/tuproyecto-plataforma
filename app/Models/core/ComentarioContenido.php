@@ -1,0 +1,127 @@
+<?php
+
+class ComentarioContenido extends Eloquent {
+
+	/**
+	 * The database table used by the model.
+	 *
+	 * @var string
+	 */
+    protected $table = 'core.comentario_contenido';
+
+   	public $incrementing = false;
+
+	public $timestamps = false;
+
+   	protected $fillable = array('codigo_comentario', 'codigo_contenido', 'codigo_estado');
+
+	public function isValid($data)
+	{
+		$rules = array(
+			'texto_comentario' => 'required'
+		);
+
+		$validator = Validator::make($data, $rules);
+		if ($validator->passes()) {
+			return true;
+		}
+		$this->errors = $validator->errors();
+		return false;
+	}
+
+	public static function getComment($codigo_contenido, $codigo_comentario)
+   	{
+   		$query = ComentarioContenido::query()
+   			->select('core.comentario_contenido.codigo_contenido','core.comentario_contenido.codigo_comentario','core.comentario.texto_comentario','core.comentario.fecha_comentario','core.comentario.hora_comentario','core.comentario.contador_like','seguridad.usuario.imagen_usuario','seguridad.usuario.nombre_usuario','seguridad.usuario.nickname_usuario','param.institucion.nombre_institucion','seguridad.usuario.codigo_institucion')
+   			->join('core.comentario', 'comentario_contenido.codigo_comentario', '=', 'comentario.codigo_comentario')
+			->join('seguridad.usuario', 'comentario.codigo_usuario', '=', 'usuario.codigo_usuario')
+			->join('param.institucion', 'usuario.codigo_institucion', '=', 'institucion.codigo_institucion')
+			->where('core.comentario_contenido.codigo_estado', Estado::getState('active'))
+			->where('comentario_contenido.codigo_contenido', $codigo_contenido)
+			->where('comentario_contenido.codigo_comentario', $codigo_comentario);
+		return $query->first();
+   	}
+
+
+   /**
+   * Article comments.
+   */
+
+   	public static function buildComment($comment)
+   	{
+		$object = new stdClass();
+		$object->codigo_contenido = $comment->codigo_contenido;
+		$object->codigo_comentario = $comment->codigo_comentario;
+		$object->texto_comentario = $comment->texto_comentario;
+		$object->fecha_comentario = $comment->fecha_comentario;
+		$object->time_ago = TuProyecto::timeAgo($comment->fecha_comentario, $comment->hora_comentario);
+		$object->imagen_usuario = $comment->imagen_usuario;
+		$object->nombre_usuario = $comment->nombre_usuario;
+		$object->nickname_usuario = $comment->nickname_usuario;
+		$object->contador_like = $comment->contador_like;
+		$object->nombre_institucion = $comment->nombre_institucion;
+		$object->background_body = Institucion::color($comment->codigo_institucion);
+		// Secure srcparams
+		$object->srcparams = TuProyecto::encryptSrcParams([$comment->codigo_comentario, Recurso::getResource('blog.comentario')]);
+		return $object;
+   	}
+
+   	/**
+	 * Defining Relations
+	*/
+	public function usuario()
+    {
+        return $this->hasOne('Usuario','codigo_usuario','codigo_usuario');
+    }
+
+    public function comentarios()
+    {
+        return $this->hasMany('ComentarioContenido','codigo_contenido','codigo_contenido');
+    }
+
+    /**
+	 * Job Queue notification mail.
+	 */
+   	public function notification($job, $data)
+   	{
+
+		$article = Contenido::find($data['codigo_contenido']);
+		if(!$article instanceof Contenido) {
+			throw new Exception("Article not found");
+		}
+		$category = TipoContenido::find($article->codigo_tipo_contenido);
+		if(!$category instanceof TipoContenido) {
+            App::abort(404);
+		}
+
+		$commentarticle = ComentarioContenido::where('codigo_contenido', $article->codigo_contenido)->where('codigo_comentario', $data['codigo_comentario'])->first();
+
+		if(!$commentarticle instanceof ComentarioContenido) {
+			throw new Exception("ComentarioContenido not found");
+		}
+
+		$comment = Comentario::find($commentarticle->codigo_comentario);
+		if(!$comment instanceof Comentario) {
+			throw new Exception("Comentario not found");
+		}
+		// Mail notification
+		$data = array();
+		$data['_template'] = 'emails.blog.notification';
+		// Data Template
+		$data['comment'] = $comment->texto_comentario;
+		$data['_url_user_action'] = URL::route('usuario.nickname', ['nickname' => $comment->usuario->nickname_usuario], false);
+		$data['url_contenido'] = URL::route('blog.categoria.articulo', ['category'=>$category->url_tipo_contenido, 'article'=>$article->url_contenido], false);
+		$data['_name_user_action'] = $comment->usuario->nickname_usuario;
+
+		$data['_subject'] = Lang::get('blog.mail.comment.subject', array('user' => $comment->usuario->getName()));
+		$data['_to'] = $article->usuario->correo_electronico;
+		$data['_to_name'] = $article->usuario->getName();
+		$data['_institution'] = $article->usuario->codigo_institucion;
+
+		SendEmail::notification($data);
+		// Delete Job
+		$job->delete();
+	}
+   
+
+}

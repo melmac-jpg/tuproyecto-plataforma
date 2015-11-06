@@ -1,0 +1,206 @@
+<?php
+
+class Like extends Eloquent {
+
+	/**
+	 * The database table used by the model.
+	 *
+	 * @var string
+	 */
+	protected $table = 'core.like';
+
+	protected $primaryKey = 'codigo_like';
+
+	public $timestamps = false;
+
+	protected $fillable = array('id_recurso', 'codigo_recurso_modulo');
+
+	public function isValid($data)
+	{
+		$rules = array(
+			'id_recurso' => 'required|numeric',
+			'codigo_recurso_modulo' => 'required|numeric',
+		);
+
+		$validator = Validator::make($data, $rules);
+		if ($validator->passes()) {
+			return true;
+		}
+		$this->errors = $validator->errors();
+		return false;
+	}
+
+	/**
+	 * Search like resource.
+	 */
+   	public static function search()
+   	{
+		// Decrypt src-params
+		list($codigo_recurso_modulo, $id_recurso) = TuProyecto::decryptSrcParams(Input::get('srcparams'));
+		if(!$codigo_recurso_modulo || !is_numeric($codigo_recurso_modulo)) {
+			throw new Exception(Lang::get('app.exception.srcparams',['field' => 'codigo_recurso_modulo']));
+		}
+		if(!$id_recurso || !is_numeric($id_recurso)) {
+			throw new Exception(Lang::get('app.exception.srcparams',['field' => 'id_recurso']));
+		}
+
+ 		$query = Like::query();
+ 		$query->select('codigo_like', 'like.codigo_usuario', 'fecha_like', 'hora_like', 'nickname_usuario',
+ 			DB::raw("(COALESCE(nombre_usuario, '') || ' ' || COALESCE(primer_apellido_usuario, '')) as nombre_usuario"), 'imagen_usuario');
+		$query->join('seguridad.usuario', 'like.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->where('like.codigo_recurso_modulo', $codigo_recurso_modulo);
+		$query->where('like.id_recurso', $id_recurso);
+		$query->where('like.codigo_estado', Estado::getState('active'));
+
+   		if(Input::has('offset') && Input::has('limit')) {
+			// Get total likes
+  	 		$total_entries = $query->count();
+	   		// Get likes
+	   		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+   		}else{
+	   		$data = $query->get();
+   		}
+
+		$likes = array();
+		if(isset($data)) {
+   			if(count($data) > 0) {
+				foreach ($data as $like) {
+					$likes[] = Like::buildLike($like);
+				}
+	   		}
+   		}
+
+   		if(Input::has('offset') && Input::has('limit')) {
+	   		$response = new stdClass();
+			$response->total_entries = $total_entries;
+			$response->items = $likes;
+	   		return $response;
+   		}
+		return $likes;
+   	}
+
+	/**
+	 * Build like.
+	 */
+   	public static function buildLike($like)
+   	{
+		$object = new stdClass();
+		$object->codigo_like = $like->codigo_like;
+		$object->codigo_usuario = $like->codigo_usuario;
+		$object->fecha_like = $like->fecha_like;
+		$object->hora_like = $like->hora_like;
+
+		// Validate like session user
+		$object->auth_like = Auth::user()->codigo_usuario == $like->codigo_usuario ? true : false;
+		$object->value_txt = Auth::user()->codigo_usuario == $like->codigo_usuario ? Lang::get('like.unlike') : Lang::get('like.like');
+
+		// User like data
+		$object->nickname_usuario = $like->nickname_usuario;
+		$object->nombre_usuario = $like->nombre_usuario;
+		$object->imagen_usuario = $like->imagen_usuario;
+
+		// Secure srcparams
+		$object->srcparams = TuProyecto::encryptSrcParams([$like->codigo_like]);
+		return $object;
+   	}
+
+   	/**
+	 * Get object like resource.
+	 */
+   	public static function getResourceLike($id_recurso, $codigo_recurso_modulo)
+   	{
+		$object = new stdClass();
+   		$object->gamification_class = null;
+		$object->resource = null;
+
+   		// Gamification (Depending of resource)
+		$objResource = null;
+		if($id_recurso === Recurso::getResource('muro.gestion')){
+			// Comentario Muro
+			$objResource = Muro::find($codigo_recurso_modulo);
+			if(!$objResource instanceof Muro) {
+				throw new Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource wall']));
+			}
+			$object->gamification_class = 'muro.gestion.like';
+
+		}elseif ($id_recurso === Recurso::getResource('muro.comentario')) {
+			// Comentario Entrada Muro
+			$objResource = Comentario::find($codigo_recurso_modulo);
+			if(!$objResource instanceof Comentario) {
+				throw new Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource comment wall']));
+			}
+			$object->gamification_class = 'muro.comentario.like';
+
+		}elseif ($id_recurso === Recurso::getResource('foro.gestion')) {
+			// Entrada Foro
+			$objResource = Foro::find($codigo_recurso_modulo);
+			if(!$objResource instanceof Foro) {
+				throw new Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource forum']));
+			}
+			$object->gamification_class = 'foro.gestion.like';
+
+		}elseif ($id_recurso === Recurso::getResource('foro.comentario')) {
+			// Comentario Entrada Foro
+			$objResource = RespuestaForo::find($codigo_recurso_modulo);
+			if(!$objResource instanceof RespuestaForo) {
+				throw new Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource answer forum']));
+			}
+			$object->gamification_class = 'foro.comentario.like';
+
+		}elseif ($id_recurso === Recurso::getResource('mentoria.gestion')) {
+			// Entrada Mentoria
+			$objResource = Asesoria::find($codigo_recurso_modulo);
+			if(!$objResource instanceof Asesoria) {
+				throw new Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource mentoring']));
+			}
+			$object->gamification_class = 'mentoria.gestion.like';
+
+		}elseif ($id_recurso === Recurso::getResource('mentoria.comentario')) {
+			// Comentario Entrada Mentoria
+			$objResource = Retroalimentacion::find($codigo_recurso_modulo);
+			if(!$objResource instanceof Retroalimentacion) {
+				throw new Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource answer mentoring']));
+			}
+			$object->gamification_class = 'mentoria.comentario.like';
+		
+		}elseif ($id_recurso === Recurso::getResource('proyectos.gestion')) {
+			// Proyecto
+			$objResource = Proyecto::find($codigo_recurso_modulo);
+			if(!$objResource instanceof Proyecto) {
+				throw new Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource project']));
+			}
+			$object->gamification_class = 'proyectos.gestion.like';
+
+		}elseif ($id_recurso === Recurso::getResource('proyectos.comentario')) {
+			// Comentario Proyecto
+			$objResource = Comentario::find($codigo_recurso_modulo);
+			if(!$objResource instanceof Comentario) {
+				throw new Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource comment project']));
+			}
+			$object->gamification_class = 'proyectos.comentario.like';
+		
+		}elseif ($id_recurso === Recurso::getResource('blog.gestion')) {
+			// Blog
+			$objResource = Contenido::find($codigo_recurso_modulo);
+			if(!$objResource instanceof Contenido) {
+				throw new Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource blog']));
+			}
+			$object->gamification_class = 'blog.gestion.like';
+		
+		}elseif ($id_recurso === Recurso::getResource('blog.comentario')) {
+			// Comentario Blog
+			$objResource = Comentario::find($codigo_recurso_modulo);
+			if(!$objResource instanceof Comentario) {
+				throw new Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource comment blog']));
+			}
+			$object->gamification_class = 'blog.comentario.like';
+		}
+			
+		if(!is_null($objResource)) {
+			$object->resource = $objResource;
+		}
+
+		// Return
+		return $object;
+	}
+}

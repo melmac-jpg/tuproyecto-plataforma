@@ -1,0 +1,267 @@
+<?php
+
+class EventoController extends \BaseController {
+
+	/**
+     * Instantiate a new EventoController instance.
+     */
+    public function __construct()
+    {
+        $this->beforeFilter('csrf', ['except' => ['index', 'show']]);
+        $this->beforeFilter('auth', ['except' => ['index', 'show']]);
+    }
+
+	/**
+	 * Display a listing of the resource.
+	 *
+	 * @return Response
+	 */
+	public function index()
+	{
+		if(Request::ajax()){
+			return Response::json(Evento::getEvents());
+		}
+		return View::make('public/calendar/main');
+	}
+
+	/**
+	 * Show the form for creating a new resource.
+	 *
+	 * @return Response
+	 */
+	public function create()
+	{
+		//
+	}
+
+	/**
+	 * Store a newly created resource in storage.
+	 *
+	 * @return Response
+	 */
+	public function store()
+	{
+		if (Request::ajax()) {
+			$data = Input::all();
+
+			$typeEvenCalendar = TipoEventoCalendario::getCalendarInstitution(Input::get('codigo_tipo_evento'));
+			if(!$typeEvenCalendar instanceof TipoEventoCalendario) {
+				App::abort(403);
+			}
+
+			$event = new Evento;
+			if ($event->isValid($data)) {
+				DB::beginTransaction();
+	        	try {
+					
+	        		$event->fill($data);
+					$event->codigo_calendario = $typeEvenCalendar->codigo_calendario;
+					$event->codigo_usuario = Auth::user()->codigo_usuario;
+					$event->codigo_estado = Estado::getState('active');
+					
+					// Event type
+					switch (Input::get('codigo_tipo_evento')) {
+					    case TipoEvento::getTypeEvent('mentoring'):
+							$event->privacidad_evento = true;
+							$event->url_evento = sprintf("%s-%s", "evento-sesion-mentoria", TuProyecto::randomUrl());
+					        break;
+					    default:
+							$event->privacidad_evento = false;
+							$event->url_evento = sprintf("%s-%s", "evento", TuProyecto::randomUrl());
+							break;
+					}
+
+		   			// Date start event
+   					if(Input::has('fecha_inicio')) {
+						list($date, $time) = explode(' ', Input::get('fecha_inicio'));
+			   			$event->fecha_evento = $date;
+						$event->hora_inicio_evento = $time;
+					}
+
+		   			// Date end event
+					if(Input::has('fecha_fin')) {
+						list($date, $time) = explode(' ', Input::get('fecha_fin'));
+			   			$event->fecha_fin_evento = $date;
+						$event->hora_fin_evento = $time;
+					}
+
+		   			$event->asistencia_evento = false;
+					$event->save();
+
+		   			$eventInstitution = new EventoInstitucion;
+		   			$eventInstitution->codigo_evento = $event->codigo_evento;
+		   			$eventInstitution->codigo_tipo_evento_calendario = $typeEvenCalendar->codigo_tipo_evento_calendario;
+		   			$eventInstitution->codigo_institucion = RegistroSesion::getInstitution();
+					$eventInstitution->codigo_estado = Estado::getState('active');
+		   			$eventInstitution->save();
+
+					// Prepare response
+					$response = new stdClass();
+					$response->codigo_evento = TuProyecto::encryptSrcParams([$event->codigo_evento]);
+					$response->id = $event->codigo_evento;
+					$response->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
+					$response->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
+					$response->className = 'available';
+					$response->owner = true;
+					$response->success = true;
+
+					// Commit Transaction
+					DB::commit();
+					return Response::json($response);
+				}catch(\Exception $e){
+				    DB::rollback();
+					Log::error($e->getMessage());
+					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+				}
+			}
+			return Response::json(array('success' => false, 'errors' => $event->errors));
+		}
+		App::abort(404);
+	}
+
+	/**
+	 * Display the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function show($id)
+	{
+		// Filters
+		switch (Input::has('type')) {
+		    case 'encrypt':
+				// Decrypt src-params
+				list($codigo_evento) = TuProyecto::decryptSrcParams($id);
+				if(!$codigo_evento || !is_numeric($codigo_evento)) {
+					App::abort(403);
+		 		}
+		 		$event = Evento::getEvent($codigo_evento);
+		        break;
+		    default:
+				$event = Evento::getUrlEvent($id);
+				break;	
+		}
+
+		if(!$event instanceof Evento) {
+            App::abort(404);
+		}
+
+		if (Request::ajax()) {
+			return Response::json(Evento::buildEvent($event));
+		}
+
+		return View::make('public/calendar/main');
+	}
+
+	/**
+	 * Show the form for editing the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function edit($id)
+	{
+		//
+	}
+
+	/**
+	 * Update the specified resource in storage.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function update($id)
+	{
+		if (Request::ajax()) {
+			// Decrypt src-params
+			list($codigo_evento) = TuProyecto::decryptSrcParams($id);
+			if(!$codigo_evento || !is_numeric($codigo_evento)) {
+				App::abort(403);
+			}
+
+			$event = Evento::find($codigo_evento);
+			if(!$event instanceof Evento) {
+				App::abort(404);
+			}
+
+			$message = '';
+			DB::beginTransaction();
+			try {
+				switch (Input::get('action')) {
+					case 'schedule-mentoring':
+						$message = Evento::scheduleMentoring($event);
+						break;
+					case 'confirm-mentoring':
+						$message = Evento::confirmMentoring($event);
+						break;
+					default:
+						$message = Evento::updateEvent($event);
+
+						// Prepare response
+						$response = new stdClass();
+						$response->id = $event->codigo_evento;
+						$response->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
+						$response->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
+						$response->className = 'available';
+						$response->success = true;
+
+						// Commit Transaction
+						DB::commit();
+						return Response::json($response);
+				}
+
+				// Commit Transaction
+				DB::commit();
+				return Response::json(['success' => true, 'message' => $message]);
+			}catch(\Exception $e){
+			    DB::rollback();
+				Log::error($e->getMessage());
+				return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+			}
+		}
+		App::abort(404);
+	}
+
+	/**
+	 * Remove the specified resource from storage.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function destroy($id)
+	{
+		if (Request::ajax()) {
+			// Decrypt src-params
+			list($codigo_evento) = TuProyecto::decryptSrcParams($id);
+			if(!$codigo_evento || !is_numeric($codigo_evento)) {
+				App::abort(403);
+			}
+			$event = Evento::find($codigo_evento);
+			if(!$event instanceof Evento) {
+				App::abort(404);
+			}
+			// Validate user update event
+			if(Auth::user()->codigo_usuario == $event->codigo_usuario) {
+				DB::beginTransaction();
+				try {
+					// Set removed state
+					Evento::where('codigo_evento', '=', $event->codigo_evento)
+						->update(['codigo_estado' => Estado::getState('removed')]);
+
+					// Update event institution
+					EventoInstitucion::where('codigo_evento', $event->codigo_evento)->where('codigo_institucion', RegistroSesion::getInstitution())
+						->update(['codigo_estado' => Estado::getState('removed')]);
+
+					DB::commit();
+					return Response::json(array('success' => true));
+				}catch(\Exception $e){
+					DB::rollback();
+					Log::error($e->getMessage());
+					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+				}
+			}
+			App::abort(403);
+		}
+    	App::abort(404);
+	}
+}
