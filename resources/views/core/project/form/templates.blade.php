@@ -951,21 +951,21 @@
 						<div class="tablet-4 columns">
 							<div class="row">
 								<div class="small-6 columns">
-									{{ Form::select('codigo_documento', ( ['' => ''] + App\Documento::getDocuments() ), null, ['class' => 'chosen-select-nosearch qq-hide',
+									{!! Form::select('codigo_documento', ( ['' => ''] + App\Documento::getDocuments() ), null, ['class' => 'chosen-select-nosearch qq-hide',
 											'id' => 'codigo_documento',
 											'data-placeholder' => 'Seleccione tipo',
 											'required' => 'required'
 										])
-									}}
+									!!}
 									<span class="label-codigo-documento qq-hide">tipo de documento</span>
 								</div>
 								<div class="small-6 columns">
-									{{ Form::select('codigo_privacidad_contenido', ( ['' => ''] + App\PrivacidadContenido::getPrivaciesContent() ), App\PrivacidadContenido::getPrivacy('private'), ['class' => 'chosen-select-nosearch',
+									{!! Form::select('codigo_privacidad_contenido', ( ['' => ''] + App\PrivacidadContenido::getPrivaciesContent() ), App\PrivacidadContenido::getPrivacy('private'), ['class' => 'chosen-select-nosearch',
 											'id' => 'codigo_privacidad_contenido',
 											'data-placeholder' => 'Seleccione privacidad',
 											'required' => 'required'
 										])
-									}}
+									!!}
 									<span class="label-codigo_privacidad qq-hide">privacidad documento</span>
 								</div>
 							</div>

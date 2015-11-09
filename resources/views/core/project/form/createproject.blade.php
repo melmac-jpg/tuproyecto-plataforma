@@ -7,8 +7,8 @@
 	<div class="content-modal">
 		<div id="content-project-creating" class="row collapse">
 			<div class="small-12 columns">
-				{{ Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-create-project')) }}
-					{{--*/ $stages = EtapaProyecto::getStages(); /*--}}
+				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-create-project')) !!}
+					{{--*/ $stages = App\EtapaProyecto::getStages(); /*--}}
 					@if(isset($stages) && count($stages) > 0)
 					<div class="row">
 						<div class="small-12 columns">
@@ -16,9 +16,9 @@
 							<ul class="small-block-grid-{{count($stages)}} list-stages-check text-center" data-equalizer="stages-equalizer-prj">
 								@foreach ($stages as $stage)
 									<li>
-										{{ Form::radio('codigo_etapa_proyecto', $stage->codigo_etapa_proyecto, true, array(
+										{!! Form::radio('codigo_etapa_proyecto', $stage->codigo_etapa_proyecto, true, array(
 											'id' => "stage-project-{$stage->codigo_etapa_proyecto}"
-										)) }}
+										)) !!}
 										<label for="stage-project-{{$stage->codigo_etapa_proyecto}}" class="check-stage">
 											<div class="item-phase-project" data-equalizer-watch="stages-equalizer-prj">
 												<div class="content-icon-phase">
@@ -39,12 +39,12 @@
 						<div class="small-12 columns">
 							<label for="nombre_proyecto" class="text-center">Nombre de tu emprendimiento</label>
 							<small class="description-field-form text-center">Usa un nombre llamativo, fácil de recordar.</small>
-							{{ Form::text('nombre_proyecto', null, array(
+							{!! Form::text('nombre_proyecto', null, array(
 								'placeholder' => 'Nombre de tu proyecto',
 								'required' => 'required',
 								'data-abide-validator' => 'maxLength',
 								'data-maxlen' => '80'
-							)) }}
+							)) !!}
 						</div>
 					</div>
 
@@ -52,23 +52,23 @@
 						<div class="small-12 columns">
 							<label for="resumen_proyecto" class="text-center">Resumen de tu emprendimiento</label>
 							<small class="description-field-form text-center">Esta es una descripción corta que se usará en la vista previa de tu emprendimiento y en redes sociales</small>
-							{{ Form::textarea('resumen_proyecto', null, array(
+							{!! Form::textarea('resumen_proyecto', null, array(
 								'rows' => '3',
 								'placeholder' => 'Describe aquí tu proyecto',
 								'required' => 'required',
 								'data-abide-validator' => 'maxWords',
 								'data-maxlen' => '200'
-							))}}
+							)) !!}
 						</div>
 					</div>
 
 					<div class="row">
 						<div class="small-12 medium-5 medium-centered columns">
-							{{ Form::submit('Crear', array('class' => 'button medium expand inst-bgcolor inst-color')) }}
+							{!! Form::submit('Crear', array('class' => 'button medium expand inst-bgcolor inst-color')) !!}
 						</div>
 					</div>
-					{{ Form::hidden('codigo_clase_emprendimiento',ClaseEmprendimiento::getClass('entrepreneurship'),array('id'=>'codigo_clase_emprendimiento',"class"=>"form-control")) }}
-				{{ Form::close() }}
+					{!! Form::hidden('codigo_clase_emprendimiento',ClaseEmprendimiento::getClass('entrepreneurship'),array('id'=>'codigo_clase_emprendimiento',"class"=>"form-control")) !!}
+				{!! Form::close() !!}
 			</div>
 		</div>
 	</div>

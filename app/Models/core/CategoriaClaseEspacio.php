@@ -1,6 +1,13 @@
 <?php
 
-class CategoriaClaseEspacio extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+use Cache;
+
+class CategoriaClaseEspacio extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -23,7 +30,7 @@ class CategoriaClaseEspacio extends Eloquent {
             $query = CategoriaClaseEspacio::query();
             $query->select('codigo_categoria_clase_espacio', 'nombre_categoria_clase_espacio');
             $query->orderby('nombre_categoria_clase_espacio', 'asc');
-            return $query->lists('nombre_categoria_clase_espacio', 'codigo_categoria_clase_espacio');  
+            return $query->lists('nombre_categoria_clase_espacio', 'codigo_categoria_clase_espacio')->toArray();  
         });
     }
 
