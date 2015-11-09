@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Request;
-use Redirect;
-
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+
+use Request, Redirect, View;
+
+use App\TerminosCondiciones;
 
 class HomeController extends Controller {
 

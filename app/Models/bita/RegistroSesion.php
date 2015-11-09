@@ -77,6 +77,10 @@ class RegistroSesion extends Model {
 		return Session::get( '_inst_name', Cookie::get('_inst_name') );
 	}
 
+	public static function getInstitutionSlug() {
+		return Session::get( '_inst_slug', Cookie::get('_inst_slug') );
+	}
+
 	public static function getPrivacy() {
 		return Session::get( '_inst_privacy', Cookie::get('_inst_privacy') );
 	}

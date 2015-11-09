@@ -1,8 +1,8 @@
 {{-- Stages --}}
-{{--*/ $stages = EtapaProyecto::getStages(); /*--}}
-{{--*/ $privacy = PrivacidadContenido::getPrivaciesContent(); /*--}}
+{{--*/ $stages = App\EtapaProyecto::getStages(); /*--}}
+{{--*/ $privacy = App\PrivacidadContenido::getPrivaciesContent(); /*--}}
 <script type="text/template" id="stages-formproject-tpl">
-	{{ Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-stages')) }}
+	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-stages')) !!}
 		<div class="row">
 			<div class="small-4 medium-6 columns">
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios</small>
@@ -11,7 +11,7 @@
 				<small class="text-info-form"Última actualización <span class="text-updated-at inst-color-invert"><%- updated_at || '' %></span></small>
 			</div>
 			<div class="small-4 medium-2 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
 
@@ -47,12 +47,12 @@
 				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 </script>
 
 {{-- Bases --}}
 <script type="text/template" id="bases-formproject-tpl">
-	{{ Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-bases')) }}
+	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-bases')) !!}
 		<div class="row">
 			<div class="small-4 medium-6 columns">
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
@@ -61,7 +61,7 @@
 				<small class="text-info-form">Última actualización <span class="text-updated-at inst-color-invert"><%- updated_at || '' %></span></small>
 			</div>
 			<div class="small-4 medium-2 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
 
@@ -151,12 +151,12 @@
 				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 </script>
 
 {{-- Additional --}}
 <script type="text/template" id="additional-formproject-tpl">
-	{{ Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-additional')) }}
+	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-additional')) !!}
 		<div class="row">
 			<div class="small-4 medium-6 columns">
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
@@ -165,7 +165,7 @@
 				<small class="text-info-form">Última actualización <span class="text-updated-at inst-color-invert"><%- updated_at || '' %></span></small>
 			</div>
 			<div class="small-4 medium-2 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
 
@@ -288,7 +288,7 @@
 				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 </script>
 
 {{-- Financing --}}
@@ -345,7 +345,7 @@
 
 {{-- Business model --}}
 <script type="text/template" id="businessmodel-formproject-tpl">
-	{{ Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-businessmodel')) }}
+	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-businessmodel')) !!}
 		<div class="row">
 			<div class="small-4 medium-6 columns">
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
@@ -354,7 +354,7 @@
 				<small class="text-info-form">Última actualización <span class="text-updated-at inst-color-invert"><%- updated_at || '' %></span></small>
 			</div>
 			<div class="small-4 medium-2 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
 
@@ -391,7 +391,7 @@
 				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 </script>
 
 <script type="text/template" id="businessmodel-form-tpl">
@@ -436,7 +436,7 @@
 
 {{-- Audiovisual --}}
 <script type="text/template" id="audiovisual-formproject-tpl">
-	{{ Form::open(array('route' => 'file.temp' , 'id' => "form-audiovisual-project", 'data-abide' => '')) }}
+	{!! Form::open(array('route' => 'file.temp' , 'id' => "form-audiovisual-project", 'data-abide' => '')) !!}
 		<div class="row">
 			<div class="small-4 medium-6 columns">
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
@@ -445,7 +445,7 @@
 				<small class="text-info-form">Última actualización <span class="text-updated-at inst-color-invert"><%- updated_at || '' %></span></small>
 			</div>
 			<div class="small-4 medium-2 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
 
@@ -515,7 +515,7 @@
 				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 </script>
 
 <script type="text/template" id="qq-template-image">
@@ -613,7 +613,7 @@
 </script>
 
 <script type="text/template" id="invite-user-to-project-tpl">
-	{{ Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-team-user')) }}
+	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-team-user')) !!}
 		<div class="row">
 			<div class="small-12 columns">
 				<label>
@@ -648,7 +648,7 @@
 				<input type="submit" value="Invitar" class="button small expand inst-bgcolor inst-color">
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 </script>
 
 {{-- Products --}}
@@ -712,7 +712,7 @@
 </script>
 {{-- edit form products --}}
 <script type="text/template" id="edit-product-project-tpl">
-	{{ Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-product')) }}
+	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-product')) !!}
 
 		<div class="row valign-middle">
 			<div class="small-6 columns">
@@ -809,7 +809,7 @@
 				<input type="submit" value="<%- editable ? 'Editar producto' : 'Crear producto' %>" class="button tiny expand inst-bgcolor inst-color">
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 </script>
 {{-- Template for product image uploader --}}
 <script type="text/template" id="qq-product-img-template">
@@ -861,7 +861,7 @@
 </script>
 {{-- Attachments --}}
 <script type="text/template" id="attachments-formproject-tpl">
-	{{ Form::open(array('route' => 'proyecto.adjunto.index', 'data-abide' => '', 'id' => 'form-project-attachments')) }}
+	{!! Form::open(array('route' => 'proyecto.adjunto.index', 'data-abide' => '', 'id' => 'form-project-attachments')) !!}
 		<div class="row">
 			<div class="small-4 medium-6 columns">
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios</small>
@@ -870,7 +870,7 @@
 				<small class="text-info-form">Última actualización <span class="text-updated-at inst-color-invert"><%- updated_at || '' %></span></small>
 			</div>
 			<div class="small-4 medium-2 columns">
-				{{ Form::submit('Cargar archivos', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Cargar archivos', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
 
@@ -903,7 +903,7 @@
 				{{ Form::submit('Cargar archivos', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 </script>
 
 {{-- Template attachments file uploader --}}
@@ -951,7 +951,7 @@
 						<div class="tablet-4 columns">
 							<div class="row">
 								<div class="small-6 columns">
-									{{ Form::select('codigo_documento', ( ['' => ''] + Documento::getDocuments() ), null, ['class' => 'chosen-select-nosearch qq-hide',
+									{{ Form::select('codigo_documento', ( ['' => ''] + App\Documento::getDocuments() ), null, ['class' => 'chosen-select-nosearch qq-hide',
 											'id' => 'codigo_documento',
 											'data-placeholder' => 'Seleccione tipo',
 											'required' => 'required'
@@ -960,7 +960,7 @@
 									<span class="label-codigo-documento qq-hide">tipo de documento</span>
 								</div>
 								<div class="small-6 columns">
-									{{ Form::select('codigo_privacidad_contenido', ( ['' => ''] + PrivacidadContenido::getPrivaciesContent() ), PrivacidadContenido::getPrivacy('private'), ['class' => 'chosen-select-nosearch',
+									{{ Form::select('codigo_privacidad_contenido', ( ['' => ''] + App\PrivacidadContenido::getPrivaciesContent() ), App\PrivacidadContenido::getPrivacy('private'), ['class' => 'chosen-select-nosearch',
 											'id' => 'codigo_privacidad_contenido',
 											'data-placeholder' => 'Seleccione privacidad',
 											'required' => 'required'

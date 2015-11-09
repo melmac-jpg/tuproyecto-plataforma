@@ -6,14 +6,14 @@
 <head>
 	@include('public.meta')
 
-	{{ HTML::style('css/jquery.ui.min.css') }}
-	{{ HTML::style('css/vendor.min.css') }}
+	{!! HTML::style('css/jquery.ui.min.css') !!}
+	{!! HTML::style('css/vendor.min.css') !!}
 	@if( in_array(Request::segment(1), ['aprende', 'blog', 'marketplace', 'calendario', 'usuario', 'mentoria', 'login', 'register']) )
-		{{ HTML::style('css/application.css') }}
+		{!! HTML::style('css/application.css') !!}
 	@else
-		{{ HTML::style('css/app.css') }}
+		{!! HTML::style('css/app.css') !!}
 	@endif
-	{{ HTML::style('css/institution/'.Cookie::get('_inst_slug').'.css') }}
+	{!! HTML::style('css/institution/'.Cookie::get('_inst_slug').'.css') !!}
 
 	{{-- Woopra --}}
 	@if (Auth::check() && $app->environment('production'))
@@ -21,7 +21,7 @@
 	@endif
 
 	{{-- Modernizr --}}
-	{{ HTML::script('js/vendor/modernizr.min.js') }}
+	{!! HTML::script('js/vendor/modernizr.min.js') !!}
 </head>
 <body>
 	<!--[if lt IE 7]>
@@ -106,7 +106,7 @@
 		</div>
 		@if (Auth::check())
 			{{-- Show verification data layer --}}
-			@if( (Auth::user()->codigo_estado == Estado::getState('confirm')) || empty(Auth::user()->correo_electronico) || (in_array(Session::get('_user_status'), [Estado::getState('pending'), Estado::getState('pendinginstitution')])) || (Session::get('_user_acceptance_terms') === false) )
+			@if( (Auth::user()->codigo_estado == App\Estado::getState('confirm')) || empty(Auth::user()->correo_electronico) || (in_array(Session::get('_user_status'), [App\Estado::getState('pending'), App\Estado::getState('pendinginstitution')])) || (Session::get('_user_acceptance_terms') === false) )
 				@include('core.checkaccount')
 			@endif
 
@@ -127,15 +127,15 @@
 	{{-- jQuery Library--}}
 	{{-- <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> --}}
     {{-- <script>window.jQuery || document.write() )</script> --}}
-    {{ HTML::script('js/vendor/jquery.min.js') }}
+    {!! HTML::script('js/vendor/jquery.min.js') !!}
     <script>window.document.url = "{{ URL::to('/') }}";</script>
     {{-- jQuery UI--}}
-    {{ HTML::script('js/vendor/jquery.ui.min.js') }}
+    {!! HTML::script('js/vendor/jquery.ui.min.js') !!}
 	{{-- Libraries so: foundation, underscore, backbone --}}
-	{{ HTML::script('js/vendor/vendor.min.js') }}
+	{!! HTML::script('js/vendor/vendor.min.js') !!}
 	{{-- Chosen jQuery Plugin --}}
 	{{-- {{ HTML::script('js/vendor/chosen.jquery.js') }} --}}
-	{{ HTML::script('js/app.min.js') }}
+	{!! HTML::script('js/app.min.js') !!}
 
 	{{-- Facebook SDK --}}
 	@include('public.initfacebook')

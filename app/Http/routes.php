@@ -40,11 +40,11 @@ Route::get('register', array('as' => 'register', 'uses' => 'AuthController@regis
 | Secure Routes Application
 |--------------------------------------------------------------------------
 */
+Route::get('/', array('as' => 'home', 'uses' => 'HomeController@index'));
+
 Route::group(array('before' => 'auth'), function()
 {
 	Route::get('logout', array('as' => 'logout', 'uses' => 'AuthController@logOut'));
-	Route::get('/', array('as' => 'home', 'uses' => 'HomeController@index'));
-
 	/*
 	| Prefix Muro
 	*/

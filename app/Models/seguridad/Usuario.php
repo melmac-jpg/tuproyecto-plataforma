@@ -533,26 +533,26 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 
 	public function institucion()
     {
-        return $this->hasOne('Institucion', 'codigo_institucion', 'codigo_institucion');
+        return $this->hasOne('App\Institucion', 'codigo_institucion', 'codigo_institucion');
    	}
 
    	public function ciudad()
     {
-        return $this->hasOne('Ciudad', 'codigo_ciudad', 'codigo_ciudad');
+        return $this->hasOne('App\Ciudad', 'codigo_ciudad', 'codigo_ciudad');
    	}
 
    	public function especialidades()
     {
-        return $this->hasMany('EspecialidadUsuario','codigo_usuario','codigo_usuario');
+        return $this->hasMany('App\EspecialidadUsuario','codigo_usuario','codigo_usuario');
     }
 
     public function razones()
     {
-        return $this->hasMany('RazonRegistroUsuario','codigo_usuario','codigo_usuario');
+        return $this->hasMany('App\RazonRegistroUsuario','codigo_usuario','codigo_usuario');
     }
 
     public function intereses()
     {
-        return $this->hasMany('SectorInteresUsuario','codigo_usuario','codigo_usuario');
+        return $this->hasMany('App\SectorInteresUsuario','codigo_usuario','codigo_usuario');
     }
 }

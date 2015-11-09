@@ -5,9 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, View, Auth;
+use Request, Redirect, View, Auth, Input, Lang;
 
-use App\Institucion, App\RegistroSesion;
+use App\Usuario, App\Institucion, App\UsuarioInstitucion, App\RegistroSesion, App\Estado;
 
 class AuthController extends Controller {
 
@@ -243,7 +243,7 @@ class AuthController extends Controller {
 	public function logOut()
 	{
 		Auth::logout();
-		return Redirect::to(Cookie::get('_inst_slug'));
+		return Redirect::to(RegistroSesion::getInstitutionSlug());
 	}
 
 	public function language($lang)

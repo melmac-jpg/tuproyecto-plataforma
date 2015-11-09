@@ -6,7 +6,7 @@
 		@foreach ($lastArticles as $article)
 		<li data-equalizer-watch>
 			<a href="{{ URL::route('blog.categoria.articulo', array($article->url_tipo_contenido, $article->url_contenido)) }}" title="{{ $article->nombre_contenido }}">
-				{{ HTML::image($article->imagen_contenido, $article->nombre_contenido) }}
+				{!! HTML::image($article->imagen_contenido, $article->nombre_contenido) !!}
 			</a>
 		</li>
 		@endforeach

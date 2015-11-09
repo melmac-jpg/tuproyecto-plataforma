@@ -24,7 +24,7 @@
 
 				<div class="row">
 					<div class="large-7 columns">
-						{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-post-wall') ) }}
+						{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-post-wall') ) !!}
 
 
 							<div class="row collapse tool-sub-section">
@@ -32,7 +32,7 @@
 									<div class="block-tool-section textarea-post clearfix">
 										<div class="row">
 											<div class="small-12 columns wrap-texteditor-post">
-												{{ Form::textarea('texto_muro', null,
+												{!! Form::textarea('texto_muro', null,
 													array(
 														'class' => 'wysiwyg-postwall',
 														'placeholder' => 'Comparte algo con nuestra comunidad.',
@@ -41,7 +41,7 @@
 														'cols' => '50',
 														'rows' => '2'
 													))
-												}}
+												!!}
 												{{-- <small class="error">El campo esta vació o tiene muy pocos caracteres</small> --}}
 											</div>
 										</div>
@@ -56,12 +56,12 @@
 											</a>
 										</li> --}}
 										<li>
-											{{ Form::submit('Publicar', array('class' => 'button tiny expand')) }}
+											{!! Form::submit('Publicar', array('class' => 'button tiny expand')) !!}
 										</li>
 									</ul>
 								</div>
 							</div>
-						{{ Form::close() }}
+						{!! Form::close() !!}
 					</div>
 
 					<div class="large-3 columns">
@@ -74,7 +74,7 @@
 						{{-- Social include --}}
 						{{-- @include('public/social') --}}
 						<div class="content-search-form inst-bgcolor inst-color">
-							{{ Form::open( array('action' => null, 'id' => 'search-form-wall') ) }}
+							{!! Form::open( array('action' => null, 'id' => 'search-form-wall') ) !!}
 								<div class="row collapse">
 									{{-- <div class="large-3 columns">
 										{{ Form::label('txt_search', 'Búsqueda', array('class' => 'left inline')) }}
@@ -83,7 +83,7 @@
 									<div class="large-12 columns">
 										<div class="row collapse">
 											<div class="large-9 columns">
-												{{ Form::text('filter', '', array('placeholder' => 'Búsqueda...')) }}
+												{!! Form::text('filter', '', array('placeholder' => 'Búsqueda...')) !!}
 											</div>
 											<div class="large-3 columns">
 												<button class="postfix btn-search">
@@ -93,7 +93,7 @@
 										</div>
 									</div>
 								</div>
-							{{ Form::close() }}
+							{!! Form::close() !!}
 						</div>
 					</div>
 				</div>
@@ -149,10 +149,10 @@
 						<div id="wrapper-preview-post"></div>
 						<div id="wall-submenu-filter" class="title-section text-center">
 							<dl class="top-sub-nav text-left">
-								<dd class="active">{{ HTML::link('#all', 'Todos') }}</dd>
+								<dd class="active">{!! HTML::link('#all', 'Todos') !!}</dd>
 								{{-- <dd>{{ HTML::link('#institution', 'Mi Institución') }}</dd>
 								<dd>{{ HTML::link('#friends', 'Mi Red') }}</dd> --}}
-								<dd>{{ HTML::link('#important', 'Destacados') }}</dd>
+								<dd>{!! HTML::link('#important', 'Destacados') !!}</dd>
 							</dl>
 						</div>
 						@include('public.noresults')

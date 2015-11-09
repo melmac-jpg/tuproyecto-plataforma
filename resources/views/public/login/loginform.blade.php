@@ -36,7 +36,7 @@
 		@if(Session::has('login_error'))
 			<div data-alert class="alert-box-tp alert" style="display:block">
 				<i class="icon-alert"></i>
-				<span>{{ Session::get('login_error') }}</span>
+				<span>{!! Session::get('login_error') !!}</span>
 				<a href="#" class="close">&times;</a>
 			</div>
 		@endif

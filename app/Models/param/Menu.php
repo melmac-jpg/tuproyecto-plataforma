@@ -32,7 +32,7 @@ class Menu extends Model {
     		$query->where('menu_institucion.codigo_institucion', RegistroSesion::getInstitution());
     		$query->where('menu.codigo_tipo_menu', $type);
             $query->orderby('codigo_modulo','asc');
-            return $query->lists('codigo_modulo');      
+            return $query->lists('codigo_modulo')->toArray();      
         });
 	}
 

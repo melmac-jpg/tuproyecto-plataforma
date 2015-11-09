@@ -367,13 +367,13 @@
 
 {{-- form event create --}}
 <script type="text/template" id="create-calendar-event-tpl">
-	{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-calendar-event') ) }}
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-calendar-event') ) !!}
 		<div class="row">
 			<div class="small-12 columns">
 				<label>Tipo</label>
 				<select name="codigo_tipo_evento" class="chosen-select-deselect choice-filter-events type-event-calendar" required data-placeholder="Tipo evento">
 					<option value=""></option>
-					@foreach( TipoEvento::getTypes('user') as $key => $value)
+					@foreach( App\TipoEvento::getTypes('user') as $key => $value)
 						<option value="{{ $key }}" <%- codigo_tipo_evento == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 					@endforeach
 				</select>
@@ -394,7 +394,7 @@
 				<label>Ciudad</label>
 				<select name="codigo_ciudad" class="chosen-select-deselect" required data-placeholder="Seleccione una ciudad">
 					<option value=""></option>
-					@foreach( Ciudad::getCitiesList() as $key => $value)
+					@foreach( App\Ciudad::getCitiesList() as $key => $value)
 						<option value="{{ $key }}" <%- codigo_ciudad == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 					@endforeach
 				</select>
@@ -426,13 +426,13 @@
 				<input class="button tiny expand inst-bgcolor inst-color" value="<%- (_.isUndefined(typeof(codigo_evento)) || _.isNull(codigo_evento)) ? 'Crear': 'Editar' %>" type="submit">
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 </script>
 
 {{-- modal confirm event mentoring --}}
 <script type="text/template" id="confirm-mentoring-schedule-tpl">
 	<div class="content-confirm-mentoring">
-		{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-confirm-mentoring') ) }}
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-confirm-mentoring') ) !!}
 				<div class="row">
 					<div class="small-12 columns">
 						<ul class="no-bullet">
@@ -510,7 +510,7 @@
 						</div>
 					<% } %>
 				</div>
-		{{ Form::close() }}
+		{!! Form::close() !!}
 	</div>
 </script>
 
