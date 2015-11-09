@@ -2,7 +2,7 @@
   "name": "tuproyecto-frontend",
   "version": "1.0.0",
   "main": "Gulpfile.js",
-  "description": "aplicacion front-end de TuProyecto.co",
+  "description": "aplicación front-end de TuProyecto.co",
   "bugs": {
     "url": "https://github.com/krobing/tuproyecto-frontend/issues"
   },

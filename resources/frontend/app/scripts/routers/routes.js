@@ -153,7 +153,7 @@ app || (app = {});
             var config = { pushState: true };
 
             if( document.domain.search("localhost") != '-1' )
-                config.root = '/redtuproyecto/public/';
+                config.root = '/plataforma/public/';
 
             Backbone.history.start( config );
 
@@ -299,7 +299,6 @@ app || (app = {});
         * Init Main Wall
         */
         getWallMain: function () {
-
             this.wallPostListView = new app.WallPostListView( {collection: this.wallPostList} );
         },
 

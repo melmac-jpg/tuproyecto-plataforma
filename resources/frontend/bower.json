@@ -19,6 +19,7 @@
     "jquery.tagsinput": "~1.3.5",
     "jquery.ui": "~1.11.2",
     "mdi": "~1.2.65",
+    "modernizr": "~3.2.0",
     "moment": "~2.10.6",
     "perfect-scrollbar": "~0.6.4",
     "slick.js": "~1.4.1",

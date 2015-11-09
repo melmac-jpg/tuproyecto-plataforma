@@ -1,6 +1,13 @@
 <?php
 
-class TipoEventoController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+use Request;
+
+class TipoEventoController extends Controller {
 
     /**
      * Instantiate a new TipoEventoController instance.
