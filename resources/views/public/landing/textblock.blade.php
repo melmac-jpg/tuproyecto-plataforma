@@ -4,8 +4,8 @@
 			<h2>{{{ $parameters["title_$bloque"] }}}</h2>
 		</div>
 	@endif
-	<div class="md-wrapper">
-		<div class="text-description-land text-center landing-color-primary">
+	<div class="md-wrapper landing-color-primary">
+		<div class="text-description-land text-center">
 			@if(isset($parameters["imagen_$bloque"]))
 				{!! HTML::image($parameters["imagen_$bloque"], 'alt', array('class' => 'image-section-land')) !!}
 			@endif
