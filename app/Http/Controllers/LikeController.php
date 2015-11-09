@@ -1,13 +1,23 @@
 <?php
 
-class LikeController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+
+use Request, Response, Input, DB, Auth, Lang;
+
+use TuProyecto;
+
+use App\Like, App\Estado, App\PuntoUsuario;
+
+class LikeController extends Controller {
 
     /**
      * Instantiate a new LikeController instance.
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['on' => ['post','destroy','index']]);
+        // $this->middleware('csrf', ['on' => ['post','destroy','index']]);
     }
 
 	/**

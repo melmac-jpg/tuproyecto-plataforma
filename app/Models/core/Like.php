@@ -1,6 +1,15 @@
 <?php
 
-class Like extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+use Input, Auth, Lang, DB;
+
+use TuProyecto;
+
+class Like extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -71,7 +80,7 @@ class Like extends Eloquent {
    		}
 
    		if(Input::has('offset') && Input::has('limit')) {
-	   		$response = new stdClass();
+	   		$response = new \stdClass();
 			$response->total_entries = $total_entries;
 			$response->items = $likes;
 	   		return $response;
@@ -84,7 +93,7 @@ class Like extends Eloquent {
 	 */
    	public static function buildLike($like)
    	{
-		$object = new stdClass();
+		$object = new \stdClass();
 		$object->codigo_like = $like->codigo_like;
 		$object->codigo_usuario = $like->codigo_usuario;
 		$object->fecha_like = $like->fecha_like;
@@ -109,7 +118,7 @@ class Like extends Eloquent {
 	 */
    	public static function getResourceLike($id_recurso, $codigo_recurso_modulo)
    	{
-		$object = new stdClass();
+		$object = new \stdClass();
    		$object->gamification_class = null;
 		$object->resource = null;
 

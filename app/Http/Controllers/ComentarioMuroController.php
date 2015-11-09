@@ -1,13 +1,21 @@
 <?php
 
-class ComentarioMuroController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+
+use Request, Response, Input;
+
+use App\Muro, App\ComentarioMuro;
+
+class ComentarioMuroController extends Controller {
 
     /**
      * Instantiate a new ComentarioMuroController instance.
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', array('on' => 'post'));
+        // $this->beforeFilter('csrf', array('on' => 'post'));
     }
 
 	/**
