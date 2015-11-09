@@ -42,7 +42,7 @@ Route::get('register', array('as' => 'register', 'uses' => 'AuthController@regis
 */
 Route::get('/', array('as' => 'home', 'uses' => 'HomeController@index'));
 
-Route::group(array('before' => 'auth'), function()
+Route::group(['middleware' => 'auth'], function()
 {
 	Route::get('logout', array('as' => 'logout', 'uses' => 'AuthController@logOut'));
 	/*

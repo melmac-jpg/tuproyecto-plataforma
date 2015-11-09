@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Redirect, View;
+use Request, Redirect, View, Input, Response;
+
+use TuProyecto;
 
 use App\TerminosCondiciones;
 

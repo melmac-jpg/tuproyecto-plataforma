@@ -1,6 +1,11 @@
 <?php
 
-class TipoAdjunto extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+class TipoAdjunto extends Model {
 
     protected $table = 'core.tipo_adjunto';
 
