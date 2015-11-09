@@ -83,7 +83,7 @@
                 <img src="" id="image-project-tocrop" class="image-to-crop" alt="" />
             </div>
 
-            {{ Form::open(array('route' => null, 'id' => "form-project-crop")) }}
+            {!! Form::open(array('route' => null, 'id' => "form-project-crop")) !!}
                 <input type="hidden" id="crop_type" name="crop_type" />
                 <input type="hidden" id="file_name" name="file_name" />
                 <input type="hidden" id="file_type" name="file_type" />
@@ -97,7 +97,7 @@
                         <button type="submit" class="button expand tiny">Confirmar</button>
                     </div>
                 </div>
-            {{ Form::close() }}
+            {!! Form::close() !!}
         </div>
     </div>
 
