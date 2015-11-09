@@ -241,7 +241,7 @@ class Institucion extends Model {
 
 	public static function color($codigo_institucion)
     {
-    	$colors = Cookie::get('_inst_colors');
+    	$colors = RegistroSesion::getColors();
     	return isset($colors[$codigo_institucion]) ? $colors[$codigo_institucion] : Config::get('tuproyecto.color');
     }
 
