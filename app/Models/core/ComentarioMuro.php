@@ -5,9 +5,9 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use Validator;
+use Validator, DB, URL, Lang;
 
-use TuProyecto;
+use TuProyecto, SendEmail;
 
 class ComentarioMuro extends Model {
 

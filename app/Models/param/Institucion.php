@@ -144,7 +144,7 @@ class Institucion extends Model {
 		file_put_contents($file, $string_css);
 	}
 
-	public static function compileStyle(Institucion $institution)
+	public static function compileStyle($institution)
 	{
         $scss_compiler = new scssc();
         $scss_compiler->setFormatter('scss_formatter_compressed');
@@ -251,11 +251,11 @@ class Institucion extends Model {
 
 	public function parametros()
     {
-        return $this->hasMany('ParametroInstitucion','codigo_institucion','codigo_institucion');
+        return $this->hasMany('App\ParametroInstitucion','codigo_institucion','codigo_institucion');
     }
 
     public function metas()
     {
-        return $this->hasMany('MetaInstitucion','codigo_institucion','codigo_institucion');
+        return $this->hasMany('App\MetaInstitucion','codigo_institucion','codigo_institucion');
     }
 }

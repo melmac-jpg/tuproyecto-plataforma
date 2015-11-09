@@ -5,6 +5,8 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Contracts\Auth\Guard;
 
+use App\RegistroSesion, App\Institucion;
+
 class Authenticate
 {
     /**
@@ -38,10 +40,12 @@ class Authenticate
             if ($request->ajax()) {
                 return response('Unauthorized.', 401);
             } else {
-                return redirect()->guest('login');
+                if( RegistroSesion::getInstitutionSlug() ) {
+                    return redirect()->guest( RegistroSesion::getInstitutionSlug() );
+                }
+                return redirect()->guest( Institucion::getInstitutionHost() );
             }
         }
-
         return $next($request);
     }
 }
