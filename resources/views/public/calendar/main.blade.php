@@ -22,7 +22,7 @@
 									{{Form::select("city",['' => ''] + Ciudad::getCitiesList(),null, ['class'=>'chosen-select-deselect choice-filter-events', 'id'=>'filter-events-city', 'data-placeholder' => "Seleccione una ciudad"] )}}
 								</div>
 								<div class="small-3 columns">
-									{{Form::select("category",['' => ''] + TipoEvento::getTypes(),null, ['class'=>'chosen-select-deselect choice-filter-events', 'id'=>'filter-events-category', 'data-placeholder' => "Seleccione una categoria"] )}}
+									{{Form::select("category",['' => ''] + App\TipoEvento::getTypes(),null, ['class'=>'chosen-select-deselect choice-filter-events', 'id'=>'filter-events-category', 'data-placeholder' => "Seleccione una categoria"] )}}
 								</div>
 							</div>
 						{{ Form::close() }}

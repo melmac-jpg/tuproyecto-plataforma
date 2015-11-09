@@ -46,7 +46,7 @@ module.exports = function(grunt) {
 			},
 			app: {
 				files: {
-					 '../../public/js/vendor/modernizr.min.js': ['./app/libs/modernizr/src/Modernizr.js'],
+					 '../../public/js/vendor/modernizr.min.js': ['./app/libs/foundation/js/vendor/modernizr.js'],
 					 '../../public/js/vendor/jquery.ui.min.js' : [
 					 		'./app/libs/jquery.ui/ui/core.js',
 					 		'./app/libs/jquery.ui/ui/widget.js',
@@ -57,8 +57,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/jquery.ui/ui/resizable.js',
 					 		'./app/libs/jquery.ui/ui/position.js',
 					 		'./app/libs/jquery.ui/ui/effect.js',
-					 		'./app/libs/jquery.ui/ui/autocomplete.js
-					 		',
+					 		'./app/libs/jquery.ui/ui/autocomplete.js',
 						 	'./app/libs/jquery.ui/ui/dialog.js'
 						],
 					 '../../public/js/vendor/vendor.min.js': [

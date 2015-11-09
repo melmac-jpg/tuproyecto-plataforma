@@ -26,7 +26,7 @@ gulp.task('compress:vendorlanding', function () {
 						])
 				.pipe( concat('vendor-landing.min.js') )
 				.pipe( uglify() )
-				.pipe( gulp.dest('../public/js/vendor') );
+				.pipe( gulp.dest('../../public/js/vendor') );
 });
 // compress javascript landing
 gulp.task('compress:landing', ['compress:vendorlanding'], function () {
@@ -42,7 +42,7 @@ gulp.task('compress:landing', ['compress:vendorlanding'], function () {
 					mangle: true,
 					compress: false
 				}))
-				.pipe( gulp.dest('../public/js') )
+				.pipe( gulp.dest('../../public/js') )
 				.pipe( livereload() );
 });
 
@@ -50,7 +50,7 @@ gulp.task('compress:landing', ['compress:vendorlanding'], function () {
 gulp.task('modernizr', function () {
 	return gulp.src('./app/libs/modernizr/modernizr.js')
 				.pipe( uglify() )
-				.pipe( gulp.dest('../public/js/vendor') );
+				.pipe( gulp.dest('../../public/js/vendor') );
 });
 // compress jquery-ui
 gulp.task('compress:jqueryui', function () {
@@ -69,7 +69,7 @@ gulp.task('compress:jqueryui', function () {
 						])
 				.pipe( concat('jquery.ui.min.js') )
 				.pipe( uglify() )
-				.pipe( gulp.dest('../public/js/vendor') );
+				.pipe( gulp.dest('../../public/js/vendor') );
 });
 // compress javascript libraries
 gulp.task('compress:vendor', function() {
@@ -101,7 +101,7 @@ gulp.task('compress:vendor', function() {
 						])
 				.pipe( concat('vendor.min.js') )
 				.pipe( uglify({mangle: false}) )
-				.pipe( gulp.dest('../public/js/vendor') );
+				.pipe( gulp.dest('../../public/js/vendor') );
 });
 // compress javascript application
 gulp.task('compress:app', ['modernizr','compress:jqueryui','compress:vendor'], function() {
@@ -317,7 +317,7 @@ gulp.task('compress:app', ['modernizr','compress:jqueryui','compress:vendor'], f
 					mangle: false,
 					compress: false
 				}))
-				.pipe( gulp.dest('../public/js') )
+				.pipe( gulp.dest('../../public/js') )
 				.pipe( livereload() );
 });
 
@@ -334,10 +334,10 @@ gulp.task('compass', function () {
 				style: 'compressed',
 				// config_file: './config.rb',
 				project: __dirname,
-				css: '../public/css',
+				css: '../../public/css',
 				font: 'fonts',
 				sass: './app/scss',
-				javascript: '../public/js',
+				javascript: '../../public/js',
 				import_path: [ './app/libs/foundation/scss', './app/libs/fontawesome/scss', './app/libs/', /*'./app/libs/chosen/sass',*/ './app/libs/slick.js/slick' ]
 			}))
 			.on('error', function(error) {
@@ -346,7 +346,7 @@ gulp.task('compass', function () {
 				this.emit('end');
 			})
 			.pipe( minifyCss() )
-			.pipe( gulp.dest('../public/css') )
+			.pipe( gulp.dest('../../public/css') )
 			.pipe( livereload() );
 });
 
@@ -357,7 +357,7 @@ gulp.task('css-jqueryui', function() {
 							])
 				.pipe( minifyCss({compatibility: 'ie8'}) )
 				.pipe( concat('jquery.ui.min.css') )
-				.pipe( gulp.dest('../public/css') );
+				.pipe( gulp.dest('../../public/css') );
 });
 // Minify css files
 gulp.task('minify-css', function() {
@@ -380,38 +380,38 @@ gulp.task('minify-css', function() {
 							])
 				.pipe( minifyCss({compatibility: 'ie8'}) )
 				.pipe( concat('vendor.min.css') )
-				.pipe( gulp.dest('../public/css') );
+				.pipe( gulp.dest('../../public/css') );
 });
 
 // copying
 gulp.task('copy', function () {
 	//move jQuery file to public/js/vendor/ directory
 	gulp.src( ['./app/libs/jquery/dist/jquery.min.js'] )
-			.pipe( gulp.dest('../public/js/vendor/') );
+			.pipe( gulp.dest('../../public/js/vendor/') );
 
 	// move awesome fonts to public/css/ directory
 	gulp.src( ['./app/libs/fontawesome/fonts/**'] )
-			.pipe( gulp.dest('../public/css/') );
+			.pipe( gulp.dest('../../public/css/') );
 
 	// move slick fonts to public/css/ directory
 	gulp.src( ['./app/libs/slick.js/slick/fonts/**'] )
-			.pipe( gulp.dest('../public/css/') );
+			.pipe( gulp.dest('../../public/css/') );
 
 	// move slick fonts to public/css/ directory
 	gulp.src( ['./app/libs/mdi/fonts/**'] )
-			.pipe( gulp.dest('../public/css/fonts/') );
+			.pipe( gulp.dest('../../public/css/fonts/') );
 
 	// move slick fonts to public/css/ directory
 	gulp.src( ['./app/libs/chosen/**.png'] )
-			.pipe( gulp.dest('../public/img/') );
+			.pipe( gulp.dest('../../public/img/') );
 
 	// move slick fonts to public/css/ directory
 	gulp.src( ['./app/libs/slick.js/slick/**.+(png|gif)'] )
-			.pipe( gulp.dest('../public/img/') );
+			.pipe( gulp.dest('../../public/img/') );
 
 	// move slick fonts to public/css/ directory
 	gulp.src( ['./app/libs/fine-uploader/client/placeholders/**.+(png|gif)'] )
-			.pipe( gulp.dest('../public/img/') );
+			.pipe( gulp.dest('../../public/img/') );
 });
 
 // compiler coffee script on chosen
@@ -423,7 +423,7 @@ gulp.task('coffee:chosen', function() {
 					])
 			.pipe( coffee({bare: true}) )
 			.pipe( concat('chosen.jquery.js') )
-			.pipe( gulp.dest('../public/js/vendor') )
+			.pipe( gulp.dest('../../public/js/vendor') )
 });
 
 // watcher task of other tasks

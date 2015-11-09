@@ -299,7 +299,6 @@ app || (app = {});
         * Init Main Wall
         */
         getWallMain: function () {
-
             this.wallPostListView = new app.WallPostListView( {collection: this.wallPostList} );
         },
 

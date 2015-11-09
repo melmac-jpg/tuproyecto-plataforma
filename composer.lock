@@ -4,8 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
-    "hash": "0610b5b7910e95ded269502202954bfe",
-    "content-hash": "3ad9d9b9a489ceadc38294a2647f31ca",
+    "hash": "a716019486bbef4c5c49a3bcd39adc3a",
     "packages": [
         {
             "name": "classpreloader/classpreloader",
