@@ -46,7 +46,7 @@ module.exports = function(grunt) {
 			},
 			app: {
 				files: {
-					 '../../public/js/vendor/modernizr.min.js': ['./app/libs/modernizr/src/*.js'],
+					 '../../public/js/vendor/modernizr.min.js': ['./app/libs/foundation/js/vendor/modernizr.js'],
 					 '../../public/js/vendor/jquery.ui.min.js' : [
 					 		'./app/libs/jquery.ui/ui/core.js',
 					 		'./app/libs/jquery.ui/ui/widget.js',
