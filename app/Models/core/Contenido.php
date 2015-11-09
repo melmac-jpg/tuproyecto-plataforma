@@ -5,6 +5,11 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
+use TuProyecto;
+
+use DB, Input, Auth, Cookie;
+
+
 class Contenido extends Model {
 
 	/**

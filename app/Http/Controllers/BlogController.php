@@ -1,6 +1,15 @@
 <?php
 
-class BlogController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+use Request, View, Response, Auth;
+
+use App\Contenido, App\TipoContenido;
+
+class BlogController extends Controller {
 
     /**
      * Instantiate a new BlogController instance.

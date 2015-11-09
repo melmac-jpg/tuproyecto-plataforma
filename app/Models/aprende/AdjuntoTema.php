@@ -1,6 +1,10 @@
 <?php
+namespace App;
 
-class AdjuntoTema extends Eloquent {
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+class AdjuntoTema extends Model {
 	/**
 	 * The database table used by the model.
 	 *
