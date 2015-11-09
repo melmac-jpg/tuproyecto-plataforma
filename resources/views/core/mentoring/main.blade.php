@@ -119,7 +119,7 @@
 								<li>
 									<select name="theme" class="chosen-select-deselect change-choice" data-placeholder="Tema">
 										<option value=""></option>
-										@foreach( TemaMentoria::getThemes() as $key => $value)
+										@foreach( App\TemaMentoria::getThemes() as $key => $value)
 											<option value="{{ $key }}" <%- dataFilter.theme == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
 										@endforeach
 									</select>
@@ -128,7 +128,7 @@
 									<li>
 										<select name="project" class="chosen-select-deselect change-choice" data-placeholder="Proyecto">
 											<option value=""></option>
-											@foreach( Proyecto::getProyectsUser() as $key => $value)
+											@foreach( App\Proyecto::getProyectsUser() as $key => $value)
 												<option value="{{ $key }}" <%- dataFilter.project == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
 											@endforeach
 										</select>
@@ -137,7 +137,7 @@
 									<li>
 										<select name="stage" class="chosen-select-deselect change-choice" data-placeholder="Etapa">
 											<option value=""></option>
-											@foreach( EtapaProyecto::getStagesList() as $key => $value)
+											@foreach( App\EtapaProyecto::getStagesList() as $key => $value)
 												<option value="{{ $key }}" <%- dataFilter.stage == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
 											@endforeach
 										</select>
@@ -145,7 +145,7 @@
 									<li>
 										<select name="city" class="chosen-select-deselect change-choice" data-placeholder="Ciudad">
 											<option value=""></option>
-											@foreach( Ciudad::getCitiesList() as $key => $value)
+											@foreach( App\Ciudad::getCitiesList() as $key => $value)
 												<option value="{{ $key }}" <%- dataFilter.city == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
 											@endforeach
 										</select>

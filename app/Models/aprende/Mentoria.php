@@ -1,6 +1,15 @@
 <?php
 
-class Mentoria extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+use TuProyecto;
+
+use DB, Input, Auth, Config, Validator;
+
+class Mentoria extends Model {
 	/**
 	 * The database table used by the model.
 	 *
@@ -196,7 +205,7 @@ class Mentoria extends Eloquent {
 		$objectives = [];
 		if(count($dataobjectives) > 0) {
 			foreach ($dataobjectives as $objective) {
-				$objetivo = new stdClass();
+				$objetivo = new App\stdClass();
 				$objetivo->descripcion_objetivo_mentoria = $objective->descripcion_objetivo_mentoria;
 				$objectives[] = $objetivo;
 			}
@@ -232,7 +241,7 @@ class Mentoria extends Eloquent {
 		$objectives = [];
 		if(count($dataobjectives) > 0) {
 			foreach ($dataobjectives as $objective) {
-				$objetivo = new stdClass();
+				$objetivo = new App\stdClass();
 				$objetivo->descripcion_objetivo_mentoria = $objective->descripcion_objetivo_mentoria;
 				$objectives[] = $objetivo;
 			}
@@ -342,7 +351,7 @@ class Mentoria extends Eloquent {
 
 	 	if(count($data) > 0) {
 			foreach ($data as $project) {
-				$object = new stdClass();
+				$object = new App\stdClass();
 				$object->key = TuProyecto::encryptSrcParams([$project->key]);
 				$object->value = $project->value;
 				$projects[] = $object;
@@ -356,16 +365,16 @@ class Mentoria extends Eloquent {
 	*/
 	public function usuario()
     {
-        return $this->hasOne('Usuario','codigo_usuario','codigo_usuario');
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
 
     public function estado()
     {
-        return $this->hasOne('Estado','codigo_estado','codigo_estado');
+        return $this->hasOne('App\Estado','codigo_estado','codigo_estado');
     }
 
    	public function objetivos()
     {
-        return $this->hasMany('ObjetivoMentoria', 'codigo_mentoria', 'codigo_mentoria');
+        return $this->hasMany('App\ObjetivoMentoria', 'codigo_mentoria', 'codigo_mentoria');
     }
 }

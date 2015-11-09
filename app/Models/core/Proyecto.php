@@ -1,4 +1,7 @@
 <?php
+namespace App;
+
+use DB, Auth;
 
 class Proyecto extends BaseModel {
 
