@@ -36,7 +36,7 @@ class PrivacidadContenido extends Model {
             $query = PrivacidadContenido::query();
             $query->select('codigo_privacidad_contenido', 'nombre_privacidad_contenido');
             $query->orderby('nombre_privacidad_contenido', 'asc');
-            return $query->lists('nombre_privacidad_contenido', 'codigo_privacidad_contenido');  
+            return $query->lists('nombre_privacidad_contenido', 'codigo_privacidad_contenido')->toArray();  
         });
     }
 }

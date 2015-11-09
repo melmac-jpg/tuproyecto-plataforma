@@ -32,8 +32,7 @@ class Documento extends Model {
             $query->where('codigo_institucion', RegistroSesion::getInstitution());
             $query->where('codigo_estado', Estado::getState('active'));
             $query->orderby('nombre_documento','asc');
-            return $query->lists('nombre_documento', 'codigo_documento');  
+            return $query->lists('nombre_documento', 'codigo_documento')->toArray();  
         });
-
     }
 }
