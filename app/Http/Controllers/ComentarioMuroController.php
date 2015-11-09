@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 
-use Request, Response, Input;
+use Request, Response, Input, DB, Auth;
 
-use App\Muro, App\ComentarioMuro;
+use App\Muro, App\Comentario, App\ComentarioMuro, App\Estado;
 
 class ComentarioMuroController extends Controller {
 

@@ -5,6 +5,10 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
+use Validator;
+
+use TuProyecto;
+
 class ComentarioMuro extends Model {
 
 	/**
@@ -51,7 +55,7 @@ class ComentarioMuro extends Model {
 	 */
    	public static function buildComment($comment)
    	{
-		$object = new stdClass();
+		$object = new \stdClass();
 		$object->codigo_muro = $comment->codigo_muro;
 		$object->codigo_comentario = $comment->codigo_comentario;
 		$object->texto_comentario = $comment->texto_comentario;
