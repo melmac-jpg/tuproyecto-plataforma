@@ -1,6 +1,15 @@
 <?php
 
-class AprendeController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+use Request, View;
+
+use App\Curso, App\CategoriaCurso, App\InscripcionCurso;
+
+class AprendeController extends Controller {
 
 	/**
      * Instantiate a new ProyectoController instance.

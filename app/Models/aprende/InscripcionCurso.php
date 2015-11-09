@@ -1,6 +1,11 @@
 <?php
 
-class InscripcionCurso extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+class InscripcionCurso extends Model {
 	/**
 	 * The database table used by the model.
 	 *
