@@ -1,6 +1,15 @@
 <?php
 
-class TemaCursoController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+use Request, View, Response, Auth, Input;
+
+use App\Curso, App\TemaCurso;
+
+class TemaCursoController extends Controller {
 
 	/**
 	 * Display a listing of the resource.

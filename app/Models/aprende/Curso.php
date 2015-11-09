@@ -5,6 +5,10 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
+use TuProyecto;
+
+use DB, Input, Auth, Cookie;
+
 class Curso extends Model {
 
 	/**
@@ -120,7 +124,7 @@ class Curso extends Model {
 
 		if(count($data) > 0) {
 			foreach ($data as $course) {
-				$curso = new stdClass();
+				$curso = new \stdClass();
 				$curso->codigo_curso = $course->codigo_curso;
 				$curso->nombre_curso = $course->nombre_curso;
 				$curso->descripcion_curso = $course->descripcion_curso;
@@ -137,7 +141,7 @@ class Curso extends Model {
 			}
 		}
 
-		$response = new stdClass();
+		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $courses;
    		return $response;
@@ -148,7 +152,7 @@ class Curso extends Model {
 	*/
    	public static function buildCourse($course)
    	{
-		$object = new stdClass();
+		$object = new \stdClass();
 		$object->codigo_curso = TuProyecto::encryptSrcParams([$course->codigo_curso]);
 		$object->imagen_curso = $course->imagen_curso;
 		

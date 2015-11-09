@@ -1,6 +1,15 @@
 <?php
 
-class TemaCurso extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+use TuProyecto;
+
+use DB, Input, Auth, Cookie;
+
+class TemaCurso extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -91,7 +100,7 @@ class TemaCurso extends Eloquent {
 						$themes[] = $lasttheme;
 						$attachments = [];
 					}
-					$theme = new stdClass();
+					$theme = new \stdClass();
 					$theme->codigo_tema_curso = $item->codigo_tema_curso;
 					$theme->nombre_tema_curso = $item->nombre_tema_curso;
 					$theme->url_tema_curso = $item->url_tema_curso;
@@ -100,7 +109,7 @@ class TemaCurso extends Eloquent {
 					$theme->objetivo_tema_curso = $item->objetivo_tema_curso;		
 					
 					if(Input::has('content') && Input::get('content')) {
-						$attachment = new stdClass();
+						$attachment = new \stdClass();
 						$attachment->direccion_adjunto = $item->direccion_adjunto;
 						$attachment->url_adjunto = $item->url_adjunto;
 						$attachment->nombre_adjunto = $item->nombre_adjunto;

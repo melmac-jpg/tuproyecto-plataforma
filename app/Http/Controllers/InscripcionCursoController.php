@@ -1,6 +1,17 @@
 <?php
 
-class InscripcionCursoController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+use DB, Request, View, Input, Response, Auth;
+
+use TuProyecto;
+
+use App\InscripcionCurso, App\Estado;
+
+class InscripcionCursoController extends Controller {
 
     /**
      * Instantiate a new InscripcionCursoController instance.

@@ -787,7 +787,7 @@
 				</label>
 				<select name="privacidad_producto" class="chosen-select" required data-placeholder="Seleccione privacidad...">
 					<option value=""></option>
-					@foreach( Producto::getPrivacies() as $key => $value)
+					@foreach( App\Producto::getPrivacies() as $key => $value)
 						<option value="{{ $key }}" <%- privacidad_producto == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 					@endforeach
 				</select>
