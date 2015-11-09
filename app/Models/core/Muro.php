@@ -5,6 +5,10 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
+use DB, Input, Auth;
+
+use TuProyecto;
+
 use App\Usuario, App\Contenido, App\RegistroSesion;
 
 class Muro extends Model {
@@ -145,7 +149,7 @@ class Muro extends Model {
 			}
    		}
 
-   		$response = new stdClass();
+   		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $data;
    		return $response;
@@ -186,7 +190,7 @@ class Muro extends Model {
 	 */
    	public static function buildPosts($post)
    	{
-		$object = new stdClass();
+		$object = new \stdClass();
 		$object->codigo_muro = $post->codigo_muro;
 		$object->texto_muro = $post->texto_muro;
 		$object->metadatos_muro = $post->metadatos_muro;

@@ -112,4 +112,8 @@ class RegistroSesion extends Model {
     public static function getTwitterSecretKey() {
         return Session::get( '_twitter_secret_key', Config::get('tuproyecto.twitter_secret_key') );
     }
+
+    public static function getColors() {
+		return Cookie::get('_inst_colors');
+	}
 }
