@@ -254,7 +254,7 @@
 						</li>
 						<li>
 							<div class="wrap-field-comment comment-post-field">
-								{{ Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-post') ) }}
+								{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-post') ) !!}
 									<div class="row collapse">
 										<div class="large-10 columns">
 											<textarea name="texto_comentario" placeholder="Escribe un comentario" rows="1" class="wysiwyg-commentpost" required="required" autofocus></textarea>
@@ -264,7 +264,7 @@
 										</div>
 									</div>
 									<input type="hidden" name="codigo_muro" value="<%- codigo_muro %>">
-								{{ Form::close() }}
+								{!! Form::close() !!}
 							</div>
 						</li>
 					</ul>
@@ -332,7 +332,7 @@
 
 {{-- form request mentoring --}}
 <script type="text/template" id="request-mentoring-tpl">
-	{{ Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-request-mentoring')) }}
+	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-request-mentoring')) !!}
 		<div class="row">
 			<p>{{ Lang::get('mentoring.request.view') }}
 				<% if( !_.isUndefined(type) && !_.isNull(type) ){ %>
@@ -359,10 +359,10 @@
 		<% } %>
 		<div class="row">
 			<div class="small-12 medium-8 medium-centered columns">
-				{{ Form::submit('Invitar', array('class' => 'button tiny sky-blue btn-shadow radius expand')) }}
+				{!! Form::submit('Invitar', array('class' => 'button tiny sky-blue btn-shadow radius expand')) !!}
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 </script>
 
 {{-- form event create --}}
@@ -477,7 +477,7 @@
 									<a href="#" id="cancel-mentoring" class="button tiny expand inst-bgcolor inst-color">Cancelar</a>
 								</div>
 								<div class="small-12 medium-3 columns">
-									{{ Form::submit('Confirmar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+									{!! Form::submit('Confirmar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 								</div>
 							</div>
 						<% }else{ %>
