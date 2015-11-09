@@ -1,6 +1,17 @@
 <?php
 
-class ComentarioContenidoController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+use Request, View, Response, Auth, Input, DB, Queue, Log, Lang;
+
+use TuProyecto;
+
+use App\Contenido, App\Comentario, App\Estado, App\ComentarioContenido;
+
+class ComentarioContenidoController extends Controller {
 
 	/**
      * Instantiate a new ComentarioContenidoController instance.
@@ -65,6 +76,7 @@ class ComentarioContenidoController extends \BaseController {
 			if(!$article instanceof Contenido) {
 	            return;
 			}
+
 			$comentarioContenido = new ComentarioContenido;
 			if ($comentarioContenido->isValid($data)) {
 				DB::beginTransaction();
@@ -87,7 +99,7 @@ class ComentarioContenidoController extends \BaseController {
 		   			$comentarioContenido->save();
 
 		   			// Mail notification
-					Queue::push('ComentarioContenido@notification', ['codigo_contenido' => $comentarioContenido->codigo_contenido, 'codigo_comentario' => $comentarioContenido->codigo_comentario]);
+					Queue::push('App\ComentarioContenido@notification', ['codigo_contenido' => $comentarioContenido->codigo_contenido, 'codigo_comentario' => $comentarioContenido->codigo_comentario]);
 					
 		   			// Prepare response
 					$response = ComentarioContenido::buildComment(ComentarioContenido::getComment($comentarioContenido->codigo_contenido, $comentarioContenido->codigo_comentario));

@@ -250,14 +250,14 @@
 					<div class="small-10 small-offset-1 columns">
 						@if (Auth::check())
 							<div id="comment-article-form">
-								{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-article') ) }}
+								{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-article') ) !!}
 									<div class="textarea-post wysiwyg-article-comment clearfix">
 										<textarea placeholder="Deja tu comentario" required="required" name="texto_comentario" cols="50" rows="3" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
 										<small class="error">El campo esta vacío o tiene muy pocos caracteres</small>
 										<button class="right button tiny purple-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
 									</div>
 									<input type="hidden" name="codigo_contenido" value="<%= codigo_contenido %>" />
-								{{ Form::close() }}
+								{!! Form::close() !!}
 							</div>
 						@else
 							@include('public.unauth', array('message' => Lang::get('blog.unauth.comment')))

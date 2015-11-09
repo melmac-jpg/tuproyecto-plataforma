@@ -28,7 +28,7 @@
 						<ul class="side-nav-slide">
 							<li class="divider"></li>
 							@foreach ($categories as $category)
-								<li><a href="{{ route('blog.categoria', ['category' => $category->url_tipo_contenido], false) }}">{{{ ucwords(Str::lower($category->nombre_tipo_contenido)) }}}</a></li>
+								<li><a href="{{ route('blog.categoria', ['category' => $category->url_tipo_contenido], false) }}">{{{ ucwords(strtolower($category->nombre_tipo_contenido)) }}}</a></li>
 							@endforeach
 						</ul>
 					</div>
