@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use DB, Input, Auth;
+use DB, Input, Auth, Validator;
 
 use TuProyecto;
 
@@ -281,12 +281,12 @@ class Muro extends Model {
 
 	public function usuario()
     {
-        return $this->hasOne('Usuario','codigo_usuario','codigo_usuario');
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
 
    	public function comentarios()
     {
-        return $this->hasMany('ComentarioMuro','codigo_muro','codigo_muro');
+        return $this->hasMany('App\ComentarioMuro','codigo_muro','codigo_muro');
     }
 
 }

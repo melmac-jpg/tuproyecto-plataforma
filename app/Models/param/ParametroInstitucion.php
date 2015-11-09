@@ -32,6 +32,6 @@ class ParametroInstitucion extends Model {
 
 	public function parametro()
     {
-        return $this->hasOne('Parametro', 'codigo_parametro', 'codigo_parametro');
+        return $this->hasOne('App\Parametro', 'codigo_parametro', 'codigo_parametro');
    	}
 }

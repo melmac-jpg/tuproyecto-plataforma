@@ -1,5 +1,10 @@
 <?php
 
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
 class MetaInstitucion extends Eloquent {
 
 	/**
@@ -15,6 +20,6 @@ class MetaInstitucion extends Eloquent {
 
 	public function meta()
     {
-        return $this->hasOne('Meta', 'codigo_meta', 'codigo_meta');
+        return $this->hasOne('App\Meta', 'codigo_meta', 'codigo_meta');
    	}
 }

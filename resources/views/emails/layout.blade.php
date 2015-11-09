@@ -60,7 +60,7 @@
 								<h3 style="margin:0">{{{ $_inst_name }}}</h3>
 							</td>
 							<td width="10%" align="left" valign="middle">
-								<a href="{{{ $_inst_url }}}">{{ HTML::image($_inst_img, 'Logo', array('style' => 'width:30px;height:30px;')) }}</a>
+								<a href="{{{ $_inst_url }}}">{!! HTML::image($_inst_img, 'Logo', array('style' => 'width:30px;height:30px;')) !!}</a>
 							</td>
 						</tr>
 					</table>
@@ -74,7 +74,7 @@
 								<p>{{ Lang::get('app.mail.hello', array('name' => $_to_name)) }}</p>
 								@yield('content')
 								<br /><br />
-						  		<p>{{ Lang::get('app.mail.team', array('name' => $_inst_name)) }}</p>
+						  		<p>{!! Lang::get('app.mail.team', array('name' => $_inst_name)) !!}</p>
 							</td>
 						</tr>
 					</table>
@@ -92,17 +92,17 @@
 									<tr>
 										<td align="center" width="35%">
 											<a href="{{{ $_inst_facebook }}}" target="_blank">
-												{{ HTML::image(Config::get('tuproyecto.logo_facebook'), 'Facebook') }}
+												{!! HTML::image(Config::get('tuproyecto.logo_facebook'), 'Facebook') !!}
 											</a>
 										</td>
 										<td align="center" width="30%">
 											<a href="{{{ $_inst_twitter }}}" target="_blank">
-												{{ HTML::image(Config::get('tuproyecto.logo_twitter'), 'Twitter') }}
+												{!! HTML::image(Config::get('tuproyecto.logo_twitter'), 'Twitter') !!}
 											</a>
 										</td>
 										<td align="center" width="35%">
 											<a href="{{{ $_inst_youtube }}}" target="_blank">
-												{{ HTML::image(Config::get('tuproyecto.logo_youtube'), 'Youtube') }}
+												{!! HTML::image(Config::get('tuproyecto.logo_youtube'), 'Youtube') !!}
 											</a>
 										</td>
 									</tr>
@@ -135,7 +135,7 @@
 									<tr>
 										<td width="30%" align="left" style="color:{{ $color_inst }}">Desarrollador por</td>
 										<td width="30%" align="left" style="color:{{ $color_inst }}">
-											<a href="{{ Config::get('tuproyecto.url') }}" target="_black">{{ HTML::image(Config::get('tuproyecto.logo'), Config::get('tuproyecto.title')) }}</a>
+											<a href="{{ Config::get('tuproyecto.url') }}" target="_black">{!! HTML::image(Config::get('tuproyecto.logo'), Config::get('tuproyecto.title')) !!}</a>
 										</td>
 										<td width="40%" align="left" style="color:{{ $color_inst }}">La plataforma del emprendimiento</td>
 									</tr>
