@@ -25,7 +25,7 @@ module.exports = function(grunt) {
 			},
 			landing: {
 				files: {
-						'../public/js/vendor/vendor-landing.min.js': [
+						'../../public/js/vendor/vendor-landing.min.js': [
 							'./app/libs/foundation/js/foundation.js',
 						 	'./app/libs/underscore/underscore.js',
 						 	'./app/libs/backbone/backbone.js',
@@ -34,7 +34,7 @@ module.exports = function(grunt) {
 						 	'./app/scripts/helpers/routes.min.js'
 						 	// './app/libs/stellar/jquery.stellar.js'
 						],
-						'../public/js/landing.min.js': [
+						'../../public/js/landing.min.js': [
 							'./app/scripts/helpers/misc.js',
 							'./app/scripts/models/sociallogin.js',
 							'./app/scripts/views/login/usersignup.js',
@@ -46,8 +46,8 @@ module.exports = function(grunt) {
 			},
 			app: {
 				files: {
-					 '../public/js/vendor/modernizr.min.js': ['./app/libs/modernizr/src/Modernizr.js'],
-					 '../public/js/vendor/jquery.ui.min.js' : [
+					 '../../public/js/vendor/modernizr.min.js': ['./app/libs/modernizr/src/Modernizr.js'],
+					 '../../public/js/vendor/jquery.ui.min.js' : [
 					 		'./app/libs/jquery.ui/ui/core.js',
 					 		'./app/libs/jquery.ui/ui/widget.js',
 					 		'./app/libs/jquery.ui/ui/menu.js',
@@ -57,10 +57,11 @@ module.exports = function(grunt) {
 						 	'./app/libs/jquery.ui/ui/resizable.js',
 					 		'./app/libs/jquery.ui/ui/position.js',
 					 		'./app/libs/jquery.ui/ui/effect.js',
-					 		'./app/libs/jquery.ui/ui/autocomplete.js',
+					 		'./app/libs/jquery.ui/ui/autocomplete.js
+					 		',
 						 	'./app/libs/jquery.ui/ui/dialog.js'
 						],
-					 '../public/js/vendor/vendor.min.js': [
+					 '../../public/js/vendor/vendor.min.js': [
 						 	'./app/libs/foundation/js/foundation.js',
 						 	'./app/libs/underscore/underscore.js',
 						 	'./app/libs/backbone/backbone.js',
@@ -87,7 +88,7 @@ module.exports = function(grunt) {
 						 	'./app/scripts/helpers/events-priority.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						],
-						'../public/js/app.min.js': [
+						'../../public/js/app.min.js': [
 							'./app/scripts/helpers/states.js',
 							'./app/scripts/helpers/misc.js',
 							'./app/scripts/helpers/wysiwyg-config.js',
@@ -355,8 +356,8 @@ module.exports = function(grunt) {
 					],
 				},
 				files: {
-					'../public/css/app.css': './app/scss/app.scss',
-					'../public/css/application.css': './app/scss/application.scss'
+					'../../public/css/app.css': './app/scss/app.scss',
+					'../../public/css/application.css': './app/scss/application.scss'
 				}
 			},
 			landing: {
@@ -369,7 +370,7 @@ module.exports = function(grunt) {
 					],
 				},
 				files: {
-					'../public/css/landing.css': './app/scss/landing.scss'
+					'../../public/css/landing.css': './app/scss/landing.scss'
 				}
 			}
 		},
@@ -378,10 +379,10 @@ module.exports = function(grunt) {
 		cssmin: {
 			target: {
 			  files: {
-			    '../public/css/jquery.ui.min.css': [
+			    '../../public/css/jquery.ui.min.css': [
 			    		'./app/libs/jquery.ui/themes/base/all.css'
 			    	],
-			    '../public/css/vendor.min.css': [
+			    '../../public/css/vendor.min.css': [
 			    		'./app/libs/chosen/chosen.min.css',
 			    		'./app/libs/wysiwyg.js/src/wysiwyg-editor.css',
 			    		'./app/libs/jqcloud2/dist/jqcloud.css',
@@ -395,7 +396,7 @@ module.exports = function(grunt) {
 			    		'./app/libs/alertify.js/themes/alertify.core.css',
 			    		'./app/libs/alertify.js/themes/alertify.default.css'
 			    	],
-			    	'../public/css/vendor-landing.min.css': [
+			    	'../../public/css/vendor-landing.min.css': [
 			    		'./app/libs/perfect-scrollbar/css/perfect-scrollbar.css'
 			    	]
 			  }
@@ -407,37 +408,37 @@ module.exports = function(grunt) {
 			main: {
 				files: [
   				//move jQuery file to public/js/vendor/ directory
-  				{expand: true, cwd: './app/libs/jquery/dist/', src: ['jquery.min.js'], dest: '../public/js/vendor/', filter: 'isFile'},
+  				{expand: true, cwd: './app/libs/jquery/dist/', src: ['jquery.min.js'], dest: '../../public/js/vendor/', filter: 'isFile'},
 
   				// move awesome fonts to public/css/ directory
-					{expand: true, cwd: './app/libs/fontawesome/', src: ['fonts/**'], dest: '../public/css/'},
+					{expand: true, cwd: './app/libs/fontawesome/', src: ['fonts/**'], dest: '../../public/css/'},
 
 					// move slick fonts to public/css/ directory
-					{expand: true, cwd: './app/libs/slick.js/slick/', src: ['fonts/**'], dest: '../public/css/'},
+					{expand: true, cwd: './app/libs/slick.js/slick/', src: ['fonts/**'], dest: '../../public/css/'},
 
 					// move material design icons fonts to public/css/ directory
-					{expand: true, cwd: './app/libs/mdi/fonts/', src: ['**'], dest: '../public/css/fonts/'}
+					{expand: true, cwd: './app/libs/mdi/fonts/', src: ['**'], dest: '../../public/css/fonts/'}
 
   				//move GUI file to public dir
-  				// {expand: true, cwd: './app/', src: ['gui.php'], dest: '../public/', filter: 'isFile'}
+  				// {expand: true, cwd: './app/', src: ['gui.php'], dest: '../../public/', filter: 'isFile'}
 				]
 			},
 			img: {
 				files: [
 					//move chosen's images to public/img
-  				{expand: true, cwd: './app/libs/chosen/', src: ['**.png'], dest: '../public/img/', filter: 'isFile'},
+  				{expand: true, cwd: './app/libs/chosen/', src: ['**.png'], dest: '../../public/img/', filter: 'isFile'},
 
   				//move slick's images to public/img
-  				{expand: true, cwd: './app/libs/slick.js/slick/', src: ['**.png','**.gif'], dest: '../public/img/', filter: 'isFile'},
+  				{expand: true, cwd: './app/libs/slick.js/slick/', src: ['**.png','**.gif'], dest: '../../public/img/', filter: 'isFile'},
 
   				//move fine-uploader images to public/img
-  				{expand: true, cwd: './app/libs/fine-uploader/client/placeholders/', src: ['**.png','**.gif'], dest: '../public/img/', filter: 'isFile'}
+  				{expand: true, cwd: './app/libs/fine-uploader/client/placeholders/', src: ['**.png','**.gif'], dest: '../../public/img/', filter: 'isFile'}
 				]
 			},
 			js: {
 				files: [
 					// move template directories to public/js
-					// {expand: true, cwd: './app/scripts/', src: ['templates/**.js'], dest: '../public/js/'}
+					// {expand: true, cwd: './app/scripts/', src: ['templates/**.js'], dest: '../../public/js/'}
 				]
 			}
 		},
@@ -450,7 +451,7 @@ module.exports = function(grunt) {
 					bare: true
 				},
 				files: {
-					'../public/js/vendor/chosen.jquery.js': [
+					'../../public/js/vendor/chosen.jquery.js': [
 						'./app/libs/chosen/coffee/lib/abstract-chosen.coffee',
 						'./app/libs/chosen/coffee/lib/select-parser.coffee',
 						'./app/libs/chosen/coffee/chosen.jquery.coffee'
