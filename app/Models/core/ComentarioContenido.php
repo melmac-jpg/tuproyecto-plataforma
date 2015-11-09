@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
 
+use TuProyecto;
+
 use Validator, URL, Lang, SendEmail;
 
 class ComentarioContenido extends Model {
