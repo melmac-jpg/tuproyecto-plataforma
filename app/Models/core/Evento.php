@@ -7,8 +7,6 @@ use App\Models;
 
 use Input;
 
-use App\ClaseTipoEvento;
-
 class Evento extends Model {
 
 	/**

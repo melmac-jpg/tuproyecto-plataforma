@@ -1,8 +1,13 @@
 <?php
 
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
 use Aws\S3\S3Client;
 
-class Adjunto extends Eloquent {
+class Adjunto extends Model {
 
 	/**
 	 * The database table used by the model.

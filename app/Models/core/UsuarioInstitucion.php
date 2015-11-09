@@ -1,6 +1,11 @@
 <?php
 
-class UsuarioInstitucion extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+class UsuarioInstitucion extends Model {
 
 	/**
 	 * The database table used by the model.

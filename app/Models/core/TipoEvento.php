@@ -1,6 +1,13 @@
 <?php
 
-class TipoEvento extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+use Cache;
+
+class TipoEvento extends Model {
 
     protected $table = 'core.tipo_evento';
 

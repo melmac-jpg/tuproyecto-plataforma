@@ -10,7 +10,7 @@
 		<div class="small-12 columns">
 			@if(isset($terminos))
 				<h1>{{{ $terminos->titulo_terminos_condiciones }}}</h1>
-				{{ $terminos->texto_version_terminos }}
+				{!! $terminos->texto_version_terminos !!}
 			@endif
 		</div>
 	</article>

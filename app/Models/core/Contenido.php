@@ -5,8 +5,6 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use App\TipoContenido, App\Estado;
-
 class Contenido extends Model {
 
 	/**
