@@ -1,6 +1,18 @@
 <?php
 
-class Retroalimentacion extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use TuProyecto;
+
+use DB, Validator, Lang, URL, SendEmail;
+
+use App\Institucion, App\Estado, App\Retroalimentacion, App\Asesoria;
+
+class Retroalimentacion extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -37,7 +49,7 @@ class Retroalimentacion extends Eloquent {
     public static function buildComment($comment)
     {
 
-		$object = new stdClass();
+		$object = new \stdClass();
 		$object->codigo_asesoria = $comment->codigo_asesoria;
         $object->estado_solicitud = $comment->estado_solicitud;
 		$object->codigo_retroalimentacion = $comment->codigo_retroalimentacion;
@@ -69,7 +81,7 @@ class Retroalimentacion extends Eloquent {
 	*/
 	public function usuario()
     {
-        return $this->hasOne('Usuario','codigo_usuario','codigo_usuario');
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
 
     /**

@@ -3,11 +3,12 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+
 use App\Models;
 
 use TuProyecto;
 
-use DB, Input, Auth, Config, Validator;
+use DB, Input, Auth, Config, Validator, Lang, URL, SendEmail;
 
 class Mentoria extends Model {
 	/**

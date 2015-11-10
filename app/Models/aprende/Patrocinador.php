@@ -5,6 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
+
 class Patrocinador extends Model {
 
 	/**

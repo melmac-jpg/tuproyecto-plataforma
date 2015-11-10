@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, View, Response, Auth, Input;
+use Request, View, Response, Auth, Input, DB, Log, Lang;
 
 use App\Asesoria, App\Estado, App\AsesoriaProyecto, App\Tag, App\TagAsesoria, App\AsesoriaInstitucion, App\RegistroSesion;
 

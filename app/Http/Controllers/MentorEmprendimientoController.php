@@ -1,6 +1,18 @@
 <?php
 
-class MentorEmprendimientoController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use DB, Request, View, Response, Input, Lang, Log, Auth, URL, SendEmail;
+
+use App\MentorEmprendimiento, App\Estado, App\Usuario, App\Proyecto;
+
+class MentorEmprendimientoController extends Controller {
    
     /**
      * Instantiate a new MentorEmprendimientoController instance.

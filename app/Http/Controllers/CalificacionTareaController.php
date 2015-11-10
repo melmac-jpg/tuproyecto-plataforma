@@ -1,14 +1,27 @@
 <?php
 
-class CalificacionTareaController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use Request, View, Response, Auth, Input, DB, Log, Lang;
+
+use App\Mentoria, App\Estado, App\EvaluacionTarea, App\CalificacionTarea, App\TareaMentoria;
+
+
+class CalificacionTareaController extends Controller {
 
     /**
      * Instantiate a new MentoriaController instance.
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => ['index','create']]);
-        $this->beforeFilter('auth');
+        // $this->beforeFilter('csrf', ['except' => ['index','create']]);
+        $this->middleware('auth');
     }
     
 	/**
@@ -94,7 +107,6 @@ class CalificacionTareaController extends \BaseController {
 				}catch(\Exception $e){
 				    DB::rollback();
 					Log::error($e->getMessage());
-					var_dump($e->getMessage());
 					return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 			}	

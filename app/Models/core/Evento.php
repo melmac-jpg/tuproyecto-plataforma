@@ -8,7 +8,7 @@ use App\Models;
 
 use TuProyecto;
 
-use Input, Auth, Validator;
+use Input, Auth, Validator, Queue, Lang;
 
 class Evento extends Model {
 
@@ -315,8 +315,6 @@ class Evento extends Model {
 
 		$data = Input::all();
 		if ($event->isValid($data)) {
-
-			dd('ZZZ');
 			$event->fill($data);
 			$event->codigo_calendario = $typeEvenCalendar->codigo_calendario;
 			
@@ -387,7 +385,7 @@ class Evento extends Model {
 		   	}
 
    			// Mail notification
-			Queue::push('Mentoria@notification', ['codigo_mentoria' => $mentoring->codigo_mentoria, 'codigo_evento' => $event->codigo_evento]);
+			Queue::push('App\Mentoria@notification', ['codigo_mentoria' => $mentoring->codigo_mentoria, 'codigo_evento' => $event->codigo_evento]);
 			return Lang::get('mentoring.notification.schedule');
 		}
 		throw new Exception($mentoring->errors);
@@ -401,7 +399,7 @@ class Evento extends Model {
 			$event->save();
 
 			// Mail notification Confirm
-			Queue::push('Mentoria@notificationConfirm', ['codigo_mentoria' => $mentoring->codigo_mentoria, 'codigo_evento' => $event->codigo_evento]);
+			Queue::push('App\Mentoria@notificationConfirm', ['codigo_mentoria' => $mentoring->codigo_mentoria, 'codigo_evento' => $event->codigo_evento]);
 			return Lang::get('mentoring.notification.schedule.confirm');
 		}
 		throw new Exception('Mentoring not found');
@@ -412,7 +410,7 @@ class Evento extends Model {
 	*/
 	public function usuario()
     {
-        return $this->hasOne('Usuario','codigo_usuario','codigo_usuario');
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
 
     public function ciudad()

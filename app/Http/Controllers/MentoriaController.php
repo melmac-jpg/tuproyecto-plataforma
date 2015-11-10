@@ -8,9 +8,9 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, View, Response;
+use DB, Request, View, Response, Input, Queue, Lang, Log, Auth;
 
-use App\Mentoria, App\Estado, App\Evento, App\RegistroSesion;
+use App\Mentoria, App\Estado, App\Evento, App\RegistroSesion, App\MentoriaInstitucion;
 
 class MentoriaController extends Controller {
 

@@ -1,6 +1,12 @@
 <?php
 
-class CheckListCumplimiento extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+class CheckListCumplimiento extends Model {
 	/**
 	 * The database table used by the model.
 	 *

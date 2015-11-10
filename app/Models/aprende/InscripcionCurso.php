@@ -3,7 +3,10 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+
 use App\Models;
+
+use Validator;
 
 class InscripcionCurso extends Model {
 	/**

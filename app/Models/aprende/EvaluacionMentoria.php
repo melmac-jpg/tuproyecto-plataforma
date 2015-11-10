@@ -1,6 +1,14 @@
 <?php
 
-class EvaluacionMentoria extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use Validator;
+
+class EvaluacionMentoria extends Model {
 
 	/**
 	 * The database table used by the model.

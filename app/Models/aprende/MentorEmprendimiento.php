@@ -1,6 +1,16 @@
 <?php
 
-class MentorEmprendimiento extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use TuProyecto;
+
+use DB, Validator;
+
+class MentorEmprendimiento extends Model {
 	/**
 	 * The database table used by the model.
 	 *

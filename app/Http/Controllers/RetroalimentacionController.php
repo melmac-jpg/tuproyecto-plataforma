@@ -1,6 +1,18 @@
 <?php
 
-class RetroalimentacionController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use Request, Response, Auth, Input, DB, Log, Lang, Queue;
+
+use App\Asesoria, App\Estado, App\Proyecto, App\Retroalimentacion, App\PuntoUsuario;
+
+class RetroalimentacionController extends Controller {
 
     /**
      * Instantiate a new ForoController instance.
