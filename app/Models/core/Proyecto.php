@@ -1,7 +1,9 @@
 <?php
 namespace App;
 
-use DB, Auth;
+use DB, Auth, Input, App, Lang;
+
+use TuProyecto;
 
 class Proyecto extends BaseModel {
 
@@ -133,7 +135,7 @@ class Proyecto extends BaseModel {
 		return $query->take($limit)->get();
    	}
 
-   	public static function getProjects($codigo_institucion, $privacidad_institucion)
+   	public static function getProjects()
    	{
    		$projects = array();
 		$query = Proyecto::query();
@@ -192,7 +194,7 @@ class Proyecto extends BaseModel {
 		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
 		if(count($data) > 0) {
 			foreach ($data as $project) {
-				$proyecto = new stdClass();
+				$proyecto = new \stdClass();
 				$proyecto->codigo_proyecto = $project->codigo_proyecto;
 				$proyecto->url_proyecto = $project->url_proyecto;
 				$proyecto->nombre_proyecto = $project->nombre_proyecto;
@@ -211,7 +213,7 @@ class Proyecto extends BaseModel {
 			}
 		}
 
-		$response = new stdClass();
+		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $projects;
    		return $response;
@@ -262,7 +264,7 @@ class Proyecto extends BaseModel {
 	*/
    	public static function buildProject($project)
    	{
-		$object = new stdClass();
+		$object = new \stdClass();
 		$object->codigo_proyecto = $project->codigo_proyecto;
 		$object->imagen_proyecto = $project->imagen_proyecto;
 		$object->video_proyecto = $project->video_proyecto;
@@ -315,7 +317,7 @@ class Proyecto extends BaseModel {
 		$tags = array();
 		if(count($labels) > 0) {
 			foreach ($labels as $label) {
-				$tag = new stdClass();
+				$tag = new \stdClass();
 				$tag->codigo_tag = $label->codigo_tag;
 				$tag->texto_tag = $label->tag->texto_tag;
 				$tags[] = $tag;
@@ -381,26 +383,26 @@ class Proyecto extends BaseModel {
 
 	public function usuario()
     {
-        return $this->hasOne('Usuario','codigo_usuario','codigo_usuario');
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
 
     public function tags()
     {
-        return $this->hasMany('TagProyecto','codigo_proyecto','codigo_proyecto');
+        return $this->hasMany('App\TagProyecto','codigo_proyecto','codigo_proyecto');
     }
 
     public function comentarios()
     {
-        return $this->hasMany('ComentarioProyecto','codigo_proyecto','codigo_proyecto');
+        return $this->hasMany('App\ComentarioProyecto','codigo_proyecto','codigo_proyecto');
     }
 
     public function proyectoInstitucion()
     {
-        return $this->hasOne('ProyectoInstitucion','codigo_proyecto','codigo_proyecto');
+        return $this->hasOne('App\ProyectoInstitucion','codigo_proyecto','codigo_proyecto');
     }
 
     public function claseEmprendimiento()
     {
-        return $this->hasOne('ClaseEmprendimiento','codigo_clase_emprendimiento','codigo_clase_emprendimiento');
+        return $this->hasOne('App\ClaseEmprendimiento','codigo_clase_emprendimiento','codigo_clase_emprendimiento');
     }
 }

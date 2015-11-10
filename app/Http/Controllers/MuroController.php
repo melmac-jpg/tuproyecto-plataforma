@@ -5,9 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Response, View, Auth, Input, Validator, DB;
+use Request, Response, View, Auth, Input, Validator, DB, App;
 
-use MetaData;
+use TuProyecto, MetaData;
 
 use App\Muro, App\Estado, App\Modulo, App\MuroInstitucion, App\RegistroSesion;
 
@@ -18,7 +18,6 @@ class MuroController extends Controller {
      */
     public function __construct()
     {
-        // $this->middleware('csrf', ['except' => ['index', 'metadata']]);
         $this->middleware('auth');
     }
 

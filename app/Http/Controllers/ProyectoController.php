@@ -1,6 +1,14 @@
 <?php
 
-class ProyectoController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+
+use Request, Response, Cookie, View, Auth, Input, App;
+
+use App\Proyecto, App\ModeloNegocio;
+
+class ProyectoController extends Controller {
 
     /**
      * Instantiate a new ProyectoController instance.
@@ -19,7 +27,7 @@ class ProyectoController extends \BaseController {
 	public function index()
 	{
 		if(Request::ajax()){
-			return Response::json(Proyecto::getProjects(Cookie::get('_inst_key',Config::get('tuproyecto.key')), Cookie::get('_inst_privacy', Config::get('tuproyecto.privacy'))));
+			return Response::json(Proyecto::getProjects());
 		}
 		$data = Proyecto::getGlobalData();
 		return View::make('core/project/main',$data);

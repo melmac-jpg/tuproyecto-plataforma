@@ -14,11 +14,7 @@ class RegistroSesion extends Model {
 	 *
 	 * @var string
 	 */
-	protected $table = 'bita.registro_sesion';
-
-   	protected $primaryKey = 'codigo_registro_sesion';
-
-   	public $timestamps = false;
+	protected $table = 'bita.session';
 
 	public static function sessionPrepare(Usuario $user)
 	{	
