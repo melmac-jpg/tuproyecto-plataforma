@@ -7,8 +7,7 @@ class ClaseEmprendimientoController extends \BaseController {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => ['index']]);
-        $this->beforeFilter('auth', ['except' => ['index']]);
+        $this->middleware('auth', ['except' => ['index']]);
     }
 
 	/**

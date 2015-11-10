@@ -10,8 +10,7 @@ class FileController extends \BaseController {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['on' => ['post']]);
-        $this->beforeFilter('auth');
+       $this->middleware('auth');
     }
 
 	/**

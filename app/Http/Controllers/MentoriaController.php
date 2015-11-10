@@ -19,8 +19,7 @@ class MentoriaController extends Controller {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => ['index', 'show', 'showUrl', 'getProjects', 'patch']]);
-        $this->beforeFilter('auth');
+        $this->middleware('auth');
     }
 
 	/**

@@ -19,8 +19,7 @@ class EventoController extends Controller {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => ['index', 'show']]);
-        $this->beforeFilter('auth', ['except' => ['index', 'show']]);
+        $this->middleware('auth', ['except' => ['index', 'show']]);
     }
 
 	/**

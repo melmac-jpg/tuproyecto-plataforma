@@ -2,14 +2,6 @@
 
 class RespuestaForoController extends \BaseController {
 
-    /**
-     * Instantiate a new RespuestaForoController instance.
-     */
-    public function __construct()
-    {
-        $this->beforeFilter('csrf', array('on' => 'post'));
-    }
-
 	/**
 	 * Display a listing of the resource.
 	 *

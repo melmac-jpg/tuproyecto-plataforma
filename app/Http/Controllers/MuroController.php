@@ -18,7 +18,6 @@ class MuroController extends Controller {
      */
     public function __construct()
     {
-        // $this->middleware('csrf', ['except' => ['index', 'metadata']]);
         $this->middleware('auth');
     }
 

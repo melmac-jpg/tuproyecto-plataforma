@@ -7,8 +7,7 @@ class AdjuntoProyectoController extends \BaseController {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => ['index','store']]);
-        $this->beforeFilter('auth');
+        $this->middleware('auth');
     }
 
 	/**

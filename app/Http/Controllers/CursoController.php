@@ -16,8 +16,7 @@ class CursoController extends Controller {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', array('on' => ['post','put','patch']));
-        $this->beforeFilter('auth', array('except' => ['index', 'showUrl']));
+        $this->middleware('auth', ['except' => ['index', 'showUrl']]);
     }
 
 	/**

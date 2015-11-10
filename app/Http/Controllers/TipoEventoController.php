@@ -14,7 +14,7 @@ class TipoEventoController extends Controller {
      */
     public function __construct()
     {
-    	$this->beforeFilter('auth', ['except' => ['index']]);
+    	$this->middleware('auth', ['except' => ['index']]);
     }
 
 	/**

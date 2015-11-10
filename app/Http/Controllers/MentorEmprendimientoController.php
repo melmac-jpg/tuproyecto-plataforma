@@ -19,8 +19,7 @@ class MentorEmprendimientoController extends Controller {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => ['index','store','confirm']]);
-        $this->beforeFilter('auth', ['except' => ['confirm']]);
+        $this->middleware('auth', ['except' => ['confirm']]);
     }
 
 	/**

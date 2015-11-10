@@ -1,13 +1,21 @@
 <?php
 
-class CalendarioController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use View;
+
+class CalendarioController extends Controller {
 
 	/**
      * Instantiate a new CalendarioController instance.
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => ['index']]);
+        $this->middleware('auth', ['except' => ['index']]);
     }
 
 	/**

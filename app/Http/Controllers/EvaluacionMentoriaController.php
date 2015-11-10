@@ -7,8 +7,7 @@ class EvaluacionMentoriaController extends \BaseController {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', array('except' => ['index', 'create']));
-        $this->beforeFilter('auth');
+        $this->middleware('auth');
     }
 
 	/**

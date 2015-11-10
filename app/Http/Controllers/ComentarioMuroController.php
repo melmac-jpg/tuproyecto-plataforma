@@ -10,14 +10,6 @@ use App\Muro, App\Comentario, App\ComentarioMuro, App\Estado;
 
 class ComentarioMuroController extends Controller {
 
-    /**
-     * Instantiate a new ComentarioMuroController instance.
-     */
-    public function __construct()
-    {
-        // $this->beforeFilter('csrf', array('on' => 'post'));
-    }
-
 	/**
 	 * Display a listing of the resource.
 	 *

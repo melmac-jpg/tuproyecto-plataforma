@@ -3,7 +3,10 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+
 use App\Models;
+
+use Input, Auth, Lang;
 
 class Convocatoria extends Model {
 
@@ -59,7 +62,7 @@ class Convocatoria extends Model {
 
         if(count($data) > 0) {
             foreach ($data as $call) {
-                $convocatoria = new stdClass();
+                $convocatoria = new \stdClass();
                 $convocatoria->codigo_convocatoria = $call->codigo_convocatoria;
                 $convocatoria->nombre_convocatoria = $call->nombre_convocatoria;
                 $convocatoria->url_convocatoria = $call->url_convocatoria;
@@ -70,7 +73,7 @@ class Convocatoria extends Model {
             }
         }
 
-        $response = new stdClass();
+        $response = new \stdClass();
         $response->total_entries = $total_entries;
         $response->items = $calls;
         return $response;
@@ -81,7 +84,7 @@ class Convocatoria extends Model {
     */
     public static function buildCall($call)
     {
-        $object = new stdClass();
+        $object = new \stdClass();
         $object->codigo_convocatoria = $call->codigo_convocatoria;
         $object->nombre_convocatoria = $call->nombre_convocatoria;
         $object->imagen_convocatoria = $call->imagen_convocatoria;
@@ -96,7 +99,7 @@ class Convocatoria extends Model {
         $documents = array();
         if(count($docs) > 0) {
             foreach ($docs as $doc) {
-                $item = new stdClass();
+                $item = new \stdClass();
                 $item->nombre_adjunto = $doc->adjunto->nombre_adjunto;
                 $item->direccion_adjunto = $doc->adjunto->direccion_adjunto;
                 $documents[] = $item;
@@ -121,7 +124,7 @@ class Convocatoria extends Model {
         $phases = array();
         if(count($data) > 0) {
             foreach ($data as $phase) {
-                $item = new stdClass();
+                $item = new  \stdClass();
                 $item->nombre_fase = $phase->nombre_fase;
                 $item->descripcion_fase = $phase->descripcion_fase;
                 $item->fecha_inicio_fase = $phase->fecha_inicio_fase;
@@ -182,7 +185,7 @@ class Convocatoria extends Model {
 
     public static function validateRequirements($codigo_orientacion_convocatoria, $codigo_fase, $codigo_convocatoria)
     {
-        $response = new stdClass();
+        $response = new \stdClass();
         $response->success = true;
 
         $query = RequisitoFase::query();
@@ -206,7 +209,7 @@ class Convocatoria extends Model {
                     switch ($requirement->codigo_modulo) { 
                         // User
                         case Modulo::getModule('users'):
-                            $data = new stdClass();
+                            $data = new \stdClass();
                             $data->name = $requirement->nombre_requisito_convocatoria;
                             $data->success = true;
 
@@ -224,7 +227,7 @@ class Convocatoria extends Model {
                         // Project
                         case Modulo::getModule('projects'):
                             foreach ($projects as $project) {
-                                $data = new stdClass();
+                                $data = new \stdClass();
                                 $data->success = true;
 
                                 $result = ObligatorioProyecto::validate($project->codigo_proyecto, $codigo_fase);
@@ -246,7 +249,7 @@ class Convocatoria extends Model {
                         case Modulo::getModule('surveys'):
                             $source = Encuesta::find($requirement->codigo_registro_modulo);
                             foreach ($projects as $project) {
-                                $data = new stdClass();
+                                $data = new \stdClass();
                                 $data->success = true;
 
                                 $survey = ProyectoEncuesta::where('codigo_proyecto', '=', $project->codigo_proyecto)
@@ -271,7 +274,7 @@ class Convocatoria extends Model {
             // Case 2 (User)
             case '2':
                 foreach ($requirements as $requirement) {
-                    $data = new stdClass();
+                    $data = new \stdClass();
                     $data->name = $requirement->nombre_requisito_convocatoria;
                     $data->success = true;
 
@@ -323,7 +326,7 @@ class Convocatoria extends Model {
                     switch ($requirement->codigo_modulo) {
                         // User
                         case Modulo::getModule('users'):
-                            $data = new stdClass();
+                            $data = new \stdClass();
                             $data->name = $requirement->nombre_requisito_convocatoria;
                             $data->success = true;
 
@@ -341,7 +344,7 @@ class Convocatoria extends Model {
                         // Teams
                         case Modulo::getModule('teams'):
                             foreach ($teams as $team) {
-                                $data = new stdClass();
+                                $data = new \stdClass();
                                 $data->success = true;
 
                                 $group = ObligatorioGrupo::validate($team->codigo_grupo, $codigo_fase);
@@ -361,7 +364,7 @@ class Convocatoria extends Model {
                         // Survey
                         case Modulo::getModule('surveys'): 
                             foreach ($teams as $team) {
-                                $data = new stdClass();
+                                $data = new \stdClass();
                                 $data->success = true;
 
                                 $survey = GrupoEncuesta::where('codigo_grupo', '=', $team->codigo_grupo)
@@ -401,11 +404,11 @@ class Convocatoria extends Model {
     */
     public function fases()
     {
-        return $this->hasMany('Fase','codigo_convocatoria','codigo_convocatoria');
+        return $this->hasMany('App\Fase','codigo_convocatoria','codigo_convocatoria');
     }
 
     public function documentos()
     {
-        return $this->hasMany('AdjuntoConvocatoria','codigo_convocatoria','codigo_convocatoria');
+        return $this->hasMany('App\AdjuntoConvocatoria','codigo_convocatoria','codigo_convocatoria');
     }
 }

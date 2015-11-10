@@ -7,8 +7,7 @@ class UsuarioController extends \BaseController {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['on' => 'post', 'put', 'patch', 'delete']);
-        $this->beforeFilter('auth', ['except' => ['store', 'showUrl', 'confirmAccount']]);
+        $this->middleware('auth', ['except' => ['store', 'showUrl', 'confirmAccount']]);
     }
 
 	/**

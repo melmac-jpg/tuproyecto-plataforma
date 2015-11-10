@@ -15,7 +15,7 @@ class BlogController extends Controller {
      */
     public function __construct()
     {
-        $this->beforeFilter('auth', ['except' => ['index', 'show', 'showUrl', 'filterCategory']]);
+        $this->middleware('auth', ['except' => ['index', 'show', 'showUrl', 'filterCategory']]);
     }
 
 	/**

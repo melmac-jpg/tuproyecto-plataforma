@@ -1,6 +1,14 @@
 <?php
 
-class RegistroFase extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use Auth, Validator;
+
+class RegistroFase extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -15,7 +23,7 @@ class RegistroFase extends Eloquent {
 
     public static function isValid($data)
     {
-    	$response = new stdClass();
+    	$response = new \stdClass();
         $rules = array(
             'codigo_proyecto' => 'required'
         );

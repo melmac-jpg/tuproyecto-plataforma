@@ -7,8 +7,7 @@ class ProductoController extends \BaseController {
      */
     public function __construct()
     {
-    	$this->beforeFilter('csrf', array('on' => ['post','put','patch']));
-        $this->beforeFilter('auth', ['except' => ['index','show','filterCategory', 'showCategoryProduct']]);
+        $this->middleware('auth', ['except' => ['index','show','filterCategory', 'showCategoryProduct']]);
     }
 	/**
 	 * Display a listing of the resource.

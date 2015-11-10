@@ -19,8 +19,7 @@ class RetroalimentacionController extends Controller {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => 'index']);
-        $this->beforeFilter('auth');
+        $this->middleware('auth');
     }
 
 	/**
@@ -111,7 +110,7 @@ class RetroalimentacionController extends Controller {
 					$response->success = true;
 
 					// Mail notification
-					Queue::push('Retroalimentacion@notification', ['codigo_retroalimentacion' => $retroalimentacion->codigo_retroalimentacion]);
+					Queue::push('App\Retroalimentacion@notification', ['codigo_retroalimentacion' => $retroalimentacion->codigo_retroalimentacion]);
 
 					// Commit Transaction
 					DB::commit();

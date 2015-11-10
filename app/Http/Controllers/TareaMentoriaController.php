@@ -19,7 +19,6 @@ class TareaMentoriaController extends Controller {
      */
     public function __construct()
     {
-        // $this->beforeFilter('csrf', ['except' => ['index','create']]);
         $this->middleware('auth');
     }
 

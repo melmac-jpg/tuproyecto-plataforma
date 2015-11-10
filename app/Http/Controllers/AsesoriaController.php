@@ -19,8 +19,7 @@ class AsesoriaController extends Controller {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => ['index', 'show', 'showUrl', 'create', 'patch']]);
-        $this->beforeFilter('auth');
+        $this->middleware('auth');
     }
 
 	/**

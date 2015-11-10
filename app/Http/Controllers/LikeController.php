@@ -12,14 +12,6 @@ use App\Like, App\Estado, App\PuntoUsuario;
 
 class LikeController extends Controller {
 
-    /**
-     * Instantiate a new LikeController instance.
-     */
-    public function __construct()
-    {
-        // $this->middleware('csrf', ['on' => ['post','destroy','index']]);
-    }
-
 	/**
 	 * Display a listing of the resource.
 	 *
