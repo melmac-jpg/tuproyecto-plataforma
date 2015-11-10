@@ -1,6 +1,14 @@
 <?php
 
-class RazonRegistro extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use Cache;
+
+class RazonRegistro extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -21,7 +29,7 @@ class RazonRegistro extends Eloquent {
             $query = RazonRegistro::query();
             $query->select('codigo_razon_registro', 'nombre_razon_registro');
             $query->orderby('nombre_razon_registro', 'asc');
-            return $query->lists('nombre_razon_registro', 'codigo_razon_registro');  
+            return $query->lists('nombre_razon_registro', 'codigo_razon_registro')->toArray();  
         });
     }
 }

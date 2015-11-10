@@ -1,6 +1,14 @@
 <?php
 
-class Especialidad extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use Cache;
+
+class Especialidad extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -21,7 +29,7 @@ class Especialidad extends Eloquent {
             $query = Especialidad::query();
             $query->select('codigo_especialidad', 'nombre_especialidad');
             $query->orderby('nombre_especialidad', 'asc');
-            return $query->lists('nombre_especialidad', 'codigo_especialidad');  
+            return $query->lists('nombre_especialidad', 'codigo_especialidad')->toArray();  
         });
     }
 }

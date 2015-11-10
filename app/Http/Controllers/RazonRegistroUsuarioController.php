@@ -1,6 +1,18 @@
 <?php
 
-class RazonRegistroUsuarioController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use Request, View, Response, Auth, App, Input, DB, Lang;
+
+use App\RazonRegistro, App\RazonRegistroUsuario, App\Estado;
+
+class RazonRegistroUsuarioController extends Controller {
 
     /**
      * Instantiate a new RazonRegistroUsuarioController instance.

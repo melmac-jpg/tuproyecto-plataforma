@@ -1,6 +1,16 @@
 <?php
 
-class SectorInteresUsuarioController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use Request, Response, Auth, App, Input, DB, Lang;
+
+use App\SectorInteresUsuario, App\Estado, App\SectorInteres;
+
+class SectorInteresUsuarioController extends Controller {
 
     /**
      * Instantiate a new SectorInteresUsuarioController instance.

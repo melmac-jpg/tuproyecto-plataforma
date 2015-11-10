@@ -1,6 +1,18 @@
 <?php
 
-class EspecialidadUsuarioController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use Request, Response, Auth, App, Input, DB, Lang;
+
+use App\EspecialidadUsuario, App\Especialidad, App\Estado;
+
+class EspecialidadUsuarioController extends Controller {
 
     /**
      * Instantiate a new EspecialidadUsuarioController instance.

@@ -19,7 +19,7 @@
 
 	<div id="modal-chage-avatar" class="reveal-modal-main xmedium clearfix" data-reveal>
 		{{-- Title modal --}}
-		{{ Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-avatar-crop'))  }}
+		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-avatar-crop'))  !!}
 			<div class="title-modal-top">
 				<h3 class="inner-title-modal text-center">Editar foto de perfil</h3>
 			</div>
@@ -66,7 +66,7 @@
 					</div>
 				</div>
 			</div>
-		{{ Form::close() }}
+		{!! Form::close() !!}
 		<a class="close content-close close-reveal-modal">&#215;</a>
 	</div>
 

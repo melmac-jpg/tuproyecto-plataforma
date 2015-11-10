@@ -1,6 +1,18 @@
 <?php
 
-class UsuarioController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use Request, View, Response, Auth, App, Input, DB, Lang, Session;
+
+use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion;
+
+class UsuarioController extends Controller {
 
     /**
      * Instantiate a new UsuarioController instance.

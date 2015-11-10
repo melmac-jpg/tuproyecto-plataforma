@@ -10,7 +10,9 @@ use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\Authenticatable as AuthenticatableContract;
 use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
 
-use Cookie, Config;
+use TuProyecto;
+
+use Cookie, Config, DB, Auth, Lang, Input, App, Validator;
 
 use App\Estado;
 
@@ -320,7 +322,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 	*/
    	public static function buildUser($user)
    	{
-		$object = new stdClass();
+		$object = new \stdClass();
 		$object->id = $user->codigo_usuario;
 		$object->codigo_usuario = TuProyecto::encryptSrcParams([$user->codigo_usuario]);
 		$object->nombre_usuario = $user->nombre_usuario;
@@ -390,7 +392,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 
 		if(count($data) > 0) {
 			foreach ($data as $team) {
-				$grupo = new stdClass();
+				$grupo = new \stdClass();
 				$grupo->codigo_grupo = $team->codigo_grupo;
 				$grupo->nombre_grupo = $team->nombre_grupo;
 				$grupo->imagen_grupo = $team->imagen_grupo;
@@ -398,7 +400,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			}
 		}
 
-		$response = new stdClass();
+		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $teams;
 
@@ -456,7 +458,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$surveys = array();
 		if(count($data) > 0) {
 			foreach ($data as $key => $survey) {
-				$encuesta = new stdClass();
+				$encuesta = new \stdClass();
 				$encuesta->codigo_encuesta = $key;
 				$encuesta->nombre_encuesta = $survey->nombre_encuesta;
 				$encuesta->fecha_encuesta = $survey->fecha_encuesta;
@@ -481,7 +483,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			}
 		}
 
-		$response = new stdClass();
+		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $surveys;
 

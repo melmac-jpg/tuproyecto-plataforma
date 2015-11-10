@@ -1,6 +1,14 @@
 <?php
 
-class NivelEducacion extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use Cache;
+
+class NivelEducacion extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -21,7 +29,7 @@ class NivelEducacion extends Eloquent {
             $query = NivelEducacion::query();
             $query->select('codigo_nivel_educacion', 'nombre_nivel_educacion');
             $query->orderby('nombre_nivel_educacion', 'asc');
-            return $query->lists('nombre_nivel_educacion', 'codigo_nivel_educacion');  
+            return $query->lists('nombre_nivel_educacion', 'codigo_nivel_educacion')->toArray();  
         });
     }
 }

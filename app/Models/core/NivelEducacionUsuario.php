@@ -1,6 +1,16 @@
 <?php
 
-class NivelEducacionUsuario extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use TuProyecto;
+
+use Input, App;
+
+class NivelEducacionUsuario extends Model {
 	/**
 	 * The database table used by the model.
 	 *
@@ -40,6 +50,6 @@ class NivelEducacionUsuario extends Eloquent {
 	*/
 	public function nivel()
     {
-        return $this->hasOne('NivelEducacion','codigo_nivel_educacion','codigo_nivel_educacion');
+        return $this->hasOne('App\NivelEducacion','codigo_nivel_educacion','codigo_nivel_educacion');
     }
 }

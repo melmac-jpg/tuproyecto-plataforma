@@ -1,6 +1,6 @@
 <script type="text/template" id="edit-user-name-form-tpl">
 
-	{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-name') ) }}
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-name') ) !!}
 
 		<div class="row">
 			<div class="columns small-12">
@@ -25,15 +25,15 @@
 
 		<div class="row">
 			<div class="columns tablet-3 tablet-offset-9">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 </script>
 
 <script type="text/template" id="edit-user-location-form-tpl">
 
-	{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-location') ) }}
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-location') ) !!}
 
 		<div class="row">
 			<div class="columns small-12">
@@ -45,7 +45,7 @@
 			<div class="columns small-6">
 				<select name="codigo_ciudad" class="chosen-select-deselect" required data-placeholder="Seleccione una ubicación">
 					<option value=""></option>
-					@foreach( Ciudad::getCities() as $city)
+					@foreach( App\Ciudad::getCities() as $city)
 						<option value="{{ $city->key }}" <%- codigo_ciudad == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
 					@endforeach
 				</select>
@@ -54,31 +54,31 @@
 
 		<div class="row">
 			<div class="columns tablet-3 tablet-offset-9">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 
 </script>
 
 <script type="text/template" id="edit-user-biography-form-tpl">
 
-	{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-biography') ) }}
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-biography') ) !!}
 		<div class="row col-equal-height">
 			<div class="small-11 columns">
 				<textarea name="biografia_usuario" rows="3" class="edit-field-text" required data-abide-validator="maxLength" data-maxlen="235" ><%- biografia_usuario %></textarea>
 			</div>
 			<div class="small-1 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 
 </script>
 
 <script type="text/template" id="edit-user-basic-data-form-tpl">
 
-	{{ Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-edit-user-basic-data'] ) }}
+	{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-edit-user-basic-data'] ) !!}
 		<div class="row">
 			<div class="columns small-6">
 				<input type="text" name="pagina_web_usuario" value="<%- pagina_web_usuario %>" placeholder="Página web" pattern="url">
@@ -138,7 +138,7 @@
 			<div class="columns small-6">
 				<select name="genero_usuario" class="chosen-select-nosearch" required data-placeholder="Seleccione genero">
 					<option value=""></option>
-					@foreach( Usuario::$gender as $key => $value)
+					@foreach( App\Usuario::$gender as $key => $value)
 						<option value="{{ $key }}" <%- genero_usuario == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 					@endforeach
 				</select>
@@ -146,7 +146,7 @@
 			<div class="columns small-6">
 				<select name="estado_civil" class="chosen-select-nosearch" required data-placeholder="Seleccione estado civil">
 					<option value=""></option>
-					@foreach( Usuario::$maritalStatus as $key => $value)
+					@foreach( App\Usuario::$maritalStatus as $key => $value)
 						<option value="{{ $key }}" <%- estado_civil == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 					@endforeach
 				</select>
@@ -161,15 +161,15 @@
 
 		<div class="row">
 			<div class="columns tablet-3 tablet-offset-9">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 
 </script>
 
 <script type="text/template" id="edit-user-socials-form-tpl">
-	{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-socials') ) }}
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-socials') ) !!}
 
 		<div class="row">
 			<div class="small-2 columns">
@@ -206,15 +206,15 @@
 
 		<div class="row">
 			<div class="columns tablet-3 tablet-offset-9">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 </script>
 
 <script type="text/template" id="edit-user-rol-form-tpl">
 
-	{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-rol') ) }}
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-rol') ) !!}
 
 		<div class="row">
 			<div class="small-6 columns">
@@ -254,37 +254,37 @@
 		
 		<div class="row">
 			<div class="columns tablet-3 tablet-offset-9">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 </script>
 
 <script type="text/template" id="edit-user-experience-form-tpl">
 
-	{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-experience') ) }}
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-experience') ) !!}
 		<div class="row col-equal-height">
 			<div class="small-11 columns">
 				<textarea name="experiencia_usuario" rows="3" class="edit-field-text" required><%- experiencia_usuario %></textarea>
 			</div>
 			<div class="small-1 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 
 </script>
 
 <script type="text/template" id="edit-user-reasons-form-tpl">
 
-	{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-reasons') ) }}
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-reasons') ) !!}
 		<div class="row">
 			<div class="tablet-8 tablet-centered columns">
-				{{ Form::select('codigo_razon_registro', ['' => ''] + RazonRegistro::getReasons(), null, [
+				{!! Form::select('codigo_razon_registro', ['' => ''] + App\RazonRegistro::getReasons(), null, [
 					'class'=> 'chosen-select',
 					'data-placeholder' => 'Seleccione un razón',
 					'required' => 'required'])
-				}}
+				!!}
 			</div>
 		</div>
 		<div class="row">
@@ -294,31 +294,31 @@
 						<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
 					</div>
 					<div class="tablet-3 columns">
-						{{ Form::submit('Agregar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) }}
+						{!! Form::submit('Agregar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 					</div>
 				</div>
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 
 </script>
 
 <script type="text/template" id="edit-user-education-form-tpl">
 
-	{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-education') ) }}
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-education') ) !!}
 		<div class="row">
 			<div class="tablet-4 columns">
-				{{ Form::select('codigo_nivel_educacion', ['' => ''] + NivelEducacion::getLevels(), null, [
+				{!! Form::select('codigo_nivel_educacion', ['' => ''] + App\NivelEducacion::getLevels(), null, [
 					'class'=> 'chosen-select',
 					'data-placeholder' => 'Seleccione nivel educación',
 					'required' => 'required'])
-				}}
+				!!}
 			</div>
 			<div class="tablet-8  columns">
-				{{ Form::text('nombre_nivel_educacion', null, [
+				{!! Form::text('nombre_nivel_educacion', null, [
 					'placeholder' => 'Disciplina académica',
 					'required' => 'required']
-				) }}
+				) !!}
 			</div>
 		</div>
 		<div class="row">
@@ -328,25 +328,25 @@
 						<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
 					</div>
 					<div class="tablet-3 columns">
-						{{ Form::submit('Agregar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) }}
+						{!! Form::submit('Agregar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 					</div>
 				</div>
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 
 </script>
 
 <script type="text/template" id="edit-user-specialities-form-tpl">
 
-	{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-specialities') ) }}
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-specialities') ) !!}
 		<div class="row">
 			<div class="tablet-12 tablet-centered columns">
-				{{ Form::select('codigo_especialidad', ['' => ''] + Especialidad::getSpecialties(), null, [
+				{!! Form::select('codigo_especialidad', ['' => ''] + App\Especialidad::getSpecialties(), null, [
 					'class'=> 'chosen-select',
 					'data-placeholder' => 'Seleccione una especialidad',
 					'required' => 'required'])
-				}}
+				!!}
 			</div>
 		</div>
 		<div class="row">
@@ -356,25 +356,25 @@
 						<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
 					</div>
 					<div class="tablet-3 columns">
-						{{ Form::submit('Agregar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) }}
+						{!! Form::submit('Agregar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 					</div>
 				</div>
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 
 </script>
 
 <script type="text/template" id="edit-user-interests-form-tpl">
 
-	{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-interests') ) }}
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-interests') ) !!}
 		<div class="row">
 			<div class="tablet-12 tablet-centered columns">
-				{{ Form::select('codigo_sector_interes', ['' => ''] + SectorInteres::getInterests(), null, [
+				{!! Form::select('codigo_sector_interes', ['' => ''] + App\SectorInteres::getInterests(), null, [
 					'class'=> 'chosen-select',
 					'data-placeholder' => 'Seleccione sector de interés',
 					'required' => 'required'])
-				}}
+				!!}
 			</div>
 		</div>
 		<div class="row">
@@ -384,11 +384,11 @@
 						<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
 					</div>
 					<div class="tablet-3 columns">
-						{{ Form::submit('Agregar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) }}
+						{!! Form::submit('Agregar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 					</div>
 				</div>
 			</div>
 		</div>
-	{{ Form::close() }}
+	{!! Form::close() !!}
 
 </script>

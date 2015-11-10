@@ -1,6 +1,16 @@
 <?php
 
-class SectorInteresUsuario extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use TuProyecto;
+
+use Input, App;
+
+class SectorInteresUsuario extends Model {
 	/**
 	 * The database table used by the model.
 	 *
@@ -39,6 +49,6 @@ class SectorInteresUsuario extends Eloquent {
 	*/
 	public function sectorinteres()
     {
-        return $this->hasOne('SectorInteres','codigo_sector_interes','codigo_sector_interes');
+        return $this->hasOne('App\SectorInteres','codigo_sector_interes','codigo_sector_interes');
     }
 }

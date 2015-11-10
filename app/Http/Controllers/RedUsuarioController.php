@@ -1,6 +1,18 @@
 <?php
 
-class RedUsuarioController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use Request, Response, Auth, App, Input, DB, Lang, URL, Log;
+
+use App\RedUsuario, App\Usuario;
+
+class RedUsuarioController extends Controller {
     
     /**
      * Instantiate a new RedUsuarioController instance.
@@ -58,7 +70,7 @@ class RedUsuarioController extends \BaseController {
 			}
 			$userNetwork = RedUsuario::where('seg_codigo_usuario', $codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
 		   	// Prepare response
-			$response = new stdClass();
+			$response = new \stdClass();
 			if($userNetwork instanceof RedUsuario){
 				$response = RedUsuario::buildUserNetwork($userNetwork);
 			}

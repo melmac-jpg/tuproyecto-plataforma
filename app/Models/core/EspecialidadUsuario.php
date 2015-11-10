@@ -1,6 +1,16 @@
 <?php
 
-class EspecialidadUsuario extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use TuProyecto;
+
+use Input, App;
+
+class EspecialidadUsuario extends Model {
 	/**
 	 * The database table used by the model.
 	 *
@@ -39,6 +49,6 @@ class EspecialidadUsuario extends Eloquent {
 	*/
 	public function especialidad()
     {
-        return $this->hasOne('Especialidad','codigo_especialidad','codigo_especialidad');
+        return $this->hasOne('App\Especialidad','codigo_especialidad','codigo_especialidad');
     }
 }

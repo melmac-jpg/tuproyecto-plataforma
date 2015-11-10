@@ -1,6 +1,12 @@
 <?php
 
-class RolUsuarioInstitucion extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+class RolUsuarioInstitucion extends Model {
 
 	/**
 	 * The database table used by the model.
