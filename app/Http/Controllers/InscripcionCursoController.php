@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use DB, Request, View, Input, Response, Auth;
+use DB, Request, View, Input, Response, Auth, App;
 
 use TuProyecto;
 
@@ -18,8 +18,7 @@ class InscripcionCursoController extends Controller {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', array('on' => ['post']));
-        $this->beforeFilter('auth');
+        $this->middleware('auth');
     }
 
 	/**

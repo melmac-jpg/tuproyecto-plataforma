@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, View, Response, Auth, Input, DB, Log, Lang;
+use Request, View, Response, Auth, Input, DB, Log, Lang, App;
 
 use App\Asesoria, App\Estado, App\AsesoriaProyecto, App\Tag, App\TagAsesoria, App\AsesoriaInstitucion, App\RegistroSesion;
 
@@ -19,8 +19,7 @@ class AsesoriaController extends Controller {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => ['index', 'show', 'showUrl', 'create', 'patch']]);
-        $this->beforeFilter('auth');
+        $this->middleware('auth');
     }
 
 	/**

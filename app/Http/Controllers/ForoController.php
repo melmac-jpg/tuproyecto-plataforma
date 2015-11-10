@@ -2,14 +2,6 @@
 
 class ForoController extends \BaseController {
 
-    /**
-     * Instantiate a new ForoController instance.
-     */
-    public function __construct()
-    {
-        $this->beforeFilter('csrf', ['on' => 'post']);
-    }
-
 	/**
 	 * Display a listing of the resource.
 	 *

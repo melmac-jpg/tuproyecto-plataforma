@@ -15,8 +15,7 @@ class ProyectoController extends Controller {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['on' => ['post','put','patch']]);
-        $this->beforeFilter('auth', ['except' => ['index', 'showUrl', 'showFilterUrl']]);
+        $this->middleware('auth', ['except' => ['index','showUrl','showFilterUrl']]);
     }
 
 	/**

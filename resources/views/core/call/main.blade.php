@@ -223,7 +223,7 @@
 
 	{{-- form apply to project --}}
 	<script type="text/template" id="call-apply-project-tpl">
-		{{ Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) }}
+		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) !!}
 			<div class="row">
 				<div class="small-12 medium-8 medium-centered columns">
 					<select name="codigo_proyecto" class="chosen-select" data-chosenopts="{'url':'{{ URL::route('convocatoria.proyecto.proyectos') }}','type':'setitems','data':{'codigo_convocatoria':'<%- codigo_convocatoria %>'} }" data-placeholder="Proyectos" required>
@@ -234,15 +234,15 @@
 
 			<div class="row">
 				<div class="small-12 medium-8 medium-centered columns">
-					{{ Form::submit('Participar', array('class' => 'button tiny expand')) }}
+					{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
 				</div>
 			</div>
-		{{ Form::close() }}
+		{!! Form::close() !!}
 	</script>
 
 	{{-- form apply to group --}}
 	<script type="text/template" id="call-apply-team-tpl">
-		{{ Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-team')) }}
+		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-team')) !!}
 			<div class="row">
 				<div class="small-12 columns">
 					<small class="">¿Ya tienes una empresa? <strong>Registrala.</strong></small>
@@ -270,15 +270,15 @@
 
 			<div class="row save-section">
 				<div class="small-12 medium-8 medium-centered columns">
-					{{ Form::submit('Participar', array('class' => 'button tiny expand')) }}
+					{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
 				</div>
 			</div>
-		{{ Form::close() }}
+		{!! Form::close() !!}
 	</script>
 
 	{{-- form apply to user --}}
 	<script type="text/template" id="call-apply-user-tpl">
-		{{ Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-user')) }}
+		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-user')) !!}
 			<div class="row">
 				<div class="small-12 medium-10 medium-centered columns text-left terms-content">
 					<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
@@ -291,10 +291,10 @@
 
 			<div class="row">
 				<div class="small-12 medium-8 medium-centered columns">
-					{{ Form::submit('Participar', array('class' => 'button tiny expand')) }}
+					{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
 				</div>
 			</div>
-		{{ Form::close() }}
+		{!! Form::close() !!}
 	</script>
 
 @stop

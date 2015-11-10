@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 
-use Request, View, Response, Auth;
+use Request, View, Response, Auth, App;
 
 use App\Contenido, App\TipoContenido, App\Estado;
 
@@ -15,7 +15,7 @@ class BlogController extends Controller {
      */
     public function __construct()
     {
-        $this->beforeFilter('auth', ['except' => ['index', 'show', 'showUrl', 'filterCategory']]);
+        $this->middleware('auth', ['except' => ['index', 'show', 'showUrl', 'filterCategory']]);
     }
 
 	/**

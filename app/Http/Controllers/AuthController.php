@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Redirect, View, Auth, Input, Lang, Response;
+use Request, Redirect, View, Auth, Input, Lang, Response, App;
 
 use App\Usuario, App\Institucion, App\UsuarioInstitucion, App\RegistroSesion, App\Estado, App\Credencial, App\TipoCredencial;
 

@@ -7,8 +7,7 @@ class RedUsuarioController extends \BaseController {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => ['index','confirm','show']]);
-        $this->beforeFilter('auth', ['except' => ['confirm']]);
+        $this->middleware('auth', ['except' => ['confirm']]);
     }
 	/**
 	 * Display a listing of the resource.

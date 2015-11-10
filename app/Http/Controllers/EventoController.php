@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use DB, Request, View, Response, Auth, Input, Log, Lang;
+use DB, Request, View, Response, Auth, Input, Log, Lang, App;
 
 use App\Evento, App\Estado, App\TipoEventoCalendario, App\TipoEvento, App\EventoInstitucion, App\AsesoriaInstitucion, App\RegistroSesion;
 
@@ -19,8 +19,7 @@ class EventoController extends Controller {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => ['index', 'show']]);
-        $this->beforeFilter('auth', ['except' => ['index', 'show']]);
+        $this->middleware('auth', ['except' => ['index', 'show']]);
     }
 
 	/**

@@ -75,12 +75,12 @@ class ComentarioProyecto extends Eloquent {
 	*/
 	public function usuario()
     {
-        return $this->hasOne('Usuario','codigo_usuario','codigo_usuario');
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
 
     public function comentarios()
     {
-        return $this->hasMany('ComentarioProyecto','codigo_proyecto','codigo_proyecto');
+        return $this->hasMany('App\ComentarioProyecto','codigo_proyecto','codigo_proyecto');
     }
 
     /**

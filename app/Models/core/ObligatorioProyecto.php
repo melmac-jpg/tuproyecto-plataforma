@@ -1,6 +1,14 @@
 <?php
 
-class ObligatorioProyecto extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use Validator;
+
+class ObligatorioProyecto extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -12,7 +20,7 @@ class ObligatorioProyecto extends Eloquent {
    	protected $primaryKey = 'codigo_obligatorio_proyecto';
 
    	public static function validate($project, $fase) {
-    	$response = new stdClass();
+    	$response = new \stdClass();
         $project = Proyecto::find($project);
         
         $fields = ObligatorioProyecto::where('codigo_fase', '=', $fase)->get();

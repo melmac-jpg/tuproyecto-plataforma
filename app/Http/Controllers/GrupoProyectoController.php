@@ -7,8 +7,7 @@ class GrupoProyectoController extends \BaseController {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => ['index','confirmar']]);
-        $this->beforeFilter('auth', ['except' => ['confirmar']]);
+        $this->middleware('auth', ['except' => ['confirmar']]);
     }
 
 	/**

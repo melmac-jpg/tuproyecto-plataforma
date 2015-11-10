@@ -54,7 +54,7 @@ class Ciudad extends Model {
             $query->select('codigo_ciudad', DB::raw('upper(nombre_ciudad) as nombre_ciudad'));
             $query->whereRaw("ciudad.codigo_pais = 'COL'");
             $query->orderby('nombre_ciudad', 'asc');
-            return $query->lists('nombre_ciudad','codigo_ciudad');    
+            return $query->lists('nombre_ciudad','codigo_ciudad')->toArray();    
         });
     }
 

@@ -4,19 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 
-use Request, Response, Input, DB, Auth, Queue, Log, Lang;
+use Request, Response, Input, DB, Auth, Queue, Log, Lang, App;
 
 use App\Muro, App\Comentario, App\ComentarioMuro, App\Estado;
 
 class ComentarioMuroController extends Controller {
-
-    /**
-     * Instantiate a new ComentarioMuroController instance.
-     */
-    public function __construct()
-    {
-        // $this->beforeFilter('csrf', array('on' => 'post'));
-    }
 
 	/**
 	 * Display a listing of the resource.

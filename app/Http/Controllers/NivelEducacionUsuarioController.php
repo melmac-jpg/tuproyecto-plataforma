@@ -7,8 +7,7 @@ class NivelEducacionUsuarioController extends \BaseController {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => ['index','post']]);
-        $this->beforeFilter('auth', ['except' => ['index']]);
+        $this->middleware('auth', ['except' => ['index']]);
     }
 
 	/**
