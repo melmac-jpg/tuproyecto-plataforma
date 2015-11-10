@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 
-use Request, Response, Input, DB, Auth, Queue, Log, Lang;
+use Request, Response, Input, DB, Auth, Queue, Log, Lang, App;
 
 use App\Muro, App\Comentario, App\ComentarioMuro, App\Estado;
 

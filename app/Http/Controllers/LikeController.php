@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 
-use Request, Response, Input, DB, Auth, Lang;
+use Request, Response, Input, DB, Auth, Lang, App;
 
 use TuProyecto;
 

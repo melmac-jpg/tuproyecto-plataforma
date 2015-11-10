@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, Response, DB, Log, Lang, Input, Auth;
+use Request, Response, DB, Log, Lang, Input, Auth, App;
 
 use App\Mentoria, App\Estado, App\TareaMentoria, App\RegistroSesion;
 

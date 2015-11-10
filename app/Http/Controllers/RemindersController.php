@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
+
 use App\Http\Controllers\Controller;
+
+use App, View, Input, Lang, Redirect, Password;
 
 class RemindersController extends Controller {
 

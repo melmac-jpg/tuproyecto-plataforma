@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use DB, Request, View, Response, Input, Lang, Log, Auth, URL, SendEmail;
+use DB, Request, View, Response, Input, Lang, Log, Auth, URL, SendEmail, App;
 
 use App\MentorEmprendimiento, App\Estado, App\Usuario, App\Proyecto;
 

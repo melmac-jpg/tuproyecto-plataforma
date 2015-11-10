@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, View, Response, Auth;
+use Request, View, Response, Auth, App;
 
 use App\Curso, App\InscripcionCurso;
 

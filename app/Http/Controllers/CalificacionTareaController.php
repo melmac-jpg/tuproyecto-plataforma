@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, View, Response, Auth, Input, DB, Log, Lang;
+use Request, View, Response, Auth, Input, DB, Log, Lang, App;
 
 use App\Mentoria, App\Estado, App\EvaluacionTarea, App\CalificacionTarea, App\TareaMentoria;
 

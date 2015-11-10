@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use DB, Request, View, Response, Auth, Input, Log, Lang;
+use DB, Request, View, Response, Auth, Input, Log, Lang, App;
 
 use App\Evento, App\Estado, App\TipoEventoCalendario, App\TipoEvento, App\EventoInstitucion, App\AsesoriaInstitucion, App\RegistroSesion;
 

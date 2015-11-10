@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Response, View, Auth, Input, Validator, DB;
+use Request, Response, View, Auth, Input, Validator, DB, App;
 
 use MetaData;
 
