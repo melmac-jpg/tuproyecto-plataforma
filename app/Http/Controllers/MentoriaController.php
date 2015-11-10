@@ -1,6 +1,18 @@
 <?php
 
-class MentoriaController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use Request, View, Response;
+
+use App\Mentoria, App\Estado, App\Evento, App\RegistroSesion;
+
+class MentoriaController extends Controller {
 
     /**
      * Instantiate a new MentoriaController instance.
@@ -21,6 +33,7 @@ class MentoriaController extends \BaseController {
 		if(Request::ajax()){
 			return Response::json(Mentoria::getMentorings());
 		}
+
 		return View::make('core/mentoring/main');
    	}
 
@@ -142,7 +155,7 @@ class MentoriaController extends \BaseController {
 							$event->codigo_estado = Estado::getState('confirmed');
 							$event->save();
 							// Mail notification Confirm
-							Queue::push('Mentoria@notificationConfirm', ['codigo_mentoria' => $mentoring->codigo_mentoria, 'codigo_evento' => $event->codigo_evento]);
+							Queue::push('App\Mentoria@notificationConfirm', ['codigo_mentoria' => $mentoring->codigo_mentoria, 'codigo_evento' => $event->codigo_evento]);
 							$message = Lang::get('mentoring.notification.schedule.confirm');
 						}
 						break;

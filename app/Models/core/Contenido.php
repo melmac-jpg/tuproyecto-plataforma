@@ -5,6 +5,10 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
+use TuProyecto;
+
+use DB, Input, Auth, Cookie;
+
 class Contenido extends Model {
 
 	/**
@@ -179,7 +183,7 @@ class Contenido extends Model {
 
 		if(count($data) > 0) {
 			foreach ($data as $article) {
-				$contenido = new stdClass();
+				$contenido = new \stdClass();
 				$contenido->codigo_contenido = $article->codigo_contenido;
 				$contenido->imagen_contenido = $article->imagen_contenido;
 				$contenido->url_contenido = $article->url_contenido;
@@ -204,7 +208,7 @@ class Contenido extends Model {
 		    case 'mostViewed':
      			return $articles;
 		    default:
-			  	$response = new stdClass();
+			  	$response = new \stdClass();
 				$response->total_entries = $total_entries;
 				$response->items = $articles;
 		   		return $response;
@@ -242,7 +246,7 @@ class Contenido extends Model {
 	 */
    	public static function buildArticle($article)
    	{
-		$object = new stdClass();
+		$object = new \stdClass();
 
 		$object->codigo_contenido = TuProyecto::encryptSrcParams([$article->codigo_contenido]);
 		$object->nombre_contenido = $article->nombre_contenido;
@@ -284,16 +288,16 @@ class Contenido extends Model {
 
 	public function usuario()
     {
-        return $this->hasOne('Usuario','codigo_usuario','codigo_usuario');
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
 
     public function categoria()
     {
-        return $this->hasOne('TipoContenido','codigo_tipo_contenido','codigo_tipo_contenido');
+        return $this->hasOne('App\TipoContenido','codigo_tipo_contenido','codigo_tipo_contenido');
     }
 
     public function comentarios()
     {
-        return $this->hasMany('ComentarioContenido','codigo_contenido','codigo_contenido');
+        return $this->hasMany('App\ComentarioContenido','codigo_contenido','codigo_contenido');
     }
 }

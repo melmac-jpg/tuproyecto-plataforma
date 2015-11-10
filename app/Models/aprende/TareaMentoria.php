@@ -1,6 +1,15 @@
 <?php
 
-class TareaMentoria extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+use TuProyecto;
+
+use Auth;
+
+class TareaMentoria extends Model {
 	/**
 	 * The database table used by the model.
 	 *
