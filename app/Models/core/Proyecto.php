@@ -228,7 +228,7 @@ class Proyecto extends BaseModel {
 				->where('proyecto_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
     	$query->where('codigo_usuario', Auth::user()->codigo_usuario);
-    	return $query->lists('nombre_proyecto', 'codigo_proyecto');
+    	return $query->lists('nombre_proyecto', 'codigo_proyecto')->toArray();
    	}
 
    	/**

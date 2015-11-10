@@ -1,6 +1,11 @@
 <?php
 
-class Tag extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+class Tag extends Model {
 
     protected $table = 'core.tag';
 

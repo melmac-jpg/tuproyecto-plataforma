@@ -96,7 +96,7 @@
 			<div class="small-3 columns">
 				<div class="block-filters-choice">
 					<label class="label single text-left">Filtra tu búsqueda</label>
-					{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-filter-questions') ) }}
+					{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-filter-questions') ) !!}
 						<% if(rol == 'mentor') { %>
 							<ul class="views-sub-nav">
 								<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
@@ -185,7 +185,7 @@
 							<% } %>
 						</div>
 
-					{{ Form::close() }}
+					{!! Form::close() !!}
 				</div>
 			</div>
 

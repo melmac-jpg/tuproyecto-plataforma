@@ -3,9 +3,12 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+
 use App\Models;
 
-use Input;
+use TuProyecto;
+
+use Input, Auth, Validator;
 
 class Evento extends Model {
 
@@ -232,7 +235,7 @@ class Evento extends Model {
 		switch (Input::get('type')) {
 			// Case calendar module
 		    case 'calendar':
-     			$response = new stdClass();
+     			$response = new \stdClass();
 				$response->total_entries = $total_entries;
 				$response->items = $events;
 		   		return $response;
@@ -248,7 +251,7 @@ class Evento extends Model {
 	 */
    	public static function buildEvent($event)
    	{
-		$object = new stdClass();
+		$object = new \stdClass();
 		$object->codigo_evento = TuProyecto::encryptSrcParams([$event->codigo_evento]);
 		$object->url_evento = $event->url_evento;
 		$object->url_evento_organizador = $event->url_evento_organizador;
@@ -275,7 +278,7 @@ class Evento extends Model {
 					$objectives = [];
 					if(count($data) > 0) {
 						foreach ($data as $target) {
-							$objective = new stdClass();
+							$objective = new \stdClass();
 							$objective->texto_tag = $target->descripcion_objetivo_mentoria;
 							$objectives[] = $objective;
 						}
@@ -288,7 +291,7 @@ class Evento extends Model {
 				$items = [];
 				if(count($organizers) > 0) {
 					foreach ($organizers as $organizer) {
-						$item = new stdClass();
+						$item = new \stdClass();
 						$item->nombre_patrocinador = $organizer->organizador->nombre_patrocinador;
 						$item->imagen_patrocinador = $organizer->organizador->imagen_patrocinador;
 						$item->url_patrocinador = $organizer->organizador->url_patrocinador;
@@ -309,9 +312,11 @@ class Evento extends Model {
 			App::abort(403);
 		}
 
+
 		$data = Input::all();
 		if ($event->isValid($data)) {
 
+			dd('ZZZ');
 			$event->fill($data);
 			$event->codigo_calendario = $typeEvenCalendar->codigo_calendario;
 			
@@ -412,11 +417,11 @@ class Evento extends Model {
 
     public function ciudad()
     {
-        return $this->hasOne('Ciudad','codigo_ciudad','codigo_ciudad');
+        return $this->hasOne('App\Ciudad','codigo_ciudad','codigo_ciudad');
     }
 
     public function organizers()
     {
-        return $this->hasMany('OrganizadorEvento','codigo_evento','codigo_evento');
+        return $this->hasMany('App\OrganizadorEvento','codigo_evento','codigo_evento');
     }
 }

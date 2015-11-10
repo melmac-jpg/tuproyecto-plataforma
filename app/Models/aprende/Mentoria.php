@@ -92,7 +92,7 @@ class Mentoria extends Model {
 
 		if(count($data) > 0) {
 			foreach ($data as $session) {
-				$sesion_mentoria = new stdClass();
+				$sesion_mentoria = new \stdClass();
 				$sesion_mentoria->codigo_mentoria = TuProyecto::encryptSrcParams([$session->codigo_mentoria]);
 				$sesion_mentoria->descripcion_mentoria = $session->descripcion_mentoria;
 				$sesion_mentoria->url_mentoria = sprintf("%s-%s", 'sesion', $session->codigo_mentoria);
@@ -128,7 +128,7 @@ class Mentoria extends Model {
 			}
 		}
 
-		$response = new stdClass();
+		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $sessions;
    		return $response;
@@ -175,7 +175,7 @@ class Mentoria extends Model {
    	public static function buildMentoring($mentoring)
    	{
 
-		$object = new stdClass();
+		$object = new \stdClass();
 		$object->codigo_mentoria = TuProyecto::encryptSrcParams([$mentoring->codigo_mentoria]);
 		$object->descripcion_mentoria = $mentoring->descripcion_mentoria;
 		$object->fecha_evento = $mentoring->fecha_evento;
@@ -205,7 +205,7 @@ class Mentoria extends Model {
 		$objectives = [];
 		if(count($dataobjectives) > 0) {
 			foreach ($dataobjectives as $objective) {
-				$objetivo = new App\stdClass();
+				$objetivo = new \stdClass();
 				$objetivo->descripcion_objetivo_mentoria = $objective->descripcion_objetivo_mentoria;
 				$objectives[] = $objetivo;
 			}
@@ -241,7 +241,7 @@ class Mentoria extends Model {
 		$objectives = [];
 		if(count($dataobjectives) > 0) {
 			foreach ($dataobjectives as $objective) {
-				$objetivo = new App\stdClass();
+				$objetivo = new \stdClass();
 				$objetivo->descripcion_objetivo_mentoria = $objective->descripcion_objetivo_mentoria;
 				$objectives[] = $objetivo;
 			}
@@ -351,7 +351,7 @@ class Mentoria extends Model {
 
 	 	if(count($data) > 0) {
 			foreach ($data as $project) {
-				$object = new App\stdClass();
+				$object = new \stdClass();
 				$object->key = TuProyecto::encryptSrcParams([$project->key]);
 				$object->value = $project->value;
 				$projects[] = $object;

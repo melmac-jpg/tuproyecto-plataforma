@@ -1,6 +1,18 @@
 <?php
 
-class AsesoriaController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use Request, View, Response, Auth, Input;
+
+use App\Asesoria, App\Estado, App\AsesoriaProyecto, App\Tag, App\TagAsesoria, App\AsesoriaInstitucion, App\RegistroSesion;
+
+class AsesoriaController extends Controller {
 
     /**
      * Instantiate a new MentoriaController instance.
