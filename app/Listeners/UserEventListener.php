@@ -2,12 +2,16 @@
 
 namespace App\Listeners;
 
+use Log, Session, Request;
+
+use App\RegistroSesion, App\UsuarioInstitucion, App\AceptacionTerminos, App\Estado;
+
 class UserEventListener
 {
     /**
      * Handle user login events.
      */
-    public function onUserLogin($event) {
+    public function onUserLogin($user) {
         // Set code user institution
         $user->codigo_institucion = RegistroSesion::getInstitution();
         $user->save();
@@ -63,13 +67,7 @@ class UserEventListener
      */
     public function subscribe($events)
     {
-        $events->listen('App\Events\UserLoggedIn',
-            'App\Listeners\UserEventListener@onUserLogin'
-        );
-
-        $events->listen(
-            'App\Events\UserLoggedOut',
-            'App\Listeners\UserEventListener@onUserLogout'
-        );
+        $events->listen('auth.login', 'App\Listeners\UserEventListener@onUserLogin');
+        $events->listen('auth.logout', 'App\Listeners\UserEventListener@onUserLogout');
     }
 }
