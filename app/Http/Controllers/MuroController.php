@@ -7,6 +7,8 @@ use App\Http\Controllers\Controller;
 
 use Request, Response, View, Auth, Input, Validator, DB;
 
+use MetaData;
+
 use App\Muro, App\Estado, App\Modulo, App\MuroInstitucion, App\RegistroSesion;
 
 class MuroController extends Controller {
