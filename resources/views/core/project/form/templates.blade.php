@@ -90,8 +90,11 @@
 					<% } %>
 				</label>
 				<small class="description-field-form">Selecciona la categoría. Recuerda que más adelante podrás usar tags o palabras clave para clasificarlo.</small>
-				<select name="codigo_categoria_proyecto" class="chosen-select-nosearch" required data-placeholder="Seleccione una categoria" data-chosenopts="{'url':'{{ URL::route('proyecto.categoria.index') }}','type':'setitems','setvalue':'<%- codigo_categoria_proyecto %>'}">
+				<select name="codigo_categoria_proyecto" class="chosen-select-nosearch" required data-placeholder="Seleccione una categoria">
 					<option value=""></option>
+					@foreach( App\CategoriaProyecto::getCategories() as $key => $value)
+						<option value="{{ $key }}" <%- codigo_categoria_proyecto == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+					@endforeach
 				</select>
 			</div>
 		</div>
@@ -121,9 +124,13 @@
 					<% } %>
 				</label>
 				<small class="description-field-form">Selecciona la ciudad.</small>
-				<select name="codigo_ciudad" required class="chosen-select" data-chosenopts="{'url':'{{ URL::route('ciudad.index') }}','type':'setitems','setvalue':'<%- codigo_ciudad %>'}" data-placeholder="Seleccione una ciudad">
+				<select name="codigo_ciudad" class="chosen-select" required data-placeholder="Seleccione una ciudad">
 					<option value=""></option>
+					@foreach( App\Ciudad::getCitiesList() as $key => $value)
+						<option value="{{ $key }}" <%- codigo_ciudad == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+					@endforeach
 				</select>
+
 			</div>
 		</div>
 		<% if(codigo_clase_emprendimiento == window._tp.getClassEntrepreneurship['company'] ) {%>
@@ -368,7 +375,11 @@
 						<i class="fa fa-times fa-stack-1x fa-inverse"></i>
 					</span>
 				</label>
-				<select name="codigo_modelo_negocio" id="chosen-business-model" class="chosen-select-nosearch" data-chosenopts="{'url':'{{ URL::route('proyecto.modelonegocio.index') }}','type':'setitems'}" data-placeholder="Seleccione un modelo de negocio" required>
+				<select name="codigo_modelo_negocio" id="chosen-business-model" class="chosen-select-nosearch" required data-placeholder="Seleccione un modelo de negocio">
+					<option value=""></option>
+					@foreach( App\ModeloNegocio::getBusinessModels() as $key => $value)
+						<option value="{{ $key }}">{{ $value }}</option>
+					@endforeach
 				</select>
 			</div>
 		</div>

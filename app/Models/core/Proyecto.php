@@ -86,17 +86,6 @@ class Proyecto extends BaseModel {
         return false;
     }
 
-   	/**
-	* Global data Project.
-	*/
-	public static function getGlobalData()
-    {
-		$business_model = ModeloNegocio::getListBusinessModels();		
-    	return array(
-			'business_model' => $business_model			
-		);
-    }
-
     /**
 	* Project data detail from url.
 	*/

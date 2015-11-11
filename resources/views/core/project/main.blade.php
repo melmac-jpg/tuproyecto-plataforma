@@ -249,7 +249,7 @@
 						<div class="row">
 							<div class="medium-12 columns">
 								<span class="inst-color-invert">Seleccione modelo de negocio</span>
-								{!! Form::select(" codigo_modelo_negocio ", $business_model, null, array('class'=>'form-control','id'=>'codigo_modelo_negocio')) !!}
+								{!! Form::select(" codigo_modelo_negocio ", App\ModeloNegocio::getBusinessModels(), null, ['class'=>'form-control','id'=>'codigo_modelo_negocio']) !!}
 							</div>
 						</div>
 						<!-- Render template bussines model tabs js-->

@@ -206,9 +206,8 @@ Route::resource('foro', 'ForoController', ['only' => ['index', 'store']]);
 */
 Route::get('proyecto-{filter}/{url}', array('uses' => 'ProyectoController@showFilterUrl'))->where('filter', 'todos|misproyectos');
 Route::get('proyecto-{filter}', array('uses' => 'ProyectoController@index'))->where('filter', 'todos|misproyectos');
-Route::group(array('prefix' => 'proyecto'), function()
+Route::group(['prefix' => 'proyecto'], function()
 {
-	Route::resource('categoria', 'CategoriaProyectoController', ['only' => ['index']]);
 	Route::resource('comentario', 'ComentarioProyectoController', ['only' => ['index','show','store']]);
 	Route::resource('adjunto', 'AdjuntoProyectoController', ['only' => ['index', 'store', 'destroy']]);
 	Route::resource('clase', 'ClaseEmprendimientoController', ['only' => ['index']]);
@@ -227,19 +226,18 @@ Route::group(array('prefix' => 'proyecto'), function()
 	*/
 	Route::group(['prefix' => 'equipo'], function()
 	{
-		Route::get('confirmar', array('as' => 'proyecto.equipo.confirmar', 'uses' => 'GrupoProyectoController@confirmar'));
+		Route::get('confirmar', ['as' => 'proyecto.equipo.confirmar', 'uses' => 'GrupoProyectoController@confirmar']);
 	});
 	Route::resource('equipo', 'GrupoProyectoController', ['only' => ['index','store','destroy']]);
 
 	/*
 	| Prefix AnswersBusinessModel
 	*/
-	Route::resource('modelonegocio', 'ModeloNegocioController', ['only' => ['index']]);
-	Route::group(array('prefix' => 'modelonegocio'), function()
+	Route::group(['prefix' => 'modelonegocio'], function()
 	{
 		Route::resource('respuesta', 'RespuestaModeloNegocioController', ['only' => ['index','store']]);
 	});
-	Route::get('{proyecto}', array('as' => 'proyecto.proyecto', 'uses' => 'ProyectoController@showUrl'));
+	Route::get('{proyecto}', ['as' => 'proyecto.proyecto', 'uses' => 'ProyectoController@showUrl']);
 });
 Route::resource('proyecto', 'ProyectoController', ['only' => ['index','store','update', 'destroy']]);
 

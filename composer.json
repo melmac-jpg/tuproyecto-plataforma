@@ -8,9 +8,10 @@
         "php": ">=5.5.9",
         "laravel/framework": "5.1.*",
         "illuminate/html": "5.*",
-        "aws/aws-sdk-php": "~3.0",
+        "aws/aws-sdk-php-laravel": "~3.0",
         "leafo/scssphp": "0.0.12",
-        "lord/laroute" : "2.*"
+        "lord/laroute" : "2.*",
+        "intervention/image": "^2.3"
     },
     "require-dev": {
         "fzaninotto/faker": "~1.4",

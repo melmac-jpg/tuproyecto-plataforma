@@ -147,7 +147,9 @@ return [
         App\Providers\RouteServiceProvider::class,
         App\Providers\ValidationServiceProvider::class,
 
+        Aws\Laravel\AwsServiceProvider::class,
         Lord\Laroute\LarouteServiceProvider::class,
+        Intervention\Image\ImageServiceProvider::class,
     ],
 
     /*
@@ -202,6 +204,8 @@ return [
         'Form'      => Illuminate\Html\FormFacade::class,
         'HTML'      => Illuminate\Html\HtmlFacade::class,
 
+        'AWS'       => Aws\Laravel\AwsFacade::class,
+        'Image'     => Intervention\Image\Facades\Image::class,
     ],
 
 ];

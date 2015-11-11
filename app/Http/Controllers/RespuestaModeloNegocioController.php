@@ -5,9 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Response, Input, Auth, DB, App, Log, Lang;
+use Request, Response, Input, Auth, DB, App, Log, Lang, Validator;
 
-use App\Proyecto, App\RespuestaModeloNegocio;
+use App\Proyecto, App\ModeloNegocio, App\RespuestaModeloNegocio;
 
 class RespuestaModeloNegocioController extends Controller {
 
@@ -91,7 +91,7 @@ class RespuestaModeloNegocioController extends Controller {
 								$validator = Validator::make(['respuesta' => $answer], $rules);
 						        if (!$validator->passes()) {
 					     		 	DB::rollback();
-     		 						return Response::json(array('success' => false, 'errors' => Lang::get('validation.words',['attribute' => $question['pregunta_modelo_negocio']])));
+     		 						return Response::json(['success' => false, 'errors' => Lang::get('validation.words',['attribute' => $question['pregunta_modelo_negocio']])]);
 								}
 
 								$objAnswer = RespuestaModeloNegocio::where('codigo_pregunta_modelo_negocio', $question['codigo_pregunta_modelo_negocio'])

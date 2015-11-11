@@ -25,7 +25,7 @@ class ModeloNegocio extends Model {
 	public $timestamps = false;
 
 
-	protected $fillable = array('codigo_modelo_negocio','nombre_modelo_negocio','descripcion_modelo_negocio');
+	protected $fillable = ['codigo_modelo_negocio','nombre_modelo_negocio','descripcion_modelo_negocio'];
 
 	public function isValid($data)
 	{
@@ -51,7 +51,7 @@ class ModeloNegocio extends Model {
 
   //       return Cache::rememberForever($cache, function() {
     		$query = ModeloNegocio::query();
-			$query->select('modelo_negocio.codigo_modelo_negocio as key', 'nombre_modelo_negocio as value');
+			$query->select('modelo_negocio.codigo_modelo_negocio', 'nombre_modelo_negocio');
 
 			$query->join('core.modelo_negocio_institucion', function($join) {
        		$join->on('modelo_negocio.codigo_modelo_negocio', '=', 'modelo_negocio_institucion.codigo_modelo_negocio')
@@ -59,13 +59,7 @@ class ModeloNegocio extends Model {
 	      	});
 
 			$query->orderby('nombre_modelo_negocio','asc');
-			return $query->get();      
+			return $query->lists('nombre_modelo_negocio', 'codigo_modelo_negocio')->toArray();      
         // });
 	}
-
-	public static function getListBusinessModels()
-	{
-		return ModeloNegocio::lists("nombre_modelo_negocio", "codigo_modelo_negocio")->toArray();
-	}
-
 }

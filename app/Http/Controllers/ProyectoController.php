@@ -30,8 +30,7 @@ class ProyectoController extends Controller {
 		if(Request::ajax()){
 			return Response::json(Proyecto::getProjects());
 		}
-		$data = Proyecto::getGlobalData();
-		return View::make('core/project/main',$data);
+		return View::make('core/project/main');
 	}
 
 
@@ -336,7 +335,7 @@ class ProyectoController extends Controller {
 		if (Request::ajax()) {
 			return Response::json(Proyecto::buildProject($project));
 		}
-		$data = Proyecto::getGlobalData();
+		$data = [];
 		$data['project'] = $project;
 		return View::make('core/project/main', $data);	
 	}
