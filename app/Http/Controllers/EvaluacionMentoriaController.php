@@ -1,6 +1,18 @@
 <?php
 
-class EvaluacionMentoriaController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use DB, Request, View, Response, Input, Queue, Lang, Log, Auth, App;
+
+use App\Mentoria, App\Estado, App\EvaluacionMentoria, App\ItemGeneralMentoria, App\CheckListCumplimiento;
+
+class EvaluacionMentoriaController extends Controller {
 
     /**
      * Instantiate a new EvaluacionMentoriaController instance.

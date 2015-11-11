@@ -1,6 +1,17 @@
 <?php
 
-class ItemGeneralMentoriaController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+use Request, Response, App;
+
+use TuProyecto;
+
+use App\ItemGeneralMentoria, App\Estado;
+
+class ItemGeneralMentoriaController extends Controller {
 
 	/**
 	 * Display a listing of the resource.
