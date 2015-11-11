@@ -10,7 +10,7 @@ use TuProyecto;
 
 use DB, Request, View, Response, Input, Queue, Lang, Log, Auth, App;
 
-use App\Mentoria, App\Estado, App\Evento, App\RegistroSesion, App\MentoriaInstitucion;
+use App\Mentoria, App\Estado, App\Evento, App\RegistroSesion, App\MentoriaInstitucion, App\Usuario;
 
 class MentoriaController extends Controller {
 

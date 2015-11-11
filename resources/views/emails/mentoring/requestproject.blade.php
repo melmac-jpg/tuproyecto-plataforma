@@ -8,7 +8,7 @@
 			</span>
 		<br/>
 		<p style="text-align:left">
-			{{{ $_message_request }}}
+			{!! $_message_request !!}
 		</p>
 		<br>
 		<span>{{{ Lang::get('mentoring.request.project.confirm') }}} </span>
