@@ -1,7 +1,7 @@
 <?php
 namespace App;
 
-use DB, Auth, Input, App, Lang;
+use DB, Auth, Input, App, Lang, Validator, URL;
 
 use TuProyecto;
 

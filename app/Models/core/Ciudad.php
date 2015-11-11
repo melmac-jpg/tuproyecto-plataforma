@@ -64,6 +64,6 @@ class Ciudad extends Model {
 
    	public function pais()
     {
-        return $this->hasOne('Pais', 'codigo_pais', 'codigo_pais');
+        return $this->hasOne('App\Pais', 'codigo_pais', 'codigo_pais');
    	}
 }

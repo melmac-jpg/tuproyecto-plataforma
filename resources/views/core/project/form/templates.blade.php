@@ -44,7 +44,7 @@
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
 			</div>
 			<div class="small-6 medium-2 medium-offset-3 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
 	{!! Form::close() !!}
@@ -148,7 +148,7 @@
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
 			</div>
 			<div class="small-6 medium-2 medium-offset-3 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
 	{!! Form::close() !!}
@@ -285,7 +285,7 @@
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
 			</div>
 			<div class="small-6 medium-2 medium-offset-3 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
 	{!! Form::close() !!}
@@ -296,7 +296,7 @@
 	<div class="coming-soon-box">
 		<span class="coming-soon-box">Próximamente</span>
 	</div>
-	{{--{{ Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-financing')) }}
+	{{--{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-financing')) !!}
 		<div class="row">
 			<div class="small-4 medium-6 columns">
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
@@ -337,10 +337,10 @@
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
 			</div>
 			<div class="small-6 medium-2 medium-offset-3 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
-	{{ Form::close() }}--}}
+	{!! Form::close() !!}--}}
 </script>
 
 {{-- Business model --}}
@@ -388,7 +388,7 @@
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
 			</div>
 			<div class="small-6 medium-2 medium-offset-3 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
 	{!! Form::close() !!}
@@ -512,7 +512,7 @@
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
 			</div>
 			<div class="small-6 medium-2 medium-offset-3 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
 	{!! Form::close() !!}
@@ -900,7 +900,7 @@
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
 			</div>
 			<div class="small-6 medium-2 medium-offset-3 columns">
-				{{ Form::submit('Cargar archivos', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Cargar archivos', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
 	{!! Form::close() !!}

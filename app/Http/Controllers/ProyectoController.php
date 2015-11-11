@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 
-use Request, Response, Cookie, View, Auth, Input, App;
+use Request, Response, View, Auth, Input, App, DB, Log, Lang, URL;
 
-use App\Proyecto, App\ModeloNegocio;
+use TuProyecto, SendEmail;
+
+use App\Proyecto, App\ModeloNegocio, App\Estado, App\ProyectoInstitucion, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto;
 
 class ProyectoController extends Controller {
 
