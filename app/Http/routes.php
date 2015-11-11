@@ -56,7 +56,6 @@ Route::group(['middleware' => 'auth'], function()
 	Route::resource('muro', 'MuroController', ['only' => ['index','store','destroy']]);
 
 	Route::resource('ideas', 'IdeaController', ['only' => ['index']]);
-	Route::resource('conectate', 'ConectateController', ['only' => ['index']]);
 	Route::resource('equipo', 'EquipoController', ['only' => ['create']]);
 
 	/*

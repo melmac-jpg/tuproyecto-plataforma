@@ -1,6 +1,15 @@
 <?php
 
-class RespuestaModeloNegocioController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+use Request, Response, Input, Auth, DB, App, Log, Lang;
+
+use App\Proyecto, App\RespuestaModeloNegocio;
+
+class RespuestaModeloNegocioController extends Controller {
 
     /**
      * Instantiate a new RespuestaModeloNegocioController instance.
@@ -26,7 +35,7 @@ class RespuestaModeloNegocioController extends \BaseController {
 					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 				}
 
-				$response = new stdClass();
+				$response = new \stdClass();
 				$response->codigo_proyecto = $project->codigo_proyecto;
 				$response->codigo_modelo_negocio = $model;
 				$response->items = RespuestaModeloNegocio::getAnswersBusinessModel($project->codigo_proyecto, $model);
@@ -105,7 +114,7 @@ class RespuestaModeloNegocioController extends \BaseController {
 						$project->save();
 
 						// Prepare response
-						$response = new stdClass();
+						$response = new \stdClass();
 						$response->codigo_proyecto = $project->codigo_proyecto;
 						$response->codigo_modelo_negocio = $model->codigo_modelo_negocio;
 						$response->items = RespuestaModeloNegocio::getAnswersBusinessModel($project->codigo_proyecto, $model->codigo_modelo_negocio);

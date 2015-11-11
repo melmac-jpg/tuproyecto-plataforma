@@ -1,6 +1,15 @@
 <?php
 
-class ComentarioProyectoController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+use Request, Response, Input, Auth, DB, App, Log, Queue, Lang;
+
+use App\Proyecto, App\Comentario, App\ComentarioProyecto, App\Estado;
+
+class ComentarioProyectoController extends Controller {
 
 
 	/**
@@ -74,7 +83,7 @@ class ComentarioProyectoController extends \BaseController {
 		   			$comentarioProyecto->save();
 
 		   			// Mail notification
-					$mail= Queue::push('ComentarioProyecto@notification', array('codigo_proyecto' => $comentarioProyecto->codigo_proyecto, 'codigo_comentario' => $comentarioProyecto->codigo_comentario));
+					$mail = Queue::push('App\ComentarioProyecto@notification', ['codigo_proyecto' => $comentarioProyecto->codigo_proyecto, 'codigo_comentario' => $comentarioProyecto->codigo_comentario]);
 					
 		   			// Prepare response
 					$response = ComentarioProyecto::buildComment(ComentarioProyecto::getComment($comentarioProyecto->codigo_proyecto, $comentarioProyecto->codigo_comentario));

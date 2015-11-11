@@ -1,6 +1,13 @@
 <?php
 
-class PreguntaModeloNegocio extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+use Validator;
+
+class PreguntaModeloNegocio extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -13,16 +20,15 @@ class PreguntaModeloNegocio extends Eloquent {
 
    	public $timestamps = false;
 
-
-   	protected $fillable = array('codigo_pregunta_modelo_negocio','codigo_modelo_negocio','pregunta_modelo_negocio','ejemplo_pregunta_modelo_negocio','descripcion_pregunta_modelo_negocio','codigo_estado');
+   	protected $fillable = ['codigo_pregunta_modelo_negocio','codigo_modelo_negocio','pregunta_modelo_negocio','ejemplo_pregunta_modelo_negocio','descripcion_pregunta_modelo_negocio','codigo_estado'];
 
    	public function isValid($data)
     {
-        $rules = array(
+        $rules = [
             'pregunta_modelo_negocio' => 'required|max:100',
             'ejemplo_pregunta_modelo_negocio' => 'required|max:300',
             'descripcion_pregunta_modelo_negocio' => 'required|max:300'
-        );
+        ];
 
      	$validator = Validator::make($data, $rules);
         if ($validator->passes()) {
