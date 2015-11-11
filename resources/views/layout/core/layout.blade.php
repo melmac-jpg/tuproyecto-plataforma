@@ -42,31 +42,31 @@
 							<li>
 								<a href="#" class="create-project" data-reveal-id="modal-create-idea">
 									<label class="label radius">{{Lang::get('project.new.idea')}}</label>
-									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert"><i class="mdi mdi-lightbulb"></i></span>
+									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-lightbulb"></i></span>
 								</a>
 							</li>
 							<li>
 								<a href="#" class="create-project" data-reveal-id="modal-create-project">
 									<label class="label radius">{{Lang::get('project.new.project')}}</label>
-									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert"><i class="mdi mdi-clipboard-text"></i></span>
+									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-clipboard-text"></i></span>
 								</a>
 							</li>
 							<li>
 								<a href="#" class="" data-reveal-id="modal-create-group">
 									<label class="label radius">{{Lang::get('project.new.group')}}</label>
-									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert"><i class="mdi mdi-account-multiple"></i></span>
+									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-account-multiple"></i></span>
 								</a>
 							</li>
 							<li>
 								<a href="#" class="" data-reveal-id="modal-create-company">
 									<label class="label radius">{{Lang::get('project.new.company')}}</label>
-									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert"><i class="mdi mdi-briefcase"></i></span>
+									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-briefcase"></i></span>
 								</a>
 							</li>
 							<li>
 								<a href="{{ URL::route('mentoria.{rol?}.preguntas.create', ['rol' => 'emprendedor']) }}">
 									<label class="label radius">{{Lang::get('mentoring.new.question.mentoring')}}</label>
-									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert"><i class="mdi mdi-help-circle"></i></span>
+									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-help-circle"></i></span>
 								</a>
 							</li>
 						</ul>

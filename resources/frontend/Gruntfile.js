@@ -84,6 +84,8 @@ module.exports = function(grunt) {
 						 	'./app/libs/perfect-scrollbar/js/perfect-scrollbar.jquery.js',
 						 	'./app/libs/alertify.js/lib/alertify.js',
 						 	'./app/libs/stellar/src/jquery.stellar.js',
+						 	'./app/libs/video.js/dist/video.js',
+						 	'./app/libs/video.js/dist/lang/es.js',
 						 	'./app/scripts/helpers/events-priority.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						],
@@ -393,7 +395,8 @@ module.exports = function(grunt) {
 			    		'./app/libs/datetimepicker/jquery.datetimepicker.css',
 			    		'./app/libs/perfect-scrollbar/css/perfect-scrollbar.css',
 			    		'./app/libs/alertify.js/themes/alertify.core.css',
-			    		'./app/libs/alertify.js/themes/alertify.default.css'
+			    		'./app/libs/alertify.js/themes/alertify.default.css',
+			    		'./app/libs/video.js/dist/video-js.css'
 			    	],
 			    	'../../public/css/vendor-landing.min.css': [
 			    		'./app/libs/perfect-scrollbar/css/perfect-scrollbar.css'
@@ -416,7 +419,10 @@ module.exports = function(grunt) {
 					{expand: true, cwd: './app/libs/slick.js/slick/', src: ['fonts/**'], dest: '../../public/css/'},
 
 					// move material design icons fonts to public/css/ directory
-					{expand: true, cwd: './app/libs/mdi/fonts/', src: ['**'], dest: '../../public/css/fonts/'}
+					{expand: true, cwd: './app/libs/mdi/fonts/', src: ['**'], dest: '../../public/css/fonts/'},
+
+					// player video.js for swf
+					{expand: true, cwd: './app/libs/video.js/dist/', src: ['video-js.swf'], dest: '../../public/js/vendor/', filter: 'isFile'},
 
   				//move GUI file to public dir
   				// {expand: true, cwd: './app/', src: ['gui.php'], dest: '../../public/', filter: 'isFile'}

@@ -28,5 +28,8 @@
     "swfobject": "*",
     "underscore": "~1.7.0",
     "wysiwyg.js": "wysiwygjs/wysiwyg.js"
+  },
+  "devDependencies": {
+    "video.js": "~5.1.0"
   }
 }

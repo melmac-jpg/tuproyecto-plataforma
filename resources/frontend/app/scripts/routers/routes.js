@@ -629,7 +629,7 @@ app || (app = {});
         * @param String show
         */
         getCourseClass: function (type, category, course, theme, lecture) {
-            $('#course-content').html('');
+            // $('#course-content').html('');
 
             if(window.Misc.checkSession(true)) {
 

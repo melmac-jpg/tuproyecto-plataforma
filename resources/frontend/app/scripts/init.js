@@ -64,6 +64,7 @@ var app = app || {};
             });
 
             $(window).stellar();
+            videojs.options.flash.swf = "./video-js.swf"
         },
 
         /**

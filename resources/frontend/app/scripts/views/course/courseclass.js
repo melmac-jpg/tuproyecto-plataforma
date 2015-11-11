@@ -11,11 +11,12 @@ app || (app = {});
 
     app.CourseClassView = Backbone.View.extend({
 
-        el: '#lecture-course',
+        el: '#course-content',
         template: _.template( ($('#course-course-thema-class-tpl').html() || '') ),
         events: {
 
         },
+        player: null,
 
         /**
         * Constructor Method
@@ -45,6 +46,10 @@ app || (app = {});
             
             this.$el.html(this.template(attributes) );
             this.$playerVideo = this.$('#player-video-lecture');
+            this.player = videojs(_this.$playerVideo[0], { 
+            	"autoplay": true,
+            	techOrder: ["html5", "flash"] 
+            });
 
             this.courseThemeList.fetch({
                 data: { 'course': this.attributes.course, 'content': true, 'advance': true }, 
@@ -53,7 +58,17 @@ app || (app = {});
                     var lecture = _this.courseThemeList.getLecture(_this.attributes.course, _this.attributes.theme, _this.attributes.lecture);
                     if(lecture !== undefined) {
                         var src = lecture.direccion_adjunto + (lecture.includeparams || '');
-                        _this.$playerVideo.attr('src', src);
+                        // _this.$playerVideo.attr('src', src);
+
+                        console.log( src );
+                        // videojs
+                        _this.player = videojs(_this.$playerVideo[0], { 
+                        		"autoplay": true,	
+                        		techOrder: ["html5", "flash"] 
+                        });
+                        // this.player.options.flash.src = 'http://cursos.tuproyecto.co/modelo_negocio_final/modulo_1_3/index.swf';
+                        
+                        _this.player.src( src );
                     }
                 }
             });
