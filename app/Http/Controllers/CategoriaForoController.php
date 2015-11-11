@@ -1,6 +1,18 @@
 <?php
 
-class CategoriaForoController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use Request, View, Response, App;
+
+use App\Foro, App\CategoriaForo;
+
+class CategoriaForoController extends Controller {
 
 	/**
 	 * Display a listing of the resource.
