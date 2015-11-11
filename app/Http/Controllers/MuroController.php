@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Response, View, Auth, Input, Validator, DB, App;
+use Request, Response, View, Auth, Input, Validator, DB, App, Queue, Log, Lang;
 
 use TuProyecto, MetaData;
 
@@ -104,7 +104,7 @@ class MuroController extends Controller {
 
 		   			// Mail notification
 		   			if($muro->codigo_modulo === Modulo::getModule('users') && Auth::user()->codigo_usuario !== $codigo_usuario) {
-						Queue::push('Muro@notification', array('codigo_muro' => $muro->codigo_muro));
+						Queue::push('App\Muro@notification', ['codigo_muro' => $muro->codigo_muro]);
 		   			}
 
 					// Commit Transaction

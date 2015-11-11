@@ -249,7 +249,7 @@
 						<div class="row">
 							<div class="medium-12 columns">
 								<span class="inst-color-invert">Seleccione modelo de negocio</span>
-								{{ Form::select(" codigo_modelo_negocio ", $business_model, null, array('class'=>'form-control','id'=>'codigo_modelo_negocio')) }}
+								{!! Form::select(" codigo_modelo_negocio ", $business_model, null, array('class'=>'form-control','id'=>'codigo_modelo_negocio')) !!}
 							</div>
 						</div>
 						<!-- Render template bussines model tabs js-->
@@ -268,7 +268,7 @@
 			@if (Auth::check())
 				<div class="small-12 columns">
 					<div id="comment-project-form">
-						{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-project') ) }}
+						{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-project') ) !!}
 							<fieldset>
 								<div class="textarea-post wysiwyg-project-comment clearfix">
 									<textarea placeholder="Deja tu comentario" required="required" name="texto_comentario" cols="50" rows="3" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
@@ -277,7 +277,7 @@
 								</div>
 								<input type="hidden" name="codigo_proyecto" value="<%= codigo_proyecto %>" />
 							</fieldset>
-						{{ Form::close() }}
+						{!! Form::close() !!}
 					</div>
 				</div>
 			@else

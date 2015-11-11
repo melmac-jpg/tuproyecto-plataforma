@@ -5,9 +5,9 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use DB, Input, Auth, Validator;
+use DB, Input, Auth, Validator, URL, Lang;
 
-use TuProyecto;
+use TuProyecto, SendEmail;
 
 use App\Usuario, App\Contenido, App\RegistroSesion;
 

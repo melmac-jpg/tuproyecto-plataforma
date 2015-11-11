@@ -1,6 +1,17 @@
 <?php
 
-class ComentarioProyecto extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+use Validator;
+
+use TuProyecto, SendEmail;
+
+use App\Estado, App\Institucion, App\Recurso, App\Comentario;
+
+class ComentarioProyecto extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -51,7 +62,7 @@ class ComentarioProyecto extends Eloquent {
    	public static function buildComment($comment)
    	{
 
-		$object = new stdClass();
+		$object = new \stdClass();
 		$object->codigo_proyecto = $comment->codigo_proyecto;
 		$object->codigo_comentario = $comment->codigo_comentario;
 		$object->texto_comentario = $comment->texto_comentario;
