@@ -272,13 +272,6 @@ Route::group(['prefix' => 'aprende'], function()
 	Route::get('{type}/{category}', array('as' => 'aprende.categoria', 'uses' => 'AprendeController@filterCategory'))->where('type', 'cursos|miscursos');
 	Route::get('{type}', array('as' => 'aprende.tipo', 'uses' => 'CursoController@index'))->where('type', 'cursos|miscursos');
 
-	//Prefix Webinar
-	Route::group(['prefix' => 'webinar'], function()
-	{
-
-	});
-	Route::resource('webinars', 'WebinarController', ['only' => ['index']]);
-
 	//Prefix Curso
 	Route::group(['prefix' => 'curso'], function()
 	{

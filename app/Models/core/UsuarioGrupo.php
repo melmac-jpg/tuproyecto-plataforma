@@ -1,6 +1,16 @@
 <?php
 
-class UsuarioGrupo extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use Auth;
+
+use App\Estado;
+
+class UsuarioGrupo extends Model {
 
     protected $table = 'core.usuario_grupo';
 
