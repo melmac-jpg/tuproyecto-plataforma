@@ -3,9 +3,39 @@
 namespace App\Http\Middleware;
 
 use Closure;
+use Illuminate\Contracts\Auth\Guard;
 
 class Terms
 {
+    /**
+     * The Guard implementation.
+     *
+     * @var Guard
+     */
+    protected $auth;
+
+    /**
+     * The URIs that should be excluded from Terms verification.
+     *
+     * @var array
+     */
+    protected $except = [
+        'terminos',
+        'privacidad',
+        'step/terminos'
+    ];
+
+    /**
+     * Create a new filter instance.
+     *
+     * @param  Guard  $auth
+     * @return void
+     */
+    public function __construct(Guard $auth)
+    {
+        $this->auth = $auth;
+    }
+
     /**
      * Handle an incoming request.
      *
@@ -15,16 +45,28 @@ class Terms
      */
     public function handle($request, Closure $next)
     {
-        // if ($this->auth->user()->type != 'admin') {
-        //     $this->auth->logout();
-        //     if ($request->ajax()) {
-        //         return response('Unauthorized.', 401);
-        //     } else {
-        //         return redirect()->to('auth/login');
-        //     }
-        // }
+        if ($this->auth->check() && !$this->shouldPassThrough($request)) {
+            if (!$request->ajax() && !session('_acceptance_terms')) {
+                return redirect()->route('step.terminos.index');
+            }
+        }
+        return $next($request);
+    }
 
-        // return $next($request);
-        return "Middleware";
+    /**
+     * Determine if the request has a URI that should pass through Terms verification.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return bool
+     */
+    protected function shouldPassThrough($request)
+    {
+        foreach ($this->except as $except) {
+            if ($request->is(trim($except, '/'))) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

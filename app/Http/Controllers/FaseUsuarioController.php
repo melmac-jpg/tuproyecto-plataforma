@@ -1,6 +1,14 @@
 <?php
 
-class FaseUsuarioController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use Request, View, Response, App, Lang, Log, DB, Input, Auth;
+
+class FaseUsuarioController extends Controller {
 
 	/**
 	 * Display a listing of the resource.
