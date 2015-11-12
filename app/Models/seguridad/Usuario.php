@@ -10,9 +10,9 @@ use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\Authenticatable as AuthenticatableContract;
 use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
 
-use TuProyecto;
+use TuProyecto, SendEmail;
 
-use Cookie, Config, DB, Auth, Lang, Input, App, Validator;
+use Cookie, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL;
 
 use App\Estado;
 
@@ -57,11 +57,11 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 
 	public function isValid($data)
 	{
-		$rules = array(
+		$rules = [
 			'nombre_usuario' => 'required|max:250',
 			'primer_apellido_usuario' => 'required|max:250',
-			'correo_electronico' => 'email|unique:seguridad.usuario'
-		);
+			'correo_electronico' => 'email|unique:pgsql.seguridad.usuario'
+		];
 
 		$validator = Validator::make($data, $rules);
 		if ($validator->passes()) {
@@ -90,8 +90,8 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 	public function isValidUpdate($data)
 	{
 		$rules = array(
-			'correo_electronico' => 'email|unique:seguridad.usuario,correo_electronico,'.$this->codigo_usuario.',codigo_usuario',
-			'nickname_usuario' => 'max:15|unique:seguridad.usuario,nickname_usuario,'.$this->codigo_usuario.',codigo_usuario',
+			'correo_electronico' => 'email|unique:pgsql.seguridad.usuario,correo_electronico,'.$this->codigo_usuario.',codigo_usuario',
+			'nickname_usuario' => 'max:15|unique:pgsql.seguridad.usuario,nickname_usuario,'.$this->codigo_usuario.',codigo_usuario',
 			'fecha_nacimiento_usuario' => 'date_format:Y-m-d'
 		);
 
@@ -252,7 +252,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			$user = new Usuario;
 			// Basic data validate
 			if (!$user->isValid($data)) {
-				throw new Exception($user->errors);
+				throw new \Exception($user->errors);
 			}
 
 			// User
@@ -267,15 +267,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			$user->save();
 
 			// User institution
-			$userInstitution = new UsuarioInstitucion();
-			$userInstitution->codigo_usuario = $user->codigo_usuario;
-			$userInstitution->codigo_institucion = $user->codigo_institucion;
-			$userInstitution->codigo_estado = RegistroSesion::getInitState();
-			$userInstitution->codigo_rol = Rol::getRole('user');
-			$userInstitution->fecha_registro_usuario = date('Y-m-d');
-			$userInstitution->hora_registro_usuario = date('H:i:s');
-			$userInstitution->save();
-
+	      	$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 			// Role user institution
 			if(isset($data['entrepreneur'])) {
 				RolUsuarioInstitucion::addRolUsuarioInstitucion($userInstitution->codigo_usuario_institucion, RolInstitucion::getRole('entrepreneur'));
@@ -301,7 +293,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			return $user;
 		}catch(\Exception $e){
 		    DB::rollback();
-			throw new Exception($e->getMessage());
+			throw new \Exception($e->getMessage());
 		}
 	}
 

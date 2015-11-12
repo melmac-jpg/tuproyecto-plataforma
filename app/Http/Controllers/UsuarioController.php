@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, View, Response, Auth, App, Input, DB, Lang, Session;
+use Request, Redirect, View, Response, Auth, App, Input, DB, Lang, Session, Validator;
 
 use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion;
 
