@@ -67,7 +67,6 @@ class Terms
                 return true;
             }
         }
-
         return false;
     }
 }

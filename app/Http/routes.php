@@ -335,7 +335,7 @@ Route::get('privacidad', ['as' => 'privacidad', 'uses' => 'HomeController@privac
 
 Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 {	
-	Route::resource('terminos', 'TerminosController', ['only' => ['index']]);
+	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
 });
 
 /*
