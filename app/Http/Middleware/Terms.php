@@ -25,6 +25,6 @@ class Terms
         // }
 
         // return $next($request);
-        return "xindykatalina";
+        return "Middleware";
     }
 }
