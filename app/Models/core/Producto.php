@@ -9,9 +9,9 @@ use Validator, Input;
 
 use TuProyecto;
 
-use App\Estado;
+use App\Estado, App\ClaseProducto;
 
-class Producto extends Model {
+class Producto extends BaseModel {
 
 	/**
 	 * The database table used by the model.

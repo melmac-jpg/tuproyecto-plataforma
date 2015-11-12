@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use Config, App;
+use Config, App, AWS;
 
 class Adjunto extends Model {
 
@@ -30,38 +30,28 @@ class Adjunto extends Model {
 	{
 		if($file_path && $type) {
 			try {
-				$s3 = App::make('aws')->createClient('s3');
-
+				$type = ($type == 'image') ? 'images' : 'documents';
+				$s3 = AWS::createClient('s3');
+				
 				// Dynamic bucket
 				$bucket = 'static.tuproyecto.com';
-				if($type == 'image') {
-					$bucket .= '/images';
-				}elseif ($type == 'document') {
-					$bucket .= '/documents';
-				}else{
-					throw new \Exception('Undefine type for bucket.');
+				if(!$s3->doesBucketExist($bucket)) {
+				    $s3->createBucket(['Bucket' => $bucket]);
 				}
-				$bucket .= '/'.date('Y').'/'.date('m');
-
-				$folder = $bucket.'/';
-				if(!$s3->doesBucketExist($folder)) {
-				    $s3->createBucket(['Bucket' => $folder]);
-				}
+				$key = sprintf('%s/%d/%d/%s', $type, date('Y'), date('m'), $file_name);
 
 				// Upload file to S3
 				$result = $s3->putObject([
 			        'Bucket' =>  $bucket,
-			        'Key'    =>  $file_name,
+			        'Key'    =>  $key,
 			        'Body'   =>  fopen($file_path, 'rb'),
 			        'ACL'    => 'public-read'
 			    ]);
 
    				$response = new \stdClass();
 				$response->success = true;
-				$response->file_path = sprintf('http://%s/%s', $bucket, $file_name);
+				$response->file_path = sprintf('http://%s/%s', $bucket, $key);
 				return $response;
-			} catch (\S3Exception $e) {
-				throw new \Exception('There was an error uploading the file to S3');
 			} catch (\Exception $e) {
 				throw new \Exception($e->getMessage());
 			}

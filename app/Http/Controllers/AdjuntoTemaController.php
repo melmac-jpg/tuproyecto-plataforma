@@ -1,9 +1,19 @@
 <?php
 
-class AdjuntoTemaController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+
+use Request, Response, Auth, Input, App, DB, Log, Lang;
+
+use TuProyecto;
+
+use App\EstadoAdjuntoUsuario, App\Estado;
+
+class AdjuntoTemaController extends Controller {
 
 	/**
-     * Instantiate a new EstadoAdjuntoUsuarioController instance.
+     * Instantiate a new AdjuntoTemaController instance.
      */
     public function __construct()
     {

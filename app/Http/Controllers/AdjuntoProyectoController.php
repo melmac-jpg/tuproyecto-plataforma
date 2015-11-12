@@ -1,6 +1,16 @@
 <?php
 
-class AdjuntoProyectoController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+
+use Request, Response, Auth, Input, App, DB, Log, Lang;
+
+use TuProyecto;
+
+use App\Adjunto, App\AdjuntoProyecto, App\TipoAdjunto, App\Proyecto, App\Estado, App\RegistroSesion;
+
+class AdjuntoProyectoController extends Controller {
 
 	/**
      * Instantiate a new AdjuntoProyectoController instance.

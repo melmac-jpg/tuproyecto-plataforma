@@ -1,6 +1,12 @@
 <?php
 
-class ClaseProducto extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+class ClaseProducto extends Model {
 
 	/**
 	 * The database table used by the model.

@@ -139,12 +139,6 @@ Route::group(['middleware' => 'auth'], function()
 });
 
 /*
-| Routes Integrate Platform
-*/
-Route::get('authintegrate', array('as' => 'authintegrate', 'uses' => 'AuthController@authintegrate'));
-Route::get('ap/{id}/{name}', 'IntegracionPlataformaController@aprendever');
-
-/*
 |--------------------------------------------------------------------------
 | Public Routes Application
 |--------------------------------------------------------------------------
@@ -177,11 +171,6 @@ Route::group(['prefix' => 'usuario'], function()
 Route::resource('usuario', 'UsuarioController', ['only' => ['index', 'store', 'update']]);
 
 /*
-| Prefix Ciudad
-*/
-Route::resource('ciudad', 'CiudadController', ['only' => ['index']]);
-
-/*
 | Prefix Tag
 */
 Route::resource('tag', 'TagController', ['only' => ['index']]);
@@ -210,7 +199,6 @@ Route::group(['prefix' => 'proyecto'], function()
 {
 	Route::resource('comentario', 'ComentarioProyectoController', ['only' => ['index','show','store']]);
 	Route::resource('adjunto', 'AdjuntoProyectoController', ['only' => ['index', 'store', 'destroy']]);
-	Route::resource('clase', 'ClaseEmprendimientoController', ['only' => ['index']]);
 
 	/*
 	| Prefix Mentor Emprendimiento
@@ -334,9 +322,6 @@ Route::resource('calendario', 'CalendarioController', ['only' => ['index']]);
 */
 Route::group(array('prefix' => 'marketplace'), function()
 {
-	Route::resource('categoria', 'CategoriaProductoController', ['only' => ['index']]);
-	Route::resource('ivaproducto', 'IvaProductoController', ['only' => ['index']]);
-
 	Route::get('{type}/{category}/{product}', array('as' => 'marketplace.categoria.producto', 'uses' => 'ProductoController@showCategoryProduct'))->where('type', 'productos|recompensas');
 	Route::get('{type}/{category}', array('as' => 'marketplace.categoria', 'uses' => 'ProductoController@filterCategory'))->where('type', 'productos|recompensas');
 	Route::get('{type}', array('as' => 'marketplace.tipo', 'uses' => 'ProductoController@index'))->where('type', 'productos|recompensas');

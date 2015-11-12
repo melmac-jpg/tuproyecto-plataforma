@@ -119,7 +119,7 @@ class FileController extends Controller {
 							// Local file
 							$input_file_path = sprintf('%s/temp/%s', public_path(), Input::get('file_name'));
 							if(!File::exists($input_file_path)) {
-								throw new Exception('file crop is undefined');
+								throw new \Exception('file crop is undefined');
 							}
 							// open file a image resource
 							$img = Image::make($input_file_path);
@@ -135,10 +135,10 @@ class FileController extends Controller {
 							break;
 
 						default:
-							throw new Exception('crop type is undefined');
+							throw new \Exception('crop type is undefined');
 					}
 				}else{
-					throw new Exception('file crop is undefined');
+					throw new \Exception('file crop is undefined');
 				}
 
 				// crop image
