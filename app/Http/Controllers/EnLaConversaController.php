@@ -1,6 +1,12 @@
 <?php
 
-class EnLaConversaController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+
+use Request, Redirect;
+
+class EnLaConversaController extends Controller {
 
 	/**
 	 * Display a listing of the resource.

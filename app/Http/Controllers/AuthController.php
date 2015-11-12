@@ -251,17 +251,4 @@ class AuthController extends Controller {
    		$_lang = Cookie::forever('_lang', $lang);
 		return Redirect::route('home')->withCookie($_lang);
     }
-
-	public function authintegrate()
-	{
-		if(Input::has('codigo_usuario')) {
-			Auth::loginUsingId(Input::get('codigo_usuario'));
-			if(Input::has('action_integrate')){
-				return Redirect::route(Input::get('action_integrate'));
-			}
-			return Redirect::route('muro.index');
-		}else{
-			return Redirect::away("http://redemprendedoresbavaria.net");
-		}
-	}
 }

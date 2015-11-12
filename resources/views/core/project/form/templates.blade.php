@@ -771,24 +771,29 @@
 				<input type="text" name="precio_producto" value="<%- precio_producto %>" placeholder="Precio del producto" pattern="number" >
 			</div>
 			<div class="small-6 columns">
-				<label for="resumen_proyecto">
-					<span class="required-star"></span>
+				<label for="codigo_iva_producto">
 					Iva
 				</label>
-				<select name="codigo_iva_producto" class="chosen-select-deselect" data-placeholder="Seleccione iva..." data-chosenopts="{'url':'{{ URL::route('marketplace.ivaproducto.index') }}','type':'setitems','setvalue':'<%- codigo_iva_producto %>'}">
+				<select name="codigo_iva_producto" class="chosen-select-deselect" data-placeholder="Seleccione iva">
 					<option value=""></option>
+					@foreach( App\IvaProducto::getIva() as $key => $value)
+						<option value="{{ $key }}" <%- codigo_iva_producto == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+					@endforeach
 				</select>
 			</div>
 		</div>
 
 		<div class="row">
 			<div class="small-6 columns">
-				<label for="resumen_proyecto">
+				<label for="codigo_categoria_producto">
 					<span class="required-star">*</span>
 					Categoría
 				</label>
-				<select name="codigo_categoria_producto" class="chosen-select" required data-placeholder="Seleccione categoria..." data-chosenopts="{'url':'{{ URL::route('marketplace.categoria.index') }}','type':'setitems','setvalue':'<%- codigo_categoria_producto %>'}">
+				<select name="codigo_categoria_producto" class="chosen-select" required data-placeholder="Seleccione una categoria">
 					<option value=""></option>
+					@foreach( App\CategoriaProducto::getCategories() as $key => $value)
+						<option value="{{ $key }}" <%- codigo_categoria_producto == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+					@endforeach
 				</select>
 			</div>
 			<div class="small-6 columns">

@@ -1,6 +1,12 @@
 <?php
 
-class LiveController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+
+use Request, Redirect;
+
+class LiveController extends Controller {
 
 	/**
 	 * Display a listing of the resource.

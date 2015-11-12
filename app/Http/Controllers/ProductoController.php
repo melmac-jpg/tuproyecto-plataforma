@@ -1,6 +1,16 @@
 <?php
 
-class ProductoController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+
+use Request, Response, Redirect, View, Auth, Input, App, DB, Log, Lang, URL;
+
+use TuProyecto;
+
+use App\Producto, App\Proyecto, App\Estado, App\ProductoEmprendimiento;
+
+class ProductoController extends Controller {
 
     /**
      * Instantiate a new ProductoController instance.

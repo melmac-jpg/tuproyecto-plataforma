@@ -27,6 +27,8 @@ class ProyectoController extends Controller {
 	 */
 	public function index()
 	{
+		// $result = App\Adjunto::upload('/Applications/XAMPP/xamppfiles/htdocs/plataforma/public/temp/2100012098.jpg', 'demo.jpg', 'image');
+		// var_dump('OK');
 		if(Request::ajax()){
 			return Response::json(Proyecto::getProjects());
 		}

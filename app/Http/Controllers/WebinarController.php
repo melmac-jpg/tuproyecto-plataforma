@@ -1,6 +1,10 @@
 <?php
 
-class WebinarController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+
+class WebinarController extends Controller {
 
 	/**
 	 * Display a listing of the resource.
