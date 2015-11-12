@@ -20,6 +20,7 @@ class Terms
      * @var array
      */
     protected $except = [
+        'logout',
         'terminos',
         'privacidad',
         'step/terminos'
