@@ -102,7 +102,7 @@ class RegistroSesion extends Model {
 	}
 
     public static function getTwitterApiKey() {
-        return Session::get( '_twitter_api_key', Config::get('tuproyecto.twitter_api_key') );
+        return session( '_twitter_api_key', config('tuproyecto.twitter_api_key') );
     }
 
     public static function getTwitterSecretKey() {
