@@ -49,9 +49,8 @@ class Confirm
      */
     public function handle($request, Closure $next)
     {
-        // && !$this->shouldPassThrough($request)
         if ($this->auth->check() && !$this->shouldPassThrough($request)) {
-            if (!$request->ajax() && $this->auth->user()->codigo_estado == Estado::getState('confirm') || (empty($this->auth->user()->correo_electronico) && RegistroSesion::getConfirmEmail())) {
+            if (!$request->ajax() && ($this->auth->user()->codigo_estado == Estado::getState('confirm') || (empty($this->auth->user()->correo_electronico) && RegistroSesion::getConfirmEmail())) ) {
                 return redirect()->route('step.confirmar');
             }
         }

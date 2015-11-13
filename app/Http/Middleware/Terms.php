@@ -23,7 +23,8 @@ class Terms
         'logout',
         'terminos',
         'privacidad',
-        'step/terminos'
+        'step/terminos',
+        'step/confirmar'
     ];
 
     /**

@@ -107,7 +107,7 @@
 		@if (Auth::check())
 			{{-- Show verification data layer --}}
 			@if( (in_array(Session::get('_user_status'), [App\Estado::getState('pending'), App\Estado::getState('pendinginstitution')])) )
-				@include('core.checkaccount')
+				{{-- @include('core.checkaccount') --}}
 			@endif
 
 			{{-- Modal create project --}}
