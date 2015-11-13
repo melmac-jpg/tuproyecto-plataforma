@@ -255,4 +255,25 @@ class AuthController extends Controller {
    		$_lang = Cookie::forever('_lang', $lang);
 		return Redirect::route('home')->withCookie($_lang);
     }
+
+	/**
+	 * Return view .
+	 *
+	 * @return Response
+	 */
+	public function userPending()
+	{
+		return View::make('core/middleware/pendinginstitution');
+	}
+
+	/**
+	 * Return view .
+	 *
+	 * @return Response
+	 */
+	public function userProfile()
+	{
+		return View::make('core/middleware/pendingprofile');
+	}
+
 }
