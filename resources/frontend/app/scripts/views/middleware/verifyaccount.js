@@ -101,7 +101,7 @@ app || (app = {});
         * post data by user confirm
         */
         onFordwardConfirm: function (e) {
-            
+
             e.preventDefault();
             var data = window.Misc.formToJson( e.target );
 

@@ -8,6 +8,11 @@
 				<div class="row">
 					<div class="small-12 tablet-11 tablet-centered columns">
 						<div class="content-register-inner">
+							<div class="row collapse">
+								<div class="small-12 columns">
+									<span>{!! empty(Auth::user()->correo_electronico) ? Lang::get('app.confirm.mail.empty') : Lang::get('app.confirm.mail', ['mail' => Auth::user()->correo_electronico]) !!}</span>
+								</div>
+							</div>
 							{!! Form::open(['route' => null, 'id' => 'form-forward-confirm', 'data-abide' => '']) !!}
 								<h6 class="inner-title-modal text-center">¡Actualiza los siguientes datos!</h6>
 								<br/>
