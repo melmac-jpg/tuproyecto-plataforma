@@ -71,6 +71,7 @@ class TerminosController extends Controller
 
             // Commit Transaction
             DB::commit();
+            
             Session::put('_acceptance_terms', true);
             return redirect('muro');
 
