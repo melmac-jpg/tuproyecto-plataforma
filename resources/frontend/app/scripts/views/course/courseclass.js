@@ -11,11 +11,12 @@ app || (app = {});
 
     app.CourseClassView = Backbone.View.extend({
 
-        el: '#lecture-course',
+        el: '#course-content',
         template: _.template( ($('#course-course-thema-class-tpl').html() || '') ),
         events: {
 
         },
+        player: null,
 
         /**
         * Constructor Method
@@ -31,7 +32,7 @@ app || (app = {});
                 collection: this.courseThemeList, 
                 attributes: {
                     'type': this.attributes.type, 
-                    'viewTheme': 'CourseThemeClassItemView',
+                    'viewTheme': 'CourseThemeClassItemView'
                 } 
             });
         },
@@ -45,6 +46,11 @@ app || (app = {});
             
             this.$el.html(this.template(attributes) );
             this.$playerVideo = this.$('#player-video-lecture');
+            // video player
+            // this.player = videojs(this.$playerVideo[0], {
+            // 	autoplay: false,
+            // 	techOrder: ["flash", "html5", "youtube"]
+            // });
 
             this.courseThemeList.fetch({
                 data: { 'course': this.attributes.course, 'content': true, 'advance': true }, 
@@ -54,6 +60,12 @@ app || (app = {});
                     if(lecture !== undefined) {
                         var src = lecture.direccion_adjunto + (lecture.includeparams || '');
                         _this.$playerVideo.attr('src', src);
+
+                        // console.log( _this.player );
+                        
+                        // _this.player.src({type:'video/youtube', src:'https://vimeo.com/63186969'});
+                        // _this.player.src({type:'flash/swf', src:'http://dagobah.net/flash/whatislove-mega-collection.swf'});
+                        // _this.player.src( "https://vimeo.com/63186969" );
                     }
                 }
             });
