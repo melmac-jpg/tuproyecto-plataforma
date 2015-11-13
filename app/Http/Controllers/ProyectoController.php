@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 
-use Request, Response, Cookie, View, Auth, Input, App;
+use Request, Response, View, Auth, Input, App, DB, Log, Lang, URL;
 
-use App\Proyecto, App\ModeloNegocio;
+use TuProyecto, SendEmail;
+
+use App\Proyecto, App\ModeloNegocio, App\Estado, App\ProyectoInstitucion, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto;
 
 class ProyectoController extends Controller {
 
@@ -25,11 +27,12 @@ class ProyectoController extends Controller {
 	 */
 	public function index()
 	{
+		// $result = App\Adjunto::upload('/Applications/XAMPP/xamppfiles/htdocs/plataforma/public/temp/2100012098.jpg', 'demo.jpg', 'image');
+		// var_dump('OK');
 		if(Request::ajax()){
 			return Response::json(Proyecto::getProjects());
 		}
-		$data = Proyecto::getGlobalData();
-		return View::make('core/project/main',$data);
+		return View::make('core/project/main');
 	}
 
 
@@ -334,7 +337,7 @@ class ProyectoController extends Controller {
 		if (Request::ajax()) {
 			return Response::json(Proyecto::buildProject($project));
 		}
-		$data = Proyecto::getGlobalData();
+		$data = [];
 		$data['project'] = $project;
 		return View::make('core/project/main', $data);	
 	}

@@ -1,6 +1,15 @@
 <?php
 
-class RespuestaModeloNegocioController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+use Request, Response, Input, Auth, DB, App, Log, Lang, Validator;
+
+use App\Proyecto, App\ModeloNegocio, App\RespuestaModeloNegocio;
+
+class RespuestaModeloNegocioController extends Controller {
 
     /**
      * Instantiate a new RespuestaModeloNegocioController instance.
@@ -26,7 +35,7 @@ class RespuestaModeloNegocioController extends \BaseController {
 					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 				}
 
-				$response = new stdClass();
+				$response = new \stdClass();
 				$response->codigo_proyecto = $project->codigo_proyecto;
 				$response->codigo_modelo_negocio = $model;
 				$response->items = RespuestaModeloNegocio::getAnswersBusinessModel($project->codigo_proyecto, $model);
@@ -82,7 +91,7 @@ class RespuestaModeloNegocioController extends \BaseController {
 								$validator = Validator::make(['respuesta' => $answer], $rules);
 						        if (!$validator->passes()) {
 					     		 	DB::rollback();
-     		 						return Response::json(array('success' => false, 'errors' => Lang::get('validation.words',['attribute' => $question['pregunta_modelo_negocio']])));
+     		 						return Response::json(['success' => false, 'errors' => Lang::get('validation.words',['attribute' => $question['pregunta_modelo_negocio']])]);
 								}
 
 								$objAnswer = RespuestaModeloNegocio::where('codigo_pregunta_modelo_negocio', $question['codigo_pregunta_modelo_negocio'])
@@ -105,7 +114,7 @@ class RespuestaModeloNegocioController extends \BaseController {
 						$project->save();
 
 						// Prepare response
-						$response = new stdClass();
+						$response = new \stdClass();
 						$response->codigo_proyecto = $project->codigo_proyecto;
 						$response->codigo_modelo_negocio = $model->codigo_modelo_negocio;
 						$response->items = RespuestaModeloNegocio::getAnswersBusinessModel($project->codigo_proyecto, $model->codigo_modelo_negocio);

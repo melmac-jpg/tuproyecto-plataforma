@@ -232,7 +232,7 @@
 		</section>
 		<div id="comment-forum-form">
 			@if (Auth::check())
-				{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-forum') ) }}
+				{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-forum') ) !!}
 					<fieldset>
 						<div class="textarea-post wysiwyg-forum-comment clearfix">
 							<textarea placeholder="Comentario y/o Respuesta" required="required" name="texto_respuesta_foro" cols="50" rows="8" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
@@ -241,7 +241,7 @@
 						</div>
 						<input type="hidden" name="codigo_foro" value="<%= codigo_foro %>" />
 					</fieldset>
-				{{ Form::close() }}
+				{!! Form::close() !!}
 			@else
 				@include('public.unauth', array('message' => Lang::get('forum.unauth.comment')))
 			@endif

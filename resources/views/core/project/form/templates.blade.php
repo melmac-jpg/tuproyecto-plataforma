@@ -44,7 +44,7 @@
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
 			</div>
 			<div class="small-6 medium-2 medium-offset-3 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
 	{!! Form::close() !!}
@@ -90,8 +90,11 @@
 					<% } %>
 				</label>
 				<small class="description-field-form">Selecciona la categoría. Recuerda que más adelante podrás usar tags o palabras clave para clasificarlo.</small>
-				<select name="codigo_categoria_proyecto" class="chosen-select-nosearch" required data-placeholder="Seleccione una categoria" data-chosenopts="{'url':'{{ URL::route('proyecto.categoria.index') }}','type':'setitems','setvalue':'<%- codigo_categoria_proyecto %>'}">
+				<select name="codigo_categoria_proyecto" class="chosen-select-nosearch" required data-placeholder="Seleccione una categoria">
 					<option value=""></option>
+					@foreach( App\CategoriaProyecto::getCategories() as $key => $value)
+						<option value="{{ $key }}" <%- codigo_categoria_proyecto == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+					@endforeach
 				</select>
 			</div>
 		</div>
@@ -121,9 +124,13 @@
 					<% } %>
 				</label>
 				<small class="description-field-form">Selecciona la ciudad.</small>
-				<select name="codigo_ciudad" required class="chosen-select" data-chosenopts="{'url':'{{ URL::route('ciudad.index') }}','type':'setitems','setvalue':'<%- codigo_ciudad %>'}" data-placeholder="Seleccione una ciudad">
+				<select name="codigo_ciudad" class="chosen-select" required data-placeholder="Seleccione una ciudad">
 					<option value=""></option>
+					@foreach( App\Ciudad::getCitiesList() as $key => $value)
+						<option value="{{ $key }}" <%- codigo_ciudad == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+					@endforeach
 				</select>
+
 			</div>
 		</div>
 		<% if(codigo_clase_emprendimiento == window._tp.getClassEntrepreneurship['company'] ) {%>
@@ -148,7 +155,7 @@
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
 			</div>
 			<div class="small-6 medium-2 medium-offset-3 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
 	{!! Form::close() !!}
@@ -285,7 +292,7 @@
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
 			</div>
 			<div class="small-6 medium-2 medium-offset-3 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
 	{!! Form::close() !!}
@@ -296,7 +303,7 @@
 	<div class="coming-soon-box">
 		<span class="coming-soon-box">Próximamente</span>
 	</div>
-	{{--{{ Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-financing')) }}
+	{{--{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-financing')) !!}
 		<div class="row">
 			<div class="small-4 medium-6 columns">
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
@@ -337,10 +344,10 @@
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
 			</div>
 			<div class="small-6 medium-2 medium-offset-3 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
-	{{ Form::close() }}--}}
+	{!! Form::close() !!}--}}
 </script>
 
 {{-- Business model --}}
@@ -368,7 +375,11 @@
 						<i class="fa fa-times fa-stack-1x fa-inverse"></i>
 					</span>
 				</label>
-				<select name="codigo_modelo_negocio" id="chosen-business-model" class="chosen-select-nosearch" data-chosenopts="{'url':'{{ URL::route('proyecto.modelonegocio.index') }}','type':'setitems'}" data-placeholder="Seleccione un modelo de negocio" required>
+				<select name="codigo_modelo_negocio" id="chosen-business-model" class="chosen-select-nosearch" required data-placeholder="Seleccione un modelo de negocio">
+					<option value=""></option>
+					@foreach( App\ModeloNegocio::getBusinessModels() as $key => $value)
+						<option value="{{ $key }}">{{ $value }}</option>
+					@endforeach
 				</select>
 			</div>
 		</div>
@@ -388,7 +399,7 @@
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
 			</div>
 			<div class="small-6 medium-2 medium-offset-3 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
 	{!! Form::close() !!}
@@ -512,7 +523,7 @@
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
 			</div>
 			<div class="small-6 medium-2 medium-offset-3 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
 	{!! Form::close() !!}
@@ -760,24 +771,29 @@
 				<input type="text" name="precio_producto" value="<%- precio_producto %>" placeholder="Precio del producto" pattern="number" >
 			</div>
 			<div class="small-6 columns">
-				<label for="resumen_proyecto">
-					<span class="required-star"></span>
+				<label for="codigo_iva_producto">
 					Iva
 				</label>
-				<select name="codigo_iva_producto" class="chosen-select-deselect" data-placeholder="Seleccione iva..." data-chosenopts="{'url':'{{ URL::route('marketplace.ivaproducto.index') }}','type':'setitems','setvalue':'<%- codigo_iva_producto %>'}">
+				<select name="codigo_iva_producto" class="chosen-select-deselect" data-placeholder="Seleccione iva">
 					<option value=""></option>
+					@foreach( App\IvaProducto::getIva() as $key => $value)
+						<option value="{{ $key }}" <%- codigo_iva_producto == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+					@endforeach
 				</select>
 			</div>
 		</div>
 
 		<div class="row">
 			<div class="small-6 columns">
-				<label for="resumen_proyecto">
+				<label for="codigo_categoria_producto">
 					<span class="required-star">*</span>
 					Categoría
 				</label>
-				<select name="codigo_categoria_producto" class="chosen-select" required data-placeholder="Seleccione categoria..." data-chosenopts="{'url':'{{ URL::route('marketplace.categoria.index') }}','type':'setitems','setvalue':'<%- codigo_categoria_producto %>'}">
+				<select name="codigo_categoria_producto" class="chosen-select" required data-placeholder="Seleccione una categoria">
 					<option value=""></option>
+					@foreach( App\CategoriaProducto::getCategories() as $key => $value)
+						<option value="{{ $key }}" <%- codigo_categoria_producto == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+					@endforeach
 				</select>
 			</div>
 			<div class="small-6 columns">
@@ -900,7 +916,7 @@
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
 			</div>
 			<div class="small-6 medium-2 medium-offset-3 columns">
-				{{ Form::submit('Cargar archivos', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+				{!! Form::submit('Cargar archivos', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 			</div>
 		</div>
 	{!! Form::close() !!}

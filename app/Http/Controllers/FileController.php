@@ -1,9 +1,16 @@
 <?php
 
-use Aws\S3\S3Client;
-// use Aws\S3\Exception\S3Exception;
+namespace App\Http\Controllers;
 
-class FileController extends \BaseController {
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use Request, Response, App, Lang, Log, Input, URL, File, Image;
+
+use App\Adjunto;
+
+class FileController extends Controller {
 
     /**
      * Instantiate a new FileController instance.
@@ -112,7 +119,7 @@ class FileController extends \BaseController {
 							// Local file
 							$input_file_path = sprintf('%s/temp/%s', public_path(), Input::get('file_name'));
 							if(!File::exists($input_file_path)) {
-								throw new Exception('file crop is undefined');
+								throw new \Exception('file crop is undefined');
 							}
 							// open file a image resource
 							$img = Image::make($input_file_path);
@@ -128,10 +135,10 @@ class FileController extends \BaseController {
 							break;
 
 						default:
-							throw new Exception('crop type is undefined');
+							throw new \Exception('crop type is undefined');
 					}
 				}else{
-					throw new Exception('file crop is undefined');
+					throw new \Exception('file crop is undefined');
 				}
 
 				// crop image
@@ -153,8 +160,7 @@ class FileController extends \BaseController {
 					}
 					return Response::json(['success' => true, 'file_path' => $result->file_path]);
 				}
-			}catch (Exception $e) {
-				var_dump($e->getMessage());
+			}catch (\Exception $e) {
 				Log::error($e->getMessage());
 				return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 			}
@@ -186,7 +192,7 @@ class FileController extends \BaseController {
 
 					return Response::json(['success' => true, 'file_name' => $fileName, 'file_path' => $file_path, 'file_type' => $mimeType,
 						'file_width' => $width, 'file_height' => $height]);
-				} catch (Exception $e) {
+				} catch (\Exception $e) {
 					Log::error($e->getMessage());
 					return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}

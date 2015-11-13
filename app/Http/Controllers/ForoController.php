@@ -1,6 +1,18 @@
 <?php
 
-class ForoController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use DB, Request, View, Response, Input, Lang, Log, Auth, App, URL;
+
+use App\Foro, App\Estado, App\TagForo, App\Tag, App\ForoInstitucion, App\RegistroSesion, App\PuntoUsuario, App\CategoriaForo;
+
+class ForoController extends Controller {
 
 	/**
 	 * Display a listing of the resource.

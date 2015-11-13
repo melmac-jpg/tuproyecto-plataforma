@@ -1,6 +1,16 @@
 <?php
 
-class RespuestaForoController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use DB, Request, Response, Input, Lang, Log, App, Queue, Auth;
+
+use App\Foro, App\Estado, App\RespuestaForo, App\PuntoUsuario;
+
+class RespuestaForoController extends Controller {
 
 	/**
 	 * Display a listing of the resource.
@@ -61,7 +71,7 @@ class RespuestaForoController extends \BaseController {
 				$response->success = true;
 
 	   			// Mail notification
-				Queue::push('RespuestaForo@notification', array('codigo_respuesta_foro' => $respuestaForo->codigo_respuesta_foro));
+				Queue::push('App\RespuestaForo@notification', array('codigo_respuesta_foro' => $respuestaForo->codigo_respuesta_foro));
 
 				// Commit Transaction
 				DB::commit();

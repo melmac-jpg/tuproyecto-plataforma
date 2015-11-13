@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
 
+use App\RegistroSesion, App\Rol, App\Estado, App\TerminosCondiciones, App\AceptacionTerminos;
+
 class UsuarioInstitucion extends Model {
 
 	/**
@@ -29,8 +31,37 @@ class UsuarioInstitucion extends Model {
 			$userInstitution->codigo_rol = Rol::getRole('user');
 			$userInstitution->fecha_registro_usuario = date('Y-m-d');
 			$userInstitution->hora_registro_usuario = date('H:i:s');
-			$userInstitution->save();			
+			$userInstitution->save();	
+
+			// Terms
+			$terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('terms'));
+			if($terms instanceof TerminosCondiciones) {
+				$acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)->where('codigo_version_terminos', $terms->codigo_version_terminos)->first();
+				if(!$acceptanceTerms instanceof AceptacionTerminos) {
+					$acceptanceTerms = new AceptacionTerminos();
+					$acceptanceTerms->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
+					$acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
+					$acceptanceTerms->codigo_estado = Estado::getState('active');
+					$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+					$acceptanceTerms->save();
+				}
+			}
+
+			// Privacy
+			$privacy = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('privacy'));
+			if($privacy instanceof TerminosCondiciones) {
+				$acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)->where('codigo_version_terminos', $privacy->codigo_version_terminos)->first();
+				if(!$acceptanceTerms instanceof AceptacionTerminos) {
+					$acceptanceTerms = new AceptacionTerminos();
+					$acceptanceTerms->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
+					$acceptanceTerms->codigo_version_terminos = $privacy->codigo_version_terminos;
+					$acceptanceTerms->codigo_estado = Estado::getState('active');
+					$acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+					$acceptanceTerms->save();
+				}
+			}
 		}
 		return $userInstitution;
 	}
 }
+

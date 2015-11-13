@@ -47,10 +47,10 @@ app || (app = {});
             this.$el.html(this.template(attributes) );
             this.$playerVideo = this.$('#player-video-lecture');
             // video player
-            this.player = videojs(this.$playerVideo[0], {
-            	autoplay: false,
-            	techOrder: ["flash", "html5", "youtube"]
-            });
+            // this.player = videojs(this.$playerVideo[0], {
+            // 	autoplay: false,
+            // 	techOrder: ["flash", "html5", "youtube"]
+            // });
 
             this.courseThemeList.fetch({
                 data: { 'course': this.attributes.course, 'content': true, 'advance': true }, 

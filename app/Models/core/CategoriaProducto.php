@@ -1,6 +1,14 @@
 <?php
 
-class CategoriaProducto extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use Cache;
+
+use App\Models;
+
+class CategoriaProducto extends Model {
 
     protected $table = 'core.categoria_producto';
 
@@ -17,9 +25,9 @@ class CategoriaProducto extends Eloquent {
 
         return Cache::rememberForever($cache, function() {
             $query = CategoriaProducto::query();
-            $query->select('codigo_categoria_producto as key', DB::raw('upper(nombre_categoria_producto) as value'));  
+            $query->select('codigo_categoria_producto', 'nombre_categoria_producto');  
             $query->orderby('nombre_categoria_producto','asc');
-            return $query->get(); 
+            return $query->lists('nombre_categoria_producto', 'codigo_categoria_producto')->toArray(); 
         });
     }	
 

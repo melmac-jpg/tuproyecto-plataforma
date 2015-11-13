@@ -1,6 +1,15 @@
 <?php
 
-class RespuestaModeloNegocio extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+use Validator;
+
+use App\Estado, App\PreguntaModeloNegocio;
+
+class RespuestaModeloNegocio extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -37,17 +46,17 @@ class RespuestaModeloNegocio extends Eloquent {
   	*/
    	public static function getAnswersBusinessModel($project, $businessModel)
    	{
-      $query = PreguntaModeloNegocio::query();
-      $query->select('codigo_respuesta_modelo_negocio', 'pregunta_modelo_negocio.codigo_pregunta_modelo_negocio', 'pregunta_modelo_negocio.pregunta_modelo_negocio',
+        $query = PreguntaModeloNegocio::query();
+        $query->select('codigo_respuesta_modelo_negocio', 'pregunta_modelo_negocio.codigo_pregunta_modelo_negocio', 'pregunta_modelo_negocio.pregunta_modelo_negocio',
         'respuesta_modelo_negocio.texto_respuesta_modelo_negocio', 'pregunta_modelo_negocio.ejemplo_pregunta_modelo_negocio', 'pregunta_modelo_negocio.descripcion_pregunta_modelo_negocio');
-      $query->leftJoin('core.respuesta_modelo_negocio', function($join) use ($project) {
+        $query->leftJoin('core.respuesta_modelo_negocio', function($join) use ($project) {
               $join->on('respuesta_modelo_negocio.codigo_pregunta_modelo_negocio', '=', 'pregunta_modelo_negocio.codigo_pregunta_modelo_negocio');
               $join->where('respuesta_modelo_negocio.codigo_proyecto', '=', $project);
-      });
-      $query->where('pregunta_modelo_negocio.codigo_estado', '=', Estado::getState('active'));
-      $query->where('pregunta_modelo_negocio.codigo_modelo_negocio', '=', $businessModel);
-      $query->orderBy('pregunta_modelo_negocio.codigo_pregunta_modelo_negocio', 'asc'); 
-      return $query->get();
+        });
+        $query->where('pregunta_modelo_negocio.codigo_estado', '=', Estado::getState('active'));
+        $query->where('pregunta_modelo_negocio.codigo_modelo_negocio', '=', $businessModel);
+        $query->orderBy('pregunta_modelo_negocio.codigo_pregunta_modelo_negocio', 'asc'); 
+        return $query->get();
 	}
 
 }

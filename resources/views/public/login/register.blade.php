@@ -62,76 +62,76 @@
 							<div class="text-center">
 								<label class="label title text-center text-md lighter-text">O crea una cuenta completando los siguientes campos:</label>
 							</div>
-							{{ Form::open(array('route' => 'usuario.store', 'id' => 'form-new-account', 'data-abide' => '')) }}
+							{!! Form::open(array('route' => 'usuario.store', 'id' => 'form-new-account', 'data-abide' => '')) !!}
 								<div class="row">
 									<div class="small-4 columns">
-										{{ Form::text('nombre_usuario', null, array('required' => 'required', 'placeholder' => 'Nombre')) }}
+										{!! Form::text('nombre_usuario', null, array('required' => 'required', 'placeholder' => 'Nombre')) !!}
 									</div>
 									<div class="small-4 columns">
-										{{ Form::text('primer_apellido_usuario', null, array('required' => 'required', 'placeholder' => 'Primer apellido')) }}
+										{!! Form::text('primer_apellido_usuario', null, array('required' => 'required', 'placeholder' => 'Primer apellido')) !!}
 									</div>
 									<div class="small-4 columns">
-										{{ Form::text('segundo_apellido_usuario', null, array('placeholder' => 'Segundo apellido')) }}
+										{!! Form::text('segundo_apellido_usuario', null, array('placeholder' => 'Segundo apellido')) !!}
 									</div>
 								</div>
 								<div class="row">
 									<div class="small-4 columns">
-										{{ Form::text('correo_electronico', null, array(
+										{!! Form::text('correo_electronico', null, array(
 											'id' => 'fld-email-register',
 											'required' => 'required',
 											'pattern' => 'email',
 											'placeholder' => 'E-mail'
-										)) }}
+										)) !!}
 									</div>
 									<div class="small-4 columns">
-										{{ Form::password('password', array(
+										{!! Form::password('password', array(
 											'id' => 'password',
 											'required' => 'required',
 											'pattern' => 'alpha_numeric',
 											'placeholder' => 'Contraseña'
-										)) }}
+										)) !!}
 									</div>
 									<div class="small-4 columns">
-										{{ Form::password('password_confirmation', array(
+										{!! Form::password('password_confirmation', array(
 											'required' => 'required',
 											'placeholder' => 'Confirmar contraseña',
 											'pattern' => 'alpha_numeric',
 											'data-equalto' => 'password'
-										)) }}
+										)) !!}
 									</div>
 								</div>
 								@if(isset($chanels) && count($chanels) > 0)
 									<div class="row">
 										<div class="small-12 columns">
-											{{ Form::select('codigo_canal_registro', ['' => Lang::get('user.select.chanel.register')] + $chanels, '',
+											{!! Form::select('codigo_canal_registro', ['' => Lang::get('user.select.chanel.register')] + $chanels, '',
 												array(
 													'class' => 'chosen-select',
 													'required' => 'required',
 													'data-placeholder' => 'Elige un canal de registro.'
 												))
-											}}
+											!!}
 										</div>
 									</div>
 								@endif
 								<div class="row">
 									<div class="small-12 columns">
 										<div id="terms-content" class="terms-content text-center">
-											{{ Form::checkbox('aceptacion_terminos', 'yes', false, ['required' => 'required', 'id' => 'aceptacion_terminos']) }}
+											{!! Form::checkbox('aceptacion_terminos', 'yes', false, ['required' => 'required', 'id' => 'aceptacion_terminos']) !!}
 											<label for="aceptacion_terminos" class="label-terms dark-text">
-												Acepto los {{ link_to_route('terminos', 'Términos de Uso', null, ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) }} y
-												{{ link_to_route('terminos', 'Políticas de Privacidad', null, ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) }} de
-												<span class="bold-text dark-text">{{{ ucwords( RegistroSesion::getInstitutionName() ) }}}.</span>
+												Acepto los {!! link_to_route('terminos', 'Términos de Uso', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} y
+												{!! link_to_route('terminos', 'Políticas de Privacidad', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} de
+												<span class="bold-text dark-text">{{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.</span>
 											</label>
-											<small class="error">Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( RegistroSesion::getInstitutionName() ) }}}.</small>
+											<small class="error">Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.</small>
 										</div>
 									</div>
 								</div>
 								<div class="row">
 									<div class="small-12 tablet-4 tablet-centered columns">
-										{{ Form::submit('Registrarse', array('class' => 'button medium sky-blue expand btn-lowerc btn-shadow radius')) }}
+										{!! Form::submit('Registrarse', array('class' => 'button medium sky-blue expand btn-lowerc btn-shadow radius')) !!}
 									</div>
 								</div>
-							{{ Form::close() }}
+							{!! Form::close() !!}
 						</div>
 					</div>
 				</div>

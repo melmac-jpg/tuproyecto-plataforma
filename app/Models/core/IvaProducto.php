@@ -1,6 +1,14 @@
 <?php
 
-class IvaProducto extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use Cache;
+
+use App\Models;
+
+class IvaProducto extends Model {
 
     protected $table = 'core.iva_producto';
 
@@ -17,9 +25,9 @@ class IvaProducto extends Eloquent {
 
         return Cache::rememberForever($cache, function() {
             $query = IvaProducto::query();
-            $query->select('codigo_iva_producto as key', DB::raw('valor_iva_producto as value'));  
+            $query->select('codigo_iva_producto', 'valor_iva_producto');  
             $query->orderby('valor_iva_producto','asc');
-            return $query->get(); 
+            return $query->lists('valor_iva_producto', 'codigo_iva_producto')->toArray(); 
         });
     }
 }

@@ -260,7 +260,7 @@
 		<div class="wrapper-content-course">
 			<div class="row collapse full-width">
 				<div class="small-12 medium-9 columns">
-					<div class="flex-video widescreen vimeo video-js-box">
+					<div class="flex-video widescreen vimeo">
 
 						<iframe id="player-video-lecture" src="" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 

@@ -10,37 +10,37 @@
 | and give it the Closure to execute when that URI is requested.
 |
 */
-Route::get('language/{lang}', array('as' => 'language', 'uses' => 'AuthController@language'));
+Route::get('language/{lang}', ['as' => 'language', 'uses' => 'AuthController@language']);
 
 /*
 | Prefix Auth
 */
-Route::controller('password', 'RemindersController', array('only' => array('index', 'store', 'show', 'update')));
-Route::group(array('prefix' => 'auth'), function()
+Route::controller('password', 'RemindersController', ['only' => ['index', 'store', 'show', 'update']]);
+Route::group(['prefix' => 'auth'], function()
 {
-	Route::get('exist', array('as' => 'auth.valid.exist', 'uses' => 'AuthController@validateEmail'));
+	Route::get('exist', ['as' => 'auth.valid.exist', 'uses' => 'AuthController@validateEmail']);
 	/*
 	| Used to start session with email and password
 	*/
-	Route::post('login', array('as' => 'auth.login', 'uses' => 'AuthController@login'));
+	Route::post('login', ['as' => 'auth.login', 'uses' => 'AuthController@login']);
 	/*
 	| Used to start session with Twitter
 	*/
-	Route::get('twitter', array('as' => 'auth.twitter', 'uses' => 'AuthController@LoginTwitter'));
+	Route::get('twitter', ['as' => 'auth.twitter', 'uses' => 'AuthController@loginTwitter']);
 	/*
 	| Used to start session with Linkedin and Facebook
 	*/
-	Route::post('social', array('as' => 'auth.social', 'uses' => 'AuthController@LoginSocial'));
+	Route::post('social', ['as' => 'auth.social', 'uses' => 'AuthController@LoginSocial']);
 });
-Route::get('login', array('as' => 'login', 'uses' => 'AuthController@login'));
-Route::get('register', array('as' => 'register', 'uses' => 'AuthController@register'));
+Route::get('login', ['as' => 'login', 'uses' => 'AuthController@login']);
+Route::get('register', ['as' => 'register', 'uses' => 'AuthController@register']);
 
 /*
 |--------------------------------------------------------------------------
 | Secure Routes Application
 |--------------------------------------------------------------------------
 */
-Route::get('/', array('as' => 'home', 'uses' => 'HomeController@index'));
+Route::get('/', ['as' => 'home', 'uses' => 'HomeController@index']);
 
 Route::group(['middleware' => 'auth'], function()
 {
@@ -54,10 +54,6 @@ Route::group(['middleware' => 'auth'], function()
 		Route::resource('comentario', 'ComentarioMuroController', ['only' => ['index','store']]);
 	});
 	Route::resource('muro', 'MuroController', ['only' => ['index','store','destroy']]);
-
-	Route::resource('ideas', 'IdeaController', ['only' => ['index']]);
-	Route::resource('conectate', 'ConectateController', ['only' => ['index']]);
-	Route::resource('equipo', 'EquipoController', ['only' => ['create']]);
 
 	/*
 	| Prefix Mentoring
@@ -141,12 +137,6 @@ Route::group(['middleware' => 'auth'], function()
 });
 
 /*
-| Routes Integrate Platform
-*/
-Route::get('authintegrate', array('as' => 'authintegrate', 'uses' => 'AuthController@authintegrate'));
-Route::get('ap/{id}/{name}', 'IntegracionPlataformaController@aprendever');
-
-/*
 |--------------------------------------------------------------------------
 | Public Routes Application
 |--------------------------------------------------------------------------
@@ -179,11 +169,6 @@ Route::group(['prefix' => 'usuario'], function()
 Route::resource('usuario', 'UsuarioController', ['only' => ['index', 'store', 'update']]);
 
 /*
-| Prefix Ciudad
-*/
-Route::resource('ciudad', 'CiudadController', ['only' => ['index']]);
-
-/*
 | Prefix Tag
 */
 Route::resource('tag', 'TagController', ['only' => ['index']]);
@@ -208,12 +193,10 @@ Route::resource('foro', 'ForoController', ['only' => ['index', 'store']]);
 */
 Route::get('proyecto-{filter}/{url}', array('uses' => 'ProyectoController@showFilterUrl'))->where('filter', 'todos|misproyectos');
 Route::get('proyecto-{filter}', array('uses' => 'ProyectoController@index'))->where('filter', 'todos|misproyectos');
-Route::group(array('prefix' => 'proyecto'), function()
+Route::group(['prefix' => 'proyecto'], function()
 {
-	Route::resource('categoria', 'CategoriaProyectoController', ['only' => ['index']]);
 	Route::resource('comentario', 'ComentarioProyectoController', ['only' => ['index','show','store']]);
 	Route::resource('adjunto', 'AdjuntoProyectoController', ['only' => ['index', 'store', 'destroy']]);
-	Route::resource('clase', 'ClaseEmprendimientoController', ['only' => ['index']]);
 
 	/*
 	| Prefix Mentor Emprendimiento
@@ -229,19 +212,18 @@ Route::group(array('prefix' => 'proyecto'), function()
 	*/
 	Route::group(['prefix' => 'equipo'], function()
 	{
-		Route::get('confirmar', array('as' => 'proyecto.equipo.confirmar', 'uses' => 'GrupoProyectoController@confirmar'));
+		Route::get('confirmar', ['as' => 'proyecto.equipo.confirmar', 'uses' => 'GrupoProyectoController@confirmar']);
 	});
 	Route::resource('equipo', 'GrupoProyectoController', ['only' => ['index','store','destroy']]);
 
 	/*
 	| Prefix AnswersBusinessModel
 	*/
-	Route::resource('modelonegocio', 'ModeloNegocioController', ['only' => ['index']]);
-	Route::group(array('prefix' => 'modelonegocio'), function()
+	Route::group(['prefix' => 'modelonegocio'], function()
 	{
 		Route::resource('respuesta', 'RespuestaModeloNegocioController', ['only' => ['index','store']]);
 	});
-	Route::get('{proyecto}', array('as' => 'proyecto.proyecto', 'uses' => 'ProyectoController@showUrl'));
+	Route::get('{proyecto}', ['as' => 'proyecto.proyecto', 'uses' => 'ProyectoController@showUrl']);
 });
 Route::resource('proyecto', 'ProyectoController', ['only' => ['index','store','update', 'destroy']]);
 
@@ -288,13 +270,6 @@ Route::group(['prefix' => 'aprende'], function()
 	Route::get('{type}/{category}', array('as' => 'aprende.categoria', 'uses' => 'AprendeController@filterCategory'))->where('type', 'cursos|miscursos');
 	Route::get('{type}', array('as' => 'aprende.tipo', 'uses' => 'CursoController@index'))->where('type', 'cursos|miscursos');
 
-	//Prefix Webinar
-	Route::group(['prefix' => 'webinar'], function()
-	{
-
-	});
-	Route::resource('webinars', 'WebinarController', ['only' => ['index']]);
-
 	//Prefix Curso
 	Route::group(['prefix' => 'curso'], function()
 	{
@@ -338,9 +313,6 @@ Route::resource('calendario', 'CalendarioController', ['only' => ['index']]);
 */
 Route::group(array('prefix' => 'marketplace'), function()
 {
-	Route::resource('categoria', 'CategoriaProductoController', ['only' => ['index']]);
-	Route::resource('ivaproducto', 'IvaProductoController', ['only' => ['index']]);
-
 	Route::get('{type}/{category}/{product}', array('as' => 'marketplace.categoria.producto', 'uses' => 'ProductoController@showCategoryProduct'))->where('type', 'productos|recompensas');
 	Route::get('{type}/{category}', array('as' => 'marketplace.categoria', 'uses' => 'ProductoController@filterCategory'))->where('type', 'productos|recompensas');
 	Route::get('{type}', array('as' => 'marketplace.tipo', 'uses' => 'ProductoController@index'))->where('type', 'productos|recompensas');
@@ -357,9 +329,15 @@ Route::get('laconversa', array('as' => 'laconversa', 'uses' => 'EnLaConversaCont
 /*
 | HomeController
 */
-Route::get('breadcrumb', array('as' => 'breadcrumb', 'uses' => 'HomeController@breadcrumb'));
-Route::get('terminos', array('as' => 'terminos', 'uses' => 'HomeController@terminos'));
-Route::get('privacidad', array('as' => 'privacidad', 'uses' => 'HomeController@privacidad'));
+Route::get('breadcrumb', ['as' => 'breadcrumb', 'uses' => 'HomeController@breadcrumb']);
+Route::get('terminos', ['as' => 'terminos', 'uses' => 'HomeController@terminos']);
+Route::get('privacidad', ['as' => 'privacidad', 'uses' => 'HomeController@privacidad']);
+
+Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
+{	
+	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
+	Route::get('confirmar', array('as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm'));
+});
 
 /*
 | Auth Landing

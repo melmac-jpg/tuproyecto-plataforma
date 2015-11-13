@@ -1,6 +1,12 @@
 <?php
 
-class CategoriaForo extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+class CategoriaForo extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -27,7 +33,7 @@ class CategoriaForo extends Eloquent {
     {
     	return CategoriaForo::where('codigo_estado', Estado::getState('active'))
         ->whereNotIn('codigo_categoria_foro', [CategoriaForo::getForumCategory('faq')])
-    		->lists('nombre_categoria_foro','codigo_categoria_foro');
+    		->lists('nombre_categoria_foro','codigo_categoria_foro')->toArray();
     }
 
    	/**
@@ -35,6 +41,6 @@ class CategoriaForo extends Eloquent {
 	  */
    	public function foros()
     {
-     	return $this->hasMany('Foro','codigo_categoria_foro','codigo_categoria_foro');
+     	return $this->hasMany('App\Foro','codigo_categoria_foro','codigo_categoria_foro');
     }
 }

@@ -1,6 +1,16 @@
 <?php
 
-class Foro extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use TuProyecto;
+
+use DB, Input, Auth, Validator, Lang;
+
+class Foro extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -147,7 +157,7 @@ class Foro extends Eloquent {
 		if(count($posts) > 0) {
 			$forums = array();
 			foreach ($posts as $post) {
-				$forum = new stdClass();
+				$forum = new \stdClass();
 				$forum->titulo_foro = $post->titulo_foro;
 				$forum->url_foro = $post->url_foro;
 				$forum->nickname_usuario = $post->usuario->nickname_usuario;
@@ -186,7 +196,7 @@ class Foro extends Eloquent {
 				)
 				->count();
 
-			$object = new stdClass();
+			$object = new \stdClass();
 			$object->codigo_categoria_foro = $category->codigo_categoria_foro;
 			$object->nombre_categoria_foro = $category->nombre_categoria_foro;
 			$object->url_categoria_foro = $category->url_categoria_foro;
@@ -286,7 +296,7 @@ class Foro extends Eloquent {
 	 */
    	public static function buildForum($forum)
    	{
-		$object = new stdClass();
+		$object = new \stdClass();
 		$object->codigo_foro = $forum->codigo_foro;
 		$object->titulo_foro = $forum->titulo_foro;
 		$object->codigo_categoria_foro = $forum->codigo_categoria_foro;
@@ -313,7 +323,7 @@ class Foro extends Eloquent {
 		$tags = array();
 		if(count($labels) > 0) {
 			foreach ($labels as $label) {
-				$tag = new stdClass();
+				$tag = new \stdClass();
 				$tag->codigo_tag = $label->codigo_tag;
 				$tag->texto_tag = $label->tag->texto_tag;
 				$tags[] = $tag;
@@ -354,21 +364,21 @@ class Foro extends Eloquent {
 
 	public function usuario()
     {
-        return $this->hasOne('Usuario','codigo_usuario','codigo_usuario');
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
 
     public function categoria()
     {
-        return $this->hasOne('CategoriaForo','codigo_categoria_foro','codigo_categoria_foro');
+        return $this->hasOne('App\CategoriaForo','codigo_categoria_foro','codigo_categoria_foro');
     }
 
    	public function respuestas()
     {
-        return $this->hasMany('RespuestaForo','codigo_foro','codigo_foro');
+        return $this->hasMany('App\RespuestaForo','codigo_foro','codigo_foro');
     }
 
     public function tags()
     {
-        return $this->hasMany('TagForo','codigo_foro','codigo_foro');
+        return $this->hasMany('App\TagForo','codigo_foro','codigo_foro');
     }
 }

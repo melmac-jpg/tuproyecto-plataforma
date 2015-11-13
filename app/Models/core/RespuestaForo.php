@@ -1,6 +1,16 @@
 <?php
 
-class RespuestaForo extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use TuProyecto;
+
+use DB, Auth, Validator, Lang, URL, SendEmail;
+
+class RespuestaForo extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -62,7 +72,7 @@ class RespuestaForo extends Eloquent {
    			->orderBy('respuesta_foro.hora_respuesta_foro','desc')
    			->take(4)->get();
 		foreach ($comments as $comment) {
-			$forum = new stdClass();
+			$forum = new \stdClass();
 			$forum->titulo_foro = $comment->titulo_foro;
 			$forum->url_foro = $comment->url_foro;
 			$forum->nickname_usuario = $comment->nickname_usuario;
@@ -88,7 +98,7 @@ class RespuestaForo extends Eloquent {
 	 */
    	public static function buildComment($comment)
    	{
-   		$object = new stdClass();
+   		$object = new \stdClass();
 		$object->codigo_foro = $comment->codigo_foro;
 		$object->codigo_respuesta_foro = $comment->codigo_respuesta_foro;
 		$object->texto_respuesta_foro = $comment->texto_respuesta_foro;
@@ -170,12 +180,12 @@ class RespuestaForo extends Eloquent {
 	*/
 	public function usuario()
     {
-        return $this->hasOne('Usuario','codigo_usuario','codigo_usuario');
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
 
   	public function foro()
     {
-        return $this->belongsTo('Foro','codigo_foro','codigo_foro');
+        return $this->belongsTo('App\Foro','codigo_foro','codigo_foro');
     }
 
 }

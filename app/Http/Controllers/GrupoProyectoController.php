@@ -1,6 +1,16 @@
 <?php
 
-class GrupoProyectoController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+
+use Request, Response, Redirect, Auth, Input, App, DB, Log, Lang, URL;
+
+use TuProyecto, SendEmail;
+
+use App\GrupoProyecto, App\Proyecto, App\Usuario, App\Estado;
+
+class GrupoProyectoController extends Controller {
 
     /**
      * Instantiate a new GrupoProyectoController instance.
@@ -62,7 +72,7 @@ class GrupoProyectoController extends \BaseController {
 				    $data['nombre_proyecto'] = $project->nombre_proyecto;
 				    $data['url_proyecto'] = URL::route('proyecto.proyecto', ['proyecto' => $project->url_proyecto], false);
 				    $data['confirm'] = Lang::get('project.mail.group.project.confirm');
-			        $data['message'] = Input::get('mensaje_invitacion');
+			        $data['invitation'] = Input::has('mensaje_invitacion') ? Input::get('mensaje_invitacion'): '';
 
 				    $data['_url_user_action'] = URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario], false);
 				    $data['_name_user_action'] = Auth::user()->nombre_usuario;
@@ -87,7 +97,7 @@ class GrupoProyectoController extends \BaseController {
 					return Response::json(array('success' => false, 'requestPost' => true, 'errors' => Lang::get('app.exception')));
 				}
 			}
-			return Response::json(array('success' => false, 'errors' => $grupoproyecto->errors));
+			return Response::json(['success' => false, 'errors' => $grupoproyecto->errors]);
 		}
     	App::abort(404);
 	}

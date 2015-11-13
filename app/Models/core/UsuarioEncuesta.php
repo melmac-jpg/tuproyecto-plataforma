@@ -1,6 +1,12 @@
 <?php
 
-class UsuarioEncuesta extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+class UsuarioEncuesta extends Model {
 	/**
 	 * The database table used by the model.
 	 *

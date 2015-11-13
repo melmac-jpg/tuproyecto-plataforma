@@ -74,7 +74,7 @@
 										</a>
 									</li> --}}
 									<li>
-										{{ HTML::link('#', 'Crear Tema', array('class' => 'button tiny expand create-theme')) }}
+										{!! HTML::link('#', 'Crear Tema', array('class' => 'button tiny expand create-theme')) !!}
 									</li>
 								</ul>
 							</div>
@@ -86,7 +86,7 @@
 										<a href="{{ route('foro.categoria', 'faq', false) }}" class="on-content">Preguntas Frecuentes</a>
 									</li>
 									<li>
-										{{ HTML::link('#', 'Normas Del Foro', array('class' => 'show-forum-rules')) }}
+										{!! HTML::link('#', 'Normas Del Foro', array('class' => 'show-forum-rules')) !!}
 									</li>
 								</ul>
 							</div>
@@ -102,12 +102,12 @@
 						{{-- Social include --}}
 						{{-- @include('public/social') --}}
 						<div class="content-search-form inst-bgcolor inst-color">
-							{{ Form::open( array('action' => null, 'id' => 'search-form-forum') ) }}
+							{!! Form::open( array('action' => null, 'id' => 'search-form-forum') ) !!}
 								<div class="row collapse">
 									<div class="large-12 columns">
 										<div class="row collapse">
 											<div class="large-10 columns">
-												{{ Form::text('filter', '', array('placeholder' => 'Busqueda...')) }}
+												{!! Form::text('filter', '', array('placeholder' => 'Busqueda...')) !!}
 											</div>
 											<div class="large-2 columns">
 												<button class="postfix btn-search">
@@ -117,7 +117,7 @@
 										</div>
 									</div>
 								</div>
-							{{ Form::close() }}
+							{!! Form::close() !!}
 						</div>
 					</div>
 
@@ -130,7 +130,7 @@
 			<div class="large-9 columns">
 				<div class="create-post-forum hidesoft">
 					@if (Auth::check())
-						{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-forum') ) }}
+						{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-forum') ) !!}
 							<fieldset>
 								<a href="" class="create-theme close content-close">&times;</a>
 								<div class="row">
@@ -140,7 +140,7 @@
 											Titulo del tema
 										</label>
 										<small class="description-field-form">Si no sabes que escribir o necesitas asesoria puedes escribir tu pregunta y un asesor o la comunidad te ayudará</small>
-										{{ Form::text('titulo_foro', null,
+										{!! Form::text('titulo_foro', null,
 											array(
 												'class' => '',
 												'placeholder' => 'Titulo',
@@ -148,7 +148,7 @@
 												'required' => 'required',
 												'pattern' => "^.{1,125}$"
 											))
-										}}
+										!!}
 									</div>
 								</div>
 								<div class="row">
@@ -157,14 +157,14 @@
 											<span class="required-star">*</span>
 											Descripción
 										</label>
-										{{ Form::textarea('descripcion_foro', null,
+										{!! Form::textarea('descripcion_foro', null,
 											array(
 												'class' => '',
 												'rows' => '3',
 												'placeholder' => 'Descripción',
 												'required' => 'required'
 											))
-										}}
+										!!}
 									</div>
 								</div>
 								<div class="row">
@@ -173,13 +173,13 @@
 											<span class="required-star">*</span>
 											Categoría
 										</label>
-										{{ Form::select('codigo_categoria_foro', array('' => Lang::get('app.default.select')) + $categories, '',
+										{!! Form::select('codigo_categoria_foro', array('' => Lang::get('app.default.select')) + $categories, '',
 											array(
 												'class' => 'chosen-select',
 												'required' => 'required',
 												'data-placeholder' => 'Elige una categoria.'
 											))
-										}}
+										!!}
 									</div>
 								</div>
 								<div class="row">
@@ -187,13 +187,13 @@
 										<small class="description-field-form">
 											Selecciona los tags que esten relacionados con tu pregunta (Opcional)
 										</small>
-										{{ Form::text('tags_foro', null,
+										{!! Form::text('tags_foro', null,
 											array(
 												'class' => '',
 												'id' => 'tags_foro',
 												'placeholder' => 'Agrega una etiqueta.'
 											))
-										}}
+										!!}
 									</div>
 								</div>
 								<div class="row collapse">
@@ -201,18 +201,18 @@
 								</div>
 								<div class="row">
 									<div class="right large-2 columns text-right">
-										{{ Form::submit('Crear', array('class' => 'button tiny expand')) }}
+										{!! Form::submit('Crear', array('class' => 'button tiny expand')) !!}
 									</div>
 								</div>
 							</fieldset>
-						{{ Form::close() }}
+						{!! Form::close() !!}
 					@else
 						@include('public.unauth', array('message' => Lang::get('forum.unauth.theme')))
 					@endif
 				</div>
 				<div class="forum-content-rules hidesoft">
 					<a href="#" class="show-forum-rules close content-close">&times;</a>
-					{{ Lang::get('forum.rules') }}
+					{!! Lang::get('forum.rules') !!}
 				</div>
 				<section id="forum-wrap" class="forum-wrap">
 

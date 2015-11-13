@@ -5,7 +5,13 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-class Producto extends Model {
+use Validator, Input;
+
+use TuProyecto;
+
+use App\Estado, App\ClaseProducto;
+
+class Producto extends BaseModel {
 
 	/**
 	 * The database table used by the model.
@@ -102,7 +108,7 @@ class Producto extends Model {
 
 		if(count($data) > 0) {
 			foreach ($data as $product) {
-				$producto = new stdClass();
+				$producto = new \stdClass();
 				$producto->codigo_producto = $product->codigo_producto;
 				$producto->imagen_producto = $product->imagen_producto;
 				$producto->url_producto = $product->url_producto;
@@ -123,7 +129,7 @@ class Producto extends Model {
 			}
 		}
 
-	  	$response = new stdClass();
+	  	$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $products;
    		return $response;
@@ -155,7 +161,7 @@ class Producto extends Model {
 	*/
    	public static function buildProduct($product)
    	{
-		$object = new stdClass();
+		$object = new \stdClass();
 		$object->codigo_producto = $product->codigo_producto;
 		$object->imagen_producto = $product->imagen_producto;
 

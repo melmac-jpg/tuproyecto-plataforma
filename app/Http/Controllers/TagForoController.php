@@ -1,6 +1,18 @@
 <?php
 
-class TagForoController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use Request, Response;
+
+use App\TagForo, App\CategoriaForo;
+
+class TagForoController extends Controller {
 
 	/**
 	 * Display a listing of the resource.

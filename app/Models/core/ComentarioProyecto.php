@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use Validator;
+use Validator, DB, URL, Lang;
 
 use TuProyecto, SendEmail;
 

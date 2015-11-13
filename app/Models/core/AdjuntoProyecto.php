@@ -3,7 +3,14 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+
 use App\Models;
+
+use Input, Validator;
+
+use TuProyecto;
+
+use App\Estado;
 
 class AdjuntoProyecto extends Model {
 
@@ -65,8 +72,8 @@ class AdjuntoProyecto extends Model {
 	 */
    	public static function buildAttached($attached)
    	{
-		$object = new stdClass();
-		$object->uuid =  TuProyecto::encryptSrcParams([$attached->codigo_adjunto]);
+		$object = new \stdClass();
+		$object->uuid = TuProyecto::encryptSrcParams([$attached->codigo_adjunto]);
 		$object->codigo_tipo_adjunto = $attached->codigo_tipo_adjunto;
 		$object->codigo_privacidad_contenido = $attached->codigo_privacidad_contenido;
 		$object->label_privacidad_contenido = $attached->nombre_privacidad_contenido;

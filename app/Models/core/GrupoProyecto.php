@@ -3,14 +3,15 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
-
 use App\Models;
 
 use TuProyecto;
 
 use Validator, DB, Input;
 
-class GrupoProyecto extends Eloquent {
+use App\Estado;
+
+class GrupoProyecto extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -39,7 +40,7 @@ class GrupoProyecto extends Eloquent {
 
 			if(count($data) > 0) {
 				foreach ($data as $item) {
-					$user = new stdClass();
+					$user = new \stdClass();
 					$user->codigo_usuario = $item->codigo_usuario;
 					$user->codigo_proyecto = TuProyecto::encryptSrcParams([$item->codigo_proyecto]);
 					$user->nombre_usuario = $item->nombre_usuario;

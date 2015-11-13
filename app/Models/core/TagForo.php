@@ -1,6 +1,12 @@
 <?php
 
-class TagForo extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+class TagForo extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -18,7 +24,7 @@ class TagForo extends Eloquent {
 	 */
 	public function tag()
     {
-        return $this->hasOne('Tag','codigo_tag','codigo_tag');
+        return $this->hasOne('App\Tag','codigo_tag','codigo_tag');
     }
 
 	/**
@@ -41,7 +47,7 @@ class TagForo extends Eloquent {
 	 */
    	public static function buildTag($tag)
    	{
-   		$object = new stdClass();
+   		$object = new \stdClass();
 		$object->text = $tag->texto_tag;
 		$object->weight = $tag->contador_tag_foro;
 		$object->link = "#{$tag->texto_tag}";

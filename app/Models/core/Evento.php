@@ -273,7 +273,8 @@ class Evento extends Model {
 				$mentoring = Mentoria::getMentoringEvent($event->codigo_evento);
 				if($mentoring instanceof Mentoria) {
 					$object->descripcion_mentoria = $mentoring->descripcion_mentoria;
-
+					$object->url_mentoria = sprintf("%s-%s", 'sesion', $mentoring->codigo_mentoria);
+					
 					$data = $mentoring->objetivos()->get();
 					$objectives = [];
 					if(count($data) > 0) {

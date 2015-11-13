@@ -1,7 +1,7 @@
 <?php
 namespace App;
 
-use DB, Auth, Input, App, Lang;
+use DB, Auth, Input, App, Lang, Validator, URL;
 
 use TuProyecto;
 
@@ -84,17 +84,6 @@ class Proyecto extends BaseModel {
         }
         $this->errors = $validator->errors();
         return false;
-    }
-
-   	/**
-	* Global data Project.
-	*/
-	public static function getGlobalData()
-    {
-		$business_model = ModeloNegocio::getListBusinessModels();		
-    	return array(
-			'business_model' => $business_model			
-		);
     }
 
     /**
