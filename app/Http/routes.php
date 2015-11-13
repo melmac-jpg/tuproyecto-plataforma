@@ -26,7 +26,7 @@ Route::group(['prefix' => 'auth'], function()
 	/*
 	| Used to start session with Twitter
 	*/
-	Route::get('twitter', ['as' => 'auth.twitter', 'uses' => 'AuthController@LoginTwitter']);
+	Route::get('twitter', ['as' => 'auth.twitter', 'uses' => 'AuthController@loginTwitter']);
 	/*
 	| Used to start session with Linkedin and Facebook
 	*/

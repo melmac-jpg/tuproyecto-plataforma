@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Redirect, View, Auth, Input, Lang, Response, App;
+use Request, Redirect, View, Auth, Input, Lang, Response, App, Log, Socialize;
 
 use App\Usuario, App\Institucion, App\UsuarioInstitucion, App\RegistroSesion, App\Estado, App\Credencial, App\TipoCredencial;
 
@@ -109,42 +109,46 @@ class AuthController extends Controller {
 	/**
 	 * Used to start session with Twitter.
 	 */
-	public function LoginTwitter()
+	public function loginTwitter()
 	{
 		try{
-		    $token = Input::get('oauth_token');
-		    $verify = Input::get('oauth_verifier');
-		    $tw = OAuth::consumer('Twitter');
+		//     $token = Input::get('oauth_token');
+		//     $verify = Input::get('oauth_verifier');
+		//     $tw = OAuth::consumer('Twitter');
 
-		    // If code is provided get user data and sign in
-		    if (!empty($token) && !empty($verify))
+		//     // If code is provided get user data and sign in
+		    if (!empty(Input::get('oauth_token')) && !empty(Input::get('oauth_verifier')))
 		    {
-		        $token = $tw->requestAccessToken($token, $verify);
-		        // Send a request with it
-		        $result = json_decode( $tw->request( 'account/verify_credentials.json' ), true );
+		    	$user = Socialize::with('twitter')->user();
+		        
+		        // var_dump($user->user['description']);
+		    	// die();
 
-		        if(isset($result['id'])) {
-			        $data['tipo_credencial'] = 'twitter';
-			        $data['credencial'] = $result['id'];
-		        	$data['nombre_usuario'] = $result['name'];
+		        if(is_object($user) && isset($user->id)) {
+		        	// var_dump($user);
+					$data['tipo_credencial'] = 'twitter';
+			        $data['credencial'] = $user->id;
+		        	$data['nombre_usuario'] = $user->name;
 		        	$data['primer_apellido_usuario'] = '-';
-		        	$data['nickname_usuario'] = isset($result['screen_name']) ? $result['screen_name'] : '';
-		        	$data['imagen_usuario'] = isset($result['profile_image_url']) ? $result['profile_image_url'] : '';
-		        	$data['biografia_usuario'] = isset($result['description']) ? $result['description'] : '';
-
-		        	$result = $this->socialAuth($data);
-		        	if(isset($result['success']) && $result['success'] == true) {
-		   		    	return Redirect::intended($result['redirect']);
-		        	}
-					Log::error($result);
-					return Redirect::to('login')->with(['login_open' => 'data-openauto', 'login_error' => $result['errors']]);	
+		        	$data['nickname_usuario'] = $user->nickname ?: '';
+		        	$data['imagen_usuario'] = $user->user['profile_image_url'] ?: '';
+		        	$data['biografia_usuario'] = $user->user['description'] ?: '';
+		        	// echo '<br/><br/><br/><br/><br/>';
+		        	// print_r($data);
+		        	// die();
+		        	$user = $this->socialAuth($data);
+		        	if(isset($user['success']) && $user['success'] == true) {
+		   		    	return redirect()->intended($user['redirect']);
+	        		}
+	        		die('Hola mundo');
+					// Log::error($user);
+					// $user['redirect']
+					// return Redirect::to('login')->with(['login_open' => 'data-openauto', 'login_error' => $user['errors']]);	
 		        }
     			App::abort(500);
 		    }
 	        // Redirect to twitter login url
-	        $reqToken = $tw->requestRequestToken();
-	        $url = $tw->getAuthorizationUri(array('oauth_token' => $reqToken->getRequestToken()));
-	        return Redirect::to( (string) $url );
+    		return Socialize::with('twitter')->redirect();
 		}catch(\Exception $e){
 			Log::error($e->getMessage());
 			return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
