@@ -84,8 +84,10 @@ module.exports = function(grunt) {
 						 	'./app/libs/perfect-scrollbar/js/perfect-scrollbar.jquery.js',
 						 	'./app/libs/alertify.js/lib/alertify.js',
 						 	'./app/libs/stellar/src/jquery.stellar.js',
+						 	'./app/libs/video.js/dist/ie8/videojs-ie8.js',
 						 	'./app/libs/video.js/dist/video.js',
 						 	'./app/libs/video.js/dist/lang/es.js',
+						 	'./app/libs/videojs-youtube/dist/Youtube.js',
 						 	'./app/scripts/helpers/events-priority.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						],

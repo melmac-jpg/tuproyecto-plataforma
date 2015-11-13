@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Response, View;
+use Request, Response, View, Auth, Input, Validator, DB, App, Queue, Log, Lang;
 
-use App\Muro;
+use TuProyecto, MetaData;
+
+use App\Muro, App\Estado, App\Modulo, App\MuroInstitucion, App\RegistroSesion;
 
 class MuroController extends Controller {
 
@@ -16,7 +18,6 @@ class MuroController extends Controller {
      */
     public function __construct()
     {
-        $this->middleware('csrf', ['except' => ['index', 'metadata']]);
         $this->middleware('auth');
     }
 
@@ -103,7 +104,7 @@ class MuroController extends Controller {
 
 		   			// Mail notification
 		   			if($muro->codigo_modulo === Modulo::getModule('users') && Auth::user()->codigo_usuario !== $codigo_usuario) {
-						Queue::push('Muro@notification', array('codigo_muro' => $muro->codigo_muro));
+						Queue::push('App\Muro@notification', ['codigo_muro' => $muro->codigo_muro]);
 		   			}
 
 					// Commit Transaction

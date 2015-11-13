@@ -1,6 +1,13 @@
 <?php
 
-class TemaMentoria extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+use Cache;
+
+class TemaMentoria extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -36,7 +43,7 @@ class TemaMentoria extends Eloquent {
             $query = TemaMentoria::query();
             $query->where('codigo_estado', Estado::getState('active'));
             $query->orderby('nombre_tipo_asesoria', 'asc');
-            return $query->lists('nombre_tipo_asesoria','codigo_tipo_asesoria');      
+            return $query->lists('nombre_tipo_asesoria','codigo_tipo_asesoria')->toArray();      
         });
    	}
 

@@ -1,13 +1,23 @@
 <?php
 
-class ConvocatoriaController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use Request, View, Response, App;
+
+use App\Convocatoria, App\Fase;
+
+class ConvocatoriaController extends Controller {
 
     /**
      * Instantiate a new ProyectoController instance.
      */
     public function __construct()
     {
-        $this->beforeFilter( 'auth', ['except' => ['index', 'showUrl']] );
+        $this->middleware('auth', ['except' => ['index', 'showUrl']]);
     }
 
 	/**

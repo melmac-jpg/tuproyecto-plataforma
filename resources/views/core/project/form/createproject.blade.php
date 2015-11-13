@@ -67,7 +67,7 @@
 							{!! Form::submit('Crear', array('class' => 'button medium expand inst-bgcolor inst-color')) !!}
 						</div>
 					</div>
-					{!! Form::hidden('codigo_clase_emprendimiento',ClaseEmprendimiento::getClass('entrepreneurship'),array('id'=>'codigo_clase_emprendimiento',"class"=>"form-control")) !!}
+					{!! Form::hidden('codigo_clase_emprendimiento',App\ClaseEmprendimiento::getClass('entrepreneurship'),array('id'=>'codigo_clase_emprendimiento',"class"=>"form-control")) !!}
 				{!! Form::close() !!}
 			</div>
 		</div>

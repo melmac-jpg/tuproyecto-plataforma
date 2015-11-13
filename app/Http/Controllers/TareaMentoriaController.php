@@ -1,6 +1,26 @@
 <?php
 
-class TareaMentoriaController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use Request, Response, DB, Log, Lang, Input, Auth, App;
+
+use App\Mentoria, App\Estado, App\TareaMentoria, App\RegistroSesion;
+
+class TareaMentoriaController extends Controller {
+   
+    /**
+     * Instantiate a new MentoriaController instance.
+     */
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
 
 	/**
 	 * Display a listing of the resource.

@@ -1,6 +1,16 @@
 <?php
 
-class Mentoria extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use TuProyecto;
+
+use DB, Input, Auth, Config, Validator, Lang, URL, SendEmail;
+
+class Mentoria extends Model {
 	/**
 	 * The database table used by the model.
 	 *
@@ -83,7 +93,7 @@ class Mentoria extends Eloquent {
 
 		if(count($data) > 0) {
 			foreach ($data as $session) {
-				$sesion_mentoria = new stdClass();
+				$sesion_mentoria = new \stdClass();
 				$sesion_mentoria->codigo_mentoria = TuProyecto::encryptSrcParams([$session->codigo_mentoria]);
 				$sesion_mentoria->descripcion_mentoria = $session->descripcion_mentoria;
 				$sesion_mentoria->url_mentoria = sprintf("%s-%s", 'sesion', $session->codigo_mentoria);
@@ -119,7 +129,7 @@ class Mentoria extends Eloquent {
 			}
 		}
 
-		$response = new stdClass();
+		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $sessions;
    		return $response;
@@ -166,7 +176,7 @@ class Mentoria extends Eloquent {
    	public static function buildMentoring($mentoring)
    	{
 
-		$object = new stdClass();
+		$object = new \stdClass();
 		$object->codigo_mentoria = TuProyecto::encryptSrcParams([$mentoring->codigo_mentoria]);
 		$object->descripcion_mentoria = $mentoring->descripcion_mentoria;
 		$object->fecha_evento = $mentoring->fecha_evento;
@@ -196,7 +206,7 @@ class Mentoria extends Eloquent {
 		$objectives = [];
 		if(count($dataobjectives) > 0) {
 			foreach ($dataobjectives as $objective) {
-				$objetivo = new stdClass();
+				$objetivo = new \stdClass();
 				$objetivo->descripcion_objetivo_mentoria = $objective->descripcion_objetivo_mentoria;
 				$objectives[] = $objetivo;
 			}
@@ -232,7 +242,7 @@ class Mentoria extends Eloquent {
 		$objectives = [];
 		if(count($dataobjectives) > 0) {
 			foreach ($dataobjectives as $objective) {
-				$objetivo = new stdClass();
+				$objetivo = new \stdClass();
 				$objetivo->descripcion_objetivo_mentoria = $objective->descripcion_objetivo_mentoria;
 				$objectives[] = $objetivo;
 			}
@@ -342,7 +352,7 @@ class Mentoria extends Eloquent {
 
 	 	if(count($data) > 0) {
 			foreach ($data as $project) {
-				$object = new stdClass();
+				$object = new \stdClass();
 				$object->key = TuProyecto::encryptSrcParams([$project->key]);
 				$object->value = $project->value;
 				$projects[] = $object;
@@ -356,16 +366,16 @@ class Mentoria extends Eloquent {
 	*/
 	public function usuario()
     {
-        return $this->hasOne('Usuario','codigo_usuario','codigo_usuario');
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
 
     public function estado()
     {
-        return $this->hasOne('Estado','codigo_estado','codigo_estado');
+        return $this->hasOne('App\Estado','codigo_estado','codigo_estado');
     }
 
    	public function objetivos()
     {
-        return $this->hasMany('ObjetivoMentoria', 'codigo_mentoria', 'codigo_mentoria');
+        return $this->hasMany('App\ObjetivoMentoria', 'codigo_mentoria', 'codigo_mentoria');
     }
 }

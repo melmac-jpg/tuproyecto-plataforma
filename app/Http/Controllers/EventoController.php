@@ -1,14 +1,25 @@
 <?php
 
-class EventoController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use DB, Request, View, Response, Auth, Input, Log, Lang, App;
+
+use App\Evento, App\Estado, App\TipoEventoCalendario, App\TipoEvento, App\EventoInstitucion, App\AsesoriaInstitucion, App\RegistroSesion;
+
+class EventoController extends Controller {
 
 	/**
      * Instantiate a new EventoController instance.
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => ['index', 'show']]);
-        $this->beforeFilter('auth', ['except' => ['index', 'show']]);
+        $this->middleware('auth', ['except' => ['index', 'show']]);
     }
 
 	/**
@@ -96,7 +107,7 @@ class EventoController extends \BaseController {
 		   			$eventInstitution->save();
 
 					// Prepare response
-					$response = new stdClass();
+					$response = new \stdClass();
 					$response->codigo_evento = TuProyecto::encryptSrcParams([$event->codigo_evento]);
 					$response->id = $event->codigo_evento;
 					$response->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
@@ -198,7 +209,7 @@ class EventoController extends \BaseController {
 						$message = Evento::updateEvent($event);
 
 						// Prepare response
-						$response = new stdClass();
+						$response = new \stdClass();
 						$response->id = $event->codigo_evento;
 						$response->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
 						$response->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
@@ -216,6 +227,7 @@ class EventoController extends \BaseController {
 			}catch(\Exception $e){
 			    DB::rollback();
 				Log::error($e->getMessage());
+				var_dump($e->getMessage());
 				return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 			}
 		}

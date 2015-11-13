@@ -96,7 +96,7 @@
 			<div class="small-3 columns">
 				<div class="block-filters-choice">
 					<label class="label single text-left">Filtra tu búsqueda</label>
-					{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-filter-questions') ) }}
+					{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-filter-questions') ) !!}
 						<% if(rol == 'mentor') { %>
 							<ul class="views-sub-nav">
 								<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
@@ -119,7 +119,7 @@
 								<li>
 									<select name="theme" class="chosen-select-deselect change-choice" data-placeholder="Tema">
 										<option value=""></option>
-										@foreach( TemaMentoria::getThemes() as $key => $value)
+										@foreach( App\TemaMentoria::getThemes() as $key => $value)
 											<option value="{{ $key }}" <%- dataFilter.theme == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
 										@endforeach
 									</select>
@@ -128,7 +128,7 @@
 									<li>
 										<select name="project" class="chosen-select-deselect change-choice" data-placeholder="Proyecto">
 											<option value=""></option>
-											@foreach( Proyecto::getProyectsUser() as $key => $value)
+											@foreach( App\Proyecto::getProyectsUser() as $key => $value)
 												<option value="{{ $key }}" <%- dataFilter.project == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
 											@endforeach
 										</select>
@@ -137,7 +137,7 @@
 									<li>
 										<select name="stage" class="chosen-select-deselect change-choice" data-placeholder="Etapa">
 											<option value=""></option>
-											@foreach( EtapaProyecto::getStagesList() as $key => $value)
+											@foreach( App\EtapaProyecto::getStagesList() as $key => $value)
 												<option value="{{ $key }}" <%- dataFilter.stage == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
 											@endforeach
 										</select>
@@ -145,7 +145,7 @@
 									<li>
 										<select name="city" class="chosen-select-deselect change-choice" data-placeholder="Ciudad">
 											<option value=""></option>
-											@foreach( Ciudad::getCitiesList() as $key => $value)
+											@foreach( App\Ciudad::getCitiesList() as $key => $value)
 												<option value="{{ $key }}" <%- dataFilter.city == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
 											@endforeach
 										</select>
@@ -185,7 +185,7 @@
 							<% } %>
 						</div>
 
-					{{ Form::close() }}
+					{!! Form::close() !!}
 				</div>
 			</div>
 
@@ -478,14 +478,14 @@
 								</li>
 								<li>
 									<div id="comment-mentoring-form">
-										{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-mentoring') ) }}
+										{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-mentoring') ) !!}
 											<div class="textarea-post wysiwyg-mentoring-comment clearfix">
 												<textarea placeholder="Retroalimentación" required="required" name="retroalimentacion" cols="50" rows="20" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
 												<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
 												<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
 											</div>
 											<input type="hidden" name="codigo_asesoria" value="<%= codigo_asesoria %>" />
-										{{ Form::close() }}
+										{!! Form::close() !!}
 									</div>
 								</li>
 							</ul>
@@ -594,7 +594,7 @@
 	</script>
 
 	<script type="text/template" id="schedule-adviser-tpl">
-		{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-schedule-adviser') ) }}
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-schedule-adviser') ) !!}
 			<div class="row">
 				<div class="small-12 columns">
 					<ul class="no-bullet">
@@ -644,7 +644,7 @@
 					</div>
 				<% }else if(stateEvent== 'available'){ %>
 					<div class="small-12 medium-3 medium-offset-9 columns">
-						{{ Form::submit('Solicitar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
+						{!! Form::submit('Solicitar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 					</div>
 				<% }else if(stateEvent == 'confirmed'){ %>
 					<div class="small-12 columns">
@@ -657,7 +657,7 @@
 					</div>
 				<% } %>
 			</div>
-		{{ Form::close() }}
+		{!! Form::close() !!}
 	</script>
 
 	{{-- ------------------ Mentoring Evaluation Templates JS -------------------- --}}
@@ -856,7 +856,7 @@
 
 						<% if(mentor){ %>
 							<div id="task-mentoring-form">
-								{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-task-mentoring') ) }}
+								{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-task-mentoring') ) !!}
 									<div class="row">
 										<div class="small-11 columns">
 											<input type="text" name="descripcion_tarea_mentoria" value="" placeholder="Ingresa un acuerdo aquí" required="required">
@@ -869,7 +869,7 @@
 										</div>
 									</div>
 									<input type="hidden" name="codigo_mentoria" value="<%= codigo_mentoria %>" />
-								{{ Form::close() }}
+								{!! Form::close() !!}
 							</div>
 						<% } %>
 
@@ -941,7 +941,7 @@
 					<div class="clearfix">
 						<h5 class="bold-header dark-text">Evaluación</h5>
 
-						{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-eval') ) }}
+						{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-eval') ) !!}
 							<div class="row">
 								<div class="small-12 columns">
 									<label class="label-terms">Comentario</label>
@@ -964,7 +964,7 @@
 									<button class="button expand medium radius sky-blue btn-shadow" type="submit">Evaluar</button>
 								</div>
 							</div>
-						{{ Form::close() }}
+						{!! Form::close() !!}
 
 					</div>
 				</div>
@@ -1046,7 +1046,7 @@
 					</div>
 
 					<div class="clearfix">
-						{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-calification-task-mentoring') ) }}
+						{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-calification-task-mentoring') ) !!}
 							<div class="row">
 								<div class="small-12 columns">
 									<h5 class="bold-header dark-text">Tareas Mentoria</h5>
@@ -1068,7 +1068,7 @@
 									<button class="button expand medium radius sky-blue btn-shadow" type="submit">Evaluar</button>
 								</div>
 							</div>
-						{{ Form::close() }}
+						{!! Form::close() !!}
 					</div>
 				</div>
 			</div>

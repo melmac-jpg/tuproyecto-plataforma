@@ -1,6 +1,12 @@
 <?php
 
-class OrientacionConvocatoria extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+class OrientacionConvocatoria extends Model {
 
     protected $table = 'core.orientacion_convocatoria';
 

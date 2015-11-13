@@ -419,11 +419,11 @@
 
 				<div class="row">
 					<div class="tablet-9 tablet-centered columns">
-						{{ Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-post-wall-user') ) }}
+						{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-post-wall-user') ) !!}
 							<div class="textarea-post clearfix">
 								<div class="row">
 									<div class="small-12 columns">
-										{{ Form::textarea('texto_muro', null,
+										{!! Form::textarea('texto_muro', null,
 											array(
 												'class' => 'wysiwyg-postwall',
 												'placeholder' => 'Escribe algo...',
@@ -431,16 +431,16 @@
 												'pattern' => '^(.){2,}[^\s]*',
 												'rows' => '2'
 											))
-										}}
+										!!}
 									</div>
 								</div>
 								<div class="row">
 									<div class="tablet-2 tablet-offset-10 columns">
-										{{ Form::submit('Publicar', array('class' => 'right button tiny purple-blue expand')) }}
+										{!! Form::submit('Publicar', array('class' => 'right button tiny purple-blue expand')) !!}
 									</div>
 								</div>
 							</div>
-						{{ Form::close() }}
+						{!! Form::close() !!}
 
 						<div id="wrapper-preview-post"></div>
 

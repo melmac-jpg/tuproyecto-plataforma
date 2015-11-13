@@ -1,6 +1,11 @@
 <?php
 
-class OrganizadorEvento extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+class OrganizadorEvento extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -18,6 +23,6 @@ class OrganizadorEvento extends Eloquent {
 	 */
 	public function organizador()
     {
-        return $this->hasOne('Patrocinador','codigo_patrocinador','codigo_patrocinador');
+        return $this->hasOne('App\Patrocinador','codigo_patrocinador','codigo_patrocinador');
     }
 }

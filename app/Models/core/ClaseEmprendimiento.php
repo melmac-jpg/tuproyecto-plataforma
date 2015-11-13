@@ -1,6 +1,11 @@
 <?php
 
-class ClaseEmprendimiento extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+class ClaseEmprendimiento extends Model {
 
     protected $table = 'core.clase_emprendimiento';
 

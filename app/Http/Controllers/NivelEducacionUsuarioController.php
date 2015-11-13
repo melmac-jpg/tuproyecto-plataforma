@@ -1,14 +1,23 @@
 <?php
 
-class NivelEducacionUsuarioController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use Request, Response, Auth, App, Input, DB, Lang;
+
+use App\NivelEducacionUsuario, App\Estado, App\NivelEducacion;
+
+class NivelEducacionUsuarioController extends Controller {
 
     /**
      * Instantiate a new NivelEducacionUsuarioController instance.
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => ['index','post']]);
-        $this->beforeFilter('auth', ['except' => ['index']]);
+        $this->middleware('auth', ['except' => ['index']]);
     }
 
 	/**

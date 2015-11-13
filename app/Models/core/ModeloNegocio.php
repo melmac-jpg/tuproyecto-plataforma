@@ -1,6 +1,17 @@
 <?php
 
-class ModeloNegocio extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+use Validator;
+
+use TuProyecto;
+
+use App\Usuario, App\Contenido, App\RegistroSesion;
+
+class ModeloNegocio extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -44,7 +55,7 @@ class ModeloNegocio extends Eloquent {
 
 			$query->join('core.modelo_negocio_institucion', function($join) {
        		$join->on('modelo_negocio.codigo_modelo_negocio', '=', 'modelo_negocio_institucion.codigo_modelo_negocio')
-					->where('modelo_negocio_institucion.codigo_institucion', '=', Cookie::get('_inst_key', Config::get('tuproyecto.key')));
+					->where('modelo_negocio_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 	      	});
 
 			$query->orderby('nombre_modelo_negocio','asc');
@@ -54,7 +65,7 @@ class ModeloNegocio extends Eloquent {
 
 	public static function getListBusinessModels()
 	{
-		return ModeloNegocio::lists("nombre_modelo_negocio", "codigo_modelo_negocio");
+		return ModeloNegocio::lists("nombre_modelo_negocio", "codigo_modelo_negocio")->toArray();
 	}
 
 }

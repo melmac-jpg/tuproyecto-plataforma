@@ -1,6 +1,14 @@
 <?php
 
-class ObligatorioUsuario extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use Validator;
+
+class ObligatorioUsuario extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -12,7 +20,7 @@ class ObligatorioUsuario extends Eloquent {
    	protected $primaryKey = 'codigo_obligatorio_usuario';
 
    	public static function validate($user, $fase) {
-    	$response = new stdClass();
+    	$response = new \stdClass();
       $user = Usuario::find($user);
 
    		$fields = ObligatorioUsuario::where('codigo_fase', '=', $fase)->get();

@@ -1,6 +1,12 @@
 <?php
 
-class TagAsesoria extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+class TagAsesoria extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -18,7 +24,7 @@ class TagAsesoria extends Eloquent {
 	*/
 	public function tag()
     {
-        return $this->hasOne('Tag','codigo_tag','codigo_tag');
+        return $this->hasOne('App\Tag','codigo_tag','codigo_tag');
     }
 
 }

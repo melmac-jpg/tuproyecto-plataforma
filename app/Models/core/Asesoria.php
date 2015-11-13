@@ -1,6 +1,16 @@
 <?php
 
-class Asesoria extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use TuProyecto;
+
+use DB, Input, Auth, Validator, Config;
+
+class Asesoria extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -159,7 +169,7 @@ class Asesoria extends Eloquent {
 
 		if(count($posts) > 0) {
 			foreach ($posts as $post) {
-				$mentoria = new stdClass();
+				$mentoria = new \stdClass();
 				$mentoria->codigo_asesoria = $post->codigo_asesoria;
 				$mentoria->url_asesoria = sprintf("%s-%s", 'pregunta', $post->codigo_asesoria);
 				$mentoria->descripcion_asesoria = $post->descripcion_asesoria;
@@ -185,7 +195,7 @@ class Asesoria extends Eloquent {
 			}
 		}
 
-		$response = new stdClass();
+		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $mentoring;
    		return $response;
@@ -232,7 +242,7 @@ class Asesoria extends Eloquent {
 	*/
    	public static function buildMentoring($question)
    	{
-		$object = new stdClass();
+		$object = new \stdClass();
 		$object->codigo_asesoria = TuProyecto::encryptSrcParams([$question->codigo_asesoria]);
 		$object->titulo_asesoria = $question->titulo_asesoria;
 		$object->fecha_asesoria = $question->fecha_asesoria;
@@ -259,7 +269,7 @@ class Asesoria extends Eloquent {
 		$tags = array();
 		if(count($labels) > 0) {
 			foreach ($labels as $label) {
-				$tag = new stdClass();
+				$tag = new \stdClass();
 				$tag->codigo_tag = $label->codigo_tag;
 				$tag->texto_tag = $label->tag->texto_tag;
 				$tags[] = $tag;
@@ -282,21 +292,21 @@ class Asesoria extends Eloquent {
 
 	public function usuario()
     {
-        return $this->hasOne('Usuario','codigo_usuario','codigo_usuario');
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
 
    	public function tipo()
     {
-        return $this->hasOne('TipoAsesoria', 'codigo_tipo_asesoria', 'codigo_tipo_asesoria');
+        return $this->hasOne('App\TipoAsesoria', 'codigo_tipo_asesoria', 'codigo_tipo_asesoria');
    	}
 
     public function tags()
     {
-        return $this->hasMany('TagAsesoria','codigo_asesoria','codigo_asesoria');
+        return $this->hasMany('App\TagAsesoria','codigo_asesoria','codigo_asesoria');
     }
 
     public function respuestas()
     {
-        return $this->hasMany('Retroalimentacion','codigo_asesoria','codigo_asesoria');
+        return $this->hasMany('App\Retroalimentacion','codigo_asesoria','codigo_asesoria');
     }
 }

@@ -5,7 +5,10 @@ return array(
 	'error.title' => 'There is already a mentoring associated with this description for this project, <a href=":url" target="_blank">View</a>.',
 	
     'new.question.mentoring' => 'Ask Mentoring',
-    'new.question' =>'new question', 
+    'new.question' =>'new question',
+
+    'view.mentor' => 'View as mentor',
+    'view.entrepreneur' => 'View as entrepreneur',   
 
     'mail.subject' => 'Response Mentoring',
     'mail.body' => 'Has made a comment on mentoring',

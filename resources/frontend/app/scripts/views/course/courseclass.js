@@ -32,7 +32,7 @@ app || (app = {});
                 collection: this.courseThemeList, 
                 attributes: {
                     'type': this.attributes.type, 
-                    'viewTheme': 'CourseThemeClassItemView',
+                    'viewTheme': 'CourseThemeClassItemView'
                 } 
             });
         },
@@ -46,9 +46,10 @@ app || (app = {});
             
             this.$el.html(this.template(attributes) );
             this.$playerVideo = this.$('#player-video-lecture');
-            this.player = videojs(_this.$playerVideo[0], { 
-            	"autoplay": true,
-            	techOrder: ["html5", "flash"] 
+            // video player
+            this.player = videojs(this.$playerVideo[0], {
+            	autoplay: false,
+            	techOrder: ["flash", "html5", "youtube"]
             });
 
             this.courseThemeList.fetch({
@@ -58,17 +59,13 @@ app || (app = {});
                     var lecture = _this.courseThemeList.getLecture(_this.attributes.course, _this.attributes.theme, _this.attributes.lecture);
                     if(lecture !== undefined) {
                         var src = lecture.direccion_adjunto + (lecture.includeparams || '');
-                        // _this.$playerVideo.attr('src', src);
+                        _this.$playerVideo.attr('src', src);
 
-                        console.log( src );
-                        // videojs
-                        _this.player = videojs(_this.$playerVideo[0], { 
-                        		"autoplay": true,	
-                        		techOrder: ["html5", "flash"] 
-                        });
-                        // this.player.options.flash.src = 'http://cursos.tuproyecto.co/modelo_negocio_final/modulo_1_3/index.swf';
+                        // console.log( _this.player );
                         
-                        _this.player.src( src );
+                        // _this.player.src({type:'video/youtube', src:'https://vimeo.com/63186969'});
+                        // _this.player.src({type:'flash/swf', src:'http://dagobah.net/flash/whatislove-mega-collection.swf'});
+                        // _this.player.src( "https://vimeo.com/63186969" );
                     }
                 }
             });

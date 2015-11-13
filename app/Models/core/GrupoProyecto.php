@@ -1,5 +1,15 @@
 <?php
 
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use TuProyecto;
+
+use Validator, DB, Input;
+
 class GrupoProyecto extends Eloquent {
 
 	/**

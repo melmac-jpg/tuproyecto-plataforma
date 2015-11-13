@@ -9,7 +9,6 @@ class WebinarController extends \BaseController {
 	 */
 	public function index()
 	{
-		echo "Hola mundo webinars la locura";
 		/*if(Request::ajax()){
 			return Response::json(Webinar::getWebinars());
 		}

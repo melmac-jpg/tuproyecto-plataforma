@@ -1,14 +1,25 @@
 <?php
 
-class RazonRegistroUsuarioController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use Request, View, Response, Auth, App, Input, DB, Lang;
+
+use App\RazonRegistro, App\RazonRegistroUsuario, App\Estado;
+
+class RazonRegistroUsuarioController extends Controller {
 
     /**
      * Instantiate a new RazonRegistroUsuarioController instance.
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => ['index']]);
-        $this->beforeFilter('auth', ['except' => ['index']]);
+        $this->middleware('auth', ['except' => ['index']]);
     }
 
 	/**

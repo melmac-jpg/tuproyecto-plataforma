@@ -1,14 +1,23 @@
 <?php
 
-class FaseProyectoController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use Request, View, Response, App, Lang, Log, DB, Input, Auth;
+
+use App\RegistroFase, App\Convocatoria, App\Estado, App\Fase, App\Modulo, App\Encuesta, App\ProyectoEncuesta, App\Proyecto, App\RequisitoFase;
+
+class FaseProyectoController extends Controller {
 
     /**
      * Instantiate a new FaseGrupoController instance.
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => ['getProjects']]);
-        $this->beforeFilter('auth');
+        $this->middleware('auth');
     }
 
 	/**
@@ -113,7 +122,7 @@ class FaseProyectoController extends \BaseController {
 						}
 						
 		      			// Prepare response
-		  		    	$response = new stdClass();
+		  		    	$response = new \stdClass();
 				        $response->success = true;
 
 						// Commit Transaction

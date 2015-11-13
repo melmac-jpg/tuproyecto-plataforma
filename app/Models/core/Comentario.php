@@ -1,6 +1,11 @@
 <?php
 
-class Comentario extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models;
+
+class Comentario extends Model {
 
 	/**
 	 * The database table used by the model.
@@ -18,6 +23,6 @@ class Comentario extends Eloquent {
 	*/
 	public function usuario()
     {
-        return $this->hasOne('Usuario','codigo_usuario','codigo_usuario');
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
 }

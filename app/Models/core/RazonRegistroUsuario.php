@@ -1,6 +1,16 @@
 <?php
 
-class RazonRegistroUsuario extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use TuProyecto;
+
+use Input, App;
+
+class RazonRegistroUsuario extends Model {
 	/**
 	 * The database table used by the model.
 	 *
@@ -39,6 +49,6 @@ class RazonRegistroUsuario extends Eloquent {
 	*/
 	public function razonregistro()
     {
-        return $this->hasOne('RazonRegistro','codigo_razon_registro','codigo_razon_registro');
+        return $this->hasOne('App\RazonRegistro','codigo_razon_registro','codigo_razon_registro');
     }
 }

@@ -7,8 +7,7 @@ class AdjuntoTemaController extends \BaseController {
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', array('on' => ['patch']));
-        $this->beforeFilter('auth');
+        $this->middleware('auth');
     }
 
 

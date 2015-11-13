@@ -1,6 +1,16 @@
 <?php
 
-class TareaMentoria extends Eloquent {
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models;
+
+use TuProyecto;
+
+use Auth, Validator;
+
+class TareaMentoria extends Model {
 	/**
 	 * The database table used by the model.
 	 *
@@ -43,7 +53,7 @@ class TareaMentoria extends Eloquent {
 
 		if(count($data) > 0) {
 			foreach ($data as $task) {
-				$tarea = new stdClass();
+				$tarea = new \stdClass();
 				$tarea->codigo_tarea_mentoria = TuProyecto::encryptSrcParams([$task->codigo_tarea_mentoria]);
 				$tarea->descripcion_tarea_mentoria = $task->descripcion_tarea_mentoria;
 				$tarea->nombre_estado = $task->nombre_estado;
@@ -61,7 +71,7 @@ class TareaMentoria extends Eloquent {
 
    	public static function buildTaskMentoring($taskMentoring, $usermentoring)
    	{
-		$object = new stdClass();
+		$object = new \stdClass();
 		$object->codigo_tarea_mentoria = TuProyecto::encryptSrcParams([$taskMentoring->codigo_tarea_mentoria]);
 		$object->descripcion_tarea_mentoria = $taskMentoring->descripcion_tarea_mentoria;
 		$object->codigo_mentoria = $taskMentoring->codigo_mentoria;

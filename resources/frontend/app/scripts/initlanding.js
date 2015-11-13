@@ -15,11 +15,6 @@ var app = app || {};
             cache: false,
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            beforeSend: function(xhr, settings) {
-                if (!csrf.safeMethod(settings.type) && csrf.sameOrigin(settings.url)) {
-                    xhr.setRequestHeader("X-XSRF-TOKEN", csrf.getCookie('XSRF-TOKEN'));
-                }
             }
         });
     }

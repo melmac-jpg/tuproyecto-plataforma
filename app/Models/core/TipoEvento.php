@@ -42,7 +42,7 @@ class TipoEvento extends Model {
             $query->where('tipo_evento_calendario.codigo_estado', Estado::getState('active'));
             
             $query->orderby('nombre_tipo_evento','asc');
-            return $query->lists('nombre_tipo_evento','codigo_tipo_evento');    
+            return $query->lists('nombre_tipo_evento','codigo_tipo_evento')->toArray();    
         });
     }
 }

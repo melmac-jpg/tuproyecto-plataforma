@@ -1,14 +1,25 @@
 <?php
 
-class MentorEmprendimientoController extends \BaseController {
+namespace App\Http\Controllers;
+
+use App\Http\Requests;
+
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use DB, Request, View, Response, Input, Lang, Log, Auth, URL, SendEmail, App;
+
+use App\MentorEmprendimiento, App\Estado, App\Usuario, App\Proyecto;
+
+class MentorEmprendimientoController extends Controller {
    
     /**
      * Instantiate a new MentorEmprendimientoController instance.
      */
     public function __construct()
     {
-        $this->beforeFilter('csrf', ['except' => ['index','store','confirm']]);
-        $this->beforeFilter('auth', ['except' => ['confirm']]);
+        $this->middleware('auth', ['except' => ['confirm']]);
     }
 
 	/**

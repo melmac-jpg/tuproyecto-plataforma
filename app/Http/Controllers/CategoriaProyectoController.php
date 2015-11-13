@@ -7,7 +7,7 @@ class CategoriaProyectoController extends \BaseController {
      */
     public function __construct()
     {
-    	$this->beforeFilter('auth');
+    	$this->middleware('auth');
     }
 
 	/**

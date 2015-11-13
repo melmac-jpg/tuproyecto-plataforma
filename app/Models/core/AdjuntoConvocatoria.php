@@ -20,6 +20,6 @@ class AdjuntoConvocatoria extends Model {
 
 	public function adjunto()
     {
-        return $this->hasOne('Adjunto','codigo_adjunto','codigo_adjunto');
+        return $this->hasOne('App\Adjunto','codigo_adjunto','codigo_adjunto');
     }
 }
