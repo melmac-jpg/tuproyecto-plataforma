@@ -321,6 +321,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/calendar/eventlist.js',
 							'./app/scripts/views/calendar/event.js',
 							'./app/scripts/views/filterdata.js',
+							'./app/scripts/views/middleware/verifyaccount.js',
 							'./app/scripts/routers/routes.js',
 							'./app/scripts/init.js',
 							'./app/scripts/animated.js'

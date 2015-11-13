@@ -26,7 +26,8 @@ class Confirm
         'terminos',
         'privacidad',
         'step/terminos',
-        'step/confirmar'
+        'step/confirmar',
+        'usuario/confirmacion/correo'
     ];
 
     /**
