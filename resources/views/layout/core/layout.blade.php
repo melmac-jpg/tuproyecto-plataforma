@@ -106,7 +106,7 @@
 		</div>
 		@if (Auth::check())
 			{{-- Show verification data layer --}}
-			@if( (Auth::user()->codigo_estado == App\Estado::getState('confirm')) || empty(Auth::user()->correo_electronico) || (in_array(Session::get('_user_status'), [App\Estado::getState('pending'), App\Estado::getState('pendinginstitution')])) )
+			@if( (in_array(Session::get('_user_status'), [App\Estado::getState('pending'), App\Estado::getState('pendinginstitution')])) )
 				@include('core.checkaccount')
 			@endif
 

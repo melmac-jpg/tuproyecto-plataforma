@@ -183,6 +183,15 @@ class UsuarioController extends Controller {
     	App::abort(404);
 	}
 
+	/**
+	 * Return view .
+	 *
+	 * @return Response
+	 */
+	public function confirm()
+	{
+		return View::make('core/middleware/confirm');
+	}
 
 	/**
 	 * Send confirmation mail message.
