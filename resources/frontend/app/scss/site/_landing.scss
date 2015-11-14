@@ -135,6 +135,18 @@ form {
 				}
 			}
 		} 
+
+		.sign-in-links {
+			list-style: outside none none;
+			margin: {
+				right: rem-calc(15);
+			}
+
+			> li {
+				display: inline-block;
+				vertical-align: middle;
+			}
+		}
 	}
 
 	/*

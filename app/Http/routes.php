@@ -337,6 +337,8 @@ Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 {	
 	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
 	Route::get('confirmar', array('as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm'));
+	Route::get('pendiente', array('as' => 'step.pendiente', 'uses' => 'AuthController@userPending'));
+	Route::get('perfil', array('as' => 'step.perfil', 'uses' => 'AuthController@userProfile'));
 });
 
 /*

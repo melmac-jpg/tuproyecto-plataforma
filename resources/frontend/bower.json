@@ -27,6 +27,10 @@
     "sticky": "~1.0.1",
     "swfobject": "*",
     "underscore": "~1.7.0",
-    "wysiwyg.js": "wysiwygjs/wysiwyg.js"
-  }
+    "wysiwyg.js": "wysiwygjs/wysiwyg.js",
+    "videojs-youtube": "~2.0.3",
+    "videojs-vimeo": "~1.0.2",
+    "video.js": "5.0.0"
+  },
+  "devDependencies": {}
 }

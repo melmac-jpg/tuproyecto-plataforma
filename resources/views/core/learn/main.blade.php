@@ -234,10 +234,10 @@
 				<% _.each(adjuntos, function(adjunto) { %>
 				<li>
 					<% if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['pdf']) { %>
-					<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="link-to-theme-video">	
+					<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="link-to-theme-video">
 						<span class="thumb-icon"><i class="mdi mdi-paperclip"></i></span>
 							<%= adjunto.nombre_adjunto %>
-					</a>		
+					</a>
 					<% }else { %>
 						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="link-to-theme-video">
 						<span class="thumb-icon"><i class="fa fa-play-circle"></i></span>
@@ -253,5 +253,72 @@
 	{{-- section Confirm Unsubscribe --}}
 	<script type="text/template" id="course-confirm-unsubscribe-tpl">
 		<p>{{ Lang::get('learn.unsubscribe.confirm') }}</p>
+	</script>
+
+	{{-- Themes Course response --}}
+	<script type="text/template" id="course-course-thema-class-tpl">
+		<div class="wrapper-content-course">
+			<div class="row collapse full-width">
+				<div class="small-12 medium-9 columns">
+					<div class="flex-video widescreen vimeo">
+
+						<iframe id="player-video-lecture" src="" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+
+						{{-- <video id="player-video-lecture" class="video-js vjs-default-skin vjs-big-play-centered" controls preload="auto" poster="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264">
+							<object class="vjs-tech vjs-flash-fallback" width="640" height="264" type="application/x-shockwave-flash"
+								data="http://vjs.zencdn.net/4.12/video-js.swf">
+								<param name="movie" value="http://vjs.zencdn.net/4.12/video-js.swf" />
+								<param name="allowfullscreen" value="true" />
+								<param name="allowScriptAccess" value="always">
+								<param name="allowNetworking" value="all">
+								<param name="wmode" value="opaque">
+								<param name="bgcolor" value="#000000">
+								<param name="flashvars" value="" />
+
+								<img src="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264" alt="Poster Image" title="No video playback capabilities." />
+							</object>
+
+							<p class="vjs-no-js">
+								To view this video please enable JavaScript, and consider upgrading to a web browser that
+								<a href="http://videojs.com/html5-video-support/" target="_blank">supports HTML5 video</a>
+							</p>
+						</video> --}}
+
+					</div>
+				</div>
+
+				<div class="small-12 medium-3 columns">
+					<dl class="themes-course accordion-theme" data-accordion>
+						<!-- Render course themes list -->
+					</dl>
+				</div>
+			</div>
+		</div>
+	</script>
+
+	{{-- Item course theme class list --}}
+	<script type="text/template" id="course-theme-class-item-list-tpl">
+		<a href="#course-theme-<%- codigo_tema_curso %>"><%- nombre_tema_curso %></a>
+		<div id="course-theme-<%- codigo_tema_curso %>" class="content-theme">
+			<p class="block-text-small dark-text"><%- objetivo_tema_curso %></p>
+			<ul class="attached-list-theme">
+				<% _.each(adjuntos, function(adjunto) { %>
+				<li>
+					<% if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['pdf']) { %>
+					<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="link-to-theme-video">
+						<span class="thumb-icon"><i class="mdi mdi-paperclip"></i></span>
+							<%= adjunto.nombre_adjunto %>
+					</a>
+					<% }else { %>
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="link-to-theme-video">
+						<span class="thumb-icon"><i class="fa fa-play-circle"></i></span>
+							<%= adjunto.nombre_adjunto %>
+						</a>
+					<% } %>
+					<span class="right icon-circle state-attached-theme <%- adjunto.state_review ? 'success' : 'secondary' %>"><i class="fa fa-check"></i></span>
+				</li>
+				<% }); %>
+			</ul>
+		</div>
 	</script>
 @stop

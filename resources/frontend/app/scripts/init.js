@@ -59,6 +59,7 @@ var app = app || {};
             });
 
             $(window).stellar();
+            videojs.options.flash.swf = window.Misc.urlFull( "js/vendor/video-js.swf" ); //http://vjs.zencdn.net/c/video-js.swf
         },
 
         /**
