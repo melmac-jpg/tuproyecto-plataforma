@@ -45,8 +45,8 @@
 					<div class="small-12 tablet-11 tablet-centered columns">
 						{{-- Alerts --}}
 						@if($errors->any())
-							<div data-alert class="alert-box-tp" style="display:block">
-								<i class="fa fa-times"></i>
+							<div data-alert class="alert-box-tp alert" style="display:block">
+								<i class="icon-alert"></i>
 								<span>
 									<ul>
 									@foreach ($errors->all() as $error)

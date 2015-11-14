@@ -111,10 +111,6 @@ class AuthController extends Controller {
 	 */
 	public function loginTwitter()
 	{
-		// $url = route('auth.twitter');
-		// var_dump($url);
-		// die();
-
 		try{
 		    // If code is provided get user data and sign in
 		    if (!empty(Input::get('oauth_token')) && !empty(Input::get('oauth_verifier')))

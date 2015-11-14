@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use DB, Log, Auth, Lang, Session;
+use DB, Log, Auth, Lang;
 
 use App\TerminosCondiciones, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\AceptacionTerminos;
 
@@ -48,37 +48,41 @@ class TerminosController extends Controller
             // Terms
             $terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('terms'));
             if($terms instanceof TerminosCondiciones) {
-
-                $acceptanceTerms = new AceptacionTerminos();
-                $acceptanceTerms->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
-                $acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
-                $acceptanceTerms->codigo_estado = Estado::getState('active');
-                $acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
-                $acceptanceTerms->save();
+                $acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)->where('codigo_version_terminos', $terms->codigo_version_terminos)->first();
+                if(!$acceptanceTerms instanceof AceptacionTerminos) {
+                    $acceptanceTerms = new AceptacionTerminos();
+                    $acceptanceTerms->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
+                    $acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
+                    $acceptanceTerms->codigo_estado = Estado::getState('active');
+                    $acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+                    $acceptanceTerms->save();
+                }
             }
 
             // Privacy
             $privacy = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('privacy'));
             if($privacy instanceof TerminosCondiciones) {
-
-                $acceptanceTerms = new AceptacionTerminos();
-                $acceptanceTerms->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
-                $acceptanceTerms->codigo_version_terminos = $privacy->codigo_version_terminos;
-                $acceptanceTerms->codigo_estado = Estado::getState('active');
-                $acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
-                $acceptanceTerms->save();
+                $acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)->where('codigo_version_terminos', $privacy->codigo_version_terminos)->first();
+                if(!$acceptanceTerms instanceof AceptacionTerminos) {
+                    $acceptanceTerms = new AceptacionTerminos();
+                    $acceptanceTerms->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
+                    $acceptanceTerms->codigo_version_terminos = $privacy->codigo_version_terminos;
+                    $acceptanceTerms->codigo_estado = Estado::getState('active');
+                    $acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+                    $acceptanceTerms->save();
+                }
             }
 
             // Commit Transaction
             DB::commit();
             
-            Session::put('_acceptance_terms', true);
+            session(['_acceptance_terms' => true]);
             return redirect('muro');
 
         }catch(\Exception $e){
             DB::rollback();
             Log::error($e->getMessage());
-            return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+            return redirect()->route('step.terminos.index')->withErrors(Lang::get('app.exception'), 'terms')->withInput();
         }
     }
 
