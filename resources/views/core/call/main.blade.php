@@ -254,7 +254,6 @@
 					<select name="codigo_grupo" class="chosen-select" data-chosenopts="{'url':'{{ URL::route('convocatoria.grupo.equipos') }}','type':'setitems','data':{'codigo_convocatoria':'<%- codigo_convocatoria %>'} }" data-placeholder="Grupos" required>
 						<option value=""></option>
 					</select>
-					<small>Si no tienes una empresa, <a href="{{ URL::route('equipo.create') }}" title="Crear empresa" target="_blank" class="inst-color-invert">Creala aquí.</a></small>
 				</div>
 			</div>
 

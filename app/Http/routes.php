@@ -13,9 +13,19 @@
 Route::get('language/{lang}', ['as' => 'language', 'uses' => 'AuthController@language']);
 
 /*
+| Prefix Password
+*/
+Route::group(['prefix' => 'password'], function() {
+	Route::get('email', 'Auth\PasswordController@getEmail');
+	Route::post('email', 'Auth\PasswordController@postEmail');
+
+	Route::get('reset/{token}', 'Auth\PasswordController@getReset');
+	Route::post('reset', 'Auth\PasswordController@postReset');
+});
+
+/*
 | Prefix Auth
 */
-Route::controller('password', 'RemindersController', ['only' => ['index', 'store', 'show', 'update']]);
 Route::group(['prefix' => 'auth'], function()
 {
 	Route::get('exist', ['as' => 'auth.valid.exist', 'uses' => 'AuthController@validateEmail']);

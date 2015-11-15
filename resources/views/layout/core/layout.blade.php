@@ -8,7 +8,7 @@
 
 	{!! HTML::style('css/jquery.ui.min.css') !!}
 	{!! HTML::style('css/vendor.min.css') !!}
-	@if( in_array(Request::segment(1), ['aprende', 'blog', 'marketplace', 'calendario', 'usuario', 'mentoria', 'login', 'register', 'step']) )
+	@if( in_array(Request::segment(1), ['aprende', 'blog', 'marketplace', 'calendario', 'usuario', 'mentoria', 'login', 'register', 'step', 'password', 'terminos', 'privacidad']) )
 		{!! HTML::style('css/application.css') !!}
 	@else
 		{!! HTML::style('css/app.css') !!}

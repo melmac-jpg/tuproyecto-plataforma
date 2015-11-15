@@ -1,23 +1,27 @@
 @extends('layout.core.layout')
 
-@section('title_site'){{ Lang::get('reminders.title') }}@stop
-@section('meta_title'){{ Lang::get('reminders.title') }}@stop
-@section('meta_description'){{ Lang::get('reminders.description') }}@stop
+@section('title_site'){{ Lang::get('passwords.title') }}@stop
+@section('meta_title'){{ Lang::get('passwords.title') }}@stop
+@section('meta_description'){{ Lang::get('passwords.description') }}@stop
 @section('meta_url'){{ Request::url() }}@stop
 
 @section('content')
 <div id="remind-account" class="row recovery-pass">
 
 	<div class="small-12 medium-6 medium-centered columns">
-		@if (Session::has('error'))
-			<div data-alert class="alert-box-tp" style="display:block">
-				<i class="fa fa-times"></i>
+		@if($errors->any())
+	        <div data-alert class="alert-box-tp alert" style="display:block">
+				<i class="icon-alert"></i>
 				<span>
-					{{ trans(Session::get('error')) }}
+					<ul>
+					@foreach ($errors->all() as $error)
+						<li>{{ $error }}</li>
+					@endforeach
+					</ul>
 				</span>
 				<a href="#" class="close">&times;</a>
 			</div>
-		@elseif (Session::has('status'))
+	    @elseif (Session::has('status'))
 			<div data-alert class="alert-box-tp" style="display:block">
 				<i class="fa fa-check"></i>
 				<span>
@@ -27,7 +31,7 @@
 			</div>
 		@endif
 
-		{{ Form::open(array('url' => 'password/remind', 'data-abide' => '', 'class' => 'text-center')) }}
+		{!! Form::open(['url' => 'password/email', 'data-abide' => '', 'class' => 'text-center']) !!}
 			<fieldset>
 				<legend>Recupera tu cuenta</legend>
 				<div class="row collapse">
@@ -40,21 +44,21 @@
 				      <span class="prefix"><i class="fa fa-envelope"></i></span>
 				    </div>
 					<div class="small-10 columns">
-						{{ Form::text('correo_electronico', null, array(
+						{!! Form::text('correo_electronico', old('email'), array(
 							'required' => '',
 							'pattern' => 'email',
 							'placeholder' => 'E-mail'
-						)) }}
+						)) !!}
 						<small class="error text-left">Campo obligatorio.</small>
 					</div>
 				</div>
 				<div class="row">
 					<div class="small-12 columns">
-						{{ Form::submit('Enviar', array('class' => 'button small right')) }}
+						{!! Form::submit('Enviar', array('class' => 'button small right')) !!}
 					</div>
 				</div>
 			</fieldset>
-		{{ Form::close() }}
+		{!! Form::close() !!}
 	</div>
 
 </div>
