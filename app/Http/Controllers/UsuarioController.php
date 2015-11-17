@@ -134,7 +134,7 @@ class UsuarioController extends Controller {
 				if(Auth::user()->codigo_usuario === $user->codigo_usuario) {
 					DB::beginTransaction();
 		        	try {
-						// Comment wall
+
 						$user->fill($data);
 						$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario, $user->codigo_institucion);
 						

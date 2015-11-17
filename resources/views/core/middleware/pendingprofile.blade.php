@@ -1,13 +1,13 @@
 @extends('layout.core.layout')
 
 @section('content')
-<div id="terms-section">
+<div id="confirm-profile-section">
 	<div class="row">
 		<div class="small-12 columns">
 			<div id="profile-form" class="inner-signin panel-info">
 				<div class="row">
 					<div class="small-12 tablet-11 tablet-centered columns">
-						<div class="content-register-inner">
+						<div class="content-confirm-profile-inner">
 							<div class="row collapse">
 								<div class="small-12 columns">
 									{!! Form::model(Auth::user(), array('route' => null, 'id' => 'form-basic-register', 'data-abide' => '')) !!}
@@ -47,7 +47,9 @@
 											</div>
 											<div class="small-10 columns">
 												<div class="row">
-												{{--*/ $date = Auth::user()->getDateBirth(); /*--}}
+												{{--*/ $date = Auth::user()->getDateBirth();
+													   $rol = Auth::user()->getRolInstitution();
+												/*--}}
 													<div class="small-4 columns">
 														<select name="year" class="chosen-select" required data-placeholder="{{ Lang::choice('app.year', 1) }}">
 															<option value=""></option>
@@ -75,6 +77,51 @@
 												</div>
 												<small class="error">El formato de fecha es incorrecto (yyyy-mm-dd)</small>
 											</div>
+										</div>
+										<div class="row">
+											<div class="small-12 columns">
+												<div class="text-center">
+													<div class="small-2 columns">
+														<span class="circle-entrepreneurship">
+															<i class="mdi mdi-auto-fix"></i>
+														</span>
+														<em>Inversionista</em>
+													</div>
+													<div class="small-2 columns">
+														{!! Form::checkbox('investor', 'investor', $rol->investor ? 'checked="checked"' : '', array(
+															'id' => 'investor',
+															'class' => 'role-check',
+															'data-abide-validator' => 'onChecked'
+														)) !!}
+													</div>
+													<div class="small-2 columns">
+														<span class="circle-entrepreneurship">
+															<i class="mdi mdi-lightbulb"></i>
+														</span>
+														<em>Emprendedor</em>
+													</div>
+													<div class="small-2 columns">
+														{!! Form::checkbox('entrepreneur', 'entrepreneur', $rol->entrepreneur ? 'checked="checked"' : '', array(
+															'id' => 'entrepreneur',
+															'class' => 'role-check',
+															'data-abide-validator' => 'onChecked'
+														)) !!}
+													</div>
+													<div class="small-2 columns">
+														<span class="circle-entrepreneurship">
+															<i class="mdi mdi-tie"></i>
+														</span>
+														<em>Mentor</em>
+													</div>
+													<div class="small-2 columns">
+														{!! Form::checkbox('mentor', 'mentor', $rol->mentor ? 'checked="checked"' : '', array(
+															'id' => 'mentor',
+															'class' => 'role-check',
+															'data-abide-validator' => 'onChecked'
+														)) !!}
+													</div>
+												</div>	
+											</div>	
 										</div>
 										<div class="row collapse">
 											<div class="small-3 small-offset-9 columns">

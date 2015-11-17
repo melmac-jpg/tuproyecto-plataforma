@@ -18,7 +18,7 @@ class MuroController extends Controller {
      */
     public function __construct()
     {
-        // $query = App\AceptacionTerminos::query();
+        // $query = App\PasoIngresoInstitucion::query();
         // $query->join('param.version_terminos', 'aceptacion_terminos.codigo_version_terminos', '=', 'version_terminos.codigo_version_terminos');        
         // $query->join('param.terminos_condiciones', function($join) {
         //     $join->on('version_terminos.codigo_terminos_condiciones', '=', 'terminos_condiciones.codigo_terminos_condiciones')
@@ -26,12 +26,9 @@ class MuroController extends Controller {
         // });
         // $query->where('aceptacion_terminos.codigo_usuario_institucion', 61803);
         // $query->where('terminos_condiciones.codigo_estado', Estado::getState('active'));
-        // $terms = $query->lists('tipo_terminos')->toArray();
-        // if(in_array(App\TerminosCondiciones::getTypeTerms('terms'), $terms) && in_array(App\TerminosCondiciones::getTypeTerms('privacy'), $terms)){
-        // 	echo 'Encontradodsssss <br/>';
-        // }
+        // $requirements = $query->get();
 
-        // var_dump(session('_acceptance_terms'));
+        // var_dump($requirements);
         // die();
 
         $this->middleware('auth');

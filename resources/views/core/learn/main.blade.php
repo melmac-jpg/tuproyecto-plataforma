@@ -262,10 +262,10 @@
 				<div class="small-12 medium-9 columns">
 					<div class="flex-video widescreen vimeo">
 
-						{{-- <iframe id="player-video-lecture" src="" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe> --}}
+						<iframe id="player-video-lecture" src="" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 
-						<video id="player-video-lecture" class="" controls preload="auto" poster="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264">
-							{{-- <source type="video/vimeo" src="https://vimeo.com/44576115" /> --}}
+						{{-- <video id="player-video-lecture" class="" controls preload="auto" poster="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264">
+							<source type="video/vimeo" src="https://vimeo.com/44576115" />
 							<object class="vjs-tech vjs-flash-fallback" width="640" height="264" type="application/x-shockwave-flash"
 								data="{!! asset('js/vendor/flashmediaelement.swf') !!}">
 								<param name="movie" value="{!! asset('js/vendor/flashmediaelement.swf') !!}" />
@@ -278,7 +278,7 @@
 
 								<img src="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264" alt="Poster Image" title="No video playback capabilities." />
 							</object>
-						</video>
+						</video> --}}
 
 					</div>
 				</div>

@@ -45,8 +45,8 @@
 										{!! Form::submit('Aceptar', ['class' => 'button xmedium sky-blue expand btn-shadow radius']) !!}
 									</div>
 								</div>
-							{!! Form::close() !!}
-						</div>
+							</div>
+						{!! Form::close() !!}
 					</div>
 				</div>
 			</div>
