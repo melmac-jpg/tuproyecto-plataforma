@@ -115,8 +115,7 @@ class AuthController extends Controller {
 		    // If code is provided get user data and sign in
 		    if (!empty(Input::get('oauth_token')) && !empty(Input::get('oauth_verifier')))
 		    {
-		    	$user = Socialize::with('twitter')->user();
-		        
+		    	$user = Socialize::with('twitter')->user();   
 		        if(is_object($user) && isset($user->id)) {
 					$data['tipo_credencial'] = 'twitter';
 			        $data['credencial'] = $user->id;
@@ -139,7 +138,7 @@ class AuthController extends Controller {
     		return Socialize::with('twitter')->redirect();
 		}catch(\Exception $e){
 			Log::error($e->getMessage());
-			return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+			return back()->withErrors(Lang::get('app.exception'));
 		}
 	}
 

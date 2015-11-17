@@ -23,13 +23,11 @@ class Confirm
      */
     protected $except = [
         'logout',
-        'terminos',
-        'privacidad',
+        'step/pendiente',
         'step/terminos',
         'step/confirmar',
-        'usuario/confirmacion/correo',
         'step/perfil',
-        'perfil'
+        'usuario/confirmacion/correo',
     ];
 
     /**
@@ -52,14 +50,14 @@ class Confirm
      */
     public function handle($request, Closure $next)
     {
-        if ($this->auth->check() && !$this->shouldPassThrough($request)) {
-            if (!$request->ajax() && ($this->auth->user()->codigo_estado == Estado::getState('confirm') || (empty($this->auth->user()->correo_electronico) && RegistroSesion::getConfirmEmail())) ) {
+        if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
+            if ($this->auth->user()->codigo_estado == Estado::getState('confirm') || (empty($this->auth->user()->correo_electronico) && RegistroSesion::getConfirmEmail()) ) {
                 return redirect()->route('step.confirmar');
             }
-            if (!$request->ajax() && (session('_user_status') == Estado::getState('pendinginstitution'))) {
+            if (session('_user_status') == Estado::getState('pendinginstitution')) {
                 return redirect()->route('step.pendiente');
             }
-            if (!$request->ajax() && (session('_user_status') == Estado::getState('pending'))) {
+            if (session('_user_status') == Estado::getState('pending')) {
                 return redirect()->route('step.perfil');
             }
         }
