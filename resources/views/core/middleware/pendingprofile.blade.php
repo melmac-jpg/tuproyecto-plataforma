@@ -47,7 +47,9 @@
 											</div>
 											<div class="small-10 columns">
 												<div class="row">
-												{{--*/ $date = Auth::user()->getDateBirth(); /*--}}
+												{{--*/ $date = Auth::user()->getDateBirth();
+													   $rol = Auth::user()->getRolInstitution();
+												/*--}}
 													<div class="small-4 columns">
 														<select name="year" class="chosen-select" required data-placeholder="{{ Lang::choice('app.year', 1) }}">
 															<option value=""></option>
@@ -86,7 +88,7 @@
 														<em>Inversionista</em>
 													</div>
 													<div class="small-2 columns">
-														{!! Form::checkbox('investor', 'investor', false, array(
+														{!! Form::checkbox('investor', 'investor', $rol->investor ? 'checked="checked"' : '', array(
 															'id' => 'investor',
 															'class' => 'role-check',
 															'data-abide-validator' => 'onChecked'
@@ -99,7 +101,7 @@
 														<em>Emprendedor</em>
 													</div>
 													<div class="small-2 columns">
-														{!! Form::checkbox('entrepreneur', 'entrepreneur', false, array(
+														{!! Form::checkbox('entrepreneur', 'entrepreneur', $rol->entrepreneur ? 'checked="checked"' : '', array(
 															'id' => 'entrepreneur',
 															'class' => 'role-check',
 															'data-abide-validator' => 'onChecked'
@@ -112,7 +114,7 @@
 														<em>Mentor</em>
 													</div>
 													<div class="small-2 columns">
-														{!! Form::checkbox('mentor', 'mentor', false, array(
+														{!! Form::checkbox('mentor', 'mentor', $rol->mentor ? 'checked="checked"' : '', array(
 															'id' => 'mentor',
 															'class' => 'role-check',
 															'data-abide-validator' => 'onChecked'
