@@ -115,7 +115,6 @@ class UsuarioController extends Controller {
 	 */
 	public function update($id)
 	{
-		return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 		if (Request::ajax()) {
 			// Decrypt src-params
 			list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
