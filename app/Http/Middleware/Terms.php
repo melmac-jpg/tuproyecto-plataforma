@@ -23,8 +23,10 @@ class Terms
         'logout',
         'terminos',
         'privacidad',
+        'step/pendiente',
         'step/terminos',
-        'step/confirmar'
+        'step/confirmar',
+        'step/perfil'
     ];
 
     /**
@@ -47,8 +49,8 @@ class Terms
      */
     public function handle($request, Closure $next)
     {
-        if ($this->auth->check() && !$this->shouldPassThrough($request)) {
-            if (!$request->ajax() && !session('_acceptance_terms')) {
+        if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
+            if (!session('_acceptance_terms')) {
                 return redirect()->route('step.terminos.index');
             }
         }

@@ -1,13 +1,13 @@
 @extends('layout.core.layout')
 
 @section('content')
-<div id="terms-section">
+<div id="confirm-profile-section">
 	<div class="row">
 		<div class="small-12 columns">
 			<div id="profile-form" class="inner-signin panel-info">
 				<div class="row">
 					<div class="small-12 tablet-11 tablet-centered columns">
-						<div class="content-register-inner">
+						<div class="content-confirm-profile-inner">
 							<div class="row collapse">
 								<div class="small-12 columns">
 									{!! Form::model(Auth::user(), array('route' => null, 'id' => 'form-basic-register', 'data-abide' => '')) !!}
