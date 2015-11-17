@@ -346,9 +346,11 @@ Route::get('privacidad', ['as' => 'privacidad', 'uses' => 'HomeController@privac
 Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 {	
 	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
+	Route::resource('encuesta', 'EncuestaController', ['only' => ['show']]);
 	Route::get('confirmar', array('as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm'));
 	Route::get('pendiente', array('as' => 'step.pendiente', 'uses' => 'AuthController@userPending'));
 	Route::get('perfil', array('as' => 'step.perfil', 'uses' => 'AuthController@userProfile'));
+
 });
 
 /*

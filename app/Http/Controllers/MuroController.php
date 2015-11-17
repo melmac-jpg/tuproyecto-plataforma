@@ -18,19 +18,6 @@ class MuroController extends Controller {
      */
     public function __construct()
     {
-        // $query = App\PasoIngresoInstitucion::query();
-        // $query->join('param.version_terminos', 'aceptacion_terminos.codigo_version_terminos', '=', 'version_terminos.codigo_version_terminos');        
-        // $query->join('param.terminos_condiciones', function($join) {
-        //     $join->on('version_terminos.codigo_terminos_condiciones', '=', 'terminos_condiciones.codigo_terminos_condiciones')
-        //         ->on('terminos_condiciones.version_actual_terminos', '=', 'version_terminos.numero_version_terminos');
-        // });
-        // $query->where('aceptacion_terminos.codigo_usuario_institucion', 61803);
-        // $query->where('terminos_condiciones.codigo_estado', Estado::getState('active'));
-        // $requirements = $query->get();
-
-        // var_dump($requirements);
-        // die();
-
         $this->middleware('auth');
     }
 
