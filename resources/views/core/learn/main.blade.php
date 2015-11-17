@@ -262,10 +262,10 @@
 				<div class="small-12 medium-9 columns">
 					<div class="flex-video widescreen vimeo">
 
-						<iframe id="player-video-lecture" src="" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+						{{-- <iframe id="player-video-lecture" src="" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe> --}}
 
-						{{-- <video id="player-video-lecture" class="video-js vjs-default-skin vjs-big-play-centered" controls preload="auto" poster="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264">
-							<object class="vjs-tech vjs-flash-fallback" width="640" height="264" type="application/x-shockwave-flash"
+						<video id="player-video-lecture" class="" controls preload="auto" poster="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264">
+							{{-- <object class="vjs-tech vjs-flash-fallback" width="640" height="264" type="application/x-shockwave-flash"
 								data="http://vjs.zencdn.net/4.12/video-js.swf">
 								<param name="movie" value="http://vjs.zencdn.net/4.12/video-js.swf" />
 								<param name="allowfullscreen" value="true" />
@@ -281,8 +281,8 @@
 							<p class="vjs-no-js">
 								To view this video please enable JavaScript, and consider upgrading to a web browser that
 								<a href="http://videojs.com/html5-video-support/" target="_blank">supports HTML5 video</a>
-							</p>
-						</video> --}}
+							</p> --}}
+						</video>
 
 					</div>
 				</div>

@@ -84,10 +84,8 @@ module.exports = function(grunt) {
 						 	'./app/libs/perfect-scrollbar/js/perfect-scrollbar.jquery.js',
 						 	'./app/libs/alertify.js/lib/alertify.js',
 						 	'./app/libs/stellar/src/jquery.stellar.js',
-						 	'./app/libs/video.js/dist/ie8/videojs-ie8.js',
-						 	'./app/libs/video.js/dist/video.js',
-						 	'./app/libs/video.js/dist/lang/es.js',
-						 	'./app/libs/videojs-youtube/dist/Youtube.js',
+						 	'./app/libs/mediaelement/build/mediaelement.js',
+						 	'./app/libs/mediaelement/build/mediaelementplayer.js',
 						 	'./app/scripts/helpers/events-priority.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						],
@@ -399,7 +397,7 @@ module.exports = function(grunt) {
 			    		'./app/libs/perfect-scrollbar/css/perfect-scrollbar.css',
 			    		'./app/libs/alertify.js/themes/alertify.core.css',
 			    		'./app/libs/alertify.js/themes/alertify.default.css',
-			    		'./app/libs/video.js/dist/video-js.css'
+			    		'./app/libs/mediaelement/build/mediaelementplayer.css'
 			    	],
 			    	'../../public/css/vendor-landing.min.css': [
 			    		'./app/libs/perfect-scrollbar/css/perfect-scrollbar.css'

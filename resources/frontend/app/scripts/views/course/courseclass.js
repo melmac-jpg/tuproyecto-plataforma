@@ -47,10 +47,10 @@ app || (app = {});
             this.$el.html(this.template(attributes) );
             this.$playerVideo = this.$('#player-video-lecture');
             // video player
-            // this.player = videojs(this.$playerVideo[0], {
-            // 	autoplay: false,
-            // 	techOrder: ["flash", "html5", "youtube"]
-            // });
+            this.player = new MediaElementPlayer(this.$playerVideo[0], {success: function(media, element) {
+                // do things
+                console.log("player::", media, element);
+            }});
 
             this.courseThemeList.fetch({
                 data: { 'course': this.attributes.course, 'content': true, 'advance': true }, 
@@ -59,11 +59,11 @@ app || (app = {});
                     var lecture = _this.courseThemeList.getLecture(_this.attributes.course, _this.attributes.theme, _this.attributes.lecture);
                     if(lecture !== undefined) {
                         var src = lecture.direccion_adjunto + (lecture.includeparams || '');
-                        _this.$playerVideo.attr('src', src);
+                        // _this.$playerVideo.attr('src', src);
 
                         // console.log( _this.player );
                         
-                        // _this.player.src({type:'video/youtube', src:'https://vimeo.com/63186969'});
+                        _this.player.setSrc( 'https://www.youtube.com/watch?v=H14K9mJcmYE' );
                         // _this.player.src({type:'flash/swf', src:'http://dagobah.net/flash/whatislove-mega-collection.swf'});
                         // _this.player.src( "https://vimeo.com/63186969" );
                     }
