@@ -131,6 +131,40 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		return (object) $date; 
 	}
 
+	public function getRolInstitution()
+	{
+		$query = Usuario::query();
+		$query->select( DB::raw('(CASE WHEN mentor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS mentor'), DB::raw('(CASE WHEN entrepreneur.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS entrepreneur'), DB::raw('(CASE WHEN investor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS investor'));
+
+		// Roles user
+		$query->leftjoin('core.usuario_institucion', function($join) {
+			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+        });
+        // Mentor
+		$query->leftjoin('core.rol_usuario_institucion as mentor', function($join) {
+			$join->on('mentor.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+				->where('mentor.codigo_rol_comunidad', '=', RolInstitucion::getRole('mentor'))
+				->where('mentor.codigo_estado', '=', Estado::getState('active'));
+        });
+        // Entrepreneur
+        $query->leftjoin('core.rol_usuario_institucion as entrepreneur', function($join) {
+			$join->on('entrepreneur.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+				->where('entrepreneur.codigo_rol_comunidad', '=', RolInstitucion::getRole('entrepreneur'))
+				->where('entrepreneur.codigo_estado', '=', Estado::getState('active'));
+        });
+        // Investor
+        $query->leftjoin('core.rol_usuario_institucion as investor', function($join) {
+			$join->on('investor.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+				->where('investor.codigo_rol_comunidad', '=', RolInstitucion::getRole('investor'))
+				->where('investor.codigo_estado', '=', Estado::getState('active'));
+        });
+
+        $query->where('usuario.codigo_usuario', '=', $this->attributes['codigo_usuario']);  
+
+		return $query->first();
+	}
+
 	public function getName() {
 		return ucwords(strtolower("{$this->attributes['nombre_usuario']} {$this->attributes['primer_apellido_usuario']}"));
 	}
