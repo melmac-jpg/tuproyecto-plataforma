@@ -8,7 +8,7 @@
 
 	{!! HTML::style('css/jquery.ui.min.css') !!}
 	{!! HTML::style('css/vendor.min.css') !!}
-	@if( in_array(Request::segment(1), ['aprende', 'blog', 'marketplace', 'calendario', 'usuario', 'mentoria', 'login', 'register', 'step']) )
+	@if( in_array(Request::segment(1), ['aprende', 'blog', 'marketplace', 'calendario', 'usuario', 'mentoria', 'login', 'register', 'step', 'password', 'terminos', 'privacidad']) )
 		{!! HTML::style('css/application.css') !!}
 	@else
 		{!! HTML::style('css/app.css') !!}
@@ -105,11 +105,6 @@
 
 		</div>
 		@if (Auth::check())
-			{{-- Show verification data layer --}}
-			@if( (in_array(Session::get('_user_status'), [App\Estado::getState('pending'), App\Estado::getState('pendinginstitution')])) )
-				{{-- @include('core.checkaccount') --}}
-			@endif
-
 			{{-- Modal create project --}}
 			{{-- Templates Js --}}
 			@include('core.project.form.templates')

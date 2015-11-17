@@ -2,9 +2,9 @@
 
 namespace App\Listeners;
 
-use Log, Session, Request;
+use Session;
 
-use App\RegistroSesion, App\UsuarioInstitucion, App\Estado, App\TerminosCondiciones;
+use App\RegistroSesion, App\UsuarioInstitucion, App\Estado, App\AceptacionTerminos, App\TerminosCondiciones;
 
 class UserEventListener
 {
@@ -21,22 +21,23 @@ class UserEventListener
 
         // User status institution
         $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario, $user->codigo_institucion);
-        Session::put('_user_status', $userInstitution->codigo_estado);
+        session(['_user_status' => $userInstitution->codigo_estado]);
 
         // Acceptance terms
-        $query = TerminosCondiciones::query();
-        $query->join('param.version_terminos', 'terminos_condiciones.codigo_terminos_condiciones', '=', 'version_terminos.codigo_terminos_condiciones');        
-        $query->join('seguridad.aceptacion_terminos', function($join) use($userInstitution) {
-            $join->on('aceptacion_terminos.codigo_version_terminos', '=', 'terminos_condiciones.version_actual_terminos')
-                ->where('aceptacion_terminos.codigo_usuario_institucion', '=', $userInstitution->codigo_usuario_institucion);
+        $query = AceptacionTerminos::query();
+        $query->join('param.version_terminos', 'aceptacion_terminos.codigo_version_terminos', '=', 'version_terminos.codigo_version_terminos');        
+        $query->join('param.terminos_condiciones', function($join) {
+            $join->on('version_terminos.codigo_terminos_condiciones', '=', 'terminos_condiciones.codigo_terminos_condiciones')
+                ->on('terminos_condiciones.version_actual_terminos', '=', 'version_terminos.numero_version_terminos');
         });
-        $query->whereRaw('version_actual_terminos = numero_version_terminos');
-        $query->where('codigo_institucion', RegistroSesion::getInstitution());
+        $query->where('aceptacion_terminos.codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion);
         $query->where('terminos_condiciones.codigo_estado', Estado::getState('active'));
-        $query->where('aceptacion_terminos.codigo_estado', Estado::getState('active'));
-        $query->where('tipo_terminos', TerminosCondiciones::getTypeTerms('terms'));
-        $terms = $query->first();
-        Session::put('_acceptance_terms', $terms instanceof TerminosCondiciones);
+        $terms = $query->lists('tipo_terminos')->toArray();
+
+        session(['_acceptance_terms' => false]);
+        if(in_array(TerminosCondiciones::getTypeTerms('terms'), $terms) && in_array(TerminosCondiciones::getTypeTerms('privacy'), $terms)){
+            session(['_acceptance_terms' => true]);
+        }
     }
 
     /**

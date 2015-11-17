@@ -19,4 +19,13 @@ return [
     'token' => 'This password reset token is invalid.',
     'user' => "We can't find a user with that e-mail address.",
 
+    'mail.subject' => 'Password Reset',
+    'mail.body' => 'Someone recently asked to change the password for your account.',
+    'mail.view' => 'Restore Password',
+    'mail.expire' => 'This link will expire in :minutes minutes.',
+    'mail.alert' => 'You can not change your password or do not request, ignore and delete this message. <br/>To preserve the security of your account, please do not forward this message to anyone.',
+
+    'change' => 'Change password',
+    'title' => 'Did you forget your password? | I can not log in',
+    'description' => 'We can help you reset your password.'
 ];

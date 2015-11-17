@@ -193,12 +193,28 @@ $material-transition-icon-delay: 0s !default;
     @include box-shadow(2px 1px 4px $aluminum);
   }
 
-	@if $has-transition == true {
-		@include transition-property(all);
-		@include transition-duration($material-transition-icon-duration);
-		@include transition-timing-function($material-transition-icon-timing-function);
-		@include transition-delay($material-transition-icon-delay);
-	}
+  &.circle-reflex-bottom {
+  	position: relative;
+  	&:after {
+	    content: "";
+			position: absolute;
+			top: 100%;
+			background-color: #CACACA;
+			width: 35%;
+			height: 2px;
+			left: 32%;
+			@include border-radius(50%);
+			@include box-shadow(10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0);
+  	}
+  }
+
+  @if $has-transition == true {
+    @include transition-property(all);
+    @include transition-duration($material-transition-icon-duration);
+    @include transition-timing-function($material-transition-icon-timing-function);
+    @include transition-delay($material-transition-icon-delay);
+  }
+
 }
 
 .icon-circle, .icon-circle-o, .md-circle, .circle-outline, .circle-entrepreneurship {

@@ -88,7 +88,7 @@
 				</div>
 				<div class="row">
 					<div class="small-12 columns text-center">
-						{!! link_to('password/remind', Lang::get('user.forgot.password'), array(
+						{!! link_to('password/email', Lang::get('user.forgot.password'), array(
 							'class' => 'text-sm sky-blue-text'
 						)) !!}
 					</div>

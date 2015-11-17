@@ -27,7 +27,9 @@ class Confirm
         'privacidad',
         'step/terminos',
         'step/confirmar',
-        'usuario/confirmacion/correo'
+        'usuario/confirmacion/correo',
+        'step/perfil',
+        'perfil'
     ];
 
     /**
@@ -53,6 +55,12 @@ class Confirm
         if ($this->auth->check() && !$this->shouldPassThrough($request)) {
             if (!$request->ajax() && ($this->auth->user()->codigo_estado == Estado::getState('confirm') || (empty($this->auth->user()->correo_electronico) && RegistroSesion::getConfirmEmail())) ) {
                 return redirect()->route('step.confirmar');
+            }
+            if (!$request->ajax() && (session('_user_status') == Estado::getState('pendinginstitution'))) {
+                return redirect()->route('step.pendiente');
+            }
+            if (!$request->ajax() && (session('_user_status') == Estado::getState('pending'))) {
+                return redirect()->route('step.perfil');
             }
         }
         return $next($request);

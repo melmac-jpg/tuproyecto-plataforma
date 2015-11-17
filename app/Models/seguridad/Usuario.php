@@ -122,6 +122,15 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		return $this->attributes['imagen_usuario'] ? $this->attributes['imagen_usuario'] : Config::get('tuproyecto.avatar_image');
 	}
 
+	public function getDateBirth()
+	{
+		$date['year'] = ''; $date['month'] = '';  $date['day'] = '';
+		if( $this->attributes['fecha_nacimiento_usuario'] ) {
+			list($date['year'], $date['month'], $date['day']) = explode('-', $this->attributes['fecha_nacimiento_usuario']);
+		}
+		return (object) $date; 
+	}
+
 	public function getName() {
 		return ucwords(strtolower("{$this->attributes['nombre_usuario']} {$this->attributes['primer_apellido_usuario']}"));
 	}

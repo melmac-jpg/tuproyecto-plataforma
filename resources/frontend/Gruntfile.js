@@ -324,6 +324,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/calendar/event.js',
 							'./app/scripts/views/filterdata.js',
 							'./app/scripts/views/middleware/verifyaccount.js',
+							'./app/scripts/views/middleware/profile.js',
 							'./app/scripts/routers/routes.js',
 							'./app/scripts/init.js',
 							'./app/scripts/animated.js'
@@ -423,7 +424,7 @@ module.exports = function(grunt) {
 					{expand: true, cwd: './app/libs/mdi/fonts/', src: ['**'], dest: '../../public/css/fonts/'},
 
 					// player video.js for swf
-					{expand: true, cwd: './app/libs/video.js/dist/', src: ['video-js.swf'], dest: '../../public/js/vendor/', filter: 'isFile'},
+					{expand: true, cwd: './app/libs/mediaelement/build/', src: ['flashmediaelement.swf'], dest: '../../public/js/vendor/', filter: 'isFile'},
 
   				//move GUI file to public dir
   				// {expand: true, cwd: './app/', src: ['gui.php'], dest: '../../public/', filter: 'isFile'}

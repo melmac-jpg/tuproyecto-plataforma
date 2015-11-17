@@ -61,9 +61,9 @@ app || (app = {});
                         var src = lecture.direccion_adjunto + (lecture.includeparams || '');
                         // _this.$playerVideo.attr('src', src);
 
-                        // console.log( _this.player );
+                        console.log( _this.player );
                         
-                        _this.player.setSrc( 'https://www.youtube.com/watch?v=H14K9mJcmYE' );
+                        _this.player.setSrc( 'http://techslides.com/demos/sample-videos/small.mp4' );
                         // _this.player.src({type:'flash/swf', src:'http://dagobah.net/flash/whatislove-mega-collection.swf'});
                         // _this.player.src( "https://vimeo.com/63186969" );
                     }
