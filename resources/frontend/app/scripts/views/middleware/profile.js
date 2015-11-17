@@ -98,9 +98,8 @@ app || (app = {});
                 'callback': (function (conf, re, _this) {
                     return function () {
                         if( re.success ){
-                            app.AppRouter.navigate( Route.route('muro.index'), {trigger: true});
+                            window.location = window.Misc.urlFull( Route.route('muro.index') );
                         }
-                        _this.remove();
                         window.Misc.showAlertBox( conf );
                     }
                 })(this.configAlert, resp, this)

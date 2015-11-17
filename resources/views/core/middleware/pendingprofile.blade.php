@@ -47,12 +47,12 @@
 											</div>
 											<div class="small-10 columns">
 												<div class="row">
-												{{--*/ $date = explode('-',Auth::user()->fecha_nacimiento_usuario);/*--}}
+												{{--*/ $date = Auth::user()->getDateBirth(); /*--}}
 													<div class="small-4 columns">
 														<select name="year" class="chosen-select" required data-placeholder="{{ Lang::choice('app.year', 1) }}">
 															<option value=""></option>
 															@foreach( TuProyecto::getPastYears() as $key => $value)
-																<option value="{{ $key }}" {{-- $date[0] == $key ? 'selected': '' --}}> {{ $value }}</option>
+																<option value="{{ $key }}" {{ $date->year == $key ? 'selected': '' }}> {{ $value }}</option>
 															@endforeach
 														</select>
 													</div>
@@ -60,7 +60,7 @@
 														<select name="month" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.month', 1) }}">
 															<option value=""></option>
 															@foreach( TuProyecto::getMonths() as $key => $value)
-																<option value="{{ $key }}" {{-- $date[1] == $key ? 'selected': '' --}}> {{ $value }}</option>
+																<option value="{{ $key }}" {{ $date->month == $key ? 'selected': '' }}> {{ $value }}</option>
 															@endforeach
 														</select>
 													</div>
@@ -68,7 +68,7 @@
 														<select name="day" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.day', 1) }}">
 															<option value=""></option>
 															@for($i = 1; $i <= 31; $i++)
-																<option value="{{ $i  }}" {{-- $date[2] == $i ? 'selected': '' --}}> {{ $i }}</option>
+																<option value="{{ $i  }}" {{ $date->day == $i ? 'selected': '' }}> {{ $i }}</option>
 															@endfor
 														</select>
 													</div>
