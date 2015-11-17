@@ -33,7 +33,6 @@ class TerminosCondiciones extends Model {
 		$query->where('codigo_institucion', RegistroSesion::getInstitution());
 		$query->where('codigo_estado', Estado::getState('active'));
 		$query->where('tipo_terminos', $type);
-
 		return $query->first();
    	}
 

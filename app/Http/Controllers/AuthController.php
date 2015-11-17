@@ -112,20 +112,12 @@ class AuthController extends Controller {
 	public function loginTwitter()
 	{
 		try{
-		//     $token = Input::get('oauth_token');
-		//     $verify = Input::get('oauth_verifier');
-		//     $tw = OAuth::consumer('Twitter');
-
-		//     // If code is provided get user data and sign in
+		    // If code is provided get user data and sign in
 		    if (!empty(Input::get('oauth_token')) && !empty(Input::get('oauth_verifier')))
 		    {
 		    	$user = Socialize::with('twitter')->user();
 		        
-		        // var_dump($user->user['description']);
-		    	// die();
-
 		        if(is_object($user) && isset($user->id)) {
-		        	// var_dump($user);
 					$data['tipo_credencial'] = 'twitter';
 			        $data['credencial'] = $user->id;
 		        	$data['nombre_usuario'] = $user->name;
@@ -133,17 +125,13 @@ class AuthController extends Controller {
 		        	$data['nickname_usuario'] = $user->nickname ?: '';
 		        	$data['imagen_usuario'] = $user->user['profile_image_url'] ?: '';
 		        	$data['biografia_usuario'] = $user->user['description'] ?: '';
-		        	// echo '<br/><br/><br/><br/><br/>';
-		        	// print_r($data);
-		        	// die();
+		        
 		        	$user = $this->socialAuth($data);
 		        	if(isset($user['success']) && $user['success'] == true) {
 		   		    	return redirect()->intended($user['redirect']);
 	        		}
-	        		die('Hola mundo');
-					// Log::error($user);
-					// $user['redirect']
-					// return Redirect::to('login')->with(['login_open' => 'data-openauto', 'login_error' => $user['errors']]);	
+	        		Log::error($user);
+	   		    	return redirect()->route('login')->with(['login_error' => $user['errors']]);
 		        }
     			App::abort(500);
 		    }

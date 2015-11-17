@@ -57,7 +57,7 @@ app || (app = {});
             e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );
-            _.extend( data, {'checkaccount': true} );
+            _.extend( data, {'checkaccount': true, 'view': 'rol','fecha_nacimiento_usuario': [data.year, data.month, data.day].join('-')} );
 
             this.model.save( data, {patch: true} );
         },
@@ -98,10 +98,10 @@ app || (app = {});
                 'callback': (function (conf, re, _this) {
                     return function () {
                         if( re.success ){
-                            app.AppRouter.navigate( Route.route('muro.index'), {trigger: true});
+                            window.location = window.Misc.urlFull( Route.route('muro.index') );
+                        }else{
+                            window.Misc.showAlertBox( conf );
                         }
-                        _this.remove();
-                        window.Misc.showAlertBox( conf );
                     }
                 })(this.configAlert, resp, this)
             });

@@ -22,7 +22,7 @@ return array(
     'confirm.mail.confirm' => 'Confirm',
     
     'valid.terms' => 'To use our services, you must accept the terms of service :institution',
-    'valid.login' => 'Re-enter your password.<br/>Please make sure caps lock is not enabled and try again.<br/>¿Did you forget your password? <a href="password/remind">Request a new</a>.',
+    'valid.login' => 'Re-enter your password.<br/>Please make sure caps lock is not enabled and try again.<br/>¿Did you forget your password? <a href="password/email">Request a new</a>.',
     'valid.institution' => 'Your account has been created but requires autoirzación by the institution. We will inform you by mail when this happens',
     'error.userinstitution' => 'There is a problem with your login , please contact <a href="mailto:soporte@tuproyecto.co">soporte@tuproyecto.co.</a> to validate.',
     'error.user.locked' => 'Your username is <b>dormant</b> or <b>locked</b>, manage contact activation <a href="mailto:soporte@tuproyecto.co">soporte@tuproyecto.co</a>.',
