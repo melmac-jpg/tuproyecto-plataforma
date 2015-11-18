@@ -6,9 +6,9 @@
 // -------------------------------
 %inst-color-body{
 	color: #{$color-body};
-	* {
-		color: #{$color-body};
-	}
+	// * {
+	// 	color: #{$color-body};
+	// }
 }
 %inst-bgcolor-body{
 	background-color: #{$background-body};
@@ -18,9 +18,9 @@
 }
 %inst-color-body-invert{
 	color: #{$background-body};
-	* {
-		color: #{$background-body};
-	}
+	// * {
+	// 	color: #{$background-body};
+	// }
 }
 %inst-bgcolor-body-invert{
 	background-color: #{$color-body};
@@ -30,9 +30,9 @@
 }
 %inst-color-body-active{
 	color: #{$color-active-header};
-	* {
-		color: #{$color-active-header};
-	}
+	// * {
+	// 	color: #{$color-active-header};
+	// }
 }
 %inst-bgcolor-body-active{
 	background-color: #{$color-active-header};
@@ -41,9 +41,9 @@
 //Landing Base color
 %landing-color-primary{
 	color: #{$primary-color};
-	* {
-		color: #{$primary-color};
-	}
+	// * {
+	// 	color: #{$primary-color};
+	// }
 }
 %landing-bgcolor-primary{
 	background-color: #{$primary-bg-color};
@@ -53,9 +53,9 @@
 }
 %landing-color-secondary{
 	color: #{$secondary-color};
-	* {
-		color: #{$secondary-color};
-	}
+	// * {
+	// 	color: #{$secondary-color};
+	// }
 }
 %landing-bgcolor-secondary{
 	background-color: #{$secondary-bg-color};

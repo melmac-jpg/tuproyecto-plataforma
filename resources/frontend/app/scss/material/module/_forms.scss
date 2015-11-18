@@ -33,6 +33,72 @@ form {
 				}
 			}
 		}
+
+		&.role-check {
+			position: absolute;
+			left: -9999px;
+			@include opacity(0);
+
+			& + label {
+				display: inline-block;
+				padding: rem-calc(20 20 15);
+				text-align: center;
+				cursor: pointer;
+				margin: 0;
+				
+				.circle-role {
+					margin: {
+						bottom: rem-calc(15);
+					}
+				}
+
+				.rol-name {
+					display: inline-block;
+					width: 100%;
+				}
+
+				.circle-check {
+					visibility: hidden;
+				}
+
+				&:hover {
+					.circle-check {
+						visibility: visible;
+					}
+				}
+			}
+
+			&.investor {
+				+ label {
+					color: $color-investor;
+				}
+			}
+
+			&.entrepreneur {
+				+ label{
+					color: $color-entrepreneur;
+				}
+			}
+
+			&.mentor {
+				+ label{
+					color: $color-mentor;
+				}
+			}
+
+			&:not(:checked) + label {
+
+			}
+
+			&:checked + label {
+				background-color: $white;
+				@include box-shadow(1px 1px 14px $jumbo);
+
+				.circle-check {
+					visibility: visible;
+				}
+			}
+		}
 	}
 
 	// Styles radios stages form

@@ -943,11 +943,15 @@ var app = app || {};
                     var $el = $(el);
                     var checked = 0;
 
+                    console.log($el);
+
                     if ( $el.is( ":checkbox" ) ) {
-                        $( 'input[type="checkbox"].'+ $el.attr('class') +':checked' ).each(function(index, el) {
+                        $( 'input[type="checkbox"].'+ $el.attr('class') +':checked, input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]:checked' ).each(function(index, el) {
                             checked++;
                         });
                     }
+
+                    console.log(checked);
 
                     return checked;
                 }

@@ -66,7 +66,7 @@
 			@extend %course-detail !optional;
 			@extend %course-themes !optional;
 		}
-		
+
 		#lecture-course{
 			height: 100%;
 			// max-height: 100vh;
@@ -79,7 +79,7 @@
 	* ============================
 	*/
 	#mentoring-wrapper {
-		
+
     @extend %mentoring-main !optional;
 
 		#mentoring-content {
@@ -94,12 +94,12 @@
 	* =======================
 	*/
 	#blog-wrapper {
-		
+
 		@extend %blog-main !optional;
 
 		#blog-content {
 			width: 100%;
-			
+
 			@extend %blog-browse !optional;
 			@extend %blog-article !optional;
 		}
@@ -111,11 +111,11 @@
 	* ==============================
 	*/
 	#marketplace-wrapper {
-		
+
 		@extend %marketplace-main !optional;
 
 		#marketplace-content {
-			
+
 			@extend %marketplace-browse !optional;
 			@extend %marketplace-detail !optional;
 		}
@@ -142,7 +142,7 @@
 	* ===============================
 	*/
 	#user-wrapper {
-		
+
 		@extend %profile-main !optional;
 
 		#user-content {
@@ -158,9 +158,11 @@
 */
 .wrapper-signin {
 	@extend %login-main !optional;
-	
+
 	@extend %login-form !optional;
 	@extend %register-form !optional;
 	@extend %terms-form !optional;
-	@extend %pending-confirm !optional;
+	@extend %pending-institution !optional;
+	@extend %confirm-form !optional;
+	@extend %pending-profile !optional;
 }

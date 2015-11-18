@@ -1,0 +1,61 @@
+// Styles for terms form
+// ----------------------
+
+%pending-profile {
+
+	&#confirm-profile-section {
+		.inner-signin {
+			margin: {
+				top: rem-calc(30);
+			}
+		}
+
+		.wrap-icon-confirm-profile {
+			margin: {
+				bottom: rem-calc(35);
+			}
+		}
+
+		.description-info {
+			margin: {
+				bottom: rem-calc(50);
+			}
+		}
+
+		.confirm-profile-circle {
+			@include icon-circle(
+				$font-size: rem-calc(65),
+				$padding: rem-calc(20),
+				$color: $white,
+				$bgcolor: $base,
+				$has-transition: false
+			);
+		}
+
+		.check-role-entrepreneurship {
+
+			@include redefine-padding-gb($padding: rem-calc(0 30 10));
+			margin: {
+				top: rem-calc(40);
+			}
+			
+			.error {
+				.role-check {
+					+ label {
+						.circle-check {
+							visibility: visible;
+							border-color: $alert-color;
+							color: $alert-color;
+						}
+					}
+				}
+			}
+		}
+
+		[type="submit"] {
+			margin: {
+				top: rem-calc(65);
+			}
+		}
+	}
+}

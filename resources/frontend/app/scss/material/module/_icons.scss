@@ -221,7 +221,8 @@ $material-transition-icon-delay: 0s !default;
 
 	@include icon-circle(
 		$font-size: rem-calc(20),
-		$padding: rem-calc(6)
+		$padding: rem-calc(6),
+		$colors-custom: false
 	);
   margin: 0;
 
@@ -289,25 +290,36 @@ $material-transition-icon-delay: 0s !default;
   border-color: $sky-blue;
 
   &.success {
+  	color: $success-color;
     border-color: $success-color;
   }
   &.alert {
+  	color: $alert-color;
     border-color: $alert-color;
   }
   &.warning {
+  	color: $warning-color;
     border-color: $warning-color;
   }
   &.info {
+  	color: $info-color;
     border-color: $info-color;
   }
   &.secondary {
+  	color: $secondary-color;
     border-color: $secondary-color;
   }
   &.purple-blue {
+  	color: $purple-blue;
     border-color: $purple-blue;
   }
   &.sky-blue {
+  	color: $sky-blue;
     border-color: $sky-blue;
+  }
+  &.gray {
+  	color: $jumbo;
+  	border-color: $jumbo;
   }
 }
 
@@ -330,5 +342,8 @@ $material-transition-icon-delay: 0s !default;
   &.mentor {
     @include icon-circle( $color: $white, $bgcolor: $color-mentor );
   }
-
+  
+  > i {
+    color: $white;
+  }
 }
