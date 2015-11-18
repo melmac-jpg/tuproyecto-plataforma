@@ -38,18 +38,6 @@
 			margin: {
 				top: rem-calc(40);
 			}
-			
-			.error {
-				.role-check {
-					+ label {
-						.circle-check {
-							visibility: visible;
-							border-color: $alert-color;
-							color: $alert-color;
-						}
-					}
-				}
-			}
 		}
 
 		[type="submit"] {

@@ -154,6 +154,7 @@ $material-transition-icon-delay: 0s !default;
   @include box-sizing(border-box);
 
   > i {
+  	color: $color;
     vertical-align: top;
   }
 
@@ -329,21 +330,28 @@ $material-transition-icon-delay: 0s !default;
     $color: $white,
     $bgcolor: $color-investor,
     $colors-custom: false,
-    $has-transition: false,
     $padding: rem-calc(5)
   );
 
   &.investor {
-    @include icon-circle( $color: $white, $bgcolor: $color-investor );
+    @include icon-circle(
+    	$color: $white, 
+    	$bgcolor: $color-investor,
+    	$colors-custom: false
+    );
   }
   &.entrepreneur {
-    @include icon-circle( $color: $white, $bgcolor: $color-entrepreneur );
+    @include icon-circle(
+    	$color: $white, 
+    	$bgcolor: $color-entrepreneur,
+    	$colors-custom: false
+		);
   }
   &.mentor {
-    @include icon-circle( $color: $white, $bgcolor: $color-mentor );
-  }
-  
-  > i {
-    color: $white;
+    @include icon-circle(
+    	$color: $white, 
+    	$bgcolor: $color-mentor,
+    	$colors-custom: false
+		);
   }
 }

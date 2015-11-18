@@ -48,8 +48,45 @@ form {
 				
 				.circle-role {
 					margin: {
-						bottom: rem-calc(15);
+						bottom: rem-calc(10);
 					}
+
+					@include icon-circle(
+						$font-size: rem-calc(42),
+						$padding: rem-calc(15),
+						$color: $jumbo,
+						$bgcolor: transparent,
+						$colors-custom: false
+					);
+
+					border-width: 1px;
+				  border-style: solid;
+				  border-color: $jumbo;
+
+					&.investor {
+				    @include icon-circle(
+				    	$color: $color-investor, 
+				    	$bgcolor: transparent,
+				    	$colors-custom: false
+				    );
+				    border-color: $color-investor;
+				  }
+				  &.entrepreneur {
+				    @include icon-circle(
+				    	$color: $color-entrepreneur, 
+				    	$bgcolor: transparent,
+				    	$colors-custom: false
+						);
+						border-color: $color-entrepreneur;
+				  }
+				  &.mentor {
+				    @include icon-circle(
+				    	$color: $color-mentor, 
+				    	$bgcolor: transparent,
+				    	$colors-custom: false
+						);
+						border-color: $color-mentor;
+				  }
 				}
 
 				.rol-name {
@@ -59,6 +96,12 @@ form {
 
 				.circle-check {
 					visibility: hidden;
+				}
+
+				.icon-rol-check {
+					&:before {
+						content: mdi('checkbox-blank-outline');
+					}
 				}
 
 				&:hover {
@@ -91,11 +134,59 @@ form {
 			}
 
 			&:checked + label {
-				background-color: $white;
-				@include box-shadow(1px 1px 14px $jumbo);
-
 				.circle-check {
 					visibility: visible;
+				}
+
+				.icon-rol-check {
+					&:before {
+						content: mdi('checkbox-marked-outline');
+					}
+				}
+			}
+
+			&:checked + label, + label:hover {
+
+				.circle-role {
+					&.investor {
+				    @include icon-circle(
+				    	$color: $white, 
+				    	$bgcolor: $color-investor,
+				    	$colors-custom: false
+				    );
+				  }
+
+				  &.entrepreneur {
+				    @include icon-circle(
+				    	$color: $white, 
+				    	$bgcolor: $color-entrepreneur,
+				    	$colors-custom: false
+						);
+				  }
+
+				  &.mentor {
+				    @include icon-circle(
+				    	$color: $white, 
+				    	$bgcolor: $color-mentor,
+				    	$colors-custom: false
+						);
+				  }
+				}
+			}
+		}
+	}
+
+	.error {
+		> input[type="radio"].role-check, input[type="checkbox"].role-check {
+			+ label {
+				.circle-check {
+					visibility: visible;
+					border-color: $alert-color;
+					color: $alert-color;
+				}
+
+				.icon-rol-check {
+					color: $alert-color;
 				}
 			}
 		}

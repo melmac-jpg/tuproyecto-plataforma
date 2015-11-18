@@ -93,13 +93,11 @@
 													'data-relchecks' => 'role-check'
 												)) !!}
 												<label for="mentor">
-													<span class="circle-role circle-entrepreneurship mentor xlarge circle-reflex-bottom icon-42">
+													<span class="circle-role mentor circle-reflex-bottom">
 														<i class="mdi mdi-tie"></i>
 													</span>
 													<span class="rol-name text-lg">Mentor</span>
-													<span class="circle-check circle-outline xsmall icon-18 gray">
-														<i class="mdi mdi-check"></i>
-													</span>
+													<i class="icon-rol-check mdi mdi-30"></i>
 												</label>
 											</li>
 											<li>
@@ -110,13 +108,11 @@
 													'data-relchecks' => 'role-check'
 												)) !!}
 												<label for="entrepreneur">
-													<span class="circle-role circle-entrepreneurship entrepreneur xlarge circle-reflex-bottom icon-42">
+													<span class="circle-role entrepreneur circle-reflex-bottom">
 														<i class="mdi mdi-lightbulb"></i>
 													</span>
 													<span class="rol-name text-lg">Emprendedor</span>
-													<span class="circle-check circle-outline xsmall icon-18 gray">
-														<i class="mdi mdi-check"></i>
-													</span>
+													<i class="icon-rol-check mdi mdi-30"></i>
 												</label>
 											</li>
 											<li>
@@ -127,13 +123,11 @@
 													'data-relchecks' => 'role-check'
 												)) !!}
 												<label for="investor">
-													<span class="circle-role circle-entrepreneurship investor xlarge circle-reflex-bottom icon-42">
+													<span class="circle-role investor circle-reflex-bottom">
 														<i class="mdi mdi-auto-fix"></i>
 													</span>
 													<span class="rol-name text-lg">Inversionista</span>
-													<span class="circle-check circle-outline xsmall icon-18 gray">
-														<i class="mdi mdi-check"></i>
-													</span>
+													<i class="icon-rol-check mdi mdi-30"></i>
 												</label>
 											</li>
 										</ul>

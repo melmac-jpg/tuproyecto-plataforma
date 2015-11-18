@@ -97,9 +97,7 @@ $bgcolor-icon-alert: $white !default;
 	&.success {
 		i.fa, i.icon-alert{
 			&:before{
-				@if function-exists('char') {
-					content: char( nth($hexes, index($names,'account-alert')) );
-				}
+				content: mdi('account-alert');
 				// content: $fa-var-check;
 				// color: $success-color;
 			}
@@ -108,9 +106,7 @@ $bgcolor-icon-alert: $white !default;
 	&.alert {
 		i.fa, i.icon-alert{
 			&:before{
-				@if function-exists('char') {
-					content: char( nth($hexes, index($names,'account-alert')) );
-				}
+				content: mdi('account-alert');
 				// content: $fa-var-times;
 				// color: $alert-color;
 			}
@@ -121,9 +117,7 @@ $bgcolor-icon-alert: $white !default;
 	&.warning {
 		i.fa, i.icon-alert{
 			&:before{
-				@if function-exists('char') {
-					content: char( nth($hexes, index($names,'account-alert')) );
-				}
+				content: mdi('account-alert');
 				// content: $fa-var-exclamation;
 				// color: $warning-color;
 			}
@@ -132,9 +126,7 @@ $bgcolor-icon-alert: $white !default;
 	&.info {
 		i.fa, i.icon-alert{
 			&:before{
-				@if function-exists('char') {
-					content: char( nth($hexes, index($names,'account-alert')) );
-				}
+				content: mdi('account-alert');
 				// content: $fa-var-info;
 				// color: $info-color;
 			}
