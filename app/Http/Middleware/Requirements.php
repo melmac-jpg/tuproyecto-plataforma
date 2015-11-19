@@ -5,6 +5,8 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Contracts\Auth\Guard;
 
+use App\Modulo;
+
 class Requirements
 {
     /**
@@ -21,10 +23,8 @@ class Requirements
      */
     protected $except = [
         'logout',
-        'step/pendiente',
-        'step/terminos',
-        'step/confirmar',
-        'step/perfil'    
+        'step/*',
+        'encuesta/callback'
     ];
 
     /**
@@ -48,7 +48,16 @@ class Requirements
     public function handle($request, Closure $next)
     {
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
-            // die('Hla mnsad');
+            $requirements = session('_requirements');
+            if($requirements->count()) {
+                foreach ($requirements as $requirement) {
+                    switch ($requirement->codigo_modulo) {
+                        case Modulo::getModule('surveys'):
+                            return redirect()->route('step.encuesta.show', ['encuesta' => sprintf('survey-%s', $requirement->codigo_recurso_modulo)]);
+                            break;
+                    }
+                }
+            }
         }
         return $next($request);
     }

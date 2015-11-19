@@ -11,7 +11,7 @@ app || (app = {});
 
     app.VerifyAccountView = Backbone.View.extend({
 
-        el: '#profile-form',
+        el: '#confirm-profile-content',
         events: {
             'submit #form-basic-register': 'onUpdateDatas'
         },

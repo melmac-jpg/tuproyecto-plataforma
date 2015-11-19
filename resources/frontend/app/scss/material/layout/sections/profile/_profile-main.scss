@@ -107,6 +107,16 @@
     display: inline-block;
   }
   
+  // list roles check edit
+  ul.check-role-entrepreneurship {
+
+		input[type="radio"], input[type="checkbox"] {
+			+ label {
+				padding: rem-calc(15 0 10);
+			}
+		}
+  }
+  
   // containers edit form
   #container-form-location {
     width: rem-calc(500);

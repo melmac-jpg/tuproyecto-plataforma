@@ -154,6 +154,7 @@ Route::group(['middleware' => 'auth'], function()
 */
 Route::group(['prefix' => 'usuario'], function()
 {
+	
 	Route::resource('razones', 'RazonRegistroUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('especialidades', 'EspecialidadUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('intereses', 'SectorInteresUsuarioController', ['only' => ['index', 'update', 'destroy']]);
@@ -163,6 +164,7 @@ Route::group(['prefix' => 'usuario'], function()
 	Route::get('grupos', array('as' => 'usuario.grupos', 'uses' => 'UsuarioController@teams'));
 	Route::get('confirmdeactivation', ['as' => 'usuario.confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
 	// Route::get('encuestas', array('as' => 'usuario.encuestas', 'uses' => 'UsuarioController@surveys'));
+
 
 	/*
 	| Prefix Confirmar Email
@@ -314,22 +316,30 @@ Route::resource('blog', 'BlogController', ['only' => ['index']]);
 /*
 | Prefix Calendar
 */
-Route::group(array('prefix' => 'calendario'), function()
+Route::group(['prefix' => 'calendario'], function()
 {
 	Route::resource('evento', 'EventoController', ['only' => ['index','show','update','store','destroy']]);
 });
 Route::resource('calendario', 'CalendarioController', ['only' => ['index']]);
 
 /*
-| Prefix MarketPlace
+| Prefix Marketplace
 */
-Route::group(array('prefix' => 'marketplace'), function()
+Route::group(['prefix' => 'marketplace'], function()
 {
 	Route::get('{type}/{category}/{product}', array('as' => 'marketplace.categoria.producto', 'uses' => 'ProductoController@showCategoryProduct'))->where('type', 'productos|recompensas');
 	Route::get('{type}/{category}', array('as' => 'marketplace.categoria', 'uses' => 'ProductoController@filterCategory'))->where('type', 'productos|recompensas');
 	Route::get('{type}', array('as' => 'marketplace.tipo', 'uses' => 'ProductoController@index'))->where('type', 'productos|recompensas');
 });
 Route::resource('marketplace', 'ProductoController', ['only' => ['index','store','show','update','destroy']]);
+
+/*
+| Prefix Suevey
+*/
+Route::group(['prefix' => 'encuesta'], function()
+{
+	Route::get('callback', ['as' => 'encuesta.callback', 'uses' => 'EncuestaController@callback']);	
+});
 
 /*
 | Prefix Live
@@ -348,9 +358,11 @@ Route::get('privacidad', ['as' => 'privacidad', 'uses' => 'HomeController@privac
 Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 {	
 	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
+	Route::resource('encuesta', 'EncuestaController', ['only' => ['show']]);
 	Route::get('confirmar', array('as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm'));
 	Route::get('pendiente', array('as' => 'step.pendiente', 'uses' => 'AuthController@userPending'));
 	Route::get('perfil', array('as' => 'step.perfil', 'uses' => 'AuthController@userProfile'));
+
 });
 
 /*

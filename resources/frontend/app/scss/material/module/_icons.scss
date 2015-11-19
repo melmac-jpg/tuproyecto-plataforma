@@ -142,7 +142,7 @@ $material-transition-icon-delay: 0s !default;
 // @param $colors-custom
 // @param $color
 // @param $bgcolor
-@mixin icon-circle($font-size:false, $padding: false, $colors-custom:true, $color:$purple-blue, $bgcolor:$water-blue, $has-transition:true){
+@mixin icon-circle($font-size:false, $padding: false, $color:$purple-blue, $bgcolor:$water-blue, $colors-custom:false, $sizes-custom:false, $has-transition:false){
 
   display: inline-block;
   line-height: 1;
@@ -154,9 +154,11 @@ $material-transition-icon-delay: 0s !default;
   @include box-sizing(border-box);
 
   > i {
+  	color: $color;
     vertical-align: top;
   }
-
+  
+  // colors custom
   @if $colors-custom == true {
     &.success{
       color: $white;
@@ -186,6 +188,48 @@ $material-transition-icon-delay: 0s !default;
       color: $white;
       background-color: $sky-blue;
     }
+    &.gray {
+      color: $jumbo;
+      background-color: $jumbo;
+    }
+  }
+  
+  // sizes custom circle
+  @if $sizes-custom == true {
+    &.xsmall {
+      padding: rem-calc(4);
+    }
+    &.small {
+      padding: rem-calc(8);
+    }
+    &.medium {
+      padding: rem-calc(10);
+    }
+    &.large {
+      padding: rem-calc(13);
+    }
+    &.xlarge {
+      padding: rem-calc(15);
+    }
+
+    &.icon-18 { font-size: rem-calc(18); }
+    &.icon-21 { font-size: rem-calc(21); }
+    &.icon-24 { font-size: rem-calc(24); }
+    &.icon-30 { font-size: rem-calc(30); }
+    &.icon-36 { font-size: rem-calc(36); }
+    &.icon-42 { font-size: rem-calc(42); }
+    &.icon-48 { font-size: rem-calc(48); }
+  }
+
+  // vertical position for icons
+  &.vtop {
+    vertical-align: top; 
+  }
+  &.vcenter {
+    vertical-align: middle;
+  }
+  &.vbottom {
+    vertical-align: bottom;
   }
 
   // shadow to circle
@@ -193,12 +237,28 @@ $material-transition-icon-delay: 0s !default;
     @include box-shadow(2px 1px 4px $aluminum);
   }
 
-	@if $has-transition == true {
-		@include transition-property(all);
-		@include transition-duration($material-transition-icon-duration);
-		@include transition-timing-function($material-transition-icon-timing-function);
-		@include transition-delay($material-transition-icon-delay);
-	}
+  &.circle-reflex-bottom {
+  	position: relative;
+  	&:after {
+	    content: "";
+			position: absolute;
+			top: 100%;
+			background-color: #CACACA;
+			width: 35%;
+			height: 2px;
+			left: 32%;
+			@include border-radius(50%);
+			@include box-shadow(10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0);
+  	}
+  }
+
+  @if $has-transition == true {
+    @include transition-property(all);
+    @include transition-duration($material-transition-icon-duration);
+    @include transition-timing-function($material-transition-icon-timing-function);
+    @include transition-delay($material-transition-icon-delay);
+  }
+
 }
 
 .icon-circle, .icon-circle-o, .md-circle, .circle-outline, .circle-entrepreneurship {
@@ -207,65 +267,41 @@ $material-transition-icon-delay: 0s !default;
 		$font-size: rem-calc(20),
 		$padding: rem-calc(6)
 	);
+  
   margin: 0;
-
-  // padding to circle
-  &.xsmall {
-    padding: rem-calc(4);
-  }
-  &.small {
-    padding: rem-calc(8);
-  }
-  &.medium {
-    padding: rem-calc(10);
-  }
-  &.large {
-    padding: rem-calc(13);
-  }
-  &.xlarge {
-    padding: rem-calc(15);
-  }
-
-  &.icon-18 { font-size: rem-calc(18); }
-  &.icon-21 { font-size: rem-calc(21); }
-  &.icon-24 { font-size: rem-calc(24); }
-  &.icon-30 { font-size: rem-calc(30); }
-  &.icon-36 { font-size: rem-calc(36); }
-  &.icon-42 { font-size: rem-calc(42); }
-  &.icon-48 { font-size: rem-calc(48); }
-
-  // vertical position for icons
-	&.vtop {
-		vertical-align: top; 
-	}
-	&.vcenter {
-		vertical-align: middle;
-	}
-	&.vbottom {
-		vertical-align: bottom;
-	}
 }
 
 .icon-circle {
-  @include icon-circle;
+  @include icon-circle(
+    $colors-custom: true,
+    $sizes-custom: true,
+    $has-transition: true
+  );
 }
 .icon-circle-o {
   @include icon-circle(
     $color: $iron,
     $bgcolor: transparent,
-    $colors-custom: false
+    $sizes-custom: true,
+    $has-transition: true
   );
 }
 .md-circle {
-  @include icon-circle($color: $white);
-	padding: rem-calc(15);
+  @include icon-circle(
+    $color: $white,
+    $padding: rem-calc(15),
+    $colors-custom: true,
+    $sizes-custom: true
+  );
 }
 
 .circle-outline {
   @include icon-circle(
     $color: $sky-blue,
     $bgcolor: transparent,
-    $colors-custom: false
+    $colors-custom: false,
+    $sizes-custom: true,
+    $has-transition: true
   );
 
   border-width: 1px;
@@ -273,25 +309,36 @@ $material-transition-icon-delay: 0s !default;
   border-color: $sky-blue;
 
   &.success {
+  	color: $success-color;
     border-color: $success-color;
   }
   &.alert {
+  	color: $alert-color;
     border-color: $alert-color;
   }
   &.warning {
+  	color: $warning-color;
     border-color: $warning-color;
   }
   &.info {
+  	color: $info-color;
     border-color: $info-color;
   }
   &.secondary {
+  	color: $secondary-color;
     border-color: $secondary-color;
   }
   &.purple-blue {
+  	color: $purple-blue;
     border-color: $purple-blue;
   }
   &.sky-blue {
+  	color: $sky-blue;
     border-color: $sky-blue;
+  }
+  &.gray {
+  	color: $jumbo;
+  	border-color: $jumbo;
   }
 }
 
@@ -300,19 +347,28 @@ $material-transition-icon-delay: 0s !default;
     $font-size: rem-calc(20),
     $color: $white,
     $bgcolor: $color-investor,
+    $padding: rem-calc(5),
     $colors-custom: false,
-    $has-transition: false,
-    $padding: rem-calc(5)
+    $sizes-custom: true,
+    $has-transition: true
   );
 
   &.investor {
-    @include icon-circle( $color: $white, $bgcolor: $color-investor );
+    @include icon-circle(
+    	$color: $white, 
+    	$bgcolor: $color-investor
+    );
   }
   &.entrepreneur {
-    @include icon-circle( $color: $white, $bgcolor: $color-entrepreneur );
+    @include icon-circle(
+    	$color: $white, 
+    	$bgcolor: $color-entrepreneur
+		);
   }
   &.mentor {
-    @include icon-circle( $color: $white, $bgcolor: $color-mentor );
+    @include icon-circle(
+    	$color: $white, 
+    	$bgcolor: $color-mentor
+		);
   }
-
 }

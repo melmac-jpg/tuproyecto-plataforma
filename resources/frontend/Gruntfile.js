@@ -84,10 +84,8 @@ module.exports = function(grunt) {
 						 	'./app/libs/perfect-scrollbar/js/perfect-scrollbar.jquery.js',
 						 	'./app/libs/alertify.js/lib/alertify.js',
 						 	'./app/libs/stellar/src/jquery.stellar.js',
-						 	'./app/libs/video.js/dist/ie8/videojs-ie8.js',
-						 	'./app/libs/video.js/dist/video.js',
-						 	'./app/libs/video.js/dist/lang/es.js',
-						 	'./app/libs/videojs-youtube/dist/Youtube.js',
+						 	'./app/libs/mediaelement/build/mediaelement.js',
+						 	'./app/libs/mediaelement/build/mediaelementplayer.js',
 						 	'./app/scripts/helpers/events-priority.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						],
@@ -400,7 +398,7 @@ module.exports = function(grunt) {
 			    		'./app/libs/perfect-scrollbar/css/perfect-scrollbar.css',
 			    		'./app/libs/alertify.js/themes/alertify.core.css',
 			    		'./app/libs/alertify.js/themes/alertify.default.css',
-			    		'./app/libs/video.js/dist/video-js.css'
+			    		'./app/libs/mediaelement/build/mediaelementplayer.css'
 			    	],
 			    	'../../public/css/vendor-landing.min.css': [
 			    		'./app/libs/perfect-scrollbar/css/perfect-scrollbar.css'
@@ -426,7 +424,7 @@ module.exports = function(grunt) {
 					{expand: true, cwd: './app/libs/mdi/fonts/', src: ['**'], dest: '../../public/css/fonts/'},
 
 					// player video.js for swf
-					{expand: true, cwd: './app/libs/video.js/dist/', src: ['video-js.swf'], dest: '../../public/js/vendor/', filter: 'isFile'},
+					{expand: true, cwd: './app/libs/mediaelement/build/', src: ['flashmediaelement.swf'], dest: '../../public/js/vendor/', filter: 'isFile'},
 
   				//move GUI file to public dir
   				// {expand: true, cwd: './app/', src: ['gui.php'], dest: '../../public/', filter: 'isFile'}
@@ -474,8 +472,8 @@ module.exports = function(grunt) {
 			cssApp: {
 				files: [
 					'./app/scss/*.scss',
-					'./app/scss/material/**/*.scss',
-					'./app/scss/site/**/*.scss',
+					'./app/scss/material/**/**.scss',
+					'./app/scss/site/**/**.scss',
 					'!./app/scss/site/_landing.scss',
 					'!./app/scss/site/_settingsland.scss',
 					'!./app/scss/institution_landing.scss',
@@ -503,7 +501,7 @@ module.exports = function(grunt) {
 
 			jsApp: {
 				files: [
-					'./app/scripts/**/*.js', 
+					'./app/scripts/**/**.js',
 					'!./app/scripts/initlanding.js',
 					'!./app/scripts/routes/routeslanding.js',
 					'./Gruntfile.js'
@@ -514,8 +512,8 @@ module.exports = function(grunt) {
 
 			jsLanding: {
 				files: [
-					'./app/scripts/helpers/**/*.js',
-					'./app/scripts/views/login/*.js',
+					'./app/scripts/helpers/**/**.js',
+					'./app/scripts/views/login/**.js',
 					'./app/scripts/initlanding.js',
 					'./app/scripts/routers/routeslanding.js',
 					'./Gruntfile.js'

@@ -1,0 +1,29 @@
+// Styles for pending institutionation
+// ----------------------
+
+%pending-institution {
+
+	&#pending-institution-section {
+
+		.inner-signin {
+			margin: {
+				top: rem-calc(30);
+			}
+		}
+
+		.wrap-icon-pennding {
+			margin: {
+				bottom: rem-calc(30);
+			}
+		}
+
+		.pendding-institution-circle {
+			@include icon-circle(
+				$font-size: rem-calc(65),
+				$padding: rem-calc(20),
+				$color: $white,
+				$bgcolor: $base
+			);
+		}
+	}
+}
