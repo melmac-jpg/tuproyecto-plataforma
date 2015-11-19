@@ -242,7 +242,7 @@ class Institucion extends Model {
 	public static function color($codigo_institucion)
     {
     	$colors = RegistroSesion::getColors();
-    	return isset($colors[$codigo_institucion]) ? $colors[$codigo_institucion] : Config::get('tuproyecto.color');
+    	return isset($colors[$codigo_institucion]) ? $colors[$codigo_institucion] : config('tuproyecto.color');
     }
 
 	/**

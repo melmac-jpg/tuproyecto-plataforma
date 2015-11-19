@@ -14,7 +14,7 @@ use TuProyecto, SendEmail;
 
 use Cookie, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL;
 
-use App\Estado;
+use App\Models;
 
 class Usuario extends Model implements AuthenticatableContract, CanResetPasswordContract {
 	use Authenticatable, CanResetPassword;
@@ -549,7 +549,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 
    	public static function sendConfirmacionEmail(Usuario $user)
    	{
-   		$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario, $user->codigo_institucion);
+   		$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 
    		// Mail notification
 		$data = [];

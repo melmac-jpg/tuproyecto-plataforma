@@ -136,19 +136,14 @@ class EncuestaController extends Controller
                     $response->codigo_usuario = Auth::user()->codigo_usuario;
                     $response->fecha_paso_usuario = date('Y-m-d H:i:s');
                     $response->hora_paso_usuario = date('H:i:s');
-                    // $response->save();
-                    var_dump('Insertyar respuesta '.Auth::user()->codigo_usuario);
+                    $response->save();
                 }
 
                 // Update session middleware
-                var_dump('Insertyar respuesta '.Auth::user()->codigo_usuario);
+                RegistroSesion::entrySteps();
             }
 
-
-            var_dump($step->count());
-            // session(['_requirements' => $query->get()]);
-            var_dump($survey->nombre_encuesta);
-            die();
+            return redirect()->route($request->has('redirect') ? $request->redirect: 'home');
         }
         abort(403);        
     }

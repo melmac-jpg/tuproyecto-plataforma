@@ -67,8 +67,10 @@ app || (app = {});
             this.forumTagCloud = new app.ForumTagCloudModel();
             this.tagCloudView = new app.TagCloudView( {model: this.forumTagCloud} );
 
+            /*Middleware Resources*/
             this.userModel = new app.UserModel();
-            this.verifyAccount = new app.VerifyAccountView( {model: this.userModel} );
+            this.verifyAccount = new app.VerifyAccountView( );
+            this.verifyProfile = new app.VerifyProfileView( {model: this.userModel} );
 
             this.eventModel = new app.EventModel();
             this.eventModal = new app.EventModalView( {model: this.eventModel} );
