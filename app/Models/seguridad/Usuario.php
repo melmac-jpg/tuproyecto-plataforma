@@ -14,7 +14,7 @@ use TuProyecto, SendEmail;
 
 use Cookie, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL;
 
-use App\Estado;
+use App\Models;
 
 class Usuario extends Model implements AuthenticatableContract, CanResetPasswordContract {
 	use Authenticatable, CanResetPassword;
