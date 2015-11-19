@@ -1,6 +1,6 @@
 <?php
 
-use Mail;
+use Illuminate\Support\Facades\Mail;
 
 use App\Institucion;
 
