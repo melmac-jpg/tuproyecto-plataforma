@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use Session, Cookie, Config;
+use Session, Cookie, Config, Auth;
 
 class RegistroSesion extends Model {
 
@@ -65,6 +65,22 @@ class RegistroSesion extends Model {
         Session::put('_twitter_secret_key', $institution->twitter_secret_key);
 	}
 
+	public static function entrySteps()
+	{
+        $query = PasoIngresoInstitucion::query();
+        $query->leftJoin('core.paso_usuario', function($join) {
+            $join->on('paso_ingreso_institucion.codigo_paso_ingreso', '=', 'paso_usuario.codigo_paso_ingreso')
+                ->on('paso_ingreso_institucion.codigo_institucion', '=', 'paso_usuario.codigo_institucion')
+                ->where('paso_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario);
+        });
+        $query->where('paso_ingreso_institucion.codigo_institucion', RegistroSesion::getInstitution());
+        $query->where('paso_ingreso_institucion.codigo_estado', Estado::getState('active'));
+        $query->whereNull('paso_usuario.fecha_paso_usuario');
+
+        // Middleware requirements
+        session(['_requirements' => $query->get()]);
+	}
+
 	public static function getInstitution() {
 		return Session::get( '_inst_key', Cookie::get('_inst_key') );
 	}
@@ -82,7 +98,7 @@ class RegistroSesion extends Model {
 	}
 
 	public static function getConfirmEmail() {
-		return Session::get( '_inst_confirm_email', true );
+		return session('_inst_confirm_email', true);
 	}
 
 	public static function getInitState() {
@@ -90,15 +106,15 @@ class RegistroSesion extends Model {
 	}
 
 	public static function getFacebookApiKey() {
-		return Session::get( '_facebook_api_key', Config::get('tuproyecto.facebook_api_key') );
+		return session('_facebook_api_key', config('tuproyecto.facebook_api_key'));
 	}
 
 	public static function getLinkedinApiKey() {
-		return Session::get( '_linkedin_api_key', Config::get('tuproyecto.linkedin_api_key') );
+		return session('_linkedin_api_key', config('tuproyecto.linkedin_api_key'));
 	}
 
 	public static function getGoogleAnalytics() {
-		return Session::get( '_google_analytics', Config::get('tuproyecto.google_analytics') );
+		return session('_google_analytics', config('tuproyecto.google_analytics'));
 	}
 
     public static function getTwitterApiKey() {
