@@ -4,8 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
-    "hash": "c68d9d4e26bf47b726e85b6a83e3c5fa",
-    "content-hash": "5e9e3e592e519c68be144fd66511e135",
+    "hash": "4e93963084fb4f5e175003822ce76521",
+    "content-hash": "1fcbbef00ea4f4ed6e3212ab963fc75e",
     "packages": [
         {
             "name": "aws/aws-sdk-php",
