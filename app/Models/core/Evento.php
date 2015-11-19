@@ -173,7 +173,8 @@ class Evento extends Model {
 		   		break;
 
 	    	default:
-    			
+	    		$query->whereRaw('(CURRENT_DATE between fecha_evento and fecha_fin_evento OR fecha_evento >= CURRENT_DATE)');  
+    
     			$query->where('evento.privacidad_evento', false);
 				$query->where('evento.codigo_estado', Estado::getState('active'));
 		 		$query->where('tipo_evento_calendario.codigo_clase_tipo_evento', ClaseTipoEvento::getClass('platform'));
