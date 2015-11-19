@@ -4,7 +4,7 @@ namespace App\Listeners;
 
 use Session;
 
-use App\RegistroSesion, App\UsuarioInstitucion, App\Estado, App\AceptacionTerminos, App\TerminosCondiciones, App\PasoIngresoInstitucion;
+use App\RegistroSesion, App\UsuarioInstitucion, App\Estado, App\AceptacionTerminos, App\TerminosCondiciones;
 
 class UserEventListener
 {
@@ -39,17 +39,8 @@ class UserEventListener
             session(['_acceptance_terms' => true]);
         }
 
-        // Middleware requirements
-        $query = PasoIngresoInstitucion::query();
-        $query->leftJoin('core.paso_usuario', function($join) use($user) {
-            $join->on('paso_ingreso_institucion.codigo_paso_ingreso', '=', 'paso_usuario.codigo_paso_ingreso')
-                ->on('paso_ingreso_institucion.codigo_institucion', '=', 'paso_usuario.codigo_institucion')
-                ->where('paso_usuario.codigo_usuario', '=', $user->codigo_usuario);
-        });
-        $query->where('paso_ingreso_institucion.codigo_institucion', RegistroSesion::getInstitution());
-        $query->where('paso_ingreso_institucion.codigo_estado', Estado::getState('active'));
-        $query->whereNull('paso_usuario.fecha_paso_usuario');
-        session(['_requirements' => $query->get()]);
+        // Middleware requirements session
+        RegistroSesion::entrySteps();
     }
 
     /**
