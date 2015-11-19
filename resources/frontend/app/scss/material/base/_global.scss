@@ -111,7 +111,7 @@ form {
 		font: {
 			family: $font-family-sanfrancisco;
 		}
-		@extend %inst-color-body-invert;
+		color: $background-body;
 
 		&.label-terms {
 			margin: 0px;

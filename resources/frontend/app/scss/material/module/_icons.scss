@@ -154,7 +154,6 @@ $material-transition-icon-delay: 0s !default;
   @include box-sizing(border-box);
 
   > i {
-  	color: $color;
     vertical-align: top;
   }
   
@@ -189,8 +188,8 @@ $material-transition-icon-delay: 0s !default;
       background-color: $sky-blue;
     }
     &.gray {
-      color: $jumbo;
-      background-color: $jumbo;
+      color: $white;
+      background-color: $base;
     }
   }
   
@@ -355,7 +354,7 @@ $material-transition-icon-delay: 0s !default;
 
   &.investor {
     @include icon-circle(
-    	$color: $white, 
+    	$color: $white,
     	$bgcolor: $color-investor
     );
   }
