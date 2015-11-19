@@ -24,6 +24,7 @@ app || (app = {});
             'segundo_apellido_usuario': '',
             'fecha_nacimiento_usuario': '',
             'codigo_ciudad': 0,
+            'codigo_usuario_institucion': 0,
             'nombre_ciudad': '',
             'nombre_pais': '',
             'biografia_usuario': '',

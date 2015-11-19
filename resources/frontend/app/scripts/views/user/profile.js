@@ -18,6 +18,7 @@ app || (app = {});
             'click .get-wall-user': 'onGetWall',
             'click .get-projects-user': 'onGetProjects',
             'click .get-calendar-user': 'onGetCalendar',
+            'click .get-preferences-user': 'onGetPreferences',
             // 'click .get-teams-user': 'onGetTeams',
             // 'click .get-surveys-user': 'onGetSurveys',
             'click #change-photo-user': 'onChangeAvatar',
@@ -184,6 +185,7 @@ app || (app = {});
                     // user calendar
                     this.calendar = new app.UserCalendarView();
                     this.calendar.codigo_usuario = this.model.get('codigo_usuario');
+
                 }
             }
 
@@ -268,6 +270,9 @@ app || (app = {});
                     // }
                     'calendario': function(){
                         _this.onGetCalendar();
+                    },
+                    'preferencias': function(){
+                        _this.onGetPreferences();
                     },
                     'default': function () {
                         _this.onGetWall();
@@ -372,6 +377,19 @@ app || (app = {});
             app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'calendario'}), {trigger: false} );
 
             this.parameters.tab = 'calendario';
+        },
+
+        /**
+        * Event to show user Preferences
+        */
+        onGetPreferences: function (e) {
+            if( e !== undefined )
+                e.preventDefault();
+
+            // set route
+            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'preferencias'}), {trigger: false} );
+
+            this.parameters.tab = 'preferencias';
         },
 
         /**

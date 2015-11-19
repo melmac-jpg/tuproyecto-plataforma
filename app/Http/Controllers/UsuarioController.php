@@ -19,7 +19,7 @@ class UsuarioController extends Controller {
      */
     public function __construct()
     {
-        $this->middleware('auth', ['except' => ['store', 'showUrl', 'confirmAccount']]);
+        $this->middleware('auth', ['except' => ['deactivation', 'store', 'showUrl', 'confirmAccount']]);
     }
 
 	/**
@@ -184,6 +184,26 @@ class UsuarioController extends Controller {
 	}
 
 	/**
+	 * Return view confirmdeactivation account .
+	 *
+	 * @return Response
+	 */
+	public function confirmdeactivation()
+	{
+		return View::make('core/user/confirmdeactivation');
+	}
+
+	/**
+	 * Return view deactivation account .
+	 *
+	 * @return Response
+	 */
+	public function deactivation()
+	{
+		return View::make('core/user/deactivation');
+	}
+
+	/**
 	 * Return view .
 	 *
 	 * @return Response
@@ -192,6 +212,7 @@ class UsuarioController extends Controller {
 	{
 		return View::make('core/middleware/confirm');
 	}
+
 
 	/**
 	 * Send confirmation mail message.
@@ -265,7 +286,36 @@ class UsuarioController extends Controller {
 	 */
 	public function destroy($id)
 	{
-		//
+		// Decrypt src-params
+		list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
+		if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+			App::abort(403);
+		}
+        $user = Usuario::find($codigo_usuario);
+        if(!$user instanceof Usuario) {
+            abort(404);
+        }
+
+        $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+        // Validate user update Cancel Account
+        if(in_array(Auth::user()->codigo_usuario, [$userInstitution->codigo_usuario])) {
+            DB::beginTransaction();
+            try {
+
+                // Update Mentoring institution
+                UsuarioInstitucion::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion )->where('codigo_institucion', RegistroSesion::getInstitution())
+                    ->update(['codigo_estado' => Estado::getState('removed')]); 
+
+                DB::commit();
+                Auth::logout();
+                return redirect('deactivation');
+            }catch(\Exception $e){
+                DB::rollback();
+                Log::error($e->getMessage());
+                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+            }
+        }
+        abort(403);
 	}
 
 	/**
