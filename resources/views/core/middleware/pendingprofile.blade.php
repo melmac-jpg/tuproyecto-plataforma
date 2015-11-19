@@ -36,7 +36,7 @@
 								@endif
 								<div class="row collapse">
 									<div class="small-1 columns">
-										<span class="prefix" title="Nickname" data-tooltip aria-haspopup="true"><i class="fa fa-at"></i></span>
+										<span class="prefix" title="Nickname" data-tooltip aria-haspopup="true"><i class="mdi mdi-at"></i></span>
 									</div>
 									<div class="small-11 columns">
 										{!! Form::text('nickname_usuario', null, array(
@@ -48,9 +48,12 @@
 										<small class="error">El nickname no debe contener espacios, ni caracteres raros</small>
 									</div>
 								</div>
-								<div class="row">
-									<div class="small-12 columns">
-										<div class="row">
+								<div class="row collapse">
+									<div class="small-1 columns">
+										<span class="prefix" title="Fecha de nacimiento" data-tooltip aria-haspopup="true"><i class="mdi mdi-cake"></i></span>
+									</div>
+									<div class="small-11 columns">
+										<div class="row collapse">
 										{{--*/ $date = Auth::user()->getDateBirth();
 											   $rol = Auth::user()->getRolInstitution();
 										/*--}}

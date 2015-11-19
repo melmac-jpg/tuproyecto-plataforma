@@ -90,7 +90,7 @@ $bgcolor-icon-alert: $white !default;
 		text-align: left;
 		color: $color-icon-alert;
 		&:before {
-			@include icon-circle($padding: rem-calc(6),$bgcolor:$bgcolor-icon-alert);
+			@include icon-circle($padding: rem-calc(6), $bgcolor:$bgcolor-icon-alert, $has-transition: true);
 			color: $color-icon-alert;
 		}
 	}
