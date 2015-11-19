@@ -11,7 +11,7 @@ app || (app = {});
 
     app.VerifyAccountView = Backbone.View.extend({
 
-        el: '#verify-account',
+        el: '#verify-account-section',
         events: {
             'submit #form-forward-confirm': 'onFordwardConfirm'
         },
