@@ -549,7 +549,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 
    	public static function sendConfirmacionEmail(Usuario $user)
    	{
-   		$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario, $user->codigo_institucion);
+   		$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 
    		// Mail notification
 		$data = [];
