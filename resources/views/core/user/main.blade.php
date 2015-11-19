@@ -170,6 +170,9 @@
 							<li class="tab-title <%- tab=='calendario' ? 'active' : '' %>">
 								<a href="#user-calendar" title="Calendario" class="get-calendar-user">Calendario</a>
 							</li>
+							<li class="tab-title <%- tab=='preferencias' ? 'active' : '' %>">
+								<a href="#user-preferences" title="preferencias" class="get-preferences-user">Preferencias</a>
+							</li>
 						<% } %>
 					</ul>
 				</div>
@@ -487,6 +490,19 @@
 
 			</div>
 
+			{{-- Content user preferences --}}
+			<div class="content <%- tab=='preferencias' ? 'active' : '' %> " id="user-preferences">
+				<div class="tablet-9 tablet-centered columns">
+					<div class="row">
+						<div class="small-12 tablet-6 tablet-centered columns">
+							<div class="panel-info with-title">
+								<a href="<%= window.Misc.urlFull(Route.route( 'usuario.confirmdeactivation'))%>" title="Desactivar mi cuenta">Desactivar mi cuenta</a>
+							</div>
+						</div>
+					</div>
+				</div>	
+			</div>
+
 			{{-- Content user teams --}}
 			<!-- <div class="content content-data-list <%- tab=='grupos' ? 'active' : '' %>" id="user-teams">
 				<div class="row collapse">
@@ -687,5 +703,4 @@
 	<em><%- nombre_sector_interes %></em>
 	<a href="#" title="Borrar" class="close remove-interest">&#215;</a>
 </script>
-
 @stop

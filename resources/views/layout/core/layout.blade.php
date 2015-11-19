@@ -117,6 +117,7 @@
 			@include('core.project.form.formgroup')
 			@include('core.project.form.formcompany')
 		@endif
+
 	</div>
 
 	{{-- jQuery Library--}}

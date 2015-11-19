@@ -8,6 +8,8 @@ use App\Models;
 
 use App\RegistroSesion, App\Rol, App\Estado, App\TerminosCondiciones, App\AceptacionTerminos;
 
+use Auth;
+
 class UsuarioInstitucion extends Model {
 
 	/**
@@ -63,5 +65,6 @@ class UsuarioInstitucion extends Model {
 		}
 		return $userInstitution;
 	}
+
 }
 
