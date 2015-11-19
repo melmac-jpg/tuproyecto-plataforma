@@ -218,7 +218,7 @@ var app = app || {};
                     var checked = 0;
 
                     if ( $el.is( ":checkbox" ) ) {
-                        $( 'input[type="checkbox"].'+ $el.attr('class') +':checked' ).each(function(index, el) {
+                        $( 'input[type="checkbox"].'+ $el.attr('class') +':checked, input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]:checked' ).each(function(index, el) {
                             
                             checked++;
                         });

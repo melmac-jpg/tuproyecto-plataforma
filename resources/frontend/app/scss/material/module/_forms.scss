@@ -33,6 +33,142 @@ form {
 				}
 			}
 		}
+
+		&.role-check {
+			position: absolute;
+			left: -9999px;
+			@include opacity(0);
+
+			& + label {
+				display: inline-block;
+				padding: rem-calc(20 20 15);
+				text-align: center;
+				cursor: pointer;
+				margin: 0;
+				
+				.circle-role {
+					margin: {
+						bottom: rem-calc(10);
+					}
+
+					@include icon-circle(
+						$font-size: rem-calc(42),
+						$padding: rem-calc(15),
+						$color: $jumbo,
+						$bgcolor: transparent,
+						$sizes-custom: true,
+						$has-transition: true
+					);
+
+					border-width: 1px;
+				  border-style: solid;
+				  border-color: $jumbo;
+
+					&.investor {
+				    @include icon-circle( $color: $color-investor, $bgcolor: transparent );
+				    border-color: $color-investor;
+				  }
+				  &.entrepreneur {
+				    @include icon-circle( $color: $color-entrepreneur, $bgcolor: transparent );
+						border-color: $color-entrepreneur;
+				  }
+				  &.mentor {
+				    @include icon-circle( $color: $color-mentor, $bgcolor: transparent );
+						border-color: $color-mentor;
+				  }
+				}
+
+				.rol-name {
+					display: inline-block;
+					width: 100%;
+				}
+
+				.circle-check {
+					visibility: hidden;
+				}
+
+				.icon-rol-check {
+					&:before {
+						content: mdi('checkbox-blank-outline');
+					}
+				}
+
+				&:hover {
+					.circle-check {
+						visibility: visible;
+					}
+				}
+			}
+
+			&.investor {
+				+ label {
+					color: $color-investor;
+				}
+			}
+
+			&.entrepreneur {
+				+ label{
+					color: $color-entrepreneur;
+				}
+			}
+
+			&.mentor {
+				+ label{
+					color: $color-mentor;
+				}
+			}
+
+			&:not(:checked) + label {
+
+			}
+
+			&:checked + label {
+				.circle-check {
+					visibility: visible;
+				}
+
+				.icon-rol-check {
+					&:before {
+						content: mdi('checkbox-marked-outline');
+					}
+				}
+			}
+
+			&:checked + label, + label:hover {
+
+				.circle-role {
+					&.investor {
+				    @include icon-circle( $color: $white, $bgcolor: $color-investor );
+				  }
+
+				  &.entrepreneur {
+				    @include icon-circle( $color: $white, $bgcolor: $color-entrepreneur );
+				  }
+
+				  &.mentor {
+				    @include icon-circle( $color: $white, $bgcolor: $color-mentor );
+				  }
+				}
+			}
+		}
+	}
+
+	.error {
+		> input[type="radio"].role-check, input[type="checkbox"].role-check {
+			border-color:  $alert-color;
+
+			+ label {
+				.circle-check {
+					visibility: visible;
+					border-color: $alert-color;
+					color: $alert-color;
+				}
+
+				.icon-rol-check {
+					color: $alert-color;
+				}
+			}
+		}
 	}
 
 	// Styles radios stages form

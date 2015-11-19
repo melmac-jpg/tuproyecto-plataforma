@@ -1,29 +1,28 @@
-// Styles for pending confirmation 
+// Styles for pending institutionation
 // ----------------------
 
-%pending-confirm {
-	
-	&#pending-confirm-section {
+%pending-institution {
 
-		#pending-confirm-content {
+	&#pending-institution-section {
+
+		.inner-signin {
 			margin: {
-				top: rem-calc(35);
+				top: rem-calc(30);
 			}
 		}
-		
+
 		.wrap-icon-pennding {
 			margin: {
 				bottom: rem-calc(30);
 			}
 		}
 
-		.pendding-confirm-circle {
+		.pendding-institution-circle {
 			@include icon-circle(
 				$font-size: rem-calc(65),
 				$padding: rem-calc(20),
 				$color: $white,
-				$bgcolor: $base,
-				$has-transition: false
+				$bgcolor: $base
 			);
 		}
 	}

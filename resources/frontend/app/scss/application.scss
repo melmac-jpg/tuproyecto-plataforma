@@ -17,43 +17,43 @@
 // @import "foundation"; // Foundation 5 by Zurb
 
 // Behold, here are all the Foundation components.
-  @import "foundation/components/grid";
-  @import "foundation/components/accordion";
-  @import "foundation/components/alert-boxes";
-  @import "foundation/components/block-grid";
-  @import "foundation/components/breadcrumbs";
-  @import "foundation/components/button-groups";
-  @import "foundation/components/buttons";
-  @import "foundation/components/clearing";
-  @import "foundation/components/dropdown";
-  @import "foundation/components/dropdown-buttons";
-  @import "foundation/components/flex-video";
-  @import "foundation/components/forms";
-  @import "foundation/components/icon-bar";
-  @import "foundation/components/inline-lists";
-  @import "foundation/components/joyride";
-  @import "foundation/components/keystrokes";
-  @import "foundation/components/labels";
-  @import "foundation/components/magellan";
-  @import "foundation/components/orbit";
-  @import "foundation/components/pagination";
-  @import "foundation/components/panels";
-  @import "foundation/components/pricing-tables";
-  @import "foundation/components/progress-bars";
-  @import "foundation/components/range-slider";
-  @import "foundation/components/reveal";
-  @import "foundation/components/side-nav";
-  @import "foundation/components/split-buttons";
-  @import "foundation/components/sub-nav";
-  @import "foundation/components/switches";
-  @import "foundation/components/tables";
-  @import "foundation/components/tabs";
-  @import "foundation/components/thumbs";
-  @import "foundation/components/tooltips";
-  @import "foundation/components/top-bar";
-  @import "foundation/components/type";
-  @import "foundation/components/offcanvas";
-  @import "foundation/components/visibility";
+	@import "foundation/components/grid";
+	@import "foundation/components/accordion";
+	@import "foundation/components/alert-boxes";
+	@import "foundation/components/block-grid";
+	@import "foundation/components/breadcrumbs";
+	@import "foundation/components/button-groups";
+	@import "foundation/components/buttons";
+	@import "foundation/components/clearing";
+	@import "foundation/components/dropdown";
+	@import "foundation/components/dropdown-buttons";
+	@import "foundation/components/flex-video";
+	@import "foundation/components/forms";
+	@import "foundation/components/icon-bar";
+	@import "foundation/components/inline-lists";
+	@import "foundation/components/joyride";
+	@import "foundation/components/keystrokes";
+	@import "foundation/components/labels";
+	@import "foundation/components/magellan";
+	@import "foundation/components/orbit";
+	@import "foundation/components/pagination";
+	@import "foundation/components/panels";
+	@import "foundation/components/pricing-tables";
+	@import "foundation/components/progress-bars";
+	@import "foundation/components/range-slider";
+	@import "foundation/components/reveal";
+	@import "foundation/components/side-nav";
+	@import "foundation/components/split-buttons";
+	@import "foundation/components/sub-nav";
+	@import "foundation/components/switches";
+	@import "foundation/components/tables";
+	@import "foundation/components/tabs";
+	@import "foundation/components/thumbs";
+	@import "foundation/components/tooltips";
+	@import "foundation/components/top-bar";
+	@import "foundation/components/type";
+	@import "foundation/components/offcanvas";
+	@import "foundation/components/visibility";
 
 /*!
 *  Font Awesome 4.3.0 by @davegandy - http://fontawesome.io - @fontawesome
@@ -71,7 +71,7 @@
 	@import "rotated-flipped";
 	@import "stacked";
 	@import "icons";
-  @import "animated";
+	@import "animated";
 
 /* MaterialDesignIcons.com */
 	@import "mdi/scss/variables";
@@ -89,86 +89,89 @@
 /**
 * Slick library
 */
-  @import "slick";
-  @import "slick-theme";
+	@import "slick";
+	@import "slick-theme";
 
 /* App Components */
 // base
 // -----------------------------
-  @import "material/base/colors";
-  @import "material/base/sprite";
-  @import "material/base/icons";
-  @import "material/base/fonts";
-  @import "material/base/mixins";
-  @import "material/base/global";
-  @import "material/base/vselectors";
+	@import "material/base/colors";
+	@import "material/base/sprite";
+	@import "material/base/icons";
+	@import "material/base/fonts";
+	@import "material/base/mixins";
+	@import "material/base/functions";
+	@import "material/base/global";
+	@import "material/base/vselectors";
 // modules
 // -----------------------------
-  @import "material/module/grid";
-  @import "material/module/flexbox";
-  @import "material/module/spinners";
-  @import "material/module/panels";
-  @import "material/module/buttons";
-  @import "material/module/images";
-  @import "material/module/icons";
-  @import "material/module/breadcrumbs";
-  @import "material/module/alerts";
-  @import "material/module/tabs";
-  @import "material/module/subnavs";
-  @import "material/module/sidenavs";
-  @import "material/module/listitems";
-  @import "material/module/forms";
-  @import "material/module/modals";
-  @import "material/module/accordions";
-  @import "material/module/posts";
-  @import "material/module/editors";
-  @import "material/module/sidedata";
-  @import "material/module/slicks";
-  @import "material/module/dropdowns";
-  @import "material/module/type";
-  @import "material/module/modalforms";
-  @import "material/module/uploaders";
-  @import "material/module/tables";
-  @import "material/module/tags";
+	@import "material/module/grid";
+	@import "material/module/flexbox";
+	@import "material/module/spinners";
+	@import "material/module/panels";
+	@import "material/module/buttons";
+	@import "material/module/images";
+	@import "material/module/icons";
+	@import "material/module/breadcrumbs";
+	@import "material/module/alerts";
+	@import "material/module/tabs";
+	@import "material/module/subnavs";
+	@import "material/module/sidenavs";
+	@import "material/module/listitems";
+	@import "material/module/forms";
+	@import "material/module/modals";
+	@import "material/module/accordions";
+	@import "material/module/posts";
+	@import "material/module/editors";
+	@import "material/module/sidedata";
+	@import "material/module/slicks";
+	@import "material/module/dropdowns";
+	@import "material/module/type";
+	@import "material/module/modalforms";
+	@import "material/module/uploaders";
+	@import "material/module/tables";
+	@import "material/module/tags";
 // layouts
 // ------------------------------
-  //learn
-  @import "material/layout/sections/learn/learn-main";
-  @import "material/layout/sections/learn/courses-list";
-  @import "material/layout/sections/learn/course-detail";
-  @import "material/layout/sections/learn/course-themes";
-  //blog
-  @import "material/layout/sections/blog/blog-main";
-  @import "material/layout/sections/blog/blog-browse";
-  @import "material/layout/sections/blog/blog-article";
-  //marketplace
-  @import "material/layout/sections/marketplace/marketplace-main";
-  @import "material/layout/sections/marketplace/marketplace-browse";
-  @import "material/layout/sections/marketplace/marketplace-detail";
-  //calendar
-  @import "material/layout/sections/calendar/event-main";
-  @import "material/layout/sections/calendar/event-browse";
-  @import "material/layout/sections/calendar/event-detail";
-  // user profile
-  @import "material/layout/sections/profile/profile-main";
-  @import "material/layout/sections/profile/profile-user";
-  // mentoring
-  @import "material/layout/sections/mentoring/mentoring-main";
-  @import "material/layout/sections/mentoring/mentoring-questions";
-  @import "material/layout/sections/mentoring/mentoring-sessions";
-  // login
-  @import "material/layout/sections/login/login-main";
-  @import "material/layout/sections/login/login";
-  @import "material/layout/sections/login/register";
-  @import "material/layout/sections/login/terms";
-  @import "material/layout/sections/login/pending";
+	//learn
+	@import "material/layout/sections/learn/learn-main";
+	@import "material/layout/sections/learn/courses-list";
+	@import "material/layout/sections/learn/course-detail";
+	@import "material/layout/sections/learn/course-themes";
+	//blog
+	@import "material/layout/sections/blog/blog-main";
+	@import "material/layout/sections/blog/blog-browse";
+	@import "material/layout/sections/blog/blog-article";
+	//marketplace
+	@import "material/layout/sections/marketplace/marketplace-main";
+	@import "material/layout/sections/marketplace/marketplace-browse";
+	@import "material/layout/sections/marketplace/marketplace-detail";
+	//calendar
+	@import "material/layout/sections/calendar/event-main";
+	@import "material/layout/sections/calendar/event-browse";
+	@import "material/layout/sections/calendar/event-detail";
+	// user profile
+	@import "material/layout/sections/profile/profile-main";
+	@import "material/layout/sections/profile/profile-user";
+	// mentoring
+	@import "material/layout/sections/mentoring/mentoring-main";
+	@import "material/layout/sections/mentoring/mentoring-questions";
+	@import "material/layout/sections/mentoring/mentoring-sessions";
+	// login
+	@import "material/layout/sections/login/login-main";
+	@import "material/layout/sections/login/login";
+	@import "material/layout/sections/login/register";
+	@import "material/layout/sections/login/terms";
+	@import "material/layout/sections/login/pending-institution";
+	@import "material/layout/sections/login/confirm";
+	@import "material/layout/sections/login/pending-profile";
 
-  @import "material/layout/header";
-  @import "material/layout/main";
-  @import "material/layout/footer";
+	@import "material/layout/header";
+	@import "material/layout/main";
+	@import "material/layout/footer";
 // states
 // -----------------------------
-  @import "material/state/animated";
-  @import "material/state/states";
-  @import "material/state/medias";
-  @import "material/state/visibility";
+	@import "material/state/animated";
+	@import "material/state/states";
+	@import "material/state/medias";
+	@import "material/state/visibility";

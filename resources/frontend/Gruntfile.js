@@ -472,8 +472,8 @@ module.exports = function(grunt) {
 			cssApp: {
 				files: [
 					'./app/scss/*.scss',
-					'./app/scss/material/**/*.scss',
-					'./app/scss/site/**/*.scss',
+					'./app/scss/material/**/**.scss',
+					'./app/scss/site/**/**.scss',
 					'!./app/scss/site/_landing.scss',
 					'!./app/scss/site/_settingsland.scss',
 					'!./app/scss/institution_landing.scss',
@@ -501,7 +501,7 @@ module.exports = function(grunt) {
 
 			jsApp: {
 				files: [
-					'./app/scripts/**/*.js', 
+					'./app/scripts/**/**.js',
 					'!./app/scripts/initlanding.js',
 					'!./app/scripts/routes/routeslanding.js',
 					'./Gruntfile.js'
@@ -512,8 +512,8 @@ module.exports = function(grunt) {
 
 			jsLanding: {
 				files: [
-					'./app/scripts/helpers/**/*.js',
-					'./app/scripts/views/login/*.js',
+					'./app/scripts/helpers/**/**.js',
+					'./app/scripts/views/login/**.js',
 					'./app/scripts/initlanding.js',
 					'./app/scripts/routers/routeslanding.js',
 					'./Gruntfile.js'

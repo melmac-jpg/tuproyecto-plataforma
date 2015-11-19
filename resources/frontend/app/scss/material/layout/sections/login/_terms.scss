@@ -4,10 +4,10 @@
 %terms-form {
 
 	&#terms-section {
-		
-		#terms-content {
+
+		.inner-signin {
 			margin: {
-				top: rem-calc(35);
+				top: rem-calc(30);
 			}
 		}
 
@@ -28,8 +28,7 @@
 				$font-size: rem-calc(65),
 				$padding: rem-calc(20),
 				$color: $white,
-				$bgcolor: $base,
-				$has-transition: false
+				$bgcolor: $base
 			);
 		}
 
