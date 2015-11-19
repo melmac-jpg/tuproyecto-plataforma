@@ -1,5 +1,5 @@
 /**
-* Class VerifyAccountView of Backbone View
+* Class VerifyProfileView of Backbone View
 * @author TuProyecto || Desarrollador : @krobing
 * @link http://TuProyecto.com
 */
@@ -9,7 +9,7 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.VerifyAccountView = Backbone.View.extend({
+    app.VerifyProfileView = Backbone.View.extend({
 
         el: '#confirm-profile-content',
         events: {
@@ -67,9 +67,7 @@ app || (app = {});
         */
 
         responseServer: function (target, resp, opts) {
-
             // response success or error
-
             var text = resp.success ? '' : resp.errors,
                 type = resp.success ? 'success' : 'alert';
 
@@ -93,7 +91,7 @@ app || (app = {});
 
             //complete proccess
             window.Misc.removeSpinner({
-                'wrap': '#profile-form',
+                'wrap': this.$el,
                 'direct': false,
                 'callback': (function (conf, re, _this) {
                     return function () {

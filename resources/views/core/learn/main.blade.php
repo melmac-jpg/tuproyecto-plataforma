@@ -217,8 +217,16 @@
 				</div>
 				<div class="small-6 columns">
 					<h5 class="dark-text">Discusiones</h5>
-					<div data-alert class="notice-box-tp text-center secondary">
-						<span>próximamente</span>
+						{{--<span>próximamente</span>--}}
+					<div id="comment-mentoring-form">
+						{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-mentoring') ) !!}
+							<div class="textarea-post wysiwyg-mentoring-comment clearfix">
+								<textarea placeholder="Comenta sobre este curso" required="required" name="retroalimentacion" cols="50" rows="3" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
+								<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+								<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+							</div>
+							<input type="hidden" name="codigo_asesoria" value="<%= codigo_curso %>" />
+						{!! Form::close() !!}
 					</div>
 				</div>
 			</div>
