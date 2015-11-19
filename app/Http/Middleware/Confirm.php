@@ -23,10 +23,7 @@ class Confirm
      */
     protected $except = [
         'logout',
-        'step/pendiente',
-        'step/terminos',
-        'step/confirmar',
-        'step/perfil',
+        'step/*',
         'usuario/confirmacion/correo',
     ];
 

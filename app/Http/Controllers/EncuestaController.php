@@ -7,8 +7,20 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
+use Auth;
+
+use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo;
+
 class EncuestaController extends Controller
 {
+    /**
+     * Instantiate a new EncuestaController instance.
+     */
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -48,7 +60,15 @@ class EncuestaController extends Controller
      */
     public function show($id)
     {
-        //
+        list($survey, $id) = explode('-', $id);
+        $survey = Encuesta::find($id);
+        if(!$survey instanceof Encuesta) {
+            abort(404);
+        } 
+
+        $url_survey = sprintf('http://www.surveygizmo.com/s3/%s/%s?%s=%s', $survey->codigo_surveygizmo, $survey->name_surveygizmo, $survey->keyname_surveygizmo, Auth::user()->codigo_usuario);
+
+        return view('core.survey.survey', ['url_survey' => $url_survey]);
     }
 
     /**
@@ -84,4 +104,53 @@ class EncuestaController extends Controller
     {
         //
     }
+
+    /**
+     * Callback response resource to surveygizmo.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function callback(Request $request)
+    {
+        if ($request->has('survey')) {
+            $survey = Encuesta::find($request->survey);
+            if(!$survey instanceof Encuesta){
+                abort(403);
+            }
+
+            // Check middleware requirements
+            $step = PasoIngresoInstitucion::query()
+                ->where('paso_ingreso_institucion.codigo_institucion', RegistroSesion::getInstitution())
+                ->where('paso_ingreso_institucion.codigo_estado', Estado::getState('active'))
+                ->where('paso_ingreso_institucion.codigo_modulo', Modulo::getModule('surveys'))
+                ->where('paso_ingreso_institucion.codigo_recurso_modulo', $survey->codigo_encuesta)->first();
+            if($step instanceof PasoIngresoInstitucion){
+                $response = PasoUsuario::query()
+                    ->where('paso_usuario.codigo_institucion', $step->codigo_institucion)
+                    ->where('paso_usuario.codigo_paso_ingreso', $step->codigo_paso_ingreso)
+                    ->where('paso_usuario.codigo_usuario', Auth::user()->codigo_usuario)->first();
+                if(!$response instanceof PasoUsuario) {
+                    $response = new PasoUsuario();
+                    $response->codigo_institucion = $step->codigo_institucion;
+                    $response->codigo_paso_ingreso = $step->codigo_paso_ingreso;
+                    $response->codigo_usuario = Auth::user()->codigo_usuario;
+                    $response->fecha_paso_usuario = date('Y-m-d H:i:s');
+                    $response->hora_paso_usuario = date('H:i:s');
+                    // $response->save();
+                    var_dump('Insertyar respuesta '.Auth::user()->codigo_usuario);
+                }
+
+                // Update session middleware
+                var_dump('Insertyar respuesta '.Auth::user()->codigo_usuario);
+            }
+
+
+            var_dump($step->count());
+            // session(['_requirements' => $query->get()]);
+            var_dump($survey->nombre_encuesta);
+            die();
+        }
+        abort(403);        
+    }
+    
 }

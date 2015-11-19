@@ -30,7 +30,8 @@
     "wysiwyg.js": "wysiwygjs/wysiwyg.js",
     "videojs-youtube": "~2.0.3",
     "videojs-vimeo": "~1.0.2",
-    "video.js": "5.0.0"
+    "video.js": "5.0.0",
+    "mediaelement": "~2.18.2"
   },
   "devDependencies": {}
 }

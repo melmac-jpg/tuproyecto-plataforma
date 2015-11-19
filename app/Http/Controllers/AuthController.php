@@ -59,7 +59,7 @@ class AuthController extends Controller {
 			// User institution validate
 			$userInstitution = null;
 			if (Auth::validate($userdata)) {
-				$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario, RegistroSesion::getInstitution());
+				$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 				if($userInstitution instanceof UsuarioInstitucion) {
 					if( !in_array($userInstitution->codigo_estado, [Estado::getState('locked'), Estado::getState('inactive')]) ) {
 						if(Auth::attempt($userdata)) {
@@ -190,7 +190,7 @@ class AuthController extends Controller {
 		}
 
   	  	// User institution
-      	$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario, RegistroSesion::getInstitution());
+      	$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 		if($userInstitution instanceof UsuarioInstitucion) {
 			if( !in_array($userInstitution->codigo_estado, [Estado::getState('locked'), Estado::getState('inactive')]) ) {
   				Auth::loginUsingId($userInstitution->codigo_usuario);

@@ -1,0 +1,30 @@
+// Styles for pending confirmation 
+// ----------------------
+
+%pending-confirm {
+	
+	&#pending-confirm-section {
+
+		#pending-confirm-content {
+			margin: {
+				top: rem-calc(35);
+			}
+		}
+		
+		.wrap-icon-pennding {
+			margin: {
+				bottom: rem-calc(30);
+			}
+		}
+
+		.pendding-confirm-circle {
+			@include icon-circle(
+				$font-size: rem-calc(65),
+				$padding: rem-calc(20),
+				$color: $white,
+				$bgcolor: $base,
+				$has-transition: false
+			);
+		}
+	}
+}

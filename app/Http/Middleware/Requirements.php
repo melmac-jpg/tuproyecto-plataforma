@@ -23,11 +23,8 @@ class Requirements
      */
     protected $except = [
         'logout',
-        'step/pendiente',
-        'step/terminos',
-        'step/confirmar',
-        'step/perfil',
-        'step/encuesta'    
+        'step/*',
+        'encuesta/callback'
     ];
 
     /**
@@ -56,7 +53,7 @@ class Requirements
                 foreach ($requirements as $requirement) {
                     switch ($requirement->codigo_modulo) {
                         case Modulo::getModule('surveys'):
-                            return redirect()->route('step.encuesta.show', $requirement->codigo_registro_modulo);
+                            return redirect()->route('step.encuesta.show', ['encuesta' => sprintf('survey-%s', $requirement->codigo_recurso_modulo)]);
                             break;
                     }
                 }
