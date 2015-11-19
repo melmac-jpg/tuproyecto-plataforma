@@ -218,10 +218,17 @@ var app = app || {};
                     var checked = 0;
 
                     if ( $el.is( ":checkbox" ) ) {
+                        
                         $( 'input[type="checkbox"].'+ $el.attr('class') +':checked, input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]:checked' ).each(function(index, el) {
-                            
                             checked++;
                         });
+
+                        // validate associated checks
+                        if( checked ){
+                            $( 'input[type="checkbox"].'+ $el.attr('class') +', input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]' ).parent().removeClass('error');
+                        }else {
+                            $( 'input[type="checkbox"].'+ $el.attr('class') +', input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]' ).parent().addClass('error');
+                        }
                     }
 
                     return checked;

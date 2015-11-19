@@ -33,7 +33,7 @@
 				@endif
 
 				{!! Form::open(['url' => 'password/email', 'data-abide' => '', 'class' => 'text-center']) !!}
-					<div class="row collapse">
+					<div class="row">
 						<div class="small-12 columns">
 
 							<div class="wrap-icon-remind-account text-center">
