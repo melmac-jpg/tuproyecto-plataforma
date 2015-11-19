@@ -15,6 +15,8 @@ return array(
     'mail.network.user.subject' => ':user he has invited you to be part of your network.',
     'mail.network.user.body' => 'You have been invited to be part of your network of friends.',
 
-    'forgot.password' => 'Forgot Your Password?'
+    'forgot.password' => 'Forgot Your Password?',
+
+    'cancel.account.confirm' => 'Remember: Once canceled the account can not recover, you must begging us to go back to accept.'
 );
 

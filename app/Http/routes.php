@@ -162,6 +162,9 @@ Route::group(['prefix' => 'usuario'], function()
 	Route::resource('redusuario', 'RedUsuarioController', ['only' => ['index','store', 'show', 'update']]);
 
 	Route::get('grupos', array('as' => 'usuario.grupos', 'uses' => 'UsuarioController@teams'));
+	Route::get('confirmdeactivation', ['as' => 'usuario.confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
+	// Route::get('encuestas', array('as' => 'usuario.encuestas', 'uses' => 'UsuarioController@surveys'));
+
 
 	/*
 	| Prefix Confirmar Email
@@ -174,9 +177,10 @@ Route::group(['prefix' => 'usuario'], function()
 	});
 
 	Route::get('{nickname}', ['as' => 'usuario.nickname', 'uses' => 'UsuarioController@showUrl']);
-	Route::get('{nickname}/{tab?}', ['as' => 'usuario.nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|muro|calendario|proyectos');
+	Route::get('{nickname}/{tab?}', ['as' => 'usuario.nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|muro|calendario|proyectos|preferencias');
 });
-Route::resource('usuario', 'UsuarioController', ['only' => ['index', 'store', 'update']]);
+Route::resource('usuario', 'UsuarioController', ['only' => ['index', 'store', 'update', 'destroy']]);
+Route::get('deactivation', ['as' => 'usuario.deactivation', 'uses' => 'UsuarioController@deactivation']);
 
 /*
 | Prefix Tag

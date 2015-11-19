@@ -15,6 +15,8 @@ return array(
     'mail.network.user.subject' => ':user quiere conectarse contigo',
     'mail.network.user.body' => ', quiere conectarse contigo.',
     
-    'forgot.password' => 'Olvidaste tu contraseña?'
+    'forgot.password' => 'Olvidaste tu contraseña?',
+
+    'cancel.account.confirm' => 'Recuerda: Una vez cancelada la cuenta no la puedes recuperar, debes rogarnos para que te volvamos a aceptar.'
 );
 
