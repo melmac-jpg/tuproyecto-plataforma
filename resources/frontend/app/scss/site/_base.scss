@@ -485,7 +485,9 @@ img.no-image {
 %footer-info{
 
 	@extend %inst-color-body;
-	@extend %inst-bgcolor-body;
+	// @extend %inst-bgcolor-body;
+	$background-color: $white;
+
 	padding: {
 		top: rem-calc(5);
 		bottom: rem-calc(5);
@@ -496,7 +498,7 @@ img.no-image {
 		size: rem-calc(12.5);
 	}
 
-	.first-info-footer{
+	.first-info-footer {
 		text-transform: uppercase;
 
 		ul.list-footer-info{

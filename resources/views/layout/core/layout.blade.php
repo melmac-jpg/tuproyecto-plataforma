@@ -97,7 +97,7 @@
 			</section>
 
 			{{-- Footer Site --}}
-			<footer id="footer-wrap" class="row">
+			<footer id="footer-wrap">
 				@include('layout.core.footer')
 			</footer>
 
