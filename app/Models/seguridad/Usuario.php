@@ -194,10 +194,12 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
 
 		// Roles user
-		$query->leftjoin('core.usuario_institucion', function($join) {
+		$query->join('core.usuario_institucion', function($join) {
 			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
-				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('usuario_institucion.codigo_estado', '!=', Estado::getState('removed'));
         });
+
         // Mentor
 		$query->leftjoin('core.rol_usuario_institucion as mentor', function($join) {
 			$join->on('mentor.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')

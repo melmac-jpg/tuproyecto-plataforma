@@ -22,6 +22,12 @@ class UserEventListener
         // User status institution
         $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario, $user->codigo_institucion);
         session(['_user_status' => $userInstitution->codigo_estado]);
+        // Validate account activation
+        if(in_array($userInstitution->codigo_estado, [Estado::getState('removed')])) {
+            UsuarioInstitucion::where('codigo_institucion', $userInstitution->codigo_institucion)->where('codigo_usuario', $userInstitution->codigo_usuario)
+                ->update([ 'codigo_estado' => RegistroSesion::getInitState(), 'fecha_registro_usuario' => date('Y-m-d'), 'hora_registro_usuario' => date('H:i:s') ]);
+            session(['_user_status' => RegistroSesion::getInitState()]);
+        }
 
         // Acceptance terms
         $query = AceptacionTerminos::query();

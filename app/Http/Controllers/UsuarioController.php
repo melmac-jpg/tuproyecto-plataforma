@@ -326,13 +326,13 @@ class UsuarioController extends Controller {
 	 */
 	public function showUrl($nickname, $tab = null)
 	{
-		$user = Usuario::getUser($nickname);
+		$user = Usuario::getDataUser($nickname);
 		if(!$user instanceof Usuario) {
             App::abort(404);
 		}
 
 		if (Request::ajax()) {
-			return Response::json( Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario)) );
+			return Response::json( Usuario::buildUser($user) );
 		}
 		return View::make('core/user/main');
 	}
