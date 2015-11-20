@@ -30,7 +30,7 @@
 								<div class="small-12 columns">
 									<ul class="considerations-deactivation text-justify">
 										<li>
-											<p class="block-text-small">Solo conservaremos tus datos de usuario por 30 días y entonces será permanentemente eliminada. Puedes reactivar tu cuenta en cualquier momento de los 30 días de desactivación iniciando sesión de nuevo.</p>
+											<p class="block-text-small">Puedes reactivar tu cuenta en cualquier momento iniciando sesión de nuevo.</p>
 										</li>
 										<li>
 											<p class="block-text-small">Tu cuenta deberá ser eliminada dentro de unos minutos, pero puede que algún contenido sea visible unos días después de su desactivación.</p>
