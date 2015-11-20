@@ -27,13 +27,13 @@ app || (app = {});
 
             this.courseThemeList = new app.CourseThemeList();
 
-            this.courseThemeListView = new app.CourseThemeListView( { 
+            this.courseThemeListView = new app.CourseThemeListView( {
                 el: _this.el,
-                collection: this.courseThemeList, 
+                collection: this.courseThemeList,
                 attributes: {
-                    'type': this.attributes.type, 
+                    'type': this.attributes.type,
                     'viewTheme': 'CourseThemeClassItemView'
-                } 
+                }
             });
         },
 
@@ -43,27 +43,27 @@ app || (app = {});
         render: function() {
             var _this = this,
                 attributes = {};
-            
+
             this.$el.html(this.template(attributes) );
             this.$playerVideo = this.$('#player-video-lecture');
             // video player
-            // this.player = new MediaElementPlayer(this.$playerVideo[0], {success: function(media, element) {
-            //     // do things
-            //     console.log("player::", media, element);
-            // }});
+            this.player = new MediaElementPlayer(this.$playerVideo[0], {success: function(media, element) {
+                // do things
+                console.log("player::", media, element);
+            }});
 
             this.courseThemeList.fetch({
-                data: { 'course': this.attributes.course, 'content': true, 'advance': true }, 
-                reset: true, 
+                data: { 'course': this.attributes.course, 'content': true, 'advance': true },
+                reset: true,
                 success: function () {
                     var lecture = _this.courseThemeList.getLecture(_this.attributes.course, _this.attributes.theme, _this.attributes.lecture);
                     if(lecture !== undefined) {
                         var src = lecture.direccion_adjunto + (lecture.includeparams || '');
                         _this.$playerVideo.attr('src', src);
 
-                        // console.log( _this.player );
-                        
-                        // _this.player.setSrc( 'http://techslides.com/demos/sample-videos/small.mp4' );
+                        console.log( _this.player );
+
+                        _this.player.setSrc( 'http://techslides.com/demos/sample-videos/small.mp4' );
                         // _this.player.src({type:'flash/swf', src:'http://dagobah.net/flash/whatislove-mega-collection.swf'});
                         // _this.player.src( "https://vimeo.com/63186969" );
                     }

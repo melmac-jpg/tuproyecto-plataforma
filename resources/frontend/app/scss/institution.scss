@@ -10,9 +10,9 @@ $background-body: #000 !default;
 */
 %inst-color-body{
 	color: #{$color-body};
-	// * {
-	// 	color: #{$color-body};
-	// }
+	* {
+		color: #{$color-body};
+	}
 }
 %inst-bgcolor-body{
 	background-color: #{$background-body};
@@ -22,9 +22,9 @@ $background-body: #000 !default;
 }
 %inst-color-body-invert{
 	color: #{$background-body};
-	// * {
-	// 	color: #{$background-body};
-	// }
+	* {
+		color: #{$background-body};
+	}
 }
 %inst-bgcolor-body-invert{
 	background-color: #{$color-body};
@@ -34,9 +34,9 @@ $background-body: #000 !default;
 }
 %inst-color-body-active{
 	color: #{$color-active-header};
-	// * {
-	// 	color: #{$color-active-header};
-	// }
+	* {
+		color: #{$color-active-header};
+	}
 }
 %inst-bgcolor-body-active{
 	background-color: #{$color-active-header};
