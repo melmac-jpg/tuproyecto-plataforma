@@ -215,7 +215,7 @@ class Convocatoria extends Model {
 
                             $user = ObligatorioUsuario::validate(Auth::user()->codigo_usuario, $codigo_fase);
                             if(!$user->success){
-                                $data->redirect = 'http://red.'.Institucion::getDomainIntegrateHost().'/redirectintegrate?codigo_usuario='.Auth::user()->codigo_usuario.'&action_integrate=editarperfil'; 
+                                $data->redirect = URL::route('usuario.nickname.tab', ['nickname' => Auth::user()->nickname_usuario, 'tab' => 'basico']);
                                 $data->msg = $user->errors;
                                 $data->success = false;
                                 // Global validation requirements
@@ -259,7 +259,7 @@ class Convocatoria extends Model {
                                 $data->name = sprintf('%s - %s (%s)', $requirement->nombre_requisito_convocatoria, $source->nombre_encuesta, $project->nombre_proyecto);
                                 if(!$survey instanceof ProyectoEncuesta){
                                     $data->msg = Lang::get('validation.survey');
-                                    $data->redirect = 'http://red.'.Institucion::getDomainIntegrateHost().'/redirectintegrate?codigo_usuario='.Auth::user()->codigo_usuario.'&action_integrate='.$requirement->codigo_registro_modulo.'/'.Auth::user()->codigo_usuario.'/'.$project->codigo_proyecto.'/0/showSurvey'; 
+                                    $data->redirect = 'http://red.'.Institucion::getDomainIntegrateHost().'/surveys/'.$requirement->codigo_registro_modulo.'?u='.Auth::user()->codigo_usuario.'&p='.$project->codigo_proyecto;                                     
                                     $data->success = false;
                                     // Global validation requirements
                                     $response->success = false;
