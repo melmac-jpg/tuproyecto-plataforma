@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
 
-use Input, Auth, Lang;
+use Input, Auth, Lang, URL;
 
 class Convocatoria extends Model {
 
