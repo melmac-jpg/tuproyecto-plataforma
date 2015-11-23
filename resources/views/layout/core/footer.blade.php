@@ -3,7 +3,7 @@
 		<div class="row">
 			<div class="mobile-12 mobile-text-center tablet-7 columns">
 				<ul class="left info-footer-copy">
-					<li><span class="light-text bold-text text-md">&copy; 2014-2015 Fundación Bavaria - Todos los derechos reservados</span></li>
+					<li><span class="light-text bold-text text-md">&copy; 2014-2015 {{ App\RegistroSesion::getInstitutionName() }} - Todos los derechos reservados</span></li>
 				</ul>
 			</div>
 			<div class="mobile-12 mobile-text-center tablet-5 columns">
@@ -23,13 +23,9 @@
 							<i class="mdi mdi-facebook"></i>
 						</a>
 					</li>
-					{{-- <li>
-						<a href="{{{ Config::get('tuproyecto.instagram') }}}" target="_blank">
-							<i class="fa fa-instagram"></i>
-						</a>
-					</li> --}}
 				</ul>
 			</div>
 		</div>
 	</div>
 </div>
+
