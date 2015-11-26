@@ -126,12 +126,15 @@ app || (app = {});
             this.$playerVideo = this.$('#player-video-lecture');
 
             // video player object
-            this.player = new MediaElementPlayer(this.$playerVideo[0], {
-                pluginPath: window.Misc.urlFull('js/vendor/'),
-                alwaysShowControls: true,
-                features: ['playpause','progress','current','duration','tracks','volume','fullscreen'],
-                success: this.readyPlayer
-            });
+            if( !(lecture.codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || lecture.codigo_tipo_adjunto == window._tp.getTypeAttached['flash']) ){
+
+                this.player = new MediaElementPlayer(this.$playerVideo[0], {
+                    pluginPath: window.Misc.urlFull('js/vendor/'),
+                    alwaysShowControls: true,
+                    features: ['playpause','progress','current','duration','tracks','volume','fullscreen'],
+                    success: this.readyPlayer
+                });
+            }
         },
 
         /**

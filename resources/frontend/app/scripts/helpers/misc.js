@@ -895,7 +895,7 @@
                         urlVideo = urlVideo.replace( patt, typeEmbed[type] );
                     },
                     'vimeo' : function(type) {},
-                    'default': function (type) { urlVideo = false; }
+                    'default': function (type) { /*urlVideo = false;*/ }
                 };
 
                 $.each(convertVideo, function(index, value) {

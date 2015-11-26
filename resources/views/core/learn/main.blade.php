@@ -277,7 +277,7 @@
 	</script>
 	<script type="text/template" id="course-lecture-video-tpl">
 
-		<% if(codigo_tipo_adjunto == window._tp.getTypeAttached['flash']) {%>
+		<% if(codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || codigo_tipo_adjunto == window._tp.getTypeAttached['html']) {%>
 			<iframe id="player-video-lecture" src="<%- src %>" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['youtube']) { %>
 			<video id="player-video-lecture" class="mejs-player" controls preload="auto" width="640" height="264">
