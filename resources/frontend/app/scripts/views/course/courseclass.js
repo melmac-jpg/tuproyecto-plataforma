@@ -12,29 +12,43 @@ app || (app = {});
     app.CourseClassView = Backbone.View.extend({
 
         el: '#course-content',
-        template: _.template( ($('#course-course-thema-class-tpl').html() || '') ),
+        template: _.template( ($('#course-course-thema-lecture-tpl').html() || '') ),
+        templatePlayer: _.template( ($('#course-lecture-video-tpl').html() || '') ),
         events: {
 
         },
+        parameters: {},
         player: null,
 
         /**
         * Constructor Method
         */
-        initialize : function(){
-            //Init Attributes
-            var _this = this;
+        initialize : function(opts){
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+            // extends parameters
+            if( _.isObject(opts.parameters) ) {
+                _.extend( this.parameters, opts.parameters );
+            }
 
+            // Init Attributes
             this.courseThemeList = new app.CourseThemeList();
 
-            this.courseThemeListView = new app.CourseThemeListView( { 
-                el: _this.el,
-                collection: this.courseThemeList, 
-                attributes: {
-                    'type': this.attributes.type, 
-                    'viewTheme': 'CourseThemeClassItemView'
-                } 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
+
+                _this.trigger('beforeRender');
+
+                render(); 
+
+                _this.trigger('afterRender');
+
+                return _this; 
             });
+
+            // Events Listener
+            this.listenTo(this.courseThemeList, 'changeVideo', this.changeVideo);
+            this.on( 'beforeRender', this.beforeRender );
+            this.on( 'afterRender', this.afterRender );
         },
 
         /*
@@ -44,33 +58,95 @@ app || (app = {});
             var _this = this,
                 attributes = {};
             
-            this.$el.html(this.template(attributes) );
-            this.$playerVideo = this.$('#player-video-lecture');
-            // video player
-            // this.player = new MediaElementPlayer(this.$playerVideo[0], {success: function(media, element) {
-            //     // do things
-            //     console.log("player::", media, element);
-            // }});
+            this.$el.html( this.template(attributes) );
 
-            this.courseThemeList.fetch({
-                data: { 'course': this.attributes.course, 'content': true, 'advance': true }, 
-                reset: true, 
-                success: function () {
-                    var lecture = _this.courseThemeList.getLecture(_this.attributes.course, _this.attributes.theme, _this.attributes.lecture);
-                    if(lecture !== undefined) {
-                        var src = lecture.direccion_adjunto + (lecture.includeparams || '');
-                        _this.$playerVideo.attr('src', src);
+            // initialize elements
+            this.$themesCourse = this.$('#sidemenu-course-lecture');
+            this.$lectureVideo = this.$('#course-lecture-video');
 
-                        // console.log( _this.player );
-                        
-                        // _this.player.setSrc( 'http://techslides.com/demos/sample-videos/small.mp4' );
-                        // _this.player.src({type:'flash/swf', src:'http://dagobah.net/flash/whatislove-mega-collection.swf'});
-                        // _this.player.src( "https://vimeo.com/63186969" );
-                    }
-                }
+            // instance course themes
+            this.courseThemeListView = new app.CourseThemeListView({
+                el: this.$themesCourse,
+                collection: this.courseThemeList,
+                attributes: {
+                    'type': this.parameters.type,
+                    'viewTheme': 'CourseThemeClassItemView'
+                } 
             });
 
-            return this;
+            this.courseThemeList.fetch({
+                data: { 'course': this.parameters.course, 'content': true, 'advance': true },
+                reset: true
+            });
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        beforeRender: function() { 
+        }, 
+
+        /**
+        * Fires after of run render function
+        */
+        afterRender: function() { 
+            this.ready();
+        },
+
+        /**
+        * fires libraries js and functions
+        */
+        ready: function () {
+            // trigger libraries
+
+            // trigger functions
+        },
+
+        /**
+        * listener when select video
+        * @param Object lecture
+        */
+        changeVideo: function (lecture) {
+
+            var srcVideo = lecture !== undefined ? lecture.direccion_adjunto + (lecture.includeparams || '') : '';
+
+            var attributes = {
+                src: window.Misc.convertVideoEmbed( srcVideo, 'watch' ),
+                codigo_tipo_adjunto: lecture.codigo_tipo_adjunto
+            };
+
+            console.log(attributes);
+
+            // attributes.src = 'https://www.youtube.com/watch?v=ToWE4stiSC0';
+            // attributes.codigo_tipo_adjunto = 2;
+            
+            this.$lectureVideo.html( this.templatePlayer(attributes) );
+
+            // reference to video player
+            this.$playerVideo = this.$('#player-video-lecture');
+
+            // video player object
+            this.player = new MediaElementPlayer(this.$playerVideo[0], {
+                pluginPath: window.Misc.urlFull('js/vendor/'),
+                alwaysShowControls: true,
+                features: ['playpause','progress','current','duration','tracks','volume','fullscreen'],
+                success: this.readyPlayer
+            });
+        },
+
+        /**
+        *
+        */
+        readyPlayer: function (media, element) {
+            // 'https://img.youtube.com/vi/' + this.url.videoId + '/maxresdefault.jpg';
+            console.log("player::", media, element);
+
+           /* media.addEventListener('timeupdate', function(e) {
+                // console.log(media);
+                 
+            }, false);*/
+
+            media.play();
         }
    });
 

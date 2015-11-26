@@ -13,7 +13,47 @@ app || (app = {});
 
         tagName: 'dd',
         className: 'accordion-navigation-theme',
-        template: _.template( ($('#course-theme-class-item-list-tpl').html() || '') )
+        template: _.template( ($('#course-theme-class-item-list-tpl').html() || '') ),
+        events: {
+        	'click .link-to-theme-video': 'onFiresVideo'
+        },
+
+        /**
+        * Constructor Method
+        */
+        initialize: function(){
+            //Init Attributes
+            this.attachments = new app.CourseThemeAttachedList();
+
+            // Events Listener
+            this.listenTo( this.model, "change", this.render );
+            this.listenTo( this.model, 'change:adjuntos', this.setAttachments );
+            this.listenTo( this.attachments, 'add', this.addOneAttached );
+            // this.listenTo( this.attachments, 'reset', this.addAllAttached );
+        },
+
+        /**
+        * fires video for player
+        */
+        onFiresVideo: function (e) {
+            e.preventDefault();
+
+            var $linkVideo = $(e.currentTarget),
+                lecture = $linkVideo.data('lecture');
+
+            app.AppRouter.navigate( $linkVideo.attr('href'), {trigger: false} );
+
+            var lectureVideo = this.getLecture(lecture);
+            this.model.collection.trigger('changeVideo', lectureVideo);
+        },
+
+        /**
+        * get lecture object of theme
+        * @param lecture
+        */
+        getLecture: function (lecture) {
+            return _.findWhere(this.model.get('adjuntos'), {url_adjunto: lecture});
+        }
     });
 
 })(jQuery, this, this.document);

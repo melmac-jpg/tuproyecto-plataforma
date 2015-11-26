@@ -13,7 +13,7 @@ app || (app = {});
 
         el: '#course-content',
         attributes: {
-        	'viewTheme' : 'CourseThemesView'
+            'viewTheme' : 'CourseThemesView'
         },
         events: {
 
@@ -31,6 +31,10 @@ app || (app = {});
             this.listenTo( this.collection, 'request', this.loadSpinner );
             this.listenTo( this.collection, 'sync', this.responseServer );
             this.listenTo( this.collection, 'all', this.render );
+
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('accordion', {content_class:'content-theme'});
+            }
         },
 
         /*
@@ -38,11 +42,9 @@ app || (app = {});
         */
         render: function(){
             // Init Attributes
-	     	this.$themeCourseData = this.$('.themes-course');
+            this.$themeCourseData = this.$('.themes-course');
 
-            if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('accordion', {content_class:'content-theme'});
-            }
+            this.$el.foundation('accordion', 'reflow');
 
             return this;
         },
@@ -83,7 +85,7 @@ app || (app = {});
                 'wrap': this.$el,
                 'direct': true
             });
-        },
+        }
 
    });
 

@@ -256,40 +256,62 @@
 	</script>
 
 	{{-- Themes Course response --}}
-	<script type="text/template" id="course-course-thema-class-tpl">
+	<script type="text/template" id="course-course-thema-lecture-tpl">
 		<div class="wrapper-content-course">
 			<div class="row collapse full-width">
 				<div class="small-12 medium-9 columns">
-					<div class="flex-video widescreen vimeo">
-
-						<iframe id="player-video-lecture" src="" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
-
-						{{-- <video id="player-video-lecture" class="" controls preload="auto" poster="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264">
-							<source type="video/vimeo" src="https://vimeo.com/44576115" />
-							<object class="vjs-tech vjs-flash-fallback" width="640" height="264" type="application/x-shockwave-flash"
-								data="{!! asset('js/vendor/flashmediaelement.swf') !!}">
-								<param name="movie" value="{!! asset('js/vendor/flashmediaelement.swf') !!}" />
-								<param name="allowfullscreen" value="true" />
-								<param name="allowScriptAccess" value="always">
-								<param name="allowNetworking" value="all">
-								<param name="wmode" value="opaque">
-								<param name="bgcolor" value="#000000">
-								<param name="flashvars" value="" />
-
-								<img src="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264" alt="Poster Image" title="No video playback capabilities." />
-							</object>
-						</video> --}}
-
+					<div id="course-lecture-video" class="{{-- flex-video widescreen vimeo --}}">
+						{{-- Render course lecture video--}}
 					</div>
 				</div>
 
 				<div class="small-12 medium-3 columns">
-					<dl class="themes-course accordion-theme" data-accordion>
-						<!-- Render course themes list -->
-					</dl>
+					<div id="sidemenu-course-lecture">
+						<dl class="themes-course accordion-theme" data-accordion>
+							{{-- Render course themes list --}}
+						</dl>
+					</div>
 				</div>
 			</div>
 		</div>
+	</script>
+	<script type="text/template" id="course-lecture-video-tpl">
+
+		<% if(codigo_tipo_adjunto == window._tp.getTypeAttached['flash']) {%>
+			<iframe id="player-video-lecture" src="<%- src %>" width="450" height="225" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['youtube']) { %>
+			<video id="player-video-lecture" class="mejs-player" controls preload="auto" width="640" height="264">
+				<source type="video/youtube" src="<%- src %>" />
+				<object class="" width="640" height="264" type="application/x-shockwave-flash"
+					data="{!! asset('js/vendor/flashmediaelement.swf') !!}">
+					<param name="movie" value="{!! asset('js/vendor/flashmediaelement.swf') !!}" />
+					<param name="allowfullscreen" value="true" />
+					<param name="allowScriptAccess" value="always">
+					<param name="allowNetworking" value="all">
+					<param name="wmode" value="opaque">
+					<param name="bgcolor" value="#000000">
+					<param name="flashvars" value="" />
+
+					{{-- <img src="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264" alt="Poster Image" title="No video playback capabilities." /> --}}
+				</object>
+			</video>
+		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['vimeo']) { %>
+			<video id="player-video-lecture" class="mejs-player" controls preload="auto" width="640" height="264">
+				<source type="video/vimeo" src="<%- src %>" />
+				<object class="" width="640" height="264" type="application/x-shockwave-flash"
+					data="{!! asset('js/vendor/flashmediaelement.swf') !!}">
+					<param name="movie" value="{!! asset('js/vendor/flashmediaelement.swf') !!}" />
+					<param name="allowfullscreen" value="true" />
+					<param name="allowScriptAccess" value="always">
+					<param name="allowNetworking" value="all">
+					<param name="wmode" value="opaque">
+					<param name="bgcolor" value="#000000">
+					<param name="flashvars" value="" />
+
+					{{-- <img src="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264" alt="Poster Image" title="No video playback capabilities." /> --}}
+				</object>
+			</video>
+		<% } %>
 	</script>
 
 	{{-- Item course theme class list --}}
@@ -301,13 +323,13 @@
 				<% _.each(adjuntos, function(adjunto) { %>
 				<li>
 					<% if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['pdf']) { %>
-					<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="link-to-theme-video">
-						<span class="thumb-icon"><i class="mdi mdi-paperclip"></i></span>
-							<%= adjunto.nombre_adjunto %>
-					</a>
+						<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" class="link-to-theme-video" data-lecture="<%- adjunto.direccion_adjunto %>">
+							<span class="thumb-icon"><i class="mdi mdi-paperclip"></i></span>
+								<%= adjunto.nombre_adjunto %>
+						</a>
 					<% }else { %>
-						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="link-to-theme-video">
-						<span class="thumb-icon"><i class="fa fa-play-circle"></i></span>
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" class="link-to-theme-video" data-lecture="<%- adjunto.url_adjunto %>">
+							<span class="thumb-icon"><i class="fa fa-play-circle"></i></span>
 							<%= adjunto.nombre_adjunto %>
 						</a>
 					<% } %>

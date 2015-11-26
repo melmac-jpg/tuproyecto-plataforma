@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, View, Auth;
+use Request, View, Auth, App;
 
 use App\Curso, App\CategoriaCurso, App\InscripcionCurso;
 
@@ -150,7 +150,7 @@ class AprendeController extends Controller {
 		if(!$course instanceof Curso) {
             App::abort(404);
 		}
-		
+
 		return View::make('core/learn/main');
 	}
 
@@ -168,7 +168,7 @@ class AprendeController extends Controller {
 	}
 
 	public function showCourseThemeClass($type,$category,$course, $theme, $class){
-		
+
 		$dataCourse = Curso::getCourseUrl($course, $category, $theme, $class);
 		if(!$dataCourse instanceof Curso) {
             App::abort(404);

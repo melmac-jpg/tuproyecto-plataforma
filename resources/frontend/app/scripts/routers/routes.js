@@ -631,7 +631,6 @@ app || (app = {});
         * @param String show
         */
         getCourseClass: function (type, category, course, theme, lecture) {
-            // $('#course-content').html('');
 
             if(window.Misc.checkSession(true)) {
 
@@ -640,14 +639,14 @@ app || (app = {});
                     this.courseClassView.undelegateEvents();
                 }
 
-                var attributes = {
+                var parameters = {
                     course: course,
                     theme: theme,
                     lecture: lecture,
                     type: type
                 };
 
-                this.courseClassView = new app.CourseClassView({ attributes: attributes });
+                this.courseClassView = new app.CourseClassView({ parameters: parameters });
                 this.courseClassView.render();
             }
         },
