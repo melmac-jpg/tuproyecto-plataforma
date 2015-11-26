@@ -53,6 +53,7 @@ window._tp = {
         'pdf': 1,
         'youtube': 2,
         'flash': 3,
-        'vimeo': 4
+        'vimeo': 4,
+        'html': 5
     }
 };
