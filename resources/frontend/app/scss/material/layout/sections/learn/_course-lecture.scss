@@ -1,0 +1,43 @@
+// Styles for course lecture
+//-------------------------
+%course-lecture {
+
+	#lecture-course {
+		background: $charcoal;
+		position: fixed;
+		top: 0px;
+		left: 0px;
+		width: 100%;
+		min-height: 100vh;
+		z-index: 100;
+		overflow-y: auto;
+
+		.course-lecture-main {
+
+		}
+		
+		// side menu of course lecture
+		.sidemenu-course-lecture {
+			width: rem-calc(350);
+			position: relative;
+
+			&.is-hide {
+				margin: {
+					right: rem-calc(-350);
+				}
+			}
+
+			.hide-fx-right-btn {
+				position: absolute;
+				width: auto;
+				top: rem-calc(7);
+				right: 100%;
+				color: $white;
+
+				.side-nav-arrow {
+					font-size: rem-calc(30);
+				}
+			}
+		}
+	}
+}

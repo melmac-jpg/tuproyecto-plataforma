@@ -256,23 +256,84 @@
 	</script>
 
 	{{-- Themes Course response --}}
-	<script type="text/template" id="course-course-thema-lecture-tpl">
-		<div class="wrapper-content-course">
-			<div class="row collapse full-width">
-				<div class="small-12 medium-9 columns">
-					<div id="course-lecture-video" class="{{-- flex-video widescreen vimeo --}}">
-						{{-- Render course lecture video--}}
+	<script type="text/template" id="course-course-theme-lecture-tpl">
+		<div id="lecture-course" class="fx-main-content full-width">
+
+			<div class="course-lecture-main fx-col-content">
+				<div class="top-lecture-player">
+					<div class="row">
+						<div class="small-6 columns">
+							<ul class="left">
+								<li>
+									<a href="#" title="Vover atras">
+										<i class="mdi mdi-chevron-double-left"></i>
+										Volver a
+									</a>
+								</li>
+							</ul>
+						</div>
+						<div class="small-6 columns">
+
+						</div>
 					</div>
 				</div>
+				<div id="course-lecture-video" class="{{-- flex-video widescreen vimeo --}}">
+					{{-- Render course lecture video--}}
+				</div>
+				<div class="bottom-lecture-player">
+					<div class="small-6 columns">
+						<ul class="left">
+							<li>
+								<a href="#" title="Vover atras">
+									<i class="mdi mdi-skip-previous"></i>
+									Clase anterior
+								</a>
+							</li>
+						</ul>
+					</div>
+					<div class="small-6 columns">
+						<ul class="right">
+							<li>
+								<a href="#" title="Vover atras">
+									Siguiente clase
+									<i class="mdi mdi-skip-next"></i>
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
 
-				<div class="small-12 medium-3 columns">
-					<div id="sidemenu-course-lecture">
+			<div id="sidemenu-course-lecture" class="sidemenu-course-lecture fx-col-right is-hide">
+				<a href="#" class="hide-fx-right-btn on">
+					<i class="side-nav-arrow"></i>
+				</a>
+				<ul class="tabs" data-tab>
+					<li class="tab-title active">
+						<a href="#side-course-themes"><i class="mdi mdi-format-list-bulleted"></i></a>
+					</li>
+					<li class="tab-title">
+						<a href="#side-course-attachments"><i class="mdi mdi-paperclip"></i></a>
+					</li>
+					<li class="tab-title">
+						<a href="#side-course-notes"><i class="mdi mdi-file-document"></i></a>
+					</li>
+				</ul>
+				<div class="tabs-content sticky-side-nav">
+					<div class="content active" id="side-course-themes">
 						<dl class="themes-course accordion-theme" data-accordion>
 							{{-- Render course themes list --}}
 						</dl>
 					</div>
+					<div class="content" id="side-course-attachments">
+						<p>This is the second panel of the basic tab example. This is the second panel of the basic tab example.</p>
+					</div>
+					<div class="content" id="side-course-notes">
+						<p>This is the third panel of the basic tab example. This is the third panel of the basic tab example.</p>
+					</div>
 				</div>
 			</div>
+
 		</div>
 	</script>
 	<script type="text/template" id="course-lecture-video-tpl">
