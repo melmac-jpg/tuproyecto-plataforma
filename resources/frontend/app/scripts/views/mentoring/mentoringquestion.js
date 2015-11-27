@@ -176,6 +176,7 @@ app || (app = {});
         * Trigger wysiwyg
         */
         wysiwygTrigger:  function () {
+
             this.$wysiwygComment.wysiwyg({
                     classes: 'some-more-classes',
                     toolbar: 'bottom-selection',
