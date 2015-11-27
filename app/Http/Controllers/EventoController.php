@@ -227,7 +227,6 @@ class EventoController extends Controller {
 			}catch(\Exception $e){
 			    DB::rollback();
 				Log::error($e->getMessage());
-				var_dump($e->getMessage());
 				return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 			}
 		}

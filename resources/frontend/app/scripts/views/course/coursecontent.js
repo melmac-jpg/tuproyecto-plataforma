@@ -23,13 +23,15 @@ app || (app = {});
         initialize : function(){
             // Init Attributes 
             this.courseThemeList = new app.CourseThemeList();
-            this.courseThemeListView = new app.CourseThemeListView( { 
+            this.courseThemeListView = new app.CourseThemeListView({ 
                 collection: this.courseThemeList, 
                 attributes: {
                     'type': this.attributes.type, 
                     'viewTheme': 'CourseThemeItemView',
                 } 
             });
+
+            this.discussionPostList = new app.DiscussionPostList();
 
             // Events Listener
             this.listenTo( this.model, 'change', this.render );
@@ -41,18 +43,28 @@ app || (app = {});
         * Render View Element
         */
         render: function(){
-            //Init Attributes
-             var attributes = this.model.toJSON(),
+            var attributes = this.model.toJSON(),
                 _this = this;
 
             if( _.isObject(this.attributes) && this.attributes.type !== undefined ){
                 attributes.type = this.attributes.type;
             }
-
             this.$el.html( this.template(attributes) );
-            
+
+            //Init Attributes
+            this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+
+            // intance of discussion view
+            this.discussionListView = new app.DiscussionListView({
+                el: this.$wrapperDiscussion,
+                collection: this.discussionPostList,
+                parameters: {
+                    'course': this.model.get('url_curso')
+                }
+            });
+
             this.courseThemeList.fetch( {data: {'course': this.model.get('url_curso'), 'content': true}, reset:true} );
-            
+
             return this;
         },
 

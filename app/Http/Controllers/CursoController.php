@@ -12,7 +12,7 @@ use App\Curso, App\InscripcionCurso;
 class CursoController extends Controller {
 
     /**
-     * Instantiate a new ProyectoController instance.
+     * Instantiate a new CursoController instance.
      */
     public function __construct()
     {
