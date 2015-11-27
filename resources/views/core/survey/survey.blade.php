@@ -2,8 +2,10 @@
 	
 @section('content')
 	<section id="survey-wrapper">
-		<iframe src="{{ $url_survey }}" frameborder="0" width="100%" height="700" 
-			style="overflow:hidden">
-		</iframe>
+		<script type="text/javascript" >
+			document.write(
+				'<script src="http' + ( ("https:" == document.location.protocol) ? "s" : "") + '://{{ $url_survey }}&__output=embedjs&__ref=' + escape(document.location.origin + document.location.pathname) + '" type="text/javascript" ></scr'  + 'ipt>'
+			);
+		</script>
 	</section>	
 @stop

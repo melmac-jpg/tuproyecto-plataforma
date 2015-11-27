@@ -1,7 +1,7 @@
 @extends('layout.core.layout')
 
 @section('content')
-<div id="register-section" class="wrapper-signin">
+<div id="register-section" class="wrapper-signin has-bgimage">
 
 	<div class="row">
 		<div class="small-12 columns">

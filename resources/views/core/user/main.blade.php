@@ -538,10 +538,7 @@
 						</div>
 					</div>
 				</div>
-			</div>-->
-
-			@else
-				@include('public.unauth', array('message' => Lang::get('user.unauth.comment')))
+			</div> -->
 			@endif
 		</div>
 	</div>

@@ -872,19 +872,30 @@
                 var convertVideo = {
                     'youtube' : function(type) {
                         patt = /watch\?v\=/gi;
-                        if( type.toLowerCase() == 'videoid' ){
-                            patt = /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}youtube\.com\/(watch\?v=|v\/|embed\/)/i;
+
+                        switch( type.toLowerCase() ) {
+                            case 'videoid':
+                                patt = /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}youtube\.com\/(watch\?v=|v\/|embed\/)/i;
+                            break;
+
+                            case 'watch': 
+                                patt = /(v\/|u\/\w\/|embed\/|\&v=)/gi;
+                            break;
+
+                            default: patt = ''; break;
                         }
+
                         var typeEmbed = {
                             'embed': 'embed/',
                             'swfobject': 'v/',
                             'videoid': '',
-                            'default': 'embed/'
+                            'default': 'embed/',
+                            'watch': 'watch?v='
                         };
                         urlVideo = urlVideo.replace( patt, typeEmbed[type] );
                     },
                     'vimeo' : function(type) {},
-                    'default': function (type) { urlVideo = false; }
+                    'default': function (type) { /*urlVideo = false;*/ }
                 };
 
                 $.each(convertVideo, function(index, value) {

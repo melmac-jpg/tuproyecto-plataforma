@@ -48,6 +48,10 @@ app || (app = {});
             // Set Attachments
             this.setAttachments();
 
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('accordion', 'reflow');
+            }   
+
             return this;
         },
 

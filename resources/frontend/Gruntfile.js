@@ -84,8 +84,8 @@ module.exports = function(grunt) {
 						 	'./app/libs/perfect-scrollbar/js/perfect-scrollbar.jquery.js',
 						 	'./app/libs/alertify.js/lib/alertify.js',
 						 	'./app/libs/stellar/src/jquery.stellar.js',
-						 	'./app/libs/mediaelement/build/mediaelement.js',
-						 	'./app/libs/mediaelement/build/mediaelementplayer.js',
+						 	'./app/libs/mediaelement/build/mediaelement-and-player.js',
+						 	'./app/libs/froogaloop/froogaloop.js',
 						 	'./app/scripts/helpers/events-priority.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						],
@@ -447,7 +447,9 @@ module.exports = function(grunt) {
   				{expand: true, cwd: './app/libs/slick.js/slick/', src: ['**.png','**.gif'], dest: '../../public/img/', filter: 'isFile'},
 
   				//move fine-uploader images to public/img
-  				{expand: true, cwd: './app/libs/fine-uploader/client/placeholders/', src: ['**.png','**.gif'], dest: '../../public/img/', filter: 'isFile'}
+  				{expand: true, cwd: './app/libs/fine-uploader/client/placeholders/', src: ['**.png','**.gif'], dest: '../../public/img/', filter: 'isFile'},
+
+  				{expand: true, cwd: './app/libs/mediaelement/build/', src: ['*.png','*.svg'], dest: '../../public/img/mediaelement/', filter: 'isFile'}
 				]
 			},
 			js: {

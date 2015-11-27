@@ -1,0 +1,25 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Styles for players
+// ----------------------------
+
+// 
+// variables
+// 
+$mediaelementplayer-prefix: "mejs" !default;
+$mediaelement-path-sprite: '../img/mediaelement' !default;
+
+// Styles for mediaelement.js player
+// ---------------------------------
+.#{$mediaelementplayer-prefix}-controls {
+
+	.#{$mediaelementplayer-prefix}-button {
+		button {
+			background-image: url(#{$mediaelement-path-sprite}/controls.png);
+		}
+	}
+}
+
+.#{$mediaelementplayer-prefix}-overlay-button {
+	background-image: url(#{$mediaelement-path-sprite}/bigplay.png);
+}

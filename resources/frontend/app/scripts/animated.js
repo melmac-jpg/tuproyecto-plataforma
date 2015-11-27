@@ -69,6 +69,24 @@
 
                 }else if( $btnShow.hasClass('hide-fx-right-btn')){
 
+                    if( $colRight.hasClass('is-hide') ){
+                        $colRight.css({
+                            'margin-right': '0px'
+                        }).removeClass('is-hide');
+
+                        $('.hide-fx-right-btn').removeClass('on');
+
+                    }else {
+                        $colRight.css({
+                            'margin-right': function (dim) {
+                                return '-'+ ( $(this).outerWidth(true) + 5 ) +'px';
+                            }
+                        }).addClass('is-hide');
+
+                        $('.hide-fx-right-btn').addClass('on');
+                    }
+
+                    $('.is-sticky > [class*="sticky-"]').sticky('update');
                 }
             });
         },

@@ -195,7 +195,7 @@
 			</div>
 
 			{{-- Footer TuProyecto --}}
-			@include('public.footer')
+			{{-- @include('public.footer') --}}
 		</footer>
 
 	</div>

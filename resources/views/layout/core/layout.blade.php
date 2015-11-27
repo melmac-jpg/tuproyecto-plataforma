@@ -97,9 +97,11 @@
 			</section>
 
 			{{-- Footer Site --}}
-			<footer id="footer-wrap" class="row">
+			@if( !in_array(Request::segment(1), ['login', 'register']) )
+			<footer id="footer-wrap">
 				@include('layout.core.footer')
 			</footer>
+			@endif
 
 			<a class="exit-off-canvas"></a>
 

@@ -15,8 +15,8 @@
 			@yield('learn.content')
 		</section>
 
-		<div id="lecture-course">
-			{{-- Render course classes templates --}}
-		</div>
+		{{-- <div id="lecture-course">
+			Render course classes templates
+		</div> --}}
 	</section>
 @stop
