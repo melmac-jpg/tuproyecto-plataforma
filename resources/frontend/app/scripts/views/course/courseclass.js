@@ -12,7 +12,7 @@ app || (app = {});
     app.CourseClassView = Backbone.View.extend({
 
         el: '#course-content',
-        template: _.template( ($('#course-course-thema-lecture-tpl').html() || '') ),
+        template: _.template( ($('#course-course-theme-lecture-tpl').html() || '') ),
         templatePlayer: _.template( ($('#course-lecture-video-tpl').html() || '') ),
         events: {
 
@@ -61,7 +61,7 @@ app || (app = {});
             this.$el.html( this.template(attributes) );
 
             // initialize elements
-            this.$themesCourse = this.$('#sidemenu-course-lecture');
+            this.$themesCourse = this.$('#side-course-themes');
             this.$lectureVideo = this.$('#course-lecture-video');
 
             // instance course themes

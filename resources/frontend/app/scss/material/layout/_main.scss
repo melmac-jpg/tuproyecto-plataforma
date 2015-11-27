@@ -66,6 +66,7 @@
 			@extend %courses-list !optional;
 			@extend %course-detail !optional;
 			@extend %course-themes !optional;
+			@extend %course-lecture !optional;
 		}
 
 		#lecture-course{
