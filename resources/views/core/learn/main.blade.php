@@ -261,9 +261,9 @@
 
 			<div class="course-lecture-main fx-col-content">
 				<div class="top-lecture-player">
-					<div class="row">
+					<div class="row full-width">
 						<div class="small-6 columns">
-							<ul class="left">
+							<ul class="left inline-list-items">
 								<li>
 									<a href="#" title="Vover atras">
 										<i class="mdi mdi-chevron-double-left"></i>
@@ -277,35 +277,37 @@
 						</div>
 					</div>
 				</div>
-				<div id="course-lecture-video" class="{{-- flex-video widescreen vimeo --}}">
+				<div id="course-lecture-video" class="">
 					{{-- Render course lecture video--}}
 				</div>
 				<div class="bottom-lecture-player">
-					<div class="small-6 columns">
-						<ul class="left">
-							<li>
-								<a href="#" title="Vover atras">
-									<i class="mdi mdi-skip-previous"></i>
-									Clase anterior
-								</a>
-							</li>
-						</ul>
-					</div>
-					<div class="small-6 columns">
-						<ul class="right">
-							<li>
-								<a href="#" title="Vover atras">
-									Siguiente clase
-									<i class="mdi mdi-skip-next"></i>
-								</a>
-							</li>
-						</ul>
+					<div class="row full-width">
+						<div class="small-6 columns">
+							<ul class="left inline-list-items controls-lecture">
+								<li>
+									<a href="#" title="Vover atras" class="btn-control-lecture">
+										<i class="mdi mdi-skip-previous"></i>
+										Clase anterior
+									</a>
+								</li>
+							</ul>
+						</div>
+						<div class="small-6 columns">
+							<ul class="right inline-list-items controls-lecture">
+								<li>
+									<a href="#" title="Vover atras" class="btn-control-lecture">
+										Siguiente clase
+										<i class="mdi mdi-skip-next"></i>
+									</a>
+								</li>
+							</ul>
+						</div>
 					</div>
 				</div>
 			</div>
 
-			<div id="sidemenu-course-lecture" class="sidemenu-course-lecture fx-col-right is-hide">
-				<a href="#" class="hide-fx-right-btn on">
+			<div id="sidemenu-course-lecture" class="sidemenu-course-lecture fx-col-right">
+				<a href="#" class="hide-fx-right-btn">
 					<i class="side-nav-arrow"></i>
 				</a>
 				<ul class="tabs" data-tab>
@@ -318,8 +320,11 @@
 					<li class="tab-title">
 						<a href="#side-course-notes"><i class="mdi mdi-file-document"></i></a>
 					</li>
+					<li class="tab-title">
+						<a href="#side-course-conversations"><i class="mdi mdi-comment"></i></a>
+					</li>
 				</ul>
-				<div class="tabs-content sticky-side-nav">
+				<div class="tabs-content">
 					<div class="content active" id="side-course-themes">
 						<dl class="themes-course accordion-theme" data-accordion>
 							{{-- Render course themes list --}}
@@ -329,6 +334,9 @@
 						<p>This is the second panel of the basic tab example. This is the second panel of the basic tab example.</p>
 					</div>
 					<div class="content" id="side-course-notes">
+						<p>This is the third panel of the basic tab example. This is the third panel of the basic tab example.</p>
+					</div>
+					<div class="content" id="side-course-conversations">
 						<p>This is the third panel of the basic tab example. This is the third panel of the basic tab example.</p>
 					</div>
 				</div>
