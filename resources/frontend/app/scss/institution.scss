@@ -63,7 +63,7 @@ $background-body: #000 !default;
 
 form{
 	label{
-		@extend %inst-color-body-invert;
+		color: #{$background-body};
 	}
 
 	ul.list-stages-check{

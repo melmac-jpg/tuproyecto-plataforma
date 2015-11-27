@@ -6,12 +6,14 @@
 @section('meta_url'){{ Request::url() }}@stop
 
 @section('content')
-	<article class="row terms-institution">
+	<div class="row">
 		<div class="small-12 columns">
-			@if(isset($terminos))
-				<h1>{{{ $terminos->titulo_terminos_condiciones }}}</h1>
-				{!! $terminos->texto_version_terminos !!}
-			@endif
+			<article class="terms-institution panel-info">
+				@if(isset($terminos))
+					<h3 class="text-center bold-header">{{{ $terminos->titulo_terminos_condiciones }}}</h3>
+					{!! $terminos->texto_version_terminos !!}
+				@endif
+			</article>
 		</div>
-	</article>
+	</div>
 @stop

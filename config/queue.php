@@ -53,7 +53,7 @@ return [
             'driver' => 'sqs',
             'key'    => 'AKIAI45LNQ73LGTDJRPA',
             'secret' => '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',
-            'queue'  => 'https://sqs.us-west-2.amazonaws.com/867364628170/TuProyectoSQS',
+            'queue'  => 'https://sqs.us-west-2.amazonaws.com/867364628170/PlataformaSQS',
             'region' => 'us-west-2',
         ],
 

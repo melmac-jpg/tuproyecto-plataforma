@@ -32,3 +32,19 @@
 		}
 	}
 }
+
+.terms-institution {
+	margin: {
+		top: rem-calc(70);
+	}
+	padding: rem-calc(50 100);
+
+	p {
+		@extend .block-text-xmedium;
+		text-align: justify;
+	}
+
+	ul, ol {
+		@extend .text-xmd;
+	}
+}

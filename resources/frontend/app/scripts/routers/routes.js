@@ -621,6 +621,7 @@ app || (app = {});
                 }
 
                 this.courseContentView = new app.CourseContentView({ model: this.courseModel, attributes: { type: type } });
+
                 this.courseModel.fetch();
             }
         },
