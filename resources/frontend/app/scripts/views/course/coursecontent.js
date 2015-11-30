@@ -60,7 +60,8 @@ app || (app = {});
                 collection: this.discussionPostList,
                 parameters: {
                     'course': this.model.get('url_curso'),
-                    'viewDiscussion': 'DiscussionPostView'
+                    'viewDiscussion': 'DiscussionPostView',
+                    'viewDiscussionComment': 'DiscussionCommentView'
                 }
             });
 

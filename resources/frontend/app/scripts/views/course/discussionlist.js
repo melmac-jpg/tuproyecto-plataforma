@@ -18,7 +18,8 @@ app || (app = {});
         },
         parameters: {
             course: '',
-            'viewDiscussion': ''
+            'viewDiscussion': '',
+            'viewDiscussionComment': ''
         },
 
         /**
@@ -72,7 +73,12 @@ app || (app = {});
         */
         addOne: function (discussionModel) {
 
-            var view = new app[this.parameters['viewDiscussion']]( {model: discussionModel} );
+            var view = new app[this.parameters['viewDiscussion']]({
+                model: discussionModel,  
+                parameters: {
+                'viewDiscussionComment': this.parameters['viewDiscussionComment']
+                }
+            });
             this.$postsWrap.prepend( view.render().el );
         },
 

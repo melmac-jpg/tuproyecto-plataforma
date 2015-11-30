@@ -703,7 +703,48 @@
 @endif	
 </script>
 
-
+{{-- comment Discussion Class template --}}
+<script type="text/template" id="comment-discussion-class-tpl">
+	<div class="row">
+		<div class="small-12 columns">
+			<ul class="post-user-card">
+				<li>
+					<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="" class="picture-comment-post">
+						<img src="<%- imagen_usuario ? imagen_usuario : window.Misc.dv().avatar %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>">
+					</a>
+				</li>
+				<li>
+					<ul class="post-user-data">
+						<li>
+							<span class="comment-content-post">
+								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="nickname-comment-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+								<span>&middot; </span><%= texto_comentario_discucion %>
+							<span>
+						</li>
+						<li>
+							<ul class="social-box-icons comment-icons-list">
+								<li>
+									<span class="light-text"><%- time_ago %></span>
+								</li>
+								<li><span>&middot;</span></li>
+								<li>
+									<a href="#" class="TPlikelink no-text-like" data-srcparams="" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+										<i class="icon icon-like"></i>
+										<span class="data-count-likes"><%- like_respuesta_comentario %></span>
+									</a>
+								</li>
+								<li><span>&middot;</span></li>
+								<li>
+									<span><a href="#" class="show-user-likes">A quién le gusta esto.</a></span>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</li>
+			</ul>
+		</div>
+	</div>
+</script>
 
 <script type="text/template" id="discussion-confirm-hide-tpl">
 	<p>{{ Lang::get('learn.remove.discussion.confirm') }}</p>

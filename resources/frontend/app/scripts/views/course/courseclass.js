@@ -91,7 +91,8 @@ app || (app = {});
                 collection: this.discussionPostList,
                 parameters: {
                     'course': this.parameters.course,
-                    'viewDiscussion': 'DiscussionPostClassView'
+                    'viewDiscussion': 'DiscussionPostClassView',
+                    'viewDiscussionComment': 'DiscussionCommentClasstView'
                 }
             });
         },

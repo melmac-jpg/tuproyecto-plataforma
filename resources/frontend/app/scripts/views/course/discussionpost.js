@@ -20,11 +20,20 @@ app || (app = {});
             'click .show-comment-field': 'onShowField',
             'click .post-footer-box .show-user-likes': 'onShowUserLikes'
         },
+        parameters: {
+            'viewDiscussionComment': ''
+        },
 
         /**
         * Constructor Method
         */
-        initialize : function(){
+        initialize : function(opts){
+
+            // Extend options parameters
+            if( _.isObject(opts.parameters) ){
+                _.extend(this.parameters, opts.parameters);
+            }
+
             //Init Attributes
             this.$wrapperPosts = $('#wrapper-posts-discussion');
             this.collectionComments = new window.app.DiscussionCommentsList();
@@ -68,13 +77,14 @@ app || (app = {});
             
             // link show more
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 300});
-            
+
             //to render view of the comment list
             this.viewComments = new window.app.DiscussionCommentListView({
                 el: this.$commentsList,
                 collection: this.collectionComments,
                 attributes: {
-                    'codigo_discucion': this.model.id
+                    'codigo_discucion': this.model.id,
+                    'viewDiscussionComment': this.parameters['viewDiscussionComment']
                 }
             });
 
