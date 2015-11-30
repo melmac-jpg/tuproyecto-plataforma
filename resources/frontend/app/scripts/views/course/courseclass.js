@@ -98,8 +98,13 @@ app || (app = {});
         */
         ready: function () {
             // trigger libraries
+            if(_.has($.fn, 'foundation')) {
+                $(document).foundation('tab', 'reflow');
+            }
 
             // trigger functions
+            if( typeof window.initComponent.configScrollbar == 'function' )
+                window.initComponent.configScrollbar();
         },
 
         /**
