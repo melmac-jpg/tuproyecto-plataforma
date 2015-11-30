@@ -313,6 +313,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/course/discussioncommentlist.js',
 							'./app/scripts/views/course/discussioncomment.js',
 							'./app/scripts/views/course/discussionconfirmhide.js',
+							'./app/scripts/views/course/discussionpostclass.js',
 							'./app/scripts/views/blog/articleitem.js',
 							'./app/scripts/views/blog/articlelist.js',
 							'./app/scripts/views/blog/article.js',

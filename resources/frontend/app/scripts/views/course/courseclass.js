@@ -32,6 +32,7 @@ app || (app = {});
 
             // Init Attributes
             this.courseThemeList = new app.CourseThemeList();
+            this.discussionPostList = new app.DiscussionPostList();
 
             var _this = this;
             this.render = _.wrap(this.render, function(render) {
@@ -47,6 +48,7 @@ app || (app = {});
 
             // Events Listener
             this.listenTo(this.courseThemeList, 'changeVideo', this.changeVideo);
+            this.listenTo( this.model, "change", this.render );
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
         },
@@ -55,9 +57,10 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-            var _this = this,
-                attributes = {};
+            var _this = this;
             
+            var attributes = this.model.toJSON();
+
             this.$el.html( this.template(attributes) );
 
             // initialize elements
@@ -77,6 +80,19 @@ app || (app = {});
             this.courseThemeList.fetch({
                 data: { 'course': this.parameters.course, 'content': true, 'advance': true },
                 reset: true
+            });
+
+            //Init Attributes
+            this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+
+            // intance of discussion view
+            this.discussionListView = new app.DiscussionListView({
+                el: this.$wrapperDiscussion,
+                collection: this.discussionPostList,
+                parameters: {
+                    'course': this.parameters.course,
+                    'viewDiscussion': 'DiscussionPostClassView'
+                }
             });
         },
 

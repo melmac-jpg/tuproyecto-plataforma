@@ -17,7 +17,8 @@ app || (app = {});
             'click .load-posts': 'onLoadMore'
         },
         parameters: {
-            course: ''
+            course: '',
+            'viewDiscussion': ''
         },
 
         /**
@@ -71,7 +72,7 @@ app || (app = {});
         */
         addOne: function (discussionModel) {
 
-            var view = new app.DiscussionPostView( {model: discussionModel} );
+            var view = new app[this.parameters['viewDiscussion']]( {model: discussionModel} );
             this.$postsWrap.prepend( view.render().el );
 
             // if( discussionModel.isNew() ){
