@@ -52,10 +52,10 @@ class PuntoUsuario extends Model {
 					$puntousuario->save();
 				}
 			}else{
-				throw new Exception('state not found gamification');
+				throw new \Exception('state not found gamification');
 			}
 		}else{
-     	   throw new Exception('action not found gamification');
+     	   throw new \Exception('action not found gamification');
 		}
 	}
 

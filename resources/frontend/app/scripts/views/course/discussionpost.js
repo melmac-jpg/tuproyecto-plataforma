@@ -17,7 +17,8 @@ app || (app = {});
         events: {
             'submit .form-comment-discussion': 'onStoreComment',
             'click .discussion-post-hide': 'onHide',
-            'click .show-comment-field': 'onShowField'
+            'click .show-comment-field': 'onShowField',
+            'click .post-footer-box .show-user-likes': 'onShowUserLikes'
         },
 
         /**
@@ -28,6 +29,9 @@ app || (app = {});
             this.$wrapperPosts = $('#wrapper-posts-discussion');
             this.collectionComments = new window.app.DiscussionCommentsList();
             this.confirmHide = new app.DiscussionConfirmHideView({ model:this.model });
+
+            this.likeList = new window.app.LikeList();
+            this.$modalBase = $('#modal-base-tp');
 
             this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -59,7 +63,9 @@ app || (app = {});
             this.$commentsList = this.$('.comments-discussion-list');
             this.$dataCountComments = this.$('.data-count-comments');
             this.$containerMore = this.$('.container-more');
-
+            this.$likeLink = this.$('.post-footer-box .TPlikelink');
+            this.$countLikes = this.$('.post-footer-box .data-count-likes');
+            
             // link show more
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 300});
             
@@ -71,6 +77,16 @@ app || (app = {});
                     'codigo_discucion': this.model.id
                 }
             });
+
+            //to render like link for post
+            this.likeLinkView = new window.app.LikeView({
+                el: this.$likeLink,
+                collection: this.likeList,
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
+            this.likeLinkView.$countLikes = this.$countLikes;
 
             return this;
         },
@@ -177,6 +193,24 @@ app || (app = {});
         onHide: function (e) {
             e.preventDefault();
             this.confirmHide.render();
+        },
+
+        /**
+        * show user likes
+        */
+        onShowUserLikes: function (e) {
+            e.preventDefault();
+
+            // to render view user likes
+            this.viewUserLikes = new window.app.UserLikesListView({
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
+            this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
+            this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
+
+            this.$modalBase.foundation('reveal','open');
         },
 
         /**

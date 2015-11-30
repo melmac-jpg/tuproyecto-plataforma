@@ -24,7 +24,7 @@ class Discusion extends Model
     public function isValid($data)
     {
         $rules = array(
-            'texto_discucion' => 'required|string|words:1,200'
+            'texto_discucion' => 'required|string'
         );
 
      	$validator = Validator::make($data, $rules);
@@ -68,20 +68,7 @@ class Discusion extends Model
 
 		if(count($data) > 0) {
 			foreach ($data as $discussion) {
-				$course_discussion = new \stdClass();
-				$course_discussion->codigo_discucion = TuProyecto::encryptSrcParams([$discussion->codigo_discucion]);
-				$course_discussion->codigo_usuario = $discussion->codigo_usuario;
-				$course_discussion->texto_discucion = $discussion->texto_discucion;
-
-				$course_discussion->nombre_usuario = $discussion->nombre_usuario;
-				$course_discussion->imagen_usuario = $discussion->imagen_usuario;
-				$course_discussion->nickname_usuario = $discussion->nickname_usuario;
-				$course_discussion->time_ago = TuProyecto::timeAgo($discussion->fecha_discucion_curso, $discussion->hora_discucion_curso);
-				$course_discussion->contador_comentarios_discucion = $discussion->contador_comentarios_discucion;
-				$course_discussion->likes_discucion = $discussion->likes_discucion;
-				$course_discussion->owner = Auth::user()->codigo_usuario == $discussion->codigo_usuario ? true : false;
-
-				$discussions[] = $course_discussion;
+				$discussions[] = Discusion::buildDiscussion($discussion);
 			}
 		}
 
@@ -121,8 +108,8 @@ class Discusion extends Model
    	public static function buildDiscussion($post)
    	{
 		$object = new \stdClass();
-		$object->codigo_usuario = $post->codigo_usuario;
 		$object->codigo_discucion = TuProyecto::encryptSrcParams([$post->codigo_discucion]);
+		$object->codigo_usuario = $post->codigo_usuario;
 		$object->texto_discucion = $post->texto_discucion;
 
 		$object->nombre_usuario = $post->nombre_usuario;
@@ -134,6 +121,7 @@ class Discusion extends Model
 		$object->likes_discucion = $post->likes_discucion;
 		$object->owner = Auth::user()->codigo_usuario == $post->codigo_usuario ? true : false;
 
+		$object->srcparams = TuProyecto::encryptSrcParams([$post->codigo_discucion, Recurso::getResource('discusion.gestion')]);
 		return $object;
    	}
 

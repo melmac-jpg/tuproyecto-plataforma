@@ -422,6 +422,7 @@
 
 {{-- post Discussion template --}}
 <script type="text/template" id="discussion-post-tpl">
+@if (Auth::check())
 	<% if(owner){ %>
 		<a href="#" class="close content-close discussion-post-hide" title="Remover Discusión">×</a>
 	<% } %>
@@ -472,7 +473,7 @@
 				<div class="medium-3 columns">
 					<ul class="right footer-box-icons post-icons-list">
 						<li>
-							<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+							<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 								<i class="icon icon-like"></i>
 								<span class="data-count-likes"><%- like_discucion %></span>
 							</a>
@@ -530,6 +531,7 @@
 		</section>
 
 	</div>
+@endif	
 </script>
 
 {{-- comment Discussion template --}}
