@@ -591,8 +591,6 @@
 
 {{-- post Discussion Class template --}}
 <script type="text/template" id="discussion-post-class-tpl">
-
-que mieditoooooo
 @if (Auth::check())
 	<% if(owner){ %>
 		<a href="#" class="close content-close discussion-post-hide" title="Remover Discusión">×</a>

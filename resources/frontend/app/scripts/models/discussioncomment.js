@@ -23,26 +23,9 @@ app || (app = {});
             'nickname_usuario': '',
             'contador_respuesta_comentario': 0,
             'like_respuesta_comentario': 0,
-            'srcparams': '',
             'fecha_comentario_discucion': '',
-            'hora_comentario_discucion': ''
-        },
-
-        /**
-        * Constructor Method
-        * @param Object attrs, model attributes
-        * @param Object opts, model Options
-        */
-        initialize: function(attrs, opts){
-            //Init attributes
-        },
-
-        /**
-        * validate attributes model in the change
-        * @param Object. modified attributes model
-        */
-        validate: function (attrs) {
-            // console.log( attrs );
+            'hora_comentario_discucion': '',
+            'srcparams': ''
         }
     });
 

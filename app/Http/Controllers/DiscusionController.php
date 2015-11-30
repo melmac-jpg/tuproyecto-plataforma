@@ -8,9 +8,10 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
 use TuProyecto;
-use DB, Log, Auth, Lang, Input;
+use DB, Log, Auth, Lang;
 
 use App\Discusion, App\DiscusionCurso, App\Estado, App\Curso, App\DiscusionInstitucion, App\RegistroSesion;
+
 class DiscusionController extends Controller
 {
 
@@ -19,8 +20,9 @@ class DiscusionController extends Controller
      */
     public function __construct()
     {
-        // $this->middleware('auth', ['except' => ['index']]);
+        $this->middleware('auth');
     }
+
     /**
      * Display a listing of the resource.
      *
@@ -28,13 +30,13 @@ class DiscusionController extends Controller
      */
     public function index(Request $request)
     {
-        if(Input::has('course')){
-            $course = Curso::getCourseUrl($request->input('course'));
-            if(!$course instanceof Curso) {
-                abort(404);
-            }
-            if($request->ajax()){
-               return response()->json(Discusion::getCourseDiscussions($course->codigo_curso));
+        if($request->ajax()) {
+            if($request->has('course')) {
+                $course = Curso::getCourseUrl($request->course);
+                if(!$course instanceof Curso) {
+                    abort(404);
+                }
+                return response()->json(Discusion::getCourseDiscussions($course->codigo_curso));
             }
         }
         abort(404);

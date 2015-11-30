@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 
-use Request, Response, Input, DB, Auth, Lang, App;
+use Request, Response, Input, DB, Auth, Lang, App, Log;
 
 use TuProyecto;
 
@@ -91,7 +91,7 @@ class LikeController extends Controller {
 			}catch(\Exception $e){
 			    DB::rollback();
 				Log::error($e->getMessage());
-				return Response::json(array('success' => false, 'errors' => $e->getMessage()));
+				return Response::json(['success' => false, 'errors' => $e->getMessage()]);
 			}
 		}
     	App::abort(404);

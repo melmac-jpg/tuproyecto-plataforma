@@ -24,7 +24,8 @@ app || (app = {});
             'nickname_usuario': '',
             'imagen_usuario': '',
             'nombre_usuario': '',
-            'time_ago': ''
+            'time_ago': '',
+            'srcparams': '',
         },
 
         /**

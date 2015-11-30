@@ -102,7 +102,7 @@ class ComentarioDiscusionController extends Controller
                     return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
                 }
             }
-            return response()->json(['success' => false, 'errors' => $discussion->errors]);
+            return response()->json(['success' => false, 'errors' => $commentDiscussion->errors]);
         }
         abort(404);
     }

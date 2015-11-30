@@ -34,7 +34,7 @@ class ComentarioDiscusion extends Model
 	public function isValid($data)
     {
         $rules = array(
-            'texto_comentario_discucion' => 'required|string|words:1,200'
+            'texto_comentario_discucion' => 'required|string'
         );
 
      	$validator = Validator::make($data, $rules);
@@ -74,7 +74,7 @@ class ComentarioDiscusion extends Model
 		$object->like_respuesta_comentario = $comment->like_respuesta_comentario;
 
 		// Secure srcparams
-		// $object->srcparams = TuProyecto::encryptSrcParams([$comment->codigo_comentario, Recurso::getResource('muro.comentario')]);
+		$object->srcparams = TuProyecto::encryptSrcParams([$comment->codigo_comentario, Recurso::getResource('muro.comentario')]);
 		return $object;
    	}
 

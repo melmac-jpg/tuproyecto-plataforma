@@ -14,7 +14,7 @@ app || (app = {});
         el: '#wrapper-posts-discussion',
         events: {
             'submit #form-discussion-course': 'onStore',
-            'click .load-posts': 'onLoadMore'
+            'click .load-posts': 'onLoadMore',
         },
         parameters: {
             course: '',
@@ -74,12 +74,6 @@ app || (app = {});
 
             var view = new app[this.parameters['viewDiscussion']]( {model: discussionModel} );
             this.$postsWrap.prepend( view.render().el );
-
-            // if( discussionModel.isNew() ){
-            //     this.$postsWrap.append( view.render().el );
-            // }else{
-            //     this.$postsWrap.prepend( view.render().el );
-            // }
         },
 
         /**
