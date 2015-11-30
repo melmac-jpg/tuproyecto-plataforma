@@ -80,6 +80,24 @@ $box-shadow-browse-item: $box-shadow-item !default;
 	}
 }
 
+// Style for list items inline
+// ---------------------------
+ul.inline-list-items {
+	margin: 0px;
+	list-style: outside none none;
+
+	> li {
+		display: inline-block;
+		vertical-align: middle;
+
+		&:not(:first-of-type) {
+      margin: {
+        left: rem-calc(10);
+      }
+    }
+	}
+}
+
 // Style for list icon browse
 // ---------------------------
 ul.list-icons-browse {

@@ -589,7 +589,8 @@ var app = app || {};
                     minScrollbarLength: 25
                 },
                 '.scroll-aside': {
-                    suppressScrollX: false
+                    suppressScrollX: false,
+                    useBothWheelAxes: true
                 },
                 '.scroll-user-likes': {
                     suppressScrollX: true
