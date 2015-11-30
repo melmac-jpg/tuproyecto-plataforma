@@ -288,26 +288,26 @@ app || (app = {});
                         //     //showstatic: true,    // wanted on the toolbar
                         //     //showselection: false    // wanted on selection
                         // },
-                        bold: {
-                            title: 'Negrita (Ctrl+B)', //Bold
-                            image: '\uf032',
-                            hotkey: 'b'
-                        },
-                        italic: {
-                            title: 'Italica (Ctrl+I)', //Italic
-                            image: '\uf033',
-                            hotkey: 'i'
-                        },
-                        underline: {
-                            title: 'Subrayar (Ctrl+U)', //Underline
-                            image: '\uf0cd',
-                            hotkey: 'u'
-                        },
-                        strikethrough: {
-                            title: 'Tachado (Ctrl+S)', //Strikethrough
-                            image: '\uf0cc',
-                            hotkey: 's'
-                        },
+                        // bold: {
+                        //     title: 'Negrita (Ctrl+B)', //Bold
+                        //     image: '\uf032',
+                        //     hotkey: 'b'
+                        // },
+                        // italic: {
+                        //     title: 'Italica (Ctrl+I)', //Italic
+                        //     image: '\uf033',
+                        //     hotkey: 'i'
+                        // },
+                        // underline: {
+                        //     title: 'Subrayar (Ctrl+U)', //Underline
+                        //     image: '\uf0cd',
+                        //     hotkey: 'u'
+                        // },
+                        // strikethrough: {
+                        //     title: 'Tachado (Ctrl+S)', //Strikethrough
+                        //     image: '\uf0cc',
+                        //     hotkey: 's'
+                        // },
                         // forecolor: {
                         //     title: 'Color de texto', //Text color
                         //     image: '\uf1fc'
@@ -316,30 +316,30 @@ app || (app = {});
                         //     title: 'Color de fondo', //Background color
                         //     image: '\uf043'
                         // },
-                        alignleft: {
-                            title: 'Alinear a la izquierda', //Left
-                            image: '\uf036',
-                            //showstatic: true,    // wanted on the toolbar
-                            showselection: false    // wanted on selection
-                        },
-                        aligncenter: {
-                            title: 'Alinear al centro', //Center
-                            image: '\uf037',
-                            //showstatic: true,    // wanted on the toolbar
-                            showselection: false    // wanted on selection
-                        },
-                        alignright: {
-                            title: 'Alinear a la derecha', //Right
-                            image: '\uf038',
-                            //showstatic: true,    // wanted on the toolbar
-                            showselection: false    // wanted on selection
-                        },
-                        alignjustify: {
-                            title: 'Justificar', //Justify
-                            image: '\uf039',
-                            //showstatic: true,    // wanted on the toolbar
-                            showselection: false    // wanted on selection
-                        },
+                        // alignleft: {
+                        //     title: 'Alinear a la izquierda', //Left
+                        //     image: '\uf036',
+                        //     //showstatic: true,    // wanted on the toolbar
+                        //     showselection: false    // wanted on selection
+                        // },
+                        // aligncenter: {
+                        //     title: 'Alinear al centro', //Center
+                        //     image: '\uf037',
+                        //     //showstatic: true,    // wanted on the toolbar
+                        //     showselection: false    // wanted on selection
+                        // },
+                        // alignright: {
+                        //     title: 'Alinear a la derecha', //Right
+                        //     image: '\uf038',
+                        //     //showstatic: true,    // wanted on the toolbar
+                        //     showselection: false    // wanted on selection
+                        // },
+                        // alignjustify: {
+                        //     title: 'Justificar', //Justify
+                        //     image: '\uf039',
+                        //     //showstatic: true,    // wanted on the toolbar
+                        //     showselection: false    // wanted on selection
+                        // },
                         // subscript: {
                         //     title: 'Subíndice', //Subscript
                         //     image: '\uf12c',

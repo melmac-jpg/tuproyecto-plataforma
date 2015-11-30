@@ -215,10 +215,10 @@ class Like extends Model {
 		
 		}elseif ($id_recurso === Recurso::getResource('discusion.comentario')) {
 			// Comentario Discussion
-			// $objResource = Comentario::find($codigo_recurso_modulo);
-			// if(!$objResource instanceof Comentario) {
+			$objResource = Comentario::find($codigo_recurso_modulo);
+			if(!$objResource instanceof Comentario) {
 				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource comment discussion']));
-			// }
+			}
 			$object->gamification_class = 'discusion.comentario.like';
 		}
 
