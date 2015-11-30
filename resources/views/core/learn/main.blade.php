@@ -414,6 +414,7 @@
 
 {{-- post Discussion template --}}
 <script type="text/template" id="discussion-post-tpl">
+@if (Auth::check())
 	<% if(owner){ %>
 		<a href="#" class="close content-close discussion-post-hide" title="Remover Discusión">×</a>
 	<% } %>
@@ -522,6 +523,7 @@
 		</section>
 
 	</div>
+@endif	
 </script>
 
 {{-- comment Discussion template --}}
