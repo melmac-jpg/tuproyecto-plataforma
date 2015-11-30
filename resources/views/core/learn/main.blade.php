@@ -485,7 +485,7 @@
 				<div class="medium-3 columns">
 					<ul class="right footer-box-icons post-icons-list">
 						<li>
-							<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+							<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 								<i class="icon icon-like"></i>
 								<span class="data-count-likes"><%- like_discucion %></span>
 							</a>
@@ -561,19 +561,19 @@
 						<li>
 							<span class="comment-content-post">
 								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="nickname-comment-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
-								<span>&middot; </span><%= texto_comentario_discucion %>
+								<span>&middot; </span><%= texto_comentario %>
 							<span>
 						</li>
 						<li>
 							<ul class="social-box-icons comment-icons-list">
 								<li>
-									<span class="light-text"><%- time_ago %></span>
+									<span class="light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("dddd, MMMM DD YYYY, h:mm:ss a") %></span>
 								</li>
 								<li><span>&middot;</span></li>
 								<li>
-									<a href="#" class="TPlikelink no-text-like" data-srcparams="" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+									<a href="#" class="TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 										<i class="icon icon-like"></i>
-										<span class="data-count-likes"><%- like_respuesta_comentario %></span>
+										<span class="data-count-likes"><%- contador_like %></span>
 									</a>
 								</li>
 								<li><span>&middot;</span></li>
@@ -642,7 +642,7 @@
 				<div class="medium-3 columns">
 					<ul class="right footer-box-icons post-icons-list">
 						<li>
-							<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+							<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 								<i class="icon icon-like"></i>
 								<span class="data-count-likes"><%- like_discucion %></span>
 							</a>
@@ -718,19 +718,19 @@
 						<li>
 							<span class="comment-content-post">
 								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="nickname-comment-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
-								<span>&middot; </span><%= texto_comentario_discucion %>
+								<span>&middot; </span><%= texto_comentario %>
 							<span>
 						</li>
 						<li>
 							<ul class="social-box-icons comment-icons-list">
 								<li>
-									<span class="light-text"><%- time_ago %></span>
+									<span class="light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("dddd, MMMM DD YYYY, h:mm:ss a") %></span>
 								</li>
 								<li><span>&middot;</span></li>
 								<li>
-									<a href="#" class="TPlikelink no-text-like" data-srcparams="" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+									<a href="#" class="TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 										<i class="icon icon-like"></i>
-										<span class="data-count-likes"><%- like_respuesta_comentario %></span>
+										<span class="data-count-likes"><%- contador_like %></span>
 									</a>
 								</li>
 								<li><span>&middot;</span></li>

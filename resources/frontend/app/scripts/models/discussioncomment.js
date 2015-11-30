@@ -11,20 +11,15 @@ app || (app = {});
 
     app.DiscussionCommentModel = Backbone.Model.extend({
 
-        idAttribute: 'codigo_comentario_discucion',
+        idAttribute: 'codigo_comentario',
         defaults: {
             'codigo_discucion': 0,
-            'codigo_usuario': 0,
-            'cor_codigo_comentario_discucion': 0,
-            'texto_comentario_discucion': '',
-            'clase_comentario_discucion': 0,
-            'time_ago': '',
+            'texto_comentario': '',
             'imagen_usuario': '',
             'nickname_usuario': '',
-            'contador_respuesta_comentario': 0,
-            'like_respuesta_comentario': 0,
-            'fecha_comentario_discucion': '',
-            'hora_comentario_discucion': '',
+            'contador_like': 0,            
+            'fecha_comentario': '',
+            'hora_comentario': '',
             'srcparams': ''
         }
     });
