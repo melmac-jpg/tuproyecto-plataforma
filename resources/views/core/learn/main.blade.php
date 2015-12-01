@@ -52,9 +52,10 @@
 						<img src="<%- imagen_curso %>" alt="<%- nombre_curso %>" />
 					</a>
 				<% }else{ %>
-					<a href="<%= Route.route('aprende.categoria.curso', {'type': type, 'category': url_categoria_curso, 'course': url_curso}) %>" title="<%- nombre_curso %>" class="mask-thumb">
+					<a href="<%= Route.route( inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso' , { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) %>" title="<%- nombre_curso %>" class="mask-thumb">
 						<img src="<%= imagen_curso %>" alt="<%= nombre_curso %>">
 					</a>
+
 				<% } %>
 			</div>
 			<div class="content-item-mask text-left">
@@ -63,9 +64,10 @@
 						<h5 class="title-item-mask"><%- nombre_corto_curso %></h5>
 					</a>
 				<% }else{ %>
-					<a href="<%= Route.route('aprende.categoria.curso', {'type': type, 'category': url_categoria_curso, 'course': url_curso}) %>">
+					<a href="<%= Route.route(inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': type, 'category': url_categoria_curso, 'course': url_curso}) %>  ">
 						<h5 class="title-item-mask"><%- nombre_corto_curso %></h5>
 					</a>
+
 				<% } %>
 
 			</div>

@@ -57,9 +57,12 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-            var _this = this;
-            
-            var attributes = this.model.toJSON();
+            var attributes = this.model.toJSON(),
+                _this = this;
+
+            if( _.isObject(this.parameters) && this.parameters.type !== undefined ){
+                attributes.type = this.parameters.type;
+            }
 
             this.$el.html( this.template(attributes) );
 
