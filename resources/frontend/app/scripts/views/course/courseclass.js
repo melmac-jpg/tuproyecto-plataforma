@@ -136,7 +136,7 @@ app || (app = {});
                 this.player = new MediaElementPlayer(this.$playerVideo[0], {
                     pluginPath: window.Misc.urlFull('js/vendor/'),
                     alwaysShowControls: true,
-                    features: ['playpause','progress','current','duration','tracks','volume','fullscreen'],
+                    features: ['playpause','volume','current','duration','progress','fullscreen'],
                     success: this.readyPlayer
                 });
             }
