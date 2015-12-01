@@ -10,7 +10,7 @@ use Input, Validator;
 
 use TuProyecto;
 
-use App\Estado;
+use App\Estado, App\TipoAdjunto;
 
 class AdjuntoCurso extends Model {
 	/**
@@ -27,25 +27,33 @@ class AdjuntoCurso extends Model {
 
 	public static function getAttachedCourse($course)
    	{
-   		$attachedCourse = [];
 		$query = AdjuntoCurso::query();
 		$query->select('adjunto_curso.codigo_adjunto','codigo_tipo_adjunto','direccion_adjunto','nombre_adjunto','codigo_curso', 'privacidad_adjunto','codigo_privacidad_contenido');
-    	$query->join('core.adjunto', 'adjunto_curso.codigo_adjunto', '=', 'adjunto.codigo_adjunto');
+
+		$query->join('core.adjunto', 'adjunto_curso.codigo_adjunto', '=', 'adjunto.codigo_adjunto');
     
 		$query->where('adjunto_curso.codigo_estado', '=', Estado::getState('active'));
+		$query->where('adjunto.codigo_tipo_adjunto', '=', TipoAdjunto::getTypeAttached('document'));
 	 	$query->where('adjunto_curso.codigo_curso', '=', $course);
  	
-		$query->orderBy('adjunto_curso.codigo_adjunto','desc');
+		$query->orderBy('adjunto_curso.codigo_adjunto','asc');
 
-        // Get posts
-		$data = $query->get();
+		// Get total posts
+		$total_entries = $query->get()->count();
+
+		// Get posts
+		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
 
 		if(count($data) > 0) {
 			foreach ($data as $attached) {
 				$attachedCourse[] = AdjuntoCurso::buildAttached($attached);
 			}
 		}
-   		return $attachedCourse;
+
+		$response = new \stdClass();
+		$response->total_entries = $total_entries;
+		$response->items = $attachedCourse;
+   		return $response;
    	}
 
    	/**

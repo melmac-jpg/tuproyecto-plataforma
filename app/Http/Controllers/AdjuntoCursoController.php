@@ -27,7 +27,7 @@ class AdjuntoCursoController extends Controller
      */
     public function index(Request $request)
     {
-        // if($request->ajax()) {
+        if($request->ajax()) {
             if($request->has('course')) {
                 $course = Curso::getCourseUrl($request->course);
                 if(!$course instanceof Curso) {
@@ -35,8 +35,8 @@ class AdjuntoCursoController extends Controller
                 }
                 return response()->json(AdjuntoCurso::getAttachedCourse($course->codigo_curso));
             }
-        // }
-        // abort(404);
+        }
+        abort(404);
     }
 
     /**

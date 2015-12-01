@@ -259,10 +259,7 @@
 									<input type="hidden" name="codigo_contenido" value="<%= codigo_contenido %>" />
 								{!! Form::close() !!}
 							</div>
-						@else
-							@include('public.unauth', array('message' => Lang::get('blog.unauth.comment')))
 						@endif
-
 						<section id="container-article-comments" class="wrapper-comments-list">
 							{{-- Render commnets template --}}
 						</section>
@@ -314,7 +311,7 @@
 				</div>
 			</div>
 		</div>
-
+		@if (Auth::check())
 		<div class="post-footer-box">
 			<div>
 				<div class="row">
@@ -338,6 +335,7 @@
 				</div>
 			</div>
 		</div>
+		@endif
 
 	</script>
 

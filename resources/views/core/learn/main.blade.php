@@ -278,7 +278,7 @@
 						<div class="small-6 columns">
 							<ul class="left inline-list-items controls-lecture">
 								<li>
-									<a href="#" title="Vover atras">
+									<a href="<%= Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) %>" title="Vover atras">
 										<i class="mdi mdi-chevron-double-left"></i>
 										Volver a
 									</a>
@@ -298,7 +298,7 @@
 						<div class="small-6 columns">
 							<ul class="left inline-list-items controls-lecture">
 								<li>
-									<a href="#" title="Vover atras" class="btn-control-lecture">
+									<a href="#" title="Vover atras" class="btn-control-lecture prev-video">
 										<i class="mdi mdi-skip-previous"></i>
 										Clase anterior
 									</a>
@@ -308,7 +308,7 @@
 						<div class="small-6 columns">
 							<ul class="right inline-list-items controls-lecture">
 								<li>
-									<a href="#" title="Vover atras" class="btn-control-lecture">
+									<a href="#" title="Vover atras" class="btn-control-lecture next-video">
 										Siguiente clase
 										<i class="mdi mdi-skip-next"></i>
 									</a>
@@ -344,7 +344,10 @@
 						</dl>
 					</div>
 					<div class="content" id="side-course-attachments">
-						<p>This is the second panel of the basic tab example. This is the second panel of the basic tab example.</p>
+						@include('public.noresults')
+						<ul id="course-attachments-wrap" class="list-separator list-ordering light-text no-bullet">
+							{{-- Render Attachments template --}}
+						</ul>
 					</div>
 					<div class="content" id="side-course-notes">
 						<p>This is the third panel of the basic tab example. This is the third panel of the basic tab example.</p>
@@ -417,7 +420,7 @@
 				<% _.each(adjuntos, function(adjunto) { %>
 				<li>
 					<% if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['pdf']) { %>
-						<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" class="link-to-theme-video" data-lecture="<%- adjunto.direccion_adjunto %>">
+						<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" class="" data-lecture="<%- adjunto.direccion_adjunto %>">
 							<span class="thumb-icon"><i class="mdi mdi-paperclip"></i></span>
 								<%= adjunto.nombre_adjunto %>
 						</a>
@@ -545,7 +548,7 @@
 		</section>
 
 	</div>
-@endif	
+@endif
 </script>
 
 {{-- comment Discussion template --}}
@@ -702,7 +705,7 @@
 		</section>
 
 	</div>
-@endif	
+@endif
 </script>
 
 {{-- comment Discussion Class template --}}
@@ -750,5 +753,14 @@
 
 <script type="text/template" id="discussion-confirm-hide-tpl">
 	<p>{{ Lang::get('learn.remove.discussion.confirm') }}</p>
+</script>
+
+
+{{-- Item attached course list --}}
+<script type="text/template" id="course-attached-list-tpl">
+	<a href="<%= direccion_adjunto %>" title="<%- nombre_adjunto %>" class="link-to-theme-video">
+		<span class="thumb-icon"><i class="mdi mdi-paperclip"></i></span>
+			<%= nombre_adjunto %>
+	</a>
 </script>
 @stop
