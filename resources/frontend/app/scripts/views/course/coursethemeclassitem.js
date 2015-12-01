@@ -44,7 +44,7 @@ app || (app = {});
             app.AppRouter.navigate( $linkVideo.attr('href'), {trigger: false} );
 
             var lectureVideo = this.getLecture(lecture);
-            this.model.collection.trigger('changeVideo', lectureVideo);
+            this.model.collection.trigger('changeVideo', lectureVideo, this.model);
         },
 
         /**

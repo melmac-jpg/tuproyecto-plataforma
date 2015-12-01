@@ -26,13 +26,13 @@
     "stellar": "~0.6.2",
     "sticky": "~1.0.1",
     "swfobject": "*",
-    "underscore": "~1.7.0",
     "wysiwyg.js": "wysiwygjs/wysiwyg.js",
     "videojs-youtube": "~2.0.3",
     "videojs-vimeo": "~1.0.2",
     "video.js": "5.0.0",
     "mediaelement": "~2.18.2",
-    "froogaloop": "~1.0.0"
+    "froogaloop": "~1.0.0",
+    "underscore": "~1.8.3"
   },
   "devDependencies": {}
 }

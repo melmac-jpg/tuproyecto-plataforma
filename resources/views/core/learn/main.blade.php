@@ -52,9 +52,10 @@
 						<img src="<%- imagen_curso %>" alt="<%- nombre_curso %>" />
 					</a>
 				<% }else{ %>
-					<a href="<%= Route.route('aprende.categoria.curso', {'type': type, 'category': url_categoria_curso, 'course': url_curso}) %>" title="<%- nombre_curso %>" class="mask-thumb">
+					<a href="<%= Route.route( inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso' , { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) %>" title="<%- nombre_curso %>" class="mask-thumb">
 						<img src="<%= imagen_curso %>" alt="<%= nombre_curso %>">
 					</a>
+
 				<% } %>
 			</div>
 			<div class="content-item-mask text-left">
@@ -63,9 +64,10 @@
 						<h5 class="title-item-mask"><%- nombre_corto_curso %></h5>
 					</a>
 				<% }else{ %>
-					<a href="<%= Route.route('aprende.categoria.curso', {'type': type, 'category': url_categoria_curso, 'course': url_curso}) %>">
+					<a href="<%= Route.route(inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': type, 'category': url_categoria_curso, 'course': url_curso}) %>  ">
 						<h5 class="title-item-mask"><%- nombre_corto_curso %></h5>
 					</a>
+
 				<% } %>
 
 			</div>
@@ -276,7 +278,7 @@
 						<div class="small-6 columns">
 							<ul class="left inline-list-items controls-lecture">
 								<li>
-									<a href="#" title="Vover atras">
+									<a href="<%= Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) %>" title="Vover atras">
 										<i class="mdi mdi-chevron-double-left"></i>
 										Volver a
 									</a>
@@ -296,7 +298,7 @@
 						<div class="small-6 columns">
 							<ul class="left inline-list-items controls-lecture">
 								<li>
-									<a href="#" title="Vover atras" class="btn-control-lecture">
+									<a href="#" title="Vover atras" class="btn-control-lecture prev-video">
 										<i class="mdi mdi-skip-previous"></i>
 										Clase anterior
 									</a>
@@ -306,7 +308,7 @@
 						<div class="small-6 columns">
 							<ul class="right inline-list-items controls-lecture">
 								<li>
-									<a href="#" title="Vover atras" class="btn-control-lecture">
+									<a href="#" title="Vover atras" class="btn-control-lecture next-video">
 										Siguiente clase
 										<i class="mdi mdi-skip-next"></i>
 									</a>
@@ -415,7 +417,7 @@
 				<% _.each(adjuntos, function(adjunto) { %>
 				<li>
 					<% if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['pdf']) { %>
-						<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" class="link-to-theme-video" data-lecture="<%- adjunto.direccion_adjunto %>">
+						<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" class="" data-lecture="<%- adjunto.direccion_adjunto %>">
 							<span class="thumb-icon"><i class="mdi mdi-paperclip"></i></span>
 								<%= adjunto.nombre_adjunto %>
 						</a>
@@ -543,7 +545,7 @@
 		</section>
 
 	</div>
-@endif	
+@endif
 </script>
 
 {{-- comment Discussion template --}}
@@ -700,7 +702,7 @@
 		</section>
 
 	</div>
-@endif	
+@endif
 </script>
 
 {{-- comment Discussion Class template --}}

@@ -15,10 +15,13 @@ app || (app = {});
         template: _.template( ($('#course-course-theme-lecture-tpl').html() || '') ),
         templatePlayer: _.template( ($('#course-lecture-video-tpl').html() || '') ),
         events: {
-
+            'click .prev-video': 'onPrevVideo',
+            'click .next-video': 'onNextVideo'
         },
         parameters: {},
         player: null,
+        currentTheme: {},
+        currentLecture: {},
 
         /**
         * Constructor Method
@@ -57,15 +60,19 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-
             var _this = this,
                 attributes = this.model.toJSON();
+
+            if( _.isObject(this.parameters) && this.parameters.type !== undefined ){
+                attributes.type = this.parameters.type;
+            }
 
             this.$el.html( this.template(attributes) );
 
             // initialize elements
             this.$themesCourse = this.$('#side-course-themes');
             this.$lectureVideo = this.$('#course-lecture-video');
+            this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
 
             // instance course themes
             this.courseThemeListView = new app.CourseThemeListView({
@@ -77,17 +84,17 @@ app || (app = {});
                 } 
             });
 
+            // fecth course themes
             this.courseThemeList.fetch({
                 data: { 'course': this.parameters.course, 'content': true, 'advance': true },
                 reset: true,
                 success: function (collection, resp, opts) {
                     var lecture = _this.courseThemeList.getLecture( _this.parameters.course, _this.parameters.theme, _this.parameters.lecture );
-                    _this.changeVideo(lecture);
+                    var model = _this.courseThemeList.findWhere( {'url_tema_curso': _this.parameters.theme} );
+
+                    _this.changeVideo(lecture, model);
                 }
             });
-
-            //Init Attributes
-            this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
 
             // intance of discussion view
             this.discussionListView = new app.DiscussionListView({
@@ -132,7 +139,7 @@ app || (app = {});
         * listener when select video
         * @param Object lecture
         */
-        changeVideo: function (lecture) {
+        changeVideo: function (lecture, model) {
 
             var srcVideo = lecture !== undefined ? lecture.direccion_adjunto + (lecture.includeparams || '') : '';
 
@@ -140,8 +147,6 @@ app || (app = {});
                 src: window.Misc.convertVideoEmbed( srcVideo, 'watch' ),
                 codigo_tipo_adjunto: lecture.codigo_tipo_adjunto
             };
-
-            console.log(attributes);
 
             // attributes.src = 'https://www.youtube.com/watch?v=ToWE4stiSC0';
             // attributes.codigo_tipo_adjunto = 2;
@@ -161,6 +166,9 @@ app || (app = {});
                     success: this.readyPlayer
                 });
             }
+
+            this.currentLecture = lecture;
+            this.currentTheme = model;
         },
 
         /**
@@ -176,6 +184,71 @@ app || (app = {});
             }, false);*/
 
             media.play();
+        },
+
+        /**
+        *
+        */
+        onPrevVideo: function (e) {
+            e.preventDefault();
+
+        },
+
+        /**
+        * next video
+        */
+        onNextVideo: function (e) {
+            if( e !== undefined )
+                e.preventDefault();
+
+            var oldLecture = this.currentLecture,
+                nextLecture = null,
+                oldTheme = this.currentTheme,
+                nextTheme = null;
+
+            // select next video of theme
+            if( !(_.isEmpty(this.currentTheme) && _.isEmpty(this.currentLecture)) ) {
+
+                oldLecture = _.findWhere(this.currentTheme.get('adjuntos'), {url_adjunto: this.currentLecture.url_adjunto});
+                nextLecture = this.currentTheme.get('adjuntos')[ _.indexOf(this.currentTheme.get('adjuntos'), oldLecture) + 1 ];
+            }
+
+            // select next theme, whenever theme does not have more next video
+            if( _.isUndefined(nextLecture) ) {
+                nextTheme = this.courseThemeList.at( this.courseThemeList.indexOf(this.currentTheme) + 1 );
+
+                if( _.isArray(nextTheme.get('adjuntos')) && nextTheme.get('adjuntos').length ){
+
+                    nextLecture = nextTheme.get('adjuntos')[0];
+
+                    if( _.findIndex(window._tp.inDocs, _.findKey(window._tp.getTypeAttached, nextLecture['codigo_tipo_adjunto'])) != -1 ) {
+
+                        this.changeVideo( nextLecture, nextTheme );
+
+                        app.AppRouter.navigate( Route.route('aprende.curso.tema.clase', {'type': this.parameters.type, 'category': this.model.get('url_categoria_curso'), 'course': this.model.get('url_curso'), 'theme': nextTheme.get('url_tema_curso'), 'class': nextLecture.url_adjunto}), {trigger: false} );
+
+                    }else {
+                        
+                        this.currentLecture = nextLecture;
+                        this.currentTheme = nextTheme;
+                        this.onNextVideo();
+                    }
+                }
+
+            }else {
+
+                if( _.findIndex(window._tp.inDocs, _.findKey(window._tp.getTypeAttached, nextLecture['codigo_tipo_adjunto'])) != -1 ) {
+
+                    this.changeVideo(nextLecture, oldTheme);
+
+                    app.AppRouter.navigate( Route.route('aprende.curso.tema.clase', {'type': this.parameters.type, 'category': this.model.get('url_categoria_curso'), 'course': this.model.get('url_curso'), 'theme': oldTheme.get('url_tema_curso'), 'class': nextLecture.url_adjunto}), {trigger: false} );
+
+                }else {
+                    this.currentLecture = nextLecture;
+                    this.currentTheme = oldTheme;
+                    this.onNextVideo();
+                }
+            }
         }
    });
 

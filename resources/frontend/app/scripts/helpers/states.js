@@ -55,5 +55,26 @@ window._tp = {
         'flash': 3,
         'vimeo': 4,
         'html': 5
-    }
+    },
+
+    inDocs: [
+        'pdf',
+        'doc',
+        'docx',
+        'xls',
+        'xlsx'
+    ],
+
+    inVideos: [
+        'swf',
+        'flash',
+        'youtube',
+        'vimeo',
+        'html',
+        'mp4',
+        'webm',
+        'ogg',
+        '3gp',
+        'flv'
+    ]
 };
