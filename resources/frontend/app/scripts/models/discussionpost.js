@@ -24,34 +24,9 @@ app || (app = {});
             'nickname_usuario': '',
             'imagen_usuario': '',
             'nombre_usuario': '',
-            'time_ago': ''
-        },
-
-        /**
-        * Constructor Method
-        * @param Object attrs, model attributes
-        * @param Object opts, model options
-        */
-        initialize: function(attrs, opts){
-            //Init attributes
-
-            //Events Listener
-        },
-
-        /**
-        * validate attributes model in the change
-        * @param Object attrs. modified attributes model
-        */
-        validate: function (attrs) {
-            
-            // var error = new Error();
-
-            // if( !attrs.texto_muro.length ){
-            //     error.message = "campo vació";
-            //     return error;
-            // }
+            'time_ago': '',
+            'srcparams': '',
         }
-
     });
 
 })(this, this.document);

@@ -15,7 +15,7 @@ app || (app = {});
         className: 'user-comment',
         template: _.template( ($('#comment-discussion-tpl').html() || '') ),
         events: {
-            // 'click .comment-icons-list .show-user-likes': 'onShowUserLikes'
+            'click .comment-icons-list .show-user-likes': 'onShowUserLikes'
         },
 
         /**
@@ -23,8 +23,9 @@ app || (app = {});
         */
         initialize : function(){
             //Init Attributes
-            // this.likeList = new window.app.LikeList();
-            // this.$modalBase = $('#modal-base-tp');
+            this.likeList = new window.app.LikeList();
+            this.$modalBase = $('#modal-base-tp');
+
             this.configAlert = {
                 'wrapper': '#main-wrap',
                 'closeTime': 6000,
@@ -47,18 +48,18 @@ app || (app = {});
             this.$el.html( this.template(attributes) );
 
             //Initialize Reference to elements
-            // this.$likeLink = this.$('.TPlikelink');
-            // this.$countLikes = this.$('.data-count-likes');
+            this.$likeLink = this.$('.TPlikelink');
+            this.$countLikes = this.$('.data-count-likes');
             
-            // //to render like link for post
-            // this.likeLinkView = new window.app.LikeView({
-            //     el: this.$likeLink,
-            //     collection: this.likeList,
-            //     attributes: {
-            //         'data-srcparams': this.model.get('srcparams')
-            //     }
-            // });
-            // this.likeLinkView.$countLikes = this.$countLikes;
+            //to render like link for post
+            this.likeLinkView = new window.app.LikeView({
+                el: this.$likeLink,
+                collection: this.likeList,
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
+            this.likeLinkView.$countLikes = this.$countLikes;
 
             return this;
         },
@@ -131,26 +132,25 @@ app || (app = {});
                     }
                 })(this.configAlert, resp, $formComment)
             });
-        }
-        // ,
+        },
 
         /**
         * show user likes
         */
-        // onShowUserLikes: function (e) {
-        //     e.preventDefault();
+        onShowUserLikes: function (e) {
+            e.preventDefault();
 
-        //     // to render view user likes
-        //     this.viewUserLikes = new window.app.UserLikesListView({
-        //         attributes: {
-        //             'data-srcparams': this.model.get('srcparams')
-        //         }
-        //     });
-        //     this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
-        //     this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
+            // to render view user likes
+            this.viewUserLikes = new window.app.UserLikesListView({
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
+            this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
+            this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
 
-        //     this.$modalBase.foundation('reveal','open');
-        // }
+            this.$modalBase.foundation('reveal','open');
+        }
     });
 
 })(jQuery, this, this.document);

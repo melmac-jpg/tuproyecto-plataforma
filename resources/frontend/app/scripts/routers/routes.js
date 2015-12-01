@@ -647,8 +647,13 @@ app || (app = {});
                     type: type
                 };
 
-                this.courseClassView = new app.CourseClassView({ parameters: parameters });
-                this.courseClassView.render();
+                this.courseModel = new app.CourseModel();
+                this.courseModel.idAttribute = 'url_curso';
+                this.courseModel.set( {'url_curso': course}, {'silent':true} );
+
+                this.courseModel.fetch();
+                
+                this.courseClassView = new app.CourseClassView({ model: this.courseModel, parameters: parameters });
             }
         },
 

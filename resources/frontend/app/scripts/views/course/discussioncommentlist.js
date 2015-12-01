@@ -14,11 +14,20 @@ app || (app = {});
         className: 'comments-discussion-list',
         events: {
         },
+        attributes: {
+            viewDiscussionComment: ''
+        },
 
         /**
         * Constructor Method
         */
-        initialize : function(){
+        initialize : function(opts){
+
+            // Extend options parameters
+            if( _.isObject(opts.attributes) ){
+                _.extend(this.attributes, opts.attributes);
+            }
+            
             //Init Attributes
             this.$spinnerComments = $('<div>').attr('id','spinner-load-comments');
 
@@ -45,7 +54,7 @@ app || (app = {});
         */
         addOne: function (commentDiscussionModel) {
             
-            var view = new app.DiscussionCommentView( {model: commentDiscussionModel} );
+            var view = new app[this.attributes['viewDiscussionComment']]( {model: commentDiscussionModel} );
             this.$el.prepend( view.render().el );
         },
 

@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 use TuProyecto;
 use DB, Log, Auth, Lang, Input;
 
-use App\ComentarioDiscusion, App\Estado, App\Discusion;
+use App\ComentarioDiscusion, App\Estado, App\Discusion, App\Comentario;
 
 class ComentarioDiscusionController extends Controller
 {
@@ -79,18 +79,23 @@ class ComentarioDiscusionController extends Controller
 
                 DB::beginTransaction();
                 try {
-                    // Discusion
-                    $commentDiscussion->fill($data);
-                    $commentDiscussion->codigo_discucion = $discussion->codigo_discucion;
-                    $commentDiscussion->codigo_estado = Estado::getState('active');
-                    $commentDiscussion->codigo_usuario = Auth::user()->codigo_usuario;
-                    $commentDiscussion->clase_comentario_discucion = ComentarioDiscusion::getCommentDiscussion('father');
-                    $commentDiscussion->fecha_comentario_discucion = date('Y-m-d');
-                    $commentDiscussion->hora_comentario_discucion = date('H:i:s');
 
+                    // Discusion
+                    $comentario = new Comentario;
+                    $comentario->texto_comentario = $request->texto_comentario_discucion;
+                    $comentario->codigo_usuario = Auth::user()->codigo_usuario;
+                    $comentario->fecha_comentario = date('Y-m-d');
+                    $comentario->hora_comentario = date('H:i:s');
+                    $comentario->save();
+
+                    // Comment discusion
+                    $commentDiscussion->codigo_discucion = $discussion->codigo_discucion;
+                    $commentDiscussion->codigo_comentario = $comentario->codigo_comentario;
+                    $commentDiscussion->codigo_estado = Estado::getState('active');
                     $commentDiscussion->save();
+
                     // Prepare response
-                    $response = ComentarioDiscusion::buildComment(ComentarioDiscusion::getComment($commentDiscussion->codigo_discucion, $commentDiscussion->codigo_comentario_discucion));
+                    $response = ComentarioDiscusion::buildComment(ComentarioDiscusion::getComment($commentDiscussion->codigo_discucion, $commentDiscussion->codigo_comentario));
                     $response->success = true;
 
                     // Commit Transaction
@@ -102,7 +107,7 @@ class ComentarioDiscusionController extends Controller
                     return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
                 }
             }
-            return response()->json(['success' => false, 'errors' => $discussion->errors]);
+            return response()->json(['success' => false, 'errors' => $commentDiscussion->errors]);
         }
         abort(404);
     }

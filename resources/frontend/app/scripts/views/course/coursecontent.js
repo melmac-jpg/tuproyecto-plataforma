@@ -59,7 +59,9 @@ app || (app = {});
                 el: this.$wrapperDiscussion,
                 collection: this.discussionPostList,
                 parameters: {
-                    'course': this.model.get('url_curso')
+                    'course': this.model.get('url_curso'),
+                    'viewDiscussion': 'DiscussionPostView',
+                    'viewDiscussionComment': 'DiscussionCommentView'
                 }
             });
 

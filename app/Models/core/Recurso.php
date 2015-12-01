@@ -28,6 +28,8 @@ class Recurso extends Model {
 		    case 'proyectos.comentario': return 8;
 		    case 'blog.gestion': return 9;
 		    case 'blog.comentario': return 10;
+		    case 'discusion.gestion': return 11;
+		    case 'discusion.comentario': return 12;
 			default: return 'Not resource identified';
 		endswitch;
     }

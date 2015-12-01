@@ -17,24 +17,16 @@ class ComentarioDiscusion extends Model
 	 */
 	protected $table = 'core.comentario_discucion';
 
-	protected $primaryKey = 'codigo_comentario_discucion';
+	public $incrementing = false;
 
 	public $timestamps = false;
 
 	protected $fillable = ['texto_comentario_discucion'];
 
-    public static function getCommentDiscussion($class) {
-	    switch ($class):
-	        case 'father': return 1;
-	        case 'child': return 2;
-	        default: return 'Not class identified';
-	    endswitch;
-    }
-
 	public function isValid($data)
     {
         $rules = array(
-            'texto_comentario_discucion' => 'required|string|words:1,200'
+            'texto_comentario_discucion' => 'required|string'
         );
 
      	$validator = Validator::make($data, $rules);
@@ -48,12 +40,12 @@ class ComentarioDiscusion extends Model
 	public static function getComment($codigo_discusion, $codigo_comentario)
    	{
    		$query = ComentarioDiscusion::query();
-   		$query ->select('discucion.codigo_discucion','discucion.texto_discucion','discucion.contador_comentarios_discucion','comentario_discucion.codigo_comentario_discucion','comentario_discucion.texto_comentario_discucion', 'comentario_discucion.clase_comentario_discucion','comentario_discucion.fecha_comentario_discucion', 'comentario_discucion.hora_comentario_discucion', 'comentario_discucion.like_respuesta_comentario','comentario_discucion.contador_respuesta_comentario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'usuario.imagen_usuario', 'usuario.nickname_usuario');
-   		$query ->join('core.discucion', 'comentario_discucion.codigo_discucion', '=', 'discucion.codigo_discucion');
-		$query ->join('seguridad.usuario', 'comentario_discucion.codigo_usuario', '=', 'usuario.codigo_usuario');
-		$query ->where('comentario_discucion.codigo_estado', Estado::getState('active'));
-		$query ->where('comentario_discucion.codigo_discucion', $codigo_discusion);
-		$query ->where('comentario_discucion.codigo_comentario_discucion', $codigo_comentario);
+   		$query->select('comentario_discucion.codigo_comentario', 'comentario_discucion.codigo_discucion', 'comentario.texto_comentario', 'comentario.fecha_comentario', 'comentario.hora_comentario', 'comentario.contador_like', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'usuario.imagen_usuario', 'usuario.nickname_usuario');
+		$query->join('core.comentario', 'comentario_discucion.codigo_comentario', '=', 'comentario.codigo_comentario');
+   		$query->join('seguridad.usuario', 'comentario.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->where('comentario_discucion.codigo_estado', Estado::getState('active'));
+		$query->where('comentario_discucion.codigo_discucion', $codigo_discusion);
+		$query->where('comentario_discucion.codigo_comentario', $codigo_comentario);
 		return $query->first();
    	}
 
@@ -64,17 +56,18 @@ class ComentarioDiscusion extends Model
    	{
 		$object = new \stdClass();
 		$object->codigo_discucion = $comment->codigo_discucion;
-		$object->codigo_comentario_discucion = $comment->codigo_comentario_discucion;
-		$object->texto_comentario_discucion = $comment->texto_comentario_discucion;
-		$object->time_ago = TuProyecto::timeAgo($comment->fecha_comentario_discucion, $comment->hora_comentario_discucion);
-		$object->nombre_usuario = $comment->nombre_usuario;
+		$object->codigo_comentario = $comment->codigo_comentario;
+		$object->texto_comentario = $comment->texto_comentario;
+
 		$object->imagen_usuario = $comment->imagen_usuario;
 		$object->nickname_usuario = $comment->nickname_usuario;
-		$object->contador_respuesta_comentario = $comment->contador_respuesta_comentario;
-		$object->like_respuesta_comentario = $comment->like_respuesta_comentario;
+		$object->contador_like = $comment->contador_like;
+
+		$object->fecha_comentario = $comment->fecha_comentario;
+		$object->hora_comentario = $comment->hora_comentario;
 
 		// Secure srcparams
-		// $object->srcparams = TuProyecto::encryptSrcParams([$comment->codigo_comentario, Recurso::getResource('muro.comentario')]);
+		$object->srcparams = TuProyecto::encryptSrcParams([$comment->codigo_comentario, Recurso::getResource('discusion.comentario')]);
 		return $object;
    	}
 
