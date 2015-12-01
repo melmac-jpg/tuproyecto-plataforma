@@ -66,6 +66,15 @@ $mediaelementplayer-path-sprite: '../img/mediaelement' !default;
 		}
 		height: rem-calc(45);
 
+		div {
+			font: {
+				family: $font-family-sanfrancisco;
+				size: rem-calc(12);
+				weight: $font-weight-normal;
+			}
+			line-height: rem-calc(18);
+		}
+
 		> * {
 			// display: table-cell !important;
 			// vertical-align: top;
@@ -74,7 +83,8 @@ $mediaelementplayer-path-sprite: '../img/mediaelement' !default;
 
 		.#{$mediaelementplayer-prefix}-button {
 			width: rem-calc(45);
-			height: rem-calc(45);
+			height: rem-calc(40);
+
 			button {
 				// background-image: url(#{$mediaelementplayer-path-sprite}/controls.png);
 				background-image: none;
@@ -129,6 +139,22 @@ $mediaelementplayer-path-sprite: '../img/mediaelement' !default;
 						}
 					}
 				}
+
+				// button {
+				// 	position: relative;
+				// 	display: block;
+				// 	float: left;
+				// }
+
+				// .#{$mediaelementplayer-prefix}-volume-slider {
+				// 	position: relative;
+				// 	display: block;
+				// 	float: left;
+				// 	@include rotate(90deg);
+
+				// 	> div {
+				// 	}
+				// }
 			}
 
 			&.#{$mediaelementplayer-prefix}-fullscreen-button {
@@ -141,11 +167,13 @@ $mediaelementplayer-path-sprite: '../img/mediaelement' !default;
 				}
 			}
 		}
-
+		
+		// current and duration time
 		.#{$mediaelementplayer-prefix}-time {
-			width: 65px !important;
+			width: auto !important;
 		}
 
+		// progress bar player
 		.#{$mediaelementplayer-prefix}-time-rail {
 			position: absolute;
 			top: 0px;
@@ -155,13 +183,32 @@ $mediaelementplayer-path-sprite: '../img/mediaelement' !default;
 			padding: {
 				top: 0px;
 			}
-
+			
 			.#{$mediaelementplayer-prefix}-time-slider {
-				@include border-radius(0px);
 				margin: 0px;
-				background: gray;
+				background: $aluminum;
 				width: 100% !important;
-				height: 1px;
+				@include border-radius(0px);
+				height: 2px;
+
+				> span:not(.#{$mediaelementplayer-prefix}-time-float) {
+					@include border-radius(0px);
+					height: 2px;
+				}
+
+				&:hover {
+					height: 4px;
+					> span:not(.#{$mediaelementplayer-prefix}-time-float) {
+						height: 4px;
+					}
+				}
+
+				.#{$mediaelementplayer-prefix}-time-current {
+					background: $white;
+				}
+
+				.#{$mediaelementplayer-prefix}-time-loaded {
+				}
 			}
 		}
 	}

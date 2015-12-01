@@ -57,9 +57,9 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-            var _this = this;
-            
-            var attributes = this.model.toJSON();
+
+            var _this = this,
+                attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );
 
@@ -79,7 +79,11 @@ app || (app = {});
 
             this.courseThemeList.fetch({
                 data: { 'course': this.parameters.course, 'content': true, 'advance': true },
-                reset: true
+                reset: true,
+                success: function (collection, resp, opts) {
+                    var lecture = _this.courseThemeList.getLecture( _this.parameters.course, _this.parameters.theme, _this.parameters.lecture );
+                    _this.changeVideo(lecture);
+                }
             });
 
             //Init Attributes
