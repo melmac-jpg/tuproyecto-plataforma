@@ -7,19 +7,166 @@
 // variables
 // 
 $mediaelementplayer-prefix: "mejs" !default;
-$mediaelement-path-sprite: '../img/mediaelement' !default;
+$mediaelementplayer-path-sprite: '../img/mediaelement' !default;
 
-// Styles for mediaelement.js player
-// ---------------------------------
-.#{$mediaelementplayer-prefix}-controls {
 
-	.#{$mediaelementplayer-prefix}-button {
-		button {
-			background-image: url(#{$mediaelement-path-sprite}/controls.png);
-		}
+.flex-player {
+	position: relative;
+	overflow: hidden;
+
+	iframe,
+	object,
+	embed,
+	video {
+		width: 100%;
+		height: 100%;
 	}
 }
 
-.#{$mediaelementplayer-prefix}-overlay-button {
-	background-image: url(#{$mediaelement-path-sprite}/bigplay.png);
+// Styles for mediaelement.js player
+// ---------------------------------
+// container mediaelement
+.#{$mediaelementplayer-prefix}-container {
+
+	.#{$mediaelementplayer-prefix}-mediaelement {
+		
+		iframe,
+		object,
+		embed,
+		video {
+			width: 100%;
+			height: 100%;
+		}
+
+		.me-plugin {
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	.flex-player & {
+		width: 100% !important;
+		height: 100% !important;
+
+		.#{$mediaelementplayer-prefix}-layers {
+			.#{$mediaelementplayer-prefix}-layer {
+				width: 100% !important;
+				height: 100% !important;
+			}
+		}
+	}
+
+	// controls mediaelement player
+	.#{$mediaelementplayer-prefix}-controls {
+		// display: table;
+		// width: 100%;
+
+		padding: {
+			top: rem-calc(5);
+		}
+		height: rem-calc(45);
+
+		> * {
+			// display: table-cell !important;
+			// vertical-align: top;
+			// float: none !important;
+		}
+
+		.#{$mediaelementplayer-prefix}-button {
+			width: rem-calc(45);
+			height: rem-calc(45);
+			button {
+				// background-image: url(#{$mediaelementplayer-path-sprite}/controls.png);
+				background-image: none;
+				@extend .#{$mdi-css-prefix};
+				font-size: rem-calc(25);
+				width: rem-calc(25);
+				height: rem-calc(25);
+			}
+			
+			// pause and play button
+			&.#{$mediaelementplayer-prefix}-playpause-button {
+
+				button {
+					background-image: none;
+				}
+
+				&.#{$mediaelementplayer-prefix}-play {
+					button {
+						&:before {
+							content: mdi('play');
+						}
+					}
+				}
+
+				&.#{$mediaelementplayer-prefix}-pause {
+					button {
+						&:before {
+							content: mdi('pause');
+						}
+					}
+				}
+			}
+		
+			// volume button
+			&.#{$mediaelementplayer-prefix}-volume-button {
+				button {
+					background-image: none;
+				}
+
+				&.#{$mediaelementplayer-prefix}-mute {
+					button {
+						&:before {
+							content: mdi('volume-high');
+						}
+					}
+				}
+
+				&.#{$mediaelementplayer-prefix}-unmute {
+					button {
+						&:before {
+							content: mdi('volume-low');
+						}
+					}
+				}
+			}
+
+			&.#{$mediaelementplayer-prefix}-fullscreen-button {
+				float: right;
+				button {
+					background-image: none;
+					&:before {
+						content: mdi('fullscreen');
+					}
+				}
+			}
+		}
+
+		.#{$mediaelementplayer-prefix}-time {
+			width: 65px !important;
+		}
+
+		.#{$mediaelementplayer-prefix}-time-rail {
+			position: absolute;
+			top: 0px;
+			left: 0px;
+			width: 100% !important;
+			height: auto;
+			padding: {
+				top: 0px;
+			}
+
+			.#{$mediaelementplayer-prefix}-time-slider {
+				@include border-radius(0px);
+				margin: 0px;
+				background: gray;
+				width: 100% !important;
+				height: 1px;
+			}
+		}
+	}
+
+	.#{$mediaelementplayer-prefix}-overlay-button {
+		background-image: url(#{$mediaelementplayer-path-sprite}/bigplay.png);
+	}
 }

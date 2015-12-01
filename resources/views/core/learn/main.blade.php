@@ -232,7 +232,7 @@
 						<ul id="discussion-posts-wrap" class="list-separator list-ordering light-text no-bullet">
 							{{-- Render Tasks template --}}
 						</ul>
-					</div>		
+					</div>
 				</div>
 			</div>
 		</div>
@@ -276,7 +276,7 @@
 				<div class="top-lecture-player">
 					<div class="row full-width">
 						<div class="small-6 columns">
-							<ul class="left inline-list-items">
+							<ul class="left inline-list-items controls-lecture">
 								<li>
 									<a href="#" title="Vover atras">
 										<i class="mdi mdi-chevron-double-left"></i>
@@ -290,7 +290,7 @@
 						</div>
 					</div>
 				</div>
-				<div id="course-lecture-video" class="">
+				<div id="course-lecture-video" class="flex-player">
 					{{-- Render course lecture video--}}
 				</div>
 				<div class="bottom-lecture-player">
