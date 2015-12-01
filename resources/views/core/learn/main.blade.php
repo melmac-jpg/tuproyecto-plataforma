@@ -230,7 +230,7 @@
 						<ul id="discussion-posts-wrap" class="list-separator list-ordering light-text no-bullet">
 							{{-- Render Tasks template --}}
 						</ul>
-					</div>		
+					</div>
 				</div>
 			</div>
 		</div>
@@ -274,9 +274,9 @@
 				<div class="top-lecture-player">
 					<div class="row full-width">
 						<div class="small-6 columns">
-							<ul class="left inline-list-items">
+							<ul class="left inline-list-items controls-lecture">
 								<li>
-									<a href="#" title="Vover atras">
+									<a href="<%= Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) %>" title="Vover atras">
 										<i class="mdi mdi-chevron-double-left"></i>
 										Volver a
 									</a>
@@ -288,7 +288,7 @@
 						</div>
 					</div>
 				</div>
-				<div id="course-lecture-video" class="">
+				<div id="course-lecture-video" class="flex-player">
 					{{-- Render course lecture video--}}
 				</div>
 				<div class="bottom-lecture-player">

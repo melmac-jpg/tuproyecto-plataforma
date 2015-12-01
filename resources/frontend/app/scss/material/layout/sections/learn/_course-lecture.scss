@@ -14,7 +14,9 @@
 		overflow: hidden;
 
 		.course-lecture-main {
-
+			position: relative;
+			top: 0px;
+			left: 0px;
 		}
 		
 		// side menu of course lecture
@@ -55,8 +57,33 @@
 		}
 
 		.top-lecture-player, .bottom-lecture-player {
+			position: absolute;
+			left: 0px;
 			background-color: $oil;
-			padding: rem-calc(14 5);
+			padding: rem-calc(0 5);
+			width: 100%;
+			height: rem-calc(50);
+		}
+
+		.top-lecture-player {
+			top: 0px;
+		}
+		.bottom-lecture-player {
+			bottom: 0px;
+
+			.controls-lecture {
+				line-height: rem-calc(50);
+				height: rem-calc(50);
+			}
+		}
+		#course-lecture-video {
+			position: absolute;
+			top: rem-calc(50);
+			left: 0px;
+			bottom: rem-calc(50);
+			width: 100%;
+			height: auto;
+			overflow: hidden;
 		}
 
 		.controls-lecture {
