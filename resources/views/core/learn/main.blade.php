@@ -350,7 +350,20 @@
 						</ul>
 					</div>
 					<div class="content" id="side-course-notes">
-						<p>This is the third panel of the basic tab example. This is the third panel of the basic tab example.</p>
+						<h5 class="dark-text">Notas</h5>
+						{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-note-course') ) !!}
+							<div class="textarea-post wysiwyg-mentoring-comment clearfix">
+								<textarea placeholder="Nueva nota" required="required" name="texto_nota_usuario" id="texto_nota_usuario" cols="50" rows="3" pattern="max_char_textarea" class="wysiwyg-single">
+								</textarea>
+								<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+								<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Guardar</button>
+							</div>
+							<input type="hidden" name="codigo_curso" value="<%= codigo_curso %>" />
+						{!! Form::close() !!}
+						@include('public.noresults')
+						<ul id="notes-posts-wrap" class="list-separator list-ordering light-text no-bullet">
+							{{-- Render Tasks template --}}
+						</ul>
 					</div>
 					<div class="content" id="wrapper-posts-discussion">
 						<h5 class="dark-text">Discusiones</h5>
@@ -763,4 +776,25 @@
 			<%= nombre_adjunto %>
 	</a>
 </script>
+
+
+{{-- post Notes User template --}}
+<script type="text/template" id="note-post-tpl">
+	@if (Auth::check())
+		<a href="#" class="close content-close note-post-hide" title="Remover Nota">×</a>
+		{{-- post content box --}}
+		<div class="post-content-box">
+			<div class="row">
+				<div class="medium-12 columns">
+					<div class="text-description-post container-more"><%= texto_nota_usuario %></div>
+				</div>
+			</div>
+		</div>
+	@endif
+</script>
+
+<script type="text/template" id="note-confirm-hide-tpl">
+	<p>{{ Lang::get('learn.remove.note.confirm') }}</p>
+</script>
+
 @stop

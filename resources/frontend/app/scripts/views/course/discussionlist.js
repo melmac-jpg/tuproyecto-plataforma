@@ -166,7 +166,7 @@ app || (app = {});
         * load more posts
         */
         onLoadMore: function (e) {
-
+            
             e.preventDefault();
             var _this = this;
 

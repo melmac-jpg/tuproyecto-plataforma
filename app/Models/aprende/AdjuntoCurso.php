@@ -44,6 +44,7 @@ class AdjuntoCurso extends Model {
 		// Get posts
 		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
 
+		$attachedCourse = [];
 		if(count($data) > 0) {
 			foreach ($data as $attached) {
 				$attachedCourse[] = AdjuntoCurso::buildAttached($attached);
