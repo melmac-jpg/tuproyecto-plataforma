@@ -176,7 +176,7 @@ app || (app = {});
         */
         readyPlayer: function (media, element) {
             // 'https://img.youtube.com/vi/' + this.url.videoId + '/maxresdefault.jpg';
-            console.log("player::", media, element);
+            // console.log("player::", media, element);
 
            /* media.addEventListener('timeupdate', function(e) {
                 // console.log(media);
@@ -192,63 +192,97 @@ app || (app = {});
         onPrevVideo: function (e) {
             e.preventDefault();
 
+            this.swapVideo('prev');
         },
 
         /**
         * next video
         */
         onNextVideo: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            e.preventDefault();
+
+            this.swapVideo('next');
+        },
+
+        /**
+        * swap video lecture
+        * @param String direction
+        */
+        swapVideo: function (direction) {
+
+            direction || (direction = 'next');
 
             var oldLecture = this.currentLecture,
                 nextLecture = null,
                 oldTheme = this.currentTheme,
-                nextTheme = null;
+                nextTheme = null,
+                inDoc = null,
+                count = direction == 'prev'? -1 : 1;
 
             // select next video of theme
             if( !(_.isEmpty(this.currentTheme) && _.isEmpty(this.currentLecture)) ) {
 
                 oldLecture = _.findWhere(this.currentTheme.get('adjuntos'), {url_adjunto: this.currentLecture.url_adjunto});
-                nextLecture = this.currentTheme.get('adjuntos')[ _.indexOf(this.currentTheme.get('adjuntos'), oldLecture) + 1 ];
+                nextLecture = this.currentTheme.get('adjuntos')[ _.indexOf(this.currentTheme.get('adjuntos'), oldLecture) + count ];
             }
 
             // select next theme, whenever theme does not have more next video
             if( _.isUndefined(nextLecture) ) {
-                nextTheme = this.courseThemeList.at( this.courseThemeList.indexOf(this.currentTheme) + 1 );
+                nextTheme = this.courseThemeList.at( this.courseThemeList.indexOf(this.currentTheme) + count );
 
-                if( _.isArray(nextTheme.get('adjuntos')) && nextTheme.get('adjuntos').length ){
+                if( nextTheme !== undefined && _.isArray(nextTheme.get('adjuntos')) && nextTheme.get('adjuntos').length ){
 
-                    nextLecture = nextTheme.get('adjuntos')[0];
+                    nextLecture = direction == 'prev' ? _.last(nextTheme.get('adjuntos')) : _.first(nextTheme.get('adjuntos'));
 
-                    if( _.findIndex(window._tp.inDocs, _.findKey(window._tp.getTypeAttached, nextLecture['codigo_tipo_adjunto'])) != -1 ) {
+                    inDoc = this.lectureInDoc( nextLecture['codigo_tipo_adjunto'] );
 
-                        this.changeVideo( nextLecture, nextTheme );
-
-                        app.AppRouter.navigate( Route.route('aprende.curso.tema.clase', {'type': this.parameters.type, 'category': this.model.get('url_categoria_curso'), 'course': this.model.get('url_curso'), 'theme': nextTheme.get('url_tema_curso'), 'class': nextLecture.url_adjunto}), {trigger: false} );
-
-                    }else {
+                    if( inDoc != -1 ) {
                         
                         this.currentLecture = nextLecture;
                         this.currentTheme = nextTheme;
-                        this.onNextVideo();
+                        this.swapVideo(direction);
+
+                    }else {
+                        this.changeVideo( nextLecture, nextTheme );
+
+                        app.AppRouter.navigate( Route.route('aprende.curso.tema.clase', {'type': this.parameters.type, 'category': this.model.get('url_categoria_curso'), 'course': this.model.get('url_curso'), 'theme': nextTheme.get('url_tema_curso'), 'class': nextLecture.url_adjunto}), {trigger: false} );
                     }
                 }
 
             }else {
 
-                if( _.findIndex(window._tp.inDocs, _.findKey(window._tp.getTypeAttached, nextLecture['codigo_tipo_adjunto'])) != -1 ) {
+                inDoc = this.lectureInDoc( nextLecture['codigo_tipo_adjunto'] );
 
+                if( inDoc != -1 ) {
+
+                    this.currentLecture = nextLecture;
+                    this.currentTheme = oldTheme;
+                    this.swapVideo(direction);
+
+                }else {
                     this.changeVideo(nextLecture, oldTheme);
 
                     app.AppRouter.navigate( Route.route('aprende.curso.tema.clase', {'type': this.parameters.type, 'category': this.model.get('url_categoria_curso'), 'course': this.model.get('url_curso'), 'theme': oldTheme.get('url_tema_curso'), 'class': nextLecture.url_adjunto}), {trigger: false} );
-
-                }else {
-                    this.currentLecture = nextLecture;
-                    this.currentTheme = oldTheme;
-                    this.onNextVideo();
                 }
             }
+        },
+
+        /**
+        * validate type file of attached
+        * @param Numeric cod_type_attached
+        */
+        lectureInDoc: function (cod_type_attached) {
+
+            var inDoc = _.findIndex(window._tp.inDocs, function (value, index, list) {
+
+                var typeFile = _.findKey(window._tp.getTypeAttached, function (v, k, o) {
+                    return v == cod_type_attached;
+                });
+
+                return typeFile == value;
+            });
+
+            return inDoc;
         }
    });
 
