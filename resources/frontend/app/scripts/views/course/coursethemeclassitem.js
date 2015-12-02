@@ -12,7 +12,7 @@ app || (app = {});
     app.CourseThemeClassItemView = app.CourseThemeBase.extend({
 
         tagName: 'dd',
-        className: 'accordion-navigation-theme',
+        className: '.accordion-navigation-theme .ordering',
         template: _.template( ($('#course-theme-class-item-list-tpl').html() || '') ),
         events: {
         	'click .link-to-theme-video': 'onFiresVideo'

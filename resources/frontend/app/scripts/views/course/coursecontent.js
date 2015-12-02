@@ -23,14 +23,6 @@ app || (app = {});
         initialize : function(){
             // Init Attributes 
             this.courseThemeList = new app.CourseThemeList();
-            this.courseThemeListView = new app.CourseThemeListView({ 
-                collection: this.courseThemeList, 
-                attributes: {
-                    'type': this.attributes.type, 
-                    'viewTheme': 'CourseThemeItemView',
-                } 
-            });
-
             this.discussionPostList = new app.DiscussionPostList();
 
             // Events Listener
@@ -53,6 +45,16 @@ app || (app = {});
 
             //Init Attributes
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+
+            // instance of themes view
+            this.courseThemeListView = new app.CourseThemeListView({
+                el: this.$('.content-themes-course'),
+                collection: this.courseThemeList, 
+                attributes: {
+                    'type': this.attributes.type, 
+                    'viewTheme': 'CourseThemeItemView',
+                } 
+            });
 
             // intance of discussion view
             this.discussionListView = new app.DiscussionListView({
