@@ -246,7 +246,7 @@
 			<ul class="attached-list-theme">
 				<% _.each(adjuntos, function(adjunto) { %>
 				<li>
-					<% if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['pdf']) { %>
+					<% if( window.Misc.codInDoc(adjunto.codigo_tipo_adjunto) != -1 ) { %>
 					<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="link-to-theme-video">
 						<span class="thumb-icon"><i class="mdi mdi-paperclip"></i></span>
 							<%= adjunto.nombre_adjunto %>
@@ -432,7 +432,7 @@
 			<ul class="attached-list-theme">
 				<% _.each(adjuntos, function(adjunto) { %>
 				<li>
-					<% if(adjunto.codigo_tipo_adjunto == window._tp.getTypeAttached['pdf']) { %>
+					<% if( window.Misc.codInDoc(adjunto.codigo_tipo_adjunto) != -1 ) { %>
 						<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" class="" data-lecture="<%- adjunto.direccion_adjunto %>">
 							<span class="thumb-icon"><i class="mdi mdi-paperclip"></i></span>
 								<%= adjunto.nombre_adjunto %>
