@@ -62,7 +62,9 @@ window._tp = {
         'doc',
         'docx',
         'xls',
-        'xlsx'
+        'xlsx',
+        'ppt',
+        'pptx'
     ],
 
     inVideos: [

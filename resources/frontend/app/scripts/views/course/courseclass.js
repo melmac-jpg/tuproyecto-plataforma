@@ -180,6 +180,8 @@ app || (app = {});
 
             this.currentLecture = lecture;
             this.currentTheme = model;
+
+            model.trigger('active', model, lecture);
         },
 
         /**
@@ -245,7 +247,7 @@ app || (app = {});
 
                     nextLecture = direction == 'prev' ? _.last(nextTheme.get('adjuntos')) : _.first(nextTheme.get('adjuntos'));
 
-                    inDoc = this.lectureInDoc( nextLecture['codigo_tipo_adjunto'] );
+                    inDoc = window.Misc.codInDoc( nextLecture['codigo_tipo_adjunto'] );
 
                     if( inDoc != -1 ) {
                         
@@ -262,7 +264,7 @@ app || (app = {});
 
             }else {
 
-                inDoc = this.lectureInDoc( nextLecture['codigo_tipo_adjunto'] );
+                inDoc = window.Misc.codInDoc( nextLecture['codigo_tipo_adjunto'] );
 
                 if( inDoc != -1 ) {
 
@@ -276,24 +278,6 @@ app || (app = {});
                     app.AppRouter.navigate( Route.route('aprende.curso.tema.clase', {'type': this.parameters.type, 'category': this.model.get('url_categoria_curso'), 'course': this.model.get('url_curso'), 'theme': oldTheme.get('url_tema_curso'), 'class': nextLecture.url_adjunto}), {trigger: false} );
                 }
             }
-        },
-
-        /**
-        * validate type file of attached
-        * @param Numeric cod_type_attached
-        */
-        lectureInDoc: function (cod_type_attached) {
-
-            var inDoc = _.findIndex(window._tp.inDocs, function (value, index, list) {
-
-                var typeFile = _.findKey(window._tp.getTypeAttached, function (v, k, o) {
-                    return v == cod_type_attached;
-                });
-
-                return typeFile == value;
-            });
-
-            return inDoc;
         }
    });
 

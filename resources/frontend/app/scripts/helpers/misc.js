@@ -1325,6 +1325,24 @@
 
             return strTrunk;
         }
+
+        /**
+        * validate type file of attached
+        * @param Numeric cod_type_attached
+        */
+        ,   codInDoc: function (cod_type_attached) {
+
+            var inDoc = _.findIndex(window._tp.inDocs, function (value, index, list) {
+
+                var typeFile = _.findKey(window._tp.getTypeAttached, function (v, k, o) {
+                    return v == cod_type_attached;
+                });
+
+                return typeFile == value;
+            });
+
+            return inDoc;
+        }
     };
 
     window.Misc = new Misc();
