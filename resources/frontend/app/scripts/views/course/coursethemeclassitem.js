@@ -30,6 +30,7 @@ app || (app = {});
             this.listenTo( this.model, 'change:adjuntos', this.setAttachments );
             this.listenTo( this.attachments, 'add', this.addOneAttached );
             // this.listenTo( this.attachments, 'reset', this.addAllAttached );
+            this.listenTo( this.model, 'active', this.activeTheme );
         },
 
         /**
@@ -53,6 +54,16 @@ app || (app = {});
         */
         getLecture: function (lecture) {
             return _.findWhere(this.model.get('adjuntos'), {url_adjunto: lecture});
+        },
+
+        /**
+        * active theme on list
+        * @param Object theme
+        * @parama Array lecture
+        */
+        activeTheme: function (theme, lecture) {
+
+            this.$el.find('> a').trigger('click.fndtn.accordion');
         }
     });
 
