@@ -65,13 +65,8 @@
 		#course-content{
 			@extend %courses-list !optional;
 			@extend %course-detail !optional;
-			@extend %course-themes !optional;
+			@extend %course-dashboard !optional;
 			@extend %course-lecture !optional;
-		}
-
-		#lecture-course{
-			height: 100%;
-			// max-height: 100vh;
 		}
 	}
 
