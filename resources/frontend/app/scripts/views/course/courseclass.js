@@ -36,6 +36,7 @@ app || (app = {});
             // Init Attributes
             this.courseThemeList = new app.CourseThemeList();
             this.discussionPostList = new app.DiscussionPostList();
+            this.courseAttachmentsList = new app.CourseAttachmentsList();
 
             var _this = this;
             this.render = _.wrap(this.render, function(render) {
@@ -73,6 +74,7 @@ app || (app = {});
             this.$themesCourse = this.$('#side-course-themes');
             this.$lectureVideo = this.$('#course-lecture-video');
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+            this.$wrapperAttached = this.$('#side-course-attachments');
 
             // instance course themes
             this.courseThemeListView = new app.CourseThemeListView({
@@ -104,6 +106,15 @@ app || (app = {});
                     'course': this.parameters.course,
                     'viewDiscussion': 'DiscussionPostClassView',
                     'viewDiscussionComment': 'DiscussionCommentClasstView'
+                }
+            });
+
+            // intance of discussion view
+            this.courseAttachedListView = new app.CourseAttachedListView({
+                el: this.$wrapperAttached,
+                collection: this.courseAttachmentsList,
+                parameters: {
+                    'course': this.parameters.course
                 }
             });
         },

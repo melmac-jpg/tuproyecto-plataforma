@@ -344,7 +344,10 @@
 						</dl>
 					</div>
 					<div class="content" id="side-course-attachments">
-						<p>This is the second panel of the basic tab example. This is the second panel of the basic tab example.</p>
+						@include('public.noresults')
+						<ul id="course-attachments-wrap" class="list-separator list-ordering light-text no-bullet">
+							{{-- Render Attachments template --}}
+						</ul>
 					</div>
 					<div class="content" id="side-course-notes">
 						<p>This is the third panel of the basic tab example. This is the third panel of the basic tab example.</p>
@@ -750,5 +753,14 @@
 
 <script type="text/template" id="discussion-confirm-hide-tpl">
 	<p>{{ Lang::get('learn.remove.discussion.confirm') }}</p>
+</script>
+
+
+{{-- Item attached course list --}}
+<script type="text/template" id="course-attached-list-tpl">
+	<a href="<%= direccion_adjunto %>" title="<%- nombre_adjunto %>" class="link-to-theme-video">
+		<span class="thumb-icon"><i class="mdi mdi-paperclip"></i></span>
+			<%= nombre_adjunto %>
+	</a>
 </script>
 @stop
