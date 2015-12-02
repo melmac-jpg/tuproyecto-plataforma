@@ -242,7 +242,7 @@
 	<script type="text/template" id="course-theme-item-list-tpl">
 		<a href="#course-theme-<%- codigo_tema_curso %>"><%- nombre_tema_curso %></a>
 		<div id="course-theme-<%- codigo_tema_curso %>" class="content-theme">
-			<p class="block-text-small dark-text description-course-theme"><%- objetivo_tema_curso %></p>
+			<p class="block-text-small description-course-theme"><%- objetivo_tema_curso %></p>
 			<ul class="attached-list-theme">
 				<% _.each(adjuntos, function(adjunto) { %>
 				<li>
@@ -253,8 +253,8 @@
 					</a>
 					<% }else { %>
 						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="link-attached-theme link-to-theme-video">
-						<span class="thumb-icon"><i class="mdi mdi-play-circle-outline"></i></span>
-							<%= adjunto.nombre_adjunto %>
+							<span class="thumb-icon"><i class="mdi mdi-play-circle-outline"></i></span>
+							<span><%= adjunto.nombre_adjunto %></span>
 						</a>
 					<% } %>
 					<span class="right icon-circle state-attached-theme"><i class="mdi mdi-check <%- adjunto.state_review ? 'success' : 'secondary' %>"></i></span>

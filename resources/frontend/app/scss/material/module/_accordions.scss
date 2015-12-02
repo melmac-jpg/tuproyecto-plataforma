@@ -90,7 +90,7 @@
 		margin: {
 			right: rem-calc(5);
 		}
-		font-size: rem-calc(20);
+		font-size: rem-calc(18);
 	}
 
 	.description-course-theme {
@@ -116,7 +116,7 @@
 				color: $monsoon;
 				&:hover {
 					.thumb-icon {
-						color: scale-color($iron, $lightness: -10%);
+						color: scale-color($monsoon, $lightness: 10%);
 					}
 				}
 			}
@@ -124,9 +124,6 @@
 	}
 
 	.state-attached-theme {
-		margin: {
-			top: rem-calc(10);
-		}
 		font-size: rem-calc(9);
 		cursor: pointer;
 	}
@@ -146,11 +143,21 @@
 		> a {
 			padding: rem-calc(15 20);
 			font: {
+				size: rem-calc(14);
 				weight: 500
 			}
 
 			&:hover, &:focus{
 				text-decoration: none;
+			}
+
+			> span {
+				display: inline-block;
+				float: left;
+
+				&:last-child {
+					width: 90%;
+				}
 			}
 		}
 
