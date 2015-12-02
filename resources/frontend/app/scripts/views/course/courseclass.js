@@ -37,6 +37,7 @@ app || (app = {});
             this.courseThemeList = new app.CourseThemeList();
             this.discussionPostList = new app.DiscussionPostList();
             this.courseAttachmentsList = new app.CourseAttachmentsList();
+            this.userNotesList = new app.UserNotesList();
 
             var _this = this;
             this.render = _.wrap(this.render, function(render) {
@@ -75,6 +76,7 @@ app || (app = {});
             this.$lectureVideo = this.$('#course-lecture-video');
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
             this.$wrapperAttached = this.$('#side-course-attachments');
+            this.$wrapperUserNote = this.$('#side-course-notes');
 
             // instance course themes
             this.courseThemeListView = new app.CourseThemeListView({
@@ -109,10 +111,19 @@ app || (app = {});
                 }
             });
 
-            // intance of discussion view
+            // intance of attached view
             this.courseAttachedListView = new app.CourseAttachedListView({
                 el: this.$wrapperAttached,
                 collection: this.courseAttachmentsList,
+                parameters: {
+                    'course': this.parameters.course
+                }
+            });
+
+            // intance of usernotes view
+            this.userNoteListView = new app.UserNoteListView({
+                el: this.$wrapperUserNote,
+                collection: this.userNotesList,
                 parameters: {
                     'course': this.parameters.course
                 }
