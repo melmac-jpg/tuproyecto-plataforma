@@ -169,6 +169,22 @@ class Curso extends Model {
 		$object->codigo_orientacion_curso = $course->codigo_orientacion_curso;
 		$object->fecha_apertura_curso = $course->fecha_apertura_curso;
 		$object->fecha_cierre_curso = $course->fecha_cierre_curso;
+
+		$datasponsors = $course->patrocinadores()->get();
+		
+		$sponsors = [];
+		if(count($datasponsors) > 0) {
+			foreach ($datasponsors as $sponsor) {
+				$patrocinador = new \stdClass();
+				$patrocinador->codigo_patrocinador = $sponsor->patrocinador->codigo_patrocinador;
+				$patrocinador->nombre_patrocinador = $sponsor->patrocinador->nombre_patrocinador;
+				$patrocinador->imagen_patrocinador = $sponsor->patrocinador->imagen_patrocinador;
+				$patrocinador->url_patrocinador = $sponsor->patrocinador->url_patrocinador;
+				$sponsors[] = $patrocinador;
+			}
+		}
+
+		$object->organizadores = $sponsors;
 		
 		$object->inscripcion = $course->inscripcion;
 		return $object;
@@ -180,12 +196,16 @@ class Curso extends Model {
 
 	public function usuario()
     {
-        return $this->hasOne('Usuario','codigo_usuario','codigo_usuario');
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
 
     public function temas()
     {
-        return $this->hasMany('TemaCurso','codigo_curso','codigo_curso');
+        return $this->hasMany('App\TemaCurso','codigo_curso','codigo_curso');
     }
 
+    public function patrocinadores()
+    {
+        return $this->hasMany('App\PatrocinadorCurso','codigo_curso','codigo_curso');
+    }
 }

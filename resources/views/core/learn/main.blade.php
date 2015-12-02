@@ -170,6 +170,33 @@
 								<a href="#" class="button purple-blue expand radius medium register-course">Inscribirme en este curso</a>
 							<% } %>
 						@endif
+
+						<div class="row">
+							<div class="mobile-12 columns">
+								<div class="schedule-description-event">
+									<% if(organizadores.length) { %>
+										<div class="sponsors-event">
+											<hr>
+											<span> Patrocinadores: </span>
+											<ul class="list-sponsors-event">
+												<% _.each(organizadores, function(sponsor) { %>
+													<li>
+														<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
+															<a href="<%- sponsor.url_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>" target="_blank">
+																<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>">
+															</a>
+														<% }else{ %>
+															<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>">
+														<% } %>
+													</li>
+												<% }); %>
+											</ul>
+										</div>
+									<% } %>
+
+								</div>
+							</div>
+						</div>	
 					</div>
 				</div>
 			</div>
@@ -211,8 +238,8 @@
 			<div class="row">
 				<div class="small-6 columns">
 					<div class="content-themes-course">
-						<h5 class="dark-text">Clases del curso</h5>
-						<dl class="themes-course accordion-theme" data-accordion>
+						<h5 class="dark-text">Temas del curso</h5>
+						<dl class="themes-course accordion-theme-alt ordering" data-accordion>
 							<!-- Render course themes list -->
 						</dl>
 					</div>
@@ -234,6 +261,31 @@
 						</ul>
 					</div>
 				</div>
+				<div class="row">
+					<div class="mobile-12 columns">
+						<div class="schedule-description-event">
+							<% if(organizadores.length) { %>
+								<div class="sponsors-event">
+									<hr>
+									<span> Patrocinadores: </span>
+									<ul class="list-sponsors-event">
+										<% _.each(organizadores, function(sponsor) { %>
+											<li>
+												<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
+													<a href="<%- sponsor.url_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>" target="_blank">
+														<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>">
+													</a>
+												<% }else{ %>
+													<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>">
+												<% } %>
+											</li>
+										<% }); %>
+									</ul>
+								</div>
+							<% } %>
+						</div>
+					</div>
+				</div>	
 			</div>
 		</div>
 	</script>
@@ -242,22 +294,22 @@
 	<script type="text/template" id="course-theme-item-list-tpl">
 		<a href="#course-theme-<%- codigo_tema_curso %>"><%- nombre_tema_curso %></a>
 		<div id="course-theme-<%- codigo_tema_curso %>" class="content-theme">
-			<p class="block-text-small dark-text"><%- objetivo_tema_curso %></p>
+			<p class="block-text-small dark-text description-course-theme"><%- objetivo_tema_curso %></p>
 			<ul class="attached-list-theme">
 				<% _.each(adjuntos, function(adjunto) { %>
 				<li>
 					<% if( window.Misc.codInDoc(adjunto.codigo_tipo_adjunto) != -1 ) { %>
-					<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="link-to-theme-video">
+					<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="link-attached-theme">
 						<span class="thumb-icon"><i class="mdi mdi-paperclip"></i></span>
-							<%= adjunto.nombre_adjunto %>
+						<span><%= adjunto.nombre_adjunto %></span>
 					</a>
 					<% }else { %>
-						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="link-to-theme-video">
-						<span class="thumb-icon"><i class="fa fa-play-circle"></i></span>
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="link-attached-theme link-to-theme-video">
+						<span class="thumb-icon"><i class="mdi mdi-play-circle-outline"></i></span>
 							<%= adjunto.nombre_adjunto %>
 						</a>
 					<% } %>
-					<span class="right icon-circle state-attached-theme <%- adjunto.state_review ? 'success' : 'secondary' %>"><i class="fa fa-check"></i></span>
+					<span class="right icon-circle state-attached-theme"><i class="mdi mdi-check <%- adjunto.state_review ? 'success' : 'secondary' %>"></i></span>
 				</li>
 				<% }); %>
 			</ul>
@@ -385,6 +437,7 @@
 			</div>
 		</div>
 	</script>
+	{{-- Player for course lecture --}}
 	<script type="text/template" id="course-lecture-video-tpl">
 
 		<% if(codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || codigo_tipo_adjunto == window._tp.getTypeAttached['html']) {%>
@@ -423,7 +476,6 @@
 			</video>
 		<% } %>
 	</script>
-
 	{{-- Item course theme class list --}}
 	<script type="text/template" id="course-theme-class-item-list-tpl">
 		<a href="#course-theme-<%- codigo_tema_curso %>"><%- nombre_tema_curso %></a>

@@ -846,7 +846,7 @@ var app = app || {};
         * animate accordion
         */
         animatedAccordion: function () {
-            $(document).on('click.fndtn.accordion', '.accordion-theme > dd > a', function (event) {
+            $(document).on('click.fndtn.accordion', '.accordion-theme > dd > a, .accordion-theme-alt > dd > a', function (event) {
                 var $link = $(event.currentTarget),
                     $dd_parent = $link.parent(),
                     $content = $dd_parent.find('.content-theme');

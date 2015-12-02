@@ -29,7 +29,8 @@ app || (app = {});
             'codigo_orientacion_curso':0,
             'url_externa_curso':'',
             'fecha_apertura_curso':'',
-            'fecha_cierre_curso':''
+            'fecha_cierre_curso':'',
+            'organizadores': []
         },
 
         /**

@@ -16,4 +16,5 @@ class Patrocinador extends Model {
     protected $table = 'aprende.patrocinador';
 
    	protected $primaryKey = 'codigo_patrocinador';
+
 }
