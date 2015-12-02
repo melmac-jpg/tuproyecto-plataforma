@@ -121,7 +121,6 @@ app || (app = {});
         *
         */
         getFirstData: function  () {
-            console.log('entro la cosa');
             this.collection.getFirstPage( {reset:true, data: this.dataFilter} );
         },
 
