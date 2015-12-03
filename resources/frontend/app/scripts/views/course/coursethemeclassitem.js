@@ -12,7 +12,7 @@ app || (app = {});
     app.CourseThemeClassItemView = app.CourseThemeBase.extend({
 
         tagName: 'dd',
-        className: '.accordion-navigation-theme .ordering',
+        className: 'accordion-navigation-theme',
         template: _.template( ($('#course-theme-class-item-list-tpl').html() || '') ),
         events: {
         	'click .link-to-theme-video': 'onFiresVideo'
@@ -64,6 +64,11 @@ app || (app = {});
         activeTheme: function (theme, lecture) {
 
             this.$el.find('> a').trigger('click.fndtn.accordion');
+
+            if( lecture !== undefined ) {
+                this.$el.find('[data-lecture="'+ lecture.url_adjunto +'"]')
+                        .parent().addClass('active');
+            }
         }
     });
 

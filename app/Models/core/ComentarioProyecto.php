@@ -94,6 +94,7 @@ class ComentarioProyecto extends Model {
         return $this->hasMany('App\ComentarioProyecto','codigo_proyecto','codigo_proyecto');
     }
 
+
     /**
 	 * Job Queue notification mail.
 	 */
