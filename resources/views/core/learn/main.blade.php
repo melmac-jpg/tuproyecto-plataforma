@@ -196,7 +196,7 @@
 
 								</div>
 							</div>
-						</div>	
+						</div>
 					</div>
 				</div>
 			</div>
@@ -306,7 +306,7 @@
 							</div>
 						</div>	
 					</div>
-				</div>	
+				</div>
 			</div>
 		</div>
 	</script>
@@ -315,22 +315,22 @@
 	<script type="text/template" id="course-theme-item-list-tpl">
 		<a href="#course-theme-<%- codigo_tema_curso %>"><%- nombre_tema_curso %></a>
 		<div id="course-theme-<%- codigo_tema_curso %>" class="content-theme">
-			<p class="block-text-small dark-text description-course-theme"><%- objetivo_tema_curso %></p>
+			<p class="block-text-xmedium description-course-theme"><%- objetivo_tema_curso %></p>
 			<ul class="attached-list-theme">
 				<% _.each(adjuntos, function(adjunto) { %>
 				<li>
 					<% if( window.Misc.codInDoc(adjunto.codigo_tipo_adjunto) != -1 ) { %>
-					<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="link-attached-theme">
-						<span class="thumb-icon"><i class="mdi mdi-paperclip"></i></span>
+					<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme" data-lecture="<%- adjunto.url_adjunto %>">
+						<span class="thumb-icon"><i class="mdi mdi-paperclip vtop"></i></span>
 						<span><%= adjunto.nombre_adjunto %></span>
 					</a>
 					<% }else { %>
-						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="link-attached-theme link-to-theme-video">
-						<span class="thumb-icon"><i class="mdi mdi-play-circle-outline"></i></span>
-							<%= adjunto.nombre_adjunto %>
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-video" data-lecture="<%- adjunto.url_adjunto %>">
+							<span class="thumb-icon"><i class="mdi mdi-play-circle-outline vtop"></i></span>
+							<span><%= adjunto.nombre_adjunto %></span>
 						</a>
 					<% } %>
-					<span class="right icon-circle state-attached-theme"><i class="mdi mdi-check <%- adjunto.state_review ? 'success' : 'secondary' %>"></i></span>
+					<span class="right icon-circle xsmall state-attached-theme <%- adjunto.state_review ? 'success' : 'secondary' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
 				</li>
 				<% }); %>
 			</ul>
@@ -412,7 +412,7 @@
 				</ul>
 				<div class="tabs-content">
 					<div class="content active" id="side-course-themes">
-						<dl class="themes-course accordion-theme" data-accordion>
+						<dl class="themes-course accordion-theme-alt ordering" data-accordion>
 							{{-- Render course themes list --}}
 						</dl>
 					</div>
@@ -501,22 +501,22 @@
 	<script type="text/template" id="course-theme-class-item-list-tpl">
 		<a href="#course-theme-<%- codigo_tema_curso %>"><%- nombre_tema_curso %></a>
 		<div id="course-theme-<%- codigo_tema_curso %>" class="content-theme">
-			<p class="block-text-small dark-text"><%- objetivo_tema_curso %></p>
+			<p class="block-text-xmedium description-course-theme"><%- objetivo_tema_curso %></p>
 			<ul class="attached-list-theme">
 				<% _.each(adjuntos, function(adjunto) { %>
 				<li>
 					<% if( window.Misc.codInDoc(adjunto.codigo_tipo_adjunto) != -1 ) { %>
-						<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" class="" data-lecture="<%- adjunto.direccion_adjunto %>">
-							<span class="thumb-icon"><i class="mdi mdi-paperclip"></i></span>
-								<%= adjunto.nombre_adjunto %>
-						</a>
+					<a href="<%= adjunto.direccion_adjunto %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme" data-lecture="<%- adjunto.url_adjunto %>">
+						<span class="thumb-icon"><i class="mdi mdi-paperclip vtop"></i></span>
+						<span><%= adjunto.nombre_adjunto %></span>
+					</a>
 					<% }else { %>
-						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" class="link-to-theme-video" data-lecture="<%- adjunto.url_adjunto %>">
-							<span class="thumb-icon"><i class="fa fa-play-circle"></i></span>
-							<%= adjunto.nombre_adjunto %>
+						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto}) %>" title="<%- nombre_tema_curso %>" title="<%- nombre_tema_curso %>" class="left link-attached-theme link-to-theme-video" data-lecture="<%- adjunto.url_adjunto %>">
+							<span class="thumb-icon"><i class="mdi mdi-play-circle-outline vtop"></i></span>
+							<span><%= adjunto.nombre_adjunto %></span>
 						</a>
 					<% } %>
-					<span class="right icon-circle state-attached-theme <%- adjunto.state_review ? 'success' : 'secondary' %>"><i class="fa fa-check"></i></span>
+					<span class="right icon-circle xsmall state-attached-theme <%- adjunto.state_review ? 'success' : 'secondary' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
 				</li>
 				<% }); %>
 			</ul>

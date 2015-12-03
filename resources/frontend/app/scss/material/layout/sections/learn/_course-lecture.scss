@@ -12,7 +12,8 @@
 		min-height: 100%;
 		z-index: 100;
 		overflow: hidden;
-
+		
+		// content main, where the player will be
 		.course-lecture-main {
 			position: relative;
 			top: 0px;
@@ -55,7 +56,28 @@
 				}
 			}
 		}
+	
+		// side themes of course lecture
+		#side-course-themes {
 
+			.attached-list-theme {
+				.active {
+					position: relative;
+
+					&:before {
+						@include css-triangle(
+							$triangle-size: rem-calc(10), 
+							$triangle-color: $tuatara, 
+							$triangle-direction: left
+						);
+						position: absolute;
+						top: 12px;
+						left: 0px;
+					}
+				}
+			}
+		}
+		
 		.top-lecture-player, .bottom-lecture-player {
 			position: absolute;
 			left: 0px;
