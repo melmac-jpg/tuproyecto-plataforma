@@ -11,19 +11,19 @@
 
 // Rules for sizing the icon.
 .#{$mdi-css-prefix}.#{$mdi-css-prefix}-18, 
-	.#{$icon-css-prefix}.#{$icon-css-prefix}-18 { font-size: rem-calc(18); }
+	.#{$icon-css-prefix}.#{$icon-css-prefix}-18 { font-size: rem-calc(18) !important; }
 .#{$mdi-css-prefix}.#{$mdi-css-prefix}-21, 
-	.#{$icon-css-prefix}.#{$icon-css-prefix}-21 { font-size: rem-calc(21); }
+	.#{$icon-css-prefix}.#{$icon-css-prefix}-21 { font-size: rem-calc(21) !important; }
 .#{$mdi-css-prefix}.#{$mdi-css-prefix}-24, 
-	.#{$icon-css-prefix}.#{$icon-css-prefix}-24 { font-size: rem-calc(24); }
+	.#{$icon-css-prefix}.#{$icon-css-prefix}-24 { font-size: rem-calc(24) !important; }
 .#{$mdi-css-prefix}.#{$mdi-css-prefix}-30, 
-	.#{$icon-css-prefix}.#{$icon-css-prefix}-30 { font-size: rem-calc(30); }
+	.#{$icon-css-prefix}.#{$icon-css-prefix}-30 { font-size: rem-calc(30) !important; }
 .#{$mdi-css-prefix}.#{$mdi-css-prefix}-36, 
-	.#{$icon-css-prefix}.#{$icon-css-prefix}-36 { font-size: rem-calc(36); }
+	.#{$icon-css-prefix}.#{$icon-css-prefix}-36 { font-size: rem-calc(36) !important; }
 .#{$mdi-css-prefix}.#{$mdi-css-prefix}-42, 
-	.#{$icon-css-prefix}.#{$icon-css-prefix}-42 { font-size: rem-calc(42); }
+	.#{$icon-css-prefix}.#{$icon-css-prefix}-42 { font-size: rem-calc(42) !important; }
 .#{$mdi-css-prefix}.#{$mdi-css-prefix}-48, 
-	.#{$icon-css-prefix}.#{$icon-css-prefix}-48 { font-size: rem-calc(48); }
+	.#{$icon-css-prefix}.#{$icon-css-prefix}-48 { font-size: rem-calc(48) !important; }
 
 // Rules for using icons as black on a light background.
 .#{$mdi-css-prefix}.#{$mdi-css-prefix}-dark, 

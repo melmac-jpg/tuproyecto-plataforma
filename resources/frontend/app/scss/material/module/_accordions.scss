@@ -132,9 +132,6 @@
 			&.secondary {
 				@extend .success;
 			}
-			&.success {
-				@extend .secondary;
-			}
 		}
 	}
 
