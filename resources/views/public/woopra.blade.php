@@ -3,7 +3,8 @@
  
 	// configure tracker
 	woopra.config({
-		domain: '{{ Request::getHost() }}',
+		// domain: '{{ Request::getHost() }}',
+		domain: 'redemprendedoresbavaria.net',
 	    ping_interval: 30000
 	});
 

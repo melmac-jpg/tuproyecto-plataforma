@@ -27,7 +27,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts){
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'readyPlayer');
             // extends parameters
             if( _.isObject(opts.parameters) ) {
                 _.extend( this.parameters, opts.parameters );
@@ -184,7 +184,7 @@ app || (app = {});
                 this.player = new MediaElementPlayer(this.$playerVideo[0], {
                     pluginPath: window.Misc.urlFull('js/vendor/'),
                     alwaysShowControls: true,
-                    features: ['playpause','volume','current','duration','progress','fullscreen'],
+                    features: ['playpause','volume','current','duration','progress','fullscreen', 'woopraanalytics'],
                     success: this.readyPlayer
                 });
             }
@@ -199,14 +199,9 @@ app || (app = {});
         *
         */
         readyPlayer: function (media, element) {
+            this.listenTo(this.player, 'trackViewed', this.trackViewed);
             // 'https://img.youtube.com/vi/' + this.url.videoId + '/maxresdefault.jpg';
             // console.log("player::", media, element);
-
-           /* media.addEventListener('timeupdate', function(e) {
-                // console.log(media);
-                 
-            }, false);*/
-
             media.play();
         },
 
@@ -227,6 +222,27 @@ app || (app = {});
 
             this.swapVideo('next');
         },
+
+        /**
+        * swap video lecture
+        * @param String direction
+        */  
+        trackViewed : function (timeInterval, interval) {
+            console.log('trackViewed', timeInterval, interval)
+            
+            // woopra.track('viewedvideo', {
+            //     title: "My Business",
+            //     username: "johndoe",
+            //     plan: "Gold"
+            // });
+
+            // _gaq.push(['_trackEvent',
+            //     player.options.googleAnalyticsCategory,
+            //     formatTime(currentInterval - timeInterval) + " - " + formatTime(currentInterval),
+            //     (player.options.googleAnalyticsTitle === '') ? player.currentSrc : player.options.googleAnalyticsTitle
+            // ]);
+        },
+
 
         /**
         * swap video lecture
