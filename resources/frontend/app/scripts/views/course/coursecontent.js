@@ -21,14 +21,33 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(){
+
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+
             // Init Attributes 
             this.courseThemeList = new app.CourseThemeList();
             this.discussionPostList = new app.DiscussionPostList();
+            this.registrationCourseList = new app.RegistrationCourseList();
+            
+
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
+
+                _this.trigger('beforeRender');
+
+                render(); 
+
+                _this.trigger('afterRender');
+
+                return _this; 
+            });
 
             // Events Listener
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
+            this.on( 'beforeRender', this.beforeRender );
+            this.on( 'afterRender', this.afterRender );
         },
 
         /*
@@ -45,6 +64,7 @@ app || (app = {});
 
             //Init Attributes
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+            this.$wrapperUserRegistration = this.$('#side-course-students');
 
             // instance of themes view
             this.courseThemeListView = new app.CourseThemeListView({
@@ -56,7 +76,7 @@ app || (app = {});
                 } 
             });
 
-            // intance of discussion view
+            // instance of discussion view
             this.discussionListView = new app.DiscussionListView({
                 el: this.$wrapperDiscussion,
                 collection: this.discussionPostList,
@@ -67,9 +87,42 @@ app || (app = {});
                 }
             });
 
+            // instance of user registration course view
+            this.userRegistrationListView = new app.UserRegistrationListView({
+                el: this.$wrapperUserRegistration,
+                collection: this.registrationCourseList,
+                parameters: {
+                    'course': this.model.get('url_curso')
+                }
+            });
+
+
             this.courseThemeList.fetch( {data: {'course': this.model.get('url_curso'), 'content': true}, reset:true} );
 
             return this;
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        beforeRender: function() { 
+        }, 
+
+        /**
+        * Fires after of run render function
+        */
+        afterRender: function() { 
+            this.ready();
+        },
+
+        /**
+        * fires libraries js and functions
+        */
+        ready: function () {
+            // trigger libraries
+            if(_.has($.fn, 'foundation')) {
+                $(document).foundation('tab', 'reflow');
+            }
         },
 
         /**

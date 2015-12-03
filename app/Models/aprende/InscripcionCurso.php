@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
 
-use Validator;
+use Validator, TuProyecto, DB, Input, Auth;
 
 class InscripcionCurso extends Model {
 	/**
@@ -34,6 +34,63 @@ class InscripcionCurso extends Model {
         }
         $this->errors = $validator->errors();
         return false;
+    }
+
+    public static function getRegistrationCourse($course)
+    {
+        $registrations = [];
+        $query = InscripcionCurso::query();
+        $query->select('inscripcion_curso.codigo_usuario','inscripcion_curso.codigo_curso','usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"));
+        
+        $query->join('core.estado', 'inscripcion_curso.codigo_estado', '=', 'estado.codigo_estado');
+
+        // User Registration
+        $query->join('seguridad.usuario', 'inscripcion_curso.codigo_usuario', '=', 'usuario.codigo_usuario');
+
+        $query->join('core.usuario_institucion', function($join) {
+            $join->on('inscripcion_curso.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
+                ->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+                ->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+        });
+
+        $query-> where('inscripcion_curso.codigo_curso', $course);
+        $query-> where('inscripcion_curso.codigo_estado', Estado::getState('active'));
+
+        $query->orderBy('inscripcion_curso.fecha_inscripcion_curso','asc');
+        $query->orderBy('inscripcion_curso.hora_inscripcion_curso','asc');
+
+        // Get total posts
+        $total_entries = $query->get()->count();
+
+        // Get posts
+        $data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+
+        if(count($data) > 0) {
+            foreach ($data as $registration) {
+                $registrations[] = InscripcionCurso::buildUserRegistration($registration);
+            }
+        }
+
+        $response = new \stdClass();
+        $response->total_entries = $total_entries;
+        $response->items = $registrations;
+        return $response;
+    }
+
+    /**
+    * Build Registration.
+    */
+    public static function buildUserRegistration($post)
+    {
+        $object = new \stdClass();
+        $object->codigo_curso = TuProyecto::encryptSrcParams([$post->codigo_curso]);
+        $object->codigo_usuario = TuProyecto::encryptSrcParams([$post->codigo_usuario]);
+
+        $object->nombre_usuario = $post->nombre_usuario;
+        $object->imagen_usuario = $post->imagen_usuario;
+        $object->nickname_usuario = $post->nickname_usuario;
+
+        return $object;
     }
 
     public static function registrationCourse($course, $user){

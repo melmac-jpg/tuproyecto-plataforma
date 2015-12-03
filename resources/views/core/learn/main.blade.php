@@ -244,46 +244,67 @@
 						</dl>
 					</div>
 				</div>
-				<div id="wrapper-posts-discussion">
-					<div class="small-6 columns">
-						<h5 class="dark-text">Discusiones</h5>
-						{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-course') ) !!}
-							<div class="textarea-post wysiwyg-mentoring-comment clearfix">
-								<textarea placeholder="Comenta sobre el curso" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="3" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
-								<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
-								<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-							</div>
-							<input type="hidden" name="codigo_curso" value="<%= codigo_curso %>" />
-						{!! Form::close() !!}
-						@include('public.noresults')
-						<ul id="discussion-posts-wrap" class="list-separator list-ordering light-text no-bullet">
-							{{-- Render Tasks template --}}
-						</ul>
-					</div>
-				</div>
-				<div class="row">
-					<div class="mobile-12 columns">
-						<div class="schedule-description-event">
-							<% if(organizadores.length) { %>
-								<div class="sponsors-event">
-									<hr>
-									<span> Patrocinadores: </span>
-									<ul class="list-sponsors-event">
-										<% _.each(organizadores, function(sponsor) { %>
-											<li>
-												<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
-													<a href="<%- sponsor.url_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>" target="_blank">
-														<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>">
-													</a>
-												<% }else{ %>
-													<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>">
-												<% } %>
-											</li>
-										<% }); %>
+				<div class="small-6 columns">
+					<div class="course-lecture-main fx-col-content">
+						<div id="sidemenu-course-lecture" class="sidemenu-course-lecture fx-col-right">
+							<a href="#" class="hide-fx-right-btn">
+								<i class="side-nav-arrow"></i>
+							</a>
+							<ul class="tabs" data-tab>
+								<li class="tab-title active">
+									<a href="#wrapper-posts-discussion">Discusiones</a>
+								</li>
+								<li class="tab-title">
+									<a href="#side-course-students">Estudiantes</i></a>
+								</li>
+								<li class="tab-title">
+									<a href="#side-course-developer">Desarrolladores</a>
+								</li>
+							</ul>
+							<div class="tabs-content">
+								<div class="content active" id="wrapper-posts-discussion">
+									{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-course') ) !!}
+										<div class="textarea-post wysiwyg-mentoring-comment clearfix">
+											<textarea placeholder="Comenta sobre el curso" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="3" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
+											<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+											<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+										</div>
+										<input type="hidden" name="codigo_curso" value="<%= codigo_curso %>" />
+									{!! Form::close() !!}
+									@include('public.noresults')
+									<ul id="discussion-posts-wrap" class="list-separator list-ordering light-text no-bullet">
+										{{-- Render Tasks template --}}
 									</ul>
 								</div>
-							<% } %>
-						</div>
+								<div class="content" id="side-course-students">
+									@include('public.noresults')
+									<ul id="students-course-wrap" class="list-separator list-ordering light-text no-bullet">
+										{{-- Render Tasks template --}}
+									</ul>
+								</div>
+								<div class="content" id="side-course-developer">
+									<div class="schedule-description-event">
+										<% if(organizadores.length) { %>
+											<div class="sponsors-event">
+												<ul class="list-sponsors-event">
+													<% _.each(organizadores, function(sponsor) { %>
+														<li>
+															<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
+																<a href="<%- sponsor.url_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>" target="_blank">
+																	<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>">
+																</a>
+															<% }else{ %>
+																<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>">
+															<% } %>
+														</li>
+													<% }); %>
+												</ul>
+											</div>
+										<% } %>
+									</div>
+								</div>
+							</div>
+						</div>	
 					</div>
 				</div>	
 			</div>
@@ -840,6 +861,35 @@
 				<div class="medium-12 columns">
 					<div class="text-description-post container-more"><%= texto_nota_usuario %></div>
 				</div>
+			</div>
+		</div>
+	@endif
+</script>
+
+{{-- Registration User Course template --}}
+<script type="text/template" id="registration-user-course-tpl">
+	@if (Auth::check())
+		<div class="row collapse info-user-likes">
+			<div class="small-12 columns">
+				<ul class="post-user-card">
+					<li>
+						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>">
+						</a>
+					</li>
+					<li>
+						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user dark-text">
+							<%- nombre_usuario %>
+						</a>
+						<ul class="post-user-data">
+							<li>
+								<span>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+								</span>
+							</li>
+						</ul>
+					</li>
+				</ul>
 			</div>
 		</div>
 	@endif
