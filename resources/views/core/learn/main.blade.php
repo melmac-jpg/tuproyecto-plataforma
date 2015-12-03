@@ -304,7 +304,7 @@
 									</div>
 								</div>
 							</div>
-						</div>	
+						</div>
 					</div>
 				</div>
 			</div>
@@ -351,8 +351,8 @@
 						<div class="small-6 columns">
 							<ul class="left inline-list-items controls-lecture">
 								<li>
-									<a href="<%= Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) %>" title="Vover atras">
-										<i class="mdi mdi-chevron-double-left"></i>
+									<a href="<%= Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) %>" title="Vover atras" class="btn-control-lecture">
+										<i class="mdi mdi-chevron-double-left vcenter"></i>
 										Volver a
 									</a>
 								</li>
@@ -372,7 +372,7 @@
 							<ul class="left inline-list-items controls-lecture">
 								<li>
 									<a href="#" title="Vover atras" class="btn-control-lecture prev-video">
-										<i class="mdi mdi-skip-previous"></i>
+										<i class="mdi mdi-skip-previous vcenter"></i>
 										Clase anterior
 									</a>
 								</li>
@@ -383,7 +383,7 @@
 								<li>
 									<a href="#" title="Vover atras" class="btn-control-lecture next-video">
 										Siguiente clase
-										<i class="mdi mdi-skip-next"></i>
+										<i class="mdi mdi-skip-next vcenter"></i>
 									</a>
 								</li>
 							</ul>

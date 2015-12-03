@@ -67,7 +67,7 @@
 					&:before {
 						@include css-triangle(
 							$triangle-size: rem-calc(10), 
-							$triangle-color: $tuatara, 
+							$triangle-color: $white, 
 							$triangle-direction: left
 						);
 						position: absolute;
@@ -85,6 +85,11 @@
 			padding: rem-calc(0 5);
 			width: 100%;
 			height: rem-calc(50);
+
+			.controls-lecture {
+				line-height: rem-calc(50);
+				height: rem-calc(50);
+			}
 		}
 
 		.top-lecture-player {
@@ -92,11 +97,6 @@
 		}
 		.bottom-lecture-player {
 			bottom: 0px;
-
-			.controls-lecture {
-				line-height: rem-calc(50);
-				height: rem-calc(50);
-			}
 		}
 		#course-lecture-video {
 			position: absolute;
@@ -112,6 +112,13 @@
 
 			.btn-control-lecture {
 				color: $base;
+				font: {
+					size: rem-calc(14);
+				}
+
+				> i {
+					font-size: 1.8em;
+				}
 
 				&:hover, &:focus {
 					color: $white;
