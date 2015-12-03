@@ -66,6 +66,10 @@ app || (app = {});
             this.$el.find('> a').trigger('click.fndtn.accordion');
 
             if( lecture !== undefined ) {
+                this.$el.parents('.themes-course')
+                        .find('[data-lecture]')
+                            .parent().removeClass('active');
+
                 this.$el.find('[data-lecture="'+ lecture.url_adjunto +'"]')
                         .parent().addClass('active');
             }

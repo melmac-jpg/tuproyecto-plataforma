@@ -163,8 +163,6 @@ app || (app = {});
         */
         changeVideo: function (lecture, model) {
 
-            console.log(lecture);
-
             var srcVideo = lecture !== undefined ? lecture.direccion_adjunto + (lecture.includeparams || '') : '';
 
             var attributes = {

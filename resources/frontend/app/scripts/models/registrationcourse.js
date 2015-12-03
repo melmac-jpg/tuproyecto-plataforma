@@ -16,7 +16,10 @@ app || (app = {});
         },
         idAttribute: 'codigo_usuario',
         defaults: {
-        	'codigo_curso': 0
+        	'codigo_curso': 0,
+            'nickname_usuario': '',
+            'imagen_usuario': '',
+            'nombre_usuario': '',
         },
 
         /**

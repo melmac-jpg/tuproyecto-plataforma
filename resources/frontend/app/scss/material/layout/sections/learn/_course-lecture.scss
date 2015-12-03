@@ -59,9 +59,22 @@
 	
 		// side themes of course lecture
 		#side-course-themes {
-			
-			.attached-list-theme {
 
+			.attached-list-theme {
+				.active {
+					position: relative;
+
+					&:before {
+						@include css-triangle(
+							$triangle-size: rem-calc(10), 
+							$triangle-color: $tuatara, 
+							$triangle-direction: left
+						);
+						position: absolute;
+						top: 12px;
+						left: 0px;
+					}
+				}
 			}
 		}
 		
