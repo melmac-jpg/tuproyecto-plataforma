@@ -12,10 +12,7 @@
 
             _.extend(player, Backbone.Events);
 
-			
 			media.addEventListener('timeupdate', function(e) {
-	            console.log('Event ', e)
-
 				if (typeof woopra != 'undefined') {
 					time = parseInt(player.getCurrentTime());
 	                currentInterval = timeInterval * counter;

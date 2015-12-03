@@ -230,10 +230,14 @@ app || (app = {});
         trackViewed : function (timeInterval, interval) {
             console.log('trackViewed', timeInterval, interval)
             
+            console.log('current', this.currentTheme, this.currentLecture);
+
             // woopra.track('viewedvideo', {
-            //     title: "My Business",
-            //     username: "johndoe",
-            //     plan: "Gold"
+            //     course: '',
+            //     theme: '',
+            //     video: '',
+            //     interval: interval,
+            //     time: timeInterval
             // });
 
             // _gaq.push(['_trackEvent',

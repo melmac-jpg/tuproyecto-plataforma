@@ -2,14 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
+
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use DB, Request, View, Input, Response, Auth, App;
+use DB, View, Input, Response, Auth, App;
 
 use TuProyecto;
 
-use App\InscripcionCurso, App\Estado;
+use App\InscripcionCurso, App\Estado, App\Curso;
 
 class InscripcionCursoController extends Controller {
 
@@ -26,9 +28,18 @@ class InscripcionCursoController extends Controller {
 	 *
 	 * @return Response
 	 */
-	public function index()
+	public function index(Request $request)
 	{
-		//
+		if($request->ajax()) {
+            if($request->has('course')) {
+                $course = Curso::getCourseUrl($request->course);
+                if(!$course instanceof Curso) {
+                    abort(404);
+                }
+                return response()->json(InscripcionCurso::getRegistrationCourse($course->codigo_curso));
+            }
+        }
+        abort(404);
 	}
 
 
@@ -48,11 +59,11 @@ class InscripcionCursoController extends Controller {
 	 *
 	 * @return Response
 	 */
-	public function store()
+	public function store(Request $request)
 	{
-		if (Request::ajax()) {
+		if($request->ajax()) {
 			// Decrypt src-params
-	        list($codigo_curso) = TuProyecto::decryptSrcParams(Input::get('codigo_curso'));
+	        list($codigo_curso) = TuProyecto::decryptSrcParams($request->input('codigo_curso'));
 	        if(!$codigo_curso || !is_numeric($codigo_curso)) {
 	            App::abort(403);
 	        }
@@ -75,14 +86,14 @@ class InscripcionCursoController extends Controller {
 
 				// Commit Transaction
 				DB::commit();
-				return Response::json(array('success' => true));
+				return response()->json(['success' => true]);
 			}catch(\Exception $e){
 			    DB::rollback();
 				Log::error($e->getMessage());
-				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+				return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 			}
 		}
-    	App::abort(404);
+    	abort(404);
 	}
 
 
