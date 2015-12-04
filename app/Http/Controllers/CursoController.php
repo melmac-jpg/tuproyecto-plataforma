@@ -87,42 +87,7 @@ class CursoController extends Controller {
 	 */
 	public function update($id)
 	{
-		if (Request::ajax()) {
-
-			// Decrypt src-params
-	        list($codigo_curso) = TuProyecto::decryptSrcParams($id);
-	        if(!$codigo_curso || !is_numeric($codigo_curso)) {
-	            App::abort(403);
-	        }
-			$registerCourse = InscripcionCurso::registrationCourse($codigo_curso,Auth::user()->codigo_usuario);
-			if(!$registerCourse instanceof InscripcionCurso) {
-				App::abort(404);
-			}
-			$course = Curso::find($registerCourse->codigo_curso);
-			if(!$course instanceof Curso) {
-				App::abort(404);
-			}
-			if(Auth::user()->codigo_usuario == $registerCourse->codigo_usuario) 
-			{
-				DB::beginTransaction();
-				try {
-					if(Input::has('inscripcion') && Input::get('inscripcion') == false){
-						// Set removed state
-						InscripcionCurso::where('codigo_usuario', '=', $registerCourse->codigo_usuario)->where('codigo_curso', '=', $course->codigo_curso)
-							->update(array('codigo_estado' => Estado::getState('inactive')));
-					}
-					DB::commit();
-					return Response::json(['success' => true, 'inscripcion' => false, 'contador_inscritos' => $course->contador_inscritos - 1]);
-				}catch(\Exception $e){
-					DB::rollback();
-					Log::error($e->getMessage());
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
-				}
-			}
-			App::abort(403);
-		}
-    	App::abort(404);
-		
+		// 
 	}
 
 
