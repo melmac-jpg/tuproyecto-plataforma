@@ -307,6 +307,21 @@
 						</div>
 					</div>
 				</div>
+				<div class="row">
+					<div class="small-6 columns">
+						@if(Auth::check())
+							<% if(inscripcion){ %>
+								{{-- <span class="span-medium">Ya estás inscrito en este curso</span>
+								<ul class="list-icons-browse">
+									<li>
+										<span class="icon-circle success"><i class="fa fa-check"></i></span>
+									</li>
+								</ul> --}}
+								<span class="text-xmd">Si quieres dejar de tomar este curso haz clic <a href="#" class="on-unsubscribe-course">aquí</a></span>
+							<% } %>
+						@endif
+					</div>
+				</div>	
 			</div>
 		</div>
 	</script>

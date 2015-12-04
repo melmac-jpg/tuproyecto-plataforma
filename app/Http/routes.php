@@ -287,7 +287,7 @@ Route::group(['prefix' => 'aprende'], function()
 	//Prefix Curso
 	Route::group(['prefix' => 'curso'], function()
 	{
-		Route::resource('inscripcioncurso', 'InscripcionCursoController', ['only' => ['index','store']]);
+		Route::resource('inscripcioncurso', 'InscripcionCursoController', ['only' => ['index','store','update','destroy']]);
 		Route::resource('adjunto', 'AdjuntoCursoController', ['only' => ['index']]);
 		Route::resource('notausuario', 'NotaUsuarioController', ['only' => ['index','store','destroy']]);
 

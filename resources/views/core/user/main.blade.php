@@ -177,11 +177,11 @@
 					</ul>
 				</div>
 			</div>
-			<!-- <div class="small-2 columns">
+			<div class="small-2 columns">
 				<ul id="buttons-connect-user" class="icons-connect right">
 					{{-- Render buttoms follows --}}
 				</ul>
-			</div> -->
+			</div>
 		</div>
 	</div>
 
