@@ -6,11 +6,11 @@ use App\Http\Requests;
 
 use App\Http\Controllers\Controller;
 
-use TuProyecto;
+use TuProyecto, SendEmail;
 
 use Request, Response, Auth, App, Input, DB, Lang, URL, Log;
 
-use App\RedUsuario, App\Usuario;
+use App\RedUsuario, App\Usuario, App\RegistroSesion, App\Estado;
 
 class RedUsuarioController extends Controller {
     
