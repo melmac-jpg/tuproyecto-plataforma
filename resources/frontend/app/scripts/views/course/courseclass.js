@@ -27,7 +27,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts){
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'readyPlayer');
             // extends parameters
             if( _.isObject(opts.parameters) ) {
                 _.extend( this.parameters, opts.parameters );
@@ -184,7 +184,7 @@ app || (app = {});
                 this.player = new MediaElementPlayer(this.$playerVideo[0], {
                     pluginPath: window.Misc.urlFull('js/vendor/'),
                     alwaysShowControls: true,
-                    features: ['playpause','volume','current','duration','progress','fullscreen'],
+                    features: ['playpause','volume','current','duration','progress','fullscreen', 'woopraanalytics'],
                     success: this.readyPlayer
                 });
             }
@@ -199,14 +199,9 @@ app || (app = {});
         *
         */
         readyPlayer: function (media, element) {
+            this.listenTo(this.player, 'trackViewed', this.trackViewed);
             // 'https://img.youtube.com/vi/' + this.url.videoId + '/maxresdefault.jpg';
             // console.log("player::", media, element);
-
-           /* media.addEventListener('timeupdate', function(e) {
-                // console.log(media);
-                 
-            }, false);*/
-
             media.play();
         },
 
@@ -227,6 +222,30 @@ app || (app = {});
 
             this.swapVideo('next');
         },
+
+        /**
+        * swap video lecture
+        * @param String direction
+        */  
+        trackViewed : function (timeInterval, interval) {
+            var hasRequirements = ( (_.isString(this.currentTheme.get('url_curso')) && this.currentTheme.get('url_curso').length) 
+                && (_.isString(this.currentTheme.get('url_tema_curso')) && this.currentTheme.get('url_tema_curso').length)
+                && (_.isString(this.currentLecture.url_adjunto) && this.currentLecture.url_adjunto.length) );
+
+            if(hasRequirements && typeof woopra != 'undefined') {
+                woopra.track('viewedvideo', {
+                    course: this.model.get('url_curso'), 
+                    coursename: this.model.get('nombre_curso'),
+                    theme: this.currentTheme.get('url_tema_curso'), 
+                    themename: this.currentTheme.get('nombre_tema_curso'),
+                    video: this.currentLecture.url_adjunto, 
+                    videoname: this.currentLecture.nombre_adjunto,
+                    interval: interval,
+                    time: timeInterval
+                });
+            }
+        },
+
 
         /**
         * swap video lecture

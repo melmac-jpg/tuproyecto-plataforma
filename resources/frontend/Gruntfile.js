@@ -93,6 +93,7 @@ module.exports = function(grunt) {
 							'./app/scripts/helpers/states.js',
 							'./app/scripts/helpers/misc.js',
 							'./app/scripts/helpers/wysiwyg-config.js',
+							'./app/scripts/helpers/mep-woopranalytics.js',
 							'./app/scripts/views/login/usersignup.js',
 							'./app/scripts/views/login/sociallogin.js',
 							'./app/scripts/models/sociallogin.js',

@@ -1343,6 +1343,21 @@
 
             return inDoc;
         }
+
+        /**
+        * Format time
+        * @param Numeric timeInSeconds
+        */
+        ,   formatTime: function (timeInSeconds) {
+
+            var sec_numb = parseInt(timeInSeconds);
+            var hours = Math.floor(sec_numb / 3600);
+            var minutes = Math.floor((sec_numb - (hours * 3600)) / 60) + hours * 60;
+            var seconds = sec_numb - (hours * 3600) - (minutes * 60);
+         
+            if (seconds < 10) { seconds = "0" + seconds; }
+            return minutes + ':' + seconds;
+        }
     };
 
     window.Misc = new Misc();
