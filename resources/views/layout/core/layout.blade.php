@@ -16,9 +16,9 @@
 	{!! HTML::style('css/institution/'.Cookie::get('_inst_slug').'.css') !!}
 
 	{{-- Woopra --}}
-	{{-- @if (Auth::check() && $app->environment('production')) --}}
+	@if (Auth::check() && $app->environment('production'))
 		@include('public.woopra')
-	{{-- @endif --}}
+	@endif
 
 	{{-- Modernizr --}}
 	{!! HTML::script('js/vendor/modernizr.min.js') !!}

@@ -228,25 +228,22 @@ app || (app = {});
         * @param String direction
         */  
         trackViewed : function (timeInterval, interval) {
-            console.log('trackViewed', timeInterval, interval)
-            
-            
-            // var hasRequirements = ( (_.isString(this.currentTheme.get('url_curso')) && this.currentTheme.get('url_curso').length) 
-            //     && (_.isString(this.currentTheme.get('url_tema_curso')) && this.currentTheme.get('url_tema_curso').length)
-            //     && (_.isString(this.currentLecture.url_adjunto) && this.currentLecture.url_adjunto.length) );
+            var hasRequirements = ( (_.isString(this.currentTheme.get('url_curso')) && this.currentTheme.get('url_curso').length) 
+                && (_.isString(this.currentTheme.get('url_tema_curso')) && this.currentTheme.get('url_tema_curso').length)
+                && (_.isString(this.currentLecture.url_adjunto) && this.currentLecture.url_adjunto.length) );
 
-            // if(hasRequirements && typeof woopra != 'undefined') {
-            //     woopra.track('viewedvideo', {
-            //         course: this.model.get('url_curso'), 
-            //         coursename: this.model.get('nombre_curso'),
-            //         theme: this.currentTheme.get('url_tema_curso'), 
-            //         themename: this.currentTheme.get('nombre_tema_curso'),
-            //         video: this.currentLecture.url_adjunto, 
-            //         videoname: this.currentLecture.nombre_adjunto,
-            //         interval: interval,
-            //         time: timeInterval
-            //     });
-            // }
+            if(hasRequirements && typeof woopra != 'undefined') {
+                woopra.track('viewedvideo', {
+                    course: this.model.get('url_curso'), 
+                    coursename: this.model.get('nombre_curso'),
+                    theme: this.currentTheme.get('url_tema_curso'), 
+                    themename: this.currentTheme.get('nombre_tema_curso'),
+                    video: this.currentLecture.url_adjunto, 
+                    videoname: this.currentLecture.nombre_adjunto,
+                    interval: interval,
+                    time: timeInterval
+                });
+            }
         },
 
 
