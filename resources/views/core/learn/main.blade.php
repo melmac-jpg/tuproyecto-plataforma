@@ -407,7 +407,7 @@
 						<a href="#side-course-notes"><i class="mdi mdi-file-document mdi-30"></i></a>
 					</li>
 					<li class="tab-title">
-						<a href="#wrapper-posts-discussion"><i class="mdi mdi-comment mdi-30"></i></a>
+						<a href="#wrapper-posts-discussion"><i class="mdi mdi-comment-multiple-outline mdi-30"></i></a>
 					</li>
 				</ul>
 				<div class="tabs-content">
@@ -417,23 +417,22 @@
 						</dl>
 					</div>
 					<div class="content" id="side-course-attachments">
-						@include('public.noresults')
+						@include('public.noresults', ['message' => 'No hay archivos disponibles para descargar'])
 						<ul id="course-attachments-wrap" class="list-separator list-ordering light-text no-bullet">
 							{{-- Render Attachments template --}}
 						</ul>
 					</div>
 					<div class="content" id="side-course-notes">
-						<h5 class="dark-text">Notas</h5>
 						{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-note-course') ) !!}
-							<div class="textarea-post wysiwyg-mentoring-comment clearfix">
-								<textarea placeholder="Nueva nota" required="required" name="texto_nota_usuario" id="texto_nota_usuario" cols="50" rows="3" pattern="max_char_textarea" class="wysiwyg-single">
+							<div class="wrap-field-comment clearfix">
+								<textarea placeholder="Escribe una nueva nota aquí" required="required" name="texto_nota_usuario" id="texto_nota_usuario" cols="50" rows="1" pattern="max_char_textarea">
 								</textarea>
 								<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
-								<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Guardar</button>
+								{{-- <button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Guardar</button> --}}
 							</div>
 							<input type="hidden" name="codigo_curso" value="<%= codigo_curso %>" />
 						{!! Form::close() !!}
-						@include('public.noresults')
+						@include('public.noresults', ['message' => 'Escribe una nueva nota aquí'])
 						<ul id="notes-posts-wrap" class="list-separator list-ordering light-text no-bullet">
 							{{-- Render Tasks template --}}
 						</ul>
@@ -844,9 +843,8 @@
 
 {{-- Item attached course list --}}
 <script type="text/template" id="course-attached-list-tpl">
-	<a href="<%= direccion_adjunto %>" title="<%- nombre_adjunto %>" class="link-to-theme-video">
-		<span class="thumb-icon"><i class="mdi mdi-paperclip"></i></span>
-			<%= nombre_adjunto %>
+	<a href="<%= direccion_adjunto %>" title="<%- nombre_adjunto %>" class="link-attached-theme">
+		<%= nombre_adjunto %>
 	</a>
 </script>
 

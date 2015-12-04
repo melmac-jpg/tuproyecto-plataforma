@@ -34,11 +34,12 @@
 			.hide-fx-right-btn {
 				position: absolute;
 				width: auto;
-				top: rem-calc(7);
+				top: rem-calc(5);
 				right: 100%;
 				color: $white;
 
 				.side-nav-arrow {
+					top: 0px;
 					font-size: rem-calc(30);
 				}
 			}
@@ -47,7 +48,7 @@
 				position: absolute;
 				width: 100%;
 				height: auto;
-				top: rem-calc(56);
+				top: rem-calc(51);
 				left: 0px;
 				bottom: 0px;
 				overflow-y: auto;
@@ -78,6 +79,24 @@
 			}
 		}
 		
+		// side themes
+		#side-course-attachments {
+			background-color: $white;
+			#course-attachments-wrap {
+
+				> li {
+					padding: rem-calc(15 15);
+
+					.link-attached-theme {
+						font: {
+							size: rem-calc(14);
+							weight: 500;
+						}
+					}
+				}
+			}
+		}
+
 		.top-lecture-player, .bottom-lecture-player {
 			position: absolute;
 			left: 0px;
@@ -109,6 +128,11 @@
 		}
 
 		.controls-lecture {
+			
+			> li {
+				vertical-align: top;
+				height: 100%;
+			}
 
 			.btn-control-lecture {
 				color: $base;

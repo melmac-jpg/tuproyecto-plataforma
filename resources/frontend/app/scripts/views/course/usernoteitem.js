@@ -52,7 +52,7 @@ app || (app = {});
             this.$containerMore = this.$('.container-more');
             
             // link show more
-            window.Misc.showMore({'container': this.$containerMore, 'maxlen': 300});
+            window.Misc.showMore({'container': this.$containerMore, 'maxlen': 120});
 
             return this;
         },
