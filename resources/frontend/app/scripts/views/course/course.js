@@ -24,13 +24,10 @@ app || (app = {});
         initialize : function() {
 
             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
-            //Init Attributes
-            this.confirmUnsubscribe = new app.CourseUnsubscribeConfirmView({
-                model:this.model,
-                parameters: {
-                   'titleConfirm' : '¿Estás seguro que quieres abandonar este curso?'
-                }
-            });
+
+            this.registrationcourseModel = new app.RegistrationCourseModel();
+
+
             this.$modalConfirm = $('#modal-base-confirm-tp');
 
             var _this = this; 
@@ -55,7 +52,7 @@ app || (app = {});
                 } 
             });
 
-            this.registrationcourseModel = new app.RegistrationCourseModel();
+            
             this.configAlert = {
                 'wrapper': this.$el,
                 'closeTime': 7000,
@@ -67,9 +64,12 @@ app || (app = {});
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
-            this.listenTo( this.registrationcourseModel, 'sync', this.responseServerRegistration );
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
+
+            this.listenTo( this.registrationcourseModel, 'change', this.render );
+            this.listenTo( this.registrationcourseModel, 'sync', this.responseServerRegistration );
+            this.listenTo( this.registrationcourseModel, 'destroy', this.removeRegistration );
             
             this.model.fetch();
         },
@@ -86,6 +86,16 @@ app || (app = {});
             }
 
             this.$el.html( this.template(attributes) );
+
+            //Init Attributes
+            this.confirmUnsubscribe = new app.CourseUnsubscribeConfirmView({
+                model:this.registrationcourseModel,
+                parameters: {
+                   'titleConfirm' : '¿Estás seguro que quieres abandonar este curso?',
+                   'inscripcion' : this.model.get('inscripcion'),
+                   'course' : this.model.get('url_curso')
+                }
+            }); 
 
             // overwrite attribute id of the model
             if( this.model.changed.codigo_curso ){
@@ -130,6 +140,8 @@ app || (app = {});
         */
         onUnsubscribe: function (e) {
             e.preventDefault();
+
+            this.registrationcourseModel.set('codigo_usuario', this.model.get('codigo_usuario'), {silent:true});
             this.confirmUnsubscribe.render();
         },
 
@@ -193,13 +205,23 @@ app || (app = {});
             
             this.$buttonRegistration.removeClass('disabled');
             if( resp.success ){
-                // Redirect to Content Course
-                url = Route.route('aprende.contenido', {type: this.attributes.type, category: this.model.get('url_categoria_curso'), course: this.model.get('url_curso') }) ;
-                Backbone.history.navigate(url, { trigger:true })
+                if(resp.inscripcion){
+                    // Redirect to Content Course
+                    url = Route.route('aprende.contenido', {type: this.attributes.type, category: this.model.get('url_categoria_curso'), course: this.model.get('url_curso') }) ;
+                    Backbone.history.navigate(url, { trigger:true });
+                }
             }else{
                 window.Misc.showAlertBox( this.configAlert );
             }
+        },
+
+         /**
+        * Event for register course
+        */
+        removeRegistration: function (model, opts) {
+            this.model.set('inscripcion', false);
         }
+
    });
 
 })(jQuery, this, this.document);

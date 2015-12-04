@@ -14,7 +14,7 @@ app || (app = {});
         el: '#course-content',
         template: _.template( ($('#course-contentcourse-tpl').html() || '') ),
         events: {
-
+            'click .on-unsubscribe-course': 'onUnsubscribe'
         },
 
         /**
@@ -23,6 +23,8 @@ app || (app = {});
         initialize : function(){
 
             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+
+            this.registrationcourseModel = new app.RegistrationCourseModel();
 
             // Init Attributes 
             this.courseThemeList = new app.CourseThemeList();
@@ -42,12 +44,22 @@ app || (app = {});
                 return _this; 
             });
 
+             this.configAlert = {
+                'wrapper': this.$el,
+                'closeTime': 7000,
+                'speedOpen': 500,
+                'speedClose': 500
+            };
+
             // Events Listener
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
+
+            this.listenTo( this.registrationcourseModel, 'change', this.render );
+            this.listenTo( this.registrationcourseModel, 'destroy', this.removeRegistration );
         },
 
         /*
@@ -96,6 +108,15 @@ app || (app = {});
                 }
             });
 
+            this.confirmUnsubscribe = new app.CourseUnsubscribeConfirmView({
+                model:this.registrationcourseModel,
+                parameters: {
+                   'titleConfirm' : '¿Estás seguro que quieres abandonar este curso?',
+                   'inscripcion' : this.model.get('inscripcion'),
+                   'course' : this.model.get('url_curso')
+                }
+            }); 
+
 
             this.courseThemeList.fetch( {data: {'course': this.model.get('url_curso'), 'content': true}, reset:true} );
 
@@ -126,6 +147,17 @@ app || (app = {});
         },
 
         /**
+        * destroy event
+        */
+        onUnsubscribe: function (e) {
+            e.preventDefault();
+
+            this.registrationcourseModel.set('codigo_usuario', this.model.get('codigo_usuario'), {silent:true});
+
+            this.confirmUnsubscribe.render();
+        },
+
+        /**
         * Load spinner on the request
         */
         loadSpinner: function () {
@@ -141,6 +173,15 @@ app || (app = {});
                 'direct': true
             });
         },
+
+        /**
+        * Event for register course
+        */
+        removeRegistration: function (model, opts) {
+            // Redirect to Content Course
+            url = Route.route('aprende.categoria.curso' , { 'type': this.attributes.type, 'category': this.model.get('url_categoria_curso'), 'course': this.model.get('url_curso') }) ;
+            Backbone.history.navigate(url, { trigger:true });
+        }
 
    });
 

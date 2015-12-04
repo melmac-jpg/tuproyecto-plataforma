@@ -14,7 +14,9 @@ app || (app = {});
         el: '#modal-base-confirm-tp',
         template: _.template( ($('#course-confirm-unsubscribe-tpl').html() || '') ),
         parameters: {
-        	'titleConfirm': ''
+        	'titleConfirm': '',
+            'inscripcion': '',
+            'course': ''
         },
 
         /**
@@ -54,10 +56,15 @@ app || (app = {});
         onConfirm: function (e) {
             e.preventDefault();
             this.$el.foundation('reveal', 'close');
-            this.model.save({
-            		'inscripcion': !this.model.get('inscripcion'),
-            		'_token': $('meta[name="csrf-token"]').attr('content') 
-            	},{wait: true, patch:true});
+            this.model.destroy({
+                processData: true,
+                wait: true,
+                data: {
+                    'inscripcion': this.parameters['inscripcion'],
+                    'course': this.parameters['course'],
+                    '_token': $('meta[name="csrf-token"]').attr('content') 
+                }
+            });
         }
    });
 

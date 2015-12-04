@@ -30,7 +30,8 @@ app || (app = {});
             'url_externa_curso':'',
             'fecha_apertura_curso':'',
             'fecha_cierre_curso':'',
-            'organizadores': []
+            'organizadores': [],
+            'codigo_usuario':''
         },
 
         /**
