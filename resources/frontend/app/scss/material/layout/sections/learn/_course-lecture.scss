@@ -66,12 +66,12 @@
 
 					&:before {
 						@include css-triangle(
-							$triangle-size: rem-calc(10), 
+							$triangle-size: rem-calc(8), 
 							$triangle-color: $white, 
 							$triangle-direction: left
 						);
 						position: absolute;
-						top: 12px;
+						top: 14px;
 						left: 0px;
 					}
 				}

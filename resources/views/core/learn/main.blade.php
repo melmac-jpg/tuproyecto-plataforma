@@ -396,18 +396,18 @@
 				<a href="#" class="hide-fx-right-btn">
 					<i class="side-nav-arrow"></i>
 				</a>
-				<ul class="tabs" data-tab>
+				<ul class="tabs-sidemenu" data-tab>
 					<li class="tab-title active">
-						<a href="#side-course-themes"><i class="mdi mdi-format-list-bulleted"></i></a>
+						<a href="#side-course-themes"><i class="mdi mdi-format-list-bulleted mdi-30"></i></a>
 					</li>
 					<li class="tab-title">
-						<a href="#side-course-attachments"><i class="mdi mdi-paperclip"></i></a>
+						<a href="#side-course-attachments"><i class="mdi mdi-paperclip mdi-30"></i></a>
 					</li>
 					<li class="tab-title">
-						<a href="#side-course-notes"><i class="mdi mdi-file-document"></i></a>
+						<a href="#side-course-notes"><i class="mdi mdi-file-document mdi-30"></i></a>
 					</li>
 					<li class="tab-title">
-						<a href="#wrapper-posts-discussion"><i class="mdi mdi-comment"></i></a>
+						<a href="#wrapper-posts-discussion"><i class="mdi mdi-comment mdi-30"></i></a>
 					</li>
 				</ul>
 				<div class="tabs-content">
