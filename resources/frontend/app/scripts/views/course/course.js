@@ -142,7 +142,6 @@ app || (app = {});
             e.preventDefault();
 
             this.registrationcourseModel.set('codigo_usuario', this.model.get('codigo_usuario'), {silent:true});
-
             this.confirmUnsubscribe.render();
         },
 
@@ -179,10 +178,6 @@ app || (app = {});
         * response of the server model registrationCourse
         */
         responseServerRegistration: function ( model, resp, opts ) {
-
-            console.log('resp:: ', resp.inscripcion );
-
-            // console.log(model, model.isNew());
 
             // response success or error
             var type = resp.success ? 'success' : 'alert',
