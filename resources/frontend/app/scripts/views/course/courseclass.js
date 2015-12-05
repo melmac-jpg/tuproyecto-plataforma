@@ -206,7 +206,7 @@ app || (app = {});
         },
 
         /**
-        *
+        * previous video
         */
         onPrevVideo: function (e) {
             e.preventDefault();

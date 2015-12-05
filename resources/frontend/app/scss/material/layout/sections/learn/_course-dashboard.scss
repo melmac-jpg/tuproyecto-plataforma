@@ -5,5 +5,58 @@
 		padding: {
 			bottom: rem-calc(30);
 		}
+		
+		// interactive navegation for dashboard
+		ul.nav-interactive {
+			@include base-list-grid($width-tb:100%);
+			background-color: $white;
+
+			> li {
+				@extend .vtop;
+			}
+		}
+
+		.tabs-content {
+			.content {
+				background-color: $white;
+			}
+		}
+		
+		// unsubscribe panel
+		.panel-unsubscribe {
+			margin: {
+				top: rem-calc(20);
+			}
+
+			.on-unsubscribe-course {
+				color: $sky-blue;
+			}
+		}
+		
+		// students list course
+		#students-course-wrap {
+			.item-student-course {
+				padding: rem-calc(0 15);
+
+				.has-image {
+					padding: {
+						right: rem-calc(15);
+					}
+				}
+				.name-user {
+					&:hover, &:focus {
+						color: $sky-blue !important;
+						.carduser-name {
+							color: $sky-blue;
+						}
+					}
+				}
+				.carduser-name {
+					margin: {
+						bottom: 0;
+					}
+				}
+			}
+		}
 	}
 }

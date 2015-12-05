@@ -37,6 +37,7 @@ $box-shadow-browse-item: $box-shadow-item !default;
 		display: table-cell;
 		vertical-align: middle;
 		width: auto;
+		float: none;
 
 		&.has-image {
 			width: 1%;
@@ -76,6 +77,15 @@ $box-shadow-browse-item: $box-shadow-item !default;
 	&.align-bottom {
 		> li {
 			vertical-align: bottom;
+		}
+	}
+}
+
+// reset list no bullet inset of no bullet list
+ul.no-bullet {
+	ul.no-bullet {
+		margin: {
+			left: 0;
 		}
 	}
 }

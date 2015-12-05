@@ -23,6 +23,7 @@ $tabs-menu-height: rem-calc(50) !default;
       > a {
         @include box-sizing(border-box);
         text-decoration: none;
+      	text-align: center;
 
         &:hover{
           text-decoration: none;
