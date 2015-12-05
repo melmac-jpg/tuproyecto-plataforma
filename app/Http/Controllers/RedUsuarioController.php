@@ -2,13 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
+
 use App\Http\Requests;
 
 use App\Http\Controllers\Controller;
 
 use TuProyecto, SendEmail;
 
-use Request, Response, Auth, App, Input, DB, Lang, URL, Log;
+use  Response, Auth, App, Input, DB, Lang, URL, Log;
 
 use App\RedUsuario, App\Usuario, App\RegistroSesion, App\Estado;
 
@@ -26,9 +28,24 @@ class RedUsuarioController extends Controller {
 	 *
 	 * @return Response
 	 */
-	public function index()
+	public function index(Request $request)
 	{
-		App::abort(404);
+		if($request->ajax()) {
+            if($request->has('user')) {
+            	// Decrypt src-params
+                list($codigo_usuario) = TuProyecto::decryptSrcParams($request->user);
+                if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+                    App::abort(403);
+                }
+                $user = Usuario::find($codigo_usuario);
+
+                if(!$user instanceof Usuario) {
+                    abort(404);
+                }
+                return response()->json(RedUsuario::getNetworkUsers($user->codigo_usuario));
+            }
+        }
+        abort(404);
 	}
 
 
@@ -60,9 +77,9 @@ class RedUsuarioController extends Controller {
 	 * @param  int  $id
 	 * @return Response
 	 */
-	public function show($id)
+	public function show(Request $request, $id)
 	{
-    	if(Request::ajax()){
+    	if($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
@@ -75,7 +92,9 @@ class RedUsuarioController extends Controller {
 				$response = RedUsuario::buildUserNetwork($userNetwork);
 			}
 			$response->success = true;
-			return Response::json($response);
+			return response()->json($response);
+
+
 		}
     	App::abort(404);
 	}
@@ -99,9 +118,9 @@ class RedUsuarioController extends Controller {
 	 * @param  int  $id
 	 * @return Response
 	 */
-	public function update($id)
+	public function update(Request $request, $id)
 	{
-		if (Request::ajax()) {
+		if($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
@@ -154,12 +173,12 @@ class RedUsuarioController extends Controller {
 
 				// Commit Transaction
 				DB::commit();
-				return Response::json(array('success' => true, 'codigo_estado' => Estado::getState('confirm')));
+				return response()->json(['success' => true, 'codigo_estado' => Estado::getState('confirm')]);
 
 			}catch(\Exception $e){
 			    DB::rollback();
 				Log::error($e->getMessage());
-				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+				return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 			}
 		}
 		App::abort(404);
@@ -172,10 +191,46 @@ class RedUsuarioController extends Controller {
 	 * @param  int  $id
 	 * @return Response
 	 */
-	public function destroy($id)
-	{
-		//
-	}
+	public function destroy(Request $request, $id)
+    {
+        if ($request->ajax()) {
+            // Decrypt src-params
+            list($seg_codigo_usuario) = TuProyecto::decryptSrcParams($id);
+            if(!$seg_codigo_usuario || !is_numeric($seg_codigo_usuario)) {
+                abort(403);
+            }
+            $seg_user = Usuario::find($seg_codigo_usuario);
+            if(!$seg_user instanceof Usuario) {
+                abort(404);
+            }
+
+            // User Network
+			$dataUserNetwork = RedUsuario::where('seg_codigo_usuario', $seg_user->codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
+
+			if (!$dataUserNetwork instanceof RedUsuario ) {
+				abort(404);
+			}
+			
+            // Validate user update network
+            if(Auth::user()->codigo_usuario == $dataUserNetwork->codigo_usuario) {
+                DB::beginTransaction();
+                try {
+                    // Set removed network
+                    RedUsuario::where('seg_codigo_usuario', '=', $dataUserNetwork->seg_codigo_usuario)
+                        ->update(['codigo_estado' => Estado::getState('removed')]);
+
+                    DB::commit();
+                    return response()->json(['success' => true]);
+                }catch(\Exception $e){
+                    DB::rollback();
+                    Log::error($e->getMessage());
+                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                }
+            }
+            abort(403);
+        }
+        abort(404);
+    }
 
 	/**
 	 * Confirm invitation to user network.

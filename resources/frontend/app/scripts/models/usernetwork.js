@@ -17,7 +17,13 @@ app || (app = {});
         idAttribute: 'seg_codigo_usuario',
         defaults: {
         	'codigo_institucion': 0,
-        	'codigo_estado': 0
+        	'codigo_estado': 0,
+            'nickname_usuario': '',
+            'imagen_usuario': '',
+            'nombre_usuario': '',
+            'profesion_usuario': '',
+            'nombre_ciudad': '',
+            'nombre_pais': ''
         },
 
         /**

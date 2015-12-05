@@ -14,6 +14,7 @@ return array(
 
     'mail.network.user.subject' => ':user he has invited you to be part of your network.',
     'mail.network.user.body' => 'You have been invited to be part of your network of friends.',
+    'contact.remove.confirm' => '¿Are you sure you remove it from your network?',
 
     'forgot.password' => 'Forgot Your Password?',
 

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
 
-use TuProyecto;
+use TuProyecto, DB, Input;
 
 class RedUsuario extends Model {
 	/**
@@ -20,6 +20,62 @@ class RedUsuario extends Model {
 
 	public $timestamps = false;
 
+	public static function getNetworkUsers($user)
+   	{
+   		$networkUsers = [];
+		$query = RedUsuario::query();
+		$query->select('red_usuario.seg_codigo_usuario', 'red_usuario.codigo_usuario', 'usuario.nickname_usuario', 'usuario.profesion_usuario', 'usuario.imagen_usuario', 'red_usuario.codigo_institucion', 'red_usuario.codigo_estado', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'nombre_ciudad', 'nombre_pais');
+
+		$query->join('core.estado', 'red_usuario.codigo_estado', '=', 'estado.codigo_estado');
+
+		// User Network
+		$query->join('seguridad.usuario', 'red_usuario.seg_codigo_usuario', '=', 'usuario.codigo_usuario');
+		
+		// City / Country
+		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
+		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+
+
+		$query->join('core.usuario_institucion', function($join) {
+       		$join->on('red_usuario.seg_codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+		if(Input::has('rol')) {
+	      	$query->leftjoin('core.rol_usuario_institucion', function($join) {
+					$join->on('rol_usuario_institucion.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+						  ->where('rol_usuario_institucion.codigo_rol_comunidad', '=', Input::get('rol'))
+						  ->where('rol_usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+		        });
+	    }  	
+		if(Input::has('city')) {
+	 		$query->where('usuario.codigo_ciudad', Input::get('city'));
+ 		}
+
+		$query-> where('red_usuario.codigo_usuario', $user);
+		$query-> where('red_usuario.codigo_estado', Estado::getState('active'));
+
+   		$query->orderBy('red_usuario.fecha_red_usuario','desc');
+   		$query->orderBy('red_usuario.hora_red_usuario','desc');
+
+		// Get total posts
+		$total_entries = $query->get()->count();
+
+		// Get posts
+		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+
+		if(count($data) > 0) {
+			foreach ($data as $userNetwork) {
+				$networkUsers[] = RedUsuario::buildUserNetwork($userNetwork);
+			}
+		}
+
+		$response = new \stdClass();
+		$response->total_entries = $total_entries;
+		$response->items = $networkUsers;
+   		return $response;
+   	}
+
 	 /**
 	 * Build UserNetwork.
 	 */
@@ -27,8 +83,16 @@ class RedUsuario extends Model {
    	{
 		$object = new \stdClass();
 		$object->seg_codigo_usuario = TuProyecto::encryptSrcParams([$userNetwork->seg_codigo_usuario]);
+		$object->codigo_usuario = TuProyecto::encryptSrcParams([$userNetwork->codigo_usuario]);
 		$object->codigo_estado = $userNetwork->codigo_estado;
 		$object->codigo_institucion = $userNetwork->codigo_institucion;
+
+		$object->nombre_usuario = $userNetwork->nombre_usuario;
+		$object->imagen_usuario = $userNetwork->imagen_usuario;
+		$object->nickname_usuario = $userNetwork->nickname_usuario;
+		$object->profesion_usuario = $userNetwork->profesion_usuario;
+		$object->nombre_ciudad = $userNetwork->nombre_ciudad;
+		$object->nombre_pais = $userNetwork->nombre_pais;
 
 		return $object;
    	}
