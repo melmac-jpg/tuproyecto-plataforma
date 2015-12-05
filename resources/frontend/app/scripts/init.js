@@ -910,7 +910,7 @@ var app = app || {};
             timeout: 100,
             error_labels: false,
             patterns: {
-                'max_char_textarea': /^(.){10,}[^\s]*/,
+                'max_char_textarea': /^(.[\n\r]*?){10,}/,
                 'alpha_numeric_esp': /^[\s\wá-źÁ-Ź]+$/,
                 'alpha_dash': /^[a-zA-Z_-]+$/,
                 'alpha_num_dash': /^[a-zA-Z0-9_-]+$/
