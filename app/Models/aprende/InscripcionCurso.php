@@ -40,7 +40,7 @@ class InscripcionCurso extends Model {
     {
         $registrations = [];
         $query = InscripcionCurso::query();
-        $query->select('inscripcion_curso.codigo_usuario','inscripcion_curso.codigo_curso','usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"));
+        $query->select('inscripcion_curso.codigo_usuario','inscripcion_curso.codigo_curso','usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'ciudad.nombre_ciudad', 'pais.nombre_pais');
         
         $query->join('core.estado', 'inscripcion_curso.codigo_estado', '=', 'estado.codigo_estado');
 
@@ -53,9 +53,13 @@ class InscripcionCurso extends Model {
                 ->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
         });
 
+        // City / Country
+        $query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
+        $query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+        
         $query-> where('inscripcion_curso.codigo_curso', $course);
         $query-> where('inscripcion_curso.codigo_estado', Estado::getState('active'));
-
+        
         $query->orderBy('inscripcion_curso.fecha_inscripcion_curso','asc');
         $query->orderBy('inscripcion_curso.hora_inscripcion_curso','asc');
 
@@ -89,6 +93,9 @@ class InscripcionCurso extends Model {
         $object->nombre_usuario = $post->nombre_usuario;
         $object->imagen_usuario = $post->imagen_usuario;
         $object->nickname_usuario = $post->nickname_usuario;
+
+        $object->nombre_ciudad = $post->nombre_ciudad;
+        $object->nombre_pais = $post->nombre_pais;
 
         return $object;
     }

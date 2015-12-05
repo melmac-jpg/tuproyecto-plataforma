@@ -99,10 +99,15 @@ app || (app = {});
         */
         onStore: function (e) {
 
-
             if( e.type == 'submit' ) e.preventDefault();
 
-            if( e.type == 'keypress' && e.which != 13 ) return;
+            if( e.type == 'keypress' && e.which != 13 ){ 
+                return;
+                
+            }else if( e.type == 'keypress' && e.which == 13 ) {
+                this.$formCreate.submit();
+                return;
+            }
 
             var data = window.Misc.formToJson( this.$formCreate  );
 

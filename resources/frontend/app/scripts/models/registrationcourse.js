@@ -20,6 +20,8 @@ app || (app = {});
             'nickname_usuario': '',
             'imagen_usuario': '',
             'nombre_usuario': '',
+            'nombre_ciudad': '',
+            'nombre_pais': ''
         },
 
         /**

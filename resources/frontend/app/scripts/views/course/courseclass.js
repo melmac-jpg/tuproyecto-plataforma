@@ -149,6 +149,7 @@ app || (app = {});
         ready: function () {
             // trigger libraries
             if(_.has($.fn, 'foundation')) {
+                this.$el.foundation('abide');
                 $(document).foundation('tab', 'reflow');
             }
 
