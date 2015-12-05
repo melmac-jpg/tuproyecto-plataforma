@@ -13,7 +13,8 @@ app || (app = {});
 
         el: '#side-course-notes',
         events: {
-            'submit #form-note-course': 'onStore'
+            'submit #form-note-course': 'onStore',
+            'keypress #texto_nota_usuario': 'onStore'
             // 'click .load-posts': 'onLoadMore'
         },
         parameters: {
@@ -33,7 +34,7 @@ app || (app = {});
 
             //Init Attributes
             this.$postsWrap = this.$('#notes-posts-wrap');
-
+            this.$formCreate = this.$('#form-note-course');
             this.$noResults = this.$('.no-results-filter');
             this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
             this.pageOld = this.collection.state.currentPage;
@@ -90,7 +91,7 @@ app || (app = {});
         storeOne: function ( data ) {
 
             this.collection.create( data, {patch:true, wait:true} );
-            window.Misc.setSpinner( '#form-note-course' );
+            window.Misc.setSpinner( this.$formCreate );
         },
 
         /**
@@ -98,10 +99,14 @@ app || (app = {});
         */
         onStore: function (e) {
 
-            e.preventDefault();
-            var data = window.Misc.formToJson( e.target );
 
-            data.texto_nota_usuario = window.Misc.stripTags( data.texto_nota_usuario, 'a' );
+            if( e.type == 'submit' ) e.preventDefault();
+
+            if( e.type == 'keypress' && e.which != 13 ) return;
+
+            var data = window.Misc.formToJson( this.$formCreate  );
+
+            data.texto_nota_usuario = window.Misc.stripTags( data.texto_nota_usuario );
             data.texto_nota_usuario = data.texto_nota_usuario.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
             data.texto_nota_usuario = window.Misc.urlWrapLink( data.texto_nota_usuario );
 
@@ -115,12 +120,15 @@ app || (app = {});
 
             this.$noResults.css('display', 'none');
 
-            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
-                this.$spinnerPosts.appendTo( this.$postsWrap );
-            }else{
-                this.$spinnerPosts.prependTo( this.$postsWrap );
+            if( ! target instanceof Backbone.Model ){
+                if( target instanceof Backbone.Collection ){
+                    this.$spinnerPosts.appendTo( this.$postsWrap );
+                }else{
+                    this.$spinnerPosts.prependTo( this.$postsWrap );
+                }
+
+                window.Misc.setSpinner( this.$spinnerPosts );
             }
-            window.Misc.setSpinner( this.$spinnerPosts );
         },
 
         /**
@@ -134,16 +142,16 @@ app || (app = {});
             window.Misc.removeSpinner({
                 'wrap': this.$el,
                 'direct': false,
-                'callback': (function ($elSpinner) {
+                'callback': (function ($elSpinner, $formReset) {
                     return function () {
-                        $( '#form-note-course [name="texto_nota_usuario"]' ).val('')
+                        $formReset.find('[name="texto_nota_usuario"]' ).val('')
                             .end().find( '.wysiwyg-editor' ).html('');
                         $elSpinner.remove();
                     };
-                })(this.$spinnerPosts)
+                })(this.$spinnerPosts, this.$formCreate)
             });
 
-            window.Misc.removeSpinner({'wrap': '#form-note-course'})
+            window.Misc.removeSpinner({'wrap': this.$formCreate})
         },
 
         /**

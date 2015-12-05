@@ -11,8 +11,7 @@ app || (app = {});
 
     app.UserRegistrationItemView = Backbone.View.extend({
 
-        tagName: 'article',
-        className: 'wall-post-box',
+        tagName: 'li',
         template: _.template( ($('#registration-user-course-tpl').html() || '') ),
         events: {
            // 
@@ -43,13 +42,7 @@ app || (app = {});
         render: function () {;
 
             var attributes = this.model.toJSON();
-
             this.$el.html( this.template(attributes) )
-
-            this.$containerMore = this.$('.container-more');
-            
-            // link show more
-            window.Misc.showMore({'container': this.$containerMore, 'maxlen': 300});
 
             return this;
         },

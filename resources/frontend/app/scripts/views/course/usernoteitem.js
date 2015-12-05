@@ -11,8 +11,7 @@ app || (app = {});
 
     app.UserNoteItemView = Backbone.View.extend({
 
-        tagName: 'article',
-        className: 'wall-post-box',
+        tagName: 'li',
         template: _.template( ($('#note-post-tpl').html() || '') ),
         events: {
             'click .note-post-hide': 'onHide'
@@ -25,15 +24,13 @@ app || (app = {});
 
             //Init Attributes
             this.$wrapperPosts = $('#side-course-notes');
-            this.confirmHide = new app.NoteConfirmHideView({ model:this.model });
-            this.$modalBase = $('#modal-base-tp');
-
             this.configAlert = {
                 'wrapper': '#main-wrap',
                 'closeTime': 6000,
                 'speedOpen': 500,
                 'speedClose': 500
             };
+
             // Events Listener
             this.listenTo( this.model, "change", this.render );
             this.listenTo( this.model, 'destroy', this.remove );
@@ -127,7 +124,14 @@ app || (app = {});
         */
         onHide: function (e) {
             e.preventDefault();
-            this.confirmHide.render();
+
+            this.model.destroy({
+                processData: true,
+                wait: true,
+                data: {
+                    '_token': $('meta[name="csrf-token"]').attr('content') 
+                }
+            });
         }
     });
 

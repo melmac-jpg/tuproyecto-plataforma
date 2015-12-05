@@ -325,7 +325,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/course/courseattacheditem.js',
 							'./app/scripts/views/course/usernotelist.js',
 							'./app/scripts/views/course/usernoteitem.js',
-							'./app/scripts/views/course/noteconfirmhide.js',
 							'./app/scripts/views/course/userregistrationlist.js',
 							'./app/scripts/views/course/userregistrationitem.js',
 							'./app/scripts/views/blog/articleitem.js',
