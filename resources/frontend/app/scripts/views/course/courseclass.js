@@ -149,6 +149,7 @@ app || (app = {});
         ready: function () {
             // trigger libraries
             if(_.has($.fn, 'foundation')) {
+                this.$el.foundation('abide');
                 $(document).foundation('tab', 'reflow');
             }
 
@@ -179,7 +180,7 @@ app || (app = {});
             this.$playerVideo = this.$('#player-video-lecture');
 
             // video player object
-            if( !(lecture.codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || lecture.codigo_tipo_adjunto == window._tp.getTypeAttached['flash']) ){
+            if( !(lecture.codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || lecture.codigo_tipo_adjunto == window._tp.getTypeAttached['html']) ){
 
                 this.player = new MediaElementPlayer(this.$playerVideo[0], {
                     pluginPath: window.Misc.urlFull('js/vendor/'),
@@ -199,14 +200,21 @@ app || (app = {});
         *
         */
         readyPlayer: function (media, element) {
+            var _this = this;
             this.listenTo(this.player, 'trackViewed', this.trackViewed);
             // 'https://img.youtube.com/vi/' + this.url.videoId + '/maxresdefault.jpg';
             // console.log("player::", media, element);
+
+            media.addEventListener('ended', function(e) {
+                _this.swapVideo('next');
+
+            }, false);
+
             media.play();
         },
 
         /**
-        *
+        * previous video
         */
         onPrevVideo: function (e) {
             e.preventDefault();

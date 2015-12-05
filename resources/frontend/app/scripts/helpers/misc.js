@@ -1070,6 +1070,7 @@
                     }
                 });
         }
+
         /**
         * Parse String True or false to Boolean value
         * @param String str
@@ -1078,6 +1079,7 @@
 
             return (/^(true|1)$/i).test( str.toString() );
         }
+        
         /**
         * Removes html tags
         * @param String str

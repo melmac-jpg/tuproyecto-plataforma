@@ -69,7 +69,12 @@ app || (app = {});
             var view = new app.UserRegistrationItemView({
                 model: registrationCourseModel
             });
-            this.$postsWrap.prepend( view.render().el );
+
+            if( registrationCourseModel.isNew() ){
+                this.$postsWrap.prepend( view.render().el );
+            }else{
+                this.$postsWrap.append( view.render().el );
+            }
         },
 
         /**

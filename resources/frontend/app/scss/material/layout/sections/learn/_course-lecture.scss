@@ -12,14 +12,14 @@
 		min-height: 100%;
 		z-index: 100;
 		overflow: hidden;
-		
+
 		// content main, where the player will be
 		.course-lecture-main {
 			position: relative;
 			top: 0px;
 			left: 0px;
 		}
-		
+
 		// side menu of course lecture
 		.sidemenu-course-lecture {
 			position: relative;
@@ -34,11 +34,12 @@
 			.hide-fx-right-btn {
 				position: absolute;
 				width: auto;
-				top: rem-calc(7);
+				top: rem-calc(5);
 				right: 100%;
 				color: $white;
 
 				.side-nav-arrow {
+					top: 0px;
 					font-size: rem-calc(30);
 				}
 			}
@@ -47,7 +48,7 @@
 				position: absolute;
 				width: 100%;
 				height: auto;
-				top: rem-calc(56);
+				top: rem-calc(51);
 				left: 0px;
 				bottom: 0px;
 				overflow-y: auto;
@@ -56,7 +57,7 @@
 				}
 			}
 		}
-	
+
 		// side themes of course lecture
 		#side-course-themes {
 
@@ -66,18 +67,83 @@
 
 					&:before {
 						@include css-triangle(
-							$triangle-size: rem-calc(10), 
-							$triangle-color: $white, 
+							$triangle-size: rem-calc(8),
+							$triangle-color: $white,
 							$triangle-direction: left
 						);
 						position: absolute;
-						top: 12px;
+						top: 14px;
 						left: 0px;
 					}
 				}
 			}
 		}
-		
+
+		// side attachements of course lecture
+		#side-course-attachments {
+
+			#course-attachments-wrap {
+				background-color: $white;
+
+				> li {
+					padding: rem-calc(15 15);
+
+					.link-attached-theme {
+						font: {
+							size: rem-calc(14);
+							weight: 500;
+						}
+					}
+				}
+			}
+		}
+
+		// side notes of course lecture
+		#side-course-notes {
+
+			form#form-note-course {
+				.wrap-field-comment {
+					border: none;
+					border-bottom: 1px solid $hr-border-color;
+					padding: rem-calc(5 5 5 10);
+				}
+			}
+
+			#notes-posts-wrap {
+				background-color: $white;
+
+				> li {
+					position: relative;
+					padding: rem-calc(15 20);
+
+					.text-description-post {
+						font: {
+							size: rem-calc(14)
+						}
+						> * {
+							font: {
+								size: inherit;
+							}
+						}
+					}
+
+					.content-close {
+						top: 2px;
+						right: 10px;
+						font: {
+							weight: 300;
+						}
+					}
+
+					.link-more, .link-less {
+						font: {
+							size: rem-calc(14);
+						}
+					}
+				}
+			}
+		}
+
 		.top-lecture-player, .bottom-lecture-player {
 			position: absolute;
 			left: 0px;
@@ -109,6 +175,11 @@
 		}
 
 		.controls-lecture {
+
+			> li {
+				vertical-align: top;
+				height: 100%;
+			}
 
 			.btn-control-lecture {
 				color: $base;

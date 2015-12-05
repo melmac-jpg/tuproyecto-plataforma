@@ -78,6 +78,18 @@ app || (app = {});
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
             this.$wrapperUserRegistration = this.$('#side-course-students');
 
+            // init reference to sections
+            this.referenceToSections();
+
+            this.courseThemeList.fetch( {data: {'course': this.model.get('url_curso'), 'content': true}, reset:true} );
+
+            return this;
+        },
+
+        /**
+        * instance to sections
+        */
+        referenceToSections: function () {
             // instance of themes view
             this.courseThemeListView = new app.CourseThemeListView({
                 el: this.$('.content-themes-course'),
@@ -115,12 +127,7 @@ app || (app = {});
                    'inscripcion' : this.model.get('inscripcion'),
                    'course' : this.model.get('url_curso')
                 }
-            }); 
-
-
-            this.courseThemeList.fetch( {data: {'course': this.model.get('url_curso'), 'content': true}, reset:true} );
-
-            return this;
+            });
         },
 
         /**
@@ -142,6 +149,7 @@ app || (app = {});
         ready: function () {
             // trigger libraries
             if(_.has($.fn, 'foundation')) {
+                this.$el.foundation('abide');
                 $(document).foundation('tab', 'reflow');
             }
         },

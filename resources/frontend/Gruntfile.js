@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: false
+					drop_console: true
 				},
-				beautify: true,
-				mangle: false
+				beautify: false,
+				mangle: true
 				// mangle: {
 				// 	except: ['jQuery, Foundation', 'Backbone', '_', 'Route', 'tagsInput']
 				// }
@@ -329,7 +329,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/course/courseattacheditem.js',
 							'./app/scripts/views/course/usernotelist.js',
 							'./app/scripts/views/course/usernoteitem.js',
-							'./app/scripts/views/course/noteconfirmhide.js',
 							'./app/scripts/views/course/userregistrationlist.js',
 							'./app/scripts/views/course/userregistrationitem.js',
 							'./app/scripts/views/blog/articleitem.js',

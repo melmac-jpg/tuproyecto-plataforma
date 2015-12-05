@@ -3,6 +3,11 @@
 // Styles for tabs navegation
 // --------------------------------
 
+// 
+// variables
+// 
+$tabs-menu-height: rem-calc(50) !default;
+
 // Styles for base tabs navegation
 .tabs, .tabs-navigation, .tabs-sub-nav {
 
@@ -18,7 +23,8 @@
       > a {
         @include box-sizing(border-box);
         text-decoration: none;
-        
+      	text-align: center;
+
         &:hover{
           text-decoration: none;
         }
@@ -48,6 +54,56 @@
 			background-color: transparent;
 			font: {
 				weight: $font-weight-bold;
+			}
+		}
+	}
+}
+
+.tabs-sidemenu {
+	@extend .tabs !optional;
+	display: table;
+	height: $tabs-menu-height;
+	line-height: $tabs-menu-height;
+	border-bottom: 1px solid $hr-border-color;
+	width: 100%;
+	@include box-sizing(border-box);
+
+	dd, .tab-title {
+		display: table-cell;
+		vertical-align: top;
+		float: none;
+
+		> a {
+			height: 100%;
+			padding: rem-calc(0 10);
+			background-color: $white;
+			color: $aluminum;
+			text-align: center;
+			border-bottom: none;
+
+			> * {
+				vertical-align: middle;
+			}
+		}
+
+		&:hover, &.active {
+			> a {
+				background-color: $sky-blue;
+				color: $white;
+				border-bottom: none;
+			}
+		}
+	}
+
+	& ~ .tabs-content {
+		background-color: $smoke;
+
+		.no-results-filter {
+			background-color: $white;
+			padding: rem-calc(10 20);
+
+			p {
+				@extend .block-text-small;
 			}
 		}
 	}
