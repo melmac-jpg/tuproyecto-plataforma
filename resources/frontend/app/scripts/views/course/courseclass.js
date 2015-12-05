@@ -200,9 +200,16 @@ app || (app = {});
         *
         */
         readyPlayer: function (media, element) {
+            var _this = this;
             this.listenTo(this.player, 'trackViewed', this.trackViewed);
             // 'https://img.youtube.com/vi/' + this.url.videoId + '/maxresdefault.jpg';
             // console.log("player::", media, element);
+
+            media.addEventListener('ended', function(e) {
+                _this.swapVideo('next');
+
+            }, false);
+
             media.play();
         },
 

@@ -291,25 +291,23 @@
 								</ul>
 							</div>
 							<div class="content" id="side-course-developer">
-								<div class="schedule-description-event">
-									<% if(organizadores.length) { %>
-										<div class="sponsors-event">
-											<ul class="list-sponsors-event">
-												<% _.each(organizadores, function(sponsor) { %>
-													<li>
-														<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
-															<a href="<%- sponsor.url_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>" target="_blank">
-																<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>">
-															</a>
-														<% }else{ %>
-															<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>">
-														<% } %>
-													</li>
-												<% }); %>
-											</ul>
-										</div>
-									<% } %>
-								</div>
+								<% if(organizadores.length) { %>
+									<div class="sponsors-course">
+										<ul class="list-sponsors-event">
+											<% _.each(organizadores, function(sponsor) { %>
+												<li>
+													<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
+														<a href="<%- sponsor.url_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>" target="_blank">
+															<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>">
+														</a>
+													<% }else{ %>
+														<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>">
+													<% } %>
+												</li>
+											<% }); %>
+										</ul>
+									</div>
+								<% } %>
 							</div>
 						</div>
 					</div>
