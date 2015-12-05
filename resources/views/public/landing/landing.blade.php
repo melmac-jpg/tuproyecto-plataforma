@@ -19,7 +19,7 @@
 						<li class="name">
 							<ul class="right hide-for-tablet-up sign-in-links">
 								<li>
-									<a href="{{ URL::route('login') }}" class="color-register-land reset-case-text" data-reveal-id="modal-login">Iniciar sesión</a>
+									<a href="{{ URL::route('login') }}" class="color-register-land reset-case-text">Iniciar sesión</a>
 								</li>
 								<li class="has-form">
 									<a href="{{ URL::route('register') }}" class="button large radius landing-color-secondary landing-bgcolor-primary reset-case-text">Regístrate</a>

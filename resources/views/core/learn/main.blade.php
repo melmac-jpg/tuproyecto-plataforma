@@ -293,7 +293,7 @@
 							<div class="content" id="side-course-developer">
 								<% if(organizadores.length) { %>
 									<div class="sponsors-course">
-										<ul class="list-sponsors-event">
+										<ul class="list-separator list-ordering no-bullet">
 											<% _.each(organizadores, function(sponsor) { %>
 												<li>
 													<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
@@ -437,7 +437,7 @@
 							</div>
 							<input type="hidden" name="codigo_curso" value="<%= codigo_curso %>" />
 						{!! Form::close() !!}
-						@include('public.noresults', ['message' => 'Escribe una nueva nota aquí'])
+						@include('public.noresults', ['message' => 'No hay notas'])
 						<ul id="notes-posts-wrap" class="list-separator list-ordering no-bullet">
 							{{-- Render Tasks template --}}
 						</ul>
@@ -881,7 +881,9 @@
 						<li>
 							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><span class="text-xmd dark-text"><%- window.Misc.strToNickname(nickname_usuario) %></span></a>
 						</li>
-						<li><span class="light-text text-sm">Medellín, Colombia</span></li>
+						<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+							<li><span class="light-text text-sm"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
+						<% } %>
 					</ul>
 				</li>
 			</ul>

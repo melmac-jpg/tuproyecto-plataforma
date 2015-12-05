@@ -180,7 +180,7 @@ app || (app = {});
             this.$playerVideo = this.$('#player-video-lecture');
 
             // video player object
-            if( !(lecture.codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || lecture.codigo_tipo_adjunto == window._tp.getTypeAttached['flash']) ){
+            if( !(lecture.codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || lecture.codigo_tipo_adjunto == window._tp.getTypeAttached['html']) ){
 
                 this.player = new MediaElementPlayer(this.$playerVideo[0], {
                     pluginPath: window.Misc.urlFull('js/vendor/'),
