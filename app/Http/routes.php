@@ -159,7 +159,7 @@ Route::group(['prefix' => 'usuario'], function()
 	Route::resource('especialidades', 'EspecialidadUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('intereses', 'SectorInteresUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('educaciones', 'NivelEducacionUsuarioController', ['only' => ['index', 'store', 'destroy']]);
-	Route::resource('redusuario', 'RedUsuarioController', ['only' => ['index','store', 'show', 'update']]);
+	Route::resource('redusuario', 'RedUsuarioController', ['only' => ['index','store', 'show', 'update', 'destroy']]);
 
 	Route::get('grupos', array('as' => 'usuario.grupos', 'uses' => 'UsuarioController@teams'));
 	Route::get('confirmdeactivation', ['as' => 'usuario.confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
@@ -177,7 +177,7 @@ Route::group(['prefix' => 'usuario'], function()
 	});
 
 	Route::get('{nickname}', ['as' => 'usuario.nickname', 'uses' => 'UsuarioController@showUrl']);
-	Route::get('{nickname}/{tab?}', ['as' => 'usuario.nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|muro|calendario|proyectos|preferencias');
+	Route::get('{nickname}/{tab?}', ['as' => 'usuario.nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|muro|calendario|proyectos|preferencias|contactos');
 });
 Route::resource('usuario', 'UsuarioController', ['only' => ['index', 'store', 'update', 'destroy']]);
 Route::get('deactivation', ['as' => 'usuario.deactivation', 'uses' => 'UsuarioController@deactivation']);

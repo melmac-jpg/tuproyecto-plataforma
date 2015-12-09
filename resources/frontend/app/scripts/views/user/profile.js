@@ -19,6 +19,7 @@ app || (app = {});
             'click .get-projects-user': 'onGetProjects',
             'click .get-calendar-user': 'onGetCalendar',
             'click .get-preferences-user': 'onGetPreferences',
+            'click .get-contacts-user': 'onGetContacts',
             // 'click .get-teams-user': 'onGetTeams',
             // 'click .get-surveys-user': 'onGetSurveys',
             'click #change-photo-user': 'onChangeAvatar',
@@ -55,6 +56,8 @@ app || (app = {});
             this.interestsList = new app.UserInterestsList();
             this.mentorEntrepreneurModel = new app.MentorEntrepreneurModel();
             this.userNetworkModel = new app.UserNetworkModel();
+
+            this.userNetworkList = new app.UserNetworkList();
 
             this.configAvatar = {
                 maxWidthImg : 240 * 2,
@@ -111,6 +114,7 @@ app || (app = {});
             //Initialize reference to elements
             this.$calendarUser = this.$('#calendar-user');
             this.$buttonsConnect = this.$('#buttons-connect-user');
+            this.$wrapperUserNetwork = this.$('#user-contacts');
             
             // overwrite model id attribute
             if( this.model.changed.codigo_usuario !== undefined ) {
@@ -119,8 +123,19 @@ app || (app = {});
                 this.model.set({'codigo_usuario': this.model.get('codigo_usuario')},{'silent':true});
             }
 
+            // instance of user Network view
+            this.userNetworkListView = new app.UserNetworkListView({
+                el: this.$wrapperUserNetwork,
+                collection: this.userNetworkList,
+                parameters: {
+                    'user': this.model.get('codigo_usuario'),
+                    'owner': this.model.get('owner')
+                }
+            });
+
             // Instance views tabs content
             this.referenceToViews();
+
         },
 
         /**
@@ -274,6 +289,9 @@ app || (app = {});
                     'preferencias': function(){
                         _this.onGetPreferences();
                     },
+                    'contactos': function(){
+                        _this.onGetContacts();
+                    },
                     'default': function () {
                         _this.onGetWall();
                     }
@@ -390,6 +408,19 @@ app || (app = {});
             app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'preferencias'}), {trigger: false} );
 
             this.parameters.tab = 'preferencias';
+        },
+
+        /**
+        * Event to show user contacts
+        */
+        onGetContacts: function (e) {
+            if( e !== undefined )
+                e.preventDefault();
+
+            // set route
+            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'contactos'}), {trigger: false} );
+
+            this.parameters.tab = 'contactos';
         },
 
         /**

@@ -14,6 +14,7 @@ return array(
 
     'mail.network.user.subject' => ':user quiere conectarse contigo',
     'mail.network.user.body' => ', quiere conectarse contigo.',
+    'contact.remove.confirm' => '¿Estas seguro de eliminarlo de tu red?',
     
     'forgot.password' => 'Olvidaste tu contraseña?',
 
