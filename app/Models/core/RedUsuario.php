@@ -41,16 +41,23 @@ class RedUsuario extends Model {
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
+
 		if(Input::has('rol')) {
 	      	$query->leftjoin('core.rol_usuario_institucion', function($join) {
 					$join->on('rol_usuario_institucion.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
 						  ->where('rol_usuario_institucion.codigo_rol_comunidad', '=', Input::get('rol'))
 						  ->where('rol_usuario_institucion.codigo_estado', '=', Estado::getState('active'));
-		        });
-	    }  	
+		        });	
+	      	$query->join('core.rol_institucion', 'rol_usuario_institucion.codigo_rol_comunidad', '=', 'rol_institucion.codigo_rol_comunidad');
+	    }  
+
 		if(Input::has('city')) {
 	 		$query->where('usuario.codigo_ciudad', Input::get('city'));
  		}
+
+ 		if(Input::has('nombre_usuario')) {
+ 			$query->where('usuario.nombre_usuario', 'ilike', '%'.Input::get('nombre_usuario').'%');
+ 		}	
 
 		$query-> where('red_usuario.codigo_usuario', $user);
 		$query-> where('red_usuario.codigo_estado', Estado::getState('active'));

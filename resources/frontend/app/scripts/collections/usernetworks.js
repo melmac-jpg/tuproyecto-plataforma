@@ -19,7 +19,7 @@ app || (app = {});
 
         state: {
             firstPage: 0,
-            pageSize: 4 //number of records to show by page
+            pageSize: 10 //number of records to show by page
         },
 
         queryParams: {

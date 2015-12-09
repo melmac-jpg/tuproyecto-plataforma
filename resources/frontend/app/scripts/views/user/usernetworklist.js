@@ -13,7 +13,8 @@ app || (app = {});
 
         el: '#user-contacts',
         events: {
-            'change .choice-filter-contacts': 'onFilterContacts'
+            'change .choice-filter-contacts': 'onFilterContacts',
+            'keyup #nombre_usuario': 'onFilterContacts'
         },
         parameters: {
             user: '',

@@ -492,11 +492,20 @@
 										<div class="section-events-filter h-hollow-top">
 											{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
 												<div class="row">
-													<div class="small-6 columns">
+													<div class="small-4 columns">
 														{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'chosen-select-deselect choice-filter-contacts', 'id'=>'filter-contacts-city', 'data-placeholder' => "Seleccione una ciudad"] )!!}
 													</div>
-													<div class="small-6 columns">
+													<div class="small-4 columns">
 														{!! Form::select("rol",['' => ''] + App\RolInstitucion::getRoleList(),null, ['class'=>'chosen-select-deselect choice-filter-contacts', 'id'=>'filter-contacts-rol', 'data-placeholder' => "Seleccione un rol"] )!!}
+													</div>
+													<div class="small-4 columns">
+														{!! Form::text('nombre_usuario', null,
+															array(
+																'placeholder' => 'Escribe un nombre',
+																'id' => 'nombre_usuario',
+																'pattern' => '^(.){2,}[^\s]*'
+															))
+														!!}
 													</div>
 												</div>
 											{!! Form::close() !!}
