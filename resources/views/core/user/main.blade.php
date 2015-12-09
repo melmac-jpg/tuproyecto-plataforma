@@ -488,6 +488,8 @@
 											<h5 class="title-panel text-left">
 												<span class="field-text">Tu red de contactos</span>
 											</h5>
+											<a href="<%= window.Misc.urlFull( Route.route('usuario.index') ) %>" title="Buscar Amigos" class="right button small white-skyblue btn-shadow btn-lowerc radius is-hovered"><i class="mdi mdi-plus"> Buscar amigos</i> 
+											</a>
 										</div>
 										<div class="section-events-filter h-hollow-top">
 											{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
@@ -741,9 +743,10 @@
 							<li>
 								<span><%- profesion_usuario %></span>
 							</li>
-							<li>
-								<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
-							</li>
+							<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+								<li><span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
+								</li>
+							<% } %>
 						</ul>
 						<% if(owner){ %>
 							<ul class="right list-icons-browse list-icons-project">
