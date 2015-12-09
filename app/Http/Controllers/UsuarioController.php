@@ -29,10 +29,10 @@ class UsuarioController extends Controller {
 	 */
 	public function index()
 	{
-		if (App::environment('local')) {
-			return View::make('core/user/main');
-		}
-    	App::abort(404);
+		if(Request::ajax()) {
+			return response()->json(Usuario::getDataUsers());
+        }
+        return view('core/user/findfriends');
 	}
 
 
