@@ -12,6 +12,51 @@
 	*/
 	#{$header-wrap}{
 	}
+
+	/*
+	* Main Container
+	* --------------
+	*/
+	#{$main-wrap} {
+		/**
+		* =========================
+		* Styles for learns section
+		* =========================
+		*/
+		#course-wrapper {
+
+			#course-content{
+
+				#lecture-course {
+					overflow-y: auto;
+					display: block;
+					min-height: 100%;
+					height: 100%;
+
+					.course-lecture-main {
+						@media #{$mobile-up} {
+							display: block;
+							width: 100%;
+							float: left;
+							height: 100%;
+							@include flex-direction(row);
+						}
+					}
+
+					.sidemenu-course-lecture {
+
+						@media #{$mobile-up} {
+							display: block;
+							width: 100%;
+							float: left;
+							height: 100%;
+							@include flex-direction(row);
+						}
+					}
+				}
+			}
+		}
+	}
 }
 
 // Medium Resolution Tablet-only
@@ -110,6 +155,7 @@
 		// block-grid
 		@include block-grid-html-classes($size:mobile,$include-spacing:false);
 	}
+
 }
 @media #{$mobile-only} {
 	

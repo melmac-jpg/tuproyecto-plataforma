@@ -35,7 +35,6 @@ app || (app = {});
             //Init Attributes
             this.$postsWrap = this.$('#notes-posts-wrap');
             this.$formCreate = this.$('#form-note-course');
-            this.$noResults = this.$('.no-results-filter');
             this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
             this.pageOld = this.collection.state.currentPage;
 
@@ -59,8 +58,7 @@ app || (app = {});
         * Render View Element
         */
         render: function(){
-            if( this.collection.length )
-                this.$noResults.css('display', 'none');
+            return this;
         },
 
         /**
@@ -123,8 +121,6 @@ app || (app = {});
         */
         loadSpinner: function ( target, xhr, opts ) {
 
-            this.$noResults.css('display', 'none');
-
             if( ! target instanceof Backbone.Model ){
                 if( target instanceof Backbone.Collection ){
                     this.$spinnerPosts.appendTo( this.$postsWrap );
@@ -140,9 +136,6 @@ app || (app = {});
         * response of the server
         */
         responseServer: function ( target, resp, opts ) {
-
-            if( !target.length )
-                this.$noResults.fadeIn('fast');
 
             window.Misc.removeSpinner({
                 'wrap': this.$el,
