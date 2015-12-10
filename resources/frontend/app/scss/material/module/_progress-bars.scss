@@ -25,18 +25,36 @@
 		.tooltip {
 			display: block !important;
 			width: auto;
-			left: auto !important;
-			right: 0px !important;
+			left: 100% !important;
+			right: auto !important;
 			opacity: 1 !important; 
 			margin: {
-				right: -45% !important;
+				right: -100% !important;
+				left: -10px !important;
 			}
 
 			&.tip-top {
 				top: auto !important;
 				bottom: 100% !important;
 				margin: {
-					bottom: 5px !important;
+					bottom: 10px !important;
+				}
+			}
+		}
+	}
+
+	&[data-value-progress="100"] {
+		.meter {
+			.tooltip {
+				left: auto !important;
+				right: 0px !important;
+				margin: {
+					right: -10px !important;
+					left: -100% !important;
+				}
+				.nub {
+					left: auto;
+					right: 5px;
 				}
 			}
 		}
@@ -64,18 +82,22 @@
 
 	&.secondary {
 		&:before { background-color: $progress-meter-secondary-color; }
+		&[data-value-progress="100"]:after { background-color: $progress-meter-secondary-color; }
 		.meter { @include progress-meter($bg:$progress-meter-secondary-color); }
 	}
 	&.success {
-		&:before, &:after { background-color: $progress-meter-success-color; }
+		&:before { background-color: $progress-meter-success-color; }
+		&[data-value-progress="100"]:after { background-color: $progress-meter-success-color; }
 		.meter { @include progress-meter($bg:$progress-meter-success-color); }
 	}
 	&.alert {
-		&:before, &:after { background-color: $progress-meter-alert-color; }
+		&:before { background-color: $progress-meter-alert-color; }
+		&[data-value-progress="100"]:after { background-color: $progress-meter-alert-color; }
 		.meter { @include progress-meter($bg:$progress-meter-alert-color); }
 	}
 	&.sky-blue {
-		&:before, &:after { background-color: $sky-blue; }
+		&:before { background-color: $sky-blue; }
+		&[data-value-progress="100"]:after { background-color: $sky-blue; }
 		.meter { @include progress-meter($bg:$sky-blue); }
 	}
 
