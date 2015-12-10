@@ -488,7 +488,7 @@
 											<h5 class="title-panel text-left">
 												<span class="field-text">Tu red de contactos</span>
 											</h5>
-											<a href="<%= window.Misc.urlFull( Route.route('usuario.index') ) %>" title="Buscar Amigos" class="right button small white-skyblue btn-shadow btn-lowerc radius is-hovered"><i class="mdi mdi-plus"> Buscar amigos</i> 
+											<a href="<%- Route.route('usuario.index') %>" title="Buscar Amigos" class="right button small white-skyblue btn-shadow btn-lowerc radius is-hovered"><i class="mdi mdi-plus"> Buscar amigos</i> 
 											</a>
 										</div>
 										<div class="section-events-filter h-hollow-top">
