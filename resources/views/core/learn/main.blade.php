@@ -238,7 +238,7 @@
 				<div class="tablet-6 columns">
 					<div class="panel-info">
 						<div id="progress-course" class="progress-tooltip small-12 sky-blue radius">
-							<span class="meter has-tip tip-top radius" style="width: 50%" data-tooltip aria-haspopup="false" title="50% Completado" data-options="disable_for_touch:true;append_to:#progress-course>.meter"></span>
+							<span class="meter has-tip tip-top radius" style="width: <%= porcentaje_progreso %>%" data-tooltip aria-haspopup="false" title="<%= porcentaje_progreso %>% Completado" data-options="disable_for_touch:true;append_to:#progress-course>.meter"></span>
 						</div>
 					</div>
 					<div class="content-themes-course">
@@ -338,8 +338,10 @@
 							<span class="thumb-icon"><i class="mdi mdi-play-circle-outline vtop"></i></span>
 							<span><%= adjunto.nombre_adjunto %></span>
 						</a>
+						<% if(adjunto.state_review){ %>
+							<span class="right icon-circle xsmall state-attached-theme <%- adjunto.state_review ? 'success' : 'secondary' %> disabled"><i class="mdi mdi-check"></i></span>
+						<% } %>
 					<% } %>
-					<span class="right icon-circle xsmall state-attached-theme <%- adjunto.state_review ? 'success' : 'secondary' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
 				</li>
 				<% }); %>
 			</ul>
@@ -521,8 +523,8 @@
 							<span class="thumb-icon"><i class="mdi mdi-play-circle-outline vtop"></i></span>
 							<span><%= adjunto.nombre_adjunto %></span>
 						</a>
+						<span class="right icon-circle xsmall state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'secondary' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
 					<% } %>
-					<span class="right icon-circle xsmall state-attached-theme <%- adjunto.state_review ? 'success' : 'secondary' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
 				</li>
 				<% }); %>
 			</ul>
@@ -551,7 +553,7 @@
 									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 								</span>
 								<span class="text-xsm light-text">&bull;</span>
-								<span class="light-text"><%- time_ago %></span>
+								<span class="light-text"><%- window.moment([fecha_discucion_curso, hora_discucion_curso].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
 							</li>
 							<li>
 								{{-- post content box --}}
@@ -664,7 +666,7 @@
 							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="nickname-comment-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 						<span>
 						<span class="text-xsm light-text">&bull;</span>
-						<span class="light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("dddd, MMMM DD YYYY, h:mm:ss a") %></span>
+						<span class="light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
 					</li>
 					<li>
 						<div class="comment-content-post">
@@ -706,7 +708,7 @@
 				<ul class="post-user-card">
 					<li>
 						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size40">
 						</a>
 					</li>
 					<li>
@@ -716,7 +718,7 @@
 									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 								</span>
 								<span class="text-xsm light-text">&bull;</span>
-								<span class="light-text"><%- time_ago %></span>
+								<span class="light-text"><%- window.moment([fecha_discucion_curso, hora_discucion_curso].join(' '), "YYYY-MM-DD HH:mm:ss").format("YYYY-MM-DD h:mm a") %></span>
 							</li>
 							<li>
 								{{-- post content box --}}
@@ -818,7 +820,7 @@
 		<ul class="post-user-card">
 			<li>
 				<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="" class="picture-comment-post">
-					<img src="<%- imagen_usuario ? imagen_usuario : window.Misc.dv().avatar %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size35">
+					<img src="<%- imagen_usuario ? imagen_usuario : window.Misc.dv().avatar %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size30">
 				</a>
 			</li>
 			<li>
@@ -828,7 +830,7 @@
 							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="nickname-comment-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 						<span>
 						<span class="text-xsm light-text">&bull;</span>
-						<span class="light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("dddd, MMMM DD YYYY, h:mm:ss a") %></span>
+						<span class="light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("YYYY-MM-DD h:mm a") %></span>
 					</li>
 					<li>
 						<div class="comment-content-post">

@@ -25,13 +25,14 @@ app || (app = {});
             'url_categoria_curso': '',
             'nombre_patrocinador': '',
             'contador_inscritos': 0,
-            'inscripcion': false,
             'codigo_orientacion_curso':0,
             'url_externa_curso':'',
             'fecha_apertura_curso':'',
             'fecha_cierre_curso':'',
             'organizadores': [],
-            'codigo_usuario':''
+            'codigo_usuario':'',
+            'inscripcion': false,
+            'porcentaje_progreso': 0
         },
 
         /**

@@ -24,8 +24,9 @@ app || (app = {});
             'nickname_usuario': '',
             'imagen_usuario': '',
             'nombre_usuario': '',
-            'time_ago': '',
-            'srcparams': '',
+            'fecha_discucion_curso': '',
+            'hora_discucion_curso': '',
+            'srcparams': ''
         }
     });
 

@@ -25,7 +25,7 @@ app || (app = {});
             'proyecto(-:type)': 'getProjectMain',
             'convocatoria(/)': 'getCallMain',
             'convocatoria/:convocatoria': 'getCall',
-            'usuario(/)': 'getUserMain',
+            'usuario(/)(?*queryString)': 'getUserMain',
             'usuario/:nickname(/:tab)': 'getUser',
             'aprende/:type/:category/:course/contenido/:theme/:clase': 'getCourseClass',
             'aprende/:type/:category/:course/contenido': 'getCourseContent',
@@ -143,12 +143,6 @@ app || (app = {});
 
             /*User Resources*/
             this.usersList = new app.UsersList();
-            this.userListView = new app.UserListView({
-                el: '#friends-content',
-                collection: this.usersList,
-                attributes: {
-                }
-            });
 
             //Events handlers
             this.on('route', this.checkSection );
@@ -550,6 +544,21 @@ app || (app = {});
             this.userProfileView = new app.UserProfileView( {model: this.userProfileModel, parameters: { tab: tab } } );
 
             this.userProfileModel.fetch();
+        },
+
+        /**
+        * show user profile view
+        * @param String queryString
+        */
+        getUserMain: function (queryString) {
+            var queries = this.parseQueryString(queryString);
+
+            console.log('Hola mundo')
+            // this.userListView = new app.UserListView({ 
+            //     collection: this.usersList,
+            //     attributes: {
+            //     }
+            // });
         },
 
         /**

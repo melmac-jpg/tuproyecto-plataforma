@@ -73,7 +73,6 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 
 	public static function getDataUsers()
    	{
-
    		$dataUsers = [];
 		$query = Usuario::query();
 		$query->select('usuario.*', 'nombre_ciudad', 'nombre_pais','usuario_institucion.codigo_usuario_institucion', DB::raw('(CASE WHEN mentor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS mentor'), DB::raw('(CASE WHEN entrepreneur.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS entrepreneur'), DB::raw('(CASE WHEN investor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS investor'));
@@ -81,6 +80,13 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		// City / Country
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+
+		// Network Users 
+		$query->leftjoin('core.red_usuario', function($join) {
+			$join->on('usuario.codigo_usuario', '=', 'red_usuario.seg_codigo_usuario')
+				->where('red_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario )
+				->where('red_usuario.codigo_institucion', '=', RegistroSesion::getInstitution());
+        });
 
 		// Roles user
 		$query->join('core.usuario_institucion', function($join) {
@@ -110,12 +116,14 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 
 
 		$query-> where('usuario.codigo_estado', Estado::getState('active'));
-
 		$query-> where('usuario.codigo_usuario', '!=', Auth::user()->codigo_usuario);
+		//$query-> where('red_usuario.codigo_estado', '!=', Estado::getState('active'));
+
+		// return $query->toSql();
 
 		$total_entries = $query->count();
 
-		// Get posts
+		// // Get posts
 		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
 
 		if(count($data) > 0) {

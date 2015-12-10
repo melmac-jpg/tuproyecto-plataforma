@@ -62,7 +62,7 @@
 
 		@extend %learn-main !optional;
 
-		#course-content{
+		#course-content {
 			@extend %courses-list !optional;
 			@extend %course-detail !optional;
 			@extend %course-dashboard !optional;

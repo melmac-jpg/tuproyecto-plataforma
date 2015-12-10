@@ -13,7 +13,7 @@ app || (app = {});
         tagName: 'li',
         className: '',
         events: {
-            'click .state-attached-theme': 'onChangeStateAttached'
+            'click .change-viewed': 'onChangeStateAttached'
         },
 
         initialize: function () {

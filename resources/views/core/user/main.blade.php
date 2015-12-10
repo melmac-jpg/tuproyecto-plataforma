@@ -488,7 +488,7 @@
 											<h5 class="title-panel text-left">
 												<span class="field-text">Tu red de contactos</span>
 											</h5>
-											<a href="<%= window.Misc.urlFull( Route.route('usuario.index') ) %>" title="Buscar Amigos" class="right button small white-skyblue btn-shadow btn-lowerc radius is-hovered"><i class="mdi mdi-plus"> Buscar amigos</i> 
+											<a href="<%- Route.route('usuario.index') %>" title="Buscar Amigos" class="right button small white-skyblue btn-shadow btn-lowerc radius is-hovered"><i class="mdi mdi-plus"> Buscar amigos</i> 
 											</a>
 										</div>
 										<div class="section-events-filter h-hollow-top">
@@ -612,13 +612,13 @@
 	@if (Auth::check())
 		<% if(!owner){ %>
 			<% if(codigo_estado == window._tp.getState['confirm']) { %>
-					{{-- <li><p>Pendiente</p></li> --}}
+					<li><p>Pendiente</p></li>
 			<% } else if(codigo_estado == window._tp.getState['active']) { %>
-					<{{-- li><p>Amiguis</p></li> --}}
+						li><p>Amiguis</p></li>
 			<% } else { %>
-				{{-- <li>
+				<li>
 					<a id="network-user" href="#" title="" class="icon-circle purple-blue medium"><i class="mdi mdi-account-plus mdi-21"></i></a>
-				</li> --}}
+				</li>
 			<% }%>
 		<% }%>		
 	@endif
