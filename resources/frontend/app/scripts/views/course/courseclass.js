@@ -101,6 +101,8 @@ app || (app = {});
         */
         refenrenceToTabs: function () {
 
+            var _this = this;
+
             // instance course themes
             this.courseThemeListView = new app.CourseThemeListView({
                 el: this.$themesCourse,
