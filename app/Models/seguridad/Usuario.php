@@ -71,6 +71,65 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		return false;
 	}
 
+	public static function getDataUsers()
+   	{
+
+   		$dataUsers = [];
+		$query = Usuario::query();
+		$query->select('usuario.*', 'nombre_ciudad', 'nombre_pais','usuario_institucion.codigo_usuario_institucion', DB::raw('(CASE WHEN mentor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS mentor'), DB::raw('(CASE WHEN entrepreneur.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS entrepreneur'), DB::raw('(CASE WHEN investor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS investor'));
+
+		// City / Country
+		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
+		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+
+		// Roles user
+		$query->join('core.usuario_institucion', function($join) {
+			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('usuario_institucion.codigo_estado', '!=', Estado::getState('removed'));
+        });
+
+        // Mentor
+		$query->leftjoin('core.rol_usuario_institucion as mentor', function($join) {
+			$join->on('mentor.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+				->where('mentor.codigo_rol_comunidad', '=', RolInstitucion::getRole('mentor'))
+				->where('mentor.codigo_estado', '=', Estado::getState('active'));
+        });
+        // Entrepreneur
+        $query->leftjoin('core.rol_usuario_institucion as entrepreneur', function($join) {
+			$join->on('entrepreneur.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+				->where('entrepreneur.codigo_rol_comunidad', '=', RolInstitucion::getRole('entrepreneur'))
+				->where('entrepreneur.codigo_estado', '=', Estado::getState('active'));
+        });
+        // Investor
+        $query->leftjoin('core.rol_usuario_institucion as investor', function($join) {
+			$join->on('investor.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+				->where('investor.codigo_rol_comunidad', '=', RolInstitucion::getRole('investor'))
+				->where('investor.codigo_estado', '=', Estado::getState('active'));
+        });  
+
+
+		$query-> where('usuario.codigo_estado', Estado::getState('active'));
+
+		$query-> where('usuario.codigo_usuario', '!=', Auth::user()->codigo_usuario);
+
+		$total_entries = $query->count();
+
+		// Get posts
+		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+
+		if(count($data) > 0) {
+			foreach ($data as $user) {
+				$dataUsers[] = Usuario::buildUser($user);
+			}
+		}
+
+		$response = new \stdClass();
+		$response->total_entries = $total_entries;
+		$response->items = $dataUsers;
+   		return $response;
+   	}
+
 	public static function getMaritalStatus($status)
 	{
 		if(in_array($status, array_keys(Usuario::$maritalStatus))) {
@@ -359,6 +418,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 	*/
    	public static function buildUser($user)
    	{
+
 		$object = new \stdClass();
 		$object->id = $user->codigo_usuario;
 		$object->codigo_usuario = TuProyecto::encryptSrcParams([$user->codigo_usuario]);

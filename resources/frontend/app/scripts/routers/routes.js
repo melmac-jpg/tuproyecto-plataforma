@@ -25,6 +25,7 @@ app || (app = {});
             'proyecto(-:type)': 'getProjectMain',
             'convocatoria(/)': 'getCallMain',
             'convocatoria/:convocatoria': 'getCall',
+            'usuario(/)': 'getUserMain',
             'usuario/:nickname(/:tab)': 'getUser',
             'aprende/:type/:category/:course/contenido/:theme/:clase': 'getCourseClass',
             'aprende/:type/:category/:course/contenido': 'getCourseContent',
@@ -139,6 +140,15 @@ app || (app = {});
             /*Calendar events Resources*/
             this.calendarEventList = new app.EventList();
             this.calendarEventsView = new app.EventListView( {collection: this.calendarEventList} );
+
+            /*User Resources*/
+            this.usersList = new app.UsersList();
+            this.userListView = new app.UserListView({
+                el: '#friends-content',
+                collection: this.usersList,
+                attributes: {
+                }
+            });
 
             //Events handlers
             this.on('route', this.checkSection );
@@ -777,6 +787,13 @@ app || (app = {});
 
             this.eventView = new app.EventView( { model: this.eventModel} );
             this.eventModel.fetch();
+        },
+
+        /**
+        * get themes most recent
+        */
+        getForumMain : function() {
+            this.userListView.render();
         }
 
     }) );
