@@ -29,11 +29,14 @@ class Curso extends Model {
 		$query = Curso::query();
 		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'fecha_apertura_curso', 
 			'fecha_cierre_curso', 'url_externa_curso', 'codigo_orientacion_curso', 'nombre_categoria_curso', 'contador_inscritos',
-
+			// Validations course registration
+			// Inscripcion 
 			(Auth::check() ? 
 			DB::raw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS inscripcion') :
 			DB::raw('false AS inscripcion')),
-
+			// Advance 
+			(Auth::check() ? DB::raw('COALESCE(inscripcion_curso.porcentaje_progreso, 0) AS porcentaje_progreso') : DB::raw('0 AS porcentaje_progreso')),
+			// Usuario
 			(Auth::check() ? 
 			DB::raw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN inscripcion_curso.codigo_usuario ELSE 0 END) AS codigo_usuario') :
 			DB::raw('0 AS codigo_usuario'))
@@ -162,7 +165,6 @@ class Curso extends Model {
 		$object = new \stdClass();
 		$object->codigo_curso = TuProyecto::encryptSrcParams([$course->codigo_curso]);
 		$object->codigo_usuario = TuProyecto::encryptSrcParams([$course->codigo_usuario]);
-		// $object->codigo_usuario = $course->codigo_usuario;
 		$object->imagen_curso = $course->imagen_curso;
 		
 		$object->nombre_curso = ucfirst(strtolower($course->nombre_curso));
@@ -195,6 +197,7 @@ class Curso extends Model {
 		$object->organizadores = $sponsors;
 		
 		$object->inscripcion = $course->inscripcion;
+		$object->porcentaje_progreso = $course->porcentaje_progreso;
 		return $object;
    	}
 
