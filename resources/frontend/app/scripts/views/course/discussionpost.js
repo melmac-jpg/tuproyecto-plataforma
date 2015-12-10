@@ -12,7 +12,7 @@ app || (app = {});
     app.DiscussionPostView = Backbone.View.extend({
 
         tagName: 'article',
-        className: 'wall-post-box',
+        className: 'discussion-post-box',
         template: _.template( ($('#discussion-post-tpl').html() || '') ),
         events: {
             'submit .form-comment-discussion': 'onStoreComment',
@@ -76,7 +76,7 @@ app || (app = {});
             this.$countLikes = this.$('.post-footer-box .data-count-likes');
             
             // link show more
-            window.Misc.showMore({'container': this.$containerMore, 'maxlen': 300});
+            window.Misc.showMore({'container': this.$containerMore, 'maxlen': 260});
 
             //to render view of the comment list
             this.viewComments = new window.app.DiscussionCommentListView({

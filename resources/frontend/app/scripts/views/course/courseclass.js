@@ -77,6 +77,29 @@ app || (app = {});
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
             this.$wrapperAttached = this.$('#side-course-attachments');
             this.$wrapperUserNote = this.$('#side-course-notes');
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        beforeRender: function() { 
+        }, 
+
+        /**
+        * Fires after of run render function
+        */
+        afterRender: function() {
+            // reference to views
+            this.refenrenceToTabs();
+
+            // initialize dependencies
+            this.ready();
+        },
+
+        /**
+        * reference to tabs's views
+        */
+        refenrenceToTabs: function () {
 
             // instance course themes
             this.courseThemeListView = new app.CourseThemeListView({
@@ -86,18 +109,6 @@ app || (app = {});
                     'type': this.parameters.type,
                     'viewTheme': 'CourseThemeClassItemView'
                 } 
-            });
-
-            // fecth course themes
-            this.courseThemeList.fetch({
-                data: { 'course': this.parameters.course, 'content': true, 'advance': true },
-                reset: true,
-                success: function (collection, resp, opts) {
-                    var lecture = _this.courseThemeList.getLecture( _this.parameters.course, _this.parameters.theme, _this.parameters.lecture );
-                    var model = _this.courseThemeList.findWhere( {'url_tema_curso': _this.parameters.theme} );
-
-                    _this.changeVideo(lecture, model);
-                }
             });
 
             // intance of discussion view
@@ -128,19 +139,18 @@ app || (app = {});
                     'course': this.parameters.course
                 }
             });
-        },
 
-        /**
-        * Fires before of run render function
-        */
-        beforeRender: function() { 
-        }, 
+            // fecth course themes
+            this.courseThemeList.fetch({
+                data: { 'course': this.parameters.course, 'content': true, 'advance': true },
+                reset: true,
+                success: function (collection, resp, opts) {
+                    var lecture = _this.courseThemeList.getLecture( _this.parameters.course, _this.parameters.theme, _this.parameters.lecture );
+                    var model = _this.courseThemeList.findWhere( {'url_tema_curso': _this.parameters.theme} );
 
-        /**
-        * Fires after of run render function
-        */
-        afterRender: function() { 
-            this.ready();
+                    _this.changeVideo(lecture, model);
+                }
+            });
         },
 
         /**
@@ -185,7 +195,7 @@ app || (app = {});
                 this.player = new MediaElementPlayer(this.$playerVideo[0], {
                     pluginPath: window.Misc.urlFull('js/vendor/'),
                     alwaysShowControls: true,
-                    features: ['playpause','volume','current','duration','progress','fullscreen', 'woopraanalytics'],
+                    features: ['playpause','volume','current','duration','progress','fullscreen','woopraanalytics'],
                     success: this.readyPlayer
                 });
             }

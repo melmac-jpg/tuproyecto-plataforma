@@ -376,12 +376,12 @@ app || (app = {});
                             //showstatic: true,    // wanted on the toolbar
                             showselection: false    // wanted on selection
                         },
-                        // unorderedList: {
-                        //     title: 'Lista Desordenada', //Unordered list
-                        //     image: '\uf0ca',
-                        //     //showstatic: true,    // wanted on the toolbar
-                        //     showselection: false    // wanted on selection
-                        // },
+                        unorderedList: {
+                            title: 'Lista Desordenada', //Unordered list
+                            image: '\uf0ca',
+                            //showstatic: true,    // wanted on the toolbar
+                            showselection: false    // wanted on selection
+                        },
                         removeformat: {
                             title: 'Retirar Formato', //Remove format
                             image: '\uf12d'

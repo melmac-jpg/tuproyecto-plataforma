@@ -3,20 +3,55 @@
 // Styles for editors
 // ------------------
 
-// Wysiwyg Editor General Styles
-.textarea-post {
+// 
+// variables
+// 
+$editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
+
+// 
+// mixins
+// 
+
+// mixin for editors
+// @param $padding list
+// @param $separator value for margin bottom
+// @param $bgcolor background color
+@mixin editor-post($padding:false, $separator:false, $bgcolor:$white, $radius:false) {
+	$top-spacing: false;
+	$right-spacing: false;
+	$left-spacing: false;
+	$bottom-spacing: false;
+
 	position: relative;
-	padding: rem-calc(20 20 10);
-	@include box-shadow( 1px 1px 4px $iron );
-	margin: {
-		bottom: rem-calc(15);
+	@if $padding != false { padding: $padding };
+	@include box-shadow( $editor-box-shadow );
+	@if $separator != false { margin-bottom: $separator };
+	background-color: $bgcolor;
+
+	@if $radius == true { @include radius; }
+
+	@if length($padding) == 3 {
+		$top-spacing: nth($padding, 1);
+		$right-spacing: nth($padding, 2);
+		$left-spacing: nth($padding, 2);
+		$bottom-spacing: nth($padding, 3);
+
+	}@else if length($padding) == 2 {
+		$top-spacing: nth($padding, 1);
+		$right-spacing: nth($padding, 2);
+		$left-spacing: nth($padding, 2);
+		$bottom-spacing: nth($padding, 1);
+
+	} @else {
+		$top-spacing: nth($padding, 1);
+		$right-spacing: nth($padding, 2);
+		$bottom-spacing: nth($padding, 3);
+		$left-spacing: nth($padding, 4);
 	}
-	background-color: $white;
-	// @include border-radius(2px);
 
 	&.error{
 		margin: {
-			bottom: rem-calc(35);
+			bottom: $separator * 2;
 		}
 	}
 
@@ -34,38 +69,74 @@
 		border-color: transparent;
 		border: none;
 		@include box-shadow( none );
+		margin: 0px;
+		min-height: rem-calc(36);
+		padding: rem-calc(0 5 0 0);
+
+		&[aria-invalid*="true"]{
+      margin: {
+        bottom: 0;
+      }
+    }
+
+		&:focus {
+			background-color: $white;
+		}
 	}
 
 	.button, button {
 		position: absolute;
 		right: 0px;
 		bottom: 0px;
-
-		font: {
-			weight: 600;
-		}
 		margin: {
-			top: rem-calc(10);
-			right: rem-calc(20);
-			bottom: rem-calc(10);
-			left: rem-calc(10);
+			top: $top-spacing / 2;
+			right: $right-spacing;
+			bottom: $bottom-spacing;
+			left: $left-spacing;
 		}
 	}
 }
 
+// Wysiwyg Editor General Styles
+// -----------------------------
+.textarea-post {
+
+	@include editor-post(
+		$padding: rem-calc(20 20 10),
+		$separator: rem-calc(15),
+		$bgcolor: $white
+	);
+}
+
+.textarea-post-discussion {
+
+	@include editor-post(
+		$padding: rem-calc(15 0 10),
+		$separator: rem-calc(15),
+		$bgcolor: $white
+	);
+
+	@include box-shadow(none);
+	border-bottom: 1px solid $hr-border-color;
+}
+
 // Wysiwyg js Library
+// ------------------
 .wysiwyg-container {
 	border: none;
 	@include border-radius(0px);
 
-	.wysiwyg-editor{
+	.wysiwyg-editor {
+		font: {
+			size: rem-calc(14);
+		}
     min-height: 3.5em;
 
-		#{headers(all)}{
+		#{headers(all)} {
 			color: $black;
 		}
 
-		a{
+		a {
 			@include link-colors(
 				$normal: $link-normal-color,
 				$visited: $link-visited-color
@@ -73,6 +144,16 @@
 			@include hover-link;
 			text-decoration: underline;
 			cursor: auto;
+		}
+	}
+
+	.wysiwyg-placeholder {
+		color: $input-placeholder-color;
+		text-transform: $input-placeholder-text-transform;
+		font: {
+			family: $input-font-family;
+			size: $input-placeholder-font-size;
+			weight: $input-placeholder-font-weight;
 		}
 	}
 }
@@ -86,6 +167,7 @@
 }
 
 // Styles for comment field post
+// -----------------------------
 .wrap-field-comment {
   background-color: $white;
   min-height: rem-calc(36);
