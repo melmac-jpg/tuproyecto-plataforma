@@ -1364,10 +1364,10 @@ $tabs-content-padding: 0;// $column-gutter/2;
 // $has-tip-font-color-hover: $primary-color;
 // $has-tip-cursor-type: help;
 
-// $tooltip-padding: rem-calc(12);
-// $tooltip-bg: $oil;
-// $tooltip-font-size: rem-calc(14);
-// $tooltip-font-weight: $font-weight-normal;
+$tooltip-padding: rem-calc(5 8);
+$tooltip-bg: $charcoal;
+$tooltip-font-size: rem-calc(12);
+$tooltip-font-weight: $font-weight-bold; //$font-weight-normal;
 // $tooltip-font-color: $white;
 // $tooltip-line-height: 1.3;
 // $tooltip-close-font-size: rem-calc(10);

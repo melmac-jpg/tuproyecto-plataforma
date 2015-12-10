@@ -21,12 +21,23 @@
 				background-color: $white;
 			}
 		}
+	
+		// progress course panel
+		.panel-progress-course {
+			padding: {
+				top: rem-calc(55);
+			}
+			@include box-shadow(none);
+			border: none;
+		}
 		
 		// unsubscribe panel
 		.panel-unsubscribe {
 			margin: {
 				top: rem-calc(20);
 			}
+			@include box-shadow(none);
+			border: none;
 
 			.on-unsubscribe-course {
 				color: $sky-blue;

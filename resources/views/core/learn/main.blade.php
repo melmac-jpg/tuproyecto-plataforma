@@ -236,9 +236,9 @@
 
 			<div class="row">
 				<div class="tablet-6 columns">
-					<div class="panel-info">
-						<div id="progress-course" class="progress-tooltip small-12 sky-blue radius">
-							<span class="meter has-tip tip-top radius" style="width: <%= porcentaje_progreso %>%" data-tooltip aria-haspopup="false" title="<%= porcentaje_progreso %>% Completado" data-options="disable_for_touch:true;append_to:#progress-course>.meter"></span>
+					<div class="panel-info panel-progress-course">
+						<div id="progress-course" class="progress-tooltip small-12 sky-blue radius" data-value-progress="<%= porcentaje_progreso %>">
+							<span class="meter has-tip tip-top radius" style="width: <%= porcentaje_progreso %>%" data-tooltip aria-haspopup="false" title="<%= porcentaje_progreso %>% Completado" data-options="disable_for_touch:true;touch_close_text:;append_to:#progress-course>.meter"></span>
 						</div>
 					</div>
 					<div class="content-themes-course">
@@ -283,7 +283,7 @@
 									</div>
 									<input type="hidden" name="codigo_curso" value="<%= codigo_curso %>" />
 								{!! Form::close() !!}
-								@include('public.noresults')
+								@include('public.noresults', ['message' => 'No hay discusiones'])
 								<section id="discussion-posts-wrap" class="">
 									{{-- Render Tasks template --}}
 								</section>
@@ -364,7 +364,7 @@
 								<li>
 									<a href="<%= Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) %>" title="Vover atras" class="btn-control-lecture">
 										<i class="mdi mdi-chevron-double-left vcenter"></i>
-										Volver a
+										Ir al contenido
 									</a>
 								</li>
 							</ul>
@@ -457,7 +457,7 @@
 							</div>
 							<input type="hidden" name="codigo_curso" value="<%= codigo_curso %>" />
 						{!! Form::close() !!}
-						@include('public.noresults')
+						@include('public.noresults', ['message' => 'No hay discusiones'])
 						<section id="discussion-posts-wrap" class="">
 							{{-- Render Tasks template --}}
 						</section>
