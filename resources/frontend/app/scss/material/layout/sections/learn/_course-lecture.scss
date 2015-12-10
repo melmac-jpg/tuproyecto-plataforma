@@ -143,6 +143,12 @@
 				}
 			}
 		}
+		
+		// side discussions of course lecture
+		#wrapper-posts-discussion {
+			background-color: $white;
+			padding: rem-calc(5 15);
+		}
 
 		.top-lecture-player, .bottom-lecture-player {
 			position: absolute;

@@ -50,6 +50,10 @@ app || (app = {});
             //Initialize Reference to elements
             this.$likeLink = this.$('.TPlikelink');
             this.$countLikes = this.$('.data-count-likes');
+            this.$containerMore = this.$('.container-more');
+
+            // link show more
+            window.Misc.showMore({'container': this.$containerMore, 'maxlen': 150});
             
             //to render like link for post
             this.likeLinkView = new window.app.LikeView({
