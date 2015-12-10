@@ -32,15 +32,11 @@ class Curso extends Model {
 			// Validations course registration
 			// Inscripcion 
 			(Auth::check() ? 
-			DB::raw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS inscripcion') :
-			DB::raw('false AS inscripcion')),
+			DB::raw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS inscripcion') : DB::raw('false AS inscripcion')),
 			// Advance 
 			(Auth::check() ? DB::raw('COALESCE(inscripcion_curso.porcentaje_progreso, 0) AS porcentaje_progreso') : DB::raw('0 AS porcentaje_progreso')),
 			// Usuario
-			(Auth::check() ? 
-			DB::raw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN inscripcion_curso.codigo_usuario ELSE 0 END) AS codigo_usuario') :
-			DB::raw('0 AS codigo_usuario'))
-		
+			(Auth::check() ? DB::raw('COALESCE(inscripcion_curso.codigo_usuario, 0) AS codigo_usuario') : DB::raw('0 AS codigo_usuario'))
 		);
 		$query->join('aprende.categoria_curso', 'curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
 		$query->join('aprende.curso_institucion','curso_institucion.codigo_curso', '=', 'curso.codigo_curso');
@@ -88,9 +84,12 @@ class Curso extends Model {
 
 		$query = Curso::query();
 		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso','url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'codigo_orientacion_curso',
+			// Validations course registration
+			// Inscripcion 
 			(Auth::check() ? 
-			DB::raw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS inscripcion') :
-			DB::raw('false AS inscripcion')) 
+			DB::raw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS inscripcion') : DB::raw('false AS inscripcion')),
+			// Advance 
+			(Auth::check() ? DB::raw('COALESCE(inscripcion_curso.porcentaje_progreso, 0) AS porcentaje_progreso') : DB::raw('0 AS porcentaje_progreso'))
 		);
     	$query->join('aprende.categoria_curso', 'curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
     	$query->join('aprende.curso_institucion','curso_institucion.codigo_curso', '=', 'curso.codigo_curso');
@@ -141,12 +140,13 @@ class Curso extends Model {
 				$curso->imagen_curso = $course->imagen_curso;
 				$curso->url_curso = $course->url_curso;
 				$curso->url_categoria_curso = $course->url_categoria_curso;
-				$curso->inscripcion = $course->inscripcion;
 				$curso->url_externa_curso = $course->url_externa_curso;
 				$curso->codigo_orientacion_curso = $course->codigo_orientacion_curso;
 				$curso->fecha_apertura_curso = $course->fecha_apertura_curso;
 				$curso->fecha_cierre_curso = $course->fecha_cierre_curso;
 				$curso->nombre_corto_curso = TuProyecto::cutFormatString($course->nombre_curso, 50);
+				$curso->inscripcion = $course->inscripcion;
+				$curso->porcentaje_progreso = $course->porcentaje_progreso;
 				$courses[] = $curso;
 			}
 		}
