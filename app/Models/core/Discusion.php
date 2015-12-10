@@ -110,7 +110,8 @@ class Discusion extends Model
 		$object->nombre_usuario = $post->nombre_usuario;
 		$object->imagen_usuario = $post->imagen_usuario;
 		$object->nickname_usuario = $post->nickname_usuario;
-		$object->time_ago = TuProyecto::timeAgo($post->fecha_discucion_curso, $post->hora_discucion_curso);
+		$object->fecha_discucion_curso = $post->fecha_discucion_curso;
+		$object->hora_discucion_curso = $post->hora_discucion_curso;
 
 		$object->contador_comentarios_discucion = $post->contador_comentarios_discucion;
 		$object->likes_discucion = $post->likes_discucion;

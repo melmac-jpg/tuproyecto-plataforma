@@ -612,13 +612,13 @@
 	@if (Auth::check())
 		<% if(!owner){ %>
 			<% if(codigo_estado == window._tp.getState['confirm']) { %>
-					{{-- <li><p>Pendiente</p></li> --}}
+					<li><p>Pendiente</p></li>
 			<% } else if(codigo_estado == window._tp.getState['active']) { %>
-					<{{-- li><p>Amiguis</p></li> --}}
+						li><p>Amiguis</p></li>
 			<% } else { %>
-				{{-- <li>
+				<li>
 					<a id="network-user" href="#" title="" class="icon-circle purple-blue medium"><i class="mdi mdi-account-plus mdi-21"></i></a>
-				</li> --}}
+				</li>
 			<% }%>
 		<% }%>		
 	@endif
