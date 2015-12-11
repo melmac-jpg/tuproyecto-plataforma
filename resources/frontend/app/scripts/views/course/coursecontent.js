@@ -151,6 +151,7 @@ app || (app = {});
             if(_.has($.fn, 'foundation')) {
                 this.$el.foundation('abide');
                 $(document).foundation('tab', 'reflow');
+                $(document).foundation('tooltip', 'reflow');
             }
         },
 

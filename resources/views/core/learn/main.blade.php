@@ -67,7 +67,6 @@
 					<a href="<%= Route.route(inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': type, 'category': url_categoria_curso, 'course': url_curso}) %>  ">
 						<h5 class="title-item-mask"><%- nombre_corto_curso %></h5>
 					</a>
-
 				<% } %>
 
 			</div>
@@ -236,7 +235,12 @@
 			</div>
 
 			<div class="row">
-				<div class="small-6 columns">
+				<div class="tablet-6 columns">
+					<div class="panel-info panel-progress-course">
+						<div id="progress-course" class="progress-tooltip small-12 sky-blue radius" data-value-progress="<%= porcentaje_progreso %>">
+							<span class="meter has-tip tip-top radius" style="width: <%= porcentaje_progreso %>%" data-tooltip aria-haspopup="false" title="<%= porcentaje_progreso %>% Completado" data-options="disable_for_touch:true;touch_close_text:;append_to:#progress-course>.meter"></span>
+						</div>
+					</div>
 					<div class="content-themes-course">
 						<dl class="themes-course accordion-theme-alt ordering" data-accordion>
 							<!-- Render course themes list -->
@@ -256,7 +260,7 @@
 						@endif
 					</div>
 				</div>
-				<div class="small-6 columns">
+				<div class="tablet-6 columns">
 					<div class="course-interactive-nav">
 						<ul class="nav-interactive tabs-sub-nav" data-tab>
 							<li class="tab-title active">
@@ -279,7 +283,7 @@
 									</div>
 									<input type="hidden" name="codigo_curso" value="<%= codigo_curso %>" />
 								{!! Form::close() !!}
-								@include('public.noresults')
+								@include('public.noresults', ['message' => 'No hay discusiones'])
 								<section id="discussion-posts-wrap" class="">
 									{{-- Render Tasks template --}}
 								</section>
@@ -334,8 +338,10 @@
 							<span class="thumb-icon"><i class="mdi mdi-play-circle-outline vtop"></i></span>
 							<span><%= adjunto.nombre_adjunto %></span>
 						</a>
+						<% if(adjunto.state_review){ %>
+							<span class="right icon-circle xsmall state-attached-theme <%- adjunto.state_review ? 'success' : 'secondary' %> disabled"><i class="mdi mdi-check"></i></span>
+						<% } %>
 					<% } %>
-					<span class="right icon-circle xsmall state-attached-theme <%- adjunto.state_review ? 'success' : 'secondary' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
 				</li>
 				<% }); %>
 			</ul>
@@ -358,7 +364,7 @@
 								<li>
 									<a href="<%= Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) %>" title="Vover atras" class="btn-control-lecture">
 										<i class="mdi mdi-chevron-double-left vcenter"></i>
-										Volver a
+										Ir al contenido
 									</a>
 								</li>
 							</ul>
@@ -373,7 +379,7 @@
 				</div>
 				<div class="bottom-lecture-player">
 					<div class="row full-width">
-						<div class="small-6 columns">
+						<div class="mobile-6 columns">
 							<ul class="left inline-list-items controls-lecture">
 								<li>
 									<a href="#" title="Vover atras" class="btn-control-lecture prev-video">
@@ -383,7 +389,7 @@
 								</li>
 							</ul>
 						</div>
-						<div class="small-6 columns">
+						<div class="mobile-6 columns">
 							<ul class="right inline-list-items controls-lecture">
 								<li>
 									<a href="#" title="Vover atras" class="btn-control-lecture next-video">
@@ -437,7 +443,6 @@
 							</div>
 							<input type="hidden" name="codigo_curso" value="<%= codigo_curso %>" />
 						{!! Form::close() !!}
-						@include('public.noresults', ['message' => 'No hay notas'])
 						<ul id="notes-posts-wrap" class="list-separator list-ordering no-bullet">
 							{{-- Render Tasks template --}}
 						</ul>
@@ -452,7 +457,7 @@
 							</div>
 							<input type="hidden" name="codigo_curso" value="<%= codigo_curso %>" />
 						{!! Form::close() !!}
-						@include('public.noresults')
+						@include('public.noresults', ['message' => 'No hay discusiones'])
 						<section id="discussion-posts-wrap" class="">
 							{{-- Render Tasks template --}}
 						</section>
@@ -518,8 +523,8 @@
 							<span class="thumb-icon"><i class="mdi mdi-play-circle-outline vtop"></i></span>
 							<span><%= adjunto.nombre_adjunto %></span>
 						</a>
+						<span class="right icon-circle xsmall state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'secondary' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
 					<% } %>
-					<span class="right icon-circle xsmall state-attached-theme <%- adjunto.state_review ? 'success' : 'secondary' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
 				</li>
 				<% }); %>
 			</ul>
@@ -610,10 +615,10 @@
 														<div class="comment-post-field textarea-post-discussion ">
 															{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-discussion') ) !!}
 																<div class="row collapse">
-																	<div class="tablet-10 columns">
+																	<div class="small-10 columns">
 																		<textarea name="texto_comentario_discucion" placeholder="Escribe un comentario" rows="1" class="wysiwyg-commentdiscussion" required="required" autofocus></textarea>
 																	</div>
-																	<div class="tablet-2 columns">
+																	<div class="small-2 columns">
 																		<button class="right button expand tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
 																	</div>
 																</div>
@@ -781,10 +786,10 @@
 							<div class="comment-post-field textarea-post-discussion ">
 								{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-discussion') ) !!}
 									<div class="row collapse">
-										<div class="tablet-9 columns">
+										<div class="small-9 columns">
 											<textarea name="texto_comentario_discucion" placeholder="Escribe un comentario" rows="1" class="wysiwyg-commentdiscussion" required="required" autofocus></textarea>
 										</div>
-										<div class="tablet-3 columns">
+										<div class="small-3 columns">
 											<button class="right button expand tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
 										</div>
 									</div>
