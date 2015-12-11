@@ -290,6 +290,9 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$query->whereRaw("trim(lower(nickname_usuario)) != ''");
 		$query->whereNotNull('nickname_usuario');
 
+		echo $query->toSql();
+		die();
+
 		return $query->first();
    	}
 
