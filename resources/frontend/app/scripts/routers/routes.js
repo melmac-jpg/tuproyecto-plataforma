@@ -547,21 +547,6 @@ app || (app = {});
         },
 
         /**
-        * show user profile view
-        * @param String queryString
-        */
-        getUserMain: function (queryString) {
-            var queries = this.parseQueryString(queryString);
-
-            console.log('Hola mundo')
-            // this.userListView = new app.UserListView({ 
-            //     collection: this.usersList,
-            //     attributes: {
-            //     }
-            // });
-        },
-
-        /**
         * Init Main Learn
         */
         getLearnMain: function (type) {
@@ -799,10 +784,20 @@ app || (app = {});
         },
 
         /**
-        * get themes most recent
+        * show user profile view
+        * @param String queryString
         */
-        getForumMain : function() {
+        getUserMain: function (queryString) {
+            var queries = this.parseQueryString(queryString);
+
+            this.userListView = new app.UserListView({
+                collection: this.usersList,
+                parameters: {
+                    'dataFilter': queries
+                }
+            });
             this.userListView.render();
+            this.userListView.trigger('getdata');
         }
 
     }) );

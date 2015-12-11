@@ -765,6 +765,116 @@
 	@endif
 </script>
 
+
+{{-- Section Find Friends --}}
+<script type="text/template" id="filters-friends-tpl">
+	<div class="row">
+		<div class="tablet-9 tablet-left columns">
+			<div id="content-contacts-list" class="content-data-list">
+				<div class="row">
+					<div class="small-12 columns">
+						<div class="panel-info with-title ">
+							<h5 class="title-panel text-left">
+								<span class="field-text">Personas que quizá conozcas</span>
+							</h5>
+							@include('public.noresults')
+							<ul id="friends-wrap" class="data-basic-profile tablet-block-grid-2 browse-list-friends">
+								{{-- Render contacs list --}}
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>	
+		</div>
+		<div class="tablet-3 tablet-left columns">
+			<div id="content-contacts-list" class="content-data-list">
+				<div class="row">
+					<div class="small-12 columns">
+						<div class="block-filters-choice">
+							<div class="panel-info with-title ">
+								<h5 class="title-panel text-left">
+									<span class="field-text">Buscar amigos</span>
+								</h5>
+								<div class="section-events-filter h-hollow-top">
+									{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
+										<div class="row">
+											<div class="small-12 columns">
+												<select name="city" class="chosen-select-deselect change-choice" data-placeholder="Seleccione una ciudad">
+													<option value=""></option>
+													@foreach( App\Ciudad::getCitiesList() as $key => $value)
+														<option value="{{ $key }}" <%- dataFilter.city == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+													@endforeach
+												</select>
+											</div>
+											<div class="small-12 columns">
+												<select name="rol" class="chosen-select-deselect change-choice" data-placeholder="Seleccione un rol">
+													<option value=""></option>
+													@foreach( App\RolInstitucion::getRoleList() as $key => $value)
+														<option value="{{ $key }}" <%- dataFilter.rol == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+													@endforeach
+												</select>
+											</div>
+											<div class="small-12 columns">
+												<input type="text" name="user" value="<%- dataFilter.user %>" placeholder="Escribe un nombre" class="keyup-search" pattern="^(.){2,}[^\s]*">
+											</div>
+										</div>
+									{!! Form::close() !!}
+								</div>
+							</div>
+						</div>		
+					</div>
+				</div>
+			</div>	
+		</div>
+	</div>	
+</script>
+
+
+{{-- Template for friends --}}
+<script type="text/template" id="find-friends-tpl">
+	@if (Auth::check())
+		<div class="row collapse info-user-likes">
+			<div class="small-12 columns">
+				<ul class="post-user-card">
+					<li>
+						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>">
+						</a>
+					</li>
+					<li>
+						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user dark-text">
+							<%- nombre_usuario %>
+						</a>
+						<ul class="post-user-data">
+							<li>
+								<span><%- profesion_usuario %></span>
+							</li>
+						<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+							<li><span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
+							</li>
+						<% } %>
+						</ul>
+						<% if(owner){ %>
+							<ul class="right list-icons-browse list-icons-project">
+		 						<li>
+									<a href="#" title="Eliminar Contacto" class="contacts-user-hide">
+										<span class="item-icon xsmall item-icon-project"><i class="mdi mdi-delete"></i>
+										</span>
+									</a>
+								</li>
+	 						</ul>
+	 					<% } %>	
+					</li>
+					<br>
+					<a href="" title="Buscar Amigos" class="right button small white-skyblue btn-shadow btn-lowerc radius is-hovered"><i class="mdi mdi-account-plus"> Agregar a amigos</i> 
+					</a>
+				</ul>
+			</div>
+		</div>
+	@endif
+</script>
+
+
 {{-- Templates for user wall --}}
 
 {{-- section Confirm Remove Project --}}
