@@ -27,11 +27,12 @@
 			width: auto;
 			left: 100% !important;
 			right: auto !important;
-			opacity: 1 !important; 
+			opacity: 1 !important;
 			margin: {
-				right: -100% !important;
+				right: -900px !important;
 				left: -10px !important;
 			}
+			z-index: 98;
 
 			&.tip-top {
 				top: auto !important;
@@ -43,6 +44,7 @@
 		}
 	}
 
+	// when the value ends in percentage one hundred
 	&[data-value-progress="100"] {
 		.meter {
 			.tooltip {
@@ -63,12 +65,12 @@
 	&:before, &:after {
 		content: '';
 		position: absolute;
+		display: inline-block;
+		vertical-align: top;
 		top: -2px;
 		width: rem-calc(6);
 		height: rem-calc(6);
 		@include radius(50%);
-		display: inline-block;
-		vertical-align: top;
 		background-color: $iron;
 	}
 	&:before {
