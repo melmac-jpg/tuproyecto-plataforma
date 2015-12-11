@@ -32,7 +32,7 @@ class UsuarioController extends Controller {
 		if(Request::ajax()) {
 			return response()->json(Usuario::getDataUsers());
         }
-        return view('core/user/findfriends');
+        return view('core.user.main');
 	}
 
 

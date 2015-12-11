@@ -14,11 +14,13 @@ app || (app = {});
         className: 'block-filters-choice',
         events: {
             'change select.change-choice': 'onChoice',
-            'change .check-filter': 'onChecked'
+            'change .check-filter': 'onChecked',
+            'keyup .keyup-search': 'onSearchName'
         },
         parameters: {
             nameForm: '',
-            dataFilter: {}
+            dataFilter: {},
+            callBackFilter: null
         },
 
         /**
@@ -66,7 +68,17 @@ app || (app = {});
         /**
         * change checked option filters
         */
-        onChecked: function (e) {
+        onSearchName: function (e) {
+            
+            var $formFilter = $(e.currentTarget).parents('form');
+
+            this.filter( $formFilter );
+        },
+
+        /**
+        * with each key up filter
+        */
+        onSearch: function (e) {
             
             var $formFilter = $(e.currentTarget).parents('form');
 
@@ -89,17 +101,28 @@ app || (app = {});
             }
 
             // detele empty params
-            _.each(_this.parameters.dataFilter, function (value, key) {
+            // _.each(_this.parameters.dataFilter, function (value, key) {
 
-                if( value == '' || value === null || value === undefined ) {
-                    delete _this.parameters.dataFilter[key];
-                }
-            });
+            //     if( value == '' || value === null || value === undefined ) {
+            //         delete _this.parameters.dataFilter[key];
+            //     }
+            // });
 
             $formFilter.find(':submit').addClass('disabled');
 
-            // this.collection.fetch(this.parameters.dataFilter, {reset:true, wait:true});
-            app.AppRouter.navigate( Route.route('mentoria.{rol?}.preguntas.index', this.parameters.dataFilter), {trigger: true, replace: true} );
+
+            if( typeof this.parameters.callBackFilter == 'function' ) {
+                this.parameters.callBackFilter.call(null, this.parameters.dataFilter );
+            }else {
+
+                if( Backbone.PageableCollection !== undefined && this.collection instanceof Backbone.PageableCollection ) {
+
+                    this.collection.getFirstPage( {reset:true, data:this.parameters.dataFilter} );
+                    return;
+                }
+
+                this.collection.fetch(this.parameters.dataFilter, {reset:true, wait:true});
+            }
         }
     });
 
