@@ -68,7 +68,7 @@ app || (app = {});
         /**
         * change checked option filters
         */
-        onSearchName: function (e) {
+        onChecked: function (e) {
 
             var $formFilter = $(e.currentTarget).parents('form');
 
@@ -78,7 +78,7 @@ app || (app = {});
         /**
         * with each key up filter
         */
-        onSearch: function (e) {
+        onSearchName: function (e) {
 
             var $formFilter = $(e.currentTarget).parents('form');
 
@@ -96,6 +96,7 @@ app || (app = {});
 
             _.extend(this.parameters.dataFilter, data);
 
+
             if( ({}).hasOwnProperty.call(this.parameters.dataFilter, '_token') ){
                 delete this.parameters.dataFilter['_token'];
             }
@@ -108,15 +109,16 @@ app || (app = {});
                 }
             });
 
+
             $formFilter.find(':submit').addClass('disabled');
 
 
             if( typeof this.parameters.callBackFilter == 'function' ) {
                 this.parameters.callBackFilter.call(null, this.parameters.dataFilter );
+
             }else {
 
                 if( Backbone.PageableCollection !== undefined && this.collection instanceof Backbone.PageableCollection ) {
-
                     this.collection.getFirstPage( {reset:true, data:this.parameters.dataFilter} );
                     return;
                 }
