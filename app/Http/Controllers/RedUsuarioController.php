@@ -116,49 +116,26 @@ class RedUsuarioController extends Controller {
 
 			DB::beginTransaction();
 			try {
+				$state_friendship = null;
+				switch ($request->state_friendship) {
+				    case 'invitation':
+				    	RedUsuario::invitationFriendship($user);
+				    	$state_friendship = 'waiting_answer';
+				        break;
 
-				// User Network
-				$dataUserNetwork = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
-				if ($dataUserNetwork instanceof RedUsuario ) {
-					RedUsuario::where('seg_codigo_usuario', $dataUserNetwork->seg_codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)
-					->update(['codigo_estado' => Estado::getState('confirm')]);
-				}else{
-					$userNetwork = new RedUsuario;
-					$userNetwork->seg_codigo_usuario = $user->codigo_usuario;
-					$userNetwork->codigo_usuario = Auth::user()->codigo_usuario;
-					$userNetwork->codigo_institucion = RegistroSesion::getInstitution();
-					$userNetwork->codigo_estado = Estado::getState('confirm');
-					$userNetwork->fecha_red_usuario = date('Y-m-d');
-		   			$userNetwork->hora_red_usuario = date('H:i:s');
-		   			$userNetwork->save();
+			        case 'pending_confirm':
+			        	RedUsuario::confirmFriendship($user);
+				    	$state_friendship = 'friend';
+			        	break;
+
+			        case 'friend':
+
+			        break;
+
 				}
-
-			    DB::rollback();
-				return 'Hola mundo';
-
-
-				// Mail notification
-			    $data = [];
-			    $data['_subject'] = Lang::get('user.mail.network.user.subject', ['user' => Auth::user()->getName()]);
-			    $data['_template'] = 'emails.user.confirmusernetwork';
-
-			    $data['confirm'] = Lang::get('user.mail.network.user.confirm');
-
-			    $data['_url_user_action'] = URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario], false);
-			    $data['_name_user_action'] = Auth::user()->nombre_usuario;
-			    $data['_image_user'] = Auth::user()->imagen_usuario;
-
-			    $data['_to'] = $user->correo_electronico;
-			    $data['_institution'] = $user->codigo_institucion;
-
-		    	$data['_url_confirm'] = URL::route('usuario.confirmacion.confirmar',['seg' => TuProyecto::encryptSrcParams([$user->codigo_usuario]),'u' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])], false);
-	        	$data['_to_name'] = $user->getName();
-
-			   	SendEmail::notification($data);
-
 				// Commit Transaction
 				DB::commit();
-				return response()->json(['success' => true, 'codigo_estado' => Estado::getState('confirm')]);
+				return response()->json(['success' => true, 'state_friendship' => $state_friendship]);
 
 			}catch(\Exception $e){
 			    DB::rollback();
@@ -203,6 +180,9 @@ class RedUsuarioController extends Controller {
                     // Set removed network
                     RedUsuario::where('seg_codigo_usuario', '=', $dataUserNetwork->seg_codigo_usuario)
                         ->update(['codigo_estado' => Estado::getState('removed')]);
+
+                    RedUsuario::where('codigo_usuario', '=', Auth::user()->codigo_usuario)
+                        ->update(['codigo_estado' => Estado::getState('removed')]);    
 
                     DB::commit();
                     return response()->json(['success' => true]);

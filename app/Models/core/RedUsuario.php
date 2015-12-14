@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
 
-use TuProyecto, DB, Input;
+use TuProyecto, DB, Input, Auth, Lang, URL, SendEmail;
 
 class RedUsuario extends Model {
 	/**
@@ -104,4 +104,64 @@ class RedUsuario extends Model {
 		return $object;
    	}
 
+   	public static function invitationFriendship($user)
+   	{
+   		$userNetwork = new RedUsuario;
+		$userNetwork->seg_codigo_usuario = $user->codigo_usuario;
+		$userNetwork->codigo_usuario = Auth::user()->codigo_usuario;
+		$userNetwork->codigo_institucion = RegistroSesion::getInstitution();
+		$userNetwork->codigo_estado = Estado::getState('active');
+		$userNetwork->fecha_red_usuario = date('Y-m-d');
+		$userNetwork->hora_red_usuario = date('H:i:s');
+		$userNetwork->save();
+
+		// Mail notification
+	    $data = [];
+	    $data['_subject'] = Lang::get('user.mail.network.user.subject', ['user' => Auth::user()->getName()]);
+	    $data['_template'] = 'emails.user.confirmusernetwork';
+
+	    $data['confirm'] = Lang::get('user.mail.network.user.confirm');
+
+	    $data['_url_user_action'] = URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario], false);
+	    $data['_name_user_action'] = Auth::user()->nombre_usuario;
+	    $data['_image_user'] = Auth::user()->imagen_usuario;
+
+	    $data['_to'] = $user->correo_electronico;
+	    $data['_institution'] = $user->codigo_institucion;
+
+    	$data['_url_confirm'] = URL::route('usuario.confirmacion.confirmar',['seg' => TuProyecto::encryptSrcParams([$user->codigo_usuario]),'u' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])], false);
+    	$data['_to_name'] = $user->getName();
+
+	   	SendEmail::notification($data);
+
+   	}
+
+   	public static function confirmFriendship($seg_usuario)
+   	{
+   		$seg_user = Usuario::find($seg_usuario->codigo_usuario);
+        if(!$seg_user instanceof Usuario) {
+			App::abort(403);
+		}
+
+		$user = Usuario::find(Auth::user()->codigo_usuario);
+        if(!$user instanceof Usuario) {
+			App::abort(403);
+		}
+
+		$network_user = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', $seg_user->codigo_usuario)->first();
+
+		if($network_user instanceof RedUsuario) {
+			RedUsuario::where('seg_codigo_usuario', $network_user->seg_codigo_usuario)->where('codigo_usuario', $network_user->codigo_usuario)
+				->update(['codigo_estado' => Estado::getState('active')]);
+
+			$userNetwork = new RedUsuario;
+			$userNetwork->seg_codigo_usuario = $seg_user->codigo_usuario;
+			$userNetwork->codigo_usuario = $user->codigo_usuario;
+			$userNetwork->codigo_institucion = RegistroSesion::getInstitution();
+			$userNetwork->codigo_estado = Estado::getState('active');
+			$userNetwork->fecha_red_usuario = date('Y-m-d');
+			$userNetwork->hora_red_usuario = date('H:i:s');
+			$userNetwork->save();
+		}
+   	}
 }

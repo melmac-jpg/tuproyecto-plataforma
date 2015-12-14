@@ -13,7 +13,8 @@ app || (app = {});
         className: 'icons-connect',
         template: _.template( ($('#buttons-friendly-user-tpl').html() || '') ),
         events: {
-            'click #network-user': 'onNetworkUser'
+            'click .network-user': 'onNetworkUser',
+            'click .cancel-network-user': '' 
         },
         parameters: {
 
@@ -45,8 +46,6 @@ app || (app = {});
             var attributes = this.model.toJSON();            
             attributes.owner = this.parameters['owner'];
 
-            console.log(attributes)
-
             this.$el.html( this.template(attributes) );
 
             return this;
@@ -60,12 +59,12 @@ app || (app = {});
             e.preventDefault();
 
             var data = { 
-                'srcparams-user': this.parameters['srcparams-user'], 
+                'srcparams-user': this.parameters['srcparams-user'],
+                'state_friendship': this.parameters['state_friendship'], 
                 '_token': $('meta[name="csrf-token"]').attr('content') 
             };
 
             this.model.save( data, {patch: true, wait:true} );
-            // $(e.currenTarget).addClass('disabled');
         },
 
         /**
@@ -79,8 +78,6 @@ app || (app = {});
         * response of the server
         */
         responseServer: function ( model, resp, opts ) {
-
-            // $(e.currenTarget).removeClass('disabled');
 
             //complete proccess
             window.Misc.removeSpinner({
