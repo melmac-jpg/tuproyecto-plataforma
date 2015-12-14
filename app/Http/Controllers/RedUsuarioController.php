@@ -78,23 +78,7 @@ class RedUsuarioController extends Controller {
 	 */
 	public function show(Request $request, $id)
 	{
-		// 
-  //   	if($request->ajax()) {
-		// 	// Decrypt src-params
-		// 	list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
-		// 	if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-		// 		App::abort(403);
-		// 	}
-		// 	$userNetwork = RedUsuario::where('seg_codigo_usuario', $codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
-		//    	// Prepare response
-		// 	$response = new \stdClass();
-		// 	if($userNetwork instanceof RedUsuario){
-		// 		$response = RedUsuario::buildUserNetwork($userNetwork);
-		// 	}
-		// 	$response->success = true;
-		// 	return response()->json($response);
-		// }
-  //   	App::abort(404);
+		//
 	}
 
 
