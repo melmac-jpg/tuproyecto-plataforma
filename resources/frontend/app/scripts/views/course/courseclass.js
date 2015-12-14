@@ -197,7 +197,7 @@ app || (app = {});
                 this.player = new MediaElementPlayer(this.$playerVideo[0], {
                     pluginPath: window.Misc.urlFull('js/vendor/'),
                     alwaysShowControls: true,
-                    features: ['playpause','volume','current','duration','progress','fullscreen','woopraanalytics'],
+                    features: ['playpause','volume','current','duration','progress','woopraanalytics'],
                     success: this.readyPlayer
                 });
             }
@@ -212,10 +212,10 @@ app || (app = {});
         *
         */
         readyPlayer: function (media, element) {
+            // 'https://img.youtube.com/vi/' + this.url.videoId + '/maxresdefault.jpg';
+
             var _this = this;
             this.listenTo(media, 'trackViewed', this.trackViewed);
-            // 'https://img.youtube.com/vi/' + this.url.videoId + '/maxresdefault.jpg';
-            // console.log("player::", media, element);
 
             media.addEventListener('ended', function(e) {
                 _this.swapVideo('next');
@@ -244,8 +244,9 @@ app || (app = {});
         },
 
         /**
-        * swap video lecture
-        * @param String direction
+        * track viewed of video
+        * @param Numeric timeInterval
+        * @param String interval
         */
         trackViewed : function (timeInterval, interval) {
 
