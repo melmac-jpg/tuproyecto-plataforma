@@ -14,8 +14,7 @@ app || (app = {});
         el: '#user-content',
         template: _.template( ($('#filters-friends-tpl').html() || '') ),
         events: {
-            // 'change .choice-filter-contacts': 'onFilterContacts',
-            // 'keyup #nombre_usuario': 'onFilterContacts'
+            //
         },
         parameters: {
            dataFilter: {}
@@ -74,6 +73,7 @@ app || (app = {});
                     parameters: {
                         'nameForm': '#form-conctacts-filter',
                         'callBackFilter': function (newDataFilter) {
+                            
                             app.AppRouter.navigate( Route.route('usuario.index', newDataFilter), {trigger: false, replace: true} );
                             _this.trigger('getdata', newDataFilter, true);
                         },
@@ -106,24 +106,12 @@ app || (app = {});
 
             if(replace) {
                 this.parameters.dataFilter = dataFilter;
-            }else {
+            }else{
                 _.extend( this.parameters.dataFilter, dataFilter );
             }
 
-            this.collection.getFirstPage( {reset:true, data:this.parameters.dataFilter} );
+            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
-        },
-
-        /**
-        * on filter contacts
-        */
-        onFilterContacts: function (e) {
-            e.preventDefault();
-
-            var dataFilter = window.Misc.formToJson(this.$formFilters);
-            dataFilter.user = this.parameters['user'];
-
-            this.getFirstData(dataFilter);
         },
 
         /**

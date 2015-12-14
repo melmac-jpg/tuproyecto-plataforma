@@ -272,7 +272,17 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
    	public static function getDataUser($nickname)
    	{
    		$query = Usuario::query();
-		$query->select('usuario.*', 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', DB::raw('(CASE WHEN mentor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS mentor'), DB::raw('(CASE WHEN entrepreneur.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS entrepreneur'), DB::raw('(CASE WHEN investor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS investor'));
+		$query->select('usuario.*', 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', DB::raw('(CASE WHEN mentor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS mentor'), DB::raw('(CASE WHEN entrepreneur.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS entrepreneur'), DB::raw('(CASE WHEN investor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS investor'),
+		
+			(Auth::check() ? DB::raw('
+				(CASE 
+					WHEN (COALESCE(invitation.codigo_estado, 0) = 8 and COALESCE(answer.codigo_estado, 0) = 8) THEN \'friend\'
+					WHEN (COALESCE(invitation.codigo_estado, 0) = 8 and answer.codigo_estado is null) THEN \'waiting_answer\'
+					WHEN (invitation.codigo_estado is null and COALESCE(answer.codigo_estado, 0) = 8) THEN \'pending_confirm\'
+					WHEN ( (invitation.codigo_estado is null or COALESCE(invitation.codigo_estado, 0) = 13) and (answer.codigo_estado is null or COALESCE(answer.codigo_estado, 0) = 13) or (COALESCE(invitation.codigo_estado, 0) = 13 or COALESCE(answer.codigo_estado, 0) = 13) ) THEN \'invitation\' 
+				END) AS state_friendship') : DB::raw('\'\' as state_friendship')
+			)
+		);
 
 		// City / Country
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
@@ -304,10 +314,28 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 				->where('investor.codigo_estado', '=', Estado::getState('active'));
         });  
 
+        // State friendship
+        if(Auth::check()) {
+	        $query->leftjoin('core.red_usuario as invitation', function($join) {
+				$join->on('usuario.codigo_usuario', '=', 'invitation.seg_codigo_usuario')
+					->where('invitation.codigo_usuario', '=', Auth::user()->codigo_usuario)
+					->where('invitation.codigo_institucion', '=', RegistroSesion::getInstitution());
+	        });
+
+	        $query->leftjoin('core.red_usuario as answer', function($join) {
+				$join->on('usuario.codigo_usuario', '=', 'answer.codigo_usuario')
+					->where('answer.seg_codigo_usuario', '=', Auth::user()->codigo_usuario)
+					->where('answer.codigo_institucion', '=', RegistroSesion::getInstitution());
+	        });
+        }
+
 		$query->whereRaw("trim(lower(nickname_usuario)) = trim(lower('$nickname'))");
 		$query->whereRaw("trim(lower(nickname_usuario)) != ''");
 		$query->whereNotNull('nickname_usuario');
 
+		// echo $query->toSql();
+		// die();
+		// var_dump('hola mundo');
 		return $query->first();
    	}
 
@@ -472,6 +500,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		
 		$object->owner = false;
 		if(Auth::check()) {
+			$object->state_friendship = $user->state_friendship;
 			$object->owner = Auth::user()->codigo_usuario == $user->codigo_usuario ? true : false;
 			if($object->owner) {
 				$object->identificacion_usuario = $user->identificacion_usuario;

@@ -46,6 +46,7 @@ app || (app = {});
             'facebook_usuario': '',
             'twitter_usuario': '',
             'linkedin_usuario': '',
+            'state_friendship': '',
             'mentor': false,
             'entrepreneur': false,
             'investor': false,
