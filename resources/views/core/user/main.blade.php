@@ -611,7 +611,7 @@
 			<% if(state_friendship == 'friend'){ %>
 				<li><p>Amigos</p></li>
 			<% }else if(state_friendship == 'waiting_answer'){ %>
-				<li><p>Esperando respuesta</p></li>
+				<li><p>Solicitud enviadad</p></li>
 			<% }else if(state_friendship == 'pending_confirm'){ %>
 				<li><p>Confirmar</p></li>
 			<% }else{ %>
