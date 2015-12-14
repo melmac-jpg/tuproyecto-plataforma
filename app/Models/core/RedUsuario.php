@@ -136,14 +136,14 @@ class RedUsuario extends Model {
 
    	}
 
-   	public static function confirmFriendship($seg_usuario)
+   	public static function confirmFriendship($seg_usuario, $codigo_usuario )
    	{
    		$seg_user = Usuario::find($seg_usuario->codigo_usuario);
         if(!$seg_user instanceof Usuario) {
 			App::abort(403);
 		}
-
-		$user = Usuario::find(Auth::user()->codigo_usuario);
+		
+		$user = Usuario::find($codigo_usuario);
         if(!$user instanceof Usuario) {
 			App::abort(403);
 		}

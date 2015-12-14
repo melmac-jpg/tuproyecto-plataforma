@@ -124,7 +124,7 @@ class RedUsuarioController extends Controller {
 				        break;
 
 			        case 'pending_confirm':
-			        	RedUsuario::confirmFriendship($user);
+			        	RedUsuario::confirmFriendship($user, Auth::user()->codigo_usuario);
 				    	$state_friendship = 'friend';
 			        	break;
 
@@ -214,17 +214,14 @@ class RedUsuarioController extends Controller {
 	        if(!$user instanceof Usuario) {
 				App::abort(403);
 			}
-
-			RedUsuario::confirmFriendship($user);
-			dd($seg_user->seg_codigo_usuario);
-        	Auth::loginUsingId($seg_user->seg_codigo_usuario);
-			return Redirect::route('usuario.nickname', ['nickname' => $seg_user->nickname_usuario]);
+			
+			RedUsuario::confirmFriendship($user,$seg_user->codigo_usuario);
+        	Auth::loginUsingId($seg_user->codigo_usuario);
+			return Redirect::route('usuario.nickname.tab', ['nickname' => $user->nickname_usuario, 'tab'=>'muro']);
 
 		}catch(\Exception $e){
-
-			dd('catch');
-    		// Log::error($e->getMessage());
-    		// return Redirect::route('home');
+    		Log::error($e->getMessage());
+    		return Redirect::route('home');
 		}
 	}
 
