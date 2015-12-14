@@ -51,7 +51,7 @@ app || (app = {});
 
         // response server
         responseServer: function (target, resp, opts) {
-            
+
             this.$formFilter.find(':submit').removeClass('disabled');
         },
 
@@ -69,7 +69,7 @@ app || (app = {});
         * change checked option filters
         */
         onSearchName: function (e) {
-            
+
             var $formFilter = $(e.currentTarget).parents('form');
 
             this.filter( $formFilter );
@@ -79,7 +79,7 @@ app || (app = {});
         * with each key up filter
         */
         onSearch: function (e) {
-            
+
             var $formFilter = $(e.currentTarget).parents('form');
 
             this.filter( $formFilter );
@@ -101,12 +101,12 @@ app || (app = {});
             }
 
             // detele empty params
-            // _.each(_this.parameters.dataFilter, function (value, key) {
+            _.each(_this.parameters.dataFilter, function (value, key) {
 
-            //     if( value == '' || value === null || value === undefined ) {
-            //         delete _this.parameters.dataFilter[key];
-            //     }
-            // });
+                if( value == '' || value === null || value === undefined ) {
+                    delete _this.parameters.dataFilter[key];
+                }
+            });
 
             $formFilter.find(':submit').addClass('disabled');
 
