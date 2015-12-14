@@ -18,6 +18,7 @@ app || (app = {});
         defaults: {
         	'codigo_institucion': 0,
         	'codigo_estado': 0,
+            'state_friendship': '', 
             'nickname_usuario': '',
             'imagen_usuario': '',
             'nombre_usuario': '',

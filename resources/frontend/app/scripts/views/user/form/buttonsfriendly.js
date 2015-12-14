@@ -33,9 +33,8 @@ app || (app = {});
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
-        
-            this.model.set('seg_codigo_usuario',this.parameters['srcparams-user'], {silent: true});
-            this.model.fetch({ wait: true });
+                    
+            this.model.set({'seg_codigo_usuario': this.parameters['srcparams-user'], 'state_friendship' : this.parameters['state_friendship']});
         },
 
         /*
@@ -45,6 +44,8 @@ app || (app = {});
 
             var attributes = this.model.toJSON();            
             attributes.owner = this.parameters['owner'];
+
+            console.log(attributes)
 
             this.$el.html( this.template(attributes) );
 

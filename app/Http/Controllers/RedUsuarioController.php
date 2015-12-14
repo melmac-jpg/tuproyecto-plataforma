@@ -38,7 +38,6 @@ class RedUsuarioController extends Controller {
                     App::abort(403);
                 }
                 $user = Usuario::find($codigo_usuario);
-
                 if(!$user instanceof Usuario) {
                     abort(404);
                 }
@@ -79,24 +78,23 @@ class RedUsuarioController extends Controller {
 	 */
 	public function show(Request $request, $id)
 	{
-    	if($request->ajax()) {
-			// Decrypt src-params
-			list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
-			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-				App::abort(403);
-			}
-			$userNetwork = RedUsuario::where('seg_codigo_usuario', $codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
-		   	// Prepare response
-			$response = new \stdClass();
-			if($userNetwork instanceof RedUsuario){
-				$response = RedUsuario::buildUserNetwork($userNetwork);
-			}
-			$response->success = true;
-			return response()->json($response);
-
-
-		}
-    	App::abort(404);
+		// 
+  //   	if($request->ajax()) {
+		// 	// Decrypt src-params
+		// 	list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
+		// 	if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+		// 		App::abort(403);
+		// 	}
+		// 	$userNetwork = RedUsuario::where('seg_codigo_usuario', $codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
+		//    	// Prepare response
+		// 	$response = new \stdClass();
+		// 	if($userNetwork instanceof RedUsuario){
+		// 		$response = RedUsuario::buildUserNetwork($userNetwork);
+		// 	}
+		// 	$response->success = true;
+		// 	return response()->json($response);
+		// }
+  //   	App::abort(404);
 	}
 
 
@@ -137,7 +135,6 @@ class RedUsuarioController extends Controller {
 
 				// User Network
 				$dataUserNetwork = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
-
 				if ($dataUserNetwork instanceof RedUsuario ) {
 					RedUsuario::where('seg_codigo_usuario', $dataUserNetwork->seg_codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)
 					->update(['codigo_estado' => Estado::getState('confirm')]);
@@ -152,24 +149,28 @@ class RedUsuarioController extends Controller {
 		   			$userNetwork->save();
 				}
 
+			    DB::rollback();
+				return 'vamos bien';
+
+
 				// Mail notification
-				    $data = [];
-				    $data['_subject'] = Lang::get('user.mail.network.user.subject', ['user' => Auth::user()->getName()]);
-				    $data['_template'] = 'emails.user.confirmusernetwork';
+			    $data = [];
+			    $data['_subject'] = Lang::get('user.mail.network.user.subject', ['user' => Auth::user()->getName()]);
+			    $data['_template'] = 'emails.user.confirmusernetwork';
 
-				    $data['confirm'] = Lang::get('user.mail.network.user.confirm');
+			    $data['confirm'] = Lang::get('user.mail.network.user.confirm');
 
-				    $data['_url_user_action'] = URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario], false);
-				    $data['_name_user_action'] = Auth::user()->nombre_usuario;
-				    $data['_image_user'] = Auth::user()->imagen_usuario;
+			    $data['_url_user_action'] = URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario], false);
+			    $data['_name_user_action'] = Auth::user()->nombre_usuario;
+			    $data['_image_user'] = Auth::user()->imagen_usuario;
 
-				    $data['_to'] = $user->correo_electronico;
-				    $data['_institution'] = $user->codigo_institucion;
+			    $data['_to'] = $user->correo_electronico;
+			    $data['_institution'] = $user->codigo_institucion;
 
-			    	$data['_url_confirm'] = URL::route('usuario.confirmacion.confirmar',['seg' => TuProyecto::encryptSrcParams([$user->codigo_usuario]),'u' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])], false);
-		        	$data['_to_name'] = $user->getName();
+		    	$data['_url_confirm'] = URL::route('usuario.confirmacion.confirmar',['seg' => TuProyecto::encryptSrcParams([$user->codigo_usuario]),'u' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])], false);
+	        	$data['_to_name'] = $user->getName();
 
-				   	SendEmail::notification($data);
+			   	SendEmail::notification($data);
 
 				// Commit Transaction
 				DB::commit();

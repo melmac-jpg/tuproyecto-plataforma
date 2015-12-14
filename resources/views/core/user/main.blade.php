@@ -606,23 +606,20 @@
 	<% } %>
 </script>
 <script type="text/template" id="buttons-friendly-user-tpl">
-	{{-- <li>
-		<a href="#" title="" class="icon-circle purple-blue medium"><i class="mdi mdi-email mdi-21"></i></a>
-	</li> --}}
 	@if (Auth::check())
-		<% if(!owner){ %>
-			<% if(codigo_estado == window._tp.getState['confirm']) { %>
-					<li><p>Pendiente</p></li>
-			<% } else if(codigo_estado == window._tp.getState['active']) { %>
-						li><p>Amiguis</p></li>
-			<% } else { %>
-				<li>
-					<a id="network-user" href="#" title="" class="icon-circle purple-blue medium"><i class="mdi mdi-account-plus mdi-21"></i></a>
-				</li>
+		<% if( !owner && !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
+			<% if(state_friendship == 'friend'){ %>
+				<li><p>Amigos</p></li>
+			<% }else if(state_friendship == 'waiting_answer'){ %>
+				<li><p>Esperando respuesta</p></li>
+			<% }else if(state_friendship == 'pending_confirm'){ %>
+				<li><p>Confirmar</p></li>
+			<% }else{ %>
+				<li><a id="network-user" href="#" title="" class="icon-circle purple-blue medium"><i class="mdi mdi-account-plus mdi-21"></i></a></li>
 			<% }%>
-		<% }%>		
+		<% } %>		
 	@endif
-</script>
+</script> 
 {{-- item project list user --}}
 <script type="text/template" id="project-item-list-tpl">
 	@if (Auth::check())
