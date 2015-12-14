@@ -161,38 +161,26 @@ class RedUsuarioController extends Controller {
             if(!$seg_codigo_usuario || !is_numeric($seg_codigo_usuario)) {
                 abort(403);
             }
-            $seg_user = Usuario::find($seg_codigo_usuario);
-            if(!$seg_user instanceof Usuario) {
+            $user = Usuario::find($seg_codigo_usuario);
+            if(!$user instanceof Usuario) {
                 abort(404);
             }
-
-            // User Network
-			$dataUserNetwork = RedUsuario::where('seg_codigo_usuario', $seg_user->codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
-
-			if (!$dataUserNetwork instanceof RedUsuario ) {
-				abort(404);
-			}
 			
             // Validate user update network
-            if(Auth::user()->codigo_usuario == $dataUserNetwork->codigo_usuario) {
-                DB::beginTransaction();
-                try {
-                    // Set removed network
-                    RedUsuario::where('seg_codigo_usuario', '=', $dataUserNetwork->seg_codigo_usuario)
-                        ->update(['codigo_estado' => Estado::getState('removed')]);
-
-                    RedUsuario::where('codigo_usuario', '=', Auth::user()->codigo_usuario)
-                        ->update(['codigo_estado' => Estado::getState('removed')]);    
-
-                    DB::commit();
-                    return response()->json(['success' => true]);
-                }catch(\Exception $e){
-                    DB::rollback();
-                    Log::error($e->getMessage());
-                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
-                }
+            DB::beginTransaction();
+            try {
+                // Set removed network
+				DB::statement("UPDATE core.red_usuario SET codigo_estado = ".Estado::getState('removed')."
+					WHERE (codigo_usuario = ".Auth::user()->codigo_usuario." AND seg_codigo_usuario = {$user->codigo_usuario}) OR 
+							(codigo_usuario = {$user->codigo_usuario} AND seg_codigo_usuario = ".Auth::user()->codigo_usuario.")");
+        		
+        		DB::commit();
+                return response()->json(['success' => true, 'state_friendship' => 'invitation']);
+            }catch(\Exception $e){
+                DB::rollback();
+                Log::error($e->getMessage());
+                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
             }
-            abort(403);
         }
         abort(404);
     }
