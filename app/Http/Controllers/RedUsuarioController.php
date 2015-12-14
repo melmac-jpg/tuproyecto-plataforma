@@ -150,7 +150,7 @@ class RedUsuarioController extends Controller {
 				}
 
 			    DB::rollback();
-				return 'vamos bien';
+				return 'Hola mundo';
 
 
 				// Mail notification
