@@ -44,11 +44,11 @@ app || (app = {});
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
+                return _this;
             });
 
             // Events Listener
@@ -82,8 +82,8 @@ app || (app = {});
         /**
         * Fires before of run render function
         */
-        beforeRender: function() { 
-        }, 
+        beforeRender: function() {
+        },
 
         /**
         * Fires after of run render function
@@ -110,7 +110,7 @@ app || (app = {});
                 attributes: {
                     'type': this.parameters.type,
                     'viewTheme': 'CourseThemeClassItemView'
-                } 
+                }
             });
 
             // intance of discussion view
@@ -185,7 +185,7 @@ app || (app = {});
 
             // attributes.src = 'https://www.youtube.com/watch?v=ToWE4stiSC0';
             // attributes.codigo_tipo_adjunto = 2;
-            
+
             this.$lectureVideo.html( this.templatePlayer(attributes) );
 
             // reference to video player
@@ -213,7 +213,7 @@ app || (app = {});
         */
         readyPlayer: function (media, element) {
             var _this = this;
-            this.listenTo(this.player, 'trackViewed', this.trackViewed);
+            this.listenTo(media, 'trackViewed', this.trackViewed);
             // 'https://img.youtube.com/vi/' + this.url.videoId + '/maxresdefault.jpg';
             // console.log("player::", media, element);
 
@@ -246,19 +246,20 @@ app || (app = {});
         /**
         * swap video lecture
         * @param String direction
-        */  
+        */
         trackViewed : function (timeInterval, interval) {
-            var hasRequirements = ( (_.isString(this.currentTheme.get('url_curso')) && this.currentTheme.get('url_curso').length) 
+
+            var hasRequirements = ( (_.isString(this.currentTheme.get('url_curso')) && this.currentTheme.get('url_curso').length)
                 && (_.isString(this.currentTheme.get('url_tema_curso')) && this.currentTheme.get('url_tema_curso').length)
                 && (_.isString(this.currentLecture.url_adjunto) && this.currentLecture.url_adjunto.length) );
 
             if(hasRequirements && typeof woopra != 'undefined') {
                 woopra.track('viewedvideo', {
-                    course: this.model.get('url_curso'), 
+                    course: this.model.get('url_curso'),
                     coursename: this.model.get('nombre_curso'),
-                    theme: this.currentTheme.get('url_tema_curso'), 
+                    theme: this.currentTheme.get('url_tema_curso'),
                     themename: this.currentTheme.get('nombre_tema_curso'),
-                    video: this.currentLecture.url_adjunto, 
+                    video: this.currentLecture.url_adjunto,
                     videoname: this.currentLecture.nombre_adjunto,
                     interval: interval,
                     time: timeInterval
@@ -300,7 +301,7 @@ app || (app = {});
                     inDoc = window.Misc.codInDoc( nextLecture['codigo_tipo_adjunto'] );
 
                     if( inDoc != -1 ) {
-                        
+
                         this.currentLecture = nextLecture;
                         this.currentTheme = nextTheme;
                         this.swapVideo(direction);

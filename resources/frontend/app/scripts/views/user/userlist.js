@@ -34,7 +34,7 @@ app || (app = {});
             }
 
             //Init Attributes
-            
+
             // Events Listeners
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
@@ -52,12 +52,12 @@ app || (app = {});
         */
         render: function(){
 
-            var attributes = {}, 
+            var attributes = {},
                 _this = this;
 
             attributes.dataFilter = this.parameters['dataFilter'];
 
-            this.$el.html( this.template(attributes) ); 
+            this.$el.html( this.template(attributes) );
 
             // initialize reference
             this.$postsWrap = this.$('#friends-wrap');
@@ -67,7 +67,7 @@ app || (app = {});
             this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
 
             // set block filter
-            this.$blockFilters.each(function(index, el) {                
+            this.$blockFilters.each(function(index, el) {
                 var blockFilter = new app.FilterData({
                     el: el,
                     collection: _this.collection,
@@ -75,15 +75,15 @@ app || (app = {});
                         'nameForm': '#form-conctacts-filter',
                         'callBackFilter': function (newDataFilter) {
                             app.AppRouter.navigate( Route.route('usuario.index', newDataFilter), {trigger: false, replace: true} );
-                            _this.trigger('getdata', newDataFilter);
+                            _this.trigger('getdata', newDataFilter, true);
                         },
                         'dataFilter': _.extend({
-                            
+
                         }, _this.parameters.dataFilter)
                     }
                 });
             });
-            
+
             if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
                 window.initComponent.chosenTrigger();
 
@@ -97,12 +97,18 @@ app || (app = {});
         /**
         * get reset data
         * @param dataFilter Object
+        * @param replace Boolean
         */
-        getFirstData: function  (dataFilter) {
+        getFirstData: function  (dataFilter, replace) {
 
             dataFilter || (dataFilter = {});
+            replace || (replace = false);
 
-            _.extend( this.parameters.dataFilter, dataFilter );
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else {
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
 
             this.collection.getFirstPage( {reset:true, data:this.parameters.dataFilter} );
             this.pageOld = this.collection.state.currentPage;
@@ -129,10 +135,10 @@ app || (app = {});
             var view = new app.UserItemView({
                 model: userModel,
                 parameters: {
-                    // 
+                    //
                 }
             });
-            
+
             this.$postsWrap.append( view.render().el );
         },
 
@@ -140,7 +146,7 @@ app || (app = {});
         * Render all view comment of the collection
         */
         addAll: function () {
-            
+
             this.$postsWrap.html('');
             this.collection.forEach( this.addOne, this );
         },
@@ -197,7 +203,7 @@ app || (app = {});
 
                 // when scroll to bottom of the page
                 if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
-                	
+
                     this.collection.getNextPage({
                         data: this.parameters.dataFilter,
                         wait: true,
