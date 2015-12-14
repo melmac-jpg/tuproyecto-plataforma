@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto, SendEmail;
 
-use  Response, Auth, App, Input, DB, Lang, URL, Log;
+use  Response, Auth, App, Input, DB, Lang, URL, Log, Redirect;
 
 use App\RedUsuario, App\Usuario, App\RegistroSesion, App\Estado;
 
@@ -155,6 +155,7 @@ class RedUsuarioController extends Controller {
 	 */
 	public function destroy(Request $request, $id)
     {
+
         if ($request->ajax()) {
             // Decrypt src-params
             list($seg_codigo_usuario) = TuProyecto::decryptSrcParams($id);
@@ -226,17 +227,16 @@ class RedUsuarioController extends Controller {
 				App::abort(403);
 			}
 
-			$network_user = RedUsuario::where('seg_codigo_usuario', $seg_user->codigo_usuario)->where('codigo_usuario', $user->codigo_usuario)->first();
-			if($network_user instanceof RedUsuario) {
-				RedUsuario::where('seg_codigo_usuario', $network_user->seg_codigo_usuario)->where('codigo_usuario', $network_user->codigo_usuario)
-					->update(['codigo_estado' => Estado::getState('active')]);
-			}
-        	Auth::loginUsingId($network_user->seg_codigo_usuario);
+			RedUsuario::confirmFriendship($user);
+			dd($seg_user->seg_codigo_usuario);
+        	Auth::loginUsingId($seg_user->seg_codigo_usuario);
 			return Redirect::route('usuario.nickname', ['nickname' => $seg_user->nickname_usuario]);
 
 		}catch(\Exception $e){
-    		Log::error($e->getMessage());
-    		return Redirect::route('home');
+
+			dd('catch');
+    		// Log::error($e->getMessage());
+    		// return Redirect::route('home');
 		}
 	}
 
