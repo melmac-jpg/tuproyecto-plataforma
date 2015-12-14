@@ -92,12 +92,14 @@ app || (app = {});
 
             // set block filter
             this.$blockFilters.each(function(index, el) {
-                
                 var blockFilter = new app.FilterData({
                     el: el,
                     collection: _this.collection,
                     parameters: {
                         'nameForm': '#form-filter-questions',
+                        'callBackFilter': function (newDataFilter) {
+                            app.AppRouter.navigate( Route.route('mentoria.{rol?}.preguntas.index', newDataFilter), {trigger: true, replace: true} );
+                        },
                         'dataFilter': _.extend({
                             'rol':_this.parameters.rol
                         }, _this.parameters.dataFilter)

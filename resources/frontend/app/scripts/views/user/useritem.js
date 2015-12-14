@@ -18,7 +18,7 @@ app || (app = {});
            // 'click .contacts-user-hide': 'onHide'
         },
         parameters: {
-            owner: ''
+            // 
         },
 
         /**
@@ -32,7 +32,7 @@ app || (app = {});
             }
 
             //Init Attributes
-            this.$wrapperPosts = $('#user-contacts');
+            this.$wrapperPosts = $('#friends-wrap');
             this.confirmHide = new app.UserContactConfirmHideView({ model:this.model });
             this.$modalBase = $('#modal-base-tp');
 

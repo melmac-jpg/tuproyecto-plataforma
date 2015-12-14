@@ -14,11 +14,13 @@ app || (app = {});
         className: 'block-filters-choice',
         events: {
             'change select.change-choice': 'onChoice',
-            'change .check-filter': 'onChecked'
+            'change .check-filter': 'onChecked',
+            'keyup .keyup-search': 'onSearchName'
         },
         parameters: {
             nameForm: '',
-            dataFilter: {}
+            dataFilter: {},
+            callBackFilter: null
         },
 
         /**
@@ -49,7 +51,7 @@ app || (app = {});
 
         // response server
         responseServer: function (target, resp, opts) {
-            
+
             this.$formFilter.find(':submit').removeClass('disabled');
         },
 
@@ -66,8 +68,18 @@ app || (app = {});
         /**
         * change checked option filters
         */
-        onChecked: function (e) {
-            
+        onSearchName: function (e) {
+
+            var $formFilter = $(e.currentTarget).parents('form');
+
+            this.filter( $formFilter );
+        },
+
+        /**
+        * with each key up filter
+        */
+        onSearch: function (e) {
+
             var $formFilter = $(e.currentTarget).parents('form');
 
             this.filter( $formFilter );
@@ -98,8 +110,19 @@ app || (app = {});
 
             $formFilter.find(':submit').addClass('disabled');
 
-            // this.collection.fetch(this.parameters.dataFilter, {reset:true, wait:true});
-            app.AppRouter.navigate( Route.route('mentoria.{rol?}.preguntas.index', this.parameters.dataFilter), {trigger: true, replace: true} );
+
+            if( typeof this.parameters.callBackFilter == 'function' ) {
+                this.parameters.callBackFilter.call(null, this.parameters.dataFilter );
+            }else {
+
+                if( Backbone.PageableCollection !== undefined && this.collection instanceof Backbone.PageableCollection ) {
+
+                    this.collection.getFirstPage( {reset:true, data:this.parameters.dataFilter} );
+                    return;
+                }
+
+                this.collection.fetch(this.parameters.dataFilter, {reset:true, wait:true});
+            }
         }
     });
 

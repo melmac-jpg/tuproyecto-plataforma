@@ -3,13 +3,13 @@
 * Events mediaElementPlayer woopra analytics
 */
 (function($, window, document, undefined) {
-	
+
 	$.extend(MediaElementPlayer.prototype, {
 		buildwoopraanalytics: function(player, controls, layers, media) {
-			var timeInterval = 30, 
+			var timeInterval = 30,
 				counter, time, currentInterval, lastInterval = 0;
 
-            _.extend(player, Backbone.Events);
+            _.extend(media, Backbone.Events);
 
 			media.addEventListener('timeupdate', function(e) {
 				if (typeof woopra != 'undefined') {
@@ -20,13 +20,13 @@
 	                if ( (time === currentInterval) && (lastInterval != currentInterval) ) {
 						lastInterval = time;
 						// Call trigger trackViewed
-                        player.trigger('trackViewed', timeInterval, 
+                        media.trigger('trackViewed', timeInterval,
                         	window.Misc.formatTime(currentInterval - timeInterval) + " - " + window.Misc.formatTime(currentInterval)
                        	);
 	                }
 	           	}
 			}, false);
-			
+
 		}
 	});
 
