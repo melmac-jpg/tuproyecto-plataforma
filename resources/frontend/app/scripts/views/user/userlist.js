@@ -193,7 +193,7 @@ app || (app = {});
                 if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
 
                     this.collection.getNextPage({
-                        data: this.parameters.dataFilter,
+                        data: _.clone(this.parameters.dataFilter),
                         wait: true,
                         success: function (collection) {
                             _this.pageOld = collection.state.currentPage;
