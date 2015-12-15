@@ -40,3 +40,10 @@
   	}
   }
 }
+
+.panel-content {
+  @include panel( $padding: rem-calc(18) );
+  border: 0px;
+  @include box-shadow(2px 1px 2px $iron);
+
+}

@@ -29,6 +29,14 @@ hr {
 	}
 }
 
+.vertical-separator {
+	display: inline-block;
+	vertical-align: middle;
+	font: {
+		size: 0.8em;
+	}
+}
+
 // 01. Styles for images without url
 // --------------------------------
 img.no-image {

@@ -73,5 +73,19 @@
 		#wrapper-posts-discussion {
 			padding: rem-calc(5 15);
 		}
+
+		// course sponsors list
+		ul.list-sponsors-course {
+			margin: 0px;
+			list-style: outside none none;
+			
+			> li {
+				padding: rem-calc(20 25);
+				img {
+					width: auto;
+					height: rem-calc(40);
+				}
+			}
+		}
 	}
 }
