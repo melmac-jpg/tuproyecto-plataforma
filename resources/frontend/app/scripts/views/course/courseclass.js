@@ -196,8 +196,10 @@ app || (app = {});
 
                 this.player = new MediaElementPlayer(this.$playerVideo[0], {
                     pluginPath: window.Misc.urlFull('js/vendor/'),
+                    enablePluginDebug: true,
+                    plugins: ['flash','silverlight','youtube','vimeo'],
                     alwaysShowControls: true,
-                    features: ['playpause','volume','current','duration','progress','woopraanalytics'],
+                    features: ['playpause','volume','current','duration','progress','fullscreen','woopraanalytics'],
                     success: this.readyPlayer
                 });
             }

@@ -102,118 +102,98 @@
 
 	{{-- Section Detail Course --}}
 	<script type="text/template" id="course-detail-tpl">
-		<div class="top-detail-course h-hollow-top">
+		<div class="top-detail-course">
 			<div class="row">
 				<div class="medium-12 columns">
-					<h3 class="title-course-main thin-header"><%- nombre_curso %></h3>
+					<h2 class="title-course-main bold-header h-hollow-bottom"><%- nombre_curso %></h2>
 				</div>
 			</div>
 
-			<div class="course-details">
-				<div class="row">
-					<div class="medium-8 columns">
-						<div class="det-course-img-wrapper">
-							<img src="<%- imagen_curso %>" alt="<%- nombre_curso %>"  title="<%- nombre_curso %>" />
-						</div>
+			<div class="row">
+				<div class="small-12 columns">
+					<div class="course-details panel-content">
 						<div class="row">
-							<div class="medium-6 columns">
-								<% if(contador_inscritos > 0){ %>
-									<span class="span-medium">
-										<a href="#" title="Bases"><%- contador_inscritos %> personas</a> inscritas en este curso
-									</span>
-								<% } %>
+							<div class="medium-7 columns">
+								<div class="det-course-img-wrapper">
+									<img src="<%- imagen_curso %>" alt="<%- nombre_curso %>"  title="<%- nombre_curso %>" />
+								</div>
 							</div>
-							<div class="medium-6 columns text-right">
+							<div class="medium-5 columns">
+								<h6 class="span-large dark-text about-course">Sobre este curso:</h6>
+								<p class="block-text-medium container-more wrap-about-course"><%- descripcion_curso %></p>
+								<hr>
+								<span class="course-price dark-text">Gratis</span>
 								@if(Auth::check())
 									<% if(inscripcion){ %>
-										{{-- <span class="span-medium">Ya estás inscrito en este curso</span>
-										<ul class="list-icons-browse">
-											<li>
-												<span class="icon-circle success"><i class="fa fa-check"></i></span>
-											</li>
-										</ul> --}}
-										<span class="text-xmd">Si quieres dejar de tomar este curso haz clic <a href="#" class="on-unsubscribe-course">aquí</a></span>
+										<a href="<%= Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) %>" class="button purple-blue expand radius xmedium btn-register-course">Ir al curso</a>
+									<% }else{ %>
+										<a href="#" class="button sky-blue expand radius xmedium register-course btn-register-course">Tomar este curso</a>
 									<% } %>
 								@endif
-							</div>
-						</div>
-					</div>
-					<div class="medium-4 columns">
-						<span class="span-large dark-text span-course">Sobre este curso:</span>
-						<p class="block-text-medium"><%- descripcion_curso %></p>
-						<table>
-							<tr>
-								<th>Categoria:</th>
-								<td><%- nombre_categoria_curso %></td>
-							</tr>
-							<% if (!_.isUndefined(fecha_apertura_curso) && !_.isNull(fecha_apertura_curso)) { %>
-								<tr>
-									<th>Fecha de apertura:</th>
-									<td><%- fecha_apertura_curso %></td>
-								</tr>
-							<% } %>
-
-							<% if (!_.isUndefined(fecha_cierre_curso) && !_.isNull(fecha_cierre_curso)) { %>
-								<tr>
-									<th>Fecha finalización:</th>
-									<td><%- fecha_cierre_curso %></td>
-								</tr>
-							<% } %>
-						</table>
-						<h3 class="course-price dark-text">Gratis</h3>
-						<hr>
-						@if(Auth::check())
-							<% if(inscripcion){ %>
-								<a href="<%= Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) %>" class="button purple-blue expand radius medium">Ir al curso</a>
-							<% }else{ %>
-								<a href="#" class="button purple-blue expand radius medium register-course">Inscribirme en este curso</a>
-							<% } %>
-						@endif
-
-						<div class="row">
-							<div class="mobile-12 columns">
-								<div class="schedule-description-event">
-									<% if(organizadores.length) { %>
-										<div class="sponsors-event">
-											<hr>
-											<span> Patrocinadores: </span>
-											<ul class="list-sponsors-event">
-												<% _.each(organizadores, function(sponsor) { %>
-													<li>
-														<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
-															<a href="<%- sponsor.url_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>" target="_blank">
-																<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>">
-															</a>
-														<% }else{ %>
-															<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>">
-														<% } %>
-													</li>
-												<% }); %>
-											</ul>
+								<div>
+									@if(Auth::check())
+										<div class="">
+											<% if(inscripcion){ %>
+												<span class="icon-circle xsmall icon-14 success"><i class="fa fa-check"></i></span>
+												<span class="text-xmd">
+													Ya estás tomando este curso
+													<span class="vertical-separator">&VerticalSeparator;</span>
+												</span>
+											<% } %>
+											<% if(contador_inscritos > 0){ %>
+												<span class="text-xmd">
+													<a href="#"><%- contador_inscritos %> personas</a> inscritas en este curso
+												</span>
+											<% } %>
 										</div>
-									<% } %>
-
+										<% if(inscripcion){ %>
+											<span class="text-xmd">Si quieres dejar de tomar este curso haz clic <a href="#" class="on-unsubscribe-course">aquí</a></span>
+										<% } %>
+									@endif
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
 			</div>
+
 		</div>
 
-		<hr class="no-margin" />
-
-		<div class="content-datail-course h-hollow-bottom">
+		<div class="content-datail-course">
 			<div class="row">
-				<div class="small-12 columns">
-					<h5 class="dark-text">Temas del curso</h5>
+				<div class="tablet-8 columns">
+					<div class="panel-content">
+						<h5 class="dark-text">Temas del curso</h5>
+						<ul class="themes-course themes-course-detail no-bullet">
+							<!-- Render course themes list -->
+						</ul>
+					</div>
 				</div>
-			</div>
-			<div class="row">
-				<div class="small-12 columns">
-					<ul class="themes-course themes-course-detail no-bullet">
-						<!-- Render course themes list -->
-					</ul>
+
+				<div class="tablet-4 columns">
+					<div class="panel-content">
+							<h6 class="dark-text">Categoría:</h6>
+							<p class="clean-bottom upper-text light-text">Emprendimiento</p>
+							<hr>
+						<% if(organizadores.length) { %>
+							<div class="sponsors-course">
+								<h6 class="dark-text"> Patrocinadores:</h6>
+								<ul class="mobile-block-grid-2 list-sponsors-course">
+									<% _.each(organizadores, function(sponsor) { %>
+										<li>
+											<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
+												<a href="<%- sponsor.url_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>" target="_blank">
+													<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>">
+												</a>
+											<% }else{ %>
+												<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>">
+											<% } %>
+										</li>
+									<% }); %>
+								</ul>
+							</div>
+						<% } %>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -227,10 +207,10 @@
 
 	{{-- Content Course response --}}
 	<script type="text/template" id="course-contentcourse-tpl">
-		<div class="wrapper-content-course h-hollow-both">
+		<div class="wrapper-content-course">
 			<div class="row">
 				<div class="medium-12 columns">
-					<h2 class="title-course-main thin-header"><%- nombre_curso %></h2>
+					<h2 class="title-course-main bold-header h-hollow-bottom"><%- nombre_curso %></h2>
 				</div>
 			</div>
 
@@ -297,16 +277,27 @@
 							<div class="content" id="side-course-developer">
 								<% if(organizadores.length) { %>
 									<div class="sponsors-course">
-										<ul class="list-separator list-ordering no-bullet">
+										<ul class="list-separator list-ordering list-sponsors-course">
 											<% _.each(organizadores, function(sponsor) { %>
 												<li>
-													<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
-														<a href="<%- sponsor.url_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>" target="_blank">
-															<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>">
-														</a>
-													<% }else{ %>
-														<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>">
-													<% } %>
+													<ul class="inline-list-grid align-center">
+														<li class="text-left">
+															<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
+																<a href="<%- sponsor.url_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>" target="_blank">
+																	<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>">
+																</a>
+															<% }else{ %>
+																<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>">
+															<% } %>
+														</li>
+														<li class="text-right">
+															<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
+																<a href="<%- sponsor.url_patrocinador %>" class="text-md" ><%- sponsor.nombre_patrocinador %></a>
+															<% }else {%>
+																<span class="text-md"><%- sponsor.nombre_patrocinador %></span>
+															<% } %>
+														</li>
+													</ul>
 												</li>
 											<% }); %>
 										</ul>

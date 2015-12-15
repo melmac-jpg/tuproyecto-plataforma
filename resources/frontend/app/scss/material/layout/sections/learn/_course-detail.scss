@@ -2,16 +2,15 @@
 //-----------------------------
 %course-detail {
 	.top-detail-course{
-		padding: {
-			bottom: rem-calc(15);
-		}
 
 		.course-details {
+			margin: {
+				top: rem-calc(10);
+			}
+			padding: rem-calc(25);
 			.det-course-img-wrapper {
-				@include box-shadow(0px 0px 7px $iron);
+				// @include box-shadow(0px 0px 7px $iron);
 				background-color: $white;
-				padding: rem-calc(4);
-				margin-bottom: rem-calc(10);
 				img {
 					width: rem-calc(777);
 				}
@@ -27,23 +26,29 @@
 					}
 				}
 			}
-			.span-course {
-				margin-bottom: rem-calc(5);
+			.about-course {
 				display: inline-block;
 			}
 			.course-price {
+				display: inline-block;
+				margin: {
+					top: rem-calc(40);
+				}
 				text-transform: uppercase;
-				font-weight: 100;
+				font: {
+					size: rem-calc(24);
+					weight: 300;
+				}
+			}
+
+			.btn-register-course {
+				margin: rem-calc(15 0 30);
 			}
 		}
 	}
 
 	.content-datail-course {
-		padding: {
-			top: rem-calc(15);
-		}
 
-		background-color: $white;
 	}
 
 	.themes-course-detail {
@@ -62,6 +67,19 @@
 			border-top: 1px solid $gainsboro;
 			h6 {
 				color: $light-purple-blue;
+			}
+		}
+	}
+
+	// course sponsors list
+	ul.list-sponsors-course {
+		margin: 0px;
+		list-style: outside none none;
+
+		> li {
+			text-align: left;
+			img {
+				width: auto;
 			}
 		}
 	}
