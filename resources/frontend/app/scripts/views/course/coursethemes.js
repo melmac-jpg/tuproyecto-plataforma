@@ -12,6 +12,7 @@ app || (app = {});
     app.CourseThemesView = Backbone.View.extend({
 
         tagName: 'li',
+        className: 'accordion-navigation-theme active',
         template: _.template( ($('#course-themes-list-tpl').html() || '') ),
         events: {
             

@@ -162,9 +162,9 @@
 		<div class="content-datail-course">
 			<div class="row">
 				<div class="tablet-8 columns">
-					<div class="panel-content">
-						<h5 class="dark-text">Temas del curso</h5>
-						<ul class="themes-course themes-course-detail no-bullet">
+					<div class="panel-content wrapper-themes-course">
+						<h6 class="dark-text title-wrap-themes">Temas del curso</h6>
+						<ul class="themes-course themes-course-detail accordion-theme-alt ordering">
 							<!-- Render course themes list -->
 						</ul>
 					</div>
@@ -201,8 +201,33 @@
 
 	{{-- Item detail course theme list --}}
 	<script type="text/template" id="course-themes-list-tpl">
-		<h6><%- nombre_tema_curso %></h6>
-		<p class="course-description"><%- objetivo_tema_curso %></p>
+		{{-- <h6><%- nombre_tema_curso %></h6>
+		<p class="course-description"><%- objetivo_tema_curso %></p> --}}
+
+		<a><%- nombre_tema_curso %></a>
+		<div id="course-theme-<%- codigo_tema_curso %>" class="content-theme active">
+			<p class="block-text-xmedium description-course-theme"><%- objetivo_tema_curso %></p>
+			<ul class="attached-list-theme">
+				<% _.each(adjuntos, function(adjunto) { %>
+				<li>
+					<% if( window.Misc.codInDoc(adjunto.codigo_tipo_adjunto) != -1 ) { %>
+					<span class="left link-attached-theme">
+						<span class="thumb-icon"><i class="mdi mdi-paperclip vtop"></i></span>
+						<span><%= adjunto.nombre_adjunto %></span>
+					</span>
+					<% }else { %>
+						<span class="left link-attached-theme link-to-theme-video">
+							<span class="thumb-icon"><i class="mdi mdi-play-circle-outline vtop"></i></span>
+							<span><%= adjunto.nombre_adjunto %></span>
+						</span>
+						<% if(adjunto.state_review){ %>
+							<span class="right icon-circle xsmall state-attached-theme <%- adjunto.state_review ? 'success' : 'secondary' %> disabled"><i class="mdi mdi-check"></i></span>
+						<% } %>
+					<% } %>
+				</li>
+				<% }); %>
+			</ul>
+		</div>
 	</script>
 
 	{{-- Content Course response --}}

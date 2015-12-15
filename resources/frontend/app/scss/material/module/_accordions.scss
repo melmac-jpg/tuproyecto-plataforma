@@ -83,6 +83,9 @@
 .accordion-theme-alt {
 	@include accordion-container;
 	counter-reset: pos-theme;
+	margin: {
+		left: 0px;
+	}
 
 	.accordion-navigation-theme {
 		@include accordion-navigation (
