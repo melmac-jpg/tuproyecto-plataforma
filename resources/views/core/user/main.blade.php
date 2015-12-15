@@ -846,7 +846,7 @@
 <script type="text/template" id="find-friends-tpl">
 	@if (Auth::check())
 		<div class="row collapse info-user-likes">
-			<div class="small-12 columns">
+			<div class="small-10 columns">
 				<ul class="post-user-card">
 					<li>
 						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
@@ -866,20 +866,12 @@
 							</li>
 						<% } %>
 						</ul>
-						<% if(owner){ %>
-							<ul class="right list-icons-browse list-icons-project">
-		 						<li>
-									<a href="#" title="Eliminar Contacto" class="contacts-user-hide">
-										<span class="item-icon xsmall item-icon-project"><i class="mdi mdi-delete"></i>
-										</span>
-									</a>
-								</li>
-	 						</ul>
-	 					<% } %>	
+						
 					</li>
 					<br>
-					<a href="" title="Buscar Amigos" class="right button small white-skyblue btn-shadow btn-lowerc radius is-hovered"><i class="mdi mdi-account-plus"> Agregar a amigos</i> 
-					</a>
+					<ul id="buttons-connect-friendship" class="icons-connect right">
+						{{-- Render buttoms follows --}}
+					</ul>
 				</ul>
 			</div>
 		</div>
