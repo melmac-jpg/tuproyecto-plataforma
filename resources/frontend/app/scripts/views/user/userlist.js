@@ -33,7 +33,7 @@ app || (app = {});
             }
 
             //Init Attributes
-
+            this.$buttonsConnect = this.$('#buttons-connect-user');
             // Events Listeners
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
@@ -123,7 +123,6 @@ app || (app = {});
             var view = new app.UserItemView({
                 model: userModel,
                 parameters: {
-                    //
                 }
             });
 

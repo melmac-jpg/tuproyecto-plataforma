@@ -113,6 +113,8 @@ class RedUsuario extends Model {
 		$object->nombre_ciudad = $userNetwork->nombre_ciudad;
 		$object->nombre_pais = $userNetwork->nombre_pais;
 
+		$object->owner = Auth::user()->codigo_usuario == $userNetwork->codigo_usuario ? true : false;
+
 		return $object;
    	}
 

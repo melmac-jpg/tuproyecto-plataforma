@@ -483,6 +483,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$object->nombre_usuario = $user->nombre_usuario;
 		$object->primer_apellido_usuario = $user->primer_apellido_usuario;
 		$object->segundo_apellido_usuario = $user->segundo_apellido_usuario;
+		$object->nickname_usuario = $user->nickname_usuario;
 		$object->imagen_usuario = $user->imagen_usuario;
 		$object->biografia_usuario = $user->biografia_usuario;
 		$object->experiencia_usuario = $user->experiencia_usuario;
