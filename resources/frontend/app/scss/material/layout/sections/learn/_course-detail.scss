@@ -2,16 +2,15 @@
 //-----------------------------
 %course-detail {
 	.top-detail-course{
-		padding: {
-			bottom: rem-calc(15);
-		}
 
 		.course-details {
+			margin: {
+				top: rem-calc(10);
+			}
+			padding: rem-calc(25);
 			.det-course-img-wrapper {
-				@include box-shadow(0px 0px 7px $iron);
+				// @include box-shadow(0px 0px 7px $iron);
 				background-color: $white;
-				padding: rem-calc(4);
-				margin-bottom: rem-calc(10);
 				img {
 					width: rem-calc(777);
 				}
@@ -27,41 +26,94 @@
 					}
 				}
 			}
-			.span-course {
-				margin-bottom: rem-calc(5);
+			.about-course {
 				display: inline-block;
 			}
 			.course-price {
+				display: inline-block;
+				margin: {
+					top: rem-calc(40);
+				}
 				text-transform: uppercase;
-				font-weight: 100;
+				font: {
+					size: rem-calc(24);
+					weight: 300;
+				}
+			}
+
+			.btn-register-course {
+				margin: rem-calc(15 0 30);
 			}
 		}
 	}
 
 	.content-datail-course {
-		padding: {
-			top: rem-calc(15);
+
+		.wrapper-themes-course {
+			padding: 0px;
+			.title-wrap-themes {
+				padding: rem-calc(20 20 0);
+			}
 		}
 
-		background-color: $white;
-	}
+		#sponsors-course-detail {
+			overflow-y: auto;
+			height: 100%;
+			max-height: rem-calc(475);
+		}
 
-	.themes-course-detail {
-		background-color: $white;
-		list-style: none none outside;
-		li {
-			padding: {
-					top: rem-calc(7);
-					right: rem-calc(16);
-					bottom: rem-calc(4);
-					left: rem-calc(16);
+		// course themes list
+		ul.themes-course-detail {
+			margin: 0px;
+			> li {
+				&.active {
+					border-bottom: 1px solid $hr-border-color;
+
+					> a {
+						color: $gray-base;
+					}
 				}
-			&:last-child {
-				padding-bottom: rem-calc(10);
+
+				ul.attached-list-theme {
+					> li {
+						&:hover:not(.active) {
+							.link-to-theme-video, .link-attached-theme {
+								color: $monsoon;
+							}
+						}
+					}
+				}
 			}
-			border-top: 1px solid $gainsboro;
-			h6 {
-				color: $light-purple-blue;
+
+			&.ordering {
+				.accordion-navigation-theme {
+					&.active {
+						> a {
+							&:before {
+								color: scale-color($gray-base, $lightness: 30%);
+							}
+						}
+					}
+				}
+			}
+		}
+
+		// course sponsors list
+		ul.list-sponsors-course {
+			margin: 0px;
+			list-style: outside none none;
+
+			> li {
+				text-align: left;
+				img {
+					width: auto;
+				}
+			}
+		}
+
+		.data-aside {
+			padding: {
+				top: 0px;
 			}
 		}
 	}

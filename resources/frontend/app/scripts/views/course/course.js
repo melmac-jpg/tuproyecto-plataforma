@@ -88,6 +88,7 @@ app || (app = {});
             this.$el.html( this.template(attributes) );
 
             //Init Attributes
+            this.$moreAboutCourse = this.$('.wrap-about-course.container-more');
             this.confirmUnsubscribe = new app.CourseUnsubscribeConfirmView({
                 model:this.registrationcourseModel,
                 parameters: {
@@ -103,6 +104,9 @@ app || (app = {});
                 this.model.set({'codigo_curso':this.model.get('codigo_curso')}, {'silent':true});
             }
             
+            // link show more
+            window.Misc.showMore({'container': this.$moreAboutCourse, 'maxlen': 300});
+
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
                 $(document).foundation('tab', 'reflow');
@@ -110,7 +114,7 @@ app || (app = {});
 
             // Init Attributes
             this.$buttonRegistration = this.$('.register-course');
-            this.courseThemeList.fetch( {data: {'course': this.model.get('url_curso') }, reset:true} );
+            this.courseThemeList.fetch( {data: {'course': this.model.get('url_curso'), 'content': true }, reset:true} );
 
             return this;
         },
@@ -133,6 +137,13 @@ app || (app = {});
                 this.$el.foundation('abide');
                 $(document).foundation('dropdown', 'reflow');
             }
+
+            // to fire plugins
+            if( typeof window.initComponent.configSticky == 'function' )
+                window.initComponent.configSticky();
+
+            if( typeof window.initComponent.configScrollbar == 'function' )
+                window.initComponent.configScrollbar();
         },
 
         /**
