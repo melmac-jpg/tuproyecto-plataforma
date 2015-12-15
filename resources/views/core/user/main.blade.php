@@ -605,36 +605,7 @@
 		</div>
 	<% } %>
 </script>
-<script type="text/template" id="buttons-friendly-user-tpl">
-	@if (Auth::check())
-		<% if( !owner && !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
-			<% if(state_friendship == 'friend'){ %>
-				<li>
-					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow cancel-network-user"  area-title="Eliminar Amistad">
-					<i class="mdi mdi-account-minus mdi-21"></i>
-					Eliminar Amistad
-					</a>
-					<p> Amigos</p>
-				</li>
-			<% }else if(state_friendship == 'waiting_answer'){ %>
-				<li><p>Solicitud enviadad</p></li>
-			<% }else if(state_friendship == 'pending_confirm'){ %>
-				<li>
-					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow cancel-network-user"  area-title="Cancelar Amistad">
-					<i class="mdi mdi-account-minus mdi-21"></i>
-					Cancelar
-					</a>
-					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow network-user"  area-title="Confirmar Amistad">
-					<i class="mdi mdi-account-plus mdi-21"></i>
-					Confirmar
-					</a>
-				</li>
-			<% }else{ %>
-				<li><a href="#" title="" class="icon-circle purple-blue medium network-user"><i class="mdi mdi-account-plus mdi-21"></i></a></li>
-			<% }%>
-		<% } %>		
-	@endif
-</script> 
+
 {{-- item project list user --}}
 <script type="text/template" id="project-item-list-tpl">
 	@if (Auth::check())
