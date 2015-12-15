@@ -124,12 +124,19 @@ class RedUsuarioController extends Controller {
 				        break;
 
 			        case 'pending_confirm':
-			        	RedUsuario::confirmFriendship($user, Auth::user()->codigo_usuario);
-				    	$state_friendship = 'friend';
+			        	if ($request->has('cancel_friendship')) {
+			        		RedUsuario::cancelFriendship($user);
+				    		$state_friendship = 'invitation';
+
+			        	}else{
+			        		RedUsuario::confirmFriendship($user, Auth::user()->codigo_usuario);
+				    		$state_friendship = 'friend';
+			        	}
 			        	break;
 
 			        case 'friend':
-
+			        	RedUsuario::cancelFriendship($user);
+				    	$state_friendship = 'invitation';
 			        break;
 
 				}
