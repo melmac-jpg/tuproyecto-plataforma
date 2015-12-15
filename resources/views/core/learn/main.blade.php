@@ -173,7 +173,7 @@
 				<div class="tablet-4 columns">
 					<div class="panel-content">
 							<h6 class="dark-text">Categoría:</h6>
-							<p class="clean-bottom upper-text light-text">Emprendimiento</p>
+							<p class="clean-bottom upper-text light-text"><%- nombre_categoria_curso %></p>
 							<hr>
 						<% if(organizadores.length) { %>
 							<div class="sponsors-course">
@@ -200,31 +200,23 @@
 	</script>
 
 	{{-- Item detail course theme list --}}
-	<script type="text/template" id="course-themes-list-tpl">
-		{{-- <h6><%- nombre_tema_curso %></h6>
-		<p class="course-description"><%- objetivo_tema_curso %></p> --}}
-
+	<script type="text/template" id="course-themes-list-tpl">	
 		<a><%- nombre_tema_curso %></a>
 		<div id="course-theme-<%- codigo_tema_curso %>" class="content-theme active">
 			<p class="block-text-xmedium description-course-theme"><%- objetivo_tema_curso %></p>
 			<ul class="attached-list-theme">
 				<% _.each(adjuntos, function(adjunto) { %>
-				<li>
-					<% if( window.Misc.codInDoc(adjunto.codigo_tipo_adjunto) != -1 ) { %>
-					<span class="left link-attached-theme">
-						<span class="thumb-icon"><i class="mdi mdi-paperclip vtop"></i></span>
-						<span><%= adjunto.nombre_adjunto %></span>
-					</span>
-					<% }else { %>
-						<span class="left link-attached-theme link-to-theme-video">
-							<span class="thumb-icon"><i class="mdi mdi-play-circle-outline vtop"></i></span>
-							<span><%= adjunto.nombre_adjunto %></span>
-						</span>
-						<% if(adjunto.state_review){ %>
-							<span class="right icon-circle xsmall state-attached-theme <%- adjunto.state_review ? 'success' : 'secondary' %> disabled"><i class="mdi mdi-check"></i></span>
-						<% } %>
+					<% if( window.Misc.codInDoc(adjunto.codigo_tipo_adjunto) == -1 ) { %>
+						<li>
+							<span class="left link-attached-theme link-to-theme-video">
+								<span class="thumb-icon"><i class="mdi mdi-play-circle-outline vtop"></i></span>
+								<span><%= adjunto.nombre_adjunto %></span>
+							</span>
+							<% if(adjunto.state_review){ %>
+								<span class="right icon-circle xsmall state-attached-theme <%- adjunto.state_review ? 'success' : 'secondary' %> disabled"><i class="mdi mdi-check"></i></span>
+							<% } %>
+						</li>
 					<% } %>
-				</li>
 				<% }); %>
 			</ul>
 		</div>

@@ -114,7 +114,7 @@ app || (app = {});
 
             // Init Attributes
             this.$buttonRegistration = this.$('.register-course');
-            this.courseThemeList.fetch( {data: {'course': this.model.get('url_curso') }, reset:true} );
+            this.courseThemeList.fetch( {data: {'course': this.model.get('url_curso'), 'content': true }, reset:true} );
 
             return this;
         },
