@@ -609,7 +609,13 @@
 	@if (Auth::check())
 		<% if( !owner && !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
 			<% if(state_friendship == 'friend'){ %>
-				<li><p>Amigos</p></li>
+				<li>
+					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow cancel-network-user"  area-title="Eliminar Amistad">
+					<i class="mdi mdi-account-minus mdi-21"></i>
+					Eliminar Amistad
+					</a>
+					<p> Amigos</p>
+				</li>
 			<% }else if(state_friendship == 'waiting_answer'){ %>
 				<li><p>Solicitud enviadad</p></li>
 			<% }else if(state_friendship == 'pending_confirm'){ %>
