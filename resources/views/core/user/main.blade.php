@@ -611,11 +611,20 @@
 			<% if(state_friendship == 'friend'){ %>
 				<li><p>Amigos</p></li>
 			<% }else if(state_friendship == 'waiting_answer'){ %>
-				<li><p>Esperando respuesta</p></li>
+				<li><p>Solicitud enviadad</p></li>
 			<% }else if(state_friendship == 'pending_confirm'){ %>
-				<li><p>Confirmar</p></li>
+				<li>
+					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow cancel-network-user"  area-title="Cancelar Amistad">
+					<i class="mdi mdi-account-minus mdi-21"></i>
+					Cancelar
+					</a>
+					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow network-user"  area-title="Confirmar Amistad">
+					<i class="mdi mdi-account-plus mdi-21"></i>
+					Confirmar
+					</a>
+				</li>
 			<% }else{ %>
-				<li><a id="network-user" href="#" title="" class="icon-circle purple-blue medium"><i class="mdi mdi-account-plus mdi-21"></i></a></li>
+				<li><a href="#" title="" class="icon-circle purple-blue medium network-user"><i class="mdi mdi-account-plus mdi-21"></i></a></li>
 			<% }%>
 		<% } %>		
 	@endif

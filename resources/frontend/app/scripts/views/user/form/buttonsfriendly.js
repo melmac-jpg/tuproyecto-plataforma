@@ -13,12 +13,13 @@ app || (app = {});
         className: 'icons-connect',
         template: _.template( ($('#buttons-friendly-user-tpl').html() || '') ),
         events: {
-            'click #network-user': 'onNetworkUser'
+            'click .network-user': 'onNetworkUser',
+            'click .cancel-network-user': 'onHide' 
         },
         parameters: {
 
         },
-
+        
         /**
         * Constructor Method
         */
@@ -27,11 +28,13 @@ app || (app = {});
             if ( opts !== undefined && _.isObject(opts.parameters) ) {
                 _.extend(this.parameters, opts.parameters);
             };
+
             // Init Attributes
 
             // Events Listener
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
+            this.listenTo( this.model, 'destroy', this.remove );
             this.listenTo( this.model, 'sync', this.responseServer );
                     
             this.model.set({'seg_codigo_usuario': this.parameters['srcparams-user'], 'state_friendship' : this.parameters['state_friendship']});
@@ -45,11 +48,20 @@ app || (app = {});
             var attributes = this.model.toJSON();            
             attributes.owner = this.parameters['owner'];
 
-            console.log(attributes)
-
             this.$el.html( this.template(attributes) );
 
             return this;
+        },
+
+        /*
+        * Remove View Element
+        */
+        remove: function(){
+
+            var _this = this;
+            this.$el.fadeOut('normal', function (){
+                _this.$el.remove();
+            });
         },
 
         /**
@@ -60,12 +72,12 @@ app || (app = {});
             e.preventDefault();
 
             var data = { 
-                'srcparams-user': this.parameters['srcparams-user'], 
+                'srcparams-user': this.parameters['srcparams-user'],
+                'state_friendship': this.parameters['state_friendship'], 
                 '_token': $('meta[name="csrf-token"]').attr('content') 
             };
 
             this.model.save( data, {patch: true, wait:true} );
-            // $(e.currenTarget).addClass('disabled');
         },
 
         /**
@@ -80,12 +92,26 @@ app || (app = {});
         */
         responseServer: function ( model, resp, opts ) {
 
-            // $(e.currenTarget).removeClass('disabled');
-
             //complete proccess
             window.Misc.removeSpinner({
                 'wrap': this.$el,
                 'direct': false
+            });
+        },
+
+        /**
+        * hides contacts user
+        */
+        onHide: function (e) {
+            e.preventDefault();
+
+            this.$el.foundation('reveal', 'close');
+            this.model.destroy({
+                processData: true,
+                wait: true,
+                data: {
+                    '_token': $('meta[name="csrf-token"]').attr('content') 
+                }
             });
         }
     });

@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto, SendEmail;
 
-use  Response, Auth, App, Input, DB, Lang, URL, Log;
+use  Response, Auth, App, Input, DB, Lang, URL, Log, Redirect;
 
 use App\RedUsuario, App\Usuario, App\RegistroSesion, App\Estado;
 
@@ -78,23 +78,7 @@ class RedUsuarioController extends Controller {
 	 */
 	public function show(Request $request, $id)
 	{
-		// 
-  //   	if($request->ajax()) {
-		// 	// Decrypt src-params
-		// 	list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
-		// 	if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-		// 		App::abort(403);
-		// 	}
-		// 	$userNetwork = RedUsuario::where('seg_codigo_usuario', $codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
-		//    	// Prepare response
-		// 	$response = new \stdClass();
-		// 	if($userNetwork instanceof RedUsuario){
-		// 		$response = RedUsuario::buildUserNetwork($userNetwork);
-		// 	}
-		// 	$response->success = true;
-		// 	return response()->json($response);
-		// }
-  //   	App::abort(404);
+		//
 	}
 
 
@@ -132,49 +116,26 @@ class RedUsuarioController extends Controller {
 
 			DB::beginTransaction();
 			try {
+				$state_friendship = null;
+				switch ($request->state_friendship) {
+				    case 'invitation':
+				    	RedUsuario::invitationFriendship($user);
+				    	$state_friendship = 'waiting_answer';
+				        break;
 
-				// User Network
-				$dataUserNetwork = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
-				if ($dataUserNetwork instanceof RedUsuario ) {
-					RedUsuario::where('seg_codigo_usuario', $dataUserNetwork->seg_codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)
-					->update(['codigo_estado' => Estado::getState('confirm')]);
-				}else{
-					$userNetwork = new RedUsuario;
-					$userNetwork->seg_codigo_usuario = $user->codigo_usuario;
-					$userNetwork->codigo_usuario = Auth::user()->codigo_usuario;
-					$userNetwork->codigo_institucion = RegistroSesion::getInstitution();
-					$userNetwork->codigo_estado = Estado::getState('confirm');
-					$userNetwork->fecha_red_usuario = date('Y-m-d');
-		   			$userNetwork->hora_red_usuario = date('H:i:s');
-		   			$userNetwork->save();
+			        case 'pending_confirm':
+			        	RedUsuario::confirmFriendship($user, Auth::user()->codigo_usuario);
+				    	$state_friendship = 'friend';
+			        	break;
+
+			        case 'friend':
+
+			        break;
+
 				}
-
-			    DB::rollback();
-				return 'Hola mundo';
-
-
-				// Mail notification
-			    $data = [];
-			    $data['_subject'] = Lang::get('user.mail.network.user.subject', ['user' => Auth::user()->getName()]);
-			    $data['_template'] = 'emails.user.confirmusernetwork';
-
-			    $data['confirm'] = Lang::get('user.mail.network.user.confirm');
-
-			    $data['_url_user_action'] = URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario], false);
-			    $data['_name_user_action'] = Auth::user()->nombre_usuario;
-			    $data['_image_user'] = Auth::user()->imagen_usuario;
-
-			    $data['_to'] = $user->correo_electronico;
-			    $data['_institution'] = $user->codigo_institucion;
-
-		    	$data['_url_confirm'] = URL::route('usuario.confirmacion.confirmar',['seg' => TuProyecto::encryptSrcParams([$user->codigo_usuario]),'u' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])], false);
-	        	$data['_to_name'] = $user->getName();
-
-			   	SendEmail::notification($data);
-
 				// Commit Transaction
 				DB::commit();
-				return response()->json(['success' => true, 'codigo_estado' => Estado::getState('confirm')]);
+				return response()->json(['success' => true, 'state_friendship' => $state_friendship]);
 
 			}catch(\Exception $e){
 			    DB::rollback();
@@ -194,41 +155,33 @@ class RedUsuarioController extends Controller {
 	 */
 	public function destroy(Request $request, $id)
     {
+
         if ($request->ajax()) {
             // Decrypt src-params
             list($seg_codigo_usuario) = TuProyecto::decryptSrcParams($id);
             if(!$seg_codigo_usuario || !is_numeric($seg_codigo_usuario)) {
                 abort(403);
             }
-            $seg_user = Usuario::find($seg_codigo_usuario);
-            if(!$seg_user instanceof Usuario) {
+            $user = Usuario::find($seg_codigo_usuario);
+            if(!$user instanceof Usuario) {
                 abort(404);
             }
-
-            // User Network
-			$dataUserNetwork = RedUsuario::where('seg_codigo_usuario', $seg_user->codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
-
-			if (!$dataUserNetwork instanceof RedUsuario ) {
-				abort(404);
-			}
 			
             // Validate user update network
-            if(Auth::user()->codigo_usuario == $dataUserNetwork->codigo_usuario) {
-                DB::beginTransaction();
-                try {
-                    // Set removed network
-                    RedUsuario::where('seg_codigo_usuario', '=', $dataUserNetwork->seg_codigo_usuario)
-                        ->update(['codigo_estado' => Estado::getState('removed')]);
-
-                    DB::commit();
-                    return response()->json(['success' => true]);
-                }catch(\Exception $e){
-                    DB::rollback();
-                    Log::error($e->getMessage());
-                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
-                }
+            DB::beginTransaction();
+            try {
+                // Set removed network
+				DB::statement("UPDATE core.red_usuario SET codigo_estado = ".Estado::getState('removed')."
+					WHERE (codigo_usuario = ".Auth::user()->codigo_usuario." AND seg_codigo_usuario = {$user->codigo_usuario}) OR 
+							(codigo_usuario = {$user->codigo_usuario} AND seg_codigo_usuario = ".Auth::user()->codigo_usuario.")");
+        		
+        		DB::commit();
+                return response()->json(['success' => true, 'state_friendship' => 'invitation']);
+            }catch(\Exception $e){
+                DB::rollback();
+                Log::error($e->getMessage());
+                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
             }
-            abort(403);
         }
         abort(404);
     }
@@ -261,14 +214,10 @@ class RedUsuarioController extends Controller {
 	        if(!$user instanceof Usuario) {
 				App::abort(403);
 			}
-
-			$network_user = RedUsuario::where('seg_codigo_usuario', $seg_user->codigo_usuario)->where('codigo_usuario', $user->codigo_usuario)->first();
-			if($network_user instanceof RedUsuario) {
-				RedUsuario::where('seg_codigo_usuario', $network_user->seg_codigo_usuario)->where('codigo_usuario', $network_user->codigo_usuario)
-					->update(['codigo_estado' => Estado::getState('active')]);
-			}
-        	Auth::loginUsingId($network_user->seg_codigo_usuario);
-			return Redirect::route('usuario.nickname', ['nickname' => $seg_user->nickname_usuario]);
+			
+			RedUsuario::confirmFriendship($user,$seg_user->codigo_usuario);
+        	Auth::loginUsingId($seg_user->codigo_usuario);
+			return Redirect::route('usuario.nickname.tab', ['nickname' => $user->nickname_usuario, 'tab'=>'muro']);
 
 		}catch(\Exception $e){
     		Log::error($e->getMessage());
