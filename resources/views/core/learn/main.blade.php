@@ -317,7 +317,7 @@
 														</li>
 														<li class="text-right">
 															<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
-																<a href="<%- sponsor.url_patrocinador %>" class="text-md" ><%- sponsor.nombre_patrocinador %></a>
+																<a href="<%- sponsor.url_patrocinador %>" target="_blank" class="text-md" ><%- sponsor.nombre_patrocinador %></a>
 															<% }else {%>
 																<span class="text-md"><%- sponsor.nombre_patrocinador %></span>
 															<% } %>
