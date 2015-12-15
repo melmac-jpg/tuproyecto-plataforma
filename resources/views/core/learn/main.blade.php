@@ -171,36 +171,38 @@
 				</div>
 
 				<div class="tablet-4 columns">
-					<div class="panel-content">
-							<h6 class="dark-text">Categoría:</h6>
-							<p class="clean-bottom upper-text light-text"><%- nombre_categoria_curso %></p>
-							<hr>
-						<% if(organizadores.length) { %>
-							<div class="sponsors-course">
-								<h6 class="dark-text"> Patrocinadores:</h6>
-								<ul class="mobile-block-grid-2 list-sponsors-course">
-									<% _.each(organizadores, function(sponsor) { %>
-										<li>
-											<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
-												<a href="<%- sponsor.url_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>" target="_blank">
-													<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>">
-												</a>
-											<% }else{ %>
-												<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>">
-											<% } %>
-										</li>
-									<% }); %>
-								</ul>
-							</div>
-						<% } %>
-					</div>
+					<aside class="data-aside data-aside-right">
+						<div id="sponsors-course-detail" class="panel-content sticky-aside scroll-aside">
+								<h6 class="dark-text">Categoría:</h6>
+								<p class="clean-bottom upper-text light-text"><%- nombre_categoria_curso %></p>
+								<hr>
+							<% if(organizadores.length) { %>
+								<div class="sponsors-course">
+									<h6 class="dark-text"> Patrocinadores:</h6>
+									<ul class="mobile-block-grid-2 list-sponsors-course">
+										<% _.each(organizadores, function(sponsor) { %>
+											<li>
+												<% if (!_.isUndefined(sponsor.url_patrocinador) && !_.isNull(sponsor.url_patrocinador) && sponsor.url_patrocinador.length) { %>
+													<a href="<%- sponsor.url_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>" target="_blank">
+														<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>">
+													</a>
+												<% }else{ %>
+													<img src="<%- sponsor.imagen_patrocinador %>" alt="<%- sponsor.nombre_patrocinador %>" title="<%- sponsor.nombre_patrocinador %>">
+												<% } %>
+											</li>
+										<% }); %>
+									</ul>
+								</div>
+							<% } %>
+						</div>
+					</aside>
 				</div>
 			</div>
 		</div>
 	</script>
 
 	{{-- Item detail course theme list --}}
-	<script type="text/template" id="course-themes-list-tpl">	
+	<script type="text/template" id="course-themes-list-tpl">
 		<a><%- nombre_tema_curso %></a>
 		<div id="course-theme-<%- codigo_tema_curso %>" class="content-theme active">
 			<p class="block-text-xmedium description-course-theme"><%- objetivo_tema_curso %></p>
