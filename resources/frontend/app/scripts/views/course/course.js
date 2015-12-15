@@ -137,6 +137,13 @@ app || (app = {});
                 this.$el.foundation('abide');
                 $(document).foundation('dropdown', 'reflow');
             }
+
+            // to fire plugins
+            if( typeof window.initComponent.configSticky == 'function' )
+                window.initComponent.configSticky();
+
+            if( typeof window.initComponent.configScrollbar == 'function' )
+                window.initComponent.configScrollbar();
         },
 
         /**
