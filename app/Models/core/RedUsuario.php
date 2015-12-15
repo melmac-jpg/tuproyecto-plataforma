@@ -106,14 +106,23 @@ class RedUsuario extends Model {
 
    	public static function invitationFriendship($user)
    	{
-   		$userNetwork = new RedUsuario;
-		$userNetwork->seg_codigo_usuario = $user->codigo_usuario;
-		$userNetwork->codigo_usuario = Auth::user()->codigo_usuario;
-		$userNetwork->codigo_institucion = RegistroSesion::getInstitution();
-		$userNetwork->codigo_estado = Estado::getState('active');
-		$userNetwork->fecha_red_usuario = date('Y-m-d');
-		$userNetwork->hora_red_usuario = date('H:i:s');
-		$userNetwork->save();
+		// Verify User Network
+		$dataUserNetwork = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
+
+		if ($dataUserNetwork instanceof RedUsuario ) {
+			RedUsuario::where('seg_codigo_usuario', $dataUserNetwork->seg_codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)
+			->update(['codigo_estado' => Estado::getState('active')]);
+		}else{
+
+			$userNetwork = new RedUsuario;
+			$userNetwork->seg_codigo_usuario = $user->codigo_usuario;
+			$userNetwork->codigo_usuario = Auth::user()->codigo_usuario;
+			$userNetwork->codigo_institucion = RegistroSesion::getInstitution();
+			$userNetwork->codigo_estado = Estado::getState('active');
+			$userNetwork->fecha_red_usuario = date('Y-m-d');
+   			$userNetwork->hora_red_usuario = date('H:i:s');
+   			$userNetwork->save();
+		}
 
 		// Mail notification
 	    $data = [];
@@ -136,7 +145,7 @@ class RedUsuario extends Model {
 
    	}
 
-   	public static function confirmFriendship($seg_usuario, $codigo_usuario )
+   	public static function confirmFriendship($seg_usuario, $codigo_usuario)
    	{
    		$seg_user = Usuario::find($seg_usuario->codigo_usuario);
         if(!$seg_user instanceof Usuario) {
@@ -148,20 +157,35 @@ class RedUsuario extends Model {
 			App::abort(403);
 		}
 
-		$network_user = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', $seg_user->codigo_usuario)->first();
+		$invitation_user = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', $seg_user->codigo_usuario)->first();
+		if($invitation_user instanceof RedUsuario) {
 
-		if($network_user instanceof RedUsuario) {
-			RedUsuario::where('seg_codigo_usuario', $network_user->seg_codigo_usuario)->where('codigo_usuario', $network_user->codigo_usuario)
-				->update(['codigo_estado' => Estado::getState('active')]);
+			$answer_user = RedUsuario::where('codigo_usuario', $user->codigo_usuario)->where('seg_codigo_usuario', $seg_user->codigo_usuario)->first();
+			if($answer_user instanceof RedUsuario) {
+				DB::statement("UPDATE core.red_usuario SET codigo_estado = ".Estado::getState('active')."
+					WHERE (codigo_usuario = {$user->codigo_usuario} AND seg_codigo_usuario = {$seg_user->codigo_usuario}) OR 
+					(codigo_usuario = {$seg_user->codigo_usuario} AND seg_codigo_usuario = {$user->codigo_usuario})");
+			}else{
 
-			$userNetwork = new RedUsuario;
-			$userNetwork->seg_codigo_usuario = $seg_user->codigo_usuario;
-			$userNetwork->codigo_usuario = $user->codigo_usuario;
-			$userNetwork->codigo_institucion = RegistroSesion::getInstitution();
-			$userNetwork->codigo_estado = Estado::getState('active');
-			$userNetwork->fecha_red_usuario = date('Y-m-d');
-			$userNetwork->hora_red_usuario = date('H:i:s');
-			$userNetwork->save();
+				$answer_user = new RedUsuario;
+				$answer_user->seg_codigo_usuario = $seg_user->codigo_usuario;
+				$answer_user->codigo_usuario = $user->codigo_usuario;
+				$answer_user->codigo_institucion = RegistroSesion::getInstitution();
+				$answer_user->codigo_estado = Estado::getState('active');
+				$answer_user->fecha_red_usuario = date('Y-m-d');
+				$answer_user->hora_red_usuario = date('H:i:s');
+				$answer_user->save();
+
+				DB::statement("UPDATE core.red_usuario SET codigo_estado = ".Estado::getState('active')."
+					WHERE (codigo_usuario = {$seg_user->codigo_usuario} AND seg_codigo_usuario = {$user->codigo_usuario})");
+			}
 		}
+   	}
+
+   	public static function cancelFriendship($user){
+   		// Set removed network
+		DB::statement("UPDATE core.red_usuario SET codigo_estado = ".Estado::getState('removed')."
+			WHERE (codigo_usuario = ".Auth::user()->codigo_usuario." AND seg_codigo_usuario = {$user->codigo_usuario}) OR 
+					(codigo_usuario = {$user->codigo_usuario} AND seg_codigo_usuario = ".Auth::user()->codigo_usuario.")");
    	}
 }

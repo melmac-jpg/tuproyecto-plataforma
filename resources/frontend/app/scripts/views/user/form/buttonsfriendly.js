@@ -14,7 +14,7 @@ app || (app = {});
         template: _.template( ($('#buttons-friendly-user-tpl').html() || '') ),
         events: {
             'click .network-user': 'onNetworkUser',
-            'click .cancel-network-user': 'onHide' 
+            'click .cancel-network-user': 'onCancel' 
         },
         parameters: {
 
@@ -34,7 +34,6 @@ app || (app = {});
             // Events Listener
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
-            this.listenTo( this.model, 'destroy', this.remove );
             this.listenTo( this.model, 'sync', this.responseServer );
                     
             this.model.set({'seg_codigo_usuario': this.parameters['srcparams-user'], 'state_friendship' : this.parameters['state_friendship']});
@@ -73,7 +72,7 @@ app || (app = {});
 
             var data = { 
                 'srcparams-user': this.parameters['srcparams-user'],
-                'state_friendship': this.parameters['state_friendship'], 
+                'state_friendship': this.model.get('state_friendship'), 
                 '_token': $('meta[name="csrf-token"]').attr('content') 
             };
 
@@ -100,19 +99,19 @@ app || (app = {});
         },
 
         /**
-        * hides contacts user
+        * Cancel contact user
         */
-        onHide: function (e) {
+        onCancel: function (e) {
             e.preventDefault();
 
-            this.$el.foundation('reveal', 'close');
-            this.model.destroy({
-                processData: true,
-                wait: true,
-                data: {
-                    '_token': $('meta[name="csrf-token"]').attr('content') 
-                }
-            });
+            var data = { 
+                'srcparams-user': this.parameters['srcparams-user'],
+                'state_friendship': this.model.get('state_friendship'), 
+                'cancel_friendship': true, 
+                '_token': $('meta[name="csrf-token"]').attr('content') 
+            };
+
+            this.model.save( data, {patch: true, wait:true} );
         }
     });
 
