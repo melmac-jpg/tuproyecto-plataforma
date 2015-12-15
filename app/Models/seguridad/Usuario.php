@@ -273,15 +273,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
    	{
    		$query = Usuario::query();
 		$query->select('usuario.*', 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', DB::raw('(CASE WHEN mentor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS mentor'), DB::raw('(CASE WHEN entrepreneur.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS entrepreneur'), DB::raw('(CASE WHEN investor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS investor'),
-		
-			(Auth::check() ? DB::raw('
-				(CASE 
-					WHEN (COALESCE(invitation.codigo_estado, 0) = 8 and COALESCE(answer.codigo_estado, 0) = 8) THEN \'friend\'
-					WHEN (COALESCE(invitation.codigo_estado, 0) = 8 and (answer.codigo_estado is null or COALESCE(answer.codigo_estado, 0) = 13)) THEN \'waiting_answer\'
-					WHEN ((COALESCE(invitation.codigo_estado, 0) = 13 or invitation.codigo_estado is null) and COALESCE(answer.codigo_estado, 0) = 8) THEN \'pending_confirm\'
-					WHEN ( (invitation.codigo_estado is null or COALESCE(invitation.codigo_estado, 0) = 13) and (answer.codigo_estado is null or COALESCE(answer.codigo_estado, 0) = 13) or (COALESCE(invitation.codigo_estado, 0) = 13 or COALESCE(answer.codigo_estado, 0) = 13) ) THEN \'invitation\' 
-				END) AS state_friendship') : DB::raw('\'\' as state_friendship')
-			)
+			(Auth::check() ? DB::raw(RedUsuario::$raw_friendship) : DB::raw('\'\' as state_friendship'))
 		);
 
 		// City / Country

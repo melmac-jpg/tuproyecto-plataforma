@@ -177,7 +177,7 @@
 							<hr>
 						<% if(organizadores.length) { %>
 							<div class="sponsors-course">
-								<h6 class="dark-text"> Patrocinadores:</h6>
+								<h6 class="dark-text"> Desarrolladores:</h6>
 								<ul class="mobile-block-grid-2 list-sponsors-course">
 									<% _.each(organizadores, function(sponsor) { %>
 										<li>
