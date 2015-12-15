@@ -858,13 +858,46 @@
 							<%- nombre_usuario %>
 						</a>
 						<ul class="post-user-data">
-							<li>
-								<span><%- profesion_usuario %></span>
-							</li>
 						<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-							<li><span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
+							<li>
+							<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
+							| <a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="name-user dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+								</a>
 							</li>
 						<% } %>
+							<li>
+								<div id="user-entrepreneurship-container" class="editable-item left">
+									<div class="content-entrepreneurship-profile edit-field clearfix" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false">
+										<ul class="list-circles-entrepreneurship">
+											<% if(entrepreneur) { %>
+												<li class="entrepreneur <%- entrepreneur ? 'is-entrepreneur' : '' %>">
+													<span class="circle-entrepreneurship">
+														<i class="mdi mdi-lightbulb"></i>
+													</span>
+												</li>
+											<% } %>
+
+											<% if(mentor) { %>
+												<li class="mentor <%- mentor ? 'is-entrepreneur' : '' %>">
+													<span class="circle-entrepreneurship">
+														<i class="mdi mdi-tie"></i>
+													</span>
+												</li>
+											<% } %>
+ 
+											<% if(investor) { %>
+												<li class="investor <%- investor ? 'is-entrepreneur' : '' %>">
+													<span class="circle-entrepreneurship">
+														<i class="mdi mdi-auto-fix"></i>
+													</span>
+												</li>
+											<% } %>
+
+										</ul>
+										<span><%- profesion_usuario %></span>
+									</div>
+								</div>
+							<li>
 						</ul>
 						
 					</li>
