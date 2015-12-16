@@ -17,7 +17,7 @@ app || (app = {});
             'keyup #nombre_usuario': 'onFilterContacts'
         },
         parameters: {
-            user: '',
+            userprofile: '',
             owner: ''
         },
 
@@ -33,7 +33,7 @@ app || (app = {});
             }
 
             // Reset filters
-            this.dataFilter = { 'user': this.parameters['user'] };
+            this.dataFilter = { 'userprofile': this.parameters['userprofile'] };
 
             //Init Attributes
             this.$postsWrap = this.$('#user-network-wrap');

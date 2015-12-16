@@ -31,9 +31,9 @@ class RedUsuarioController extends Controller {
 	public function index(Request $request)
 	{
 		if($request->ajax()) {
-            if($request->has('user')) {
+            if($request->has('userprofile')) {
             	// Decrypt src-params
-                list($codigo_usuario) = TuProyecto::decryptSrcParams($request->user);
+                list($codigo_usuario) = TuProyecto::decryptSrcParams($request->userprofile);
                 if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
                     App::abort(403);
                 }

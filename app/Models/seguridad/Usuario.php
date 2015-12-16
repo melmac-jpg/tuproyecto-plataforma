@@ -76,7 +76,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
    		$dataUsers = [];
 		$query = Usuario::query();
 		$query->select('usuario.*', 'nombre_ciudad', 'nombre_pais','usuario_institucion.codigo_usuario_institucion', DB::raw('(CASE WHEN mentor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS mentor'), DB::raw('(CASE WHEN entrepreneur.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS entrepreneur'), DB::raw('(CASE WHEN investor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS investor'),
-			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship'))
+			(Auth::check() ? DB::raw(RedUsuario::$raw_friendship) : DB::raw('\'\' as state_friendship'))
 		);
 
 		// City / Country
@@ -131,36 +131,29 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
         
 		$query-> where('usuario.codigo_estado', Estado::getState('active'));
 		$query-> where('usuario.codigo_usuario', '!=', Auth::user()->codigo_usuario);
-		$query->whereRaw('(usuario.nombre_usuario IS NOT NULL and usuario.nombre_usuario != \'\')');
-		$query->whereRaw('(usuario.nickname_usuario IS NOT NULL and usuario.nickname_usuario != \'\')');
-		$query->whereRaw(sprintf('%s != \'friend\'', RedUsuario::$raw_friendship));
 
-		// Filters
 		if(Input::has('city')) {
 	 		$query->where('usuario.codigo_ciudad', Input::get('city'));
  		}
 
  		if(Input::has('rol')) {
 	      	$query->leftjoin('core.rol_usuario_institucion', function($join) {
-				$join->on('rol_usuario_institucion.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
-					  ->where('rol_usuario_institucion.codigo_rol_comunidad', '=', Input::get('rol'))
-					  ->where('rol_usuario_institucion.codigo_estado', '=', Estado::getState('active'));
-	        });	
+					$join->on('rol_usuario_institucion.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+						  ->where('rol_usuario_institucion.codigo_rol_comunidad', '=', Input::get('rol'))
+						  ->where('rol_usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+		        });	
 	      	$query->join('core.rol_institucion', 'rol_usuario_institucion.codigo_rol_comunidad', '=', 'rol_institucion.codigo_rol_comunidad');
 	    } 
 
 	    if(Input::has('user')) {
-			$query->whereRaw("(COALESCE(trim(nombre_usuario), '') || ' ' || COALESCE(trim(primer_apellido_usuario), '') || ' ' || COALESCE(trim(segundo_apellido_usuario), '')) ilike '%".Input::get('user')."%'");
+ 			$query->where('usuario.nombre_usuario', 'ilike', '%'.Input::get('user').'%');
  		}
-		
-		// Get count posts 
-		$total_entries = $query->count();
 
-		// Orders
-		$query->orderByRaw('COALESCE(answer.codigo_usuario, invitation.codigo_usuario, 0) desc');
-		$query->orderBy('usuario.nombre_usuario', 'asc');
-		$query->orderBy('usuario.primer_apellido_usuario', 'asc');
-		$query->orderBy('usuario.segundo_apellido_usuario', 'asc');
+		//$query-> where('red_usuario.codigo_estado', '!=', Estado::getState('active'));
+
+		// return $query->toSql();
+
+		$total_entries = $query->count();
 
 		// Get posts
 		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
@@ -292,7 +285,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
    	{
    		$query = Usuario::query();
 		$query->select('usuario.*', 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', DB::raw('(CASE WHEN mentor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS mentor'), DB::raw('(CASE WHEN entrepreneur.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS entrepreneur'), DB::raw('(CASE WHEN investor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS investor'),
-			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship'))
+			(Auth::check() ? DB::raw(RedUsuario::$raw_friendship) : DB::raw('\'\' as state_friendship'))
 		);
 
 		// City / Country

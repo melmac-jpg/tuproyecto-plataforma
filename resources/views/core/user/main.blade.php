@@ -733,15 +733,14 @@
 							<li>
 								<span><%- profesion_usuario %></span>
 							</li>
-						</ul>
-						<% if(owner){ %>
-							<ul id="buttons-contact-friendship" class="icons-connect right">
+							<li>
+								<ul id="buttons-contact-friendship" class="icons-connect right">
 								{{-- Render buttoms follows --}}
-							</ul>
-	 					<% } %>	
+								</ul>
+							</li>
+						</ul>
 					</li>
 				</ul>
-				
 			</div>
 		</div>
 	@endif
@@ -825,16 +824,16 @@
 					</li>
 					<li>
 						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user dark-text">
-							<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
+							<%- nombre_usuario %>
 						</a>
 						<ul class="post-user-data">
+						<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
 							<li>
-								<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-									<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span> |
-								<% } %>
-								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="name-user dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+							<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
+							| <a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="name-user dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
 								</a>
 							</li>
+						<% } %>
 							<li>
 								<div id="user-entrepreneurship-container" class="editable-item left">
 									<div class="content-entrepreneurship-profile edit-field clearfix" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false">
@@ -868,7 +867,8 @@
 									</div>
 								</div>
 							<li>
-						</ul>	
+						</ul>
+						
 					</li>
 					<br>
 					<ul id="buttons-connect-friendship" class="icons-connect right">
