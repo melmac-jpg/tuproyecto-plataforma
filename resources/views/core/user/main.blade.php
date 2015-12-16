@@ -159,9 +159,9 @@
 							<li class="tab-title <%- tab=='proyectos' ? 'active' : '' %>">
 								<a href="#user-projects" title="Emprendimientos" class="get-projects-user">Emprendimientos</a>
 							</li>
-							<!-- <li class="tab-title  <%- tab=='contactos' ? 'active' : '' %>">
+							<li class="tab-title  <%- tab=='contactos' ? 'active' : '' %>">
 								<a href="#user-contacts" title="Contactos" class="get-contacts-user">Contactos</a>
-							</li> -->
+							</li>
 						@endif
 						<% if(owner){ %>
 							<!-- <li class="tab-title <%- tab=='grupos' ? 'active' : '' %>">
@@ -605,36 +605,7 @@
 		</div>
 	<% } %>
 </script>
-<script type="text/template" id="buttons-friendly-user-tpl">
-	@if (Auth::check())
-		<% if( !owner && !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
-			<% if(state_friendship == 'friend'){ %>
-				<!-- <li>
-					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow cancel-network-user"  area-title="Eliminar Amistad">
-					<i class="mdi mdi-account-minus mdi-21"></i>
-					Eliminar Amistad
-					</a>
-					<p> Amigos</p>
-				</li> -->
-			<% }else if(state_friendship == 'waiting_answer'){ %>
-				<!-- <li><p>Solicitud enviadad</p></li> -->
-			<% }else if(state_friendship == 'pending_confirm'){ %>
-				<!-- <li>
-					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow cancel-network-user"  area-title="Cancelar Amistad">
-					<i class="mdi mdi-account-minus mdi-21"></i>
-					Cancelar
-					</a>
-					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow network-user"  area-title="Confirmar Amistad">
-					<i class="mdi mdi-account-plus mdi-21"></i>
-					Confirmar
-					</a>
-				</li> -->
-			<% }else{ %>
-				<!-- <li><a href="#" title="" class="icon-circle purple-blue medium network-user"><i class="mdi mdi-account-plus mdi-21"></i></a></li> -->
-			<% }%>
-		<% } %>		
-	@endif
-</script> 
+
 {{-- item project list user --}}
 <script type="text/template" id="project-item-list-tpl">
 	@if (Auth::check())
@@ -855,16 +826,16 @@
 					</li>
 					<li>
 						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user dark-text">
-							<%- nombre_usuario %>
+							<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
 						</a>
 						<ul class="post-user-data">
-						<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
 							<li>
-							<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
-							| <a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="name-user dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+								<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+									<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span> |
+								<% } %>
+								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="name-user dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
 								</a>
 							</li>
-						<% } %>
 							<li>
 								<div id="user-entrepreneurship-container" class="editable-item left">
 									<div class="content-entrepreneurship-profile edit-field clearfix" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false">
@@ -898,8 +869,7 @@
 									</div>
 								</div>
 							<li>
-						</ul>
-						
+						</ul>	
 					</li>
 					<br>
 					<ul id="buttons-connect-friendship" class="icons-connect right">
