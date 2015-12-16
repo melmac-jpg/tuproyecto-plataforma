@@ -24,7 +24,8 @@ app || (app = {});
             'nombre_usuario': '',
             'profesion_usuario': '',
             'nombre_ciudad': '',
-            'nombre_pais': ''
+            'nombre_pais': '',
+            'owner': false
         },
 
         /**
