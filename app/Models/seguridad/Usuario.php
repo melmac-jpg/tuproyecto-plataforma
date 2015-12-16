@@ -150,17 +150,14 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 	    } 
 
 	    if(Input::has('user')) {
- 			$query->where(function ($query) {
- 				$query->where('usuario.nombre_usuario', 'ilike', '%'.Input::get('user').'%');
- 				$query->orWhere('usuario.primer_apellido_usuario', 'ilike', '%'.Input::get('user').'%');
- 				$query->orWhere('usuario.segundo_apellido_usuario', 'ilike', '%'.Input::get('user').'%');
-			});
+			$query->whereRaw("(COALESCE(trim(nombre_usuario), '') || ' ' || COALESCE(trim(primer_apellido_usuario), '') || ' ' || COALESCE(trim(segundo_apellido_usuario), '')) ilike '%".Input::get('user')."%'");
  		}
 		
 		// Get count posts 
 		$total_entries = $query->count();
 
 		// Orders
+		$query->orderByRaw('COALESCE(answer.codigo_usuario, invitation.codigo_usuario, 0) desc');
 		$query->orderBy('usuario.nombre_usuario', 'asc');
 		$query->orderBy('usuario.primer_apellido_usuario', 'asc');
 		$query->orderBy('usuario.segundo_apellido_usuario', 'asc');
