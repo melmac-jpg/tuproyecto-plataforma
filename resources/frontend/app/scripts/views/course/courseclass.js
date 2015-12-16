@@ -199,6 +199,7 @@ app || (app = {});
                     enablePluginDebug: true,
                     plugins: ['flash','silverlight','youtube','vimeo'],
                     alwaysShowControls: true,
+                    videoVolume: 'horizontal',
                     features: ['playpause','volume','current','duration','progress','fullscreen','woopraanalytics'],
                     success: this.readyPlayer
                 });

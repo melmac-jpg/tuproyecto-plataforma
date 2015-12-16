@@ -32,6 +32,8 @@ app || (app = {});
             }
 
             //Init Attributes
+            this.userNetworkModel = new app.UserNetworkModel();
+           
             this.$wrapperPosts = $('#friends-wrap');
             this.confirmHide = new app.UserContactConfirmHideView({ model:this.model });
             this.$modalBase = $('#modal-base-tp');
@@ -58,6 +60,18 @@ app || (app = {});
             this.$el.html( this.template(attributes) )
 
             this.$containerMore = this.$('.container-more');
+
+            this.buttonsConnect = this.$('#buttons-connect-friendship');
+
+            this.buttonsFriendly = new app.UserButtonsFriendlyView({
+                el: this.buttonsConnect,
+                model: this.userNetworkModel,
+                parameters: {
+                    'owner': this.model.get('owner'),
+                    'srcparams-user': this.model.get('srcparams'),
+                    'state_friendship': this.model.get('state_friendship')
+                }
+            });
             
             // link show more
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 300});
@@ -126,7 +140,7 @@ app || (app = {});
                         $wrap.find('#spinner-load-posts').remove();
                         }
                     }
-                })(this.configAlert, resp, this.$wrapperPosts)
+                })(this.configAlert, resp, this.$wrapperPosts) 
             });
         },
 

@@ -159,9 +159,9 @@
 							<li class="tab-title <%- tab=='proyectos' ? 'active' : '' %>">
 								<a href="#user-projects" title="Emprendimientos" class="get-projects-user">Emprendimientos</a>
 							</li>
-							<li class="tab-title  <%- tab=='contactos' ? 'active' : '' %>">
+							<!-- <li class="tab-title  <%- tab=='contactos' ? 'active' : '' %>">
 								<a href="#user-contacts" title="Contactos" class="get-contacts-user">Contactos</a>
-							</li>
+							</li> -->
 						@endif
 						<% if(owner){ %>
 							<!-- <li class="tab-title <%- tab=='grupos' ? 'active' : '' %>">
@@ -609,17 +609,17 @@
 	@if (Auth::check())
 		<% if( !owner && !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
 			<% if(state_friendship == 'friend'){ %>
-				<li>
+				<!-- <li>
 					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow cancel-network-user"  area-title="Eliminar Amistad">
 					<i class="mdi mdi-account-minus mdi-21"></i>
 					Eliminar Amistad
 					</a>
 					<p> Amigos</p>
-				</li>
+				</li> -->
 			<% }else if(state_friendship == 'waiting_answer'){ %>
-				<li><p>Solicitud enviadad</p></li>
+				<!-- <li><p>Solicitud enviadad</p></li> -->
 			<% }else if(state_friendship == 'pending_confirm'){ %>
-				<li>
+				<!-- <li>
 					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow cancel-network-user"  area-title="Cancelar Amistad">
 					<i class="mdi mdi-account-minus mdi-21"></i>
 					Cancelar
@@ -628,9 +628,9 @@
 					<i class="mdi mdi-account-plus mdi-21"></i>
 					Confirmar
 					</a>
-				</li>
+				</li> -->
 			<% }else{ %>
-				<li><a href="#" title="" class="icon-circle purple-blue medium network-user"><i class="mdi mdi-account-plus mdi-21"></i></a></li>
+				<!-- <li><a href="#" title="" class="icon-circle purple-blue medium network-user"><i class="mdi mdi-account-plus mdi-21"></i></a></li> -->
 			<% }%>
 		<% } %>		
 	@endif
@@ -846,7 +846,7 @@
 <script type="text/template" id="find-friends-tpl">
 	@if (Auth::check())
 		<div class="row collapse info-user-likes">
-			<div class="small-12 columns">
+			<div class="small-10 columns">
 				<ul class="post-user-card">
 					<li>
 						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
@@ -858,28 +858,53 @@
 							<%- nombre_usuario %>
 						</a>
 						<ul class="post-user-data">
-							<li>
-								<span><%- profesion_usuario %></span>
-							</li>
 						<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-							<li><span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
+							<li>
+							<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
+							| <a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="name-user dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+								</a>
 							</li>
 						<% } %>
+							<li>
+								<div id="user-entrepreneurship-container" class="editable-item left">
+									<div class="content-entrepreneurship-profile edit-field clearfix" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false">
+										<ul class="list-circles-entrepreneurship">
+											<% if(entrepreneur) { %>
+												<li class="entrepreneur <%- entrepreneur ? 'is-entrepreneur' : '' %>">
+													<span class="circle-entrepreneurship">
+														<i class="mdi mdi-lightbulb"></i>
+													</span>
+												</li>
+											<% } %>
+
+											<% if(mentor) { %>
+												<li class="mentor <%- mentor ? 'is-entrepreneur' : '' %>">
+													<span class="circle-entrepreneurship">
+														<i class="mdi mdi-tie"></i>
+													</span>
+												</li>
+											<% } %>
+ 
+											<% if(investor) { %>
+												<li class="investor <%- investor ? 'is-entrepreneur' : '' %>">
+													<span class="circle-entrepreneurship">
+														<i class="mdi mdi-auto-fix"></i>
+													</span>
+												</li>
+											<% } %>
+
+										</ul>
+										<span><%- profesion_usuario %></span>
+									</div>
+								</div>
+							<li>
 						</ul>
-						<% if(owner){ %>
-							<ul class="right list-icons-browse list-icons-project">
-		 						<li>
-									<a href="#" title="Eliminar Contacto" class="contacts-user-hide">
-										<span class="item-icon xsmall item-icon-project"><i class="mdi mdi-delete"></i>
-										</span>
-									</a>
-								</li>
-	 						</ul>
-	 					<% } %>	
+						
 					</li>
 					<br>
-					<a href="" title="Buscar Amigos" class="right button small white-skyblue btn-shadow btn-lowerc radius is-hovered"><i class="mdi mdi-account-plus"> Agregar a amigos</i> 
-					</a>
+					<ul id="buttons-connect-friendship" class="icons-connect right">
+						{{-- Render buttoms follows --}}
+					</ul>
 				</ul>
 			</div>
 		</div>
