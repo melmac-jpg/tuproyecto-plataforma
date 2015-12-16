@@ -723,26 +723,25 @@
 							<%- nombre_usuario %>
 						</a>
 						<ul class="post-user-data">
+							<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+								<li>
+									<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
+									| <a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="name-user dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+									 </a>
+								</li>
+							<% } %>
 							<li>
 								<span><%- profesion_usuario %></span>
 							</li>
-							<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-								<li><span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
-								</li>
-							<% } %>
 						</ul>
 						<% if(owner){ %>
-							<ul class="right list-icons-browse list-icons-project">
-		 						<li>
-									<a href="#" title="Eliminar Contacto" class="contacts-user-hide">
-										<span class="item-icon xsmall item-icon-project"><i class="mdi mdi-delete"></i>
-										</span>
-									</a>
-								</li>
-	 						</ul>
+							<ul id="buttons-contact-friendship" class="icons-connect right">
+								{{-- Render buttoms follows --}}
+							</ul>
 	 					<% } %>	
 					</li>
 				</ul>
+				
 			</div>
 		</div>
 	@endif

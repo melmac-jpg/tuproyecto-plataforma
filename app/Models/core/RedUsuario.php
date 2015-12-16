@@ -34,7 +34,7 @@ class RedUsuario extends Model {
 
 	public static function getNetworkUsers($user)
    	{
-   		$networkUsers = [];
+		$networkUsers = [];
 		$query = RedUsuario::query();
 		$query->select('red_usuario.seg_codigo_usuario', 'red_usuario.codigo_usuario', 'usuario.nickname_usuario', 'usuario.profesion_usuario', 'usuario.imagen_usuario', 'red_usuario.codigo_institucion', 'red_usuario.codigo_estado', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'nombre_ciudad', 'nombre_pais');
 

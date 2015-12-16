@@ -43,7 +43,7 @@ app || (app = {});
                 'speedClose': 500
             };
             // Events Listener
-            this.listenTo( this.model, "change", this.render );
+            // this.listenTo( this.model, "change", this.render );
             this.listenTo( this.model, 'destroy', this.remove );
             this.listenTo( this.model, 'sync', this.responseServer );
         },
@@ -60,6 +60,18 @@ app || (app = {});
             this.$el.html( this.template(attributes) )
 
             this.$containerMore = this.$('.container-more');
+
+            this.buttonsConnect = this.$('#buttons-contact-friendship');
+            
+            this.buttonsFriendly = new app.UserButtonsFriendlyView({
+                el: this.buttonsConnect,
+                model: this.model,
+                parameters: {
+                    'owner': this.parameters['owner'],
+                    'srcparams-user': this.parameters['srcparams-user'],
+                    'state_friendship': this.parameters['state_friendship']
+                }
+            });
             
             // link show more
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 300});

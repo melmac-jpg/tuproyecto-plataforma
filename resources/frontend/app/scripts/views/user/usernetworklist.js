@@ -84,7 +84,9 @@ app || (app = {});
             var view = new app.UserNetworkItemView({
                 model: userNetworkModel,
                 parameters: {
-                'owner': this.parameters['owner']
+                'owner': this.parameters['owner'],
+                'srcparams-user': this.parameters['srcparams-user'],
+                'state_friendship': this.parameters['state_friendship']
                 }
             });
             this.$postsWrap.append( view.render().el );

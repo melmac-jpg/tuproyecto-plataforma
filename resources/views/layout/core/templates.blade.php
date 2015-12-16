@@ -516,10 +516,11 @@
 {{-- section Buttons Friendship --}}
 <script type="text/template" id="buttons-friendly-user-tpl">
 	@if (Auth::check())
+	<%- state_friendship%>
 		<% if( !owner && !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
 			<% if(state_friendship == 'friend'){ %>
 				<li>
-					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow cancel-network-user"  area-title="Eliminar Amistad">
+					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow hide-friendship-user"  area-title="Eliminar Amistad">
 					<i class="mdi mdi-account-minus mdi-21"></i>
 					Eliminar Amistad
 					</a>

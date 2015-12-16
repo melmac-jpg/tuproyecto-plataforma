@@ -129,7 +129,9 @@ app || (app = {});
                 collection: this.userNetworkList,
                 parameters: {
                     'user': this.model.get('codigo_usuario'),
-                    'owner': this.model.get('owner')
+                    'owner': this.model.get('owner'),
+                    'srcparams-user': this.model.get('srcparams'),
+                    'state_friendship': this.model.get('state_friendship')
                 }
             });
 
