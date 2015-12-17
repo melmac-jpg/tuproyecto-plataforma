@@ -524,7 +524,7 @@
 					Eliminar Amistad
 					</a>
 					<p> Amigos</p>
-				</li>
+				</li> 
 			<% }else if(state_friendship == 'waiting_answer'){ %>
 				<li><p>Solicitud enviadad</p></li>
 			<% }else if(state_friendship == 'pending_confirm'){ %>
@@ -537,7 +537,7 @@
 					<i class="mdi mdi-account-plus mdi-21"></i>
 					Confirmar
 					</a>
-				</li>
+				</li> 
 			<% }else{ %>
 				<li><a href="#" title="" class="icon-circle purple-blue medium network-user"><i class="mdi mdi-account-plus mdi-21"></i></a></li>
 			<% }%>

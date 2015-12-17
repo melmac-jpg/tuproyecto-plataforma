@@ -498,7 +498,7 @@
 				</object>
 			</video>
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['vimeo']) { %>
-			<video id="player-video-lecture" class="mejs-player" controls preload="auto" width="640" height="264">
+			<video id="player-video-lecture" class="mejs-player mejs-vimeo-player" controls preload="auto" width="640" height="264">
 				<source type="video/vimeo" src="<%- src %>" />
 				<object class="" width="640" height="264" type="application/x-shockwave-flash"
 					data="{!! asset('js/vendor/flashmediaelement.swf') !!}">

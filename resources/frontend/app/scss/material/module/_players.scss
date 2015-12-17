@@ -3,9 +3,9 @@
 // Styles for players
 // ----------------------------
 
-// 
+//
 // variables
-// 
+//
 $mediaelementplayer-prefix: "mejs" !default;
 $mediaelementplayer-path-sprite: '../img/mediaelement' !default;
 
@@ -28,8 +28,41 @@ $mediaelementplayer-path-sprite: '../img/mediaelement' !default;
 // container mediaelement
 .#{$mediaelementplayer-prefix}-container {
 
+	// Hiding vimeo controls bar
+	&.#{$mediaelementplayer-prefix}-vimeo-player {
+
+		.#{$mediaelementplayer-prefix}-mediaelement {
+			.me-plugin {
+				width: rem-calc(678);
+				height:100%;
+				// padding: {
+				// 	top: 0;
+				// 	bottom: 56.34%;
+				// }
+				position:relative;
+				overflow:hidden;
+				margin:0 auto;
+
+				@media #{$small-only}, #{$mobile-only} {
+					width: 100%;
+				}
+
+				iframe {
+					width:100%;
+					height:180%;
+					position:absolute;
+					left:0;
+					top:-40%;
+					right: 0;
+					bottom: 0;
+					margin: 0 auto;
+				}
+			}
+		}
+	}
+
 	.#{$mediaelementplayer-prefix}-mediaelement {
-		
+
 		iframe,
 		object,
 		embed,
@@ -84,16 +117,24 @@ $mediaelementplayer-path-sprite: '../img/mediaelement' !default;
 		.#{$mediaelementplayer-prefix}-button {
 			width: rem-calc(45);
 			height: rem-calc(40);
+			position: relative;
 
 			button {
 				// background-image: url(#{$mediaelementplayer-path-sprite}/controls.png);
 				background-image: none;
+				position: absolute;
 				@extend .#{$mdi-css-prefix};
 				font-size: rem-calc(25);
 				width: rem-calc(25);
 				height: rem-calc(25);
+				left: 0;
+				right: 0;
+				margin: {
+					left: auto;
+					right: auto;
+				}
 			}
-			
+
 			// pause and play button
 			&.#{$mediaelementplayer-prefix}-playpause-button {
 
@@ -117,7 +158,7 @@ $mediaelementplayer-path-sprite: '../img/mediaelement' !default;
 					}
 				}
 			}
-		
+
 			// volume button
 			&.#{$mediaelementplayer-prefix}-volume-button {
 				button {
@@ -167,10 +208,14 @@ $mediaelementplayer-path-sprite: '../img/mediaelement' !default;
 				}
 			}
 		}
-		
+
 		// current and duration time
 		.#{$mediaelementplayer-prefix}-time {
 			width: auto !important;
+			margin: {
+				left: rem-calc(10);
+				right: rem-calc(10);
+			}
 		}
 
 		// progress bar player
@@ -183,7 +228,7 @@ $mediaelementplayer-path-sprite: '../img/mediaelement' !default;
 			padding: {
 				top: 0px;
 			}
-			
+
 			.#{$mediaelementplayer-prefix}-time-slider {
 				margin: 0px;
 				background: $aluminum;
@@ -208,6 +253,52 @@ $mediaelementplayer-path-sprite: '../img/mediaelement' !default;
 				}
 
 				.#{$mediaelementplayer-prefix}-time-loaded {
+					
+				}
+
+				.#{$mediaelementplayer-prefix}-time-float {
+					width: 40px;
+					height: 19px;
+					top: -28px;
+
+					.#{$mediaelementplayer-prefix}-time-float-current {
+						width: 34px;
+					}
+					.#{$mediaelementplayer-prefix}-time-float-corner {
+						top: 17px;
+					}
+				}
+			}
+		}
+		
+		// volume horizontal slider
+		.#{$mediaelementplayer-prefix}-horizontal-volume-slider {
+			width: rem-calc(100);
+			height: rem-calc(40);
+			margin: rem-calc(0 10);
+
+			> div {
+				margin: {
+					top: -1px;
+				};
+				width: 100%;
+				height: 1px;
+				top: 50%;
+			}
+
+			.#{$mediaelementplayer-prefix}-horizontal-volume-total {
+				background: $charcoal;
+			}
+
+			.#{$mediaelementplayer-prefix}-horizontal-volume-current {
+				&:after {
+					content: '';
+					width: 4px;
+					position: absolute;
+					height: 12px;
+					background-color: white;
+					right: 0px;
+					top: -5px;
 				}
 			}
 		}
