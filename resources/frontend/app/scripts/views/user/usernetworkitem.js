@@ -32,7 +32,7 @@ app || (app = {});
             }
 
             //Init Attributes
-            this.$wrapperPosts = $('#user-contacts');
+            this.$wrapperPosts = $('#contacts-users-friendship');
             this.confirmHide = new app.UserContactConfirmHideView({ model:this.model });
             this.$modalBase = $('#modal-base-tp');
 

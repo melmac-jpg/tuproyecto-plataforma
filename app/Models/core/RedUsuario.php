@@ -91,7 +91,24 @@ class RedUsuario extends Model {
         });
         
 		$query-> where('usuario.codigo_usuario', '!=', $user);
-		$query->whereRaw(sprintf('%s = \'friend\'', RedUsuario::$raw_friendship));
+
+		$friendship = Input::has('friendship') ? Input::get('friendship') : 'friend';
+
+		if ($friendship) {	
+			switch ($friendship) {
+
+		        case 'friend':
+		        	$query->whereRaw(sprintf('%s = \'friend\'', RedUsuario::$raw_friendship));
+		        break;
+
+		        case 'request_friendship':
+			        $query->where(function ($query) {
+               			$query->whereRaw(sprintf('%s = \'pending_confirm\'', RedUsuario::$raw_friendship ))
+			        		->orwhereRaw(sprintf('%s = \'waiting_answer\'', RedUsuario::$raw_friendship ));
+          			 });
+			    break;    
+			}
+		}	
 
 		// Filters
 		if(Input::has('city')) {
@@ -107,8 +124,8 @@ class RedUsuario extends Model {
 	      	$query->join('core.rol_institucion', 'rol_usuario_institucion.codigo_rol_comunidad', '=', 'rol_institucion.codigo_rol_comunidad');
 	    } 
 
-	    if(Input::has('user')) {
-			$query->whereRaw("(COALESCE(trim(nombre_usuario), '') || ' ' || COALESCE(trim(primer_apellido_usuario), '') || ' ' || COALESCE(trim(segundo_apellido_usuario), '')) ilike '%".Input::get('user')."%'");
+	    if(Input::has('username')) {
+			$query->whereRaw("(COALESCE(trim(nombre_usuario), '') || ' ' || COALESCE(trim(primer_apellido_usuario), '') || ' ' || COALESCE(trim(segundo_apellido_usuario), '')) ilike '%".Input::get('username')."%'");
  		}
 
 
@@ -148,6 +165,8 @@ class RedUsuario extends Model {
 		$object->codigo_institucion = $userNetwork->codigo_institucion;
 
 		$object->nombre_usuario = $userNetwork->nombre_usuario;
+		$object->primer_apellido_usuario = $userNetwork->primer_apellido_usuario;
+		$object->segundo_apellido_usuario = $userNetwork->segundo_apellido_usuario;
 		$object->imagen_usuario = $userNetwork->imagen_usuario;
 		$object->nickname_usuario = $userNetwork->nickname_usuario;
 		$object->profesion_usuario = $userNetwork->profesion_usuario;

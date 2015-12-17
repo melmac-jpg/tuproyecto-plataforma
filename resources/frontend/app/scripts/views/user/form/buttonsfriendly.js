@@ -45,7 +45,7 @@ app || (app = {});
             this.listenTo( this.model, 'sync', this.responseServer );
 
                    
-            this.model.set({'seg_codigo_usuario': this.parameters['srcparams-user'], 'state_friendship' : 'friend'});
+            this.model.set({'seg_codigo_usuario': this.parameters['srcparams-user'], 'state_friendship' : this.parameters['state_friendship']});
         },
 
         /*

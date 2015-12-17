@@ -11,10 +11,10 @@ app || (app = {});
 
     app.UserNetworkListView = Backbone.View.extend({
 
-        el: '#user-contacts',
+        el: '#contacts-users-friendship',
         events: {
             'change .choice-filter-contacts': 'onFilterContacts',
-            'keyup #nombre_usuario': 'onFilterContacts'
+            'keyup #username': 'onFilterContacts'
         },
         parameters: {
             userprofile: '',

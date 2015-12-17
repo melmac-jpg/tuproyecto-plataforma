@@ -296,6 +296,8 @@ module.exports = function(grunt) {
 							'./app/scripts/views/user/usercontactconfirmhide.js',
 							'./app/scripts/views/user/userlist.js',
 							'./app/scripts/views/user/useritem.js',
+							'./app/scripts/views/user/pendingfriendshiplist.js',
+							'./app/scripts/views/user/pendingfriendshipitem.js',
 							'./app/scripts/views/user/form/editprofile.js',
 							'./app/scripts/views/user/form/usereditname.js',
 							'./app/scripts/views/user/form/usereditlocation.js',
