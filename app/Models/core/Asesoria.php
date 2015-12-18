@@ -204,8 +204,9 @@ class Asesoria extends Model {
 	public function getComments(Proyecto $project)
    	{
    		$answers = $this->respuestas()->where('core.retroalimentacion.codigo_estado', Estado::getState('active'))
-   			->select('retroalimentacion.*', 'mentor_emprendimiento.codigo_estado as estado_solicitud',
-   				DB::raw('(CASE WHEN rol_usuario_institucion.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS mentor'))
+   			->select('retroalimentacion.*', 'mentor_emprendimiento.codigo_estado as estado_solicitud'
+   				// DB::raw('(CASE WHEN rol_usuario_institucion.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS mentor')
+   			)
 
    			// Mentor entrepreneurship
    			->leftjoin('aprende.mentor_emprendimiento', function($join) use ($project) {
@@ -214,15 +215,16 @@ class Asesoria extends Model {
 	        })
 
 			// Mentors users rol
-			->leftjoin('core.usuario_institucion', function($join) {
-				$join->on('usuario_institucion.codigo_usuario', '=', 'retroalimentacion.codigo_usuario')
-					  ->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-	        })
-			->leftjoin('core.rol_usuario_institucion', function($join) {
-				$join->on('rol_usuario_institucion.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
-					  ->where('rol_usuario_institucion.codigo_rol_comunidad', '=', RolInstitucion::getRole('mentor'))
-					  ->where('rol_usuario_institucion.codigo_estado', '=', Estado::getState('active'));
-	        })
+			// ->leftjoin('core.usuario_institucion', function($join) {
+			// 	$join->on('usuario_institucion.codigo_usuario', '=', 'retroalimentacion.codigo_usuario')
+			// 		  ->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+	  //       })
+	        
+			// ->leftjoin('core.rol_usuario_institucion', function($join) {
+			// 	$join->on('rol_usuario_institucion.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+			// 		  ->where('rol_usuario_institucion.codigo_rol_comunidad', '=', RolInstitucion::getRole('mentor'))
+			// 		  ->where('rol_usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+	  //       })
 
    			->orderBy('retroalimentacion.fecha_retroalimentacion','asc')
    			->orderBy('retroalimentacion.hora_retroalimentacion','asc')
