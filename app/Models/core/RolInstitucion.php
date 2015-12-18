@@ -30,6 +30,16 @@ class RolInstitucion extends Model {
 		endswitch;
     }
 
+    public static function getRoles()
+    {
+        $query = RolInstitucion::query();
+        $query->leftjoin('seguridad.rol', 'rol_institucion.codigo_rol', '=', 'rol.codigo_rol');
+        $query->where('rol_institucion.codigo_estado', Estado::getState('active'));
+        $query->where('rol_institucion.codigo_institucion', RegistroSesion::getInstitution());
+        $query->orderby('nombre_rol', 'asc');        
+        return $query->get();
+    }
+
     /**
     * Rols List.
     */

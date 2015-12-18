@@ -85,32 +85,17 @@
 										<div id="user-entrepreneurship-container" class="editable-item left">
 											<div class="content-entrepreneurship-profile edit-field clearfix" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="rol">
 												<ul class="list-circles-entrepreneurship">
-													<% if(investor || owner) { %>
-														<li class="investor <%- investor ? 'is-entrepreneur' : '' %>">
-															<span class="circle-entrepreneurship">
-																<i class="mdi mdi-auto-fix"></i>
-															</span>
-															<em>Inversionista</em>
-														</li>
-													<% } %>
-
-													<% if(entrepreneur || owner) { %>
-														<li class="entrepreneur <%- entrepreneur ? 'is-entrepreneur' : '' %>">
-															<span class="circle-entrepreneurship">
-																<i class="mdi mdi-lightbulb"></i>
-															</span>
-															<em>Emprendedor</em>
-														</li>
-													<% } %>
-
-													<% if(mentor || owner) { %>
-														<li class="mentor <%- mentor ? 'is-entrepreneur' : '' %>">
-															<span class="circle-entrepreneurship">
-																<i class="mdi mdi-tie"></i>
-															</span>
-															<em>Mentor</em>
-														</li>
-													<% } %>
+													@foreach(App\RolInstitucion::getRoles() as $rol)
+														<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 || owner ){ %>
+															<li>
+																<li class="investor <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-entrepreneur' : '' %>">
+																<span class="circle-entrepreneurship">
+																	<i class="mdi {{ $rol->icono_rol ?: 'mdi-checkbox-blank-circle' }}"></i>
+																</span>
+																<em>{{ $rol->nombre_rol }}</em>
+															</li>
+														<% } %>
+													@endforeach
 												</ul>
 												<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 											</div>

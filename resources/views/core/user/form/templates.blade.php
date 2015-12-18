@@ -217,36 +217,18 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-rol') ) !!}
 
 		<ul class="check-role-entrepreneurship small-block-grid-3">
-			<li>
-				<input name="investor" id="investor" type="checkbox" value="investor" class="role-check investor" data-abide-validator="onChecked" data-relchecks="role-check" <%- investor ? 'checked="checked"' : '' %> >
-				<label for="investor">
-					<span class="circle-role investor circle-reflex-bottom small icon-30">
-						<i class="mdi mdi-auto-fix"></i>
-					</span>
-					<span class="rol-name text-md">Inversionista</span>
-					<i class="icon-rol-check mdi mdi-24"></i>
-				</label>
-			</li>
-			<li>
-				<input name="entrepreneur" id="entrepreneur" type="checkbox" value="entrepreneur" class="role-check entrepreneur" data-abide-validator="onChecked" data-relchecks="role-check" <%- entrepreneur ? 'checked="checked"' : '' %> >
-				<label for="entrepreneur">
-					<span class="circle-role entrepreneur circle-reflex-bottom small icon-30">
-						<i class="mdi mdi-lightbulb"></i>
-					</span>
-					<span class="rol-name text-md">Emprendedor</span>
-					<i class="icon-rol-check mdi mdi-24"></i>
-				</label>
-			</li>
-			<li>
-				<input name="mentor" id="mentor" type="checkbox" value="mentor" class="role-check mentor" data-abide-validator="onChecked" data-relchecks="role-check" <%- mentor ? 'checked="checked"' : '' %> >
-				<label for="mentor">
-					<span class="circle-role mentor circle-reflex-bottom small icon-30">
-						<i class="mdi mdi-tie"></i>
-					</span>
-					<span class="rol-name text-md">Mentor</span>
-					<i class="icon-rol-check mdi mdi-24"></i>
-				</label>
-			</li>
+			@foreach(App\RolInstitucion::getRoles() as $rol)
+				<li>
+					<input name="rol_{{ $rol->codigo_rol }}" id="rol_{{ $rol->codigo_rol }}" type="checkbox" value="{{ $rol->codigo_rol }}" class="role-check investor" data-abide-validator="onChecked" data-relchecks="role-check" <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'checked="checked"' : '' %>>
+					<label for="rol_{{ $rol->codigo_rol }}">
+						<span class="circle-role investor circle-reflex-bottom small icon-30">
+							<i class="mdi {{ $rol->icono_rol ?: 'mdi-checkbox-blank-circle' }}"></i>
+						</span>
+						<span class="rol-name text-md">{{ $rol->nombre_rol }}</span>
+						<i class="icon-rol-check mdi mdi-24"></i>
+					</label>
+				</li>
+			@endforeach
 		</ul>
 
 		<div class="row">
