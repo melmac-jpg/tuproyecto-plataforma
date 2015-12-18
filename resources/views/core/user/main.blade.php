@@ -1042,4 +1042,5 @@
 <script type="text/template" id="user-confirm-contact-tpl">
 	<p>{{ Lang::get('user.contact.remove.confirm') }}</p>
 </script>
+
 @stop

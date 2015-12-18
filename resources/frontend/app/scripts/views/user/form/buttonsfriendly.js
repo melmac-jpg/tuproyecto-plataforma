@@ -15,7 +15,8 @@ app || (app = {});
         events: {
             'click .network-user': 'onNetworkUser',
             'click .cancel-network-user': 'onCancel',
-            'click .hide-friendship-user': 'onHide' 
+            'click .hide-friendship-user': 'onHide',
+            'click .message-friendship-user': 'onMessage'
         },
         parameters: {
 
@@ -37,7 +38,9 @@ app || (app = {});
                     'srcparams-user': this.parameters['srcparams-user']
                 } 
             });
-            this.$modalBase = $('#modal-base-tp');
+
+            this.$modalBase = $('#modal-base-message-tp');
+            this.$modalBase.find('.inner-title-modal').html('Mensaje Contacto').attr('area-title');
 
             // Events Listener
             this.listenTo( this.model, 'change', this.render );
@@ -128,6 +131,22 @@ app || (app = {});
         onHide: function (e) {
             e.preventDefault();
             this.confirmHide.render();
+        },
+
+        /**
+        * Message contact user
+        */
+        onMessage: function (e) {
+
+            if( e !== undefined)
+                e.preventDefault();
+                
+            var messageContact = new app.UserMessageContactView( {model:this.model} );
+
+            this.$modalBase.find('.content-modal').html( messageContact.render().el );
+            messageContact.ready();
+
+            this.$modalBase.foundation('reveal', 'open');
         }
     });
 
