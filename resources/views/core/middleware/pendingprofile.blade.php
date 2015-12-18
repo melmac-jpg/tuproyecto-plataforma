@@ -93,7 +93,7 @@
 												<li>
 													{!! Form::checkbox("rol_$rol->codigo_rol", $rol->codigo_rol, in_array($rol->codigo_rol, json_decode($userInstitution->rol_usuario_institucion)) ? 'checked="checked"' : '', array(
 														'id' => "rol_$rol->codigo_rol",
-														'class' => 'role-check mentor',
+														'class' => "role-check rol-type-$rol->codigo_rol",
 														'data-abide-validator' => 'onChecked',
 														'data-relchecks' => 'role-check'
 													)) !!}

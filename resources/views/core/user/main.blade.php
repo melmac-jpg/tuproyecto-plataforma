@@ -88,9 +88,9 @@
 													@foreach(App\RolInstitucion::getRoles() as $rol)
 														<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 || owner ){ %>
 															<li>
-																<li class="investor <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-entrepreneur' : '' %>">
+																<li class="rol-type-{{ $rol->codigo_rol }} <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-rol-{{ $rol->codigo_rol }}' : '' %>">
 																<span class="circle-entrepreneurship">
-																	<i class="mdi {{ $rol->icono_rol ?: 'mdi-checkbox-blank-circle' }}"></i>
+																	<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
 																</span>
 																<em>{{ $rol->nombre_rol }}</em>
 															</li>
@@ -263,7 +263,7 @@
 									<% if(owner) { %>
 										<br>
 										<em class="text-md light-text">Los campos marcados con (<i class="mdi mdi-lock"></i>) no son visibles al público y son de uso exclusivo para programas y convocatorias.</em>
-									<% } %>	
+									<% } %>
 								</div>
 							</div>
 						</div>
@@ -461,9 +461,9 @@
 			</div>
 
 			{{-- Content user contacts --}}
-			<div class="content <%- tab=='contactos' ? 'active' : '' %>" id="user-contacts">	
-				
-				<div id="pending-users-confirm" >	
+			<div class="content <%- tab=='contactos' ? 'active' : '' %>" id="user-contacts">
+
+				<div id="pending-users-confirm" >
 					<div class="row">
 						<div class="tablet-9 tablet-centered columns">
 							<div id="content-contacts-list" class="content-data-list">
@@ -481,12 +481,12 @@
 										</div>
 									</div>
 								</div>
-							</div>	
+							</div>
 						</div>
 					</div>
-				</div>	
+				</div>
 				<br>
-				<div id="contacts-users-friendship">	
+				<div id="contacts-users-friendship">
 					<div class="row">
 						<div class="tablet-9 tablet-centered columns">
 							<div id="content-contacts-list" class="content-data-list">
@@ -498,7 +498,7 @@
 												<h5 class="title-panel text-left">
 													<span class="field-text">Tu red de contactos</span>
 												</h5>
-												<a href="<%- Route.route('usuario.index') %>" title="Buscar Amigos" class="right button small white-skyblue btn-shadow btn-lowerc radius is-hovered"><i class="mdi mdi-plus"> Buscar amigos</i> 
+												<a href="<%- Route.route('usuario.index') %>" title="Buscar Amigos" class="right button small white-skyblue btn-shadow btn-lowerc radius is-hovered"><i class="mdi mdi-plus"> Buscar amigos</i>
 												</a>
 											</div>
 											<div class="section-events-filter h-hollow-top">
@@ -528,7 +528,7 @@
 										</div>
 									</div>
 								</div>
-							</div>	
+							</div>
 						</div>
 					</div>
 				</div>
@@ -562,7 +562,7 @@
 							</div>
 						</div>
 					</div>
-				</div>	
+				</div>
 			</div>
 
 			{{-- Content user teams --}}
@@ -808,9 +808,9 @@
 											@foreach(App\RolInstitucion::getRoles() as $rol)
 												<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 || owner ){ %>
 													<li>
-														<li class="investor <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-entrepreneur' : '' %>">
+														<li class="<%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-rol-{{ $rol->codigo_rol }}' : '' %>">
 														<span class="circle-entrepreneurship">
-															<i class="mdi {{ $rol->icono_rol ?: 'mdi-checkbox-blank-circle' }}"></i>
+															<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
 														</span>
 														<em>{{ $rol->nombre_rol }}</em>
 													</li>
@@ -853,7 +853,7 @@
 						</div>
 					</div>
 				</div>
-			</div>	
+			</div>
 		</div>
 		<div class="tablet-3 tablet-left columns">
 			<div id="content-contacts-list" class="content-data-list">
@@ -893,12 +893,12 @@
 									{!! Form::close() !!}
 								</div>
 							</div>
-						</div>		
+						</div>
 					</div>
 				</div>
-			</div>	
+			</div>
 		</div>
-	</div>	
+	</div>
 </script>
 
 
@@ -946,7 +946,7 @@
 									<span><%- profesion_usuario %></span>
 								</div>
 							<li>
-						</ul>	
+						</ul>
 					</li>
 					<br>
 					<ul id="buttons-connect-friendship" class="icons-connect right">
@@ -974,7 +974,7 @@
 <script type="text/template" id="education-item-user-tpl">
 	<em><%- nombre_nivel_educacion %></em>
 	<em><%- disciplina %></em>
-	
+
 	<a href="#" title="Borrar" class="close remove-education">&#215;</a>
 </script>
 
