@@ -136,7 +136,7 @@ class UsuarioController extends Controller {
 		        	try {
 
 						$user->fill($data);
-						$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario, $user->codigo_institucion);
+						$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 						
 						// Role user institution
 						if(Input::has('view')) {

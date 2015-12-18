@@ -54,7 +54,10 @@
 									</div>
 									<div class="small-11 columns">
 										<div class="row collapse">
-										{{--*/ $date = Auth::user()->getDateBirth(); /*--}}
+										{{--*/ 
+											$date = Auth::user()->getDateBirth(); 
+											$userInstitution = App\UsuarioInstitucion::getUserInstitution(Auth::user()->codigo_usuario);
+										/*--}}
 											<div class="small-4 columns">
 												<select name="year" class="chosen-select" required data-placeholder="{{ Lang::choice('app.year', 1) }}">
 													<option value=""></option>
@@ -88,7 +91,7 @@
 										<ul class="check-role-entrepreneurship small-block-grid-3">
 											@foreach(App\RolInstitucion::getRoles() as $rol)
 												<li>
-													{!! Form::checkbox("rol_$rol->codigo_rol", $rol->codigo_rol, $rol->mentor ? 'checked="checked"' : '', array(
+													{!! Form::checkbox("rol_$rol->codigo_rol", $rol->codigo_rol, in_array($rol->codigo_rol, json_decode($userInstitution->rol_usuario_institucion)) ? 'checked="checked"' : '', array(
 														'id' => "rol_$rol->codigo_rol",
 														'class' => 'role-check',
 														'data-abide-validator' => 'onChecked',
