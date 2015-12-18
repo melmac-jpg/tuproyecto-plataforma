@@ -176,6 +176,13 @@ Route::group(['prefix' => 'usuario'], function()
 		Route::get('confirmar', array('as' => 'usuario.confirmacion.confirmar', 'uses' => 'RedUsuarioController@confirm'));
 	});
 
+	//Prefix Discusion
+	Route::group(['prefix' => 'discusion'], function()
+	{
+		Route::resource('comentario', 'ComentarioDiscusionController', ['only' => ['index','store']]);
+	});
+	Route::resource('discusion', 'DiscusionUsuarioController', ['only' => ['index','store','destroy']]);
+
 	Route::get('{nickname}', ['as' => 'usuario.nickname', 'uses' => 'UsuarioController@showUrl']);
 	Route::get('{nickname}/{tab?}', ['as' => 'usuario.nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|muro|calendario|proyectos|preferencias|contactos');
 });
