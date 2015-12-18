@@ -172,7 +172,7 @@ class Institucion extends Model {
 		}
 		if(count($roles) > 0){
 			$sass_params .= sprintf('$roles:%s;', implode(',', $roles));
-			$sass_params .= sprintf('$roles_color:%s;', implode(',', $colors));
+			$sass_params .= sprintf('$roles-color:%s;', implode(',', $colors));
 		}
 
         $string_sass = $sass_params.file_get_contents(base_path().'/resources/frontend/app/scss/institution.scss');
