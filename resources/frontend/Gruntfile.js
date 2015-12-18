@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['jQuery, Foundation', 'Backbone', '_', 'Route', 'tagsInput']
 				// }
@@ -298,6 +298,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/user/useritem.js',
 							'./app/scripts/views/user/pendingfriendshiplist.js',
 							'./app/scripts/views/user/pendingfriendshipitem.js',
+							'./app/scripts/views/user/usermessagecontact.js',
 							'./app/scripts/views/user/form/editprofile.js',
 							'./app/scripts/views/user/form/usereditname.js',
 							'./app/scripts/views/user/form/usereditlocation.js',

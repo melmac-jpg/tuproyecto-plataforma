@@ -745,35 +745,23 @@
 							<% } %>
 							<li>
 								<div id="user-entrepreneurship-container" class="editable-item left">
-									<div class="content-entrepreneurship-profile edit-field clearfix" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false">
+									<div class="content-entrepreneurship-profile edit-field clearfix" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="rol">
 										<ul class="list-circles-entrepreneurship">
-											<% if(entrepreneur) { %>
-												<li class="entrepreneur <%- entrepreneur ? 'is-entrepreneur' : '' %>">
-													<span class="circle-entrepreneurship">
-														<i class="mdi mdi-lightbulb"></i>
-													</span>
-												</li>
-											<% } %>
-
-											<% if(mentor) { %>
-												<li class="mentor <%- mentor ? 'is-entrepreneur' : '' %>">
-													<span class="circle-entrepreneurship">
-														<i class="mdi mdi-tie"></i>
-													</span>
-												</li>
-											<% } %>
- 
-											<% if(investor) { %>
-												<li class="investor <%- investor ? 'is-entrepreneur' : '' %>">
-													<span class="circle-entrepreneurship">
-														<i class="mdi mdi-auto-fix"></i>
-													</span>
-												</li>
-											<% } %>
-
+											@foreach(App\RolInstitucion::getRoles() as $rol)
+												<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 || owner ){ %>
+													<li>
+														<li class="investor <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-entrepreneur' : '' %>">
+														<span class="circle-entrepreneurship">
+															<i class="mdi {{ $rol->icono_rol ?: 'mdi-checkbox-blank-circle' }}"></i>
+														</span>
+														<em>{{ $rol->nombre_rol }}</em>
+													</li>
+												<% } %>
+											@endforeach
 										</ul>
-										<span><%- profesion_usuario %></span>
+										<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 									</div>
+									<span><%- profesion_usuario %></span>
 								</div>
 							<li
 						</ul>
@@ -815,35 +803,23 @@
 							<% } %>
 							<li>
 								<div id="user-entrepreneurship-container" class="editable-item left">
-									<div class="content-entrepreneurship-profile edit-field clearfix" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false">
+									<div class="content-entrepreneurship-profile edit-field clearfix" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="rol">
 										<ul class="list-circles-entrepreneurship">
-											<% if(entrepreneur) { %>
-												<li class="entrepreneur <%- entrepreneur ? 'is-entrepreneur' : '' %>">
-													<span class="circle-entrepreneurship">
-														<i class="mdi mdi-lightbulb"></i>
-													</span>
-												</li>
-											<% } %>
-
-											<% if(mentor) { %>
-												<li class="mentor <%- mentor ? 'is-entrepreneur' : '' %>">
-													<span class="circle-entrepreneurship">
-														<i class="mdi mdi-tie"></i>
-													</span>
-												</li>
-											<% } %>
- 
-											<% if(investor) { %>
-												<li class="investor <%- investor ? 'is-entrepreneur' : '' %>">
-													<span class="circle-entrepreneurship">
-														<i class="mdi mdi-auto-fix"></i>
-													</span>
-												</li>
-											<% } %>
-
+											@foreach(App\RolInstitucion::getRoles() as $rol)
+												<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 || owner ){ %>
+													<li>
+														<li class="investor <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-entrepreneur' : '' %>">
+														<span class="circle-entrepreneurship">
+															<i class="mdi {{ $rol->icono_rol ?: 'mdi-checkbox-blank-circle' }}"></i>
+														</span>
+														<em>{{ $rol->nombre_rol }}</em>
+													</li>
+												<% } %>
+											@endforeach
 										</ul>
-										<span><%- profesion_usuario %></span>
+										<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 									</div>
+									<span><%- profesion_usuario %></span>
 								</div>
 							<li
 						</ul>
@@ -951,35 +927,23 @@
 							</li>
 							<li>
 								<div id="user-entrepreneurship-container" class="editable-item left">
-									<div class="content-entrepreneurship-profile edit-field clearfix" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false">
+									<div class="content-entrepreneurship-profile edit-field clearfix" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="rol">
 										<ul class="list-circles-entrepreneurship">
-											<% if(entrepreneur) { %>
-												<li class="entrepreneur <%- entrepreneur ? 'is-entrepreneur' : '' %>">
-													<span class="circle-entrepreneurship">
-														<i class="mdi mdi-lightbulb"></i>
-													</span>
-												</li>
-											<% } %>
-
-											<% if(mentor) { %>
-												<li class="mentor <%- mentor ? 'is-entrepreneur' : '' %>">
-													<span class="circle-entrepreneurship">
-														<i class="mdi mdi-tie"></i>
-													</span>
-												</li>
-											<% } %>
- 
-											<% if(investor) { %>
-												<li class="investor <%- investor ? 'is-entrepreneur' : '' %>">
-													<span class="circle-entrepreneurship">
-														<i class="mdi mdi-auto-fix"></i>
-													</span>
-												</li>
-											<% } %>
-
+											@foreach(App\RolInstitucion::getRoles() as $rol)
+												<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 || owner ){ %>
+													<li>
+														<li class="investor <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-entrepreneur' : '' %>">
+														<span class="circle-entrepreneurship">
+															<i class="mdi {{ $rol->icono_rol ?: 'mdi-checkbox-blank-circle' }}"></i>
+														</span>
+														<em>{{ $rol->nombre_rol }}</em>
+													</li>
+												<% } %>
+											@endforeach
 										</ul>
-										<span><%- profesion_usuario %></span>
+										<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 									</div>
+									<span><%- profesion_usuario %></span>
 								</div>
 							<li>
 						</ul>	
@@ -1027,4 +991,5 @@
 <script type="text/template" id="user-confirm-contact-tpl">
 	<p>{{ Lang::get('user.contact.remove.confirm') }}</p>
 </script>
+
 @stop
