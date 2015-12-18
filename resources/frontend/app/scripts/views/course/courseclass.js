@@ -196,8 +196,8 @@ app || (app = {});
 
                 this.player = new MediaElementPlayer(this.$playerVideo[0], {
                     pluginPath: window.Misc.urlFull('js/vendor/'),
+                    plugins: ['youtube','vimeo','flash','silverlight'],
                     enablePluginDebug: true,
-                    plugins: ['flash','silverlight','youtube','vimeo'],
                     alwaysShowControls: true,
                     videoVolume: 'horizontal',
                     features: ['playpause','volume','current','duration','progress','fullscreen','woopraanalytics'],
@@ -220,9 +220,12 @@ app || (app = {});
             var _this = this;
             this.listenTo(media, 'trackViewed', this.trackViewed);
 
-            media.addEventListener('ended', function(e) {
+            media.addEventListener('ended', function (e) {
                 _this.swapVideo('next');
+            }, false);
 
+            media.addEventListener('volumechange', function (e) {
+                console.log('volumechange::', media.volume, media.muted);
             }, false);
 
             media.play();
