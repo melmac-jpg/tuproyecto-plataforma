@@ -61,6 +61,9 @@ $background-body: #000 !default;
 	@extend %inst-bgcolor-body-active;
 }
 
+// ======================
+// forms overwrite styles
+// ======================
 form{
 	label{
 		color: #{$background-body};
@@ -96,6 +99,37 @@ form{
 							}
 							.title-phase{
 								@extend %inst-color-body;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	input[type="radio"], input[type="checkbox"] {
+		&.role-check {
+
+			@if global-variable-exists($roles) and global-variable-exists($roles_color) {
+				
+				@each $roles in $rol {
+					&.rol-type-#{$rol} {
+						$color-rol: nth($roles_color, index($roles, $rol));
+
+						@if $color-rol != null {
+							+ label {
+								color: $color-rol;
+
+								.circle-role {
+									@include icon-circle( $color: $color-rol, $bgcolor: transparent );
+									border-color: $color-rol;
+								}
+							}
+
+							&:checked + label, + label:hover {
+								.circle-role {
+									@include icon-circle( $color: $white, $bgcolor: $color-rol );
+								}
 							}
 						}
 					}

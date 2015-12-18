@@ -54,8 +54,8 @@
 									</div>
 									<div class="small-11 columns">
 										<div class="row collapse">
-										{{--*/ 
-											$date = Auth::user()->getDateBirth(); 
+										{{--*/
+											$date = Auth::user()->getDateBirth();
 											$userInstitution = App\UsuarioInstitucion::getUserInstitution(Auth::user()->codigo_usuario);
 										/*--}}
 											<div class="small-4 columns">
@@ -93,11 +93,11 @@
 												<li>
 													{!! Form::checkbox("rol_$rol->codigo_rol", $rol->codigo_rol, in_array($rol->codigo_rol, json_decode($userInstitution->rol_usuario_institucion)) ? 'checked="checked"' : '', array(
 														'id' => "rol_$rol->codigo_rol",
-														'class' => 'role-check',
+														'class' => 'role-check mentor',
 														'data-abide-validator' => 'onChecked',
 														'data-relchecks' => 'role-check'
 													)) !!}
-													<label for="rol_{{ $rol->codigo_rol }}" area-color-rol="{{ $rol->color_rol }}">
+													<label for="rol_{{ $rol->codigo_rol }}">
 														<span class="circle-role circle-reflex-bottom">
 															<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
 														</span>
