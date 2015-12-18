@@ -11,13 +11,13 @@ app || (app = {});
 
     app.UserNetworkListView = Backbone.View.extend({
 
-        el: '#user-contacts',
+        el: '#contacts-users-friendship',
         events: {
             'change .choice-filter-contacts': 'onFilterContacts',
-            'keyup #nombre_usuario': 'onFilterContacts'
+            'keyup #username': 'onFilterContacts'
         },
         parameters: {
-            user: '',
+            userprofile: '',
             owner: ''
         },
 
@@ -33,7 +33,7 @@ app || (app = {});
             }
 
             // Reset filters
-            this.dataFilter = { 'user': this.parameters['user'] };
+            this.dataFilter = { 'userprofile': this.parameters['userprofile'] };
 
             //Init Attributes
             this.$postsWrap = this.$('#user-network-wrap');
@@ -84,7 +84,9 @@ app || (app = {});
             var view = new app.UserNetworkItemView({
                 model: userNetworkModel,
                 parameters: {
-                'owner': this.parameters['owner']
+                'owner': this.parameters['owner'],
+                'srcparams-user': this.parameters['srcparams-user'],
+                'state_friendship': this.parameters['state_friendship']
                 }
             });
             this.$postsWrap.append( view.render().el );
