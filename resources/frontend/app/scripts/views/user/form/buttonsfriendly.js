@@ -14,7 +14,8 @@ app || (app = {});
         template: _.template( ($('#buttons-friendly-user-tpl').html() || '') ),
         events: {
             'click .network-user': 'onNetworkUser',
-            'click .cancel-network-user': 'onCancel' 
+            'click .cancel-network-user': 'onCancel',
+            'click .hide-friendship-user': 'onHide' 
         },
         parameters: {
 
@@ -30,12 +31,20 @@ app || (app = {});
             };
 
             // Init Attributes
+            this.confirmHide = new app.UserContactConfirmHideView({
+                model:this.model,
+                parameters: {
+                    'srcparams-user': this.parameters['srcparams-user']
+                } 
+            });
+            this.$modalBase = $('#modal-base-tp');
 
             // Events Listener
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
-                    
+
+                   
             this.model.set({'seg_codigo_usuario': this.parameters['srcparams-user'], 'state_friendship' : this.parameters['state_friendship']});
         },
 
@@ -44,9 +53,8 @@ app || (app = {});
         */
         render: function() {
 
-            var attributes = this.model.toJSON();            
+            var attributes = this.model.toJSON();       
             attributes.owner = this.parameters['owner'];
-
             this.$el.html( this.template(attributes) );
 
             return this;
@@ -112,6 +120,14 @@ app || (app = {});
             };
 
             this.model.save( data, {patch: true, wait:true} );
+        },
+
+        /**
+        * hides contacts user
+        */
+        onHide: function (e) {
+            e.preventDefault();
+            this.confirmHide.render();
         }
     });
 

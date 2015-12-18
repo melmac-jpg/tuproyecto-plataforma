@@ -58,6 +58,8 @@ app || (app = {});
             this.userNetworkModel = new app.UserNetworkModel();
 
             this.userNetworkList = new app.UserNetworkList();
+            this.pendingFriendshipList = new app.UserNetworkList();
+
 
             this.configAvatar = {
                 maxWidthImg : 240 * 2,
@@ -114,24 +116,15 @@ app || (app = {});
             //Initialize reference to elements
             this.$calendarUser = this.$('#calendar-user');
             this.$buttonsConnect = this.$('#buttons-connect-user');
-            this.$wrapperUserNetwork = this.$('#user-contacts');
-            
+            this.$wrapperUserNetwork = this.$('#contacts-users-friendship');
+            this.$wrapperPendingFriendship = this.$('#pending-users-confirm');
+
             // overwrite model id attribute
             if( this.model.changed.codigo_usuario !== undefined ) {
                 // Overwrite id attribute of the model
                 this.model.idAttribute = 'codigo_usuario';
                 this.model.set({'codigo_usuario': this.model.get('codigo_usuario')},{'silent':true});
             }
-
-            // instance of user Network view
-            this.userNetworkListView = new app.UserNetworkListView({
-                el: this.$wrapperUserNetwork,
-                collection: this.userNetworkList,
-                parameters: {
-                    'user': this.model.get('codigo_usuario'),
-                    'owner': this.model.get('owner')
-                }
-            });
 
             // Instance views tabs content
             this.referenceToViews();
@@ -200,6 +193,33 @@ app || (app = {});
                     // user calendar
                     this.calendar = new app.UserCalendarView();
                     this.calendar.codigo_usuario = this.model.get('codigo_usuario');
+
+
+                    // instance of user Network view
+                    this.userNetworkListView = new app.UserNetworkListView({
+                        el: this.$wrapperUserNetwork,
+                        collection: this.userNetworkList,
+                        parameters: {
+                            'userprofile': this.model.get('codigo_usuario'),
+                            'owner': this.model.get('owner'),
+                            'srcparams-user': this.model.get('srcparams'),
+                            'state_friendship': this.model.get('state_friendship')
+                        }
+                    });
+
+                    this.$wrapperPendingFriendship.css('display', 'none');
+
+                    // instance of Pending Friendship view
+                    this.pendingFriendshipListView = new app.PendingFriendshipListView({
+                        el: this.$wrapperPendingFriendship,
+                        collection: this.pendingFriendshipList,
+                        parameters: {
+                            'userprofile': this.model.get('codigo_usuario'),
+                            'owner': this.model.get('owner'),
+                            'srcparams-user': this.model.get('srcparams'),
+                            'state_friendship': this.model.get('state_friendship')
+                        }
+                    });
 
                 }
             }

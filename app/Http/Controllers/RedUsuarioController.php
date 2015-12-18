@@ -31,9 +31,9 @@ class RedUsuarioController extends Controller {
 	public function index(Request $request)
 	{
 		if($request->ajax()) {
-            if($request->has('user')) {
+            if($request->has('userprofile')) {
             	// Decrypt src-params
-                list($codigo_usuario) = TuProyecto::decryptSrcParams($request->user);
+                list($codigo_usuario) = TuProyecto::decryptSrcParams($request->userprofile);
                 if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
                     App::abort(403);
                 }
@@ -162,35 +162,7 @@ class RedUsuarioController extends Controller {
 	 */
 	public function destroy(Request $request, $id)
     {
-
-        if ($request->ajax()) {
-            // Decrypt src-params
-            list($seg_codigo_usuario) = TuProyecto::decryptSrcParams($id);
-            if(!$seg_codigo_usuario || !is_numeric($seg_codigo_usuario)) {
-                abort(403);
-            }
-            $user = Usuario::find($seg_codigo_usuario);
-            if(!$user instanceof Usuario) {
-                abort(404);
-            }
-			
-            // Validate user update network
-            DB::beginTransaction();
-            try {
-                // Set removed network
-				DB::statement("UPDATE core.red_usuario SET codigo_estado = ".Estado::getState('removed')."
-					WHERE (codigo_usuario = ".Auth::user()->codigo_usuario." AND seg_codigo_usuario = {$user->codigo_usuario}) OR 
-							(codigo_usuario = {$user->codigo_usuario} AND seg_codigo_usuario = ".Auth::user()->codigo_usuario.")");
-        		
-        		DB::commit();
-                return response()->json(['success' => true, 'state_friendship' => 'invitation']);
-            }catch(\Exception $e){
-                DB::rollback();
-                Log::error($e->getMessage());
-                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
-            }
-        }
-        abort(404);
+    	// 
     }
 
 	/**

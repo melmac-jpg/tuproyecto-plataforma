@@ -34,51 +34,109 @@ class RedUsuario extends Model {
 
 	public static function getNetworkUsers($user)
    	{
-   		$networkUsers = [];
-		$query = RedUsuario::query();
-		$query->select('red_usuario.seg_codigo_usuario', 'red_usuario.codigo_usuario', 'usuario.nickname_usuario', 'usuario.profesion_usuario', 'usuario.imagen_usuario', 'red_usuario.codigo_institucion', 'red_usuario.codigo_estado', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'nombre_ciudad', 'nombre_pais');
+		$networkUsers = [];
+		$query = Usuario::query();
+		$query->select('usuario.*', 'nombre_ciudad', 'nombre_pais','usuario_institucion.codigo_usuario_institucion', DB::raw('(CASE WHEN mentor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS mentor'), DB::raw('(CASE WHEN entrepreneur.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS entrepreneur'), DB::raw('(CASE WHEN investor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS investor'),
+			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship'))
+		);	
 
-		$query->join('core.estado', 'red_usuario.codigo_estado', '=', 'estado.codigo_estado');
-
-		// User Network
-		$query->join('seguridad.usuario', 'red_usuario.seg_codigo_usuario', '=', 'usuario.codigo_usuario');
-		
 		// City / Country
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
 
+		// Network Users 
+		$query->leftjoin('core.red_usuario', function($join) use($user)  {
+			$join->on('usuario.codigo_usuario', '=', 'red_usuario.seg_codigo_usuario')
+				->where('red_usuario.codigo_usuario', '=', $user )
+				->where('red_usuario.codigo_institucion', '=', RegistroSesion::getInstitution());
+        });
 
-		$query->join('core.usuario_institucion', function($join) {
-       		$join->on('red_usuario.seg_codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
+        // Roles user
+		$query->join('core.usuario_institucion', function($join)  use($user)  {
+			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
-      	});
+				->where('usuario_institucion.codigo_estado', '!=', Estado::getState('removed'));
+        });
 
-		if(Input::has('rol')) {
-	      	$query->leftjoin('core.rol_usuario_institucion', function($join) {
-					$join->on('rol_usuario_institucion.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
-						  ->where('rol_usuario_institucion.codigo_rol_comunidad', '=', Input::get('rol'))
-						  ->where('rol_usuario_institucion.codigo_estado', '=', Estado::getState('active'));
-		        });	
-	      	$query->join('core.rol_institucion', 'rol_usuario_institucion.codigo_rol_comunidad', '=', 'rol_institucion.codigo_rol_comunidad');
-	    }  
+        // Mentor
+		$query->leftjoin('core.rol_usuario_institucion as mentor', function($join) {
+			$join->on('mentor.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+				->where('mentor.codigo_rol_comunidad', '=', RolInstitucion::getRole('mentor'))
+				->where('mentor.codigo_estado', '=', Estado::getState('active'));
+        });
+        // Entrepreneur
+        $query->leftjoin('core.rol_usuario_institucion as entrepreneur', function($join) {
+			$join->on('entrepreneur.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+				->where('entrepreneur.codigo_rol_comunidad', '=', RolInstitucion::getRole('entrepreneur'))
+				->where('entrepreneur.codigo_estado', '=', Estado::getState('active'));
+        });
+        // Investor
+        $query->leftjoin('core.rol_usuario_institucion as investor', function($join) {
+			$join->on('investor.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+				->where('investor.codigo_rol_comunidad', '=', RolInstitucion::getRole('investor'))
+				->where('investor.codigo_estado', '=', Estado::getState('active'));
+        }); 
 
+        // State friendship
+        $query->leftjoin('core.red_usuario as invitation', function($join)  use($user) {
+			$join->on('usuario.codigo_usuario', '=', 'invitation.seg_codigo_usuario')
+				->where('invitation.codigo_usuario', '=', $user)
+				->where('invitation.codigo_institucion', '=', RegistroSesion::getInstitution());
+        });
+
+        $query->leftjoin('core.red_usuario as answer', function($join)  use($user) {
+			$join->on('usuario.codigo_usuario', '=', 'answer.codigo_usuario')
+				->where('answer.seg_codigo_usuario', '=', $user)
+				->where('answer.codigo_institucion', '=', RegistroSesion::getInstitution());
+        });
+        
+		$query-> where('usuario.codigo_usuario', '!=', $user);
+
+		$friendship = Input::has('friendship') ? Input::get('friendship') : 'friend';
+
+		if ($friendship) {	
+			switch ($friendship) {
+
+		        case 'friend':
+		        	$query->whereRaw(sprintf('%s = \'friend\'', RedUsuario::$raw_friendship));
+		        break;
+
+		        case 'request_friendship':
+			        $query->where(function ($query) {
+               			$query->whereRaw(sprintf('%s = \'pending_confirm\'', RedUsuario::$raw_friendship ))
+			        		->orwhereRaw(sprintf('%s = \'waiting_answer\'', RedUsuario::$raw_friendship ));
+          			 });
+			    break;    
+			}
+		}	
+
+		// Filters
 		if(Input::has('city')) {
 	 		$query->where('usuario.codigo_ciudad', Input::get('city'));
  		}
 
- 		if(Input::has('nombre_usuario')) {
- 			$query->where('usuario.nombre_usuario', 'ilike', '%'.Input::get('nombre_usuario').'%');
- 		}	
+ 		if(Input::has('rol')) {
+	      	$query->leftjoin('core.rol_usuario_institucion', function($join) {
+				$join->on('rol_usuario_institucion.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+					  ->where('rol_usuario_institucion.codigo_rol_comunidad', '=', Input::get('rol'))
+					  ->where('rol_usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+	        });	
+	      	$query->join('core.rol_institucion', 'rol_usuario_institucion.codigo_rol_comunidad', '=', 'rol_institucion.codigo_rol_comunidad');
+	    } 
 
-		$query-> where('red_usuario.codigo_usuario', $user);
-		$query-> where('red_usuario.codigo_estado', Estado::getState('active'));
+	    if(Input::has('username')) {
+			$query->whereRaw("(COALESCE(trim(nombre_usuario), '') || ' ' || COALESCE(trim(primer_apellido_usuario), '') || ' ' || COALESCE(trim(segundo_apellido_usuario), '')) ilike '%".Input::get('username')."%'");
+ 		}
 
-   		$query->orderBy('red_usuario.fecha_red_usuario','desc');
-   		$query->orderBy('red_usuario.hora_red_usuario','desc');
 
-		// Get total posts
-		$total_entries = $query->get()->count();
+		// Get count posts 
+		$total_entries = $query->count();
+
+		// Orders
+		$query->orderByRaw('COALESCE(answer.codigo_usuario, invitation.codigo_usuario, 0) desc');
+		$query->orderBy('usuario.nombre_usuario', 'asc');
+		$query->orderBy('usuario.primer_apellido_usuario', 'asc');
+		$query->orderBy('usuario.segundo_apellido_usuario', 'asc');
 
 		// Get posts
 		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
@@ -107,13 +165,24 @@ class RedUsuario extends Model {
 		$object->codigo_institucion = $userNetwork->codigo_institucion;
 
 		$object->nombre_usuario = $userNetwork->nombre_usuario;
+		$object->primer_apellido_usuario = $userNetwork->primer_apellido_usuario;
+		$object->segundo_apellido_usuario = $userNetwork->segundo_apellido_usuario;
 		$object->imagen_usuario = $userNetwork->imagen_usuario;
 		$object->nickname_usuario = $userNetwork->nickname_usuario;
 		$object->profesion_usuario = $userNetwork->profesion_usuario;
 		$object->nombre_ciudad = $userNetwork->nombre_ciudad;
 		$object->nombre_pais = $userNetwork->nombre_pais;
 
+		$object->mentor = $userNetwork->mentor;
+		$object->entrepreneur = $userNetwork->entrepreneur;
+		$object->investor = $userNetwork->investor;
+
+		$object->state_friendship = $userNetwork->state_friendship;
+
+
 		$object->owner = Auth::user()->codigo_usuario == $userNetwork->codigo_usuario ? true : false;
+
+		$object->srcparams = TuProyecto::encryptSrcParams([$userNetwork->codigo_usuario]);
 
 		return $object;
    	}
