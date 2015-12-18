@@ -136,20 +136,21 @@ class UsuarioController extends Controller {
 		        	try {
 
 						$user->fill($data);
-						$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario, $user->codigo_institucion);
+						$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 						
 						// Role user institution
 						if(Input::has('view')) {
 							switch (Input::get('view')) {
 								case 'rol':
-									// Entrepreneur
-									RolUsuarioInstitucion::updateRolUsuarioInstitucion($userInstitution->codigo_usuario_institucion, RolInstitucion::getRole('entrepreneur'), Input::has('entrepreneur') ? 'active' : 'inactive');
+									$roles = [];
+									foreach(RolInstitucion::getRoles() as $rol) {
+										if(Input::has("rol_$rol->codigo_rol"))
+											$roles[] = $rol->codigo_rol;
+									}
+									// Update roles
+									$userInstitution->rol_usuario_institucion = json_encode($roles);
+									$userInstitution->save();
 
-									// Mentor
-									RolUsuarioInstitucion::updateRolUsuarioInstitucion($userInstitution->codigo_usuario_institucion, RolInstitucion::getRole('mentor'), Input::has('mentor') ? 'active' : 'inactive');
-
-									// Investor
-									RolUsuarioInstitucion::updateRolUsuarioInstitucion($userInstitution->codigo_usuario_institucion, RolInstitucion::getRole('investor'), Input::has('investor') ? 'active' : 'inactive');
 								default:
 									break;
 							} 

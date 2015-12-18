@@ -62,7 +62,7 @@ app || (app = {});
             this.$containerMore = this.$('.container-more');
 
             this.buttonsConnect = this.$('#buttons-connect-friendship');
-
+            
             this.buttonsFriendly = new app.UserButtonsFriendlyView({
                 el: this.buttonsConnect,
                 model: this.userNetworkModel,

@@ -75,54 +75,26 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
    	{
    		$dataUsers = [];
 		$query = Usuario::query();
-		$query->select('usuario.*', 'nombre_ciudad', 'nombre_pais','usuario_institucion.codigo_usuario_institucion', DB::raw('(CASE WHEN mentor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS mentor'), DB::raw('(CASE WHEN entrepreneur.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS entrepreneur'), DB::raw('(CASE WHEN investor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS investor'),
+   		$query = Usuario::query();
+		$query->select('usuario.*', 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'rol_usuario_institucion',  
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship'))
 		);
-
 		// City / Country
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
-
-		// Network Users 
-		$query->leftjoin('core.red_usuario', function($join) {
-			$join->on('usuario.codigo_usuario', '=', 'red_usuario.seg_codigo_usuario')
-				->where('red_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario )
-				->where('red_usuario.codigo_institucion', '=', RegistroSesion::getInstitution());
-        });
-
-		// Roles user
+		
+		// User institution
 		$query->join('core.usuario_institucion', function($join) {
 			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
-				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('usuario_institucion.codigo_estado', '!=', Estado::getState('removed'));
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
         });
-
-        // Mentor
-		$query->leftjoin('core.rol_usuario_institucion as mentor', function($join) {
-			$join->on('mentor.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
-				->where('mentor.codigo_rol_comunidad', '=', RolInstitucion::getRole('mentor'))
-				->where('mentor.codigo_estado', '=', Estado::getState('active'));
-        });
-        // Entrepreneur
-        $query->leftjoin('core.rol_usuario_institucion as entrepreneur', function($join) {
-			$join->on('entrepreneur.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
-				->where('entrepreneur.codigo_rol_comunidad', '=', RolInstitucion::getRole('entrepreneur'))
-				->where('entrepreneur.codigo_estado', '=', Estado::getState('active'));
-        });
-        // Investor
-        $query->leftjoin('core.rol_usuario_institucion as investor', function($join) {
-			$join->on('investor.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
-				->where('investor.codigo_rol_comunidad', '=', RolInstitucion::getRole('investor'))
-				->where('investor.codigo_estado', '=', Estado::getState('active'));
-        });  
-
+ 
         // State friendship
         $query->leftjoin('core.red_usuario as invitation', function($join) {
 			$join->on('usuario.codigo_usuario', '=', 'invitation.seg_codigo_usuario')
 				->where('invitation.codigo_usuario', '=', Auth::user()->codigo_usuario)
 				->where('invitation.codigo_institucion', '=', RegistroSesion::getInstitution());
         });
-
         $query->leftjoin('core.red_usuario as answer', function($join) {
 			$join->on('usuario.codigo_usuario', '=', 'answer.codigo_usuario')
 				->where('answer.seg_codigo_usuario', '=', Auth::user()->codigo_usuario)
@@ -134,43 +106,40 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$query->whereRaw('(usuario.nombre_usuario IS NOT NULL and usuario.nombre_usuario != \'\')');
 		$query->whereRaw('(usuario.nickname_usuario IS NOT NULL and usuario.nickname_usuario != \'\')');
 		$query->whereRaw(sprintf('%s != \'friend\'', RedUsuario::$raw_friendship));
-
 		// Filters
 		if(Input::has('city')) {
 	 		$query->where('usuario.codigo_ciudad', Input::get('city'));
  		}
-
  		if(Input::has('rol')) {
-	      	$query->leftjoin('core.rol_usuario_institucion', function($join) {
-				$join->on('rol_usuario_institucion.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
-					  ->where('rol_usuario_institucion.codigo_rol_comunidad', '=', Input::get('rol'))
-					  ->where('rol_usuario_institucion.codigo_estado', '=', Estado::getState('active'));
-	        });	
-	      	$query->join('core.rol_institucion', 'rol_usuario_institucion.codigo_rol_comunidad', '=', 'rol_institucion.codigo_rol_comunidad');
+	   //    	$query->leftjoin('core.rol_usuario_institucion', function($join) {
+				// $join->on('rol_usuario_institucion.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+				// 	  ->where('rol_usuario_institucion.codigo_rol_comunidad', '=', Input::get('rol'))
+				// 	  ->where('rol_usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+	   //      });	
+	   //    	$query->join('core.rol_institucion', 'rol_usuario_institucion.codigo_rol_comunidad', '=', 'rol_institucion.codigo_rol_comunidad');
 	    } 
-
 	    if(Input::has('user')) {
 			$query->whereRaw("(COALESCE(trim(nombre_usuario), '') || ' ' || COALESCE(trim(primer_apellido_usuario), '') || ' ' || COALESCE(trim(segundo_apellido_usuario), '')) ilike '%".Input::get('user')."%'");
+ 		}
+
+ 		if(Input::has('nickname')) {
+			$query->whereRaw("trim(lower(nickname_usuario)) ilike trim(lower('%".Input::get('nickname')."%'))");
  		}
 		
 		// Get count posts 
 		$total_entries = $query->count();
-
 		// Orders
 		$query->orderByRaw('COALESCE(answer.codigo_usuario, invitation.codigo_usuario, 0) desc');
 		$query->orderBy('usuario.nombre_usuario', 'asc');
 		$query->orderBy('usuario.primer_apellido_usuario', 'asc');
 		$query->orderBy('usuario.segundo_apellido_usuario', 'asc');
-
 		// Get posts
 		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
-
 		if(count($data) > 0) {
 			foreach ($data as $user) {
 				$dataUsers[] = Usuario::buildUser($user);
 			}
 		}
-
 		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $dataUsers;
@@ -237,38 +206,6 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		return (object) $date; 
 	}
 
-	public function getRolInstitution()
-	{
-		$query = Usuario::query();
-		$query->select( DB::raw('(CASE WHEN mentor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS mentor'), DB::raw('(CASE WHEN entrepreneur.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS entrepreneur'), DB::raw('(CASE WHEN investor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS investor'));
-
-		// Roles user
-		$query->leftjoin('core.usuario_institucion', function($join) {
-			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
-				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-        });
-        // Mentor
-		$query->leftjoin('core.rol_usuario_institucion as mentor', function($join) {
-			$join->on('mentor.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
-				->where('mentor.codigo_rol_comunidad', '=', RolInstitucion::getRole('mentor'))
-				->where('mentor.codigo_estado', '=', Estado::getState('active'));
-        });
-        // Entrepreneur
-        $query->leftjoin('core.rol_usuario_institucion as entrepreneur', function($join) {
-			$join->on('entrepreneur.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
-				->where('entrepreneur.codigo_rol_comunidad', '=', RolInstitucion::getRole('entrepreneur'))
-				->where('entrepreneur.codigo_estado', '=', Estado::getState('active'));
-        });
-        // Investor
-        $query->leftjoin('core.rol_usuario_institucion as investor', function($join) {
-			$join->on('investor.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
-				->where('investor.codigo_rol_comunidad', '=', RolInstitucion::getRole('investor'))
-				->where('investor.codigo_estado', '=', Estado::getState('active'));
-        });
-        $query->where('usuario.codigo_usuario', '=', $this->attributes['codigo_usuario']);
-		return $query->first();
-	}
-
 	public function getName() {
 		return ucwords(strtolower("{$this->attributes['nombre_usuario']} {$this->attributes['primer_apellido_usuario']}"));
 	}
@@ -291,7 +228,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
    	public static function getDataUser($nickname)
    	{
    		$query = Usuario::query();
-		$query->select('usuario.*', 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', DB::raw('(CASE WHEN mentor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS mentor'), DB::raw('(CASE WHEN entrepreneur.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS entrepreneur'), DB::raw('(CASE WHEN investor.codigo_rol_comunidad IS NOT NULL THEN true ELSE false END) AS investor'),
+		$query->select('usuario.*', 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'rol_usuario_institucion',  
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship'))
 		);
 
@@ -299,31 +236,11 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
 
-		// Roles user
+		// User institution
 		$query->join('core.usuario_institucion', function($join) {
 			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
-				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('usuario_institucion.codigo_estado', '!=', Estado::getState('removed'));
-        });
-
-        // Mentor
-		$query->leftjoin('core.rol_usuario_institucion as mentor', function($join) {
-			$join->on('mentor.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
-				->where('mentor.codigo_rol_comunidad', '=', RolInstitucion::getRole('mentor'))
-				->where('mentor.codigo_estado', '=', Estado::getState('active'));
-        });
-        // Entrepreneur
-        $query->leftjoin('core.rol_usuario_institucion as entrepreneur', function($join) {
-			$join->on('entrepreneur.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
-				->where('entrepreneur.codigo_rol_comunidad', '=', RolInstitucion::getRole('entrepreneur'))
-				->where('entrepreneur.codigo_estado', '=', Estado::getState('active'));
-        });
-        // Investor
-        $query->leftjoin('core.rol_usuario_institucion as investor', function($join) {
-			$join->on('investor.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
-				->where('investor.codigo_rol_comunidad', '=', RolInstitucion::getRole('investor'))
-				->where('investor.codigo_estado', '=', Estado::getState('active'));
-        });  
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());        
+		});
 
         // State friendship
         if(Auth::check()) {
@@ -344,9 +261,6 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$query->whereRaw("trim(lower(nickname_usuario)) != ''");
 		$query->whereNotNull('nickname_usuario');
 
-		// echo $query->toSql();
-		// die();
-		// var_dump('hola mundo');
 		return $query->first();
    	}
 
@@ -436,25 +350,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			$user->save();
 
 			// User institution
-	      	$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
-			// Role user institution
-			if(isset($data['entrepreneur'])) {
-				RolUsuarioInstitucion::addRolUsuarioInstitucion($userInstitution->codigo_usuario_institucion, RolInstitucion::getRole('entrepreneur'));
-			}
-			if(isset($data['mentor'])) {
-				RolUsuarioInstitucion::addRolUsuarioInstitucion($userInstitution->codigo_usuario_institucion, RolInstitucion::getRole('mentor'));
-			}
-			if(isset($data['investor'])) {
-				RolUsuarioInstitucion::addRolUsuarioInstitucion($userInstitution->codigo_usuario_institucion, RolInstitucion::getRole('investor'));
-				// Survey investor by default
-				$userSurvey = new UsuarioEncuesta();
-				$userSurvey->codigo_encuesta = Encuesta::getSurvey('angels');
-				$userSurvey->codigo_usuario = $user->codigo_usuario;
-				$userSurvey->codigo_estado = Estado::getState('active');
-				$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
-				$userSurvey->hora_usuario_encuesta = date('H:i:s');
-				$userSurvey->save();
-			}
+			UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 
 			// Commit Transaction
 			DB::commit();
@@ -483,7 +379,6 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 	*/
    	public static function buildUser($user)
    	{
-
 		$object = new \stdClass();
 		$object->id = $user->codigo_usuario;
 		$object->codigo_usuario = TuProyecto::encryptSrcParams([$user->codigo_usuario]);
@@ -501,15 +396,12 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$object->nombre_ciudad = $user->nombre_ciudad;
 		$object->nombre_pais = $user->nombre_pais;
 		$object->codigo_usuario_institucion = $user->codigo_usuario_institucion;
+		$object->rol_usuario_institucion = $user->rol_usuario_institucion;
 
 		$object->twitter_usuario = $user->twitter_usuario;
 		$object->facebook_usuario = $user->facebook_usuario;
 		$object->linkedin_usuario = $user->linkedin_usuario;
 
-		$object->mentor = $user->mentor;
-		$object->entrepreneur = $user->entrepreneur;
-		$object->investor = $user->investor;
-		
 		$object->owner = false;
 		if(Auth::check()) {
 			$object->state_friendship = $user->state_friendship;

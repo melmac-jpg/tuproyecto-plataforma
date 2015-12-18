@@ -12,6 +12,21 @@
 	<a class="close content-close close-reveal-modal">&#215;</a>
 </div>
 
+{{-- Modal base Message Contact --}}
+<div id="modal-base-message-tp" class="reveal-modal-main small clearfix" data-reveal>
+	{{-- Title modal --}}
+	<div class="title-modal-top">
+		<h6 class="inner-title-modal text-center"></h6>
+	</div>
+	{{-- Content modal --}}
+	<div class="content-modal">
+		{{-- Render Template js --}}
+	</div>
+	{{-- Footer modal --}}
+	<div class="footer-modal hidesoft"></div>
+	<a class="close content-close close-reveal-modal">&#215;</a>
+</div>
+
 {{-- Modal base confirm --}}
 <div id="modal-base-confirm-tp" class="reveal-modal-main small dialog-confirm clearfix" data-reveal>
 	{{-- Title modal --}}

@@ -519,23 +519,26 @@
 		<% if( !owner && !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
 			<% if(state_friendship == 'friend'){ %>
 				<!-- <li>
-					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow cancel-network-user"  area-title="Eliminar Amistad">
-					<i class="mdi mdi-account-minus mdi-21"></i>
-					Eliminar Amistad
+					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow hide-friendship-user"  area-title="Eliminar Contacto">
+						Eliminar Contacto
+						<i class="mdi mdi-account-remove mdi-21"></i>
 					</a>
-					<p> Amigos</p>
-				</li> -->
+					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow message-friendship-user"  area-title="Enviar un Mensaje">
+						Enviar un Mensaje 
+						<i class="mdi mdi-email mdi-21"></i>
+					</a>
+				</li> --> 
 			<% }else if(state_friendship == 'waiting_answer'){ %>
 				<!-- <li><p>Solicitud enviadad</p></li> -->
 			<% }else if(state_friendship == 'pending_confirm'){ %>
 				<!-- <li>
-					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow cancel-network-user"  area-title="Cancelar Amistad">
-					<i class="mdi mdi-account-minus mdi-21"></i>
-					Cancelar
+					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow cancel-network-user"  area-title="Eliminar Solicitud">
+						Eliminar Solicitud
+						<i class="mdi mdi-account-off mdi-21"></i>
 					</a>
-					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow network-user"  area-title="Confirmar Amistad">
-					<i class="mdi mdi-account-plus mdi-21"></i>
-					Confirmar
+					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow network-user"  area-title="Aceptar Contacto">
+						Aceptar Contacto
+						<i class="mdi mdi-account-check mdi-21"></i>
 					</a>
 				</li> -->
 			<% }else{ %>
@@ -544,6 +547,35 @@
 		<% } %>		
 	@endif
 </script> 
+
+{{-- form message contact --}}
+<script type="text/template" id="user-message-contact-tpl">
+	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-message-contact')) !!}
+		
+		<div class="row">
+			<div class="columns small-2">
+				<p>Asunto</p>
+			</div>
+			<div class="columns small-10">
+				<input type="text" name="direccion_usuario" value="" placeholder="" required>
+			</div>
+		</div>
+		<div class="row">
+			<div class="columns small-2">
+				<p>Mensaje</p>
+			</div>
+			<div class="columns small-10">
+				<textarea name="descripcion_solicitud_mentoria" rows="3" required></textarea>
+			</div>
+		</div>
+		<div class="row">
+			
+			<div class="columns small-5 right">
+				{!! Form::submit('Enviar', array('class' => 'button tiny sky-blue btn-shadow radius expand')) !!}
+			</div>
+		</div>
+	{!! Form::close() !!}
+</script>
 
 {{-- section Confirm Remove Event --}}
 <script type="text/template" id="event-confirm-remove-tpl">

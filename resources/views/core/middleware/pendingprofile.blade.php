@@ -54,8 +54,9 @@
 									</div>
 									<div class="small-11 columns">
 										<div class="row collapse">
-										{{--*/ $date = Auth::user()->getDateBirth();
-											   $rol = Auth::user()->getRolInstitution();
+										{{--*/
+											$date = Auth::user()->getDateBirth();
+											$userInstitution = App\UsuarioInstitucion::getUserInstitution(Auth::user()->codigo_usuario);
 										/*--}}
 											<div class="small-4 columns">
 												<select name="year" class="chosen-select" required data-placeholder="{{ Lang::choice('app.year', 1) }}">
@@ -88,51 +89,23 @@
 								<div class="row">
 									<div class="small-12 columns">
 										<ul class="check-role-entrepreneurship small-block-grid-3">
-											<li>
-												{!! Form::checkbox('mentor', 'mentor', $rol->mentor ? 'checked="checked"' : '', array(
-													'id' => 'mentor',
-													'class' => 'role-check mentor',
-													'data-abide-validator' => 'onChecked',
-													'data-relchecks' => 'role-check'
-												)) !!}
-												<label for="mentor">
-													<span class="circle-role mentor circle-reflex-bottom">
-														<i class="mdi mdi-tie"></i>
-													</span>
-													<span class="rol-name text-lg">Mentor</span>
-													<i class="icon-rol-check mdi mdi-30"></i>
-												</label>
-											</li>
-											<li>
-												{!! Form::checkbox('entrepreneur', 'entrepreneur', $rol->entrepreneur ? 'checked="checked"' : '', array(
-													'id' => 'entrepreneur',
-													'class' => 'role-check entrepreneur',
-													'data-abide-validator' => 'onChecked',
-													'data-relchecks' => 'role-check'
-												)) !!}
-												<label for="entrepreneur">
-													<span class="circle-role entrepreneur circle-reflex-bottom">
-														<i class="mdi mdi-lightbulb"></i>
-													</span>
-													<span class="rol-name text-lg">Emprendedor</span>
-													<i class="icon-rol-check mdi mdi-30"></i>
-												</label>
-											</li>
-											<li>
-												{!! Form::checkbox('investor', 'investor', $rol->investor ? 'checked="checked"' : '', array(
-													'id' => 'investor',
-													'class' => 'role-check investor',
-													'data-abide-validator' => 'onChecked',
-													'data-relchecks' => 'role-check'
-												)) !!}
-												<label for="investor">
-													<span class="circle-role investor circle-reflex-bottom">
-														<i class="mdi mdi-auto-fix"></i>
-													</span>
-													<span class="rol-name text-lg">Inversionista</span>
-													<i class="icon-rol-check mdi mdi-30"></i>
-												</label>
-											</li>
+											@foreach(App\RolInstitucion::getRoles() as $rol)
+												<li>
+													{!! Form::checkbox("rol_$rol->codigo_rol", $rol->codigo_rol, in_array($rol->codigo_rol, json_decode($userInstitution->rol_usuario_institucion)) ? 'checked="checked"' : '', array(
+														'id' => "rol_$rol->codigo_rol",
+														'class' => "role-check rol-type-$rol->codigo_rol",
+														'data-abide-validator' => 'onChecked',
+														'data-relchecks' => 'role-check'
+													)) !!}
+													<label for="rol_{{ $rol->codigo_rol }}">
+														<span class="circle-role circle-reflex-bottom">
+															<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
+														</span>
+														<span class="rol-name text-lg">{{ $rol->nombre_rol }}</span>
+														<i class="icon-rol-check mdi mdi-30"></i>
+													</label>
+												</li>
+											@endforeach
 										</ul>
 									</div>
 								</div>

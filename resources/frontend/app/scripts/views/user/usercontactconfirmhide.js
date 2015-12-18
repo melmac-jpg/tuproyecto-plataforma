@@ -14,13 +14,18 @@ app || (app = {});
         el: '#modal-base-confirm-tp',
         template: _.template( ($('#user-confirm-contact-tpl').html() || '') ),
         parameters: {
-            'titleConfirm': 'Eliminar Contacto'
+            'titleConfirm': 'Eliminar Contacto',
+            'srcparams-user': ''
         },
 
         /**
         * Constructor Method
         */
-        initialize : function(opts) {   
+        initialize : function(opts) { 
+
+        if ( opts !== undefined && _.isObject(opts.parameters) ) {
+            _.extend(this.parameters, opts.parameters);
+        };
             // Init Attributes
         },
 
@@ -30,7 +35,6 @@ app || (app = {});
         render: function() {
             var attributes = {};
             this.$el.find('.content-modal').html( this.template(attributes) );
-
             // Change modal title
             this.$el.find('.inner-title-modal').html( this.parameters['titleConfirm'] );
             this.$el.foundation('reveal', 'open');
@@ -50,13 +54,14 @@ app || (app = {});
         onConfirm: function (e) {
             e.preventDefault();
             this.$el.foundation('reveal', 'close');
-            this.model.destroy({
-                processData: true,
-                wait: true,
-                data: {
-                    '_token': $('meta[name="csrf-token"]').attr('content') 
-                }
-            });
+            var data = { 
+                'srcparams-user': this.parameters['srcparams-user'],
+                'state_friendship': this.model.get('state_friendship'), 
+                'cancel_friendship': true, 
+                '_token': $('meta[name="csrf-token"]').attr('content') 
+            };
+
+            this.model.save( data, {patch: true, wait:true} );
         }
    });
 
