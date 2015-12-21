@@ -39,6 +39,8 @@ app || (app = {});
                 } 
             });
 
+            this.userDiscussionModel = new app.UserDiscussionModel();
+        
             this.$modalBase = $('#modal-base-message-tp');
             this.$modalBase.find('.inner-title-modal').html('Mensaje Contacto').attr('area-title');
 
@@ -141,11 +143,14 @@ app || (app = {});
             if( e !== undefined)
                 e.preventDefault();
                 
-            var messageContact = new app.UserMessageContactView( {model:this.model} );
+            var messageContact = new app.UserMessageContactView({
+                model:this.userDiscussionModel,
+                parameters: {
+                    'user': this.parameters['srcparams-user']
+                } 
+            });
 
             this.$modalBase.find('.content-modal').html( messageContact.render().el );
-            messageContact.ready();
-
             this.$modalBase.foundation('reveal', 'open');
         }
     });
