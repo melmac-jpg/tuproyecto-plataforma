@@ -27,6 +27,10 @@ app || (app = {});
             'fecha_discucion_usuario': '',
             'hora_discucion_usuario': '',
             'asunto_discusion': '',
+            'profesion_usuario': '',
+            'nombre_ciudad': '',
+            'nombre_pais': '',
+            'rol_usuario_institucion': '',
             'srcparams': ''
         }
     });

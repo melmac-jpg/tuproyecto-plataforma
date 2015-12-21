@@ -20,6 +20,7 @@ app || (app = {});
             'click .get-calendar-user': 'onGetCalendar',
             'click .get-preferences-user': 'onGetPreferences',
             'click .get-contacts-user': 'onGetContacts',
+            'click .get-messages-user': 'onGetMessages',
             // 'click .get-teams-user': 'onGetTeams',
             // 'click .get-surveys-user': 'onGetSurveys',
             'click #change-photo-user': 'onChangeAvatar',
@@ -59,6 +60,7 @@ app || (app = {});
 
             this.userNetworkList = new app.UserNetworkList();
             this.pendingFriendshipList = new app.UserNetworkList();
+            this.userDiscussionList = new app.UserDiscussionList();
 
 
             this.configAvatar = {
@@ -118,6 +120,7 @@ app || (app = {});
             this.$buttonsConnect = this.$('#buttons-connect-user');
             this.$wrapperUserNetwork = this.$('#contacts-users-friendship');
             this.$wrapperPendingFriendship = this.$('#pending-users-confirm');
+            this.$wrapperUserMessage = this.$('#user-messages');
 
             // overwrite model id attribute
             if( this.model.changed.codigo_usuario !== undefined ) {
@@ -194,7 +197,6 @@ app || (app = {});
                     this.calendar = new app.UserCalendarView();
                     this.calendar.codigo_usuario = this.model.get('codigo_usuario');
 
-
                     // instance of user Network view
                     this.userNetworkListView = new app.UserNetworkListView({
                         el: this.$wrapperUserNetwork,
@@ -218,6 +220,17 @@ app || (app = {});
                             'owner': this.model.get('owner'),
                             'srcparams-user': this.model.get('srcparams'),
                             'state_friendship': this.model.get('state_friendship')
+                        }
+                    });
+
+                    // instance of user messages view
+                    this.userMessageListView = new app.UserMessageListView({
+                        el: this.$wrapperUserMessage,
+                        collection: this.userDiscussionList,
+                        parameters: {
+                            'userprofile': this.model.get('codigo_usuario'),
+                            'owner': this.model.get('owner'),
+                            'srcparams-user': this.model.get('srcparams')
                         }
                     });
 
@@ -310,6 +323,9 @@ app || (app = {});
                     },
                     'contactos': function(){
                         _this.onGetContacts();
+                    },
+                    'mensajes': function(){
+                        _this.onGetMessages();
                     },
                     'default': function () {
                         _this.onGetWall();
@@ -440,6 +456,19 @@ app || (app = {});
             app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'contactos'}), {trigger: false} );
 
             this.parameters.tab = 'contactos';
+        },
+
+        /**
+        * Event to show user messages
+        */
+        onGetMessages: function (e) {
+            if( e !== undefined )
+                e.preventDefault();
+
+            // set route
+            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'mensajes'}), {trigger: false} );
+
+            this.parameters.tab = 'mensajes';
         },
 
         /**

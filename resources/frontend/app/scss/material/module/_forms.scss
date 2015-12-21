@@ -63,19 +63,6 @@ form {
 					border-width: 1px;
 				  border-style: solid;
 				  border-color: $jumbo;
-
-					&.investor {
-				    @include icon-circle( $color: $color-investor, $bgcolor: transparent );
-				    border-color: $color-investor;
-				  }
-				  &.entrepreneur {
-				    @include icon-circle( $color: $color-entrepreneur, $bgcolor: transparent );
-						border-color: $color-entrepreneur;
-				  }
-				  &.mentor {
-				    @include icon-circle( $color: $color-mentor, $bgcolor: transparent );
-						border-color: $color-mentor;
-				  }
 				}
 
 				.rol-name {
@@ -100,28 +87,63 @@ form {
 				}
 			}
 
+			&:not(:checked) + label {
+
+			}
+
+			// roles styles
 			&.investor {
 				+ label {
 					color: $color-investor;
+
+					.circle-role {
+						@include icon-circle( $color: $color-investor, $bgcolor: transparent );
+						border-color: $color-investor;
+					}
+				}
+
+				&:checked + label, + label:hover {
+					.circle-role {
+						@include icon-circle( $color: $white, $bgcolor: $color-investor );
+					}
 				}
 			}
 
 			&.entrepreneur {
 				+ label{
 					color: $color-entrepreneur;
+
+					.circle-role {
+						@include icon-circle( $color: $color-entrepreneur, $bgcolor: transparent );
+						border-color: $color-entrepreneur;
+					}
+				}
+
+				&:checked + label, + label:hover {
+					.circle-role {
+						@include icon-circle( $color: $white, $bgcolor: $color-entrepreneur );
+					}
 				}
 			}
 
 			&.mentor {
 				+ label{
 					color: $color-mentor;
+
+					.circle-role {
+						@include icon-circle( $color: $color-mentor, $bgcolor: transparent );
+						border-color: $color-mentor;
+					}
+				}
+
+				&:checked + label, + label:hover {
+					.circle-role {
+						@include icon-circle( $color: $white, $bgcolor: $color-mentor );
+					}
 				}
 			}
-
-			&:not(:checked) + label {
-
-			}
-
+			
+			// icon check
 			&:checked + label {
 				.circle-check {
 					visibility: visible;
@@ -131,23 +153,6 @@ form {
 					&:before {
 						content: mdi('checkbox-marked-outline');
 					}
-				}
-			}
-
-			&:checked + label, + label:hover {
-
-				.circle-role {
-					&.investor {
-				    @include icon-circle( $color: $white, $bgcolor: $color-investor );
-				  }
-
-				  &.entrepreneur {
-				    @include icon-circle( $color: $white, $bgcolor: $color-entrepreneur );
-				  }
-
-				  &.mentor {
-				    @include icon-circle( $color: $white, $bgcolor: $color-mentor );
-				  }
 				}
 			}
 		}

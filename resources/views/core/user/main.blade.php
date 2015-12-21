@@ -88,9 +88,9 @@
 													@foreach(App\RolInstitucion::getRoles() as $rol)
 														<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 || owner ){ %>
 															<li>
-																<li class="investor <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-entrepreneur' : '' %>">
+																<li class="rol-type-{{ $rol->codigo_rol }} <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-rol-{{ $rol->codigo_rol }}' : '' %>">
 																<span class="circle-entrepreneurship">
-																	<i class="mdi {{ $rol->icono_rol ?: 'mdi-checkbox-blank-circle' }}"></i>
+																	<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
 																</span>
 																<em>{{ $rol->nombre_rol }}</em>
 															</li>
@@ -146,6 +146,9 @@
 							</li>
 							<li class="tab-title  <%- tab=='contactos' ? 'active' : '' %>">
 								<a href="#user-contacts" title="Contactos" class="get-contacts-user">Contactos</a>
+							</li>
+							<li class="tab-title  <%- tab=='mensajes' ? 'active' : '' %>">
+								<a href="#user-messages" title="Mensajes" class="get-messages-user">Mensajes</a>
 							</li>
 						@endif
 						<% if(owner){ %>
@@ -263,7 +266,7 @@
 									<% if(owner) { %>
 										<br>
 										<em class="text-md light-text">Los campos marcados con (<i class="mdi mdi-lock"></i>) no son visibles al público y son de uso exclusivo para programas y convocatorias.</em>
-									<% } %>	
+									<% } %>
 								</div>
 							</div>
 						</div>
@@ -461,9 +464,9 @@
 			</div>
 
 			{{-- Content user contacts --}}
-			<div class="content <%- tab=='contactos' ? 'active' : '' %>" id="user-contacts">	
-				
-				<div id="pending-users-confirm" >	
+			<div class="content <%- tab=='contactos' ? 'active' : '' %>" id="user-contacts">
+
+				<div id="pending-users-confirm" >
 					<div class="row">
 						<div class="tablet-9 tablet-centered columns">
 							<div id="content-contacts-list" class="content-data-list">
@@ -481,12 +484,12 @@
 										</div>
 									</div>
 								</div>
-							</div>	
+							</div>
 						</div>
 					</div>
-				</div>	
+				</div>
 				<br>
-				<div id="contacts-users-friendship">	
+				<div id="contacts-users-friendship">
 					<div class="row">
 						<div class="tablet-9 tablet-centered columns">
 							<div id="content-contacts-list" class="content-data-list">
@@ -498,7 +501,7 @@
 												<h5 class="title-panel text-left">
 													<span class="field-text">Tu red de contactos</span>
 												</h5>
-												<a href="<%- Route.route('usuario.index') %>" title="Buscar Amigos" class="right button small white-skyblue btn-shadow btn-lowerc radius is-hovered"><i class="mdi mdi-plus"> Buscar amigos</i> 
+												<a href="<%- Route.route('usuario.index') %>" title="Buscar Amigos" class="right button small white-skyblue btn-shadow btn-lowerc radius is-hovered"><i class="mdi mdi-plus"> Buscar amigos</i>
 												</a>
 											</div>
 											<div class="section-events-filter h-hollow-top">
@@ -528,7 +531,44 @@
 										</div>
 									</div>
 								</div>
-							</div>	
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			{{-- Content user Messages --}}
+
+			<div class="content <%- tab=='mensajes' ? 'active' : '' %> " id="user-messages">
+				<div class="row">
+					<div class="tablet-9 tablet-centered columns">
+						<div class="content-data-list">
+							<div class="row">
+								<div class="small-12 columns">
+									<div class="panel-info with-title ">
+										<div id="user-basic-container" class="editable-item clearfix">
+											<h5 class="title-panel text-left">
+												<span class="field-text">Tus Mensajes</span>
+											</h5>
+										</div>
+										<div class="row">
+											<div class="small-4 columns">
+												@include('public.noresults')
+												<ul id="user-message-wrap" class="data-basic-profile tablet-block-grid-2">
+													{{-- Render contacs list --}}
+												</ul>
+											</div>
+											<div class="small-1 columns"></div>
+											<div class="small-7 columns">
+												@include('public.noresults')
+												<ul id="user-discussion-message-wrap" class="data-basic-profile tablet-block-grid-2">
+													{{-- Render contacs list --}}
+												</ul>
+											</div>
+										</div>	
+									</div>
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -562,7 +602,7 @@
 							</div>
 						</div>
 					</div>
-				</div>	
+				</div>
 			</div>
 
 			{{-- Content user teams --}}
@@ -808,9 +848,9 @@
 											@foreach(App\RolInstitucion::getRoles() as $rol)
 												<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 || owner ){ %>
 													<li>
-														<li class="investor <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-entrepreneur' : '' %>">
+														<li class="<%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-rol-{{ $rol->codigo_rol }}' : '' %>">
 														<span class="circle-entrepreneurship">
-															<i class="mdi {{ $rol->icono_rol ?: 'mdi-checkbox-blank-circle' }}"></i>
+															<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
 														</span>
 														<em>{{ $rol->nombre_rol }}</em>
 													</li>
@@ -853,7 +893,7 @@
 						</div>
 					</div>
 				</div>
-			</div>	
+			</div>
 		</div>
 		<div class="tablet-3 tablet-left columns">
 			<div id="content-contacts-list" class="content-data-list">
@@ -893,12 +933,12 @@
 									{!! Form::close() !!}
 								</div>
 							</div>
-						</div>		
+						</div>
 					</div>
 				</div>
-			</div>	
+			</div>
 		</div>
-	</div>	
+	</div>
 </script>
 
 
@@ -946,7 +986,7 @@
 									<span><%- profesion_usuario %></span>
 								</div>
 							<li>
-						</ul>	
+						</ul>
 					</li>
 					<br>
 					<ul id="buttons-connect-friendship" class="icons-connect right">
@@ -958,6 +998,94 @@
 	@endif
 </script>
 
+
+{{-- User Message template --}}
+<script type="text/template" id="user-message-item-tpl">
+	@if (Auth::check())
+		<div class="row collapse info-user-likes">
+			<div class="small-6 columns">
+				<a href="#" class="data-message" title="Ver mensaje">
+					<ul class="post-user-card">
+						<li>
+							<span class="text-location light-text field-text"><%- asunto_discusion %></span>
+							<span class="text-location light-text field-text"><%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %></span>
+							<span class="text-location light-text field-text"><%- texto_discucion %></span>
+						</li>
+					</ul>
+				</a>
+			</div>
+		</div>
+	@endif
+</script>
+
+
+{{-- post Discussion Message template --}}
+<script type="text/template" id="discussion-message-user-tpl">
+	
+	<div class="content">
+		<div class="row collapse info-user-likes">
+			<div class="small-10 columns">
+				<ul class="post-user-card">
+					<li>
+						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>">
+						</a>
+					</li>
+					<li>
+						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user dark-text">
+							<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
+						</a>
+						<ul class="post-user-data">
+							<li>
+								<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+									<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span> |
+								<% } %>
+								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="name-user dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+								</a>
+							</li>
+							<li>
+								<div id="user-entrepreneurship-container">
+									<div class="content-entrepreneurship-profile">
+										<ul class="list-circles-entrepreneurship">
+											@foreach(App\RolInstitucion::getRoles() as $rol)
+												<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 || owner ){ %>
+													<li>
+														<li class="investor <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-entrepreneur' : '' %>">
+														<span class="circle-entrepreneurship">
+															<i class="mdi {{ $rol->icono_rol ?: 'mdi-checkbox-blank-circle' }}"></i>
+														</span>
+														<em>{{ $rol->nombre_rol }}</em>
+													</li>
+												<% } %>
+											@endforeach
+										</ul>
+										<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+									</div>
+									<span><%- profesion_usuario %></span>
+								</div>
+							<li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+		</div>
+		<hr>
+		<span class="text-location light-text field-text"><%- texto_discucion %></span>
+		<br>
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-course') ) !!}
+			<div class="textarea-post-discussion clearfix">
+				<textarea placeholder="Escribe tu mensaje" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
+				<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+				<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Enviar</button>
+			</div>
+			<input type="hidden" name="codigo_discucion" value="<%= codigo_discucion %>" />
+		{!! Form::close() !!}
+		@include('public.noresults', ['message' => 'No hay discusiones'])
+		<section id="discussion-posts-wrap" class="">
+			{{-- Render Tasks template --}}
+		</section>
+	</div>
+</script>
 
 {{-- Templates for user wall --}}
 
@@ -974,7 +1102,7 @@
 <script type="text/template" id="education-item-user-tpl">
 	<em><%- nombre_nivel_educacion %></em>
 	<em><%- disciplina %></em>
-	
+
 	<a href="#" title="Borrar" class="close remove-education">&#215;</a>
 </script>
 

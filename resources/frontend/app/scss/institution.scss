@@ -4,6 +4,8 @@ $background-header: #000 !default;
 $color-active-header: #FFF500 !default;
 $color-body: #FFF !default;
 $background-body: #000 !default;
+$roles: () !default;
+$color-roles: () !default;
 
 /**
 * Global
@@ -61,7 +63,10 @@ $background-body: #000 !default;
 	@extend %inst-bgcolor-body-active;
 }
 
-form{
+// ======================
+// forms overwrite styles
+// ======================
+form {
 	label{
 		color: #{$background-body};
 	}
@@ -98,6 +103,66 @@ form{
 								@extend %inst-color-body;
 							}
 						}
+					}
+				}
+			}
+		}
+	}
+
+	input[type="radio"], input[type="checkbox"] {
+		&.role-check {
+
+			@if variable-exists($roles) {
+				
+				@each $rol in $roles {
+					&.rol-type-#{$rol} {
+						$color-rol: nth($roles-color, index($roles, $rol));
+			
+						@if $color-rol != null {
+							+ label {
+								color: $color-rol;
+
+								.circle-role {
+									color: $color-rol;
+									background-color: transparent;
+									border-color: $color-rol;
+								}
+							}
+
+							&:checked + label, + label:hover {
+								.circle-role {
+									color: white;
+									background-color: $color-rol;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+// ==================
+// list global styles
+// ==================
+
+// user entrepreneurship
+ul.list-circles-entrepreneurship {
+	> li {
+		@if variable-exists($roles) {
+
+			@each $rol in $roles {
+				$color-rol: nth($roles-color, index($roles, $rol));
+
+				&.rol-type-#{$rol} {
+					&.is-rol-#{$rol}, &:hover {
+
+						.circle-entrepreneurship {
+							color: white;
+							background-color: $color-rol;
+						}
+						color: $color-rol;
 					}
 				}
 			}

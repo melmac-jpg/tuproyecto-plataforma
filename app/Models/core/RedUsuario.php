@@ -97,12 +97,12 @@ class RedUsuario extends Model {
  		}
 
  		if(Input::has('rol')) {
-	      	$query->leftjoin('core.rol_usuario_institucion', function($join) {
-				$join->on('rol_usuario_institucion.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
-					  ->where('rol_usuario_institucion.codigo_rol_comunidad', '=', Input::get('rol'))
-					  ->where('rol_usuario_institucion.codigo_estado', '=', Estado::getState('active'));
-	        });	
-	      	$query->join('core.rol_institucion', 'rol_usuario_institucion.codigo_rol_comunidad', '=', 'rol_institucion.codigo_rol_comunidad');
+	   //    	$query->leftjoin('core.rol_usuario_institucion', function($join) {
+				// $join->on('rol_usuario_institucion.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+				// 	  ->where('rol_usuario_institucion.codigo_rol_comunidad', '=', Input::get('rol'))
+				// 	  ->where('rol_usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+	   //      });	
+	   //    	$query->join('core.rol_institucion', 'rol_usuario_institucion.codigo_rol_comunidad', '=', 'rol_institucion.codigo_rol_comunidad');
 	    } 
 
 	    if(Input::has('username')) {
