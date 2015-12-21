@@ -34,20 +34,24 @@
 					<section class="top-bar-section">
 						<!-- Left Nav Section -->
 						<ul class="left">
-							@if(App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('landing')))
-								<li>{!! link_to_route('aprende.index', Lang::get('learn.learn')) !!}</li>
+							{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
+							@if($item instanceof App\MenuInstitucion)
+								<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
+							@endif							
+
+							{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
+							@if($item instanceof App\MenuInstitucion)
+								<li>{!! link_to_route('blog.index', $item->nombre_item_menu) !!}</li>
 							@endif
 
-							@if(App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('landing')))
-								<li>{!! link_to_route('blog.index', Lang::get('header.inspirate')) !!}</li>
+							{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
+							@if($item instanceof App\MenuInstitucion)
+								<li>{!! link_to_route('foro.index', $item->nombre_item_menu) !!}</li>
 							@endif
 
-							@if(App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('landing')))
-								<li>{!! link_to_route('foro.index', Lang::get('forum.forum')) !!}</li>
-							@endif
-
-							@if(App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('landing')))
-								<li>{!! link_to_route('calendario.index', Lang::choice('event.event', 0)) !!}</li>
+							{{--*/ $item = App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')); /*--}}
+							@if($item instanceof App\MenuInstitucion)
+								<li>{!! link_to_route('calendario.index', $item->nombre_item_menu) !!}</li>
 							@endif
 						</ul>
 
@@ -131,22 +135,25 @@
 				<div class="md-wrapper">
 					<nav class="menu-nav-bottom">
 						<ul class="list-menu-bottom text-center">
-							@if(App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('landing')))
-								<li>{!! link_to_route('aprende.index', Lang::get('learn.learn')) !!}</li>
+							{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
+							@if($item instanceof App\MenuInstitucion)
+								<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
+							@endif							
+
+							{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
+							@if($item instanceof App\MenuInstitucion)
+								<li>{!! link_to_route('blog.index', $item->nombre_item_menu) !!}</li>
 							@endif
 
-							@if(App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('landing')))
-								<li>{!! link_to_route('blog.index', Lang::get('header.inspirate')) !!}</li>
+							{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
+							@if($item instanceof App\MenuInstitucion)
+								<li>{!! link_to_route('foro.index', $item->nombre_item_menu) !!}</li>
 							@endif
 
-							@if(App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('landing')))
-								<li>{!! link_to_route('foro.index', Lang::get('forum.forum')) !!}</li>
+							{{--*/ $item = App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')); /*--}}
+							@if($item instanceof App\MenuInstitucion)
+								<li>{!! link_to_route('calendario.index', $item->nombre_item_menu) !!}</li>
 							@endif
-
-							@if(App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('landing')))
-								<li>{!! link_to_route('calendario.index', Lang::choice('event.event', 0)) !!}</li>
-							@endif
-							<li>{!! link_to_route('terminos', Lang::get('app.terms')) !!}</li>
 						</ul>
 					</nav>
 				</div>

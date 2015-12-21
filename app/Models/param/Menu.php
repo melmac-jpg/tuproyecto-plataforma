@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use Cache;
+use Cache, DB;
 
 class Menu extends Model {
 
@@ -26,21 +26,23 @@ class Menu extends Model {
 
         return Cache::rememberForever($cache, function() use($type) {
             $query = MenuInstitucion::query();
-            $query->select('menu_institucion.codigo_modulo');
-			$query->join('param.menu', 'menu_institucion.codigo_menu', '=', 'menu.codigo_menu');
+            $query->select('menu_institucion.codigo_modulo', DB::raw('COALESCE(menu_institucion.nombre_item_menu, modulo.nombre_modulo) as nombre_item_menu'));
+            $query->join('param.menu', 'menu_institucion.codigo_menu', '=', 'menu.codigo_menu');
+			$query->join('seguridad.modulo', 'menu_institucion.codigo_modulo', '=', 'modulo.codigo_modulo');
     		$query->where('menu_institucion.codigo_estado', Estado::getState('active'));
     		$query->where('menu_institucion.codigo_institucion', RegistroSesion::getInstitution());
     		$query->where('menu.codigo_tipo_menu', $type);
             $query->orderby('codigo_modulo','asc');
-            return $query->lists('codigo_modulo')->toArray();      
+            return $query->get();      
         });
 	}
 
     public static function has($module, $type) {
         $options = Menu::getOptionsMenu($type);
-        if(is_array($options) && count($options) > 0 && in_array($module, $options)){
-            return true;    
-        }
+
+        if($options->contains('codigo_modulo', $module)){
+            return $options->where('codigo_modulo', $module)->first();
+        } 
         return false;   
     }
 }
