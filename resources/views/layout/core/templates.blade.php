@@ -518,7 +518,7 @@
 	@if (Auth::check())
 		<% if( !owner && !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
 			<% if(state_friendship == 'friend'){ %>
-				<!-- <li>
+				<li>
 					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow hide-friendship-user"  area-title="Eliminar Contacto">
 						Eliminar Contacto
 						<i class="mdi mdi-account-remove mdi-21"></i>
@@ -526,12 +526,12 @@
 					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow message-friendship-user"  area-title="Enviar un Mensaje">
 						Enviar un Mensaje 
 						<i class="mdi mdi-email mdi-21"></i>
-					</a> -->
+					</a>
 				</li> 
 			<% }else if(state_friendship == 'waiting_answer'){ %>
-				<!-- <li><p>Solicitud enviadad</p></li> -->
+				<li><p>Solicitud enviadad</p></li>
 			<% }else if(state_friendship == 'pending_confirm'){ %>
-				<!-- <li>
+				<li>
 					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow cancel-network-user"  area-title="Eliminar Solicitud">
 						Eliminar Solicitud
 						<i class="mdi mdi-account-off mdi-21"></i>
@@ -540,9 +540,9 @@
 						Aceptar Contacto
 						<i class="mdi mdi-account-check mdi-21"></i>
 					</a>
-				</li>  -->
+				</li> 
 			<% }else{ %>
-				<!-- <li><a href="#" title="" class="icon-circle purple-blue medium network-user"><i class="mdi mdi-account-plus mdi-21"></i></a></li> -->
+				<li><a href="#" title="" class="icon-circle purple-blue medium network-user"><i class="mdi mdi-account-plus mdi-21"></i></a></li>
 			<% }%>
 		<% } %>		
 	@endif

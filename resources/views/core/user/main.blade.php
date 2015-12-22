@@ -144,9 +144,9 @@
 							<li class="tab-title <%- tab=='proyectos' ? 'active' : '' %>">
 								<a href="#user-projects" title="Emprendimientos" class="get-projects-user">Emprendimientos</a>
 							</li>
-							<!-- <li class="tab-title  <%- tab=='contactos' ? 'active' : '' %>">
+							<li class="tab-title  <%- tab=='contactos' ? 'active' : '' %>">
 								<a href="#user-contacts" title="Contactos" class="get-contacts-user">Contactos</a>
-							</li> -->
+							</li>
 						@endif
 						<% if(owner){ %>
 							<!-- <li class="tab-title <%- tab=='grupos' ? 'active' : '' %>">
