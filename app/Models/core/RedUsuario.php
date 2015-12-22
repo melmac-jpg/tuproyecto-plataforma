@@ -36,7 +36,7 @@ class RedUsuario extends Model {
    	{
 		$networkUsers = [];
 		$query = Usuario::query();
-		$query->select('nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', 'invitation.seg_codigo_usuario as codigo_usuario', 'invitation.codigo_usuario as seg_codigo_usuario',
+		$query->select('nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', 'invitation.seg_codigo_usuario as codigo_usuario',
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship'))
 		);	
 
@@ -133,8 +133,6 @@ class RedUsuario extends Model {
    	{
 		$object = new \stdClass();
 		$object->seg_codigo_usuario = TuProyecto::encryptSrcParams([$userNetwork->seg_codigo_usuario]);
-		$object->codigo_usuario = TuProyecto::encryptSrcParams([$userNetwork->codigo_usuario]);
-
 		$object->nombre_usuario = $userNetwork->nombre_usuario;
 		$object->primer_apellido_usuario = $userNetwork->primer_apellido_usuario;
 		$object->segundo_apellido_usuario = $userNetwork->segundo_apellido_usuario;
@@ -147,7 +145,7 @@ class RedUsuario extends Model {
 		$object->rol_usuario_institucion = $userNetwork->rol_usuario_institucion;
 		$object->state_friendship = $userNetwork->state_friendship;
 
-		$object->owner = Auth::user()->codigo_usuario == $userNetwork->codigo_usuario ? true : false;
+		$object->owner = Auth::user()->codigo_usuario == $userNetwork->seg_codigo_usuario ? true : false;
 		$object->srcparams = TuProyecto::encryptSrcParams([$userNetwork->codigo_usuario]);
 		return $object;
    	}
