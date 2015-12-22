@@ -519,7 +519,7 @@
 	@if (Auth::check())
 		<% if( !owner && !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
 			<% if(state_friendship == 'friend'){ %>
-				<li>
+				<!-- <li>
 					<a class="btn-friendship button small sky-blue bold-btn expand radius btn-lowerc btn-shadow" data-dropdown="drop-opts-friendship" aria-controls="drop-opts-friendship" data-options="is_hover:true;">
 						<i class="icon-btn mdi mdi-account-check mdi-21 vcenter"></i>
 						Ya es tu contacto
@@ -532,16 +532,16 @@
 							<a href="#" class="message-friendship-user">Enviar un Mensaje<i class="mdi mdi-email mdi-24 vcenter"></i></a>
 						</li>
 					</ul>
-				</li>
+				</li> -->
 			<% }else if(state_friendship == 'waiting_answer'){ %>
-				<li>
+				<!-- <li>
 					<a class="btn-friendship button white disabled expand xsmall btn-lowerc bold-btn radius btn-shadow">
 						<i class="icon-btn mdi mdi-clock mdi-21 vcenter"></i>
 						Esperando aceptación
 					</a>
-				</li>
+				</li> -->
 			<% }else if(state_friendship == 'pending_confirm'){ %>
-				<li>
+				<!-- <li>
 
 					<a class="btn-friendship button small sky-blue bold-btn expand radius btn-lowerc btn-shadow" data-dropdown="drop-pending-friendship" aria-controls="drop-pending-friendship" data-options="is_hover:true;">
 						<i class="icon-btn mdi mdi-account-plus mdi-21 vcenter"></i>
@@ -555,14 +555,14 @@
 							<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Eliminar solicitud<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
 						</li>
 					</ul>
-				</li>
+				</li> -->
 			<% }else{ %>
-				<li>
+				<!-- <li>
 					<a href="#" class="btn-friendship button sky-blue expand xsmall btn-lowerc bold-btn radius btn-shadow network-user">
 						<i class="icon-btn mdi mdi-account-plus mdi-21 vcenter"></i>
 						Agregar a amigos
 					</a>
-				</li>
+				</li> -->
 			<% }%>
 		<% } %>
 	@endif

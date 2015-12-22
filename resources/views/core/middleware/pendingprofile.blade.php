@@ -91,7 +91,7 @@
 										<ul class="check-role-entrepreneurship small-block-grid-3">
 											@foreach(App\RolInstitucion::getRoles() as $rol)
 												<li>
-													{!! Form::checkbox("rol_$rol->codigo_rol", $rol->codigo_rol, in_array($rol->codigo_rol, json_decode($userInstitution->rol_usuario_institucion)) ? 'checked="checked"' : '', array(
+													{!! Form::checkbox("rol_$rol->codigo_rol", $rol->codigo_rol, in_array($rol->codigo_rol, $userInstitution->rol_usuario_institucion ? json_decode($userInstitution->rol_usuario_institucion) : []) ? 'checked="checked"' : '', array(
 														'id' => "rol_$rol->codigo_rol",
 														'class' => "role-check rol-type-$rol->codigo_rol",
 														'data-abide-validator' => 'onChecked',
