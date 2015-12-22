@@ -211,29 +211,31 @@ app || (app = {});
 
                     this.$wrapperPendingFriendship.css('display', 'none');
 
-                    // instance of Pending Friendship view
-                    this.pendingFriendshipListView = new app.PendingFriendshipListView({
-                        el: this.$wrapperPendingFriendship,
-                        collection: this.pendingFriendshipList,
-                        parameters: {
-                            'userprofile': this.model.get('codigo_usuario'),
-                            'owner': this.model.get('owner'),
-                            'srcparams-user': this.model.get('srcparams'),
-                            'state_friendship': this.model.get('state_friendship')
-                        }
-                    });
+                    if( this.model.get('owner') ) { 
 
-                    // instance of user messages view
-                    this.userMessageListView = new app.UserMessageListView({
-                        el: this.$wrapperUserMessage,
-                        collection: this.userDiscussionList,
-                        parameters: {
-                            'userprofile': this.model.get('codigo_usuario'),
-                            'owner': this.model.get('owner'),
-                            'srcparams-user': this.model.get('srcparams')
-                        }
-                    });
+                        // instance of Pending Friendship view
+                        this.pendingFriendshipListView = new app.PendingFriendshipListView({
+                            el: this.$wrapperPendingFriendship,
+                            collection: this.pendingFriendshipList,
+                            parameters: {
+                                'userprofile': this.model.get('codigo_usuario'),
+                                'owner': this.model.get('owner'),
+                                'srcparams-user': this.model.get('srcparams'),
+                                'state_friendship': this.model.get('state_friendship')
+                            }
+                        });
 
+                        // instance of user messages view
+                        this.userMessageListView = new app.UserMessageListView({
+                            el: this.$wrapperUserMessage,
+                            collection: this.userDiscussionList,
+                            parameters: {
+                                'userprofile': this.model.get('codigo_usuario'),
+                                'owner': this.model.get('owner'),
+                                'srcparams-user': this.model.get('srcparams')
+                            }
+                        });
+                    }
                 }
             }
 
