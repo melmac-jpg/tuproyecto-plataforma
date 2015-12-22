@@ -4,6 +4,7 @@
 // ------------------
 
 // Styles for dropdown base
+// ------------------------
 .md-dropdown {
   @include dropdown-container (
     $content: content,
@@ -45,6 +46,7 @@
 }
 
 // Styles for notification dropdown
+// --------------------------------
 .notification-layer-dropdown {
 
 	@include dropdown-container (
@@ -127,7 +129,6 @@
 		}
 	}
 }
-
 .has-dropdown {
 	.notification-layer-dropdown {
 		top: auto !important;
@@ -146,6 +147,7 @@
 }
 
 // Style for plus create
+// ---------------------
 .drop-plus-create {
 	position: absolute;
 	right: 0px;
@@ -236,4 +238,73 @@
 			}
 		}
 	}
+}
+
+.friendship-dropdown {
+	@include dropdown-container (
+    $content: list,
+    $triangle: bottom
+  );
+
+  &.drop-#{$opposite-direction} {
+    @include dropdown-container(list, #{$default-float});
+  }
+
+  &.drop-#{$default-float} {
+    @include dropdown-container(list, #{$opposite-direction});
+  }
+
+  &.drop-top {
+    @include dropdown-container(list, top);
+  }
+  width: auto !important;
+  min-width: 100% !important;
+  right: 0 !important;
+  padding: {
+  	top: $f-dropdown-content-padding / 2;
+  	bottom: $f-dropdown-content-padding / 2;
+  };
+	
+  @include box-shadow(0px 0px 14px $iron);
+
+  &.radius {
+  	@include radius($global-radius);
+  }
+
+
+	li {
+		@include dropdown-style;
+
+		a {
+			color: $jumbo;
+			padding: rem-calc(10 20);
+			&:hover, &:focus {
+				color: $sky-blue;
+				text-decoration: none;
+			}
+
+			i {
+				margin: {
+					left: rem-calc(20);
+				}
+			}
+		}
+	}
+
+  // You can also put custom content in these dropdowns
+  &.content { @include dropdown-container(content, $triangle:false); }
+
+  // Sizes
+  &.tiny    { max-width: 200px; }
+  &.small   { max-width: 300px; }
+  &.medium  { max-width: 500px; }
+  &.large   { max-width: 800px; }
+  &.mega    {
+    width:100%!important;
+    max-width:100%!important;
+
+    &.open{
+      left:0!important;
+    }
+  }
 }

@@ -14,12 +14,23 @@ $box-shadow-browse-item: $box-shadow-item !default;
 //
 // @mixins
 //
+
+// 
+// list base styles
+// @param $padding
+// @param $padding-item
+// 
 @mixin browse-list-base( $padding: $padding-browse-list, $padding-item: $padding-browse-item ) {
 
 	padding: $padding;
 	@include redefine-padding-gb( $padding-item );
 }
 
+// 
+// list item base styles
+// @param $bg
+// @param $box-shadow
+// 
 @mixin browse-item-base( $bg: $bg-browse-item, $box-shadow: $box-shadow-browse-item ){
 	float: left;
 	width: 100%;
@@ -27,11 +38,15 @@ $box-shadow-browse-item: $box-shadow-item !default;
 	@include box-shadow($box-shadow);
 }
 
+// 
+// list grid base styles
+// @param $width-tb
+// 
 @mixin base-list-grid($width-tb:100%) {
 	width: $width-tb;
 	display: table;
 	list-style: outside none none;
-	margin: 0px;
+	margin: 0;
 
 	> li {
 		display: table-cell;
@@ -671,40 +686,5 @@ ul.list-circles-entrepreneurship {
       @include icon-circle( $color: $white, $bgcolor: $gainsboro );
     }
     color: $gainsboro;
-
-    &.investor {
-
-      &.is-entrepreneur, &:hover {
-
-        .circle-entrepreneurship {
-          @include icon-circle( $color: $white, $bgcolor: $color-investor );
-        }
-
-        color: $color-investor;
-      }
-    }
-
-    &.entrepreneur {
-
-      &.is-entrepreneur, &:hover {
-
-        .circle-entrepreneurship {
-            @include icon-circle( $color: $white, $bgcolor: $color-entrepreneur );
-        }
-
-        color: $color-entrepreneur;
-      }
-    }
-
-    &.mentor {
-
-      &.is-entrepreneur, &:hover {
-        .circle-entrepreneurship {
-            @include icon-circle( $color: $white, $bgcolor: $color-mentor );
-        }
-        
-        color: $color-mentor;
-      }
-    }
   }
 }

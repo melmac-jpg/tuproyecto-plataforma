@@ -129,7 +129,12 @@
 	{{-- submenu tabs profile--}}
 	<div id="profile-submenu-nav">
 		<div class="row">
-			<div class="small-8 small-offset-2 columns">
+			<div class="small-2 columns">
+				<ul id="buttons-connect-user" class="stages-friendship-user left">
+					{{-- Render buttoms follows --}}
+				</ul>
+			</div>
+			<div class="small-10 columns">
 				<div id="user-submenu-filter">
 					<ul class="tabs-navigation" data-tab>
 						@if (Auth::check())
@@ -146,7 +151,7 @@
 							</li>
 							<!-- <li class="tab-title  <%- tab=='contactos' ? 'active' : '' %>">
 								<a href="#user-contacts" title="Contactos" class="get-contacts-user">Contactos</a>
-							</li> -->
+							</li> --> 
 						@endif
 						<% if(owner){ %>
 							<!-- <li class="tab-title <%- tab=='grupos' ? 'active' : '' %>">
@@ -164,11 +169,6 @@
 						<% } %>
 					</ul>
 				</div>
-			</div>
-			<div class="small-2 columns">
-				<ul id="buttons-connect-user" class="icons-connect right">
-					{{-- Render buttoms follows --}}
-				</ul>
 			</div>
 		</div>
 	</div>

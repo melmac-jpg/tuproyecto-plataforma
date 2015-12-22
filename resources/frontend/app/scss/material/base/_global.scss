@@ -1115,3 +1115,26 @@ a.content-close{
 		}
 	}
 }
+
+// stages of connect users
+ul.stages-friendship-user {
+	list-style: outside none none;
+	width: 100%;
+	margin: 0;
+
+  > li {
+  	float: left;
+  	width: 100%;
+
+  	.btn-friendship {
+			margin: {
+				top: rem-calc(10);
+				bottom: 0;
+			}
+			padding: {
+				top: rem-calc(5);
+				bottom: rem-calc(5);
+			}
+  	}
+  }
+}

@@ -42,13 +42,13 @@
 
 		// vertical position for icons
 		&.vtop {
-			vertical-align: top; 
+			vertical-align: top !important; 
 		}
 		&.vcenter {
-			vertical-align: middle;
+			vertical-align: middle !important;
 		}
 		&.vbottom {
-			vertical-align: bottom;
+			vertical-align: bottom !important;
 		}
 
 		// customize color for icons
