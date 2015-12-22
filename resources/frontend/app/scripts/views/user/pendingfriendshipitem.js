@@ -11,8 +11,7 @@ app || (app = {});
 
     app.PendingFriendshipItemView = Backbone.View.extend({
 
-        // tagName: 'article',
-        className: 'wall-post-box',
+        tagName: 'li',
         template: _.template( ($('#pending-friendship-item-tpl').html() || '') ),
         events: {
            'click .contacts-user-hide': 'onHide'
