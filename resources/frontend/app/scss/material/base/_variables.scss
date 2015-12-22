@@ -8,7 +8,6 @@
 // 4. Images
 // 5. Forms
 // 6. box, panel & block
-// 7. buttons
 // Institutions variables custom
 
 // =================================
@@ -101,7 +100,7 @@ $color-investor:  #727272 !default;
 $color-entrepreneur:  #FF9100 !default;
 $color-mentor:  #40BFFF !default;
 
-// ===========
+// ==========
 // 2. Fonts
 // ==========
 $font-family-sanfrancisco: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif !default;
@@ -129,9 +128,9 @@ $fontsize-icon-alert: 28px !default;
 $color-icon-alert: #876d00 !default; //#685400
 $bgcolor-icon-alert: $white !default;
 
-// ==========
+// ===========
 // 4. Images
-// ==========
+// ===========
 $sprite-tuproyecto: image-url('sprite-css-tuproyecto-tmp.png') !default;
 
 // ==========
@@ -139,16 +138,11 @@ $sprite-tuproyecto: image-url('sprite-css-tuproyecto-tmp.png') !default;
 // ==========
 $form-small-text: #7F8080 !default;
 
-// ========
+// =====================
 // 6. box, panel & block
-// ========
+// =====================
 $box-shadow-item: 1px 1px 5px $iron !default;
 
-// =============
-// 7. buttons
-// =============
-$box-shadow-button: 0px 2px 4px $iron !default;
-$box-shadow-button-active: 0px 1px 4px $gainsboro !default;
 
 // =================================
 // Institutions variables custom

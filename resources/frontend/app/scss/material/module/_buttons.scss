@@ -2,6 +2,13 @@
 // @frontend @krobing
 // Styles for buttons
 // ----------------------
+
+// 
+// Variables
+// 
+$box-shadow-button: 1px 2px 4px $iron !default;
+$box-shadow-button-active: 0px 1px 4px $gainsboro !default;
+
 button, .button {
 	text-transform: uppercase;
 	text-decoration: none;
@@ -16,9 +23,9 @@ button, .button {
 	}
 
 	// button forn weights
-  &.btn-bold, &.bold-btn {
-    font-weight: $font-weight-bold !important;
-  }
+	&.btn-bold, &.bold-btn {
+		font-weight: $font-weight-bold !important;
+	}
 	
 	&.sky-blue { @include button-style($bg:$sky-blue, $bg-hover:$sky-blue-button-bg-hover, $border-color:$sky-blue-button-border-color); }
 
@@ -79,6 +86,7 @@ button, .button {
 	&.xtiny { @include button-size($padding:$button-xtny); font-size: $button-font-xtny; }
 	&.xsmall { @include button-size($padding:$button-xsml); font-size: $button-font-xsml; }
 	&.xmedium { @include button-size($padding:$button-xmed); font-size: $button-font-xmed; }
+	&.expand { @include button-size($padding:null,$full-width:true); }
 	
 	// button shadow
 	&.btn-shadow {
@@ -93,8 +101,8 @@ button, .button {
 		}
 	}
 
-  i.icon-btn {
-    vertical-align: top;
+  .icon-btn {
+    vertical-align: middle;
     font-size: 1.4em;
     margin: {
       right: rem-calc(5);

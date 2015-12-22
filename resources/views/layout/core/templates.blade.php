@@ -513,45 +513,65 @@
 		{!! Form::close() !!}
 	</div>
 </script>
+
 {{-- section Buttons Friendship --}}
 <script type="text/template" id="buttons-friendly-user-tpl">
 	@if (Auth::check())
 		<% if( !owner && !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
 			<% if(state_friendship == 'friend'){ %>
 				<li>
-					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow hide-friendship-user"  area-title="Eliminar Contacto">
-						Eliminar Contacto
-						<i class="mdi mdi-account-remove mdi-21"></i>
+					<a class="btn-friendship button small sky-blue bold-btn expand radius btn-lowerc btn-shadow" data-dropdown="drop-opts-friendship" aria-controls="drop-opts-friendship" data-options="is_hover:true;">
+						<i class="icon-btn mdi mdi-account-check mdi-21 vcenter"></i>
+						Ya es tu contacto
 					</a>
-					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow message-friendship-user"  area-title="Enviar un Mensaje">
-						Enviar un Mensaje 
-						<i class="mdi mdi-email mdi-21"></i>
-					</a>
-				</li> 
+					<ul id="drop-opts-friendship" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+						<li>
+							<a href="#" class="hide-friendship-user">Eliminar Contacto<i class="mdi mdi-account-remove mdi-24 vcenter"></i></a>
+						</li>
+						<li>
+							<a href="#" class="message-friendship-user">Enviar un Mensaje<i class="mdi mdi-email mdi-24 vcenter"></i></a>
+						</li>
+					</ul>
+				</li>
 			<% }else if(state_friendship == 'waiting_answer'){ %>
-				<li><p>Solicitud enviadad</p></li>
+				<li>
+					<a class="btn-friendship button white disabled expand xsmall btn-lowerc bold-btn radius btn-shadow">
+						<i class="icon-btn mdi mdi-clock mdi-21 vcenter"></i>
+						Esperando aceptación
+					</a>
+				</li>
 			<% }else if(state_friendship == 'pending_confirm'){ %>
 				<li>
-					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow cancel-network-user"  area-title="Eliminar Solicitud">
-						Eliminar Solicitud
-						<i class="mdi mdi-account-off mdi-21"></i>
+
+					<a class="btn-friendship button small sky-blue bold-btn expand radius btn-lowerc btn-shadow" data-dropdown="drop-pending-friendship" aria-controls="drop-pending-friendship" data-options="is_hover:true;">
+						<i class="icon-btn mdi mdi-account-plus mdi-21 vcenter"></i>
+						Responder solicitud
 					</a>
-					<a href="#" title="" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow network-user"  area-title="Aceptar Contacto">
-						Aceptar Contacto
-						<i class="mdi mdi-account-check mdi-21"></i>
-					</a>
-				</li> 
+					<ul id="drop-pending-friendship" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+						<li>
+							<a href="#" class="network-user" area-title="Aceptar Contacto">Aceptar contacto<i class="mdi mdi-account-check mdi-24 vcenter"></i></a>
+						</li>
+						<li>
+							<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Eliminar solicitud<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
+						</li>
+					</ul>
+				</li>
 			<% }else{ %>
-				<li><a href="#" title="" class="icon-circle purple-blue medium network-user"><i class="mdi mdi-account-plus mdi-21"></i></a></li>
+				<li>
+					<a href="#" class="btn-friendship button sky-blue expand xsmall btn-lowerc bold-btn radius btn-shadow network-user">
+						<i class="icon-btn mdi mdi-account-plus mdi-21 vcenter"></i>
+						Agregar a amigos
+					</a>
+				</li>
 			<% }%>
-		<% } %>		
+		<% } %>
 	@endif
-</script> 
+</script>
 
 {{-- form message contact --}}
 <script type="text/template" id="user-message-contact-tpl">
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-message-contact')) !!}
-		
+
 		<div class="row">
 			<div class="columns small-2">
 				<p>Asunto</p>
@@ -569,7 +589,7 @@
 			</div>
 		</div>
 		<div class="row">
-			
+
 			<div class="columns small-5 right">
 				{!! Form::submit('Enviar', array('class' => 'button tiny sky-blue btn-shadow radius expand')) !!}
 			</div>

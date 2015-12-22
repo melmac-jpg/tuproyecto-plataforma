@@ -24,4 +24,11 @@ class Rol extends Model {
 			default: return 'Not role identified';
 		endswitch;
     }
+
+    public static function getType($type) {
+    	switch ($type) :
+		    case 'community': return 1;
+		    case 'platform': return 2;
+		endswitch;
+    }
 }
