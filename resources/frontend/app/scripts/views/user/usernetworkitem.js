@@ -11,8 +11,7 @@ app || (app = {});
 
     app.UserNetworkItemView = Backbone.View.extend({
 
-        // tagName: 'article',
-        className: 'wall-post-box',
+        tagName: 'li',
         template: _.template( ($('#user-network-item-tpl').html() || '') ),
         events: {
            'click .contacts-user-hide': 'onHide'

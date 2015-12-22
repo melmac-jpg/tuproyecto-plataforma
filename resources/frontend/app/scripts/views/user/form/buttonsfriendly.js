@@ -35,7 +35,9 @@ app || (app = {});
             this.confirmHide = new app.UserContactConfirmHideView({
                 model:this.model,
                 parameters: {
-                    'srcparams-user': this.parameters['srcparams-user']
+                    'srcparams-user': this.parameters['srcparams-user'],
+                    'state_friendship': this.parameters['state_friendship']
+
                 } 
             });
 
@@ -49,8 +51,8 @@ app || (app = {});
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
-                   
             this.model.set({'seg_codigo_usuario': this.parameters['srcparams-user'], 'state_friendship' : this.parameters['state_friendship']});
+
         },
 
         /*

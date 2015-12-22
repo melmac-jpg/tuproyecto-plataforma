@@ -129,7 +129,12 @@
 	{{-- submenu tabs profile--}}
 	<div id="profile-submenu-nav">
 		<div class="row">
-			<div class="small-8 small-offset-2 columns">
+			<div class="small-2 columns">
+				<ul id="buttons-connect-user" class="stages-friendship-user left">
+					{{-- Render buttoms follows --}}
+				</ul>
+			</div>
+			<div class="small-10 columns">
 				<div id="user-submenu-filter">
 					<ul class="tabs-navigation" data-tab>
 						@if (Auth::check())
@@ -167,11 +172,6 @@
 						<% } %>
 					</ul>
 				</div>
-			</div>
-			<div class="small-2 columns">
-				<ul id="buttons-connect-user" class="icons-connect right">
-					{{-- Render buttoms follows --}}
-				</ul>
 			</div>
 		</div>
 	</div>
@@ -552,13 +552,12 @@
 											</h5>
 										</div>
 										<div class="row">
-											<div class="small-5 columns">
+											<div class="small-6 columns">
 												@include('public.noresults')
 												<ul id="user-message-wrap" class="data-basic-profile tablet-block-grid-2">
 													{{-- Render contacs list --}}
 												</ul>
 											</div>
-											<div class="small-1 columns"></div>
 											<div class="small-6 columns">
 												@include('public.noresults')
 												<ul id="user-discussion-message-wrap" class="data-basic-profile tablet-block-grid-2">
