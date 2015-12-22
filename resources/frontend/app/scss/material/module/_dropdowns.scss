@@ -241,10 +241,18 @@
 }
 
 .friendship-dropdown {
+	
 	@include dropdown-container (
     $content: list,
-    $triangle: bottom
+    $triangle: false
   );
+
+	&:not(.no-arrow) {
+		@include dropdown-container (
+	    $content: list,
+	    $triangle: bottom
+	  );
+	}
 
   &.drop-#{$opposite-direction} {
     @include dropdown-container(list, #{$default-float});
@@ -259,7 +267,7 @@
   }
   width: auto !important;
   min-width: 100% !important;
-  right: 0 !important;
+  right: auto !important;
   padding: {
   	top: $f-dropdown-content-padding / 2;
   	bottom: $f-dropdown-content-padding / 2;
@@ -271,7 +279,6 @@
   	@include radius($global-radius);
   }
 
-
 	li {
 		@include dropdown-style;
 
@@ -282,6 +289,7 @@
 				color: $sky-blue;
 				text-decoration: none;
 			}
+			white-space: nowrap;
 
 			i {
 				margin: {

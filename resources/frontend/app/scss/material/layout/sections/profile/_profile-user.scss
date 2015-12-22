@@ -82,6 +82,20 @@
       top: rem-calc(20);
     }
   }
+
+	// content user contacts
+  #user-contacts {
+		.link-search-friends {
+			margin: {
+				right: rem-calc(18);
+			}
+			i {
+				margin: {
+					right: rem-calc(7);
+				}
+			}
+		}
+  }
   
   // Panel basic data
   ul.data-basic-profile {
@@ -138,15 +152,9 @@
     }
   }
   
-  // list pending
-  #pending-friendship-wrap, #user-network-wrap {
+  // list pending user and list network user
+  ul#pending-friendship-wrap, ul#user-network-wrap {
     > li {
-      &:first-child {
-        padding: {
-          top: 0;
-        }
-      }
-
       .list-circles-entrepreneurship {
       	> li {
       		&:not(:first-child) {
@@ -158,7 +166,40 @@
       }
     }
   }
+  // list pending user
+  ul#pending-friendship-wrap {
+  	> li {
+      &:first-child {
+        padding: {
+          top: 0;
+        }
+      }
+    }
+  }
+  // list network user
+  ul#user-network-wrap {
+  	@include redefine-padding-gb($padding: rem-calc(0 10 0));
+  	@include hide-last-items-blockgrid;
+  	margin: {
+  		top: rem-calc(10);
+  	}
 
+		> li {
+			.user-network-item {
+				position: relative;
+				padding: rem-calc(12 0);
+				border-bottom: 1px solid $hr-border-color;
+
+				#buttons-contact-friendship {
+					width: auto;
+					position: absolute;
+					top: 0px;
+					right: 0px;
+				}
+			}
+		}
+  }
+	
   ul.pending-user-card, ul.network-user-card {
   	> li {
   		&:not(:last-of-type) {
