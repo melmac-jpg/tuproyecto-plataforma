@@ -11,8 +11,7 @@ app || (app = {});
 
     app.UserItemView = Backbone.View.extend({
 
-        // tagName: 'article',
-        className: 'wall-post-box',
+        tagName: 'li',
         template: _.template( ($('#find-friends-tpl').html() || '') ),
         events: {
            // 'click .contacts-user-hide': 'onHide'

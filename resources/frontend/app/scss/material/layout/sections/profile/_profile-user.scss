@@ -179,7 +179,6 @@
   // list network user
   ul#user-network-wrap {
   	@include redefine-padding-gb($padding: rem-calc(0 10 0));
-  	@include hide-last-items-blockgrid;
   	margin: {
   		top: rem-calc(10);
   	}
