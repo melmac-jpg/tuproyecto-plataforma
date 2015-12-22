@@ -465,6 +465,7 @@
 			{{-- Content user contacts --}}
 			<div class="content <%- tab=='contactos' ? 'active' : '' %>" id="user-contacts">
 
+				<% if(owner) { %>
 				<div id="pending-users-confirm" >
 					<div class="row">
 						<div class="tablet-9 tablet-centered columns">
@@ -479,6 +480,8 @@
 						</div>
 					</div>
 				</div>
+				<% } %>
+
 				<div id="contacts-users-friendship">
 					<div class="row">
 						<div class="tablet-9 tablet-centered columns">
