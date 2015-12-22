@@ -576,7 +576,7 @@
 				<p>Asunto</p>
 			</div>
 			<div class="columns small-10">
-				<input type="text" name="direccion_usuario" value="" placeholder="" required>
+				<input type="text" name="asunto_discusion" id="asunto_discusion" value="" placeholder="" required>
 			</div>
 		</div>
 		<div class="row">
@@ -584,11 +584,11 @@
 				<p>Mensaje</p>
 			</div>
 			<div class="columns small-10">
-				<textarea name="descripcion_solicitud_mentoria" rows="3" required></textarea>
+				<textarea name="texto_discucion" id="texto_discucion" rows="3" required></textarea>
 			</div>
 		</div>
+		<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
 		<div class="row">
-
 			<div class="columns small-5 right">
 				{!! Form::submit('Enviar', array('class' => 'button tiny sky-blue btn-shadow radius expand')) !!}
 			</div>

@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['jQuery, Foundation', 'Backbone', '_', 'Route', 'tagsInput']
 				// }
@@ -144,6 +144,7 @@ module.exports = function(grunt) {
 							'./app/scripts/models/discussionpost.js',
 							'./app/scripts/models/discussioncomment.js',
 							'./app/scripts/models/usernote.js',
+							'./app/scripts/models/userdiscussion.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',
@@ -184,6 +185,7 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/registrationcourses.js',
 							'./app/scripts/collections/usernetworks.js',
 							'./app/scripts/collections/users.js',
+							'./app/scripts/collections/userdiscussions.js',
 							'./app/scripts/views/breadcrumb.js',
 							'./app/scripts/views/paginator.js',
 							'./app/scripts/views/tagcloud.js',
@@ -299,6 +301,9 @@ module.exports = function(grunt) {
 							'./app/scripts/views/user/pendingfriendshiplist.js',
 							'./app/scripts/views/user/pendingfriendshipitem.js',
 							'./app/scripts/views/user/usermessagecontact.js',
+							'./app/scripts/views/user/usermessagelist.js',
+							'./app/scripts/views/user/usermessageitem.js',
+							'./app/scripts/views/user/usermessage.js',
 							'./app/scripts/views/user/form/editprofile.js',
 							'./app/scripts/views/user/form/usereditname.js',
 							'./app/scripts/views/user/form/usereditlocation.js',

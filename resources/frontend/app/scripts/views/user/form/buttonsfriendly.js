@@ -35,10 +35,14 @@ app || (app = {});
             this.confirmHide = new app.UserContactConfirmHideView({
                 model:this.model,
                 parameters: {
-                    'srcparams-user': this.parameters['srcparams-user']
+                    'srcparams-user': this.parameters['srcparams-user'],
+                    'state_friendship': this.parameters['state_friendship']
+
                 } 
             });
 
+            this.userDiscussionModel = new app.UserDiscussionModel();
+        
             this.$modalBase = $('#modal-base-message-tp');
             this.$modalBase.find('.inner-title-modal').html('Mensaje Contacto').attr('area-title');
 
@@ -47,8 +51,8 @@ app || (app = {});
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
-                   
             this.model.set({'seg_codigo_usuario': this.parameters['srcparams-user'], 'state_friendship' : this.parameters['state_friendship']});
+
         },
 
         /*
@@ -58,6 +62,7 @@ app || (app = {});
 
             var attributes = this.model.toJSON();       
             attributes.owner = this.parameters['owner'];
+            attributes.type_action = this.parameters['type_action'];
             this.$el.html( this.template(attributes) );
 
             return this;
@@ -141,11 +146,14 @@ app || (app = {});
             if( e !== undefined)
                 e.preventDefault();
                 
-            var messageContact = new app.UserMessageContactView( {model:this.model} );
+            var messageContact = new app.UserMessageContactView({
+                model:this.userDiscussionModel,
+                parameters: {
+                    'user': this.parameters['srcparams-user']
+                } 
+            });
 
             this.$modalBase.find('.content-modal').html( messageContact.render().el );
-            messageContact.ready();
-
             this.$modalBase.foundation('reveal', 'open');
         }
     });

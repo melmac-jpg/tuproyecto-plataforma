@@ -16,7 +16,7 @@ app || (app = {});
             'submit #form-message-contact': 'onStore'
         },
         parameters: {
-            listComments: {}
+            user: ''
         },
 
         /**
@@ -25,6 +25,7 @@ app || (app = {});
         initialize: function(opts){
 
             _.extend(this.parameters, opts.parameters);
+
             //Init Attributes
             this.$modalBase = $('#modal-base-message-tp');
             this.configAlert = {
@@ -35,8 +36,10 @@ app || (app = {});
             };
 
             // Events Listener
+            this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, "request", this.loadSpinner );
             this.listenTo( this.model, "sync", this.responseServer );
+
         },
 
         /*
@@ -45,10 +48,7 @@ app || (app = {});
         render: function(){
 
             var attributes = {};
-            // attributes.codigo_usuario = this.codigo_usuario;
-            // attributes.type = this.type;
-            // attributes.codigo_proyecto = this.codigo_proyecto;
-            // attributes.nombre_proyecto = this.nombre_proyecto;
+            attributes.codigo_usuario = this.parameters['user'];
 
             this.$el.html( this.template(attributes) );
 
@@ -62,19 +62,6 @@ app || (app = {});
         },
 
         /**
-        * fires libraries js
-        */
-        ready: function () {
-            // trigger libraries
-            if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
-            }
-
-            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
-                window.initComponent.chosenTrigger();
-        },
-
-        /**
         * Event for create request mentory
         */
         onStore: function (e) {
@@ -82,7 +69,7 @@ app || (app = {});
 
             var data = window.Misc.formToJson( e.target );
 
-            this.model.save( data, {patch: true} );
+            this.model.save( data, {patch: true, wait:true} );
 
             this.$formCreate.find(':submit').addClass('disabled');
         },
@@ -135,8 +122,6 @@ app || (app = {});
                         if( re.success && re.success !== undefined ){
 
                             $formReset[0].reset();
-                            $formReset.find('.chosen-select')
-                                      .trigger("chosen:updated");
 
                         }else if( !re.success && re.success !== undefined ){
 
@@ -148,16 +133,6 @@ app || (app = {});
 
             if( resp.success ){
                 this.$modalBase.foundation('reveal', 'close');
-
-                // if( this.parameters['listComments'].length ) {
-                //     this.parameters['listComments'].each(function(commentMentoringModel) {
-
-                //         if(commentMentoringModel.get('user_comment') == this.model.get('codigo_usuario')  ){
-                //             commentMentoringModel.set('estado_solicitud', this.model.get('codigo_estado'));    
-                //         }
-
-                //     }, this);
-                // }
             }
         }
     });
