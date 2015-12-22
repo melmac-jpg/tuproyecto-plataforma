@@ -482,7 +482,10 @@
 							<div class="content-contacts-list">
 								@include('public.noresults')
 								<div class="panel-info with-title ">
-									<h5 class="title-panel text-left">Tu red de contactos</h5>
+									<h5 class="title-panel text-left">
+										<span class="field-text">Tu red de contactos</span>
+										<a href="<%- Route.route('usuario.index') %>" title="Buscar Amigos" class="text-xmd right"><i class="mdi mdi-account-search mdi-24 vcenter"></i>Buscar más contactos</a>
+									</h5>
 									<div class="section-events-filter">
 										{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
 											<div class="row">
@@ -503,10 +506,9 @@
 												</div>
 											</div>
 										{!! Form::close() !!}
-										<a href="<%- Route.route('usuario.index') %>" title="Buscar Amigos" class="right button small white-skyblue btn-shadow btn-lowerc radius is-hovered"><i class="mdi mdi-plus"> Buscar amigos</i>
 										</a>
 									</div>
-									<ul id="user-network-wrap" class="tablet-block-grid-2 list-separator">
+									<ul id="user-network-wrap" class="tablet-block-grid-2">
 										{{-- Render contacs list --}}
 									</ul>
 								</div>
@@ -714,7 +716,7 @@
 					<li>
 						<ul class="no-bullet">
 							<li>
-								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user dark-text">
+								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
 									<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
 								</a>
 							</li>
@@ -797,7 +799,7 @@
 										<% } %>
 									@endforeach
 								</ul>
-							<li
+							</li>
 						</ul>
 					</li>
 				</ul>
