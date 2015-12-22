@@ -127,10 +127,11 @@ ul.inline-list-items {
 // ---------------------------
 ul.list-icons-browse {
 	margin: 0px;
+	list-style: outside none none;
 
 	> li {
-		list-style: outside none none;
 		display: inline-block;
+		vertical-align: top;
 
     &:not(:first-child) {
       margin: {
@@ -680,7 +681,6 @@ ul.list-circles-entrepreneurship {
         left: rem-calc(15);
       }
     }
-
     
     .circle-entrepreneurship {
       @include icon-circle( $color: $white, $bgcolor: $gainsboro );

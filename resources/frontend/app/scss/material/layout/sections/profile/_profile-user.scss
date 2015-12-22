@@ -137,4 +137,35 @@
       }
     }
   }
+  
+  // list pending
+  #pending-friendship-wrap, #user-network-wrap {
+    > li {
+      &:first-child {
+        padding: {
+          top: 0;
+        }
+      }
+
+      .list-circles-entrepreneurship {
+      	> li {
+      		&:not(:first-child) {
+      			margin: {
+      				left: rem-calc(2);
+      			}
+      		}
+      	}
+      }
+    }
+  }
+
+  ul.pending-user-card, ul.network-user-card {
+  	> li {
+  		&:not(:last-of-type) {
+				padding: {
+					right: rem-calc(15);
+				}
+  		}
+  	}
+  }
 }

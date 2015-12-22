@@ -62,6 +62,7 @@ app || (app = {});
 
             var attributes = this.model.toJSON();       
             attributes.owner = this.parameters['owner'];
+            attributes.type_action = this.parameters['type_action'];
             this.$el.html( this.template(attributes) );
 
             return this;

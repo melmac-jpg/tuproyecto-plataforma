@@ -517,14 +517,14 @@
 {{-- section Buttons Friendship --}}
 <script type="text/template" id="buttons-friendly-user-tpl">
 	@if (Auth::check())
-		<% if( !owner && !_.isUndefined(state_friendship) && !_.isNull(state_friendship) && !ownerfriendship ){ %>
+		<% if( !owner && !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
 			<% if(state_friendship == 'friend'){ %>
 				<li>
-					<a class="btn-friendship button small sky-blue bold-btn expand radius btn-lowerc btn-shadow" data-dropdown="drop-opts-friendship" aria-controls="drop-opts-friendship" data-options="is_hover:true;">
+					<a class="btn-friendship button small sky-blue bold-btn expand radius btn-lowerc btn-shadow" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
 						<i class="icon-btn mdi mdi-account-check mdi-21 vcenter"></i>
 						Ya es tu contacto
 					</a>
-					<ul id="drop-opts-friendship" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+					<ul id="drop-opts-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li>
 							<a href="#" class="hide-friendship-user">Eliminar Contacto<i class="mdi mdi-account-remove mdi-24 vcenter"></i></a>
 						</li>
@@ -542,12 +542,11 @@
 				</li>
 			<% }else if(state_friendship == 'pending_confirm'){ %>
 				<li>
-
-					<a class="btn-friendship button small sky-blue bold-btn expand radius btn-lowerc btn-shadow" data-dropdown="drop-pending-friendship" aria-controls="drop-pending-friendship" data-options="is_hover:true;">
+					<a class="btn-friendship button small sky-blue bold-btn expand radius btn-lowerc btn-shadow" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
 						<i class="icon-btn mdi mdi-account-plus mdi-21 vcenter"></i>
 						Responder solicitud
 					</a>
-					<ul id="drop-pending-friendship" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+					<ul id="drop-pending-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li>
 							<a href="#" class="network-user" area-title="Aceptar Contacto">Aceptar contacto<i class="mdi mdi-account-check mdi-24 vcenter"></i></a>
 						</li>

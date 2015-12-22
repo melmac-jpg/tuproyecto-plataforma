@@ -134,7 +134,7 @@
 									@if(Auth::check())
 										<div class="">
 											<% if(inscripcion){ %>
-												<span class="icon-circle xsmall icon-14 success"><i class="fa fa-check"></i></span>
+												<span class="icon-circle tiny icon-14 success"><i class="fa fa-check"></i></span>
 												<span class="text-xmd">
 													Ya estás tomando este curso
 													<span class="vertical-separator">&VerticalSeparator;</span>

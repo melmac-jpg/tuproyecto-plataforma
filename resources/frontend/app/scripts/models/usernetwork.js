@@ -26,8 +26,7 @@ app || (app = {});
             'nombre_ciudad': '',
             'nombre_pais': '',
             'rol_usuario_institucion': '',
-            'owner': false,
-            'ownerfriendship':false
+            'owner': false
         },
 
         /**

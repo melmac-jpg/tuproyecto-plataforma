@@ -195,8 +195,11 @@ $material-transition-icon-delay: 0s !default;
   
   // sizes custom circle
   @if $sizes-custom == true {
-    &.xsmall {
+    &.tiny {
       padding: rem-calc(4);
+    }
+    &.xsmall {
+      padding: rem-calc(6);
     }
     &.small {
       padding: rem-calc(8);
@@ -211,6 +214,7 @@ $material-transition-icon-delay: 0s !default;
       padding: rem-calc(15);
     }
     
+    &.icon-12 { font-size: rem-calc(12); }
     &.icon-14 { font-size: rem-calc(14); }
     &.icon-18 { font-size: rem-calc(18); }
     &.icon-21 { font-size: rem-calc(21); }
@@ -352,23 +356,4 @@ $material-transition-icon-delay: 0s !default;
     $sizes-custom: true,
     $has-transition: true
   );
-
-  &.investor {
-    @include icon-circle(
-    	$color: $white,
-    	$bgcolor: $color-investor
-    );
-  }
-  &.entrepreneur {
-    @include icon-circle(
-    	$color: $white, 
-    	$bgcolor: $color-entrepreneur
-		);
-  }
-  &.mentor {
-    @include icon-circle(
-    	$color: $white, 
-    	$bgcolor: $color-mentor
-		);
-  }
 }
