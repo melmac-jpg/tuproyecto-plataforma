@@ -39,43 +39,60 @@
 					<li class="has-dropdown">
 						<a href="#">Ecosistema</a>
 						<ul class="dropdown right">
-							@if(App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')))
-								<li>{!! link_to_route('calendario.index', Lang::choice('event.event', 0), [], array('data-section' => 'calendario')) !!}</li>
+							{{--*/ $item = App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')); /*--}}
+							@if($item instanceof App\MenuInstitucion)
+								<li>{!! link_to_route('calendario.index', $item->nombre_item_menu, [], ['data-section' => 'calendario']) !!}</li>
 							@endif
-							@if(App\Menu::has(App\Modulo::getModule('calls'), App\TipoMenu::getType('platform')))
-								<li>{!! link_to_route('convocatoria.index', Lang::choice('call.call',0), [], array('data-section' => 'convocatoria')) !!}</li>
+
+							{{--*/ $item = App\Menu::has(App\Modulo::getModule('calls'), App\TipoMenu::getType('platform')); /*--}}
+							@if($item instanceof App\MenuInstitucion)
+								<li>{!! link_to_route('convocatoria.index', $item->nombre_item_menu, [], ['data-section' => 'convocatoria']) !!}</li>
 							@endif
-							@if(App\Menu::has(App\Modulo::getModule('marketplace'), App\TipoMenu::getType('platform')))
-								<li>{!! link_to_route('marketplace.index', Lang::get('marketplace.marketplace'), [], array('data-section' => 'marketplace')) !!}</li>
+
+							{{--*/ $item = App\Menu::has(App\Modulo::getModule('marketplace'), App\TipoMenu::getType('platform')); /*--}}
+							@if($item instanceof App\MenuInstitucion)
+								<li>{!! link_to_route('marketplace.index', $item->nombre_item_menu, [], ['data-section' => 'marketplace']) !!}</li>
 							@endif
 						</ul>
 					</li>
 					<li class="has-dropdown">
 						<a href="#">Comunidad</a>
 						<ul class="dropdown right">
-							@if(App\Menu::has(App\Modulo::getModule('projects'), App\TipoMenu::getType('platform')))
-								<li>{!! link_to_route('proyecto.index', Lang::choice('project.project',0), [], array('data-section' => 'proyecto')) !!}</li>
+							{{--*/ $item = App\Menu::has(App\Modulo::getModule('projects'), App\TipoMenu::getType('platform')); /*--}}
+							@if($item instanceof App\MenuInstitucion)
+								<li>{!! link_to_route('proyecto.index', $item->nombre_item_menu, [], ['data-section' => 'proyecto']) !!}</li>
 							@endif
-							@if(App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')))
-								<li>{!! link_to_route('foro.index', Lang::get('forum.forum'), [], array('data-section' => 'foro')) !!}</li>
+
+							{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
+							@if($item instanceof App\MenuInstitucion)
+								<li>{!! link_to_route('foro.index', $item->nombre_item_menu, [], ['data-section' => 'foro']) !!}</li>
 							@endif
+
 							@if (Auth::check())
-					    		<li><a href="{{ URL::route('muro.index') }}" title="{{ Lang::get('wall.wall') }}" data-section="muro">{{ Lang::get('wall.wall') }}</a></li>
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('wall'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+				    				<li><a href="{{ URL::route('muro.index') }}" title="{{ Lang::get('wall.wall') }}" data-section="muro">{{ $item->nombre_item_menu }}</a></li>
+								@endif
 					    	@endif
 						</ul>
 					</li>
 					<li class="has-dropdown">
 						<a href="#">Conocimiento</a>
 						<ul class="dropdown right">
-							@if(App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')))
-								<li>{!! link_to_route('aprende.index', Lang::get('learn.learn'), [], ['data-section' => 'aprende']) !!}</li>
+							{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
+							@if($item instanceof App\MenuInstitucion)
+								<li>{!! link_to_route('aprende.index', $item->nombre_item_menu, [], ['data-section' => 'aprende']) !!}</li>
 							@endif
-							@if(App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')))
-								<li>{!! link_to_route('blog.index', Lang::get('header.inspirate'), [], array('data-section' => 'blog')) !!}</li>
+
+							{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
+							@if($item instanceof App\MenuInstitucion)
+								<li>{!! link_to_route('blog.index', $item->nombre_item_menu, [], ['data-section' => 'blog']) !!}</li>
 							@endif
+
 							@if (Auth::check())
-								@if(App\Menu::has(App\Modulo::getModule('mentoring'), App\TipoMenu::getType('platform')))
-									<li>{!! link_to_route('mentoria.index', Lang::get('mentoring.mentoring'), [], array('data-section' => 'mentoria')) !!}</li>
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('mentoring'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('mentoria.index', $item->nombre_item_menu, [], ['data-section' => 'mentoria']) !!}</li>
 								@endif
 							@endif
 						</ul>
@@ -161,40 +178,51 @@
 <aside id="left-side-menu" class="left-off-canvas-menu sticky-side-menu">
 	<ul class="off-canvas-list">
 
-		@if(App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')))
-			<li>{!! link_to_route('aprende.index', Lang::get('learn.learn'), [], ['data-section' => 'aprende']) !!}</li>
+		{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
+		@if($item instanceof App\MenuInstitucion)
+			<li>{!! link_to_route('aprende.index', $item->nombre_item_menu, [], ['data-section' => 'aprende']) !!}</li>
 		@endif
 
-		@if(App\Menu::has(App\Modulo::getModule('calls'), App\TipoMenu::getType('platform')))
-			<li>{!! link_to_route('convocatoria.index', Lang::choice('call.call',0), [], array('data-section' => 'convocatoria')) !!}</li>
+		{{--*/ $item = App\Menu::has(App\Modulo::getModule('calls'), App\TipoMenu::getType('platform')); /*--}}
+		@if($item instanceof App\MenuInstitucion)
+			<li>{!! link_to_route('convocatoria.index', $item->nombre_item_menu, [], ['data-section' => 'convocatoria']) !!}</li>
+		@endif
+		{{--*/ $item = App\Menu::has(App\Modulo::getModule('projects'), App\TipoMenu::getType('platform')); /*--}}
+		@if($item instanceof App\MenuInstitucion)
+			<li>{!! link_to_route('proyecto.index', $item->nombre_item_menu, [], ['data-section' => 'proyecto']) !!}</li>
 		@endif
 
-		@if(App\Menu::has(App\Modulo::getModule('projects'), App\TipoMenu::getType('platform')))
-			<li>{!! link_to_route('proyecto.index', Lang::choice('project.project',0), [], array('data-section' => 'proyecto')) !!}</li>
+		{{--*/ $item = App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')); /*--}}
+		@if($item instanceof App\MenuInstitucion)
+			<li>{!! link_to_route('calendario.index', $item->nombre_item_menu, [], ['data-section' => 'calendario']) !!}</li>
 		@endif
 
-		@if(App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')))
-			<li>{!! link_to_route('calendario.index', Lang::choice('event.event', 0), [], array('data-section' => 'calendario')) !!}</li>
+		{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
+		@if($item instanceof App\MenuInstitucion)
+			<li>{!! link_to_route('foro.index', $item->nombre_item_menu, [], ['data-section' => 'foro']) !!}</li>
 		@endif
 
-		@if(App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')))
-			<li>{!! link_to_route('foro.index', Lang::get('forum.forum'), [], array('data-section' => 'foro')) !!}</li>
+		{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
+		@if($item instanceof App\MenuInstitucion)
+			<li>{!! link_to_route('blog.index', $item->nombre_item_menu, [], ['data-section' => 'blog']) !!}</li>
 		@endif
-
-		@if(App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')))
-			<li>{!! link_to_route('blog.index', Lang::get('header.inspirate'), [], array('data-section' => 'blog')) !!}</li>
-		@endif
-
-		@if(App\Menu::has(App\Modulo::getModule('marketplace'), App\TipoMenu::getType('platform')))
-			<li>{!! link_to_route('marketplace.index', Lang::get('marketplace.marketplace'), [], array('data-section' => 'marketplace')) !!}</li>
+		
+		{{--*/ $item = App\Menu::has(App\Modulo::getModule('marketplace'), App\TipoMenu::getType('platform')); /*--}}
+		@if($item instanceof App\MenuInstitucion)
+			<li>{!! link_to_route('marketplace.index', $item->nombre_item_menu, [], ['data-section' => 'marketplace']) !!}</li>
 		@endif
 
 		@if (Auth::check())
-    		<li><a href="{{ URL::route('muro.index') }}" title="{{ Lang::get('wall.wall') }}" data-section="muro">{{ Lang::get('wall.wall') }}</a></li>
-
-    		@if(App\Menu::has(App\Modulo::getModule('mentoring'), App\TipoMenu::getType('platform')))
-				<li>{!! link_to_route('mentoria.index', Lang::get('mentoring.mentoring'), [], array('data-section' => 'mentoria')) !!}</li>
+		{{--*/ $item = App\Menu::has(App\Modulo::getModule('wall'), App\TipoMenu::getType('platform')); /*--}}
+			@if($item instanceof App\MenuInstitucion)
+				<li><a href="{{ URL::route('muro.index') }}" title="{{ Lang::get('wall.wall') }}" data-section="muro">{{ $item->nombre_item_menu }}</a></li>
 			@endif
+
+			{{--*/ $item = App\Menu::has(App\Modulo::getModule('mentoring'), App\TipoMenu::getType('platform')); /*--}}
+			@if($item instanceof App\MenuInstitucion)
+				<li>{!! link_to_route('mentoria.index', $item->nombre_item_menu, [], ['data-section' => 'mentoria']) !!}</li>
+			@endif
+
 		@endif
 
 		@if (Auth::guest())
