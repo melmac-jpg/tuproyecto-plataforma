@@ -552,14 +552,14 @@
 											</h5>
 										</div>
 										<div class="row">
-											<div class="small-4 columns">
+											<div class="small-5 columns">
 												@include('public.noresults')
 												<ul id="user-message-wrap" class="data-basic-profile tablet-block-grid-2">
 													{{-- Render contacs list --}}
 												</ul>
 											</div>
 											<div class="small-1 columns"></div>
-											<div class="small-7 columns">
+											<div class="small-6 columns">
 												@include('public.noresults')
 												<ul id="user-discussion-message-wrap" class="data-basic-profile tablet-block-grid-2">
 													{{-- Render contacs list --}}
@@ -1003,16 +1003,20 @@
 <script type="text/template" id="user-message-item-tpl">
 	@if (Auth::check())
 		<div class="row collapse info-user-likes">
-			<div class="small-6 columns">
-				<a href="#" class="data-message" title="Ver mensaje">
-					<ul class="post-user-card">
+			<div class="small-32 columns">
+				<ul class="post-user-card">
+					<li>
+						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>">
+						</a>
+					</li>
+					<a href="#" class="data-message" title="Ver mensaje">
 						<li>
-							<span class="text-location light-text field-text"><%- asunto_discusion %></span>
 							<span class="text-location light-text field-text"><%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %></span>
-							<span class="text-location light-text field-text"><%- texto_discucion %></span>
+							<span class="text-location light-text field-text"><%- asunto_discusion %></span>
 						</li>
-					</ul>
-				</a>
+					</a>	
+				</ul>
 			</div>
 		</div>
 	@endif
@@ -1050,9 +1054,9 @@
 											@foreach(App\RolInstitucion::getRoles() as $rol)
 												<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 || owner ){ %>
 													<li>
-														<li class="investor <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-entrepreneur' : '' %>">
+														<li class="rol-type-{{ $rol->codigo_rol }} <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-rol-{{ $rol->codigo_rol }}' : '' %>">
 														<span class="circle-entrepreneurship">
-															<i class="mdi {{ $rol->icono_rol ?: 'mdi-checkbox-blank-circle' }}"></i>
+															<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
 														</span>
 														<em>{{ $rol->nombre_rol }}</em>
 													</li>
@@ -1072,7 +1076,7 @@
 		<hr>
 		<span class="text-location light-text field-text"><%- texto_discucion %></span>
 		<br>
-		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-course') ) !!}
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-message-user') ) !!}
 			<div class="textarea-post-discussion clearfix">
 				<textarea placeholder="Escribe tu mensaje" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
 				<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
@@ -1080,10 +1084,7 @@
 			</div>
 			<input type="hidden" name="codigo_discucion" value="<%= codigo_discucion %>" />
 		{!! Form::close() !!}
-		@include('public.noresults', ['message' => 'No hay discusiones'])
-		<section id="discussion-posts-wrap" class="">
-			{{-- Render Tasks template --}}
-		</section>
+		@include('public.noresults', ['message' => 'No hay Mensajes'])
 	</div>
 </script>
 

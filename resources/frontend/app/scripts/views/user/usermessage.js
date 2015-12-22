@@ -15,7 +15,7 @@ app || (app = {});
         className: 'discussion-post-box',
         template: _.template( ($('#discussion-message-user-tpl').html() || '') ),
         events: {
-            'submit .form-comment-discussion': 'onStoreComment',
+            'submit .form-discussion-message-user': 'onStoreComment',
             'click .discussion-post-hide': 'onHide'
         },
         parameters: {
@@ -62,8 +62,6 @@ app || (app = {});
             //     return this;
 
             var attributes = this.model.toJSON();
-
-            console.log('attributes:: ',attributes );
 
             this.$el.html( this.template(attributes) )
 
@@ -196,14 +194,16 @@ app || (app = {});
         * Event for store a comment
         */
         onStoreComment: function (e) {
-            e.preventDefault();
 
-            var data = window.Misc.formToJson( e.target );
+            console.log('entro a comentar');
+            // e.preventDefault();
 
-            data.texto_comentario_discucion = window.Misc.stripTags(data.texto_comentario_discucion, 'a');
-            data.texto_comentario_discucion = data.texto_comentario_discucion.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
-            data.texto_comentario_discucion = window.Misc.urlWrapLink(data.texto_comentario_discucion);
-            this.collectionComments.trigger('store', data, e.target);
+            // var data = window.Misc.formToJson( e.target );
+
+            // data.texto_discucion = window.Misc.stripTags(data.texto_discucion, 'a');
+            // data.texto_discucion = data.texto_discucion.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
+            // data.texto_discucion = window.Misc.urlWrapLink(data.texto_discucion);
+            // this.collectionComments.trigger('store', data, e.target);
         }
     });
 
