@@ -47,8 +47,10 @@ app || (app = {});
             'facebook_usuario': '',
             'twitter_usuario': '',
             'linkedin_usuario': '',
-            'state_friendship': '',
             'mentor': false,
+            'owner': false,
+            'state_friendship': '',
+            'friendship': false,
             'srcparams': ''
         },
 

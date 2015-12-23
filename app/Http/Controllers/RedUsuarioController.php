@@ -15,7 +15,7 @@ use  Response, Auth, App, Input, DB, Lang, URL, Log, Redirect;
 use App\RedUsuario, App\Usuario, App\RegistroSesion, App\Estado;
 
 class RedUsuarioController extends Controller {
-    
+
     /**
      * Instantiate a new RedUsuarioController instance.
      */
@@ -67,7 +67,7 @@ class RedUsuarioController extends Controller {
 	 */
 	public function store()
 	{
-		// 
+		//
 	}
 
 
@@ -122,7 +122,7 @@ class RedUsuarioController extends Controller {
 				    case 'invitation':
 				    	RedUsuario::invitationFriendship($user);
 				    	$state_friendship = 'waiting_answer';
-				        break;
+			        break;
 
 			        case 'pending_confirm':
 			        	if ($request->has('cancel_friendship')) {
@@ -133,13 +133,17 @@ class RedUsuarioController extends Controller {
 			        		RedUsuario::confirmFriendship($user, Auth::user()->codigo_usuario);
 				    		$state_friendship = 'friend';
 			        	}
-			        	break;
+		        	break;
 
 			        case 'friend':
 			        	RedUsuario::cancelFriendship($user);
 				    	$state_friendship = 'invitation';
-			        break;
+			    	break;
 
+				    case 'waiting_answer':
+			        	RedUsuario::cancelFriendship($user);
+				    	$state_friendship = 'invitation';
+			        break;
 				}
 				// Commit Transaction
 				DB::commit();
@@ -163,7 +167,7 @@ class RedUsuarioController extends Controller {
 	 */
 	public function destroy(Request $request, $id)
     {
-    	// 
+    	//
     }
 
 	/**
@@ -194,7 +198,7 @@ class RedUsuarioController extends Controller {
 	        if(!$user instanceof Usuario) {
 				App::abort(403);
 			}
-			
+
 			RedUsuario::confirmFriendship($user,$seg_user->codigo_usuario);
         	Auth::loginUsingId($seg_user->codigo_usuario);
 			return Redirect::route('usuario.nickname.tab', ['nickname' => $user->nickname_usuario, 'tab'=>'muro']);

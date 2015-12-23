@@ -77,7 +77,9 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$query = Usuario::query();
    		$query = Usuario::query();
 		$query->select('usuario.*', 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'rol_usuario_institucion',  
-			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship'))
+			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship')),	
+			(Auth::check() ? DB::raw(sprintf('%s %s', Auth::user()->codigo_usuario, 'as friendship_codigo_usuario')) : DB::raw('\'\' as friendship_codigo_usuario'))	
+
 		);
 		// City / Country
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
@@ -229,7 +231,9 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
    	{
    		$query = Usuario::query();
 		$query->select('usuario.*', 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'rol_usuario_institucion',  
-			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship'))
+			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship')),
+			DB::raw('COALESCE(invitation.codigo_usuario, answer.seg_codigo_usuario) as friendship_codigo_usuario'), 
+			DB::raw('COALESCE(invitation.seg_codigo_usuario, answer.codigo_usuario) as friendship_seg_codigo_usuario')		
 		);
 
 		// City / Country
@@ -403,8 +407,11 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$object->linkedin_usuario = $user->linkedin_usuario;
 
 		$object->owner = false;
+		$object->friendship = false;
 		if(Auth::check()) {
+			$object->friendship = in_array(Auth::user()->codigo_usuario, [$user->friendship_seg_codigo_usuario, $user->friendship_codigo_usuario]) ? true : false;
 			$object->state_friendship = $user->state_friendship;
+
 			$object->owner = Auth::user()->codigo_usuario == $user->codigo_usuario ? true : false;
 			if($object->owner) {
 				$object->identificacion_usuario = $user->identificacion_usuario;
