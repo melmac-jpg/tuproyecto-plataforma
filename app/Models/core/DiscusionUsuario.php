@@ -24,7 +24,7 @@ class DiscusionUsuario extends Model
    	{
    		$discussions = [];
 		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'nombre_ciudad', 'nombre_pais', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discusion_usuario.fecha_discusion_usuario', 'discusion_usuario.hora_discusion_usuario','discucion.contador_comentarios_discucion','discucion.likes_discucion', 'usuario.primer_apellido_usuario', 'usuario.segundo_apellido_usuario','usuario.profesion_usuario','rol_usuario_institucion');
+		$query->select('discucion.codigo_discucion', 'nombre_ciudad', 'nombre_pais', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'nickname_usuario', 'imagen_usuario', DB::raw("(COALESCE(nombre_usuario, '') || ' ' || COALESCE(primer_apellido_usuario, '')) as nombre_usuario"), 'discusion_usuario.fecha_discusion_usuario', 'discusion_usuario.hora_discusion_usuario','discucion.contador_comentarios_discucion', 'primer_apellido_usuario', 'segundo_apellido_usuario','profesion_usuario','rol_usuario_institucion','discusion_usuario.codigo_usuario as usuario_destinatario');
 
 		$query->join('core.discusion_usuario', 'discucion.codigo_discucion', '=', 'discusion_usuario.codigo_discucion');
 		$query->join('core.estado', 'discusion_usuario.codigo_estado', '=', 'estado.codigo_estado');
@@ -125,13 +125,12 @@ class DiscusionUsuario extends Model
 		$object->nombre_ciudad = $post->nombre_ciudad;
 		$object->nombre_pais = $post->nombre_pais;
 
+		$object->usuario_destinatario = $post->usuario_destinatario;
+
 		$object->rol_usuario_institucion = $post->rol_usuario_institucion;
 
-		$object->contador_comentarios_discucion = $post->contador_comentarios_discucion;
-		$object->likes_discucion = $post->likes_discucion;
 		$object->owner = Auth::user()->codigo_usuario == $post->codigo_usuario ? true : false;
 
-		$object->srcparams = TuProyecto::encryptSrcParams([$post->codigo_discucion, Recurso::getResource('discusion.gestion')]);
 		return $object;
    	}
 
