@@ -19,7 +19,7 @@ app || (app = {});
             'click .message-friendship-user': 'onMessage'
         },
         parameters: {
-
+            'type_action': ''
         },
         
         /**

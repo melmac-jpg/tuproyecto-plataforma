@@ -89,14 +89,6 @@ app || (app = {});
         },
 
         /**
-        * Load spinner on the request
-        */
-        loadSpinner: function () {
-
-            window.Misc.setSpinner( this.$el );
-        },
-
-        /**
         * response of the server
         */
         responseServer: function (target, resp, opts) {
