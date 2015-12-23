@@ -80,7 +80,6 @@ class DiscusionUsuarioController extends Controller
                     $courseDiscussion->codigo_estado = Estado::getState('active');
                     $courseDiscussion->fecha_discusion_usuario = date('Y-m-d');
                     $courseDiscussion->hora_discusion_usuario = date('H:i:s');
-                    $courseDiscussion->asunto_discusion = $request->input('asunto_discusion');
                     $courseDiscussion->save();
 
                     $discussionInstitution = new DiscusionInstitucion();

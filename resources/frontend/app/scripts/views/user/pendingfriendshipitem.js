@@ -16,9 +16,6 @@ app || (app = {});
         events: {
            'click .contacts-user-hide': 'onHide'
         },
-        parameters: { 
-            owner: ''
-        },
 
         /**
         * Constructor Method
@@ -51,22 +48,15 @@ app || (app = {});
         render: function () {
 
             var attributes = this.model.toJSON();
-
-            attributes.owner = this.parameters['owner'];
-
             this.$el.html( this.template(attributes) )
 
             this.$containerMore = this.$('.container-more');
-
             this.buttonsConnect = this.$('#buttons-contact-pending-friendship');
             
             this.buttonsFriendly = new app.UserButtonsFriendlyView({
                 el: this.buttonsConnect,
                 model: this.model,
                 parameters: {
-                    'owner': this.model.get('owner'),
-                    'srcparams-user': this.model.get('srcparams'),
-                    'state_friendship': this.model.get('state_friendship'),
                     'type_action': ''
                 }
             });

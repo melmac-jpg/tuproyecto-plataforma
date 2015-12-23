@@ -37,7 +37,7 @@ class RedUsuarioController extends Controller {
                 if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
                     App::abort(403);
                 }
-                
+
                 $user = Usuario::find($codigo_usuario);
                 if(!$user instanceof Usuario) {
                     abort(404);
@@ -106,6 +106,9 @@ class RedUsuarioController extends Controller {
 		if($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
+			echo " -> $codigo_usuario -> $id";
+			return;
+
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 				App::abort(403);
 			}
