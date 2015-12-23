@@ -580,15 +580,6 @@
 {{-- form message contact --}}
 <script type="text/template" id="user-message-contact-tpl">
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-message-contact')) !!}
-
-		<div class="row">
-			<div class="columns small-2">
-				<p>Asunto</p>
-			</div>
-			<div class="columns small-10">
-				<input type="text" name="asunto_discusion" id="asunto_discusion" value="" placeholder="" required>
-			</div>
-		</div>
 		<div class="row">
 			<div class="columns small-2">
 				<p>Mensaje</p>
@@ -599,7 +590,7 @@
 		</div>
 		<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
 		<div class="row">
-			<div class="columns small-5 right">
+			<div class="columns tablet-5  tablet-centered">
 				{!! Form::submit('Enviar', array('class' => 'button tiny sky-blue btn-shadow radius expand')) !!}
 			</div>
 		</div>
