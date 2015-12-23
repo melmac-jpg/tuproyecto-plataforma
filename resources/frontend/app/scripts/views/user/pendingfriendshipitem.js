@@ -57,10 +57,12 @@ app || (app = {});
             this.$containerMore = this.$('.container-more');
             this.buttonsConnect = this.$('#buttons-contact-pending-friendship');
             
-            console.log('item' ,this.model)
             this.buttonsFriendly = new app.UserButtonsFriendlyView({
                 el: this.buttonsConnect,
-                model: this.model
+                model: this.model,
+                parameters: {
+                    'type_action': ''
+                }
             });
             
             // link show more
@@ -78,14 +80,6 @@ app || (app = {});
             this.$el.fadeOut('normal', function (){
                 _this.$el.remove();
             });
-        },
-
-        /**
-        * Load spinner on the request
-        */
-        loadSpinner: function () {
-
-            window.Misc.setSpinner( this.$el );
         },
 
         /**

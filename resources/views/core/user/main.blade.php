@@ -486,7 +486,6 @@
 					<div class="row">
 						<div class="tablet-9 tablet-centered columns">
 							<div class="content-contacts-list">
-								@include('public.noresults')
 								<div class="panel-info with-title ">
 									<h5 class="title-panel text-left">
 										<span class="field-text">Tu red de contactos</span>
@@ -514,6 +513,7 @@
 										{!! Form::close() !!}
 										</a>
 									</div>
+									@include('public.noresults', ['message' => 'Aun no tienes contactos'])
 									<ul id="user-network-wrap" class="tablet-block-grid-2">
 										{{-- Render contacs list --}}
 									</ul>
@@ -763,17 +763,15 @@
 										<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
 									</a>
 								</li>
-								<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-									<li>
-										<span class="light-text text-sm">
-											<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-												<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
-											<% } %>
-											<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-											</a>
-										</span>
-									</li>
-								<% } %>
+								<li>
+									<span class="light-text text-sm">
+										<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+											<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
+										<% } %>
+										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+										</a>
+									</span>
+								</li>
 								<li>
 									<ul class="list-circles-entrepreneurship no-bullet">
 										@foreach(App\RolInstitucion::getRoles() as $rol)
@@ -817,17 +815,15 @@
 									<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
 								</a>
 							</li>
-							<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-								<li>
-									<span class="light-text text-sm">
-										<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-											<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
-										<% } %>
-										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-										</a>
-									</span>
-								</li>
-							<% } %>
+							<li>
+								<span class="light-text text-sm">
+									<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+										<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
+									<% } %>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+									</a>
+								</span>
+							</li>
 							<li>
 								<ul class="list-circles-entrepreneurship no-bullet">
 									@foreach(App\RolInstitucion::getRoles() as $rol)
@@ -860,7 +856,8 @@
 	<div id="content-user-results-search">
 		<div class="row">
 			<div class="tablet-3 columns">
-				<div id="" class="panel-content content-contacts-list content-data-list block-filters-choice">
+				<div id="" class="panel-info with-title content-contacts-list content-data-list block-filters-choice">
+					<h5 class="title-panel text-left">Filtros de usuario</h5>
 					<div class="section-events-filter">
 						{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
 							<div class="row">
@@ -892,7 +889,8 @@
 				</div>
 			</div>
 			<div class="tablet-9 columns">
-				<div id="list-result-users" class="panel-content content-data-list">
+				<div id="list-result-users" class="panel-info with-title content-data-list">
+					<h5 class="title-panel text-left">Usuarios</h5>
 					@include('public.noresults')
 					<ul id="friends-wrap" class="list-separator no-bullet browse-list-friends">
 						{{-- Render contacs list --}}
@@ -923,17 +921,15 @@
 									<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
 								</a>
 							</li>
-							<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-								<li>
-									<span class="light-text text-sm">
-										<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-											<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
-										<% } %>
-										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-										</a>
-									</span>
-								</li>
-							<% } %>
+							<li>
+								<span class="light-text text-sm">
+									<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+										<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
+									<% } %>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+									</a>
+								</span>
+							</li>
 							<li>
 								<ul class="list-circles-entrepreneurship no-bullet">
 									@foreach(App\RolInstitucion::getRoles() as $rol)
@@ -1004,11 +1000,13 @@
 						</a>
 						<ul class="post-user-data">
 							<li>
-								<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-									<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span> |
-								<% } %>
-								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="name-user dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-								</a>
+								<span class="light-text text-sm">
+									<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+										<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
+									<% } %>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+									</a>
+								</span>
 							</li>
 							<li>
 								<div id="user-entrepreneurship-container">
