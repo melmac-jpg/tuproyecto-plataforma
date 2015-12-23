@@ -65,6 +65,10 @@ app || (app = {});
             console.log('button friendly', attributes);
 
             this.$el.html( this.template(attributes) );
+
+            if( _.has($.fn, 'foundation') ) {
+                $(document).foundation('dropdown', 'reflow');
+            }
             
             return this;
         },

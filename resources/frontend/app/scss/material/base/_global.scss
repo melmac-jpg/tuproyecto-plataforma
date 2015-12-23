@@ -1136,5 +1136,9 @@ ul.stages-friendship-user {
 				bottom: rem-calc(5);
 			}
   	}
+
+  	.action-friendship {
+  		@include transition(all .3s ease);
+  	}
   }
 }

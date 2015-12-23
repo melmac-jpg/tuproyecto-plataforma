@@ -194,6 +194,20 @@
 					position: absolute;
 					top: 0px;
 					right: 0px;
+
+					.action-friendship {
+						display: none;
+						@include opacity(0);
+					}
+				}
+
+				&:hover {
+					#buttons-contact-friendship {
+						.action-friendship {
+							display: block;
+							@include opacity(1);
+						}
+					}
 				}
 			}
 		}
