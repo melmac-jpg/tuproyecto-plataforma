@@ -16,9 +16,6 @@ app || (app = {});
         events: {
            'click .contacts-user-hide': 'onHide'
         },
-        parameters: { 
-            owner: ''
-        },
 
         /**
         * Constructor Method
@@ -51,7 +48,6 @@ app || (app = {});
         render: function () {
 
             var attributes = this.model.toJSON();
-            attributes.owner = this.parameters['owner'];
             this.$el.html( this.template(attributes) )
 
             this.$containerMore = this.$('.container-more');

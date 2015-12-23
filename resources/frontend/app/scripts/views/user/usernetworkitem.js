@@ -16,9 +16,6 @@ app || (app = {});
         events: {
            'click .contacts-user-hide': 'onHide'
         },
-        parameters: {
-            owner: ''
-        },
 
         /**
         * Constructor Method

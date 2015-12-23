@@ -66,7 +66,6 @@ app || (app = {});
             console.log(attributes)
 
             this.$el.html( this.template(attributes) );
-
             return this;
         },
 

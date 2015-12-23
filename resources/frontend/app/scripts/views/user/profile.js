@@ -203,10 +203,7 @@ app || (app = {});
                         el: this.$wrapperUserNetwork,
                         collection: this.userNetworkList,
                         parameters: {
-                            'userprofile': this.model.get('codigo_usuario'),
-                            'owner': this.model.get('owner'),
-                            'srcparams-user': this.model.get('srcparams'),
-                            'state_friendship': this.model.get('state_friendship')
+                            'userprofile': this.model.get('codigo_usuario')
                         }
                     });
 
@@ -218,10 +215,7 @@ app || (app = {});
                             el: this.$wrapperPendingFriendship,
                             collection: this.pendingFriendshipList,
                             parameters: {
-                                'userprofile': this.model.get('codigo_usuario'),
-                                'owner': this.model.get('owner'),
-                                'srcparams-user': this.model.get('srcparams'),
-                                'state_friendship': this.model.get('state_friendship')
+                                'userprofile': this.model.get('codigo_usuario')
                             }
                         });
 
