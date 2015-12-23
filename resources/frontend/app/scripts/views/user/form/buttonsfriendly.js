@@ -65,7 +65,7 @@ app || (app = {});
             attributes.type_action = this.parameters['type_action'];
             this.$el.html( this.template(attributes) );
 
-            console.log(attributes)
+            console.log('button friendly', attributes)
             
             return this;
         },

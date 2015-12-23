@@ -513,7 +513,7 @@
 										{!! Form::close() !!}
 										</a>
 									</div>
-									@include('public.noresults', ['message' => 'Aun no tienes contactos'])
+									@include('public.noresults', ['message' => 'No hay contactos'])
 									<ul id="user-network-wrap" class="tablet-block-grid-2">
 										{{-- Render contacs list --}}
 									</ul>
@@ -972,7 +972,6 @@
 					<a href="#" class="data-message" title="Ver mensaje">
 						<li>
 							<span class="text-location light-text field-text"><%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %></span>
-							<span class="text-location light-text field-text"><%- asunto_discusion %></span>
 						</li>
 					</a>
 				</ul>

@@ -565,10 +565,20 @@
 				</li>
 			<% }else{ %>
 				<li>
-					<a href="#" class="btn-friendship button sky-blue expand xsmall btn-lowerc bold-btn radius btn-shadow network-user">
-						<i class="icon-btn mdi mdi-account-plus mdi-21 vcenter"></i>
-						Agregar a amigos
-					</a>
+					<% console.log( 'template add button::', type_action ); %>
+					<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
+						<a class="right" data-dropdown="drop-add-friendship-<%- nickname_usuario %>" aria-controls="drop-add-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+						<ul id="drop-add-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+							<li>
+								<a href="#" class="network-user">Agregar a amigos<i class="icon-btn mdi mdi-account-plus mdi-24 vcenter"></i></a>
+							</li>
+						</ul>
+					<% }else { %>
+						<a href="#" class="btn-friendship button sky-blue expand xsmall btn-lowerc bold-btn radius btn-shadow network-user">
+							<i class="icon-btn mdi mdi-account-plus mdi-21 vcenter"></i>
+							Agregar a amigos
+						</a>
+					<% } %>
 				</li>
 			<% }%>
 		<% } %>
