@@ -559,7 +559,7 @@
 							<a href="#" class="network-user" area-title="Aceptar Contacto">Aceptar contacto<i class="mdi mdi-account-check mdi-24 vcenter"></i></a>
 						</li>
 						<li>
-							<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Eliminar solicitud<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
+							<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Cancelar solicitud<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
 						</li>
 					</ul>
 				</li>
