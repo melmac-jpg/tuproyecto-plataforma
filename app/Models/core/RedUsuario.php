@@ -36,7 +36,7 @@ class RedUsuario extends Model {
    	{
 		$networkUsers = [];
 		$query = Usuario::query();
-		$query->select('nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', 'invitation.seg_codigo_usuario as codigo_usuario',
+		$query->select('nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', 'invitation.seg_codigo_usuario',
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship'))
 		);	
 
@@ -154,7 +154,6 @@ class RedUsuario extends Model {
    	{
 		// Verify User Network
 		$dataUserNetwork = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
-
 		if ($dataUserNetwork instanceof RedUsuario ) {
 			RedUsuario::where('seg_codigo_usuario', $dataUserNetwork->seg_codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)
 			->update(['codigo_estado' => Estado::getState('active')]);

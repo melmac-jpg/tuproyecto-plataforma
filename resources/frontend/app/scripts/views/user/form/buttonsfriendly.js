@@ -64,9 +64,7 @@ app || (app = {});
             attributes.owner = this.parameters['owner'];
             attributes.type_action = this.parameters['type_action'];
             this.$el.html( this.template(attributes) );
-
-            console.log(attributes)
-            
+                        
             return this;
         },
 

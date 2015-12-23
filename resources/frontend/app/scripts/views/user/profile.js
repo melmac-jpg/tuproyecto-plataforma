@@ -197,6 +197,7 @@ app || (app = {});
                     this.calendar = new app.UserCalendarView();
                     this.calendar.codigo_usuario = this.model.get('codigo_usuario');
 
+
                     // instance of user Network view
                     this.userNetworkListView = new app.UserNetworkListView({
                         el: this.$wrapperUserNetwork,
@@ -209,9 +210,8 @@ app || (app = {});
                         }
                     });
 
-                    this.$wrapperPendingFriendship.css('display', 'none');
-
                     if( this.model.get('owner') ) { 
+                        this.$wrapperPendingFriendship.css('display', 'none');
 
                         // instance of Pending Friendship view
                         this.pendingFriendshipListView = new app.PendingFriendshipListView({
@@ -254,15 +254,18 @@ app || (app = {});
                         }
                     });
 
-                    this.buttonsFriendly = new app.UserButtonsFriendlyView({
-                        el: this.$buttonsConnect,
-                        model: this.userNetworkModel,
-                        parameters: {
-                            'owner': this.model.get('owner'),
-                            'srcparams-user': this.model.get('srcparams'),
-                            'state_friendship': this.model.get('state_friendship')
-                        }
-                    });
+                    // Only show if not owner profile
+                    if( !this.model.get('owner') ) { 
+                        this.buttonsFriendly = new app.UserButtonsFriendlyView({
+                            el: this.$buttonsConnect,
+                            model: this.userNetworkModel,
+                            parameters: {
+                                'owner': this.model.get('owner'),
+                                'srcparams-user': this.model.get('srcparams'),
+                                'state_friendship': this.model.get('state_friendship')
+                            }
+                        });
+                    }
                 }
 
                 if( this.editProfile )
