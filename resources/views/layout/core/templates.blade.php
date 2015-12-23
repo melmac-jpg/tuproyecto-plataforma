@@ -517,9 +517,9 @@
 {{-- section Buttons Friendship --}}
 <script type="text/template" id="buttons-friendly-user-tpl">
 	@if (Auth::check())
-		<% if( !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
-			<% if(state_friendship == 'friend'){ %>
-				<% if(owner) { %>
+		<% if( owner ){ %>
+			<% if( !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
+				<% if(state_friendship == 'friend'){ %>
 					<li>
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
 							<a class="action-friendship right" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
@@ -582,7 +582,7 @@
 						<a class="action-friendship right" data-dropdown="drop-add-friendship-<%- nickname_usuario %>" aria-controls="drop-add-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 						<ul id="drop-add-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 							<li>
-								<a href="#" class="network-user">Agregar a amigos<i class="icon-btn mdi mdi-account-plus mdi-24 vcenter"></i></a>
+								<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Cancelar solicitud<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
 							</li>
 						</ul>
 					<% }else { %>

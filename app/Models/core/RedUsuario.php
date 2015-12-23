@@ -36,7 +36,8 @@ class RedUsuario extends Model {
    	{
 		$networkUsers = [];
 		$query = Usuario::query();
-		$query->select('nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', 'invitation.codigo_usuario', 'invitation.seg_codigo_usuario',
+		$query->select('nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', DB::raw('COALESCE(invitation.codigo_usuario, answer.seg_codigo_usuario) as codigo_usuario'), 
+			DB::raw('COALESCE(invitation.seg_codigo_usuario, answer.codigo_usuario) as seg_codigo_usuario'),
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship'))
 		);	
 
@@ -145,7 +146,7 @@ class RedUsuario extends Model {
 		$object->rol_usuario_institucion = $userNetwork->rol_usuario_institucion;
 		$object->state_friendship = $userNetwork->state_friendship;
 
-		$object->owner = (Auth::user()->codigo_usuario == $userNetwork->seg_codigo_usuario || Auth::user()->codigo_usuario == $userNetwork->codigo_usuario) ? true : false;
+		$object->owner = in_array(Auth::user()->codigo_usuario, [$userNetwork->seg_codigo_usuario, $userNetwork->codigo_usuario]) ? true : false;
 		return $object;
    	}
 
