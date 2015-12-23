@@ -62,9 +62,10 @@ app || (app = {});
             var attributes = this.model.toJSON();       
             attributes.type_action = this.parameters['type_action'];
 
-            console.log(attributes)
+            console.log('button friendly', attributes);
 
             this.$el.html( this.template(attributes) );
+            
             return this;
         },
 
