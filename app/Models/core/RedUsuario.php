@@ -36,7 +36,7 @@ class RedUsuario extends Model {
    	{
 		$networkUsers = [];
 		$query = Usuario::query();
-		$query->select('nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', 'invitation.seg_codigo_usuario as codigo_usuario',
+		$query->select('nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', 'usuario.codigo_usuario',
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship'))
 		);	
 
@@ -132,8 +132,8 @@ class RedUsuario extends Model {
    	public static function buildUserNetwork($userNetwork)
    	{
 		$object = new \stdClass();
-		$object->seg_codigo_usuario = TuProyecto::encryptSrcParams([$userNetwork->seg_codigo_usuario]);
-		$object->nombre_usuario = $userNetwork->nombre_usuario;
+		$object->seg_codigo_usuario = TuProyecto::encryptSrcParams([$userNetwork->codigo_usuario]);
+		$object->nombre_usuario = $userNetwork->codigo_usuario;
 		$object->primer_apellido_usuario = $userNetwork->primer_apellido_usuario;
 		$object->segundo_apellido_usuario = $userNetwork->segundo_apellido_usuario;
 		$object->imagen_usuario = $userNetwork->imagen_usuario;
@@ -146,7 +146,6 @@ class RedUsuario extends Model {
 		$object->state_friendship = $userNetwork->state_friendship;
 
 		$object->owner = Auth::user()->codigo_usuario == $userNetwork->codigo_usuario ? true : false;
-		$object->srcparams = TuProyecto::encryptSrcParams([$userNetwork->codigo_usuario]);
 		return $object;
    	}
 
@@ -154,7 +153,6 @@ class RedUsuario extends Model {
    	{
 		// Verify User Network
 		$dataUserNetwork = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
-
 		if ($dataUserNetwork instanceof RedUsuario ) {
 			RedUsuario::where('seg_codigo_usuario', $dataUserNetwork->seg_codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)
 			->update(['codigo_estado' => Estado::getState('active')]);
@@ -174,9 +172,7 @@ class RedUsuario extends Model {
 	    $data = [];
 	    $data['_subject'] = Lang::get('user.mail.network.user.subject', ['user' => Auth::user()->getName()]);
 	    $data['_template'] = 'emails.user.confirmusernetwork';
-
 	    $data['confirm'] = Lang::get('user.mail.network.user.confirm');
-
 	    $data['_url_user_action'] = URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario], false);
 	    $data['_name_user_action'] = Auth::user()->nombre_usuario;
 	    $data['_image_user'] = Auth::user()->imagen_usuario;

@@ -517,7 +517,7 @@
 {{-- section Buttons Friendship --}}
 <script type="text/template" id="buttons-friendly-user-tpl">
 	@if (Auth::check())
-		<% if( !owner && !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
+		<% if( !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
 			<% if(state_friendship == 'friend'){ %>
 				<li>
 					<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
