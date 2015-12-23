@@ -50,7 +50,6 @@ app || (app = {});
             'mentor': false,
             'owner': false,
             'state_friendship': '',
-            'friendship': false,
             'srcparams': ''
         },
 
