@@ -486,7 +486,6 @@
 					<div class="row">
 						<div class="tablet-9 tablet-centered columns">
 							<div class="content-contacts-list">
-								@include('public.noresults')
 								<div class="panel-info with-title ">
 									<h5 class="title-panel text-left">
 										<span class="field-text">Tu red de contactos</span>
@@ -514,6 +513,7 @@
 										{!! Form::close() !!}
 										</a>
 									</div>
+									@include('public.noresults', ['message' => 'Aun no tienes contactos'])
 									<ul id="user-network-wrap" class="tablet-block-grid-2">
 										{{-- Render contacs list --}}
 									</ul>
@@ -860,7 +860,8 @@
 	<div id="content-user-results-search">
 		<div class="row">
 			<div class="tablet-3 columns">
-				<div id="" class="panel-content content-contacts-list content-data-list block-filters-choice">
+				<div id="" class="panel-info with-title content-contacts-list content-data-list block-filters-choice">
+					<h5 class="title-panel text-left">Filtros de usuario</h5>
 					<div class="section-events-filter">
 						{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
 							<div class="row">
@@ -892,7 +893,8 @@
 				</div>
 			</div>
 			<div class="tablet-9 columns">
-				<div id="list-result-users" class="panel-content content-data-list">
+				<div id="list-result-users" class="panel-info with-title content-data-list">
+					<h5 class="title-panel text-left">Resultados de usuarios</h5>
 					@include('public.noresults')
 					<ul id="friends-wrap" class="list-separator no-bullet browse-list-friends">
 						{{-- Render contacs list --}}

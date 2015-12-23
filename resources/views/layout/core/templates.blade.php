@@ -547,7 +547,7 @@
 			<% }else if(state_friendship == 'pending_confirm'){ %>
 				<li>
 					<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-						<a class="right" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>" data-options="is_hover:true;"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+						<a class="right" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 					<% }else { %>
 						<a class="btn-friendship button small sky-blue bold-btn expand radius btn-lowerc btn-shadow" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
 							<i class="icon-btn mdi mdi-account-plus mdi-21 vcenter"></i>
