@@ -537,6 +537,8 @@ app || (app = {});
             if( e !== undefined )
                 e.preventDefault();
 
+            console.log( 'walll' );
+
             this.wallPostListView.trigger('getdata');
 
             // set route
