@@ -59,7 +59,7 @@ app || (app = {});
         */
         render: function() {
 
-            var attributes = this.model.toJSON();       
+            var attributes = this.model.toJSON();
             attributes.type_action = this.parameters['type_action'];
             this.$el.html( this.template(attributes) );
             
