@@ -56,8 +56,8 @@ app || (app = {});
             this.specialitiesList = new app.UserSpecialitiesList();
             this.interestsList = new app.UserInterestsList();
             this.mentorEntrepreneurModel = new app.MentorEntrepreneurModel();
+            
             this.userNetworkModel = new app.UserNetworkModel();
-
             this.userNetworkList = new app.UserNetworkList();
             this.pendingFriendshipList = new app.UserNetworkList();
             this.userDiscussionList = new app.UserDiscussionList();
@@ -250,14 +250,11 @@ app || (app = {});
 
                     // Only show if not owner profile
                     if( !this.model.get('owner') ) { 
+
+                        this.userNetworkModel.set({'seg_codigo_usuario': this.model.get('srcparams'), 'state_friendship' : this.model.get('state_friendship')});
                         this.buttonsFriendly = new app.UserButtonsFriendlyView({
                             el: this.$buttonsConnect,
-                            model: this.userNetworkModel,
-                            parameters: {
-                                'owner': this.model.get('owner'),
-                                'srcparams-user': this.model.get('srcparams'),
-                                'state_friendship': this.model.get('state_friendship')
-                            }
+                            model: this.userNetworkModel
                         });
                     }
                 }

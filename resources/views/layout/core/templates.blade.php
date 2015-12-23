@@ -519,24 +519,26 @@
 	@if (Auth::check())
 		<% if( !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
 			<% if(state_friendship == 'friend'){ %>
-				<li>
-					<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-						<a class="right" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
-					<% }else { %>
-						<a class="btn-friendship button small sky-blue bold-btn expand radius btn-lowerc btn-shadow" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
-							<i class="icon-btn mdi mdi-account-check mdi-21 vcenter"></i>
-							Ya es tu contacto
-						</a>
-					<% } %>
-					<ul id="drop-opts-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius <%- (!_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow') ? 'no-arrow': '' %>" aria-hidden="true">
-						<li>
-							<a href="#" class="hide-friendship-user">Eliminar Contacto<i class="mdi mdi-account-remove mdi-24 vcenter"></i></a>
-						</li>
-						<li>
-							<a href="#" class="message-friendship-user">Enviar un Mensaje<i class="mdi mdi-email mdi-24 vcenter"></i></a>
-						</li>
-					</ul>
-				</li>
+				<% if(owner) { %>
+					<li>
+						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
+							<a class="right" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+						<% }else { %>
+							<a class="btn-friendship button small sky-blue bold-btn expand radius btn-lowerc btn-shadow" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
+								<i class="icon-btn mdi mdi-account-check mdi-21 vcenter"></i>
+								Ya es tu contacto
+							</a>
+						<% } %>
+						<ul id="drop-opts-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius <%- (!_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow') ? 'no-arrow': '' %>" aria-hidden="true">
+							<li>
+								<a href="#" class="hide-friendship-user">Eliminar Contacto<i class="mdi mdi-account-remove mdi-24 vcenter"></i></a>
+							</li>
+							<li>
+								<a href="#" class="message-friendship-user">Enviar un Mensaje<i class="mdi mdi-email mdi-24 vcenter"></i></a>
+							</li>
+						</ul>
+					</li>
+				<% } %>
 			<% }else if(state_friendship == 'waiting_answer'){ %>
 				<li>
 					<a class="btn-friendship button white disabled expand xsmall btn-lowerc bold-btn radius btn-shadow">
