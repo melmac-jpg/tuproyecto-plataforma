@@ -133,7 +133,7 @@ class RedUsuario extends Model {
    	{
 		$object = new \stdClass();
 		$object->seg_codigo_usuario = TuProyecto::encryptSrcParams([$userNetwork->seg_codigo_usuario]);
-		$object->nombre_usuario = $userNetwork->seg_codigo_usuario;
+		$object->nombre_usuario = $userNetwork->nombre_usuario;
 		$object->primer_apellido_usuario = $userNetwork->primer_apellido_usuario;
 		$object->segundo_apellido_usuario = $userNetwork->segundo_apellido_usuario;
 		$object->imagen_usuario = $userNetwork->imagen_usuario;
