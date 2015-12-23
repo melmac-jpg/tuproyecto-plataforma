@@ -763,17 +763,15 @@
 										<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
 									</a>
 								</li>
-								<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-									<li>
-										<span class="light-text text-sm">
-											<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-												<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
-											<% } %>
-											<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-											</a>
-										</span>
-									</li>
-								<% } %>
+								<li>
+									<span class="light-text text-sm">
+										<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+											<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
+										<% } %>
+										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+										</a>
+									</span>
+								</li>
 								<li>
 									<ul class="list-circles-entrepreneurship no-bullet">
 										@foreach(App\RolInstitucion::getRoles() as $rol)
@@ -817,17 +815,15 @@
 									<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
 								</a>
 							</li>
-							<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-								<li>
-									<span class="light-text text-sm">
-										<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-											<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
-										<% } %>
-										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-										</a>
-									</span>
-								</li>
-							<% } %>
+							<li>
+								<span class="light-text text-sm">
+									<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+										<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
+									<% } %>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+									</a>
+								</span>
+							</li>
 							<li>
 								<ul class="list-circles-entrepreneurship no-bullet">
 									@foreach(App\RolInstitucion::getRoles() as $rol)
@@ -923,17 +919,15 @@
 									<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
 								</a>
 							</li>
-							<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-								<li>
-									<span class="light-text text-sm">
-										<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-											<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
-										<% } %>
-										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-										</a>
-									</span>
-								</li>
-							<% } %>
+							<li>
+								<span class="light-text text-sm">
+									<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+										<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
+									<% } %>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+									</a>
+								</span>
+							</li>
 							<li>
 								<ul class="list-circles-entrepreneurship no-bullet">
 									@foreach(App\RolInstitucion::getRoles() as $rol)
@@ -1004,11 +998,13 @@
 						</a>
 						<ul class="post-user-data">
 							<li>
-								<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-									<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span> |
-								<% } %>
-								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="name-user dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-								</a>
+								<span class="light-text text-sm">
+									<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+										<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
+									<% } %>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+									</a>
+								</span>
 							</li>
 							<li>
 								<div id="user-entrepreneurship-container">
