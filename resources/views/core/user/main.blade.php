@@ -777,7 +777,7 @@
 										@foreach(App\RolInstitucion::getRoles() as $rol)
 											<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ){ %>
 												<li class="rol-type-{{ $rol->codigo_rol }} <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'has-rol' : '' %>">
-													<span class="circle-entrepreneurship tiny icon-12">
+													<span class="circle-entrepreneurship tiny icon-12" title="{{ $rol->nombre_rol }}">
 														<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
 													</span>
 												</li>
@@ -829,7 +829,7 @@
 									@foreach(App\RolInstitucion::getRoles() as $rol)
 										<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ){ %>
 											<li class="rol-type-{{ $rol->codigo_rol }} <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'has-rol' : '' %>">
-												<span class="circle-entrepreneurship tiny icon-12">
+												<span class="circle-entrepreneurship tiny icon-12" title="{{ $rol->nombre_rol }}">
 													<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
 												</span>
 											</li>
@@ -935,7 +935,7 @@
 									@foreach(App\RolInstitucion::getRoles() as $rol)
 										<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ){ %>
 											<li class="rol-type-{{ $rol->codigo_rol }} <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'has-rol' : '' %>">
-												<span class="circle-entrepreneurship tiny icon-12">
+												<span class="circle-entrepreneurship tiny icon-12" title="{{ $rol->nombre_rol }}">
 													<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
 												</span>
 											</li>

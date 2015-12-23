@@ -110,10 +110,8 @@ app || (app = {});
 
             if( Backbone.Collection.prototype.isPrototypeOf(target) ){
                 this.$spinnerPosts.appendTo( this.$postsWrap );
-            }else{
-                this.$spinnerPosts.prependTo( this.$postsWrap );
+                window.Misc.setSpinner( this.$spinnerPosts );
             }
-            window.Misc.setSpinner( this.$spinnerPosts );
         },
 
         /**
