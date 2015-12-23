@@ -16,21 +16,25 @@ app || (app = {});
         },
         idAttribute: 'codigo_discucion',
         defaults: {
-            'codigo_estado': 0,
-            'codigo_usuario': 0,
             'texto_discucion': '',
-            'contador_comentarios_discucion': 0,
-            'like_discucion': 0,
-            'nickname_usuario': '',
-            'imagen_usuario': '',
-            'nombre_usuario': '',
             'fecha_discucion_usuario': '',
             'hora_discucion_usuario': '',
-            'profesion_usuario': '',
-            'nombre_ciudad': '',
-            'nombre_pais': '',
-            'rol_usuario_institucion': '',
-            'srcparams': ''
+            'emisor': false,
+            'receptor': false,
+            'nombre_usuario_emisor': '',
+            'imagen_usuario_emisor': '',
+            'nickname_usuario_emisor': '',
+            'profesion_usuario_emisor': '',
+            'nombre_ciudad_emisor': '',
+            'nombre_pais_emisor': '',
+            'rol_emisor': '',
+            'nombre_usuario_receptor': '',
+            'imagen_usuario_receptor': '',
+            'nickname_usuario_receptor': '',
+            'profesion_usuario_receptor': '',
+            'nombre_ciudad_receptor': '',
+            'nombre_pais_receptor': '',
+            'rol_receptor': ''
         }
     });
 
