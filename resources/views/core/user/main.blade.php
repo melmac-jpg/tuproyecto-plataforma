@@ -965,24 +965,21 @@
 			<div class="small-32 columns">
 				<ul class="inline-list-grid no-bullet">
 					<li>
-						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size50">
-						</a>
+						<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" title="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>">
+	    				<img src="<%- emisor ? imagen_usuario_receptor : imagen_usuario_emisor %>" alt="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>" class="rounded-img size50">
+	    				</a>
 					</li>
 					<li>
 						<a href="#" class="data-message" title="Ver mensaje">
 							<ul class="no-bullet">
 								<li>
-									<span class="text-location light-text field-text"><%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %></span>
+									<span class="text-location light-text field-text">
+									<%- emisor ? [nombre_usuario_receptor, primer_apellido_receptor, segundo_apellido_receptor].join(' ') : [nombre_usuario_emisor, primer_apellido_emisor, segundo_apellido_emisor].join(' ')  %>
+									</span>
 								</li>
 							</ul>
 						</a>
 					</li>
-					<a href="#" class="data-message" title="Ver mensaje">
-						<li>
-							<span class="text-location light-text field-text"><%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %></span>
-						</li>
-					</a>
 				</ul>
 			</div>
 		</div>
