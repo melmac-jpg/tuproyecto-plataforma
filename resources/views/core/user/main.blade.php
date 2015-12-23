@@ -541,7 +541,7 @@
 										<div class="row">
 											<div class="small-6 columns">
 												@include('public.noresults')
-												<ul id="user-message-wrap" class="data-basic-profile tablet-block-grid-2">
+												<ul id="user-message-wrap" class="list-separator no-bullet">
 													{{-- Render contacs list --}}
 												</ul>
 											</div>
@@ -963,18 +963,21 @@
 	@if (Auth::check())
 		<div class="row collapse info-user-likes">
 			<div class="small-32 columns">
-				<ul class="post-user-card">
+				<ul class="inline-list-grid no-bullet">
 					<li>
 						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>">
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size50">
 						</a>
 					</li>
-					<a href="#" class="data-message" title="Ver mensaje">
-						<li>
-							<span class="text-location light-text field-text"><%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %></span>
-							<span class="text-location light-text field-text"><%- asunto_discusion %></span>
-						</li>
-					</a>
+					<li>
+						<a href="#" class="data-message" title="Ver mensaje">
+							<ul class="no-bullet">
+								<li>
+									<span class="text-location light-text field-text"><%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %></span>
+								</li>
+							</ul>
+						</a>
+					</li>
 				</ul>
 			</div>
 		</div>
@@ -988,17 +991,17 @@
 	<div class="content">
 		<div class="row collapse info-user-likes">
 			<div class="small-10 columns">
-				<ul class="post-user-card">
+				<ul class="no-bullet">
 					<li>
 						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>">
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size50">
 						</a>
 					</li>
 					<li>
 						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user dark-text">
 							<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
 						</a>
-						<ul class="post-user-data">
+						<ul class="no-bullet">
 							<li>
 								<span class="light-text text-sm">
 									<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>

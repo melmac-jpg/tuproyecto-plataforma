@@ -24,7 +24,7 @@ class DiscusionUsuario extends Model
    	{
    		$discussions = [];
 		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'nombre_ciudad', 'nombre_pais', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discusion_usuario.fecha_discusion_usuario', 'discusion_usuario.hora_discusion_usuario','discucion.contador_comentarios_discucion','discucion.likes_discucion', 'usuario.primer_apellido_usuario', 'usuario.segundo_apellido_usuario','discusion_usuario.asunto_discusion','usuario.profesion_usuario','rol_usuario_institucion');
+		$query->select('discucion.codigo_discucion', 'nombre_ciudad', 'nombre_pais', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discusion_usuario.fecha_discusion_usuario', 'discusion_usuario.hora_discusion_usuario','discucion.contador_comentarios_discucion','discucion.likes_discucion', 'usuario.primer_apellido_usuario', 'usuario.segundo_apellido_usuario','usuario.profesion_usuario','rol_usuario_institucion');
 
 		$query->join('core.discusion_usuario', 'discucion.codigo_discucion', '=', 'discusion_usuario.codigo_discucion');
 		$query->join('core.estado', 'discusion_usuario.codigo_estado', '=', 'estado.codigo_estado');
@@ -48,7 +48,11 @@ class DiscusionUsuario extends Model
 				->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 
-		$query-> where('discusion_usuario.codigo_usuario', Auth::user()->codigo_usuario);
+		$query->where(function ($query) {
+			$query->where('discusion_usuario.codigo_usuario', Auth::user()->codigo_usuario)
+    		->orwhere('discucion.codigo_usuario', Auth::user()->codigo_usuario);
+		 });
+
 		$query-> where('discucion_institucion.codigo_estado', Estado::getState('active'));
 
    		$query->orderBy('discusion_usuario.fecha_discusion_usuario','asc');
@@ -75,7 +79,7 @@ class DiscusionUsuario extends Model
 	public static function getDataDiscussionUser($discussion)
    	{
    		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'nombre_ciudad', 'nombre_pais', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discusion_usuario.codigo_usuario', 'discusion_usuario.fecha_discusion_usuario', 'discusion_usuario.hora_discusion_usuario','discucion.contador_comentarios_discucion','discucion.likes_discucion', 'discusion_usuario.asunto_discusion', 'usuario.primer_apellido_usuario', 'usuario.segundo_apellido_usuario','usuario.profesion_usuario');
+		$query->select('discucion.codigo_discucion', 'nombre_ciudad', 'nombre_pais', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discusion_usuario.codigo_usuario', 'discusion_usuario.fecha_discusion_usuario', 'discusion_usuario.hora_discusion_usuario','discucion.contador_comentarios_discucion','discucion.likes_discucion','usuario.primer_apellido_usuario', 'usuario.segundo_apellido_usuario','usuario.profesion_usuario');
 		
 		$query->join('core.discusion_usuario', 'discucion.codigo_discucion', '=', 'discusion_usuario.codigo_discucion');
 
@@ -108,7 +112,6 @@ class DiscusionUsuario extends Model
 		$object->codigo_discucion = TuProyecto::encryptSrcParams([$post->codigo_discucion]);
 		$object->codigo_usuario = $post->codigo_usuario;
 		$object->texto_discucion = $post->texto_discucion;
-		$object->asunto_discusion = $post->asunto_discusion;
 
 		$object->nombre_usuario = $post->nombre_usuario;
 		$object->primer_apellido_usuario = $post->primer_apellido_usuario;
