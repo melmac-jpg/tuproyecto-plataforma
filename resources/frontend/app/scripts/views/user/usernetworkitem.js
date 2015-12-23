@@ -51,13 +51,10 @@ app || (app = {});
         render: function () {
 
             var attributes = this.model.toJSON();
-
             attributes.owner = this.parameters['owner'];
-
             this.$el.html( this.template(attributes) )
 
             this.$containerMore = this.$('.container-more');
-
             this.buttonsConnect = this.$('#buttons-contact-friendship');
             
             this.buttonsFriendly = new app.UserButtonsFriendlyView({

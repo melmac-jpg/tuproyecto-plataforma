@@ -35,9 +35,8 @@ app || (app = {});
             this.confirmHide = new app.UserContactConfirmHideView({
                 model:this.model,
                 parameters: {
-                    'srcparams-user': this.parameters['srcparams-user'],
-                    'state_friendship': this.parameters['state_friendship']
-
+                    'srcparams-user': this.model['seg_codigo_usuario'],
+                    'state_friendship': this.model['state_friendship']
                 } 
             });
 
@@ -51,8 +50,8 @@ app || (app = {});
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
-            this.model.set({'seg_codigo_usuario': this.parameters['srcparams-user'], 'state_friendship' : this.parameters['state_friendship']});
-
+            // console.log(this.parameters);
+            // this.model.set({'seg_codigo_usuario': this.parameters['srcparams-user'], 'state_friendship' : this.parameters['state_friendship']});
         },
 
         /*
@@ -61,10 +60,12 @@ app || (app = {});
         render: function() {
 
             var attributes = this.model.toJSON();       
-            attributes.owner = this.parameters['owner'];
             attributes.type_action = this.parameters['type_action'];
+
+            console.log(attributes)
+
             this.$el.html( this.template(attributes) );
-                        
+
             return this;
         },
 

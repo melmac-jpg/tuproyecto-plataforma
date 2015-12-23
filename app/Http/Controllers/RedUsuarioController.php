@@ -106,9 +106,9 @@ class RedUsuarioController extends Controller {
 		if($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
-			echo " -> $codigo_usuario";
+			echo " -> $codigo_usuario -> $id";
 			return;
-			
+
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 				App::abort(403);
 			}
