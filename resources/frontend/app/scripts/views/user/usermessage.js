@@ -12,7 +12,6 @@ app || (app = {});
     app.UserMessageView = Backbone.View.extend({
 
         tagName: 'article',
-        className: 'discussion-post-box',
         template: _.template( ($('#discussion-message-user-tpl').html() || '') ),
         events: {
             'submit .form-discussion-message-user': 'onStoreComment',

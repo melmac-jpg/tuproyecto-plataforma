@@ -145,7 +145,7 @@ class RedUsuario extends Model {
 		$object->rol_usuario_institucion = $userNetwork->rol_usuario_institucion;
 		$object->state_friendship = $userNetwork->state_friendship;
 
-		$object->owner = Auth::user()->codigo_usuario == $userNetwork->seg_codigo_usuario ? true : false;
+		$object->owner = Auth::user()->codigo_usuario == $userNetwork->codigo_usuario ? true : false;
 		$object->srcparams = TuProyecto::encryptSrcParams([$userNetwork->codigo_usuario]);
 		return $object;
    	}
