@@ -389,9 +389,9 @@ module.exports = function(grunt) {
 			app: {
 				options: {
 					loadPath: [
-						// './app/libs/foundation/scss',
-						// './app/libs/fontawesome/scss',
-						// './app/libs/slick.js/slick',
+						'./app/libs/foundation/scss',
+						'./app/libs/fontawesome/scss',
+						'./app/libs/slick.js/slick',
 						'./app/libs/'
 					],
 				},

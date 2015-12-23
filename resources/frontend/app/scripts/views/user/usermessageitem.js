@@ -11,8 +11,7 @@ app || (app = {});
 
     app.UserMessageItemView = Backbone.View.extend({
 
-        // tagName: 'article',
-        className: 'wall-post-box',
+        tagName: 'li',
         template: _.template( ($('#user-message-item-tpl').html() || '') ),
         events: {
            'click .data-message': 'onMessages'

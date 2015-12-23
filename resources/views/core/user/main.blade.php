@@ -894,7 +894,7 @@
 			</div>
 			<div class="tablet-9 columns">
 				<div id="list-result-users" class="panel-info with-title content-data-list">
-					<h5 class="title-panel text-left">Resultados de usuarios</h5>
+					<h5 class="title-panel text-left">Usuarios</h5>
 					@include('public.noresults')
 					<ul id="friends-wrap" class="list-separator no-bullet browse-list-friends">
 						{{-- Render contacs list --}}
