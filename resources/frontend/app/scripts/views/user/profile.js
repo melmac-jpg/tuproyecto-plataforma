@@ -251,7 +251,7 @@ app || (app = {});
                     // Only show if not owner profile
                     if( !this.model.get('owner') ) { 
 
-                        this.userNetworkModel.set({'seg_codigo_usuario': this.model.get('srcparams'), 'state_friendship' : this.model.get('state_friendship')});
+                        this.userNetworkModel.set({'seg_codigo_usuario': this.model.get('srcparams'), 'state_friendship' : this.model.get('state_friendship'), 'owner': this.model.get('friendship') });
                         this.buttonsFriendly = new app.UserButtonsFriendlyView({
                             el: this.$buttonsConnect,
                             model: this.userNetworkModel
