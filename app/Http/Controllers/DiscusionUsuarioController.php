@@ -14,14 +14,26 @@ use App\Discusion, App\DiscusionUsuario, App\Estado, App\DiscusionInstitucion, A
 
 class DiscusionUsuarioController extends Controller
 {
+
+    /**
+     * Instantiate a new DiscusionController instance.
+     */
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        if($request->ajax()) {
+            return response()->json(DiscusionUsuario::getUserDiscussions());
+        }
+        abort(404);
     }
 
     /**
@@ -42,16 +54,16 @@ class DiscusionUsuarioController extends Controller
      */
     public function store(Request $request)
     {
-        // if ($request->ajax()) {
+        if ($request->ajax()) {
             $data = $request->all();
             $discussion = new Discusion;
             if ($discussion->isValid($data)) {
 
                 // Decrypt src-params
-                // list($codigo_usuario) = TuProyecto::decryptSrcParams($request->input('codigo_usuario'));
-                // if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-                //     App::abort(403);
-                // }
+                list($codigo_usuario) = TuProyecto::decryptSrcParams($request->input('codigo_usuario'));
+                if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+                    App::abort(403);
+                }
 
                 DB::beginTransaction();
                 try {
@@ -64,11 +76,10 @@ class DiscusionUsuarioController extends Controller
                     // Discusion Usuario
                     $courseDiscussion = new DiscusionUsuario();
                     $courseDiscussion->codigo_discucion = $discussion->codigo_discucion;
-                    $courseDiscussion->codigo_usuario = $request->input('codigo_usuario');
+                    $courseDiscussion->codigo_usuario = $codigo_usuario;
                     $courseDiscussion->codigo_estado = Estado::getState('active');
                     $courseDiscussion->fecha_discusion_usuario = date('Y-m-d');
                     $courseDiscussion->hora_discusion_usuario = date('H:i:s');
-                    $courseDiscussion->asunto_discusion = $request->input('asunto_discusion');
                     $courseDiscussion->save();
 
                     $discussionInstitution = new DiscusionInstitucion();
@@ -91,8 +102,8 @@ class DiscusionUsuarioController extends Controller
                 }
             }
             return response()->json(['success' => false, 'errors' => $discussion->errors]);
-        // }
-        // abort(404);
+        }
+        abort(404);
     }
 
     /**

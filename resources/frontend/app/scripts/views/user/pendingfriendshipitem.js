@@ -11,14 +11,10 @@ app || (app = {});
 
     app.PendingFriendshipItemView = Backbone.View.extend({
 
-        // tagName: 'article',
-        className: 'wall-post-box',
+        tagName: 'li',
         template: _.template( ($('#pending-friendship-item-tpl').html() || '') ),
         events: {
            'click .contacts-user-hide': 'onHide'
-        },
-        parameters: { 
-            owner: ''
         },
 
         /**
@@ -43,9 +39,7 @@ app || (app = {});
                 'speedClose': 500
             };
             // Events Listener
-            // this.listenTo( this.model, "change", this.render );
-            this.listenTo( this.model, 'destroy', this.remove ); 
-            this.listenTo( this.model, 'sync', this.responseServer );
+            this.listenTo( this.model, 'destroy', this.remove );
         },
 
         /*
@@ -54,22 +48,16 @@ app || (app = {});
         render: function () {
 
             var attributes = this.model.toJSON();
-
-            attributes.owner = this.parameters['owner'];
-
             this.$el.html( this.template(attributes) )
 
             this.$containerMore = this.$('.container-more');
-
             this.buttonsConnect = this.$('#buttons-contact-pending-friendship');
             
             this.buttonsFriendly = new app.UserButtonsFriendlyView({
                 el: this.buttonsConnect,
                 model: this.model,
                 parameters: {
-                    'owner': this.model.get('owner'),
-                    'srcparams-user': this.model.get('srcparams'),
-                    'state_friendship': this.model.get('state_friendship')
+                    'type_action': ''
                 }
             });
             
@@ -88,14 +76,6 @@ app || (app = {});
             this.$el.fadeOut('normal', function (){
                 _this.$el.remove();
             });
-        },
-
-        /**
-        * Load spinner on the request
-        */
-        loadSpinner: function () {
-
-            window.Misc.setSpinner( this.$el );
         },
 
         /**

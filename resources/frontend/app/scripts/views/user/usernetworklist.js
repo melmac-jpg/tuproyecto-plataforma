@@ -17,8 +17,7 @@ app || (app = {});
             'keyup #username': 'onFilterContacts'
         },
         parameters: {
-            userprofile: '',
-            owner: ''
+            userprofile: ''
         },
 
         /**
@@ -82,12 +81,7 @@ app || (app = {});
         addOne: function (userNetworkModel) {
 
             var view = new app.UserNetworkItemView({
-                model: userNetworkModel,
-                parameters: {
-                'owner': this.parameters['owner'],
-                'srcparams-user': this.parameters['srcparams-user'],
-                'state_friendship': this.parameters['state_friendship']
-                }
+                model: userNetworkModel
             });
             this.$postsWrap.append( view.render().el );
         },
@@ -110,10 +104,8 @@ app || (app = {});
 
             if( Backbone.Collection.prototype.isPrototypeOf(target) ){
                 this.$spinnerPosts.appendTo( this.$postsWrap );
-            }else{
-                this.$spinnerPosts.prependTo( this.$postsWrap );
+                window.Misc.setSpinner( this.$spinnerPosts );
             }
-            window.Misc.setSpinner( this.$spinnerPosts );
         },
 
         /**

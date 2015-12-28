@@ -26,7 +26,7 @@ app || (app = {});
             'convocatoria(/)': 'getCallMain',
             'convocatoria/:convocatoria': 'getCall',
             'usuario(/)(?*queryString)': 'getUserMain',
-            'usuario/:nickname(/:tab)': 'getUser',
+            'usuario/:nickname(/:tab)(?*queryString)': 'getUser',
             'aprende/:type/:category/:course/contenido/:theme/:clase': 'getCourseClass',
             'aprende/:type/:category/:course/contenido': 'getCourseContent',
             'aprende/:type/:category/:course': 'getCourse',
@@ -146,7 +146,7 @@ app || (app = {});
 
             //Events handlers
             this.on('route', this.checkSection );
-            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain route:getMarketPlaceCategory route:getProduct route:getCalendarMain route:getEvent', this.buildBreadcrumb );
+            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain route:getMarketPlaceCategory route:getProduct route:getCalendarMain route:getEvent route:getUserMain', this.buildBreadcrumb );
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
@@ -524,7 +524,9 @@ app || (app = {});
         * show user profile view
         * @param String nickname
         */
-        getUser: function (nickname, tab) {
+        getUser: function (nickname, tab, queryString) {
+
+            var queries = this.parseQueryString(queryString);
 
             if(!window.Misc.checkSession(false) && tab != 'basico') {
                 this.navigate( Route.route('usuario.nickname.tab', {nickname: nickname, tab: 'basico'}), {trigger: true} );
@@ -541,7 +543,7 @@ app || (app = {});
             }
 
             tab || (tab = 'muro');
-            this.userProfileView = new app.UserProfileView( {model: this.userProfileModel, parameters: { tab: tab } } );
+            this.userProfileView = new app.UserProfileView( {model: this.userProfileModel, parameters: { tab: tab, 'dataFilter': queries } } );
 
             this.userProfileModel.fetch();
         },

@@ -734,7 +734,7 @@
 			<% }else{ %>
 				<%- nombre_estado %>
 			<% } %>
-		<% } %>	
+		<% } %>
 		</td>
 		<td class="text-right">
 			<% if(evaluacion) { %>

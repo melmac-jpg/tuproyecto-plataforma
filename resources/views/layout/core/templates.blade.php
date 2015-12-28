@@ -517,53 +517,82 @@
 {{-- section Buttons Friendship --}}
 <script type="text/template" id="buttons-friendly-user-tpl">
 	@if (Auth::check())
-		<% if( !owner && !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
-			<% if(state_friendship == 'friend'){ %>
-				<!-- <li>
-					<a class="btn-friendship button small sky-blue bold-btn expand radius btn-lowerc btn-shadow" data-dropdown="drop-opts-friendship" aria-controls="drop-opts-friendship" data-options="is_hover:true;">
-						<i class="icon-btn mdi mdi-account-check mdi-21 vcenter"></i>
-						Ya es tu contacto
-					</a>
-					<ul id="drop-opts-friendship" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
-						<li>
-							<a href="#" class="hide-friendship-user">Eliminar Contacto<i class="mdi mdi-account-remove mdi-24 vcenter"></i></a>
-						</li>
-						<li>
-							<a href="#" class="message-friendship-user">Enviar un Mensaje<i class="mdi mdi-email mdi-24 vcenter"></i></a>
-						</li>
-					</ul>
-				</li> -->
-			<% }else if(state_friendship == 'waiting_answer'){ %>
-				<!-- <li>
-					<a class="btn-friendship button white disabled expand xsmall btn-lowerc bold-btn radius btn-shadow">
-						<i class="icon-btn mdi mdi-clock mdi-21 vcenter"></i>
-						Esperando aceptación
-					</a>
-				</li> -->
-			<% }else if(state_friendship == 'pending_confirm'){ %>
-				<!-- <li>
-
-					<a class="btn-friendship button small sky-blue bold-btn expand radius btn-lowerc btn-shadow" data-dropdown="drop-pending-friendship" aria-controls="drop-pending-friendship" data-options="is_hover:true;">
-						<i class="icon-btn mdi mdi-account-plus mdi-21 vcenter"></i>
-						Responder solicitud
-					</a>
-					<ul id="drop-pending-friendship" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
-						<li>
-							<a href="#" class="network-user" area-title="Aceptar Contacto">Aceptar contacto<i class="mdi mdi-account-check mdi-24 vcenter"></i></a>
-						</li>
-						<li>
-							<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Eliminar solicitud<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
-						</li>
-					</ul>
-				</li> -->
-			<% }else{ %>
-				<!-- <li>
-					<a href="#" class="btn-friendship button sky-blue expand xsmall btn-lowerc bold-btn radius btn-shadow network-user">
-						<i class="icon-btn mdi mdi-account-plus mdi-21 vcenter"></i>
-						Agregar a amigos
-					</a>
-				</li> -->
-			<% }%>
+		<% if( owner ){ %>
+			<% if( !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
+				<% if(state_friendship == 'friend'){ %>
+					<li>
+						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
+							<a class="action-friendship right" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+						<% }else { %>
+							<a class="action-friendship btn-friendship button small sky-blue bold-btn expand radius btn-lowerc btn-shadow" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
+								<i class="icon-btn mdi mdi-account-check mdi-21 vcenter"></i>
+								Ya es tu contacto
+							</a>
+						<% } %>
+						<ul id="drop-opts-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius <%- (!_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow') ? 'no-arrow': '' %>" aria-hidden="true">
+							<li>
+								<a href="#" class="hide-friendship-user">Eliminar Contacto<i class="mdi mdi-account-remove mdi-24 vcenter"></i></a>
+							</li>
+							<li>
+								<a href="#" class="message-friendship-user">Enviar un Mensaje<i class="mdi mdi-email mdi-24 vcenter"></i></a>
+							</li>
+						</ul>
+					</li>
+				<% }else if(state_friendship == 'waiting_answer'){ %>
+					<li>
+						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
+							<i class="mdi mdi-clock mdi-24 secondary" title="Esperando aceptación"></i>
+							<a class="action-friendship right" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+						<% }else { %>
+							<a class="action-friendship btn-friendship button white expand xsmall btn-lowerc bold-btn radius btn-shadow" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
+								<i class="icon-btn mdi mdi-clock mdi-21 vcenter"></i>
+								Esperando aceptación
+							</a>
+						<% } %>
+						<ul id="drop-waiting-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+							<li>
+								<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Cancelar solicitud<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
+							</li>
+						</ul>
+					</li>
+				<% }else if(state_friendship == 'pending_confirm'){ %>
+					<li>
+						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
+							<a class="action-friendship right" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+						<% }else { %>
+							<a class="action-friendship btn-friendship button small sky-blue bold-btn expand radius btn-lowerc btn-shadow" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
+								<i class="icon-btn mdi mdi-account-plus mdi-21 vcenter"></i>
+								Responder solicitud
+							</a>
+						<% } %>
+						<ul id="drop-pending-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+							<li>
+								<a href="#" class="network-user" area-title="Aceptar Contacto">Aceptar contacto<i class="mdi mdi-account-check mdi-24 vcenter"></i></a>
+							</li>
+							<li>
+								<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Cancelar solicitud<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
+							</li>
+						</ul>
+					</li>
+				<% }else{ %>
+					<li>
+						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
+							<i class="mdi mdi-account-remove mdi-24 secondary" title="Contacto eliminado"></i>
+							<a class="action-friendship right" data-dropdown="drop-add-friendship-<%- nickname_usuario %>" aria-controls="drop-add-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+							<ul id="drop-add-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+								<li>
+									<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Agregar a contactos<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
+								</li>
+							</ul>
+						<% }else { %>
+							<a href="#" class="action-friendship btn-friendship button sky-blue expand xsmall btn-lowerc bold-btn radius btn-shadow network-user">
+								<i class="icon-btn mdi mdi-account-plus mdi-21 vcenter"></i>
+								Agregar a contactos
+							</a>
+						<% } %>
+					</li>
+				<% }%>
+			<% } %>
 		<% } %>
 	@endif
 </script>
@@ -571,26 +600,17 @@
 {{-- form message contact --}}
 <script type="text/template" id="user-message-contact-tpl">
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-message-contact')) !!}
-
-		<div class="row">
-			<div class="columns small-2">
-				<p>Asunto</p>
-			</div>
-			<div class="columns small-10">
-				<input type="text" name="direccion_usuario" value="" placeholder="" required>
-			</div>
-		</div>
 		<div class="row">
 			<div class="columns small-2">
 				<p>Mensaje</p>
 			</div>
 			<div class="columns small-10">
-				<textarea name="descripcion_solicitud_mentoria" rows="3" required></textarea>
+				<textarea name="texto_discucion" id="texto_discucion" rows="3" required></textarea>
 			</div>
 		</div>
+		<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
 		<div class="row">
-
-			<div class="columns small-5 right">
+			<div class="columns tablet-5  tablet-centered">
 				{!! Form::submit('Enviar', array('class' => 'button tiny sky-blue btn-shadow radius expand')) !!}
 			</div>
 		</div>

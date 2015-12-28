@@ -36,20 +36,14 @@ class RedUsuario extends Model {
    	{
 		$networkUsers = [];
 		$query = Usuario::query();
-		$query->select('usuario.*', 'nombre_ciudad', 'nombre_pais','usuario_institucion.codigo_usuario_institucion',
+		$query->select('nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', DB::raw('COALESCE(invitation.codigo_usuario, answer.seg_codigo_usuario) as codigo_usuario'), 
+			DB::raw('COALESCE(invitation.seg_codigo_usuario, answer.codigo_usuario) as seg_codigo_usuario'),
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship'))
 		);	
 
 		// City / Country
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
-
-		// Network Users 
-		$query->leftjoin('core.red_usuario', function($join) use($user)  {
-			$join->on('usuario.codigo_usuario', '=', 'red_usuario.seg_codigo_usuario')
-				->where('red_usuario.codigo_usuario', '=', $user )
-				->where('red_usuario.codigo_institucion', '=', RegistroSesion::getInstitution());
-        });
 
         // User institution
 		$query->join('core.usuario_institucion', function($join){
@@ -71,10 +65,9 @@ class RedUsuario extends Model {
 				->where('answer.codigo_institucion', '=', RegistroSesion::getInstitution());
         });
         
-		$query-> where('usuario.codigo_usuario', '!=', $user);
+		$query->where('usuario.codigo_usuario', '!=', $user);
 
 		$friendship = Input::has('friendship') ? Input::get('friendship') : 'friend';
-
 		if ($friendship) {	
 			switch ($friendship) {
 
@@ -97,12 +90,12 @@ class RedUsuario extends Model {
  		}
 
  		if(Input::has('rol')) {
-	      	$query->leftjoin('core.rol_usuario_institucion', function($join) {
-				$join->on('rol_usuario_institucion.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
-					  ->where('rol_usuario_institucion.codigo_rol_comunidad', '=', Input::get('rol'))
-					  ->where('rol_usuario_institucion.codigo_estado', '=', Estado::getState('active'));
-	        });	
-	      	$query->join('core.rol_institucion', 'rol_usuario_institucion.codigo_rol_comunidad', '=', 'rol_institucion.codigo_rol_comunidad');
+	   //    	$query->leftjoin('core.rol_usuario_institucion', function($join) {
+				// $join->on('rol_usuario_institucion.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
+				// 	  ->where('rol_usuario_institucion.codigo_rol_comunidad', '=', Input::get('rol'))
+				// 	  ->where('rol_usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+	   //      });	
+	   //    	$query->join('core.rol_institucion', 'rol_usuario_institucion.codigo_rol_comunidad', '=', 'rol_institucion.codigo_rol_comunidad');
 	    } 
 
 	    if(Input::has('username')) {
@@ -141,10 +134,6 @@ class RedUsuario extends Model {
    	{
 		$object = new \stdClass();
 		$object->seg_codigo_usuario = TuProyecto::encryptSrcParams([$userNetwork->seg_codigo_usuario]);
-		$object->codigo_usuario = TuProyecto::encryptSrcParams([$userNetwork->codigo_usuario]);
-		$object->codigo_estado = $userNetwork->codigo_estado;
-		$object->codigo_institucion = $userNetwork->codigo_institucion;
-
 		$object->nombre_usuario = $userNetwork->nombre_usuario;
 		$object->primer_apellido_usuario = $userNetwork->primer_apellido_usuario;
 		$object->segundo_apellido_usuario = $userNetwork->segundo_apellido_usuario;
@@ -157,11 +146,7 @@ class RedUsuario extends Model {
 		$object->rol_usuario_institucion = $userNetwork->rol_usuario_institucion;
 		$object->state_friendship = $userNetwork->state_friendship;
 
-
-		$object->owner = Auth::user()->codigo_usuario == $userNetwork->codigo_usuario ? true : false;
-
-		$object->srcparams = TuProyecto::encryptSrcParams([$userNetwork->codigo_usuario]);
-
+		$object->owner = in_array(Auth::user()->codigo_usuario, [$userNetwork->codigo_usuario]) ? true : false;
 		return $object;
    	}
 
@@ -169,7 +154,6 @@ class RedUsuario extends Model {
    	{
 		// Verify User Network
 		$dataUserNetwork = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
-
 		if ($dataUserNetwork instanceof RedUsuario ) {
 			RedUsuario::where('seg_codigo_usuario', $dataUserNetwork->seg_codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)
 			->update(['codigo_estado' => Estado::getState('active')]);
@@ -189,9 +173,7 @@ class RedUsuario extends Model {
 	    $data = [];
 	    $data['_subject'] = Lang::get('user.mail.network.user.subject', ['user' => Auth::user()->getName()]);
 	    $data['_template'] = 'emails.user.confirmusernetwork';
-
 	    $data['confirm'] = Lang::get('user.mail.network.user.confirm');
-
 	    $data['_url_user_action'] = URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario], false);
 	    $data['_name_user_action'] = Auth::user()->nombre_usuario;
 	    $data['_image_user'] = Auth::user()->imagen_usuario;

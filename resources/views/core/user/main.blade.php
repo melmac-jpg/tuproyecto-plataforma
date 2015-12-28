@@ -87,8 +87,7 @@
 												<ul class="list-circles-entrepreneurship">
 													@foreach(App\RolInstitucion::getRoles() as $rol)
 														<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 || owner ){ %>
-															<li>
-																<li class="rol-type-{{ $rol->codigo_rol }} <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-rol-{{ $rol->codigo_rol }}' : '' %>">
+															<li class="rol-type-{{ $rol->codigo_rol }} <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'has-rol' : '' %>">
 																<span class="circle-entrepreneurship">
 																	<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
 																</span>
@@ -136,35 +135,38 @@
 			</div>
 			<div class="small-10 columns">
 				<div id="user-submenu-filter">
-					<ul class="tabs-navigation" data-tab>
+					<ul class="tabs-sub-nav tabs-route" data-tab>
 						@if (Auth::check())
 							<li class="tab-title <%- tab=='muro' ? 'active' : '' %>">
-								<a href="#user-wall" title="Muro" class="get-wall-user">Muro</a>
+								<a href="#user-wall" title="Muro" class="get-wall-user" aria-controls="user-wall">Muro</a>
 							</li>
 						@endif
 						<li class="tab-title <%- tab=='basico' ? 'active' : '' %>">
-							<a href="#user-data" title="Datos personales" class="get-databasic-user">Datos personales</a>
+							<a href="#user-data" title="Datos personales" class="get-databasic-user" aria-controls="user-data">Datos personales</a>
 						</li>
 						@if (Auth::check())
 							<li class="tab-title <%- tab=='proyectos' ? 'active' : '' %>">
-								<a href="#user-projects" title="Emprendimientos" class="get-projects-user">Emprendimientos</a>
+								<a href="#user-projects" title="Emprendimientos" class="get-projects-user" aria-controls="user-projects">Emprendimientos</a>
 							</li>
-							<!-- <li class="tab-title  <%- tab=='contactos' ? 'active' : '' %>">
-								<a href="#user-contacts" title="Contactos" class="get-contacts-user">Contactos</a>
-							</li> --> 
+							<li class="tab-title  <%- tab=='contactos' ? 'active' : '' %>">
+								<a href="#user-contacts" title="Contactos" class="get-contacts-user" aria-controls="user-contacts">Contactos</a>
+							</li>
 						@endif
 						<% if(owner){ %>
+							<!-- <li class="tab-title  <%- tab=='mensajes' ? 'active' : '' %>">
+								<a href="#user-messages" title="Mensajes" class="get-messages-user" aria-controls="user-messages">Mensajes</a>
+							</li> -->
 							<!-- <li class="tab-title <%- tab=='grupos' ? 'active' : '' %>">
-								<a href="#user-teams" title="Grupos" class="get-teams-user">Grupos</a>
+								<a href="#user-teams" title="Grupos" class="get-teams-user" aria-controls="user-teams">Grupos</a>
 							</li> -->
 							<!--<li class="tab-title <%- tab=='encuestas' ? 'active' : '' %>">
-								<a href="#user-surveys" title="Encuestas" class="get-surveys-user">Encuestas</a>
+								<a href="#user-surveys" title="Encuestas" class="get-surveys-user" aria-controls="user-surveys">Encuestas</a>
 							</li>-->
 							<li class="tab-title <%- tab=='calendario' ? 'active' : '' %>">
-								<a href="#user-calendar" title="Calendario" class="get-calendar-user">Calendario</a>
+								<a href="#user-calendar" title="Calendario" class="get-calendar-user" aria-controls="user-calendar">Calendario</a>
 							</li>
 							<li class="tab-title <%- tab=='preferencias' ? 'active' : '' %>">
-								<a href="#user-preferences" title="preferencias" class="get-preferences-user">Preferencias</a>
+								<a href="#user-preferences" title="preferencias" class="get-preferences-user" aria-controls="user-preferences">Preferencias</a>
 							</li>
 						<% } %>
 					</ul>
@@ -463,76 +465,100 @@
 			{{-- Content user contacts --}}
 			<div class="content <%- tab=='contactos' ? 'active' : '' %>" id="user-contacts">
 
+				<% if(owner) { %>
 				<div id="pending-users-confirm" >
 					<div class="row">
 						<div class="tablet-9 tablet-centered columns">
-							<div id="content-contacts-list" class="content-data-list">
-								<div class="row">
-									<div class="small-12 columns">
-										<div class="panel-info with-title ">
-											<div id="user-basic-container" class="editable-item clearfix">
-												<h5 class="title-panel text-left">
-													<span class="field-text">Solicitudes de contactos</span>
-												</h5>
-											</div>
-											<ul id="pending-friendship-wrap" class="data-basic-profile tablet-block-grid-2">
-												{{-- Render contacs list --}}
-											</ul>
-										</div>
-									</div>
+							<div class="content-contacts-list">
+								<div class="panel-info with-title content-requests-contacts">
+									<h5 class="title-panel text-left">Solicitudes de contacto</h5>
+									<ul id="pending-friendship-wrap" class="list-separator no-bullet">
+										{{-- Render contacs list --}}
+									</ul>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-				<br>
+				<% } %>
+
 				<div id="contacts-users-friendship">
 					<div class="row">
 						<div class="tablet-9 tablet-centered columns">
-							<div id="content-contacts-list" class="content-data-list">
-								@include('public.noresults')
-								<div class="row">
-									<div class="small-12 columns">
-										<div class="panel-info with-title ">
-											<div id="user-basic-container" class="editable-item clearfix">
-												<h5 class="title-panel text-left">
-													<span class="field-text">Tu red de contactos</span>
-												</h5>
-												<a href="<%- Route.route('usuario.index') %>" title="Buscar Amigos" class="right button small white-skyblue btn-shadow btn-lowerc radius is-hovered"><i class="mdi mdi-plus"> Buscar amigos</i>
-												</a>
+							<div class="content-contacts-list">
+								<div class="panel-info with-title ">
+									<h5 class="title-panel text-left">
+										<span class="field-text">Tu red de contactos</span>
+										<a href="<%- Route.route('usuario.index') %>" title="Buscar Amigos" class="text-xmd link-search-friends right"><i class="mdi mdi-account-search mdi-24 vcenter"></i>Buscar más contactos</a>
+									</h5>
+									<div class="section-events-filter">
+										{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
+											<div class="row">
+												<div class="small-4 columns">
+													{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'chosen-select-deselect choice-filter-contacts', 'id'=>'filter-contacts-city', 'data-placeholder' => "Seleccione una ciudad"] )!!}
+												</div>
+												<div class="small-4 columns">
+													{!! Form::select("rol",['' => ''] + App\RolInstitucion::getRoleList(),null, ['class'=>'chosen-select-deselect choice-filter-contacts', 'id'=>'filter-contacts-rol', 'data-placeholder' => "Seleccione un rol"] )!!}
+												</div>
+												<div class="small-4 columns">
+													{!! Form::text('username', null,
+														array(
+															'placeholder' => 'Escribe un nombre',
+															'id' => 'username',
+															'pattern' => '^(.){2,}[^\s]*'
+														))
+													!!}
+												</div>
 											</div>
-											<div class="section-events-filter h-hollow-top">
-												{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
-													<div class="row">
-														<div class="small-4 columns">
-															{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'chosen-select-deselect choice-filter-contacts', 'id'=>'filter-contacts-city', 'data-placeholder' => "Seleccione una ciudad"] )!!}
-														</div>
-														<div class="small-4 columns">
-															{!! Form::select("rol",['' => ''] + App\RolInstitucion::getRoleList(),null, ['class'=>'chosen-select-deselect choice-filter-contacts', 'id'=>'filter-contacts-rol', 'data-placeholder' => "Seleccione un rol"] )!!}
-														</div>
-														<div class="small-4 columns">
-															{!! Form::text('username', null,
-																array(
-																	'placeholder' => 'Escribe un nombre',
-																	'id' => 'username',
-																	'pattern' => '^(.){2,}[^\s]*'
-																))
-															!!}
-														</div>
-													</div>
-												{!! Form::close() !!}
-											</div>
-											<ul id="user-network-wrap" class="data-basic-profile tablet-block-grid-2">
-												{{-- Render contacs list --}}
-											</ul>
-										</div>
+										{!! Form::close() !!}
+										</a>
 									</div>
+									@include('public.noresults', ['message' => 'No hay contactos'])
+									<ul id="user-network-wrap" class="tablet-block-grid-2">
+										{{-- Render contacs list --}}
+									</ul>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
 			</div>
+
+			{{-- Content user Messages --}}
+
+			<!--  <div class="content <%- tab=='mensajes' ? 'active' : '' %> " id="user-messages">
+				<div class="row">
+					<div class="tablet-9 tablet-centered columns">
+						<div class="content-data-list">
+							<div class="row">
+								<div class="small-12 columns">
+									<div class="panel-info with-title ">
+										<div id="user-basic-container" class="editable-item clearfix">
+											<h5 class="title-panel text-left">
+												<span class="field-text">Tus Mensajes</span>
+											</h5>
+										</div>
+										<div class="row">
+											<div class="small-6 columns">
+												@include('public.noresults')
+												<ul id="user-message-wrap" class="list-separator no-bullet">
+													{{-- Render contacs list --}}
+												</ul>
+											</div>
+											<div class="small-6 columns">
+												@include('public.noresults')
+												<ul id="user-discussion-message-wrap">
+													{{-- Render contacs list --}}
+												</ul>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div> -->
 
 			{{-- Content user calendar --}}
 			<div class="content <%- tab=='calendario' ? 'active' : '' %> " id="user-calendar">
@@ -721,56 +747,53 @@
 {{-- User Network template --}}
 <script type="text/template" id="user-network-item-tpl">
 	@if (Auth::check())
-		<div class="row collapse info-user-likes">
-			<div class="small-12 columns">
-				<ul class="post-user-card">
-					<li>
-						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>">
-						</a>
-					</li>
-					<li>
-						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user dark-text">
-							<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
-						</a>
-						<ul class="post-user-data">
-							<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+		<div class="user-network-item">
+			<div class="row collapse">
+				<div class="small-12 columns">
+					<ul class="inline-list-grid network-user-card align-top">
+						<li class="has-image">
+							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
+							</a>
+						</li>
+						<li>
+							<ul class="no-bullet">
 								<li>
-									<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-										<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span> |
-									<% } %>
-									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="name-user dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
+										<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
 									</a>
 								</li>
-							<% } %>
-							<li>
-								<div id="user-entrepreneurship-container" class="editable-item left">
-									<div class="content-entrepreneurship-profile edit-field clearfix" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="rol">
-										<ul class="list-circles-entrepreneurship">
-											@foreach(App\RolInstitucion::getRoles() as $rol)
-												<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 || owner ){ %>
-													<li>
-														<li class="investor <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-entrepreneur' : '' %>">
-														<span class="circle-entrepreneurship">
-															<i class="mdi {{ $rol->icono_rol ?: 'mdi-checkbox-blank-circle' }}"></i>
-														</span>
-														<em>{{ $rol->nombre_rol }}</em>
-													</li>
-												<% } %>
-											@endforeach
-										</ul>
-										<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-									</div>
-									<span><%- profesion_usuario %></span>
-								</div>
-							<li
-						</ul>
-					</li>
-					<br>
-					<ul id="buttons-contact-friendship" class="icons-connect right">
-					{{-- Render buttoms follows --}}
+								<li>
+									<span class="light-text text-sm">
+										<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+											<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
+										<% } %>
+										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+										</a>
+									</span>
+								</li>
+								<li>
+									<ul class="list-circles-entrepreneurship no-bullet">
+										@foreach(App\RolInstitucion::getRoles() as $rol)
+											<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ){ %>
+												<li class="rol-type-{{ $rol->codigo_rol }} <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'has-rol' : '' %>">
+													<span class="circle-entrepreneurship tiny icon-12" title="{{ $rol->nombre_rol }}">
+														<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
+													</span>
+												</li>
+											<% } %>
+										@endforeach
+									</ul>
+									<span class="text-xsm "><%- profesion_usuario %></span>
+								</li>
+
+							</ul>
+						</li>
 					</ul>
-				</ul>
+					<ul id="buttons-contact-friendship" class="stages-friendship-user">
+						{{-- Render buttoms follows --}}
+					</ul>
+				</div>
 			</div>
 		</div>
 	@endif
@@ -779,36 +802,223 @@
 {{-- Pending Friendship template --}}
 <script type="text/template" id="pending-friendship-item-tpl">
 	@if (Auth::check())
-		<div class="row collapse info-user-likes">
-			<div class="small-12 columns">
-				<ul class="post-user-card">
-					<li>
+		<div class="row valign-middle">
+			<div class="small-9 columns">
+				<ul class="inline-list-grid pending-user-card align-top no-bullet">
+					<li class="has-image">
 						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>">
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
 						</a>
 					</li>
 					<li>
-						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user dark-text">
-							<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
-						</a>
-						<ul class="post-user-data">
-							<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-								<li>
-									<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-										<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span> |
-									<% } %>
-									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="name-user dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-									</a>
-								</li>
-							<% } %>
+						<ul class="no-bullet">
 							<li>
-								<div id="user-entrepreneurship-container" class="editable-item left">
-									<div class="content-entrepreneurship-profile edit-field clearfix" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="rol">
-										<ul class="list-circles-entrepreneurship">
+								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
+									<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
+								</a>
+							</li>
+							<li>
+								<span class="light-text text-sm">
+									<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+										<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
+									<% } %>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+									</a>
+								</span>
+							</li>
+							<li>
+								<ul class="list-circles-entrepreneurship no-bullet">
+									@foreach(App\RolInstitucion::getRoles() as $rol)
+										<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ){ %>
+											<li class="rol-type-{{ $rol->codigo_rol }} <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'has-rol' : '' %>">
+												<span class="circle-entrepreneurship tiny icon-12" title="{{ $rol->nombre_rol }}">
+													<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
+												</span>
+											</li>
+										<% } %>
+									@endforeach
+								</ul>
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+			<div class="small-3 columns">
+				<ul id="buttons-contact-pending-friendship" class="stages-friendship-user right">
+					{{-- Render buttoms follows --}}
+				</ul>
+			</div>
+		</div>
+	@endif
+</script>
+
+
+{{-- Section Find Friends --}}
+<script type="text/template" id="filters-friends-tpl">
+	<div id="content-user-results-search">
+		<div class="row">
+			<div class="tablet-3 columns">
+				<div id="" class="panel-info with-title content-contacts-list content-data-list block-filters-choice">
+					<h5 class="title-panel text-left">Filtros de usuario</h5>
+					<div class="section-events-filter">
+						{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
+							<div class="row">
+								<div class="small-12 columns">
+									<select name="city" class="chosen-select-deselect change-choice" data-placeholder="Seleccione una ciudad">
+										<option value=""></option>
+										@foreach( App\Ciudad::getCitiesList() as $key => $value)
+											<option value="{{ $key }}" <%- dataFilter.city == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+										@endforeach
+									</select>
+								</div>
+								<div class="small-12 columns">
+									<select name="rol" class="chosen-select-deselect change-choice" data-placeholder="Seleccione un rol">
+										<option value=""></option>
+										@foreach( App\RolInstitucion::getRoleList() as $key => $value)
+											<option value="{{ $key }}" <%- dataFilter.rol == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+										@endforeach
+									</select>
+								</div>
+								<div class="small-12 columns">
+									<input type="text" name="user" value="<%- dataFilter.user %>" placeholder="Escribe un nombre" class="keyup-search" pattern="^(.){2,}[^\s]*">
+								</div>
+								<div class="small-12 columns">
+									<input type="text" name="nickname" value="<%- dataFilter.nickname %>" placeholder="Escribe un nickname" class="keyup-search" pattern="^(.){2,}[^\s]*">
+								</div>
+							</div>
+						{!! Form::close() !!}
+					</div>
+				</div>
+			</div>
+			<div class="tablet-9 columns">
+				<div id="list-result-users" class="panel-info with-title content-data-list">
+					<h5 class="title-panel text-left">Usuarios</h5>
+					@include('public.noresults')
+					<ul id="friends-wrap" class="list-separator no-bullet browse-list-friends">
+						{{-- Render contacs list --}}
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</script>
+
+
+{{-- Template for friends --}}
+<script type="text/template" id="find-friends-tpl">
+	@if (Auth::check())
+		<div class="row valign-middle">
+			<div class="small-9 columns">
+				<ul class="inline-list-grid filter-result-user-card align-top no-bullet">
+					<li class="has-image">
+						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
+						</a>
+					</li>
+					<li>
+						<ul class="no-bullet">
+							<li>
+								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
+									<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
+								</a>
+							</li>
+							<li>
+								<span class="light-text text-sm">
+									<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+										<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
+									<% } %>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+									</a>
+								</span>
+							</li>
+							<li>
+								<ul class="list-circles-entrepreneurship no-bullet">
+									@foreach(App\RolInstitucion::getRoles() as $rol)
+										<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ){ %>
+											<li class="rol-type-{{ $rol->codigo_rol }} <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'has-rol' : '' %>">
+												<span class="circle-entrepreneurship tiny icon-12" title="{{ $rol->nombre_rol }}">
+													<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
+												</span>
+											</li>
+										<% } %>
+									@endforeach
+								</ul>
+								<span class="text-xsm "><%- profesion_usuario %></span>
+							<li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+			<div class="small-3 columns">
+				<ul id="buttons-connect-friendship" class="stages-friendship-user right">
+					{{-- Render buttoms follows --}}
+				</ul>
+			</div>
+		</div>
+	@endif
+</script>
+
+
+{{-- User Message template --}}
+<script type="text/template" id="user-message-item-tpl">
+	@if (Auth::check())
+		<div class="row collapse info-user-likes">
+			<div class="small-12 columns">
+				<ul class="inline-list-grid no-bullet">
+					<li>
+						<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" title="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>">
+	    				<img src="<%- emisor ? imagen_usuario_receptor : imagen_usuario_emisor %>" alt="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>" class="rounded-img size50">
+	    				</a>
+					</li>
+					<li>
+						<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname.tab', {'nickname': nickname_usuario, 'tab': 'mensajes', 'user': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" title="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>" class="data-message" title="Ver mensaje">
+							<ul class="no-bullet">
+								<li>
+									<span class="text-location light-text field-text">
+									<%- emisor ? [nombre_usuario_receptor, primer_apellido_receptor, segundo_apellido_receptor].join(' ') : [nombre_usuario_emisor, primer_apellido_emisor, segundo_apellido_emisor].join(' ')  %>
+									</span>
+								</li>
+							</ul>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	@endif
+</script>
+
+
+{{-- post Discussion Message template --}}
+<script type="text/template" id="discussion-message-user-tpl">
+	<div class="content">
+		<div class="row collapse info-user-likes">
+			<div class="small-10 columns">
+				<ul class="no-bullet">
+					<li>
+						<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" title="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>">
+	    				<img src="<%- emisor ? imagen_usuario_receptor : imagen_usuario_emisor %>" alt="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>" class="rounded-img size50">
+	    				</a>
+					</li>
+					<li>
+						<ul class="no-bullet">
+							<li>
+								<span class="light-text text-sm">
+								<% if( emisor ? !_.isUndefined(nombre_ciudad_receptor) &&  !_.isNull(nombre_ciudad_receptor) : !_.isUndefined(nombre_ciudad_emisor) &&  !_.isNull(nombre_ciudad_emisor) ) { %>
+										<span><%- emisor ? nombre_ciudad_receptor : nombre_ciudad_emisor %>, <%- emisor ? nombre_pais_receptor : nombre_pais_emisor %></span><span class="vertical-separator">&VerticalSeparator;</span>
+								<% } %>
+									<a href="<%=window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" class="dark-text"><%- window.Misc.strToNickname(emisor ? nickname_usuario_receptor : nickname_usuario_emisor) %>
+									</a>
+								</span>
+							</li>
+							<li>
+								<div id="user-entrepreneurship-container">
+									<div class="content-entrepreneurship-profile">
+										<ul class="list-circles-entrepreneurship no-bullet">
 											@foreach(App\RolInstitucion::getRoles() as $rol)
-												<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 || owner ){ %>
+												<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse( emisor ? rol_receptor : rol_emisor)) != -1 || owner ){ %>
 													<li>
-														<li class="<%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-rol-{{ $rol->codigo_rol }}' : '' %>">
+														<li class="rol-type-{{ $rol->codigo_rol }} <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(emisor ? rol_receptor : rol_emisor)) != -1 ? 'is-rol-{{ $rol->codigo_rol }}' : '' %>">
 														<span class="circle-entrepreneurship">
 															<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
 														</span>
@@ -819,145 +1029,28 @@
 										</ul>
 										<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 									</div>
-									<span><%- profesion_usuario %></span>
+									<span><%- emisor ? profesion_usuario_receptor : profesion_usuario_emisor %></span>
 								</div>
-							<li
+							<li>
 						</ul>
 					</li>
-					<br>
-					<ul id="buttons-contact-pending-friendship" class="icons-connect right">
-					{{-- Render buttoms follows --}}
-					</ul>
 				</ul>
 			</div>
 		</div>
-	@endif
-</script>
-
-
-{{-- Section Find Friends --}}
-<script type="text/template" id="filters-friends-tpl">
-	<div class="row">
-		<div class="tablet-9 tablet-left columns">
-			<div id="content-contacts-list" class="content-data-list">
-				<div class="row">
-					<div class="small-12 columns">
-						<div class="panel-info with-title ">
-							<h5 class="title-panel text-left">
-								<span class="field-text">Personas que quizá conozcas</span>
-							</h5>
-							@include('public.noresults')
-							<ul id="friends-wrap" class="data-basic-profile tablet-block-grid-2 browse-list-friends">
-								{{-- Render contacs list --}}
-							</ul>
-						</div>
-					</div>
-				</div>
+		<hr>
+		<span class="text-location light-text field-text"><%- texto_discucion %></span>
+		<br>
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-message-user') ) !!}
+			<div class="textarea-post-discussion clearfix">
+				<textarea placeholder="Escribe tu mensaje" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
+				<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+				<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Enviar</button>
 			</div>
-		</div>
-		<div class="tablet-3 tablet-left columns">
-			<div id="content-contacts-list" class="content-data-list">
-				<div class="row">
-					<div class="small-12 columns">
-						<div class="block-filters-choice">
-							<div class="panel-info with-title ">
-								<h5 class="title-panel text-left">
-									<span class="field-text">Buscar amigos</span>
-								</h5>
-								<div class="section-events-filter h-hollow-top">
-									{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
-										<div class="row">
-											<div class="small-12 columns">
-												<select name="city" class="chosen-select-deselect change-choice" data-placeholder="Seleccione una ciudad">
-													<option value=""></option>
-													@foreach( App\Ciudad::getCitiesList() as $key => $value)
-														<option value="{{ $key }}" <%- dataFilter.city == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
-													@endforeach
-												</select>
-											</div>
-											<div class="small-12 columns">
-												<select name="rol" class="chosen-select-deselect change-choice" data-placeholder="Seleccione un rol">
-													<option value=""></option>
-													@foreach( App\RolInstitucion::getRoleList() as $key => $value)
-														<option value="{{ $key }}" <%- dataFilter.rol == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
-													@endforeach
-												</select>
-											</div>
-											<div class="small-12 columns">
-												<input type="text" name="user" value="<%- dataFilter.user %>" placeholder="Escribe un nombre" class="keyup-search" pattern="^(.){2,}[^\s]*">
-											</div>
-											<div class="small-12 columns">
-												<input type="text" name="nickname" value="<%- dataFilter.nickname %>" placeholder="Escribe un nickname" class="keyup-search" pattern="^(.){2,}[^\s]*">
-											</div>
-										</div>
-									{!! Form::close() !!}
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
+			<input type="hidden" name="codigo_discucion" value="<%= codigo_discucion %>" />
+		{!! Form::close() !!}
+		@include('public.noresults', ['message' => 'No hay Mensajes'])
 	</div>
 </script>
-
-
-{{-- Template for friends --}}
-<script type="text/template" id="find-friends-tpl">
-	@if (Auth::check())
-		<div class="row collapse info-user-likes">
-			<div class="small-10 columns">
-				<ul class="post-user-card">
-					<li>
-						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>">
-						</a>
-					</li>
-					<li>
-						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user dark-text">
-							<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
-						</a>
-						<ul class="post-user-data">
-							<li>
-								<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-									<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span> |
-								<% } %>
-								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="name-user dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-								</a>
-							</li>
-							<li>
-								<div id="user-entrepreneurship-container" class="editable-item left">
-									<div class="content-entrepreneurship-profile edit-field clearfix" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="rol">
-										<ul class="list-circles-entrepreneurship">
-											@foreach(App\RolInstitucion::getRoles() as $rol)
-												<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 || owner ){ %>
-													<li>
-														<li class="investor <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-entrepreneur' : '' %>">
-														<span class="circle-entrepreneurship">
-															<i class="mdi {{ $rol->icono_rol ?: 'mdi-checkbox-blank-circle' }}"></i>
-														</span>
-														<em>{{ $rol->nombre_rol }}</em>
-													</li>
-												<% } %>
-											@endforeach
-										</ul>
-										<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-									</div>
-									<span><%- profesion_usuario %></span>
-								</div>
-							<li>
-						</ul>
-					</li>
-					<br>
-					<ul id="buttons-connect-friendship" class="icons-connect right">
-						{{-- Render buttoms follows --}}
-					</ul>
-				</ul>
-			</div>
-		</div>
-	@endif
-</script>
-
 
 {{-- Templates for user wall --}}
 

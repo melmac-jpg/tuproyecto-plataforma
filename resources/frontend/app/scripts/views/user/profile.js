@@ -20,14 +20,17 @@ app || (app = {});
             'click .get-calendar-user': 'onGetCalendar',
             'click .get-preferences-user': 'onGetPreferences',
             'click .get-contacts-user': 'onGetContacts',
+            'click .get-messages-user': 'onGetMessages',
             // 'click .get-teams-user': 'onGetTeams',
             // 'click .get-surveys-user': 'onGetSurveys',
             'click #change-photo-user': 'onChangeAvatar',
             'click #request-mentoring': 'onRequestMentoring'
         },
         parameters: {
-            tab: 'muro'
+            tab: 'muro',
+            dataFilter:''
         },
+        isDefault: true,
 
         /**
         * Constructor Method
@@ -36,7 +39,8 @@ app || (app = {});
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'setCoords', 'submitCropAvatar', 'onSuccessCrop', 'onErrorCrop', 'onLoadAvatar', 'onCompleteLoadAvatar');
 
             // extends parameters
-            _.extend(this.parameters, opts.parameters);
+            if( opts.parameters !== undefined && _.isObject(opts.parameters) )
+                _.extend(this.parameters, opts.parameters);
 
             //Init Attributes
             this.$modalBase = $('#modal-base-tp');
@@ -55,10 +59,12 @@ app || (app = {});
             this.specialitiesList = new app.UserSpecialitiesList();
             this.interestsList = new app.UserInterestsList();
             this.mentorEntrepreneurModel = new app.MentorEntrepreneurModel();
+            
             this.userNetworkModel = new app.UserNetworkModel();
-
+            this.userDiscussionModel = new app.UserDiscussionModel();
             this.userNetworkList = new app.UserNetworkList();
             this.pendingFriendshipList = new app.UserNetworkList();
+            this.userDiscussionList = new app.UserDiscussionList();
 
 
             this.configAvatar = {
@@ -118,6 +124,7 @@ app || (app = {});
             this.$buttonsConnect = this.$('#buttons-connect-user');
             this.$wrapperUserNetwork = this.$('#contacts-users-friendship');
             this.$wrapperPendingFriendship = this.$('#pending-users-confirm');
+            this.$wrapperUserMessage = this.$('#user-messages');
 
             // overwrite model id attribute
             if( this.model.changed.codigo_usuario !== undefined ) {
@@ -200,27 +207,29 @@ app || (app = {});
                         el: this.$wrapperUserNetwork,
                         collection: this.userNetworkList,
                         parameters: {
-                            'userprofile': this.model.get('codigo_usuario'),
-                            'owner': this.model.get('owner'),
-                            'srcparams-user': this.model.get('srcparams'),
-                            'state_friendship': this.model.get('state_friendship')
+                            'userprofile': this.model.get('codigo_usuario')
                         }
                     });
 
-                    this.$wrapperPendingFriendship.css('display', 'none');
+                    if( this.model.get('owner') ) { 
+                        this.$wrapperPendingFriendship.css('display', 'none');
 
-                    // instance of Pending Friendship view
-                    this.pendingFriendshipListView = new app.PendingFriendshipListView({
-                        el: this.$wrapperPendingFriendship,
-                        collection: this.pendingFriendshipList,
-                        parameters: {
-                            'userprofile': this.model.get('codigo_usuario'),
-                            'owner': this.model.get('owner'),
-                            'srcparams-user': this.model.get('srcparams'),
-                            'state_friendship': this.model.get('state_friendship')
-                        }
-                    });
+                        // instance of Pending Friendship view
+                        this.pendingFriendshipListView = new app.PendingFriendshipListView({
+                            el: this.$wrapperPendingFriendship,
+                            collection: this.pendingFriendshipList,
+                            parameters: {
+                                'userprofile': this.model.get('codigo_usuario')
+                            }
+                        });
 
+                        // instance of user messages view
+                        this.userMessageListView = new app.UserMessageListView({
+                            el: this.$wrapperUserMessage,
+                            collection: this.userDiscussionList,
+                            model: this.model
+                        });
+                    }
                 }
             }
 
@@ -239,15 +248,18 @@ app || (app = {});
                         }
                     });
 
-                    this.buttonsFriendly = new app.UserButtonsFriendlyView({
-                        el: this.$buttonsConnect,
-                        model: this.userNetworkModel,
-                        parameters: {
-                            'owner': this.model.get('owner'),
-                            'srcparams-user': this.model.get('srcparams'),
-                            'state_friendship': this.model.get('state_friendship')
-                        }
-                    });
+                    // Only show if not owner profile
+                    if( !this.model.get('owner') ) { 
+
+                        this.userNetworkModel.set({'seg_codigo_usuario': this.model.get('srcparams'), 'state_friendship' : this.model.get('state_friendship'), 'owner': true });
+                        this.buttonsFriendly = new app.UserButtonsFriendlyView({
+                            el: this.$buttonsConnect,
+                            model: this.userNetworkModel,
+                            parameters: {
+                                'type_action': ''
+                            }
+                        });
+                    }
                 }
 
                 if( this.editProfile )
@@ -311,6 +323,9 @@ app || (app = {});
                     'contactos': function(){
                         _this.onGetContacts();
                     },
+                    'mensajes': function(){
+                        _this.onGetMessages();
+                    },
                     'default': function () {
                         _this.onGetWall();
                     }
@@ -318,8 +333,11 @@ app || (app = {});
 
             if (stuffTab[tab]) {
                 stuffTab[tab]();
+                this.isDefault = false;
+
             } else {
                 stuffTab['default']();
+                this.isDefault = true;
             }
         },
 
@@ -392,11 +410,13 @@ app || (app = {});
         * Event to show basic data
         */
         onGetDataBasic: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
             // set route
-            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'basico'}), {trigger: false} );
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'basico'}), {trigger: false} );
+            }
 
             this.parameters.tab = 'basico';
         },
@@ -405,13 +425,15 @@ app || (app = {});
         * Event to show user calendar
         */
         onGetCalendar: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
             this.calendar.render();
 
             // set route
-            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'calendario'}), {trigger: false} );
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'calendario'}), {trigger: false} );
+            }
 
             this.parameters.tab = 'calendario';
         },
@@ -420,11 +442,13 @@ app || (app = {});
         * Event to show user Preferences
         */
         onGetPreferences: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
             // set route
-            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'preferencias'}), {trigger: false} );
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'preferencias'}), {trigger: false} );
+            }
 
             this.parameters.tab = 'preferencias';
         },
@@ -433,21 +457,41 @@ app || (app = {});
         * Event to show user contacts
         */
         onGetContacts: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
             // set route
-            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'contactos'}), {trigger: false} );
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'contactos'}), {trigger: false} );
+            }
 
             this.parameters.tab = 'contactos';
+        },
+
+        /**
+        * Event to show user messages
+        */
+        onGetMessages: function (e) {
+            // if( e !== undefined )
+            //     e.preventDefault();
+
+            dataFilter = this.parameters.dataFilter;
+            // set route
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'mensajes'}), {trigger: false} );
+            }
+            
+            this.parameters.tab = 'mensajes';
+
+
         },
 
         /**
         * Event to show user projects
         */
         onGetProjects: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+                // e.preventDefault();
 
             var data = {'srcparams-user': this.model.get('srcparams')};
             
@@ -461,7 +505,9 @@ app || (app = {});
             this.projectListView.trigger('getData',data);
 
             // set route
-            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'proyectos'}), {trigger: false} );
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'proyectos'}), {trigger: false} );
+            }
 
             this.parameters.tab = 'proyectos';
         },
@@ -470,8 +516,8 @@ app || (app = {});
         * Event to show user teams
         */
         onGetTeams: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
 
             // Render project list view 
@@ -481,7 +527,9 @@ app || (app = {});
             this.teamList.getFirstPage( {reset: true, data:{'srcparams-user':this.model.get('srcparams')}} );
 
             // set route
-            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'grupos'}), {trigger: false} );
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'grupos'}), {trigger: false} );
+            }
 
             this.parameters.tab = 'grupos';
         },
@@ -509,13 +557,15 @@ app || (app = {});
         * Event to show user wall
         */
         onGetWall: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
             this.wallPostListView.trigger('getdata');
 
             // set route
-            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'muro'}), {trigger: false} );
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'muro'}), {trigger: false} );
+            }
 
             this.parameters.tab = 'muro';
         },

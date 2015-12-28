@@ -11,8 +11,7 @@ app || (app = {});
 
     app.UserItemView = Backbone.View.extend({
 
-        // tagName: 'article',
-        className: 'wall-post-box',
+        tagName: 'li',
         template: _.template( ($('#find-friends-tpl').html() || '') ),
         events: {
            // 'click .contacts-user-hide': 'onHide'
@@ -56,20 +55,17 @@ app || (app = {});
         render: function () {
 
             var attributes = this.model.toJSON();
-
             this.$el.html( this.template(attributes) )
 
             this.$containerMore = this.$('.container-more');
-
             this.buttonsConnect = this.$('#buttons-connect-friendship');
             
+            this.userNetworkModel.set({'seg_codigo_usuario': this.model.get('srcparams'), 'state_friendship' : this.model.get('state_friendship'), 'owner': true });
             this.buttonsFriendly = new app.UserButtonsFriendlyView({
                 el: this.buttonsConnect,
                 model: this.userNetworkModel,
                 parameters: {
-                    'owner': this.model.get('owner'),
-                    'srcparams-user': this.model.get('srcparams'),
-                    'state_friendship': this.model.get('state_friendship')
+                    'type_action': ''
                 }
             });
             

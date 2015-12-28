@@ -16,8 +16,6 @@ app || (app = {});
         },
         idAttribute: 'seg_codigo_usuario',
         defaults: {
-        	'codigo_institucion': 0,
-        	'codigo_estado': 0,
             'state_friendship': '', 
             'nickname_usuario': '',
             'imagen_usuario': '',
@@ -26,7 +24,7 @@ app || (app = {});
             'nombre_ciudad': '',
             'nombre_pais': '',
             'rol_usuario_institucion': '',
-            'owner': false
+            'owner': false        
         },
 
         /**

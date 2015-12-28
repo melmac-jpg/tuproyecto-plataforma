@@ -52,6 +52,7 @@ app || (app = {});
         * Discussion confirm hide
         */
         onConfirm: function (e) {
+            
             e.preventDefault();
             this.$el.foundation('reveal', 'close');
             var data = { 
