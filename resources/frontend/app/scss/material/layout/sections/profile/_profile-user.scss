@@ -226,4 +226,18 @@
 			}
 		}
 	}
+	
+	// panel aside profile settings
+	#profile-settings {
+		padding: {
+			top: rem-calc(40);
+		}
+
+		.edit-field-button {
+			margin: {
+				top: 0;
+				bottom: 0;
+			}
+		}
+	}
 }

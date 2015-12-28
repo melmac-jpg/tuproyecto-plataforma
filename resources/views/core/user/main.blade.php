@@ -100,20 +100,6 @@
 											</div>
 										</div>
 
-										<div id="user-socials-container" class="right text-right" >
-											<button class="edit-field-button edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:left" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
-											<ul class="socials-user-profile">
-												<li>
-													<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter <%- twitter_usuario ? 'twitter' : '' %>"></i></a>
-												</li>
-												<li>
-													<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook <%- facebook_usuario ? 'facebook' : '' %>"></i></a>
-												</li>
-												<li>
-													<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>
-												</li>
-											</ul>
-										</div>
 									</div>
 								</div>
 
@@ -135,7 +121,7 @@
 			</div>
 			<div class="small-10 columns">
 				<div id="user-submenu-filter">
-					<ul class="tabs-sub-nav tabs-route" data-tab>
+					<ul id="user-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
 						@if (Auth::check())
 							<li class="tab-title <%- tab=='muro' ? 'active' : '' %>">
 								<a href="#user-wall" title="Muro" class="get-wall-user" aria-controls="user-wall">Muro</a>
@@ -165,9 +151,6 @@
 							<li class="tab-title <%- tab=='calendario' ? 'active' : '' %>">
 								<a href="#user-calendar" title="Calendario" class="get-calendar-user" aria-controls="user-calendar">Calendario</a>
 							</li>
-							<li class="tab-title <%- tab=='preferencias' ? 'active' : '' %>">
-								<a href="#user-preferences" title="preferencias" class="get-preferences-user" aria-controls="user-preferences">Preferencias</a>
-							</li>
 						<% } %>
 					</ul>
 				</div>
@@ -177,379 +160,415 @@
 
 	{{-- content profile --}}
 	<div id="user-profile-content">
-		<div class="tabs-content">
-			{{-- content data basic profile--}}
-			<div class="content <%- tab=='basico' ? 'active' : '' %>" id="user-data">
-				<div class="row">
-					<div class="tablet-9 tablet-centered columns">
-						<div class="row">
-							<div class="small-12 columns">
-								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
-									<div id="user-basic-container" class="editable-item clearfix">
-										<h5 class="title-panel text-left">
-											<span class="field-text">Datos</span>
-											<button class="edit-field-button edit-field right" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" aria-expanded="false" data-options="align:left;" data-edit-template="basic"><i class="mdi mdi-pencil"></i></button>
-										</h5>
-									</div>
-									<ul class="data-basic-profile tablet-block-grid-2">
+		<div class="row">
+			<div class="small-2 columns">
+				<aside class="data-aside data-aside-left">
+					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? 'editable' : '' %>">
+						<h6 class="title-panel"><%- window.Misc.strToNickname(nickname_usuario) %></h6>
+						<ul class="list-separator no-bullet">
+							<li class="clearfix">
+								<div id="user-socials-container" class="left text-left" >
+									<ul class="socials-user-profile">
 										<li>
-											<div class="item-basic-profile">
-												<span class="icon-data-basic"><i class="mdi mdi-web"></i></span>
-												<em>
-													<% if (!_.isUndefined(pagina_web_usuario) && !_.isNull(pagina_web_usuario) && window.Misc.isUrl(pagina_web_usuario)) { %>
-														<a href="<%- pagina_web_usuario %>" target="_blank"><%- pagina_web_usuario %></a>
-													<% } %>
-												</em>
-											</div>
+											<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter mdi-18 <%- twitter_usuario ? 'twitter' : '' %>"></i></a>
 										</li>
 										<li>
-											<div class="item-basic-profile">
-												<span class="icon-data-basic"><i class="mdi mdi-cake"></i></span>
-												<em><%- window.moment(fecha_nacimiento_usuario, "YYYY MM DD").format("Do MMMM") %></em>
-											</div>
+											<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-18 <%- facebook_usuario ? 'facebook' : '' %>"></i></a>
 										</li>
-
-										</li>
-										<% if(owner) { %>
-											<li>
-												<div class="item-basic-profile">
-													<span class="icon-data-basic"><i class="mdi mdi-email"></i></span>
-													<em><%- correo_electronico %></em>
-													<span class="right light-text"><i class="mdi mdi-lock"></i></span>
-												</div>
-											</li>
-											<li>
-												<div class="item-basic-profile">
-													<span class="icon-data-basic"><i class="mdi mdi-home"></i></span>
-													<em><%- direccion_usuario %> <%- barrio_usuario %></em>
-													<span class="right light-text"><i class="mdi mdi-lock"></i></span>
-												</div>
-											</li>
-											<li>
-												<div class="item-basic-profile">
-													<span class="icon-data-basic"><i class="mdi mdi-cellphone-android"></i></span>
-													<em><%- movil_usuario %></em>
-													<span class="right light-text"><i class="mdi mdi-lock"></i></span>
-												</div>
-											</li>
-											<li>
-												<div class="item-basic-profile">
-													<span class="icon-data-basic"><i class="mdi mdi-phone"></i></span>
-													<em><%- telefono_usuario %></em>
-													<span class="right light-text"><i class="mdi mdi-lock"></i></span>
-												</div>
-											</li>
-											<li>
-												<div class="item-basic-profile">
-													<span class="icon-data-basic"><i class="mdi mdi-gender-male-female"></i></span>
-													<em><%- nombre_genero %></em>
-													<span class="right light-text"><i class="mdi mdi-lock"></i></span>
-												</div>
-											</li>
-											<li>
-												<div class="item-basic-profile">
-													<span class="icon-data-basic"><i class="mdi mdi-human-male-female"></i></span>
-													<em><%- nombre_estado_civil %></em>
-													<span class="right light-text"><i class="mdi mdi-lock"></i></span>
-												</div>
-											</li>
-											<li>
-												<div class="item-basic-profile">
-													<span class="icon-data-basic"><i class="mdi mdi-account-key"></i></span>
-													<em><%- identificacion_usuario %></em>
-													<span class="right light-text"><i class="mdi mdi-lock"></i></span>
-												</div>
-											</li>
-										<% } %>
-									</ul>
-									<% if(owner) { %>
-										<br>
-										<em class="text-md light-text">Los campos marcados con (<i class="mdi mdi-lock"></i>) no son visibles al público y son de uso exclusivo para programas y convocatorias.</em>
-									<% } %>
-								</div>
-							</div>
-						</div>
-
-						<% if ( (!_.isUndefined(experiencia_usuario) && !_.isNull(experiencia_usuario) && experiencia_usuario.length) || owner ) { %>
-							<div class="row">
-								<div class="small-12 columns">
-									<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
-										<div id="user-experience-container" class="editable-item" >
-											<h5 class="title-panel text-left">
-												<span class="field-text">Experiencia</span>
-												<button class="edit-field-button right edit-field" data-edit-template="experience"><i class="mdi mdi-pencil"></i></button>
-											</h5>
-											<div class="content-experience-profile field-for-edit edit-field clearfix" data-edit-template="experience">
-												<p class="text-md"><%- experiencia_usuario %></p>
-											</div>
-											<div class="field-editing">
-												{{-- Render template edit form--}}
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-						<% } %>
-
-						@if (Auth::check())
-							<div class="row">
-								<div class="small-12 columns">
-									<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
-										<div id="user-education-container" class="editable-item">
-											<h5 class="title-panel text-left">
-												<span class="field-text">Educación</span>
-												<button class="edit-field-button right edit-field" data-edit-template="education"><i class="mdi mdi-pencil"></i></button>
-											</h5>
-											<div class="field-editing content-form-editing">
-												{{-- Render template edit form--}}
-											</div>
-											<ul class="list-info-profile list-education-profile disc text-md">
-												{{-- Render views item of reason --}}
-											</ul>
-										</div>
-									</div>
-								</div>
-							</div>
-
-							<div class="row">
-								<div class="small-12 columns">
-									<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
-										<div id="user-reasons-container" class="editable-item">
-											<h5 class="title-panel text-left">
-												<span class="field-text">Razones</span>
-												<button class="edit-field-button right edit-field" data-edit-template="reasons"><i class="mdi mdi-pencil"></i></button>
-											</h5>
-											<div class="field-editing content-form-editing">
-												{{-- Render template edit form--}}
-											</div>
-											<ul class="list-info-profile list-reasons-profile disc text-md">
-												{{-- Render views item of reason --}}
-											</ul>
-										</div>
-									</div>
-								</div>
-							</div>
-
-
-							<div class="row">
-								<div class="small-6 columns">
-									<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
-										<div id="user-specialities-container" class="editable-item" >
-											<h5 class="title-panel text-left">
-												<span class="field-text">Especialidades</span>
-												<button class="edit-field-button right edit-field" data-edit-template="specialities"><i class="mdi mdi-pencil"></i></button>
-											</h5>
-											<div class="field-editing content-form-editing">
-												{{-- Render template edit form--}}
-											</div>
-											<ul class="list-info-profile list-specialities-profile disc text-md">
-												{{-- Render views item of reason --}}
-											</ul>
-										</div>
-									</div>
-								</div>
-
-								<div class="small-6 columns">
-									<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
-										<div id="user-interests-container" class="editable-item">
-											<h5 class="title-panel text-left">
-												<span class="field-text">Sectores de interés</span>
-												<button class="edit-field-button right edit-field" data-edit-template="interests"><i class="mdi mdi-pencil"></i></button>
-											</h5>
-											<div class="field-editing content-form-editing">
-												{{-- Render template edit form--}}
-											</div>
-											<ul class="list-info-profile list-interests-profile disc text-md">
-												{{-- Render views item of reason --}}
-											</ul>
-										</div>
-									</div>
-								</div>
-							</div>
-						@endif
-
-						{{-- <div class="row">
-							<div class="small-12 columns">
-								<div class="panel-info with-title">
-									<h5 class="title-panel">Educación</h5>
-									<ul class="list-skill-profile text-md">
 										<li>
-											<div class="item-skill-profile">
-												<h6 class="title-skill-profile">Universidad de Bogotá Jorge Tadeo Lozano</h6>
-												<span class="dark-text">Nombre del programa académico</span>
-												<span class="light-text">2008-2012</span>
-											</div>
+											<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-18 <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>
 										</li>
 									</ul>
+									<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
 								</div>
-							</div>
-						</div>
-
-						<div class="row">
-							<div class="small-12 columns">
-								<div class="panel-info with-title">
-									<h5 class="title-panel">Experiencia</h5>
-									<ul class="list-skill-profile text-md">
-										<li>
-											<div class="item-skill-profile">
-												<h6 class="title-skill-profile">Universidad de Bogotá Jorge Tadeo Lozano</h6>
-												<span class="dark-text">Nombre del programa académico</span>
-												<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eum neque, exercitationem aperiam temporibus repellat libero nisi nihil</p>
-												<span class="light-text">2008-2012</span>
-											</div>
-										</li>
-									</ul>
-								</div>
-							</div>
-						</div> --}}
+							</li>
+							<% if(owner){ %>
+							<li>
+								<a href="#user-preferences" class="light-text text-xmd get-preferences-user" aria-controls="user-preferences">
+									<i class="mdi mdi-settings mdi-21 vcenter"></i>
+									Ajustes
+								</a>
+							</li>
+							<% } %>
+						</ul>
 					</div>
-				</div>
+				</aside>
 			</div>
-
-			@if (Auth::check())
-			{{-- Content user wall --}}
-			<div class="content <%- tab=='muro' ? 'active' : '' %>" id="user-wall">
-
-				<div class="row">
-					<div class="tablet-9 tablet-centered columns">
-						{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-post-wall-user') ) !!}
-							<div class="textarea-post clearfix">
+			<div class="small-10 columns">
+				<div class="tabs-content">
+					{{-- content data basic profile--}}
+					<div class="content <%- tab=='basico' ? 'active' : '' %>" id="user-data">
+						<div class="row">
+							<div class="small-12 columns">
 								<div class="row">
 									<div class="small-12 columns">
-										{!! Form::textarea('texto_muro', null,
-											array(
-												'class' => 'wysiwyg-postwall',
-												'placeholder' => 'Escribe algo...',
-												'required' => 'required',
-												'pattern' => '^(.){2,}[^\s]*',
-												'rows' => '2'
-											))
-										!!}
+										<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+											<div id="user-basic-container" class="editable-item clearfix">
+												<h5 class="title-panel text-left">
+													<span class="field-text">Datos</span>
+													<button class="edit-field-button edit-field right" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" aria-expanded="false" data-options="align:left;" data-edit-template="basic"><i class="mdi mdi-pencil"></i></button>
+												</h5>
+											</div>
+											<ul class="data-basic-profile tablet-block-grid-2">
+												<li>
+													<div class="item-basic-profile">
+														<span class="icon-data-basic"><i class="mdi mdi-web"></i></span>
+														<em>
+															<% if (!_.isUndefined(pagina_web_usuario) && !_.isNull(pagina_web_usuario) && window.Misc.isUrl(pagina_web_usuario)) { %>
+																<a href="<%- pagina_web_usuario %>" target="_blank"><%- pagina_web_usuario %></a>
+															<% } %>
+														</em>
+													</div>
+												</li>
+												<li>
+													<div class="item-basic-profile">
+														<span class="icon-data-basic"><i class="mdi mdi-cake"></i></span>
+														<em><%- window.moment(fecha_nacimiento_usuario, "YYYY MM DD").format("Do MMMM") %></em>
+													</div>
+												</li>
+
+												</li>
+												<% if(owner) { %>
+													<li>
+														<div class="item-basic-profile">
+															<span class="icon-data-basic"><i class="mdi mdi-email"></i></span>
+															<em><%- correo_electronico %></em>
+															<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+														</div>
+													</li>
+													<li>
+														<div class="item-basic-profile">
+															<span class="icon-data-basic"><i class="mdi mdi-home"></i></span>
+															<em><%- direccion_usuario %> <%- barrio_usuario %></em>
+															<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+														</div>
+													</li>
+													<li>
+														<div class="item-basic-profile">
+															<span class="icon-data-basic"><i class="mdi mdi-cellphone-android"></i></span>
+															<em><%- movil_usuario %></em>
+															<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+														</div>
+													</li>
+													<li>
+														<div class="item-basic-profile">
+															<span class="icon-data-basic"><i class="mdi mdi-phone"></i></span>
+															<em><%- telefono_usuario %></em>
+															<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+														</div>
+													</li>
+													<li>
+														<div class="item-basic-profile">
+															<span class="icon-data-basic"><i class="mdi mdi-gender-male-female"></i></span>
+															<em><%- nombre_genero %></em>
+															<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+														</div>
+													</li>
+													<li>
+														<div class="item-basic-profile">
+															<span class="icon-data-basic"><i class="mdi mdi-human-male-female"></i></span>
+															<em><%- nombre_estado_civil %></em>
+															<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+														</div>
+													</li>
+													<li>
+														<div class="item-basic-profile">
+															<span class="icon-data-basic"><i class="mdi mdi-account-key"></i></span>
+															<em><%- identificacion_usuario %></em>
+															<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+														</div>
+													</li>
+												<% } %>
+											</ul>
+											<% if(owner) { %>
+												<br>
+												<em class="text-md light-text">Los campos marcados con (<i class="mdi mdi-lock"></i>) no son visibles al público y son de uso exclusivo para programas y convocatorias.</em>
+											<% } %>
+										</div>
 									</div>
 								</div>
-								<div class="row">
-									<div class="tablet-2 tablet-offset-10 columns">
-										{!! Form::submit('Publicar', array('class' => 'right button tiny purple-blue expand')) !!}
-									</div>
-								</div>
-							</div>
-						{!! Form::close() !!}
 
-						<div id="wrapper-preview-post"></div>
-
-						@include('public.noresults')
-						<section id="wall-posts-wrap">
-							{{-- Render post templates --}}
-						</section>
-					</div>
-				</div>
-
-			</div>
-
-			{{-- Content user projects --}}
-			<div class="content content-project-list <%- tab=='proyectos' ? 'active' : '' %> " id="user-projects">
-
-				<div class="row">
-					<div class="tablet-9 tablet-centered columns">
-						<div id="content-projects-list" class="content-data-list">
-							@include('public.noresults')
-							<ul id="browse-projects-list" class="small-block-grid-1 browse-list-piece browse-list-projects">
-								{{-- Render project list --}}
-							</ul>
-						</div>
-					</div>
-				</div>
-
-			</div>
-
-			{{-- Content user contacts --}}
-			<div class="content <%- tab=='contactos' ? 'active' : '' %>" id="user-contacts">
-
-				<% if(owner) { %>
-				<div id="pending-users-confirm" >
-					<div class="row">
-						<div class="tablet-9 tablet-centered columns">
-							<div class="content-contacts-list">
-								<div class="panel-info with-title content-requests-contacts">
-									<h5 class="title-panel text-left">Solicitudes de contacto</h5>
-									<ul id="pending-friendship-wrap" class="list-separator no-bullet">
-										{{-- Render contacs list --}}
-									</ul>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<% } %>
-
-				<div id="contacts-users-friendship">
-					<div class="row">
-						<div class="tablet-9 tablet-centered columns">
-							<div class="content-contacts-list">
-								<div class="panel-info with-title ">
-									<h5 class="title-panel text-left">
-										<span class="field-text">Red de contactos</span>
-										<a href="<%- Route.route('usuario.index') %>" title="Buscar Amigos" class="text-xmd link-search-friends right"><i class="mdi mdi-account-search mdi-24 vcenter"></i>Buscar más contactos</a>
-									</h5>
-									<div class="section-events-filter">
-										{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
-											<div class="row">
-												<div class="small-4 columns">
-													{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'chosen-select-deselect choice-filter-contacts', 'id'=>'filter-contacts-city', 'data-placeholder' => "Seleccione una ciudad"] )!!}
-												</div>
-												<div class="small-4 columns">
-													{!! Form::select("rol",['' => ''] + App\RolInstitucion::getRoleList(),null, ['class'=>'chosen-select-deselect choice-filter-contacts', 'id'=>'filter-contacts-rol', 'data-placeholder' => "Seleccione un rol"] )!!}
-												</div>
-												<div class="small-4 columns">
-													{!! Form::text('username', null,
-														array(
-															'placeholder' => 'Escribe un nombre',
-															'id' => 'username',
-															'pattern' => '^(.){2,}[^\s]*'
-														))
-													!!}
+								<% if ( (!_.isUndefined(experiencia_usuario) && !_.isNull(experiencia_usuario) && experiencia_usuario.length) || owner ) { %>
+									<div class="row">
+										<div class="small-12 columns">
+											<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+												<div id="user-experience-container" class="editable-item" >
+													<h5 class="title-panel text-left">
+														<span class="field-text">Experiencia</span>
+														<button class="edit-field-button right edit-field" data-edit-template="experience"><i class="mdi mdi-pencil"></i></button>
+													</h5>
+													<div class="content-experience-profile field-for-edit edit-field clearfix" data-edit-template="experience">
+														<p class="text-md"><%- experiencia_usuario %></p>
+													</div>
+													<div class="field-editing">
+														{{-- Render template edit form--}}
+													</div>
 												</div>
 											</div>
-										{!! Form::close() !!}
-										</a>
+										</div>
 									</div>
-									@include('public.noresults', ['message' => 'No hay contactos'])
-									<ul id="user-network-wrap" class="tablet-block-grid-2">
-										{{-- Render contacs list --}}
-									</ul>
+								<% } %>
+
+								@if (Auth::check())
+									<div class="row">
+										<div class="small-12 columns">
+											<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+												<div id="user-education-container" class="editable-item">
+													<h5 class="title-panel text-left">
+														<span class="field-text">Educación</span>
+														<button class="edit-field-button right edit-field" data-edit-template="education"><i class="mdi mdi-pencil"></i></button>
+													</h5>
+													<div class="field-editing content-form-editing">
+														{{-- Render template edit form--}}
+													</div>
+													<ul class="list-info-profile list-education-profile disc text-md">
+														{{-- Render views item of reason --}}
+													</ul>
+												</div>
+											</div>
+										</div>
+									</div>
+
+									<div class="row">
+										<div class="small-12 columns">
+											<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+												<div id="user-reasons-container" class="editable-item">
+													<h5 class="title-panel text-left">
+														<span class="field-text">Razones</span>
+														<button class="edit-field-button right edit-field" data-edit-template="reasons"><i class="mdi mdi-pencil"></i></button>
+													</h5>
+													<div class="field-editing content-form-editing">
+														{{-- Render template edit form--}}
+													</div>
+													<ul class="list-info-profile list-reasons-profile disc text-md">
+														{{-- Render views item of reason --}}
+													</ul>
+												</div>
+											</div>
+										</div>
+									</div>
+
+
+									<div class="row">
+										<div class="small-6 columns">
+											<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+												<div id="user-specialities-container" class="editable-item" >
+													<h5 class="title-panel text-left">
+														<span class="field-text">Especialidades</span>
+														<button class="edit-field-button right edit-field" data-edit-template="specialities"><i class="mdi mdi-pencil"></i></button>
+													</h5>
+													<div class="field-editing content-form-editing">
+														{{-- Render template edit form--}}
+													</div>
+													<ul class="list-info-profile list-specialities-profile disc text-md">
+														{{-- Render views item of reason --}}
+													</ul>
+												</div>
+											</div>
+										</div>
+
+										<div class="small-6 columns">
+											<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+												<div id="user-interests-container" class="editable-item">
+													<h5 class="title-panel text-left">
+														<span class="field-text">Sectores de interés</span>
+														<button class="edit-field-button right edit-field" data-edit-template="interests"><i class="mdi mdi-pencil"></i></button>
+													</h5>
+													<div class="field-editing content-form-editing">
+														{{-- Render template edit form--}}
+													</div>
+													<ul class="list-info-profile list-interests-profile disc text-md">
+														{{-- Render views item of reason --}}
+													</ul>
+												</div>
+											</div>
+										</div>
+									</div>
+								@endif
+
+								{{-- <div class="row">
+									<div class="small-12 columns">
+										<div class="panel-info with-title">
+											<h5 class="title-panel">Educación</h5>
+											<ul class="list-skill-profile text-md">
+												<li>
+													<div class="item-skill-profile">
+														<h6 class="title-skill-profile">Universidad de Bogotá Jorge Tadeo Lozano</h6>
+														<span class="dark-text">Nombre del programa académico</span>
+														<span class="light-text">2008-2012</span>
+													</div>
+												</li>
+											</ul>
+										</div>
+									</div>
 								</div>
+
+								<div class="row">
+									<div class="small-12 columns">
+										<div class="panel-info with-title">
+											<h5 class="title-panel">Experiencia</h5>
+											<ul class="list-skill-profile text-md">
+												<li>
+													<div class="item-skill-profile">
+														<h6 class="title-skill-profile">Universidad de Bogotá Jorge Tadeo Lozano</h6>
+														<span class="dark-text">Nombre del programa académico</span>
+														<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eum neque, exercitationem aperiam temporibus repellat libero nisi nihil</p>
+														<span class="light-text">2008-2012</span>
+													</div>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div> --}}
 							</div>
 						</div>
 					</div>
-				</div>
-			</div>
 
-			{{-- Content user Messages --}}
+					@if (Auth::check())
+					{{-- Content user wall --}}
+					<div class="content <%- tab=='muro' ? 'active' : '' %>" id="user-wall">
 
-			<!--  <div class="content <%- tab=='mensajes' ? 'active' : '' %> " id="user-messages">
-				<div class="row">
-					<div class="tablet-9 tablet-centered columns">
-						<div class="content-data-list">
-							<div class="row">
-								<div class="small-12 columns">
-									<div class="panel-info with-title ">
-										<div id="user-basic-container" class="editable-item clearfix">
-											<h5 class="title-panel text-left">
-												<span class="field-text">Tus Mensajes</span>
-											</h5>
+						<div class="row">
+							<div class="small-12 columns">
+								{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-post-wall-user') ) !!}
+									<div class="textarea-post clearfix">
+										<div class="row">
+											<div class="small-12 columns">
+												{!! Form::textarea('texto_muro', null,
+													array(
+														'class' => 'wysiwyg-postwall',
+														'placeholder' => 'Escribe algo...',
+														'required' => 'required',
+														'pattern' => '^(.){2,}[^\s]*',
+														'rows' => '2'
+													))
+												!!}
+											</div>
 										</div>
 										<div class="row">
-											<div class="small-6 columns">
-												@include('public.noresults')
-												<ul id="user-message-wrap" class="list-separator no-bullet">
-													{{-- Render contacs list --}}
-												</ul>
+											<div class="tablet-2 tablet-offset-10 columns">
+												{!! Form::submit('Publicar', array('class' => 'right button tiny purple-blue expand')) !!}
 											</div>
-											<div class="small-6 columns">
-												@include('public.noresults')
-												<ul id="user-discussion-message-wrap">
-													{{-- Render contacs list --}}
-												</ul>
+										</div>
+									</div>
+								{!! Form::close() !!}
+
+								<div id="wrapper-preview-post"></div>
+
+								@include('public.noresults')
+								<section id="wall-posts-wrap">
+									{{-- Render post templates --}}
+								</section>
+							</div>
+						</div>
+
+					</div>
+
+					{{-- Content user projects --}}
+					<div class="content content-project-list <%- tab=='proyectos' ? 'active' : '' %> " id="user-projects">
+
+						<div class="row">
+							<div class="small-12 columns">
+								<div id="content-projects-list" class="content-data-list">
+									@include('public.noresults')
+									<ul id="browse-projects-list" class="small-block-grid-1 browse-list-piece browse-list-projects">
+										{{-- Render project list --}}
+									</ul>
+								</div>
+							</div>
+						</div>
+
+					</div>
+
+					{{-- Content user contacts --}}
+					<div class="content <%- tab=='contactos' ? 'active' : '' %>" id="user-contacts">
+
+						<% if(owner) { %>
+						<div id="pending-users-confirm" >
+							<div class="row">
+								<div class="small-12 columns">
+									<div class="content-contacts-list">
+										<div class="panel-info with-title content-requests-contacts">
+											<h5 class="title-panel text-left">Solicitudes de contacto</h5>
+											<ul id="pending-friendship-wrap" class="list-separator no-bullet">
+												{{-- Render contacs list --}}
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<% } %>
+
+						<div id="contacts-users-friendship">
+							<div class="row">
+								<div class="small-12 columns">
+									<div class="content-contacts-list">
+										<div class="panel-info with-title ">
+											<h5 class="title-panel text-left">
+												<span class="field-text">Red de contactos</span>
+												<a href="<%- Route.route('usuario.index') %>" title="Buscar Amigos" class="text-xmd link-search-friends right"><i class="mdi mdi-account-search mdi-24 vcenter"></i>Buscar más contactos</a>
+											</h5>
+											<div class="section-events-filter">
+												{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
+													<div class="row">
+														<div class="small-4 columns">
+															{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'chosen-select-deselect choice-filter-contacts', 'id'=>'filter-contacts-city', 'data-placeholder' => "Seleccione una ciudad"] )!!}
+														</div>
+														<div class="small-4 columns">
+															{!! Form::select("rol",['' => ''] + App\RolInstitucion::getRoleList(),null, ['class'=>'chosen-select-deselect choice-filter-contacts', 'id'=>'filter-contacts-rol', 'data-placeholder' => "Seleccione un rol"] )!!}
+														</div>
+														<div class="small-4 columns">
+															{!! Form::text('username', null,
+																array(
+																	'placeholder' => 'Escribe un nombre',
+																	'id' => 'username',
+																	'pattern' => '^(.){2,}[^\s]*'
+																))
+															!!}
+														</div>
+													</div>
+												{!! Form::close() !!}
+												</a>
+											</div>
+											@include('public.noresults', ['message' => 'No hay contactos'])
+											<ul id="user-network-wrap" class="tablet-block-grid-2">
+												{{-- Render contacs list --}}
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					{{-- Content user Messages --}}
+					<div class="content <%- tab=='mensajes' ? 'active' : '' %> " id="user-messages">
+						<div class="row">
+							<div class="small-12 columns">
+								<div class="content-data-list">
+									<div class="row">
+										<div class="small-12 columns">
+											<div class="panel-info with-title ">
+												<div id="user-basic-container" class="editable-item clearfix">
+													<h5 class="title-panel text-left">
+														<span class="field-text">Tus Mensajes</span>
+													</h5>
+												</div>
+												<div class="row">
+													<div class="small-6 columns">
+														@include('public.noresults')
+														<ul id="user-message-wrap" class="list-separator no-bullet">
+															{{-- Render contacs list --}}
+														</ul>
+													</div>
+													<div class="small-6 columns">
+														@include('public.noresults')
+														<ul id="user-discussion-message-wrap">
+															{{-- Render contacs list --}}
+														</ul>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
@@ -557,78 +576,78 @@
 							</div>
 						</div>
 					</div>
-				</div>
-			</div> -->
 
-			{{-- Content user calendar --}}
-			<div class="content <%- tab=='calendario' ? 'active' : '' %> " id="user-calendar">
+					{{-- Content user calendar --}}
+					<div class="content <%- tab=='calendario' ? 'active' : '' %> " id="user-calendar">
 
-				<div class="row">
-					<div class="small-12 columns">
-						{{-- <div class="row">
-							<div class="small-12 medium-6 columns">
-								<select id="chosen-calendar" class="chosen-select" data-placeholder="Seleccione calendario...">
-									<option value=""></option>
-								</select>
+						<div class="row">
+							<div class="small-12 columns">
+								{{-- <div class="row">
+									<div class="small-12 medium-6 columns">
+										<select id="chosen-calendar" class="chosen-select" data-placeholder="Seleccione calendario...">
+											<option value=""></option>
+										</select>
+									</div>
+								</div> --}}
+								<div id="calendar-user" class="calendar-user"></div>
 							</div>
-						</div> --}}
-						<div id="calendar-user" class="calendar-user"></div>
+						</div>
+
 					</div>
-				</div>
 
-			</div>
-
-			{{-- Content user preferences --}}
-			<div class="content <%- tab=='preferencias' ? 'active' : '' %> " id="user-preferences">
-				<div class="tablet-9 tablet-centered columns">
-					<div class="row">
-						<div class="small-12 tablet-6 tablet-centered columns">
-							<div class="panel-info with-title">
-								<a href="<%= window.Misc.urlFull(Route.route( 'usuario.confirmdeactivation'))%>" title="Desactivar mi cuenta">Desactivar mi cuenta</a>
+					{{-- Content user preferences --}}
+					<div class="content <%- tab=='preferencias' ? 'active' : '' %> " id="user-preferences">
+						<div class="small-12 columns">
+							<div class="row">
+								<div class="small-12 tablet-6 tablet-centered columns">
+									<div class="panel-info with-title">
+										<a href="<%= window.Misc.urlFull(Route.route( 'usuario.confirmdeactivation'))%>" title="Desactivar mi cuenta">Desactivar mi cuenta</a>
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>
-				</div>
-			</div>
 
-			{{-- Content user teams --}}
-			<!-- <div class="content content-data-list <%- tab=='grupos' ? 'active' : '' %>" id="user-teams">
-				<div class="row collapse">
-					<div class="small-12 columns wrap-pagination">
-						{{-- Render Pagination--}}
-					</div>
-				</div>
-				<ul class="small-block-grid-2 medium-block-grid-3 browse-list-data browse-list-teams">
-					{{-- Render team list --}}
-				</ul>
-				@include('public.noresults')
-			</div> -->
-
-			{{-- Content user surveys --}}
-			<!-- <div class="content content-surveys-list <%- tab=='encuestas' ? 'active' : '' %>" id="user-surveys">
-				<div class="row">
-					<div class="tablet-9 tablet-centered columns">
+					{{-- Content user teams --}}
+					<!-- <div class="content content-data-list <%- tab=='grupos' ? 'active' : '' %>" id="user-teams">
 						<div class="row collapse">
 							<div class="small-12 columns wrap-pagination">
 								{{-- Render Pagination--}}
 							</div>
 						</div>
-						<div id="content-surveys-list" class="content-data-list">
-							@include('public.noresults')
-							<ul class="small-block-grid-1 browse-list-piece browse-list-surveys">
-								{{-- Render team list --}}
-							</ul>
-						</div>
-						<div class="row collapse">
-							<div class="small-12 columns wrap-pagination">
-								{{-- Render Pagination--}}
+						<ul class="small-block-grid-2 medium-block-grid-3 browse-list-data browse-list-teams">
+							{{-- Render team list --}}
+						</ul>
+						@include('public.noresults')
+					</div> -->
+
+					{{-- Content user surveys --}}
+					<!-- <div class="content content-surveys-list <%- tab=='encuestas' ? 'active' : '' %>" id="user-surveys">
+						<div class="row">
+							<div class="small-12 columns">
+								<div class="row collapse">
+									<div class="small-12 columns wrap-pagination">
+										{{-- Render Pagination--}}
+									</div>
+								</div>
+								<div id="content-surveys-list" class="content-data-list">
+									@include('public.noresults')
+									<ul class="small-block-grid-1 browse-list-piece browse-list-surveys">
+										{{-- Render team list --}}
+									</ul>
+								</div>
+								<div class="row collapse">
+									<div class="small-12 columns wrap-pagination">
+										{{-- Render Pagination--}}
+									</div>
+								</div>
 							</div>
 						</div>
-					</div>
-				</div>
-			</div> -->
-			@endif
+					</div> -->
+					@endif
 
+				</div>
+			</div>
 		</div>
 	</div>
 
