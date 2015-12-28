@@ -151,11 +151,11 @@
 							<li class="tab-title  <%- tab=='contactos' ? 'active' : '' %>">
 								<a href="#user-contacts" title="Contactos" class="get-contacts-user" aria-controls="user-contacts">Contactos</a>
 							</li>
-							<li class="tab-title  <%- tab=='mensajes' ? 'active' : '' %>">
-								<a href="#user-messages" title="Mensajes" class="get-messages-user" aria-controls="user-messages">Mensajes</a>
-							</li>
 						@endif
 						<% if(owner){ %>
+							<!-- <li class="tab-title  <%- tab=='mensajes' ? 'active' : '' %>">
+								<a href="#user-messages" title="Mensajes" class="get-messages-user" aria-controls="user-messages">Mensajes</a>
+							</li> -->
 							<!-- <li class="tab-title <%- tab=='grupos' ? 'active' : '' %>">
 								<a href="#user-teams" title="Grupos" class="get-teams-user" aria-controls="user-teams">Grupos</a>
 							</li> -->
@@ -526,7 +526,7 @@
 
 			{{-- Content user Messages --}}
 
-			<div class="content <%- tab=='mensajes' ? 'active' : '' %> " id="user-messages">
+			<!--  <div class="content <%- tab=='mensajes' ? 'active' : '' %> " id="user-messages">
 				<div class="row">
 					<div class="tablet-9 tablet-centered columns">
 						<div class="content-data-list">
@@ -558,7 +558,7 @@
 						</div>
 					</div>
 				</div>
-			</div>
+			</div> -->
 
 			{{-- Content user calendar --}}
 			<div class="content <%- tab=='calendario' ? 'active' : '' %> " id="user-calendar">
