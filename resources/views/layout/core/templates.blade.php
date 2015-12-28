@@ -533,9 +533,9 @@
 							<li>
 								<a href="#" class="hide-friendship-user">Eliminar Contacto<i class="mdi mdi-account-remove mdi-24 vcenter"></i></a>
 							</li>
-							<li>
+							<!-- <li>
 								<a href="#" class="message-friendship-user">Enviar un Mensaje<i class="mdi mdi-email mdi-24 vcenter"></i></a>
-							</li>
+							</li> -->
 						</ul>
 					</li>
 				<% }else if(state_friendship == 'waiting_answer'){ %>
@@ -581,13 +581,13 @@
 							<a class="action-friendship right" data-dropdown="drop-add-friendship-<%- nickname_usuario %>" aria-controls="drop-add-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 							<ul id="drop-add-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 								<li>
-									<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Agregar a amigos<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
+									<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Agregar a contactos<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
 								</li>
 							</ul>
 						<% }else { %>
 							<a href="#" class="action-friendship btn-friendship button sky-blue expand xsmall btn-lowerc bold-btn radius btn-shadow network-user">
 								<i class="icon-btn mdi mdi-account-plus mdi-21 vcenter"></i>
-								Agregar a amigos
+								Agregar a contactos
 							</a>
 						<% } %>
 					</li>

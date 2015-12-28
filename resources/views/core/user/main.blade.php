@@ -137,11 +137,11 @@
 							<li class="tab-title  <%- tab=='contactos' ? 'active' : '' %>">
 								<a href="#user-contacts" title="Contactos" class="get-contacts-user" aria-controls="user-contacts">Contactos</a>
 							</li>
-							<li class="tab-title  <%- tab=='mensajes' ? 'active' : '' %>">
-								<a href="#user-messages" title="Mensajes" class="get-messages-user" aria-controls="user-messages">Mensajes</a>
-							</li>
 						@endif
 						<% if(owner){ %>
+							<!-- <li class="tab-title  <%- tab=='mensajes' ? 'active' : '' %>">
+								<a href="#user-messages" title="Mensajes" class="get-messages-user" aria-controls="user-messages">Mensajes</a>
+							</li> -->
 							<!-- <li class="tab-title <%- tab=='grupos' ? 'active' : '' %>">
 								<a href="#user-teams" title="Grupos" class="get-teams-user" aria-controls="user-teams">Grupos</a>
 							</li> -->
@@ -506,7 +506,7 @@
 									<div class="content-contacts-list">
 										<div class="panel-info with-title ">
 											<h5 class="title-panel text-left">
-												<span class="field-text">Tu red de contactos</span>
+												<span class="field-text">Red de contactos</span>
 												<a href="<%- Route.route('usuario.index') %>" title="Buscar Amigos" class="text-xmd link-search-friends right"><i class="mdi mdi-account-search mdi-24 vcenter"></i>Buscar más contactos</a>
 											</h5>
 											<div class="section-events-filter">
@@ -543,7 +543,6 @@
 					</div>
 
 					{{-- Content user Messages --}}
-
 					<div class="content <%- tab=='mensajes' ? 'active' : '' %> " id="user-messages">
 						<div class="row">
 							<div class="small-12 columns">
