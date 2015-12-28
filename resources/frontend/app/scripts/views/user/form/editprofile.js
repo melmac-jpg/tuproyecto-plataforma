@@ -36,7 +36,7 @@ app || (app = {});
                 'name': {'nameView': 'userEditName', 'nameClassView': 'UserEditName', 'renderTo': '#drop-edit-form'},
                 'location': {'nameView': 'userEditLocation', 'nameClassView': 'UserEditLocation', 'renderTo': '#drop-edit-form'},
                 'biography': {'nameView': 'userEditBiography', 'nameClassView': 'UserEditBiography', 'renderTo': '#user-biography-container .field-editing'},
-                'socials': {'nameView': 'userEditSocials', 'nameClassView': 'UserEditSocials', 'renderTo': '#drop-edit-form-alt'},
+                'socials': {'nameView': 'userEditSocials', 'nameClassView': 'UserEditSocials', 'renderTo': '#drop-edit-form'},
                 'rol': {'nameView': 'userEditRol', 'nameClassView': 'UserEditRol', 'renderTo': '#drop-edit-form'},
                 'basic': {'nameView': 'userEditBasicData', 'nameClassView': 'UserEditBasicData', 'renderTo': '#drop-edit-form-alt'},
                 'experience': {'nameView': 'userEditExperience', 'nameClassView': 'UserEditExperience', 'renderTo': '#user-experience-container .field-editing'},
