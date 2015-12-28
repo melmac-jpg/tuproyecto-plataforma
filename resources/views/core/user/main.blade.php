@@ -488,7 +488,7 @@
 							<div class="content-contacts-list">
 								<div class="panel-info with-title ">
 									<h5 class="title-panel text-left">
-										<span class="field-text">Tu red de contactos</span>
+										<span class="field-text">Red de contactos</span>
 										<a href="<%- Route.route('usuario.index') %>" title="Buscar Amigos" class="text-xmd link-search-friends right"><i class="mdi mdi-account-search mdi-24 vcenter"></i>Buscar más contactos</a>
 									</h5>
 									<div class="section-events-filter">
