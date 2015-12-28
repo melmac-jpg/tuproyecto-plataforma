@@ -30,6 +30,7 @@ app || (app = {});
             tab: 'muro',
             dataFilter:''
         },
+        isDefault: true,
 
         /**
         * Constructor Method
@@ -38,7 +39,8 @@ app || (app = {});
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'setCoords', 'submitCropAvatar', 'onSuccessCrop', 'onErrorCrop', 'onLoadAvatar', 'onCompleteLoadAvatar');
 
             // extends parameters
-            _.extend(this.parameters, opts.parameters);
+            if( opts.parameters !== undefined && _.isObject(opts.parameters) )
+                _.extend(this.parameters, opts.parameters);
 
             //Init Attributes
             this.$modalBase = $('#modal-base-tp');
@@ -332,8 +334,11 @@ app || (app = {});
 
             if (stuffTab[tab]) {
                 stuffTab[tab]();
+                this.isDefault = false;
+
             } else {
                 stuffTab['default']();
+                this.isDefault = true;
             }
         },
 
@@ -406,11 +411,13 @@ app || (app = {});
         * Event to show basic data
         */
         onGetDataBasic: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
             // set route
-            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'basico'}), {trigger: false} );
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'basico'}), {trigger: false} );
+            }
 
             this.parameters.tab = 'basico';
         },
@@ -419,13 +426,15 @@ app || (app = {});
         * Event to show user calendar
         */
         onGetCalendar: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
             this.calendar.render();
 
             // set route
-            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'calendario'}), {trigger: false} );
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'calendario'}), {trigger: false} );
+            }
 
             this.parameters.tab = 'calendario';
         },
@@ -434,11 +443,16 @@ app || (app = {});
         * Event to show user Preferences
         */
         onGetPreferences: function (e) {
-            if( e !== undefined )
+            if( e !== undefined ){
                 e.preventDefault();
+                this.switchContent( e.currentTarget );
+            }
 
             // set route
-            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'preferencias'}), {trigger: false} );
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'preferencias'}), {trigger: false} );
+            }
+
 
             this.parameters.tab = 'preferencias';
         },
@@ -447,11 +461,13 @@ app || (app = {});
         * Event to show user contacts
         */
         onGetContacts: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
             // set route
-            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'contactos'}), {trigger: false} );
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'contactos'}), {trigger: false} );
+            }
 
             this.parameters.tab = 'contactos';
         },
@@ -460,13 +476,14 @@ app || (app = {});
         * Event to show user messages
         */
         onGetMessages: function (e) {
-
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
             dataFilter = this.parameters.dataFilter;
             // set route
-            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'mensajes'}), {trigger: false} );
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'mensajes'}), {trigger: false} );
+            }
             
             this.parameters.tab = 'mensajes';
 
@@ -477,8 +494,8 @@ app || (app = {});
         * Event to show user projects
         */
         onGetProjects: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+                // e.preventDefault();
 
             var data = {'srcparams-user': this.model.get('srcparams')};
             
@@ -492,7 +509,9 @@ app || (app = {});
             this.projectListView.trigger('getData',data);
 
             // set route
-            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'proyectos'}), {trigger: false} );
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'proyectos'}), {trigger: false} );
+            }
 
             this.parameters.tab = 'proyectos';
         },
@@ -501,8 +520,8 @@ app || (app = {});
         * Event to show user teams
         */
         onGetTeams: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
 
             // Render project list view 
@@ -512,7 +531,9 @@ app || (app = {});
             this.teamList.getFirstPage( {reset: true, data:{'srcparams-user':this.model.get('srcparams')}} );
 
             // set route
-            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'grupos'}), {trigger: false} );
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'grupos'}), {trigger: false} );
+            }
 
             this.parameters.tab = 'grupos';
         },
@@ -540,15 +561,38 @@ app || (app = {});
         * Event to show user wall
         */
         onGetWall: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
             this.wallPostListView.trigger('getdata');
 
             // set route
-            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'muro'}), {trigger: false} );
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'muro'}), {trigger: false} );
+            }
 
             this.parameters.tab = 'muro';
+        },
+
+        /**
+        * switch content on tabs with another action
+        * @param String content
+        */
+        switchContent: function (link) {
+
+            var $link = this.$(link),
+                content = '';
+
+            this.$('#user-tabs-filter').find('> dd, .tab-title').removeClass('active');
+
+            if( /^\#/.test($link.attr('href')) ) {
+                content = $link.attr('href');
+            }else {
+                content = '#'+ $link.attr('aria-controls');
+            }
+
+            $(content).addClass('active')
+                           .siblings('.content').removeClass('active');
         },
         // ---------End of event handler for tabs content------------------
 
