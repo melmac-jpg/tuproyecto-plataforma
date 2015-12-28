@@ -784,7 +784,9 @@
 											<% } %>
 										@endforeach
 									</ul>
+									<span class="text-xsm "><%- profesion_usuario %></span>
 								</li>
+
 							</ul>
 						</li>
 					</ul>
