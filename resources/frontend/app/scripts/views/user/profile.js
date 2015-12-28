@@ -442,13 +442,16 @@ app || (app = {});
         * Event to show user Preferences
         */
         onGetPreferences: function (e) {
-            // if( e !== undefined )
-            //     e.preventDefault();
+            if( e !== undefined ){
+                e.preventDefault();
+                this.switchContent( e.currentTarget );
+            }
 
             // set route
             if(!this.isDefault){
                 app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'preferencias'}), {trigger: false} );
             }
+
 
             this.parameters.tab = 'preferencias';
         },
@@ -568,6 +571,27 @@ app || (app = {});
             }
 
             this.parameters.tab = 'muro';
+        },
+
+        /**
+        * switch content on tabs with another action
+        * @param String content
+        */
+        switchContent: function (link) {
+
+            var $link = this.$(link),
+                content = '';
+
+            this.$('#user-tabs-filter').find('> dd, .tab-title').removeClass('active');
+
+            if( /^\#/.test($link.attr('href')) ) {
+                content = $link.attr('href');
+            }else {
+                content = '#'+ $link.attr('aria-controls');
+            }
+
+            $(content).addClass('active')
+                           .siblings('.content').removeClass('active');
         },
         // ---------End of event handler for tabs content------------------
 
