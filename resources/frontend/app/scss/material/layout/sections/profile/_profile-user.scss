@@ -184,6 +184,10 @@
 		}
 
 		> li {
+
+			&:hover {
+				background-color: $vapor;
+			}
 			.user-network-item {
 				position: relative;
 				padding: rem-calc(12 0);
@@ -196,7 +200,7 @@
 					right: 0px;
 
 					.action-friendship {
-						display: none;
+						visibility: hidden;
 						@include opacity(0);
 					}
 				}
@@ -204,7 +208,7 @@
 				&:hover {
 					#buttons-contact-friendship {
 						.action-friendship {
-							display: block;
+							visibility: visible;
 							@include opacity(1);
 						}
 					}

@@ -28,7 +28,7 @@ app || (app = {});
         initialize : function(opts) {
 
             if ( opts !== undefined && _.isObject(opts.parameters) ) {
-                _.extend(this.parameters, opts.parameters);
+                this.parameters = $.extend({},this.parameters, opts.parameters);
             };
 
             // Init Attributes
@@ -61,6 +61,7 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
             attributes.type_action = this.parameters['type_action'];
+            console.log('button friendly::', this, attributes, this.parameters );
             this.$el.html( this.template(attributes) );
             
             if( _.has($.fn, 'foundation') ) {

@@ -17,7 +17,7 @@ app || (app = {});
             'keyup #username': 'onFilterContacts'
         },
         parameters: {
-            userprofile: ''       
+            userprofile: ''
         },
 
         /**
