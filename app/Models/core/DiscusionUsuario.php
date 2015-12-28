@@ -150,7 +150,6 @@ class DiscusionUsuario extends Model
 		$object->hora_discusion_usuario = $post->hora_discusion_usuario;
 
 		$object->emisor = Auth::user()->codigo_usuario == $post->emisor ? true : false;
-		$object->receptor = Auth::user()->codigo_usuario == $post->receptor ? true : false;
 
 		$object->nombre_usuario_emisor = $post->nombre_usuario_emisor;
 		$object->primer_apellido_emisor = $post->primer_apellido_emisor;

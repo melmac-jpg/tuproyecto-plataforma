@@ -995,21 +995,18 @@
 			<div class="small-10 columns">
 				<ul class="no-bullet">
 					<li>
-						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size50">
-						</a>
+						<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" title="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>">
+	    				<img src="<%- emisor ? imagen_usuario_receptor : imagen_usuario_emisor %>" alt="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>" class="rounded-img size50">
+	    				</a>
 					</li>
 					<li>
-						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user dark-text">
-							<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
-						</a>
 						<ul class="no-bullet">
 							<li>
 								<span class="light-text text-sm">
-									<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-										<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
-									<% } %>
-									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+								<% if( emisor ? !_.isUndefined(nombre_ciudad_receptor) &&  !_.isNull(nombre_ciudad_receptor) : !_.isUndefined(nombre_ciudad_emisor) &&  !_.isNull(nombre_ciudad_emisor) ) { %>
+										<span><%- emisor ? nombre_ciudad_receptor : nombre_ciudad_emisor %>, <%- emisor ? nombre_pais_receptor : nombre_pais_emisor %></span><span class="vertical-separator">&VerticalSeparator;</span>
+								<% } %>
+									<a href="<%=window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" class="dark-text"><%- window.Misc.strToNickname(emisor ? nickname_usuario_receptor : nickname_usuario_emisor) %>
 									</a>
 								</span>
 							</li>
@@ -1018,9 +1015,9 @@
 									<div class="content-entrepreneurship-profile">
 										<ul class="list-circles-entrepreneurship">
 											@foreach(App\RolInstitucion::getRoles() as $rol)
-												<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 || owner ){ %>
+												<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse( emisor ? rol_receptor : rol_emisor)) != -1 || owner ){ %>
 													<li>
-														<li class="rol-type-{{ $rol->codigo_rol }} <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'is-rol-{{ $rol->codigo_rol }}' : '' %>">
+														<li class="rol-type-{{ $rol->codigo_rol }} <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(emisor ? rol_receptor : rol_emisor)) != -1 ? 'is-rol-{{ $rol->codigo_rol }}' : '' %>">
 														<span class="circle-entrepreneurship">
 															<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
 														</span>
@@ -1031,7 +1028,7 @@
 										</ul>
 										<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 									</div>
-									<span><%- profesion_usuario %></span>
+									<span><%- emisor ? profesion_usuario_receptor : profesion_usuario_emisor %></span>
 								</div>
 							<li>
 						</ul>

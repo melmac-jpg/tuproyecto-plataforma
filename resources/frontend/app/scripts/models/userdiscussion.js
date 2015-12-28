@@ -20,7 +20,6 @@ app || (app = {});
             'fecha_discucion_usuario': '',
             'hora_discucion_usuario': '',
             'emisor': false,
-            'receptor': false,
             'nombre_usuario_emisor': '',
             'primer_apellido_emisor': '',
             'segundo_apellido_emisor': '',

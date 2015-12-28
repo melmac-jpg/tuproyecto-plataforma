@@ -11,11 +11,10 @@ app || (app = {});
 
     app.UserMessageView = Backbone.View.extend({
 
-        tagName: 'article',
+        tagName: 'li',
         template: _.template( ($('#discussion-message-user-tpl').html() || '') ),
         events: {
-            'submit .form-discussion-message-user': 'onStoreComment',
-            'click .discussion-post-hide': 'onHide'
+            // 
         },
         parameters: {
             // 
@@ -32,9 +31,7 @@ app || (app = {});
             }
 
             //Init Attributes
-            // this.$wrapperPosts = $('#wrapper-posts-discussion');
             this.collectionComments = new window.app.DiscussionCommentsList();
-            // this.confirmHide = new app.DiscussionConfirmHideView({ model:this.model });
 
             this.$modalBase = $('#modal-base-tp');
 
@@ -46,10 +43,8 @@ app || (app = {});
             };
             // Events Listener
             this.listenTo( this.model, "change", this.render );
-            this.listenTo( this.model, "change:contador_comentarios_discucion", this.incrementComments );
             this.listenTo( this.model, 'destroy', this.remove );
             this.listenTo( this.model, 'sync', this.responseServer );
-            this.listenTo( this.collectionComments, 'add', this.countNewComment );
         },
 
         /*
@@ -63,57 +58,12 @@ app || (app = {});
             var attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) )
-
-            this.$formComment = this.$('.form-comment-discussion');
-            this.$commentsList = this.$('.comments-discussion-list');
-            this.$dataCountComments = this.$('.data-count-comments');
             this.$containerMore = this.$('.container-more');
             
             // link show more
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 260});
 
-            //to render view of the comment list
-            this.viewComments = new window.app.DiscussionCommentListView({
-                el: this.$commentsList,
-                collection: this.collectionComments,
-                attributes: {
-                    'codigo_discucion': this.model.id,
-                    'viewDiscussionComment': this.parameters['viewDiscussionComment']
-                }
-            });
-
             return this;
-        },
-
-        /**
-        * Show comment field
-        */
-        onShowField: function (e) {
-
-            e.preventDefault();
-
-            this.showField();
-            this.$formComment.find('.wysiwyg-commentdiscussion').focus();
-        },
-        /**
-        * Show comments
-        */
-        showField: function () {
-
-            this.$el.find('.discussion-comments-box').slideToggle(100);
-
-            if( !this.collectionComments.length ){
-
-                this.viewComments.render();
-                this.collectionComments.fetch({
-                    reset: true,
-                    data:{'codigo_discucion': this.viewComments.attributes.codigo_discucion }
-                });
-
-                return;
-            }
-
-            this.viewComments.render();
         },
 
         /*
@@ -179,30 +129,6 @@ app || (app = {});
                     }
                 })(this.configAlert, resp, this.$wrapperPosts)
             });
-        },
-
-        /**
-        * hides discussion post
-        */
-        onHide: function (e) {
-            e.preventDefault();
-            this.confirmHide.render();
-        },
-
-        /**
-        * Event for store a comment
-        */
-        onStoreComment: function (e) {
-
-            console.log('entro a comentar');
-            // e.preventDefault();
-
-            // var data = window.Misc.formToJson( e.target );
-
-            // data.texto_discucion = window.Misc.stripTags(data.texto_discucion, 'a');
-            // data.texto_discucion = data.texto_discucion.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
-            // data.texto_discucion = window.Misc.urlWrapLink(data.texto_discucion);
-            // this.collectionComments.trigger('store', data, e.target);
         }
     });
 
