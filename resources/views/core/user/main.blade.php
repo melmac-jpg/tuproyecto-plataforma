@@ -151,11 +151,11 @@
 							<li class="tab-title  <%- tab=='contactos' ? 'active' : '' %>">
 								<a href="#user-contacts" title="Contactos" class="get-contacts-user">Contactos</a>
 							</li>
+						@endif
+						<% if(owner){ %>
 							<li class="tab-title  <%- tab=='mensajes' ? 'active' : '' %>">
 								<a href="#user-messages" title="Mensajes" class="get-messages-user">Mensajes</a>
 							</li>
-						@endif
-						<% if(owner){ %>
 							<!-- <li class="tab-title <%- tab=='grupos' ? 'active' : '' %>">
 								<a href="#user-teams" title="Grupos" class="get-teams-user">Grupos</a>
 							</li> -->
