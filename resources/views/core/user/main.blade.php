@@ -874,8 +874,8 @@
 								<div class="small-12 columns">
 									<select name="rol" class="chosen-select-deselect change-choice" data-placeholder="Seleccione un rol">
 										<option value=""></option>
-										@foreach( App\RolInstitucion::getRoleList() as $key => $value)
-											<option value="{{ $key }}" <%- dataFilter.rol == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+										@foreach(App\RolInstitucion::getRoles() as $rol)
+											<option value="{{ $rol->codigo_rol }}" <%- dataFilter.rol == '{{ $rol->codigo_rol }}' ? 'selected': ''%>>{{ $rol->nombre_rol }}</option>
 										@endforeach
 									</select>
 								</div>
