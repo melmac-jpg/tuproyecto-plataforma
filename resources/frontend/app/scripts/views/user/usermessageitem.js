@@ -17,7 +17,7 @@ app || (app = {});
            'click .data-message': 'onMessages'
         },
         parameters: {
-            owner: ''
+            usermodel: {}
         },
 
         /**
@@ -34,6 +34,7 @@ app || (app = {});
             this.$wrapperPosts = $('#user-discussion-message-wrap');
             this.userMessageView = new app.UserMessageView({ model:this.model });
             this.$modalBase = $('#modal-base-tp');
+            this.modeluser = this.parameters['usermodel'];
 
             this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -54,7 +55,7 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
 
-            attributes.owner = this.parameters['owner'];
+            attributes.nickname_usuario = this.modeluser.get('nickname_usuario');
 
             this.$el.html( this.template(attributes) )
 
@@ -135,6 +136,8 @@ app || (app = {});
         * view messages user
         */
         onMessages: function (e) {
+
+            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.modeluser.get('nickname_usuario'), tab: 'mensajes', 'user': this.model.get('emisor') ? this.model.get('nickname_usuario_receptor') : this.model.get('nickname_usuario_emisor') }), {trigger: false} );
 
             e.preventDefault();
             this.$wrapperPosts.append( this.userMessageView.render().el );

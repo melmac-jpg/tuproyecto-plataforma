@@ -42,18 +42,15 @@ app || (app = {});
                 'speedClose': 500
             };
             // Events Listener
-            this.listenTo( this.model, "change", this.render );
-            this.listenTo( this.model, 'destroy', this.remove );
-            this.listenTo( this.model, 'sync', this.responseServer );
+            // this.listenTo( this.model, "change", this.render );
+            // this.listenTo( this.model, 'destroy', this.remove );
+            // this.listenTo( this.model, 'sync', this.responseServer );
         },
 
         /*
         * Render View Element
         */
         render: function () {
-
-            // if( this.model.id === undefined || this.model.changed.contador_comentarios_discucion !== undefined )
-            //     return this;
 
             var attributes = this.model.toJSON();
 

@@ -13,27 +13,17 @@ app || (app = {});
 
         el: '#user-messages',
         events: {
-            // 'change .choice-filter-contacts': 'onFilterContacts',
-            // 'keyup #username': 'onFilterContacts'
-        },
-        parameters: {
-            userprofile: '',
-            owner: ''
+            // 
         },
 
         /**
         * Constructor Method
         */
-        initialize : function(opts){
+        initialize : function(){
             _.bindAll(this, 'onLoadMore');
 
-            // Extend options parameters
-            if( _.isObject(opts.parameters) ){
-                _.extend(this.parameters, opts.parameters);
-            }
-
             // Reset filters
-            this.dataFilter = { 'userprofile': this.parameters['userprofile'] };
+            this.dataFilter = {};
 
             //Init Attributes
             this.$postsWrap = this.$('#user-message-wrap');
@@ -70,8 +60,6 @@ app || (app = {});
             e.preventDefault();
 
             var dataFilter = window.Misc.formToJson(this.$formFilters);
-            dataFilter.user = this.parameters['user'];
-
             this.getFirstData(dataFilter);
         },
 
@@ -84,9 +72,7 @@ app || (app = {});
             var view = new app.UserMessageItemView({
                 model: userDiscusionModel,
                 parameters: {
-                'owner': this.parameters['owner'],
-                'srcparams-user': this.parameters['srcparams-user'],
-                'state_friendship': this.parameters['state_friendship']
+                'usermodel': this.model
                 }
             });
             this.$postsWrap.append( view.render().el );

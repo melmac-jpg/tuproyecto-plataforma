@@ -547,7 +547,7 @@
 											</div>
 											<div class="small-6 columns">
 												@include('public.noresults')
-												<ul id="user-discussion-message-wrap" class="data-basic-profile tablet-block-grid-2">
+												<ul id="user-discussion-message-wrap">
 													{{-- Render contacs list --}}
 												</ul>
 											</div>
@@ -964,7 +964,7 @@
 <script type="text/template" id="user-message-item-tpl">
 	@if (Auth::check())
 		<div class="row collapse info-user-likes">
-			<div class="small-32 columns">
+			<div class="small-12 columns">
 				<ul class="inline-list-grid no-bullet">
 					<li>
 						<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" title="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>">
@@ -972,7 +972,7 @@
 	    				</a>
 					</li>
 					<li>
-						<a href="#" class="data-message" title="Ver mensaje">
+						<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname.tab', {'nickname': nickname_usuario, 'tab': 'mensajes', 'user': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" title="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>" class="data-message" title="Ver mensaje">
 							<ul class="no-bullet">
 								<li>
 									<span class="text-location light-text field-text">
@@ -991,7 +991,6 @@
 
 {{-- post Discussion Message template --}}
 <script type="text/template" id="discussion-message-user-tpl">
-
 	<div class="content">
 		<div class="row collapse info-user-likes">
 			<div class="small-10 columns">
@@ -1015,7 +1014,7 @@
 							<li>
 								<div id="user-entrepreneurship-container">
 									<div class="content-entrepreneurship-profile">
-										<ul class="list-circles-entrepreneurship">
+										<ul class="list-circles-entrepreneurship no-bullet">
 											@foreach(App\RolInstitucion::getRoles() as $rol)
 												<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse( emisor ? rol_receptor : rol_emisor)) != -1 || owner ){ %>
 													<li>

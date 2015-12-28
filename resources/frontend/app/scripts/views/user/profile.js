@@ -27,7 +27,8 @@ app || (app = {});
             'click #request-mentoring': 'onRequestMentoring'
         },
         parameters: {
-            tab: 'muro'
+            tab: 'muro',
+            dataFilter:''
         },
 
         /**
@@ -58,6 +59,7 @@ app || (app = {});
             this.mentorEntrepreneurModel = new app.MentorEntrepreneurModel();
             
             this.userNetworkModel = new app.UserNetworkModel();
+            this.userDiscussionModel = new app.UserDiscussionModel();
             this.userNetworkList = new app.UserNetworkList();
             this.pendingFriendshipList = new app.UserNetworkList();
             this.userDiscussionList = new app.UserDiscussionList();
@@ -223,11 +225,7 @@ app || (app = {});
                         this.userMessageListView = new app.UserMessageListView({
                             el: this.$wrapperUserMessage,
                             collection: this.userDiscussionList,
-                            parameters: {
-                                'userprofile': this.model.get('codigo_usuario'),
-                                'owner': this.model.get('owner'),
-                                'srcparams-user': this.model.get('srcparams')
-                            }
+                            model: this.model
                         });
                     }
                 }
@@ -458,13 +456,17 @@ app || (app = {});
         * Event to show user messages
         */
         onGetMessages: function (e) {
+
             if( e !== undefined )
                 e.preventDefault();
 
+            dataFilter = this.parameters.dataFilter;
             // set route
             app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'mensajes'}), {trigger: false} );
-
+            
             this.parameters.tab = 'mensajes';
+
+
         },
 
         /**

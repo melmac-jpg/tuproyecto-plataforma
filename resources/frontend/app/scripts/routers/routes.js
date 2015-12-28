@@ -26,7 +26,7 @@ app || (app = {});
             'convocatoria(/)': 'getCallMain',
             'convocatoria/:convocatoria': 'getCall',
             'usuario(/)(?*queryString)': 'getUserMain',
-            'usuario/:nickname(/:tab)': 'getUser',
+            'usuario/:nickname(/:tab)(?*queryString)': 'getUser',
             'aprende/:type/:category/:course/contenido/:theme/:clase': 'getCourseClass',
             'aprende/:type/:category/:course/contenido': 'getCourseContent',
             'aprende/:type/:category/:course': 'getCourse',
@@ -524,7 +524,9 @@ app || (app = {});
         * show user profile view
         * @param String nickname
         */
-        getUser: function (nickname, tab) {
+        getUser: function (nickname, tab, queryString) {
+
+            var queries = this.parseQueryString(queryString);
 
             if(!window.Misc.checkSession(false) && tab != 'basico') {
                 this.navigate( Route.route('usuario.nickname.tab', {nickname: nickname, tab: 'basico'}), {trigger: true} );
@@ -541,7 +543,7 @@ app || (app = {});
             }
 
             tab || (tab = 'muro');
-            this.userProfileView = new app.UserProfileView( {model: this.userProfileModel, parameters: { tab: tab } } );
+            this.userProfileView = new app.UserProfileView( {model: this.userProfileModel, parameters: { tab: tab, 'dataFilter': queries } } );
 
             this.userProfileModel.fetch();
         },
