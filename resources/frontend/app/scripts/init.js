@@ -48,15 +48,7 @@ var app = app || {};
             this.showBoxContent();
             this.animatedAccordion();
             this.editingForm();
-
-            $('[data-tab].tabs-route').on('toggled', function (event, tab) {
-
-                var $elTab = $(event.currentTarget),
-                    refTab = $elTab.find('dd.active a, .tab-title.active a').attr('aria-controls');
-
-                $('#'+refTab).addClass('active')
-                             .siblings('.content').removeClass('active');
-            });
+            this.initTabs();
 
             $(window).stellar();
         },
@@ -900,7 +892,23 @@ var app = app || {};
                 var $fieldOut = $(event.currentTarget);
                 $fieldOut.parents('.editable-item').removeClass('editing');
             });
+        },
+
+        /**
+        * init tab config
+        */
+        initTabs: function () {
+            $(document).on('toggled', '[data-tab].tabs-route', function(event, tab) {
+                
+                console.log( event );
+                var $elTab = $(event.currentTarget),
+                    refTab = $elTab.find('dd.active a, .tab-title.active a').attr('aria-controls');
+
+                $('#'+refTab).addClass('active')
+                             .siblings('.content').removeClass('active');
+            });
         }
+
     };
 
     //Init Foundation Plugins

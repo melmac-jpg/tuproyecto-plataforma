@@ -51,10 +51,10 @@ app || (app = {});
             this.$el.html( this.template(attributes) )
 
             this.$containerMore = this.$('.container-more');
-            this.buttonsConnect = this.$('#buttons-contact-friendship');
+            this.$buttonsConnect = this.$('#buttons-contact-friendship');
             
             this.buttonsFriendly = new app.UserButtonsFriendlyView({
-                el: this.buttonsConnect,
+                el: this.$buttonsConnect,
                 model: this.model,
                 parameters: {
                     'type_action': 'arrow'

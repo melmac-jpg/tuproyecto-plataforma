@@ -135,7 +135,7 @@
 			</div>
 			<div class="small-10 columns">
 				<div id="user-submenu-filter">
-					<ul class="tabs-navigation" data-tab>
+					<ul class="tabs-sub-nav" data-tab>
 						@if (Auth::check())
 							<li class="tab-title <%- tab=='muro' ? 'active' : '' %>">
 								<a href="#user-wall" title="Muro" class="get-wall-user">Muro</a>
