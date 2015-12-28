@@ -407,8 +407,8 @@ app || (app = {});
         * Event to show basic data
         */
         onGetDataBasic: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
             // set route
             app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'basico'}), {trigger: false} );
@@ -420,8 +420,8 @@ app || (app = {});
         * Event to show user calendar
         */
         onGetCalendar: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
             this.calendar.render();
 
@@ -435,8 +435,8 @@ app || (app = {});
         * Event to show user Preferences
         */
         onGetPreferences: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
             // set route
             app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'preferencias'}), {trigger: false} );
@@ -448,8 +448,8 @@ app || (app = {});
         * Event to show user contacts
         */
         onGetContacts: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
             // set route
             app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'contactos'}), {trigger: false} );
@@ -461,8 +461,8 @@ app || (app = {});
         * Event to show user messages
         */
         onGetMessages: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
             // set route
             app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'mensajes'}), {trigger: false} );
@@ -474,8 +474,8 @@ app || (app = {});
         * Event to show user projects
         */
         onGetProjects: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+                // e.preventDefault();
 
             var data = {'srcparams-user': this.model.get('srcparams')};
             
@@ -498,8 +498,8 @@ app || (app = {});
         * Event to show user teams
         */
         onGetTeams: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
 
             // Render project list view 
@@ -537,8 +537,8 @@ app || (app = {});
         * Event to show user wall
         */
         onGetWall: function (e) {
-            if( e !== undefined )
-                e.preventDefault();
+            // if( e !== undefined )
+            //     e.preventDefault();
 
             this.wallPostListView.trigger('getdata');
 

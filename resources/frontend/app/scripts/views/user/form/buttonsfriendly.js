@@ -61,7 +61,7 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
             attributes.type_action = this.parameters['type_action'];
-            console.log('button friendly::', this, attributes, this.parameters );
+            
             this.$el.html( this.template(attributes) );
             
             if( _.has($.fn, 'foundation') ) {

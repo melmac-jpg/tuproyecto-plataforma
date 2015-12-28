@@ -135,38 +135,38 @@
 			</div>
 			<div class="small-10 columns">
 				<div id="user-submenu-filter">
-					<ul class="tabs-sub-nav" data-tab>
+					<ul class="tabs-sub-nav tabs-route" data-tab>
 						@if (Auth::check())
 							<li class="tab-title <%- tab=='muro' ? 'active' : '' %>">
-								<a href="#user-wall" title="Muro" class="get-wall-user">Muro</a>
+								<a href="#user-wall" title="Muro" class="get-wall-user" aria-controls="user-wall">Muro</a>
 							</li>
 						@endif
 						<li class="tab-title <%- tab=='basico' ? 'active' : '' %>">
-							<a href="#user-data" title="Datos personales" class="get-databasic-user">Datos personales</a>
+							<a href="#user-data" title="Datos personales" class="get-databasic-user" aria-controls="user-data">Datos personales</a>
 						</li>
 						@if (Auth::check())
 							<li class="tab-title <%- tab=='proyectos' ? 'active' : '' %>">
-								<a href="#user-projects" title="Emprendimientos" class="get-projects-user">Emprendimientos</a>
+								<a href="#user-projects" title="Emprendimientos" class="get-projects-user" aria-controls="user-projects">Emprendimientos</a>
 							</li>
 							<li class="tab-title  <%- tab=='contactos' ? 'active' : '' %>">
-								<a href="#user-contacts" title="Contactos" class="get-contacts-user">Contactos</a>
+								<a href="#user-contacts" title="Contactos" class="get-contacts-user" aria-controls="user-contacts">Contactos</a>
 							</li>
 							<li class="tab-title  <%- tab=='mensajes' ? 'active' : '' %>">
-								<a href="#user-messages" title="Mensajes" class="get-messages-user">Mensajes</a>
+								<a href="#user-messages" title="Mensajes" class="get-messages-user" aria-controls="user-messages">Mensajes</a>
 							</li>
 						@endif
 						<% if(owner){ %>
 							<!-- <li class="tab-title <%- tab=='grupos' ? 'active' : '' %>">
-								<a href="#user-teams" title="Grupos" class="get-teams-user">Grupos</a>
+								<a href="#user-teams" title="Grupos" class="get-teams-user" aria-controls="user-teams">Grupos</a>
 							</li> -->
 							<!--<li class="tab-title <%- tab=='encuestas' ? 'active' : '' %>">
-								<a href="#user-surveys" title="Encuestas" class="get-surveys-user">Encuestas</a>
+								<a href="#user-surveys" title="Encuestas" class="get-surveys-user" aria-controls="user-surveys">Encuestas</a>
 							</li>-->
 							<li class="tab-title <%- tab=='calendario' ? 'active' : '' %>">
-								<a href="#user-calendar" title="Calendario" class="get-calendar-user">Calendario</a>
+								<a href="#user-calendar" title="Calendario" class="get-calendar-user" aria-controls="user-calendar">Calendario</a>
 							</li>
 							<li class="tab-title <%- tab=='preferencias' ? 'active' : '' %>">
-								<a href="#user-preferences" title="preferencias" class="get-preferences-user">Preferencias</a>
+								<a href="#user-preferences" title="preferencias" class="get-preferences-user" aria-controls="user-preferences">Preferencias</a>
 							</li>
 						<% } %>
 					</ul>
