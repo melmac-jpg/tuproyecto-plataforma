@@ -196,7 +196,7 @@ app || (app = {});
 
                 this.player = new MediaElementPlayer(this.$playerVideo[0], {
                     pluginPath: window.Misc.urlFull('js/vendor/'),
-                    plugins: ['youtube','vimeo','flash','silverlight'],
+                    plugins: ['flash','silverlight','youtube','vimeo'],
                     enablePluginDebug: true,
                     alwaysShowControls: true,
                     videoVolume: 'horizontal',

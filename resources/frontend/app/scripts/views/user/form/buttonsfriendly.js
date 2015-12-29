@@ -19,7 +19,8 @@ app || (app = {});
             'click .message-friendship-user': 'onMessage'
         },
         parameters: {
-            'type_action': ''
+            'type_action': '',
+            'userprofile': ''
         },
         
         /**
@@ -61,7 +62,7 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
             attributes.type_action = this.parameters['type_action'];
-            
+
             this.$el.html( this.template(attributes) );
             
             if( _.has($.fn, 'foundation') ) {
@@ -148,11 +149,11 @@ app || (app = {});
 
             if( e !== undefined)
                 e.preventDefault();
-                
+
             var messageContact = new app.UserMessageContactView({
                 model:this.userDiscussionModel,
                 parameters: { 
-                    'user': this.model.get('srcparams-user')
+                    'user': this.parameters['userprofile']
                 } 
             });
 

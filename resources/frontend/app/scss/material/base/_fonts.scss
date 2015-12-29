@@ -169,54 +169,99 @@
 @include font-face(
 	"Frutiger Roman",
 	font-files(
-		'FrutigerLTStd-Roman.otf'
+		'FrutigerLTStd-Roman.woff',
+		'FrutigerLTStd-Roman.ttf',
+		'FrutigerLTStd-Roman.svg#FrutigerLTStd-Roman'
 	),
-	false,
+	'FrutigerLTStd-Roman.eot',
 	500,
 	normal
 );
 @include font-face(
 	"Frutiger",
 	font-files(
-		'FrutigerLTStd-Bold.otf'
+		'FrutigerLTStd-Black.woff',
+		'FrutigerLTStd-Black.ttf',
+		'FrutigerLTStd-Black.svg#FrutigerLTStd-Black'
 	),
-	false,
-	700,
+	'FrutigerLTStd-Black.eot',
+	900,
 	normal
 );
 @include font-face(
 	"Frutiger",
 	font-files(
-		'FrutigerLTStd-BoldItalic.otf'
+		'FrutigerLTStd-BlackItalic.woff',
+		'FrutigerLTStd-BlackItalic.ttf',
+		'FrutigerLTStd-BlackItalic.svg#FrutigerLTStd-BlackItalic'
 	),
-	false,
-	700,
+	'FrutigerLTStd-BlackItalic.eot',
+	900,
 	italic
 );
 @include font-face(
 	"Frutiger",
 	font-files(
-		'FrutigerLTStd-Italic.otf'
+		'FrutigerLTStd-Bold.woff',
+		'FrutigerLTStd-Bold.ttf',
+		'FrutigerLTStd-Bold.svg#FrutigerLTStd-Bold'
 	),
-	false,
+	'FrutigerLTStd-Bold.eot',
+	600,
+	normal
+);
+@include font-face(
+	"Frutiger",
+	font-files(
+		'FrutigerLTStd-BoldItalic.woff',
+		'FrutigerLTStd-BoldItalic.ttf',
+		'FrutigerLTStd-BoldItalic.svg#FrutigerLTStd-BoldItalic'
+	),
+	'FrutigerLTStd-BoldItalic.eot',
+	600,
+	italic
+);
+@include font-face(
+	"Frutiger",
+	font-files(
+		'FrutigerLTStd-Roman.woff',
+		'FrutigerLTStd-Roman.ttf',
+		'FrutigerLTStd-Roman.svg#FrutigerLTStd-Roman'
+	),
+	'FrutigerLTStd-Roman.eot',
+	500,
+	normal
+);
+@include font-face(
+	"Frutiger",
+	font-files(
+		'FrutigerLTStd-Italic.woff',
+		'FrutigerLTStd-Italic.ttf',
+		'FrutigerLTStd-Italic.svg#FrutigerLTStd-Italic'
+	),
+	'FrutigerLTStd-Italic.eot',
 	500,
 	italic
 );
 @include font-face(
 	"Frutiger",
 	font-files(
-		'FrutigerLTStd-Light.otf'
+		'FrutigerLTStd-Light.woff',
+		'FrutigerLTStd-Light.ttf',
+		'FrutigerLTStd-Light.svg#FrutigerLTStd-Light'
 	),
-	false,
+	'FrutigerLTStd-Light.eot',
 	200,
 	normal
 );
 @include font-face(
 	"Frutiger",
 	font-files(
-		'FrutigerLTStd-LightItalic.otf'
+		'FrutigerLTStd-LightItalic.woff',
+		'FrutigerLTStd-LightItalic.ttf',
+		'FrutigerLTStd-LightItalic.svg#FrutigerLTStd-LightItalic'
 	),
-	false,
+	'FrutigerLTStd-LightItalic.eot',
 	200,
 	italic
 );
