@@ -165,7 +165,6 @@ Route::group(['prefix' => 'usuario'], function()
 	Route::get('confirmdeactivation', ['as' => 'usuario.confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
 	// Route::get('encuestas', array('as' => 'usuario.encuestas', 'uses' => 'UsuarioController@surveys'));
 
-
 	/*
 	| Prefix Confirmar Email
 	*/
@@ -174,12 +173,6 @@ Route::group(['prefix' => 'usuario'], function()
 		Route::post('correo', array('as' => 'usuario.confirmacion.email', 'uses' => 'UsuarioController@sendMailConfirmation'));
 		Route::get('correo', array('as' => 'usuario.confirmacion', 'uses' => 'UsuarioController@confirmAccount'));
 		Route::get('confirmar', array('as' => 'usuario.confirmacion.confirmar', 'uses' => 'RedUsuarioController@confirm'));
-	});
-
-	//Prefix Discusion
-	Route::group(['prefix' => 'discusion'], function()
-	{
-		Route::resource('comentario', 'ComentarioDiscusionController', ['only' => ['index','store']]);
 	});
 	Route::resource('discusion', 'DiscusionUsuarioController', ['only' => ['index','store','destroy']]);
 
@@ -297,12 +290,6 @@ Route::group(['prefix' => 'aprende'], function()
 		Route::resource('inscripcioncurso', 'InscripcionCursoController', ['only' => ['index','store','update','destroy']]);
 		Route::resource('adjunto', 'AdjuntoCursoController', ['only' => ['index']]);
 		Route::resource('notausuario', 'NotaUsuarioController', ['only' => ['index','store','destroy']]);
-
-		//Prefix Discusion
-		Route::group(['prefix' => 'discusion'], function()
-		{
-			Route::resource('comentario', 'ComentarioDiscusionController', ['only' => ['index','store']]);
-		});
 		Route::resource('discusion', 'DiscusionController', ['only' => ['index','store','destroy']]);
 		
 		//Prefix Curso
@@ -317,6 +304,12 @@ Route::group(['prefix' => 'aprende'], function()
 	Route::resource('curso', 'CursoController', ['only' => ['index','update']]);
 });
 Route::resource('aprende', 'AprendeController', ['only' => ['index']]);
+
+//Prefix Discusion
+Route::group(['prefix' => 'discusion'], function()
+{
+	Route::resource('comentario', 'ComentarioDiscusionController', ['only' => ['index','store']]);
+});
 
 /*
 | Prefix Blog

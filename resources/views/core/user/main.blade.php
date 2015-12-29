@@ -1031,25 +1031,18 @@
 								</span>
 							</li>
 							<li>
-								<div id="user-entrepreneurship-container">
-									<div class="content-entrepreneurship-profile">
-										<ul class="list-circles-entrepreneurship no-bullet">
-											@foreach(App\RolInstitucion::getRoles() as $rol)
-												<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse( emisor ? rol_receptor : rol_emisor)) != -1 || owner ){ %>
-													<li>
-														<li class="rol-type-{{ $rol->codigo_rol }} <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(emisor ? rol_receptor : rol_emisor)) != -1 ? 'is-rol-{{ $rol->codigo_rol }}' : '' %>">
-														<span class="circle-entrepreneurship">
-															<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
-														</span>
-														<em>{{ $rol->nombre_rol }}</em>
-													</li>
-												<% } %>
-											@endforeach
-										</ul>
-										<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-									</div>
-									<span><%- emisor ? profesion_usuario_receptor : profesion_usuario_emisor %></span>
-								</div>
+								<ul class="list-circles-entrepreneurship no-bullet">
+									@foreach(App\RolInstitucion::getRoles() as $rol)
+										<% if( $.inArray({{ $rol->codigo_rol }}, JSON.parse(emisor ? rol_receptor : rol_emisor)) != -1 ){ %>
+											<li class="rol-type-{{ $rol->codigo_rol }} <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(emisor ? rol_receptor : rol_emisor)) != -1 ? 'has-rol' : '' %>">
+												<span class="circle-entrepreneurship tiny icon-12" title="{{ $rol->nombre_rol }}">
+													<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
+												</span>
+											</li>
+										<% } %>
+									@endforeach
+								</ul>
+								<span class="text-xsm "><%- emisor ? profesion_usuario_receptor : profesion_usuario_emisor %></span>
 							<li>
 						</ul>
 					</li>
@@ -1059,16 +1052,63 @@
 		<hr>
 		<span class="text-location light-text field-text"><%- texto_discucion %></span>
 		<br>
-		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-message-user') ) !!}
-			<div class="textarea-post-discussion clearfix">
-				<textarea placeholder="Escribe tu mensaje" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
-				<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
-				<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Enviar</button>
+		{{-- Discussion comments box--}}
+		<section class="comments-discussion-list">
+
+			{{-- Render user commnet--}}
+
+		</section>
+		<div class="post-comments-box discussion-comments-box">
+			<div class="user-comment discussion-user-comment">
+				<div class="row">
+					<div class="small-12 columns">
+						<ul class="post-user-card no-bullet">
+							<li>
+								<div class="comment-post-field textarea-post-discussion">
+									{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-discussion') ) !!}
+										<div class="row collapse">
+											<div class="small-10 columns">
+												<textarea name="texto_comentario_discucion" placeholder="Escribe un mensaje" rows="1" class="wysiwyg-commentdiscussion" required="required" autofocus></textarea>
+											</div>
+											<div class="small-2 columns">
+												<button class="right button expand tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+											</div>
+										</div>
+										<input type="hidden" name="codigo_discucion" value="<%- codigo_discucion %>">
+									{!! Form::close() !!}
+								</div>
+							</li>
+						</ul>
+					</div>
+				</div>
 			</div>
-			<input type="hidden" name="codigo_discucion" value="<%= codigo_discucion %>" />
-		{!! Form::close() !!}
-		@include('public.noresults', ['message' => 'No hay Mensajes'])
+		</div>
 	</div>
+</script>
+
+{{-- comment Discussion template --}}
+<script type="text/template" id="comment-discussion-tpl">
+<div class="row">
+	<div class="small-12 columns">
+		<ul class="post-user-card">
+			<li>
+				<ul class="post-user-data no-bullet">
+					<li>
+						<span class="text-xsm light-text">&bull;</span>
+						<span class="light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
+					</li>
+					<li>
+						<div class="comment-content-post">
+							<div class="text-description-comment container-more">
+								<%= texto_comentario %>
+							</div>
+						</div>
+					</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+</div>
 </script>
 
 {{-- Templates for user wall --}}
