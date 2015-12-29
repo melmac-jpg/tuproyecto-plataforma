@@ -516,7 +516,12 @@
 															{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'chosen-select-deselect choice-filter-contacts', 'id'=>'filter-contacts-city', 'data-placeholder' => "Seleccione una ciudad"] )!!}
 														</div>
 														<div class="small-4 columns">
-															{!! Form::select("rol",['' => ''] + App\RolInstitucion::getRoleList(),null, ['class'=>'chosen-select-deselect choice-filter-contacts', 'id'=>'filter-contacts-rol', 'data-placeholder' => "Seleccione un rol"] )!!}
+															<select name="rol" id="filter-contacts-rol" class="chosen-select-deselect choice-filter-contacts" data-placeholder="Seleccione un rol">
+																<option value=""></option>
+																@foreach(App\RolInstitucion::getRoles() as $rol)
+																	<option value="{{ $rol->codigo_rol }}">{{ $rol->nombre_rol }}</option>
+																@endforeach
+															</select>
 														</div>
 														<div class="small-4 columns">
 															{!! Form::text('username', null,

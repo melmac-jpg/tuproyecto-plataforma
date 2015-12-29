@@ -121,9 +121,7 @@ app || (app = {});
         addOne: function (userModel) {
 
             var view = new app.UserItemView({
-                model: userModel,
-                parameters: {
-                }
+                model: userModel
             });
 
             this.$postsWrap.append( view.render().el );

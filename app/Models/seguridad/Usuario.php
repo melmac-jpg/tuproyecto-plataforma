@@ -86,7 +86,8 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		// User institution
 		$query->join('core.usuario_institucion', function($join) {
 			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
-				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('usuario_institucion.codigo_estado', '!=', Estado::getState('removed'));
         });
  
         // State friendship
@@ -113,17 +114,11 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
  		if(Input::has('rol')) {
  			$query->whereRaw("trim(usuario_institucion.rol_usuario_institucion) != ''");
 			$query->whereNotNull('usuario_institucion.rol_usuario_institucion');
-	   //    	$query->leftjoin('core.rol_usuario_institucion', function($join) {
-				// $join->on('rol_usuario_institucion.codigo_usuario_institucion', '=', 'usuario_institucion.codigo_usuario_institucion')
-				// 	  ->where('rol_usuario_institucion.codigo_rol_comunidad', '=', Input::get('rol'))
-				// 	  ->where('rol_usuario_institucion.codigo_estado', '=', Estado::getState('active'));
-	   //      });	
-	   //    	$query->join('core.rol_institucion', 'rol_usuario_institucion.codigo_rol_comunidad', '=', 'rol_institucion.codigo_rol_comunidad');
+			$query->whereRaw("rol_to_array(usuario_institucion.rol_usuario_institucion)::integer[] @> ARRAY['".Input::get('rol')."']::integer[] = true");
 	    } 
 	    if(Input::has('user')) {
 			$query->whereRaw("(COALESCE(trim(nombre_usuario), '') || ' ' || COALESCE(trim(primer_apellido_usuario), '') || ' ' || COALESCE(trim(segundo_apellido_usuario), '')) ilike '%".Input::get('user')."%'");
  		}
-
  		if(Input::has('nickname')) {
 			$query->whereRaw("trim(lower(nickname_usuario)) ilike trim(lower('%".Input::get('nickname')."%'))");
  		}
