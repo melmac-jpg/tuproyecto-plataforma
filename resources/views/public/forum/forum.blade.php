@@ -100,8 +100,8 @@
 
 					<div class="medium-2 columns">
 						{{-- Social include --}}
-						{{-- @include('public/social') --}}
-						<div class="content-search-form inst-bgcolor inst-color">
+						@include('public/social')
+						{{-- <div class="content-search-form inst-bgcolor inst-color">
 							{!! Form::open( array('action' => null, 'id' => 'search-form-forum') ) !!}
 								<div class="row collapse">
 									<div class="large-12 columns">
@@ -118,7 +118,7 @@
 									</div>
 								</div>
 							{!! Form::close() !!}
-						</div>
+						</div> --}}
 					</div>
 
 				</div>

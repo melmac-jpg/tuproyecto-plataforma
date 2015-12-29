@@ -111,29 +111,19 @@ class DiscusionUsuario extends Model
    		return $response;
    	}
 
-	public static function getDataDiscussionUser($discussion)
+   	public static function getDiscussionUser($seguser)
    	{
-   		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'nombre_ciudad', 'nombre_pais', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discusion_usuario.codigo_usuario', 'discusion_usuario.fecha_discusion_usuario', 'discusion_usuario.hora_discusion_usuario','discucion.contador_comentarios_discucion','discucion.likes_discucion','usuario.primer_apellido_usuario', 'usuario.segundo_apellido_usuario','usuario.profesion_usuario');
-		
-		$query->join('core.discusion_usuario', 'discucion.codigo_discucion', '=', 'discusion_usuario.codigo_discucion');
+   		$query = DiscusionUsuario::query();
+		$query->join('core.discucion', 'discucion.codigo_discucion', '=', 'discusion_usuario.codigo_discucion');
 
-		// User Discussion
-		$query->join('seguridad.usuario', 'discucion.codigo_usuario', '=', 'usuario.codigo_usuario');
-
-		// City / Country
-		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
-		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
-
-		$query->join('param.discucion_institucion', function($join) {
-       		$join->on('discucion.codigo_discucion', '=', 'discucion_institucion.codigo_discucion')
-				->where('discucion_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
-      	});
-		$query->where('discucion.codigo_discucion', '=', $discussion);
-		$query->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
-		$query->orderBy('discusion_usuario.fecha_discusion_usuario','asc');
-   		$query->orderBy('discusion_usuario.hora_discusion_usuario','asc');
+      	$query->where(function ($query) use ($seguser) {
+			$query->where('discucion.codigo_usuario', $seguser);
+    		$query->where('discusion_usuario.codigo_usuario', Auth::user()->codigo_usuario);
+		 });
+      	$query->orWhere(function ($query) use ($seguser) {
+			$query->where('discusion_usuario.codigo_usuario', $seguser);
+    		$query->where('discucion.codigo_usuario', Auth::user()->codigo_usuario);
+		 });
 		return $query->first();
    	}
 

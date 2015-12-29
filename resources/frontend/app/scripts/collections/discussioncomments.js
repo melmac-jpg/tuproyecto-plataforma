@@ -12,7 +12,7 @@ app || (app = {});
     app.DiscussionCommentsList = Backbone.Collection.extend({
 
         url: function() {
-            return window.Misc.urlFull( Route.route('aprende.curso.discusion.comentario.index') );
+            return window.Misc.urlFull( Route.route('discusion.comentario.index') );
         },
         model: app.DiscussionCommentModel,
 

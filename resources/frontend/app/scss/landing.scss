@@ -91,12 +91,12 @@
   @import "site/base";
   @import "material/base/icons";
   @import "material/base/fonts";
-  @import "material/base/global";
   @import "site/sprite";
   @import "site/icons";
+  @import "material/base/utilities";
   // modules
   @import "material/module/icons";
-	@import "material/module/grid";
+  @import "material/module/grid";
   @import "material/module/type";
   @import "material/module/buttons";
   @import "material/module/modals";
@@ -104,6 +104,7 @@
   @import "material/module/tables";
   @import "material/module/listitems";
   @import "material/module/alerts";
+  @import "material/base/global";
   // landing
   @import "site/landing";
   @import "site/medias";

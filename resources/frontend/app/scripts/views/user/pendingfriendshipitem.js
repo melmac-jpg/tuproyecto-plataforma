@@ -57,7 +57,8 @@ app || (app = {});
                 el: this.buttonsConnect,
                 model: this.model,
                 parameters: {
-                    'type_action': ''
+                    'type_action': '',
+                    'userprofile': this.model.get('seg_codigo_usuario')
                 }
             });
             

@@ -102,7 +102,7 @@
 	// structure
   @import "site/structure";
   // migration application header
-  @import "material/base/global";
+  @import "material/base/utilities";
   @import "material/module/grid";
   @import "material/module/icons";
   @import "material/module/dropdowns";
@@ -113,6 +113,7 @@
   @import "material/layout/header";
   @import "material/layout/footer";
   @import "material/state/animated";
+  @import "material/base/global";
 	// migration modules
 	@import "material/module/listitems";
 

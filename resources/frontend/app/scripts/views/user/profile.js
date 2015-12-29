@@ -256,7 +256,8 @@ app || (app = {});
                             el: this.$buttonsConnect,
                             model: this.userNetworkModel,
                             parameters: {
-                                'type_action': ''
+                                'type_action': '',
+                                'userprofile': this.model.get('codigo_usuario')
                             }
                         });
                     }

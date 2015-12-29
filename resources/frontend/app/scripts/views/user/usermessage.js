@@ -14,7 +14,7 @@ app || (app = {});
         tagName: 'li',
         template: _.template( ($('#discussion-message-user-tpl').html() || '') ),
         events: {
-            // 
+            'submit .form-comment-discussion': 'onStoreComment'
         },
         parameters: {
             // 
@@ -32,6 +32,7 @@ app || (app = {});
 
             //Init Attributes
             this.collectionComments = new window.app.DiscussionCommentsList();
+            this.$wrapperPosts = $('#textarea-post-discussion');
 
             this.$modalBase = $('#modal-base-tp');
 
@@ -41,10 +42,12 @@ app || (app = {});
                 'speedOpen': 500,
                 'speedClose': 500
             };
+
             // Events Listener
-            // this.listenTo( this.model, "change", this.render );
-            // this.listenTo( this.model, 'destroy', this.remove );
-            // this.listenTo( this.model, 'sync', this.responseServer );
+            this.listenTo( this.model, "change", this.render );
+            this.listenTo( this.model, 'destroy', this.remove );
+            this.listenTo( this.model, 'sync', this.responseServer );
+            this.listenTo( this.collectionComments, 'add', this.countNewComment );
         },
 
         /*
@@ -56,9 +59,20 @@ app || (app = {});
 
             this.$el.html( this.template(attributes) )
             this.$containerMore = this.$('.container-more');
+            this.$formComment = this.$('.form-comment-discussion');
+            this.$commentsList = this.$('.comments-discussion-list');
             
             // link show more
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 260});
+
+            //to render view of the comment list
+            this.viewComments = new window.app.UserDiscussionListView({
+                el: this.$commentsList,
+                collection: this.collectionComments,
+                parameters: {
+                    'codigo_discucion': this.model.id
+                }
+            });
 
             return this;
         },
@@ -86,6 +100,7 @@ app || (app = {});
         * response of the server
         */
         responseServer: function (target, resp, opts) {
+            
             // response success or error
             var text = !resp.success ? resp.errors: '',
                 type = resp.success ? 'success' : 'alert';
@@ -126,6 +141,20 @@ app || (app = {});
                     }
                 })(this.configAlert, resp, this.$wrapperPosts)
             });
+        },
+
+        /**
+        * Event for store a comment
+        */
+        onStoreComment: function (e) {
+            e.preventDefault();
+
+            var data = window.Misc.formToJson( e.target );
+
+            data.texto_comentario_discucion = window.Misc.stripTags(data.texto_comentario_discucion, 'a');
+            data.texto_comentario_discucion = data.texto_comentario_discucion.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
+            data.texto_comentario_discucion = window.Misc.urlWrapLink(data.texto_comentario_discucion);
+            this.collectionComments.trigger('store', data, e.target);
         }
     });
 
