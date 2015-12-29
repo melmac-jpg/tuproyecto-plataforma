@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['jQuery, Foundation', 'Backbone', '_', 'Route', 'tagsInput']
 				// }
@@ -460,8 +460,9 @@ module.exports = function(grunt) {
 					// move material design icons fonts to public/css/ directory
 					{expand: true, cwd: './app/libs/mdi/fonts/', src: ['**'], dest: '../../public/css/fonts/'},
 
-					// player video.js for swf
+					// player flashmediaelement.js and silverlightmediaelement.js for swf
 					{expand: true, cwd: './app/libs/mediaelement/build/', src: ['flashmediaelement.swf'], dest: '../../public/js/vendor/', filter: 'isFile'},
+					{expand: true, cwd: './app/libs/mediaelement/build/', src: ['silverlightmediaelement.xap'], dest: '../../public/js/vendor/', filter: 'isFile'}
 
   				//move GUI file to public dir
   				// {expand: true, cwd: './app/', src: ['gui.php'], dest: '../../public/', filter: 'isFile'}
