@@ -152,8 +152,49 @@ class ComentarioDiscusionController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
-        //
+        if ($request->ajax()) {
+
+            // Decrypt id
+            list($codigo_discucion) = TuProyecto::decryptSrcParams($request->input('codigo_discucion'));
+            if(!$codigo_discucion || !is_numeric($codigo_discucion)) {
+                abort(403);
+            }
+
+            list($codigo_comentario) = TuProyecto::decryptSrcParams($request->input('codigo_comentario'));
+            if(!$codigo_comentario || !is_numeric($codigo_comentario)) {
+                abort(403);
+            }
+            $discussion = Discusion::find($codigo_discucion);
+            if(!$discussion instanceof Discusion) {
+                abort(404);
+            }
+
+            $comment = Comentario::find($codigo_comentario);
+            if(!$comment instanceof Comentario) {
+                abort(404);
+            }
+
+            // Validate user update comment
+            if(in_array(Auth::user()->codigo_usuario, [$comment->codigo_usuario])) {
+                DB::beginTransaction();
+                try {
+                    
+                    // Update Comment Discussion
+                    ComentarioDiscusion::where('codigo_discucion', $discussion->codigo_discucion )->where('codigo_comentario', $comment->codigo_comentario)
+                        ->update(['codigo_estado' => Estado::getState('removed')]); 
+
+                    DB::commit();
+                    return response()->json(['success' => true]);
+                }catch(\Exception $e){
+                    DB::rollback();
+                    Log::error($e->getMessage());
+                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                }
+            }
+            abort(403);
+        }
+        abort(404);
     }
 }

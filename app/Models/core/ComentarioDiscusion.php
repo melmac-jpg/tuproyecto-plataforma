@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use TuProyecto;
 
-use Validator, DB;
+use Validator, DB, Auth;
 
 class ComentarioDiscusion extends Model
 {
@@ -55,8 +55,8 @@ class ComentarioDiscusion extends Model
    	public static function buildComment($comment)
    	{
 		$object = new \stdClass();
-		$object->codigo_discucion = $comment->codigo_discucion;
-		$object->codigo_comentario = $comment->codigo_comentario;
+		$object->codigo_discucion = TuProyecto::encryptSrcParams([$comment->codigo_discucion]);
+		$object->codigo_comentario = TuProyecto::encryptSrcParams([$comment->codigo_comentario]) ;
 		$object->texto_comentario = $comment->texto_comentario;
 
 		$object->imagen_usuario = $comment->imagen_usuario;
@@ -66,8 +66,11 @@ class ComentarioDiscusion extends Model
 		$object->fecha_comentario = $comment->fecha_comentario;
 		$object->hora_comentario = $comment->hora_comentario;
 
+		$object->owner = Auth::user()->codigo_usuario == $comment->codigo_usuario ? true : false;
+
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$comment->codigo_comentario, Recurso::getResource('discusion.comentario')]);
+
 		return $object;
    	}
 

@@ -39,7 +39,7 @@ app || (app = {});
             this.listenTo( this.collection, 'request', this.loadSpinner);
             this.listenTo( this.collection, 'sync', this.responseServer);
             this.listenTo( this.collection, 'update', this.render);
-
+            
             this.collection.fetch({
                 reset: true,
                 data:{'codigo_discucion': this.parameters['codigo_discucion'] }
@@ -89,9 +89,6 @@ app || (app = {});
 
             if( Backbone.Collection.prototype.isPrototypeOf(target) ){
                 window.Misc.setSpinner( this.$el );
-            }else{
-                this.$spinnerComments.prependTo( this.$el );
-                window.Misc.setSpinner( this.$spinnerComments );
             }
         },
 
