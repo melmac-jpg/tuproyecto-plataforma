@@ -127,7 +127,7 @@ class Discusion extends Model
   	public function getComments($discussion)
    	{	
 		$comments = $this->comentarios()
-			->select('comentario.codigo_usuario','comentario_discucion.codigo_comentario', 'comentario_discucion.codigo_discucion', 'comentario.texto_comentario', 'comentario.fecha_comentario', 'comentario.hora_comentario', 'comentario.contador_like', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'usuario.imagen_usuario', 'usuario.nickname_usuario')
+			->select('comentario.codigo_usuario','comentario_discucion.codigo_comentario', 'comentario_discucion.codigo_discucion', 'comentario.texto_comentario', 'comentario.fecha_comentario', 'comentario.hora_comentario', 'comentario.contador_like', 'usuario.imagen_usuario', 'usuario.nickname_usuario','usuario.nombre_usuario','usuario.primer_apellido_usuario','usuario.segundo_apellido_usuario')
    			->join('core.comentario', 'comentario_discucion.codigo_comentario', '=', 'comentario.codigo_comentario')
 			->join('seguridad.usuario', 'comentario.codigo_usuario', '=', 'usuario.codigo_usuario')
    			->where('comentario_discucion.codigo_estado', Estado::getState('active'))

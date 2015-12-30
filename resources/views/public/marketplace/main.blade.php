@@ -5,18 +5,6 @@
 {{-- ------------------ MarketPlace Templates JS -------------------- --}}
 	{{-- Section Products --}}
 	<script type="text/template" id="marketplace-list-tpl">
-		<div class="row">
-			<div class="small-6 columns">
-				<ul class="buttons-sub-nav">
-					<li class="<%= type.toLowerCase() =='productos' ? 'active':'' %>">
-						<a href="<%= Route.route('marketplace.tipo', {'type': 'productos'}) %>" title="Productos" class="button radius"><i class="mdi mdi-shopping"></i>Productos</a>
-					</li>
-					<li class="<%= type.toLowerCase() =='recompensas' ? 'active':'' %>">
-						<a href="<%= Route.route('marketplace.tipo', {'type': 'recompensas'}) %>" title="Recompensas" class="button radius"><i class="icon icon-reward-medal"></i>Recompensas</a>
-					</li>
-				</ul>
-			</div>
-		</div>
 
 		<div class="row">
 			<div class="small-12 columns">
@@ -65,12 +53,12 @@
 	<script type="text/template" id="trending-product-item-list-tpl">
 		<div class="item-mask-list">
 			<div class="top-item-mask no-border">
-				<a href="<%= Route.route('marketplace.categoria.producto', {'type': type, 'category': url_categoria_producto, 'product': url_producto}) %>" title="<%- nombre_producto %>" class="mask-thumb">
+				<a href="<%= Route.route('marketplace.producto', {'product': url_producto}) %>" title="<%- nombre_producto %>" class="mask-thumb">
 					<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>"/>
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
-				<a href="<%= Route.route('marketplace.categoria.producto', {'type': type, 'category': url_categoria_producto, 'product': url_producto}) %>" title="<%- nombre_producto %>">
+				<a href="<%= Route.route('marketplace.producto', {'product': url_producto}) %>" title="<%- nombre_producto %>">
 					<h5 class="title-item-mask"><%- nombre_corto_producto %></h5>
 				</a>
 			</div>
@@ -100,12 +88,12 @@
 	<script type="text/template" id="product-item-list-tpl">
 		<div class="item-mask-list">
 			<div class="top-item-mask no-border">
-				<a href="<%= Route.route('marketplace.categoria.producto', {'type': type, 'category': url_categoria_producto, 'product': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>" class="mask-thumb">
+				<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>" class="mask-thumb">
 					<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>">
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
-				<a href="<%= Route.route('marketplace.categoria.producto', {'type': type, 'category': url_categoria_producto, 'product': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>">
+				<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>">
 					<h5 class="title-item-mask"><%- nombre_corto_producto %></h5>
 				</a>
 			</div>
@@ -134,7 +122,6 @@
 	{{-- Section Detail Product --}}
 	<script type="text/template" id="product-detail-tpl">
 		<div class="wrapper-detail-product">
-
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="top-product-detail h-hollow-top">

@@ -118,7 +118,7 @@ class ProductoController extends Controller {
 			}
 			return Response::json(Producto::buildProduct($product));
 		}
-		App::abort(404);
+		return View::make('public/marketplace/main');
 	}
 
 
@@ -249,15 +249,6 @@ class ProductoController extends Controller {
 	{
 		$categoryProduct = CategoriaProducto::getCategoryProduct($category);
 		if(!$categoryProduct instanceof CategoriaProducto) {
-            App::abort(404);
-		}
-		return View::make('public/marketplace/main');
-	}
-
-	public function showCategoryProduct($type, $category, $product)
-	{
-		$dataProduct = Producto::getProductUrl($product, $category);
-		if(!$dataProduct instanceof Producto) {
             App::abort(404);
 		}
 		return View::make('public/marketplace/main');
