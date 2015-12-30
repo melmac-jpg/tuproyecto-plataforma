@@ -240,4 +240,96 @@
 			}
 		}
 	}
+
+	// message users
+	#user-messages {
+
+		#wrapper-messages-profile {
+			padding: {
+				left: 0;
+				right: 0;
+			}
+			#container-messages-profile {
+				border-top: 1px solid $hr-border-color;
+
+				#user-message-wrap {
+					margin: {
+						left: rem-calc(20);
+					}
+
+					> li {
+						padding: rem-calc(15 0);
+
+						.item-message-user {
+
+							.card-user-message {
+								.avatar {
+									display: inline-block;
+									padding: {
+										right: rem-calc(5);
+									}
+								}
+							}
+						}
+					}
+				}
+
+				#user-discussion-message-wrap {
+					border-left: 1px solid $hr-border-color;
+					padding: rem-calc(20 0);
+
+					.user-discussion-item {
+						padding: rem-calc(0 20);
+
+						ul.discussion-user-card {
+
+							ul.list-circles-entrepreneurship {
+								> li {
+									&:not(:first-child) {
+										margin: {
+											left: rem-calc(2);
+										}
+									}
+								}
+							}
+						}
+					}
+
+					.comments-discussion-list {
+						padding: rem-calc(20 20 30);
+
+						.message-discussion {
+							padding: {
+								bottom: rem-calc(20);
+							}
+
+							.post-message-card {
+
+								.has-image {
+									margin: {
+										right: rem-calc(10);
+									}
+								}
+
+								.content-message-post {
+									position: relative;
+									background-color: $vapor;
+									padding: rem-calc(8);
+									@include border-radius(8px);
+
+									.text-description-message {
+										margin: 0;
+										color: scale_color($body-font-color, $lightness: -35%);
+										font: {
+											size: rem-calc(15);
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 }

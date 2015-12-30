@@ -11,7 +11,6 @@ app || (app = {});
 
     app.UserMessageView = Backbone.View.extend({
 
-        tagName: 'li',
         template: _.template( ($('#discussion-message-user-tpl').html() || '') ),
         events: {
             'submit .form-comment-discussion': 'onStoreComment'
@@ -56,13 +55,9 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
 
-            this.$el.html( this.template(attributes) )
-            this.$containerMore = this.$('.container-more');
+            this.$el.html( this.template(attributes) );
             this.$formComment = this.$('.form-comment-discussion');
             this.$commentsList = this.$('.comments-discussion-list');
-            
-            // link show more
-            window.Misc.showMore({'container': this.$containerMore, 'maxlen': 260});
 
             //to render view of the comment list
             this.viewComments = new window.app.UserDiscussionListView({

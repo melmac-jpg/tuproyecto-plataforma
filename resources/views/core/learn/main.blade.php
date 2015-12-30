@@ -215,7 +215,7 @@
 								<span><%= adjunto.nombre_adjunto %></span>
 							</span>
 							<% if(adjunto.state_review){ %>
-								<span class="right icon-circle xsmall state-attached-theme <%- adjunto.state_review ? 'success' : 'secondary' %> disabled"><i class="mdi mdi-check"></i></span>
+								<span class="right icon-circle tiny state-attached-theme <%- adjunto.state_review ? 'success' : 'secondary' %> disabled"><i class="mdi mdi-check"></i></span>
 							<% } %>
 						</li>
 					<% } %>
@@ -349,7 +349,7 @@
 							<span><%= adjunto.nombre_adjunto %></span>
 						</a>
 						<% if(adjunto.state_review){ %>
-							<span class="right icon-circle xsmall state-attached-theme <%- adjunto.state_review ? 'success' : 'secondary' %> disabled"><i class="mdi mdi-check"></i></span>
+							<span class="right icon-circle tiny state-attached-theme <%- adjunto.state_review ? 'success' : 'secondary' %> disabled"><i class="mdi mdi-check"></i></span>
 						<% } %>
 					<% } %>
 				</li>
@@ -533,7 +533,7 @@
 							<span class="thumb-icon"><i class="mdi mdi-play-circle-outline vtop"></i></span>
 							<span><%= adjunto.nombre_adjunto %></span>
 						</a>
-						<span class="right icon-circle xsmall state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'secondary' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
+						<span class="right icon-circle tiny state-attached-theme change-viewed <%- adjunto.state_review ? 'success' : 'secondary' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
 					<% } %>
 				</li>
 				<% }); %>

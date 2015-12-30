@@ -64,30 +64,6 @@ class Producto extends BaseModel {
 		$query->leftJoin('core.iva_producto', 'producto.codigo_iva_producto', '=', 'iva_producto.codigo_iva_producto');
 		$query->where('producto.codigo_estado', '=', Estado::getState('active'));
 
-		if(Input::has('category') && Input::get('category')!="") {
-				$category = Input::get('category');
-	 			$query->whereRaw("trim(lower(url_categoria_producto)) = trim(lower('$category'))");
- 		}
- 		// Filters
-		$type = Input::has('type') ? Input::get('type') : 'productos';
-		if ($type) {
-			switch ($type) {
-			    case 'productos':
-         			$query->where('producto.codigo_clase_producto', '=',ClaseProducto::getClassProduct('product'));
-			        break;
-			    case 'recompensas';
-	    		  	$query->where('producto.codigo_clase_producto', '=',ClaseProducto::getClassProduct('reward'));
-			    	break;
-			    case 'proyectos':
-			    	$query->join('core.producto_emprendimiento', function($join) {
-			       		$join->on('producto.codigo_producto', '=', 'producto_emprendimiento.codigo_producto')
-							->where('producto_emprendimiento.codigo_proyecto', '=', Input::get('project'))
-							->where('producto_emprendimiento.codigo_estado', '=', Estado::getState('active'));
-			      	});
-			    	break;
-			}
-		}
-
 		switch (Input::get('typeData')) {
 		    case 'trending':
      			$query->where(function($query)
@@ -139,17 +115,13 @@ class Producto extends BaseModel {
    	/**
 	* Producto data detail from url.
 	*/
-	public static function getProductUrl($product, $category=null)
+	public static function getProductUrl($product)
 	{
 		$query = Producto::query();
 		$query->select('producto.codigo_producto', 'nombre_producto', 'imagen_producto', 'descripcion_producto', 'url_producto', 'url_categoria_producto','nombre_categoria_producto', 'contador_like','precio_producto','producto.codigo_clase_producto','nombre_categoria_producto','privacidad_producto','producto.codigo_iva_producto','valor_iva_producto');
 		$query->join('core.clase_producto', 'producto.codigo_clase_producto', '=', 'clase_producto.codigo_clase_producto');
     	$query->join('core.categoria_producto', 'producto.codigo_categoria_producto', '=', 'categoria_producto.codigo_categoria_producto');
     	$query->leftJoin('core.iva_producto', 'producto.codigo_iva_producto', '=', 'iva_producto.codigo_iva_producto');
-    	
-		if($category){
-			$query->where('url_categoria_producto', '=', strtolower(trim($category)));
-		}
 
 		$query->where('url_producto', '=', strtolower(trim($product)));
 
