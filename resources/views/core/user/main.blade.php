@@ -1149,4 +1149,8 @@
 	<p>{{ Lang::get('user.contact.remove.confirm') }}</p>
 </script>
 
+<script type="text/template" id="confirm-remove-discussion-tpl">
+	<p>{{ Lang::get('user.confirm.remove.comment.discussion') }}</p>
+</script>
+
 @stop

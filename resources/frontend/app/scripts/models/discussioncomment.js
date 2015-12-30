@@ -20,7 +20,8 @@ app || (app = {});
             'contador_like': 0,            
             'fecha_comentario': '',
             'hora_comentario': '',
-            'srcparams': ''
+            'srcparams': '',
+            'owner': false
         }
     });
 

@@ -15,7 +15,7 @@ app || (app = {});
         className: 'user-comment',
         template: _.template( ($('#comment-discussion-tpl').html() || '') ),
         events: {
-            // 
+            'click .on-remove-comment': 'onHide',
         },
 
         /**
@@ -24,6 +24,14 @@ app || (app = {});
         initialize : function(){
             //Init Attributes
             this.$modalBase = $('#modal-base-tp');
+
+            // Init Attributes
+            this.confirmHide = new app.ConfirmRemoveDiscussionView({
+                model:this.model,
+                parameters: {
+                	// 
+                } 
+            });
 
             this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -53,6 +61,14 @@ app || (app = {});
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 150});
 
             return this;
+        },
+
+        /**
+        * hides contacts user
+        */
+        onHide: function (e) {
+            e.preventDefault();
+            this.confirmHide.render();
         },
 
         /*
