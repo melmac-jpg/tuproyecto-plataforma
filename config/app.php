@@ -152,6 +152,7 @@ return [
         Intervention\Image\ImageServiceProvider::class,
         Lord\Laroute\LarouteServiceProvider::class,
         Aws\Laravel\AwsServiceProvider::class,
+        Zizaco\Entrust\EntrustServiceProvider::class,
     ],
 
     /*
@@ -207,6 +208,7 @@ return [
         'Socialize' => Laravel\Socialite\Facades\Socialite::class,
         'Image'     => Intervention\Image\Facades\Image::class,
         'AWS'       => Aws\Laravel\AwsFacade::class,
+        'Entrust'   => Zizaco\Entrust\EntrustFacade::class
     ],
 
 ];
