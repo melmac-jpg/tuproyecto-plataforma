@@ -551,28 +551,22 @@
 					<div class="content <%- tab=='mensajes' ? 'active' : '' %> " id="user-messages">
 						<div class="row">
 							<div class="small-12 columns">
-								<div class="content-data-list">
-									<div class="row">
-										<div class="small-12 columns">
-											<div class="panel-info with-title ">
-												<div id="user-basic-container" class="editable-item clearfix">
-													<h5 class="title-panel text-left">
-														<span class="field-text">Tus Mensajes</span>
-													</h5>
-												</div>
-												<div class="row">
-													<div class="small-6 columns">
-														@include('public.noresults')
-														<ul id="user-message-wrap" class="list-separator no-bullet">
-															{{-- Render contacs list --}}
-														</ul>
-													</div>
-													<div class="small-6 columns">
-														@include('public.noresults')
-														<ul id="user-discussion-message-wrap">
-															{{-- Render contacs list --}}
-														</ul>
-													</div>
+								<div class="panel-info with-title ">
+									<h5 class="title-panel text-left">Tus mensajes</h5>
+
+									{{-- messages lists --}}
+									<div id="container-messages-profile">
+										<div class="row collapse">
+											<div class="small-5 columns">
+												@include('public.noresults')
+												<ul id="user-message-wrap" class="list-separator no-bullet">
+													{{-- Render contacs list --}}
+												</ul>
+											</div>
+											<div class="small-7 columns">
+												@include('public.noresults')
+												<div id="user-discussion-message-wrap">
+													{{-- Render contacs list --}}
 												</div>
 											</div>
 										</div>

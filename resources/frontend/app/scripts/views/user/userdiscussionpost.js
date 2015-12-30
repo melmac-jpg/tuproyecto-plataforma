@@ -78,10 +78,8 @@ app || (app = {});
         */
         responseServer: function (model, resp, opts) {
 
-            var $formComment = this.$el.parents('.discussion-comments-box').find('.form-comment-discussion');
+            var $formComment = this.$el.parents('#user-discussion-message-wrap').find('.form-comment-discussion');
 
-            console.log('formComment:: ', $formComment );
-            
             // response success or error
             var text = !resp.success ? resp.errors: '',
                 type = resp.success ? 'success' : 'alert';
@@ -116,11 +114,8 @@ app || (app = {});
                             window.Misc.showAlertBox( conf );
 
                         if( re.success ){
-
-                        	console.log('formReset:: ',$formReset);
-                            // $formReset[0].reset();
-
-                            // $formReset.find(':submit').removeClass('disabled');
+                            $formReset[0].reset();
+                            $formReset.find(':submit').removeClass('disabled');
                         }
                     }
                 })(this.configAlert, resp, $formComment)
