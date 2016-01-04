@@ -52,13 +52,13 @@ class ComentarioDiscusion extends Model
 
    	public static function getLastComment($codigo_discusion)
    	{
-
    		$query = ComentarioDiscusion::query();
-   		$query->select(DB::raw('MAX(comentario.codigo_comentario) AS codigo_comentario'));
+   		$query->select('comentario.texto_comentario');
 		$query->join('core.comentario', 'comentario_discucion.codigo_comentario', '=', 'comentario.codigo_comentario');
 		$query->where('comentario_discucion.codigo_estado', Estado::getState('active'));
 		$query->where('comentario_discucion.codigo_discucion', $codigo_discusion);
-		return $query->first();
+		$query->orderBy('comentario.codigo_comentario', 'desc');
+		return $query->take(1)->first();
    	}
 
 	/**
