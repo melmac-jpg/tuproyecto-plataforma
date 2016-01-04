@@ -241,7 +241,7 @@
 		}
 	}
 
-	// message users
+	// messages users
 	#user-messages {
 
 		#wrapper-messages-profile {
@@ -251,7 +251,8 @@
 			}
 			#container-messages-profile {
 				border-top: 1px solid $hr-border-color;
-
+			
+				// user messages list
 				#user-message-wrap {
 					margin: {
 						left: rem-calc(20);
@@ -273,7 +274,8 @@
 						}
 					}
 				}
-
+				
+				// user discussion
 				#user-discussion-message-wrap {
 					border-left: 1px solid $hr-border-color;
 					padding: rem-calc(20 0);
@@ -302,16 +304,12 @@
 							padding: {
 								bottom: rem-calc(20);
 							}
-
+							
 							.post-message-card {
-
-								.has-image {
-									margin: {
-										right: rem-calc(10);
-									}
-								}
+								@include clearfix;
 
 								.content-message-post {
+									width: 90%;
 									position: relative;
 									background-color: $vapor;
 									padding: rem-calc(8);
@@ -322,6 +320,44 @@
 										color: scale_color($body-font-color, $lightness: -35%);
 										font: {
 											size: rem-calc(15);
+										}
+									}
+								}
+
+								&[data-owner="false"] {
+									.has-image {
+										padding: {
+											left: 0px;
+											right: rem-calc(10);
+										}
+									}
+
+									.content-message-post {
+										float: left;
+										&:before {
+											@include css-triangle(8px, $vapor, right);
+											position: absolute;
+											right:  100%;
+											top: 14px;
+										}
+									}
+								}
+
+								&[data-owner="true"] {
+									.has-image {
+										padding: {
+											right: 0px;
+											left: rem-calc(10);
+										}
+									}
+
+									.content-message-post {
+										float: right;
+										&:after {
+											@include css-triangle(8px, $vapor, left);
+											position: absolute;
+											left:  100%;
+											top: 14px;
 										}
 									}
 								}

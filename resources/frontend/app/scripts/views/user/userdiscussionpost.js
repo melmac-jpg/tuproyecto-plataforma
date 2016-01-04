@@ -15,7 +15,10 @@ app || (app = {});
         className: 'message-discussion',
         template: _.template( ($('#comment-discussion-tpl').html() || '') ),
         events: {
-            'click .on-remove-comment': 'onHide',
+            'click .on-remove-comment': 'onHide'
+        },
+        attributes: {
+            'data-owner': false
         },
 
         /**
@@ -45,6 +48,7 @@ app || (app = {});
             this.listenTo( this.model, 'destroy', this.remove );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
+
         },
 
         /*
@@ -52,8 +56,10 @@ app || (app = {});
         */
         render: function () {
             var attributes = this.model.toJSON();
-            this.$el.html( this.template(attributes) );
 
+            this.attributes = $.extend({}, this.attributes, {'data-owner': this.model.get('owner')});
+
+            this.$el.html( this.template(attributes) );
             //Initialize Reference to elements
 
             return this;

@@ -1020,7 +1020,7 @@
 						<ul class="no-bullet">
 							<li>
 								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" title="<%- emisor ? [nombre_usuario_receptor, primer_apellido_receptor].join(' ') : [nombre_usuario_emisor, primer_apellido_emisor].join(' ') %>" class="name-user text-md">
-									<%- emisor ? [nickname_usuario_receptor, primer_apellido_receptor, segundo_apellido_receptor].join(' ') : [nombre_usuario_emisor, primer_apellido_emisor, segundo_apellido_emisor].join(' ') %>
+									<%- emisor ? [nombre_usuario_receptor, primer_apellido_receptor, segundo_apellido_receptor].join(' ') : [nombre_usuario_emisor, primer_apellido_emisor, segundo_apellido_emisor].join(' ') %>
 								</a>
 							</li>
 							<li>
@@ -1049,7 +1049,7 @@
 						</ul>
 					</li>
 				</ul>
-				<p class="block-text-xmedium clean-bottom dark-text"><%- texto_discucion %></p>
+				{{-- <p class="block-text-xmedium clean-bottom dark-text"><%- texto_discucion %></p> --}}
 			</div>
 		</div>
 	</div>
@@ -1091,12 +1091,14 @@
 
 {{-- comment Discussion template --}}
 <script type="text/template" id="comment-discussion-tpl">
-	<ul class="inline-list-grid post-message-card align-top">
-		<li class="has-image">
-			<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="post-avatar" title="">
-				<img src="<%- imagen_usuario %>" alt="" class="rounded-img size35">
-			</a>
-		</li>
+	<ul class="inline-list-grid post-message-card align-top" data-owner="<%= owner %>">
+		<% if(!owner){ %>
+			<li class="has-image">
+				<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="post-avatar" title="">
+					<img src="<%- imagen_usuario %>" alt="" class="rounded-img size35">
+				</a>
+			</li>
+		<% } %>
 		<li>
 			<div class="content-message-post">
 				<p class="text-description-message"><%- texto_comentario %></p>
@@ -1108,6 +1110,13 @@
 				<% } %>
 			</div>
 		</li>
+		<% if(owner){ %>
+			<li class="has-image">
+				<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="post-avatar" title="">
+					<img src="<%- imagen_usuario %>" alt="" class="rounded-img size35">
+				</a>
+			</li>
+		<% } %>
 	</ul>
 </script>
 
