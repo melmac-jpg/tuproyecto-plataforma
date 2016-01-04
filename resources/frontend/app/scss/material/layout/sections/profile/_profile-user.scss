@@ -326,6 +326,7 @@
 							}
 
 							&[data-owner="false"] {
+
 								.post-message-card {
 									.has-image {
 										padding: {
@@ -344,9 +345,27 @@
 										}
 									}
 								}
+
+								+ & {
+									padding: {
+										bottom: rem-calc(5);
+									}
+
+									.post-message-card {
+										.content-message-post {
+											&:before {
+												width: 0;
+												height: 0;
+												border: none;
+											}
+										}
+									}
+								}
 							}
 
 							&[data-owner="true"] {
+
+
 								.post-message-card {
 									.has-image {
 										padding: {
@@ -362,6 +381,22 @@
 											position: absolute;
 											left:  100%;
 											top: 14px;
+										}
+									}
+								}
+
+								+ & {
+									padding: {
+										bottom: rem-calc(5);
+									}
+
+									.post-message-card {
+										.content-message-post {
+											&:after {
+												width: 0;
+												height: 0;
+												border: none;
+											}
 										}
 									}
 								}
