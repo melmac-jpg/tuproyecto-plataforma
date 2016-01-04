@@ -123,7 +123,6 @@ class DiscusionUsuario extends Model
 		$object->hora_discusion_usuario = $post->hora_discusion_usuario;
 
 		$object->emisor = Auth::user()->codigo_usuario == $post->emisor ? true : false;
-
 		$object->nombre_usuario_emisor = $post->nombre_usuario_emisor;
 		$object->primer_apellido_emisor = $post->primer_apellido_emisor;
 		$object->segundo_apellido_emisor = $post->segundo_apellido_emisor;
@@ -144,15 +143,12 @@ class DiscusionUsuario extends Model
 		$object->nombre_pais_receptor = $post->nombre_pais_receptor;
 		$object->rol_receptor = $post->rol_receptor;
 
-		$lastmessage = ComentarioDiscusion:: getLastComment($post->codigo_discucion);
-
-		if($lastmessage instanceof ComentarioDiscusion){
-			$lastcomment = Comentario::find($lastmessage->codigo_comentario);
-			$object->lastcomment = ucfirst(TuProyecto::cutStrictFormatString($lastcomment->texto_comentario, 20));
+		$lastcomment = ComentarioDiscusion::getLastComment($post->codigo_discucion);
+		if($lastcomment instanceof ComentarioDiscusion){
+			$object->lastcomment = $lastcomment->texto_comentario;
 		}
 
 		$object->owner = Auth::user()->codigo_usuario == $post->codigo_usuario ? true : false;
-
 		return $object;
    	}
 
