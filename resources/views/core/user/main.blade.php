@@ -995,7 +995,7 @@
 								</span>
 							</li>
 							<li>
-								<p class="block-text-xmedium light-text clean-bottom">Ultimo mensaje a mostrar...</p>
+								<p class="block-text-xmedium light-text clean-bottom"><%- lastcomment %></p>
 							</li>
 						</ul>
 					</a>
@@ -1049,7 +1049,6 @@
 						</ul>
 					</li>
 				</ul>
-				<p class="block-text-xmedium clean-bottom dark-text"><%- texto_discucion %></p>
 			</div>
 		</div>
 	</div>

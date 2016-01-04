@@ -145,6 +145,25 @@ class Discusion extends Model
    	}
 
    	/**
+	 * Get discussion user to session user 
+	*/
+	public static function getDiscussionUser($user)
+   	{
+   		$query = Discusion::query();
+		$query->join('core.discusion_usuario', 'discucion.codigo_discucion', '=', 'discusion_usuario.codigo_discucion');
+
+      	$query->where(function ($query) use ($user) {
+			$query->where('discucion.codigo_usuario', $user);
+    		$query->where('discusion_usuario.codigo_usuario', Auth::user()->codigo_usuario);
+		});
+      	$query->orWhere(function ($query) use ($user) {
+			$query->where('discusion_usuario.codigo_usuario', $user);
+    		$query->where('discucion.codigo_usuario', Auth::user()->codigo_usuario);
+		});
+		return $query->first();
+   	}
+
+   	/**
 	 * Defining Relations
 	*/
 	public function usuario()

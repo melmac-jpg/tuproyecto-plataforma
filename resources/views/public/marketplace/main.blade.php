@@ -5,45 +5,30 @@
 {{-- ------------------ MarketPlace Templates JS -------------------- --}}
 	{{-- Section Products --}}
 	<script type="text/template" id="marketplace-list-tpl">
-
 		<div class="row">
 			<div class="small-12 columns">
 				<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list h-hollow-top">
-
 					<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Destacados</h6>
 					@include('public.noresults')
 
 					<ul id='marketplace-product-trending-list' class="small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse">
 						<!-- Render marketplace Trending list -->
 					</ul>
-
 				</div>
 			</div>
 		</div>
-
 		<div class="row">
 			<div class="small-12 columns">
 				<div id="content-marketplace-list" class="content-data-list h-hollow-both">
-
 					<div class="row">
 						<div class="small-4 columns">
 							<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-clock mdi-21 vbottom"></i>Recientes</h6>
 						</div>
-						<div class="small-8 columns">
-							<div class="wrap-pagination">
-								<!-- Render Pagination -->
-							</div>
-						</div>
 					</div>
-
 					@include('public.noresults')
 					<ul id='marketplace-product-list' class="small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces">
 						<!-- Render marketplace list -->
 					</ul>
-
-					<div class="wrap-pagination">
-						<!-- Render Pagination -->
-					</div>
 				</div>
 			</div>
 		</div>
@@ -130,7 +115,6 @@
 								<h2 class="title-detail-product-main thin-text"><%- nombre_producto %></h2>
 							</div>
 						</div>
-
 						<div class="row">
 							<div class="small-6 columns">
 								<div class="product-img-main">
@@ -173,7 +157,6 @@
 					</div>
 				</div>
 			</div>
-
 		</div>
 		<hr class="no-margin">
 	</script>
