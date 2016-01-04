@@ -86,7 +86,7 @@ class ComentarioDiscusion extends Model
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$comment->codigo_comentario, Recurso::getResource('discusion.comentario')]);
 
-		return $object;
+		return $object; 
    	}
 
 }
