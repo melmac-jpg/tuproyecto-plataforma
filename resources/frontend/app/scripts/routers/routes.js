@@ -34,9 +34,8 @@ app || (app = {});
             'aprende(/:type)': 'getLearnMain',
             'blog/:category/:article': 'getArticle',
             'blog(/:category)': 'getBlogMain',
-            'marketplace/:type/:category/:product': 'getProduct',
-            'marketplace/:type/:category': 'getMarketPlaceCategory',
-            'marketplace(/:type)': 'getMarketPlaceMain',
+            'marketplace/:product': 'getProduct',
+            'marketplace(/)': 'getMarketPlaceMain',
             'calendario/evento/:event': 'getEvent',
             'calendario(/evento)': 'getCalendarMain',
         },
@@ -146,7 +145,7 @@ app || (app = {});
 
             //Events handlers
             this.on('route', this.checkSection );
-            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain route:getMarketPlaceCategory route:getProduct route:getCalendarMain route:getEvent route:getUserMain', this.buildBreadcrumb );
+            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getProduct route:getCalendarMain route:getEvent route:getUserMain', this.buildBreadcrumb );
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
@@ -704,30 +703,7 @@ app || (app = {});
         /**
         * Init Main MarketPlace
         */
-        getMarketPlaceMain: function (type) {
-
-            var category = '';
-
-            type || (type = 'productos');
-            var data = { category: category, type: type };
-
-            this.basesMarketPlaceView.dataType = data;
-            // Render view
-            this.basesMarketPlaceView.render();
-        },
-
-        /**
-        * show list marketPlace by category
-        * @param String type
-        * @param String show
-        */
-        getMarketPlaceCategory: function (type, category) {
-
-            type || (type = 'productos');
-            var data = { category: category, type: type };
-
-            this.basesMarketPlaceView.dataType = data;
-
+        getMarketPlaceMain: function () {
             // Render view
             this.basesMarketPlaceView.render();
         },
@@ -737,7 +713,7 @@ app || (app = {});
         * @param String theme
         * @param String show
         */
-        getProduct: function (type, category, product) {
+        getProduct: function (product) {
 
             this.marketPlaceModel = new app.MarketPlaceModel();
             this.marketPlaceModel.idAttribute = 'url_producto';

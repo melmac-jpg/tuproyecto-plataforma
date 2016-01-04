@@ -323,8 +323,10 @@
 										}
 									}
 								}
+							}
 
-								&[data-owner="false"] {
+							&[data-owner="false"] {
+								.post-message-card {
 									.has-image {
 										padding: {
 											left: 0px;
@@ -342,8 +344,10 @@
 										}
 									}
 								}
+							}
 
-								&[data-owner="true"] {
+							&[data-owner="true"] {
+								.post-message-card {
 									.has-image {
 										padding: {
 											right: 0px;

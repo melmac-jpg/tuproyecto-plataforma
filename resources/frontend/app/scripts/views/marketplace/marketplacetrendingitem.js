@@ -34,9 +34,6 @@ app || (app = {});
         render: function(){
 
             var attributes = this.model.toJSON();
-            if( _.isObject(this.attributes) && this.attributes.type !== undefined ){
-                attributes.type = this.attributes.type;
-            }
             this.$el.html( this.template(attributes) );
 
             return this;

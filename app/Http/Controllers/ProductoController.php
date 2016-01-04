@@ -17,7 +17,7 @@ class ProductoController extends Controller {
      */
     public function __construct()
     {
-        $this->middleware('auth', ['except' => ['index','show','filterCategory', 'showCategoryProduct']]);
+        $this->middleware('auth', ['except' => ['index','show']]);
     }
 	/**
 	 * Display a listing of the resource.
@@ -118,7 +118,7 @@ class ProductoController extends Controller {
 			}
 			return Response::json(Producto::buildProduct($product));
 		}
-		App::abort(404);
+		return View::make('public/marketplace/main');
 	}
 
 
@@ -238,29 +238,6 @@ class ProductoController extends Controller {
 			App::abort(403);
 		}
     	App::abort(404);
-	}
-
-	/**
-	 * Url the form for category.
-	 *
-	 * @return Response
-	 */
-    public function filterCategory($type, $category)
-	{
-		$categoryProduct = CategoriaProducto::getCategoryProduct($category);
-		if(!$categoryProduct instanceof CategoriaProducto) {
-            App::abort(404);
-		}
-		return View::make('public/marketplace/main');
-	}
-
-	public function showCategoryProduct($type, $category, $product)
-	{
-		$dataProduct = Producto::getProductUrl($product, $category);
-		if(!$dataProduct instanceof Producto) {
-            App::abort(404);
-		}
-		return View::make('public/marketplace/main');
 	}
 
 }

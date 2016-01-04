@@ -127,7 +127,7 @@ class Discusion extends Model
   	public function getComments($discussion)
    	{	
 		$comments = $this->comentarios()
-			->select('comentario.codigo_usuario','comentario_discucion.codigo_comentario', 'comentario_discucion.codigo_discucion', 'comentario.texto_comentario', 'comentario.fecha_comentario', 'comentario.hora_comentario', 'comentario.contador_like', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'usuario.imagen_usuario', 'usuario.nickname_usuario')
+			->select('comentario.codigo_usuario','comentario_discucion.codigo_comentario', 'comentario_discucion.codigo_discucion', 'comentario.texto_comentario', 'comentario.fecha_comentario', 'comentario.hora_comentario', 'comentario.contador_like', 'usuario.imagen_usuario', 'usuario.nickname_usuario','usuario.nombre_usuario','usuario.primer_apellido_usuario','usuario.segundo_apellido_usuario')
    			->join('core.comentario', 'comentario_discucion.codigo_comentario', '=', 'comentario.codigo_comentario')
 			->join('seguridad.usuario', 'comentario.codigo_usuario', '=', 'usuario.codigo_usuario')
    			->where('comentario_discucion.codigo_estado', Estado::getState('active'))
@@ -142,6 +142,25 @@ class Discusion extends Model
 			}
 		}
 		return $data;
+   	}
+
+   	/**
+	 * Get discussion user to session user 
+	*/
+	public static function getDiscussionUser($user)
+   	{
+   		$query = Discusion::query();
+		$query->join('core.discusion_usuario', 'discucion.codigo_discucion', '=', 'discusion_usuario.codigo_discucion');
+
+      	$query->where(function ($query) use ($user) {
+			$query->where('discucion.codigo_usuario', $user);
+    		$query->where('discusion_usuario.codigo_usuario', Auth::user()->codigo_usuario);
+		});
+      	$query->orWhere(function ($query) use ($user) {
+			$query->where('discusion_usuario.codigo_usuario', $user);
+    		$query->where('discucion.codigo_usuario', Auth::user()->codigo_usuario);
+		});
+		return $query->first();
    	}
 
    	/**

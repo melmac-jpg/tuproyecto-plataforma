@@ -37,7 +37,8 @@ app || (app = {});
             'profesion_usuario_receptor': '',
             'nombre_ciudad_receptor': '',
             'nombre_pais_receptor': '',
-            'rol_receptor': ''
+            'rol_receptor': '',
+            'lastcomment': ''
         }
     });
 

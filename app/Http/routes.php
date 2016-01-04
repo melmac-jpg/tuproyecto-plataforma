@@ -336,9 +336,7 @@ Route::resource('calendario', 'CalendarioController', ['only' => ['index']]);
 */
 Route::group(['prefix' => 'marketplace'], function()
 {
-	Route::get('{type}/{category}/{product}', array('as' => 'marketplace.categoria.producto', 'uses' => 'ProductoController@showCategoryProduct'))->where('type', 'productos|recompensas');
-	Route::get('{type}/{category}', array('as' => 'marketplace.categoria', 'uses' => 'ProductoController@filterCategory'))->where('type', 'productos|recompensas');
-	Route::get('{type}', array('as' => 'marketplace.tipo', 'uses' => 'ProductoController@index'))->where('type', 'productos|recompensas');
+	// 
 });
 Route::resource('marketplace', 'ProductoController', ['only' => ['index','store','show','update','destroy']]);
 

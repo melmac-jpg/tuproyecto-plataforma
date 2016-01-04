@@ -49,6 +49,18 @@ class ComentarioDiscusion extends Model
 		return $query->first();
    	}
 
+
+   	public static function getLastComment($codigo_discusion)
+   	{
+
+   		$query = ComentarioDiscusion::query();
+   		$query->select(DB::raw('MAX(comentario.codigo_comentario) AS codigo_comentario'));
+		$query->join('core.comentario', 'comentario_discucion.codigo_comentario', '=', 'comentario.codigo_comentario');
+		$query->where('comentario_discucion.codigo_estado', Estado::getState('active'));
+		$query->where('comentario_discucion.codigo_discucion', $codigo_discusion);
+		return $query->first();
+   	}
+
 	/**
 	 * Build comment.
 	 */
@@ -62,6 +74,9 @@ class ComentarioDiscusion extends Model
 		$object->imagen_usuario = $comment->imagen_usuario;
 		$object->nickname_usuario = $comment->nickname_usuario;
 		$object->contador_like = $comment->contador_like;
+		$object->nombre_usuario = $comment->nombre_usuario;
+		$object->primer_apellido_usuario = $comment->primer_apellido_usuario;
+		$object->segundo_apellido_usuario = $comment->segundo_apellido_usuario;
 
 		$object->fecha_comentario = $comment->fecha_comentario;
 		$object->hora_comentario = $comment->hora_comentario;
@@ -71,7 +86,7 @@ class ComentarioDiscusion extends Model
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$comment->codigo_comentario, Recurso::getResource('discusion.comentario')]);
 
-		return $object;
+		return $object; 
    	}
 
 }

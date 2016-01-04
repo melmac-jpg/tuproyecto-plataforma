@@ -25,6 +25,9 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(){
+
+            this.attributes = $.extend({}, this.attributes, {'data-owner': this.model.get('owner')});
+
             //Init Attributes
             this.$modalBase = $('#modal-base-tp');
 
@@ -32,7 +35,7 @@ app || (app = {});
             this.confirmHide = new app.ConfirmRemoveDiscussionView({
                 model:this.model,
                 parameters: {
-                	// 
+                    // 
                 } 
             });
 
@@ -56,8 +59,6 @@ app || (app = {});
         */
         render: function () {
             var attributes = this.model.toJSON();
-
-            this.attributes = $.extend({}, this.attributes, {'data-owner': this.model.get('owner')});
 
             this.$el.html( this.template(attributes) );
             //Initialize Reference to elements
