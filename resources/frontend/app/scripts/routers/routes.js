@@ -726,8 +726,6 @@ app || (app = {});
 
             this.marketPlaceDetailView = new app.MarketPlaceDetailView({ model: this.marketPlaceModel });
             this.marketPlaceModel.fetch();
-
-            console.log('view:: ', this.marketPlaceDetailView );
         },
 
         /**

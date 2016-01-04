@@ -111,23 +111,6 @@ class DiscusionUsuario extends Model
    		return $response;
    	}
 
-   	public static function getDiscussionUser($seguser)
-   	{
-   		$query = DiscusionUsuario::query();
-		$query->join('core.discucion', 'discucion.codigo_discucion', '=', 'discusion_usuario.codigo_discucion');
-
-      	$query->where(function ($query) use ($seguser) {
-			$query->where('discucion.codigo_usuario', $seguser);
-    		$query->where('discusion_usuario.codigo_usuario', Auth::user()->codigo_usuario);
-		 });
-      	$query->orWhere(function ($query) use ($seguser) {
-			$query->where('discusion_usuario.codigo_usuario', $seguser);
-    		$query->where('discucion.codigo_usuario', Auth::user()->codigo_usuario);
-		 });
-		return $query->first();
-   	}
-
-
    	/**
 	* Build  User Discussion.
 	*/
@@ -160,6 +143,11 @@ class DiscusionUsuario extends Model
 		$object->nombre_ciudad_receptor = $post->nombre_ciudad_receptor;
 		$object->nombre_pais_receptor = $post->nombre_pais_receptor;
 		$object->rol_receptor = $post->rol_receptor;
+
+		$lastmessage = ComentarioDiscusion:: getLastComment($post->codigo_discucion);
+		$lastcomment = Comentario::find($lastmessage->codigo_comentario);
+
+		$object->lastcomment = ucfirst(TuProyecto::cutStrictFormatString($lastcomment->texto_comentario, 20));
 
 		$object->owner = Auth::user()->codigo_usuario == $post->codigo_usuario ? true : false;
 
