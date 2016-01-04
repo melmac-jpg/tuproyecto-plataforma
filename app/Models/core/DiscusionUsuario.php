@@ -145,9 +145,11 @@ class DiscusionUsuario extends Model
 		$object->rol_receptor = $post->rol_receptor;
 
 		$lastmessage = ComentarioDiscusion:: getLastComment($post->codigo_discucion);
-		$lastcomment = Comentario::find($lastmessage->codigo_comentario);
 
-		$object->lastcomment = ucfirst(TuProyecto::cutStrictFormatString($lastcomment->texto_comentario, 20));
+		if($lastmessage instanceof ComentarioDiscusion){
+			$lastcomment = Comentario::find($lastmessage->codigo_comentario);
+			$object->lastcomment = ucfirst(TuProyecto::cutStrictFormatString($lastcomment->texto_comentario, 20));
+		}
 
 		$object->owner = Auth::user()->codigo_usuario == $post->codigo_usuario ? true : false;
 
