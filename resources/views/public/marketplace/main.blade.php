@@ -7,10 +7,15 @@
 	<script type="text/template" id="marketplace-list-tpl">
 		<div class="row">	
 			<div class="small-12 columns">
-				<ul class="buttons-create-mentoring right no-bullet">
+				<ul class=" buttons-sub-nav right no-bullet">
 					<li>
-						<a href="<%- Route.route('marketplace.seller') %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
+						<a href="<%- Route.route('marketplace.vendedor.create') %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
 							Ser Vendedor
+						</a>
+					</li>
+					<li>
+						<a href="<%- Route.route('marketplace.create') %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
+							Crear Producto
 						</a>
 					</li>
 				</ul>
@@ -177,8 +182,36 @@
 	{{-- form create Seller --}}
 	<script type="text/template" id="marketplace-create-seller-tpl">
 		<div class="row">
-			<div class="small-12 columns">
-				@include('public.marketplace.form.createseller')
+			<div class="content-data-list h-hollow-top">
+				<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Crear Vendedor
+				</h6>
+				<div class="small-12 tablet-6 tablet-centered columns">
+					<section id="mentoring-wrapper">
+						<section id="mentoring-content" class="mentoring-content">
+							<div id="container-sections-mentoring">
+								@include('public.marketplace.form.createseller')
+							</div>
+						</section>
+					</section>	
+				</div>
+			</div>
+		</div>
+	</script>
+	{{-- form create Product --}}
+	<script type="text/template" id="marketplace-create-product-tpl">
+		<div class="row">
+			<div class="content-data-list h-hollow-top">
+				<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-shopping icon-products-project"></i>Crear Producto
+				</h6>
+				<div class="small-12 tablet-6 tablet-centered columns">
+					<section id="mentoring-wrapper">
+						<section id="mentoring-content" class="mentoring-content">
+							<div id="container-sections-mentoring">
+								@include('public.marketplace.form.createproduct')
+							</div>
+						</section>
+					</section>	
+				</div>
 			</div>
 		</div>
 	</script>

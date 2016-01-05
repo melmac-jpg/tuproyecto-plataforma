@@ -14,7 +14,7 @@ app || (app = {});
         el: '#marketplace-list',
         template: _.template( ($('#marketplace-create-seller-tpl').html() || '') ),
         events:{
-            'submit #form-create-seller': 'onStore'
+           // 
         },
 
         /**
@@ -22,8 +22,7 @@ app || (app = {});
         */
         initialize : function(){
             //Init Attributes
-            this.model = new app.AdviceModel();
-
+           
             this.configAlert = {
                 'wrapper': '#main-wrap',
                 'closeTime': 6000,
@@ -32,9 +31,9 @@ app || (app = {});
             };
 
             //Events Listener
-            this.listenTo( this.model, 'change:codigo_asesoria', this.fetchOne );
-            this.listenTo( this.model, 'sync', this.responseServer );
-            this.listenTo( this.model, 'request', this.loadSpinner );
+            // this.listenTo( this.model, 'change:codigo_asesoria', this.fetchOne );
+            // this.listenTo( this.model, 'sync', this.responseServer );
+            // this.listenTo( this.model, 'request', this.loadSpinner );
         },
 
         /*
@@ -66,12 +65,8 @@ app || (app = {});
         * @param Object forumModel model instance
         * @param Object options object hash
         */
-        fetchOne: function (adviceModel, value, options) {
-
-            if (this.model.changed.codigo_asesoria === undefined)
-                return;
-
-            app.AppRouter.navigate( Route.route( 'mentoria.{rol?}.preguntas.show', { rol: 'emprendedor', preguntas: this.model.get('url_asesoria') }), {trigger: true});
+        fetchOne: function (adviceModel) {
+            // 
         },
 
         /**
@@ -81,7 +76,6 @@ app || (app = {});
             e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );
-
             this.model.save( data, {patch:true, wait:true} );
         },
 

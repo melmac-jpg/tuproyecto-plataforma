@@ -1,4 +1,3 @@
-
 @if (Auth::check())
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-seller') ) !!}
 		<fieldset>
