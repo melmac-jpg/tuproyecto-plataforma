@@ -336,7 +336,8 @@ Route::resource('calendario', 'CalendarioController', ['only' => ['index']]);
 */
 Route::group(['prefix' => 'marketplace'], function()
 {
-	Route::get('seller', array('as' => 'marketplace.seller', 'uses' => 'ProductoController@seller'));
+	Route::resource('vendedor', 'VendedorController', ['only' => ['index','create']]);
+	Route::resource('comprador', 'CompradorController', ['only' => ['index','create']]);
 });
 Route::resource('marketplace', 'ProductoController', ['only' => ['index','create','store','show','update','destroy']]);
 

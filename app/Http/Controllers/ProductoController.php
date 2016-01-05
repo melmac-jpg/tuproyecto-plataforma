@@ -51,6 +51,8 @@ class ProductoController extends Controller {
 	 */
 	public function store()
 	{
+
+		dd('entro al post', Input::all());
 		if (Request::ajax()) {
 		 	$data = Input::all();
 
@@ -238,15 +240,6 @@ class ProductoController extends Controller {
 			App::abort(403);
 		}
     	App::abort(404);
-	}
-
-	/**
-	 * Display the resource from url.
-	 * @return Response
-	 */
-	public function seller()
-	{
-		return View::make('public/marketplace/main');
 	}
 
 }
