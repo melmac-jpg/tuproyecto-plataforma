@@ -149,6 +149,9 @@
 		@include('public.googleanalytics')
 	@endif
 
+	<link type="text/css" rel="stylesheet" media="all" href="http://commet.tuproyecto.com/cometchatcss.php" /> 
+	<script type="text/javascript" src="http://commet.tuproyecto.com/cometchatjs.php" charset="utf-8"></script>
+
 	{{-- Strip of login and register buttons --}}
 	@if( !in_array(Request::segment(1), ['login', 'register']) && Auth::guest() )
 		@include('public.login.stripsignup')
