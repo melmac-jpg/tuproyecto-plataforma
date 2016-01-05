@@ -336,9 +336,10 @@ Route::resource('calendario', 'CalendarioController', ['only' => ['index']]);
 */
 Route::group(['prefix' => 'marketplace'], function()
 {
-	// 
+	Route::resource('vendedor', 'VendedorController', ['only' => ['index','create']]);
+	Route::resource('comprador', 'CompradorController', ['only' => ['index','create']]);
 });
-Route::resource('marketplace', 'ProductoController', ['only' => ['index','store','show','update','destroy']]);
+Route::resource('marketplace', 'ProductoController', ['only' => ['index','create','store','show','update','destroy']]);
 
 /*
 | Prefix Suevey

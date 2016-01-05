@@ -40,7 +40,7 @@ class ProductoController extends Controller {
 	 */
 	public function create()
 	{
-		//
+		return View::make('public/marketplace/main');
 	}
 
 
@@ -51,6 +51,8 @@ class ProductoController extends Controller {
 	 */
 	public function store()
 	{
+
+		dd('entro al post', Input::all());
 		if (Request::ajax()) {
 		 	$data = Input::all();
 

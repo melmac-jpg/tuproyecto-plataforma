@@ -262,7 +262,6 @@ var app = app || {};
                                 chosen.form_field = $chosenSel[0];
                                 chosen.results_data = arrayResults;
 
-                                console.log( chosen );
                                 chosen.form_field_jq.trigger('chosen:hiding_dropdown');
                                 chosen.form_field_jq.trigger('change');
                                 chosen.form_field_jq.trigger('chosen:showing_dropdown');
@@ -973,6 +972,22 @@ var app = app || {};
         accordion: {
             multi_expand: false,
             toggleable: true
+        },
+        dropdown: {
+            opened: function(params) {
+                // Reposition dropdown using jquery.ui position
+                var $dropdown = $(this),
+                    gutterTop = $dropdown.css('margin-top'),
+                    gutterLeft = $dropdown.css('margin-left');
+
+                $dropdown.position({
+                    of: $('[data-dropdown="'+ $dropdown.attr('id') +'"]'),
+                    my: 'left+'+ gutterLeft +' top+'+ gutterTop,
+                    at: 'left bottom',
+                    collision: 'flip',
+                    within: $dropdown.parent()
+                });
+            }
         }
     });
 

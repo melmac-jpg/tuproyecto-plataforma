@@ -24,7 +24,8 @@ app || (app = {});
             'nombre_usuario': '',
             'primer_apellido_usuario': '',
             'segundo_apellido_usuario': '',
-            'owner': false
+            'owner': false,
+            'id_comentario': 0
         }
     });
 

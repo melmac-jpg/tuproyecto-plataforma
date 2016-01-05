@@ -374,8 +374,15 @@ app || (app = {});
                 $(document).foundation('dropdown', 'reflow');
             }
 
-            window.initComponent.configSlick();
-            window.initComponent.calendarTrigger();
+            if( typeof window.initComponent.configSlick == 'function' )
+                window.initComponent.configSlick();
+
+            if( typeof window.initComponent.calendarTrigger == 'function' )
+                window.initComponent.calendarTrigger();
+
+            if( typeof window.initComponent.configScrollbar == 'function' )
+                window.initComponent.configScrollbar();
+
 
             //trigger functions
             this.renderUploaderAvatar();
