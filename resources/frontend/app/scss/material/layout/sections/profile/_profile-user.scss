@@ -253,21 +253,27 @@
 				border-top: 1px solid $hr-border-color;
 			
 				// user messages list
-				#user-message-wrap {
-					margin: {
-						left: rem-calc(20);
-					}
+				#content-users-message {
+					position: relative;
+					height: rem-calc(450);
+					overflow-y: auto;
 
-					> li {
-						padding: rem-calc(15 0);
+					#user-message-wrap {
+						margin: {
+							left: rem-calc(20);
+						}
 
-						.item-message-user {
+						> li {
+							padding: rem-calc(15 0);
 
-							.card-user-message {
-								.avatar {
-									display: inline-block;
-									padding: {
-										right: rem-calc(5);
+							.item-message-user {
+
+								.card-user-message {
+									.avatar {
+										display: inline-block;
+										padding: {
+											right: rem-calc(5);
+										}
 									}
 								}
 							}
@@ -298,20 +304,26 @@
 					}
 
 					.comments-discussion-list {
+						position: relative;
 						padding: rem-calc(20 20 30);
+						height: rem-calc(350);
+						overflow-y: auto;
 
 						.message-discussion {
-							padding: {
-								bottom: rem-calc(20);
+
+							&:not(:first-of-type) {
+								padding: {
+									top: rem-calc(20);
+								}
 							}
 							
 							.post-message-card {
 								@include clearfix;
 
 								.content-message-post {
-									width: 90%;
+									width: 80%;
 									position: relative;
-									background-color: $vapor;
+									background-color: $white-smoke;
 									padding: rem-calc(8);
 									@include border-radius(8px);
 
@@ -321,6 +333,18 @@
 										font: {
 											size: rem-calc(15);
 										}
+									}
+
+									.options-message {
+										position: absolute;
+										top: 2px;
+										right: 5px;
+										font: {
+											size: rem-calc(21);
+										}
+										cursor: pointer;
+										text-decoration: none;
+										color: $aluminum;
 									}
 								}
 							}
@@ -338,7 +362,7 @@
 									.content-message-post {
 										float: left;
 										&:before {
-											@include css-triangle(8px, $vapor, right);
+											@include css-triangle(8px, $white-smoke, right);
 											position: absolute;
 											right:  100%;
 											top: 14px;
@@ -346,9 +370,13 @@
 									}
 								}
 
-								+ & {
+								+ [data-owner="false"] {
 									padding: {
-										bottom: rem-calc(5);
+										top: rem-calc(3);
+									}
+
+									.has-image { 
+										visibility: hidden;
 									}
 
 									.post-message-card {
@@ -365,7 +393,6 @@
 
 							&[data-owner="true"] {
 
-
 								.post-message-card {
 									.has-image {
 										padding: {
@@ -377,7 +404,7 @@
 									.content-message-post {
 										float: right;
 										&:after {
-											@include css-triangle(8px, $vapor, left);
+											@include css-triangle(8px, $white-smoke, left);
 											position: absolute;
 											left:  100%;
 											top: 14px;
@@ -385,9 +412,13 @@
 									}
 								}
 
-								+ & {
+								+ [data-owner="true"] {
 									padding: {
-										bottom: rem-calc(5);
+										top: rem-calc(3);
+									}
+
+									.has-image { 
+										visibility: hidden;
 									}
 
 									.post-message-card {

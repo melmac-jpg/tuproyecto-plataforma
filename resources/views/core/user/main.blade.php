@@ -558,10 +558,12 @@
 									<div id="container-messages-profile">
 										<div class="row collapse">
 											<div class="small-4 columns">
-												@include('public.noresults', ['message' => 'No hay mensajes'])
-												<ul id="user-message-wrap" class="list-separator no-bullet">
-													{{-- Render contacs list --}}
-												</ul>
+												<div id="content-users-message" class="scroll-general-v">
+													@include('public.noresults', ['message' => 'No hay mensajes'])
+													<ul id="user-message-wrap" class="list-separator no-bullet">
+														{{-- Render contacs list --}}
+													</ul>
+												</div>
 											</div>
 											<div class="small-8 columns">
 												<div id="user-discussion-message-wrap">
@@ -1056,35 +1058,23 @@
 	<hr />
 
 	{{-- Discussion comments box--}}
-	<section class="comments-discussion-list">
+	<section class="comments-discussion-list scroll-general-v">
 		{{-- Render user discussion--}}
 
 	</section>
 
-	<div class="discussion-comments-box">
-		<div class="user-comment discussion-user-comment">
-			<div class="row">
-				<div class="small-12 columns">
-					<ul class="post-user-card no-bullet">
-						<li>
-							<div class="comment-post-field textarea-post-discussion">
-								{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-discussion') ) !!}
-									<div class="row collapse">
-										<div class="small-10 columns">
-											<textarea name="texto_comentario_discucion" placeholder="Escribe un mensaje" rows="1" class="wysiwyg-commentdiscussion" required="required" autofocus></textarea>
-										</div>
-										<div class="small-2 columns">
-											<button class="right button expand tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-										</div>
-									</div>
-									<input type="hidden" name="codigo_discucion" value="<%- codigo_discucion %>">
-								{!! Form::close() !!}
-							</div>
-						</li>
-					</ul>
+	<div class="discussion-post-field textarea-post-discussion">
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-discussion') ) !!}
+			<div class="row collapse">
+				<div class="small-11 columns">
+					<textarea name="texto_comentario_discucion" placeholder="Escribe un mensaje" rows="1" class="wysiwyg-commentdiscussion" required="required" autofocus></textarea>
+				</div>
+				<div class="small-1 columns">
+					<button class="postfix" type="submit"><i class="mdi mdi-send mdi-24"></i></button>
 				</div>
 			</div>
-		</div>
+			<input type="hidden" name="codigo_discucion" value="<%- codigo_discucion %>">
+		{!! Form::close() !!}
 	</div>
 </script>
 
@@ -1103,9 +1093,15 @@
 				<p class="text-description-message"><%- texto_comentario %></p>
 				<span class="text-xsm light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("h:mm") %></span>
 				<% if(owner){ %>
-					<span>
-						<a href="#" title="Eliminar mensaje" class="clase on-remove-comment content-close">&times;</a>
-					</span>
+					<a class="options-message" data-dropdown="drop-message-opts-<%- nickname_usuario %>" aria-controls="drop-message-opts-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+					<ul id="drop-message-opts-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+						<li>
+							<a href="#" title="Eliminar mensaje" class="on-remove-comment">
+								Eliminar mensaje
+								<i class="mdi mdi-eraser mdi-24 vcenter"></i>
+							</a>
+						</li>
+					</ul>
 				<% } %>
 			</div>
 		</li>

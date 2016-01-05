@@ -17,16 +17,11 @@ app || (app = {});
         events: {
             'click .on-remove-comment': 'onHide'
         },
-        attributes: {
-            'data-owner': false
-        },
 
         /**
         * Constructor Method
         */
         initialize : function(){
-
-            this.attributes = $.extend({}, this.attributes, {'data-owner': this.model.get('owner')});
 
             //Init Attributes
             this.$modalBase = $('#modal-base-tp');
@@ -35,8 +30,8 @@ app || (app = {});
             this.confirmHide = new app.ConfirmRemoveDiscussionView({
                 model:this.model,
                 parameters: {
-                    // 
-                } 
+                    //
+                }
             });
 
             this.configAlert = {
@@ -60,8 +55,15 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
 
+            // assign attribute to the element
+            this.$el.attr('data-owner', this.model.get('owner'));
+
             this.$el.html( this.template(attributes) );
             //Initialize Reference to elements
+
+            if( _.has($.fn, 'foundation') ){
+                $(document).foundation('dropdown', 'reflow');
+            }
 
             return this;
         },
@@ -115,7 +117,7 @@ app || (app = {});
 
                 text = listError;
             }
-             
+
             var config = {
                 'text': text,
                 'type': type
