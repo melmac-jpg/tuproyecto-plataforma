@@ -56,7 +56,7 @@ class DiscusionUsuario extends Model
 
 		// User Discussion
 		$query->join('seguridad.usuario as emisor', 'discucion.codigo_usuario', '=', 'emisor.codigo_usuario');
-		$query->join('seguridad.usuario as receptor', 'discusion_usuario.codigo_usuario', '=', 'receptor.codigo_usuario');	
+		$query->join('seguridad.usuario as receptor', 'discusion_usuario.codigo_usuario', '=', 'receptor.codigo_usuario');
 
 		// City / Country
 		$query->leftjoin('core.ciudad as ciudad_emisor', 'emisor.codigo_ciudad', '=', 'ciudad_emisor.codigo_ciudad');

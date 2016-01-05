@@ -15,13 +15,14 @@ app || (app = {});
         className: 'message-discussion',
         template: _.template( ($('#comment-discussion-tpl').html() || '') ),
         events: {
-            'click .on-remove-comment': 'onHide',
+            'click .on-remove-comment': 'onHide'
         },
 
         /**
         * Constructor Method
         */
         initialize : function(){
+
             //Init Attributes
             this.$modalBase = $('#modal-base-tp');
 
@@ -29,8 +30,8 @@ app || (app = {});
             this.confirmHide = new app.ConfirmRemoveDiscussionView({
                 model:this.model,
                 parameters: {
-                	// 
-                } 
+                    //
+                }
             });
 
             this.configAlert = {
@@ -45,6 +46,7 @@ app || (app = {});
             this.listenTo( this.model, 'destroy', this.remove );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
+
         },
 
         /*
@@ -52,8 +54,12 @@ app || (app = {});
         */
         render: function () {
             var attributes = this.model.toJSON();
-            this.$el.html( this.template(attributes) );
 
+            // assign attribute to the element
+            this.$el.attr('data-owner', this.model.get('owner'));
+
+            this.$el.html( this.template(attributes) );
+            
             //Initialize Reference to elements
 
             return this;
@@ -108,7 +114,7 @@ app || (app = {});
 
                 text = listError;
             }
-             
+
             var config = {
                 'text': text,
                 'type': type
