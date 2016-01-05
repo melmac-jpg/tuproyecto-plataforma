@@ -54,11 +54,11 @@ Route::get('/', ['as' => 'home', 'uses' => 'HomeController@index']);
 
 Route::group(['middleware' => 'auth'], function()
 {
-	Route::get('logout', array('as' => 'logout', 'uses' => 'AuthController@logOut'));
+	Route::get('logout', ['as' => 'logout', 'uses' => 'AuthController@logOut']);
 	/*
 	| Prefix Muro
 	*/
-	Route::group(array('prefix' => 'muro'), function()
+	Route::group(['prefix' => 'muro'], function()
 	{
 		Route::get('metadata', array('as' => 'muro.metadata', 'uses' => 'MuroController@metadata'));
 		Route::resource('comentario', 'ComentarioMuroController', ['only' => ['index','store']]);
@@ -308,7 +308,7 @@ Route::resource('aprende', 'AprendeController', ['only' => ['index']]);
 //Prefix Discusion
 Route::group(['prefix' => 'discusion'], function()
 {
-	Route::resource('comentario', 'ComentarioDiscusionController', ['only' => ['index','store']]);
+	Route::resource('comentario', 'ComentarioDiscusionController', ['only' => ['index','store','destroy']]);
 });
 
 /*
@@ -336,11 +336,10 @@ Route::resource('calendario', 'CalendarioController', ['only' => ['index']]);
 */
 Route::group(['prefix' => 'marketplace'], function()
 {
-	Route::get('{type}/{category}/{product}', array('as' => 'marketplace.categoria.producto', 'uses' => 'ProductoController@showCategoryProduct'))->where('type', 'productos|recompensas');
-	Route::get('{type}/{category}', array('as' => 'marketplace.categoria', 'uses' => 'ProductoController@filterCategory'))->where('type', 'productos|recompensas');
-	Route::get('{type}', array('as' => 'marketplace.tipo', 'uses' => 'ProductoController@index'))->where('type', 'productos|recompensas');
+	Route::resource('vendedor', 'VendedorController', ['only' => ['index','create']]);
+	Route::resource('comprador', 'CompradorController', ['only' => ['index','create']]);
 });
-Route::resource('marketplace', 'ProductoController', ['only' => ['index','store','show','update','destroy']]);
+Route::resource('marketplace', 'ProductoController', ['only' => ['index','create','store','show','update','destroy']]);
 
 /*
 | Prefix Suevey

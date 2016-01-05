@@ -11,19 +11,28 @@ app || (app = {});
 
     app.UserDiscussionPostView = Backbone.View.extend({
 
-        tagName: 'li',
-        className: 'user-comment',
+        tagName: 'article',
+        className: 'message-discussion',
         template: _.template( ($('#comment-discussion-tpl').html() || '') ),
         events: {
-            // 
+            'click .on-remove-comment': 'onHide'
         },
 
         /**
         * Constructor Method
         */
         initialize : function(){
+
             //Init Attributes
             this.$modalBase = $('#modal-base-tp');
+
+            // Init Attributes
+            this.confirmHide = new app.ConfirmRemoveDiscussionView({
+                model:this.model,
+                parameters: {
+                    //
+                }
+            });
 
             this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -37,6 +46,7 @@ app || (app = {});
             this.listenTo( this.model, 'destroy', this.remove );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
+
         },
 
         /*
@@ -44,15 +54,23 @@ app || (app = {});
         */
         render: function () {
             var attributes = this.model.toJSON();
+
+            // assign attribute to the element
+            this.$el.attr('data-owner', this.model.get('owner'));
+
             this.$el.html( this.template(attributes) );
-
+            
             //Initialize Reference to elements
-            this.$containerMore = this.$('.container-more');
-
-            // link show more
-            window.Misc.showMore({'container': this.$containerMore, 'maxlen': 150});
 
             return this;
+        },
+
+        /**
+        * hides contacts user
+        */
+        onHide: function (e) {
+            e.preventDefault();
+            this.confirmHide.render();
         },
 
         /*
@@ -78,10 +96,8 @@ app || (app = {});
         */
         responseServer: function (model, resp, opts) {
 
-            var $formComment = this.$el.parents('.discussion-comments-box').find('.form-comment-discussion');
+            var $formComment = this.$el.parents('#user-discussion-message-wrap').find('.form-comment-discussion');
 
-            console.log('formComment:: ', $formComment );
-            
             // response success or error
             var text = !resp.success ? resp.errors: '',
                 type = resp.success ? 'success' : 'alert';
@@ -98,7 +114,7 @@ app || (app = {});
 
                 text = listError;
             }
-             
+
             var config = {
                 'text': text,
                 'type': type
@@ -116,11 +132,8 @@ app || (app = {});
                             window.Misc.showAlertBox( conf );
 
                         if( re.success ){
-
-                        	console.log('formReset:: ',$formReset);
-                            // $formReset[0].reset();
-
-                            // $formReset.find(':submit').removeClass('disabled');
+                            $formReset[0].reset();
+                            $formReset.find(':submit').removeClass('disabled');
                         }
                     }
                 })(this.configAlert, resp, $formComment)

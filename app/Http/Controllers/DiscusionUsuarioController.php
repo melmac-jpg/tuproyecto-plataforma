@@ -67,37 +67,18 @@ class DiscusionUsuarioController extends Controller
 
                 DB::beginTransaction();
                 try {
-
                     //validation exist Discussion
-                    $validationDiscussion = DiscusionUsuario::getDiscussionUser($codigo_usuario);
-
-                    if($validationDiscussion instanceof DiscusionUsuario) {
-                       
+                    $discussion = Discusion::getDiscussionUser($codigo_usuario);
+                    if (!$discussion instanceof Discusion) {
                         // Discusion
-                        $comentario = new Comentario;
-                        $comentario->texto_comentario = $request->texto_discucion;
-                        $comentario->codigo_usuario = Auth::user()->codigo_usuario;
-                        $comentario->fecha_comentario = date('Y-m-d');
-                        $comentario->hora_comentario = date('H:i:s');
-                        $comentario->save();
-
-                        // Comment discusion
-                        $commentDiscussion = new ComentarioDiscusion;
-                        $commentDiscussion->codigo_discucion = $validationDiscussion->codigo_discucion;
-                        $commentDiscussion->codigo_comentario = $comentario->codigo_comentario;
-                        $commentDiscussion->codigo_estado = Estado::getState('active');
-                        $commentDiscussion->save();
-
-                    }else{
-
-                        // Discusion
+                        $discussion = new Discusion;
                         $discussion->fill($data);
                         $discussion->codigo_estado = Estado::getState('active');
                         $discussion->codigo_usuario = Auth::user()->codigo_usuario;
                         $discussion->save();
 
                         // Discusion Usuario
-                        $courseDiscussion = new DiscusionUsuario();
+                        $courseDiscussion = new DiscusionUsuario;
                         $courseDiscussion->codigo_discucion = $discussion->codigo_discucion;
                         $courseDiscussion->codigo_usuario = $codigo_usuario;
                         $courseDiscussion->codigo_estado = Estado::getState('active');
@@ -105,13 +86,27 @@ class DiscusionUsuarioController extends Controller
                         $courseDiscussion->hora_discusion_usuario = date('H:i:s');
                         $courseDiscussion->save();
 
-                        $discussionInstitution = new DiscusionInstitucion();
+                        $discussionInstitution = new DiscusionInstitucion;
                         $discussionInstitution->codigo_discucion = $discussion->codigo_discucion;
                         $discussionInstitution->codigo_institucion = RegistroSesion::getInstitution();
                         $discussionInstitution->codigo_estado = Estado::getState('active');
                         $discussionInstitution->save();
+                    }
 
-                    }    
+                    // Comment
+                    $comentario = new Comentario;
+                    $comentario->texto_comentario = $request->texto_discucion;
+                    $comentario->codigo_usuario = Auth::user()->codigo_usuario;
+                    $comentario->fecha_comentario = date('Y-m-d');
+                    $comentario->hora_comentario = date('H:i:s');
+                    $comentario->save();
+
+                    // Comment discusion
+                    $commentDiscussion = new ComentarioDiscusion;
+                    $commentDiscussion->codigo_discucion = $discussion->codigo_discucion;
+                    $commentDiscussion->codigo_comentario = $comentario->codigo_comentario;
+                    $commentDiscussion->codigo_estado = Estado::getState('active');
+                    $commentDiscussion->save();  
 
                     // Commit Transaction
                     DB::commit();

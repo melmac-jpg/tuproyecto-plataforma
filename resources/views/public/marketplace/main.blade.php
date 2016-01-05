@@ -5,72 +5,63 @@
 {{-- ------------------ MarketPlace Templates JS -------------------- --}}
 	{{-- Section Products --}}
 	<script type="text/template" id="marketplace-list-tpl">
-		<div class="row">
-			<div class="small-6 columns">
-				<ul class="buttons-sub-nav">
-					<li class="<%= type.toLowerCase() =='productos' ? 'active':'' %>">
-						<a href="<%= Route.route('marketplace.tipo', {'type': 'productos'}) %>" title="Productos" class="button radius"><i class="mdi mdi-shopping"></i>Productos</a>
+		<div class="row">	
+			<div class="small-12 columns">
+				<ul class=" buttons-sub-nav right no-bullet">
+					<li>
+						<a href="<%- Route.route('marketplace.vendedor.create') %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
+							Ser Vendedor
+						</a>
 					</li>
-					<li class="<%= type.toLowerCase() =='recompensas' ? 'active':'' %>">
-						<a href="<%= Route.route('marketplace.tipo', {'type': 'recompensas'}) %>" title="Recompensas" class="button radius"><i class="icon icon-reward-medal"></i>Recompensas</a>
+					<li>
+						<a href="<%- Route.route('marketplace.create') %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
+							Crear Producto
+						</a>
 					</li>
 				</ul>
 			</div>
 		</div>
+		<section class="content" id="marketplace-list">				
+			<div class="row">
+				<div class="small-12 columns">
+					<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list h-hollow-top">
+						<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Destacados</h6>
+						@include('public.noresults')
 
-		<div class="row">
-			<div class="small-12 columns">
-				<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list h-hollow-top">
-
-					<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Destacados</h6>
-					@include('public.noresults')
-
-					<ul id='marketplace-product-trending-list' class="small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse">
-						<!-- Render marketplace Trending list -->
-					</ul>
-
+						<ul id='marketplace-product-trending-list' class="small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse">
+							<!-- Render marketplace Trending list -->
+						</ul>
+					</div>
 				</div>
 			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-12 columns">
-				<div id="content-marketplace-list" class="content-data-list h-hollow-both">
-
-					<div class="row">
-						<div class="small-4 columns">
-							<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-clock mdi-21 vbottom"></i>Recientes</h6>
-						</div>
-						<div class="small-8 columns">
-							<div class="wrap-pagination">
-								<!-- Render Pagination -->
+			<div class="row">
+				<div class="small-12 columns">
+					<div id="content-marketplace-list" class="content-data-list h-hollow-both">
+						<div class="row">
+							<div class="small-4 columns">
+								<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-clock mdi-21 vbottom"></i>Recientes</h6>
 							</div>
 						</div>
-					</div>
-
-					@include('public.noresults')
-					<ul id='marketplace-product-list' class="small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces">
-						<!-- Render marketplace list -->
-					</ul>
-
-					<div class="wrap-pagination">
-						<!-- Render Pagination -->
+						@include('public.noresults')
+						<ul id='marketplace-product-list' class="small-block-grid-3 medium-block-grid-5 ">
+							<!-- Render marketplace list -->
+						</ul>
 					</div>
 				</div>
 			</div>
-		</div>
+		</section>
 	</script>
 
 	{{-- item MarketPlace Trending list --}}
 	<script type="text/template" id="trending-product-item-list-tpl">
 		<div class="item-mask-list">
 			<div class="top-item-mask no-border">
-				<a href="<%= Route.route('marketplace.categoria.producto', {'type': type, 'category': url_categoria_producto, 'product': url_producto}) %>" title="<%- nombre_producto %>" class="mask-thumb">
+				<a href="<%= Route.route('marketplace.producto', {'product': url_producto}) %>" title="<%- nombre_producto %>" class="mask-thumb">
 					<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>"/>
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
-				<a href="<%= Route.route('marketplace.categoria.producto', {'type': type, 'category': url_categoria_producto, 'product': url_producto}) %>" title="<%- nombre_producto %>">
+				<a href="<%= Route.route('marketplace.producto', {'product': url_producto}) %>" title="<%- nombre_producto %>">
 					<h5 class="title-item-mask"><%- nombre_corto_producto %></h5>
 				</a>
 			</div>
@@ -100,12 +91,12 @@
 	<script type="text/template" id="product-item-list-tpl">
 		<div class="item-mask-list">
 			<div class="top-item-mask no-border">
-				<a href="<%= Route.route('marketplace.categoria.producto', {'type': type, 'category': url_categoria_producto, 'product': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>" class="mask-thumb">
+				<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>" class="mask-thumb">
 					<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>">
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
-				<a href="<%= Route.route('marketplace.categoria.producto', {'type': type, 'category': url_categoria_producto, 'product': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>">
+				<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>">
 					<h5 class="title-item-mask"><%- nombre_corto_producto %></h5>
 				</a>
 			</div>
@@ -134,7 +125,6 @@
 	{{-- Section Detail Product --}}
 	<script type="text/template" id="product-detail-tpl">
 		<div class="wrapper-detail-product">
-
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="top-product-detail h-hollow-top">
@@ -143,7 +133,6 @@
 								<h2 class="title-detail-product-main thin-text"><%- nombre_producto %></h2>
 							</div>
 						</div>
-
 						<div class="row">
 							<div class="small-6 columns">
 								<div class="product-img-main">
@@ -186,9 +175,45 @@
 					</div>
 				</div>
 			</div>
-
 		</div>
 		<hr class="no-margin">
+	</script>
+
+	{{-- form create Seller --}}
+	<script type="text/template" id="marketplace-create-seller-tpl">
+		<div class="row">
+			<div class="content-data-list h-hollow-top">
+				<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Crear Vendedor
+				</h6>
+				<div class="small-12 tablet-6 tablet-centered columns">
+					<section id="mentoring-wrapper">
+						<section id="mentoring-content" class="mentoring-content">
+							<div id="container-sections-mentoring">
+								@include('public.marketplace.form.createseller')
+							</div>
+						</section>
+					</section>	
+				</div>
+			</div>
+		</div>
+	</script>
+	{{-- form create Product --}}
+	<script type="text/template" id="marketplace-create-product-tpl">
+		<div class="row">
+			<div class="content-data-list h-hollow-top">
+				<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-shopping icon-products-project"></i>Crear Producto
+				</h6>
+				<div class="small-12 tablet-6 tablet-centered columns">
+					<section id="mentoring-wrapper">
+						<section id="mentoring-content" class="mentoring-content">
+							<div id="container-sections-mentoring">
+								@include('public.marketplace.form.createproduct')
+							</div>
+						</section>
+					</section>	
+				</div>
+			</div>
+		</div>
 	</script>
 
 @stop

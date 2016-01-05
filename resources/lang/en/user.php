@@ -18,6 +18,9 @@ return array(
 
     'forgot.password' => 'Forgot Your Password?',
 
-    'cancel.account.confirm' => 'Remember: Once canceled the account can not recover, you must begging us to go back to accept.'
+    'cancel.account.confirm' => 'Remember: Once canceled the account can not recover.',
+
+    'confirm.remove.comment.discussion' => 'Remember: Once deleted the message you can not recover.'
+
 );
 

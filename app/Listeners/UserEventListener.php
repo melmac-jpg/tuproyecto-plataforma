@@ -2,7 +2,7 @@
 
 namespace App\Listeners;
 
-use Session;
+use Session, Cookie;
 
 use App\RegistroSesion, App\UsuarioInstitucion, App\Estado, App\AceptacionTerminos, App\TerminosCondiciones;
 
@@ -53,7 +53,11 @@ class UserEventListener
      * Handle user logout events.
      */
     public function onUserLogout($user) {
-        Session::flush();
+        // Remove cookie
+        Cookie::queue(Cookie::forget('_user_id'));
+
+        // Flush session 
+        Session::flush();        
     }
 
     /**

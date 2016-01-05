@@ -18,6 +18,9 @@ return array(
     
     'forgot.password' => 'Olvidaste tu contraseña?',
 
-    'cancel.account.confirm' => 'Recuerda: Una vez cancelada la cuenta no la puedes recuperar, debes rogarnos para que te volvamos a aceptar.'
+    'cancel.account.confirm' => 'Recuerda: Una vez cancelada la cuenta no la puedes recuperar.',
+
+    'confirm.remove.comment.discussion' => 'Recuerda: Una vez eliminado el mensaje no lo puedes recuperar.'
+
 );
 

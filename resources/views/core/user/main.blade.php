@@ -551,28 +551,23 @@
 					<div class="content <%- tab=='mensajes' ? 'active' : '' %> " id="user-messages">
 						<div class="row">
 							<div class="small-12 columns">
-								<div class="content-data-list">
-									<div class="row">
-										<div class="small-12 columns">
-											<div class="panel-info with-title ">
-												<div id="user-basic-container" class="editable-item clearfix">
-													<h5 class="title-panel text-left">
-														<span class="field-text">Tus Mensajes</span>
-													</h5>
+								<div id="wrapper-messages-profile" class="panel-info with-title ">
+									<h5 class="title-panel text-left">Tus mensajes</h5>
+
+									{{-- messages lists --}}
+									<div id="container-messages-profile">
+										<div class="row collapse">
+											<div class="small-4 columns">
+												<div id="content-users-message" class="scroll-general-v">
+													@include('public.noresults', ['message' => 'No hay mensajes'])
+													<ul id="user-message-wrap" class="list-separator no-bullet">
+														{{-- Render contacs list --}}
+													</ul>
 												</div>
-												<div class="row">
-													<div class="small-6 columns">
-														@include('public.noresults')
-														<ul id="user-message-wrap" class="list-separator no-bullet">
-															{{-- Render contacs list --}}
-														</ul>
-													</div>
-													<div class="small-6 columns">
-														@include('public.noresults')
-														<ul id="user-discussion-message-wrap">
-															{{-- Render contacs list --}}
-														</ul>
-													</div>
+											</div>
+											<div class="small-8 columns">
+												<div id="user-discussion-message-wrap">
+													{{-- Render contacs list --}}
 												</div>
 											</div>
 										</div>
@@ -983,55 +978,59 @@
 	@endif
 </script>
 
-
 {{-- User Message template --}}
 <script type="text/template" id="user-message-item-tpl">
 	@if (Auth::check())
-		<div class="row collapse info-user-likes">
-			<div class="small-12 columns">
-				<ul class="inline-list-grid no-bullet">
-					<li>
-						<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" title="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>">
-	    				<img src="<%- emisor ? imagen_usuario_receptor : imagen_usuario_emisor %>" alt="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>" class="rounded-img size50">
-	    				</a>
-					</li>
-					<li>
-						<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname.tab', {'nickname': nickname_usuario, 'tab': 'mensajes', 'user': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" title="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>" class="data-message" title="Ver mensaje">
-							<ul class="no-bullet">
-								<li>
-									<span class="text-location light-text field-text">
-									<%- emisor ? [nombre_usuario_receptor, primer_apellido_receptor, segundo_apellido_receptor].join(' ') : [nombre_usuario_emisor, primer_apellido_emisor, segundo_apellido_emisor].join(' ')  %>
-									</span>
-								</li>
-							</ul>
-						</a>
-					</li>
-				</ul>
-			</div>
+		<div class="item-message-user">
+			<ul class="inline-list-grid align-top card-user-message no-bullet">
+				<li class="has-image">
+					<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" title="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>" class="avatar">
+						<img src="<%- emisor ? imagen_usuario_receptor : imagen_usuario_emisor %>" alt="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>" class="rounded-img size40">
+					</a>
+				</li>
+				<li>
+					<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname.tab', {'nickname': nickname_usuario, 'tab': 'mensajes', 'user': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" title="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>" class="data-message" title="Ver mensaje">
+						<ul class="no-bullet">
+							<li>
+								<span class="text-xmd dark-text">
+								<%- emisor ? [nombre_usuario_receptor, primer_apellido_receptor, segundo_apellido_receptor].join(' ') : [nombre_usuario_emisor, primer_apellido_emisor, segundo_apellido_emisor].join(' ')  %>
+								</span>
+							</li>
+							<li>
+								<p class="block-text-xmedium light-text clean-bottom"><%- lastcomment %></p>
+							</li>
+						</ul>
+					</a>
+				</li>
+			</ul>
 		</div>
 	@endif
 </script>
 
-
 {{-- post Discussion Message template --}}
 <script type="text/template" id="discussion-message-user-tpl">
-	<div class="content">
-		<div class="row collapse info-user-likes">
-			<div class="small-10 columns">
-				<ul class="no-bullet">
-					<li>
-						<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" title="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>">
-	    				<img src="<%- emisor ? imagen_usuario_receptor : imagen_usuario_emisor %>" alt="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>" class="rounded-img size50">
-	    				</a>
+	<div class="user-discussion-item">
+		<div class="row collapse">
+			<div class="small-12 columns">
+				<ul class="inline-list-grid discussion-user-card align-top">
+					<li class="has-image">
+						<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" class="post-avatar" title="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>">
+							<img src="<%- emisor ? imagen_usuario_receptor : imagen_usuario_emisor %>" alt="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>" class="rounded-img size40">
+						</a>
 					</li>
 					<li>
 						<ul class="no-bullet">
 							<li>
+								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" title="<%- emisor ? [nombre_usuario_receptor, primer_apellido_receptor].join(' ') : [nombre_usuario_emisor, primer_apellido_emisor].join(' ') %>" class="name-user text-md">
+									<%- emisor ? [nombre_usuario_receptor, primer_apellido_receptor, segundo_apellido_receptor].join(' ') : [nombre_usuario_emisor, primer_apellido_emisor, segundo_apellido_emisor].join(' ') %>
+								</a>
+							</li>
+							<li>
 								<span class="light-text text-sm">
-								<% if( emisor ? !_.isUndefined(nombre_ciudad_receptor) &&  !_.isNull(nombre_ciudad_receptor) : !_.isUndefined(nombre_ciudad_emisor) &&  !_.isNull(nombre_ciudad_emisor) ) { %>
-										<span><%- emisor ? nombre_ciudad_receptor : nombre_ciudad_emisor %>, <%- emisor ? nombre_pais_receptor : nombre_pais_emisor %></span><span class="vertical-separator">&VerticalSeparator;</span>
-								<% } %>
-									<a href="<%=window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" class="dark-text"><%- window.Misc.strToNickname(emisor ? nickname_usuario_receptor : nickname_usuario_emisor) %>
+									<% if( emisor ? !_.isUndefined(nombre_ciudad_receptor) &&  !_.isNull(nombre_ciudad_receptor) : !_.isUndefined(nombre_ciudad_emisor) &&  !_.isNull(nombre_ciudad_emisor) ) { %>
+											<span><%- emisor ? nombre_ciudad_receptor : nombre_ciudad_emisor %>, <%- emisor ? nombre_pais_receptor : nombre_pais_emisor %></span><span class="vertical-separator">&VerticalSeparator;</span>
+									<% } %>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" class="dark-text"><%- window.Misc.strToNickname(emisor ? nickname_usuario_receptor : nickname_usuario_emisor) %>
 									</a>
 								</span>
 							</li>
@@ -1048,72 +1047,72 @@
 									@endforeach
 								</ul>
 								<span class="text-xsm "><%- emisor ? profesion_usuario_receptor : profesion_usuario_emisor %></span>
-							<li>
+							</li>
 						</ul>
 					</li>
 				</ul>
 			</div>
 		</div>
-		<hr>
-		<span class="text-location light-text field-text"><%- texto_discucion %></span>
-		<br>
-		{{-- Discussion comments box--}}
-		<section class="comments-discussion-list">
+	</div>
 
-			{{-- Render user commnet--}}
+	<hr />
 
-		</section>
-		<div class="post-comments-box discussion-comments-box">
-			<div class="user-comment discussion-user-comment">
-				<div class="row">
-					<div class="small-12 columns">
-						<ul class="post-user-card no-bullet">
-							<li>
-								<div class="comment-post-field textarea-post-discussion">
-									{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-discussion') ) !!}
-										<div class="row collapse">
-											<div class="small-10 columns">
-												<textarea name="texto_comentario_discucion" placeholder="Escribe un mensaje" rows="1" class="wysiwyg-commentdiscussion" required="required" autofocus></textarea>
-											</div>
-											<div class="small-2 columns">
-												<button class="right button expand tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-											</div>
-										</div>
-										<input type="hidden" name="codigo_discucion" value="<%- codigo_discucion %>">
-									{!! Form::close() !!}
-								</div>
-							</li>
-						</ul>
-					</div>
+	{{-- Discussion comments box--}}
+	<section class="comments-discussion-list scroll-general-v">
+		{{-- Render user discussion--}}
+
+	</section>
+
+	<div class="discussion-post-field textarea-post-discussion">
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-discussion') ) !!}
+			<div class="row collapse">
+				<div class="small-11 columns">
+					<textarea name="texto_comentario_discucion" placeholder="Escribe un mensaje" rows="1" class="wysiwyg-commentdiscussion" required="required" autofocus></textarea>
+				</div>
+				<div class="small-1 columns">
+					<button class="postfix" type="submit"><i class="mdi mdi-send mdi-24"></i></button>
 				</div>
 			</div>
-		</div>
+			<input type="hidden" name="codigo_discucion" value="<%- codigo_discucion %>">
+		{!! Form::close() !!}
 	</div>
 </script>
 
 {{-- comment Discussion template --}}
 <script type="text/template" id="comment-discussion-tpl">
-<div class="row">
-	<div class="small-12 columns">
-		<ul class="post-user-card">
-			<li>
-				<ul class="post-user-data no-bullet">
-					<li>
-						<span class="text-xsm light-text">&bull;</span>
-						<span class="light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
-					</li>
-					<li>
-						<div class="comment-content-post">
-							<div class="text-description-comment container-more">
-								<%= texto_comentario %>
-							</div>
-						</div>
-					</li>
-				</ul>
+	<ul class="inline-list-grid post-message-card align-top" data-owner="<%= owner %>">
+		<% if(!owner){ %>
+			<li class="has-image">
+				<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="post-avatar" title="">
+					<img src="<%- imagen_usuario %>" alt="" class="rounded-img size35">
+				</a>
 			</li>
-		</ul>
-	</div>
-</div>
+		<% } %>
+		<li>
+			<div class="content-message-post">
+				<p class="text-description-message"><%- texto_comentario %></p>
+				<span class="text-xsm light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("h:mm") %></span>
+				<% if(owner){ %>
+					<a class="options-message right" data-dropdown="drop-message-opts-<%- id_comentario %>" aria-controls="drop-message-opts-<%- id_comentario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+					<ul id="drop-message-opts-<%- id_comentario %>" data-dropdown-content class="friendship-dropdown radius no-arrow" aria-hidden="true">
+						<li>
+							<a href="#" title="Eliminar mensaje" class="on-remove-comment">
+								Eliminar mensaje
+								<i class="mdi mdi-eraser mdi-24 vcenter"></i>
+							</a>
+						</li>
+					</ul>
+				<% } %>
+			</div>
+		</li>
+		<% if(owner){ %>
+			<li class="has-image">
+				<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="post-avatar" title="">
+					<img src="<%- imagen_usuario %>" alt="" class="rounded-img size35">
+				</a>
+			</li>
+		<% } %>
+	</ul>
 </script>
 
 {{-- Templates for user wall --}}
@@ -1147,6 +1146,10 @@
 
 <script type="text/template" id="user-confirm-contact-tpl">
 	<p>{{ Lang::get('user.contact.remove.confirm') }}</p>
+</script>
+
+<script type="text/template" id="confirm-remove-discussion-tpl">
+	<p>{{ Lang::get('user.confirm.remove.comment.discussion') }}</p>
 </script>
 
 @stop

@@ -20,7 +20,12 @@ app || (app = {});
             'contador_like': 0,            
             'fecha_comentario': '',
             'hora_comentario': '',
-            'srcparams': ''
+            'srcparams': '',
+            'nombre_usuario': '',
+            'primer_apellido_usuario': '',
+            'segundo_apellido_usuario': '',
+            'owner': false,
+            'id_comentario': 0
         }
     });
 

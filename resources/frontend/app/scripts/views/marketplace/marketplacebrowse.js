@@ -1,6 +1,6 @@
 /**
-* Class MarketplaceBrowseListView extends of Backbone View
-* @author TuProyecto || Desarrolladora : @xindykatalina
+* Class MarketplaceBrowseListView of Backbone View
+* @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
 */
 
@@ -13,90 +13,94 @@ app || (app = {});
 
         el: '#content-marketplace-list',
         events: {
+            //
         },
         dataFilter: {},
+        pageOld: 1,
 
         /**
         * Constructor Method
-        */  
-        initialize: function(){
+        */
+        initialize : function(opts){
+ 
+            _.bindAll(this, 'onLoadMore');
 
-            var _this = this; 
-            // Events Listener
+            //Init Attributes
+            
+            // Events Listeners
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
-            this.listenTo( this.collection, 'request', this.loadSpinner );
-            this.listenTo( this.collection, 'sync', this.responseServer );
+            this.listenTo( this.collection, 'request', this.loadSpinner);
+            this.listenTo( this.collection, 'sync', this.responseServer);
             this.on('getdata', this.getFirstData);
-            
+
+            $( window ).off("scroll");
+            $( window ).on("scroll", this.onLoadMore);
+
         },
 
         /*
         * Render View Element
         */
-        render: function () {
+        render: function(){
 
-        	var _this = this;
+            var attributes = {},
+                _this = this;
 
-            //Init Attributes
+            attributes.dataFilter = _this.dataFilter;
+
+            // initialize reference
+            this.$postsWrap = this.$('#marketplace-product-list');
             this.$noResults = this.$('.no-results-filter');
-            this.$wrapperData = this.$('#marketplace-product-list');
-            this.$wrapPagination = this.$('.wrap-pagination');
+            this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
 
-            this.$wrapPagination.each(function(index, el) {
-                var pagination = new app.Paginator({
-                    className: 'right pagination inner-title-section',
-                    collection: _this.collection,
-                    attributes: {
-                        data: _this.dataFilter || {}
-                    }
-                });
-                $(el).html( pagination.render().el );
-            });
-            
-            return this;
+            if( this.collection.length )
+                this.$noResults.css('display', 'none');
         },
 
         /**
         * get reset data
-        *
+        * @param dataFilter Object
+        * @param replace Boolean
         */
-        getFirstData: function  () {
-            this.collection.getFirstPage( {reset:true, data: this.dataFilter} );
+        getFirstData: function  (dataFilter) {
+
+            this.collection.getFirstPage( {reset:true, data:_.clone(this.dataFilter)} );
+            this.pageOld = this.collection.state.currentPage;
         },
 
         /**
-        * Render view by model
+        * Render view comment by model
         * @param Object marketPlaceModel Model instance
         */
         addOne: function (marketPlaceModel) {
-            
-            var view = new app.MarketPlaceProductItemView({
-                model: marketPlaceModel,
-                attributes: this.dataFilter
+
+           var view = new app.MarketPlaceProductItemView({
+            model: marketPlaceModel,
+            attributes: this.dataFilter
             });
 
-            if( marketPlaceModel.isNew() ){
-                this.$wrapperData.prepend( view.render().el );
-            }else{
-                this.$wrapperData.append( view.render().el );
-            }
-            
+            this.$postsWrap.append( view.render().el );
         },
 
         /**
-        * Render all view theme of the collection
+        * Render all view Marketplace of the collection
         */
         addAll: function () {
-            this.$wrapperData.html('');
+
+            this.$postsWrap.html('');
             this.collection.forEach( this.addOne, this );
         },
 
         /**
         * Load spinner on the request
         */
-        loadSpinner: function (target, xhr, opts) {
-            window.Misc.setSpinner( this.$wrapperData );
+        loadSpinner: function ( target, xhr, opts ) {
+
+            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
+                this.$spinnerPosts.appendTo( this.$postsWrap );
+                window.Misc.setSpinner( this.$spinnerPosts );
+            }
         },
 
         /**
@@ -106,12 +110,47 @@ app || (app = {});
 
             if( !target.length )
                 this.$noResults.fadeIn('fast');
-            
+
             window.Misc.removeSpinner({
                 'wrap': this.$el,
-                'direct': false
+                'direct': false,
+                'callback': (function ($elSpinner) {
+                    return function () {
+                        $elSpinner.remove();
+                    };
+                })(this.$spinnerPosts)
             });
+
+            window.Misc.removeSpinner({'wrap': this.$postsWrap})
+        },
+
+
+        /**
+        * load more posts
+        */
+        onLoadMore: function (e) {
+
+            e.preventDefault();
+            var _this = this;
+
+            var scrollHeight = $(document).height();
+            var scrollPosition = $(window).height() + $(window).scrollTop();
+
+            if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
+
+                // when scroll to bottom of the page
+                if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
+
+                    this.collection.getNextPage({
+                        data: this.dataFilter,
+                        wait: true,
+                        success: function (collection) {
+                            _this.pageOld = collection.state.currentPage;
+                        }
+                    });
+                }
+            }
         }
-    });
+   });
 
 })(jQuery, this, this.document);
