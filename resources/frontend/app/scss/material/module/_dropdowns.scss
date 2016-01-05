@@ -266,8 +266,7 @@
     @include dropdown-container(list, top);
   }
   width: auto !important;
-  min-width: 100% !important;
-  right: auto !important;
+  // right: auto !important;
   padding: {
   	top: $f-dropdown-content-padding / 2;
   	bottom: $f-dropdown-content-padding / 2;

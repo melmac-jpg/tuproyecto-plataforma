@@ -1093,8 +1093,8 @@
 				<p class="text-description-message"><%- texto_comentario %></p>
 				<span class="text-xsm light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("h:mm") %></span>
 				<% if(owner){ %>
-					<a class="options-message" data-dropdown="drop-message-opts-<%- nickname_usuario %>" aria-controls="drop-message-opts-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
-					<ul id="drop-message-opts-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+					<a class="options-message right" data-dropdown="drop-message-opts-<%- id_comentario %>" aria-controls="drop-message-opts-<%- id_comentario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+					<ul id="drop-message-opts-<%- id_comentario %>" data-dropdown-content class="friendship-dropdown radius no-arrow" aria-hidden="true">
 						<li>
 							<a href="#" title="Eliminar mensaje" class="on-remove-comment">
 								Eliminar mensaje

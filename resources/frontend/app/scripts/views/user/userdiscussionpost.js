@@ -59,11 +59,8 @@ app || (app = {});
             this.$el.attr('data-owner', this.model.get('owner'));
 
             this.$el.html( this.template(attributes) );
+            
             //Initialize Reference to elements
-
-            if( _.has($.fn, 'foundation') ){
-                $(document).foundation('dropdown', 'reflow');
-            }
 
             return this;
         },
