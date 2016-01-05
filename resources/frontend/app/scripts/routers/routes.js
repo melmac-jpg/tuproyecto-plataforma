@@ -34,6 +34,7 @@ app || (app = {});
             'aprende(/:type)': 'getLearnMain',
             'blog/:category/:article': 'getArticle',
             'blog(/:category)': 'getBlogMain',
+            'marketplace/:seller': 'getMarketPlaceSeller',
             'marketplace/:product': 'getProduct',
             'marketplace(/)': 'getMarketPlaceMain',
             'calendario/evento/:event': 'getEvent',
@@ -726,6 +727,22 @@ app || (app = {});
 
             this.marketPlaceDetailView = new app.MarketPlaceDetailView({ model: this.marketPlaceModel });
             this.marketPlaceModel.fetch();
+        },
+
+        /**
+        * show create form seller marketplace
+        * @param Strign queryString
+        */
+        getMarketPlaceSeller: function () {
+            
+            // Instance create seller form for marketplace questions
+            if ( this.marketPlaceCreateSellerView instanceof Backbone.View ){
+                this.marketPlaceCreateSellerView.stopListening();
+                this.marketPlaceCreateSellerView.undelegateEvents();
+            }
+
+            this.marketPlaceCreateSellerView = new app.MarketPlaceCreateSellerView();
+            this.marketPlaceCreateSellerView.render();
         },
 
         /**

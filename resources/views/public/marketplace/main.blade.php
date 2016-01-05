@@ -5,33 +5,46 @@
 {{-- ------------------ MarketPlace Templates JS -------------------- --}}
 	{{-- Section Products --}}
 	<script type="text/template" id="marketplace-list-tpl">
-		<div class="row">
+		<div class="row">	
 			<div class="small-12 columns">
-				<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list h-hollow-top">
-					<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Destacados</h6>
-					@include('public.noresults')
+				<ul class="buttons-create-mentoring right no-bullet">
+					<li>
+						<a href="<%- Route.route('marketplace.seller') %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
+							Ser Vendedor
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+		<section class="content" id="marketplace-list">				
+			<div class="row">
+				<div class="small-12 columns">
+					<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list h-hollow-top">
+						<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Destacados</h6>
+						@include('public.noresults')
 
-					<ul id='marketplace-product-trending-list' class="small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse">
-						<!-- Render marketplace Trending list -->
-					</ul>
-				</div>
-			</div>
-		</div>
-		<div class="row">
-			<div class="small-12 columns">
-				<div id="content-marketplace-list" class="content-data-list h-hollow-both">
-					<div class="row">
-						<div class="small-4 columns">
-							<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-clock mdi-21 vbottom"></i>Recientes</h6>
-						</div>
+						<ul id='marketplace-product-trending-list' class="small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse">
+							<!-- Render marketplace Trending list -->
+						</ul>
 					</div>
-					@include('public.noresults')
-					<ul id='marketplace-product-list' class="small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces">
-						<!-- Render marketplace list -->
-					</ul>
 				</div>
 			</div>
-		</div>
+			<div class="row">
+				<div class="small-12 columns">
+					<div id="content-marketplace-list" class="content-data-list h-hollow-both">
+						<div class="row">
+							<div class="small-4 columns">
+								<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-clock mdi-21 vbottom"></i>Recientes</h6>
+							</div>
+						</div>
+						@include('public.noresults')
+						<ul id='marketplace-product-list' class="small-block-grid-3 medium-block-grid-5 ">
+							<!-- Render marketplace list -->
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
 	</script>
 
 	{{-- item MarketPlace Trending list --}}
@@ -159,6 +172,15 @@
 			</div>
 		</div>
 		<hr class="no-margin">
+	</script>
+
+	{{-- form create Seller --}}
+	<script type="text/template" id="marketplace-create-seller-tpl">
+		<div class="row">
+			<div class="small-12 columns">
+				@include('public.marketplace.form.createseller')
+			</div>
+		</div>
 	</script>
 
 @stop

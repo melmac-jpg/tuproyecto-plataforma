@@ -359,6 +359,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/marketplace/marketplaceproductitem.js',
 							'./app/scripts/views/marketplace/marketplacetrendingitem.js',
 							'./app/scripts/views/marketplace/marketplacetrendinglist.js',
+							'./app/scripts/views/marketplace/form/createseller.js',
 							'./app/scripts/views/calendar/eventitem.js',
 							'./app/scripts/views/calendar/eventlist.js',
 							'./app/scripts/views/calendar/event.js',
