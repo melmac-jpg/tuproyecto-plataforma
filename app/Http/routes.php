@@ -336,9 +336,9 @@ Route::resource('calendario', 'CalendarioController', ['only' => ['index']]);
 */
 Route::group(['prefix' => 'marketplace'], function()
 {
-	// 
+	Route::get('seller', array('as' => 'marketplace.seller', 'uses' => 'ProductoController@seller'));
 });
-Route::resource('marketplace', 'ProductoController', ['only' => ['index','store','show','update','destroy']]);
+Route::resource('marketplace', 'ProductoController', ['only' => ['index','create','store','show','update','destroy']]);
 
 /*
 | Prefix Suevey

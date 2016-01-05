@@ -68,7 +68,8 @@ class ComentarioDiscusion extends Model
    	{
 		$object = new \stdClass();
 		$object->codigo_discucion = TuProyecto::encryptSrcParams([$comment->codigo_discucion]);
-		$object->codigo_comentario = TuProyecto::encryptSrcParams([$comment->codigo_comentario]) ;
+		$object->codigo_comentario = TuProyecto::encryptSrcParams([$comment->codigo_comentario]);
+		$object->id_comentario = $comment->codigo_comentario;
 		$object->texto_comentario = $comment->texto_comentario;
 
 		$object->imagen_usuario = $comment->imagen_usuario;

@@ -15,6 +15,6 @@
 		<section id="marketplace-content" class="marketplace-content">
 			{{-- MarketPlace dinamic content  --}}
 			@yield('marketplace.content')
-		</section>
+		</section>	
 	</section>
 @stop
