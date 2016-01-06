@@ -40,7 +40,7 @@ class ComentarioDiscusion extends Model
 	public static function getComment($codigo_discusion, $codigo_comentario)
    	{
    		$query = ComentarioDiscusion::query();
-   		$query->select('comentario_discucion.codigo_comentario', 'comentario_discucion.codigo_discucion', 'comentario.texto_comentario', 'comentario.fecha_comentario', 'comentario.hora_comentario', 'comentario.contador_like', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'usuario.imagen_usuario', 'usuario.nickname_usuario');
+   		$query->select('comentario_discucion.codigo_comentario', 'comentario_discucion.codigo_discucion', 'comentario.texto_comentario', 'comentario.fecha_comentario', 'comentario.hora_comentario', 'comentario.contador_like', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'usuario.codigo_usuario', 'usuario.imagen_usuario', 'usuario.nickname_usuario');
 		$query->join('core.comentario', 'comentario_discucion.codigo_comentario', '=', 'comentario.codigo_comentario');
    		$query->join('seguridad.usuario', 'comentario.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->where('comentario_discucion.codigo_estado', Estado::getState('active'));

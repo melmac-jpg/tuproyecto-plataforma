@@ -974,19 +974,32 @@ var app = app || {};
             toggleable: true
         },
         dropdown: {
-            opened: function(params) {
+            opened: function() {
                 // Reposition dropdown using jquery.ui position
                 var $dropdown = $(this),
                     gutterTop = $dropdown.css('margin-top'),
-                    gutterLeft = $dropdown.css('margin-left');
+                    gutterLeft = $dropdown.css('margin-left'),
+                    offsetTop = $dropdown.css('top'),
+                    offsetLeft = $dropdown.css('left');
 
-                $dropdown.position({
-                    of: $('[data-dropdown="'+ $dropdown.attr('id') +'"]'),
-                    my: 'left+'+ gutterLeft +' top+'+ gutterTop,
-                    at: 'left bottom',
-                    collision: 'flip',
-                    within: $dropdown.parent()
-                });
+                    // console.log(offsetTop, offsetLeft, $dropdown);
+
+                // $dropdown.position({
+                //     of: $dropdown.parents().filter(function (indx, el) {
+                //         var $parent = $(this),
+                //             typePos = $parent.css('position');
+
+                //         return typePos == 'relative' || typePos == 'absolute';
+                //     })[0],
+                //     my: 'left+'+ offsetLeft +' top+'+ offsetTop,
+                //     at: 'left bottom',
+                //     collision: 'flip'
+                // });
+            },
+            closed: function  () {
+                var $dropdown = $(this);
+
+                $dropdown.css('top', '0px');
             }
         }
     });
