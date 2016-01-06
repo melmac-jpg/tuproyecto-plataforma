@@ -45,7 +45,7 @@ app || (app = {});
             this.listenTo( this.collection, 'sync', this.responseServer );
             this.on('getData', this.getFirstData);
             
-            $( window ).off("scroll");                    
+            $( window ).off("scroll");
             if(this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid'){
                 $( window ).on("scroll", this.onLoadMore);        
             }
