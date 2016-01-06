@@ -30,7 +30,6 @@ app || (app = {});
             
             //Init Attributes
             this.$spinnerComments = $('<div>').attr('id','spinner-load-comments');
-            this.$formComment = this.$('.form-comment-discussion');
 
             // Events Listener
             this.listenTo( this.collection, 'add', this.addOne );
