@@ -10,6 +10,8 @@ use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\Authenticatable as AuthenticatableContract;
 use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
 
+use Zizaco\Entrust\Traits\EntrustUserTrait;
+
 use TuProyecto, SendEmail;
 
 use Cookie, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL;
@@ -17,7 +19,7 @@ use Cookie, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL;
 use App\Models;
 
 class Usuario extends Model implements AuthenticatableContract, CanResetPasswordContract {
-	use Authenticatable, CanResetPassword;
+	use Authenticatable, CanResetPassword, EntrustUserTrait;
 
 	/**
 	 * The database table used by the model.
@@ -612,5 +614,16 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
     public function intereses()
     {
         return $this->hasMany('App\SectorInteresUsuario','codigo_usuario','codigo_usuario');
+    }
+
+    /**
+     * Many-to-Many relations with Role.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function roles()
+    {
+   		return $this->belongsToMany(Config::get('entrust.role'), Config::get('entrust.role_user_table'), 'user_id', 'role_id')
+   			->where('codigo_institucion', '=', RegistroSesion::getInstitution());
     }
 }

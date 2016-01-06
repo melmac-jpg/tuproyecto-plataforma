@@ -32,21 +32,21 @@ class RolInstitucion extends Model {
 
     public static function getRoles()
     {
-        $cache = sprintf('_%s_%s', 'roles_community', RegistroSesion::getInstitution());
-        if (Cache::has($cache)) {
-            return Cache::get($cache);    
-        }
+        // $cache = sprintf('_%s_%s', 'roles_community', RegistroSesion::getInstitution());
+        // if (Cache::has($cache)) {
+        //     return Cache::get($cache);    
+        // }
      
-        return Cache::rememberForever($cache, function() {
+        // return Cache::rememberForever($cache, function() {
             $query = RolInstitucion::query();
             $query->leftjoin('seguridad.rol', 'rol_institucion.codigo_rol', '=', 'rol.codigo_rol');
             $query->where('rol_institucion.codigo_estado', Estado::getState('active'));
             $query->where('rol_institucion.codigo_institucion', RegistroSesion::getInstitution());
             $query->where('rol_institucion.visibilidad_usuario_rol', true);
             $query->where('rol.tipo_rol', Rol::getType('community'));
-            $query->orderby('nombre_rol', 'asc');        
+            $query->orderby('name', 'asc');        
             return $query->get();
-        });
+        // });
     }
 
     /**

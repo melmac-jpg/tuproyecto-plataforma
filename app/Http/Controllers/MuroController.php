@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Response, View, Auth, Input, Validator, DB, App, Queue, Log, Lang;
+use Request, Response, View, Auth, Input, Validator, DB, App, Queue, Log, Lang, Entrust;
 
 use TuProyecto, MetaData;
 
@@ -28,6 +28,10 @@ class MuroController extends Controller {
 	 */
 	public function index()
 	{
+	    if (!Entrust::hasRole('mentor')) {
+	    	abort(403);
+	    }
+
 		if (Request::ajax()) {
 			return Response::json(Muro::search());
 		}
