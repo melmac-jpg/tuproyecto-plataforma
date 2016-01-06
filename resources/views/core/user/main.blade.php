@@ -1063,7 +1063,7 @@
 
 	</section>
 
-	<div class="discussion-post-field textarea-post-message">
+	<div class="discussion-post-field textarea-post-discussion">
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-discussion') ) !!}
 			<div class="row collapse">
 				<div class="small-11 columns">

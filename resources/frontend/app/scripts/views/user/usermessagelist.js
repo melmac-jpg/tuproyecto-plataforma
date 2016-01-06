@@ -25,7 +25,7 @@ app || (app = {});
         initialize : function(opts){
             
             // Extend options parameters
-            if( _.isObject(opts.parameters) ){
+            if( opts !== undefined && _.isObject(opts.parameters) ){
                 this.parameters = $.extend({}, this.parameters, opts.parameters);
             }
             
@@ -60,6 +60,8 @@ app || (app = {});
             }else{
                 _.extend( this.parameters.dataFilter, dataFilter );
             }
+
+            console.log( 'dasdas', this.parameters.dataFilter );
 
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;

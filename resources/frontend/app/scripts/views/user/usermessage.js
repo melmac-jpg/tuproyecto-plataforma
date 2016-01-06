@@ -66,12 +66,11 @@ app || (app = {});
                 el: this.$commentsList,
                 collection: this.collectionComments,
                 parameters: {
-                    'codigo_discucion': this.model.id,
-                    dataFilter: {
-                        'codigo_discucion': this.model.id
-                    }
+                    'codigo_discucion': this.model.get('codigo_discucion'),
+                    dataFilter: {'codigo_discucion': this.model.get('codigo_discucion')}
                 }
             });
+
             this.viewComments.trigger('getdata');
             this.listenTo(this.viewComments, 'readyContent', this.readyComments);
 
