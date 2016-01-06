@@ -32,6 +32,7 @@ app || (app = {});
             //Init Attributes
             this.collectionComments = new window.app.DiscussionCommentsList();
             this.$wrapperPosts = $('#textarea-post-discussion');
+            this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
 
             this.$modalBase = $('#modal-base-tp');
 
@@ -53,7 +54,8 @@ app || (app = {});
         */
         render: function () {
 
-            var attributes = this.model.toJSON();
+            var _this = this,
+                attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );
             this.$formComment = this.$('.form-comment-discussion');
@@ -67,6 +69,7 @@ app || (app = {});
                     'codigo_discucion': this.model.id
                 }
             });
+            this.listenTo(this.viewComments, 'readyContent', this.readyComments);
 
             return this;
         },
@@ -80,6 +83,24 @@ app || (app = {});
             this.$el.fadeOut('normal', function (){
                 _this.$el.remove();
             });
+        },
+
+        /**
+        * run when
+        */
+        ready: function () {
+            if( typeof window.initComponent.configScrollbar == 'function' )
+                window.initComponent.configScrollbar();
+        },
+
+        /**
+        * run when comments have loaded 
+        * @param Object contentComments
+        */
+        readyComments: function (contentComments) {
+
+            this.$commentsList.scrollTop(1000);
+            this.$commentsList.perfectScrollbar('update');
         },
 
         /**

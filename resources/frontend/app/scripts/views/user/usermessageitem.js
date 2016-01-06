@@ -141,9 +141,7 @@ app || (app = {});
             app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.modeluser.get('nickname_usuario'), tab: 'mensajes', 'user': this.model.get('emisor') ? this.model.get('nickname_usuario_receptor') : this.model.get('nickname_usuario_emisor') }), {trigger: false} );
 
             this.$wrapperPosts.html( this.userMessageView.render().el );
-
-            if( typeof window.initComponent.configScrollbar == 'function' )
-                window.initComponent.configScrollbar();
+            this.userMessageView.ready();
         }
     });
 
