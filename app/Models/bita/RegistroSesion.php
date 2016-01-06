@@ -47,8 +47,13 @@ class RegistroSesion extends Model {
 			
 			// Institutions colors
 			Cookie::queue(Cookie::forever('_inst_colors', Institucion::getColors()));
-		}	
 
+		}	
+		// Auth user
+		if(Auth::check()) {
+			Cookie::queue(Cookie::forever('_user_id', Auth::user()->codigo_usuario));
+		}
+		
 		// Session prepare
 		Session::put('_inst_key', $institution->codigo_institucion);
 		Session::put('_inst_privacy', $institution->privacidad_institucion);

@@ -142,7 +142,6 @@ app || (app = {});
         */
         onStoreComment: function (e) {
 
-            console.log('entro el coso');
             e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );

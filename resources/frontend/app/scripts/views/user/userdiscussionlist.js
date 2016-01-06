@@ -22,11 +22,13 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts){
-
+            
             // Extend options parameters
             if( _.isObject(opts.parameters) ){
                 _.extend(this.parameters, opts.parameters);
             }
+            
+            var _this = this;
             
             //Init Attributes
             this.$spinnerComments = $('<div>').attr('id','spinner-load-comments');
@@ -38,11 +40,15 @@ app || (app = {});
             this.listenTo( this.collection, 'request', this.loadSpinner);
             this.listenTo( this.collection, 'sync', this.responseServer);
             this.listenTo( this.collection, 'update', this.render);
+
+            this.on('ps-y-reach-start', function (e) {
+              console.log(e, _this.$el.scrollTop());
+            })
             
             this.collection.fetch({
                 reset: true,
                 data:{'codigo_discucion': this.parameters['codigo_discucion'] }
-            });    
+            });
         },
 
         /*
@@ -61,6 +67,11 @@ app || (app = {});
             
             var view = new app.UserDiscussionPostView( {model: commentDiscussionModel} );
             this.$el.append( view.render().el );
+
+            // if already 
+            if( this.collection.length == (this.collection.indexOf(commentDiscussionModel)+1) ) {
+                this.trigger('readyContent', this.el);
+            }
         },
 
         /**
@@ -106,6 +117,31 @@ app || (app = {});
                     };
                 })(this.$spinnerComments)
             });
+        },
+
+        /**
+        * load more posts
+        */
+        onLoadMore: function () {
+            var _this = this;
+
+            var scrollHeight = $(document).height();
+            var scrollPosition = $(window).height() + $(window).scrollTop();
+
+            if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
+
+                // when scroll to bottom of the page
+                if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
+                    
+                    this.collection.getNextPage({
+                        data: this.dataFilter,
+                        wait: true,
+                        success: function (collection) {
+                            _this.pageOld = collection.state.currentPage;
+                        }
+                    });
+                }
+            }
         }
    });
 

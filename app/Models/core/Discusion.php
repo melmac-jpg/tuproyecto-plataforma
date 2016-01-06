@@ -126,22 +126,35 @@ class Discusion extends Model
 	 */
   	public function getComments($discussion)
    	{	
-		$comments = $this->comentarios()
-			->select('comentario.codigo_usuario','comentario_discucion.codigo_comentario', 'comentario_discucion.codigo_discucion', 'comentario.texto_comentario', 'comentario.fecha_comentario', 'comentario.hora_comentario', 'comentario.contador_like', 'usuario.imagen_usuario', 'usuario.nickname_usuario','usuario.nombre_usuario','usuario.primer_apellido_usuario','usuario.segundo_apellido_usuario')
-   			->join('core.comentario', 'comentario_discucion.codigo_comentario', '=', 'comentario.codigo_comentario')
-			->join('seguridad.usuario', 'comentario.codigo_usuario', '=', 'usuario.codigo_usuario')
-   			->where('comentario_discucion.codigo_estado', Estado::getState('active'))
-   			->orderBy('comentario.fecha_comentario','asc')
-   			->orderBy('comentario.hora_comentario','asc')
-   			->get();
+   		$comments = [];
+		$query = ComentarioDiscusion::query();
+		$query->select('comentario.codigo_usuario','comentario_discucion.codigo_comentario', 'comentario_discucion.codigo_discucion', 'comentario.texto_comentario', 'comentario.fecha_comentario', 'comentario.hora_comentario', 'comentario.contador_like', 'usuario.imagen_usuario', 'usuario.nickname_usuario','usuario.nombre_usuario','usuario.primer_apellido_usuario','usuario.segundo_apellido_usuario');
 
-		$data = [];
-		if(count($comments) > 0) {
-			foreach ($comments as $comment) {
-				$data[] = ComentarioDiscusion::buildComment($comment);
+		$query->join('core.comentario', 'comentario_discucion.codigo_comentario', '=', 'comentario.codigo_comentario');
+		$query->join('seguridad.usuario', 'comentario.codigo_usuario', '=', 'usuario.codigo_usuario');
+
+		$query-> where('comentario_discucion.codigo_estado', Estado::getState('active'));
+		$query-> where('comentario_discucion.codigo_discucion', $discussion);
+
+   		$query->orderBy('comentario.fecha_comentario','asc');
+   		$query->orderBy('comentario.hora_comentario','asc');
+
+		// Get total posts
+		$total_entries = $query->get()->count();
+
+		// Get posts
+		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+
+		if(count($data) > 0) {
+			foreach ($data as $comment) {
+				$comments[] = ComentarioDiscusion::buildComment($comment);
 			}
 		}
-		return $data;
+
+		$response = new \stdClass();
+		$response->total_entries = $total_entries;
+		$response->items = $comments;
+   		return $response;
    	}
 
    	/**
