@@ -61,8 +61,6 @@ app || (app = {});
                 _.extend( this.parameters.dataFilter, dataFilter );
             }
 
-            console.log( 'dasdas', this.parameters.dataFilter );
-
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
         },
@@ -141,8 +139,8 @@ app || (app = {});
         onLoadMore: function () {
             var _this = this;
 
-            var scrollHeight = $(document).height();
-            var scrollPosition = $(window).height() + $(window).scrollTop();
+            // var scrollHeight = $(document).height();
+            // var scrollPosition = $(window).height() + $(window).scrollTop();
 
             console.log( this.$el.scrollTop() );
 
