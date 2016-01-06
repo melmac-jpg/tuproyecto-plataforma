@@ -54,11 +54,11 @@ Route::get('/', ['as' => 'home', 'uses' => 'HomeController@index']);
 
 Route::group(['middleware' => 'auth'], function()
 {
-	Route::get('logout', array('as' => 'logout', 'uses' => 'AuthController@logOut'));
+	Route::get('logout', ['as' => 'logout', 'uses' => 'AuthController@logOut']);
 	/*
 	| Prefix Muro
 	*/
-	Route::group(array('prefix' => 'muro'), function()
+	Route::group(['prefix' => 'muro'], function()
 	{
 		Route::get('metadata', array('as' => 'muro.metadata', 'uses' => 'MuroController@metadata'));
 		Route::resource('comentario', 'ComentarioMuroController', ['only' => ['index','store']]);

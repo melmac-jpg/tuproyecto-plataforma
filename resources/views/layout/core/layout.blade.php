@@ -15,8 +15,11 @@
 	@endif
 	{!! HTML::style('css/institution/'.Cookie::get('_inst_slug').'.css') !!}
 
-	{{-- Woopra --}}
+
 	@if (Auth::check() && $app->environment('production'))
+		{{-- Comet Chat Css --}}
+		<link type="text/css" rel="stylesheet" media="all" href="/chat/cometchatcss.php" /> 
+		{{-- Woopra --}}
 		@include('public.woopra')
 	@endif
 
@@ -143,11 +146,16 @@
 	@include('public.initlinkedin')
 
 	@if ($app->environment('production'))
+		@if (Auth::check())
+			{{-- Comet Chat Js --}}
+			<script type="text/javascript" src="/chat/cometchatjs.php" charset="utf-8"></script>
+		@endif
 		{{-- Zendesk SDK --}}
 		@include('public.zendesk')
 		{{-- Google Analytics API --}}
 		@include('public.googleanalytics')
 	@endif
+
 
 	{{-- Strip of login and register buttons --}}
 	@if( !in_array(Request::segment(1), ['login', 'register']) && Auth::guest() )
