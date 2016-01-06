@@ -11,30 +11,28 @@ app || (app = {});
 
     app.UserMessageItemView = Backbone.View.extend({
 
-        tagName: 'li',
-        template: _.template( ($('#user-message-item-tpl').html() || '') ),
+        tagName: 'article',
+        className: 'message-discussion',
+        template: _.template( ($('#comment-discussion-tpl').html() || '') ),
         events: {
-           'click .data-message': 'onMessages'
-        },
-        parameters: {
-            usermodel: {}
+            'click .on-remove-comment': 'onHide'
         },
 
         /**
         * Constructor Method
-        */ 
-        initialize : function(opts){
-
-        	// Extend options parameters
-            if( _.isObject(opts.parameters) ){
-                _.extend(this.parameters, opts.parameters);
-            }
+        */
+        initialize : function(){
 
             //Init Attributes
-            this.$wrapperPosts = $('#user-discussion-message-wrap');
-            this.userMessageView = new app.UserMessageView({ model:this.model });
             this.$modalBase = $('#modal-base-tp');
-            this.modeluser = this.parameters['usermodel'];
+
+            // Init Attributes
+            this.confirmHide = new app.ConfirmRemoveDiscussionView({
+                model:this.model,
+                parameters: {
+                    //
+                }
+            });
 
             this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -42,36 +40,43 @@ app || (app = {});
                 'speedOpen': 500,
                 'speedClose': 500
             };
+
             // Events Listener
             this.listenTo( this.model, "change", this.render );
             this.listenTo( this.model, 'destroy', this.remove );
+            this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
+
         },
 
         /*
         * Render View Element
         */
         render: function () {
-
             var attributes = this.model.toJSON();
 
-            attributes.nickname_usuario = this.modeluser.get('nickname_usuario');
+            // assign attribute to the element
+            this.$el.attr('data-owner', this.model.get('owner'));
 
-            this.$el.html( this.template(attributes) )
-
-            this.$containerMore = this.$('.container-more');
+            this.$el.html( this.template(attributes) );
             
-            // link show more
-            window.Misc.showMore({'container': this.$containerMore, 'maxlen': 300});
+            //Initialize Reference to elements
 
             return this;
+        },
+
+        /**
+        * hides contacts user
+        */
+        onHide: function (e) {
+            e.preventDefault();
+            this.confirmHide.render();
         },
 
         /*
         * Remove View Element
         */
         remove: function(){
-
             var _this = this;
             this.$el.fadeOut('normal', function (){
                 _this.$el.remove();
@@ -89,7 +94,10 @@ app || (app = {});
         /**
         * response of the server
         */
-        responseServer: function (target, resp, opts) {
+        responseServer: function (model, resp, opts) {
+
+            var $formComment = this.$el.parents('#user-discussion-message-wrap').find('.form-comment-discussion');
+
             // response success or error
             var text = !resp.success ? resp.errors: '',
                 type = resp.success ? 'success' : 'alert';
@@ -115,33 +123,21 @@ app || (app = {});
 
             //complete proccess
             window.Misc.removeSpinner({
-                'wrap': this.$wrapperPosts,
-                'direct': false,
-                'callback': (function (conf, re, $wrap) {
+                'wrap': this.$el,
+                'direct': true,
+                'callback': (function (conf, re, $formReset) {
                     return function () {
-                        $wrap.find('#spinner-load-posts').remove();
-                        
+
                         if( !re.success )
                             window.Misc.showAlertBox( conf );
 
                         if( re.success ){
-                        $wrap.find('#spinner-load-posts').remove();
+                            $formReset[0].reset();
+                            $formReset.find(':submit').removeClass('disabled');
                         }
                     }
-                })(this.configAlert, resp, this.$wrapperPosts)
+                })(this.configAlert, resp, $formComment)
             });
-        },
-
-        /**
-        * view messages user
-        */
-        onMessages: function (e) {
-            e.preventDefault();
-
-            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.modeluser.get('nickname_usuario'), tab: 'mensajes', 'user': this.model.get('emisor') ? this.model.get('nickname_usuario_receptor') : this.model.get('nickname_usuario_emisor') }), {trigger: false} );
-
-            this.$wrapperPosts.html( this.userMessageView.render().el );
-            this.userMessageView.ready();
         }
     });
 

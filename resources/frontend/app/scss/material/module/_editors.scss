@@ -109,6 +109,18 @@ $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
 }
 
 .textarea-post-discussion {
+
+	@include editor-post(
+		$padding: rem-calc(15 0 10),
+		$separator: rem-calc(15),
+		$bgcolor: $white
+	);
+
+	@include box-shadow(none);
+	border-bottom: 1px solid $hr-border-color;
+}
+
+.textarea-post-message {
 	@include editor-post(
 		$padding: rem-calc(10 12),
 		$separator: 0,

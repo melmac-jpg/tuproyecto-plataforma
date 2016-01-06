@@ -62,13 +62,17 @@ app || (app = {});
             this.$commentsList = this.$('.comments-discussion-list');
 
             //to render view of the comment list
-            this.viewComments = new window.app.UserDiscussionListView({
+            this.viewComments = new window.app.UserMessageListView({
                 el: this.$commentsList,
                 collection: this.collectionComments,
                 parameters: {
-                    'codigo_discucion': this.model.id
+                    'codigo_discucion': this.model.id,
+                    dataFilter: {
+                        'codigo_discucion': this.model.id
+                    }
                 }
             });
+            this.viewComments.trigger('getdata');
             this.listenTo(this.viewComments, 'readyContent', this.readyComments);
 
             return this;

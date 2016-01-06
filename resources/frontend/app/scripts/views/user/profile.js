@@ -224,7 +224,7 @@ app || (app = {});
                         });
 
                         // instance of user messages view
-                        this.userMessageListView = new app.UserMessageListView({
+                        this.UserDiscussionListView = new app.UserDiscussionListView({
                             el: this.$wrapperUserMessage,
                             collection: this.userDiscussionList,
                             model: this.model
