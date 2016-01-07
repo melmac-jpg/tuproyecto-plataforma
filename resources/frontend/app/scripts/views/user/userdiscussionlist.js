@@ -22,8 +22,13 @@ app || (app = {});
         /**
         * Constructor Method
         */
-        initialize : function(){
+        initialize : function( opts ){
             _.bindAll(this, 'onLoadMore');
+
+            // extends parameters
+            if( opts !== undefined && _.isObject(opts.parameters) ){
+                this.parameters = $.extend({}, this.parameters, opts.parameters);
+            }
 
             // Reset filters
             this.dataFilter = {};

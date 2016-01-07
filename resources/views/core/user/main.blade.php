@@ -1092,7 +1092,7 @@
 		<li>
 			<div class="content-message-post">
 				<p class="text-description-message"><%- texto_comentario %></p>
-				<span class="text-xsm light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("h:mm") %></span>
+				<span class="text-xsm light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMM D, h:mm a") %></span>
 				<% if(owner){ %>
 					<a class="options-message right" data-dropdown="drop-message-opts-<%- id_comentario %>" aria-controls="drop-message-opts-<%- id_comentario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 					<ul id="drop-message-opts-<%- id_comentario %>" data-dropdown-content class="friendship-dropdown radius no-arrow" aria-hidden="true">

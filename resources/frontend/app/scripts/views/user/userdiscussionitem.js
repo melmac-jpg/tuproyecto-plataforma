@@ -64,11 +64,10 @@ app || (app = {});
             // link show more
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 300});
 
-            
-            this.userEmisor = this.model.get('emisor') ? this.model.get('nickname_usuario_receptor') : this.model.get('nickname_usuario_emisor');
+            // user discussion
+            this.nicknameDiscussion = this.model.get('emisor') ? this.model.get('nickname_usuario_receptor') : this.model.get('nickname_usuario_emisor');
 
-            console.log( 'discussion', this.userEmisor, this.parameters.userDiscussion );
-            if( this.userEmisor == this.parameters.userDiscussion ) {
+            if( this.nicknameDiscussion == this.parameters.userDiscussion ) {
                 this.renderMessages();
             }
 
