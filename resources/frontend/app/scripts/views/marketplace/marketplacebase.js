@@ -11,11 +11,11 @@ app || (app = {});
 
     app.BasesMarketPlaceView = Backbone.View.extend({
 
-    	el: '#marketplace-content',
+        el: '#marketplace-content',
         template: _.template( ($('#marketplace-list-tpl').html() || '') ),
         events: {
         },
-        dataType: {},
+        tab: { tab : 'catalogo'},
 
         /**
         * Constructor Method
@@ -32,15 +32,16 @@ app || (app = {});
         */
         render: function () {
 
-        	// Initialize Attributes
-        	var attributes = this.dataType;
+            // Initialize Attributes
+            var attributes = this.tab;
+            console.log('attributes:: ', attributes );
             this.$el.html( this.template(attributes) );
             
             // Intance and get Data of MarketPlace Trending list view
             this.marketplaceTrendingListView = new app.MarketplaceTrendingListView( {collection: this.marketPlacetrendingList} );
             this.marketplaceTrendingListView.render();
             this.marketplaceTrendingListView.trigger('getdata');
-        	
+            
             // Intance and get Data of MarketPlace list view
             this.marketplaceBrowseListView = new app.MarketplaceBrowseListView( {collection: this.marketPlaceList} );
             this.marketplaceBrowseListView.render();

@@ -1076,6 +1076,7 @@
 			<input type="hidden" name="codigo_discucion" value="<%- codigo_discucion %>">
 		{!! Form::close() !!}
 	</div>
+	
 </script>
 
 {{-- comment Discussion template --}}
