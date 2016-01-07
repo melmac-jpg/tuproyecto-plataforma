@@ -1063,7 +1063,7 @@
 
 	</section>
 
-	<div class="discussion-post-field textarea-post-discussion">
+	<div class="textarea-post-message">
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-discussion') ) !!}
 			<div class="row collapse">
 				<div class="small-11 columns">
@@ -1076,7 +1076,7 @@
 			<input type="hidden" name="codigo_discucion" value="<%- codigo_discucion %>">
 		{!! Form::close() !!}
 	</div>
-	
+
 </script>
 
 {{-- comment Discussion template --}}
