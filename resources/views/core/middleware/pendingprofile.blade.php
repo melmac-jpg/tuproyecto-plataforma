@@ -101,7 +101,7 @@
 														<span class="circle-role circle-reflex-bottom">
 															<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
 														</span>
-														<span class="rol-name text-lg">{{ $rol->nombre_rol }}</span>
+														<span class="rol-name text-lg">{{ $rol->title }}</span>
 														<i class="icon-rol-check mdi mdi-30"></i>
 													</label>
 												</li>

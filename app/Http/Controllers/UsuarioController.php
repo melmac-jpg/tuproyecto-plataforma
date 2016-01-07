@@ -143,14 +143,21 @@ class UsuarioController extends Controller {
 							switch (Input::get('view')) {
 								case 'rol':
 									$roles = [];
+
 									foreach(RolInstitucion::getRoles() as $rol) {
-										if(Input::has("rol_$rol->codigo_rol"))
-											$roles[] = $rol->codigo_rol;
+										if(Input::has("rol_$rol->id")){
+											// Add role
+											$roles[] = $rol->id;
+											$user->attachRole($rol);
+										}else{
+											// Remove role
+											$user->detachRole($rol);
+										}
 									}
+									
 									// Update roles
 									$userInstitution->rol_usuario_institucion = json_encode($roles);
 									$userInstitution->save();
-
 								default:
 									break;
 							} 
