@@ -23,6 +23,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts){
+            _.bindAll(this, 'onLoadMore');
             
             // Extend options parameters
             if( opts !== undefined && _.isObject(opts.parameters) ){
@@ -44,7 +45,7 @@ app || (app = {});
             this.listenTo( this.collection, 'update', this.render);
             this.on('getdata', this.getFirstData);
 
-            this.on('ps-y-reach-start', this.onLoadMore);
+            this.$el.on('ps-y-reach-start', this.onLoadMore);
         },
 
         /**
@@ -80,12 +81,18 @@ app || (app = {});
         addOne: function (commentDiscussionModel) {
             
             var view = new app.UserMessageItemView( {model: commentDiscussionModel} );
-            this.$el.append( view.render().el );
+            
+            if( commentDiscussionModel.isNew() ){
+                this.$el.append( view.render().el );
+            }else{
+                this.$el.prepend( view.render().el );
+            }
 
             // if already 
             if( this.collection.length == (this.collection.indexOf(commentDiscussionModel)+1) ) {
                 this.trigger('readyContent', this.el);
             }
+
         },
 
         /**
@@ -111,9 +118,12 @@ app || (app = {});
         */
         loadSpinner: function ( target, xhr, opts ) {
 
-            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
-                window.Misc.setSpinner( this.$el );
+            if( target instanceof Backbone.Collection ){
+                this.$spinnerComments.prependTo( this.$el );
+            }else{
+                this.$spinnerComments.appendTo( this.$el );
             }
+            window.Misc.setSpinner( this.$spinnerPosts );
         },
 
         /**
@@ -139,25 +149,20 @@ app || (app = {});
         onLoadMore: function () {
             var _this = this;
 
-            // var scrollHeight = $(document).height();
-            // var scrollPosition = $(window).height() + $(window).scrollTop();
+            if ( this.$el.scrollTop() <= 0 ) {
 
-            console.log( this.$el.scrollTop() );
-
-            // if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
-
-            //     // when scroll to bottom of the page
-            //     if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
+                // when scroll to bottom of the page
+                if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
                     
-            //         this.collection.getNextPage({
-            //             data: this.dataFilter,
-            //             wait: true,
-            //             success: function (collection) {
-            //                 _this.pageOld = collection.state.currentPage;
-            //             }
-            //         });
-            //     }
-            // }
+                    this.collection.getNextPage({
+                        data: this.parameters.dataFilter,
+                        wait: true,
+                        success: function (collection) {
+                            _this.pageOld = collection.state.currentPage;
+                        }
+                    });
+                }
+            }
         }
    });
 

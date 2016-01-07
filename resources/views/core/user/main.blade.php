@@ -1064,7 +1064,7 @@
 	</section>
 
 	<div class="discussion-post-field textarea-post-discussion">
-		{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-discussion') ) !!}
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-discussion') ) !!}
 			<div class="row collapse">
 				<div class="small-11 columns">
 					<textarea name="texto_comentario_discucion" placeholder="Escribe un mensaje" rows="1" class="wysiwyg-commentdiscussion" required="required" autofocus></textarea>
