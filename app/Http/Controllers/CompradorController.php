@@ -25,16 +25,7 @@ class CompradorController extends Controller
      */
     public function index(Request $request)
     {
-        // if($request->ajax()) {
-        //     if($request->has('course')) {
-        //         $course = Curso::getCourseUrl($request->course);
-        //         if(!$course instanceof Curso) {
-        //             abort(404);
-        //         }
-        //         return response()->json(Discusion::getCourseDiscussions($course->codigo_curso));
-        //     }
-        // }
-        // abort(404);
+        return view('public/marketplace/main');
     }
 
     /**
@@ -44,7 +35,7 @@ class CompradorController extends Controller
      */
     public function create()
     {
-        return view('public/marketplace/main');
+        // 
     }
 
     /**

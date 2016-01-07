@@ -36,16 +36,28 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns">
-					<div id="content-marketplace-list" class="content-data-list h-hollow-both">
+					<div id="content-marketplace-list">
 						<div class="row">
-							<div class="small-4 columns">
-								<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-clock mdi-21 vbottom"></i>Recientes</h6>
+							<div class="small-12 columns">
+								<ul class="tabs-sub-nav tabs tabs-route" data-tab data-tab-init="is_hover:false">
+									<li class="tab-title <%- tab == 'catalogo' ? 'active' : '' %>">
+										<a href="<%- Route.route('marketplace.index')%>" title="Catálogo" aria-controls="catalogo-marketplace">Catálogo</a>
+									</li>
+								</ul>
 							</div>
 						</div>
-						@include('public.noresults')
-						<ul id='marketplace-product-list' class="small-block-grid-3 medium-block-grid-5 ">
-							<!-- Render marketplace list -->
-						</ul>
+						<div class="row">
+							<div class="small-12 columns">
+								<div class="tabs-content section-content-mentoring">
+									<section class="content <%- tab == 'catalogo' ? 'active' : '' %>" id="catalogo-marketplace">
+										@include('public.noresults')
+										<ul id='marketplace-product-list' class="small-block-grid-3 medium-block-grid-5 ">
+											<!-- Render marketplace list -->
+										</ul>
+									</section>
+								</div>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
