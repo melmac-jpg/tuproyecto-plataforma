@@ -219,12 +219,12 @@
 		<ul class="check-role-entrepreneurship small-block-grid-3">
 			@foreach(App\RolInstitucion::getRoles() as $rol)
 				<li>
-					<input name="rol_{{ $rol->codigo_rol }}" id="rol_{{ $rol->codigo_rol }}" type="checkbox" value="{{ $rol->codigo_rol }}" class="role-check rol-type-{{ $rol->codigo_rol }}" data-abide-validator="onChecked" data-relchecks="role-check" <%- $.inArray({{ $rol->codigo_rol }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'checked="checked"' : '' %>>
-					<label for="rol_{{ $rol->codigo_rol }}">
+					<input name="rol_{{ $rol->id }}" id="rol_{{ $rol->id }}" type="checkbox" value="{{ $rol->id }}" class="role-check rol-type-{{ $rol->id }}" data-abide-validator="onChecked" data-relchecks="role-check" <%- $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'checked="checked"' : '' %>>
+					<label for="rol_{{ $rol->id }}">
 						<span class="circle-role circle-reflex-bottom small icon-30">
 							<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
 						</span>
-						<span class="rol-name text-md">{{ $rol->nombre_rol }}</span>
+						<span class="rol-name text-md">{{ $rol->title }}</span>
 						<i class="icon-rol-check mdi mdi-24"></i>
 					</label>
 				</li>

@@ -38,33 +38,14 @@ class RolInstitucion extends Model {
         }
      
         return Cache::rememberForever($cache, function() {
-            $query = RolInstitucion::query();
-            $query->leftjoin('seguridad.rol', 'rol_institucion.codigo_rol', '=', 'rol.codigo_rol');
+            $query = Rol::query();
+            $query->leftjoin('core.rol_institucion', 'rol.id', '=', 'rol_institucion.codigo_rol');
             $query->where('rol_institucion.codigo_estado', Estado::getState('active'));
             $query->where('rol_institucion.codigo_institucion', RegistroSesion::getInstitution());
             $query->where('rol_institucion.visibilidad_usuario_rol', true);
             $query->where('rol.tipo_rol', Rol::getType('community'));
-            $query->orderby('nombre_rol', 'asc');        
+            $query->orderby('name', 'asc');        
             return $query->get();
         });
-    }
-
-    /**
-    * Rols List.
-    */
-    public static function getRoleList()
-    {
-        return [];
-        // if (Cache::has('_role_list')) {
-        //   return Cache::get('_role_list');    
-        // }
-
-        // return Cache::rememberForever('_role_list', function() {
-        //     $query = RolInstitucion::query();
-        //     $query->select('codigo_rol_comunidad', DB::raw('upper(nombre_rol_comunidad) as nombre_rol_comunidad'));
-        //     $query->orderby('nombre_rol_comunidad', 'asc');
-        //     $query->whereIn('rol_institucion.codigo_rol_comunidad', [RolInstitucion::getRole('entrepreneur'),RolInstitucion::getRole('investor'),RolInstitucion::getRole('mentor')]);
-        //     return $query->lists('nombre_rol_comunidad','codigo_rol_comunidad')->toArray();    
-        // });
     }
 }
