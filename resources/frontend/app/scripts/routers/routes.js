@@ -706,6 +706,7 @@ app || (app = {});
         * Init Main MarketPlace
         */
         getMarketPlaceMain: function () {
+            
             // Render view
             this.basesMarketPlaceView.render();
         },
