@@ -67,7 +67,7 @@ app || (app = {});
             
             this.userEmisor = this.model.get('emisor') ? this.model.get('nickname_usuario_receptor') : this.model.get('nickname_usuario_emisor');
 
-            console.log( this.userEmisor, this.parameters.userDiscussion );
+            console.log( 'discussion', this.userEmisor, this.parameters.userDiscussion );
             if( this.userEmisor == this.parameters.userDiscussion ) {
                 this.renderMessages();
             }
