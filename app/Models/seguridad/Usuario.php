@@ -626,4 +626,47 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
    		return $this->belongsToMany(Config::get('entrust.role'), Config::get('entrust.role_user_table'), 'user_id', 'role_id')
    			->where('codigo_institucion', '=', RegistroSesion::getInstitution());
     }
+
+    /**
+     * Alias to eloquent many-to-many relation's attach() method.
+     *
+     * @param mixed $role
+     */
+    public function attachRole($role)
+    {
+        if(is_object($role)) {
+            $role = $role->getKey();
+        }
+
+        if(is_array($role)) {
+            $role = $role['id'];
+        }
+        
+        $roleUser = RolUsuario::where('role_id', $role)->where('user_id', $this->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->first();
+        if(!$roleUser instanceof RolUsuario) {
+	        $roleUser = new RolUsuario();
+	        $roleUser->role_id = $role;
+	        $roleUser->user_id = $this->codigo_usuario;
+	        $roleUser->codigo_institucion = RegistroSesion::getInstitution();
+	        $roleUser->save();
+	  	}
+    }
+
+    /**
+     * Alias to eloquent many-to-many relation's detach() method.
+     *
+     * @param mixed $role
+     */
+    public function detachRole($role)
+    {
+        if (is_object($role)) {
+            $role = $role->getKey();
+        }
+
+        if (is_array($role)) {
+            $role = $role['id'];
+        }
+
+        RolUsuario::where('role_id', $role)->where('user_id', $this->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->delete();
+    }
 }

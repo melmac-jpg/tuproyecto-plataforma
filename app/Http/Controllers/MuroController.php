@@ -28,10 +28,6 @@ class MuroController extends Controller {
 	 */
 	public function index()
 	{
-	    if (!Entrust::hasRole('mentor')) {
-	    	abort(403);
-	    }
-
 		if (Request::ajax()) {
 			return Response::json(Muro::search());
 		}
