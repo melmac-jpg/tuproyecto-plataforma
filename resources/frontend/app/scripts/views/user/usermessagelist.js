@@ -24,14 +24,14 @@ app || (app = {});
         */
         initialize : function(opts){
             _.bindAll(this, 'onLoadMore');
-            
+
             // Extend options parameters
             if( opts !== undefined && _.isObject(opts.parameters) ){
                 this.parameters = $.extend({}, this.parameters, opts.parameters);
             }
-            
+
             var _this = this;
-            
+
             //Init Attributes
             this.$spinnerComments = $('<div>').attr('id','spinner-load-comments');
             this.pageOld = this.collection.state.currentPage;
@@ -71,7 +71,7 @@ app || (app = {});
         */
         render: function(){
 
-            this.$el.slideToggle('normal');
+            //
         },
 
         /**
@@ -79,16 +79,17 @@ app || (app = {});
         * @param Object commentDiscussionModel Model instance
         */
         addOne: function (commentDiscussionModel) {
-            
+
             var view = new app.UserMessageItemView( {model: commentDiscussionModel} );
-            
+
+            // console.log( 'isNew::', commentDiscussionModel.isNew() );
             if( commentDiscussionModel.isNew() ){
                 this.$el.append( view.render().el );
             }else{
                 this.$el.prepend( view.render().el );
             }
 
-            // if already 
+            // if already finish to the end
             if( this.collection.length == (this.collection.indexOf(commentDiscussionModel)+1) ) {
                 this.trigger('readyContent', this.el);
             }
@@ -123,7 +124,7 @@ app || (app = {});
             }else{
                 this.$spinnerComments.appendTo( this.$el );
             }
-            window.Misc.setSpinner( this.$spinnerPosts );
+            window.Misc.setSpinner( this.$spinnerComments );
         },
 
         /**
@@ -153,7 +154,7 @@ app || (app = {});
 
                 // when scroll to bottom of the page
                 if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
-                    
+
                     this.collection.getNextPage({
                         data: this.parameters.dataFilter,
                         wait: true,

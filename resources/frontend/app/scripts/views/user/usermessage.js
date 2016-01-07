@@ -11,12 +11,13 @@ app || (app = {});
 
     app.UserMessageView = Backbone.View.extend({
 
+        el: '#user-discussion-message-wrap',
         template: _.template( ($('#discussion-message-user-tpl').html() || '') ),
         events: {
             'submit #form-comment-discussion': 'onStoreComment'
         },
         parameters: {
-            // 
+            //
         },
 
         /**
@@ -45,7 +46,6 @@ app || (app = {});
 
             // Events Listener
             this.listenTo( this.model, "change", this.render );
-            this.listenTo( this.model, 'destroy', this.remove );
             this.listenTo( this.model, 'sync', this.responseServer );
         },
 
@@ -53,6 +53,8 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
+
+            this.setElement( this.el );
 
             var _this = this,
                 attributes = this.model.toJSON();
@@ -77,17 +79,6 @@ app || (app = {});
             return this;
         },
 
-        /*
-        * Remove View Element
-        */
-        remove: function(){
-
-            var _this = this;
-            this.$el.fadeOut('normal', function (){
-                _this.$el.remove();
-            });
-        },
-
         /**
         * run when
         */
@@ -97,7 +88,7 @@ app || (app = {});
         },
 
         /**
-        * run when comments have loaded 
+        * run when comments have loaded
         * @param Object contentComments
         */
         readyComments: function (contentComments) {
@@ -149,7 +140,7 @@ app || (app = {});
                 'callback': (function (conf, re, $wrap) {
                     return function () {
                         $wrap.find('#spinner-load-posts').remove();
-                        
+
                         if( !re.success )
                             window.Misc.showAlertBox( conf );
 
@@ -172,6 +163,8 @@ app || (app = {});
             data.texto_comentario_discucion = window.Misc.stripTags(data.texto_comentario_discucion, 'a');
             data.texto_comentario_discucion = data.texto_comentario_discucion.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
             data.texto_comentario_discucion = window.Misc.urlWrapLink(data.texto_comentario_discucion);
+
+            // to save new message
             this.collectionComments.trigger('store', data, e.target);
         }
     });

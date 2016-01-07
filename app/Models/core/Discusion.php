@@ -20,7 +20,7 @@ class Discusion extends Model
 	public $timestamps = false;
 
    	protected $fillable = ['texto_discucion'];
-    
+
     public function isValid($data)
     {
         $rules = array(
@@ -96,7 +96,7 @@ class Discusion extends Model
    		$query->orderBy('discucion_curso.hora_discucion_curso','asc');
 		return $query->first();
    	}
-   	
+
 	/**
 	* Build Discussion.
 	*/
@@ -125,7 +125,7 @@ class Discusion extends Model
 	 * Get comments Discussion.
 	 */
   	public function getComments($discussion)
-   	{	
+   	{
    		$comments = [];
 		$query = ComentarioDiscusion::query();
 		$query->select('comentario.codigo_usuario','comentario_discucion.codigo_comentario', 'comentario_discucion.codigo_discucion', 'comentario.texto_comentario', 'comentario.fecha_comentario', 'comentario.hora_comentario', 'comentario.contador_like', 'usuario.imagen_usuario', 'usuario.nickname_usuario','usuario.nombre_usuario','usuario.primer_apellido_usuario','usuario.segundo_apellido_usuario');
@@ -136,8 +136,8 @@ class Discusion extends Model
 		$query-> where('comentario_discucion.codigo_estado', Estado::getState('active'));
 		$query-> where('comentario_discucion.codigo_discucion', $discussion);
 
-   		$query->orderBy('comentario.fecha_comentario','asc');
-   		$query->orderBy('comentario.hora_comentario','asc');
+   		$query->orderBy('comentario.fecha_comentario','desc');
+   		$query->orderBy('comentario.hora_comentario','desc');
 
 		// Get total posts
 		$total_entries = $query->get()->count();
@@ -158,7 +158,7 @@ class Discusion extends Model
    	}
 
    	/**
-	 * Get discussion user to session user 
+	 * Get discussion user to session user
 	*/
 	public static function getDiscussionUser($user)
    	{

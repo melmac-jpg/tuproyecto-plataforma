@@ -13,7 +13,10 @@ app || (app = {});
 
         el: '#user-messages',
         events: {
-            // 
+            //
+        },
+        parameters: {
+            'userDiscussion': ''
         },
 
         /**
@@ -27,10 +30,9 @@ app || (app = {});
 
             //Init Attributes
             this.$postsWrap = this.$('#user-message-wrap');
-            // this.$formFilters = this.$('#form-conctacts-filter');
             this.$noResults = this.$('.no-results-filter');
             this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
-            
+
             // Events Listener
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
@@ -54,16 +56,6 @@ app || (app = {});
         },
 
         /**
-        * on filter contacts
-        */
-        onFilterContacts: function (e) {
-            e.preventDefault();
-
-            var dataFilter = window.Misc.formToJson(this.$formFilters);
-            this.getFirstData(dataFilter);
-        },
-
-        /**
         * Render view comment by model
         * @param Object userNetworkModel Model instance
         */
@@ -72,7 +64,8 @@ app || (app = {});
             var view = new app.UserDiscussionItemView({
                 model: userDiscusionModel,
                 parameters: {
-                    'usermodel': this.model
+                    'usermodel': this.model,
+                    'userDiscussion': this.parameters.userDiscussion
                 }
             });
             this.$postsWrap.append( view.render().el );
@@ -82,7 +75,7 @@ app || (app = {});
         * Render all view comment of the collection
         */
         addAll: function () {
-            
+
             this.$postsWrap.html('');
             this.collection.forEach( this.addOne, this );
         },
@@ -111,7 +104,7 @@ app || (app = {});
                 this.$noResults.fadeIn('fast');
 
             window.Misc.removeSpinner({
-                'wrap': this.$el,
+                'wrap': this.$postsWrap,
                 'direct': false,
                 'callback': (function ($elSpinner) {
                     return function () {
@@ -150,7 +143,7 @@ app || (app = {});
 
                 // when scroll to bottom of the page
                 if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
-                	
+
                     this.collection.getNextPage({
                         data: this.dataFilter,
                         wait: true,

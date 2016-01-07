@@ -14,24 +14,24 @@ app || (app = {});
         tagName: 'li',
         template: _.template( ($('#user-message-item-tpl').html() || '') ),
         events: {
-           'click .data-message': 'onMessages'
+           'click .data-message': 'onGetMessages'
         },
         parameters: {
-            usermodel: {}
+            usermodel: {},
+            'userDiscussion': ''
         },
 
         /**
         * Constructor Method
-        */ 
+        */
         initialize : function(opts){
 
         	// Extend options parameters
-            if( _.isObject(opts.parameters) ){
+            if( opts !== undefined && _.isObject(opts.parameters) ){
                 _.extend(this.parameters, opts.parameters);
             }
 
             //Init Attributes
-            this.$wrapperPosts = $('#user-discussion-message-wrap');
             this.userMessageView = new app.UserMessageView({ model:this.model });
             this.$modalBase = $('#modal-base-tp');
             this.modeluser = this.parameters['usermodel'];
@@ -60,9 +60,17 @@ app || (app = {});
             this.$el.html( this.template(attributes) )
 
             this.$containerMore = this.$('.container-more');
-            
+
             // link show more
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 300});
+
+            
+            this.userEmisor = this.model.get('emisor') ? this.model.get('nickname_usuario_receptor') : this.model.get('nickname_usuario_emisor');
+
+            console.log( this.userEmisor, this.parameters.userDiscussion );
+            if( this.userEmisor == this.parameters.userDiscussion ) {
+                this.renderMessages();
+            }
 
             return this;
         },
@@ -91,56 +99,30 @@ app || (app = {});
         */
         responseServer: function (target, resp, opts) {
             // response success or error
-            var text = !resp.success ? resp.errors: '',
-                type = resp.success ? 'success' : 'alert';
-
-
-            if( _.isObject(resp.errors) ){
-
-                var listError = '<ul>';
-
-                $.each(resp.errors, function(field, item) {
-                     listError += '<li>'+ item[0] +'</li>';
-                });
-                listError += '</ul>';
-
-                text = listError;
-            }
-
-            var config = {
-                'text': text,
-                'type': type
-            };
-            _.extend( this.configAlert, config );
-
-            //complete proccess
-            window.Misc.removeSpinner({
-                'wrap': this.$wrapperPosts,
-                'direct': false,
-                'callback': (function (conf, re, $wrap) {
-                    return function () {
-                        $wrap.find('#spinner-load-posts').remove();
-                        
-                        if( !re.success )
-                            window.Misc.showAlertBox( conf );
-
-                        if( re.success ){
-                        $wrap.find('#spinner-load-posts').remove();
-                        }
-                    }
-                })(this.configAlert, resp, this.$wrapperPosts)
-            });
         },
 
         /**
         * view messages user
         */
-        onMessages: function (e) {
+        onGetMessages: function (e) {
             e.preventDefault();
 
             app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.modeluser.get('nickname_usuario'), tab: 'mensajes', 'user': this.model.get('emisor') ? this.model.get('nickname_usuario_receptor') : this.model.get('nickname_usuario_emisor') }), {trigger: false} );
 
-            this.$wrapperPosts.html( this.userMessageView.render().el );
+            this.renderMessages();
+        },
+
+        /**
+        * render messages views
+        */
+        renderMessages: function () {
+            // verify if already exist the view
+            // if ( this.userMessageView instanceof Backbone.View ){
+            //     this.userMessageView.stopListening();
+            //     this.userMessageView.undelegateEvents();
+            // }
+
+            this.userMessageView.render();
             this.userMessageView.ready();
         }
     });
