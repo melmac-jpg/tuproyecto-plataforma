@@ -9,25 +9,28 @@
 				<input type="text" name="nombre_producto" value="" placeholder="Nombre del producto" required>
 			</div>
 		</div>
-
 		<div class="row">
-			<div class="small-6 columns">
+			<div class="small-12 columns">
+				<label for="resumen_proyecto">
+					<span class="required-star">*</span>
+					Proyecto
+				</label>
+				{!! Form::select('codigo_proyecto', ['' => Lang::get('app.default.select')] + App\Proyecto::getProyectsUser(), '',
+					array(
+						'class' => 'chosen-select',
+						'required' => 'required',
+						'data-placeholder' => 'Elige un proyecto.'
+					))
+				!!}
+			</div>
+		</div>
+		<div class="row">
+			<div class="small-12 columns">
 				<label for="precio_producto">
-					<span class="required-star"></span>
+					<span class="required-star">*</span>
 					Precio
 				</label>
-				<input type="text" name="precio_producto" value="" placeholder="Precio del producto" pattern="number" >
-			</div>
-			<div class="small-6 columns">
-				<label for="codigo_iva_producto">
-					Iva
-				</label>
-				<select name="codigo_iva_producto" class="chosen-select-deselect" data-placeholder="Seleccione iva">
-					<option value=""></option>
-					@foreach( App\IvaProducto::getIva() as $key => $value)
-						<option value="{{ $key }}" 'selected': '' >{{ $value }}</option>
-					@endforeach
-				</select>
+				<input type="text" name="precio_producto" value="" placeholder="Precio del producto" pattern="number" required>
 			</div>
 		</div>
 
@@ -45,13 +48,13 @@
 				</select>
 			</div>
 			<div class="small-6 columns">
-				<label for="resumen_proyecto">
+				<label for="codigo_privacidad_producto">
 					<span class="required-star">*</span>
 					Privacidad
 				</label>
-				<select name="privacidad_producto" class="chosen-select" required data-placeholder="Seleccione privacidad...">
+				<select name="codigo_privacidad_producto" class="chosen-select" required data-placeholder="Seleccione privacidad...">
 					<option value=""></option>
-					@foreach( App\Producto::getPrivacies() as $key => $value)
+					@foreach( App\PrivacidadContenido::getPrivaciesContent() as $key => $value)
 						<option value="{{ $key }}" 'selected': ''>{{ $value }}</option>
 					@endforeach
 				</select>

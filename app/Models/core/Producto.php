@@ -24,7 +24,7 @@ class Producto extends BaseModel {
 
    	public $timestamps = false;
 
-   	protected $fillable = ['nombre_producto','descripcion_producto','codigo_clase_producto','privacidad_producto','codigo_categoria_producto','imagen_producto','precio_producto', 'codigo_iva_producto'];
+   	protected $fillable = ['nombre_producto','descripcion_producto','codigo_categoria_producto','imagen_producto','precio_producto', 'codigo_iva_producto'];
 
 	protected $nullable = ['codigo_iva_producto'];
 
@@ -56,12 +56,19 @@ class Producto extends BaseModel {
    	{
    		$products = [];
 		$query = Producto::query();
-		$query->select('producto.codigo_producto','nombre_producto','descripcion_producto','imagen_producto','url_producto','url_categoria_producto','precio_producto','producto.codigo_clase_producto', 'producto.codigo_categoria_producto', 'nombre_categoria_producto','privacidad_producto','producto.codigo_iva_producto','valor_iva_producto');
+		$query->select('producto.codigo_producto','nombre_producto','descripcion_producto','imagen_producto','url_producto','url_categoria_producto','precio_producto','producto.codigo_clase_producto', 'producto.codigo_categoria_producto', 'nombre_categoria_producto','privacidad_producto','producto.codigo_iva_producto','valor_iva_producto', 'producto_institucion.codigo_privacidad_contenido');
 
     	$query->join('core.clase_producto', 'producto.codigo_clase_producto', '=', 'clase_producto.codigo_clase_producto');
     	$query->join('core.categoria_producto', 'producto.codigo_categoria_producto', '=', 'categoria_producto.codigo_categoria_producto');
 
 		$query->leftJoin('core.iva_producto', 'producto.codigo_iva_producto', '=', 'iva_producto.codigo_iva_producto');
+
+		$query->join('core.producto_institucion', function($join) {
+       		$join->on('producto.codigo_producto', '=', 'producto_institucion.codigo_producto')
+				->where('producto_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('producto_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+
 		$query->where('producto.codigo_estado', '=', Estado::getState('active'));
 
 		switch (Input::get('typeData')) {
@@ -97,8 +104,7 @@ class Producto extends BaseModel {
 				$producto->nombre_corto_producto = TuProyecto::cutFormatString($product->nombre_producto, 60);
 				$producto->nombre_categoria_producto = $product->nombre_categoria_producto;
 				$producto->valor_iva_producto = $product->valor_iva_producto;
-				$producto->nombre_privacidad_producto = Producto::getPrivacies()[$product->privacidad_producto];
-				$producto->privacidad_producto = $product->privacidad_producto;
+				$producto->codigo_privacidad_contenido = $product->codigo_privacidad_contenido;
 				$producto->codigo_categoria_producto = $product->codigo_categoria_producto;
 				$producto->codigo_iva_producto = $product->codigo_iva_producto;
 				$products[] = $producto;
@@ -148,8 +154,12 @@ class Producto extends BaseModel {
 
 		$object->nombre_categoria_producto= ucfirst(strtolower($product->nombre_categoria_producto));
 		$object->valor_iva_producto= $product->valor_iva_producto;
-		$object->nombre_privacidad_producto = Producto::getPrivacies()[$product->privacidad_producto];
-		$object->privacidad_producto = $product->privacidad_producto;
+
+		// Get data Product Institution
+		$productinstitution = $product->productoInstitucion;
+		// $productinstitution->codigo_privacidad_contenido
+		$object->codigo_privacidad_contenido = 1;
+
 		$object->codigo_categoria_producto = $product->codigo_categoria_producto;
 		$object->codigo_iva_producto = $product->codigo_iva_producto;
 
@@ -163,6 +173,11 @@ class Producto extends BaseModel {
 	public function categoria()
     {
         return $this->hasOne('CategoriaProducto','codigo_categoria_producto','codigo_categoria_producto');
+    }
+
+    public function productoInstitucion()
+    {
+        return $this->hasOne('App\ProductoInstitucion','codigo_producto','codigo_producto');
     }
 
 }

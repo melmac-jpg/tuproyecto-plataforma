@@ -96,7 +96,7 @@ app || (app = {});
         */
         responseServer: function (model, resp, opts) {
 
-            var $formComment = this.$el.parents('#user-discussion-message-wrap').find('.form-comment-discussion');
+            var $formComment = this.$el.parents('#user-discussion-message-wrap').find('#form-comment-discussion');
 
             // response success or error
             var text = !resp.success ? resp.errors: '',

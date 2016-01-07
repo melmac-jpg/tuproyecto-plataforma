@@ -11,7 +11,7 @@ app || (app = {});
 
     app.MarketPlaceCreateProductView = Backbone.View.extend({
 
-        el: '#marketplace-list',
+        el: '#marketplace-content',
         template: _.template( ($('#marketplace-create-product-tpl').html() || '') ),
         events:{
             'submit #form-create-product': 'onStore' 
@@ -25,7 +25,7 @@ app || (app = {});
             this.model = new app.ProjectProductModel();
             this.configAlert = {
                 'wrapper': '#main-wrap',
-                'closeTime': 6000,
+                'closeTime': 2000,
                 'speedOpen': 500,
                 'speedClose': 500
             };
@@ -69,10 +69,10 @@ app || (app = {});
         */
         fetchOne: function (ProjectProductModel) {
 
-            // if (this.model.changed.codigo_producto === undefined)
-            //     return;
+            if (this.model.changed.codigo_producto === undefined)
+                return;
 
-            // app.AppRouter.navigate( Route.route( 'marketplace.show', { marketplace: this.model.get('url_producto') }), {trigger: true});
+            app.AppRouter.navigate( Route.route( 'marketplace.show', { marketplace: this.model.get('url_producto') }), {trigger: true});
         },
 
         /**
@@ -99,7 +99,7 @@ app || (app = {});
         responseServer: function ( model, resp, opts ) {
 
             // response success or error
-            var text = resp.success ? 'La pregunta se creo en mentoria.' : resp.errors,
+            var text = resp.success ? 'El Producto se creo con exito.' : resp.errors,
                 type = resp.success ? 'success' : 'alert';
 
 
