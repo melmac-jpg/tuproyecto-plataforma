@@ -13,7 +13,7 @@ app || (app = {});
 
         template: _.template( ($('#discussion-message-user-tpl').html() || '') ),
         events: {
-            'submit .form-comment-discussion': 'onStoreComment'
+            'submit #form-comment-discussion': 'onStoreComment'
         },
         parameters: {
             // 
@@ -58,7 +58,7 @@ app || (app = {});
                 attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );
-            this.$formComment = this.$('.form-comment-discussion');
+            this.$formComment = this.$('#form-comment-discussion');
             this.$commentsList = this.$('.comments-discussion-list');
 
             //to render view of the comment list
@@ -154,7 +154,7 @@ app || (app = {});
                             window.Misc.showAlertBox( conf );
 
                         if( re.success ){
-                        $wrap.find('#spinner-load-posts').remove();
+                            $wrap.find('#spinner-load-posts').remove();
                         }
                     }
                 })(this.configAlert, resp, this.$wrapperPosts)
