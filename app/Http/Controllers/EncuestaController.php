@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Auth;
+use Auth, Cache;
 
 use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo;
 
@@ -139,8 +139,8 @@ class EncuestaController extends Controller
                     $response->save();
                 }
 
-                // Update session middleware
-                RegistroSesion::entrySteps();
+                // Remove cache Requirements Middleware
+                Cache::forget( sprintf('_%s_%s_s', 'requirements_middleware', $response->codigo_institucion, $response->codigo_usuario) );
             }
 
             return redirect()->route($request->has('redirect') ? $request->redirect: 'home');

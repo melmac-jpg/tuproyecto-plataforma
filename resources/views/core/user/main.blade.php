@@ -139,9 +139,9 @@
 							</li>
 						@endif
 						<% if(owner){ %>
-							<!-- <li class="tab-title  <%- tab=='mensajes' ? 'active' : '' %>">
+							<li class="tab-title  <%- tab=='mensajes' ? 'active' : '' %>">
 								<a href="#user-messages" title="Mensajes" class="get-messages-user" aria-controls="user-messages">Mensajes</a>
-							</li> -->
+							</li>
 							<!-- <li class="tab-title <%- tab=='grupos' ? 'active' : '' %>">
 								<a href="#user-teams" title="Grupos" class="get-teams-user" aria-controls="user-teams">Grupos</a>
 							</li> -->
