@@ -28,7 +28,7 @@ app || (app = {});
         },
         parameters: {
             tab: 'muro',
-            dataFilter:''
+            dataFilter: {}
         },
         isDefault: true,
 

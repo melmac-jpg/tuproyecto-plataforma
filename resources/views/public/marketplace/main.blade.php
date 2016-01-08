@@ -5,7 +5,7 @@
 {{-- ------------------ MarketPlace Templates JS -------------------- --}}
 	{{-- Section Products --}}
 	<script type="text/template" id="marketplace-list-tpl">
-		<div class="row">	
+		<div class="row">
 			<div class="small-12 columns">
 				<ul class=" buttons-sub-nav right no-bullet">
 					<li>
@@ -21,7 +21,7 @@
 				</ul>
 			</div>
 		</div>
-		<section class="content" id="marketplace-list">				
+		<section class="content" id="marketplace-list">
 			<div class="row">
 				<div class="small-12 columns">
 					<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list h-hollow-top">
@@ -204,7 +204,7 @@
 								@include('public.marketplace.form.createseller')
 							</div>
 						</section>
-					</section>	
+					</section>
 				</div>
 			</div>
 		</div>
@@ -222,7 +222,7 @@
 								@include('public.marketplace.form.createproduct')
 							</div>
 						</section>
-					</section>	
+					</section>
 				</div>
 			</div>
 		</div>

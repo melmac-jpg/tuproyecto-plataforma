@@ -136,7 +136,7 @@ app || (app = {});
             this.basesArticleView = new app.BasesArticleView();
 
             /*MarketPlace Resources*/
-            this.basesMarketPlaceView = new app.BasesMarketPlaceView();
+            this.baseMarketPlaceView = new app.BaseMarketPlaceView();
 
             /*Calendar events Resources*/
             this.calendarEventList = new app.EventList();
@@ -708,7 +708,7 @@ app || (app = {});
         getMarketPlaceMain: function () {
             
             // Render view
-            this.basesMarketPlaceView.render();
+            this.marketPlaceBase();
         },
 
         /**
@@ -760,6 +760,13 @@ app || (app = {});
 
             this.marketPlaceCreateProductView = new app.MarketPlaceCreateProductView();
             this.marketPlaceCreateProductView.render();
+        },
+
+        /**
+        *
+        */
+        marketPlaceBase:  function () {
+            this.baseMarketPlaceView.render();
         },
 
         /**

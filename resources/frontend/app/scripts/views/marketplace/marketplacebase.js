@@ -9,7 +9,7 @@ app || (app = {});
 
 (function  ($, window, document, undefined) {
 
-    app.BasesMarketPlaceView = Backbone.View.extend({
+    app.BaseMarketPlaceView = Backbone.View.extend({
 
         el: '#marketplace-content',
         template: _.template( ($('#marketplace-list-tpl').html() || '') ),
