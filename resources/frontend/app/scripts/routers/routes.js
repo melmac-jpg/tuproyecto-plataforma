@@ -536,7 +536,7 @@ app || (app = {});
 
             this.userProfileModel = new app.UserModel();
             this.userProfileModel.idAttribute = 'nickname_usuario';
-            this.userProfileModel.set({'nickname_usuario': nickname},{'silent':true});
+            this.userProfileModel.set({'nickname_usuario': nickname}, {'silent':true});
 
             if ( this.userProfileView instanceof Backbone.View ){
                 this.userProfileView.stopListening();
