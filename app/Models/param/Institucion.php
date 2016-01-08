@@ -33,20 +33,12 @@ class Institucion extends Model {
 			return 'rnai';
   		}elseif (strpos(Request::getHost(), 'seissabana') !== false) {
 			return 'unisabana';
+		}elseif (strpos(Request::getHost(), 'cecar') !== false) {
+			return 'cecar';
+		}elseif (strpos(Request::getHost(), 'fundacionterpel') !== false) {
+			return 'fundacionterpel';
 		}
 		return 'tuproyecto';
-	}
-
-	public static function getDomainIntegrateHost()
-	{
-		if (strpos(Request::getHost(), 'redemprendedoresbavaria') !== false) {
-			return 'redemprendedoresbavaria.net';
-  		}elseif (strpos(Request::getHost(), 'andidelfuturo') !== false) {
-			return 'andidelfuturo.com';
-  		}elseif (strpos(Request::getHost(), 'emprendedoreslafayette') !== false) {
-			return 'emprendedoreslafayette.com';
-  		}
-		return 'tuproyecto.com';
 	}
 
 	public static function getInstitutionSlug($slug)
