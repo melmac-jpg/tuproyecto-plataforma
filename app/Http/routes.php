@@ -336,7 +336,7 @@ Route::resource('calendario', 'CalendarioController', ['only' => ['index']]);
 */
 Route::group(['prefix' => 'marketplace'], function()
 {
-	Route::resource('vendedor', 'VendedorController', ['only' => ['index','create']]);
+	Route::resource('vendedor', 'VendedorController', ['only' => ['index','create','store']]);
 	Route::resource('comprador', 'CompradorController', ['only' => ['index']]);
 });
 Route::resource('marketplace', 'ProductoController', ['only' => ['index','create','store','show','update','destroy']]);
@@ -362,6 +362,7 @@ Route::get('laconversa', array('as' => 'laconversa', 'uses' => 'EnLaConversaCont
 Route::get('breadcrumb', ['as' => 'breadcrumb', 'uses' => 'HomeController@breadcrumb']);
 Route::get('terminos', ['as' => 'terminos', 'uses' => 'HomeController@terminos']);
 Route::get('privacidad', ['as' => 'privacidad', 'uses' => 'HomeController@privacidad']);
+Route::get('politica-ventas', ['as' => 'politica-ventas', 'uses' => 'HomeController@politicaventas']);
 
 Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 {	
