@@ -60,7 +60,6 @@ app || (app = {});
         */
         render: function(){
             //
-            // this.setElement( this.el );
         },
 
         /**
