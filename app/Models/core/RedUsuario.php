@@ -150,9 +150,9 @@ class RedUsuario extends Model {
    	public static function invitationFriendship($user)
    	{
 		// Verify User Network
-		$dataUserNetwork = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
+		$dataUserNetwork = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->first();
 		if ($dataUserNetwork instanceof RedUsuario ) {
-			RedUsuario::where('seg_codigo_usuario', $dataUserNetwork->seg_codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)
+			RedUsuario::where('seg_codigo_usuario', $dataUserNetwork->seg_codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())
 			->update(['codigo_estado' => Estado::getState('active')]);
 		}else{
 
@@ -197,14 +197,15 @@ class RedUsuario extends Model {
 			App::abort(403);
 		}
 
-		$invitation_user = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', $seg_user->codigo_usuario)->first();
+		$invitation_user = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', $seg_user->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->first();
 		if($invitation_user instanceof RedUsuario) {
 
-			$answer_user = RedUsuario::where('codigo_usuario', $user->codigo_usuario)->where('seg_codigo_usuario', $seg_user->codigo_usuario)->first();
+			$answer_user = RedUsuario::where('codigo_usuario', $user->codigo_usuario)->where('seg_codigo_usuario', $seg_user->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->first();
 			if($answer_user instanceof RedUsuario) {
 				DB::statement("UPDATE core.red_usuario SET codigo_estado = ".Estado::getState('active')."
-					WHERE (codigo_usuario = {$user->codigo_usuario} AND seg_codigo_usuario = {$seg_user->codigo_usuario}) OR 
-					(codigo_usuario = {$seg_user->codigo_usuario} AND seg_codigo_usuario = {$user->codigo_usuario})");
+					WHERE 	( (codigo_usuario = {$user->codigo_usuario} AND seg_codigo_usuario = {$seg_user->codigo_usuario}) OR 
+							(codigo_usuario = {$seg_user->codigo_usuario} AND seg_codigo_usuario = {$user->codigo_usuario}) )
+					AND codigo_institucion = ".RegistroSesion::getInstitution());
 			}else{
 
 				$answer_user = new RedUsuario;
@@ -217,7 +218,7 @@ class RedUsuario extends Model {
 				$answer_user->save();
 
 				DB::statement("UPDATE core.red_usuario SET codigo_estado = ".Estado::getState('active')."
-					WHERE (codigo_usuario = {$seg_user->codigo_usuario} AND seg_codigo_usuario = {$user->codigo_usuario})");
+					WHERE codigo_usuario = {$seg_user->codigo_usuario} AND seg_codigo_usuario = {$user->codigo_usuario} AND codigo_institucion = ".RegistroSesion::getInstitution());
 			}
 		}
    	}
@@ -225,7 +226,8 @@ class RedUsuario extends Model {
    	public static function cancelFriendship($user){
    		// Set removed network
 		DB::statement("UPDATE core.red_usuario SET codigo_estado = ".Estado::getState('removed')."
-			WHERE (codigo_usuario = ".Auth::user()->codigo_usuario." AND seg_codigo_usuario = {$user->codigo_usuario}) OR 
-					(codigo_usuario = {$user->codigo_usuario} AND seg_codigo_usuario = ".Auth::user()->codigo_usuario.")");
+			WHERE ( (codigo_usuario = ".Auth::user()->codigo_usuario." AND seg_codigo_usuario = {$user->codigo_usuario}) OR 
+				  (codigo_usuario = {$user->codigo_usuario} AND seg_codigo_usuario = ".Auth::user()->codigo_usuario.") )
+			AND codigo_institucion = ".RegistroSesion::getInstitution());
    	}
 }

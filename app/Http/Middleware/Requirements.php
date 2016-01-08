@@ -5,7 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Contracts\Auth\Guard;
 
-use App\Modulo;
+use App\Modulo, App\RegistroSesion;
 
 class Requirements
 {
@@ -48,7 +48,7 @@ class Requirements
     public function handle($request, Closure $next)
     {
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
-            $requirements = session('_requirements');
+            $requirements = RegistroSesion::entrySteps();
             if($requirements->count()) {
                 foreach ($requirements as $requirement) {
                     switch ($requirement->codigo_modulo) {
