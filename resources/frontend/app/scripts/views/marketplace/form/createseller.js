@@ -13,8 +13,9 @@ app || (app = {});
 
         el: '#marketplace-content',
         template: _.template( ($('#marketplace-create-seller-tpl').html() || '') ),
+        formCreate: '#form-create-seller',
         events:{
-            'click .add-seller': 'onStoreQuery'
+            'submit #form-create-seller': 'onStoreQuery',
         },
 
         /**
@@ -41,7 +42,12 @@ app || (app = {});
             this.$el.html( this.template(attributes) );
 
             // Initialize attributes
-            this.$formCreate = this.$('#form-create-seller');
+            this.$formCreate = $('#form-create-seller');
+
+            // trigger libraries
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+            }
 
             return this;
         },
@@ -57,19 +63,18 @@ app || (app = {});
         /*
         * Post seller with Jquery
         */
-        onStoreQuery: function(){
+        onStoreQuery: function(e){
+            e.preventDefault();
             
             var _this = this; 
             $.ajax({
                 type: "POST",
                 url: window.Misc.urlFull( Route.route('marketplace.vendedor.store') ),
                 data: $('#form-create-seller').serialize(),
-                dataType: "html",
-                success: function (resp ) {
-
-                    var data = JSON.parse(resp);
+                dataType: "json",
+                success: function (data ) {
                     // response success or error
-                    var text = data.success ? 'Ahora eres un vendedor de la plataforma' : data.errors,
+                    var text = data.success ? '' : data.errors,
                     type = data.success ? 'success' : 'alert';
 
                     if( _.isObject( data.errors ) ){
@@ -94,18 +99,19 @@ app || (app = {});
                     window.Misc.removeSpinner({
                         'wrap': _this.$el,
                         'direct': false,
-                        'callback': (function (conf, resp, $formReset) {
+                        'callback': (function (conf, resp) {
                             return function () {
-                                window.Misc.showAlertBox( conf );
-                                if( resp.success ){
+                                if(!resp.success){
+                                    window.Misc.showAlertBox( conf );
+                                }else{
                                     url = document.url + Route.route("marketplace.create");
                                     return window.Misc.redirect(url);
                                 }
                             }
-                        })(_this.configAlert, data, _this.$formCreate)
+                        })(_this.configAlert, data) 
                     });
                 }
-            });  
+            });
         }
    });
 
