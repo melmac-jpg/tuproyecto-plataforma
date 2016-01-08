@@ -997,7 +997,7 @@
 								</span>
 							</li>
 							<li>
-								<p class="block-text-xmedium light-text clean-bottom"><%- lastcomment %></p>
+								<p class="block-text-xmedium light-text clean-bottom"><%- window.Misc.maxLen(lastcomment, 25) %></p>
 							</li>
 						</ul>
 					</a>
@@ -1067,7 +1067,8 @@
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-discussion') ) !!}
 			<div class="row collapse">
 				<div class="small-11 columns">
-					<textarea name="texto_comentario_discucion" placeholder="Escribe un mensaje" rows="1" class="wysiwyg-commentdiscussion" required="required" autofocus></textarea>
+					{{-- <textarea name="texto_comentario_discucion" placeholder="Escribe un mensaje" rows="1" class="wysiwyg-commentdiscussion" required="required" autofocus></textarea> --}}
+					<input type="text" name="texto_comentario_discucion" value="" placeholder="Escribe un mensaje" autofocus required="required" class="wysiwyg-commentdiscussion">
 				</div>
 				<div class="small-1 columns">
 					<button class="postfix" type="submit"><i class="mdi mdi-send mdi-24"></i></button>
@@ -1094,7 +1095,7 @@
 				<p class="text-description-message"><%- texto_comentario %></p>
 				<span class="text-xsm light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMM D, h:mm a") %></span>
 				<% if(owner){ %>
-					<a class="options-message right" data-dropdown="drop-message-opts-<%- id_comentario %>" aria-controls="drop-message-opts-<%- id_comentario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+					<a class="options-message right" data-dropdown="drop-message-opts-<%- id_comentario %>" aria-controls="drop-message-opts-<%- id_comentario %>" data-options="align:left"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 					<ul id="drop-message-opts-<%- id_comentario %>" data-dropdown-content class="friendship-dropdown radius no-arrow" aria-hidden="true">
 						<li>
 							<a href="#" title="Eliminar mensaje" class="on-remove-comment">

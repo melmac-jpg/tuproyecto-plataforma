@@ -70,6 +70,7 @@ app || (app = {});
         */
         onHide: function (e) {
             e.preventDefault();
+
             this.confirmHide.render();
         },
 
@@ -78,6 +79,7 @@ app || (app = {});
         */
         remove: function(){
             var _this = this;
+
             this.$el.fadeOut('normal', function (){
                 _this.$el.remove();
             });
@@ -94,7 +96,7 @@ app || (app = {});
         /**
         * response of the server
         */
-        responseServer: function (model, resp, opts) {
+        responseServer: function (target, resp, opts) {
 
             var $formComment = this.$el.parents('#user-discussion-message-wrap').find('#form-comment-discussion');
 
@@ -138,20 +140,6 @@ app || (app = {});
                     }
                 })(this.configAlert, resp, $formComment)
             });
-        },
-
-        /**
-        * view messages user
-        */
-        onMessages: function (e) {
-            e.preventDefault();
-
-            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.modeluser.get('nickname_usuario'), tab: 'mensajes', 'user': this.model.get('emisor') ? this.model.get('nickname_usuario_receptor') : this.model.get('nickname_usuario_emisor') }), {trigger: false} );
-
-            this.$wrapperPosts.html( this.userMessageView.render().el );
-
-            if( typeof window.initComponent.configScrollbar == 'function' )
-                window.initComponent.configScrollbar();
         }
     });
 

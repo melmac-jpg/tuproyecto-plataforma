@@ -23,6 +23,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts){
+
             _.bindAll(this, 'onLoadMore');
 
             // Extend options parameters
@@ -39,13 +40,27 @@ app || (app = {});
             // Events Listener
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
-            this.listenTo( this.collection, 'store', this.storeOne );
             this.listenTo( this.collection, 'request', this.loadSpinner);
             this.listenTo( this.collection, 'sync', this.responseServer);
-            this.listenTo( this.collection, 'update', this.render);
+            this.listenTo( this.collection, 'all', this.render);
+            this.on('store', this.storeOne);
             this.on('getdata', this.getFirstData);
 
+            // listening scrolltop event
+            this.$el.off('ps-y-reach-start');
             this.$el.on('ps-y-reach-start', this.onLoadMore);
+
+            // sorting collection
+            this.collection.state.pageSize = 5;
+            this.collection.setSorting('id_comentario', '1');
+        },
+
+        /*
+        * Render View Element
+        */
+        render: function(){
+            //
+            // this.setElement( this.el );
         },
 
         /**
@@ -66,14 +81,6 @@ app || (app = {});
             this.pageOld = this.collection.state.currentPage;
         },
 
-        /*
-        * Render View Element
-        */
-        render: function(){
-
-            //
-        },
-
         /**
         * Render view comment by model
         * @param Object commentDiscussionModel Model instance
@@ -82,18 +89,21 @@ app || (app = {});
 
             var view = new app.UserMessageItemView( {model: commentDiscussionModel} );
 
-            // console.log( 'isNew::', commentDiscussionModel.isNew() );
             if( commentDiscussionModel.isNew() ){
                 this.$el.append( view.render().el );
             }else{
                 this.$el.prepend( view.render().el );
             }
 
-            // if already finish to the end
-            if( this.collection.length == (this.collection.indexOf(commentDiscussionModel)+1) ) {
-                this.trigger('readyContent', this.el);
+            // reload plugins
+            if( _.has($.fn, 'foundation') ){
+                $(document).foundation('dropdown', 'reflow');
             }
 
+            // if already finish to the end
+            if( this.collection.length == (this.collection.indexOf(commentDiscussionModel)+1) && this.collection.state.firstPage == this.collection.state.currentPage ) {
+                this.trigger('readyContent', this.el);
+            }
         },
 
         /**
@@ -121,10 +131,8 @@ app || (app = {});
 
             if( target instanceof Backbone.Collection ){
                 this.$spinnerComments.prependTo( this.$el );
-            }else{
-                this.$spinnerComments.appendTo( this.$el );
+                window.Misc.setSpinner( this.$spinnerComments );
             }
-            window.Misc.setSpinner( this.$spinnerComments );
         },
 
         /**
