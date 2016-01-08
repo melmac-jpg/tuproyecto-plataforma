@@ -34,7 +34,6 @@ app || (app = {});
 
             // Initialize Attributes
             var attributes = this.tab;
-            console.log('attributes:: ', attributes );
             this.$el.html( this.template(attributes) );
             
             // Intance and get Data of MarketPlace Trending list view
