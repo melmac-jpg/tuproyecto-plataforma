@@ -20,6 +20,7 @@ class TerminosCondiciones extends Model {
     	switch ($type) :
 		    case 'terms': return 1;
 		    case 'privacy': return 2;
+		    case 'sales': return 3;
 			default: return 'Not event identified';
 		endswitch;
     }

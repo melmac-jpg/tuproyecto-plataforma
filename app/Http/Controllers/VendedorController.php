@@ -7,6 +7,10 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
+use DB, Log, Auth, Lang;
+
+use App\Usuario, App\TerminosCondiciones, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\AceptacionTerminos;
+
 class VendedorController extends Controller
 {
 
@@ -47,7 +51,40 @@ class VendedorController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        if ($request->ajax()) {
+            DB::beginTransaction();
+            try {
+
+                // Set phone and cellphone 
+                Usuario::where('codigo_usuario', Auth::user()->codigo_usuario )
+                        ->update(['telefono_usuario' => $request->telefono_usuario, 'movil_usuario' => $request->movil_usuario]);
+
+                $userInstitution = UsuarioInstitucion::where('codigo_usuario', '=',  Auth::user()->codigo_usuario )->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first();
+
+                // Terms and sales policies 
+                $terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('sales'));
+                if($terms instanceof TerminosCondiciones) {
+                    $acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)->where('codigo_version_terminos', $terms->codigo_version_terminos)->first();
+                    if(!$acceptanceTerms instanceof AceptacionTerminos) {
+                        $acceptanceTerms = new AceptacionTerminos();
+                        $acceptanceTerms->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
+                        $acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
+                        $acceptanceTerms->codigo_estado = Estado::getState('active');
+                        $acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+                        $acceptanceTerms->save();
+                    }
+                }
+
+                // Commit Transaction
+                DB::commit();
+                return response()->json(['success' => true]);
+            }catch(\Exception $e){
+                DB::rollback();
+                Log::error($e->getMessage());
+                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+            }
+        }
+        abort(404);
     }
 
     /**
