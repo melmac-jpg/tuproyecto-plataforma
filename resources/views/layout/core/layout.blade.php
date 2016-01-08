@@ -100,11 +100,11 @@
 			</section>
 
 			{{-- Footer Site --}}
-			@if( !in_array(Request::segment(1), ['login', 'register']) )
+			{{-- @if( !in_array(Request::segment(1), ['login', 'register']) )
 			<footer id="footer-wrap">
 				@include('layout.core.footer')
 			</footer>
-			@endif
+			@endif  --}}
 
 			<a class="exit-off-canvas"></a>
 
