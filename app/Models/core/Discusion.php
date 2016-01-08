@@ -136,8 +136,11 @@ class Discusion extends Model
 		$query-> where('comentario_discucion.codigo_estado', Estado::getState('active'));
 		$query-> where('comentario_discucion.codigo_discucion', $discussion);
 
-   		$query->orderBy('comentario.fecha_comentario','desc');
-   		$query->orderBy('comentario.hora_comentario','desc');
+		if(Input::has('sort_by')){
+   			$query->orderBy( Input::get('sort_by') == 'id_comentario' ? 'codigo_comentario' : Input::get('sort_by'), Input::has('order') ? Input::get('order'): 'asc');
+		}
+		$query->orderBy('comentario.fecha_comentario','asc');
+		$query->orderBy('comentario.hora_comentario','asc');
 
 		// Get total posts
 		$total_entries = $query->get()->count();

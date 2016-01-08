@@ -11,7 +11,6 @@ app || (app = {});
 
     app.UserMessageView = Backbone.View.extend({
 
-        el: '#user-discussion-message-wrap',
         template: _.template( ($('#discussion-message-user-tpl').html() || '') ),
         events: {
             'submit #form-comment-discussion': 'onStoreComment'
@@ -25,6 +24,8 @@ app || (app = {});
         */
         initialize : function(opts){
 
+            // this.setElement( this.el );
+
             // Extend options parameters
             if( _.isObject(opts.parameters) ){
                 _.extend(this.parameters, opts.parameters);
@@ -32,7 +33,6 @@ app || (app = {});
 
             //Init Attributes
             this.collectionComments = new window.app.DiscussionCommentsList();
-            this.$wrapperPosts = $('#textarea-post-discussion');
             this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
 
             this.$modalBase = $('#modal-base-tp');
@@ -46,15 +46,12 @@ app || (app = {});
 
             // Events Listener
             this.listenTo( this.model, "change", this.render );
-            this.listenTo( this.model, 'sync', this.responseServer );
         },
 
         /*
         * Render View Element
         */
         render: function () {
-
-            this.setElement( this.el );
 
             var _this = this,
                 attributes = this.model.toJSON();
@@ -102,54 +99,14 @@ app || (app = {});
         */
         loadSpinner: function () {
 
-            window.Misc.setSpinner( this.$el );
+            // window.Misc.setSpinner( this.$el );
         },
 
         /**
         * response of the server
         */
         responseServer: function (target, resp, opts) {
-
             // response success or error
-            var text = !resp.success ? resp.errors: '',
-                type = resp.success ? 'success' : 'alert';
-
-
-            if( _.isObject(resp.errors) ){
-
-                var listError = '<ul>';
-
-                $.each(resp.errors, function(field, item) {
-                     listError += '<li>'+ item[0] +'</li>';
-                });
-                listError += '</ul>';
-
-                text = listError;
-            }
-
-            var config = {
-                'text': text,
-                'type': type
-            };
-            _.extend( this.configAlert, config );
-
-            //complete proccess
-            window.Misc.removeSpinner({
-                'wrap': this.$wrapperPosts,
-                'direct': false,
-                'callback': (function (conf, re, $wrap) {
-                    return function () {
-                        $wrap.find('#spinner-load-posts').remove();
-
-                        if( !re.success )
-                            window.Misc.showAlertBox( conf );
-
-                        if( re.success ){
-                            $wrap.find('#spinner-load-posts').remove();
-                        }
-                    }
-                })(this.configAlert, resp, this.$wrapperPosts)
-            });
         },
 
         /**
@@ -165,7 +122,7 @@ app || (app = {});
             data.texto_comentario_discucion = window.Misc.urlWrapLink(data.texto_comentario_discucion);
 
             // to save new message
-            this.collectionComments.trigger('store', data, e.target);
+            this.viewComments.trigger('store', data, e.target);
         }
     });
 

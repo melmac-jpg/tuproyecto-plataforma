@@ -32,7 +32,7 @@ app || (app = {});
             }
 
             //Init Attributes
-            this.userMessageView = new app.UserMessageView({ model:this.model });
+            // verify if already exist the view
             this.$modalBase = $('#modal-base-tp');
             this.modeluser = this.parameters['usermodel'];
 
@@ -54,21 +54,14 @@ app || (app = {});
         render: function () {
 
             var attributes = this.model.toJSON();
-
             attributes.nickname_usuario = this.modeluser.get('nickname_usuario');
 
             this.$el.html( this.template(attributes) )
 
-            this.$containerMore = this.$('.container-more');
+            // user discussion
+            this.nicknameDiscussion = this.model.get('emisor') ? this.model.get('nickname_usuario_receptor') : this.model.get('nickname_usuario_emisor');
 
-            // link show more
-            window.Misc.showMore({'container': this.$containerMore, 'maxlen': 300});
-
-            
-            this.userEmisor = this.model.get('emisor') ? this.model.get('nickname_usuario_receptor') : this.model.get('nickname_usuario_emisor');
-
-            console.log( this.userEmisor, this.parameters.userDiscussion );
-            if( this.userEmisor == this.parameters.userDiscussion ) {
+            if( this.nicknameDiscussion == this.parameters.userDiscussion ) {
                 this.renderMessages();
             }
 
@@ -116,13 +109,12 @@ app || (app = {});
         * render messages views
         */
         renderMessages: function () {
-            // verify if already exist the view
-            // if ( this.userMessageView instanceof Backbone.View ){
-            //     this.userMessageView.stopListening();
-            //     this.userMessageView.undelegateEvents();
-            // }
 
-            this.userMessageView.render();
+            if ( this.userMessageView instanceof Backbone.View ) this.userMessageView.remove();
+
+            this.userMessageView = new app.UserMessageView({ model:this.model });
+
+            $('#user-discussion-message-wrap').html( this.userMessageView.render().el );
             this.userMessageView.ready();
         }
     });
