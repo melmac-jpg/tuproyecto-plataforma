@@ -11,6 +11,9 @@ app || (app = {});
 
     app.DiscussionCommentModel = Backbone.Model.extend({
 
+        urlRoot: function () {
+            return window.Misc.urlFull( Route.route('discusion.comentario.index') );
+        },
         idAttribute: 'codigo_comentario',
         defaults: {
             'codigo_discucion': 0,
@@ -26,7 +29,14 @@ app || (app = {});
             'segundo_apellido_usuario': '',
             'owner': false,
             'id_comentario': 0
-        }
+        },
+
+        /**
+        * Constructor Method
+        */
+        initialize: function(attrs, opts){
+
+        },
     });
 
 })(this, this.document);
