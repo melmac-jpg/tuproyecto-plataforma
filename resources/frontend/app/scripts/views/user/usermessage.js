@@ -80,6 +80,13 @@ app || (app = {});
         * run when
         */
         ready: function () {
+
+            // reload plugins
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+            }
+
+            // initialize functions
             if( typeof window.initComponent.configScrollbar == 'function' )
                 window.initComponent.configScrollbar();
         },

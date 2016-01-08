@@ -34,6 +34,7 @@ app || (app = {});
             //Init Attributes
             this.pageOld = this.collection.state.currentPage;
             this.$postsWrap = this.$('#user-message-wrap');
+            this.$contentDiscussions = this.$('#content-users-message');
             this.$noResults = this.$('.no-results-filter');
             this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
 
@@ -46,8 +47,8 @@ app || (app = {});
             this.on('getdata', this.getFirstData);
 
             // listening scrolltop event
-            this.$postsWrap.off('ps-y-reach-end');
-            this.$postsWrap.on('ps-y-reach-end', this.onLoadMore);
+            this.$contentDiscussions.off('ps-y-reach-end');
+            this.$contentDiscussions.on('ps-y-reach-end', this.onLoadMore);
 
             this.trigger('getdata');
         },
@@ -148,7 +149,7 @@ app || (app = {});
 
             var _this = this;
 
-            if ( this.$postsWrap.scrollTop() <= 0 ) {
+            if ( this.$contentDiscussions.scrollTop() <= 0 ) {
 
                 // when scroll to bottom of the page
                 if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
