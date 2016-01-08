@@ -14,26 +14,21 @@ app || (app = {});
         el: '#marketplace-content',
         template: _.template( ($('#marketplace-create-seller-tpl').html() || '') ),
         events:{
-           // 
+            'click .add-seller': 'onStoreQuery'
         },
 
         /**
         * Constructor Method
         */
         initialize : function(){
+
             //Init Attributes
-           
             this.configAlert = {
-                'wrapper': '#main-wrap',
+                'wrapper': this.$el,
                 'closeTime': 6000,
                 'speedOpen': 500,
                 'speedClose': 500
             };
-
-            //Events Listener
-            // this.listenTo( this.model, 'change:codigo_asesoria', this.fetchOne );
-            // this.listenTo( this.model, 'sync', this.responseServer );
-            // this.listenTo( this.model, 'request', this.loadSpinner );
         },
 
         /*
@@ -48,35 +43,7 @@ app || (app = {});
             // Initialize attributes
             this.$formCreate = this.$('#form-create-seller');
 
-            // trigger libraries
-            if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
-            }
-
-            // trigger functions
-            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
-                window.initComponent.chosenTrigger();
-
             return this;
-        },
-
-        /**
-        * fetch category of the foro theme and reload on collection view
-        * @param Object forumModel model instance
-        * @param Object options object hash
-        */
-        fetchOne: function (adviceModel) {
-            // 
-        },
-
-        /**
-        * Event Create Forum Post
-        */
-        onStore: function (e) {
-            e.preventDefault();
-
-            var data = window.Misc.formToJson( e.target );
-            this.model.save( data, {patch:true, wait:true} );
         },
 
         /**
@@ -87,54 +54,58 @@ app || (app = {});
             window.Misc.setSpinner( this.$el );
         },
 
-        /**
-        * response of the server
+        /*
+        * Post seller with Jquery
         */
-        responseServer: function ( model, resp, opts ) {
+        onStoreQuery: function(){
+            
+            var _this = this; 
+            $.ajax({
+                type: "POST",
+                url: window.Misc.urlFull( Route.route('marketplace.vendedor.store') ),
+                data: $('#form-create-seller').serialize(),
+                dataType: "html",
+                success: function (resp ) {
 
-            // response success or error
-            var text = resp.success ? 'La pregunta se creo en mentoria.' : resp.errors,
-                type = resp.success ? 'success' : 'alert';
+                    var data = JSON.parse(resp);
+                    // response success or error
+                    var text = data.success ? 'Ahora eres un vendedor de la plataforma' : data.errors,
+                    type = data.success ? 'success' : 'alert';
 
+                    if( _.isObject( data.errors ) ){
 
-            if( _.isObject( resp.errors ) ){
+                        var listError = '<ul>';
 
-                var listError = '<ul>';
+                        $.each(data.errors, function(field, item) {
+                             listError += '<li>'+ item[0] +'</li>';
+                        });
+                        listError += '</ul>';
 
-                $.each(resp.errors, function(field, item) {
-                     listError += '<li>'+ item[0] +'</li>';
-                });
-                listError += '</ul>';
-
-                text = listError;
-            }
-
-            var config = {
-                'text': text,
-                'type': type
-            };
-            _.extend( this.configAlert, config );
-
-            //complete proccess
-            window.Misc.removeSpinner({
-                'wrap': this.$el,
-                'direct': false,
-                'callback': (function (conf, re, $formReset) {
-                    return function () {
-
-                        window.Misc.showAlertBox( conf );
-                        if( re.success ){
-
-                            $formReset[0].reset()
-                            $formReset.find('.chosen-select')
-                                      .trigger("chosen:updated");
-                        }
+                        text = listError;
                     }
-                })(this.configAlert, resp, this.$formCreate)
-            });
 
-            //if success response is true, the model is clean
-            if( resp.success ) this.model.clear( {silent: true} );
+                    var config = {
+                        'text': text,
+                        'type': type 
+                    };
+                    _.extend( _this.configAlert, config );
+
+                    // complete proccess
+                    window.Misc.removeSpinner({
+                        'wrap': _this.$el,
+                        'direct': false,
+                        'callback': (function (conf, resp, $formReset) {
+                            return function () {
+                                window.Misc.showAlertBox( conf );
+                                if( resp.success ){
+                                    url = document.url + Route.route("marketplace.create");
+                                    return window.Misc.redirect(url);
+                                }
+                            }
+                        })(_this.configAlert, data, _this.$formCreate)
+                    });
+                }
+            });  
         }
    });
 

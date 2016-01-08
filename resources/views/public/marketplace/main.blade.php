@@ -197,7 +197,7 @@
 			<div class="content-data-list h-hollow-top">
 				<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Crear Vendedor
 				</h6>
-				<div class="small-12 tablet-6 tablet-centered columns">
+				<div class="small-12 tablet-9 tablet-centered columns">
 					<section id="mentoring-wrapper">
 						<section id="mentoring-content" class="mentoring-content">
 							<div id="container-sections-mentoring">
