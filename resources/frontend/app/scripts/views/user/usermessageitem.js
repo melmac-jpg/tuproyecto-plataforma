@@ -70,7 +70,6 @@ app || (app = {});
         */
         onHide: function (e) {
             e.preventDefault();
-
             this.confirmHide.render();
         },
 
