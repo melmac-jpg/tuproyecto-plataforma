@@ -109,6 +109,18 @@ $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
 }
 
 .textarea-post-discussion {
+
+	@include editor-post(
+		$padding: rem-calc(15 0 10),
+		$separator: rem-calc(15),
+		$bgcolor: $white
+	);
+
+	@include box-shadow(none);
+	border-bottom: 1px solid $hr-border-color;
+}
+
+.textarea-post-message {
 	@include editor-post(
 		$padding: rem-calc(10 12),
 		$separator: 0,
@@ -117,11 +129,22 @@ $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
 	
 	textarea, input[type="text"] {
 		position: relative;
+		border-color: transparent;
+		border: none;
+		@include box-shadow( none );
+		margin: 0px;
+		min-height: rem-calc(36);
 		padding: rem-calc(0 10);
-		@include border-radius(8px);
+		@include border-radius(6px);
 		background-color: $silver;
-		height: 1px;
+		height: 25px;
 		line-height: 2.5;
+
+		&[aria-invalid*="true"]{
+      margin: {
+        bottom: 0;
+      }
+    }
 
 		&:hover, &:focus {
 			background-color: $silver;

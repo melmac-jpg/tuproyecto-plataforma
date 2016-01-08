@@ -224,10 +224,13 @@ app || (app = {});
                         });
 
                         // instance of user messages view
-                        this.userMessageListView = new app.UserMessageListView({
+                        this.userDiscussionListView = new app.UserDiscussionListView({
                             el: this.$wrapperUserMessage,
                             collection: this.userDiscussionList,
-                            model: this.model
+                            model: this.model,
+                            parameters: {
+                                'userDiscussion': this.parameters.dataFilter['user']
+                            }
                         });
                     }
                 }

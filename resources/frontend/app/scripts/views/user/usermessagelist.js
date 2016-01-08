@@ -11,80 +11,117 @@ app || (app = {});
 
     app.UserMessageListView = Backbone.View.extend({
 
-        el: '#user-messages',
+        className: 'comments-discussion-list',
         events: {
-            // 
+        },
+        parameters: {
+           'codigo_discucion': '',
+           dataFilter: {}
         },
 
         /**
         * Constructor Method
         */
-        initialize : function(){
+        initialize : function(opts){
+
             _.bindAll(this, 'onLoadMore');
 
-            // Reset filters
-            this.dataFilter = {};
+            // Extend options parameters
+            if( opts !== undefined && _.isObject(opts.parameters) ){
+                this.parameters = $.extend({}, this.parameters, opts.parameters);
+            }
+
+            var _this = this;
 
             //Init Attributes
-            this.$postsWrap = this.$('#user-message-wrap');
-            // this.$formFilters = this.$('#form-conctacts-filter');
-            this.$noResults = this.$('.no-results-filter');
-            this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
-            
+            this.$spinnerComments = $('<div>').attr('id','spinner-load-comments');
+            this.pageOld = this.collection.state.currentPage;
+
             // Events Listener
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
             this.listenTo( this.collection, 'request', this.loadSpinner);
             this.listenTo( this.collection, 'sync', this.responseServer);
             this.listenTo( this.collection, 'all', this.render);
+            this.on('store', this.storeOne);
             this.on('getdata', this.getFirstData);
 
-            $( window ).on("scroll", this.onLoadMore);
+            // listening scrolltop event
+            this.$el.off('ps-y-reach-start');
+            this.$el.on('ps-y-reach-start', this.onLoadMore);
 
-            this.trigger('getdata');
+            // sorting collection
+            this.collection.state.pageSize = 5;
+            this.collection.setSorting('id_comentario', '1');
         },
 
         /*
         * Render View Element
         */
         render: function(){
-
-            if( this.collection.length )
-                this.$noResults.css('display', 'none');
+            //
+            // this.setElement( this.el );
         },
 
         /**
-        * on filter contacts
+        * get firsts data
+        * @param Object dataFilter
         */
-        onFilterContacts: function (e) {
-            e.preventDefault();
+        getFirstData: function (dataFilter, replace) {
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
 
-            var dataFilter = window.Misc.formToJson(this.$formFilters);
-            this.getFirstData(dataFilter);
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+
+            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+            this.pageOld = this.collection.state.currentPage;
         },
 
         /**
         * Render view comment by model
-        * @param Object userNetworkModel Model instance
+        * @param Object commentDiscussionModel Model instance
         */
-        addOne: function (userDiscusionModel) {
+        addOne: function (commentDiscussionModel) {
 
-            var view = new app.UserMessageItemView({
-                model: userDiscusionModel,
-                parameters: {
-                'usermodel': this.model
-                }
-            });
-            this.$postsWrap.append( view.render().el );
+            var view = new app.UserMessageItemView( {model: commentDiscussionModel} );
+
+            if( commentDiscussionModel.isNew() ){
+                this.$el.append( view.render().el );
+            }else{
+                this.$el.prepend( view.render().el );
+            }
+
+            // reload plugins
+            if( _.has($.fn, 'foundation') ){
+                $(document).foundation('dropdown', 'reflow');
+            }
+
+            // if already finish to the end
+            if( this.collection.length == (this.collection.indexOf(commentDiscussionModel)+1) && this.collection.state.firstPage == this.collection.state.currentPage ) {
+                this.trigger('readyContent', this.el);
+            }
         },
 
         /**
         * Render all view comment of the collection
         */
         addAll: function () {
-            
-            this.$postsWrap.html('');
+            this.$el.html('');
             this.collection.forEach( this.addOne, this );
+        },
+
+        /**
+        * stores a forum comment
+        * @param form element
+        */
+        storeOne: function ( data, form ) {
+
+            this.collection.create( data, {patch:true, wait:false} );
+            $(form).find(':submit').addClass('disabled');
         },
 
         /**
@@ -92,14 +129,10 @@ app || (app = {});
         */
         loadSpinner: function ( target, xhr, opts ) {
 
-            this.$noResults.css('display', 'none');
-
-            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
-                this.$spinnerPosts.appendTo( this.$postsWrap );
-            }else{
-                this.$spinnerPosts.prependTo( this.$postsWrap );
+            if( target instanceof Backbone.Collection ){
+                this.$spinnerComments.prependTo( this.$el );
+                window.Misc.setSpinner( this.$spinnerComments );
             }
-            window.Misc.setSpinner( this.$spinnerPosts );
         },
 
         /**
@@ -107,52 +140,31 @@ app || (app = {});
         */
         responseServer: function ( target, resp, opts ) {
 
-            if( !target.length )
-                this.$noResults.fadeIn('fast');
-
+            //complete process
             window.Misc.removeSpinner({
                 'wrap': this.$el,
                 'direct': false,
-                'callback': (function ($elSpinner) {
+                'callback': (function ($spinner) {
                     return function () {
-                        $elSpinner.remove();
+                        $spinner.remove();
                     };
-                })(this.$spinnerPosts)
+                })(this.$spinnerComments)
             });
-
-            window.Misc.removeSpinner({'wrap': this.$postsWrap})
-        },
-
-        /**
-        * get reset data
-        *
-        */
-        getFirstData: function  (dataFilter) {
-
-            _.extend(this.dataFilter, dataFilter);
-
-            this.collection.getFirstPage( {reset:true, data:this.dataFilter} );
-            this.pageOld = this.collection.state.currentPage;
         },
 
         /**
         * load more posts
         */
-        onLoadMore: function (e) {
-
-            e.preventDefault();
+        onLoadMore: function () {
             var _this = this;
 
-            var scrollHeight = $(document).height();
-            var scrollPosition = $(window).height() + $(window).scrollTop();
-
-            if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
+            if ( this.$el.scrollTop() <= 0 ) {
 
                 // when scroll to bottom of the page
                 if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
-                	
+
                     this.collection.getNextPage({
-                        data: this.dataFilter,
+                        data: this.parameters.dataFilter,
                         wait: true,
                         success: function (collection) {
                             _this.pageOld = collection.state.currentPage;

@@ -2,19 +2,11 @@
 
 namespace App;
 
-use Illuminate\Database\Eloquent\Model;
-use App\Models;
+use Zizaco\Entrust\EntrustRole;
 
-class Rol extends Model {
+use Config;
 
-	/**
-	 * The database table used by the model.
-	 *
-	 * @var string
-	 */
-    protected $table = 'seguridad.rol';
-
-   	protected $primaryKey = 'codigo_rol';
+class Rol extends EntrustRole {
 
 	public static function getRole($role) {
     	switch ($role) :
@@ -30,5 +22,16 @@ class Rol extends Model {
 		    case 'community': return 1;
 		    case 'platform': return 2;
 		endswitch;
+    }
+
+    /**
+     * Many-to-Many relations with the permission model.
+     * Named "perms" for backwards compatibility. Also because "perms" is short and sweet.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function perms()
+    {
+        return $this->belongsToMany(Config::get('entrust.permission'), Config::get('entrust.permission_role_table'), 'role_id', 'permission_id');
     }
 }

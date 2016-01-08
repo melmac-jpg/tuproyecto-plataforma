@@ -11,7 +11,7 @@ app || (app = {});
 
     app.MarketPlaceCreateSellerView = Backbone.View.extend({
 
-        el: '#marketplace-list',
+        el: '#marketplace-content',
         template: _.template( ($('#marketplace-create-seller-tpl').html() || '') ),
         events:{
            // 

@@ -8,7 +8,7 @@ use Request, Response, Redirect, View, Auth, Input, App, DB, Log, Lang, URL;
 
 use TuProyecto;
 
-use App\Producto, App\Proyecto, App\Estado, App\ProductoEmprendimiento;
+use App\Producto, App\Proyecto, App\Estado, App\ProductoEmprendimiento, App\ClaseProducto, App\ProductoInstitucion, App\RegistroSesion;
 
 class ProductoController extends Controller {
 
@@ -51,8 +51,6 @@ class ProductoController extends Controller {
 	 */
 	public function store()
 	{
-
-		dd('entro al post', Input::all());
 		if (Request::ajax()) {
 		 	$data = Input::all();
 
@@ -73,18 +71,29 @@ class ProductoController extends Controller {
 
 				DB::beginTransaction();
 	        	try {
-					// Producto
+					// Product
 					$product->fill($data);
 					$product->codigo_estado = Estado::getState('active');
+					$product->codigo_clase_producto = ClaseProducto::getClassProduct('product');
 					$product->url_producto = $seo_url;
 		   			$product->save();
 
-		   			// Producto Emprendimiento
+		   			// Product Entrepeneur
 		   			$productEntrepreneur = new ProductoEmprendimiento();
 					$productEntrepreneur->codigo_producto = $product->codigo_producto;
 		   			$productEntrepreneur->codigo_proyecto = $project->codigo_proyecto;
 					$productEntrepreneur->codigo_estado = Estado::getState('active');
 		   			$productEntrepreneur->save();
+
+		   			//Prduuct Institution
+		   			$productInstitution = new ProductoInstitucion;
+		            $productInstitution->codigo_producto = $product->codigo_producto;
+		            $productInstitution->codigo_institucion = RegistroSesion::getInstitution();
+					$productInstitution->codigo_privacidad_contenido = Input::get('codigo_privacidad_producto');
+					$productInstitution->codigo_estado = Estado::getState('active');
+                    $productInstitution->fecha_producto_institucion = date('Y-m-d');
+                    $productInstitution->hora_producto_institucion = date('H:i:s');
+					$productInstitution->save();
 
 		   			// Prepare response
 					$response = Producto::buildProduct($product);

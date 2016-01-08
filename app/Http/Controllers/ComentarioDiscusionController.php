@@ -143,7 +143,7 @@ class ComentarioDiscusionController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+       //
     }
 
     /**
@@ -180,10 +180,10 @@ class ComentarioDiscusionController extends Controller
             if(in_array(Auth::user()->codigo_usuario, [$comment->codigo_usuario])) {
                 DB::beginTransaction();
                 try {
-                    
+
                     // Update Comment Discussion
                     ComentarioDiscusion::where('codigo_discucion', $discussion->codigo_discucion )->where('codigo_comentario', $comment->codigo_comentario)
-                        ->update(['codigo_estado' => Estado::getState('removed')]); 
+                        ->update(['codigo_estado' => Estado::getState('removed')]);
 
                     DB::commit();
                     return response()->json(['success' => true]);

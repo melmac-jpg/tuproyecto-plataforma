@@ -533,9 +533,9 @@
 							<li>
 								<a href="#" class="hide-friendship-user">Eliminar Contacto<i class="mdi mdi-account-remove mdi-24 vcenter"></i></a>
 							</li>
-							<!-- <li>
+							<li>
 								<a href="#" class="message-friendship-user">Enviar un Mensaje<i class="mdi mdi-email mdi-24 vcenter"></i></a>
-							</li> -->
+							</li>
 						</ul>
 					</li>
 				<% }else if(state_friendship == 'waiting_answer'){ %>
