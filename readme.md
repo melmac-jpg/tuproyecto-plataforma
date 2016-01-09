@@ -14,14 +14,27 @@ Laravel is accessible, yet powerful, providing powerful tools needed for large, 
 
 Documentation for the framework can be found on the [Laravel website](http://laravel.com/docs).
 
-## Contributing
+###Install
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](http://laravel.com/docs/contributions).
+	composer install
 
-## Security Vulnerabilities
+###Requirements
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell at taylor@laravel.com. All security vulnerabilities will be promptly addressed.
+	PHP >= 5.4.0
 
-### License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](http://opensource.org/licenses/MIT)
+###Requirements front-end
+
+	Tener instalado Ruby en su ultima versión junto con su gestor de paquetes gem,
+	installar sass con el comando por consola "gem install sass"; 
+	instalar la libreria de compass para sass con los comando "apt-get install ruby-dev", seguido "gem install compass".
+
+###Install(front-end)
+
+	1. descargar Node.js junto con su gestor de paquetes(npm).
+	2. ir a la ruta del directorio donde se clono o descargo el proyecto desde consola y ejecutar "npm install" (se instalaran todas las dependencias del proyecto).
+	3. installar bower de forma global, con el comando "npm isntall -g bower"
+	4. ejecutar desde la terminal en la ruta del proyecto "bower install" (se instala las dependencias para el front-end).
+	5. correr el proyecto con un servidor web en el directorio "tuproyecto-frontend/dist".
+	6. ejecutar desde la terminal "npm install -g grunt-cli" para instalar el gestor de paquetes
+	7. si desea realizar cambios a los archivos del proyecto ejecutar las tareas de Grunt.js primordialmente desde la terminal haciendo referencia a la ruta del proyecto con el comando "grunt". y modificar unicamente los archivos en el directorio "tuproyectoco-frontend/app".

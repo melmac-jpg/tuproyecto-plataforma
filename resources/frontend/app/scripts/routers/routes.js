@@ -36,7 +36,7 @@ app || (app = {});
             'blog(/:category)': 'getBlogMain',
             'marketplace/vendedor/create': 'getMarketPlaceSeller',
             'marketplace/create': 'getMarketPlaceCreateProduct',
-            'marketplace/:product': 'getProduct',
+            'marketplace/:product': 'getMarketPlaceProduct',
             'marketplace(/)': 'getMarketPlaceMain',
             'calendario/evento/:event': 'getEvent',
             'calendario(/evento)': 'getCalendarMain',
@@ -136,7 +136,6 @@ app || (app = {});
             this.basesArticleView = new app.BasesArticleView();
 
             /*MarketPlace Resources*/
-            this.basesMarketPlaceView = new app.BasesMarketPlaceView();
 
             /*Calendar events Resources*/
             this.calendarEventList = new app.EventList();
@@ -147,7 +146,7 @@ app || (app = {});
 
             //Events handlers
             this.on('route', this.checkSection );
-            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct', this.buildBreadcrumb );
+            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct', this.buildBreadcrumb );
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
@@ -707,8 +706,8 @@ app || (app = {});
         */
         getMarketPlaceMain: function () {
             
-            // Render view
-            this.basesMarketPlaceView.render();
+            // Render view marketplace base
+            this.marketPlaceBase();
         },
 
         /**
@@ -716,7 +715,7 @@ app || (app = {});
         * @param String theme
         * @param String show
         */
-        getProduct: function (product) {
+        getMarketPlaceProduct: function (product) {
 
             this.marketPlaceModel = new app.MarketPlaceModel();
             this.marketPlaceModel.idAttribute = 'url_producto';
@@ -737,29 +736,29 @@ app || (app = {});
         */
         getMarketPlaceSeller: function () {
 
-            // Instance create seller form for marketplace
-            if ( this.marketPlaceCreateSellerView instanceof Backbone.View ){
-                this.marketPlaceCreateSellerView.stopListening();
-                this.marketPlaceCreateSellerView.undelegateEvents();
-            }
-
-            this.marketPlaceCreateSellerView = new app.MarketPlaceCreateSellerView();
-            this.marketPlaceCreateSellerView.render();
+            // Render view marketplace base
+            this.marketPlaceBase();
         },
 
         /**
         * show create form product marketplace
         */
         getMarketPlaceCreateProduct: function () {
+            // 
+        },
 
-            // Instance create product form for marketplace 
-            if ( this.marketPlaceCreateProductView instanceof Backbone.View ){
-                this.marketPlaceCreateProductView.stopListening();
-                this.marketPlaceCreateProductView.undelegateEvents();
+        /**
+        * render marketplace base
+        */
+        marketPlaceBase:  function () {
+
+            if( this.baseMarketPlaceView instanceof Backbone.View ){
+                this.baseMarketPlaceView.stopListening();
+                this.baseMarketPlaceView.undelegateEvents();
             }
 
-            this.marketPlaceCreateProductView = new app.MarketPlaceCreateProductView();
-            this.marketPlaceCreateProductView.render();
+            this.baseMarketPlaceView = new app.BaseMarketPlaceView();
+            this.baseMarketPlaceView.render();
         },
 
         /**
