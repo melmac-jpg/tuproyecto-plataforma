@@ -56,18 +56,31 @@ class Producto extends BaseModel {
    	{
    		$products = [];
 		$query = Producto::query();
-		$query->select('producto.codigo_producto','nombre_producto','descripcion_producto','imagen_producto','url_producto','url_categoria_producto','precio_producto','producto.codigo_clase_producto', 'producto.codigo_categoria_producto', 'nombre_categoria_producto', 'producto.codigo_iva_producto','valor_iva_producto', 'codigo_privacidad_contenido');
+		$query->select('producto.codigo_producto', 'nombre_producto', 'imagen_producto', 'descripcion_producto', 'url_producto', 'url_categoria_producto','nombre_categoria_producto', 'contador_like','precio_producto','producto.codigo_clase_producto','nombre_categoria_producto','codigo_privacidad_contenido','producto.codigo_iva_producto','valor_iva_producto', 'nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','nombre_ciudad','nombre_pais','rol_usuario_institucion','profesion_usuario','nickname_usuario','imagen_usuario','producto.codigo_estado');
 
     	$query->join('core.clase_producto', 'producto.codigo_clase_producto', '=', 'clase_producto.codigo_clase_producto');
     	$query->join('core.categoria_producto', 'producto.codigo_categoria_producto', '=', 'categoria_producto.codigo_categoria_producto');
 
 		$query->leftJoin('core.iva_producto', 'producto.codigo_iva_producto', '=', 'iva_producto.codigo_iva_producto');
 
+		// User Product
+		$query->join('seguridad.usuario', 'producto.codigo_usuario', '=', 'usuario.codigo_usuario');
+
+		// City / Country
+		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
+		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+
 		$query->join('core.producto_institucion', function($join) {
        		$join->on('producto.codigo_producto', '=', 'producto_institucion.codigo_producto')
 				->where('producto_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('producto_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
+
+		$query->join('core.usuario_institucion as usuario_institucion', function($join) {
+			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+        });
+
 
 		$query->where('producto.codigo_estado', '=', Estado::getState('active'));
 
@@ -107,6 +120,18 @@ class Producto extends BaseModel {
 				$producto->codigo_privacidad_contenido = $product->codigo_privacidad_contenido;
 				$producto->codigo_categoria_producto = $product->codigo_categoria_producto;
 				$producto->codigo_iva_producto = $product->codigo_iva_producto;
+				$producto->codigo_estado = $product->codigo_estado;
+
+				$producto->nombre_usuario = $product->nombre_usuario;
+				$producto->primer_apellido_usuario = $product->primer_apellido_usuario;
+				$producto->segundo_apellido_usuario = $product->segundo_apellido_usuario;
+				$producto->imagen_usuario = $product->imagen_usuario;
+				$producto->nickname_usuario = $product->nickname_usuario;
+				$producto->profesion_usuario = $product->profesion_usuario;
+				$producto->nombre_ciudad = $product->nombre_ciudad;
+				$producto->nombre_pais = $product->nombre_pais;
+				$producto->rol_usuario_institucion = $product->rol_usuario_institucion;
+
 				$products[] = $producto;
 			}
 		}
@@ -124,16 +149,29 @@ class Producto extends BaseModel {
 	public static function getProductUrl($product)
 	{
 		$query = Producto::query();
-		$query->select('producto.codigo_producto', 'nombre_producto', 'imagen_producto', 'descripcion_producto', 'url_producto', 'url_categoria_producto','nombre_categoria_producto', 'contador_like','precio_producto','producto.codigo_clase_producto','nombre_categoria_producto','codigo_privacidad_contenido','producto.codigo_iva_producto','valor_iva_producto');
+		$query->select('producto.codigo_producto', 'nombre_producto', 'imagen_producto', 'descripcion_producto', 'url_producto', 'url_categoria_producto','nombre_categoria_producto', 'contador_like','precio_producto','producto.codigo_clase_producto','nombre_categoria_producto','codigo_privacidad_contenido','producto.codigo_iva_producto','valor_iva_producto', 'nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','nombre_ciudad','nombre_pais','rol_usuario_institucion','profesion_usuario','nickname_usuario','imagen_usuario','producto.codigo_estado');
+
 		$query->join('core.clase_producto', 'producto.codigo_clase_producto', '=', 'clase_producto.codigo_clase_producto');
     	$query->join('core.categoria_producto', 'producto.codigo_categoria_producto', '=', 'categoria_producto.codigo_categoria_producto');
     	$query->leftJoin('core.iva_producto', 'producto.codigo_iva_producto', '=', 'iva_producto.codigo_iva_producto');
+
+    	// User Product
+		$query->join('seguridad.usuario', 'producto.codigo_usuario', '=', 'usuario.codigo_usuario');
+
+		// City / Country
+		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
+		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
 
 		$query->join('core.producto_institucion', function($join) {
        		$join->on('producto.codigo_producto', '=', 'producto_institucion.codigo_producto')
 				->where('producto_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('producto_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
+
+		$query->join('core.usuario_institucion as usuario_institucion', function($join) {
+			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+        });
 
 		$query->whereRaw("trim(lower(url_producto)) = trim(lower('$product'))");
 		return $query->first();
@@ -163,6 +201,18 @@ class Producto extends BaseModel {
 
 		$object->codigo_categoria_producto = $product->codigo_categoria_producto;
 		$object->codigo_iva_producto = $product->codigo_iva_producto;
+		$object->codigo_estado = $product->codigo_estado;
+
+		// Data user seller
+		$object->nombre_usuario = $product->nombre_usuario;
+		$object->primer_apellido_usuario = $product->primer_apellido_usuario;
+		$object->segundo_apellido_usuario = $product->segundo_apellido_usuario;
+		$object->imagen_usuario = $product->imagen_usuario;
+		$object->nickname_usuario = $product->nickname_usuario;
+		$object->profesion_usuario = $product->profesion_usuario;
+		$object->nombre_ciudad = $product->nombre_ciudad;
+		$object->nombre_pais = $product->nombre_pais;
+		$object->rol_usuario_institucion = $product->rol_usuario_institucion;
 
 		return $object;
    	}
