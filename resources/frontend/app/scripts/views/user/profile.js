@@ -28,7 +28,7 @@ app || (app = {});
         },
         parameters: {
             tab: 'muro',
-            dataFilter:''
+            dataFilter: {}
         },
         isDefault: true,
 
@@ -139,7 +139,7 @@ app || (app = {});
         },
 
         /**
-        *
+        * reference to instande views
         */
         referenceToViews: function () {
 
