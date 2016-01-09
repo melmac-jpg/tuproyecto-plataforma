@@ -44,9 +44,6 @@ class UserEventListener
         if(in_array(TerminosCondiciones::getTypeTerms('terms'), $terms) && in_array(TerminosCondiciones::getTypeTerms('privacy'), $terms)){
             session(['_acceptance_terms' => true]);
         }
-
-        // Middleware requirements session
-        RegistroSesion::entrySteps();
     }
 
     /**

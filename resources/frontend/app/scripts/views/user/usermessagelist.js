@@ -51,7 +51,7 @@ app || (app = {});
             this.$el.on('ps-y-reach-start', this.onLoadMore);
 
             // sorting collection
-            this.collection.state.pageSize = 5;
+            this.collection.state.pageSize = 15;
             this.collection.setSorting('id_comentario', '1');
         },
 
@@ -60,7 +60,6 @@ app || (app = {});
         */
         render: function(){
             //
-            // this.setElement( this.el );
         },
 
         /**

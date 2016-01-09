@@ -73,8 +73,7 @@ class ProductoController extends Controller {
 	        	try {
 					// Product
 					$product->fill($data);
-					$product->codigo_estado = Estado::getState('active');
-					$product->codigo_clase_producto = ClaseProducto::getClassProduct('product');
+					$product->codigo_estado = Estado::getState('pending');
 					$product->url_producto = $seo_url;
 		   			$product->save();
 
@@ -85,11 +84,10 @@ class ProductoController extends Controller {
 					$productEntrepreneur->codigo_estado = Estado::getState('active');
 		   			$productEntrepreneur->save();
 
-		   			//Prduuct Institution
+		   			// Product Institution
 		   			$productInstitution = new ProductoInstitucion;
 		            $productInstitution->codigo_producto = $product->codigo_producto;
 		            $productInstitution->codigo_institucion = RegistroSesion::getInstitution();
-					$productInstitution->codigo_privacidad_contenido = Input::get('codigo_privacidad_producto');
 					$productInstitution->codigo_estado = Estado::getState('active');
                     $productInstitution->fecha_producto_institucion = date('Y-m-d');
                     $productInstitution->hora_producto_institucion = date('H:i:s');

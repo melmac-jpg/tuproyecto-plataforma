@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, Redirect, View, Response, Auth, App, Input, DB, Lang, Session, Validator, Log;
+use Request, Redirect, View, Response, Auth, App, Input, DB, Lang, Session, Validator, Log, Cache;
 
 use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion;
 
@@ -173,6 +173,17 @@ class UsuarioController extends Controller {
 							$userInstitution->save();
 
 							Session::put('_user_status', $userInstitution->codigo_estado);
+						}
+
+						// Actions
+						if(Input::has('view')) {
+							switch (Input::get('view')) {
+								case 'rol':
+									// Remove cache Requirements Middleware
+									Cache::forget( sprintf('_%s_%s_s', 'requirements_middleware', $userInstitution->codigo_institucion, $user->codigo_usuario) );
+								default:
+									break;	
+							}
 						}
 
 						// Commit Transaction

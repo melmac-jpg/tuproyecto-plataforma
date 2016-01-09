@@ -215,7 +215,7 @@
 			<div class="content-data-list h-hollow-top">
 				<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-shopping icon-products-project"></i>Crear Producto
 				</h6>
-				<div class="small-12 tablet-6 tablet-centered columns">
+				<div class="small-12 tablet-8 tablet-centered columns">
 					<section id="mentoring-wrapper">
 						<section id="mentoring-content" class="mentoring-content">
 							<div id="container-sections-mentoring">

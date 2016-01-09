@@ -16,7 +16,8 @@ app || (app = {});
             //
         },
         parameters: {
-            'userDiscussion': ''
+            'userDiscussion': '',
+            dataFilter: {}
         },
 
         /**
@@ -30,11 +31,10 @@ app || (app = {});
                 this.parameters = $.extend({}, this.parameters, opts.parameters);
             }
 
-            // Reset filters
-            this.dataFilter = {};
-
             //Init Attributes
+            this.pageOld = this.collection.state.currentPage;
             this.$postsWrap = this.$('#user-message-wrap');
+            this.$contentDiscussions = this.$('#content-users-message');
             this.$noResults = this.$('.no-results-filter');
             this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
 
@@ -46,7 +46,9 @@ app || (app = {});
             this.listenTo( this.collection, 'all', this.render);
             this.on('getdata', this.getFirstData);
 
-            $( window ).on("scroll", this.onLoadMore);
+            // listening scrolltop event
+            this.$contentDiscussions.off('ps-y-reach-end');
+            this.$contentDiscussions.on('ps-y-reach-end', this.onLoadMore);
 
             this.trigger('getdata');
         },
@@ -58,6 +60,25 @@ app || (app = {});
 
             if( this.collection.length )
                 this.$noResults.css('display', 'none');
+        },
+
+        /**
+        * get reset data
+        *
+        */
+        getFirstData: function  (dataFilter, replace) {
+
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
+
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+
+            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+            this.pageOld = this.collection.state.currentPage;
         },
 
         /**
@@ -122,35 +143,19 @@ app || (app = {});
         },
 
         /**
-        * get reset data
-        *
-        */
-        getFirstData: function  (dataFilter) {
-
-            _.extend(this.dataFilter, dataFilter);
-
-            this.collection.getFirstPage( {reset:true, data:this.dataFilter} );
-            this.pageOld = this.collection.state.currentPage;
-        },
-
-        /**
         * load more posts
         */
         onLoadMore: function (e) {
 
-            e.preventDefault();
             var _this = this;
 
-            var scrollHeight = $(document).height();
-            var scrollPosition = $(window).height() + $(window).scrollTop();
-
-            if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
+            if ( this.$contentDiscussions.scrollTop() <= 0 ) {
 
                 // when scroll to bottom of the page
                 if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
 
                     this.collection.getNextPage({
-                        data: this.dataFilter,
+                        data: this.parameters.dataFilter,
                         wait: true,
                         success: function (collection) {
                             _this.pageOld = collection.state.currentPage;
