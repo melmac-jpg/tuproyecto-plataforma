@@ -1,8 +1,16 @@
 @if (Auth::check())
 	<div id="confirm-profile-section" class="wrapper-signin">
 		<div class="row">
+			{{-- Alerts --}}
+			@if($errors->terms->first())
+				<div data-alert class="alert-box-tp alert" style="display:block">
+					<i class="icon-alert"></i>
+					<span>{{ $errors->terms->first() }}</span>
+					<a href="#" class="close">&times;</a>
+				</div>
+			@endif
 			<div class="small-12">
-			<a href="<%- Route.route('marketplace.index') %>" class="create-mentoring close content-close">&times;</a>
+				<a href="<%- Route.route('marketplace.index') %>" class="create-mentoring close content-close">&times;</a>
 				<div class="confirm-profile-inner">
 					<br>
 					<br>
@@ -22,10 +30,10 @@
 								{!! Form::text('telefono_usuario', Auth::user()->telefono_usuario, array(
 									'required' => 'required',
 									'placeholder' => 'Teléfono',
-									'pattern' => '^([a-zA-Z0-9_-]){1,15}$',
+									'pattern' => '^[-+]?\d+$',
 									'maxlength' => '15'
 								)) !!}
-								<small class="error">El Teléfono no debe contener espacios, ni caracteres raros</small>
+								<small class="error">El Teléfono no debe contener espacios, ni caracteres raros, solo valor numerico</small>
 							</div>
 							<div class="small-1 columns">
 								<span class="prefix" title="Movil" data-tooltip aria-haspopup="true"><i class="mdi mdi-cellphone"></i></span>
@@ -34,10 +42,10 @@
 								{!! Form::text('movil_usuario', Auth::user()->movil_usuario, array(
 									'required' => 'required',
 									'placeholder' => '(+57)3143830183)',
-									'pattern' => '^([a-zA-Z0-9_-]){1,15}$',
+									'pattern' => '^[-+]?\d+$',
 									'maxlength' => '15'
 								)) !!}
-								<small class="error">El movil no debe contener espacios, ni caracteres raros</small>
+								<small class="error">El movil no debe contener espacios, ni caracteres raros, solo valor numerico</small>
 							</div>
 							<div class="small-1 columns">
 								<span class="prefix" title="correo electrónico" data-tooltip aria-haspopup="true"><i class="fa fa-envelope"></i></span>
@@ -70,12 +78,9 @@
 						<br>
 						<div class="row collapse">
 							<div class="small-12 tablet-3 tablet-centered columns">
-								<a href="#" class="button xsmall sky-blue expand btn-shadow radius add-seller">
-									Ser Vendedor
-								</a>
+								{!! Form::submit('Ser Vendedor', ['class' => 'button xsmall sky-blue expand btn-shadow radius']) !!}
 							</div>
 						</div>
-						{!! Form::hidden( 'codigo_usuario', TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario]) ) !!}
 					{!! Form::close() !!}
 				</div>
 			</div>

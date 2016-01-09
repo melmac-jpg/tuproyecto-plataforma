@@ -54,7 +54,6 @@ class VendedorController extends Controller
         if ($request->ajax()) {
             DB::beginTransaction();
             try {
-
                 // Set phone and cellphone 
                 Usuario::where('codigo_usuario', Auth::user()->codigo_usuario )
                         ->update(['telefono_usuario' => $request->telefono_usuario, 'movil_usuario' => $request->movil_usuario]);
