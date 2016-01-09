@@ -74,6 +74,8 @@ class VendedorController extends Controller
                     }
                 }
 
+                
+
                 // Commit Transaction
                 DB::commit();
                 return response()->json(['success' => true]);
