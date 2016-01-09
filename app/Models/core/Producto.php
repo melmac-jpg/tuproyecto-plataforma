@@ -24,7 +24,7 @@ class Producto extends BaseModel {
 
    	public $timestamps = false;
 
-   	protected $fillable = ['nombre_producto','descripcion_producto','codigo_categoria_producto','imagen_producto','precio_producto', 'codigo_iva_producto'];
+   	protected $fillable = ['nombre_producto','descripcion_producto','codigo_categoria_producto','imagen_producto','precio_producto', 'codigo_iva_producto', 'codigo_clase_producto', 'codigo_privacidad_contenido', 'resumen_producto'];
 
 	protected $nullable = ['codigo_iva_producto'];
 
@@ -159,8 +159,8 @@ class Producto extends BaseModel {
 
 		$object->nombre_categoria_producto= ucfirst(strtolower($product->nombre_categoria_producto));
 		$object->valor_iva_producto= $product->valor_iva_producto;
-
 		$object->codigo_privacidad_contenido = $product->codigo_privacidad_contenido;
+
 		$object->codigo_categoria_producto = $product->codigo_categoria_producto;
 		$object->codigo_iva_producto = $product->codigo_iva_producto;
 
