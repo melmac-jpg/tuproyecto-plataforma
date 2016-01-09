@@ -196,14 +196,82 @@
 									</ul>
 								<% } %>
 								<hr class="h-hollow-top">
-								<!-- <a href="#" class="button small purple-blue radius expand">Reclamar esta recompensa</a> -->
+								<a href="#" class="button small purple-blue radius expand">Reclamar esta recompensa</a>
 							</div>
 						</div>
 					</div>
 				</div>
 			</div>
 		</div>
-		<hr class="no-margin">
+		<hr class="h-hollow-top">
+		<div class="row">
+			<div class="small-6 columns">
+				<% if(codigo_estado == window._tp.getState['pending']) { %>
+					<i class="mdi mdi-clock mdi-21"><span class="text-xsm "> Publicación de producto pendiente </span>
+						<span class="light-text text-xsm">Esta es una vista previa de la publicación de tu producto.Tu publicación estará lista después de un proceso de aprobación
+						</span>
+					</i>
+					</br></br>
+				<% } %>
+				<section id="mentoring-wrapper">
+					<section id="mentoring-content" class="mentoring-content">
+						<div id="container-sections-mentoring">
+							<div class="row valign-middle">
+								<div class="small-12 columns">
+									<span class="light-text text-sm">Sobre el vendedor</span>
+									</br></br>
+									<ul class="inline-list-grid filter-result-user-card align-top no-bullet">
+										<li class="has-image">
+											<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+												<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
+											</a>
+										</li>
+										<li>
+											<ul class="no-bullet">
+												<li>
+													<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
+														<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
+													</a>
+												</li>
+												<li>
+													<span class="light-text text-sm">
+														<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+															<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
+														<% } %>
+														<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+														</a>
+													</span>
+												</li>
+												<li>
+													<ul class="list-circles-entrepreneurship no-bullet">
+														@foreach(App\RolInstitucion::getRoles() as $rol)
+															<% if( $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 ){ %>
+																<li class="rol-type-{{ $rol->id }} <%- $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'has-rol' : '' %>">
+																	<span class="circle-entrepreneurship tiny icon-12" title="{{ $rol->title }}">
+																		<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
+																	</span>
+																</li>
+															<% } %>
+														@endforeach
+													<span class="text-xsm "><%- profesion_usuario %></span>
+													</ul>
+												<li>
+											</ul>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>	
+						</hr>
+					</<section>
+				</section>	
+			</div>
+			<div class="small-6 columns">
+				<div class="product-img-main">
+					Discusiones Producto
+				</div>
+			</div>
+		</div>	
 	</script>
 
 	{{-- form create Seller --}}

@@ -74,6 +74,7 @@ class ProductoController extends Controller {
 					// Product
 					$product->fill($data);
 					$product->codigo_estado = Estado::getState('pending');
+					$product->codigo_usuario = Auth::user()->codigo_usuario;
 					$product->url_producto = $seo_url;
 		   			$product->save();
 
