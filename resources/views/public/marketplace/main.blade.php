@@ -5,23 +5,8 @@
 {{-- ------------------ MarketPlace Templates JS -------------------- --}}
 	{{-- Section Products --}}
 	<script type="text/template" id="marketplace-list-tpl">
-		<div class="row">
-			<div class="small-12 columns">
-				<ul class=" buttons-sub-nav right no-bullet">
-					<li>
-						<a href="<%- Route.route('marketplace.vendedor.create') %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
-							Ser Vendedor
-						</a>
-					</li>
-					<li>
-						<a href="<%- Route.route('marketplace.create') %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
-							Crear Producto
-						</a>
-					</li>
-				</ul>
-			</div>
-		</div>
-		<section class="content" id="marketplace-list">
+		// marketplace trending
+		<div id="content-trending-marketplace">
 			<div class="row">
 				<div class="small-12 columns">
 					<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list h-hollow-top">
@@ -34,34 +19,64 @@
 					</div>
 				</div>
 			</div>
+		</div>
+
+		// submenu navigation marketplace
+		<div id="marketplace-submenu-nav">
+			<div class="small-10 columns">
+				<div id="marketplace-submenu-tabs">
+					<ul id="marketplace-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
+						<li class="tab-title <%- tab == 'catalogo' ? 'active' : '' %>">
+							<a href="<%- Route.route('marketplace.index')%>" title="Catálogo" aria-controls="catalogo-marketplace">Catálogo</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		// content create seller
+		<div id="content-create-seller">
 			<div class="row">
 				<div class="small-12 columns">
-					<div id="content-marketplace-list">
-						<div class="row">
-							<div class="small-12 columns">
-								<ul class="tabs-sub-nav tabs tabs-route" data-tab data-tab-init="is_hover:false">
-									<li class="tab-title <%- tab == 'catalogo' ? 'active' : '' %>">
-										<a href="<%- Route.route('marketplace.index')%>" title="Catálogo" aria-controls="catalogo-marketplace">Catálogo</a>
-									</li>
+					<p class="right text-xmd clean-bottom">
+						Aún no eres un vendedor.
+						<a href="<%- Route.route('marketplace.vendedor.create') %>" class="button xsmall sky-blue radius btn-shadow btn-lowerc">Sé un vendedor</a>
+						Crea productos para publicarlos y dar a conocer tu proyecto emprendimiento
+					</p>
+				</div>
+			</div>
+		</div>
+
+		// marketplace content main
+		<div id="marketplace-content-main">
+			<div class="row">
+				<div class="small-12 columns">
+					<div class="tabs-content section-content-mentoring">
+						<section class="content <%- tab == 'catalogo' ? 'active' : '' %>" id="catalogo-marketplace">
+							<div id="content-marketplace-list" class="content-data-list h-hollow-both">
+								@include('public.noresults')
+								<ul id='marketplace-product-list' class="small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces">
+									<!-- Render marketplace list -->
 								</ul>
 							</div>
-						</div>
-						<div class="row">
-							<div class="small-12 columns">
-								<div class="tabs-content section-content-mentoring">
-									<section class="content <%- tab == 'catalogo' ? 'active' : '' %>" id="catalogo-marketplace">
-										@include('public.noresults')
-										<ul id='marketplace-product-list' class="small-block-grid-3 medium-block-grid-5 ">
-											<!-- Render marketplace list -->
-										</ul>
-									</section>
-								</div>
-							</div>
-						</div>
+						</section>
 					</div>
 				</div>
 			</div>
-		</section>
+		</div>
+
+		{{-- <div class="row">
+			<div class="small-12 columns">
+				<ul class=" buttons-sub-nav right no-bullet">
+					<li>
+						<a href="<%- Route.route('marketplace.create') %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
+							Crear Producto
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div> --}}
+
 	</script>
 
 	{{-- item MarketPlace Trending list --}}

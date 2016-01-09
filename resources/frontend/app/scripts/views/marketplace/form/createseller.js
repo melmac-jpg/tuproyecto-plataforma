@@ -11,7 +11,7 @@ app || (app = {});
 
     app.MarketPlaceCreateSellerView = Backbone.View.extend({
 
-        el: '#marketplace-content',
+        el: '#content-create-seller',
         template: _.template( ($('#marketplace-create-seller-tpl').html() || '') ),
         events:{
             'click .add-seller': 'onStoreQuery'

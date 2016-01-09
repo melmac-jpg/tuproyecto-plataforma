@@ -36,7 +36,7 @@ app || (app = {});
             'blog(/:category)': 'getBlogMain',
             'marketplace/vendedor/create': 'getMarketPlaceSeller',
             'marketplace/create': 'getMarketPlaceCreateProduct',
-            'marketplace/:product': 'getProduct',
+            'marketplace/:product': 'getMarketPlaceProduct',
             'marketplace(/)': 'getMarketPlaceMain',
             'calendario/evento/:event': 'getEvent',
             'calendario(/evento)': 'getCalendarMain',
@@ -147,7 +147,7 @@ app || (app = {});
 
             //Events handlers
             this.on('route', this.checkSection );
-            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct', this.buildBreadcrumb );
+            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct', this.buildBreadcrumb );
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
@@ -716,7 +716,7 @@ app || (app = {});
         * @param String theme
         * @param String show
         */
-        getProduct: function (product) {
+        getMarketPlaceProduct: function (product) {
 
             this.marketPlaceModel = new app.MarketPlaceModel();
             this.marketPlaceModel.idAttribute = 'url_producto';
@@ -736,15 +736,7 @@ app || (app = {});
         * @param Strign queryString
         */
         getMarketPlaceSeller: function () {
-
-            // Instance create seller form for marketplace
-            if ( this.marketPlaceCreateSellerView instanceof Backbone.View ){
-                this.marketPlaceCreateSellerView.stopListening();
-                this.marketPlaceCreateSellerView.undelegateEvents();
-            }
-
-            this.marketPlaceCreateSellerView = new app.MarketPlaceCreateSellerView();
-            this.marketPlaceCreateSellerView.render();
+            // 
         },
 
         /**
@@ -763,7 +755,7 @@ app || (app = {});
         },
 
         /**
-        *
+        * render marketplace base
         */
         marketPlaceBase:  function () {
             this.baseMarketPlaceView.render();

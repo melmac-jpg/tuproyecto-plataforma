@@ -15,7 +15,10 @@ app || (app = {});
         template: _.template( ($('#marketplace-list-tpl').html() || '') ),
         events: {
         },
-        tab: { tab : 'catalogo'},
+        parameters: {
+            tab: { tab : 'catalogo'},
+            dataFilter: {}
+        },
 
         /**
         * Constructor Method
@@ -24,6 +27,18 @@ app || (app = {});
             // Init Attributes
             this.marketPlacetrendingList = new app.MarketPlaceList();
             this.marketPlaceList = new app.MarketPlaceList();
+
+            var _this = this; 
+            this.render = _.wrap(this.render, function(render) { 
+
+                _this.trigger('beforeRender');
+
+                render(); 
+
+                _this.trigger('afterRender');
+
+                return _this; 
+            });
             
         },
 
@@ -36,6 +51,13 @@ app || (app = {});
             var attributes = this.tab;
             this.$el.html( this.template(attributes) );
             
+            this.referenceToViews();
+        },
+
+        /**
+        * reference to instance views
+        */
+        referenceToViews: function () {
             // Intance and get Data of MarketPlace Trending list view
             this.marketplaceTrendingListView = new app.MarketplaceTrendingListView( {collection: this.marketPlacetrendingList} );
             this.marketplaceTrendingListView.render();
@@ -46,6 +68,24 @@ app || (app = {});
             this.marketplaceBrowseListView.render();
             this.marketplaceBrowseListView.trigger('getdata');
 
+            // Instance create seller form for marketplace
+            this.marketPlaceCreateSellerView = new app.MarketPlaceCreateSellerView();
+            this.marketPlaceCreateSellerView.render();
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        beforeRender: function() {
+            
+        }, 
+
+        /**
+        * Fires before of run render function
+        */
+        afterRender: function() { 
+
+            // this.ready();
         }
     });
 

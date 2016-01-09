@@ -139,7 +139,7 @@ app || (app = {});
         },
 
         /**
-        *
+        * reference to instande views
         */
         referenceToViews: function () {
 
