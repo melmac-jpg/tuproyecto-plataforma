@@ -136,7 +136,6 @@ app || (app = {});
             this.basesArticleView = new app.BasesArticleView();
 
             /*MarketPlace Resources*/
-            this.baseMarketPlaceView = new app.BaseMarketPlaceView();
 
             /*Calendar events Resources*/
             this.calendarEventList = new app.EventList();
@@ -736,7 +735,7 @@ app || (app = {});
         * @param Strign queryString
         */
         getMarketPlaceSeller: function () {
-            
+
             // Render view marketplace base
             this.marketPlaceBase();
         },
@@ -745,21 +744,20 @@ app || (app = {});
         * show create form product marketplace
         */
         getMarketPlaceCreateProduct: function () {
-
-            // Instance create product form for marketplace 
-            if ( this.marketPlaceCreateProductView instanceof Backbone.View ){
-                this.marketPlaceCreateProductView.stopListening();
-                this.marketPlaceCreateProductView.undelegateEvents();
-            }
-
-            this.marketPlaceCreateProductView = new app.MarketPlaceCreateProductView();
-            this.marketPlaceCreateProductView.render();
+            // 
         },
 
         /**
         * render marketplace base
         */
         marketPlaceBase:  function () {
+
+            if( this.baseMarketPlaceView instanceof Backbone.View ){
+                this.baseMarketPlaceView.stopListening();
+                this.baseMarketPlaceView.undelegateEvents();
+            }
+
+            this.baseMarketPlaceView = new app.BaseMarketPlaceView();
             this.baseMarketPlaceView.render();
         },
 

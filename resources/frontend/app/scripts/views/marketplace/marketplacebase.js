@@ -24,13 +24,14 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function ( opts ) {
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
             // extends parameters
             if( opts !== undefined && _.isObject(opts.parameters) )
                 _.extend(this.parameters, opts.parameters);
 
             // Init Attributes
-            this.marketPlacetrendingList = new app.MarketPlaceList();
+            this.marketPlaceTrendingList = new app.MarketPlaceList();
             this.marketPlaceList = new app.MarketPlaceList();
 
             var _this = this; 
@@ -67,7 +68,7 @@ app || (app = {});
         */
         referenceToViews: function () {
             // Intance and get Data of MarketPlace Trending list view
-            this.marketplaceTrendingListView = new app.MarketplaceTrendingListView( {collection: this.marketPlacetrendingList} );
+            this.marketplaceTrendingListView = new app.MarketplaceTrendingListView( {collection: this.marketPlaceTrendingList} );
             this.marketplaceTrendingListView.render();
             this.marketplaceTrendingListView.trigger('getdata');
             
@@ -77,8 +78,12 @@ app || (app = {});
             this.marketplaceBrowseListView.trigger('getdata');
 
             // Instance create seller form for marketplace
-            // this.marketPlaceCreateSellerView = new app.MarketPlaceCreateSellerView();
-            // this.marketPlaceCreateSellerView.render();
+            this.marketPlaceCreateSellerView = new app.MarketPlaceCreateSellerView();
+            this.marketPlaceCreateSellerView.render();
+
+            // Instance create product form for marketplace
+            // this.marketPlaceCreateProductView = new app.MarketPlaceCreateProductView();
+            // this.marketPlaceCreateProductView.render();
         },
 
         /**

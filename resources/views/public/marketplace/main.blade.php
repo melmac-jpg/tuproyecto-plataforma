@@ -5,11 +5,11 @@
 {{-- ------------------ MarketPlace Templates JS -------------------- --}}
 	{{-- Section Products --}}
 	<script type="text/template" id="marketplace-list-tpl">
-		// marketplace trending
+		{{-- marketplace trending --}}
 		<div id="content-trending-marketplace">
 			<div class="row">
 				<div class="small-12 columns">
-					<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list h-hollow-top">
+					<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list">
 						<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Destacados</h6>
 						@include('public.noresults')
 
@@ -21,9 +21,9 @@
 			</div>
 		</div>
 
-		// submenu navigation marketplace
+		{{-- submenu navigation marketplace --}}
 		<div id="marketplace-submenu-nav">
-			<div class="small-10 columns">
+			<div class="small-12 columns">
 				<div id="marketplace-submenu-tabs">
 					<ul id="marketplace-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
 						<li class="tab-title <%- tab == 'catalogo' ? 'active' : '' %>">
@@ -34,20 +34,20 @@
 			</div>
 		</div>
 
-		// content create seller
+		{{-- content create seller --}}
 		<div id="content-create-seller">
 			<div class="row">
 				<div class="small-12 columns">
 					<p class="right text-xmd clean-bottom">
 						Aún no eres un vendedor.
-						<a href="<%- Route.route('marketplace.vendedor.create') %>" class="button xsmall sky-blue radius btn-shadow btn-lowerc">Sé un vendedor</a>
+						<a href="<%- Route.route('marketplace.vendedor.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc">Sé un vendedor</a>
 						Crea productos para publicarlos y dar a conocer tu proyecto emprendimiento
 					</p>
 				</div>
 			</div>
 		</div>
 
-		// marketplace content main
+		{{-- marketplace content main --}}
 		<div id="marketplace-content-main">
 			<div class="row">
 				<div class="small-12 columns">
