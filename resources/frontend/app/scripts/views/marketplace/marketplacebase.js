@@ -16,14 +16,19 @@ app || (app = {});
         events: {
         },
         parameters: {
-            tab: { tab : 'catalogo'},
+            tab: 'catalogo',
             dataFilter: {}
         },
 
         /**
         * Constructor Method
         */
-        initialize: function () {
+        initialize: function ( opts ) {
+
+            // extends parameters
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                _.extend(this.parameters, opts.parameters);
+
             // Init Attributes
             this.marketPlacetrendingList = new app.MarketPlaceList();
             this.marketPlaceList = new app.MarketPlaceList();
@@ -48,9 +53,12 @@ app || (app = {});
         render: function () {
 
             // Initialize Attributes
-            var attributes = this.tab;
+            var attributes = {};
+            attributes.tab = this.parameters.tab;
+
             this.$el.html( this.template(attributes) );
             
+            // execute reference to views
             this.referenceToViews();
         },
 
@@ -69,15 +77,15 @@ app || (app = {});
             this.marketplaceBrowseListView.trigger('getdata');
 
             // Instance create seller form for marketplace
-            this.marketPlaceCreateSellerView = new app.MarketPlaceCreateSellerView();
-            this.marketPlaceCreateSellerView.render();
+            // this.marketPlaceCreateSellerView = new app.MarketPlaceCreateSellerView();
+            // this.marketPlaceCreateSellerView.render();
         },
 
         /**
         * Fires before of run render function
         */
         beforeRender: function() {
-            
+
         }, 
 
         /**

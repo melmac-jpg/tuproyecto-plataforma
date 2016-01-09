@@ -707,7 +707,7 @@ app || (app = {});
         */
         getMarketPlaceMain: function () {
             
-            // Render view
+            // Render view marketplace base
             this.marketPlaceBase();
         },
 
@@ -736,7 +736,9 @@ app || (app = {});
         * @param Strign queryString
         */
         getMarketPlaceSeller: function () {
-            // 
+            
+            // Render view marketplace base
+            this.marketPlaceBase();
         },
 
         /**
