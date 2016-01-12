@@ -30,7 +30,13 @@ class DiscusionProductoController extends Controller
     public function index(Request $request)
     {
         if($request->ajax()) {
-            // 
+            if($request->has('product')) {
+                $product = Producto::getProductUrl($request->product);
+                if(!$product instanceof Producto) {
+                    abort(404);
+                }
+                return response()->json(DiscusionProducto::getProductDiscussions($product->codigo_producto));
+            }
         }
         abort(404);
     }
