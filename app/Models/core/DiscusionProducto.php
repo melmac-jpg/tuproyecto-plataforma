@@ -41,6 +41,7 @@ class DiscusionProducto extends Model
 
 		$query-> where('discucion_producto.codigo_producto', $product);
 		$query-> where('discucion_institucion.codigo_estado', Estado::getState('active'));
+		$query-> where('discucion.codigo_estado', Estado::getState('active'));
 
    		$query->orderBy('discucion_producto.fecha_discucion_producto','asc');
 		// Get total posts
@@ -75,6 +76,8 @@ class DiscusionProducto extends Model
       	});
 		$query->where('discucion.codigo_discucion', '=', $discussion);
 		$query->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
+		$query->where('discucion.codigo_estado', Estado::getState('active'));
+
 		$query->orderBy('discucion_producto.fecha_discucion_producto','asc');
 		return $query->first();
    	}
