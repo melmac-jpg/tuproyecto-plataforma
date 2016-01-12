@@ -31,6 +31,7 @@ app || (app = {});
 
             //Init Attributes
             this.pageOld = this.collection.state.currentPage;
+            this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
 
             // Events Listeners
             this.listenTo( this.collection, 'add', this.addOne );
@@ -54,7 +55,6 @@ app || (app = {});
             // initialize reference
             this.$postsWrap = this.$('#marketplace-product-list');
             this.$noResults = this.$('.no-results-filter');
-            this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
 
             if( this.collection.length )
                 this.$noResults.css('display', 'none');
