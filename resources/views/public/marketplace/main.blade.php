@@ -133,7 +133,7 @@
 
 	{{-- Section Detail Product --}}
 	<script type="text/template" id="product-detail-tpl">
-		<div class="small-12 tablet-8 tablet-centered columns">
+		<div class="small-12 columns">
 			<div class="wrapper-detail-product">
 				<div class="row">
 					<div class="small-12 columns">
@@ -193,8 +193,9 @@
 											<span class="dark-text"><em class="light-text">Cantidad:</em> 0</span>
 										</li>
 									</ul>
+
 									<hr class="h-hollow-top">
-									<a href="#" class="button small purple-blue radius expand">Reclamar esta recompensa</a>
+									<a href="#" class="button small purple-blue radius">Adquirir este producto</a>
 								</div>
 							</div>
 						</div>
