@@ -21,6 +21,9 @@ app || (app = {});
         */
         initialize : function() {
             //Init Attribute
+
+            this.discussionProductList = new app.DiscussionProductList();
+
             // Events Listener
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
@@ -35,6 +38,17 @@ app || (app = {});
             var attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );
+
+            this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+
+            // instance of discussion view
+            this.discussionListView = new app.DiscussionProductListView({
+                el: this.$wrapperDiscussion,
+                collection: this.discussionProductList,
+                parameters: {
+                    'product': this.model.get('url_producto')
+                }
+            });
 
             return this;
         },

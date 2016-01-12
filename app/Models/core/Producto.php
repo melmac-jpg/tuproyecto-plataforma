@@ -108,7 +108,7 @@ class Producto extends BaseModel {
 		if(count($data) > 0) {
 			foreach ($data as $product) {
 				$producto = new \stdClass();
-				$producto->codigo_producto = $product->codigo_producto;
+				$producto->codigo_producto =TuProyecto::encryptSrcParams([$product->codigo_producto]);
 				$producto->imagen_producto = $product->imagen_producto;
 				$producto->url_producto = $product->url_producto;
 				$producto->puntos_producto = $product->puntos_producto;
@@ -194,7 +194,7 @@ class Producto extends BaseModel {
    	public static function buildProduct($product)
    	{
 		$object = new \stdClass();
-		$object->codigo_producto = $product->codigo_producto;
+		$object->codigo_producto = TuProyecto::encryptSrcParams([$product->codigo_producto]);
 		$object->imagen_producto = $product->imagen_producto;
 
 		$object->nombre_producto = ucfirst(strtolower($product->nombre_producto));

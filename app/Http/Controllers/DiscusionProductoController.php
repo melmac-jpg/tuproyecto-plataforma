@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 use TuProyecto;
 use DB, Log, Auth, Lang;
 
-use App\Discusion, App\DiscusionProducto, App\Estado, App\DiscusionInstitucion, App\RegistroSesion, App\Comentario, App\ComentarioDiscusion;
+use App\Discusion, App\DiscusionProducto, App\Estado, App\DiscusionInstitucion, App\RegistroSesion, App\Comentario, App\ComentarioDiscusion, App\Producto;
 
 class DiscusionProductoController extends Controller
 {
@@ -30,7 +30,13 @@ class DiscusionProductoController extends Controller
     public function index(Request $request)
     {
         if($request->ajax()) {
-            // 
+            if($request->has('product')) {
+                $product = Producto::getProductUrl($request->product);
+                if(!$product instanceof Producto) {
+                    abort(404);
+                }
+                return response()->json(DiscusionProducto::getProductDiscussions($product->codigo_producto));
+            }
         }
         abort(404);
     }
@@ -53,7 +59,55 @@ class DiscusionProductoController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        if ($request->ajax()) {
+            $data = $request->all();
+            $discussion = new Discusion;
+            if ($discussion->isValid($data)) {
+
+                // Decrypt src-params
+                list($codigo_producto) = TuProyecto::decryptSrcParams($request->input('codigo_producto'));
+                if(!$codigo_producto || !is_numeric($codigo_producto)) {
+                    App::abort(403);
+                }
+
+                DB::beginTransaction();
+                try {
+                    // Discussion
+                    $discussion->fill($data);
+                    $discussion->codigo_estado = Estado::getState('active');
+                    $discussion->codigo_usuario = Auth::user()->codigo_usuario;
+                    $discussion->save();
+
+                    // Discussion Product
+                    $productDiscussion = new DiscusionProducto();
+                    $productDiscussion->codigo_discucion = $discussion->codigo_discucion;
+                    $productDiscussion->codigo_producto = $codigo_producto;
+                    $productDiscussion->codigo_estado = Estado::getState('active');
+                    $productDiscussion->fecha_discucion_producto = date('Y-m-d H:m:s');
+                    $productDiscussion->save();
+
+                    $discussionInstitution = new DiscusionInstitucion();
+                    $discussionInstitution->codigo_discucion = $discussion->codigo_discucion;
+                    $discussionInstitution->codigo_institucion = RegistroSesion::getInstitution();
+                    $discussionInstitution->codigo_estado = Estado::getState('active');
+                    $discussionInstitution->save();
+
+                    // Prepare response
+                    $response = DiscusionProducto::buildDiscussion(DiscusionProducto::getDataDiscussion($discussion->codigo_discucion));
+                    $response->success = true;
+
+                    // Commit Transaction
+                    DB::commit();
+                    return response()->json($response);
+                }catch(\Exception $e){
+                    DB::rollback();
+                    Log::error($e->getMessage());
+                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                }
+            }
+            return response()->json(['success' => false, 'errors' => $discussion->errors]);
+        }
+        abort(404);
     }
 
     /**
