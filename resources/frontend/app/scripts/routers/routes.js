@@ -35,6 +35,7 @@ app || (app = {});
             'blog/:category/:article': 'getArticle',
             'blog(/:category)': 'getBlogMain',
             'marketplace/vendedor/create': 'getMarketPlaceSeller',
+            'marketplace/comprador/compra': 'getPurchase',
             'marketplace/create': 'getMarketPlaceCreateProduct',
             'marketplace/:product': 'getMarketPlaceProduct',
             'marketplace(/)': 'getMarketPlaceMain',
@@ -774,6 +775,13 @@ app || (app = {});
         */
         marketPlaceBase:  function () {
 
+        },
+
+        /**
+        * show create form product marketplace
+        */
+        getPurchase: function () {
+            console.log('HOla mundo');
         },
 
         /**

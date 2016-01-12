@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
+use App\Producto;
+
 class CompraController extends Controller
 {
     /**
@@ -24,6 +26,15 @@ class CompraController extends Controller
      */
     public function index(Request $request)
     {
+        if(!$request->has('product')) {
+            abort(404);  
+        }
+
+        $product = Producto::getProductUrl($request->get('product'));
+        if(!$product instanceof Producto) {
+            abort(404);  
+        }
+
         return view('public/marketplace/main');
     }
 
