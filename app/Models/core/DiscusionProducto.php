@@ -1,8 +1,10 @@
 <?php
 
-namespace App\Models\core;
+namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+
+use Validator, TuProyecto, DB, Input, Auth;
 
 class DiscusionProducto extends Model
 {
@@ -57,6 +59,24 @@ class DiscusionProducto extends Model
 		$response->total_entries = $total_entries;
 		$response->items = $discussions;
    		return $response;
+   	}
+
+   	public static function getDataDiscussion($discussion)
+   	{
+   		$query = Discusion::query();
+		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_producto.codigo_producto', 'discucion_producto.fecha_discucion_producto','discucion.contador_comentarios_discucion','discucion.likes_discucion');
+		$query->join('core.discucion_producto', 'discucion.codigo_discucion', '=', 'discucion_producto.codigo_discucion');
+		// User Discussion
+		$query->join('seguridad.usuario', 'discucion.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->join('param.discucion_institucion', function($join) {
+       		$join->on('discucion.codigo_discucion', '=', 'discucion_institucion.codigo_discucion')
+				->where('discucion_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+		$query->where('discucion.codigo_discucion', '=', $discussion);
+		$query->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
+		$query->orderBy('discucion_producto.fecha_discucion_producto','asc');
+		return $query->first();
    	}
 
    	/**
