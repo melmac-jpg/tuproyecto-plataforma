@@ -83,7 +83,7 @@ class DiscusionProductoController extends Controller
                     $productDiscussion->codigo_discucion = $discussion->codigo_discucion;
                     $productDiscussion->codigo_producto = $codigo_producto;
                     $productDiscussion->codigo_estado = Estado::getState('active');
-                    $productDiscussion->fecha_discucion_producto = date('Y-m-d');
+                    $productDiscussion->fecha_discucion_producto = date('Y-m-d H:m:s');
                     $productDiscussion->save();
 
                     $discussionInstitution = new DiscusionInstitucion();
