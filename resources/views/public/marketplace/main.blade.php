@@ -196,7 +196,7 @@
 									</ul>
 								<% } %>
 								<hr class="h-hollow-top">
-								<a href="#" class="button small purple-blue radius expand">Reclamar esta recompensa</a>
+								<a href="#" class="button xsmall purple-blue radius"> Adquirir este producto</a>
 							</div>
 						</div>
 					</div>
