@@ -16,7 +16,7 @@ class DiscusionUsuarioController extends Controller
 {
 
     /**
-     * Instantiate a new DiscusionController instance.
+     * Instantiate a new DiscusionUsuarioController instance.
      */
     public function __construct()
     {
