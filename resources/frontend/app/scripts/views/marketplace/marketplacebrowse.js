@@ -15,18 +15,23 @@ app || (app = {});
         events: {
             //
         },
-        dataFilter: {},
-        pageOld: 1,
+        parameters: {
+            dataFilter: {}
+        },
 
         /**
         * Constructor Method
         */
         initialize : function(opts){
- 
             _.bindAll(this, 'onLoadMore');
 
+            // extends parameters
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $.extend({},this.parameters, opts.parameters);
+
             //Init Attributes
-            
+            this.pageOld = this.collection.state.currentPage;
+
             // Events Listeners
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
@@ -36,7 +41,6 @@ app || (app = {});
 
             $( window ).off("scroll");
             $( window ).on("scroll", this.onLoadMore);
-
         },
 
         /*
@@ -46,8 +50,6 @@ app || (app = {});
 
             var attributes = {},
                 _this = this;
-
-            attributes.dataFilter = _this.dataFilter;
 
             // initialize reference
             this.$postsWrap = this.$('#marketplace-product-list');
@@ -63,10 +65,18 @@ app || (app = {});
         * @param dataFilter Object
         * @param replace Boolean
         */
-        getFirstData: function  (dataFilter) {
+        getFirstData: function  (dataFilter, replace) {
 
-            this.collection.getFirstPage( {reset:true, data:_.clone(this.dataFilter)} );
-            this.pageOld = this.collection.state.currentPage;
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
+
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+
+            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
         },
 
         /**

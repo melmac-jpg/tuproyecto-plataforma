@@ -339,7 +339,13 @@ Route::group(['prefix' => 'marketplace'], function()
 	Route::resource('vendedor', 'VendedorController', ['only' => ['index','create','store']]);
 	Route::resource('comprador', 'CompradorController', ['only' => ['index']]);
 	Route::resource('discusion', 'DiscusionProductoController', ['only' => ['index','store']]);
-
+	
+	//Prefix Comprador
+	Route::group(['prefix' => 'comprador'], function() 
+	{
+		Route::resource('compra', 'CompraController', ['only' => ['index']]);	
+	});
+	Route::resource('comprador', 'CompradorController', ['only' => ['index']]);
 });
 Route::resource('marketplace', 'ProductoController', ['only' => ['index','create','store','show','update','destroy']]);
 

@@ -58,7 +58,7 @@ app || (app = {});
                 model: new app.SocialLoginModel()
             });
             this.userSingUpView = new app.UserSingUpView({});
-            
+
             /*Global Resources*/
             this.sectionTitleView = new app.SectionTitleView();
 
@@ -136,6 +136,7 @@ app || (app = {});
             this.basesArticleView = new app.BasesArticleView();
 
             /*MarketPlace Resources*/
+            this.baseMarketPlaceView = new app.BaseMarketPlaceView();
 
             /*Calendar events Resources*/
             this.calendarEventList = new app.EventList();
@@ -658,7 +659,7 @@ app || (app = {});
                 this.courseModel.set( {'url_curso': course}, {'silent':true} );
 
                 this.courseModel.fetch();
-                
+
                 this.courseClassView = new app.CourseClassView({ model: this.courseModel, parameters: parameters });
             }
         },
@@ -705,9 +706,16 @@ app || (app = {});
         * Init Main MarketPlace
         */
         getMarketPlaceMain: function () {
-            
+
+            var parameters = {
+                tab: 'browse',
+                action: '',
+                dataFilter: {}
+            };
+
             // Render view marketplace base
-            this.marketPlaceBase();
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
         },
 
         /**
@@ -735,16 +743,30 @@ app || (app = {});
         * @param Strign queryString
         */
         getMarketPlaceSeller: function () {
+            var parameters = {
+                tab: 'createSeller',
+                action: '',
+                dataFilter: {}
+            };
 
             // Render view marketplace base
-            this.marketPlaceBase();
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
         },
 
         /**
         * show create form product marketplace
         */
         getMarketPlaceCreateProduct: function () {
-            // 
+            var parameters = {
+                tab: 'createProduct',
+                action: '',
+                dataFilter: {}
+            };
+
+            // Render view marketplace base
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
         },
 
         /**
@@ -752,13 +774,6 @@ app || (app = {});
         */
         marketPlaceBase:  function () {
 
-            if( this.baseMarketPlaceView instanceof Backbone.View ){
-                this.baseMarketPlaceView.stopListening();
-                this.baseMarketPlaceView.undelegateEvents();
-            }
-
-            this.baseMarketPlaceView = new app.BaseMarketPlaceView();
-            this.baseMarketPlaceView.render();
         },
 
         /**
