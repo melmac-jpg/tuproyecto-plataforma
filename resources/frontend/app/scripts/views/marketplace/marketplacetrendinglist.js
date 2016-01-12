@@ -15,12 +15,18 @@ app || (app = {});
         events: {
 
         },
-        dataFilter: { 'typeData': 'trending' },
+        parameters: {
+            dataFilter: { 'typeData': 'trending' }
+        },
 
         /**
         * Constructor Method
         */
-        initialize: function(){
+        initialize: function(opts){
+
+            // extends parameters
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $.extend({},this.parameters, opts.parameters);
 
             var _this = this;
             // Events Listener
@@ -59,8 +65,18 @@ app || (app = {});
         * get reset data
         *
         */
-        getFirstData: function  () {
-            this.collection.getFirstPage( {reset:true, data: this.dataFilter} );
+        getFirstData: function  (dataFilter, replace) {
+
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
+
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+
+            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
         },
 
         /**

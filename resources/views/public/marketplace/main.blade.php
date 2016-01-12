@@ -52,7 +52,7 @@
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="tabs-content section-content-mentoring">
-						<section class="content <%- tab == 'catalogo' ? 'active' : '' %>" id="catalogo-marketplace">
+						<section class="content <%- $.inArray(tab,['createSeller','browse']) != -1 ? 'active' : '' %>" id="catalogo-marketplace">
 							<div id="content-marketplace-list" class="content-data-list h-hollow-both">
 								@include('public.noresults')
 								<ul id='marketplace-product-list' class="small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces">
