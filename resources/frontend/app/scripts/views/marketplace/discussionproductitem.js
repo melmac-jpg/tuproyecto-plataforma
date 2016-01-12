@@ -15,10 +15,10 @@ app || (app = {});
         className: 'discussion-post-box',
         template: _.template( ($('#discussion-product-item-tpl').html() || '') ),
         events: {
-            // 'submit .form-comment-discussion': 'onStoreComment',
+            'submit .form-comment-discussion': 'onStoreComment',
             'click .discussion-post-hide': 'onHide',
-            // 'click .show-comment-field': 'onShowField',
-            // 'click .post-footer-box .show-user-likes': 'onShowUserLikes'
+            'click .show-comment-field': 'onShowField',
+            'click .post-footer-box .show-user-likes': 'onShowUserLikes'
         },
         parameters: {
             // 
@@ -36,10 +36,10 @@ app || (app = {});
 
             //Init Attributes
             this.$wrapperPosts = $('#wrapper-posts-discussion');
-            // this.collectionComments = new window.app.DiscussionCommentsList();
-            // this.confirmHide = new app.DiscussionConfirmHideView({ model:this.model });
+            this.collectionComments = new window.app.DiscussionCommentsList();
+            this.confirmHide = new app.DiscussionHideView({ model:this.model });
 
-            // this.likeList = new window.app.LikeList();
+            this.likeList = new window.app.LikeList();
             this.$modalBase = $('#modal-base-tp');
 
             this.configAlert = {
@@ -50,10 +50,10 @@ app || (app = {});
             };
             // Events Listener
             this.listenTo( this.model, "change", this.render );
-            // this.listenTo( this.model, "change:contador_comentarios_discucion", this.incrementComments );
+            this.listenTo( this.model, "change:contador_comentarios_discucion", this.incrementComments );
             this.listenTo( this.model, 'destroy', this.remove );
             this.listenTo( this.model, 'sync', this.responseServer );
-            // this.listenTo( this.collectionComments, 'add', this.countNewComment );
+            this.listenTo( this.collectionComments, 'add', this.countNewComment );
         },
 
         /*
@@ -61,42 +61,41 @@ app || (app = {});
         */
         render: function () {
 
-            // if( this.model.id === undefined || this.model.changed.contador_comentarios_discucion !== undefined )
-            //     return this;
+            if( this.model.id === undefined || this.model.changed.contador_comentarios_discucion !== undefined )
+                return this;
 
             var attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) )
 
-            // this.$formComment = this.$('.form-comment-discussion');
-            // this.$commentsList = this.$('.comments-discussion-list');
-            // this.$dataCountComments = this.$('.data-count-comments');
+            this.$formComment = this.$('.form-comment-discussion');
+            this.$commentsList = this.$('.comments-discussion-list');
+            this.$dataCountComments = this.$('.data-count-comments');
             this.$containerMore = this.$('.container-more');
-            // this.$likeLink = this.$('.post-footer-box .TPlikelink');
-            // this.$countLikes = this.$('.post-footer-box .data-count-likes');
+            this.$likeLink = this.$('.post-footer-box .TPlikelink');
+            this.$countLikes = this.$('.post-footer-box .data-count-likes');
             
             // link show more
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 260});
 
             //to render view of the comment list
-            // this.viewComments = new window.app.DiscussionCommentListView({
-            //     el: this.$commentsList,
-            //     collection: this.collectionComments,
-            //     attributes: {
-            //         'codigo_discucion': this.model.id,
-            //         'viewDiscussionComment': this.parameters['viewDiscussionComment']
-            //     }
-            // });
+            this.viewComments = new window.app.MarketplaceDiscussionCommentListView({
+                el: this.$commentsList,
+                collection: this.collectionComments,
+                attributes: {
+                    'codigo_discucion': this.model.id
+                }
+            });
 
-            // //to render like link for post
-            // this.likeLinkView = new window.app.LikeView({
-            //     el: this.$likeLink,
-            //     collection: this.likeList,
-            //     attributes: {
-            //         'data-srcparams': this.model.get('srcparams')
-            //     }
-            // });
-            // this.likeLinkView.$countLikes = this.$countLikes;
+            //to render like link for post
+            this.likeLinkView = new window.app.LikeView({
+                el: this.$likeLink,
+                collection: this.likeList,
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
+            this.likeLinkView.$countLikes = this.$countLikes;
 
             return this;
         },
@@ -104,33 +103,33 @@ app || (app = {});
         /**
         * Show comment field
         */
-        // onShowField: function (e) {
+        onShowField: function (e) {
 
-        //     e.preventDefault();
+            e.preventDefault();
 
-        //     this.showField();
-        //     this.$formComment.find('.wysiwyg-commentdiscussion').focus();
-        // },
+            this.showField();
+            this.$formComment.find('.comment-discussion').focus();
+        },
         /**
         * Show comments
         */
-        // showField: function () {
+        showField: function () {
 
-        //     this.$el.find('.discussion-comments-box').slideToggle(100);
+            this.$el.find('.discussion-comments-box').slideToggle(100);
 
-        //     if( !this.collectionComments.length ){
+            if( !this.collectionComments.length ){
 
-        //         this.viewComments.render();
-        //         this.collectionComments.fetch({
-        //             reset: true,
-        //             data:{'codigo_discucion': this.viewComments.attributes.codigo_discucion }
-        //         });
+                this.viewComments.render();
+                this.collectionComments.fetch({
+                    reset: true,
+                    data:{'codigo_discucion': this.viewComments.attributes.codigo_discucion }
+                });
 
-        //         return;
-        //     }
+                return;
+            }
 
-        //     this.viewComments.render();
-        // },
+            this.viewComments.render();
+        },
 
         /*
         * Remove View Element
@@ -195,64 +194,64 @@ app || (app = {});
                     }
                 })(this.configAlert, resp, this.$wrapperPosts)
             });
-        }
+        },
 
         /**
         * hides discussion post
         */
-        // onHide: function (e) {
-        //     e.preventDefault();
-        //     this.confirmHide.render();
-        // },
+        onHide: function (e) {
+            e.preventDefault();
+            this.confirmHide.render();
+        },
 
         /**
         * show user likes
         */
-        // onShowUserLikes: function (e) {
-        //     e.preventDefault();
+        onShowUserLikes: function (e) {
+            e.preventDefault();
 
-        //     // to render view user likes
-        //     this.viewUserLikes = new window.app.UserLikesListView({
-        //         attributes: {
-        //             'data-srcparams': this.model.get('srcparams')
-        //         }
-        //     });
-        //     this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
-        //     this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
+            // to render view user likes
+            this.viewUserLikes = new window.app.UserLikesListView({
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
+            this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
+            this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
 
-        //     this.$modalBase.foundation('reveal','open');
-        // },
+            this.$modalBase.foundation('reveal','open');
+        },
 
         /**
         * Count the new commnet
         */
-        // countNewComment: function () {
-        //     var count = parseInt( this.model.get('contador_comentarios_discucion') );
-        //     count++;
+        countNewComment: function () {
+            var count = parseInt( this.model.get('contador_comentarios_discucion') );
+            count++;
 
-        //     this.model.set( {'contador_comentarios_discucion': count} );
-        // },
+            this.model.set( {'contador_comentarios_discucion': count} );
+        },
 
-        // /**
-        // *  increment comments value
-        // */
-        // incrementComments: function (model, value) {
-        //     this.$dataCountComments.html( value );
-        // },
+        /**
+        *  increment comments value
+        */
+        incrementComments: function (model, value) {
+            this.$dataCountComments.html( value );
+        },
 
         /**
         * Event for store a comment
         */
-        // onStoreComment: function (e) {
-        //     e.preventDefault();
+        onStoreComment: function (e) {
+            e.preventDefault();
 
-        //     var data = window.Misc.formToJson( e.target );
+            var data = window.Misc.formToJson( e.target );
 
-        //     data.texto_comentario_discucion = window.Misc.stripTags(data.texto_comentario_discucion, 'a');
-        //     data.texto_comentario_discucion = data.texto_comentario_discucion.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
-        //     data.texto_comentario_discucion = window.Misc.urlWrapLink(data.texto_comentario_discucion);
-        //     this.collectionComments.trigger('store', data, e.target);
-        // }
+            data.texto_comentario_discucion = window.Misc.stripTags(data.texto_comentario_discucion, 'a');
+            data.texto_comentario_discucion = data.texto_comentario_discucion.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
+            data.texto_comentario_discucion = window.Misc.urlWrapLink(data.texto_comentario_discucion);
+            this.collectionComments.trigger('store', data, e.target);
+        }
     });
 
 })(jQuery, this, this.document);

@@ -94,7 +94,7 @@ app || (app = {});
         storeOne: function ( data ) {
 
             this.collection.create( data, {patch:true, wait:true} );
-            window.Misc.setSpinner( '#form-discussion-course' );
+            window.Misc.setSpinner( '#form-discussion-product' );
         },
 
         /**
@@ -140,14 +140,13 @@ app || (app = {});
                 'direct': false,
                 'callback': (function ($elSpinner) {
                     return function () {
-                        $( '#form-discussion-course [name="texto_discucion"]' ).val('')
-                            .end().find( '.wysiwyg-editor' ).html('');
+                        $( '#form-discussion-product [name="texto_discucion"]' ).val('');
                         $elSpinner.remove();
                     };
                 })(this.$spinnerPosts)
             });
 
-            window.Misc.removeSpinner({'wrap': '#form-discussion-course'})
+            window.Misc.removeSpinner({'wrap': '#form-discussion-product'})
         },
 
         /**
