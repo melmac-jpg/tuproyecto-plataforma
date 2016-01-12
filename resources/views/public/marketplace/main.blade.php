@@ -93,23 +93,14 @@
 				</a>
 			</div>
 			<div class="bottom-item-mask">
-				<% if(currency=='pts'){ %>
-					<ul class="inline-list">
-						<li class="left">
-							<span><%- precio_producto %> <em class="light-text"><%- currency %> </em> </span>
-						</li>
-						<li class="right">
-							<a href="#" class="button xtiny purple-blue btn-lowerc radius">Reclamar</a>
-						</li>
-					</ul>
-				<% }else{ %>
-					<ul class="inline-list">
-						<li class="left">
-							<span> <em class="light-text"><%- currency %> </em> <%- precio_producto %></span>
-						</li>
-						<li class="right"></li>
-					</ul>
-				<% } %>
+				<ul class="inline-list">
+					<li class="left">
+						<span><%- precio_producto %> <em class="light-text"></em> </span>
+					</li>
+					<li class="right">
+						<a href="#" class="button xtiny purple-blue btn-lowerc radius">Reclamar</a>
+					</li>
+				</ul>
 			</div>
 		</div>
 	</script>
@@ -128,82 +119,181 @@
 				</a>
 			</div>
 			<div class="bottom-item-mask">
-				<% if(currency== 'pts' ){ %>
-					<ul class="inline-list">
-						<li class="left">
-							<span><%- precio_producto %> <em class="light-text"><%- currency %> </em> </span>
-						</li>
-						<li class="right">
-							<a href="#" class="button xtiny purple-blue btn-lowerc radius">Reclamar</a>
-						</li>
-					</ul>
-				<% }else{ %>
-					<ul class="inline-list">
-						<li class="left">
-							<span> <em class="light-text"><%- currency %> </em> <%- precio_producto %></span>
-						</li>
-						<li class="right"></li>
-					</ul>
-				<% } %>
+				<ul class="inline-list">
+					<li class="left">
+						<span><%- precio_producto %> <em class="light-text"></em> </span>
+					</li>
+					<li class="right">
+						<a href="#" class="button xtiny purple-blue btn-lowerc radius">Reclamar</a>
+					</li>
+				</ul>
 			</div>
 		</div>
 	</script>
 
 	{{-- Section Detail Product --}}
 	<script type="text/template" id="product-detail-tpl">
-		<div class="wrapper-detail-product">
-			<div class="row">
-				<div class="small-12 columns">
-					<div class="top-product-detail h-hollow-top">
-						<div class="row">
-							<div class="small-12 columns">
-								<h2 class="title-detail-product-main thin-text"><%- nombre_producto %></h2>
-							</div>
-						</div>
-						<div class="row">
-							<div class="small-6 columns">
-								<div class="product-img-main">
-									<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>"  title="<%- nombre_producto %>" />
+		<div class="small-12 columns">
+			<div class="wrapper-detail-product">
+				<div class="row">
+					<div class="small-12 columns">
+						<div class="top-product-detail">
+							<div class="row">
+								<div class="small-6 columns">
+									<div class="">
+										<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>"  title="<%- nombre_producto %>" />
+									</div>
 								</div>
-							</div>
-							<div class="small-6 columns">
-								<h5 class="dark-text thin-header">Descripción</h5>
-								<p><%- descripcion_producto %></p>
-								<hr class="h-hollow-top">
-								<% if(currency == 'pts' ){ %>
+								<div class="small-6 columns">
+
+									<h5 class="dark-text thin-header"><%- nombre_producto %></h5>
+
+									<p><%- resumen_producto %></p>
+									<hr class="h-hollow-top">
+									
 									<ul class="product-detail-features">
 										<li>
-											<span class="dark-text"><em class="light-text">Categoría:</em> <%- nombre_categoria_producto %></span>
+											<ul class="no-bullet">
+												<li>
+													<span class="dark-text"><em class="light-text">Emprendimiento:</em> </span>
+												</li>
+												<li>
+													<span class="text-xsm "><%- nombre_proyecto %></span>
+												</li>
+												<li>
+													<span class="light-text text-xsm"><%- resumen_proyecto %></span>
+												</li>
+											</ul>
 										</li>
 										<li>
-											<span class="dark-text text-xlg"><%- precio_producto %> <em class="light-text"><%- currency %>.</em></span>
+											<ul class="no-bullet">
+												<li>
+													<span class="dark-text"><em class="light-text">Categoría:</em> </span>
+												</li>
+												<li>
+													<span class="text-xsm "><%- nombre_categoria_producto %></span>
+												</li>
+											</ul>
 										</li>
-										{{-- <li>
+										<li>
+
+										<ul class="no-bullet">
+												<li>
+													<span class="dark-text"><em class="light-text">Clasificación:</em> </span>
+												</li>
+												<li>
+													<span class="text-xsm "><%- nombre_clase_producto %></span>
+												</li>
+											</ul>
+										</li>
+										<li>
+											<span class="dark-text text-xlg"><%- precio_producto %> <em class="light-text"></em></span>
+										</li>
+										<li>
 											<span class="dark-text"><em class="light-text">Cantidad:</em> 0</span>
-										</li> --}}
-									</ul>
-								<% }else{ %>
-									<ul class="product-detail-features">
-										<li>
-											<span class="dark-text"><em class="light-text">Categoría:</em> <%- nombre_categoria_producto %></span>
 										</li>
-										<li>
-											<span class="dark-text text-xlg"><em class="light-text"><%- currency %>.</em> <%- precio_producto %></span>
-										</li>
-										{{-- <li>
-											<span class="dark-text"><em class="light-text">Cantidad:</em> 0</span>
-										</li> --}}
 									</ul>
-								<% } %>
-								<hr class="h-hollow-top">
-								<!-- <a href="#" class="button small purple-blue radius expand">Reclamar esta recompensa</a> -->
+
+									<hr class="h-hollow-top">
+									<a href="#" class="button small purple-blue radius">Adquirir este producto</a>
+								</div>
 							</div>
 						</div>
 					</div>
 				</div>
+				<hr class="h-hollow-top">
+				<div class="row">
+					<% if(codigo_estado == window._tp.getState['pending']) { %>
+						<i class="mdi mdi-clock mdi-21"><span class="text-xsm "> Publicación de producto pendiente </span></i>
+						</br>
+							<span class="light-text text-xsm">Esta es una vista previa de la publicación de tu producto.Tu publicación estará lista después de un proceso de aprobación
+							</span>
+						</br></br>
+					<% } %>
+					<div class="small-6 columns">
+						<section id="mentoring-wrapper">
+							<section id="mentoring-content" class="mentoring-content">
+								<div id="container-sections-mentoring">
+									<div class="row valign-middle">
+										<div class="small-12 columns">
+											<span class="light-text text-sm">Sobre el vendedor</span>
+											</br></br>
+											<ul class="inline-list-grid filter-result-user-card align-top no-bullet">
+												<li class="has-image">
+													<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+														<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
+													</a>
+												</li>
+												<li>
+													<ul class="no-bullet">
+														<li>
+															<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
+																<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
+															</a>
+														</li>
+														<li>
+															<span class="light-text text-sm">
+																<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+																	<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
+																<% } %>
+																<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+																</a>
+															</span>
+														</li>
+														<li>
+															<ul class="list-circles-entrepreneurship no-bullet">
+																@foreach(App\RolInstitucion::getRoles() as $rol)
+																	<% if( $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 ){ %>
+																		<li class="rol-type-{{ $rol->id }} <%- $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'has-rol' : '' %>">
+																			<span class="circle-entrepreneurship tiny icon-12" title="{{ $rol->title }}">
+																				<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
+																			</span>
+																		</li>
+																	<% } %>
+																@endforeach
+															<span class="text-xsm "><%- profesion_usuario %></span>
+															</ul>
+														<li>
+													</ul>
+												</li>
+											</ul>
+										</div>
+									</div>
+									<hr>
+									<span class="text-xsm "> <%- nombre_producto %> </span>
+									</br>
+									<span class="light-text text-xsm "><%- descripcion_producto %></span>
+								</div>	
+							</<section>
+						</section>	
+					</div>
+					<div class="small-6 columns">
+						<div class="product-img-main">
+							<section id="mentoring-wrapper">
+								<section id="mentoring-content" class="mentoring-content">
+									<div id="container-sections-mentoring">
+										<div class="content active" id="wrapper-posts-discussion">
+											{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-product') ) !!}
+												<div class="textarea-post-discussion clearfix">
+													<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
+													<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+													<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+												</div>
+												<input type="hidden" name="codigo_producto" value="<%= codigo_producto %>" />
+											{!! Form::close() !!}
+											@include('public.noresults', ['message' => 'No hay discusiones'])
+											<section id="discussion-posts-wrap" class="">
+												{{-- Render Tasks template --}}
+											</section>
+										</div>
+									</div>	
+								</<section>
+							</section>		
+						</div>
+					</div>
+				</div>	
 			</div>
 		</div>
-		<hr class="no-margin">
 	</script>
 
 	{{-- form create Seller --}}
@@ -242,5 +332,4 @@
 			</div>
 		</div>
 	</script>
-
 @stop

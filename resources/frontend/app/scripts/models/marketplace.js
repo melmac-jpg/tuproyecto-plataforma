@@ -23,13 +23,25 @@ app || (app = {});
             'precio_producto': 0,
             'codigo_iva_producto': 0,
             'imagen_producto': '',
-            'url_categoria_producto': '',
-            'currency': '',
             'privacidad_producto': '',
             'nombre_categoria_producto': '',
             'codigo_categoria_producto': 0, 
             'codigo_privacidad_contenido': 0,   
-            'valor_iva_producto': 0   
+            'valor_iva_producto': 0,
+            'nickname_usuario': '',
+            'imagen_usuario': '',
+            'nombre_usuario': '', 
+            'primer_apellido_usuario': '', 
+            'segundo_apellido_usuario': '', 
+            'nombre_ciudad': '', 
+            'rol_usuario_institucion': 0,
+            'profesion_usuario': '',
+            'codigo_estado': 0,
+            'resumen_productof': '',
+            'nombre_clase_producto': '',
+            'nombre_proyecto': '',
+            'resumen_proyecto': '',
+            'puntos_producto': 0
         },
 
         /**

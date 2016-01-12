@@ -86,7 +86,5 @@
 			</div>
 		</div>
 	</div>
-@else
-	@include('public.unauth', array('message' => Lang::get('forum.unauth.theme')))
 @endif
 
