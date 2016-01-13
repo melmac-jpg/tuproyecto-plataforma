@@ -12,6 +12,7 @@ app || (app = {});
     app.DiscussionProductListView = Backbone.View.extend({
 
         el: '#wrapper-posts-discussion',
+        templateBtnMore: _.template( ($('#btn-view-more-tpl').html() || '') ),
         events: {
             'submit #form-discussion-product': 'onStore',
             'click .load-posts': 'onLoadMore',
@@ -24,7 +25,9 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts){
-            _.bindAll(this, 'onLoadMore');
+            // _.bindAll(this, 'onLoadMore');
+
+            _.bindAll(this, 'showMore');
 
             // Extend options parameters
             if( _.isObject(opts.parameters) ){
@@ -32,9 +35,10 @@ app || (app = {});
             }
 
             //Init Attributes
+            this.$wrapViewMore = $( this.templateBtnMore() );
             this.$postsWrap = this.$('#discussion-posts-wrap');
+            this.$elmSpinner = this.$postsWrap;
             this.$textDiscussion = this.$('#texto_discucion');
-
             this.$noResults = this.$('.no-results-filter');
             this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
             this.pageOld = this.collection.state.currentPage;
@@ -47,10 +51,13 @@ app || (app = {});
             this.listenTo( this.collection, 'store', this.storeOne );
             this.listenTo( this.collection, 'request', this.loadSpinner);
             this.listenTo( this.collection, 'sync', this.responseServer);
+
+            this.$wrapViewMore.on( 'click', '.btn-view-more', this.showMore);
+
             this.listenTo( this.collection, 'all', this.render);
             this.on('getdata', this.getFirstData);
 
-            $( window ).on("scroll", this.onLoadMore);
+            // $( window ).on("scroll", this.onLoadMore);
 
             this.trigger('getdata');
         },
@@ -119,12 +126,20 @@ app || (app = {});
 
             this.$noResults.css('display', 'none');
 
-            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
-                this.$spinnerPosts.appendTo( this.$postsWrap );
+            // if( Backbone.Collection.prototype.isPrototypeOf(target) ){
+            //     this.$spinnerPosts.appendTo( this.$postsWrap );
+            // }else{
+            //     this.$spinnerPosts.prependTo( this.$postsWrap );
+            // }
+            // window.Misc.setSpinner( this.$spinnerPosts );
+
+            if( this.collection.state.currentPage >= this.collection.state.lastPage ){
+                this.$elmSpinner = this.$postsWrap;
             }else{
-                this.$spinnerPosts.prependTo( this.$postsWrap );
+                this.$elmSpinner = this.$wrapViewMore;
             }
-            window.Misc.setSpinner( this.$spinnerPosts );
+
+            window.Misc.setSpinner( this.$elmSpinner );
         },
 
         /**
@@ -135,18 +150,30 @@ app || (app = {});
             if( !target.length )
                 this.$noResults.fadeIn('fast');
 
+            // window.Misc.removeSpinner({
+            //     'wrap': this.$el,
+            //     'direct': false,
+            //     'callback': (function ($elSpinner) {
+            //         return function () {
+            //             $( '#form-discussion-product [name="texto_discucion"]' ).val('');
+            //             $elSpinner.remove();
+            //         };
+            //     })(this.$spinnerPosts)
+            // });
+
+            // window.Misc.removeSpinner({'wrap': '#form-discussion-product'})
+
+             // complete process
             window.Misc.removeSpinner({
-                'wrap': this.$el,
-                'direct': false,
-                'callback': (function ($elSpinner) {
-                    return function () {
-                        $( '#form-discussion-product [name="texto_discucion"]' ).val('');
-                        $elSpinner.remove();
-                    };
-                })(this.$spinnerPosts)
+                'wrap': this.$elmSpinner,
+                'direct': false
             });
 
-            window.Misc.removeSpinner({'wrap': '#form-discussion-product'})
+            if( this.collection.state.currentPage >= this.collection.state.lastPage ){
+                this.$wrapViewMore.hide();
+            }else{
+                this.$wrapViewMore.show();
+            } 
         },
 
         /**
@@ -154,32 +181,46 @@ app || (app = {});
         *
         */
         getFirstData: function  () {
+
+            this.$wrapViewMore.hide();
             this.collection.getFirstPage( {reset:true, data: this.dataFilter} );
         },
 
         /**
         * load more posts
         */
-        onLoadMore: function (e) {
+        // onLoadMore: function (e) {
             
+        //     e.preventDefault();
+        //     var _this = this;
+
+        //     var scrollHeight = $(document).height();
+        //     var scrollPosition = $(window).height() + $(window).scrollTop();
+
+        //     if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
+        //         // when scroll to bottom of the page
+        //         if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
+
+        //             this.collection.getNextPage({
+        //                 data: this.dataFilter,
+        //                 wait: true,
+        //                 success: function (collection) {
+        //                     _this.pageOld = collection.state.currentPage;
+        //                 }
+        //             });
+        //         }
+        //     }
+        // }
+
+
+        /**
+        * Show more users that likesd it
+        */
+        showMore: function (e) {
             e.preventDefault();
-            var _this = this;
 
-            var scrollHeight = $(document).height();
-            var scrollPosition = $(window).height() + $(window).scrollTop();
-
-            if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
-                // when scroll to bottom of the page
-                if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
-
-                    this.collection.getNextPage({
-                        data: this.dataFilter,
-                        wait: true,
-                        success: function (collection) {
-                            _this.pageOld = collection.state.currentPage;
-                        }
-                    });
-                }
+            if( this.collection.hasNextPage() ){
+                this.collection.getNextPage( {wait:true, data: this.dataFilter} );   
             }
         }
    });
