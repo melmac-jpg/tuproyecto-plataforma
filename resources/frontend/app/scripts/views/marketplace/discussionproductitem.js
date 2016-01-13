@@ -70,6 +70,7 @@ app || (app = {});
 
             this.$formComment = this.$('.form-comment-discussion');
             this.$commentsList = this.$('.comments-discussion-list');
+
             this.$dataCountComments = this.$('.data-count-comments');
             this.$containerMore = this.$('.container-more');
             this.$likeLink = this.$('.post-footer-box .TPlikelink');
@@ -154,6 +155,7 @@ app || (app = {});
         * response of the server
         */
         responseServer: function (target, resp, opts) {
+
             // response success or error
             var text = !resp.success ? resp.errors: '',
                 type = resp.success ? 'success' : 'alert';
@@ -189,6 +191,7 @@ app || (app = {});
                             window.Misc.showAlertBox( conf );
 
                         if( re.success ){
+
                         $wrap.find('#spinner-load-posts').remove();
                         }
                     }

@@ -37,14 +37,6 @@ app || (app = {});
         },
 
         /**
-        * order by
-        */
-        comparator: function(){
-            // ordenamos por el atributo nombre
-            // return cliente.get('nombre');
-        },
-
-        /**
         * parse state of the paginator collection
         */
         parseState: function (resp, queryParams, state, options) {

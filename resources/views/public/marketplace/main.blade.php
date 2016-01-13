@@ -462,7 +462,7 @@
 	</script>
 
 	<script type="text/template" id="discussion-confirm-hide-tpl">
-		<p>{{ Lang::get('learn.remove.discussion.confirm') }}</p>
+		<p>{{ Lang::get('marketplace.remove.entry.confirm') }}</p>
 	</script>
 
 	{{-- form create Seller --}}
