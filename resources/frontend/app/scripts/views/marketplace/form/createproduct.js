@@ -22,9 +22,14 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(){
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onLoadImg', 'onCompleteLoadImg', 'setCoords');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onLoadImg', 'onCompleteLoadImg', 'setCoords', 'submitCropImage', 'onSuccessCrop', 'onErrorCrop');
 
             //Init Attributes
+            this.$modalImageCrop = $('#modal-image-product');
+            this.$formImageCrop = $('#form-product-crop');
+            this.$imgCropProduct = $('#image-product-tocrop');
+            this.$previewImgProduct = $('#product-preview-tocrop');
+            this.$uploaderProductImg = $('#uploader-image-product');
             this.model = new app.ProjectProductModel();
             this.jcrop_img = null;
             this.configImgProduct = {
@@ -58,6 +63,10 @@ app || (app = {});
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
+
+            // Events customize
+            this.$formImageCrop.off('submit');
+            this.$formImageCrop.on('submit', this.submitCropImage);
         },
 
         /*
@@ -71,11 +80,6 @@ app || (app = {});
 
             // Initialize attributes
             this.$formCreate = this.$('#form-create-product');
-            this.$modalImageCrop = $('#modal-image-product');
-            this.$formImageCrop = $('#form-product-crop');
-            this.$imgCropProduct = $('#image-product-tocrop');
-            this.$previewImgProduct = $('#product-preview-tocrop');
-            this.$uploaderProductImg = $('#uploader-image-product');
 
             return this;
         },
@@ -226,16 +230,16 @@ app || (app = {});
 
                     _this.changeImageCrop({
                         imgSet: _this.model.get('imagen_producto'),
-                        minWidth: _this.configAvatar.minWidthImg,
-                        minHeight: _this.configAvatar.minHeightImg,
+                        minWidth: _this.configImgProduct.minWidthImg,
+                        minHeight: _this.configImgProduct.minHeightImg,
                         imgWidth: dimImg[0],
                         imgHeight: dimImg[1]
                     });
 
                     // Add values to the crop form
-                    _this.$formAvatarCrop.find('input#crop_type').val( 'url' );
-                    _this.$formAvatarCrop.find('input#file_name').val( _this.model.get('imagen_producto') );
-                    _this.$formAvatarCrop.find('input#file_type').val( (_this.model.get('imagen_producto').split('.').slice(-1)) );
+                    _this.$formImageCrop.find('input#crop_type').val( 'url' );
+                    _this.$formImageCrop.find('input#file_name').val( _this.model.get('imagen_producto') );
+                    _this.$formImageCrop.find('input#file_type').val( (_this.model.get('imagen_producto').split('.').slice(-1)) );
                 });
             }
         },
@@ -294,7 +298,7 @@ app || (app = {});
         },
 
         /**
-        * Render FineUploader plugin for user avatar
+        * Render FineUploader plugin for user product image
         */
         renderUploaderProductImg: function () {
 
@@ -493,7 +497,98 @@ app || (app = {});
                     marginTop: '-' + Math.round(ry * coords.y) + 'px'
                 });
             }
-        }
+        },
+
+        /**
+        * submit event for image crop
+        */
+        submitCropImage: function(e) {
+            e.preventDefault();
+
+            var _this = this;
+
+            var data = window.Misc.formToJson( e.target );
+            data.targ_w = this.configImgProduct.minWidthImg;
+            data.targ_h = this.configImgProduct.minHeightImg;
+
+            window.Misc.setSpinner( this.$modalImageCrop.find('.content-modal') );
+            this.$formImageCrop.find(':submit').addClass('disabled');
+
+            $.post(document.url + Route.route('file.crop'), data, this.onSuccessCrop)
+             .fail(this.onErrorCrop);
+        },
+
+        /**
+        * success event for crop image
+        * @param Object res
+        */
+        onSuccessCrop: function (resp) {
+
+            // response success or error
+            var confCrop = {},
+                type = resp.success ? 'success' : 'alert',
+                text = resp.success ?
+                    (resp.message !== undefined ? resp.message : '')
+                    : resp.errors;
+
+
+            if( _.isObject( resp.errors ) ){
+
+                var listError = '<ul>';
+
+                $.each(resp.errors, function(field, item) {
+                     listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+
+                text = listError;
+            }
+
+            var conf = {
+                wrapper: this.$modalImageCrop.find('.content-modal'),
+                text: text,
+                type: type
+            };
+            confCrop = $.extend({}, this.configAlert, conf);
+
+            if( resp.success ){
+                this.$modalImageCrop.foundation('reveal', 'close');
+                this.model.save({'imagen_producto': resp.file_path}, {patch:true, wait:true});
+            }else{
+                window.Misc.showAlertBox( confCrop );
+            }
+
+            this.$formImageCrop.find(':submit').removeClass('disabled');
+            window.Misc.removeSpinner({
+                'wrap': this.$modalImageCrop,
+                'direct': false
+            });
+        },
+
+        /**
+        * error event for crop image
+        * @param Object jqXHR
+        * @param String status
+        * @param String error
+        */
+        onErrorCrop: function(jqXHR, status, error) {
+            var confCrop = {},
+                conf = {
+                    wrapper: this.$modalImageCrop.find('.content-modal'),
+                    text: 'La imagen no puede ser ajustada.',
+                    type: 'alert',
+                    close: true
+                };
+
+            confCrop = $.extend({}, this.configAlert, conf);
+
+            this.$formImageCrop.find(':submit').removeClass('disabled');
+            window.Misc.removeSpinner({
+                'wrap': this.$modalImageCrop,
+                'direct': false
+            });
+            window.Misc.showAlertBox( confCrop );
+         },
    });
 
 })(jQuery, this, this.document);
