@@ -26,7 +26,8 @@ class ClaseProducto extends Model {
    	public static function getClassProduct($class) {
     	switch ($class) :
 		    case 'product': return 1;
-		    case 'reward': return 2;
+            case 'reward': return 2;
+		    case 'service': return 3;
 			default: return 'Not class product identified';
 		endswitch;
     }
