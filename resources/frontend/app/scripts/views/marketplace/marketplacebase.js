@@ -63,6 +63,8 @@ app || (app = {});
             attributes.action = this.parameters.action;
 
             this.$el.html( this.template(attributes) );
+
+            $( window ).off("scroll");
         },
 
         /**

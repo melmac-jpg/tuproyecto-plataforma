@@ -23,13 +23,20 @@
 
 		{{-- submenu navigation marketplace --}}
 		<div id="marketplace-submenu-nav">
-			<div class="small-12 columns">
-				<div id="marketplace-submenu-tabs">
-					<ul id="marketplace-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
-						<li class="tab-title <%- tab == 'catalogo' ? 'active' : '' %>">
-							<a href="<%- Route.route('marketplace.index')%>" title="Catálogo" aria-controls="catalogo-marketplace">Catálogo</a>
-						</li>
-					</ul>
+			<div class="row">
+				<div class="small-12 columns">
+					<div id="marketplace-submenu-tabs">
+						<ul id="marketplace-tabs-filter" class="tabs-sub-nav tabs-route" data-tab>
+							<li class="tab-title <%- tab == 'catalogo' ? 'active' : '' %>">
+								<a href="<%- Route.route('marketplace.index')%>" title="Catálogo" aria-controls="catalogo-marketplace">Catálogo</a>
+							</li>
+							<li class="tab-title right">
+								<a href="<%- Route.route('marketplace.create') %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
+									Crear Producto
+								</a>
+							</li>
+						</ul>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -60,22 +67,13 @@
 								</ul>
 							</div>
 						</section>
+						<section class="content <%- $.inArray(tab,['createProduct']) != -1 ? 'active' : '' %>" id="create-product-marketplace">
+								{{-- Render create product form--}}
+						</section>
 					</div>
 				</div>
 			</div>
 		</div>
-
-		{{-- <div class="row">
-			<div class="small-12 columns">
-				<ul class=" buttons-sub-nav right no-bullet">
-					<li>
-						<a href="<%- Route.route('marketplace.create') %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
-							Crear Producto
-						</a>
-					</li>
-				</ul>
-			</div>
-		</div> --}}
 
 	</script>
 
@@ -150,7 +148,7 @@
 
 									<p><%- resumen_producto %></p>
 									<hr class="h-hollow-top">
-									
+
 									<ul class="product-detail-features">
 										<li>
 											<ul class="no-bullet">
@@ -263,9 +261,9 @@
 									<span class="text-xsm "> <%- nombre_producto %> </span>
 									</br>
 									<span class="light-text text-xsm "><%- descripcion_producto %></span>
-								</div>	
+								</div>
 							</<section>
-						</section>	
+						</section>
 					</div>
 					<div class="small-6 columns">
 						<div class="product-img-main">
@@ -286,12 +284,12 @@
 												{{-- Render Tasks template --}}
 											</section>
 										</div>
-									</div>	
+									</div>
 								</<section>
-							</section>		
+							</section>
 						</div>
 					</div>
-				</div>	
+				</div>
 			</div>
 		</div>
 	</script>
@@ -434,19 +432,12 @@
 	</script>
 	{{-- form create Product --}}
 	<script type="text/template" id="marketplace-create-product-tpl">
-		<div class="row">
-			<div class="content-data-list h-hollow-top">
-				<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-shopping icon-products-project"></i>Crear Producto
-				</h6>
-				<div class="small-12 tablet-8 tablet-centered columns">
-					<section id="mentoring-wrapper">
-						<section id="mentoring-content" class="mentoring-content">
-							<div id="container-sections-mentoring">
-								@include('public.marketplace.form.createproduct')
-							</div>
-						</section>
-					</section>
-				</div>
+
+		<div id="new-product-content" class="panel-info has-title">
+			<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-shopping icon-products-project"></i>Crear Producto
+			</h6>
+			<div class="container-fields-product">
+				@include('public.marketplace.form.createproduct')
 			</div>
 		</div>
 	</script>

@@ -770,13 +770,6 @@ app || (app = {});
         },
 
         /**
-        * render marketplace base
-        */
-        marketPlaceBase:  function () {
-
-        },
-
-        /**
         * Init Main Calendar
         */
         getCalendarMain: function () {

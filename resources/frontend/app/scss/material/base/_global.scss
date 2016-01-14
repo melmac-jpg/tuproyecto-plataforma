@@ -168,7 +168,7 @@ form {
 			}
 		}
 	}
-	
+
 	.strip-bottom {
 		border-bottom: 1px solid $background-body;
 	}
@@ -243,7 +243,7 @@ form {
 			}
 		}
 	}
-	
+
 	&[data-abide]{
 		.error{
 			input, textarea, select {
@@ -262,7 +262,7 @@ form {
 			}
 		}
 	}
-	
+
 	// Styles checks awesome
 	input[type="checkbox"].checkfine {
 		display: none;
@@ -292,7 +292,7 @@ form {
 			vertical-align: super;
 		}
 	}
-	
+
 	// Styles radios stages form
 	ul.list-stages-check {
 		@include redefine-padding-gb( rem-calc(0 10 20), rem-calc(10), rem-calc(10) );
@@ -306,7 +306,7 @@ form {
 				position: absolute;
 				left: -9999px;
 				@include opacity(0);
-				
+
 				&:not(:checked) + label{
 					@include transition( all 10s ease-in 0s );
 
@@ -388,7 +388,7 @@ form {
 			}
 		}
 	}
-	
+
 	// Styles save section form
 	.save-section{
 		margin: {
@@ -396,17 +396,17 @@ form {
 			bottom: rem-calc(70) !important;
 		}
 	}
-	
+
 	// Styles tabs form
 	.wrapper-tabs-form {
 		ul.tabs-form-tp {
 			width: 100%;
 			max-width: 100%;
 			border-right: 1px solid $background-body;
-			
+
 			li.tab-title {
 				border-top: 1px solid scale-color($form-color-alter, $lightness: 20%);
-				border-left: 1px solid scale-color($form-color-alter, $lightness: 20%); 
+				border-left: 1px solid scale-color($form-color-alter, $lightness: 20%);
 				margin: {
 					bottom: rem-calc(3) !important;
 				}
@@ -596,7 +596,7 @@ form {
 			}
 		}
 	}
-	
+
 	.chosen-drop {
 		border: none;
 		@include opacity(0);
@@ -706,7 +706,7 @@ ul.list-info-data {
 	  // background      : red;
 	  float           : right;
 	  background-size : contain;
-		
+
 		i[class*=star] {
 			color: $gainsboro;
 			transition : all 0.2s linear;
@@ -876,7 +876,7 @@ ul.social-box-icons {
 			padding: rem-calc(5 10);
 			background-color: $white;
 			@include box-shadow($box-shadow-item);
-			
+
 			&.radius { @include radius; }
       &.round  { @include radius($global-rounded); }
 		}
@@ -897,7 +897,7 @@ ul.list-user-likes {
 				top: rem-calc(0);
 			}
 		}
-		
+
 		&:nth-last-child(1n+2){
 			border-bottom: 1px solid $hr-border-color;
 		}
@@ -923,7 +923,7 @@ ul.list-user-likes {
 					height: rem-calc(45);
 				}
 			}
-			
+
 			.name-user {
 				display: block;
 				text-transform: capitalize;
@@ -946,8 +946,9 @@ ul.list-user-likes {
 // Styles for crop preview product
 .crop-preview-img-product {
 	position: relative;
-	width: 235px;
-	height: 136px;
+	width: 100%;
+	height: auto;
+	min-height: rem-calc(150px);
 	overflow: hidden;
 	margin: {
 		top: rem-calc(15);
@@ -956,7 +957,7 @@ ul.list-user-likes {
 	}
 }
 
-// Style for profile photo edit
+// Styles for profile photo edit
 // ----------------------------
 .edit-photo, .change-photo{
 	text-transform: none;
@@ -1041,7 +1042,7 @@ a.content-close{
 	}
 	.fc-event {
 		&.available {
-			
+
 		}
 		&.confirm {
 			background-color: $warning-color;
