@@ -19,7 +19,7 @@ app || (app = {});
 
         state: {
             firstPage: 0,
-            pageSize: 10 //number of records to show by page
+            pageSize: 15 //number of records to show by page
         },
 
         queryParams: {
@@ -34,14 +34,6 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(){
-        },
-
-        /**
-        * order by
-        */
-        comparator: function(){
-            // ordenamos por el atributo nombre
-            // return cliente.get('nombre');
         },
 
         /**

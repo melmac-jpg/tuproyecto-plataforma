@@ -316,7 +316,7 @@
 										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 									</span>
 									<span class="text-xsm light-text">&bull;</span>
-									<span class="light-text"><%- window.moment([fecha_discucion_curso, hora_discucion_curso].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
+									<span class="light-text"><%- window.moment([fecha_discucion_producto].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
 								</li>
 								<li>
 									{{-- post content box --}}
@@ -379,7 +379,7 @@
 																{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-discussion') ) !!}
 																	<div class="row collapse">
 																		<div class="small-10 columns">
-																			<textarea name="texto_comentario_discucion" placeholder="Escribe un comentario" rows="1" class="wysiwyg-commentdiscussion" required="required" autofocus></textarea>
+																			<textarea name="texto_comentario_discucion" placeholder="Escribe un comentario" rows="1" class="comment-discussion" required="required" autofocus></textarea>
 																		</div>
 																		<div class="small-2 columns">
 																			<button class="right button expand tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
@@ -412,6 +412,57 @@
 	@endif
 	</script>
 
+	{{-- comment Discussion template --}}
+	<script type="text/template" id="comment-discussion-product-tpl">
+	<div class="row">
+		<div class="small-12 columns">
+			<ul class="post-user-card">
+				<li>
+					<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="" class="picture-comment-post">
+						<img src="<%- imagen_usuario ? imagen_usuario : window.Misc.dv().avatar %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size35">
+					</a>
+				</li>
+				<li>
+					<ul class="post-user-data">
+						<li>
+							<span>
+								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="nickname-comment-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+							<span>
+							<span class="text-xsm light-text">&bull;</span>
+							<span class="light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
+						</li>
+						<li>
+							<div class="comment-content-post">
+								<div class="text-description-comment container-more">
+									<%= texto_comentario %>
+								</div>
+							</div>
+						</li>
+						<li>
+							<ul class="comment-icons-list">
+								<li>
+									<a href="#" class="TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+										<i class="icon icon-like"></i>
+										<span class="data-count-likes"><%- contador_like %></span>
+									</a>
+								</li>
+								<li><span class="text-xsm light-text">&bull;</span></li>
+								<li>
+									<span><a href="#" class="show-user-likes">A quién le gusta esto.</a></span>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</li>
+			</ul>
+		</div>
+	</div>
+	</script>
+
+	<script type="text/template" id="discussion-confirm-hide-tpl">
+		<p>{{ Lang::get('marketplace.remove.entry.confirm') }}</p>
+	</script>
+
 	{{-- form create Seller --}}
 	<script type="text/template" id="marketplace-create-seller-tpl">
 		<div class="row">
@@ -430,6 +481,7 @@
 			</div>
 		</div>
 	</script>
+
 	{{-- form create Product --}}
 	<script type="text/template" id="marketplace-create-product-tpl">
 
