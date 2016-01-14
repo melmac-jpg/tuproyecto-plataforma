@@ -14,6 +14,7 @@ app || (app = {});
         el: '#marketplace-content',
         template: _.template( ($('#product-detail-tpl').html() || '') ),
         events: {
+            'submit #form-buy-product': 'onBuyProduct'
         },
 
         /**
@@ -68,7 +69,20 @@ app || (app = {});
                 'wrap': this.$el,
                 'direct': true
             });
-        }
+        },
+
+        /**
+        * Event Buy Product
+        */
+        onBuyProduct: function (e) {
+            e.preventDefault();
+            
+            var data = window.Misc.formToJson( e.target );
+            app.AppRouter.navigate( 
+                Route.route( 'marketplace.comprador.compra.index', { product: this.model.get('url_producto'), quantity: data.unidades }), 
+                { trigger: true}
+            );
+        },
    });
 
 })(jQuery, this, this.document);

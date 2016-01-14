@@ -193,7 +193,10 @@
 									</ul>
 
 									<hr class="h-hollow-top">
-									<a href="#" class="button small purple-blue radius">Adquirir este producto</a>
+									{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-buy-product'] ) !!}
+										<input type="text" name="unidades" value="0"/>
+										{!! Form::submit('Adquirir este producto', ['class' => 'button small purple-blue btn-shadow radius']) !!}
+									{!! Form::close() !!}
 								</div>
 							</div>
 						</div>
@@ -490,6 +493,31 @@
 			</h6>
 			<div class="container-fields-product">
 				@include('public.marketplace.form.createproduct')
+			</div>
+		</div>
+	</script>
+
+		{{-- Section Detail Product --}}
+	<script type="text/template" id="marketplace-purchase-tpl">
+		<div class="small-12 columns">
+			<div class="row">
+				{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-purchase-order'] ) !!}
+					<div class="row">
+						<div class="small-12 columns text-center">
+							<span>{{ Auth::user()->getName() }}, confírmanos tu compra.</span>
+						</div>
+					</div>
+					<div class="row">
+						<div class="small-12 medium-6 medium-centered columns">
+							<input type="text" name="unidades" value="<%- quantity %>"/>
+						</div>
+					</div>
+					<div class="row">
+						<div class="small-12 medium-6 medium-centered columns">
+							{!! Form::submit('Confirmar compra', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
+						</div>
+					</div>
+				{!! Form::close() !!}
 			</div>
 		</div>
 	</script>

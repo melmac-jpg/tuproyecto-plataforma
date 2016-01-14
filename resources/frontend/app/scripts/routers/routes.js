@@ -35,6 +35,7 @@ app || (app = {});
             'blog/:category/:article': 'getArticle',
             'blog(/:category)': 'getBlogMain',
             'marketplace/vendedor/create': 'getMarketPlaceSeller',
+            'marketplace/comprador/compra(?*queryString)': 'getPurchaseOrder',
             'marketplace/create': 'getMarketPlaceCreateProduct',
             'marketplace/:product': 'getMarketPlaceProduct',
             'marketplace(/)': 'getMarketPlaceMain',
@@ -767,6 +768,31 @@ app || (app = {});
             // Render view marketplace base
             this.baseMarketPlaceView.parameters = parameters;
             this.baseMarketPlaceView.render();
+        },
+
+        /**
+        * show create form product marketplace
+        */
+        getPurchaseOrder: function (queryString) {
+            var queries = this.parseQueryString(queryString);
+
+            this.marketPlaceModel = new app.MarketPlaceModel();
+            this.marketPlaceModel.idAttribute = 'url_producto';
+            this.marketPlaceModel.set( {'url_producto': queries.product}, {'silent':true} );
+
+            if ( this.marketPlacePurchaseView instanceof Backbone.View ){
+                this.marketPlacePurchaseView.stopListening();
+                this.marketPlacePurchaseView.undelegateEvents();
+            }
+
+            console.log('queries', queries)
+            this.marketPlacePurchaseView = new app.MarketPlacePurchaseView({
+                model: this.marketPlaceModel,
+                parameters: {
+                    'dataFilter': queries
+                }
+            });
+            this.marketPlaceModel.fetch();
         },
 
         /**

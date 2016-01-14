@@ -7,6 +7,10 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
+use Auth, Lang, Log, DB, TuProyecto;
+
+use App\Producto, App\ClaseProducto, App\Compra, App\DetalleCompra, App\Estado;
+
 class CompraController extends Controller
 {
     /**
@@ -24,6 +28,15 @@ class CompraController extends Controller
      */
     public function index(Request $request)
     {
+        if(!$request->has('product')) {
+            abort(404);  
+        }
+
+        $product = Producto::getProductUrl($request->get('product'));
+        if(!$product instanceof Producto) {
+            abort(404);  
+        }
+
         return view('public/marketplace/main');
     }
 
@@ -45,7 +58,70 @@ class CompraController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        if ($request->ajax()) {
+            $purchase = new Compra;
+            if ($purchase->isValid($request->all())) {
+
+                // Decrypt src-params
+                list($codigo_producto) = TuProyecto::decryptSrcParams($request->get('codigo_producto'));
+                if(!$codigo_producto || !is_numeric($codigo_producto)) {
+                    abort(403);
+                }
+
+                $product = Producto::find($codigo_producto);
+                if(!$product instanceof Producto) {
+                    abort(404);
+                }
+
+                $class = ClaseProducto::find($product->codigo_clase_producto);
+                if(!$class instanceof ClaseProducto) {
+                    abort(404);
+                }
+
+                // Only units to validate product classes that require it
+                if($class->manejo_unidades) {
+                    if( intval($request->get('unidades')) === 0) {
+                        return response()->json([ 'success' => false, 'errors' => Lang::get('validation.required', ['attribute' => 'unidades']) ]);
+                    }
+
+                    if( intval($request->get('unidades')) > $product->cantidad_producto) {
+                        return response()->json([ 'success' => false, 'errors' => Lang::get('purchase.units.insufficient', ['units' => $product->cantidad_producto]) ]); 
+                    }
+                }
+
+                DB::beginTransaction();
+                try {
+                    // Purchase
+                    $purchase->codigo_estado = Estado::getState('pending');
+                    $purchase->codigo_usuario = Auth::user()->codigo_usuario;
+                    $purchase->seg_codigo_usuario = $product->codigo_usuario;
+                    $purchase->valor_total_compra = $product->precio_producto;
+                    $purchase->fecha_compra = date('Y-m-d');
+                    $purchase->hora_compra = date('H:i:s');
+                    $purchase->save();
+
+                    // Detail
+                    $detail = new DetalleCompra;
+                    $detail->codigo_compra = $purchase->codigo_compra;
+                    $detail->codigo_estado = Estado::getState('active');
+                    $detail->codigo_producto = $product->codigo_producto;
+                    $detail->precio_compra_producto = $product->precio_producto;
+                    $detail->unidades_detalle_compra = intval($request->get('unidades'));
+                    $detail->save();                    
+                            
+                    // Commit Transaction
+                    DB::rollback();
+                    // DB::commit();
+                    return response()->json(['success' => true, 'codigo_compra' => $purchase->codigo_compra]);
+                }catch(\Exception $e){
+                    DB::rollback();
+                    Log::error($e->getMessage());
+                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                }
+            }
+            return response()->json(['success' => false, 'errors' => $purchase->errors]);
+        }
+        abort(404);
     }
 
     /**
