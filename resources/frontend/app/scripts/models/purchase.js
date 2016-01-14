@@ -12,7 +12,7 @@ app || (app = {});
     app.PurchaseModel = Backbone.Model.extend({
 
         urlRoot: function () {
-            return window.Misc.urlFull( Route.route('marketplace.comprador.compra.index') );
+            return window.Misc.urlFull( Route.route('marketplace.compras.index') );
         },
         idAttribute: 'codigo_compra',
         defaults: {

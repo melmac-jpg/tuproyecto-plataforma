@@ -28,6 +28,20 @@ class CompraController extends Controller
      */
     public function index(Request $request)
     {
+        if($request->ajax()) {
+            return response()->json(Compra::getBuyProducts());
+        }
+        
+        return view('public/marketplace/main');
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create(Request $request)
+    {
         if(!$request->has('product')) {
             abort(404);  
         }
@@ -38,16 +52,6 @@ class CompraController extends Controller
         }
 
         return view('public/marketplace/main');
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
     }
 
     /**
