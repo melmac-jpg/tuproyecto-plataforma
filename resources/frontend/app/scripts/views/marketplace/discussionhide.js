@@ -14,7 +14,7 @@ app || (app = {});
         el: '#modal-base-confirm-tp',
         template: _.template( ($('#discussion-confirm-hide-tpl').html() || '') ),
         parameters: {
-            'titleConfirm': 'Eliminar Discusión'
+            'titleConfirm': 'Eliminar Entrada'
         },
 
         /**
