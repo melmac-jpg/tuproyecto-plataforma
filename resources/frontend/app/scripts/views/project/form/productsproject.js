@@ -51,17 +51,17 @@ app || (app = {});
                 'speedClose': 500
             };
 
-            var _this = this; 
-            this.render = _.wrap(this.render, function(render) { 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
-            }); 
+                return _this;
+            });
 
             //Events Listener
             this.listenTo( this.model, 'change', this.render );
@@ -102,7 +102,7 @@ app || (app = {});
                 data: {
                     project: this.model.get('codigo_proyecto'),
                     'type': 'proyectos'
-                }, 
+                },
                 reset:true
             });
 
@@ -130,7 +130,7 @@ app || (app = {});
         * fires libraries js and functions
         */
         ready: function  () {
-            
+
             // trigger libraries
 
             // trigger functions
@@ -154,7 +154,7 @@ app || (app = {});
         },
 
         /**
-        * open product edit/create form 
+        * open product edit/create form
         */
         modalEditProduct: function (options) {
 
@@ -180,9 +180,8 @@ app || (app = {});
             this.$previewImgProduct = this.$modalProduct.find('#product-preview-tocrop');
 
             // set uploader and crop image
-            this.setProductImgCrop(this.$imgCropProduct, function () {
-                _this.renderUploaderProductImg(_this.$uploaderProductImg);
-            });
+            this.renderUploaderProductImg(this.$uploaderProductImg);
+            this.setProductImgCrop(this.$imgCropProduct);
 
             this.$modalProduct.dialog('open');
 
@@ -202,7 +201,7 @@ app || (app = {});
         */
         triggerCreate: function (form) {
             this.productListView.trigger('onCreate', form, {
-                codigo_proyecto: this.model.get('codigo_proyecto'), 
+                codigo_proyecto: this.model.get('codigo_proyecto'),
                 codigo_clase_producto: window._tp.product.class['product']
             });
         },
@@ -237,7 +236,7 @@ app || (app = {});
             // response success or error
             var confCrop = {},
                 type = resp.success ? 'success' : 'alert',
-                text = resp.success ? 
+                text = resp.success ?
                     (resp.message !== undefined ? resp.message : '')
                     : resp.errors;
 
@@ -403,8 +402,6 @@ app || (app = {});
             this.$uploaderProductImg.find('.qq-uploader').css( {'border': 'none'} );
 
             // settings image crop
-            console.log(this.jcrop_product)
-
             if(this.jcrop_product != null) {
                 this.jcrop_product.setImage(res.file_path, function () {
 
@@ -418,6 +415,9 @@ app || (app = {});
                         imgHeight: res.file_height
                     });
                 });
+            }else {
+                this.$imgCropProduct.attr('src', res.file_path);
+                this.setProductImgCrop( this.$imgCropProduct );
             }
 
             // Add values to the crop form
@@ -450,7 +450,9 @@ app || (app = {});
                 allowResize: true
             },function(){
                 _this.jcrop_product = this;
-                callback.call();
+                if (typeof(callback) === 'function') {
+                  callback.call();
+                }
             });
         },
 
@@ -482,5 +484,5 @@ app || (app = {});
             }
         }
     });
-    
+
 })(jQuery, this, this.document);

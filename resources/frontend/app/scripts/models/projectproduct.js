@@ -45,7 +45,21 @@ app || (app = {});
         * @param Object. modified attributes model
         */
         validate: function (attrs) {
-            
+
+        },
+
+        /**
+        * reset attributes in default
+        */
+        resetAttrs: function (opts) {
+            opts || (opts = {});
+
+            var setAttrs = {};
+            setAttrs[this.idAttribute] = null;
+
+            this.clear({silent:true});
+            _.extend(setAttrs, this.defaults);
+            this.set( setAttrs, opts );
         }
     });
 

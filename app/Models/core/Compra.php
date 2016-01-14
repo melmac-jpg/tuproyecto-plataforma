@@ -19,6 +19,24 @@ class Compra extends Model
 
 	public $timestamps = false;
 
+	/**
+	* Valid create purchase.
+	*/
+   	public function isValid($data)
+    {
+        $rules = array(
+        	'codigo_producto' => 'required',
+            'unidades' => 'required|integer',
+       	);
+
+     	$validator = Validator::make($data, $rules);
+        if ($validator->passes()) {
+     		return true;
+        }
+        $this->errors = $validator->errors();
+        return false;
+    }
+
     public static function getBuyProducts()
    	{
    		$buys = [];
@@ -140,5 +158,4 @@ class Compra extends Model
 		$object->owner = Auth::user()->codigo_usuario == $post->codigo_usuario ? true : false;
 		return $object;
    	}
-
 }
