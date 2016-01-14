@@ -83,8 +83,10 @@ app || (app = {});
             this.viewComments = new window.app.MarketplaceDiscussionCommentListView({
                 el: this.$commentsList,
                 collection: this.collectionComments,
-                attributes: {
-                    'codigo_discucion': this.model.id
+                parameters: {
+                    dataFilter: {
+                        'codigo_discucion': this.model.get('codigo_discucion')
+                    }
                 }
             });
 
@@ -119,13 +121,8 @@ app || (app = {});
             this.$el.find('.discussion-comments-box').slideToggle(100);
 
             if( !this.collectionComments.length ){
-
                 this.viewComments.render();
-                this.collectionComments.fetch({
-                    reset: true,
-                    data:{'codigo_discucion': this.viewComments.attributes.codigo_discucion }
-                });
-
+                this.viewComments.trigger('getdata');
                 return;
             }
 

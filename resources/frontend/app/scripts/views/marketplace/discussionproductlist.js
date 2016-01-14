@@ -36,7 +36,7 @@ app || (app = {});
             //Init Attributes
             this.$wrapViewMore = $( this.templateBtnMore() );
             this.$postsWrap = this.$('#discussion-posts-wrap');
-            // this.$elmSpinner = this.$postsWrap;
+
             this.$textDiscussion = this.$('#texto_discucion');
             this.$noResults = this.$('.no-results-filter');
             this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
@@ -133,8 +133,10 @@ app || (app = {});
             this.$elmSpinner = this.$wrapViewMore;
 
             if( target instanceof Backbone.Collection ){
+           
                 this.$spinnerPosts.appendTo( this.$elmSpinner );
             }else{
+
                 this.$spinnerPosts.prependTo( this.$elmSpinner );
             }
 
@@ -179,7 +181,7 @@ app || (app = {});
         },
 
         /**
-        * Show more users that likesd it
+        * Show more discussion product
         */
         showMore: function (e) {
             e.preventDefault();
