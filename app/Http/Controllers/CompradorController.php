@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
+use App\Compra;
+
 class CompradorController extends Controller
 {
 
@@ -15,7 +17,7 @@ class CompradorController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('auth');
+        $this->middleware('auth', ['except' => ['index']]);
     }
 
     /**
@@ -25,7 +27,10 @@ class CompradorController extends Controller
      */
     public function index(Request $request)
     {
-        return view('public/marketplace/main');
+        if($request->ajax()) {
+            return response()->json(Compra::getBuyProducts());
+        }
+        abort(404);
     }
 
     /**
