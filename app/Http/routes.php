@@ -340,7 +340,7 @@ Route::group(['prefix' => 'marketplace'], function()
 	Route::resource('discusion', 'DiscusionProductoController', ['only' => ['index','store','destroy']]);
 	
 	//Prefix Comprador
-	Route::group(['prefix' => 'comprador'], function() 
+	Route::group(['prefix' => 'compras'], function() 
 	{
 		
 	});
