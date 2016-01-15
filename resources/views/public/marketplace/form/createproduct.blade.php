@@ -47,11 +47,11 @@
 				</select>
 			</div>
 			<div class="small-6 columns">
-				<label for="codigo_privacidad_producto">
+				<label for="codigo_privacidad_contenido">
 					<span class="required-star">*</span>
 					Privacidad
 				</label>
-				<select name="codigo_privacidad_producto" class="chosen-select" required data-placeholder="Seleccione privacidad...">
+				<select name="codigo_privacidad_contenido" class="chosen-select" required data-placeholder="Seleccione privacidad...">
 					<option value=""></option>
 					@foreach( App\PrivacidadContenido::getPrivaciesContent() as $key => $value)
 						<option value="{{ $key }}">{{ $value }}</option>

@@ -565,12 +565,85 @@
 									</a> 
 								</li>
 							</ul>
+						</li>						
+					</ul>
+					<ul>
+						<li>
+							{{-- Detail Purchase --}}
+							<div class="detail-box hidesoft">
+								<section class="detail-purchase-list hidesoft">
+									<table role="grid" class="table-content" id="browse-list-mentoring-sessions" width="100%">
+										<thead>
+										</thead>
+										<tbody>
+											{{-- Render detail purchase--}}
+
+										</tbody>
+									</table>
+								</section>
+							</div>	
 						</li>
 					</ul>
 				</div>
 			</div>
 		</div>
 		<hr>
+	</script>
+
+	{{-- Purchase Detail Item template --}}
+	<script type="text/template" id="detail-purchase-item-tpl">
+		<hr>
+		<td>
+			<ul class="inline-list-grid">
+	    		<li class="has-image">
+    				
+					<li>
+		    			<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>" class="mask-thumb">
+							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>" class="img size40">
+		    			</a>
+		    		</li>
+			    	<ul class="no-bullet">	
+			    		<li>
+			    			<span class="light-text text-sm"> <%- nombre_producto %></span>
+			    		</li>
+			    		<li>
+			    			<span class="text-xsm "> <%- resumen_producto %></span>
+			    		</li>
+			    	</ul>	
+	    		</li>
+	    		<li>
+					<ul class="no-bullet">
+						<li> 
+							<span class="light-text text-sm">Clasificación</span>
+						</li>
+						<li> 
+							<span class="light-text text-sm"><%- nombre_clase_producto %></span>
+						</li>
+					</ul>
+				</li>
+				<li>
+					<ul class="no-bullet">
+						<li> 
+							<span class="light-text text-sm">Cantidad</span>
+						</li>
+						<li> 
+							<span class="light-text text-sm"><%- unidades_detalle_compra %></span>
+						</li>
+					</ul>
+				</li>
+				<li>
+					<ul class="no-bullet">
+						<li> 
+							<span class="light-text text-sm">Precio</span>
+						</li>
+						<li> 
+							<span class="light-text text-sm"><%- precio_compra_producto %></span>
+						</li>
+					</ul>
+				</li>
+	    	</ul>
+	    </td>
+		
 	</script>
 
 	<script type="text/template" id="discussion-confirm-hide-tpl">
