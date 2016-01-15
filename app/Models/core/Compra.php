@@ -41,19 +41,7 @@ class Compra extends Model
    	{
    		$buys = [];
 		$query = Compra::query();
-		$query->select('compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra',
-
-			// Buy data
-			DB::raw("comprador.codigo_usuario as comprador"),
-			DB::raw("COALESCE(comprador.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_comprador"),
-			DB::raw("comprador.nombre_usuario as nombre_usuario_comprador"),
-			DB::raw("comprador.primer_apellido_usuario as primer_apellido_comprador"),
-			DB::raw("comprador.segundo_apellido_usuario as segundo_apellido_comprador"),
-			DB::raw("comprador.nickname_usuario as nickname_usuario_comprador"),
-			DB::raw("comprador.profesion_usuario as profesion_usuario_comprador"),
-			DB::raw("comprador_institucion.rol_usuario_institucion as rol_comprador"),
-			DB::raw("ciudad_comprador.nombre_ciudad as nombre_ciudad_comprador"),
-			DB::raw("pais_comprador.nombre_pais as nombre_pais_comprador"),
+		$query->select('compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado',
 
 			// Seller data
 			DB::raw("vendedor.codigo_usuario as vendedor"),
@@ -71,24 +59,13 @@ class Compra extends Model
 
 		$query->join('core.estado', 'compra.codigo_estado', '=', 'estado.codigo_estado');
 
-		// User Discussion
-		$query->join('seguridad.usuario as comprador', 'compra.codigo_usuario', '=', 'comprador.codigo_usuario');
+		// User Seller
 		$query->join('seguridad.usuario as vendedor', 'compra.seg_codigo_usuario', '=', 'vendedor.codigo_usuario');
-
-		// City / Country
-		$query->leftjoin('core.ciudad as ciudad_comprador', 'comprador.codigo_ciudad', '=', 'ciudad_comprador.codigo_ciudad');
-		$query->leftjoin('core.pais as pais_comprador', 'ciudad_comprador.codigo_pais', '=', 'pais_comprador.codigo_pais');
 
 		$query->leftjoin('core.ciudad as ciudad_vendedor', 'vendedor.codigo_ciudad', '=', 'ciudad_vendedor.codigo_ciudad');
 		$query->leftjoin('core.pais as pais_vendedor', 'ciudad_vendedor.codigo_pais', '=', 'pais_vendedor.codigo_pais');
 
 		// User institution
-
-        $query->join('core.usuario_institucion as comprador_institucion', function($join) {
-			$join->on('comprador_institucion.codigo_usuario', '=', 'comprador.codigo_usuario')
-				->where('comprador_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('comprador_institucion.codigo_estado', '=', Estado::getState('active'));
-        });
 
 		$query->join('core.usuario_institucion as vendedor_institucion', function($join) {
 			$join->on('vendedor_institucion.codigo_usuario', '=', 'vendedor.codigo_usuario')
@@ -133,17 +110,7 @@ class Compra extends Model
 		$object->valor_total_iva = $post->valor_total_iva;
 		$object->fecha_compra = $post->fecha_compra;
 		$object->hora_compra = $post->hora_compra;
-
-		$object->comprador = Auth::user()->codigo_usuario == $post->comprador ? true : false;
-		$object->nombre_usuario_comprador = $post->nombre_usuario_comprador;
-		$object->primer_apellido_comprador = $post->primer_apellido_comprador;
-		$object->segundo_apellido_comprador = $post->segundo_apellido_comprador;
-		$object->imagen_usuario_comprador = $post->imagen_usuario_comprador;
-		$object->nickname_usuario_comprador = $post->nickname_usuario_comprador;
-		$object->profesion_usuario_comprador = $post->profesion_usuario_comprador;
-		$object->nombre_ciudad_comprador = $post->nombre_ciudad_comprador;
-		$object->nombre_pais_comprador = $post->nombre_pais_comprador;
-		$object->rol_comprador = $post->rol_comprador;
+		$object->codigo_estado = $post->codigo_estado;
 
 		$object->nombre_usuario_vendedor = $post->nombre_usuario_vendedor;
 		$object->primer_apellido_vendedor = $post->primer_apellido_vendedor;

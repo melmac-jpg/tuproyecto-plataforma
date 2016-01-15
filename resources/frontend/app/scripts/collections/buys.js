@@ -13,9 +13,9 @@ app || (app = {});
 
         mode: 'server',
         url: function (){
-           return window.Misc.urlFull( Route.route('marketplace.comprador.index') );
+           return window.Misc.urlFull( Route.route('marketplace.compras.index') );
         },
-        model: app.BuyModel,
+        model: app.PurchaseModel,
 
         state: {
             firstPage: 0,

@@ -34,7 +34,7 @@ app || (app = {});
             // Init Attributes
             this.marketPlaceTrendingList = new app.MarketPlaceList();
             this.marketPlaceList = new app.MarketPlaceList();
-            // this.buysList = new app.BuysList();
+            this.buysList = new app.BuysList();
 
             var _this = this;
             this.render = _.wrap(this.render, function(render) {
@@ -247,15 +247,15 @@ app || (app = {});
         */
         getMyBuys: function () {
 
-            // if( this.myBuysListView instanceof Backbone.View ) {
-            //     this.myBuysListView.stopListening();
-            //     this.myBuysListView.undelegateEvents();
-            // }
+            if( this.myBuysListView instanceof Backbone.View ) {
+                this.myBuysListView.stopListening();
+                this.myBuysListView.undelegateEvents();
+            }
 
-            // // Intance and get Data of Buys list view
-            // this.myBuysListView = new app.MyBuysListView( {collection: this.buysList} );
-            // this.myBuysListView.render();
-            // this.myBuysListView.trigger('getdata');
+            // Intance and get Data of Buys list view
+            this.myBuysListView = new app.MyBuysListView( {collection: this.buysList} );
+            this.myBuysListView.render();
+            this.myBuysListView.trigger('getdata');
         }
 
     });
