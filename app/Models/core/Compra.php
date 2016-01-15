@@ -26,7 +26,7 @@ class Compra extends Model
     {
         $rules = array(
         	'codigo_producto' => 'required',
-            'unidades' => 'required|integer',
+            'unidades' => 'integer',
        	);
 
      	$validator = Validator::make($data, $rules);

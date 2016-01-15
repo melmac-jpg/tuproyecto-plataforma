@@ -107,7 +107,7 @@
 			</div>
 			<div class="content-item-mask text-left">
 				<a href="<%= Route.route('marketplace.producto', {'product': url_producto}) %>" title="<%- nombre_producto %>">
-					<h5 class="title-item-mask"><%- nombre_corto_producto %></h5>
+					<h5 class="title-item-mask"><%- nombre_producto %></h5>
 				</a>
 			</div>
 			<div class="bottom-item-mask">
@@ -133,7 +133,7 @@
 			</div>
 			<div class="content-item-mask text-left">
 				<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>">
-					<h5 class="title-item-mask"><%- nombre_corto_producto %></h5>
+					<h5 class="title-item-mask"><%- nombre_producto %></h5>
 				</a>
 			</div>
 			<div class="bottom-item-mask">
@@ -214,7 +214,9 @@
 
 									<hr class="h-hollow-top">
 									{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-buy-product'] ) !!}
-										<input type="text" name="unidades" value="0"/>
+										<% if(manejo_unidades) { %> 
+											<input type="text" name="unidades" value="0"/>
+										<% } %> 
 										{!! Form::submit('Adquirir este producto', ['class' => 'button small purple-blue btn-shadow radius']) !!}
 									{!! Form::close() !!}
 								</div>
@@ -618,7 +620,9 @@
 					</div>
 					<div class="row">
 						<div class="small-12 medium-6 medium-centered columns">
-							<input type="text" name="unidades" value="<%- quantity %>"/>
+							<% if(manejo_unidades) { %> 
+								<input type="text" name="unidades" value="<%- quantity %>"/>
+							<% } %>
 						</div>
 					</div>
 					<div class="row">
