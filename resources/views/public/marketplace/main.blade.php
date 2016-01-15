@@ -608,7 +608,7 @@
 		</div>
 	</script>
 
-		{{-- Section Detail Product --}}
+	{{-- Section Detail Product --}}
 	<script type="text/template" id="marketplace-purchase-tpl">
 		<div class="small-12 columns">
 			<div class="row">
@@ -634,4 +634,46 @@
 			</div>
 		</div>
 	</script>
+
+	<script type="text/template" id="marketplace-base-purchase-tpl">
+		{{-- submenu navigation purchase --}}
+		<div id="marketplace-submenu-nav">
+			<div class="row">
+				<div class="small-12 columns">
+					<div id="marketplace-submenu-tabs">
+						<ul id="marketplace-tabs-filter" class="tabs-sub-nav tabs-route" data-tab data-tab-init="is_hover:false">
+							<li class="tab-title <%- tab == 'shipping' ? 'active' : '' %>">
+								<a href="<%- Route.route('marketplace.compras.complete', { action: 'shipping', compra: purchase })%>" title="Envío" aria-controls="shipping-purchase">Envío</a>
+							</li>
+							<li class="tab-title">
+								<a href="<%- Route.route('marketplace.compras.complete', { action: 'payment', compra: purchase })%>" title="Pago" aria-controls="payment-purchase">Pago</a>
+							</li>
+							<li class="tab-title">
+								<a href="<%- Route.route('marketplace.compras.complete', { action: 'confirm', compra: purchase })%>" title="Revisa y confirma" aria-controls="confirm-purchase">Revisa y confirma</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div id="marketplace-content-main">
+			<div class="row">
+				<div class="small-12 columns">
+					<div class="tabs-content section-content-mentoring">
+						<section class="content" id="shipping-purchase">
+							{{-- Render shipping-purchase --}}
+						</section>
+						<section class="content" id="payment-purchase">
+								{{-- Render payment-purchase --}}
+						</section>
+						<section class="content" id="confirm-purchase">
+								{{-- Render confirm-purchase --}}
+						</section> 
+					</div>
+				</div>
+			</div>
+		</div>
+	</script>
+
 @stop

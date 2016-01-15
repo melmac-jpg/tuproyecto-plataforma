@@ -31,7 +31,7 @@ class CompraController extends Controller
         if($request->ajax()) {
             return response()->json(Compra::getBuyProducts());
         }
-        
+
         return view('public/marketplace/main');
     }
 
@@ -114,9 +114,8 @@ class CompraController extends Controller
                     $detail->save();                    
                             
                     // Commit Transaction
-                    DB::rollback();
-                    // DB::commit();
-                    return response()->json(['success' => true, 'codigo_compra' => $purchase->codigo_compra]);
+                    DB::commit();
+                    return response()->json(['success' => true, 'codigo_compra' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]);
                 }catch(\Exception $e){
                     DB::rollback();
                     Log::error($e->getMessage());
@@ -171,5 +170,27 @@ class CompraController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function complete($action, $id)
+    {
+        // Decrypt src-params
+        list($codigo_compra) = TuProyecto::decryptSrcParams($id);
+        if(!$codigo_compra || !is_numeric($codigo_compra)) {
+            abort(403);
+        }
+
+        $purchase = Compra::find($codigo_compra);
+        if(!$purchase instanceof Compra) {
+            abort(404);
+        }
+
+        return view('public/marketplace/main');
     }
 }

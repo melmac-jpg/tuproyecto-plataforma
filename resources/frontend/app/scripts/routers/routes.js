@@ -36,6 +36,7 @@ app || (app = {});
             'blog(/:category)': 'getBlogMain',
             'marketplace/compras': 'getMarketPlaceBuyer',
             'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
+            'marketplace/compras/shipping/:purchase': 'getPurchaseShipping',
             'marketplace/ventas/create': 'getMarketPlaceSeller',
             'marketplace/create': 'getMarketPlaceCreateProduct',
             'marketplace/:product': 'getMarketPlaceProduct',
@@ -139,6 +140,7 @@ app || (app = {});
 
             /*MarketPlace Resources*/
             this.baseMarketPlaceView = new app.BaseMarketPlaceView();
+            this.basePurchaseView = new app.BasePurchaseView();
 
             /*Calendar events Resources*/
             this.calendarEventList = new app.EventList();
@@ -802,7 +804,6 @@ app || (app = {});
                 this.marketPlacePurchaseView.undelegateEvents();
             }
 
-            console.log('queries', queries)
             this.marketPlacePurchaseView = new app.MarketPlacePurchaseView({
                 model: this.marketPlaceModel,
                 parameters: {
@@ -810,6 +811,21 @@ app || (app = {});
                 }
             });
             this.marketPlaceModel.fetch();
+        },
+
+        /**
+        * render marketplace purchase shipping
+        */
+        getPurchaseShipping: function (purchase) {            
+            var parameters = {
+                tab: 'shipping',
+                purchase: purchase,
+                dataFilter: { }
+            };
+
+            // Render view marketplace base purchase
+            this.basePurchaseView.parameters = parameters;
+            this.basePurchaseView.render();
         },
 
         /**
