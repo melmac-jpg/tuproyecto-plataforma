@@ -47,7 +47,7 @@
 				<div class="small-12 columns">
 					<p class="right text-xmd clean-bottom">
 						Aún no eres un vendedor.
-						<a href="<%- Route.route('marketplace.vendedor.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc">Sé un vendedor</a>
+						<a href="<%- Route.route('marketplace.ventas.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc">Sé un vendedor</a>
 						Crea productos para publicarlos y dar a conocer tu proyecto emprendimiento
 					</p>
 				</div>

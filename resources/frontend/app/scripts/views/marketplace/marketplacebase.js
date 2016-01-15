@@ -34,6 +34,7 @@ app || (app = {});
             // Init Attributes
             this.marketPlaceTrendingList = new app.MarketPlaceList();
             this.marketPlaceList = new app.MarketPlaceList();
+            // this.buysList = new app.BuysList();
 
             var _this = this;
             this.render = _.wrap(this.render, function(render) {
@@ -121,6 +122,12 @@ app || (app = {});
                         });
                     },
 
+                    'myBuys': function () {
+                        _.each(['myBuys'], function (value, index) {
+                            _this.stuffAction(value);
+                        });
+                    },
+
                     'default': function () {
                         _.each(['trending','browse'], function (value, index) {
                             _this.stuffAction(value);
@@ -163,6 +170,9 @@ app || (app = {});
                     },
                     'createProduct': function () {
                         _this.getCreateProduct();
+                    },
+                    'myBuys': function () {
+                        _this.getMyBuys();
                     },
                     'default': function () {
                         //
@@ -230,6 +240,22 @@ app || (app = {});
             // Instance create product form for marketplace
             this.marketPlaceCreateProductView = new app.MarketPlaceCreateProductView();
             this.marketPlaceCreateProductView.render();
+        },
+
+        /**
+        * get results of myBuys
+        */
+        getMyBuys: function () {
+
+            // if( this.myBuysListView instanceof Backbone.View ) {
+            //     this.myBuysListView.stopListening();
+            //     this.myBuysListView.undelegateEvents();
+            // }
+
+            // // Intance and get Data of Buys list view
+            // this.myBuysListView = new app.MyBuysListView( {collection: this.buysList} );
+            // this.myBuysListView.render();
+            // this.myBuysListView.trigger('getdata');
         }
 
     });

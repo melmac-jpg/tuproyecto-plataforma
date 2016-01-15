@@ -34,8 +34,9 @@ app || (app = {});
             'aprende(/:type)': 'getLearnMain',
             'blog/:category/:article': 'getArticle',
             'blog(/:category)': 'getBlogMain',
-            'marketplace/vendedor/create': 'getMarketPlaceSeller',
-            'marketplace/comprador/compra(?*queryString)': 'getPurchaseOrder',
+            'marketplace/compras': 'getMarketPlaceBuyer',
+            'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
+            'marketplace/ventas/create': 'getMarketPlaceSeller',
             'marketplace/create': 'getMarketPlaceCreateProduct',
             'marketplace/:product': 'getMarketPlaceProduct',
             'marketplace(/)': 'getMarketPlaceMain',
@@ -148,7 +149,7 @@ app || (app = {});
 
             //Events handlers
             this.on('route', this.checkSection );
-            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct', this.buildBreadcrumb );
+            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer', this.buildBreadcrumb );
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
@@ -771,6 +772,22 @@ app || (app = {});
         },
 
         /**
+        * show Buys form product marketplace
+        */
+        getMarketPlaceBuyer: function () {
+            var parameters = {
+                tab: 'myBuys',
+                action: '',
+                dataFilter: {}
+            };
+
+            // Render view marketplace base
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
+        },
+
+        /**
+        * render marketplace base
         * show create form product marketplace
         */
         getPurchaseOrder: function (queryString) {

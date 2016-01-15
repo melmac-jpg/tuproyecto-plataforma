@@ -84,16 +84,22 @@
 
 		<div class="row">
 			<div class="small-6 columns">
-					<label for="imagen_producto">
-						<span class="required-star">*</span>
-						Imagen principal
-					</label>
-					<span class="description-field-form">Elige una imagen principal para publicar tu producto.</span>
-					<div id="product-main-image" >
-						<img src="<%- 'imagen_producto' %>" alt="<%- 'nombre_producto' %>">
-						<a href="#" id="btn-upload-img-product" class="change-image-produt"><i class="mdi mdi-plus"></i></a>
-					</div>
-					<input type="hidden" name="imagen_producto" id="imagen_producto" value="<%- 'imagen_producto' %>">
+				<label for="imagen_producto">
+					<span class="required-star">*</span>
+					Imagen principal
+				</label>
+				<span class="description-field-form">Elige una imagen principal para publicar tu producto.</span>
+				<div id="product-main-image" >
+					<img src="<%- 'imagen_producto' %>" alt="<%- 'nombre_producto' %>">
+					<a href="#" id="btn-upload-img-product" class="change-image-produt"><i class="mdi mdi-plus"></i></a>
+				</div>
+				<input type="hidden" name="imagen_producto" id="imagen_producto" value="<%- 'imagen_producto' %>">
+			</div>
+			<div class="small-6 columns">
+				<label for="">
+					Galería de imágenes
+				</label>
+				<span class="description-field-form">Elige varias imágenes para mostrar una vista más detallada de tu producto.</span>
 			</div>
 		</div>
 

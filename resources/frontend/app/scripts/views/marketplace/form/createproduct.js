@@ -22,7 +22,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(){
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onLoadImg', 'onCompleteLoadImg', 'setCoords', 'submitCropImage', 'onSuccessCrop', 'onErrorCrop');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onLoadImg', 'onCompleteLoadImg', 'setCoords', 'submitCropImage', 'onSuccessCrop', 'onErrorCrop', 'openModalImg');
 
             //Init Attributes
             this.$modalImageCrop = $('#modal-image-product');
@@ -63,6 +63,8 @@ app || (app = {});
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
+            $(document).off('opened.fndtn.reveal', this.$modalImageCrop[0]);
+            $(document).on('opened.fndtn.reveal', this.$modalImageCrop[0], this.openModalImg);
 
             // Events customize
             this.$formImageCrop.off('submit');
@@ -88,19 +90,17 @@ app || (app = {});
         * Fires before of run render function
         */
         beforeRender: function() {
-            //
+            // check out if already was assigned the jcrop library
+            if( this.$imgCropProduct.data('Jcrop') !== undefined ){
+                this.jcrop_img = this.$imgCropProduct.data('Jcrop');
+                this.jcrop_img.destroy();
+            }
         },
 
         /**
         * Fires before of run render function
         */
         afterRender: function() {
-
-            // check out if already was assigned the jcrop library
-            if( this.$imgCropProduct.data('Jcrop') !== undefined ){
-                this.jcrop_img = this.$imgCropProduct.data('Jcrop');
-                this.jcrop_img.destroy();
-            }
 
             this.ready();
         },
@@ -126,7 +126,6 @@ app || (app = {});
 
             // trigger functions
             this.renderUploaderProductImg();
-            this.setProductImgCrop( this.$imgCropProduct );
         },
 
 
@@ -222,9 +221,11 @@ app || (app = {});
             var _this = this;
             this.$modalImageCrop.foundation('reveal', 'open');
 
-            // settings image crop
-            if( _.isObject(this.jcrop_img) ) {
-                this.jcrop_img.setImage( this.model.get('imagen_producto'), function () {
+            console.log( this.model.get('imagen_producto') );
+
+            if( _.isObject(this.jcrop_avatar) ){
+                // settings image crop
+                this.jcrop_img.setImage(this.model.get('imagen_producto'), function () {
 
                     var dimImg = this.getBounds();
 
@@ -240,6 +241,47 @@ app || (app = {});
                     _this.$formImageCrop.find('input#crop_type').val( 'url' );
                     _this.$formImageCrop.find('input#file_name').val( _this.model.get('imagen_producto') );
                     _this.$formImageCrop.find('input#file_type').val( (_this.model.get('imagen_producto').split('.').slice(-1)) );
+                });
+            }
+        },
+
+        /**
+        * handler event with avatar modal is opened
+        */
+        openModalImg: function (e) {
+
+            var _this = this;
+
+            if( e.namespace != 'fndtn.reveal') return;
+
+            if( _.isObject(this.jcrop_avatar) ){
+                // resize crop element
+                this.jcrop_img.setOptions({
+                    boxWidth: $('#image-crop-product').width(),
+                    boxHeight: 0
+                });
+
+            }else {
+                // create crop if does not exist
+                this.setProductImgCrop(this.$imgCropProduct, function () {
+                    // settings image crop
+                    _this.jcrop_img.setImage(_this.model.get('imagen_producto'), function () {
+
+                        var dimImg = this.getBounds();
+
+                        _this.changeImageCrop({
+                            imgSet: _this.model.get('imagen_producto'),
+                            minWidth: _this.configImgProduct.minWidthImg,
+                            minHeight: _this.configImgProduct.minHeightImg,
+                            imgWidth: dimImg[0],
+                            imgHeight: dimImg[1]
+                        });
+
+                        // Add values to the crop form
+                        _this.$formImageCrop.find('input#crop_type').val( 'url' );
+                        _this.$formImageCrop.find('input#file_name').val( _this.model.get('imagen_producto') );
+                        _this.$formImageCrop.find('input#file_type').val( (_this.model.get('imagen_producto').split('.').slice(-1)) );
+                    });
                 });
             }
         },
@@ -353,7 +395,7 @@ app || (app = {});
                     onComplete: _this.onCompleteLoadImg
                 },
                 dragAndDrop: {
-                    extraDropzones: [_this.$('#product-main-image')]
+                    extraDropzones: [_this.$('#product-main-image'), $('#image-crop-product')]
                 }
             });
         },
@@ -553,7 +595,10 @@ app || (app = {});
 
             if( resp.success ){
                 this.$modalImageCrop.foundation('reveal', 'close');
-                this.model.save({'imagen_producto': resp.file_path}, {patch:true, wait:true});
+                this.$('#product-main-image img').attr('src', resp.file_path);
+                this.$('#imagen_producto').val( resp.file_path );
+                // this.model.set('imagen_producto', resp.file_path, {silent:true});
+                // this.model.save({'imagen_producto': resp.file_path}, {patch:true, wait:true});
             }else{
                 window.Misc.showAlertBox( confCrop );
             }

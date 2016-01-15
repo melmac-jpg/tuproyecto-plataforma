@@ -336,16 +336,15 @@ Route::resource('calendario', 'CalendarioController', ['only' => ['index']]);
 */
 Route::group(['prefix' => 'marketplace'], function()
 {
-	Route::resource('vendedor', 'VendedorController', ['only' => ['index','create','store']]);
-	Route::resource('comprador', 'CompradorController', ['only' => ['index']]);
+	Route::resource('ventas', 'VendedorController', ['only' => ['index','create','store']]);
 	Route::resource('discusion', 'DiscusionProductoController', ['only' => ['index','store','destroy']]);
 	
 	//Prefix Comprador
-	Route::group(['prefix' => 'comprador'], function() 
+	Route::group(['prefix' => 'compras'], function() 
 	{
-		Route::resource('compra', 'CompraController', ['only' => ['index', 'store']]);	
+		
 	});
-	Route::resource('comprador', 'CompradorController', ['only' => ['index']]);
+	Route::resource('compras', 'CompraController', ['only' => ['index', 'create', 'store']]);
 });
 Route::resource('marketplace', 'ProductoController', ['only' => ['index','create','store','show','update','destroy']]);
 

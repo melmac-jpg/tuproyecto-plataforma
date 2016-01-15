@@ -65,7 +65,7 @@
 						<a href="#" class="close-reveal-modal button small expand white btn-shadow radius">Cancelar</a>
 					</div>
 					<div class="tablet-3 columns">
-						<button type="submit" class="button small sky-blue expand btn-shadow radius">Guardar</button>
+						<button type="submit" class="button small sky-blue expand btn-shadow radius">Agregar Imagen</button>
 					</div>
 				</div>
 			</div>

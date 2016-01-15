@@ -79,7 +79,7 @@ app || (app = {});
             
             var data = window.Misc.formToJson( e.target );
             app.AppRouter.navigate( 
-                Route.route( 'marketplace.comprador.compra.index', { product: this.model.get('url_producto'), quantity: data.unidades }), 
+                Route.route( 'marketplace.compras.create', { product: this.model.get('url_producto'), quantity: data.unidades }), 
                 { trigger: true}
             );
         },
