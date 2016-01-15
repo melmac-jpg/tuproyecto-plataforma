@@ -24,11 +24,12 @@ app || (app = {});
             'iva_producto': 0,
             'imagen_producto': '',
             'url_categoria_producto': '',
-            'currency': '',
             'nombre_categoria_producto': '',
             'codigo_categoria_producto': 0,
             'privacidad_producto': 0,
-            'nombre_privacidad_producto': ''
+            'nombre_privacidad_producto': '',
+            'cantidad_producto': 0,
+            'manejo_unidades': false
         },
 
         /**

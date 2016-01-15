@@ -17,7 +17,19 @@ app || (app = {});
         idAttribute: 'codigo_compra',
         defaults: {
         	'valor_total_compra' : 0,
-        	'valor_total_iva' : 0
+            'valor_total_iva' : 0,
+            'fecha_compra' : '',
+        	'hora_compra' : '',
+            'nombre_usuario_vendedor': '',
+            'primer_apellido_vendedor': '',
+            'segundo_apellido_vendedor': '',
+            'imagen_usuario_vendedor': '',
+            'nickname_usuario_vendedor': '',
+            'profesion_usuario_vendedor': '',
+            'nombre_ciudad_vendedor': '',
+            'nombre_pais_vendedor': '',
+            'rol_vendedor': '',
+            'codigo_estado': 0
         }
     });
 

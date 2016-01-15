@@ -10,7 +10,7 @@
 			<div class="row">
 				<div class="small-12 columns">
 					<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list">
-						<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Destacados</h6>
+						<!--<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Destacados</h6>-->
 						@include('public.noresults')
 
 						<ul id='marketplace-product-trending-list' class="small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse">
@@ -34,6 +34,9 @@
 								<a href="<%- Route.route('marketplace.create') %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
 									Crear Producto
 								</a>
+							</li>
+							<li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
+								<a href="<%- Route.route('marketplace.compras.index')%>" title="Mis Compras" aria-controls="my-buys">Mis Compras</a>
 							</li>
 						</ul>
 					</div>
@@ -70,6 +73,23 @@
 						<section class="content <%- $.inArray(tab,['createProduct']) != -1 ? 'active' : '' %>" id="create-product-marketplace">
 								{{-- Render create product form--}}
 						</section>
+						<section class="content <%- $.inArray(tab,['myBuys']) != -1 ? 'active' : '' %>" id="my-buys">
+							<div class="row">
+								<div class="small-12 columns">
+									<div class="content-contacts-list">
+										<div class="panel-info with-title ">
+											<h5 class="title-panel text-left">
+												<span class="field-text">Mis Compras</span>
+											</h5>
+											@include('public.noresults')
+											<ul id='my-buy-list' class="no-bullet">
+												<!-- Render mybuys list -->
+											</ul>
+										</div>	
+									</div>
+								</div>
+							</div>
+						</section>
 					</div>
 				</div>
 			</div>
@@ -87,7 +107,7 @@
 			</div>
 			<div class="content-item-mask text-left">
 				<a href="<%= Route.route('marketplace.producto', {'product': url_producto}) %>" title="<%- nombre_producto %>">
-					<h5 class="title-item-mask"><%- nombre_corto_producto %></h5>
+					<h5 class="title-item-mask"><%- nombre_producto %></h5>
 				</a>
 			</div>
 			<div class="bottom-item-mask">
@@ -113,7 +133,7 @@
 			</div>
 			<div class="content-item-mask text-left">
 				<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>">
-					<h5 class="title-item-mask"><%- nombre_corto_producto %></h5>
+					<h5 class="title-item-mask"><%- nombre_producto %></h5>
 				</a>
 			</div>
 			<div class="bottom-item-mask">
@@ -194,7 +214,9 @@
 
 									<hr class="h-hollow-top">
 									{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-buy-product'] ) !!}
-										<input type="text" name="unidades" value="0"/>
+										<% if(manejo_unidades) { %> 
+											<input type="text" name="unidades" value="0"/>
+										<% } %> 
 										{!! Form::submit('Adquirir este producto', ['class' => 'button small purple-blue btn-shadow radius']) !!}
 									{!! Form::close() !!}
 								</div>
@@ -462,6 +484,95 @@
 	</div>
 	</script>
 
+	{{-- item My Buy list --}}
+	<script type="text/template" id="my-buy-item-list-tpl">
+		<div class="user-network-item">
+			<div class="row collapse">
+				<div class="small-12 columns">
+					<ul class="inline-list-grid network-user-card align-top">
+						<li class="has-image">
+							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario_vendedor}) ) %>" class="post-avatar" title="<%- nombre_usuario_vendedor %>">
+								<img src="<%- imagen_usuario_vendedor ? imagen_usuario_vendedor : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario_vendedor) %>" class="rounded-img size45">
+							</a>
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario_vendedor }) ) %>" title="<%- nombre_usuario_vendedor %>" class="name-user text-md">
+										<%- [nombre_usuario_vendedor, primer_apellido_vendedor, segundo_apellido_vendedor].join(' ') %>
+									</a>
+								</li>
+								<li>
+									<span class="light-text text-sm">
+										<% if( !_.isUndefined(nombre_ciudad_vendedor) &&  !_.isNull(nombre_ciudad_vendedor)) { %>
+											<span><%- nombre_ciudad_vendedor %>, <%- nombre_pais_vendedor %></span><span class="vertical-separator">&VerticalSeparator;</span>
+										<% } %>
+										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario_vendedor }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario_vendedor) %>
+										</a>
+									</span>
+								</li>
+								<li>
+									<ul class="list-circles-entrepreneurship no-bullet">
+										@foreach(App\RolInstitucion::getRoles() as $rol)
+											<% if( $.inArray({{ $rol->id }}, JSON.parse(rol_vendedor)) != -1 ){ %>
+												<li class="rol-type-{{ $rol->id }} <%- $.inArray({{ $rol->id }}, JSON.parse(rol_vendedor)) != -1 ? 'has-rol' : '' %>">
+													<span class="circle-entrepreneurship tiny icon-12" title="{{ $rol->title }}">
+														<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
+													</span>
+												</li>
+											<% } %>
+										@endforeach
+									<span class="text-xsm "><%- profesion_usuario_vendedor %></span>
+									</ul>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li> 
+									<span class="light-text text-sm">Fecha</span>
+								</li>
+								<li> 
+									<span class="light-text text-sm"><%- fecha_compra %></span>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li> 
+									<span class="light-text text-sm">Estado</span>
+								</li>
+								<li> 
+									<span class="light-text text-sm"><%- codigo_estado %></span>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li> 
+									<span class="light-text text-sm">Valor</span>
+								</li>
+								<li> 
+									<span class="light-text text-sm"><%- valor_total_compra %></span>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li> 
+									<a href="#" class="show-detail-product" title="Ver Detalles">
+										<span class="light-text text-sm"><i class="mdi mdi-eye"></i> Ver Detalles </span>
+									</a> 
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<hr>
+	</script>
+
 	<script type="text/template" id="discussion-confirm-hide-tpl">
 		<p>{{ Lang::get('marketplace.remove.entry.confirm') }}</p>
 	</script>
@@ -472,7 +583,7 @@
 			<div class="content-data-list h-hollow-top">
 				<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Crear Vendedor
 				</h6>
-				<div class="small-12 tablet-9 tablet-centered columns">
+				<div class="small-12 columns">
 					<section id="mentoring-wrapper">
 						<section id="mentoring-content" class="mentoring-content">
 							<div id="container-sections-mentoring">
@@ -509,7 +620,9 @@
 					</div>
 					<div class="row">
 						<div class="small-12 medium-6 medium-centered columns">
-							<input type="text" name="unidades" value="<%- quantity %>"/>
+							<% if(manejo_unidades) { %> 
+								<input type="text" name="unidades" value="<%- quantity %>"/>
+							<% } %>
 						</div>
 					</div>
 					<div class="row">

@@ -52,12 +52,8 @@ app || (app = {});
             var attributes = {},
                 _this = this;
 
-            var attributes = this.model.toJSON();
-
-            this.$el.html( this.template(attributes) );
-
             // initialize reference
-            this.$postsWrap = this.$('#marketplace-product-list');
+            this.$postsWrap = this.$('#my-buy-list');
             this.$noResults = this.$('.no-results-filter');
             this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
 
@@ -86,12 +82,12 @@ app || (app = {});
 
         /**
         * Render view comment by model
-        * @param Object marketPlaceModel Model instance
+        * @param Object purchaseModel Model instance
         */
-        addOne: function (marketPlaceModel) {
+        addOne: function (purchaseModel) {
 
-           var view = new app.MarketPlaceProductItemView({
-            model: marketPlaceModel,
+           var view = new app.MyBuyItemView({
+            model: purchaseModel,
             attributes: this.dataFilter
             });
 

@@ -78,8 +78,14 @@ app || (app = {});
             e.preventDefault();
             
             var data = window.Misc.formToJson( e.target );
+            
+            var queries = { product: this.model.get('url_producto') } ;
+            if(this.model.get('manejo_unidades')) {
+                queries.quantity = data.unidades;   
+            }
+
             app.AppRouter.navigate( 
-                Route.route( 'marketplace.compras.create', { product: this.model.get('url_producto'), quantity: data.unidades }), 
+                Route.route( 'marketplace.compras.create', queries), 
                 { trigger: true}
             );
         },
