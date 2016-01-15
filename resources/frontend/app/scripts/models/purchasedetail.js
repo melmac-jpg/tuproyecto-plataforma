@@ -17,6 +17,7 @@ app || (app = {});
         idAttribute: 'codigo_detalle_compra',
         defaults: {
             'codigo_compra': 0,
+            'valor_total': 0,
             'codigo_producto': 0,
             'puntos_compra_producto': 0,
             'precio_compra_producto': 0,

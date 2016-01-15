@@ -75,6 +75,9 @@ class DetalleCompra extends Model
 		$object->imagen_producto = $post->imagen_producto;
 		$object->url_producto = $post->url_producto;
 
+        $valor_total = $post->precio_compra_producto * $post->unidades_detalle_compra;
+        $object->valor_total = $valor_total;
+
 		return $object;
    	}
 }

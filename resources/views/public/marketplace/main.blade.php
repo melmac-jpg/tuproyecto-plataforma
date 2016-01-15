@@ -540,10 +540,10 @@
 						<li>
 							<ul class="no-bullet">
 								<li> 
-									<span class="light-text text-sm">Estado</span>
+									<span class="light-text text-sm"> Puntos</span>
 								</li>
 								<li> 
-									<span class="light-text text-sm"><%- codigo_estado %></span>
+									<span class="light-text text-sm"><%- valor_total_puntos %></span>
 								</li>
 							</ul>
 						</li>
@@ -634,10 +634,30 @@
 				<li>
 					<ul class="no-bullet">
 						<li> 
-							<span class="light-text text-sm">Precio</span>
+							<span class="light-text text-sm">Puntos</span>
+						</li>
+						<li> 
+							<span class="light-text text-sm"><%- puntos_compra_producto %></span>
+						</li>
+					</ul>
+				</li>
+				<li>
+					<ul class="no-bullet">
+						<li> 
+							<span class="light-text text-sm">Valor Unitario</span>
 						</li>
 						<li> 
 							<span class="light-text text-sm"><%- precio_compra_producto %></span>
+						</li>
+					</ul>
+				</li>
+				<li>
+					<ul class="no-bullet">
+						<li> 
+							<span class="light-text text-sm">Valor</span>
+						</li>
+						<li> 
+							<span class="light-text text-sm"><%- valor_total %></span>
 						</li>
 					</ul>
 				</li>
