@@ -86,8 +86,6 @@ app || (app = {});
         */
         addOne: function (purchaseModel) {
 
-            console.log('model:: ', purchaseModel);
-
            var view = new app.MyBuyItemView({
             model: purchaseModel,
             attributes: this.dataFilter
