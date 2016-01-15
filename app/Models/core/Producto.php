@@ -56,7 +56,7 @@ class Producto extends BaseModel {
    	{
    		$products = [];
 		$query = Producto::query();
-		$query->select('producto.codigo_producto', 'nombre_producto', 'imagen_producto', 'descripcion_producto', 'url_producto','nombre_categoria_producto', 'producto.contador_like','precio_producto','producto.codigo_clase_producto','nombre_categoria_producto','producto.codigo_privacidad_contenido','producto.codigo_iva_producto','valor_iva_producto', 'nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','nombre_ciudad','nombre_pais','rol_usuario_institucion','profesion_usuario','nickname_usuario','imagen_usuario','producto.codigo_estado','resumen_producto','nombre_clase_producto','puntos_producto','nombre_proyecto','resumen_proyecto');
+		$query->select('producto.codigo_producto', 'nombre_producto', 'imagen_producto', 'descripcion_producto', 'url_producto','nombre_categoria_producto', 'producto.contador_like','precio_producto','producto.codigo_clase_producto','nombre_categoria_producto','producto.codigo_privacidad_contenido','producto.codigo_iva_producto','valor_iva_producto', 'nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','nombre_ciudad','nombre_pais','rol_usuario_institucion','profesion_usuario','nickname_usuario','imagen_usuario','producto.codigo_estado','resumen_producto','nombre_clase_producto','puntos_producto','nombre_proyecto','resumen_proyecto', 'clase_producto.manejo_unidades');
 
     	$query->join('core.clase_producto', 'producto.codigo_clase_producto', '=', 'clase_producto.codigo_clase_producto');
     	$query->join('core.categoria_producto', 'producto.codigo_categoria_producto', '=', 'categoria_producto.codigo_categoria_producto');
@@ -107,39 +107,7 @@ class Producto extends BaseModel {
 
 		if(count($data) > 0) {
 			foreach ($data as $product) {
-				$producto = new \stdClass();
-				$producto->codigo_producto =TuProyecto::encryptSrcParams([$product->codigo_producto]);
-				$producto->imagen_producto = $product->imagen_producto;
-				$producto->url_producto = $product->url_producto;
-				$producto->puntos_producto = $product->puntos_producto;
-				$producto->nombre_proyecto = $product->nombre_proyecto;
-				$producto->resumen_proyecto = $product->resumen_proyecto;
-				$producto->contador_like = $product->contador_like;
-				$producto->nombre_producto = $product->nombre_producto;
-				$producto->descripcion_producto = $product->descripcion_producto;
-				$producto->precio_producto = $product->precio_producto;
-				$producto->currency = $product->codigo_clase_producto == ClaseProducto::getClassProduct('reward') ? 'pts' : '$';
-				$producto->nombre_corto_producto = $product->nombre_producto;
-				$producto->nombre_categoria_producto = $product->nombre_categoria_producto;
-				$producto->valor_iva_producto = $product->valor_iva_producto;
-				$producto->codigo_privacidad_contenido = $product->codigo_privacidad_contenido;
-				$producto->codigo_categoria_producto = $product->codigo_categoria_producto;
-				$producto->codigo_iva_producto = $product->codigo_iva_producto;
-				$producto->codigo_estado = $product->codigo_estado;
-				$producto->resumen_producto = $product->resumen_producto;
-				$producto->nombre_clase_producto = $product->nombre_clase_producto;
-
-				$producto->nombre_usuario = $product->nombre_usuario;
-				$producto->primer_apellido_usuario = $product->primer_apellido_usuario;
-				$producto->segundo_apellido_usuario = $product->segundo_apellido_usuario;
-				$producto->imagen_usuario = $product->imagen_usuario;
-				$producto->nickname_usuario = $product->nickname_usuario;
-				$producto->profesion_usuario = $product->profesion_usuario;
-				$producto->nombre_ciudad = $product->nombre_ciudad;
-				$producto->nombre_pais = $product->nombre_pais;
-				$producto->rol_usuario_institucion = $product->rol_usuario_institucion;
-
-				$products[] = $producto;
+				$products[] = Producto::buildProduct($product);
 			}
 		}
 
@@ -156,7 +124,7 @@ class Producto extends BaseModel {
 	public static function getProductUrl($product)
 	{
 		$query = Producto::query();
-		$query->select('producto.codigo_producto', 'nombre_producto', 'imagen_producto', 'descripcion_producto', 'url_producto','nombre_categoria_producto', 'producto.contador_like','precio_producto','producto.codigo_clase_producto','nombre_categoria_producto','producto.codigo_privacidad_contenido','producto.codigo_iva_producto','valor_iva_producto', 'nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','nombre_ciudad','nombre_pais','rol_usuario_institucion','profesion_usuario','nickname_usuario','imagen_usuario','producto.codigo_estado','resumen_producto','nombre_clase_producto','puntos_producto','nombre_proyecto','resumen_proyecto');
+		$query->select('producto.codigo_producto', 'nombre_producto', 'imagen_producto', 'descripcion_producto', 'url_producto','nombre_categoria_producto', 'producto.contador_like','precio_producto', 'cantidad_producto', 'producto.codigo_clase_producto','nombre_categoria_producto','producto.codigo_privacidad_contenido','producto.codigo_iva_producto','valor_iva_producto', 'nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','nombre_ciudad','nombre_pais','rol_usuario_institucion','profesion_usuario','nickname_usuario','imagen_usuario','producto.codigo_estado','resumen_producto','nombre_clase_producto','puntos_producto','nombre_proyecto','resumen_proyecto', 'clase_producto.manejo_unidades');
 
 		$query->join('core.clase_producto', 'producto.codigo_clase_producto', '=', 'clase_producto.codigo_clase_producto');
     	$query->join('core.categoria_producto', 'producto.codigo_categoria_producto', '=', 'categoria_producto.codigo_categoria_producto');
@@ -197,15 +165,16 @@ class Producto extends BaseModel {
 		$object->codigo_producto = TuProyecto::encryptSrcParams([$product->codigo_producto]);
 		$object->imagen_producto = $product->imagen_producto;
 
-		$object->nombre_producto = ucfirst(strtolower($product->nombre_producto));
-		$object->nombre_corto_producto =  ucfirst(TuProyecto::cutStrictFormatString($product->nombre_producto, 70));
+		$object->nombre_producto = $product->nombre_producto;
 		$object->descripcion_producto =  $product->descripcion_producto;
 		$object->contador_like =  $product->contador_like;
 		$object->url_producto = $product->url_producto;
 		$object->precio_producto = $product->precio_producto;
 		$object->puntos_producto = $product->puntos_producto;
-
-		$object->nombre_categoria_producto= ucfirst(strtolower($product->nombre_categoria_producto));
+		$object->cantidad_producto = $product->cantidad_producto;
+		$object->manejo_unidades = $product->manejo_unidades;
+		
+		$object->nombre_categoria_producto= $product->nombre_categoria_producto;
 		$object->valor_iva_producto= $product->valor_iva_producto;
 		$object->codigo_privacidad_contenido = $product->codigo_privacidad_contenido;
 
