@@ -25,7 +25,7 @@ app || (app = {});
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onLoadImg', 'onCompleteLoadImg', 'setCoords');
 
             //Init Attributes
-            this.model = new app.ProjectProductModel();
+            this.model = new app.MarketPlaceModel();
             this.jcrop_img = null;
             this.configImgProduct = {
                 maxWidthImg : 646 * 2,
@@ -131,7 +131,7 @@ app || (app = {});
         * @param Object forumModel model instance
         * @param Object options object hash
         */
-        fetchOne: function (ProjectProductModel) {
+        fetchOne: function (MarketPlaceModel) {
 
             if (this.model.changed.codigo_producto === undefined)
                 return;

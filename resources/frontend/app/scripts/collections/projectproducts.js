@@ -15,7 +15,7 @@ app || (app = {});
         url: function (){
            return window.Misc.urlFull( Route.route('marketplace.index') );
         },
-        model: app.ProjectProductModel,
+        model: app.MarketPlaceModel,
 
         state: {
             firstPage: 0,

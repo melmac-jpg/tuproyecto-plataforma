@@ -7,9 +7,9 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Auth, Lang, Log, DB, TuProyecto;
+use Auth, Lang, Log, DB, TuProyecto, Input;
 
-use App\DetalleCompra;
+use App\DetalleCompra, App\Compra;
 
 class DetalleCompraController extends Controller
 {

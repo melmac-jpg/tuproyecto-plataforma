@@ -122,7 +122,6 @@ class Compra extends Model
 		$object->nombre_pais_vendedor= $post->nombre_pais_vendedor;
 		$object->rol_vendedor = $post->rol_vendedor;
 
-		$object->owner = Auth::user()->codigo_usuario == $post->codigo_usuario ? true : false;
 		return $object;
    	}
 }

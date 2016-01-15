@@ -4,6 +4,8 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
+use Validator, TuProyecto, DB, Input, Auth, Config;
+
 class DetalleCompra extends Model
 {
 	/**
@@ -17,18 +19,19 @@ class DetalleCompra extends Model
 
 	public $timestamps = false;
 
-	public static function getDetailProducts($buy)
+	public static function getDetailProducts($purchase)
    	{
    		$buys = [];
 		$query = DetalleCompra::query();
-		$query->select('detalle_compra.codigo_detalle_compra', 'detalle_compra.codigo_compra', 'detalle_compra.codigo_producto', 'detalle_compra.puntos_compra_producto', 'detalle_compra.precio_compra_producto', 'detalle_compra.iva_detalle_compra','detalle_compra.unidades_detalle_compra'
+		$query->select('detalle_compra.codigo_detalle_compra', 'detalle_compra.codigo_compra', 'detalle_compra.codigo_producto', 'detalle_compra.puntos_compra_producto', 'detalle_compra.precio_compra_producto', 'detalle_compra.iva_detalle_compra','detalle_compra.unidades_detalle_compra','nombre_producto','resumen_producto','nombre_clase_producto','imagen_producto','url_producto'
 			);
 
 		$query->join('core.estado', 'detalle_compra.codigo_estado', '=', 'estado.codigo_estado');
 		$query->join('core.compra', 'detalle_compra.codigo_compra', '=', 'compra.codigo_compra');
 		$query->join('core.producto', 'detalle_compra.codigo_producto', '=', 'producto.codigo_producto');
+		$query->join('core.clase_producto', 'producto.codigo_clase_producto', '=', 'clase_producto.codigo_clase_producto');
 
-		$query->where('compra.codigo_compra',$buy);
+		$query->where('detalle_compra.codigo_compra',$purchase);
 
    		$query->orderBy('compra.fecha_compra','asc');
    		$query->orderBy('compra.hora_compra','asc');
@@ -58,24 +61,20 @@ class DetalleCompra extends Model
    	public static function buildBuyProduct($post)
    	{
 		$object = new \stdClass();
+		$object->codigo_compra_detalle = TuProyecto::encryptSrcParams([$post->codigo_compra_detalle]);
 		$object->codigo_compra = TuProyecto::encryptSrcParams([$post->codigo_compra]);
-		$object->valor_total_compra = $post->valor_total_compra;
-		$object->valor_total_iva = $post->valor_total_iva;
-		$object->fecha_compra = $post->fecha_compra;
-		$object->hora_compra = $post->hora_compra;
-		$object->codigo_estado = $post->codigo_estado;
+		$object->codigo_producto = $post->codigo_producto;
+		$object->puntos_compra_producto 
+		= $post->puntos_compra_producto;
+		$object->precio_compra_producto = $post->precio_compra_producto;
+		$object->iva_detalle_compra = $post->iva_detalle_compra;
+		$object->unidades_detalle_compra = $post->unidades_detalle_compra;
+		$object->nombre_producto = $post->nombre_producto;
+		$object->resumen_producto = $post->resumen_producto;
+		$object->nombre_clase_producto = $post->nombre_clase_producto;
+		$object->imagen_producto = $post->imagen_producto;
+		$object->url_producto = $post->url_producto;
 
-		$object->nombre_usuario_vendedor = $post->nombre_usuario_vendedor;
-		$object->primer_apellido_vendedor = $post->primer_apellido_vendedor;
-		$object->segundo_apellido_vendedor = $post->segundo_apellido_vendedor;
-		$object->imagen_usuario_vendedor = $post->imagen_usuario_vendedor;
-		$object->nickname_usuario_vendedor = $post->nickname_usuario_vendedor;
-		$object->profesion_usuario_vendedor = $post->profesion_usuario_vendedor;
-		$object->nombre_ciudad_vendedor = $post->nombre_ciudad_vendedor;
-		$object->nombre_pais_vendedor= $post->nombre_pais_vendedor;
-		$object->rol_vendedor = $post->rol_vendedor;
-
-		$object->owner = Auth::user()->codigo_usuario == $post->codigo_usuario ? true : false;
 		return $object;
    	}
 }
