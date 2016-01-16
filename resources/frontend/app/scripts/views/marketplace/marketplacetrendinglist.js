@@ -16,7 +16,7 @@ app || (app = {});
 
         },
         parameters: {
-            dataFilter: { 'typeData': 'trending' }
+            dataFilter: { 'type': 'trending' }
         },
 
         /**

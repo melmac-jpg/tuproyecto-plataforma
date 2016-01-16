@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Auth, Lang, Log, DB, TuProyecto, Input;
+use Auth, Lang, Log, DB, TuProyecto;
 
 use App\DetalleCompra, App\Compra;
 
@@ -29,11 +29,11 @@ class DetalleCompraController extends Controller
     public function index(Request $request)
     {
         if($request->ajax()){
-            if(Input::has('codigo_compra')) {
+            if($request->has('codigo_compra')) {
 
                 list($codigo_compra) = TuProyecto::decryptSrcParams($request->input('codigo_compra'));
                 if(!$codigo_compra || !is_numeric($codigo_compra)) {
-                    App::abort(403);
+                    abort(403);
                 }
                 $buy = Compra::find($codigo_compra);
                 if(!$buy instanceof Compra) {

@@ -197,7 +197,12 @@ app || (app = {});
             }
 
             // Intance and get Data of MarketPlace list view
-            this.marketplaceBrowseListView = new app.MarketplaceBrowseListView( {collection: this.marketPlaceList} );
+            this.marketplaceBrowseListView = new app.MarketplaceBrowseListView( {
+                collection: this.marketPlaceList,
+                parameters: {
+                    dataFilter: this.parameters.dataFilter
+               }
+            } );
             this.marketplaceBrowseListView.render();
             this.marketplaceBrowseListView.trigger('getdata');
         },

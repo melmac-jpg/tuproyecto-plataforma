@@ -35,6 +35,16 @@ app || (app = {});
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
 
+            this.buttonsActions = this.$('#buttons-marketplace-product-action');
+            
+            this.buttonsMarketPlace = new app.MarketPlaceProductActionsView({
+                el: this.buttonsActions,
+                model: this.model,
+                parameters: {
+                    // 
+                }
+            });
+
             return this;
         }
     });
