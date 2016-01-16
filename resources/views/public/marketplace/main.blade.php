@@ -138,12 +138,20 @@
 			</div>
 			<div class="bottom-item-mask">
 				<ul class="inline-list">
-					<li class="left">
-						<span><%- precio_producto %> <em class="light-text"></em> </span>
-					</li>
-					<li class="right">
-						<a href="#" class="button xtiny purple-blue btn-lowerc radius">Reclamar</a>
-					</li>
+					<% if(owner){ %>
+						<li >
+							<ul id="buttons-marketplace-product-action" class="stages-friendship-user right">
+								{{-- Render buttoms follows --}}
+							</ul>
+						</li>
+					<% }else{  %>
+						<li class="left">
+							<span><%- precio_producto %> <em class="light-text"></em> </span>
+						</li>	
+						<li class="right">
+							<a href="#" class="button xtiny purple-blue btn-lowerc radius">Reclamar</a>
+						</li>
+					<% } %>
 				</ul>
 			</div>
 		</div>

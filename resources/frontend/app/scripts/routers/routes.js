@@ -40,7 +40,7 @@ app || (app = {});
             'marketplace/ventas/create': 'getMarketPlaceSeller',
             'marketplace/create': 'getMarketPlaceCreateProduct',
             'marketplace/:product': 'getMarketPlaceProduct',
-            'marketplace(/)': 'getMarketPlaceMain',
+            'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
             'calendario/evento/:event': 'getEvent',
             'calendario(/evento)': 'getCalendarMain',
         },
@@ -709,12 +709,14 @@ app || (app = {});
         /**
         * Init Main MarketPlace
         */
-        getMarketPlaceMain: function () {
+        getMarketPlaceMain: function (queryString) {
+
+            var queries = this.parseQueryString(queryString);
 
             var parameters = {
                 tab: 'browse',
                 action: '',
-                dataFilter: {}
+                dataFilter: queries
             };
 
             // Render view marketplace base
