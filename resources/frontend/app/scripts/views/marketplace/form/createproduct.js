@@ -25,12 +25,13 @@ app || (app = {});
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onLoadImg', 'onCompleteLoadImg', 'setCoords', 'submitCropImage', 'onSuccessCrop', 'onErrorCrop', 'openModalImg');
 
             //Init Attributes
+            this.model = new app.ProjectProductModel();
+            this.gallery = new app.AttachmentList();
             this.$modalImageCrop = $('#modal-image-product');
             this.$formImageCrop = $('#form-product-crop');
             this.$imgCropProduct = $('#image-product-tocrop');
             this.$previewImgProduct = $('#product-preview-tocrop');
             this.$uploaderProductImg = $('#uploader-image-product');
-            this.model = new app.ProjectProductModel();
             this.jcrop_img = null;
             this.configImgProduct = {
                 maxWidthImg : 646 * 2,
@@ -63,12 +64,12 @@ app || (app = {});
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
-            $(document).off('opened.fndtn.reveal', this.$modalImageCrop[0]);
-            $(document).on('opened.fndtn.reveal', this.$modalImageCrop[0], this.openModalImg);
 
             // Events customize
             this.$formImageCrop.off('submit');
             this.$formImageCrop.on('submit', this.submitCropImage);
+            $(document).off('opened.fndtn.reveal', this.$modalImageCrop[0]);
+            $(document).on('opened.fndtn.reveal', this.$modalImageCrop[0], this.openModalImg);
         },
 
         /*
@@ -82,6 +83,20 @@ app || (app = {});
 
             // Initialize attributes
             this.$formCreate = this.$('#form-create-product');
+            this.$galleryEdit = this.$('#product-gallery-edit');
+
+            // instance gallery view
+            this.galleryImages = new app.ProductGallery({
+                el: this.$galleryEdit,
+                collection: this.gallery,
+                parameters: {
+                    'codigo_producto': this.model.get('codigo_producto'),
+                    dataFilter: {
+                        'codigo_producto': this.model.get('codigo_producto')
+                    }
+                }
+            });
+            this.galleryImages.trigger('getdata');
 
             return this;
         },
@@ -216,14 +231,14 @@ app || (app = {});
         * change product image main
         */
         onChangeImgMain: function (e) {
-            e.preventDefault();
+
+            if(e !== undefined )
+                e.preventDefault();
 
             var _this = this;
             this.$modalImageCrop.foundation('reveal', 'open');
 
-            console.log( this.model.get('imagen_producto') );
-
-            if( _.isObject(this.jcrop_avatar) ){
+            if( _.isObject(this.jcrop_img) ){
                 // settings image crop
                 this.jcrop_img.setImage(this.model.get('imagen_producto'), function () {
 
@@ -254,7 +269,7 @@ app || (app = {});
 
             if( e.namespace != 'fndtn.reveal') return;
 
-            if( _.isObject(this.jcrop_avatar) ){
+            if( _.isObject(this.jcrop_img) ){
                 // resize crop element
                 this.jcrop_img.setOptions({
                     boxWidth: $('#image-crop-product').width(),
@@ -395,7 +410,7 @@ app || (app = {});
                     onComplete: _this.onCompleteLoadImg
                 },
                 dragAndDrop: {
-                    extraDropzones: [_this.$('#product-main-image'), $('#image-crop-product')]
+                    extraDropzones: [_this.$('.image-area-drop'), $('#image-crop-product')]
                 }
             });
         },
@@ -409,7 +424,7 @@ app || (app = {});
             var $areaDrop = this.$uploaderProductImg.fineUploader('getDropTarget', id);
 
             if( $areaDrop !== undefined && $areaDrop.length ){
-                if( $areaDrop.attr('id') == 'product-main-image' ){
+                if( $areaDrop.hasClass('image-area-drop') ){
                     this.$modalImageCrop.foundation('reveal', 'open');
                 }
             }
@@ -633,7 +648,7 @@ app || (app = {});
                 'direct': false
             });
             window.Misc.showAlertBox( confCrop );
-         },
+         }
    });
 
 })(jQuery, this, this.document);

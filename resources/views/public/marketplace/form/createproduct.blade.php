@@ -88,8 +88,8 @@
 					<span class="required-star">*</span>
 					Imagen principal
 				</label>
-				<span class="description-field-form">Elige una imagen principal para publicar tu producto.</span>
-				<div id="product-main-image" >
+				<small class="description-field-form">Elige una imagen principal para publicar tu producto.</small>
+				<div id="product-main-image" class="image-area-drop" >
 					<img src="<%- 'imagen_producto' %>" alt="<%- 'nombre_producto' %>">
 					<a href="#" id="btn-upload-img-product" class="change-image-produt"><i class="mdi mdi-plus"></i></a>
 				</div>
@@ -99,7 +99,10 @@
 				<label for="">
 					Galería de imágenes
 				</label>
-				<span class="description-field-form">Elige varias imágenes para mostrar una vista más detallada de tu producto.</span>
+				<small class="description-field-form">Elige varias imágenes para mostrar una vista más detallada de tu producto.</small>
+				<ul id="product-gallery-edit" class="tablet-block-grid-3">
+					{{-- Render attachments products --}}
+				</ul>
 			</div>
 		</div>
 

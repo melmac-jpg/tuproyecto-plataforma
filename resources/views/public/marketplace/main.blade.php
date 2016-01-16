@@ -85,7 +85,7 @@
 											<ul id='my-buy-list' class="no-bullet">
 												<!-- Render mybuys list -->
 											</ul>
-										</div>	
+										</div>
 									</div>
 								</div>
 							</div>
@@ -214,9 +214,9 @@
 
 									<hr class="h-hollow-top">
 									{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-buy-product'] ) !!}
-										<% if(manejo_unidades) { %> 
+										<% if(manejo_unidades) { %>
 											<input type="text" name="unidades" value="0"/>
-										<% } %> 
+										<% } %>
 										{!! Form::submit('Adquirir este producto', ['class' => 'button small purple-blue btn-shadow radius']) !!}
 									{!! Form::close() !!}
 								</div>
@@ -529,40 +529,40 @@
 						</li>
 						<li>
 							<ul class="no-bullet">
-								<li> 
+								<li>
 									<span class="light-text text-sm">Fecha</span>
 								</li>
-								<li> 
+								<li>
 									<span class="light-text text-sm"><%- fecha_compra %></span>
 								</li>
 							</ul>
 						</li>
 						<li>
 							<ul class="no-bullet">
-								<li> 
+								<li>
 									<span class="light-text text-sm">Estado</span>
 								</li>
-								<li> 
+								<li>
 									<span class="light-text text-sm"><%- codigo_estado %></span>
 								</li>
 							</ul>
 						</li>
 						<li>
 							<ul class="no-bullet">
-								<li> 
+								<li>
 									<span class="light-text text-sm">Valor</span>
 								</li>
-								<li> 
+								<li>
 									<span class="light-text text-sm"><%- valor_total_compra %></span>
 								</li>
 							</ul>
 						</li>
 						<li>
 							<ul class="no-bullet">
-								<li> 
+								<li>
 									<a href="#" class="show-detail-product" title="Ver Detalles">
 										<span class="light-text text-sm"><i class="mdi mdi-eye"></i> Ver Detalles </span>
-									</a> 
+									</a>
 								</li>
 							</ul>
 						</li>
@@ -607,6 +607,15 @@
 			</div>
 		</div>
 	</script>
+	{{-- Product attachement item --}}
+	<script type="text/template" id="product-attachment-item-tpl">
+		<div class="product-gallery-image image-area-drop" data-gallery-img="g-img-<%- codigo_adjunto %>">
+			<img src="" alt="">
+			<a href="#" class="change-image-gallery" data-gallery-img="g-img-<%- codigo_adjunto %>"><i class="mdi mdi-plus"></i></a>
+			<input type="hidden" name="images_gallery" class="img_gallery" value="">
+			<input type="hidden" name="cod_img_gallery" class="cod_gallery" value="">
+		</div>
+	</script>
 
 		{{-- Section Detail Product --}}
 	<script type="text/template" id="marketplace-purchase-tpl">
@@ -620,7 +629,7 @@
 					</div>
 					<div class="row">
 						<div class="small-12 medium-6 medium-centered columns">
-							<% if(manejo_unidades) { %> 
+							<% if(manejo_unidades) { %>
 								<input type="text" name="unidades" value="<%- quantity %>"/>
 							<% } %>
 						</div>
