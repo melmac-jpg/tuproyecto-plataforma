@@ -16,7 +16,6 @@ app || (app = {});
         events: {
         },
         parameters: {
-            dataFilter: {}
         },
 
         /**
@@ -93,6 +92,58 @@ app || (app = {});
         */
         stuffTab: function ( tab ) {
             console.log(tab)
+      	
+            // action = (action = '');
+
+            var _this = this,
+                stuffTab = {
+                    'browse' : function() {
+                        _.each(['trending','browse'], function (value, index) {
+                            _this.stuffAction(value);
+                        });
+                    },
+
+                    'createSeller': function () {
+                        _.each(['trending','browse','createSeller'], function (value, index) {
+                            _this.stuffAction(value);
+                        });
+                    },
+
+                    'createProduct': function () {
+                        _.each(['createProduct'], function (value, index) {
+                            _this.stuffAction(value);
+                        });
+                    },
+
+                    'myBuys': function () {
+                        _.each(['myBuys'], function (value, index) {
+                            _this.stuffAction(value);
+                        });
+                    },
+
+                    'default': function () {
+                        _.each(['trending','browse'], function (value, index) {
+                            _this.stuffAction(value);
+                        });
+                    }
+                };
+
+            // if (stuffTab[tab]) {
+            //     stuffTab[tab]();
+            // } else {
+            //     stuffTab['default']();
+            // }
+
+            // runs actions
+            // if( action.length ){
+            //      if( _.isArray(action) ) {
+            //         _.each(action, function (value, index) {
+            //             _this.stuffAction(value);
+            //         });
+            //     }else {
+            //         this.stuffAction(action);
+            //     }
+            // }
       	}
     });
 

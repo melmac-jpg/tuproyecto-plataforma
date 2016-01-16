@@ -819,8 +819,7 @@ app || (app = {});
         getPurchaseShipping: function (purchase) {            
             var parameters = {
                 tab: 'shipping',
-                purchase: purchase,
-                dataFilter: { }
+                purchase: purchase            
             };
 
             // Render view marketplace base purchase
