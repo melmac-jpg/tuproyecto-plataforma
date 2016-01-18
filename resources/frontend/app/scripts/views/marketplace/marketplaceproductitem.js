@@ -41,7 +41,7 @@ app || (app = {});
                 el: this.buttonsActions,
                 model: this.model,
                 parameters: {
-                    // 
+                    'type_action': 'arrow'
                 }
             });
 

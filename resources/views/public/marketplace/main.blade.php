@@ -140,7 +140,7 @@
 				<ul class="inline-list">
 					<% if(owner){ %>
 						<li >
-							<ul id="buttons-marketplace-product-action" class="stages-friendship-user right">
+							<ul id="buttons-marketplace-product-action" class="no-bullet right">
 								{{-- Render buttoms follows --}}
 							</ul>
 						</li>
@@ -239,16 +239,9 @@
 							<ul class="inline-list">
 								<% if(owner){ %>
 									<li >
-										<ul id="buttons-marketplace-product-action" class="stages-friendship-user right">
+										<ul id="buttons-marketplace-product-action" class=" no-bullet right">
 											{{-- Render buttoms follows --}}
 										</ul>
-									</li>
-									<li>
-										<% if(state_product == window._tp.getState['pending']) { %>
-											<span class="light-text text-md"> Producto Guardado </span>
-												<span class="light-text text-xsm">Tu producto se encuentra guardado. Cuando creas que tu producto está listo, puedes solicitar la publicación.
-												</span>
-										<% } %>
 									</li>
 									</br></br>
 								<% } %>
