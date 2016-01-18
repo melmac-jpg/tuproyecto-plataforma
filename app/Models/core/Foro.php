@@ -23,7 +23,7 @@ class Foro extends Model {
 
    	public $timestamps = false;
 
-   	protected $fillable = array('titulo_foro', 'descripcion_foro', 'codigo_categoria_foro');
+   	protected $fillable = ['titulo_foro', 'descripcion_foro', 'codigo_categoria_foro'];
 
    	/**
 	 * Items by category main forum.

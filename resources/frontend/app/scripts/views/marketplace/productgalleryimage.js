@@ -68,10 +68,8 @@ app || (app = {});
             this.on( 'afterRender', this.afterRender );
 
             // Events customize
-            this.$formImageCrop.off('submit');
-            this.$formImageCrop.on('submit', this.submitCropImage);
-            $(document).off('opened.fndtn.reveal', this.$modalImageCrop[0]);
-            $(document).on('opened.fndtn.reveal', this.$modalImageCrop[0], this.openModalImg);
+            $(document).off('opened.fndtn.reveal', this.$modalImageCrop);
+            $(document).on('opened.fndtn.reveal', this.$modalImageCrop, this.openModalImg);
         },
 
         /*
@@ -92,7 +90,7 @@ app || (app = {});
             // check out if already was assigned the jcrop library
             if( this.$imgCropProduct.data('Jcrop') !== undefined ){
                 this.jcrop_img = this.$imgCropProduct.data('Jcrop');
-                this.jcrop_img.destroy();
+                // this.jcrop_img.destroy();
             }
         },
 
@@ -122,6 +120,10 @@ app || (app = {});
 
             if(e !== undefined )
                 e.preventDefault();
+
+            // Events customize
+            this.$formImageCrop.off('submit');
+            this.$formImageCrop.on('submit', this.submitCropImage);
 
             var _this = this;
             this.$modalImageCrop.foundation('reveal', 'open');
@@ -157,9 +159,15 @@ app || (app = {});
 
             if( e.namespace != 'fndtn.reveal') return;
 
+            // Reassign dropzones
+            this.$uploaderProductImg.fineUploader('removeExtraDropzone', $('.image-area-drop'));
+            this.$uploaderProductImg.fineUploader('addExtraDropzone', _this.$('.image-area-drop'));
+
             if( _.isObject(this.jcrop_img) ){
                 // resize crop element
                 this.jcrop_img.setOptions({
+                    onSelect: this.setCoords,
+                    onChange: this.setCoords,
                     boxWidth: $('#image-crop-product').width(),
                     boxHeight: 0
                 });
@@ -168,12 +176,12 @@ app || (app = {});
                 // create crop if does not exist
                 this.setProductImgCrop(this.$imgCropProduct, function () {
                     // settings image crop
-                    _this.jcrop_img.setImage(_this.model.get('imagen_producto'), function () {
+                    _this.jcrop_img.setImage(_this.model.get('direccion_adjunto'), function () {
 
                         var dimImg = this.getBounds();
 
                         _this.changeImageCrop({
-                            imgSet: _this.model.get('imagen_producto'),
+                            imgSet: _this.model.get('direccion_adjunto'),
                             minWidth: _this.configImgProduct.minWidthImg,
                             minHeight: _this.configImgProduct.minHeightImg,
                             imgWidth: dimImg[0],
@@ -182,8 +190,8 @@ app || (app = {});
 
                         // Add values to the crop form
                         _this.$formImageCrop.find('input#crop_type').val( 'url' );
-                        _this.$formImageCrop.find('input#file_name').val( _this.model.get('imagen_producto') );
-                        _this.$formImageCrop.find('input#file_type').val( (_this.model.get('imagen_producto').split('.').slice(-1)) );
+                        _this.$formImageCrop.find('input#file_name').val( _this.model.get('direccion_adjunto') );
+                        _this.$formImageCrop.find('input#file_type').val( (_this.model.get('direccion_adjunto').split('.').slice(-1)) );
                     });
                 });
             }
@@ -296,10 +304,10 @@ app || (app = {});
                 callbacks: {
                     onUpload: _this.onLoadImg,
                     onComplete: _this.onCompleteLoadImg
-                },
-                dragAndDrop: {
-                    extraDropzones: [_this.$('.image-area-drop'), $('#image-crop-product')]
                 }
+                // dragAndDrop: {
+                //     extraDropzones: [_this.$('.image-area-drop'), $('#image-crop-product')]
+                // }
             });
         },
 
@@ -476,7 +484,6 @@ app || (app = {});
                     (resp.message !== undefined ? resp.message : '')
                     : resp.errors;
 
-
             if( _.isObject( resp.errors ) ){
 
                 var listError = '<ul>';
@@ -498,10 +505,7 @@ app || (app = {});
 
             if( resp.success ){
                 this.$modalImageCrop.foundation('reveal', 'close');
-                this.$('.product-gallery-image img').attr('src', resp.file_path);
-                this.$('.img_gallery').val( resp.file_path );
-                this.$('.cod_img_gallery').val( resp.codigo_adjunto );
-                // this.model.set('codigo_adjunto', resp.file_path, {silent:true});
+                this.model.set('direccion_adjunto', resp.file_path);
             }else{
                 window.Misc.showAlertBox( confCrop );
             }

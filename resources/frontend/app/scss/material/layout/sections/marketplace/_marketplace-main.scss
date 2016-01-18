@@ -2,4 +2,32 @@
 // -----------------------------
 %marketplace-main {
 
+	#content-trending-marketplace {
+		background-color: $white;
+		border-bottom: 1px solid $hr-border-color;
+	}
+
+	#content-create-seller {
+		padding: {
+			top: rem-calc(10);
+		}
+
+		p {
+			font: {
+				weight: 200;
+			}
+		}
+	}
+
+	#marketplace-submenu-nav {
+		background-color: $color-main-wrap-alt;
+		@include box-shadow( 0px 2px 3px $iron );
+	}
+
+	#marketplace-content-main {
+		padding: {
+			top: rem-calc(20);
+		}
+	}
+
 }

@@ -84,7 +84,6 @@ class Producto extends BaseModel {
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
         });
 
-
 		$query->where('producto.codigo_estado', '=', Estado::getState('active'));
 
 		switch (Input::get('typeData')) {
@@ -197,6 +196,18 @@ class Producto extends BaseModel {
 		$object->nombre_pais = $product->nombre_pais;
 		$object->rol_usuario_institucion = $product->rol_usuario_institucion;
 
+		// $labels = $forum->tags()->get();
+		// $tags = array();
+		// if(count($labels) > 0) {
+		// 	foreach ($labels as $label) {
+		// 		$tag = new \stdClass();
+		// 		$tag->codigo_tag = $label->codigo_tag;
+		// 		$tag->texto_tag = $label->tag->texto_tag;
+		// 		$tags[] = $tag;
+		// 	}
+		// }
+		// $object->tags = $tags;
+		
 		return $object;
    	}
 

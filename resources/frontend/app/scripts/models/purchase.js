@@ -18,6 +18,7 @@ app || (app = {});
         defaults: {
         	'valor_total_compra' : 0,
             'valor_total_iva' : 0,
+            'valor_total_puntos': 0,
             'fecha_compra' : '',
         	'hora_compra' : '',
             'nombre_usuario_vendedor': '',

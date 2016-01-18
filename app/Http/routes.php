@@ -350,6 +350,15 @@ Route::group(['prefix' => 'marketplace'], function()
 Route::resource('marketplace', 'ProductoController', ['only' => ['index','create','store','show','update','destroy']]);
 
 /*
+| Prefix Attached
+*/
+Route::group(['prefix' => 'adjunto'], function()
+{
+	Route::resource('producto', 'AdjuntoProductoController', ['only' => ['index']]);
+});
+Route::resource('adjunto', 'AdjuntoController', ['only' => ['index']]);
+
+/*
 | Prefix Suevey
 */
 Route::group(['prefix' => 'encuesta'], function()

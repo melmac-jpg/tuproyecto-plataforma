@@ -1,7 +1,7 @@
 // Styles for marketplace browse
 // -----------------------------
 %marketplace-browse {
-	
+
 	.title-block-market {
 		margin: {
 			top: rem-calc(20);
@@ -11,6 +11,16 @@
 			margin: {
 				right: rem-calc(5);
 			}
+		}
+	}
+
+	.content-browse-list {
+		// padding: rem-calc(15 0);
+	}
+
+	.browse-list-marketplaces {
+		padding: {
+			top: rem-calc(20);
 		}
 	}
 }

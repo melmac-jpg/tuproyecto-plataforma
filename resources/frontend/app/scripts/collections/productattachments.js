@@ -12,7 +12,7 @@ app || (app = {});
     app.AttachmentList = Backbone.Collection.extend({
 
         url: function() {
-            return window.Misc.urlFull( Route.route('.index') );
+            return window.Misc.urlFull( Route.route('adjunto.producto.index') );
         },
         model: app.AttachmentModel,
 

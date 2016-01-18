@@ -15,7 +15,7 @@ app || (app = {});
         events: {
         },
         parameters: {
-            codigo_producto,
+            codigo_producto: null,
             dataFilter: {}
         },
 
@@ -23,8 +23,6 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts){
-
-            _.bindAll(this, 'showMore');
 
             // Extend options parameters
             if( opts !== undefined && _.isObject(opts.parameters) ){
@@ -65,7 +63,7 @@ app || (app = {});
                 _.extend( this.parameters.dataFilter, dataFilter );
             }
 
-            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+            this.collection.fetch( {reset:true, data:_.clone(this.parameters.dataFilter)} );
         },
 
         /**
@@ -73,6 +71,7 @@ app || (app = {});
         * @param Object discussionModel Model instance
         */
         addOne: function (galleryImageModel) {
+
 
             var view = new app.ProductGalleryImage({
                 model: galleryImageModel,
@@ -91,7 +90,7 @@ app || (app = {});
 
             this.$el.html('');
             this.collection.forEach( this.addOne, this );
-        }
+        },
 
         /**
         * Load spinner on the request

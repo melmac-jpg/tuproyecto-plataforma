@@ -15,22 +15,22 @@ $box-shadow-browse-item: $box-shadow-item !default;
 // @mixins
 //
 
-// 
+//
 // list base styles
 // @param $padding
 // @param $padding-item
-// 
+//
 @mixin browse-list-base( $padding: $padding-browse-list, $padding-item: $padding-browse-item ) {
 
 	padding: $padding;
 	@include redefine-padding-gb( $padding-item );
 }
 
-// 
+//
 // list item base styles
 // @param $bg
 // @param $box-shadow
-// 
+//
 @mixin browse-item-base( $bg: $bg-browse-item, $box-shadow: $box-shadow-browse-item ){
 	float: left;
 	width: 100%;
@@ -38,10 +38,10 @@ $box-shadow-browse-item: $box-shadow-item !default;
 	@include box-shadow($box-shadow);
 }
 
-// 
+//
 // list grid base styles
 // @param $width-tb
-// 
+//
 @mixin base-list-grid($width-tb:100%) {
 	width: $width-tb;
 	display: table;
@@ -147,7 +147,7 @@ ul.inline-list-grid {
 	@include base-list-grid;
 }
 
-// list with separator 
+// list with separator
 .list-separator {
 	margin: 0;
 	list-style-position: inside;
@@ -166,16 +166,16 @@ ul.inline-list-grid {
 // Styles for list and content
 // ===========================
 .content-data-list {
-	
+
 	// styles for mask browse list
 	ul.browse-list-mask {
 
 		@include browse-list-base;
 
-		.item-mask-list{
+		.item-mask-list, .item-wrap-list {
 			@include browse-item-base;
 
-			.top-item-mask{
+			.top-item-mask {
 				background-color: $white;
 				margin: rem-calc(5);
 
@@ -183,12 +183,12 @@ ul.inline-list-grid {
 					margin: 0;
 				}
 			}
-			.content-item-mask{
+			.content-item-mask {
 				background-color: $white;
 				margin: rem-calc(5);
 				padding: rem-calc(10 12);
 			}
-			.bottom-item-mask{
+			.bottom-item-mask {
 				background-color: $white;
 				margin: rem-calc(5);
 				padding: rem-calc(10 12);
@@ -239,13 +239,13 @@ ul.inline-list-grid {
 			}
 		}
 	}
-	
+
 	// styles for block browse list
 	ul.browse-list-block {
 
 		@include browse-list-base;
 
-		.item-block-list {
+		.item-block-list, .item-wrap-list {
 			@include browse-item-base;
 
 			.picture-item-block {
@@ -265,12 +265,12 @@ ul.inline-list-grid {
 			}
 		}
 	}
-	
+
 	// styles for mask card list
 	ul.browse-list-card {
 		@include browse-list-base;
 
-		.item-card-list {
+		.item-card-list, .item-wrap-list {
 			@include browse-item-base;
 
 			.top-item-card {
@@ -303,7 +303,7 @@ ul.inline-list-grid {
 			}
 		}
 	}
-	
+
 	// styles for data browse list
 	ul.browse-list-data {
 		@include browse-list-base($padding: 0, $padding-item: rem-calc(10 0) );
@@ -312,7 +312,7 @@ ul.inline-list-grid {
 			border-bottom: 1px solid $hr-border-color;
 		}
 
-		.item-data-list {
+		.item-data-list, .item-wrap-list {
 			@include browse-item-base($box-shadow: none);
 		}
 
@@ -336,12 +336,12 @@ ul.inline-list-grid {
 			}
 		}
 	}
-	
+
 	// styles for event browse list
 	ul.browse-list-event {
 		@include browse-list-base($padding: rem-calc(5 0 0));
 
-		.item-event-list {
+		.item-event-list, .item-wrap-list {
 			@include browse-item-base;
 
 			.top-item-event {
@@ -391,12 +391,12 @@ ul.inline-list-grid {
 			}
 		}
 	}
-	
+
 	// styles for piece browse list
   ul.browse-list-piece {
     @include browse-list-base($padding: 0);
 
-    .item-piece-list {
+    .item-piece-list, .item-wrap-list {
       @include browse-item-base;
 
       .picture-item-piece {
@@ -462,13 +462,13 @@ ul.inline-list-grid {
       }
     }
   }
-	
+
 	// styles for user card browse list
   ul.browse-list-carduser {
-		
+
 		@include browse-list-base;
 
-		.item-carduser-list {
+		.item-carduser-list, .item-wrap-list {
 			@include browse-item-base;
 
 			.top-item-carduser {
@@ -506,7 +506,7 @@ ul.inline-list-grid {
 				display: table;
 				list-style: outside none none;
 				margin: 0;
-				
+
 				> li {
 					display: table-cell;
 					vertical-align: middle;
@@ -668,7 +668,7 @@ ul.list-chip-info {
 ul.list-circles-entrepreneurship {
   margin: 0;
   list-style: outside none none;
-  
+
   > li {
     display: inline-block;
     vertical-align: middle;
@@ -681,7 +681,7 @@ ul.list-circles-entrepreneurship {
         left: rem-calc(15);
       }
     }
-    
+
     .circle-entrepreneurship {
       @include icon-circle( $color: $white, $bgcolor: $gainsboro );
     }

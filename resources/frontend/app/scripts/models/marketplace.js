@@ -24,6 +24,7 @@ app || (app = {});
             'codigo_iva_producto': 0,
             'imagen_producto': '',
             'privacidad_producto': '',
+            'nombre_privacidad_producto': '',
             'nombre_categoria_producto': '',
             'codigo_categoria_producto': 0,
             'codigo_privacidad_contenido': 0,
@@ -42,7 +43,8 @@ app || (app = {});
             'nombre_proyecto': '',
             'resumen_proyecto': '',
             'puntos_producto': 0,
-            'images_gallery': []
+            'cantidad_producto': 0,
+            'manejo_unidades': false
         },
 
         /**

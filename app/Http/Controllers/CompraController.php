@@ -31,7 +31,7 @@ class CompraController extends Controller
         if($request->ajax()) {
             return response()->json(Compra::getBuyProducts());
         }
-        
+
         return view('public/marketplace/main');
     }
 
@@ -95,11 +95,14 @@ class CompraController extends Controller
 
                 DB::beginTransaction();
                 try {
+                    $unidades_producto = intval($request->get('unidades'));
+                    $valor_total = $product->precio_producto * $unidades_producto;
+                    
                     // Purchase
                     $purchase->codigo_estado = Estado::getState('pending');
                     $purchase->codigo_usuario = Auth::user()->codigo_usuario;
                     $purchase->seg_codigo_usuario = $product->codigo_usuario;
-                    $purchase->valor_total_compra = $product->precio_producto;
+                    $purchase->valor_total_compra = $valor_total;
                     $purchase->fecha_compra = date('Y-m-d');
                     $purchase->hora_compra = date('H:i:s');
                     $purchase->save();
@@ -110,13 +113,12 @@ class CompraController extends Controller
                     $detail->codigo_estado = Estado::getState('active');
                     $detail->codigo_producto = $product->codigo_producto;
                     $detail->precio_compra_producto = $product->precio_producto;
-                    $detail->unidades_detalle_compra = intval($request->get('unidades'));
+                    $detail->unidades_detalle_compra = $unidades_producto;
                     $detail->save();                    
                             
                     // Commit Transaction
-                    DB::rollback();
-                    // DB::commit();
-                    return response()->json(['success' => true, 'codigo_compra' => $purchase->codigo_compra]);
+                    DB::commit();
+                    return response()->json(['success' => true, 'codigo_compra' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]);
                 }catch(\Exception $e){
                     DB::rollback();
                     Log::error($e->getMessage());
@@ -171,5 +173,27 @@ class CompraController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function complete($action, $id)
+    {
+        // Decrypt src-params
+        list($codigo_compra) = TuProyecto::decryptSrcParams($id);
+        if(!$codigo_compra || !is_numeric($codigo_compra)) {
+            abort(403);
+        }
+
+        $purchase = Compra::find($codigo_compra);
+        if(!$purchase instanceof Compra) {
+            abort(404);
+        }
+
+        return view('public/marketplace/main');
     }
 }

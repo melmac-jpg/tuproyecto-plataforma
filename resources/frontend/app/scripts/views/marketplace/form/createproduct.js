@@ -25,7 +25,7 @@ app || (app = {});
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onLoadImg', 'onCompleteLoadImg', 'setCoords', 'submitCropImage', 'onSuccessCrop', 'onErrorCrop', 'openModalImg');
 
             //Init Attributes
-            this.model = new app.ProjectProductModel();
+            this.model = new app.MarketPlaceModel();
             this.gallery = new app.AttachmentList();
             this.$modalImageCrop = $('#modal-image-product');
             this.$formImageCrop = $('#form-product-crop');
@@ -66,10 +66,8 @@ app || (app = {});
             this.on( 'afterRender', this.afterRender );
 
             // Events customize
-            this.$formImageCrop.off('submit');
-            this.$formImageCrop.on('submit', this.submitCropImage);
-            $(document).off('opened.fndtn.reveal', this.$modalImageCrop[0]);
-            $(document).on('opened.fndtn.reveal', this.$modalImageCrop[0], this.openModalImg);
+            $(document).off('opened.fndtn.reveal', this.$modalImageCrop);
+            $(document).on('opened.fndtn.reveal', this.$modalImageCrop, this.openModalImg);
         },
 
         /*
@@ -85,20 +83,34 @@ app || (app = {});
             this.$formCreate = this.$('#form-create-product');
             this.$galleryEdit = this.$('#product-gallery-edit');
 
-            // instance gallery view
+            if( this.model.changed.codigo_producto !== undefined ){
+                // instance gallery view
+            }
+
             this.galleryImages = new app.ProductGallery({
                 el: this.$galleryEdit,
                 collection: this.gallery,
                 parameters: {
                     'codigo_producto': this.model.get('codigo_producto'),
                     dataFilter: {
-                        'codigo_producto': this.model.get('codigo_producto')
+                        'product': this.model.get('codigo_producto')
                     }
                 }
             });
-            this.galleryImages.trigger('getdata');
 
-            return this;
+            this.gallery.add([
+                new app.AttachmentModel(),
+                new app.AttachmentModel(),
+                new app.AttachmentModel(),
+                new app.AttachmentModel(),
+                new app.AttachmentModel(),
+                new app.AttachmentModel(),
+                new app.AttachmentModel(),
+                new app.AttachmentModel(),
+                new app.AttachmentModel()
+            ]);
+
+            // this.galleryImages.trigger('getdata');
         },
 
         /**
@@ -108,7 +120,7 @@ app || (app = {});
             // check out if already was assigned the jcrop library
             if( this.$imgCropProduct.data('Jcrop') !== undefined ){
                 this.jcrop_img = this.$imgCropProduct.data('Jcrop');
-                this.jcrop_img.destroy();
+                // this.jcrop_img.destroy();
             }
         },
 
@@ -149,7 +161,7 @@ app || (app = {});
         * @param Object forumModel model instance
         * @param Object options object hash
         */
-        fetchOne: function (ProjectProductModel) {
+        fetchOne: function (MarketPlaceModel) {
 
             if (this.model.changed.codigo_producto === undefined)
                 return;
@@ -164,6 +176,8 @@ app || (app = {});
             e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );
+            data['images_gallery'] = this.gallery.toJSON();
+
             this.model.save( data, {patch:true, wait:true} );
         },
 
@@ -235,6 +249,10 @@ app || (app = {});
             if(e !== undefined )
                 e.preventDefault();
 
+            // Events customize
+            this.$formImageCrop.off('submit');
+            this.$formImageCrop.on('submit', this.submitCropImage);
+
             var _this = this;
             this.$modalImageCrop.foundation('reveal', 'open');
 
@@ -268,6 +286,10 @@ app || (app = {});
             var _this = this;
 
             if( e.namespace != 'fndtn.reveal') return;
+
+            // Reassign dropzones
+            this.$uploaderProductImg.fineUploader('removeExtraDropzone', $('.image-area-drop'));
+            this.$uploaderProductImg.fineUploader('addExtraDropzone', this.$('.image-area-drop'));
 
             if( _.isObject(this.jcrop_img) ){
                 // resize crop element

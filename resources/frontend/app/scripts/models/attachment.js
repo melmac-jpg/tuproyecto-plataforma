@@ -16,6 +16,7 @@ app || (app = {});
         },
         idAttribute: 'codigo_adjunto',
         defaults: {
+            'codigo_adjunto': null,
             'direccion_adjunto': ''
         },
 
@@ -54,7 +55,12 @@ app || (app = {});
         resetAttrs: function (opts) {
             opts || (opts = {});
 
-            this.set( this.defaults, opts );
+            var setAttrs = {};
+            setAttrs[this.idAttribute] = null;
+
+            this.clear({silent:true});
+            _.extend(setAttrs, this.defaults);
+            this.set( setAttrs, opts );
         }
     });
 
