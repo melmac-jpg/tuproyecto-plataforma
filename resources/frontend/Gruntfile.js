@@ -373,6 +373,8 @@ module.exports = function(grunt) {
 							'./app/scripts/views/marketplace/marketplacepurchaseshipping.js',
 							'./app/scripts/views/marketplace/marketplacepurchasepayment.js',
 							'./app/scripts/views/marketplace/marketplacepurchaseconfirm.js',
+							'./app/scripts/views/marketplace/marketplacepurchasedetaillist.js',
+							'./app/scripts/views/marketplace/marketplacepurchasedetailitem.js',
 							'./app/scripts/views/marketplace/discussionhide.js',
 							'./app/scripts/views/marketplace/mybuylist.js',
 							'./app/scripts/views/marketplace/mybuyitem.js',
