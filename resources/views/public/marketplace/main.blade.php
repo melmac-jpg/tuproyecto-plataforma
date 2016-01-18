@@ -234,13 +234,27 @@
 				</div>
 				<hr class="h-hollow-top">
 				<div class="row">
-					<% if(codigo_estado == window._tp.getState['pending']) { %>
-						<i class="mdi mdi-clock mdi-21"><span class="text-xsm "> Publicación de producto pendiente </span></i>
-						</br>
-							<span class="light-text text-xsm">Esta es una vista previa de la publicación de tu producto.Tu publicación estará lista después de un proceso de aprobación
-							</span>
-						</br></br>
-					<% } %>
+					@if (Auth::check())
+						<div class="bottom-item-mask">
+							<ul class="inline-list">
+								<% if(owner){ %>
+									<li >
+										<ul id="buttons-marketplace-product-action" class="stages-friendship-user right">
+											{{-- Render buttoms follows --}}
+										</ul>
+									</li>
+									<li>
+										<% if(state_product == window._tp.getState['pending']) { %>
+											<span class="light-text text-md"> Producto Guardado </span>
+												<span class="light-text text-xsm">Tu producto se encuentra guardado. Cuando creas que tu producto está listo, puedes solicitar la publicación.
+												</span>
+										<% } %>
+									</li>
+									</br></br>
+								<% } %>
+							</ul>
+						</div>
+					@endif		
 					<div class="small-6 columns">
 						<section id="mentoring-wrapper">
 							<section id="mentoring-content" class="mentoring-content">

@@ -152,9 +152,17 @@ class ProductoController extends Controller {
 	 */
 	public function update($id)
 	{
+
+		// dd(Input::all());
 		if (Request::ajax()) {
 
-			$product = Producto::find(Input::get('codigo_producto'));
+			 // Decrypt src-params
+            list($codigo_producto) = TuProyecto::decryptSrcParams(Input::get('codigo_producto'));
+            if(!$codigo_producto || !is_numeric($codigo_producto)) {
+                App::abort(403);
+            }
+
+			$product = Producto::find($codigo_producto);
 			if(!$product instanceof Producto) {
 	            App::abort(404);
 			}
@@ -174,18 +182,33 @@ class ProductoController extends Controller {
 			if ($product->isValid($data)) {
 				// Validate users update proyect
 				if(in_array(Auth::user()->codigo_usuario, $project->getAllowedUsers())) {
+
 					DB::beginTransaction();
 		        	try {
 			            $product->fill($data);
-	            		$product->save();
 
-					    // Prepare response
-			   			$response = Producto::buildProduct($product);
-						$response->success = true;
+	            		$state_product = null;
+						switch (Input::get('state_product')) {
+						    case 'pending':
+						    	if(Input::has('add_request')){
+						    		$product->codigo_estado = Estado::getState('review');
+						    		$state_product = 'review';
+						    	}
+					        break;
+					        case 'review':
+					        	if(Input::has('cancel_request')){
+					        		$product->codigo_estado = Estado::getState('pending');
+					        		$state_product = 'pending';
+						    	}
+				        	break;
+						}
+						$product->save();
 
 						// Commit Transaction
 						DB::commit();
-						return Response::json($response);
+
+						return Response::json(['success' => true, 'state_product' => $state_product]);
+
 					}catch(\Exception $e){
 					    DB::rollback();
 						Log::error($e->getMessage());
