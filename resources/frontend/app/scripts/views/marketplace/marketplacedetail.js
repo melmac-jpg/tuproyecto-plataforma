@@ -44,13 +44,17 @@ app || (app = {});
 
             // Instance of Buttons Actions Product
 
+            this.marketPlaceModel = new app.MarketPlaceModel();
+
             this.buttonsActions = this.$('#buttons-marketplace-product-action');
-            
+
+            this.modelProduct = this.model.clone();
+
             this.buttonsMarketPlace = new app.MarketPlaceProductActionsView({
                 el: this.buttonsActions,
-                model: this.model,
+                model: this.modelProduct,
                 parameters: {
-                    // 
+                    'type_action': ''
                 }
             });
             // instance of discussion view
