@@ -13,14 +13,12 @@ app || (app = {});
         className: 'icons-connect',
         template: _.template( ($('#buttons-marketplace-product-tpl').html() || '') ),
         events: {
-        //     'click .network-user': 'onNetworkUser',
-        //     'click .cancel-network-user': 'onCancel',
-        //     'click .hide-friendship-user': 'onHide',
-        //     'click .message-friendship-user': 'onMessage'
+            'click .cancel-request-product': 'onCancelRequest',
+            'click .add-request-product': 'onAddRequest',
+            'click .edit-product': 'onEdit'
         },
         parameters: {
-            'type_action': '',
-            'userprofile': ''
+        	// 
         },
         
         /**
@@ -36,13 +34,11 @@ app || (app = {});
             this.confirmHide = new app.UserContactConfirmHideView({
                 model:this.model,
                 parameters: {
-                    // 'srcparams-user': this.model.get('seg_codigo_usuario'),
-                    // 'state_friendship': this.model.get('state_friendship')
+                    // 
                 } 
             });
         
             this.$modalBase = $('#modal-base-message-tp');
-            this.$modalBase.find('.inner-title-modal').html('Mensaje Contacto').attr('area-title');
 
             // Events Listener
             this.listenTo( this.model, 'change', this.render );
@@ -81,22 +77,6 @@ app || (app = {});
         },
 
         /**
-        * Event for register User Network
-        */
-        onNetworkUser: function (e) {
-
-            e.preventDefault();
-
-            var data = { 
-                // 'srcparams-user': this.model.get('seg_codigo_usuario'),
-                // 'state_friendship': this.model.get('state_friendship'), 
-                // '_token': $('meta[name="csrf-token"]').attr('content') 
-            };
-
-            this.model.save( data, {patch: true, wait:true} );
-        },
-
-        /**
         * Load spinner on the request
         */
         loadSpinner: function ( target, xhr, opts ) {
@@ -116,23 +96,48 @@ app || (app = {});
         },
 
         /**
-        * Cancel contact user
+        * Cancel request product
         */
-        onCancel: function (e) {
+        onCancelRequest: function (e) {
             e.preventDefault();
 
             var data = { 
-                // 'srcparams-user': this.model.get('srcparams-user'),
-                // 'state_friendship': this.model.get('state_friendship'), 
-                // 'cancel_friendship': true, 
-                // '_token': $('meta[name="csrf-token"]').attr('content') 
+                'codigo_producto': this.model.get('codigo_producto'),
+                'state_product': this.model.get('state_product'), 
+                'cancel_request': true, 
+                '_token': $('meta[name="csrf-token"]').attr('content') 
             };
 
             this.model.save( data, {patch: true, wait:true} );
         },
 
         /**
-        * hides contacts user
+        * Event for Add Request Product
+        */
+        onAddRequest: function (e) {
+
+            e.preventDefault();
+
+            var data = { 
+                'codigo_producto': this.model.get('codigo_producto'),
+                'state_product': this.model.get('state_product'), 
+                'add_request': true, 
+                '_token': $('meta[name="csrf-token"]').attr('content') 
+            };
+
+            this.model.save( data, {patch: true, wait:true} );
+        },
+
+        onEdit: function(e){
+
+            e.preventDefault();
+            
+            app.AppRouter.navigate( Route.route( 'marketplace.show', { marketplace: this.model.get('url_producto') }), {trigger: true});
+        }
+        ,
+
+        /**
+        * hides products user
         */
         onHide: function (e) {
             e.preventDefault();

@@ -34,9 +34,9 @@ class Producto extends BaseModel {
    	public function isValid($data)
     {
         $rules = array(
-            'nombre_producto' => 'required|max:80',
-            'descripcion_producto' => 'required|string|words:1,200',
-            'codigo_proyecto' => 'required'        
+            // 'nombre_producto' => 'required|max:80',
+            // 'descripcion_producto' => 'required|string|words:1,200',
+            // 'codigo_proyecto' => 'required'        
        	);
 
      	$validator = Validator::make($data, $rules);
@@ -144,7 +144,7 @@ class Producto extends BaseModel {
 	public static function getProductUrl($product)
 	{
 		$query = Producto::query();
-		$query->select('producto.codigo_producto', 'nombre_producto', 'imagen_producto', 'descripcion_producto', 'url_producto','nombre_categoria_producto', 'producto.contador_like','precio_producto', 'cantidad_producto', 'producto.codigo_clase_producto','nombre_categoria_producto','producto.codigo_privacidad_contenido','producto.codigo_iva_producto','valor_iva_producto', 'nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','nombre_ciudad','nombre_pais','rol_usuario_institucion','profesion_usuario','nickname_usuario','imagen_usuario','resumen_producto','nombre_clase_producto','puntos_producto','nombre_proyecto','resumen_proyecto', 'clase_producto.manejo_unidades','producto.codigo_usuario',
+		$query->select('producto.codigo_producto', 'nombre_producto', DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'descripcion_producto', 'url_producto','nombre_categoria_producto', 'producto.contador_like','precio_producto', 'cantidad_producto', 'producto.codigo_clase_producto','nombre_categoria_producto','producto.codigo_privacidad_contenido','producto.codigo_iva_producto','valor_iva_producto', 'nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','nombre_ciudad','nombre_pais','rol_usuario_institucion','profesion_usuario','nickname_usuario','imagen_usuario','resumen_producto','nombre_clase_producto','puntos_producto','nombre_proyecto','resumen_proyecto', 'clase_producto.manejo_unidades','producto.codigo_usuario','producto.codigo_estado',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Producto::$raw_product, 'as state_product')) : DB::raw('\'\' as state_product')));
 
 		$query->join('core.clase_producto', 'producto.codigo_clase_producto', '=', 'clase_producto.codigo_clase_producto');
@@ -206,6 +206,7 @@ class Producto extends BaseModel {
 		$object->nombre_clase_producto = $product->nombre_clase_producto;
 		$object->nombre_proyecto = $product->nombre_proyecto;
 		$object->resumen_proyecto = $product->resumen_proyecto;
+		$object->codigo_estado = $product->codigo_estado;
 
 		// Data user seller
 		$object->nombre_usuario = $product->nombre_usuario;

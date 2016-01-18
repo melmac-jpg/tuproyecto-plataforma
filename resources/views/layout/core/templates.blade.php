@@ -609,10 +609,10 @@
 						<ul id="drop-opts-review-<%- url_producto %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 
 							<li>
-								<a href="#" class="hide-friendship-user">Editar</a>
+								<a href="#" class="edit-product">Editar</a>
 							</li>
 							<li>
-								<a href="#" class="message-friendship-user">Cancelar Solicitud</a>
+								<a href="#" class="cancel-request-product">Cancelar Solicitud</a>
 							</li>
 						</ul>
 					</li>
@@ -622,17 +622,17 @@
 						<a class="action-friendship right" data-dropdown="drop-opts-pending-<%- url_producto %>" aria-controls="drop-opts-pending-<%- url_producto %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 						<ul id="drop-opts-pending-<%- url_producto %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 							<li>
-								<a href="#" class="hide-friendship-user">Editar</a>
+								<a href="#" class="edit-product">Editar</a>
 							</li>
 							<li>
-								<a href="#" class="message-friendship-user">Solicitar Publicación</a>
+								<a href="#" class="add-request-product">Solicitar Publicación</a>
 							</li>
 						</ul>
 					</li>
 				<% }else{ %>
 					<li>
 						<i class="mdi mdi-check "></i><span class="light-text text-md"> Publicado </span>
-						<a href="#" class="button xtiny purple-blue btn-lowerc radius">Editar</a>
+						<a href="#" class="button xtiny purple-blue btn-lowerc radius edit-product">Editar</a>
 					</li>
 				<% }%>
 			<% } %>
