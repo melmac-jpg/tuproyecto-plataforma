@@ -50,7 +50,7 @@ return array(
 
 	'avatar_image' => 'http://static.tuproyecto.com/images/svg/no-user-image.svg',
 
-	'project_image' => 'http://static.tuproyecto.com/images/svg/no-image.svg',
+	'no_image' => 'http://static.tuproyecto.com/images/svg/no-image.svg',
 
 	/*
 	|--------------------------------------------------------------------------

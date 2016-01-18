@@ -743,13 +743,13 @@
 				<div class="small-12 columns">
 					<div id="marketplace-submenu-tabs">
 						<ul id="marketplace-tabs-filter" class="tabs-sub-nav tabs-route" data-tab data-tab-init="is_hover:false">
-							<li class="tab-title <%- tab == 'shipping' ? 'active' : '' %>">
+							<li class="tab-title payment <%- $.inArray(tab,['shipping','payment','confirm']) != -1 ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.compras.complete', { action: 'shipping', compra: purchase })%>" title="Envío" aria-controls="shipping-purchase">Envío</a>
 							</li>
-							<li class="tab-title">
+							<li class="tab-title <%- $.inArray(tab,['payment','confirm']) != -1 ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.compras.complete', { action: 'payment', compra: purchase })%>" title="Pago" aria-controls="payment-purchase">Pago</a>
 							</li>
-							<li class="tab-title">
+							<li class="tab-title <%- $.inArray(tab,['confirm']) != -1 ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.compras.complete', { action: 'confirm', compra: purchase })%>" title="Revisa y confirma" aria-controls="confirm-purchase">Revisa y confirma</a>
 							</li>
 						</ul>
@@ -762,19 +762,58 @@
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="tabs-content section-content-mentoring">
-						<section class="content" id="shipping-purchase">
+						<section class="content <%- tab == 'shipping' ? 'active' : '' %>" id="shipping-purchase">
 							{{-- Render shipping-purchase --}}
 						</section>
-						<section class="content" id="payment-purchase">
-								{{-- Render payment-purchase --}}
+						<section class="content <%- tab == 'payment' ? 'active' : '' %>" id="payment-purchase">
+							{{-- Render payment-purchase --}}
 						</section>
-						<section class="content" id="confirm-purchase">
-								{{-- Render confirm-purchase --}}
+						<section class="content <%- tab == 'confirm' ? 'active' : '' %>" id="confirm-purchase">
+							{{-- Render confirm-purchase --}}
 						</section> 
 					</div>
 				</div>
 			</div>
 		</div>
+	</script>
+
+	<script type="text/template" id="marketplace-purchase-shipping-tpl">
+		<div class="small-12 columns">
+			<div class="row">
+				{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-purchase-shipping'] ) !!}
+					<div class="row">
+						<div class="small-12 columns text-center">
+							<span>Formas de entrega</span>
+						</div>
+					</div>
+					<div class="row">
+						<div class="small-12 medium-6 medium-centered columns">
+							<input name="shipping-type" type="radio" value="according-seller" checked="checked">
+							<span class="text-xsm">Lo acuerdo con el vendedor (cuando finalizas la compra obtienes los datos del vendedor).</label>
+						</div>
+					</div>
+					<div class="row">
+						<div class="small-12 medium-6 medium-centered columns">
+							<input name="shipping-type" type="radio" value="domicile">
+							<span class="text-xsm">Envío a domicilio. (disabled)</label>
+						</div>
+					</div>
+					<div class="row">
+						<div class="small-12 medium-6 medium-centered columns">
+							{!! Form::submit('Continuar', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
+						</div>
+					</div>
+				{!! Form::close() !!}
+			</div>
+		</div>
+	</script>
+
+	<script type="text/template" id="marketplace-purchase-payment-tpl">
+		Hola mundo payment
+	</script>
+
+	<script type="text/template" id="marketplace-purchase-confirm-tpl">
+		Hola mundo confirm
 	</script>
 
 @stop

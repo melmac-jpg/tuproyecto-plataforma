@@ -91,60 +91,74 @@ app || (app = {});
         * switch tabs mentoring
         */
         stuffTab: function ( tab ) {
-            console.log(tab)
-      	
-            // action = (action = '');
 
             var _this = this,
                 stuffTab = {
-                    'browse' : function() {
-                        _.each(['trending','browse'], function (value, index) {
-                            _this.stuffAction(value);
-                        });
+                    'shipping' : function() {
+                    	_this.getShipping();
                     },
 
-                    'createSeller': function () {
-                        _.each(['trending','browse','createSeller'], function (value, index) {
-                            _this.stuffAction(value);
-                        });
+                    'payment': function () {
+                    	_this.getPayment();
                     },
 
-                    'createProduct': function () {
-                        _.each(['createProduct'], function (value, index) {
-                            _this.stuffAction(value);
-                        });
-                    },
-
-                    'myBuys': function () {
-                        _.each(['myBuys'], function (value, index) {
-                            _this.stuffAction(value);
-                        });
+                    'confirm': function () {
+                    	_this.getConfirm();
                     },
 
                     'default': function () {
-                        _.each(['trending','browse'], function (value, index) {
-                            _this.stuffAction(value);
-                        });
+                    	// 
                     }
                 };
 
-            // if (stuffTab[tab]) {
-            //     stuffTab[tab]();
-            // } else {
-            //     stuffTab['default']();
-            // }
+            if (stuffTab[tab]) {
+                stuffTab[tab]();
+            } else {
+                stuffTab['default']();
+            }
+      	},
 
-            // runs actions
-            // if( action.length ){
-            //      if( _.isArray(action) ) {
-            //         _.each(action, function (value, index) {
-            //             _this.stuffAction(value);
-            //         });
-            //     }else {
-            //         this.stuffAction(action);
-            //     }
-            // }
-      	}
+        /**
+        * get results of marketplace shipping
+        */
+        getShipping: function () {
+
+            if( this.marketplacePurchaseShippingView instanceof Backbone.View ) {
+                this.marketplacePurchaseShippingView.stopListening();
+                this.marketplacePurchaseShippingView.undelegateEvents();
+            }
+
+            this.marketplacePurchaseShippingView = new app.MarketplacePurchaseShippingView();
+            this.marketplacePurchaseShippingView.render();
+        },
+
+        /**
+        * get results of marketplace payment
+        */
+        getPayment: function () {
+
+            if( this.marketplacePurchasePaymentView instanceof Backbone.View ) {
+                this.marketplacePurchasePaymentView.stopListening();
+                this.marketplacePurchasePaymentView.undelegateEvents();
+            }
+
+            this.marketplacePurchasePaymentView = new app.MarketplacePurchasePaymentView();
+            this.marketplacePurchasePaymentView.render();
+        },
+
+        /**
+        * get results of marketplace confirm
+        */
+        getConfirm: function () {
+
+            if( this.marketplacePurchaseConfirmView instanceof Backbone.View ) {
+                this.marketplacePurchaseConfirmView.stopListening();
+                this.marketplacePurchaseConfirmView.undelegateEvents();
+            }
+
+            this.marketplacePurchaseConfirmView = new app.MarketplacePurchaseConfirmView();
+            this.marketplacePurchaseConfirmView.render();
+        }
     });
 
 })(jQuery, this, this.document);
