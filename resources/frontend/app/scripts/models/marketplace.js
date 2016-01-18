@@ -37,14 +37,15 @@ app || (app = {});
             'nombre_ciudad': '',
             'rol_usuario_institucion': 0,
             'profesion_usuario': '',
-            'codigo_estado': 0,
+            'state_product': 0,
             'resumen_productof': '',
             'nombre_clase_producto': '',
             'nombre_proyecto': '',
             'resumen_proyecto': '',
             'puntos_producto': 0,
             'cantidad_producto': 0,
-            'manejo_unidades': false
+            'manejo_unidades': false,
+            'owner': false
         },
 
         /**

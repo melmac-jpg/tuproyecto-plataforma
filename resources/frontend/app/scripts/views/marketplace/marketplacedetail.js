@@ -42,6 +42,17 @@ app || (app = {});
 
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
 
+            // Instance of Buttons Actions Product
+
+            this.buttonsActions = this.$('#buttons-marketplace-product-action');
+            
+            this.buttonsMarketPlace = new app.MarketPlaceProductActionsView({
+                el: this.buttonsActions,
+                model: this.model,
+                parameters: {
+                    // 
+                }
+            });
             // instance of discussion view
             this.discussionListView = new app.DiscussionProductListView({
                 el: this.$wrapperDiscussion,
@@ -50,6 +61,7 @@ app || (app = {});
                     'product': this.model.get('url_producto')
                 }
             });
+
 
             return this;
         },

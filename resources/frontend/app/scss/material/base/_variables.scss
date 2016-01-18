@@ -75,6 +75,7 @@ $sky-blue: #3199D3 !default;
 $purple-blue: #2A3670 !default;
 $deep-blue: #0E1332 !default;
 $gray-base: #727272 !default;
+$gray-light: scale-color(#727272, $lightness: 30%) !default;
 
 // alternative colors
 // ------------------
@@ -167,7 +168,7 @@ $footer-land: '#footer-land' !default;
 // -------------
 $color-header:         $white !default;
 $background-header:    $black !default;
-$font-weight-header:   500 !default; 
+$font-weight-header:   500 !default;
 $color-active-header:  #FFF500 !default;
 $letterspacing-header: .3px !default;
 $texttransform-header:  uppercase !default;

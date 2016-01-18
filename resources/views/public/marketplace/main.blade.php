@@ -25,18 +25,21 @@
 		<div id="marketplace-submenu-nav">
 			<div class="row">
 				<div class="small-12 columns">
-					<div id="marketplace-submenu-tabs">
-						<ul id="marketplace-tabs-filter" class="tabs-sub-nav tabs-route" data-tab>
+					<div id="marketplace-submenu-tabs" class="clearfix">
+						<ul id="marketplace-tabs-filter" class="left tabs-sub-nav tabs-route" data-tab data-tab-init="is_hover:false">
 							<li class="tab-title <%- tab == 'catalogo' ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.index')%>" title="Catálogo" aria-controls="catalogo-marketplace">Catálogo</a>
 							</li>
-							<li class="tab-title right">
-								<a href="<%- Route.route('marketplace.create') %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
-									Crear Producto
-								</a>
-							</li>
 							<li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.compras.index')%>" title="Mis Compras" aria-controls="my-buys">Mis Compras</a>
+							</li>
+						</ul>
+						<ul class="right links-option-submenu">
+							<li>
+								<a href="<%- Route.route('marketplace.create') %>" class="text-mdi dark-text bold-text link-option-submenu">
+									<i class="mdi mdi-shopping mdi-21 vtop"></i>
+									Crear Producto
+								</a>
 							</li>
 						</ul>
 					</div>
@@ -98,25 +101,38 @@
 	{{-- item MarketPlace Trending list --}}
 	<script type="text/template" id="trending-product-item-list-tpl">
 		<div class="item-wrap-list">
-			<div class="top-item-mask no-border">
-				<a href="<%= Route.route('marketplace.producto', {'product': url_producto}) %>" title="<%- nombre_producto %>" class="mask-thumb">
-					<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>"/>
-				</a>
-			</div>
-			<div class="content-item-mask text-left">
-				<a href="<%= Route.route('marketplace.producto', {'product': url_producto}) %>" title="<%- nombre_producto %>">
-					<h5 class="title-item-mask"><%- nombre_producto %></h5>
-				</a>
-			</div>
-			<div class="bottom-item-mask">
-				<ul class="inline-list">
-					<li class="left">
-						<span><%- precio_producto %> <em class="light-text"></em></span>
-					</li>
-					<li class="right">
-						<a href="#" class="button tiny sky-blue btn-lowerc radius">Reclamar</a>
-					</li>
-				</ul>
+			<div class="row col-equal-height">
+				<div class="mobile-3 columns">
+					<div class="top-item-list no-border">
+						<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="item-thumb">
+							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>"/>
+						</a>
+					</div>
+				</div>
+				<div class="mobile-9 columns">
+					<div class="content-item-list no-border text-left">
+						<h5 class="title-trending-marketplace sky-blue bold-header">
+							<a href="<%= Route.route('marketplace.producto', {'product': url_producto}) %>" title="<%- nombre_producto %>">
+								<%- nombre_producto %>
+							</a>
+						</h5>
+						<p class="text-md thin-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi reprehenderit voluptate beatae harum aliquam, ab eos totam aliquid quia! Veritatis sed repellendus provident adipisci,</p>
+						<div class="bottom-item-mask no-border">
+							<ul class="no-bullet options-bottom-item">
+								<li>
+									<span class="text-xlg dark-text bold-text"><%- precio_producto %> </span><em class="text-xlg light-text">pts.</em>
+								</li>
+								<li>
+									<div class="row">
+										<div class="mobile-4 columns end">
+											<a href="#" class="button expand small sky-blue btn-lowerc btn-bold btn-shadow radius">Reclamar</a>
+										</div>
+									</div>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</script>
@@ -125,23 +141,33 @@
 	<script type="text/template" id="product-item-list-tpl">
 		<div class="item-wrap-list">
 			<div class="top-item-mask no-border">
-				<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>" class="mask-thumb">
+				<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>" class="item-thumb">
 					<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>">
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
-				<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>">
-					<h5 class="title-item-mask"><%- nombre_producto %></h5>
-				</a>
+				<h5 class="title-item-list">
+					<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
+						<%- nombre_producto %>
+					</a>
+				</h5>
 			</div>
 			<div class="bottom-item-mask">
-				<ul class="inline-list">
-					<li class="left">
-						<span><%- precio_producto %> <em class="light-text"></em> </span>
-					</li>
-					<li class="right">
-						<a href="#" class="button tiny sky-blue btn-lowerc radius">Comprar</a>
-					</li>
+				<ul class="inline-list-grid align-center">
+					<% if(owner){ %>
+						<li >
+							<ul id="buttons-marketplace-product-action" class="stages-friendship-user right">
+								{{-- Render buttoms follows --}}
+							</ul>
+						</li>
+					<% }else{  %>
+						<li class="text-left">
+							<span class="dark-text bold-text"><%- precio_producto %> </span><em class="light-text">pts.</em>
+						</li>
+						<li class="text-right">
+							<a href="#" class="button tiny sky-blue btn-lowerc btn-shadow radius">Comprar</a>
+						</li>
+					<% } %>
 				</ul>
 			</div>
 		</div>
@@ -224,13 +250,27 @@
 				</div>
 				<hr class="h-hollow-top">
 				<div class="row">
-					<% if(codigo_estado == window._tp.getState['pending']) { %>
-						<i class="mdi mdi-clock mdi-21"><span class="text-xsm "> Publicación de producto pendiente </span></i>
-						</br>
-							<span class="light-text text-xsm">Esta es una vista previa de la publicación de tu producto.Tu publicación estará lista después de un proceso de aprobación
-							</span>
-						</br></br>
-					<% } %>
+					@if (Auth::check())
+						<div class="bottom-item-mask">
+							<ul class="inline-list">
+								<% if(owner){ %>
+									<li >
+										<ul id="buttons-marketplace-product-action" class="stages-friendship-user right">
+											{{-- Render buttoms follows --}}
+										</ul>
+									</li>
+									<li>
+										<% if(state_product == window._tp.getState['pending']) { %>
+											<span class="light-text text-md"> Producto Guardado </span>
+												<span class="light-text text-xsm">Tu producto se encuentra guardado. Cuando creas que tu producto está listo, puedes solicitar la publicación.
+												</span>
+										<% } %>
+									</li>
+									</br></br>
+								<% } %>
+							</ul>
+						</div>
+					@endif
 					<div class="small-6 columns">
 						<section id="mentoring-wrapper">
 							<section id="mentoring-content" class="mentoring-content">
@@ -671,17 +711,9 @@
 	{{-- form create Seller --}}
 	<script type="text/template" id="marketplace-create-seller-tpl">
 		<div class="row">
-			<div class="content-data-list h-hollow-top">
-				<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Crear Vendedor
-				</h6>
-				<div class="small-12 columns">
-					<section id="mentoring-wrapper">
-						<section id="mentoring-content" class="mentoring-content">
-							<div id="container-sections-mentoring">
-								@include('public.marketplace.form.createseller')
-							</div>
-						</section>
-					</section>
+			<div class="small-12 columns">
+				<div id="section-create-seller" class="panel-content">
+					@include('public.marketplace.form.createseller')
 				</div>
 			</div>
 		</div>
@@ -741,13 +773,13 @@
 				<div class="small-12 columns">
 					<div id="marketplace-submenu-tabs">
 						<ul id="marketplace-tabs-filter" class="tabs-sub-nav tabs-route" data-tab data-tab-init="is_hover:false">
-							<li class="tab-title <%- tab == 'shipping' ? 'active' : '' %>">
+							<li class="tab-title payment <%- $.inArray(tab,['shipping','payment','confirm']) != -1 ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.compras.complete', { action: 'shipping', compra: purchase })%>" title="Envío" aria-controls="shipping-purchase">Envío</a>
 							</li>
-							<li class="tab-title">
+							<li class="tab-title <%- $.inArray(tab,['payment','confirm']) != -1 ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.compras.complete', { action: 'payment', compra: purchase })%>" title="Pago" aria-controls="payment-purchase">Pago</a>
 							</li>
-							<li class="tab-title">
+							<li class="tab-title <%- $.inArray(tab,['confirm']) != -1 ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.compras.complete', { action: 'confirm', compra: purchase })%>" title="Revisa y confirma" aria-controls="confirm-purchase">Revisa y confirma</a>
 							</li>
 						</ul>
@@ -760,19 +792,64 @@
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="tabs-content section-content-mentoring">
-						<section class="content" id="shipping-purchase">
+						<section class="content <%- tab == 'shipping' ? 'active' : '' %>" id="shipping-purchase">
 							{{-- Render shipping-purchase --}}
 						</section>
-						<section class="content" id="payment-purchase">
-								{{-- Render payment-purchase --}}
+						<section class="content <%- tab == 'payment' ? 'active' : '' %>" id="payment-purchase">
+							{{-- Render payment-purchase --}}
 						</section>
+<<<<<<< HEAD
 						<section class="content" id="confirm-purchase">
 								{{-- Render confirm-purchase --}}
 						</section>
+=======
+						<section class="content <%- tab == 'confirm' ? 'active' : '' %>" id="confirm-purchase">
+							{{-- Render confirm-purchase --}}
+						</section>
+>>>>>>> 2fd3753e7981891e90414e91c0cce21cb1a551e8
 					</div>
 				</div>
 			</div>
 		</div>
+	</script>
+
+	<script type="text/template" id="marketplace-purchase-shipping-tpl">
+		<div class="small-12 columns">
+			<div class="row">
+				{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-purchase-shipping'] ) !!}
+					<div class="row">
+						<div class="small-12 columns text-center">
+							<span>Formas de entrega</span>
+						</div>
+					</div>
+					<div class="row">
+						<div class="small-12 medium-6 medium-centered columns">
+							<input name="shipping-type" type="radio" value="according-seller" checked="checked">
+							<span class="text-xsm">Lo acuerdo con el vendedor (cuando finalizas la compra obtienes los datos del vendedor).</label>
+						</div>
+					</div>
+					<div class="row">
+						<div class="small-12 medium-6 medium-centered columns">
+							<input name="shipping-type" type="radio" value="domicile">
+							<span class="text-xsm">Envío a domicilio. (disabled)</label>
+						</div>
+					</div>
+					<div class="row">
+						<div class="small-12 medium-6 medium-centered columns">
+							{!! Form::submit('Continuar', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
+						</div>
+					</div>
+				{!! Form::close() !!}
+			</div>
+		</div>
+	</script>
+
+	<script type="text/template" id="marketplace-purchase-payment-tpl">
+		Hola mundo payment
+	</script>
+
+	<script type="text/template" id="marketplace-purchase-confirm-tpl">
+		Hola mundo confirm
 	</script>
 
 @stop

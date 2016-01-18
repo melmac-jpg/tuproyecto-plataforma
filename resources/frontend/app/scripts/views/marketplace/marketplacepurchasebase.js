@@ -16,7 +16,6 @@ app || (app = {});
         events: {
         },
         parameters: {
-            dataFilter: {}
         },
 
         /**
@@ -92,8 +91,74 @@ app || (app = {});
         * switch tabs mentoring
         */
         stuffTab: function ( tab ) {
-            console.log(tab)
-      	}
+
+            var _this = this,
+                stuffTab = {
+                    'shipping' : function() {
+                    	_this.getShipping();
+                    },
+
+                    'payment': function () {
+                    	_this.getPayment();
+                    },
+
+                    'confirm': function () {
+                    	_this.getConfirm();
+                    },
+
+                    'default': function () {
+                    	// 
+                    }
+                };
+
+            if (stuffTab[tab]) {
+                stuffTab[tab]();
+            } else {
+                stuffTab['default']();
+            }
+      	},
+
+        /**
+        * get results of marketplace shipping
+        */
+        getShipping: function () {
+
+            if( this.marketplacePurchaseShippingView instanceof Backbone.View ) {
+                this.marketplacePurchaseShippingView.stopListening();
+                this.marketplacePurchaseShippingView.undelegateEvents();
+            }
+
+            this.marketplacePurchaseShippingView = new app.MarketplacePurchaseShippingView();
+            this.marketplacePurchaseShippingView.render();
+        },
+
+        /**
+        * get results of marketplace payment
+        */
+        getPayment: function () {
+
+            if( this.marketplacePurchasePaymentView instanceof Backbone.View ) {
+                this.marketplacePurchasePaymentView.stopListening();
+                this.marketplacePurchasePaymentView.undelegateEvents();
+            }
+
+            this.marketplacePurchasePaymentView = new app.MarketplacePurchasePaymentView();
+            this.marketplacePurchasePaymentView.render();
+        },
+
+        /**
+        * get results of marketplace confirm
+        */
+        getConfirm: function () {
+
+            if( this.marketplacePurchaseConfirmView instanceof Backbone.View ) {
+                this.marketplacePurchaseConfirmView.stopListening();
+                this.marketplacePurchaseConfirmView.undelegateEvents();
+            }
+
+            this.marketplacePurchaseConfirmView = new app.MarketplacePurchaseConfirmView();
+            this.marketplacePurchaseConfirmView.render();
+        }
     });
 
 })(jQuery, this, this.document);

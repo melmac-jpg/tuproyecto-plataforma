@@ -37,10 +37,12 @@ app || (app = {});
             'marketplace/compras': 'getMarketPlaceBuyer',
             'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
             'marketplace/compras/shipping/:purchase': 'getPurchaseShipping',
+            'marketplace/compras/payment/:purchase': 'getPurchasePayment',
+            'marketplace/compras/confirm/:purchase': 'getPurchaseConfirm',
             'marketplace/ventas/create': 'getMarketPlaceSeller',
             'marketplace/create': 'getMarketPlaceCreateProduct',
             'marketplace/:product': 'getMarketPlaceProduct',
-            'marketplace(/)': 'getMarketPlaceMain',
+            'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
             'calendario/evento/:event': 'getEvent',
             'calendario(/evento)': 'getCalendarMain',
         },
@@ -709,12 +711,14 @@ app || (app = {});
         /**
         * Init Main MarketPlace
         */
-        getMarketPlaceMain: function () {
+        getMarketPlaceMain: function (queryString) {
+
+            var queries = this.parseQueryString(queryString);
 
             var parameters = {
                 tab: 'browse',
                 action: '',
-                dataFilter: {}
+                dataFilter: queries
             };
 
             // Render view marketplace base
@@ -819,8 +823,35 @@ app || (app = {});
         getPurchaseShipping: function (purchase) {            
             var parameters = {
                 tab: 'shipping',
-                purchase: purchase,
-                dataFilter: { }
+                purchase: purchase            
+            };
+
+            // Render view marketplace base purchase
+            this.basePurchaseView.parameters = parameters;
+            this.basePurchaseView.render();
+        },
+
+        /**
+        * render marketplace purchase payment
+        */
+        getPurchasePayment: function (purchase) {            
+            var parameters = {
+                tab: 'payment',
+                purchase: purchase            
+            };
+
+            // Render view marketplace base purchase
+            this.basePurchaseView.parameters = parameters;
+            this.basePurchaseView.render();
+        },
+
+        /**
+        * render marketplace purchase confirm
+        */
+        getPurchaseConfirm: function (purchase) {            
+            var parameters = {
+                tab: 'confirm',
+                purchase: purchase            
             };
 
             // Render view marketplace base purchase

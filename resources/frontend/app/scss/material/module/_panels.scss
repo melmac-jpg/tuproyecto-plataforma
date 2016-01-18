@@ -4,46 +4,46 @@
 // ---------------------
 
 .panel-info {
-  @include panel( $padding: rem-calc(18) );
-  border: 0px;
-  @include box-shadow(1px 1px 2px $iron);
-  position: relative;
-  
-  &.with-title {
-    padding: {
-      top: rem-calc(58);
-    }
-  }
+	@include panel( $padding: rem-calc(18) );
+	border: 0px;
+	@include box-shadow(1px 1px 2px $iron);
+	position: relative;
 
-  &.radius {
-    @include radius;
-  }
+	&.with-title {
+		padding: {
+			top: rem-calc(58);
+		}
+	}
 
-  .title-panel {
-    position: absolute;
-    top: 0px;
-    left: 0px;
-    width: 100%;
-    line-height: rem-calc(40);
-    padding-left: rem-calc(18);
-    color: $purple-blue;
-    background-color: $color-main-wrap-alt;
-    margin: {
-      top: 0px;
-    }
-  }
+	&.radius {
+		@include radius;
+	}
 
-  .edit-field-button {
-  	margin: {
-  		top: rem-calc(7);
-  		right: rem-calc(15);
-  	}
-  }
+	.title-panel {
+		position: absolute;
+		top: 0px;
+		left: 0px;
+		width: 100%;
+		line-height: rem-calc(40);
+		padding-left: rem-calc(18);
+		color: $purple-blue;
+		background-color: $color-main-wrap-alt;
+		margin: {
+			top: 0px;
+		}
+	}
+
+	.edit-field-button {
+		margin: {
+			top: rem-calc(7);
+			right: rem-calc(15);
+		}
+	}
 }
 
 .panel-content {
-  @include panel( $padding: rem-calc(18) );
-  border: 0px;
-  @include box-shadow(2px 1px 2px $iron);
+	@include panel( $padding: rem-calc(18) );
+	border: 0px;
+	@include box-shadow(2px 2px 3px $iron);
 
 }

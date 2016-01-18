@@ -16,7 +16,7 @@ app || (app = {});
 
         },
         parameters: {
-            dataFilter: { 'typeData': 'trending' }
+            dataFilter: { 'type': 'trending' }
         },
 
         /**
@@ -35,6 +35,8 @@ app || (app = {});
             this.listenTo( this.collection, 'request', this.loadSpinner );
             this.listenTo( this.collection, 'sync', this.responseServer );
             this.on('getdata', this.getFirstData);
+
+            this.collection.state.pageSize = 8;
         },
 
         /*
@@ -85,11 +87,18 @@ app || (app = {});
         */
         addOne: function (marketPlaceModel) {
 
+            var _this = this;
+
             var view = new app.MarketPlaceTrendingItemView({
                 model: marketPlaceModel,
                 attributes: this.dataFilter
             });
             this.$wrapperData.slick('slickAdd', view.render().el.outerHTML );
+
+            // refresh form slick
+            window.setTimeout(function () {
+                _this.$wrapperData.slick('setPosition');
+            }, 100);
         },
 
         /**

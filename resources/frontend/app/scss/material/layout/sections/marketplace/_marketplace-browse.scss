@@ -14,13 +14,60 @@
 		}
 	}
 
-	.content-browse-list {
-		// padding: rem-calc(15 0);
+	//
+	.browse-list-marketplaces-trending {
+		margin: 0;
+
+		.title-trending-marketplace {
+			margin: {
+				top: 0;
+			}
+		}
+
+		.item-wrap-list {
+			@include box-shadow(none);
+			padding: {
+				bottom: rem-calc(5);
+			}
+		}
+
+		ul.options-bottom-item {
+			margin: 0;
+			list-style: outside none none;
+			width: 100%;
+
+			> li {
+				width: 100%;
+
+				&:not(:last-of-type) {
+					margin: {
+						bottom: rem-calc(10);
+					}
+				}
+
+				button, .button {
+					margin: 0;
+				}
+			}
+		}
 	}
 
+	// browse marketpalce
 	.browse-list-marketplaces {
 		padding: {
 			top: rem-calc(20);
+		}
+
+		.bottom-item-mask {
+			border: none;
+		}
+
+		.item-wrap-list {
+			&:hover {
+				.title-item-list {
+					color: $sky-blue;
+				}
+			}
 		}
 	}
 }

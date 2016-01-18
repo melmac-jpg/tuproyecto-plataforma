@@ -597,6 +597,50 @@
 	@endif
 </script>
 
+{{-- section Buttons Marketplace --}}
+<script type="text/template" id="buttons-marketplace-product-tpl">
+	@if (Auth::check())
+		<% if( owner ){ %>
+			<% if( !_.isUndefined(state_product) && !_.isNull(state_product) ){ %>
+				<% if(state_product == 'review'){ %>
+					<li>
+					<i class="mdi mdi-clock "></i><span class="light-text text-md"> Por aprobación</span>
+						<a class="action-friendship right" data-dropdown="drop-opts-review-<%- url_producto %>" aria-controls="drop-opts-review-<%- url_producto %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+						<ul id="drop-opts-review-<%- url_producto %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+
+							<li>
+								<a href="#" class="edit-product">Editar</a>
+							</li>
+							<li>
+								<a href="#" class="cancel-request-product">Cancelar Solicitud</a>
+							</li>
+						</ul>
+					</li>
+				<% }else if(state_product == 'pending'){ %>
+					<li>
+						<i class="mdi mdi-content-save "></i><span class="light-text text-md"> Guardado </span>
+						<a class="action-friendship right" data-dropdown="drop-opts-pending-<%- url_producto %>" aria-controls="drop-opts-pending-<%- url_producto %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+						<ul id="drop-opts-pending-<%- url_producto %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+							<li>
+								<a href="#" class="edit-product">Editar</a>
+							</li>
+							<li>
+								<a href="#" class="add-request-product">Solicitar Publicación</a>
+							</li>
+						</ul>
+					</li>
+				<% }else{ %>
+					<li>
+						<i class="mdi mdi-check "></i><span class="light-text text-md"> Publicado </span>
+						<a href="#" class="button xtiny purple-blue btn-lowerc radius edit-product">Editar</a>
+					</li>
+				<% }%>
+			<% } %>
+		<% } %>
+	@endif
+</script>
+
+
 {{-- form message contact --}}
 <script type="text/template" id="user-message-contact-tpl">
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-message-contact')) !!}

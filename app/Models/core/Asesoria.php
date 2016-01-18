@@ -46,7 +46,7 @@ class Asesoria extends Model {
    	public static function getMentoring($codigo_asesoria)
    	{
 		return Asesoria::select('asesoria.*', 'pregunta_modelo_negocio as titulo_asesoria',
-			DB::raw("COALESCE(pja.imagen_proyecto, pjmn.imagen_proyecto, '".Config::get('tuproyecto.project_image')."') as imagen_proyecto"),
+			DB::raw("COALESCE(pja.imagen_proyecto, pjmn.imagen_proyecto, '".Config::get('tuproyecto.no_image')."') as imagen_proyecto"),
 			DB::raw('COALESCE(pja.codigo_proyecto, pjmn.codigo_proyecto) AS codigo_proyecto'),
 			DB::raw('COALESCE(pja.descripcion_proyecto, pjmn.descripcion_proyecto) AS descripcion_proyecto'),
 			DB::raw('COALESCE(pja.url_proyecto, pjmn.url_proyecto) AS url_proyecto'),
@@ -75,7 +75,7 @@ class Asesoria extends Model {
 			DB::raw("(COALESCE(nombre_usuario, '') || ' ' || COALESCE(primer_apellido_usuario, '')) as nombre_usuario"), 'nickname_usuario',
 			DB::raw("COALESCE(imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario"),
 
-			DB::raw("COALESCE(pja.imagen_proyecto, pjmn.imagen_proyecto, '".Config::get('tuproyecto.project_image')."') as imagen_proyecto"),
+			DB::raw("COALESCE(pja.imagen_proyecto, pjmn.imagen_proyecto, '".Config::get('tuproyecto.no_image')."') as imagen_proyecto"),
 			DB::raw('COALESCE(pja.codigo_proyecto, pjmn.codigo_proyecto) AS codigo_proyecto'),
 			DB::raw('COALESCE(pja.resumen_proyecto, pjmn.resumen_proyecto) AS resumen_proyecto'),
 			DB::raw('COALESCE(pja.url_proyecto, pjmn.url_proyecto) AS url_proyecto'),
