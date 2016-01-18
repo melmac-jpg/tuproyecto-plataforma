@@ -26,7 +26,7 @@ app || (app = {});
 
             // extends parameters
             if( opts !== undefined && _.isObject(opts.parameters) )
-                _.extend(this.parameters, opts.parameters);
+                this.parameters = $.extend({}, this.parameters, opts.parameters);
 
             // Init Attributes
 
@@ -128,7 +128,11 @@ app || (app = {});
                 this.marketplacePurchaseShippingView.undelegateEvents();
             }
 
-            this.marketplacePurchaseShippingView = new app.MarketplacePurchaseShippingView();
+            this.marketplacePurchaseShippingView = new app.MarketplacePurchaseShippingView({
+            	parameters: {
+                	dataFilter: { purchase: this.parameters.purchase }
+            	}
+            });
             this.marketplacePurchaseShippingView.render();
         },
 
@@ -142,7 +146,11 @@ app || (app = {});
                 this.marketplacePurchasePaymentView.undelegateEvents();
             }
 
-            this.marketplacePurchasePaymentView = new app.MarketplacePurchasePaymentView();
+            this.marketplacePurchasePaymentView = new app.MarketplacePurchasePaymentView({
+            	parameters: {
+                	dataFilter: { purchase: this.parameters.purchase }
+            	}
+            });
             this.marketplacePurchasePaymentView.render();
         },
 
@@ -156,7 +164,11 @@ app || (app = {});
                 this.marketplacePurchaseConfirmView.undelegateEvents();
             }
 
-            this.marketplacePurchaseConfirmView = new app.MarketplacePurchaseConfirmView();
+            this.marketplacePurchaseConfirmView = new app.MarketplacePurchaseConfirmView({
+            	parameters: {
+                	dataFilter: { purchase: this.parameters.purchase }
+            	}
+            });
             this.marketplacePurchaseConfirmView.render();
         }
     });

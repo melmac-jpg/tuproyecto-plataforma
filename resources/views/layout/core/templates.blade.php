@@ -604,13 +604,21 @@
 			<% if( !_.isUndefined(state_product) && !_.isNull(state_product) ){ %>
 				<% if(state_product == 'review'){ %>
 					<li>
-					<i class="mdi mdi-clock "></i><span class="light-text text-md"> Por aprobación</span>
-						<a class="action-friendship right" data-dropdown="drop-opts-review-<%- url_producto %>" aria-controls="drop-opts-review-<%- url_producto %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
+							<i class="mdi mdi-clock "></i><span class="light-text text-md"> Por aprobación</span>
+							<a class="action-friendship right" data-dropdown="drop-opts-review-<%- url_producto %>" aria-controls="drop-opts-review-<%- url_producto %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+						<% }else { %>
+							<a class="button small sky-blue radius btn-bold btn-shadow btn-lowerc" data-dropdown="drop-opts-review-<%- url_producto %>" aria-controls="drop-opts-review-<%- url_producto %>" data-options="is_hover:true;">
+								 Por aprobación
+								<i class="mdi mdi-chevron-down mdi-21"></i>
+							</a>
+						<% } %>
 						<ul id="drop-opts-review-<%- url_producto %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
-
-							<li>
-								<a href="#" class="edit-product">Editar</a>
-							</li>
+							<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>	
+								<li>
+									<a href="#" class="edit-product">Editar</a>
+								</li>
+							<% } %>	
 							<li>
 								<a href="#" class="cancel-request-product">Cancelar Solicitud</a>
 							</li>
@@ -618,21 +626,42 @@
 					</li>
 				<% }else if(state_product == 'pending'){ %>
 					<li>
+					<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
 						<i class="mdi mdi-content-save "></i><span class="light-text text-md"> Guardado </span>
 						<a class="action-friendship right" data-dropdown="drop-opts-pending-<%- url_producto %>" aria-controls="drop-opts-pending-<%- url_producto %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
-						<ul id="drop-opts-pending-<%- url_producto %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+					<% }else { %>
+						<a class="button small sky-blue radius btn-bold btn-shadow btn-lowerc" data-dropdown="drop-opts-pending-<%- url_producto %>" aria-controls="drop-opts-pending-<%- url_producto %>" data-options="is_hover:true;">
+							Guardado 
+							<i class="mdi mdi-chevron-down mdi-21"></i>
+						</a>
+						<ul class="no-bullet">
 							<li>
-								<a href="#" class="edit-product">Editar</a>
+								<span class="light-text text-md"> Producto Guardado </span>
 							</li>
+							<li>
+								<span class="light-text text-xsm">Tu producto se encuentra guardado. Cuando creas que tu producto está listo, puedes solicitar la publicación.
+								</span>
+							</li>
+						</ul>
+					<% } %>
+						<ul id="drop-opts-pending-<%- url_producto %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+							<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>	
+								<li>
+									<a href="#" class="edit-product">Editar</a>
+								</li>
+							<% } %>	
 							<li>
 								<a href="#" class="add-request-product">Solicitar Publicación</a>
 							</li>
 						</ul>
 					</li>
+
 				<% }else{ %>
 					<li>
 						<i class="mdi mdi-check "></i><span class="light-text text-md"> Publicado </span>
-						<a href="#" class="button xtiny purple-blue btn-lowerc radius edit-product">Editar</a>
+						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
+							<a href="#" class="button xtiny purple-blue btn-lowerc radius edit-product">Editar</a>
+						<% } %>		
 					</li>
 				<% }%>
 			<% } %>

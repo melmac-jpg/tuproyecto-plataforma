@@ -18,7 +18,7 @@ app || (app = {});
             'click .edit-product': 'onEdit'
         },
         parameters: {
-        	// 
+            'type_action': ''
         },
         
         /**
@@ -55,6 +55,7 @@ app || (app = {});
         render: function() {
 
             var attributes = this.model.toJSON();
+            attributes.type_action = this.parameters['type_action'];
 
             this.$el.html( this.template(attributes) );
             
@@ -131,7 +132,7 @@ app || (app = {});
         onEdit: function(e){
 
             e.preventDefault();
-            
+
             app.AppRouter.navigate( Route.route( 'marketplace.show', { marketplace: this.model.get('url_producto') }), {trigger: true});
         }
         ,

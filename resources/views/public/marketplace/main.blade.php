@@ -156,7 +156,7 @@
 				<ul class="inline-list-grid align-center">
 					<% if(owner){ %>
 						<li >
-							<ul id="buttons-marketplace-product-action" class="stages-friendship-user right">
+							<ul id="buttons-marketplace-product-action" class="no-bullet right">
 								{{-- Render buttoms follows --}}
 							</ul>
 						</li>
@@ -255,16 +255,9 @@
 							<ul class="inline-list">
 								<% if(owner){ %>
 									<li >
-										<ul id="buttons-marketplace-product-action" class="stages-friendship-user right">
+										<ul id="buttons-marketplace-product-action" class=" no-bullet right">
 											{{-- Render buttoms follows --}}
 										</ul>
-									</li>
-									<li>
-										<% if(state_product == window._tp.getState['pending']) { %>
-											<span class="light-text text-md"> Producto Guardado </span>
-												<span class="light-text text-xsm">Tu producto se encuentra guardado. Cuando creas que tu producto está listo, puedes solicitar la publicación.
-												</span>
-										<% } %>
 									</li>
 									</br></br>
 								<% } %>
@@ -835,6 +828,11 @@
 						</div>
 					</div>
 					<div class="row">
+						<ul id="purchase-shipping-detail">
+							{{-- Render products purchase --}}
+						</ul>
+					</div>
+					<div class="row">
 						<div class="small-12 medium-6 medium-centered columns">
 							{!! Form::submit('Continuar', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
 						</div>
@@ -845,11 +843,65 @@
 	</script>
 
 	<script type="text/template" id="marketplace-purchase-payment-tpl">
-		Hola mundo payment
+		<div class="small-12 columns">
+			<div class="row">
+				{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-purchase-shipping'] ) !!}
+					<div class="row">
+						<div class="small-12 columns text-center">
+							<span>Medios de pago</span>
+						</div>
+					</div>
+					<div class="row">
+						<div class="small-12 medium-6 medium-centered columns">
+							<input name="shipping-type" type="radio" value="according-seller" checked="checked">
+							<span class="text-xsm">Lo acuerdo con el vendedor (cuando finalizas la compra obtienes los datos del vendedor).</label>
+						</div>
+					</div>
+					<div class="row">
+						<ul id="purchase-shipping-detail">
+							{{-- Render products purchase --}}
+						</ul>
+					</div>
+					<div class="row">
+						<div class="small-12 medium-6 medium-centered columns">
+							{!! Form::submit('Continuar', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
+						</div>
+					</div>
+				{!! Form::close() !!}
+			</div>
+		</div>
 	</script>
 
 	<script type="text/template" id="marketplace-purchase-confirm-tpl">
-		Hola mundo confirm
+		<div class="small-12 columns">
+			<div class="row">
+				{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-purchase-shipping'] ) !!}
+					<div class="row">
+						<div class="small-12 columns text-center">
+							<span>Revisa y confirma</span>
+						</div>
+					</div>
+					<div class="row">
+						<ul id="purchase-shipping-detail">
+							{{-- Render products purchase --}}
+						</ul>
+					</div>
+					<div class="row">
+						<div class="small-12 medium-6 medium-centered columns">
+							{!! Form::submit('Confirmar', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
+						</div>
+					</div>
+				{!! Form::close() !!}
+			</div>
+		</div>
+	</script>
+
+	<script type="text/template" id="marketplace-purchase-detail-item-tpl">
+		<div class="small-12 columns">
+			<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>" class="img size40">
+			<span class="text-xsm"><%- nombre_producto %></span> <br>
+			<span class="text-xsm"><%- resumen_producto %></span>	
+		</div>
 	</script>
 
 @stop
