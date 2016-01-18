@@ -29,9 +29,9 @@ class DetalleCompraController extends Controller
     public function index(Request $request)
     {
         if($request->ajax()){
-            if($request->has('codigo_compra')) {
+            if($request->has('purchase')) {
 
-                list($codigo_compra) = TuProyecto::decryptSrcParams($request->input('codigo_compra'));
+                list($codigo_compra) = TuProyecto::decryptSrcParams($request->input('purchase'));
                 if(!$codigo_compra || !is_numeric($codigo_compra)) {
                     abort(403);
                 }
