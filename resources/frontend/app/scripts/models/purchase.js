@@ -25,13 +25,13 @@ app || (app = {});
             'primer_apellido': '',
             'segundo_apellido': '',
             'imagen_usuario': '',
-            'nickname_usuario': '',
             'telefono_usuario': 0,
             'movil_usuario': 0,
             'correo_electronico': '',
             'nombre_ciudad': '',
             'nombre_pais': '',
-            'codigo_estado': 0
+            'id': 0,
+            'state_purchase': ''
         }
     });
 

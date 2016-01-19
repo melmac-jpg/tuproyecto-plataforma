@@ -78,7 +78,7 @@ app || (app = {});
         */
         addOne: function (purchaseModel) {
 
-           var view = new app.MyBuyItemView({
+           var view = new app.SalesItemView({
             model: purchaseModel,
             attributes: this.dataFilter
             });

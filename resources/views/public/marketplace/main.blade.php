@@ -554,33 +554,27 @@
 				<div class="small-12 columns">
 					<ul class="inline-list-grid network-user-card align-top">
 						<li class="has-image">
-							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
-							</a>
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" class="rounded-img size45">
 						</li>
 						<li>
 							<ul class="no-bullet">
 								<li>
-									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
-										<%- [nombre_usuario, primer_apellido, segundo_apellido].join(' ') %>
-									</a>
+									<span class="name-user text-md"><%- [nombre_usuario, primer_apellido, segundo_apellido].join(' ') %></span>
 								</li>
 								<li>
 									<span class="light-text text-sm">
 										<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
 											<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
 										<% } %>
-										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-										</a>
+										<i class="mdi mdi-email"> </i> <span class="text-xsm "><%- correo_electronico %></span>
 									</span>
 								</li>
 								<li>
 									<span class="light-text text-sm">
 										<% if( !_.isUndefined(telefono_usuario) &&  !_.isNull(telefono_usuario)) { %>
-											<span><%- telefono_usuario %> - <%- movil_usuario %></span><span class="vertical-separator">&VerticalSeparator;</span>
+											<span> <i class="mdi mdi-phone"></i> <%- telefono_usuario %></span><span class="vertical-separator">&VerticalSeparator; <i class="mdi mdi-cellphone"> </i> <%- movil_usuario %></span>
 										<% } %>
 									</span>
-									<span class="text-xsm "><%- correo_electronico %></span>
 								</li>
 							</ul>
 						</li>
@@ -615,31 +609,17 @@
 							</ul>
 						</li>
 						<li>
-							<ul class="no-bullet">
-								<li>
-									<a href="#" class="show-detail-product" title="Ver Detalles">
-										<span class="light-text text-sm"><i class="mdi mdi-eye"></i> Ver Detalles </span>
-									</a>
-								</li>
-							</ul>
-						</li>
-					</ul>
-					<ul>
-						<li>
-							{{-- Detail Purchase --}}
-							<div class="detail-box hidesoft">
-								<section class="detail-purchase-list hidesoft">
-									<table role="grid" class="table-content" id="browse-list-mentoring-sessions" width="100%">
-										<thead>
-										</thead>
-										<tbody>
-											{{-- Render detail purchase--}}
-
-										</tbody>
-									</table>
-								</section>
+							<div class="bottom-item-mask">
+								<ul class="inline-list">
+									<li >
+										<ul id="buttons-purchase-action" class=" no-bullet right">
+											{{-- Render buttoms Purchase --}}
+										</ul>
+									</li>
+									</br></br>
+								</ul>
 							</div>
-						</li>
+						</li>	
 					</ul>
 				</div>
 			</div>
@@ -654,33 +634,27 @@
 				<div class="small-12 columns">
 					<ul class="inline-list-grid network-user-card align-top">
 						<li class="has-image">
-							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
-							</a>
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" class="rounded-img size45">
 						</li>
 						<li>
 							<ul class="no-bullet">
 								<li>
-									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
-										<%- [nombre_usuario, primer_apellido, segundo_apellido].join(' ') %>
-									</a>
+									<span class="name-user text-md"><%- [nombre_usuario, primer_apellido, segundo_apellido].join(' ') %></span>
 								</li>
 								<li>
 									<span class="light-text text-sm">
 										<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
 											<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
 										<% } %>
-										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-										</a>
+										<i class="mdi mdi-email"> </i> <span class="text-xsm "><%- correo_electronico %></span>
 									</span>
 								</li>
 								<li>
 									<span class="light-text text-sm">
 										<% if( !_.isUndefined(telefono_usuario) &&  !_.isNull(telefono_usuario)) { %>
-											<span><%- telefono_usuario %> - <%- movil_usuario %></span><span class="vertical-separator">&VerticalSeparator;</span>
+											<span> <i class="mdi mdi-phone"></i> <%- telefono_usuario %></span><span class="vertical-separator">&VerticalSeparator; <i class="mdi mdi-cellphone"> </i> <%- movil_usuario %></span>
 										<% } %>
 									</span>
-									<span class="text-xsm "><%- correo_electronico %></span>
 								</li>
 							</ul>
 						</li>
@@ -715,31 +689,17 @@
 							</ul>
 						</li>
 						<li>
-							<ul class="no-bullet">
-								<li> 
-									<a href="#" class="show-detail-product" title="Ver Detalles">
-										<span class="light-text text-sm"><i class="mdi mdi-eye"></i> Ver Detalles </span>
-									</a> 
-								</li>
-							</ul>
-						</li>						
-					</ul>
-					<ul>
-						<li>
-							{{-- Detail Sale --}}
-							<div class="detail-box hidesoft">
-								<section class="detail-sale-list hidesoft">
-									<table role="grid" class="table-content" id="browse-list-mentoring-sessions" width="100%">
-										<thead>
-										</thead>
-										<tbody>
-											{{-- Render detail sale--}}
-
-										</tbody>
-									</table>
-								</section>
-							</div>	
-						</li>
+							<div class="bottom-item-mask">
+								<ul class="inline-list">
+									<li >
+										<ul id="buttons-sale-action" class=" no-bullet right">
+											{{-- Render buttoms Sale --}}
+										</ul>
+									</li>
+									</br></br>
+								</ul>
+							</div>
+						</li>							
 					</ul>
 				</div>
 			</div>

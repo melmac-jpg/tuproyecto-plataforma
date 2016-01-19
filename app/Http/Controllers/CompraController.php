@@ -161,7 +161,48 @@ class CompraController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        if ($request->ajax()) {
+
+            // Decrypt src-params
+            list($codigo_compra) = TuProyecto::decryptSrcParams($request->input('codigo_compra'));
+            if(!$codigo_compra || !is_numeric($codigo_compra)) {
+                App::abort(403);
+            }
+
+            $purchase = Compra::find($codigo_compra);
+            if(!$purchase instanceof Compra) {
+                abort(404);
+            }
+
+            DB::beginTransaction();
+            try {
+
+                $state_purchase = null;
+                switch ($request->input('state_purchase')) {
+                    case 'pending':
+                        if($request->has('cancel_purchase') || $request->has('cancel_sale')){
+                            $purchase->codigo_estado = Estado::getState('cancelled');
+                            $state_purchase = 'cancelled';
+                        }
+                        if($request->has('confirmed_purchase') || $request->has('confirmed_sale') ){
+                            $purchase->codigo_estado = Estado::getState('confirmed');
+                            $state_purchase = 'confirmed';
+                        }
+                    break;
+                }
+                $purchase->save();
+
+                // Commit Transaction
+                DB::commit();
+                return response()->json(['success' => false, 'state_purchase' => $state_purchase]);
+
+            }catch(\Exception $e){
+                DB::rollback();
+                Log::error($e->getMessage());
+                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+            }
+        }
+        abort(404);
     }
 
     /**

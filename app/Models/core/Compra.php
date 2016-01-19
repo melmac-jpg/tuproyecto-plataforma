@@ -45,11 +45,23 @@ class Compra extends Model
         endswitch;
     }
 
+    /**
+	 * SQL used to validate the state of purchase.
+	 *
+	 * @var string
+	 */
+	public static $raw_purchase = '(CASE 
+			WHEN (COALESCE(compra.codigo_estado, 0) = 14)  THEN \'pending\'
+			WHEN (COALESCE(compra.codigo_estado, 0) = 3)  THEN \'cancelled\'
+			WHEN (COALESCE(compra.codigo_estado, 0) = 7) THEN \'confirmed\'	 
+		END)';
+
     public static function getProductsUser($typeuser)
    	{
    		$buys = [];
 		$query = Compra::query();
-		$query->select('compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','imagen_usuario','nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','nickname_usuario','telefono_usuario','movil_usuario','correo_electronico','nombre_ciudad','nombre_pais');
+		$query->select('compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','imagen_usuario','nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','telefono_usuario','movil_usuario','correo_electronico','nombre_ciudad','nombre_pais',
+			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')));
 
 		$query->join('core.estado', 'compra.codigo_estado', '=', 'estado.codigo_estado');
 
@@ -101,22 +113,22 @@ class Compra extends Model
    	{
 		$object = new \stdClass();
 		$object->codigo_compra = TuProyecto::encryptSrcParams([$post->codigo_compra]);
+		$object->id = $post->codigo_compra;
 		$object->valor_total_compra = $post->valor_total_compra;
 		$object->valor_total_iva = $post->valor_total_iva;
 		$object->fecha_compra = $post->fecha_compra;
 		$object->hora_compra = $post->hora_compra;
-		$object->codigo_estado = $post->codigo_estado;
 
 		$object->nombre_usuario = $post->nombre_usuario;
 		$object->primer_apellido = $post->primer_apellido_usuario;
 		$object->segundo_apellido = $post->segundo_apellido_usuario;
 		$object->imagen_usuario = $post->imagen_usuario;
-		$object->nickname_usuario = $post->nickname_usuario;
 		$object->telefono_usuario = $post->telefono_usuario;
 		$object->movil_usuario = $post->movil_usuario;
 		$object->correo_electronico = $post->correo_electronico;
 		$object->nombre_ciudad = $post->nombre_ciudad;
 		$object->nombre_pais= $post->nombre_pais;
+		$object->state_purchase = $post->state_purchase;
 
 		return $object;
    	}

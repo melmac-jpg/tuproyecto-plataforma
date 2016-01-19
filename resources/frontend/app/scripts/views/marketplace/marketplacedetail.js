@@ -44,8 +44,6 @@ app || (app = {});
 
             // Instance of Buttons Actions Product
 
-            this.marketPlaceModel = new app.MarketPlaceModel();
-
             this.buttonsActions = this.$('#buttons-marketplace-product-action');
 
             this.modelProduct = this.model.clone();

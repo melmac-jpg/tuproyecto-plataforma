@@ -152,8 +152,6 @@ class ProductoController extends Controller {
 	 */
 	public function update($id)
 	{
-
-		// dd(Input::all());
 		if (Request::ajax()) {
 
 			 // Decrypt src-params
