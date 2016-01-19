@@ -29,16 +29,16 @@
 			{{-- Content modal --}}
 			<div class="content-modal">
 				<div class="row">
-					<div class="small-6 columns">
+					<div class="tablet-6 columns">
 						<label class="label-terms">Ajustar foto</label>
 						<div id="fineuploader-image-avatar" class="uploader-avatar"></div>
 					</div>
-					<div class="small-6 columns">
+					<div class="tablet-6 columns">
 						<label class="label-terms">Vista previa</label>
 					</div>
 				</div>
 				<div class="row">
-					<div class="small-6 columns">
+					<div class="tablet-6 columns">
 						<div id="image-crop-avatar" class="crop-avatar-img">
 							<img id="image-user-tocrop" src="" class="image-to-crop" />
 						</div>
@@ -51,7 +51,7 @@
 						<input type="hidden" class="crop-w" name="w" />
 						<input type="hidden" class="crop-h" name="h" />
 					</div>
-					<div class="small-6 columns">
+					<div class="tablet-6 columns">
 						<div id="preview-user-avatar" class="crop-preview-avatar">
 							<img id="avatar-preview-tocrop" src="" />
 						</div>
@@ -64,7 +64,7 @@
 					<div class="tablet-3 tablet-offset-6 columns end">
 						<a href="#" class="close-reveal-modal button small expand white btn-shadow radius">Cancelar</a>
 					</div>
-					<div class="medium-3 columns">
+					<div class="tablet-3 columns">
 						<button type="submit" class="button small sky-blue expand btn-shadow radius">Guardar</button>
 					</div>
 				</div>
