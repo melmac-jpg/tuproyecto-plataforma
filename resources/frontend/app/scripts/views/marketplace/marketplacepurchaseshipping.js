@@ -29,8 +29,6 @@ app || (app = {});
                 this.parameters = $.extend({}, this.parameters, opts.parameters);
 
             //Init Attributes
-            this.purchaseDetailList = new app.PurchaseDetailList();
-            
             this.configAlert = {
                 'wrapper': this.$el,
                 'closeTime': 6000,
@@ -50,7 +48,6 @@ app || (app = {});
         render: function(){
 
             var attributes = this.model.toJSON();
-            console.log(attributes);
             this.$el.html( this.template(attributes) );
 
             // trigger libraries
@@ -61,15 +58,6 @@ app || (app = {});
             //Init Attributes
             this.$wrapperDetail = this.$('#purchase-shipping-detail');
             this.$formShipping = this.$('#form-purchase-shipping');
-
-            this.marketplacePurchaseDetailListView = new app.MarketplacePurchaseDetailListView({
-            	collection: this.purchaseDetailList,
-            	el: this.$wrapperDetail, 
-            	parameters: {
-                	'dataFilter': this.parameters.dataFilter
-            	}
-            });
-        	this.marketplacePurchaseDetailListView.trigger('getdata');
 
             return this;
         },

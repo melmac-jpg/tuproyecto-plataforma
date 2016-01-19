@@ -980,9 +980,11 @@
 						</div>
 					@endforeach
 					<div class="row">
-						<ul id="purchase-shipping-detail">
-							{{-- Render products purchase --}}
-						</ul>
+						<div class="small-12 columns">
+							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>" class="img size40">
+							<span class="text-xsm"><%- nombre_producto %></span> <br>
+							<span class="text-xsm"><%- resumen_producto %></span>	
+						</div>
 					</div>
 					<div class="row">
 						<div class="small-12 medium-6 medium-centered columns">
@@ -1014,9 +1016,7 @@
 					@endforeach
 
 					<div class="row">
-						<ul id="purchase-shipping-detail">
-							{{-- Render products purchase --}}
-						</ul>
+
 					</div>
 					<div class="row">
 						<div class="small-12 medium-6 medium-centered columns">
@@ -1038,9 +1038,7 @@
 						</div>
 					</div>
 					<div class="row">
-						<ul id="purchase-shipping-detail">
-							{{-- Render products purchase --}}
-						</ul>
+
 					</div>
 					<div class="row">
 						<div class="small-12 medium-6 medium-centered columns">
@@ -1049,14 +1047,6 @@
 					</div>
 				{!! Form::close() !!}
 			</div>
-		</div>
-	</script>
-
-	<script type="text/template" id="marketplace-purchase-detail-item-tpl">
-		<div class="small-12 columns">
-			<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>" class="img size40">
-			<span class="text-xsm"><%- nombre_producto %></span> <br>
-			<span class="text-xsm"><%- resumen_producto %></span>	
 		</div>
 	</script>
 
