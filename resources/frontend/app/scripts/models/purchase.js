@@ -31,7 +31,14 @@ app || (app = {});
             'nombre_ciudad': '',
             'nombre_pais': '',
             'id': 0,
-            'state_purchase': ''
+            'state_purchase': '',
+            'codigo_tipo_pago': 0,
+            'codigo_tipo_envio': 0,
+            'unidad_producto': 0,
+            'nombre_proyecto': '',
+            'imagen_proyecto': '',
+            'imagen_producto': '',
+            'nombre_producto': ''
         }
     });
 

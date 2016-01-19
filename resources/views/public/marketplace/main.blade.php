@@ -554,10 +554,21 @@
 				<div class="small-12 columns">
 					<ul class="inline-list-grid network-user-card align-top">
 						<li class="has-image">
+							<img src="<%- imagen_proyecto ? imagen_proyecto : window._tp.thumbs.avatar() %>" alt="<%- nombre_proyecto %>" class="img size45">
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li>
+									<span class="name-user text-md"><%- nombre_proyecto %></span>
+								</li>
+							</ul>
+						</li>
+						<li class="has-image">
 							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" class="rounded-img size45">
 						</li>
 						<li>
 							<ul class="no-bullet">
+
 								<li>
 									<span class="name-user text-md"><%- [nombre_usuario, primer_apellido, segundo_apellido].join(' ') %></span>
 								</li>
@@ -581,30 +592,33 @@
 						<li>
 							<ul class="no-bullet">
 								<li>
+									<span class="light-text text-sm">Numero de Compra</span>
+								</li>
+								<li>
+									<span class="light-text text-sm"><%- id %></span>
+								</li>
+							</ul>
+						</li>
+					</ul>
+					<hr>
+					<ul class="inline-list-grid network-user-card align-top">
+						<li class="has-image">
+							<img src="<%- imagen_producto ? imagen_producto : window._tp.thumbs.avatar() %>" alt="<%- nombre_producto %>" class="img size45">
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li>
+									<span class="name-user text-md"><%- nombre_producto %></span>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li>
 									<span class="light-text text-sm">Fecha</span>
 								</li>
 								<li>
 									<span class="light-text text-sm"><%- fecha_compra %></span>
-								</li>
-							</ul>
-						</li>
-						<li>
-							<ul class="no-bullet">
-								<li>
-									<span class="light-text text-sm"> Puntos</span>
-								</li>
-								<li>
-									<span class="light-text text-sm"><%- valor_total_puntos %></span>
-								</li>
-							</ul>
-						</li>
-						<li>
-							<ul class="no-bullet">
-								<li>
-									<span class="light-text text-sm">Valor</span>
-								</li>
-								<li>
-									<span class="light-text text-sm"><%- valor_total_compra %></span>
 								</li>
 							</ul>
 						</li>
@@ -619,7 +633,8 @@
 									</br></br>
 								</ul>
 							</div>
-						</li>	
+						</li>
+
 					</ul>
 				</div>
 			</div>
@@ -705,158 +720,6 @@
 			</div>
 		</div>
 		<hr>
-	</script>
-
-	{{-- Purchase Detail Item template --}}
-	<script type="text/template" id="detail-purchase-item-tpl">
-		<hr>
-		<td>
-			<ul class="inline-list-grid">
-	    		<li class="has-image">
-
-					<li>
-		    			<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>" class="mask-thumb">
-							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>" class="img size40">
-		    			</a>
-		    		</li>
-			    	<ul class="no-bullet">
-			    		<li>
-			    			<span class="light-text text-sm"> <%- nombre_producto %></span>
-			    		</li>
-			    		<li>
-			    			<span class="text-xsm "> <%- resumen_producto %></span>
-			    		</li>
-			    	</ul>
-	    		</li>
-	    		<li>
-					<ul class="no-bullet">
-						<li>
-							<span class="light-text text-sm">Clasificación</span>
-						</li>
-						<li>
-							<span class="light-text text-sm"><%- nombre_clase_producto %></span>
-						</li>
-					</ul>
-				</li>
-				<li>
-					<ul class="no-bullet">
-						<li>
-							<span class="light-text text-sm">Cantidad</span>
-						</li>
-						<li>
-							<span class="light-text text-sm"><%- unidades_detalle_compra %></span>
-						</li>
-					</ul>
-				</li>
-				<li>
-					<ul class="no-bullet">
-						<li>
-							<span class="light-text text-sm">Puntos</span>
-						</li>
-						<li>
-							<span class="light-text text-sm"><%- puntos_compra_producto %></span>
-						</li>
-					</ul>
-				</li>
-				<li>
-					<ul class="no-bullet">
-						<li>
-							<span class="light-text text-sm">Valor Unitario</span>
-						</li>
-						<li>
-							<span class="light-text text-sm"><%- precio_compra_producto %></span>
-						</li>
-					</ul>
-				</li>
-				<li>
-					<ul class="no-bullet">
-						<li>
-							<span class="light-text text-sm">Valor</span>
-						</li>
-						<li>
-							<span class="light-text text-sm"><%- valor_total %></span>
-						</li>
-					</ul>
-				</li>
-	    	</ul>
-	    </td>
-
-	</script>
-
-	{{-- Sale Detail Item template --}}
-	<script type="text/template" id="detail-sale-item-tpl">
-		<hr>
-		<td>
-			<ul class="inline-list-grid">
-	    		<li class="has-image">
-    				
-					<li>
-		    			<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>" class="mask-thumb">
-							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>" class="img size40">
-		    			</a>
-		    		</li>
-			    	<ul class="no-bullet">	
-			    		<li>
-			    			<span class="light-text text-sm"> <%- nombre_producto %></span>
-			    		</li>
-			    		<li>
-			    			<span class="text-xsm "> <%- resumen_producto %></span>
-			    		</li>
-			    	</ul>	
-	    		</li>
-	    		<li>
-					<ul class="no-bullet">
-						<li> 
-							<span class="light-text text-sm">Clasificación</span>
-						</li>
-						<li> 
-							<span class="light-text text-sm"><%- nombre_clase_producto %></span>
-						</li>
-					</ul>
-				</li>
-				<li>
-					<ul class="no-bullet">
-						<li> 
-							<span class="light-text text-sm">Cantidad</span>
-						</li>
-						<li> 
-							<span class="light-text text-sm"><%- unidades_detalle_compra %></span>
-						</li>
-					</ul>
-				</li>
-				<li>
-					<ul class="no-bullet">
-						<li> 
-							<span class="light-text text-sm">Puntos</span>
-						</li>
-						<li> 
-							<span class="light-text text-sm"><%- puntos_compra_producto %></span>
-						</li>
-					</ul>
-				</li>
-				<li>
-					<ul class="no-bullet">
-						<li> 
-							<span class="light-text text-sm">Valor Unitario</span>
-						</li>
-						<li> 
-							<span class="light-text text-sm"><%- precio_compra_producto %></span>
-						</li>
-					</ul>
-				</li>
-				<li>
-					<ul class="no-bullet">
-						<li> 
-							<span class="light-text text-sm">Valor</span>
-						</li>
-						<li> 
-							<span class="light-text text-sm"><%- valor_total %></span>
-						</li>
-					</ul>
-				</li>
-	    	</ul>
-	    </td>
-		
 	</script>
 
 	<script type="text/template" id="discussion-confirm-hide-tpl">
