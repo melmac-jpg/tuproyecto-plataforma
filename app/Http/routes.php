@@ -343,7 +343,7 @@ Route::group(['prefix' => 'marketplace'], function()
 	Route::group(['prefix' => 'compras'], function() 
 	{
 		Route::resource('detalle', 'DetalleCompraController', ['only' => ['index']]);
-		Route::resource('confirmar', 'ConfirmaCompraController', ['only' => ['index', 'store']]);
+		Route::resource('confirmar', 'ConfirmaCompraController', ['only' => ['index', 'show' ,'update']]);
 		Route::get('{action}/{compra}', ['as' => 'marketplace.compras.complete', 'uses' => 'CompraController@complete'])->where('action', 'shipping|payment|confirm');	
 	});
 	Route::resource('compras', 'CompraController', ['only' => ['index', 'create', 'store']]);

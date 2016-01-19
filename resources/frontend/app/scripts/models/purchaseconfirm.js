@@ -16,7 +16,8 @@ app || (app = {});
         },
         idAttribute: 'codigo_compra',
         defaults: {
-
+        	'codigo_tipo_pago' : 0,
+        	'codigo_tipo_envio' : 0
         }
     });
 

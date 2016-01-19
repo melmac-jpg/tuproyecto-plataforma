@@ -767,13 +767,13 @@
 					<div id="marketplace-submenu-tabs">
 						<ul id="marketplace-tabs-filter" class="tabs-sub-nav tabs-route" data-tab data-tab-init="is_hover:false">
 							<li class="tab-title payment <%- $.inArray(tab,['shipping','payment','confirm']) != -1 ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.compras.complete', { action: 'shipping', compra: purchase })%>" title="Envío" aria-controls="shipping-purchase">Envío</a>
+								<a href="<%- Route.route('marketplace.compras.complete', { action: 'shipping', compra: purchase }) %>" title="Envío" aria-controls="shipping-purchase">Envío</a>
 							</li>
 							<li class="tab-title <%- $.inArray(tab,['payment','confirm']) != -1 ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.compras.complete', { action: 'payment', compra: purchase })%>" title="Pago" aria-controls="payment-purchase">Pago</a>
+								<a href="<%- Route.route('marketplace.compras.complete', { action: 'payment', compra: purchase }) %>" title="Pago" aria-controls="payment-purchase">Pago</a>
 							</li>
 							<li class="tab-title <%- $.inArray(tab,['confirm']) != -1 ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.compras.complete', { action: 'confirm', compra: purchase })%>" title="Revisa y confirma" aria-controls="confirm-purchase">Revisa y confirma</a>
+								<a href="<%- Route.route('marketplace.compras.complete', { action: 'confirm', compra: purchase }) %>" title="Revisa y confirma" aria-controls="confirm-purchase">Revisa y confirma</a>
 							</li>
 						</ul>
 					</div>
@@ -812,7 +812,7 @@
 					@foreach(App\TipoEnvio::getTypes() as $type)
 						<div class="row">
 							<div class="small-12 medium-6 medium-centered columns">
-								<input name="shipping-type" type="radio" value="{{ $type->codigo_tipo_envio }}" checked="checked">
+								<input name="shipping-type" type="radio" value="{{ $type->codigo_tipo_envio }}" <%= codigo_tipo_envio == {{ $type->codigo_tipo_envio }} ? 'checked' : '' %> >
 								<span class="text-xsm">{{ $type->nombre_tipo_envio }} {{ $type->descripcion_tipo_envio ? : '' }}</span>
 							</div>
 						</div>

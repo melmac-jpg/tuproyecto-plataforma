@@ -39,6 +39,7 @@ app || (app = {});
             };
 
         	// Events Listener
+        	this.listenTo( this.model, 'change', this.render );
         	this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
         },
@@ -47,8 +48,9 @@ app || (app = {});
         * Render View Element
         */
         render: function(){
-            var attributes = {};
 
+            var attributes = this.model.toJSON();
+            console.log(attributes);
             this.$el.html( this.template(attributes) );
 
             // trigger libraries
@@ -58,6 +60,7 @@ app || (app = {});
 
             //Init Attributes
             this.$wrapperDetail = this.$('#purchase-shipping-detail');
+            this.$formShipping = this.$('#form-purchase-shipping');
 
             this.marketplacePurchaseDetailListView = new app.MarketplacePurchaseDetailListView({
             	collection: this.purchaseDetailList,
@@ -103,23 +106,23 @@ app || (app = {});
             _.extend( this.configAlert, config );
 
             //complete proccess
-            console.log('responseServer')
-            // window.Misc.removeSpinner({
-            //     'wrap': this.$el,
-            //     'direct': false,
-            //     'callback': (function (conf, re, _this) {
-            //         return function () {
-            //             if(!_.isUndefined(re.success)) {
-	           //              if( re.success ){
-	           //                  // rediret continue purchase shipping
-            //                     app.AppRouter.navigate( Route.route( 'marketplace.compras.complete', { action: 'shipping', compra: re.codigo_compra }), {trigger: true} );
-            //                     return;
-	           //              }
-	           //         		window.Misc.showAlertBox( conf );
-	           //         	}
-            //         }
-            //     })(this.configAlert, resp, this)
-            // });
+            window.Misc.removeSpinner({
+                'wrap': this.$el,
+                'direct': false,
+                'callback': (function (conf, re, $formReset, parameters) {
+                    return function () {
+                    	if(!_.isUndefined(re.success)) {
+	                        if( re.success ){
+	                            // rediret continue purchase shipping
+                                app.AppRouter.navigate( Route.route( 'marketplace.compras.complete', { action: 'payment', compra: parameters.dataFilter.purchase }), {trigger: true} );
+                                return;
+	                        }
+	                   		window.Misc.showAlertBox( conf );
+	                   	}
+            			$formReset.find(':submit').removeClass('disabled');
+                    }
+                })(this.configAlert, resp, this.$formShipping, this.parameters)
+            });
         },
 
         /**
@@ -127,10 +130,12 @@ app || (app = {});
         */
         onStore: function (e) {
             e.preventDefault();
-                        
+
             var data = window.Misc.formToJson( e.target );
             data.purchase = this.parameters.dataFilter.purchase;
+            data.step = 'shipping';
             
+            this.$formShipping.find(':submit').addClass('disabled');
             this.model.save( data, {wait:true} );
         },
    });
