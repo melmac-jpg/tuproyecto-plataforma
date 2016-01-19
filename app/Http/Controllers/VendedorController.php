@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use DB, Log, Auth, Lang;
 
-use App\Usuario, App\TerminosCondiciones, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\AceptacionTerminos;
+use App\Usuario, App\TerminosCondiciones, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\AceptacionTerminos, App\Compra;
 
 class VendedorController extends Controller
 {
@@ -30,6 +30,9 @@ class VendedorController extends Controller
      */
     public function index(Request $request)
     {
+        if($request->ajax()) {
+            return response()->json(Compra::getProductsUser(Compra::getTypeUser('seller')));
+        }
         return view('public/marketplace/main');
     }
 

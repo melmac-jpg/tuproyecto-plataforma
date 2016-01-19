@@ -35,6 +35,7 @@ app || (app = {});
             this.marketPlaceTrendingList = new app.MarketPlaceList();
             this.marketPlaceList = new app.MarketPlaceList();
             this.buysList = new app.BuysList();
+            this.salesList = new app.SalesList();
 
             var _this = this;
             this.render = _.wrap(this.render, function(render) {
@@ -128,6 +129,12 @@ app || (app = {});
                         });
                     },
 
+                    'mySales': function () {
+                        _.each(['mySales'], function (value, index) {
+                            _this.stuffAction(value);
+                        });
+                    },
+
                     'default': function () {
                         _.each(['trending','browse'], function (value, index) {
                             _this.stuffAction(value);
@@ -173,6 +180,9 @@ app || (app = {});
                     },
                     'myBuys': function () {
                         _this.getMyBuys();
+                    },
+                    'mySales': function () {
+                        _this.getMySales();
                     },
                     'default': function () {
                         //
@@ -260,7 +270,23 @@ app || (app = {});
             // Intance and get Data of Buys list view
             this.myBuysListView = new app.MyBuysListView( {collection: this.buysList} );
             this.myBuysListView.render();
-            this.myBuysListView.trigger('getdata');
+            this.buysList.getFirstPage( {reset: true, data: this.parameters.dataFilter } );
+        },
+
+        /**
+        * get results of mySales
+        */
+        getMySales: function () {
+
+            if( this.salesListView instanceof Backbone.View ) {
+                this.salesListView.stopListening();
+                this.salesListView.undelegateEvents();
+            }
+
+            // Intance and get Data of Sales list view
+            this.salesListView = new app.SalesListView( {collection: this.salesList} );
+            this.salesListView.render();
+            this.salesList.getFirstPage( {reset: true, data: this.parameters.dataFilter } );
         }
 
     });

@@ -21,16 +21,17 @@ app || (app = {});
             'valor_total_puntos': 0,
             'fecha_compra' : '',
         	'hora_compra' : '',
-            'nombre_usuario_vendedor': '',
-            'primer_apellido_vendedor': '',
-            'segundo_apellido_vendedor': '',
-            'imagen_usuario_vendedor': '',
-            'nickname_usuario_vendedor': '',
-            'profesion_usuario_vendedor': '',
-            'nombre_ciudad_vendedor': '',
-            'nombre_pais_vendedor': '',
-            'rol_vendedor': '',
-            'codigo_estado': 0
+            'nombre_usuario': '',
+            'primer_apellido': '',
+            'segundo_apellido': '',
+            'imagen_usuario': '',
+            'telefono_usuario': 0,
+            'movil_usuario': 0,
+            'correo_electronico': '',
+            'nombre_ciudad': '',
+            'nombre_pais': '',
+            'id': 0,
+            'state_purchase': ''
         }
     });
 
