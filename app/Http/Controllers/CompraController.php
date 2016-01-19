@@ -29,7 +29,7 @@ class CompraController extends Controller
     public function index(Request $request)
     {
         if($request->ajax()) {
-            return response()->json(Compra::getBuyProducts());
+            return response()->json(Compra::getProductsUser(Compra::getTypeUser('buyer')));
         }
 
         return view('public/marketplace/main');

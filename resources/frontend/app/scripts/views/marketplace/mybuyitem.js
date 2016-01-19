@@ -45,7 +45,7 @@ app || (app = {});
                 collection: this.collectionPurchaseDetail,
                 parameters: {
                     dataFilter: {
-                        'codigo_compra': this.model.get('codigo_compra')
+                        'purchase': this.model.get('codigo_compra')
                     }
                 }
             });

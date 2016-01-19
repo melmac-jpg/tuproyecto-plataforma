@@ -38,6 +38,9 @@
 							<li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.compras.index')%>" title="Mis Compras" aria-controls="my-buys">Mis Compras</a>
 							</li>
+							<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
+								<a href="<%- Route.route('marketplace.ventas.index')%>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas</a>
+							</li>
 						</ul>
 					</div>
 				</div>
@@ -84,6 +87,23 @@
 											@include('public.noresults')
 											<ul id='my-buy-list' class="no-bullet">
 												<!-- Render mybuys list -->
+											</ul>
+										</div>	
+									</div>
+								</div>
+							</div>
+						</section>
+						<section class="content <%- $.inArray(tab,['mySales']) != -1 ? 'active' : '' %>" id="my-sales">
+							<div class="row">
+								<div class="small-12 columns">
+									<div class="content-contacts-list">
+										<div class="panel-info with-title ">
+											<h5 class="title-panel text-left">
+												<span class="field-text">Mis Ventas</span>
+											</h5>
+											@include('public.noresults')
+											<ul id='my-sales-list' class="no-bullet">
+												<!-- Render mysales list -->
 											</ul>
 										</div>	
 									</div>
@@ -506,39 +526,33 @@
 				<div class="small-12 columns">
 					<ul class="inline-list-grid network-user-card align-top">
 						<li class="has-image">
-							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario_vendedor}) ) %>" class="post-avatar" title="<%- nombre_usuario_vendedor %>">
-								<img src="<%- imagen_usuario_vendedor ? imagen_usuario_vendedor : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario_vendedor) %>" class="rounded-img size45">
+							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
 							</a>
 						</li>
 						<li>
 							<ul class="no-bullet">
 								<li>
-									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario_vendedor }) ) %>" title="<%- nombre_usuario_vendedor %>" class="name-user text-md">
-										<%- [nombre_usuario_vendedor, primer_apellido_vendedor, segundo_apellido_vendedor].join(' ') %>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
+										<%- [nombre_usuario, primer_apellido, segundo_apellido].join(' ') %>
 									</a>
 								</li>
 								<li>
 									<span class="light-text text-sm">
-										<% if( !_.isUndefined(nombre_ciudad_vendedor) &&  !_.isNull(nombre_ciudad_vendedor)) { %>
-											<span><%- nombre_ciudad_vendedor %>, <%- nombre_pais_vendedor %></span><span class="vertical-separator">&VerticalSeparator;</span>
+										<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+											<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
 										<% } %>
-										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario_vendedor }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario_vendedor) %>
+										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
 										</a>
 									</span>
 								</li>
 								<li>
-									<ul class="list-circles-entrepreneurship no-bullet">
-										@foreach(App\RolInstitucion::getRoles() as $rol)
-											<% if( $.inArray({{ $rol->id }}, JSON.parse(rol_vendedor)) != -1 ){ %>
-												<li class="rol-type-{{ $rol->id }} <%- $.inArray({{ $rol->id }}, JSON.parse(rol_vendedor)) != -1 ? 'has-rol' : '' %>">
-													<span class="circle-entrepreneurship tiny icon-12" title="{{ $rol->title }}">
-														<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
-													</span>
-												</li>
-											<% } %>
-										@endforeach
-									<span class="text-xsm "><%- profesion_usuario_vendedor %></span>
-									</ul>
+									<span class="light-text text-sm">
+										<% if( !_.isUndefined(telefono_usuario) &&  !_.isNull(telefono_usuario)) { %>
+											<span><%- telefono_usuario %> - <%- movil_usuario %></span><span class="vertical-separator">&VerticalSeparator;</span>
+										<% } %>
+									</span>
+									<span class="text-xsm "><%- correo_electronico %></span>
 								</li>
 							</ul>
 						</li>
@@ -605,8 +619,184 @@
 		<hr>
 	</script>
 
+	{{-- item My Sales list --}}
+	<script type="text/template" id="my-sales-item-list-tpl">
+		<div class="user-network-item">
+			<div class="row collapse">
+				<div class="small-12 columns">
+					<ul class="inline-list-grid network-user-card align-top">
+						<li class="has-image">
+							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
+							</a>
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
+										<%- [nombre_usuario, primer_apellido, segundo_apellido].join(' ') %>
+									</a>
+								</li>
+								<li>
+									<span class="light-text text-sm">
+										<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+											<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
+										<% } %>
+										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+										</a>
+									</span>
+								</li>
+								<li>
+									<span class="light-text text-sm">
+										<% if( !_.isUndefined(telefono_usuario) &&  !_.isNull(telefono_usuario)) { %>
+											<span><%- telefono_usuario %> - <%- movil_usuario %></span><span class="vertical-separator">&VerticalSeparator;</span>
+										<% } %>
+									</span>
+									<span class="text-xsm "><%- correo_electronico %></span>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li> 
+									<span class="light-text text-sm">Fecha</span>
+								</li>
+								<li> 
+									<span class="light-text text-sm"><%- fecha_compra %></span>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li> 
+									<span class="light-text text-sm"> Puntos</span>
+								</li>
+								<li> 
+									<span class="light-text text-sm"><%- valor_total_puntos %></span>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li> 
+									<span class="light-text text-sm">Valor</span>
+								</li>
+								<li> 
+									<span class="light-text text-sm"><%- valor_total_compra %></span>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li> 
+									<a href="#" class="show-detail-product" title="Ver Detalles">
+										<span class="light-text text-sm"><i class="mdi mdi-eye"></i> Ver Detalles </span>
+									</a> 
+								</li>
+							</ul>
+						</li>						
+					</ul>
+					<ul>
+						<li>
+							{{-- Detail Sale --}}
+							<div class="detail-box hidesoft">
+								<section class="detail-sale-list hidesoft">
+									<table role="grid" class="table-content" id="browse-list-mentoring-sessions" width="100%">
+										<thead>
+										</thead>
+										<tbody>
+											{{-- Render detail sale--}}
+
+										</tbody>
+									</table>
+								</section>
+							</div>	
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<hr>
+	</script>
+
 	{{-- Purchase Detail Item template --}}
 	<script type="text/template" id="detail-purchase-item-tpl">
+		<hr>
+		<td>
+			<ul class="inline-list-grid">
+	    		<li class="has-image">
+    				
+					<li>
+		    			<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>" class="mask-thumb">
+							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>" class="img size40">
+		    			</a>
+		    		</li>
+			    	<ul class="no-bullet">	
+			    		<li>
+			    			<span class="light-text text-sm"> <%- nombre_producto %></span>
+			    		</li>
+			    		<li>
+			    			<span class="text-xsm "> <%- resumen_producto %></span>
+			    		</li>
+			    	</ul>	
+	    		</li>
+	    		<li>
+					<ul class="no-bullet">
+						<li> 
+							<span class="light-text text-sm">Clasificación</span>
+						</li>
+						<li> 
+							<span class="light-text text-sm"><%- nombre_clase_producto %></span>
+						</li>
+					</ul>
+				</li>
+				<li>
+					<ul class="no-bullet">
+						<li> 
+							<span class="light-text text-sm">Cantidad</span>
+						</li>
+						<li> 
+							<span class="light-text text-sm"><%- unidades_detalle_compra %></span>
+						</li>
+					</ul>
+				</li>
+				<li>
+					<ul class="no-bullet">
+						<li> 
+							<span class="light-text text-sm">Puntos</span>
+						</li>
+						<li> 
+							<span class="light-text text-sm"><%- puntos_compra_producto %></span>
+						</li>
+					</ul>
+				</li>
+				<li>
+					<ul class="no-bullet">
+						<li> 
+							<span class="light-text text-sm">Valor Unitario</span>
+						</li>
+						<li> 
+							<span class="light-text text-sm"><%- precio_compra_producto %></span>
+						</li>
+					</ul>
+				</li>
+				<li>
+					<ul class="no-bullet">
+						<li> 
+							<span class="light-text text-sm">Valor</span>
+						</li>
+						<li> 
+							<span class="light-text text-sm"><%- valor_total %></span>
+						</li>
+					</ul>
+				</li>
+	    	</ul>
+	    </td>
+		
+	</script>
+
+	{{-- Sale Detail Item template --}}
+	<script type="text/template" id="detail-sale-item-tpl">
 		<hr>
 		<td>
 			<ul class="inline-list-grid">
