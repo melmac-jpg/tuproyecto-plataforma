@@ -85,10 +85,16 @@
 											<h5 class="title-panel text-left">
 												<span class="field-text">Mis Compras</span>
 											</h5>
+											<div class="wrap-pagination">
+												{{-- Render Pagination--}}
+											</div>
 											@include('public.noresults')
 											<ul id='my-buy-list' class="no-bullet">
 												<!-- Render mybuys list -->
 											</ul>
+											<!--<div class="wrap-pagination">
+												{{-- Render Pagination--}}
+											</div>-->
 										</div>
 									</div>
 								</div>
@@ -102,10 +108,16 @@
 											<h5 class="title-panel text-left">
 												<span class="field-text">Mis Ventas</span>
 											</h5>
+											<div class="wrap-pagination">
+												{{-- Render Pagination--}}
+											</div>
 											@include('public.noresults')
 											<ul id='my-sales-list' class="no-bullet">
 												<!-- Render mysales list -->
 											</ul>
+											<!--<div class="wrap-pagination">
+												{{-- Render Pagination--}}
+											</div>-->
 										</div>	
 									</div>
 								</div>

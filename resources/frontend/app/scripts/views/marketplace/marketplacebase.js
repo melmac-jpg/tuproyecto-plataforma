@@ -270,7 +270,7 @@ app || (app = {});
             // Intance and get Data of Buys list view
             this.myBuysListView = new app.MyBuysListView( {collection: this.buysList} );
             this.myBuysListView.render();
-            // this.myBuysListView.trigger('getdata');
+            this.buysList.getFirstPage( {reset: true, data: this.parameters.dataFilter } );
         },
 
         /**
@@ -286,7 +286,7 @@ app || (app = {});
             // Intance and get Data of Sales list view
             this.salesListView = new app.SalesListView( {collection: this.salesList} );
             this.salesListView.render();
-            this.salesListView.trigger('getdata');
+            this.salesList.getFirstPage( {reset: true, data: this.parameters.dataFilter } );
         }
 
     });
