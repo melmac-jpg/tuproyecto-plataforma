@@ -92,30 +92,22 @@ class CompraController extends Controller
                         return response()->json([ 'success' => false, 'errors' => Lang::get('purchase.units.insufficient', ['units' => $product->cantidad_producto]) ]); 
                     }
                 }
-
+                
                 DB::beginTransaction();
-                try {
-                    $unidades_producto = intval($request->get('unidades'));
-                    $valor_total = $product->precio_producto * $unidades_producto;
-                    
+                try {                    
                     // Purchase
-                    $purchase->codigo_estado = Estado::getState('pending');
+                    $purchase->codigo_producto = $product->codigo_producto;
+                    if($class->manejo_unidades) {
+                        $purchase->unidad_producto = intval($request->get('unidades'));
+                    }
+                    $purchase->valor_total_compra = $product->precio_producto;
                     $purchase->codigo_usuario = Auth::user()->codigo_usuario;
                     $purchase->seg_codigo_usuario = $product->codigo_usuario;
-                    $purchase->valor_total_compra = $valor_total;
+                    $purchase->codigo_estado = Estado::getState('pending');
                     $purchase->fecha_compra = date('Y-m-d');
                     $purchase->hora_compra = date('H:i:s');
                     $purchase->save();
-
-                    // Detail
-                    $detail = new DetalleCompra;
-                    $detail->codigo_compra = $purchase->codigo_compra;
-                    $detail->codigo_estado = Estado::getState('active');
-                    $detail->codigo_producto = $product->codigo_producto;
-                    $detail->precio_compra_producto = $product->precio_producto;
-                    $detail->unidades_detalle_compra = $unidades_producto;
-                    $detail->save();                    
-                            
+                                               
                     // Commit Transaction
                     DB::commit();
                     return response()->json(['success' => true, 'codigo_compra' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]);
