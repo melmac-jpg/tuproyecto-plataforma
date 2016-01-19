@@ -16,12 +16,21 @@ app || (app = {});
         events:{
 
         },
+        parameters: {
+            dataFilter: {}
+        },
 
         /**
         * Constructor Method
         */
-        initialize : function(){
+        initialize : function(opts){
+            // extends parameters
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $.extend({}, this.parameters, opts.parameters);
 
+            //Init Attributes
+            this.purchaseDetailList = new app.PurchaseDetailList();
+            
             //Init Attributes
             this.configAlert = {
                 'wrapper': this.$el,
@@ -43,6 +52,18 @@ app || (app = {});
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
             }
+
+            //Init Attributes
+            this.$wrapperDetail = this.$('#purchase-shipping-detail');
+
+            this.marketplacePurchaseDetailListView = new app.MarketplacePurchaseDetailListView({
+                collection: this.purchaseDetailList,
+                el: this.$wrapperDetail, 
+                parameters: {
+                    'dataFilter': this.parameters.dataFilter
+                }
+            });
+            this.marketplacePurchaseDetailListView.trigger('getdata');
 
             return this;
         }

@@ -100,7 +100,7 @@ var app = app || {};
                         textLen = ' Palabras';
                     break;
 
-                    default: 
+                    default:
                         hasLength = textFld.length; textLen = ' Carateres';
                     break;
                 }
@@ -128,7 +128,7 @@ var app = app || {};
                     }
                 };
 
-            // chosen events listener 
+            // chosen events listener
             $(document).off('chosen:ready', 'select[data-chosenopts]', this.getItemsChosen);
             $(document).on('chosen:ready', 'select[data-chosenopts]', this.getItemsChosen);
             $(document).on('chosen:ready', 'select[class*=chosen-select]', function (event, params) {
@@ -198,7 +198,7 @@ var app = app || {};
                                 htmlOpts = !optsChosen.noempty ? '<option value=""></option>' : '';
 
                             $.each(res, function(key, item) {
-                                 htmlOpts += '<option';  
+                                 htmlOpts += '<option';
                                  htmlOpts += optsChosen.setvalue == item.key ? ' selected' : '';
                                  htmlOpts += ' value="'+ item.key +'">'+ item.value +'</option>';
                             });
@@ -241,7 +241,7 @@ var app = app || {};
                                     }];
 
                                 $.each(res, function(key, item) {
-                                    htmlOpts += '<option';  
+                                    htmlOpts += '<option';
                                     htmlOpts += optsChosen.setvalue == item.key ? ' selected' : '';
                                     htmlOpts += ' value="'+ item.key +'">'+ item.value +'</option>';
                                     arrayResults.push({
@@ -279,7 +279,7 @@ var app = app || {};
                     // body...
                 }
             };
-    
+
             if (stuffToItem[typeSet]) {
                 stuffToItem[typeSet]();
             } else {
@@ -414,9 +414,9 @@ var app = app || {};
                     // pauseOnDotsHover: true
                 },
                 '.slick-browse': {
-                    dots: false,
-                    slidesToShow: 5,
-                    slidesToScroll: 5,
+                    dots: true,
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
                     centerMode: false,
                     autoplay: false,
                     autoplaySpeed: 6000,
@@ -479,7 +479,7 @@ var app = app || {};
         * Trigger fullcalendar plugin config
         */
         calendarTrigger: function () {
-            // 
+            //
         },
 
         /**
@@ -550,7 +550,7 @@ var app = app || {};
                     }
 
                     settings = $.extend({}, config[selector], settings);
-                        
+
                     if( !$el.parent('[class*="sticky-wrapper"]').length ){
                         $el.sticky( settings );
 
@@ -857,9 +857,9 @@ var app = app || {};
             });
         },
 
-        // 
+        //
         editingForm: function () {
-            
+
             $(document).on('dblclick', '.editable-item .field-for-edit > p', function (event) {
                 event.preventDefault();
 
@@ -898,7 +898,7 @@ var app = app || {};
         */
         initTabs: function () {
             $(document).on('toggled', '[data-tab].tabs-route', function(event, tab) {
-                
+
                 console.log( 'tabs-route::');
                 var $elTab = $(event.currentTarget),
                     refTab = $elTab.find('dd.active a, .tab-title.active a').attr('aria-controls');
@@ -952,7 +952,7 @@ var app = app || {};
                     var checked = 0;
 
                     if ( $el.is( ":checkbox" ) ) {
-                        
+
                         $( 'input[type="checkbox"].'+ $el.attr('class') +':checked, input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]:checked' ).each(function(index, el) {
                             checked++;
                         });

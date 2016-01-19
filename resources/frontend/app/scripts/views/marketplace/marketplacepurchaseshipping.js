@@ -30,13 +30,17 @@ app || (app = {});
 
             //Init Attributes
             this.purchaseDetailList = new app.PurchaseDetailList();
-
+            
             this.configAlert = {
                 'wrapper': this.$el,
                 'closeTime': 6000,
                 'speedOpen': 500,
                 'speedClose': 500
             };
+
+        	// Events Listener
+        	this.listenTo( this.model, 'request', this.loadSpinner );
+            this.listenTo( this.model, 'sync', this.responseServer );
         },
 
         /*
@@ -67,14 +71,68 @@ app || (app = {});
             return this;
         },
 
+
+        /**
+        * Load spinner on the request
+        */
+        loadSpinner: function () {
+ 			window.Misc.setSpinner( this.$el );
+        },
+
+        /**
+        * response of the server
+        */
+        responseServer: function ( model, resp, opts ) {
+            // response success or error
+			var text = resp.success ? '' : resp.errors,
+			type = resp.success ? 'success' : 'alert';
+
+			if( _.isObject( resp.errors ) ){
+                var listError = '<ul>';
+                $.each(resp.errors, function(field, item) {
+                     listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+                text = listError;
+            }
+             
+            var config = {
+                'text': text,
+                'type': type
+            };
+            _.extend( this.configAlert, config );
+
+            //complete proccess
+            console.log('responseServer')
+            // window.Misc.removeSpinner({
+            //     'wrap': this.$el,
+            //     'direct': false,
+            //     'callback': (function (conf, re, _this) {
+            //         return function () {
+            //             if(!_.isUndefined(re.success)) {
+	           //              if( re.success ){
+	           //                  // rediret continue purchase shipping
+            //                     app.AppRouter.navigate( Route.route( 'marketplace.compras.complete', { action: 'shipping', compra: re.codigo_compra }), {trigger: true} );
+            //                     return;
+	           //              }
+	           //         		window.Misc.showAlertBox( conf );
+	           //         	}
+            //         }
+            //     })(this.configAlert, resp, this)
+            // });
+        },
+
         /**
         * Event Create Purchase Order
         */
         onStore: function (e) {
             e.preventDefault();
+                        
+            var data = window.Misc.formToJson( e.target );
+            data.purchase = this.parameters.dataFilter.purchase;
             
- 			console.log('onStore MarketplacePurchaseShippingView')
-        }
+            this.model.save( data, {wait:true} );
+        },
    });
 
 })(jQuery, this, this.document);

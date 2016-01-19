@@ -29,6 +29,7 @@ app || (app = {});
                 this.parameters = $.extend({}, this.parameters, opts.parameters);
 
             // Init Attributes
+            this.purchaseConfirmModel = new app.PurchaseConfirmModel();
 
             var _this = this;
             this.render = _.wrap(this.render, function(render) {
@@ -129,6 +130,7 @@ app || (app = {});
             }
 
             this.marketplacePurchaseShippingView = new app.MarketplacePurchaseShippingView({
+            	model: this.purchaseConfirmModel,
             	parameters: {
                 	dataFilter: { purchase: this.parameters.purchase }
             	}

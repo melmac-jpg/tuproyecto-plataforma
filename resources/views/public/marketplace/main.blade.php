@@ -10,7 +10,7 @@
 			<div class="row">
 				<div class="small-12 columns">
 					<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list">
-						<!--<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Destacados</h6>-->
+						<h6 class="title-block-market bold-header sky-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Destacados</h6>
 						@include('public.noresults')
 
 						<ul id='marketplace-product-trending-list' class="small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse">
@@ -25,15 +25,10 @@
 		<div id="marketplace-submenu-nav">
 			<div class="row">
 				<div class="small-12 columns">
-					<div id="marketplace-submenu-tabs">
-						<ul id="marketplace-tabs-filter" class="tabs-sub-nav tabs-route" data-tab>
+					<div id="marketplace-submenu-tabs" class="clearfix">
+						<ul id="marketplace-tabs-filter" class="left tabs-sub-nav tabs-route" data-tab data-tab-init="is_hover:false">
 							<li class="tab-title <%- tab == 'catalogo' ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.index')%>" title="Catálogo" aria-controls="catalogo-marketplace">Catálogo</a>
-							</li>
-							<li class="tab-title right">
-								<a href="<%- Route.route('marketplace.create') %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
-									Crear Producto
-								</a>
 							</li>
 							<li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.compras.index')%>" title="Mis Compras" aria-controls="my-buys">Mis Compras</a>
@@ -42,33 +37,39 @@
 								<a href="<%- Route.route('marketplace.ventas.index')%>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas</a>
 							</li>
 						</ul>
+						<ul class="right links-option-submenu">
+							<li>
+								<a href="<%- Route.route('marketplace.create') %>" class="text-mdi dark-text bold-text link-option-submenu">
+									<i class="mdi mdi-shopping mdi-21 vtop"></i>
+									Crear Producto
+								</a>
+							</li>
+						</ul>
 					</div>
 				</div>
 			</div>
 		</div>
 
 		{{-- content create seller --}}
-		<div id="content-create-seller">
-			<div class="row">
-				<div class="small-12 columns">
-					<p class="right text-xmd clean-bottom">
-						Aún no eres un vendedor.
-						<a href="<%- Route.route('marketplace.ventas.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc">Sé un vendedor</a>
-						Crea productos para publicarlos y dar a conocer tu proyecto emprendimiento
-					</p>
-				</div>
-			</div>
-		</div>
 
 		{{-- marketplace content main --}}
 		<div id="marketplace-content-main">
+			<div id="content-create-seller">
+				<div class="row">
+					<div class="small-12 columns">
+						<p class="right text-md clean-bottom">
+							Aún no eres un vendedor. <a href="<%- Route.route('marketplace.ventas.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Sé un vendedor</a> Crea productos para publicarlos y dar a conocer tu proyecto emprendimiento
+						</p>
+					</div>
+				</div>
+			</div>
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="tabs-content section-content-mentoring">
 						<section class="content <%- $.inArray(tab,['createSeller','browse']) != -1 ? 'active' : '' %>" id="catalogo-marketplace">
-							<div id="content-marketplace-list" class="content-data-list h-hollow-both">
+							<div id="content-marketplace-list" class="content-browse-list content-data-list h-hollow-top">
 								@include('public.noresults')
-								<ul id='marketplace-product-list' class="small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces">
+								<ul id='marketplace-product-list' class="tablet-block-grid-3 medium-block-grid-4 browse-list-mask browse-list-marketplaces">
 									<!-- Render marketplace list -->
 								</ul>
 							</div>
@@ -88,7 +89,7 @@
 											<ul id='my-buy-list' class="no-bullet">
 												<!-- Render mybuys list -->
 											</ul>
-										</div>	
+										</div>
 									</div>
 								</div>
 							</div>
@@ -119,45 +120,60 @@
 
 	{{-- item MarketPlace Trending list --}}
 	<script type="text/template" id="trending-product-item-list-tpl">
-		<div class="item-mask-list">
-			<div class="top-item-mask no-border">
-				<a href="<%= Route.route('marketplace.producto', {'product': url_producto}) %>" title="<%- nombre_producto %>" class="mask-thumb">
-					<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>"/>
-				</a>
-			</div>
-			<div class="content-item-mask text-left">
-				<a href="<%= Route.route('marketplace.producto', {'product': url_producto}) %>" title="<%- nombre_producto %>">
-					<h5 class="title-item-mask"><%- nombre_producto %></h5>
-				</a>
-			</div>
-			<div class="bottom-item-mask">
-				<ul class="inline-list">
-					<li class="left">
-						<span><%- precio_producto %> <em class="light-text"></em> </span>
-					</li>
-					<li class="right">
-						<a href="#" class="button xtiny purple-blue btn-lowerc radius">Reclamar</a>
-					</li>
-				</ul>
+		<div class="item-wrap-list">
+			<div class="row col-equal-height">
+				<div class="mobile-3 columns">
+					<div class="top-item-list no-border">
+						<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="item-thumb">
+							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>"/>
+						</a>
+					</div>
+				</div>
+				<div class="mobile-9 columns">
+					<div class="content-item-list no-border text-left">
+						<h5 class="title-trending-marketplace sky-blue bold-header">
+							<a href="<%= Route.route('marketplace.producto', {'product': url_producto}) %>" title="<%- nombre_producto %>">
+								<%- nombre_producto %>
+							</a>
+						</h5>
+						<p class="text-md thin-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi reprehenderit voluptate beatae harum aliquam, ab eos totam aliquid quia! Veritatis sed repellendus provident adipisci,</p>
+						<div class="bottom-item-mask no-border">
+							<ul class="no-bullet options-bottom-item">
+								<li>
+									<span class="text-xlg dark-text bold-text"><%- precio_producto %> </span><em class="text-xlg light-text">pts.</em>
+								</li>
+								<li>
+									<div class="row">
+										<div class="mobile-4 columns end">
+											<a href="#" class="button expand small sky-blue btn-lowerc btn-bold btn-shadow radius">Reclamar</a>
+										</div>
+									</div>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</script>
 
 	{{-- item MarketPlace list --}}
 	<script type="text/template" id="product-item-list-tpl">
-		<div class="item-mask-list">
+		<div class="item-wrap-list">
 			<div class="top-item-mask no-border">
-				<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>" class="mask-thumb">
+				<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>" class="item-thumb">
 					<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>">
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
-				<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>">
-					<h5 class="title-item-mask"><%- nombre_producto %></h5>
-				</a>
+				<h5 class="title-item-list">
+					<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
+						<%- nombre_producto %>
+					</a>
+				</h5>
 			</div>
 			<div class="bottom-item-mask">
-				<ul class="inline-list">
+				<ul class="inline-list-grid align-center">
 					<% if(owner){ %>
 						<li >
 							<ul id="buttons-marketplace-product-action" class="no-bullet right">
@@ -165,11 +181,11 @@
 							</ul>
 						</li>
 					<% }else{  %>
-						<li class="left">
-							<span><%- precio_producto %> <em class="light-text"></em> </span>
-						</li>	
-						<li class="right">
-							<a href="#" class="button xtiny purple-blue btn-lowerc radius">Reclamar</a>
+						<li class="text-left">
+							<span class="dark-text bold-text"><%- precio_producto %> </span><em class="light-text">pts.</em>
+						</li>
+						<li class="text-right">
+							<a href="#" class="button tiny sky-blue btn-lowerc btn-shadow radius">Comprar</a>
 						</li>
 					<% } %>
 				</ul>
@@ -242,9 +258,9 @@
 
 									<hr class="h-hollow-top">
 									{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-buy-product'] ) !!}
-										<% if(manejo_unidades) { %> 
+										<% if(manejo_unidades) { %>
 											<input type="text" name="unidades" value="0"/>
-										<% } %> 
+										<% } %>
 										{!! Form::submit('Adquirir este producto', ['class' => 'button small purple-blue btn-shadow radius']) !!}
 									{!! Form::close() !!}
 								</div>
@@ -267,7 +283,7 @@
 								<% } %>
 							</ul>
 						</div>
-					@endif		
+					@endif
 					<div class="small-6 columns">
 						<section id="mentoring-wrapper">
 							<section id="mentoring-content" class="mentoring-content">
@@ -558,43 +574,43 @@
 						</li>
 						<li>
 							<ul class="no-bullet">
-								<li> 
+								<li>
 									<span class="light-text text-sm">Fecha</span>
 								</li>
-								<li> 
+								<li>
 									<span class="light-text text-sm"><%- fecha_compra %></span>
 								</li>
 							</ul>
 						</li>
 						<li>
 							<ul class="no-bullet">
-								<li> 
+								<li>
 									<span class="light-text text-sm"> Puntos</span>
 								</li>
-								<li> 
+								<li>
 									<span class="light-text text-sm"><%- valor_total_puntos %></span>
 								</li>
 							</ul>
 						</li>
 						<li>
 							<ul class="no-bullet">
-								<li> 
+								<li>
 									<span class="light-text text-sm">Valor</span>
 								</li>
-								<li> 
+								<li>
 									<span class="light-text text-sm"><%- valor_total_compra %></span>
 								</li>
 							</ul>
 						</li>
 						<li>
 							<ul class="no-bullet">
-								<li> 
+								<li>
 									<a href="#" class="show-detail-product" title="Ver Detalles">
 										<span class="light-text text-sm"><i class="mdi mdi-eye"></i> Ver Detalles </span>
-									</a> 
+									</a>
 								</li>
 							</ul>
-						</li>						
+						</li>
 					</ul>
 					<ul>
 						<li>
@@ -610,7 +626,7 @@
 										</tbody>
 									</table>
 								</section>
-							</div>	
+							</div>
 						</li>
 					</ul>
 				</div>
@@ -725,74 +741,74 @@
 		<td>
 			<ul class="inline-list-grid">
 	    		<li class="has-image">
-    				
+
 					<li>
 		    			<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>" class="mask-thumb">
 							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>" class="img size40">
 		    			</a>
 		    		</li>
-			    	<ul class="no-bullet">	
+			    	<ul class="no-bullet">
 			    		<li>
 			    			<span class="light-text text-sm"> <%- nombre_producto %></span>
 			    		</li>
 			    		<li>
 			    			<span class="text-xsm "> <%- resumen_producto %></span>
 			    		</li>
-			    	</ul>	
+			    	</ul>
 	    		</li>
 	    		<li>
 					<ul class="no-bullet">
-						<li> 
+						<li>
 							<span class="light-text text-sm">Clasificación</span>
 						</li>
-						<li> 
+						<li>
 							<span class="light-text text-sm"><%- nombre_clase_producto %></span>
 						</li>
 					</ul>
 				</li>
 				<li>
 					<ul class="no-bullet">
-						<li> 
+						<li>
 							<span class="light-text text-sm">Cantidad</span>
 						</li>
-						<li> 
+						<li>
 							<span class="light-text text-sm"><%- unidades_detalle_compra %></span>
 						</li>
 					</ul>
 				</li>
 				<li>
 					<ul class="no-bullet">
-						<li> 
+						<li>
 							<span class="light-text text-sm">Puntos</span>
 						</li>
-						<li> 
+						<li>
 							<span class="light-text text-sm"><%- puntos_compra_producto %></span>
 						</li>
 					</ul>
 				</li>
 				<li>
 					<ul class="no-bullet">
-						<li> 
+						<li>
 							<span class="light-text text-sm">Valor Unitario</span>
 						</li>
-						<li> 
+						<li>
 							<span class="light-text text-sm"><%- precio_compra_producto %></span>
 						</li>
 					</ul>
 				</li>
 				<li>
 					<ul class="no-bullet">
-						<li> 
+						<li>
 							<span class="light-text text-sm">Valor</span>
 						</li>
-						<li> 
+						<li>
 							<span class="light-text text-sm"><%- valor_total %></span>
 						</li>
 					</ul>
 				</li>
 	    	</ul>
 	    </td>
-		
+
 	</script>
 
 	{{-- Sale Detail Item template --}}
@@ -878,17 +894,9 @@
 	{{-- form create Seller --}}
 	<script type="text/template" id="marketplace-create-seller-tpl">
 		<div class="row">
-			<div class="content-data-list h-hollow-top">
-				<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Crear Vendedor
-				</h6>
-				<div class="small-12 columns">
-					<section id="mentoring-wrapper">
-						<section id="mentoring-content" class="mentoring-content">
-							<div id="container-sections-mentoring">
-								@include('public.marketplace.form.createseller')
-							</div>
-						</section>
-					</section>
+			<div class="small-12 columns">
+				<div id="section-create-seller" class="panel-content">
+					@include('public.marketplace.form.createseller')
 				</div>
 			</div>
 		</div>
@@ -905,6 +913,14 @@
 			</div>
 		</div>
 	</script>
+	{{-- Product attachement item --}}
+	<script type="text/template" id="product-attachment-item-tpl">
+		<div class="product-gallery-image image-area-drop" data-gallery-img="g-img-<%- codigo_adjunto %>">
+			<img src="<%- direccion_adjunto %>" alt="">
+			<a href="#" class="change-image-gallery" data-gallery-img="g-img-<%- codigo_adjunto %>"><i class="mdi mdi-plus"></i></a>
+			<input type="hidden" name="images_gallery" class="img_gallery" value="<%- direccion_adjunto %>">
+		</div>
+	</script>
 
 	{{-- Section Detail Product --}}
 	<script type="text/template" id="marketplace-purchase-tpl">
@@ -918,7 +934,7 @@
 					</div>
 					<div class="row">
 						<div class="small-12 medium-6 medium-centered columns">
-							<% if(manejo_unidades) { %> 
+							<% if(manejo_unidades) { %>
 								<input type="text" name="unidades" value="<%- quantity %>"/>
 							<% } %>
 						</div>
@@ -967,7 +983,7 @@
 						</section>
 						<section class="content <%- tab == 'confirm' ? 'active' : '' %>" id="confirm-purchase">
 							{{-- Render confirm-purchase --}}
-						</section> 
+						</section>
 					</div>
 				</div>
 			</div>
@@ -983,18 +999,14 @@
 							<span>Formas de entrega</span>
 						</div>
 					</div>
-					<div class="row">
-						<div class="small-12 medium-6 medium-centered columns">
-							<input name="shipping-type" type="radio" value="according-seller" checked="checked">
-							<span class="text-xsm">Lo acuerdo con el vendedor (cuando finalizas la compra obtienes los datos del vendedor).</label>
+					@foreach(App\TipoEnvio::getTypes() as $type)
+						<div class="row">
+							<div class="small-12 medium-6 medium-centered columns">
+								<input name="shipping-type" type="radio" value="{{ $type->codigo_tipo_envio }}" checked="checked">
+								<span class="text-xsm">{{ $type->nombre_tipo_envio }} {{ $type->descripcion_tipo_envio ? : '' }}</span>
+							</div>
 						</div>
-					</div>
-					<div class="row">
-						<div class="small-12 medium-6 medium-centered columns">
-							<input name="shipping-type" type="radio" value="domicile">
-							<span class="text-xsm">Envío a domicilio. (disabled)</label>
-						</div>
-					</div>
+					@endforeach
 					<div class="row">
 						<ul id="purchase-shipping-detail">
 							{{-- Render products purchase --}}
@@ -1019,12 +1031,16 @@
 							<span>Medios de pago</span>
 						</div>
 					</div>
-					<div class="row">
-						<div class="small-12 medium-6 medium-centered columns">
-							<input name="shipping-type" type="radio" value="according-seller" checked="checked">
-							<span class="text-xsm">Lo acuerdo con el vendedor (cuando finalizas la compra obtienes los datos del vendedor).</label>
+
+					@foreach(App\TipoPago::getTypes() as $type)
+						<div class="row">
+							<div class="small-12 medium-6 medium-centered columns">
+								<input name="shipping-type" type="radio" value="{{ $type->codigo_tipo_pago }}" checked="checked">
+								<span class="text-xsm">{{ $type->nombre_tipo_pago }} {{ $type->descripcion_tipo_pago ? : '' }}</span>
+							</div>
 						</div>
-					</div>
+					@endforeach
+
 					<div class="row">
 						<ul id="purchase-shipping-detail">
 							{{-- Render products purchase --}}
