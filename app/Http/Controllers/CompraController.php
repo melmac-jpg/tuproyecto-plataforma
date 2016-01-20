@@ -227,6 +227,11 @@ class CompraController extends Controller
             abort(404);
         }
 
-        return view('public/marketplace/main');
+        $product = Producto::find($purchase->codigo_producto);
+        if(!$product instanceof Producto) {
+            abort(404);
+        }
+
+        return view('public/marketplace/purchase/purchase', ['action' => $action, 'purchase' => $purchase, 'product' => $product]);
     }
 }

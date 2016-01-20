@@ -38,9 +38,6 @@ app || (app = {});
             'marketplace/ventas': 'getMarketPlaceSale',
             'marketplace/compras/evaluacion/create(?*queryString)': 'getPurchaseEvaluation',
             'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
-            'marketplace/compras/shipping/:purchase': 'getPurchaseShipping',
-            'marketplace/compras/payment/:purchase': 'getPurchasePayment',
-            'marketplace/compras/confirm/:purchase': 'getPurchaseConfirm',
             'marketplace/ventas/create': 'getMarketPlaceSeller',
             'marketplace/create': 'getMarketPlaceCreateProduct',
             'marketplace/:product': 'getMarketPlaceProduct',
@@ -144,7 +141,6 @@ app || (app = {});
 
             /*MarketPlace Resources*/
             this.baseMarketPlaceView = new app.BaseMarketPlaceView();
-            this.basePurchaseView = new app.BasePurchaseView();
 
             /*Calendar events Resources*/
             this.calendarEventList = new app.EventList();
@@ -836,70 +832,29 @@ app || (app = {});
         },
 
         /**
-        * render marketplace purchase shipping
-        */
-        getPurchaseShipping: function (purchase) {            
-            var parameters = {
-                tab: 'shipping',
-                purchase: purchase            
-            };
-
-            // Render view marketplace base purchase
-            this.basePurchaseView.parameters = parameters;
-            this.basePurchaseView.render();
-        },
-
-        /**
-        * render marketplace purchase payment
-        */
-        getPurchasePayment: function (purchase) {            
-            var parameters = {
-                tab: 'payment',
-                purchase: purchase            
-            };
-
-            // Render view marketplace base purchase
-            this.basePurchaseView.parameters = parameters;
-            this.basePurchaseView.render();
-        },
-
-        /**
-        * render marketplace purchase confirm
-        */
-        getPurchaseConfirm: function (purchase) {            
-            var parameters = {
-                tab: 'confirm',
-                purchase: purchase            
-            };
-
-            // Render view marketplace base purchase
-            this.basePurchaseView.parameters = parameters;
-            this.basePurchaseView.render();
-        },
-
-        /**
         * render marketplace purchase evaluation
         * show create form evaluation purchase marketplace
         */
         getPurchaseEvaluation: function (queryString) {
 
-            var queries = this.parseQueryString(queryString);
+            console.log('getPurchaseEvaluation');
+            // var queries = this.parseQueryString(queryString);
 
-            this.purchaseModel = new app.PurchaseModel();
-            this.purchaseModel.set({'codigo_compra': queries.purchase }, {'silent':true});
+            // this.purchaseModel = new app.PurchaseModel();
+            // this.purchaseModel.set({'codigo_compra': queries.purchase }, {'silent':true});
 
-            if ( this.purchaseEvaluationView instanceof Backbone.View ){
-                this.purchaseEvaluationView.stopListening();
-                this.purchaseEvaluationView.undelegateEvents();
-            }
+            // if ( this.purchaseEvaluationView instanceof Backbone.View ){
+            //     this.purchaseEvaluationView.stopListening();
+            //     this.purchaseEvaluationView.undelegateEvents();
+            // }
 
-            this.purchaseEvaluationView = new app.MarketPlacePurchaseEvaluationView({
-                model: this.purchaseModel,
-                parameters: {
-                   // 
-                }
-            });
-            this.purchaseModel.fetch();
+            // this.purchaseEvaluationView = new app.MarketPlacePurchaseEvaluationView({
+            //     model: this.purchaseModel,
+            //     parameters: {
+            //        // 
+            //     }
+            // });
+            // this.purchaseModel.fetch();
         },
 
         /**

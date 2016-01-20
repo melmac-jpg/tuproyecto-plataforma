@@ -3,9 +3,9 @@
 // Styles for tabs navegation
 // --------------------------------
 
-// 
+//
 // variables
-// 
+//
 $tabs-menu-height: rem-calc(50) !default;
 
 // Styles for base tabs navegation
@@ -24,9 +24,18 @@ $tabs-menu-height: rem-calc(50) !default;
         @include box-sizing(border-box);
         text-decoration: none;
       	text-align: center;
+      	font: {
+      		weight: $font-weight-bold;
+      	}
 
         &:hover{
           text-decoration: none;
+        }
+
+        .icon-tab {
+					margin: {
+						right: rem-calc(5);
+					}
         }
       }
     }

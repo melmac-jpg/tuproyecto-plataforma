@@ -691,7 +691,7 @@
 									</span>
 								</li>
 								<li>
-									<a href="#" class="right button tiny white-skyblue btn-shadow btn-lowerc radius edit-product btn-clean-margin">Editar</a>
+									<a href="#" class="right button tiny white-skyblue btn-shadow btn-lowerc radius edit-product btn-clean-margin is-hovered">Editar</a>
 								</li>
 							</ul>
 						<% }else { %>

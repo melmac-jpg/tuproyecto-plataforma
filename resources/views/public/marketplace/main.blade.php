@@ -6,28 +6,30 @@
 	{{-- Section Products --}}
 	<script type="text/template" id="marketplace-list-tpl">
 		{{-- marketplace trending --}}
-		<div id="content-trending-marketplace">
-			<div class="row">
-				<div class="small-12 columns">
-					<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list">
-						<h6 class="title-block-market bold-header sky-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Destacados</h6>
-						@include('public.noresults')
+		<% if( jQuery.inArray(tab, ['browse', 'createSeller']) !== -1 ) { %>
+			<div id="content-trending-marketplace">
+				<div class="row">
+					<div class="small-12 columns">
+						<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list">
+							<h6 class="title-block-market bold-header sky-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Destacados</h6>
+							@include('public.noresults')
 
-						<ul id='marketplace-product-trending-list' class="small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse">
-							<!-- Render marketplace Trending list -->
-						</ul>
+							<ul id='marketplace-product-trending-list' class="small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse">
+								<!-- Render marketplace Trending list -->
+							</ul>
+						</div>
 					</div>
 				</div>
 			</div>
-		</div>
+		<% } %>
 
 		{{-- submenu navigation marketplace --}}
 		<div id="marketplace-submenu-nav">
 			<div class="row">
 				<div class="small-12 columns">
 					<div id="marketplace-submenu-tabs" class="clearfix">
-						<ul id="marketplace-tabs-filter" class="left tabs-sub-nav tabs-route" data-tab data-tab-init="is_hover:false">
-							<li class="tab-title <%- tab == 'catalogo' ? 'active' : '' %>">
+						<ul id="marketplace-tabs-filter" class="tabs-sub-nav tabs-route" data-tab data-tab-init="is_hover:false">
+							<li class="tab-title <%- tab == 'browse' ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.index')%>" title="Catálogo" aria-controls="catalogo-marketplace">Catálogo</a>
 							</li>
 							<li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
@@ -36,11 +38,9 @@
 							<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.ventas.index')%>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas</a>
 							</li>
-						</ul>
-						<ul class="right links-option-submenu">
-							<li>
-								<a href="<%- Route.route('marketplace.create') %>" class="text-mdi dark-text bold-text link-option-submenu">
-									<i class="mdi mdi-shopping mdi-21 vtop"></i>
+							<li class="tab-title right">
+								<a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
+									<i class="mdi mdi-shopping mdi-18 vtop icon-tab"></i>
 									Crear Producto
 								</a>
 							</li>
@@ -54,6 +54,7 @@
 
 		{{-- marketplace content main --}}
 		<div id="marketplace-content-main">
+			<% if( jQuery.inArray(tab, ['browse', 'createSeller']) !== -1 ) { %>
 			<div id="content-create-seller">
 				<div class="row">
 					<div class="small-12 columns">
@@ -63,6 +64,7 @@
 					</div>
 				</div>
 			</div>
+			<% } %>
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="tabs-content section-content-mentoring">
@@ -118,7 +120,7 @@
 											<!--<div class="wrap-pagination">
 												{{-- Render Pagination--}}
 											</div>-->
-										</div>	
+										</div>
 									</div>
 								</div>
 							</div>
@@ -197,7 +199,7 @@
 							<span class="dark-text bold-text"><%- precio_producto %> </span><em class="light-text">pts.</em>
 						</li>
 						<li class="text-right">
-							<a href="#" class="button tiny sky-blue btn-lowerc btn-shadow radius">Comprar</a>
+							<a href="#" class="button tiny white-skyblue btn-lowerc btn-shadow radius is-hovered">Comprar</a>
 						</li>
 					<% } %>
 				</ul>
@@ -605,7 +607,7 @@
 									<span><%- valor_total_puntos %></span> <span class="light-text text-sm">Puntos</span>
 								</li>
 								<li>
-									<span class="light-text text-sm">Cantidad: 
+									<span class="light-text text-sm">Cantidad:
 										<span class="text-xsm "><%- unidad_producto %></span>
 									</span>
 								</li>
@@ -728,7 +730,7 @@
 									<span><%- valor_total_puntos %></span> <span class="light-text text-sm">Puntos</span>
 								</li>
 								<li>
-									<span class="light-text text-sm">Cantidad: 
+									<span class="light-text text-sm">Cantidad:
 										<span class="text-xsm "><%- unidad_producto %></span>
 									</span>
 								</li>
@@ -842,143 +844,6 @@
 					</div>
 				{!! Form::close() !!}
 			</div>
-		</div>
-	</script>
-
-	<script type="text/template" id="marketplace-base-purchase-tpl">
-		{{-- submenu navigation purchase --}}
-		<div id="marketplace-submenu-nav">
-			<div class="row">
-				<div class="small-12 columns">
-					<div id="marketplace-submenu-tabs">
-						<ul id="marketplace-tabs-filter" class="tabs-sub-nav tabs-route" data-tab data-tab-init="is_hover:false">
-							<li class="tab-title payment <%- $.inArray(tab,['shipping','payment','confirm']) != -1 ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.compras.complete', { action: 'shipping', compra: purchase }) %>" title="Envío" aria-controls="shipping-purchase">Envío</a>
-							</li>
-							<li class="tab-title <%- $.inArray(tab,['payment','confirm']) != -1 ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.compras.complete', { action: 'payment', compra: purchase }) %>" title="Pago" aria-controls="payment-purchase">Pago</a>
-							</li>
-							<li class="tab-title <%- $.inArray(tab,['confirm']) != -1 ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.compras.complete', { action: 'confirm', compra: purchase }) %>" title="Revisa y confirma" aria-controls="confirm-purchase">Revisa y confirma</a>
-							</li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<div id="marketplace-content-main">
-			<div class="row">
-				<div class="small-12 columns">
-					<div class="tabs-content section-content-mentoring">
-						<section class="content <%- tab == 'shipping' ? 'active' : '' %>" id="shipping-purchase">
-							{{-- Render shipping-purchase --}}
-						</section>
-						<section class="content <%- tab == 'payment' ? 'active' : '' %>" id="payment-purchase">
-							{{-- Render payment-purchase --}}
-						</section>
-						<section class="content <%- tab == 'confirm' ? 'active' : '' %>" id="confirm-purchase">
-							{{-- Render confirm-purchase --}}
-						</section>
-					</div>
-				</div>
-			</div>
-		</div>
-	</script>
-
-	<script type="text/template" id="marketplace-purchase-shipping-tpl">
-		<div class="small-12 columns">
-			<div class="row">
-				{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-purchase-shipping'] ) !!}
-					<div class="row">
-						<div class="small-12 columns text-center">
-							<span>Formas de entrega</span>
-						</div>
-					</div>
-					@foreach(App\TipoEnvio::getTypes() as $type)
-						<div class="row">
-							<div class="small-12 medium-6 medium-centered columns">
-								<input name="shipping-type" type="radio" value="{{ $type->codigo_tipo_envio }}" <%= codigo_tipo_envio == {{ $type->codigo_tipo_envio }} ? 'checked' : '' %> >
-								<span class="text-xsm">{{ $type->nombre_tipo_envio }} {{ $type->descripcion_tipo_envio ? : '' }}</span>
-							</div>
-						</div>
-					@endforeach
-					<div class="row">
-						<div class="small-12 columns">
-							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>" class="img size40">
-							<span class="text-xsm"><%- nombre_producto %></span> <br>
-							<span class="text-xsm"><%- resumen_producto %></span>	
-						</div>
-					</div>
-					<div class="row">
-						<div class="small-12 medium-6 medium-centered columns">
-							{!! Form::submit('Continuar', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
-						</div>
-					</div>
-				{!! Form::close() !!}
-			</div>
-		</div>
-	</script>
-
-	<script type="text/template" id="marketplace-purchase-payment-tpl">
-		<div class="small-12 columns">
-			<div class="row">
-				{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-purchase-shipping'] ) !!}
-					<div class="row">
-						<div class="small-12 columns text-center">
-							<span>Medios de pago</span>
-						</div>
-					</div>
-
-					@foreach(App\TipoPago::getTypes() as $type)
-						<div class="row">
-							<div class="small-12 medium-6 medium-centered columns">
-								<input name="shipping-type" type="radio" value="{{ $type->codigo_tipo_pago }}" checked="checked">
-								<span class="text-xsm">{{ $type->nombre_tipo_pago }} {{ $type->descripcion_tipo_pago ? : '' }}</span>
-							</div>
-						</div>
-					@endforeach
-
-					<div class="row">
-
-					</div>
-					<div class="row">
-						<div class="small-12 medium-6 medium-centered columns">
-							{!! Form::submit('Continuar', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
-						</div>
-					</div>
-				{!! Form::close() !!}
-			</div>
-		</div>
-	</script>
-
-	<script type="text/template" id="marketplace-purchase-confirm-tpl">
-		<div class="small-12 columns">
-			<div class="row">
-				{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-purchase-shipping'] ) !!}
-					<div class="row">
-						<div class="small-12 columns text-center">
-							<span>Revisa y confirma</span>
-						</div>
-					</div>
-					<div class="row">
-
-					</div>
-					<div class="row">
-						<div class="small-12 medium-6 medium-centered columns">
-							{!! Form::submit('Confirmar', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
-						</div>
-					</div>
-				{!! Form::close() !!}
-			</div>
-		</div>
-	</script>
-
-	<script type="text/template" id="marketplace-purchase-detail-item-tpl">
-		<div class="small-12 columns">
-			<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>" class="img size40">
-			<span class="text-xsm"><%- nombre_producto %></span> <br>
-			<span class="text-xsm"><%- resumen_producto %></span>
 		</div>
 	</script>
 
