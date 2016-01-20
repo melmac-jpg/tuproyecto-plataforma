@@ -7,9 +7,9 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use TuProyecto;
+use TuProyecto, DB;
 
-use App\Producto, App\Compra;
+use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago;
 
 class ConfirmarCompraController extends Controller
 {
@@ -83,6 +83,11 @@ class ConfirmarCompraController extends Controller
         }
 
         // Validate previus requierement
+        if (!$request->session()->has("shipping_$purchase->codigo_compra")) {
+            return redirect()->route('marketplace.compras.shipping.edit', TuProyecto::encryptSrcParams([$purchase->codigo_compra]));
+        }
+
+        // Validate previus requierement
         if (!$request->session()->has("payment_$purchase->codigo_compra")) {
             return redirect()->route('marketplace.compras.payment.edit', TuProyecto::encryptSrcParams([$purchase->codigo_compra]));
         }
@@ -92,12 +97,22 @@ class ConfirmarCompraController extends Controller
             abort(404);
         }
 
-        $shipping = TipoEnvio::find($purchase->codigo_producto);
-        if(!$shipping instanceof Producto) {
+        $shipping = TipoEnvio::find($request->session()->get("shipping_$purchase->codigo_compra"));
+        if(!$shipping instanceof TipoEnvio) {
             abort(404);
         }
 
-        return view('public/marketplace/purchase/purchase', ['action' => 'confirm', 'purchase' => $purchase, 'product' => $product]);
+        $payment = TipoPago::find($request->session()->get("payment_$purchase->codigo_compra"));
+        if(!$payment instanceof TipoPago) {
+            abort(404);
+        }
+
+        return view('public/marketplace/purchase/purchase', ['action' => 'confirm', 
+            'purchase' => $purchase, 
+            'product' => $product,
+            'shipping' => $shipping,
+            'payment' => $payment
+        ]);
     }
 
     /**
@@ -109,7 +124,46 @@ class ConfirmarCompraController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        if (!$request->ajax()) {
+
+            // Decrypt src-params
+            list($codigo_compra) = TuProyecto::decryptSrcParams($id);
+            if(!$codigo_compra || !is_numeric($codigo_compra)) {
+                abort(403);
+            }
+
+            $purchase = Compra::find($codigo_compra);
+            if(!$purchase instanceof Compra) {
+                abort(404);
+            }
+
+            $shipping = TipoEnvio::find($request->session()->get("shipping_$purchase->codigo_compra"));
+            if(!$shipping instanceof TipoEnvio) {
+                abort(404);
+            }
+
+            $payment = TipoPago::find($request->session()->get("payment_$purchase->codigo_compra"));
+            if(!$payment instanceof TipoPago) {
+                abort(404);
+            }
+
+            DB::beginTransaction();
+            try {
+
+                $purchase->codigo_tipo_envio = $shipping->codigo_tipo_envio;
+                $purchase->codigo_tipo_pago = $payment->codigo_tipo_pago;
+                $purchase->save();
+
+                DB::rollback();
+                // DB::commit();
+                return redirect()->route('marketplace.compras.confirm.success', TuProyecto::encryptSrcParams([$purchase->codigo_compra]));
+            }catch(\Exception $e){
+                DB::rollback();
+                Log::error($e->getMessage());
+                abort(500);
+            }
+        }
+        abort(404);
     }
 
     /**
@@ -121,5 +175,16 @@ class ConfirmarCompraController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function success($id)
+    {
+        var_dump('Hola mundo');
     }
 }
