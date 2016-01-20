@@ -7,9 +7,9 @@
 			<a href="#" class="close">&times;</a>
 		</div>
 	@endif
+	<a href="<%- Route.route('marketplace.index') %>" class="close content-close">&times;</a>
 	<div class="row">
 		<div class="small-12 columns">
-			<a href="<%- Route.route('marketplace.index') %>" class="close content-close">&times;</a>
 			<div class="confirm-creation-seller">
 				<div class="wrap-icon-confirm-seller text-center">
 					<span class="confirm-seller-circle circle-reflex-bottom">

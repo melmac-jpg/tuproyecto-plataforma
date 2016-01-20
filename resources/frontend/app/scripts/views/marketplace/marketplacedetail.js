@@ -40,23 +40,23 @@ app || (app = {});
 
             this.$el.html( this.template(attributes) );
 
+            // Initialize attributes
+            this.$fldQuantity = this.$('#quantity-buy');
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
 
             // Instance of Buttons Actions Product
-
             this.marketPlaceModel = new app.MarketPlaceModel();
 
-            this.buttonsActions = this.$('#buttons-marketplace-product-action');
-
+            this.$buttonsActions = this.$('#buttons-marketplace-product-action');
             this.modelProduct = this.model.clone();
-
             this.buttonsMarketPlace = new app.MarketPlaceProductActionsView({
-                el: this.buttonsActions,
+                el: this.$buttonsActions,
                 model: this.modelProduct,
                 parameters: {
                     'type_action': ''
                 }
             });
+
             // instance of discussion view
             this.discussionListView = new app.DiscussionProductListView({
                 el: this.$wrapperDiscussion,
@@ -65,6 +65,22 @@ app || (app = {});
                     'product': this.model.get('url_producto')
                 }
             });
+
+            // reassign plugins
+            if( _.has($.fn, 'foundation') ){
+                this.$el.find('#form-buy-product').foundation('abide');
+            }
+
+            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
+                window.initComponent.spinnerTrigger();
+
+                // validate product quantity
+                this.$fldQuantity.spinner('option', 'max', this.model.get('cantidad_producto') );
+
+                if( parseInt(this.model.get('cantidad_producto')) <= 0 )
+                    this.$fldQuantity.spinner('option', 'disabled', true );
+            }
+
 
 
             return this;
@@ -92,19 +108,19 @@ app || (app = {});
         */
         onBuyProduct: function (e) {
             e.preventDefault();
-            
+
             var data = window.Misc.formToJson( e.target );
-            
+
             var queries = { product: this.model.get('url_producto') } ;
             if(this.model.get('manejo_unidades')) {
-                queries.quantity = data.unidades;   
+                queries.quantity = data.unidades;
             }
 
-            app.AppRouter.navigate( 
-                Route.route( 'marketplace.compras.create', queries), 
+            app.AppRouter.navigate(
+                Route.route( 'marketplace.compras.create', queries),
                 { trigger: true}
             );
-        },
+        }
    });
 
 })(jQuery, this, this.document);

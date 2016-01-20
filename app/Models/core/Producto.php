@@ -36,7 +36,7 @@ class Producto extends BaseModel {
         $rules = array(
             // 'nombre_producto' => 'required|max:80',
             // 'descripcion_producto' => 'required|string|words:1,200',
-            // 'codigo_proyecto' => 'required'        
+            // 'codigo_proyecto' => 'required'
        	);
 
      	$validator = Validator::make($data, $rules);
@@ -58,10 +58,10 @@ class Producto extends BaseModel {
 	 *
 	 * @var string
 	 */
-	public static $raw_product = '(CASE 
+	public static $raw_product = '(CASE
 			WHEN (COALESCE(producto.codigo_estado, 0) = 8)  THEN \'published\'
 			WHEN (COALESCE(producto.codigo_estado, 0) = 14) THEN \'pending\'
-			WHEN (COALESCE(producto.codigo_estado, 0) = 2)  THEN \'review\'	 
+			WHEN (COALESCE(producto.codigo_estado, 0) = 2)  THEN \'review\'
 		END)';
 
    	public static function getProducts()
@@ -114,7 +114,7 @@ class Producto extends BaseModel {
 		    	break;
 		    default:
 					$query->where('producto.codigo_estado', '=', Estado::getState('active'));
-			break;			
+			break;
 		}
 		$total_entries = $query->get()->count();
 
@@ -192,9 +192,9 @@ class Producto extends BaseModel {
 		$object->url_producto = $product->url_producto;
 		$object->precio_producto = $product->precio_producto;
 		$object->puntos_producto = $product->puntos_producto;
-		$object->cantidad_producto = $product->cantidad_producto;
+		$object->cantidad_producto = $product->cantidad_producto?:0;
 		$object->manejo_unidades = $product->manejo_unidades;
-		
+
 		$object->nombre_categoria_producto= $product->nombre_categoria_producto;
 		$object->valor_iva_producto= $product->valor_iva_producto;
 		$object->codigo_privacidad_contenido = $product->codigo_privacidad_contenido;

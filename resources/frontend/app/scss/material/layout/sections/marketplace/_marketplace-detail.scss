@@ -1,19 +1,17 @@
-// Styles for marketplace detail
+// Styles for marketplace product detail
 // -----------------------------
 %marketplace-detail {
-	
-	.wrapper-detail-product {
 
+	#wrapper-detail-product {
+
+		// top product detail
 		.top-product-detail {
-			padding: {
-				bottom: rem-calc(40);
-			}
+			background-color: $white;
+			padding: rem-calc(30 0);
+			border-top: 1px solid $hr-border-color;
+			@include box-shadow(0px 2px 4px $iron);
 
 			.title-detail-product-main {
-				margin: {
-					top: rem-calc(20);
-					bottom: rem-calc(15);
-				}
 			}
 
 			.product-img-main {
@@ -21,9 +19,6 @@
 				height: rem-calc(335);
 				max-height: rem-calc(335);
 				overflow: hidden;
-				text-align: center;
-				background-color: $white;
-				@include box-shadow(1px 1px 3px $gainsboro);
 
 				img {
 					position: absolute;
@@ -39,13 +34,41 @@
 					left: 0;
 				}
 
-				> li{
+				> li {
+					label {
+						font: {
+							weight: 200;
+						}
+						color: $sky-blue;
+						margin: 0;
+					}
+
+					input[type="text"], textarea, select {
+						margin: {
+							bottom: 0;
+						}
+					}
+
 					&:nth-last-of-type(1n+2) {
 						margin: {
 							bottom: rem-calc(10);
-						} 
+						}
 					}
 				}
+			}
+		}
+
+		// content product detail
+		.content-product-detail {
+			padding: {
+				top: rem-calc(30);
+			}
+		}
+
+		// content product states
+		.content-state-product {
+			margin: {
+				bottom: rem-calc(25);
 			}
 		}
 	}
