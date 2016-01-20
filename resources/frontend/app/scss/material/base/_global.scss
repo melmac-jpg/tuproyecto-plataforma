@@ -261,6 +261,18 @@ form {
 				}
 			}
 		}
+
+		span.ui-spinner.error {
+			display: block;
+			background: none;
+			margin: {
+				bottom: 0;
+			}
+			border: 1px solid $alert-color;
+			> input {
+				border: none;
+			}
+		}
 	}
 
 	// Styles checks awesome

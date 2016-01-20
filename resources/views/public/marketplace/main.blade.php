@@ -188,7 +188,7 @@
 				<ul class="inline-list-grid align-center">
 					<% if(owner){ %>
 						<li >
-							<ul id="buttons-marketplace-product-action" class="no-bullet right">
+							<ul id="buttons-marketplace-product-action" class="no-bullet left states-product-browse">
 								{{-- Render buttoms follows --}}
 							</ul>
 						</li>
@@ -207,95 +207,84 @@
 
 	{{-- Section Detail Product --}}
 	<script type="text/template" id="product-detail-tpl">
-		<div class="small-12 columns">
-			<div class="wrapper-detail-product">
+		<div id="wrapper-detail-product" class="wrapper-detail-product">
+			<div class="top-product-detail">
 				<div class="row">
-					<div class="small-12 columns">
-						<div class="top-product-detail">
-							<div class="row">
-								<div class="small-6 columns">
-									<div class="">
-										<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>"  title="<%- nombre_producto %>" />
-									</div>
-								</div>
-								<div class="small-6 columns">
+					<div class="small-6 columns">
+						<div class="product-img-main">
+							<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>"  title="<%- nombre_producto %>" />
+						</div>
+					</div>
+					<div class="small-6 columns">
+						<div class="info-product-detail">
+							<h3 class="title-detail-product-main lighter-text sky-blue"><%- nombre_producto %></h3>
 
-									<h5 class="dark-text thin-header"><%- nombre_producto %></h5>
+							<p class="dark-text"><%- resumen_producto %></p>
+							{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-buy-product'] ) !!}
+								<ul class="product-detail-features">
+									<li>
+										<em class="text-md light-text">Emprendimiento:</em>
+										<div class="text-left">
+											<label class="label single text-xlg sky-blue label"><%- nombre_proyecto %></label>
+											<p class="thin-text dark-text"><%- resumen_proyecto %></p>
+										</div>
+									</li>
+									<li>
+										<em class="text-md light-text">Categoría: </em>
+										<span class="dark-text"><%- nombre_categoria_producto %></span>
+									</li>
+									<li>
+										<em class="text-md light-text">Clasificación: </em>
+										<span class="dark-text"><%- nombre_clase_producto %></span>
+									</li>
+									<li>
+										<em class="text-md light-text">Disponibles: </em>
+										<span class="dark-text"><%- cantidad_producto %> / Productos</span>
+									</li>
+									<li>
+										<div class="row valign-middle">
+											<div class="mobile-3 tablet-1 columns"><em class="text-md light-text">Cantidad: </em></div>
+											<div class="mobile-6 tablet-2 columns">
+												<% if(manejo_unidades) { %>
+													<input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change" required pattern="greater_than_zero" />
+												<% } %>
+											</div>
+											<div class="mobile-3 tablet-9 columns">&nbsp;</div>
+										</div>
+									</li>
+									<li>
+										<span class="dark-text bold-text text-xlg"><%- precio_producto %></span><em class="light-text"> Puntos</em>
+									</li>
+									<li>
+										<div class="row">
+											<div class="small-6 columns end">
+												{!! Form::submit('Comprar', ['class' => 'button small expand sky-blue btn-shadow btn-lowerc radius']) !!}
+											</div>
+										</div>
+									</li>
+								</ul>
+							{!! Form::close() !!}
+						</div>
 
-									<p><%- resumen_producto %></p>
-									<hr class="h-hollow-top">
+					</div>
+				</div>
+			</div>
 
-									<ul class="product-detail-features">
-										<li>
-											<ul class="no-bullet">
-												<li>
-													<span class="dark-text"><em class="light-text">Emprendimiento:</em> </span>
-												</li>
-												<li>
-													<span class="text-xsm "><%- nombre_proyecto %></span>
-												</li>
-												<li>
-													<span class="light-text text-xsm"><%- resumen_proyecto %></span>
-												</li>
-											</ul>
-										</li>
-										<li>
-											<ul class="no-bullet">
-												<li>
-													<span class="dark-text"><em class="light-text">Categoría:</em> </span>
-												</li>
-												<li>
-													<span class="text-xsm "><%- nombre_categoria_producto %></span>
-												</li>
-											</ul>
-										</li>
-										<li>
-
-										<ul class="no-bullet">
-												<li>
-													<span class="dark-text"><em class="light-text">Clasificación:</em> </span>
-												</li>
-												<li>
-													<span class="text-xsm "><%- nombre_clase_producto %></span>
-												</li>
-											</ul>
-										</li>
-										<li>
-											<span class="dark-text text-xlg"><%- precio_producto %> <em class="light-text"></em></span>
-										</li>
-										<li>
-											<span class="dark-text"><em class="light-text">Cantidad:</em> 0</span>
-										</li>
+			<div class="content-product-detail">
+				@if (Auth::check())
+					<div class="row">
+						<div class="small-12 columns">
+							<div class="content-state-product">
+								<% if(owner){ %>
+									<ul id="buttons-marketplace-product-action" class="inline-list-grid align-top">
+										{{-- Render buttons follows --}}
 									</ul>
-
-									<hr class="h-hollow-top">
-									{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-buy-product'] ) !!}
-										<% if(manejo_unidades) { %>
-											<input type="text" name="unidades" value="0"/>
-										<% } %>
-										{!! Form::submit('Adquirir este producto', ['class' => 'button small purple-blue btn-shadow radius']) !!}
-									{!! Form::close() !!}
-								</div>
+								<% } %>
 							</div>
 						</div>
 					</div>
-				</div>
-				<hr class="h-hollow-top">
+				@endif
 				<div class="row">
-					@if (Auth::check())
-						<div class="bottom-item-mask">
-							<ul class="inline-list">
-								<% if(owner){ %>
-									<li >
-										<ul id="buttons-marketplace-product-action" class=" no-bullet right">
-											{{-- Render buttoms follows --}}
-										</ul>
-									</li>
-									</br></br>
-								<% } %>
-							</ul>
-						</div>
-					@endif
 					<div class="small-6 columns">
 						<section id="mentoring-wrapper">
 							<section id="mentoring-content" class="mentoring-content">
@@ -379,6 +368,7 @@
 					</div>
 				</div>
 			</div>
+
 		</div>
 	</script>
 
@@ -984,4 +974,15 @@
 		</div>
 	</script>
 
+<<<<<<< HEAD
+	<script type="text/template" id="marketplace-purchase-detail-item-tpl">
+		<div class="small-12 columns">
+			<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>" class="img size40">
+			<span class="text-xsm"><%- nombre_producto %></span> <br>
+			<span class="text-xsm"><%- resumen_producto %></span>
+		</div>
+	</script>
+
+=======
+>>>>>>> 93e7ead59c80bffcd4a8024e7a419ed8b0191203
 @stop
