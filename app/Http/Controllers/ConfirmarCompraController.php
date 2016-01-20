@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use TuProyecto, DB;
+use TuProyecto, DB, Log;
 
 use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago;
 
@@ -154,9 +154,8 @@ class ConfirmarCompraController extends Controller
                 $purchase->codigo_tipo_pago = $payment->codigo_tipo_pago;
                 $purchase->save();
 
-                DB::rollback();
-                // DB::commit();
-                return redirect()->route('marketplace.compras.confirm.success', TuProyecto::encryptSrcParams([$purchase->codigo_compra]));
+                DB::commit();
+                return redirect()->route( 'marketplace.compras.success', ['purchase' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])] );
             }catch(\Exception $e){
                 DB::rollback();
                 Log::error($e->getMessage());
@@ -183,8 +182,28 @@ class ConfirmarCompraController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function success($id)
+    public function success(Request $request, $id)
     {
-        var_dump('Hola mundo');
+        if (!$request->ajax()) {
+
+            // Decrypt src-params
+            list($codigo_compra) = TuProyecto::decryptSrcParams($id);
+            if(!$codigo_compra || !is_numeric($codigo_compra)) {
+                abort(403);
+            }
+
+            $purchase = Compra::find($codigo_compra);
+            if(!$purchase instanceof Compra) {
+                abort(404);
+            }
+
+            return view('public/marketplace/purchase/success', ['purchase' => $purchase, 
+                // 'product' => $product,
+                // 'shipping' => $shipping,
+                // 'payment' => $payment
+            ]);
+            var_dump('Hola mundo');
+        }
+        abort(404);
     }
 }
