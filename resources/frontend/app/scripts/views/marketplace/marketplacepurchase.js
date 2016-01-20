@@ -41,9 +41,9 @@ app || (app = {});
             this.listenTo( this.model, 'change', this.render );
         	this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
-        	
+
         	this.listenTo( this.purchaseModel, 'request', this.loadSpinner );
-        	this.listenTo( this.purchaseModel, 'sync', this.responseServer );            
+        	this.listenTo( this.purchaseModel, 'sync', this.responseServer );
         },
 
         /*
@@ -54,6 +54,23 @@ app || (app = {});
             attributes.quantity = this.parameters.dataFilter.quantity || 0;
 
             this.$el.html( this.template(attributes) );
+
+            // Initilize attributes
+            this.$fldQuantity = this.$('#quantity-buy');
+
+            // reassign plugins
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+            }
+            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
+                window.initComponent.spinnerTrigger();
+
+                // validate product quantity
+                this.$fldQuantity.spinner('option', 'max', this.model.get('cantidad_producto') );
+
+                // if( parseInt(this.model.get('cantidad_producto')) <= 0 )
+                //     this.$fldQuantity.spinner('option', 'disabled', true );
+            }
 
             return this;
         },
@@ -81,7 +98,7 @@ app || (app = {});
                 listError += '</ul>';
                 text = listError;
             }
-             
+
             var config = {
                 'text': text,
                 'type': type
@@ -112,10 +129,10 @@ app || (app = {});
         */
         onStore: function (e) {
             e.preventDefault();
-            
+
             var data = window.Misc.formToJson( e.target );
             data.codigo_producto = this.model.get('codigo_producto');
-            
+
             this.purchaseModel.save( data, {wait:true} );
         },
    });
