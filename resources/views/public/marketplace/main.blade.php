@@ -6,28 +6,30 @@
 	{{-- Section Products --}}
 	<script type="text/template" id="marketplace-list-tpl">
 		{{-- marketplace trending --}}
-		<div id="content-trending-marketplace">
-			<div class="row">
-				<div class="small-12 columns">
-					<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list">
-						<h6 class="title-block-market bold-header sky-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Destacados</h6>
-						@include('public.noresults')
+		<% if( jQuery.inArray(tab, ['browse', 'createSeller']) !== -1 ) { %>
+			<div id="content-trending-marketplace">
+				<div class="row">
+					<div class="small-12 columns">
+						<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list">
+							<h6 class="title-block-market bold-header sky-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Destacados</h6>
+							@include('public.noresults')
 
-						<ul id='marketplace-product-trending-list' class="small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse">
-							<!-- Render marketplace Trending list -->
-						</ul>
+							<ul id='marketplace-product-trending-list' class="small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse">
+								<!-- Render marketplace Trending list -->
+							</ul>
+						</div>
 					</div>
 				</div>
 			</div>
-		</div>
+		<% } %>
 
 		{{-- submenu navigation marketplace --}}
 		<div id="marketplace-submenu-nav">
 			<div class="row">
 				<div class="small-12 columns">
 					<div id="marketplace-submenu-tabs" class="clearfix">
-						<ul id="marketplace-tabs-filter" class="left tabs-sub-nav tabs-route" data-tab data-tab-init="is_hover:false">
-							<li class="tab-title <%- tab == 'catalogo' ? 'active' : '' %>">
+						<ul id="marketplace-tabs-filter" class="tabs-sub-nav tabs-route" data-tab data-tab-init="is_hover:false">
+							<li class="tab-title <%- tab == 'browse' ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.index')%>" title="Catálogo" aria-controls="catalogo-marketplace">Catálogo</a>
 							</li>
 							<li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
@@ -36,11 +38,9 @@
 							<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.ventas.index')%>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas</a>
 							</li>
-						</ul>
-						<ul class="right links-option-submenu">
-							<li>
-								<a href="<%- Route.route('marketplace.create') %>" class="text-mdi dark-text bold-text link-option-submenu">
-									<i class="mdi mdi-shopping mdi-21 vtop"></i>
+							<li class="tab-title right">
+								<a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
+									<i class="mdi mdi-shopping mdi-18 vtop icon-tab"></i>
 									Crear Producto
 								</a>
 							</li>
@@ -54,6 +54,7 @@
 
 		{{-- marketplace content main --}}
 		<div id="marketplace-content-main">
+			<% if( jQuery.inArray(tab, ['browse', 'createSeller']) !== -1 ) { %>
 			<div id="content-create-seller">
 				<div class="row">
 					<div class="small-12 columns">
@@ -63,6 +64,7 @@
 					</div>
 				</div>
 			</div>
+			<% } %>
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="tabs-content section-content-mentoring">
@@ -118,7 +120,7 @@
 											<!--<div class="wrap-pagination">
 												{{-- Render Pagination--}}
 											</div>-->
-										</div>	
+										</div>
 									</div>
 								</div>
 							</div>
@@ -197,7 +199,7 @@
 							<span class="dark-text bold-text"><%- precio_producto %> </span><em class="light-text">pts.</em>
 						</li>
 						<li class="text-right">
-							<a href="#" class="button tiny sky-blue btn-lowerc btn-shadow radius">Comprar</a>
+							<a href="#" class="button tiny white-skyblue btn-lowerc btn-shadow radius is-hovered">Comprar</a>
 						</li>
 					<% } %>
 				</ul>
@@ -605,7 +607,7 @@
 									<span><%- valor_total_puntos %></span> <span class="light-text text-sm">Puntos</span>
 								</li>
 								<li>
-									<span class="light-text text-sm">Cantidad: 
+									<span class="light-text text-sm">Cantidad:
 										<span class="text-xsm "><%- unidad_producto %></span>
 									</span>
 								</li>
@@ -728,7 +730,7 @@
 									<span><%- valor_total_puntos %></span> <span class="light-text text-sm">Puntos</span>
 								</li>
 								<li>
-									<span class="light-text text-sm">Cantidad: 
+									<span class="light-text text-sm">Cantidad:
 										<span class="text-xsm "><%- unidad_producto %></span>
 									</span>
 								</li>
@@ -907,7 +909,7 @@
 						<div class="small-12 columns">
 							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>" class="img size40">
 							<span class="text-xsm"><%- nombre_producto %></span> <br>
-							<span class="text-xsm"><%- resumen_producto %></span>	
+							<span class="text-xsm"><%- resumen_producto %></span>
 						</div>
 					</div>
 					<div class="row">
@@ -973,16 +975,4 @@
 			</div>
 		</div>
 	</script>
-
-<<<<<<< HEAD
-	<script type="text/template" id="marketplace-purchase-detail-item-tpl">
-		<div class="small-12 columns">
-			<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>" class="img size40">
-			<span class="text-xsm"><%- nombre_producto %></span> <br>
-			<span class="text-xsm"><%- resumen_producto %></span>
-		</div>
-	</script>
-
-=======
->>>>>>> 93e7ead59c80bffcd4a8024e7a419ed8b0191203
 @stop

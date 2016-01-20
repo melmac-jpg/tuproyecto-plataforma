@@ -255,6 +255,19 @@ ul.inline-list-grid {
 					}
 				}
 			}
+
+			&:hover, &:active {
+
+				.is-hovered {
+					&:not(.button):not(button){
+						color: $sky-blue;
+					}
+
+					&button, &.button {
+						@extend .sky-blue;
+					}
+				}
+			}
 		}
 	}
 
