@@ -55,8 +55,6 @@ app || (app = {});
         render: function() {
 
             var attributes = this.model.toJSON();
-            // attributes.type_action = this.parameters['type_action'];
-
             this.$el.html( this.template(attributes) );
             
             if( _.has($.fn, 'foundation') ) {
@@ -133,7 +131,7 @@ app || (app = {});
 
             e.preventDefault();
 
-            app.AppRouter.navigate( Route.route( 'marketplace.compras.evaluacion.create', { purchase: this.model.get('codigo_compra') }), {trigger: true});
+            app.AppRouter.navigate( Route.route( 'marketplace.compras.evaluacion.edit', { evaluacion: this.model.get('codigo_compra') }), {trigger: true});
         },
 
         /**

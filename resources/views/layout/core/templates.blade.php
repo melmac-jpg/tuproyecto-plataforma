@@ -757,7 +757,7 @@
 			</li>
 		<% }else{ %>
 			<li>
-				<a href="#" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">Calificar</a>
+				<a href="#" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc evaluation-sales">Calificar</a>
 			</li>
 		<% }%>
 	<% } %>

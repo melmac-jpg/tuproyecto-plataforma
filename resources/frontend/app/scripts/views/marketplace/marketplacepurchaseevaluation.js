@@ -21,6 +21,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function() {
+
             //Init Attribute
 
             // Events Listener
@@ -36,6 +37,7 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
 
+            console.log('attributes::', attributes);
             this.$el.html( this.template(attributes) );
 
             return this;

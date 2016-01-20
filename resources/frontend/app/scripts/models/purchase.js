@@ -38,7 +38,9 @@ app || (app = {});
             'nombre_proyecto': '',
             'imagen_proyecto': '',
             'imagen_producto': '',
-            'nombre_producto': ''
+            'nombre_producto': '',
+            'resumen_producto': '',
+            'part': ''
         }
     });
 
