@@ -604,21 +604,38 @@
 			<% if( !_.isUndefined(state_product) && !_.isNull(state_product) ){ %>
 				<% if(state_product == 'review'){ %>
 					<li>
-						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-							<i class="mdi mdi-clock "></i><span class="light-text text-md"> Por aprobación</span>
-							<a class="action-friendship right" data-dropdown="drop-opts-review-<%- url_producto %>" aria-controls="drop-opts-review-<%- url_producto %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
-						<% }else { %>
-							<a class="button small sky-blue radius btn-bold btn-shadow btn-lowerc" data-dropdown="drop-opts-review-<%- url_producto %>" aria-controls="drop-opts-review-<%- url_producto %>" data-options="is_hover:true;">
-								 Por aprobación
-								<i class="mdi mdi-chevron-down mdi-21"></i>
+						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'state' ) { %>
+							<a class="action-state-drop text-mdi lighter-text" data-dropdown="drop-opts-review-<%- url_producto %>" aria-controls="drop-opts-review-<%- url_producto %>">
+								<i class="mdi mdi-clock mdi-21 icon-drop icon-left"></i>
+								<span>Por aprobación</span>
+								<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
 							</a>
+						<% }else { %>
+							<div class="row">
+								<div class="mobile-3 columns end">
+									<a class="button xmedium expand sky-blue radius btn-bold btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-review-<%- url_producto %>" aria-controls="drop-opts-review-<%- url_producto %>" data-options="is_hover:true;">Por aprobación</a>
+								</div>
+								<div class="mobile-9 columns">
+									<ul class="inline-list-grid align-top">
+										<li class="has-image">
+											<i class="mdi mdi-clock mdi-42"></i>
+										</li>
+										<li>
+											<span class="dark-text bold-text text-md">Publicación de producto en proceso de aprobación</span>
+											<br/>
+											<span class="text-md">Esta es una vista previa de la publicación de tu producto. Tu publicación estará lista después de un proceso de aprobación.
+											</span>
+										</li>
+									</ul>
+								</div>
+							</div>
 						<% } %>
 						<ul id="drop-opts-review-<%- url_producto %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
-							<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>	
+							<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'state' ) { %>
 								<li>
 									<a href="#" class="edit-product">Editar</a>
 								</li>
-							<% } %>	
+							<% } %>
 							<li>
 								<a href="#" class="cancel-request-product">Cancelar Solicitud</a>
 							</li>
@@ -626,42 +643,74 @@
 					</li>
 				<% }else if(state_product == 'pending'){ %>
 					<li>
-					<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-						<i class="mdi mdi-content-save "></i><span class="light-text text-md"> Guardado </span>
-						<a class="action-friendship right" data-dropdown="drop-opts-pending-<%- url_producto %>" aria-controls="drop-opts-pending-<%- url_producto %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
-					<% }else { %>
-						<a class="button small sky-blue radius btn-bold btn-shadow btn-lowerc" data-dropdown="drop-opts-pending-<%- url_producto %>" aria-controls="drop-opts-pending-<%- url_producto %>" data-options="is_hover:true;">
-							Guardado 
-							<i class="mdi mdi-chevron-down mdi-21"></i>
+					<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'state' ) { %>
+						<a class="action-state-drop text-mdi lighter-text" data-dropdown="drop-opts-pending-<%- url_producto %>" aria-controls="drop-opts-pending-<%- url_producto %>">
+							<i class="mdi mdi-content-save mdi-21 icon-drop icon-left"></i>
+							<span>Guardado</span>
+							<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
 						</a>
-						<ul class="no-bullet">
-							<li>
-								<span class="light-text text-md"> Producto Guardado </span>
-							</li>
-							<li>
-								<span class="light-text text-xsm">Tu producto se encuentra guardado. Cuando creas que tu producto está listo, puedes solicitar la publicación.
-								</span>
-							</li>
-						</ul>
+					<% }else { %>
+						<div class="row">
+							<div class="mobile-3 columns">
+								<a class="button xmedium expand sky-blue radius btn-bold btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-pending-<%- url_producto %>" aria-controls="drop-opts-pending-<%- url_producto %>" data-options="is_hover:true;">Guardado</a>
+							</div>
+							<div class="mobile-9 columns">
+								<ul class="inline-list-grid align-top">
+									<li class="has-image">
+										<i class="mdi mdi-content-save mdi-42"></i>
+									</li>
+									<li>
+										<span class="dark-text bold-text text-md">Producto guardado</span>
+										<br/>
+										<span class="text-md">Tu producto se encuentra guardado. Cuando creas que tu producto está listo, puedes solicitar la publicación.
+										</span>
+									</li>
+								</ul>
+							</div>
+						</div>
 					<% } %>
 						<ul id="drop-opts-pending-<%- url_producto %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
-							<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>	
+							<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'state' ) { %>
 								<li>
 									<a href="#" class="edit-product">Editar</a>
 								</li>
-							<% } %>	
+							<% } %>
 							<li>
 								<a href="#" class="add-request-product">Solicitar Publicación</a>
 							</li>
 						</ul>
 					</li>
-
 				<% }else{ %>
 					<li>
-						<i class="mdi mdi-check "></i><span class="light-text text-md"> Publicado </span>
-						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-							<a href="#" class="button xtiny purple-blue btn-lowerc radius edit-product">Editar</a>
-						<% } %>		
+						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'state' ) { %>
+							<ul class="inline-list-grid align-center no-bullet">
+								<li>
+									<span class="action-state-drop text-mdi lighter-text light-text">
+										<i class="mdi mdi-check mdi-21 icon-drop icon-left"></i>
+										<span>Publicado</span>
+									</span>
+								</li>
+								<li>
+									<a href="#" class="right button tiny white-skyblue btn-shadow btn-lowerc radius edit-product btn-clean-margin">Editar</a>
+								</li>
+							</ul>
+						<% }else { %>
+							<div class="row">
+								<div class="mobile-9 columns">
+									<ul class="inline-list-grid align-top">
+										<li class="has-image">
+											<i class="mdi mdi-check mdi-42"></i>
+										</li>
+										<li>
+											<span class="dark-text bold-text text-md">Producto publicado</span>
+											<br/>
+											<span class="text-md">Puedes editar tu producto. Una vez guardes tus cambios debes solicitar de nuevo su publicación.
+											</span>
+										</li>
+									</ul>
+								</div>
+							</div>
+						<% } %>
 					</li>
 				<% }%>
 			<% } %>
@@ -674,13 +723,13 @@
 <script type="text/template" id="buttons-purchases-tpl">
 	<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
 		<% if(state_purchase == 'pending'){ %>
-			<li>	
+			<li>
 				<a class="button small sky-blue radius btn-bold btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchasepurchase-<%- id %>" data-options="is_hover:true;">
 					 Confirmar Compra
 				</a>
 				<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 					<li> <a href="#" class="cancel-purchase">Cancelar Compra</a></li>
-						
+
 					<li><a href="#" class="confirm-purchase">Compra realizada</a></li>
 				</ul>
 			</li>
@@ -689,19 +738,19 @@
 				<a href="#" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">Calificar</a>
 			</li>
 		<% }%>
-	<% } %>		
+	<% } %>
 </script>
 
 {{-- section Buttons Marketplace Sales --}}
 <script type="text/template" id="buttons-sales-tpl">
 	<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
 		<% if(state_purchase == 'pending'){ %>
-			<li>	
+			<li>
 				<a class="button small sky-blue radius btn-bold btn-shadow btn-lowerc" data-dropdown="drop-opts-sale-<%- id %>" aria-controls="drop-opts-sale-<%- id %>" data-options="is_hover:true;">
 					 Confirmar Venta
 				</a>
 				<ul id="drop-opts-sale-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
-						
+
 					<li><a href="#" class="confirm-sale">Ya entregue el producto</a></li>
 					<li> <a href="#" class="cancel-sale">Cancelar Venta</a></li>
 				</ul>
@@ -711,7 +760,7 @@
 				<a href="#" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">Calificar</a>
 			</li>
 		<% }%>
-	<% } %>		
+	<% } %>
 </script>
 
 {{-- form message contact --}}

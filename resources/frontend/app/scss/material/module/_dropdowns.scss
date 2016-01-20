@@ -240,6 +240,8 @@
 	}
 }
 
+// Sytles for states dropdowns
+// ---------------------------
 .friendship-dropdown {
 
 	@include dropdown-container (
@@ -314,4 +316,31 @@
       left:0!important;
     }
   }
+}
+
+.action-state-drop {
+	text-decoration: none;
+	&:hover {
+		text-decoration: none;
+
+		> span {
+			color: $sky-blue;
+		}
+	}
+
+	.icon-drop {
+		color: $charcoal;
+		vertical-align: middle;
+
+		&.icon-left {
+			margin-right: rem-calc(2);
+		}
+		&.icon-right {
+			margin-left: rem-calc(2);
+		}
+	}
+
+	> span {
+		color: $charcoal;
+	}
 }

@@ -16,7 +16,7 @@ app || (app = {});
             //
         },
         parameters: {
-            dataFilter: ''
+            dataFilter: {}
         },
 
         /**
@@ -108,7 +108,7 @@ app || (app = {});
         loadSpinner: function ( target, xhr, opts ) {
 
             if( Backbone.Collection.prototype.isPrototypeOf(target) ){
-                this.$spinnerPosts.appendTo( this.$postsWrap );
+                this.$spinnerPosts.appendTo( this.$el );
                 window.Misc.setSpinner( this.$spinnerPosts );
             }
         },

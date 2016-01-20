@@ -49,6 +49,7 @@ var app = app || {};
             this.animatedAccordion();
             this.editingForm();
             this.initTabs();
+            this.spinnerTrigger();
 
             $(window).stellar();
         },
@@ -857,7 +858,9 @@ var app = app || {};
             });
         },
 
-        //
+        /**
+        * functionality of editable form
+        */
         editingForm: function () {
 
             $(document).on('dblclick', '.editable-item .field-for-edit > p', function (event) {
@@ -906,8 +909,46 @@ var app = app || {};
                 $('#'+refTab).addClass('active,')
                              .siblings('.content').removeClass('active');
             });
-        }
+        },
 
+        /**
+        * spinner for text fields
+        */
+        spinnerTrigger: function () {
+            var config = {
+                '.spinner-currency' : {
+                    step: 50,
+                    start: 1000,
+                    numberFormat: "C",
+                    culture: 'en-US'
+                },
+                '.spinner-quantity': {
+                    step: 1,
+                    start: 1,
+                    min:0
+                }
+            };
+
+            for (var selector in config) {
+                $(selector).each(function(index, el) {
+                    var $el = $(el);
+
+                    if( !$el.spinner( "instance" ) )
+                        $el.spinner(config[selector]);
+
+                    if( $el.hasClass('no-change') ) {
+
+                        $el.focus(function () {
+                            // $(this).blur();
+                        });
+
+                        $el.on("keydown", function (event) {
+                            event.preventDefault();
+                        });
+                    }
+                });
+            }
+        }
     };
 
     //Init Foundation Plugins
@@ -920,7 +961,8 @@ var app = app || {};
                 'max_char_textarea': /^(.[\n\r]*?){10,}/,
                 'alpha_numeric_esp': /^[\s\wá-źÁ-Ź]+$/,
                 'alpha_dash': /^[a-zA-Z_-]+$/,
-                'alpha_num_dash': /^[a-zA-Z0-9_-]+$/
+                'alpha_num_dash': /^[a-zA-Z0-9_-]+$/,
+                'greater_than_zero': /^([1-9]{1})([0-9]*)$/
             },
             validators: {
                 maxLength: function(el, required, parent) {
