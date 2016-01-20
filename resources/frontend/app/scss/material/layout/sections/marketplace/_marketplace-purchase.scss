@@ -6,8 +6,12 @@
 	#content-purchase-marketplace {
 
 		.panel-purchase-marketplace {
+
+			&.with-title {
+				padding-top: rem-calc(70);
+			}
+
 			padding: {
-				top: rem-calc(70);
 				bottom: rem-calc(30);
 			}
 		}
@@ -34,6 +38,7 @@
 			}
 		}
 
+		// list products purchase
 		ul.list-products-purchase {
 
 			.item-wrap-list {
@@ -63,7 +68,7 @@
 					}
 				}
 
-				input[type="text"], textarea, select {
+				input:not([type="hidden"]), textarea, select {
 					margin: {
 						bottom: 0;
 					}
@@ -72,6 +77,13 @@
 				label.label {
 					margin: 0;
 				}
+			}
+		}
+
+		// submenu of marketplace purchase
+		#purchase-submenu-tabs {
+			margin: {
+				bottom: rem-calc(25);
 			}
 		}
 	}

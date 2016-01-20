@@ -67,7 +67,7 @@
 			<% } %>
 			<div class="row">
 				<div class="small-12 columns">
-					<div class="tabs-content section-content-mentoring">
+					<div class="tabs-content section-content-marketplace">
 						<section class="content <%- $.inArray(tab,['createSeller','browse']) != -1 ? 'active' : '' %>" id="catalogo-marketplace">
 							<div id="content-marketplace-list" class="content-browse-list content-data-list h-hollow-top">
 								@include('public.noresults')
@@ -858,7 +858,7 @@
 														</div>
 														<div class="mobile-7 columns">
 															<div class="content-item-list text-left">
-																<h5 class="title-product-purchase sky-blue-text bold-header"><%- nombre_producto %></h5>
+																<h5 class="title-product-purchase sky-blue-text"><%- nombre_producto %></h5>
 																<p class="text-md lighter-text dark-text"><%- window.Misc.maxLen(resumen_producto, 145) %></p>
 
 																<div class="bottom-item-list no-border">
