@@ -36,6 +36,7 @@ app || (app = {});
             'blog(/:category)': 'getBlogMain',
             'marketplace/compras': 'getMarketPlaceBuyer',
             'marketplace/ventas': 'getMarketPlaceSale',
+            'marketplace/compras/evaluacion/create(?*queryString)': 'getPurchaseEvaluation',
             'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
             'marketplace/compras/shipping/:purchase': 'getPurchaseShipping',
             'marketplace/compras/payment/:purchase': 'getPurchasePayment',
@@ -144,6 +145,7 @@ app || (app = {});
             /*MarketPlace Resources*/
             this.baseMarketPlaceView = new app.BaseMarketPlaceView();
             this.basePurchaseView = new app.BasePurchaseView();
+            this.evaluationPurchaseView = new app.EvaluationPurchaseView();
 
             /*Calendar events Resources*/
             this.calendarEventList = new app.EventList();
@@ -874,6 +876,33 @@ app || (app = {});
             // Render view marketplace base purchase
             this.basePurchaseView.parameters = parameters;
             this.basePurchaseView.render();
+        },
+
+        /**
+        * render marketplace purchase evaluation
+        * show create form evaluation purchase marketplace
+        */
+        getPurchaseEvaluation: function (queryString) {
+
+            console.log('entro route backbone');
+            // var queries = this.parseQueryString(queryString);
+
+            // this.marketPlaceModel = new app.MarketPlaceModel();
+            // this.marketPlaceModel.idAttribute = 'url_producto';
+            // this.marketPlaceModel.set( {'url_producto': queries.product}, {'silent':true} );
+
+            // if ( this.marketPlacePurchaseView instanceof Backbone.View ){
+            //     this.marketPlacePurchaseView.stopListening();
+            //     this.marketPlacePurchaseView.undelegateEvents();
+            // }
+
+            // this.marketPlacePurchaseView = new app.MarketPlacePurchaseView({
+            //     model: this.marketPlaceModel,
+            //     parameters: {
+            //         'dataFilter': queries
+            //     }
+            // });
+            // this.marketPlaceModel.fetch();
         },
 
         /**

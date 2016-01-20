@@ -24,9 +24,18 @@ class EvaluacionCompraController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Request $request)
     {
-        //
+        if(!$request->has('purchase')) {
+            abort(404);  
+        }
+
+        $purchase = Compra::find($request->get('purchase'));
+        if(!$purchase instanceof Compra) {
+            abort(404);  
+        }
+
+        return view('public/marketplace/main');
     }
 
     /**
