@@ -220,31 +220,4 @@ class CompraController extends Controller
     {
         //
     }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function complete($action, $id)
-    {
-        // Decrypt src-params
-        list($codigo_compra) = TuProyecto::decryptSrcParams($id);
-        if(!$codigo_compra || !is_numeric($codigo_compra)) {
-            abort(403);
-        }
-
-        $purchase = Compra::find($codigo_compra);
-        if(!$purchase instanceof Compra) {
-            abort(404);
-        }
-
-        $product = Producto::find($purchase->codigo_producto);
-        if(!$product instanceof Producto) {
-            abort(404);
-        }
-
-        return view('public/marketplace/purchase/purchase', ['action' => $action, 'purchase' => $purchase, 'product' => $product]);
-    }
 }

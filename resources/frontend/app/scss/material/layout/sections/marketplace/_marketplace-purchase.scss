@@ -1,0 +1,78 @@
+// Styles for purchase market
+// --------------------------
+%marketplace-purchase {
+
+	// content main marketplace purchase
+	#content-purchase-marketplace {
+
+		.panel-purchase-marketplace {
+			padding: {
+				top: rem-calc(70);
+				bottom: rem-calc(30);
+			}
+		}
+
+		// icon panel purchase
+		.wrap-icon-confirm-purchase {
+			margin: {
+				bottom: rem-calc(30);
+			}
+
+			.confirm-purchase-circle {
+				@include icon-circle(
+					$font-size: rem-calc(65),
+					$padding: rem-calc(20),
+					$color: $white,
+					$bgcolor: $base
+				);
+			}
+		}
+
+		.description-content {
+			margin: {
+				bottom: rem-calc(30);
+			}
+		}
+
+		ul.list-products-purchase {
+
+			.item-wrap-list {
+				background-color: $vapor;
+
+				.top-item-list, .content-item-list, .bottom-item-list {
+					background-color: inherit;
+				}
+			}
+
+			ul.options-bottom-item {
+				margin: 0;
+				list-style: outside none none;
+				width: 100%;
+
+				> li {
+					width: 100%;
+
+					&:not(:last-of-type) {
+						margin: {
+							bottom: rem-calc(8);
+						}
+					}
+
+					button, .button {
+						margin: 0;
+					}
+				}
+
+				input[type="text"], textarea, select {
+					margin: {
+						bottom: 0;
+					}
+				}
+
+				label.label {
+					margin: 0;
+				}
+			}
+		}
+	}
+}
