@@ -60,7 +60,7 @@ class Compra extends Model
    	{
    		$buys = [];
 		$query = Compra::query();
-		$query->select('compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','imagen_usuario','nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','telefono_usuario','movil_usuario','correo_electronico','nombre_ciudad','nombre_pais','nombre_proyecto','imagen_proyecto','imagen_producto','nombre_producto','valor_total_puntos','compra.codigo_tipo_pago','compra.codigo_tipo_envio','unidad_producto',
+		$query->select('compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','imagen_usuario','nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','telefono_usuario','movil_usuario','correo_electronico','nombre_ciudad','nombre_pais','nombre_proyecto','imagen_proyecto','imagen_producto','nombre_producto','valor_total_puntos','nombre_tipo_pago','nombre_tipo_envio','unidad_producto',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')));
 
 		$query->join('core.estado', 'compra.codigo_estado', '=', 'estado.codigo_estado');
@@ -125,8 +125,8 @@ class Compra extends Model
 		$object->valor_total_puntos = $post->valor_total_puntos;
 		$object->fecha_compra = $post->fecha_compra;
 		$object->hora_compra = $post->hora_compra;
-		$object->codigo_tipo_pago = $post->codigo_tipo_pago;
-		$object->codigo_tipo_envio = $post->codigo_tipo_envio;
+		$object->nombre_tipo_pago = $post->nombre_tipo_pago;
+		$object->nombre_tipo_envio = $post->nombre_tipo_envio;
 		$object->unidad_producto = $post->unidad_producto;
 
 		$object->nombre_usuario = $post->nombre_usuario;
