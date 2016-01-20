@@ -24,24 +24,18 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts){
-            _.bindAll(this, 'onLoadMore');
 
             // extends parameters
             if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = $.extend({},this.parameters, opts.parameters);
 
             //Init Attributes
-            this.pageOld = this.collection.state.currentPage;
 
             // Events Listeners
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
             this.listenTo( this.collection, 'request', this.loadSpinner);
             this.listenTo( this.collection, 'sync', this.responseServer);
-            this.on('getdata', this.getFirstData);
-
-            $( window ).off("scroll");
-            $( window ).on("scroll", this.onLoadMore);
         },
 
         /*
@@ -53,35 +47,34 @@ app || (app = {});
                 _this = this;
 
             // initialize reference
+
+            this.$wrapPagination = this.$('.wrap-pagination');
             this.$postsWrap = this.$('#my-buy-list');
             this.$noResults = this.$('.no-results-filter');
             this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
 
+            // set paginations
+
+            this.$wrapPagination.each(function(index, el) {
+
+                var pagination = new app.Paginator({
+                    className: 'right pagination inner-title-section',
+                    collection: _this.collection,
+                    attributes: {
+                        data: _this.parameters.dataFilter
+                    }
+                });
+                $(el).html( pagination.render().el );
+            });    
+
             if( this.collection.length )
                 this.$noResults.css('display', 'none');
+
+            return this;
         },
 
         /**
-        * get reset data
-        * @param dataFilter Object
-        * @param replace Boolean
-        */
-        getFirstData: function  (dataFilter, replace) {
-
-            dataFilter || (dataFilter = {});
-            replace || (replace = false);
-
-            if(replace) {
-                this.parameters.dataFilter = dataFilter;
-            }else{
-                _.extend( this.parameters.dataFilter, dataFilter );
-            }
-
-            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
-        },
-
-        /**
-        * Render view comment by model
+        * Render view purchase by model
         * @param Object purchaseModel Model instance
         */
         addOne: function (purchaseModel) {
@@ -90,7 +83,6 @@ app || (app = {});
             model: purchaseModel,
             attributes: this.dataFilter
             });
-
             this.$postsWrap.append( view.render().el );
         },
 
@@ -133,34 +125,6 @@ app || (app = {});
             });
 
             window.Misc.removeSpinner({'wrap': this.$postsWrap})
-        },
-
-
-        /**
-        * load more posts
-        */
-        onLoadMore: function (e) {
-
-            e.preventDefault();
-            var _this = this;
-
-            var scrollHeight = $(document).height();
-            var scrollPosition = $(window).height() + $(window).scrollTop();
-
-            if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
-
-                // when scroll to bottom of the page
-                if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
-
-                    this.collection.getNextPage({
-                        data: this.dataFilter,
-                        wait: true,
-                        success: function (collection) {
-                            _this.pageOld = collection.state.currentPage;
-                        }
-                    });
-                }
-            }
         }
    });
 

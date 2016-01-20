@@ -45,8 +45,6 @@ app || (app = {});
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
 
             // Instance of Buttons Actions Product
-            this.marketPlaceModel = new app.MarketPlaceModel();
-
             this.$buttonsActions = this.$('#buttons-marketplace-product-action');
             this.modelProduct = this.model.clone();
             this.buttonsMarketPlace = new app.MarketPlaceProductActionsView({

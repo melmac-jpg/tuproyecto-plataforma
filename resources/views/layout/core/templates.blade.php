@@ -691,7 +691,7 @@
 									</span>
 								</li>
 								<li>
-									<a href="#" class="right button xsmall white-skyblue btn-shadow btn-lowerc radius edit-product btn-clean-margin">Editar</a>
+									<a href="#" class="right button tiny white-skyblue btn-shadow btn-lowerc radius edit-product btn-clean-margin">Editar</a>
 								</li>
 							</ul>
 						<% }else { %>
@@ -718,6 +718,50 @@
 	@endif
 </script>
 
+
+{{-- section Buttons Marketplace Purchases --}}
+<script type="text/template" id="buttons-purchases-tpl">
+	<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
+		<% if(state_purchase == 'pending'){ %>
+			<li>
+				<a class="button small sky-blue radius btn-bold btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchasepurchase-<%- id %>" data-options="is_hover:true;">
+					 Confirmar Compra
+				</a>
+				<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+					<li> <a href="#" class="cancel-purchase">Cancelar Compra</a></li>
+
+					<li><a href="#" class="confirm-purchase">Compra realizada</a></li>
+				</ul>
+			</li>
+		<% }else{ %>
+			<li>
+				<a href="#" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">Calificar</a>
+			</li>
+		<% }%>
+	<% } %>
+</script>
+
+{{-- section Buttons Marketplace Sales --}}
+<script type="text/template" id="buttons-sales-tpl">
+	<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
+		<% if(state_purchase == 'pending'){ %>
+			<li>
+				<a class="button small sky-blue radius btn-bold btn-shadow btn-lowerc" data-dropdown="drop-opts-sale-<%- id %>" aria-controls="drop-opts-sale-<%- id %>" data-options="is_hover:true;">
+					 Confirmar Venta
+				</a>
+				<ul id="drop-opts-sale-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+
+					<li><a href="#" class="confirm-sale">Ya entregue el producto</a></li>
+					<li> <a href="#" class="cancel-sale">Cancelar Venta</a></li>
+				</ul>
+			</li>
+		<% }else{ %>
+			<li>
+				<a href="#" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">Calificar</a>
+			</li>
+		<% }%>
+	<% } %>
+</script>
 
 {{-- form message contact --}}
 <script type="text/template" id="user-message-contact-tpl">

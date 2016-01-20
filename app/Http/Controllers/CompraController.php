@@ -29,7 +29,7 @@ class CompraController extends Controller
     public function index(Request $request)
     {
         if($request->ajax()) {
-            return response()->json(Compra::getBuyProducts());
+            return response()->json(Compra::getProductsUser(Compra::getTypeUser('buyer')));
         }
 
         return view('public/marketplace/main');
@@ -92,30 +92,22 @@ class CompraController extends Controller
                         return response()->json([ 'success' => false, 'errors' => Lang::get('purchase.units.insufficient', ['units' => $product->cantidad_producto]) ]); 
                     }
                 }
-
+                
                 DB::beginTransaction();
-                try {
-                    $unidades_producto = intval($request->get('unidades'));
-                    $valor_total = $product->precio_producto * $unidades_producto;
-                    
+                try {                    
                     // Purchase
-                    $purchase->codigo_estado = Estado::getState('pending');
+                    $purchase->codigo_producto = $product->codigo_producto;
+                    if($class->manejo_unidades) {
+                        $purchase->unidad_producto = intval($request->get('unidades'));
+                    }
+                    $purchase->valor_total_compra = $product->precio_producto;
                     $purchase->codigo_usuario = Auth::user()->codigo_usuario;
                     $purchase->seg_codigo_usuario = $product->codigo_usuario;
-                    $purchase->valor_total_compra = $valor_total;
+                    $purchase->codigo_estado = Estado::getState('pending');
                     $purchase->fecha_compra = date('Y-m-d');
                     $purchase->hora_compra = date('H:i:s');
                     $purchase->save();
-
-                    // Detail
-                    $detail = new DetalleCompra;
-                    $detail->codigo_compra = $purchase->codigo_compra;
-                    $detail->codigo_estado = Estado::getState('active');
-                    $detail->codigo_producto = $product->codigo_producto;
-                    $detail->precio_compra_producto = $product->precio_producto;
-                    $detail->unidades_detalle_compra = $unidades_producto;
-                    $detail->save();                    
-                            
+                                               
                     // Commit Transaction
                     DB::commit();
                     return response()->json(['success' => true, 'codigo_compra' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]);
@@ -161,7 +153,48 @@ class CompraController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        if ($request->ajax()) {
+
+            // Decrypt src-params
+            list($codigo_compra) = TuProyecto::decryptSrcParams($request->input('codigo_compra'));
+            if(!$codigo_compra || !is_numeric($codigo_compra)) {
+                App::abort(403);
+            }
+
+            $purchase = Compra::find($codigo_compra);
+            if(!$purchase instanceof Compra) {
+                abort(404);
+            }
+
+            DB::beginTransaction();
+            try {
+
+                $state_purchase = null;
+                switch ($request->input('state_purchase')) {
+                    case 'pending':
+                        if($request->has('cancel_purchase') || $request->has('cancel_sale')){
+                            $purchase->codigo_estado = Estado::getState('cancelled');
+                            $state_purchase = 'cancelled';
+                        }
+                        if($request->has('confirmed_purchase') || $request->has('confirmed_sale') ){
+                            $purchase->codigo_estado = Estado::getState('confirmed');
+                            $state_purchase = 'confirmed';
+                        }
+                    break;
+                }
+                $purchase->save();
+
+                // Commit Transaction
+                DB::commit();
+                return response()->json(['success' => false, 'state_purchase' => $state_purchase]);
+
+            }catch(\Exception $e){
+                DB::rollback();
+                Log::error($e->getMessage());
+                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+            }
+        }
+        abort(404);
     }
 
     /**

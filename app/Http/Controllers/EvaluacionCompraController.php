@@ -7,42 +7,16 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Auth, Lang, Log, DB, TuProyecto;
-
-use App\DetalleCompra, App\Compra;
-
-class DetalleCompraController extends Controller
+class EvaluacionCompraController extends Controller
 {
-    /**
-     * Instantiate a new DetalleCompraController instance.
-     */
-    public function __construct()
-    {
-        $this->middleware('auth');
-    }
-
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Request $request)
+    public function index()
     {
-        if($request->ajax()){
-            if($request->has('purchase')) {
-
-                list($codigo_compra) = TuProyecto::decryptSrcParams($request->input('purchase'));
-                if(!$codigo_compra || !is_numeric($codigo_compra)) {
-                    abort(403);
-                }
-                $buy = Compra::find($codigo_compra);
-                if(!$buy instanceof Compra) {
-                    abort(404);
-                }
-                return response()->json(DetalleCompra::getDetailProducts($buy->codigo_compra));
-            }
-        }
-        abort(404); 
+        //
     }
 
     /**

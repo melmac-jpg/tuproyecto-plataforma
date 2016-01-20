@@ -30,7 +30,7 @@ app || (app = {});
 
             // Init Attributes
             this.purchaseConfirmModel = new app.PurchaseConfirmModel();
-
+            
             var _this = this;
             this.render = _.wrap(this.render, function(render) {
 
@@ -135,7 +135,8 @@ app || (app = {});
                 	dataFilter: { purchase: this.parameters.purchase }
             	}
             });
-            this.marketplacePurchaseShippingView.render();
+            this.purchaseConfirmModel.set({ 'codigo_compra': this.parameters.purchase }, {'silent':true});
+           	this.purchaseConfirmModel.fetch();
         },
 
         /**
@@ -149,11 +150,13 @@ app || (app = {});
             }
 
             this.marketplacePurchasePaymentView = new app.MarketplacePurchasePaymentView({
+            	model: this.purchaseConfirmModel,
             	parameters: {
                 	dataFilter: { purchase: this.parameters.purchase }
             	}
             });
-            this.marketplacePurchasePaymentView.render();
+            this.purchaseConfirmModel.set({ 'codigo_compra': this.parameters.purchase }, {'silent':true});
+           	this.purchaseConfirmModel.fetch();
         },
 
         /**
@@ -167,11 +170,13 @@ app || (app = {});
             }
 
             this.marketplacePurchaseConfirmView = new app.MarketplacePurchaseConfirmView({
+            	model: this.purchaseConfirmModel,
             	parameters: {
                 	dataFilter: { purchase: this.parameters.purchase }
             	}
             });
-            this.marketplacePurchaseConfirmView.render();
+            this.purchaseConfirmModel.set({ 'codigo_compra': this.parameters.purchase }, {'silent':true});
+           	this.purchaseConfirmModel.fetch();
         }
     });
 

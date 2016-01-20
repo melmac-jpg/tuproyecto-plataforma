@@ -1,5 +1,5 @@
 /**
-* Class PurchaseDetailList extends of Backbone Collection
+* Class SalesList extends of Backbone Collection
 * @author TuProyecto || Desarrolladora : @xindykatalina
 * @link http://TuProyecto.com
 */
@@ -9,13 +9,13 @@ app || (app = {});
 
 (function (window, document, undefined) {
 
-    app.PurchaseDetailList = Backbone.PageableCollection.extend({
+    app.SalesList = Backbone.PageableCollection.extend({
 
         mode: 'server',
         url: function (){
-           return window.Misc.urlFull( Route.route('marketplace.compras.detalle.index') );
+           return window.Misc.urlFull( Route.route('marketplace.ventas.index') );
         },
-        model: app.PurchaseDetailModel,
+        model: app.PurchaseModel,
 
         state: {
             firstPage: 0,
