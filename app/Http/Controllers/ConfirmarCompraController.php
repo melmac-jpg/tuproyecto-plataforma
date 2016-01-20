@@ -92,6 +92,11 @@ class ConfirmarCompraController extends Controller
             abort(404);
         }
 
+        $shipping = TipoEnvio::find($purchase->codigo_producto);
+        if(!$shipping instanceof Producto) {
+            abort(404);
+        }
+
         return view('public/marketplace/purchase/purchase', ['action' => 'confirm', 'purchase' => $purchase, 'product' => $product]);
     }
 
