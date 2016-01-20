@@ -97,7 +97,7 @@ app || (app = {});
                         if(!_.isUndefined(re.success)) {
 	                        if( re.success ){
 	                            // rediret continue purchase shipping
-                                app.AppRouter.navigate( Route.route( 'marketplace.compras.complete', { action: 'shipping', compra: re.codigo_compra }), {trigger: true} );
+                                window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.complete', { action: 'shipping', compra: re.codigo_compra })) );
                                 return;
 	                        }
 	                   		window.Misc.showAlertBox( conf );

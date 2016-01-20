@@ -37,9 +37,6 @@ app || (app = {});
             'marketplace/compras': 'getMarketPlaceBuyer',
             'marketplace/ventas': 'getMarketPlaceSale',
             'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
-            'marketplace/compras/shipping/:purchase': 'getPurchaseShipping',
-            'marketplace/compras/payment/:purchase': 'getPurchasePayment',
-            'marketplace/compras/confirm/:purchase': 'getPurchaseConfirm',
             'marketplace/ventas/create': 'getMarketPlaceSeller',
             'marketplace/create': 'getMarketPlaceCreateProduct',
             'marketplace/:product': 'getMarketPlaceProduct',
@@ -143,7 +140,6 @@ app || (app = {});
 
             /*MarketPlace Resources*/
             this.baseMarketPlaceView = new app.BaseMarketPlaceView();
-            this.basePurchaseView = new app.BasePurchaseView();
 
             /*Calendar events Resources*/
             this.calendarEventList = new app.EventList();
@@ -832,48 +828,6 @@ app || (app = {});
                 }
             });
             this.marketPlaceModel.fetch();
-        },
-
-        /**
-        * render marketplace purchase shipping
-        */
-        getPurchaseShipping: function (purchase) {            
-            var parameters = {
-                tab: 'shipping',
-                purchase: purchase            
-            };
-
-            // Render view marketplace base purchase
-            this.basePurchaseView.parameters = parameters;
-            this.basePurchaseView.render();
-        },
-
-        /**
-        * render marketplace purchase payment
-        */
-        getPurchasePayment: function (purchase) {            
-            var parameters = {
-                tab: 'payment',
-                purchase: purchase            
-            };
-
-            // Render view marketplace base purchase
-            this.basePurchaseView.parameters = parameters;
-            this.basePurchaseView.render();
-        },
-
-        /**
-        * render marketplace purchase confirm
-        */
-        getPurchaseConfirm: function (purchase) {            
-            var parameters = {
-                tab: 'confirm',
-                purchase: purchase            
-            };
-
-            // Render view marketplace base purchase
-            this.basePurchaseView.parameters = parameters;
-            this.basePurchaseView.render();
         },
 
         /**
