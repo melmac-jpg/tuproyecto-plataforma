@@ -1,6 +1,6 @@
 <div class="small-12 columns">
 	<div class="row">
-		{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-purchase-shipping'] ) !!}
+		{!! Form::open(['route' => ['marketplace.compras.confirm.update', TuProyecto::encryptSrcParams([$purchase->codigo_compra])], 'method' => 'put', 'data-abide' => '', 'id' => 'form-purchase-confirm' ]) !!}
 			<div class="row">
 				<div class="small-12 columns text-center">
 					<span>Revisa y confirma</span>

@@ -1,6 +1,6 @@
 <div class="small-12 columns">
 	<div class="row">
-		{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-purchase-shipping'] ) !!}
+		{!! Form::open(['route' => ['marketplace.compras.payment.update', TuProyecto::encryptSrcParams([$purchase->codigo_compra])], 'method' => 'put', 'data-abide' => '', 'id' => 'form-purchase-payment' ]) !!}
 			<div class="row">
 				<div class="small-12 columns text-center">
 					<span>Medios de pago</span>
@@ -10,7 +10,7 @@
 			@foreach(App\TipoPago::getTypes() as $type)
 				<div class="row">
 					<div class="small-12 medium-6 medium-centered columns">
-						<input name="shipping-type" type="radio" value="{{ $type->codigo_tipo_pago }}" checked="checked">
+						<input name="payment-type" type="radio" value="{{ $type->codigo_tipo_pago }}" {{ session("payment_$purchase->codigo_compra") == $type->codigo_tipo_pago ? 'checked' : ''  }}>
 						<span class="text-xsm">{{ $type->nombre_tipo_pago }} {{ $type->descripcion_tipo_pago ? : '' }}</span>
 					</div>
 				</div>

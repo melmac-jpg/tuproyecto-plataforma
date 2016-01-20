@@ -8,13 +8,13 @@
 				<div id="marketplace-submenu-tabs">
 					<ul id="marketplace-tabs-filter" class="tabs-sub-nav tabs-route" data-tab data-tab-init="is_hover:false">
 						<li class="tab-title payment {{ in_array($action, ['shipping','payment','confirm']) ? 'active' : '' }}">
-							<a href="{{ route('marketplace.compras.complete', ['action' => 'shipping', 'compra' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]) }}" title="Envío" aria-controls="shipping-purchase">Envío</a>
+							<a href="{{ route('marketplace.compras.shipping.edit', ['shipping' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]) }}" title="Envío" aria-controls="shipping-purchase">Envío</a>
 						</li>
 						<li class="tab-title {{ in_array($action, ['payment','confirm']) ? 'active' : '' }}">
-							<a href="{{ route('marketplace.compras.complete', ['action' => 'payment', 'compra' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]) }}" title="Pago" aria-controls="payment-purchase">Pago</a>
+							<a href="{{ route('marketplace.compras.payment.edit', ['payment' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]) }}" title="Pago" aria-controls="payment-purchase">Pago</a>
 						</li>
 						<li class="tab-title {{ in_array($action, ['confirm']) ? 'active' : '' }}">
-							<a href="{{ route('marketplace.compras.complete', ['action' => 'confirm', 'compra' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]) }}" title="Revisa y confirma" aria-controls="confirm-purchase">Revisa y confirma</a>
+							<a href="{{ route('marketplace.compras.confirm.edit', ['confirm' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]) }}" title="Revisa y confirma" aria-controls="confirm-purchase">Revisa y confirma</a>
 						</li>
 					</ul>
 				</div>
