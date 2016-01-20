@@ -128,9 +128,22 @@ class CompraController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Request $request, $id)
     {
-        //
+        if ($request->ajax()) {
+            // Decrypt id
+            list($codigo_compra) = TuProyecto::decryptSrcParams( $id);
+            if(!$codigo_compra || !is_numeric($codigo_compra)) {
+                abort(403);
+            }
+
+            $purchase = Compra::getPurchase($codigo_compra);
+            if(!$purchase instanceof Compra) {
+                abort(404);  
+            }
+            return response()->json(Compra::buildProductUser($purchase));
+        } 
+        abort(404);
     }
 
     /**

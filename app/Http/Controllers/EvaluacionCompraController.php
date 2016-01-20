@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use TuProyecto;
+use TuProyecto, Auth;
 
 use App\Compra;
 
@@ -21,6 +21,7 @@ class EvaluacionCompraController extends Controller
     {
         $this->middleware('auth');
     }
+
     /**
      * Display a listing of the resource.
      *
@@ -28,7 +29,7 @@ class EvaluacionCompraController extends Controller
      */
     public function index()
     {
-        //
+        return view('public/marketplace/main');
     }
 
     /**
@@ -36,24 +37,9 @@ class EvaluacionCompraController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create(Request $request)
+    public function create()
     {
-        if(!$request->has('purchase')) {
-            abort(404);  
-        }
-
-        // Decrypt id
-        list($codigo_compra) = TuProyecto::decryptSrcParams($request->get('purchase'));
-        if(!$codigo_compra || !is_numeric($codigo_compra)) {
-            abort(403);
-        }
-
-        $purchase = Compra::find($codigo_compra);
-        if(!$purchase instanceof Compra) {
-            abort(404);  
-        }
-
-        return view('public/marketplace/main');
+        //
     }
 
     /**
@@ -86,7 +72,22 @@ class EvaluacionCompraController extends Controller
      */
     public function edit($id)
     {
-        //
+        // Decrypt src-params
+        list($codigo_compra) = TuProyecto::decryptSrcParams($id);
+        if(!$codigo_compra || !is_numeric($codigo_compra)) {
+            abort(403);
+        }
+
+        $purchase = Compra::find($codigo_compra);
+        if(!$purchase instanceof Compra) {
+            abort(404);
+        }
+
+        if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario, $purchase->seg_codigo_usuario]) ){
+            abort(404);
+        }
+
+        return view('public/marketplace/main');
     }
 
     /**
@@ -96,9 +97,9 @@ class EvaluacionCompraController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update($id)
     {
-        //
+        // 
     }
 
     /**

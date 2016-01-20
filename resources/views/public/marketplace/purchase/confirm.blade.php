@@ -14,6 +14,16 @@
 				</div>
 			</div>
 			<div class="row">
+				<div class="small-12 columns">
+					<span class="text-xsm">{{ $shipping->nombre_tipo_envio }} {{ $shipping->descripcion_tipo_envio ? : '' }}</span>
+				</div>
+			</div>
+			<div class="row">
+				<div class="small-12 columns">
+					<span class="text-xsm">{{ $payment->nombre_tipo_pago }} {{ $payment->descripcion_tipo_pago ? : '' }}</span>
+				</div>
+			</div>
+			<div class="row">
 				<div class="small-12 medium-6 medium-centered columns">
 					{!! Form::submit('Confirmar', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
 				</div>

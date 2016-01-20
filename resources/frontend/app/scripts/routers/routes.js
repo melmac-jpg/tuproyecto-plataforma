@@ -36,7 +36,8 @@ app || (app = {});
             'blog(/:category)': 'getBlogMain',
             'marketplace/compras': 'getMarketPlaceBuyer',
             'marketplace/ventas': 'getMarketPlaceSale',
-            'marketplace/compras/evaluacion/create(?*queryString)': 'getPurchaseEvaluation',
+            'marketplace/compras/evaluacion/:evaluacion/edit': 'getPurchaseEvaluation',
+            'marketplace/ventas/evaluacion/:evaluacion/edit': 'getPurchaseEvaluation',
             'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
             'marketplace/ventas/create': 'getMarketPlaceSeller',
             'marketplace/create': 'getMarketPlaceCreateProduct',
@@ -835,26 +836,19 @@ app || (app = {});
         * render marketplace purchase evaluation
         * show create form evaluation purchase marketplace
         */
-        getPurchaseEvaluation: function (queryString) {
+        getPurchaseEvaluation: function (purchase) {
 
-            console.log('getPurchaseEvaluation');
-            // var queries = this.parseQueryString(queryString);
+            this.purchaseModel = new app.PurchaseModel();
+            this.purchaseModel.set( {'codigo_compra': purchase}, {'silent':true} );
 
-            // this.purchaseModel = new app.PurchaseModel();
-            // this.purchaseModel.set({'codigo_compra': queries.purchase }, {'silent':true});
+            if ( this.purchaseEvaluationView instanceof Backbone.View ){
+                this.purchaseEvaluationView.stopListening();
+                this.purchaseEvaluationView.undelegateEvents();
+            }
 
-            // if ( this.purchaseEvaluationView instanceof Backbone.View ){
-            //     this.purchaseEvaluationView.stopListening();
-            //     this.purchaseEvaluationView.undelegateEvents();
-            // }
+            this.purchaseEvaluationView = new app.MarketPlacePurchaseEvaluationView({model: this.purchaseModel});
 
-            // this.purchaseEvaluationView = new app.MarketPlacePurchaseEvaluationView({
-            //     model: this.purchaseModel,
-            //     parameters: {
-            //        // 
-            //     }
-            // });
-            // this.purchaseModel.fetch();
+            this.purchaseModel.fetch();
         },
 
         /**

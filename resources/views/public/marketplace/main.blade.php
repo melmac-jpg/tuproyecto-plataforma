@@ -910,7 +910,35 @@
 	</script>
 
 	<script type="text/template" id="marketplace-purchase-evaluation-tpl">
-		<p>Bienvenido al formato de evaluación</p>
+		<div class="row">
+			<div class="small-12 columns">
+				<div class="content-contacts-list">
+					<div class="panel-info with-title ">
+						<h5 class="title-panel text-left">
+							<span class="field-text">Calificación de la Compra</span>
+						</h5>
+						<div class="row">
+							<div class="small-6 columns">
+								<div class="product-img-main">
+									<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>"  title="<%- nombre_producto %>" />
+								</div>
+							</div>
+							<div class="small-6 columns">
+								<div class="info-product-detail">
+									<h3 class="title-detail-product-main lighter-text sky-blue"><%- nombre_producto %></h3>
+									<p class="dark-text"><%- resumen_producto %></p>
+									<ul class="product-detail-features no-bullet">
+										<li>
+											<span class="dark-text bold-text text-xlg">$<%- valor_total_compra %>  / <%- valor_total_puntos %> </span><em class="light-text"> Puntos</em>
+										</li>
+									</ul>	
+								</div>
+							</div>
+						</div>				
+					</div>
+				</div>
+			</div>
+		</div>
 	</script>
 
 @stop

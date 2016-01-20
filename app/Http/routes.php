@@ -336,19 +336,25 @@ Route::resource('calendario', 'CalendarioController', ['only' => ['index']]);
 */
 Route::group(['prefix' => 'marketplace'], function()
 {
-	Route::resource('ventas', 'VendedorController', ['only' => ['index','create','store']]);
 	Route::resource('discusion', 'DiscusionProductoController', ['only' => ['index','store','destroy']]);
+
+	//Prefix Seller
+	Route::group(['prefix' => 'ventas'], function() 
+	{
+		Route::resource('evaluacion', 'EvaluacionCompraController', ['only' => ['index', 'edit']]);
+	});
+	Route::resource('ventas', 'VendedorController', ['only' => ['index','create','store']]);
 	
-	//Prefix Comprador
+	//Prefix Purchaser
 	Route::group(['prefix' => 'compras'], function() 
 	{
-		Route::resource('evaluacion', 'EvaluacionCompraController', ['only' => ['index', 'create']]);
-		
+		Route::resource('evaluacion', 'EvaluacionCompraController', ['only' => ['index', 'edit']]);
 		Route::resource('shipping', 'EnvioCompraController', ['only' => ['edit', 'update']]);
 		Route::resource('payment', 'PagoCompraController', ['only' => ['edit', 'update']]);
 		Route::resource('confirm', 'ConfirmarCompraController', ['only' => ['edit', 'update']]);
+		Route::get('success/{purchase}', ['as' => 'marketplace.compras.success', 'uses' => 'ConfirmarCompraController@success']);
 	});
-	Route::resource('compras', 'CompraController', ['only' => ['index', 'create', 'store', 'update']]);
+	Route::resource('compras', 'CompraController', ['only' => ['index', 'create', 'store', 'update', 'show']]);
 });
 Route::resource('marketplace', 'ProductoController', ['only' => ['index','create','store','show','update','destroy']]);
 
