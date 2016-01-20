@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto, DB, Log;
 
-use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago;
+use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago, App\Usuario;
 
 class ConfirmarCompraController extends Controller
 {
@@ -197,12 +197,15 @@ class ConfirmarCompraController extends Controller
                 abort(404);
             }
 
-            return view('public/marketplace/purchase/success', ['purchase' => $purchase, 
-                // 'product' => $product,
-                // 'shipping' => $shipping,
-                // 'payment' => $payment
+            $seller = Usuario::find($purchase->seg_codigo_usuario);
+            if(!$seller instanceof Usuario) {
+                abort(404);
+            }
+
+            return view('public/marketplace/purchase/success', [
+                'purchase' => $purchase, 
+                'seller' => $seller
             ]);
-            var_dump('Hola mundo');
         }
         abort(404);
     }
