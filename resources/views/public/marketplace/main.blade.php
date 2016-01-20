@@ -554,7 +554,7 @@
 				<div class="small-12 columns">
 					<ul class="inline-list-grid network-user-card align-top">
 						<li class="has-image">
-							<img src="<%- imagen_proyecto ? imagen_proyecto : window._tp.thumbs.avatar() %>" alt="<%- nombre_proyecto %>" class="img size45">
+							<img src="<%- imagen_proyecto ? imagen_proyecto : 'http://static.tuproyecto.com/images/svg/no-image.svg' %>" alt="<%- nombre_proyecto %>"  title="<%- nombre_proyecto %>" class="img size45" />
 						</li>
 						<li>
 							<ul class="no-bullet">
@@ -603,22 +603,51 @@
 					<hr>
 					<ul class="inline-list-grid network-user-card align-top">
 						<li class="has-image">
-							<img src="<%- imagen_producto ? imagen_producto : window._tp.thumbs.avatar() %>" alt="<%- nombre_producto %>" class="img size45">
+							<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" class="img size45">
 						</li>
 						<li>
 							<ul class="no-bullet">
 								<li>
 									<span class="name-user text-md"><%- nombre_producto %></span>
 								</li>
+								<li>
+									<span><%- valor_total_compra %></span><span class="vertical-separator">&VerticalSeparator;</span>
+									<span><%- valor_total_puntos %></span> <span class="light-text text-sm">Puntos</span>
+								</li>
+								<li>
+									<span class="light-text text-sm">Cantidad: 
+										<span class="text-xsm "><%- unidad_producto %></span>
+									</span>
+								</li>
 							</ul>
 						</li>
 						<li>
 							<ul class="no-bullet">
 								<li>
-									<span class="light-text text-sm">Fecha</span>
+									<i class="mdi mdi-calendar"></i> <span class="light-text text-sm">Fecha de compra</span>
 								</li>
 								<li>
 									<span class="light-text text-sm"><%- fecha_compra %></span>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li>
+									<i class="mdi mdi-cash-multiple"></i> <span class="light-text text-sm">Pago</span>
+								</li>
+								<li>
+									<span class="light-text text-sm"><%- nombre_tipo_pago %></span>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li>
+									<i class="mdi mdi-package-variant"></i> <span class="light-text text-sm">Envio</span>
+								</li>
+								<li>
+									<span class="light-text text-sm"><%- nombre_tipo_envio %></span>
 								</li>
 							</ul>
 						</li>
@@ -634,7 +663,6 @@
 								</ul>
 							</div>
 						</li>
-
 					</ul>
 				</div>
 			</div>
@@ -649,10 +677,21 @@
 				<div class="small-12 columns">
 					<ul class="inline-list-grid network-user-card align-top">
 						<li class="has-image">
+							<img src="<%- imagen_proyecto ? imagen_proyecto : 'http://static.tuproyecto.com/images/svg/no-image.svg' %>" alt="<%- nombre_proyecto %>"  title="<%- nombre_proyecto %>" class="img size45" />
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li>
+									<span class="name-user text-md"><%- nombre_proyecto %></span>
+								</li>
+							</ul>
+						</li>
+						<li class="has-image">
 							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" class="rounded-img size45">
 						</li>
 						<li>
 							<ul class="no-bullet">
+
 								<li>
 									<span class="name-user text-md"><%- [nombre_usuario, primer_apellido, segundo_apellido].join(' ') %></span>
 								</li>
@@ -675,31 +714,63 @@
 						</li>
 						<li>
 							<ul class="no-bullet">
-								<li> 
-									<span class="light-text text-sm">Fecha</span>
+								<li>
+									<span class="light-text text-sm">Numero de Compra</span>
 								</li>
-								<li> 
+								<li>
+									<span class="light-text text-sm"><%- id %></span>
+								</li>
+							</ul>
+						</li>
+					</ul>
+					<hr>
+					<ul class="inline-list-grid network-user-card align-top">
+						<li class="has-image">
+							<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" class="img size45">
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li>
+									<span class="name-user text-md"><%- nombre_producto %></span>
+								</li>
+								<li>
+									<span><%- valor_total_compra %></span><span class="vertical-separator">&VerticalSeparator;</span>
+									<span><%- valor_total_puntos %></span> <span class="light-text text-sm">Puntos</span>
+								</li>
+								<li>
+									<span class="light-text text-sm">Cantidad: 
+										<span class="text-xsm "><%- unidad_producto %></span>
+									</span>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li>
+									<i class="mdi mdi-calendar"></i> <span class="light-text text-sm">Fecha de compra</span>
+								</li>
+								<li>
 									<span class="light-text text-sm"><%- fecha_compra %></span>
 								</li>
 							</ul>
 						</li>
 						<li>
 							<ul class="no-bullet">
-								<li> 
-									<span class="light-text text-sm"> Puntos</span>
+								<li>
+									<i class="mdi mdi-cash-multiple"></i> <span class="light-text text-sm">Pago</span>
 								</li>
-								<li> 
-									<span class="light-text text-sm"><%- valor_total_puntos %></span>
+								<li>
+									<span class="light-text text-sm"><%- nombre_tipo_pago %></span>
 								</li>
 							</ul>
 						</li>
 						<li>
 							<ul class="no-bullet">
-								<li> 
-									<span class="light-text text-sm">Valor</span>
+								<li>
+									<i class="mdi mdi-package-variant"></i> <span class="light-text text-sm">Envio</span>
 								</li>
-								<li> 
-									<span class="light-text text-sm"><%- valor_total_compra %></span>
+								<li>
+									<span class="light-text text-sm"><%- nombre_tipo_envio %></span>
 								</li>
 							</ul>
 						</li>
@@ -713,8 +784,8 @@
 									</li>
 									</br></br>
 								</ul>
-							</div>
-						</li>							
+							</div
+						</li>
 					</ul>
 				</div>
 			</div>
