@@ -199,7 +199,7 @@
 							<span class="dark-text bold-text"><%- precio_producto %> </span><em class="light-text">pts.</em>
 						</li>
 						<li class="text-right">
-							<a href="#" class="button tiny white-skyblue btn-lowerc btn-shadow radius is-hovered">Comprar</a>
+							<a href="#" class="button tiny white-skyblue btn-lowerc btn-shadow radius btn-clean-margin is-hovered">Comprar</a>
 						</li>
 					<% } %>
 				</ul>
@@ -239,21 +239,21 @@
 										<em class="text-md light-text">Clasificación: </em>
 										<span class="dark-text"><%- nombre_clase_producto %></span>
 									</li>
-									<li>
-										<em class="text-md light-text">Disponibles: </em>
-										<span class="dark-text"><%- cantidad_producto %> / Productos</span>
-									</li>
-									<li>
-										<div class="row valign-middle">
-											<div class="mobile-3 tablet-1 columns"><em class="text-md light-text">Cantidad: </em></div>
-											<div class="mobile-6 tablet-2 columns">
-												<% if(manejo_unidades) { %>
+									<% if(manejo_unidades) { %>
+										<li>
+											<em class="text-md light-text">Disponibles: </em>
+											<span class="dark-text"><%- cantidad_producto %> / Productos</span>
+										</li>
+										<li>
+											<div class="row valign-middle">
+												<div class="mobile-3 tablet-1 columns"><em class="text-md light-text">Cantidad: </em></div>
+												<div class="mobile-6 tablet-2 columns">
 													<input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change" required pattern="greater_than_zero" />
-												<% } %>
+												</div>
+												<div class="mobile-3 tablet-9 columns">&nbsp;</div>
 											</div>
-											<div class="mobile-3 tablet-9 columns">&nbsp;</div>
-										</div>
-									</li>
+										</li>
+									<% } %>
 									<li>
 										<span class="dark-text bold-text text-xlg"><%- precio_producto %></span><em class="light-text"> Puntos</em>
 									</li>
@@ -822,27 +822,89 @@
 
 	{{-- Section Detail Product --}}
 	<script type="text/template" id="marketplace-purchase-tpl">
-		<div class="small-12 columns">
+		<div id="content-purchase-marketplace">
 			<div class="row">
-				{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-purchase-order'] ) !!}
-					<div class="row">
-						<div class="small-12 columns text-center">
-							<span>{{ Auth::user()->getName() }}, confírmanos tu compra.</span>
+				<div class="small-12 columns">
+
+					<div class="panel-purchase-marketplace panel-info with-title">
+						<h5 class="title-panel text-left">Confirmación de compra</h5>
+
+						<div class="row">
+							<div class="small-10 small-centered columns">
+								<div class="wrap-icon-confirm-purchase text-center">
+									<span class="confirm-purchase-circle circle-reflex-bottom">
+										<i class="mdi mdi-cart-outline"></i>
+									</span>
+								</div>
+								<div class="description-content text-center">
+									<span class="dark-text bold-text text-lg">{{ Auth::user()->getName() }}, <span class="thin-text sky-blue-text">confírmanos tu compra</span></span>
+								</div>
+							</div>
 						</div>
-					</div>
-					<div class="row">
-						<div class="small-12 medium-6 medium-centered columns">
-							<% if(manejo_unidades) { %>
-								<input type="text" name="unidades" value="<%- quantity %>"/>
-							<% } %>
+
+						<div class="row">
+							<div class="small-10 small-centered columns">
+								{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-purchase-order'] ) !!}
+
+									<div class="content-data-list content-data-products-purchase">
+										<ul class="mobile-block-grid-1 browse-list-mask list-products-purchase">
+											<li>
+												<div class="item-wrap-list">
+													<div class="row collapse col-equal-height">
+														<div class="mobile-5 columns">
+															<div class="top-item-list no-border">
+																<img src="<%= imagen_producto %>" alt="<%- nombre_producto %>">
+															</div>
+														</div>
+														<div class="mobile-7 columns">
+															<div class="content-item-list text-left">
+																<h5 class="title-product-purchase sky-blue-text bold-header"><%- nombre_producto %></h5>
+																<p class="text-md lighter-text dark-text"><%- window.Misc.maxLen(resumen_producto, 145) %></p>
+
+																<div class="bottom-item-list no-border">
+																	<ul class="no-bullet options-bottom-item">
+																		<% if(manejo_unidades) { %>
+																			<li>
+																				<div class="row collapse valign-middle">
+																					<div class="mobile-2 columns">
+																						<label class="label single text-lg lighter-text sky-blue-text">Cantidad:</label>
+																					</div>
+																					<div class="mobile-3 columns">
+																						<input type="text" name="unidades" id="quantity-buy" value="<%- quantity %>" class="spinner-quantity no-change" required pattern="greater_than_zero" />
+																					</div>
+																					<div class="mobile-7 columns">
+																						<span class="text-md">&nbsp;Unidades de <%- cantidad_producto %></span>
+																					</div>
+																				</div>
+																			</li>
+																		<% } %>
+																		<li>
+																			<label class="label single text-lg lighter-text sky-blue-text">Email:</label>
+																			<span class="text-md">{{ Auth::user()->correo_electronico }}</span>
+																		</li>
+																		<li>
+																			<span class="text-xlg dark-text bold-text"><%- precio_producto %></span><em class=" light-text"> Puntos</em>
+																		</li>
+																	</ul>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+											</li>
+										</ul>
+									</div>
+									<div class="row">
+										<div class="small-12 tablet-4 tablet-centered columns">
+											{!! Form::submit('Confirmar compra', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
+										</div>
+									</div>
+								{!! Form::close() !!}
+							</div>
 						</div>
+
 					</div>
-					<div class="row">
-						<div class="small-12 medium-6 medium-centered columns">
-							{!! Form::submit('Confirmar compra', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
-						</div>
-					</div>
-				{!! Form::close() !!}
+				</div>
 			</div>
 		</div>
 	</script>

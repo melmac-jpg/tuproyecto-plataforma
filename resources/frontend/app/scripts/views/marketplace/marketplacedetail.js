@@ -75,11 +75,9 @@ app || (app = {});
                 // validate product quantity
                 this.$fldQuantity.spinner('option', 'max', this.model.get('cantidad_producto') );
 
-                if( parseInt(this.model.get('cantidad_producto')) <= 0 )
-                    this.$fldQuantity.spinner('option', 'disabled', true );
+                // if( parseInt(this.model.get('cantidad_producto')) <= 0 )
+                //     this.$fldQuantity.spinner('option', 'disabled', true );
             }
-
-
 
             return this;
         },
