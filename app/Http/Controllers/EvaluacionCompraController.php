@@ -7,8 +7,20 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
+use TuProyecto;
+
+use App\Compra;
+
 class EvaluacionCompraController extends Controller
 {
+
+    /**
+     * Instantiate a new EvaluacionCompraController instance.
+     */
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
     /**
      * Display a listing of the resource.
      *
@@ -30,7 +42,13 @@ class EvaluacionCompraController extends Controller
             abort(404);  
         }
 
-        $purchase = Compra::find($request->get('purchase'));
+        // Decrypt id
+        list($codigo_compra) = TuProyecto::decryptSrcParams($request->get('purchase'));
+        if(!$codigo_compra || !is_numeric($codigo_compra)) {
+            abort(403);
+        }
+
+        $purchase = Compra::find($codigo_compra);
         if(!$purchase instanceof Compra) {
             abort(404);  
         }

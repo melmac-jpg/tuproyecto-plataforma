@@ -974,7 +974,6 @@
 		</div>
 	</script>
 
-<<<<<<< HEAD
 	<script type="text/template" id="marketplace-purchase-detail-item-tpl">
 		<div class="small-12 columns">
 			<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>" class="img size40">
@@ -983,6 +982,8 @@
 		</div>
 	</script>
 
-=======
->>>>>>> 93e7ead59c80bffcd4a8024e7a419ed8b0191203
+	<script type="text/template" id="marketplace-purchase-evaluation-tpl">
+		<p>Bienvenido al formato de evaluación</p>
+	</script>
+
 @stop

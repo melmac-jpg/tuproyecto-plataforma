@@ -145,7 +145,6 @@ app || (app = {});
             /*MarketPlace Resources*/
             this.baseMarketPlaceView = new app.BaseMarketPlaceView();
             this.basePurchaseView = new app.BasePurchaseView();
-            this.evaluationPurchaseView = new app.EvaluationPurchaseView();
 
             /*Calendar events Resources*/
             this.calendarEventList = new app.EventList();
@@ -884,25 +883,23 @@ app || (app = {});
         */
         getPurchaseEvaluation: function (queryString) {
 
-            console.log('entro route backbone');
-            // var queries = this.parseQueryString(queryString);
+            var queries = this.parseQueryString(queryString);
 
-            // this.marketPlaceModel = new app.MarketPlaceModel();
-            // this.marketPlaceModel.idAttribute = 'url_producto';
-            // this.marketPlaceModel.set( {'url_producto': queries.product}, {'silent':true} );
+            this.purchaseModel = new app.PurchaseModel();
+            this.purchaseModel.set({'codigo_compra': queries.purchase }, {'silent':true});
 
-            // if ( this.marketPlacePurchaseView instanceof Backbone.View ){
-            //     this.marketPlacePurchaseView.stopListening();
-            //     this.marketPlacePurchaseView.undelegateEvents();
-            // }
+            if ( this.purchaseEvaluationView instanceof Backbone.View ){
+                this.purchaseEvaluationView.stopListening();
+                this.purchaseEvaluationView.undelegateEvents();
+            }
 
-            // this.marketPlacePurchaseView = new app.MarketPlacePurchaseView({
-            //     model: this.marketPlaceModel,
-            //     parameters: {
-            //         'dataFilter': queries
-            //     }
-            // });
-            // this.marketPlaceModel.fetch();
+            this.purchaseEvaluationView = new app.MarketPlacePurchaseEvaluationView({
+                model: this.purchaseModel,
+                parameters: {
+                   // 
+                }
+            });
+            this.purchaseModel.fetch();
         },
 
         /**

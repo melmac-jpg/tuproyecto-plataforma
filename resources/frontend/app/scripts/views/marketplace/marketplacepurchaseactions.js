@@ -14,8 +14,8 @@ app || (app = {});
         template: _.template( ($('#buttons-purchases-tpl').html() || '') ),
         events: {
             'click .cancel-purchase': 'onCancel',
-            'click .confirm-purchase': 'onConfirmed'
-            // 'click .edit-product': 'onEdit'
+            'click .confirm-purchase': 'onConfirmed',
+            'click .evaluation-purchase': 'onEvaluation'
         },
         parameters: {
             // 
@@ -129,11 +129,11 @@ app || (app = {});
             this.model.save( data, {patch: true, wait:true} );
         },
 
-        onEdit: function(e){
+        onEvaluation: function(e){
 
-            // e.preventDefault();
+            e.preventDefault();
 
-            // app.AppRouter.navigate( Route.route( 'marketplace.show', { marketplace: this.model.get('url_producto') }), {trigger: true});
+            app.AppRouter.navigate( Route.route( 'marketplace.compras.evaluacion.create', { purchase: this.model.get('codigo_compra') }), {trigger: true});
         },
 
         /**
