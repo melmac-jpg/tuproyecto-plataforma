@@ -14,7 +14,7 @@ app || (app = {});
         el: '#marketplace-content',
         template: _.template( ($('#marketplace-purchase-evaluation-tpl').html() || '') ),
         events: {
-            // 
+            'submit #form-create-eval-purchase': 'onStore'
         },
 
         /**
@@ -22,12 +22,19 @@ app || (app = {});
         */
         initialize : function() {
 
+
+
             //Init Attribute
+
+            this.evaluationPurchaseModel = new app.EvaluationPurchaseModel();
+            this.$buttonRegistration = this.$('.register-calification');
 
             // Events Listener
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
+            this.listenTo( this.evaluationPurchaseModel, 'sync', this.responseServerRegistration );
+
         },
 
         /*
@@ -57,7 +64,60 @@ app || (app = {});
                 'wrap': this.$el,
                 'direct': true
             });
+        },
+
+        /**
+        * Event Items Evaluation Purchase
+        */
+        onStore: function (e) {
+            e.preventDefault();
+            var data = window.Misc.formToJson( e.target );
+            this.evaluationPurchaseModel.save( data, {patch: true, wait:true} );
+        },
+
+        /**
+        * response of the server model evaluation purchase
+        */
+        responseServerRegistration: function ( model, resp, opts ) {
+            // response success or error
+            var type = resp.success ? 'success' : 'alert',
+                text = resp.success ? 
+                    (resp.message !== undefined ? resp.message : '...')
+                    : resp.errors;
+
+            if( _.isObject( resp.errors ) ){
+
+                var listError = '<ul>';
+
+                $.each(resp.errors, function(field, item) {
+                     listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+
+                text = listError;
+            } 
+             
+            var config = {
+                'text': text,
+                'type': type
+            };
+            _.extend( this.configAlert, config );
+            
+            this.$buttonRegistration.removeClass('disabled');
+            if( resp.success ){
+                // Redirect to Content 
+                
+                if(this.model.get('part') == 'seller'){
+                    url = Route.route('marketplace.ventas.index') ;
+                }else{
+                    url = Route.route('marketplace.compras.index') ;
+                }
+                Backbone.history.navigate(url, { trigger:true })
+            }else{
+                window.Misc.showAlertBox( this.configAlert );
+            }
         }
+
    });
 
 })(jQuery, this, this.document);

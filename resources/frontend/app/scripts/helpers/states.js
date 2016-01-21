@@ -57,6 +57,11 @@ window._tp = {
         'html': 5
     },
 
+    typePart: {
+        'seller': 1,
+        'purchaser': 2
+    },
+
     inDocs: [
         'pdf',
         'doc',

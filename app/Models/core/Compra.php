@@ -40,7 +40,7 @@ class Compra extends Model
     public static function getTypeUser($type) {
         switch ($type):
             case 'seller': return 1;
-            case 'Buyer': return 2;
+            case 'purchaser': return 2;
             default: return 'Not type identified';
         endswitch;
     }
@@ -76,7 +76,7 @@ class Compra extends Model
      			$query->join('seguridad.usuario', 'compra.codigo_usuario', '=', 'usuario.codigo_usuario');
 				$query->where('compra.seg_codigo_usuario', Auth::user()->codigo_usuario);
 		    	break;
-		    case Compra::getTypeUser('buyer'):
+		    case Compra::getTypeUser('purchaser'):
      			$query->join('seguridad.usuario', 'compra.seg_codigo_usuario', '=', 'usuario.codigo_usuario');
 			    $query->where('compra.codigo_usuario', Auth::user()->codigo_usuario);
 		    	break;

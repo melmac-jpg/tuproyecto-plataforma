@@ -1,0 +1,36 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class MotivoCancelacionCompra extends Model
+{
+    /**
+	 * The database table used by the model.
+	 *
+	 * @var string
+	 */
+	protected $table = 'core.motivo_cancelacion_compra';
+
+	public $incrementing = false;
+
+	public $timestamps = false;
+
+	/**
+    * getCancellReason List, purchase cancellation reason
+    */
+    public static function getCancellReasonList()
+    {
+        // if (Cache::has('_cancellreason_list')) {
+        //   return Cache::get('_cancellreason_list');    
+        // }
+
+        // return Cache::rememberForever('_cancellreason_list', function() {
+            $query = MotivoCancelacionCompra::query();
+            $query->select('codigo_motivo_cancel_compra', 'nombre_motivo_cancel_compra');
+            $query->orderby('nombre_motivo_cancel_compra', 'asc');
+            return $query->lists('nombre_motivo_cancel_compra', 'codigo_motivo_cancel_compra')->toArray();  
+        // });
+    }
+}

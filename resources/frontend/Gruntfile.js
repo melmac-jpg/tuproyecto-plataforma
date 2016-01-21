@@ -149,6 +149,7 @@ module.exports = function(grunt) {
 							'./app/scripts/models/userdiscussion.js',
 							'./app/scripts/models/discussionproduct.js',
 							'./app/scripts/models/attachment.js',
+							'./app/scripts/models/evaluationpurchase.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',

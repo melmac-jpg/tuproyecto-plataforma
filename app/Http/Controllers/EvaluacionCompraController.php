@@ -7,9 +7,11 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use TuProyecto, Auth;
+use TuProyecto;
 
-use App\Compra;
+use DB, Log, Auth, Lang, Validator;
+
+use App\Compra, App\EvaluacionCompra, App\ItemEvaluacionCompra, App\RespuestaEvalCompra, App\Estado;
 
 class EvaluacionCompraController extends Controller
 {
@@ -50,7 +52,59 @@ class EvaluacionCompraController extends Controller
      */
     public function store(Request $request)
     {
-        //
+
+        if($request->ajax()) {
+            $data = $request->all();
+            $evaluationPurchase = new EvaluacionCompra;
+            if ($evaluationPurchase->isValid($data)) {
+                // Decrypt src-params
+                list($codigo_compra) = TuProyecto::decryptSrcParams($request->input('codigo_compra'));
+                if(!$codigo_compra || !is_numeric($codigo_compra)) {
+                    abort(403);
+                }
+                // Validation user
+                $purchase = Compra::find($codigo_compra);
+                if(!$purchase instanceof Compra) {
+                    abort(403);
+                }
+
+                // // Validate users update purchase
+                if(in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario, $purchase->seg_codigo_usuario]) )
+                {
+                    $items = ItemEvaluacionCompra::getItemEvalPurchaseList();
+                    DB::beginTransaction();
+                    try {
+                        // Insert Evaluation Purchase
+                        $evaluationPurchase->fill($data);
+                        $evaluationPurchase->codigo_compra = $purchase->codigo_compra;
+                        $evaluationPurchase->codigo_estado = Estado::getState('active');
+                        $evaluationPurchase->fecha_evaluacion_compra = date('Y-m-d H:m:s');
+                        $evaluationPurchase->save();
+
+                        foreach ($items as $item) {
+                            if($request->has("evaluacion_item_compra_$item->codigo_item_evaluacion_compra")) {
+                                $responseEvalPurchase = new RespuestaEvalCompra;
+                                $responseEvalPurchase->codigo_evaluacion_compra = $evaluationPurchase->codigo_evaluacion_compra;
+                                $responseEvalPurchase->codigo_item_evaluacion_compra = $item->codigo_item_evaluacion_compra;
+                                $responseEvalPurchase->valor_respuesta_eval_compra = $request->input("evaluacion_item_compra_$item->codigo_item_evaluacion_compra");
+                                $responseEvalPurchase->save();
+                            }
+                        }
+                    
+                        // Commit Transaction
+                        DB::commit();
+                        return response()->json(['success' => true, 'message' => Lang::get('mentoring.evaluation.entrepreneur.success')]);
+                    }catch(\Exception $e){
+                        DB::rollback();
+                        Log::error($e->getMessage());
+                        return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                    }
+                }
+                abort(403);
+            }
+            return response()->json(['success' => false, 'errors' => $evaluationPurchase->errors]); 
+        }
+        abort(404);
     }
 
     /**
