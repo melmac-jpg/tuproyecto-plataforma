@@ -80,27 +80,20 @@
 								{{-- Render create product form--}}
 						</section>
 						<section class="content <%- $.inArray(tab,['myBuys']) != -1 ? 'active' : '' %>" id="my-buys">
-							<div class="row">
-								<div class="small-12 columns">
-									<div class="content-contacts-list">
-										<div class="panel-info with-title ">
-											<h5 class="title-panel text-left">
-												<span class="field-text">Mis Compras</span>
-											</h5>
-											<div class="wrap-pagination">
-												{{-- Render Pagination--}}
-											</div>
-											@include('public.noresults')
-											<ul id='my-buy-list' class="no-bullet">
-												<!-- Render mybuys list -->
-											</ul>
-											<!--<div class="wrap-pagination">
-												{{-- Render Pagination--}}
-											</div>-->
-										</div>
-									</div>
-								</div>
+							<div class="wrap-pagination">
+								{{-- Render Pagination--}}
 							</div>
+
+							<div class="content-data-list">
+								@include('public.noresults')
+								<ul id='my-buy-list' class="no-bullet">
+									<!-- Render mybuys list -->
+								</ul>
+							</div>
+
+							<!--<div class="wrap-pagination">
+								{{-- Render Pagination--}}
+							</div>-->
 						</section>
 						<section class="content <%- $.inArray(tab,['mySales']) != -1 ? 'active' : '' %>" id="my-sales">
 							<div class="row">
@@ -1000,7 +993,7 @@
 								{!! Form::close() !!}
 
 							</div>
-						</div>				
+						</div>
 					</div>
 				</div>
 			</div>
