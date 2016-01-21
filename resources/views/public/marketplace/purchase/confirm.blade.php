@@ -6,7 +6,7 @@
 			</span>
 		</div>
 		<div class="description-content text-center">
-			<h5 class="thin-header sky-blue-text clean-header">Revisa detalladamente tu compra y confirma</h5>
+			<h5 class="thin-header sky-blue-text clean-header">Revisa detalladamente confirma</h5>
 		</div>
 	</div>
 </div>
@@ -58,13 +58,13 @@
 					</h5>
 					<table class="table-content">
 						<tr>
-							<td class="text-left dark-text bold-text">$20.000</td>
-							<td class="text-center dark-text bold-text">x2</td>
-							<td class="text-right dark-text bold-text">$40.000</td>
+							<td class="text-left dark-text bold-text">${{ $purchase->valor_total_compra }}</td>
+							<td class="text-center dark-text bold-text">{{ $purchase->unidad_producto > 0 ? "$purchase->unidad_producto": ''}}</td>
+							<td class="text-right dark-text bold-text">${{ $purchase->unidad_producto > 0 ? ($purchase->unidad_producto * $purchase->valor_total_compra): $purchase->valor_total_compra}}</td>
 						</tr>
 						<tr>
 							<th class="text-left light-text">Unidad</th>
-							<th class="text-center light-text">Cantidad</th>
+							<th class="text-center light-text">{{ $purchase->unidad_producto > 0 ? 'Cantidad': ''}}</th>
 							<th class="text-right light-text">Total</th>
 						</tr>
 					</table>
