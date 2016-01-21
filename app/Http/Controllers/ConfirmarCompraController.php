@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use TuProyecto, DB, Log;
+use TuProyecto, DB, Log, Auth;
 
 use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago, App\Usuario;
 
@@ -82,6 +82,11 @@ class ConfirmarCompraController extends Controller
             abort(404);
         }
 
+        // Validate secure transaction, only the buyer   
+        if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
+            abort(403);   
+        }
+
         // Validate previus requierement
         if (!$request->session()->has("shipping_$purchase->codigo_compra")) {
             return redirect()->route('marketplace.compras.shipping.edit', TuProyecto::encryptSrcParams([$purchase->codigo_compra]));
@@ -135,6 +140,11 @@ class ConfirmarCompraController extends Controller
             $purchase = Compra::find($codigo_compra);
             if(!$purchase instanceof Compra) {
                 abort(404);
+            }
+
+            // Validate secure transaction, only the buyer   
+            if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
+                abort(403);   
             }
 
             $shipping = TipoEnvio::find($request->session()->get("shipping_$purchase->codigo_compra"));
@@ -195,6 +205,11 @@ class ConfirmarCompraController extends Controller
             $purchase = Compra::find($codigo_compra);
             if(!$purchase instanceof Compra) {
                 abort(404);
+            }
+
+            // Validate secure transaction, only the buyer   
+            if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
+                abort(403);   
             }
 
             $seller = Usuario::find($purchase->seg_codigo_usuario);

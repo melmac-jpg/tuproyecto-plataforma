@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use TuProyecto, Log;
+use TuProyecto, Log, Auth;
 
 use App\Producto, App\Compra;
 
@@ -82,6 +82,11 @@ class EnvioCompraController extends Controller
             abort(404);
         }
 
+        // Validate secure transaction, only the buyer   
+        if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
+            abort(403);   
+        }
+
         $product = Producto::find($purchase->codigo_producto);
         if(!$product instanceof Producto) {
             abort(404);
@@ -112,6 +117,11 @@ class EnvioCompraController extends Controller
                 abort(404);
             }
 
+            // Validate secure transaction, only the buyer   
+            if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
+                abort(403);   
+            }
+        
             try {
                 if($request->has('shipping-type')) {
                     $request->session()->put("shipping_$purchase->codigo_compra", $request->get('shipping-type'));
