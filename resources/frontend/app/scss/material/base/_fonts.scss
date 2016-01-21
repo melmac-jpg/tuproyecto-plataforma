@@ -530,6 +530,7 @@ span {
 		padding: {
 			left: 0px;
 		}
+		margin-top: inherit;
 	}
 	&.title {
 		@include label($bg: transparent);

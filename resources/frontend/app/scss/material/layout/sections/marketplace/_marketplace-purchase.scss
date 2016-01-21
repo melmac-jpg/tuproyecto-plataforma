@@ -5,14 +5,35 @@
 	// content main marketplace purchase
 	#content-purchase-marketplace {
 
+		// panel purchase process
 		.panel-purchase-marketplace {
+			padding: rem-calc(0 0 30);
 
 			&.with-title {
 				padding-top: rem-calc(70);
 			}
+		}
 
-			padding: {
-				bottom: rem-calc(30);
+		// panel confirm purchase
+		.panel-purchase-confirm, .panel-purchase-success {
+				padding: {
+					top: rem-calc(50);
+				}
+
+				&.with-title {
+					padding-top: rem-calc(70);
+				}
+
+				.title-info {
+					margin: {
+						bottom: rem-calc(30);
+					}
+				}
+		}
+
+		.panel-purchase-success {
+			margin: {
+				bottom: rem-calc(40);
 			}
 		}
 
@@ -84,6 +105,60 @@
 		#purchase-submenu-tabs {
 			margin: {
 				bottom: rem-calc(25);
+			}
+
+			#purchase-tabs-filter {
+				background-color: $vapor;
+				> li {
+					float: none;
+					width: (100% / 3);
+					padding: 0;
+
+					> a {
+						padding: {
+							top: rem-calc(28);
+							bottom: rem-calc(28);
+						}
+						font: {
+							size: rem-calc(16);
+						}
+					}
+				}
+			}
+		}
+
+		// list detail purchase
+		ul.list-detail-purchase {
+
+			margin-top: rem-calc(15);
+			> li {
+				&:not(:last-of-type) {
+					margin-bottom: rem-calc(55);
+				}
+			}
+
+			ul.products-detail-purchase {
+
+				.has-image {
+					padding-right: rem-calc(10);
+				}
+
+				img.img-product-purchase {
+					min-width: rem-calc(110);
+					width: rem-calc(110);
+					height: auto;
+				}
+			}
+		}
+
+		ul.list-seller-info {
+			margin: {
+				bottom: rem-calc(25);
+			}
+
+			.item-info {
+				background-color: $white-smoke;
+				padding: rem-calc(35 15);
 			}
 		}
 	}

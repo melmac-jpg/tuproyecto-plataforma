@@ -12,7 +12,7 @@
 </div>
 
 <div class="row">
-	<div class="small-10 small-centered columns">
+	<div class="mobile-11 small-10 mobile-centered columns">
 		{!! Form::open(['route' => ['marketplace.compras.shipping.update', TuProyecto::encryptSrcParams([$purchase->codigo_compra])], 'method' => 'put', 'data-abide' => '', 'id' => 'form-purchase-shipping' ]) !!}
 			@foreach(App\TipoEnvio::getTypes() as $type)
 				<div class="row">
