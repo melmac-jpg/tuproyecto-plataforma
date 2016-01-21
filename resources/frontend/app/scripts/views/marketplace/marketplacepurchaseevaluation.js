@@ -106,13 +106,7 @@ app || (app = {});
             this.$buttonRegistration.removeClass('disabled');
             if( resp.success ){
                 // Redirect to Content 
-                
-                if(this.model.get('part') == 'seller'){
-                    url = Route.route('marketplace.ventas.index') ;
-                }else{
-                    url = Route.route('marketplace.compras.index') ;
-                }
-                Backbone.history.navigate(url, { trigger:true })
+                Backbone.history.navigate(this.model.get('part') == 'seller' ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
             }else{
                 window.Misc.showAlertBox( this.configAlert );
             }
