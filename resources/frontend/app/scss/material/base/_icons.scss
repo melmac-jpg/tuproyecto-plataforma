@@ -1,48 +1,48 @@
 // Icons font social
-.#{$social-css-prefix}-facebook-lt:before { 
+.#{$social-css-prefix}-facebook-lt:before {
   content: $facebook-logotype;
 }
-.#{$social-css-prefix}-twitter-icon:before { 
+.#{$social-css-prefix}-twitter-icon:before {
   content: $twitter-logo;
 }
-.#{$social-css-prefix}-youtube-icon:before { 
+.#{$social-css-prefix}-youtube-icon:before {
   content: $youtube-logo;
 }
 
 // Rules for sizing the icon.
-.#{$mdi-css-prefix}.#{$mdi-css-prefix}-18, 
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-18,
 	.#{$icon-css-prefix}.#{$icon-css-prefix}-18 { font-size: rem-calc(18) !important; }
-.#{$mdi-css-prefix}.#{$mdi-css-prefix}-21, 
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-21,
 	.#{$icon-css-prefix}.#{$icon-css-prefix}-21 { font-size: rem-calc(21) !important; }
-.#{$mdi-css-prefix}.#{$mdi-css-prefix}-24, 
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-24,
 	.#{$icon-css-prefix}.#{$icon-css-prefix}-24 { font-size: rem-calc(24) !important; }
-.#{$mdi-css-prefix}.#{$mdi-css-prefix}-30, 
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-30,
 	.#{$icon-css-prefix}.#{$icon-css-prefix}-30 { font-size: rem-calc(30) !important; }
-.#{$mdi-css-prefix}.#{$mdi-css-prefix}-36, 
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-36,
 	.#{$icon-css-prefix}.#{$icon-css-prefix}-36 { font-size: rem-calc(36) !important; }
-.#{$mdi-css-prefix}.#{$mdi-css-prefix}-42, 
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-42,
 	.#{$icon-css-prefix}.#{$icon-css-prefix}-42 { font-size: rem-calc(42) !important; }
-.#{$mdi-css-prefix}.#{$mdi-css-prefix}-48, 
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-48,
 	.#{$icon-css-prefix}.#{$icon-css-prefix}-48 { font-size: rem-calc(48) !important; }
 
 // Rules for using icons as black on a light background.
-.#{$mdi-css-prefix}.#{$mdi-css-prefix}-dark, 
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-dark,
 	.#{$icon-css-prefix}.#{$icon-css-prefix}-dark { color: rgba(0, 0, 0, 0.54); }
-.#{$mdi-css-prefix}.#{$mdi-css-prefix}-dark.#{$mdi-css-prefix}-inactive, 
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-dark.#{$mdi-css-prefix}-inactive,
 	.#{$icon-css-prefix}.#{$icon-css-prefix}-dark.#{$icon-css-prefix}-inactive { color: rgba(0, 0, 0, 0.26); }
 
 // Rules for using icons as white on a dark background.
-.#{$mdi-css-prefix}.#{$mdi-css-prefix}-light, 
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-light,
 	.#{$icon-css-prefix}.#{$icon-css-prefix}-light { color: rgba(255, 255, 255, 1); }
-.#{$mdi-css-prefix}.#{$mdi-css-prefix}-light.#{$mdi-css-prefix}-inactive, 
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-light.#{$mdi-css-prefix}-inactive,
 	.#{$icon-css-prefix}.#{$icon-css-prefix}-light.#{$icon-css-prefix}-inactive { color: rgba(255, 255, 255, 0.3); }
 
-.#{$mdi-css-prefix}, 
-	.#{$icon-css-prefix} { 
+.#{$mdi-css-prefix},
+	.#{$icon-css-prefix} {
 
 		// vertical position for icons
 		&.vtop {
-			vertical-align: top !important; 
+			vertical-align: top !important;
 		}
 		&.vcenter {
 			vertical-align: middle !important;
@@ -63,6 +63,9 @@
     }
     &.secondary {
       color: scale-color($secondary-color, $lightness: -20%);
+    }
+    &.gray-light {
+    	color: $gray-light;
     }
 
     &.facebook {

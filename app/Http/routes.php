@@ -353,7 +353,7 @@ Route::group(['prefix' => 'marketplace'], function()
 		Route::resource('shipping', 'EnvioCompraController', ['only' => ['edit', 'update']]);
 		Route::resource('payment', 'PagoCompraController', ['only' => ['edit', 'update']]);
 		Route::resource('confirm', 'ConfirmarCompraController', ['only' => ['edit', 'update']]);
-		Route::get('success', ['as' => 'marketplace.compras.success', 'uses' => 'ConfirmarCompraController@success']);
+		Route::get('success/{purchase}', ['as' => 'marketplace.compras.success', 'uses' => 'ConfirmarCompraController@success']);
 	});
 	Route::resource('compras', 'CompraController', ['only' => ['index', 'create', 'store', 'update', 'show']]);
 

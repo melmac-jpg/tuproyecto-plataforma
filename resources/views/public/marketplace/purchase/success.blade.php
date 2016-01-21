@@ -1,0 +1,76 @@
+@extends('public.marketplace.marketplace')
+
+@section('marketplace.content')
+
+<div id="content-purchase-marketplace">
+	<div class="row">
+		<div class="small-12 columns">
+
+			<div class="panel-purchase-success panel-content">
+				<div class="row">
+					<div class="mobile-11 small-10 mobile-centered columns">
+						<div class="wrap-icon-confirm-purchase text-center">
+							<span class="confirm-purchase-circle circle-reflex-bottom">
+								<i class="mdi mdi-check-all"></i>
+							</span>
+						</div>
+						<div class="description-content text-center">
+							<h5 class="thin-header dark-text title-info">¡Felicitaciones, has finalizado tu compra!</h5>
+							<p class="text-md light-text">Solo debes comunicarte con tu vendedor para arreglar el pago y el envío.</p>
+
+							<span class="text-md light-text">Tu número de compra:</span>
+							<br>
+							<span class="sky-blue-text">{{ $purchase->codigo_compra }}</span>
+						</div>
+					</div>
+				</div>
+
+				<hr>
+
+				<div class="row">
+					<div class="mobile-11 small-10 mobile-centered columns">
+						<h5 class="thin-header dark-text title-info text-center">Datos del vendedor</h5>
+						<ul class="tablet-block-grid-2 medium-block-grid-4 list-seller-info">
+							<li>
+								<div class="item-info text-center">
+									<div><i class="mdi mdi-account mdi-24 gray-light"></i></div>
+									<div><span class="dark-text text-md">{{ $seller->getName() }}</span></div>
+								</div>
+							</li>
+							<li>
+								<div class="item-info text-center">
+									<div><i class="mdi mdi-phone mdi-24 gray-light"></i></div>
+									<div><span class="dark-text text-md">{{ $seller->telefono_usuario }}</span></div>
+								</div>
+							</li>
+							<li>
+								<div class="item-info text-center">
+									<div><i class="mdi mdi-cellphone mdi-24 gray-light"></i></div>
+									<div><span class="dark-text text-md">{{ $seller->movil_usuario }}</span></div>
+								</div>
+							</li>
+							<li>
+								<div class="item-info text-center">
+									<div><i class="mdi mdi-email mdi-24 gray-light"></i></div>
+									<div><span class="dark-text text-md">{{ $seller->correo_electronico }}</span></div>
+								</div>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="row">
+					<div class="small-3 small-offset-3 columns">
+						<a href="{{ route('marketplace.index') }}" title="Volver a catálogo" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Volver a catálogo</a>
+					</div>
+					<div class="small-3 columns end">
+						<a href="{{ route('marketplace.compras.index') }}" title="Ver mis compras" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Ver mis compras</a>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</div>
+
+
+@stop

@@ -7,9 +7,9 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use TuProyecto, DB;
+use TuProyecto, DB, Log, Auth;
 
-use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago;
+use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago, App\Usuario;
 
 class ConfirmarCompraController extends Controller
 {
@@ -82,6 +82,11 @@ class ConfirmarCompraController extends Controller
             abort(404);
         }
 
+        // Validate secure transaction, only the buyer   
+        if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
+            abort(403);   
+        }
+
         // Validate previus requierement
         if (!$request->session()->has("shipping_$purchase->codigo_compra")) {
             return redirect()->route('marketplace.compras.shipping.edit', TuProyecto::encryptSrcParams([$purchase->codigo_compra]));
@@ -137,6 +142,11 @@ class ConfirmarCompraController extends Controller
                 abort(404);
             }
 
+            // Validate secure transaction, only the buyer   
+            if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
+                abort(403);   
+            }
+
             $shipping = TipoEnvio::find($request->session()->get("shipping_$purchase->codigo_compra"));
             if(!$shipping instanceof TipoEnvio) {
                 abort(404);
@@ -154,9 +164,8 @@ class ConfirmarCompraController extends Controller
                 $purchase->codigo_tipo_pago = $payment->codigo_tipo_pago;
                 $purchase->save();
 
-                DB::rollback();
-                // DB::commit();
-                return redirect()->route('marketplace.compras.confirm.success', TuProyecto::encryptSrcParams([$purchase->codigo_compra]));
+                DB::commit();
+                return redirect()->route( 'marketplace.compras.success', ['purchase' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])] );
             }catch(\Exception $e){
                 DB::rollback();
                 Log::error($e->getMessage());
@@ -183,8 +192,36 @@ class ConfirmarCompraController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function success($id)
+    public function success(Request $request, $id)
     {
-        var_dump('Hola mundo');
+        if (!$request->ajax()) {
+
+            // Decrypt src-params
+            list($codigo_compra) = TuProyecto::decryptSrcParams($id);
+            if(!$codigo_compra || !is_numeric($codigo_compra)) {
+                abort(403);
+            }
+
+            $purchase = Compra::find($codigo_compra);
+            if(!$purchase instanceof Compra) {
+                abort(404);
+            }
+
+            // Validate secure transaction, only the buyer   
+            if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
+                abort(403);   
+            }
+
+            $seller = Usuario::find($purchase->seg_codigo_usuario);
+            if(!$seller instanceof Usuario) {
+                abort(404);
+            }
+
+            return view('public/marketplace/purchase/success', [
+                'purchase' => $purchase, 
+                'seller' => $seller
+            ]);
+        }
+        abort(404);
     }
 }

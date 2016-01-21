@@ -67,7 +67,7 @@
 			<% } %>
 			<div class="row">
 				<div class="small-12 columns">
-					<div class="tabs-content section-content-mentoring">
+					<div class="tabs-content section-content-marketplace">
 						<section class="content <%- $.inArray(tab,['createSeller','browse']) != -1 ? 'active' : '' %>" id="catalogo-marketplace">
 							<div id="content-marketplace-list" class="content-browse-list content-data-list h-hollow-top">
 								@include('public.noresults')
@@ -826,7 +826,7 @@
 			<div class="row">
 				<div class="small-12 columns">
 
-					<div class="panel-purchase-marketplace panel-info with-title">
+					<div class="panel-purchase-confirm panel-info with-title">
 						<h5 class="title-panel text-left">Confirmación de compra</h5>
 
 						<div class="row">
@@ -858,7 +858,7 @@
 														</div>
 														<div class="mobile-7 columns">
 															<div class="content-item-list text-left">
-																<h5 class="title-product-purchase sky-blue-text bold-header"><%- nombre_producto %></h5>
+																<h5 class="title-product-purchase sky-blue-text"><%- nombre_producto %></h5>
 																<p class="text-md lighter-text dark-text"><%- window.Misc.maxLen(resumen_producto, 145) %></p>
 
 																<div class="bottom-item-list no-border">
@@ -931,7 +931,7 @@
 										<li>
 											<span class="dark-text bold-text text-xlg">$<%- valor_total_compra %>  / <%- valor_total_puntos %> </span><em class="light-text"> Puntos</em>
 										</li>
-									</ul>	
+									</ul>
 								</div>
 							</div>
 							<hr>
