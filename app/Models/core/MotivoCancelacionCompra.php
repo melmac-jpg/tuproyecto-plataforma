@@ -4,6 +4,8 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
+use Cache;
+
 class MotivoCancelacionCompra extends Model
 {
     /**
@@ -22,15 +24,15 @@ class MotivoCancelacionCompra extends Model
     */
     public static function getCancellReasonList()
     {
-        // if (Cache::has('_cancellreason_list')) {
-        //   return Cache::get('_cancellreason_list');    
-        // }
+        if (Cache::has('_purchasecancellreason_list')) {
+          return Cache::get('_purchasecancellreason_list');    
+        }
 
-        // return Cache::rememberForever('_cancellreason_list', function() {
+        return Cache::rememberForever('_purchasecancellreason_list', function() {
             $query = MotivoCancelacionCompra::query();
             $query->select('codigo_motivo_cancel_compra', 'nombre_motivo_cancel_compra');
             $query->orderby('nombre_motivo_cancel_compra', 'asc');
             return $query->lists('nombre_motivo_cancel_compra', 'codigo_motivo_cancel_compra')->toArray();  
-        // });
+        });
     }
 }

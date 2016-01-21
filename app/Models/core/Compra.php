@@ -60,7 +60,7 @@ class Compra extends Model
    	{
    		$buys = [];
 		$query = Compra::query();
-		$query->select('compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','imagen_usuario','nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','telefono_usuario','movil_usuario','correo_electronico','nombre_ciudad','nombre_pais','nombre_proyecto','imagen_proyecto','imagen_producto','nombre_producto','valor_total_puntos','nombre_tipo_pago','nombre_tipo_envio','unidad_producto','resumen_producto',
+		$query->select('compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','imagen_usuario','nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','telefono_usuario','movil_usuario','correo_electronico','nombre_ciudad','nombre_pais','nombre_proyecto','imagen_proyecto','imagen_producto','nombre_producto','valor_total_puntos','nombre_tipo_pago','nombre_tipo_envio','unidad_producto','resumen_producto', DB::raw('(CASE WHEN codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase'),  
 			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')));
 
 		$query->join('core.estado', 'compra.codigo_estado', '=', 'estado.codigo_estado');
@@ -70,6 +70,8 @@ class Compra extends Model
 
 		$query->leftjoin('core.tipo_pago', 'compra.codigo_tipo_pago', '=', 'tipo_pago.codigo_tipo_pago');
 		$query->leftjoin('core.tipo_envio', 'compra.codigo_tipo_envio', '=', 'tipo_envio.codigo_tipo_envio');
+
+		$query->leftjoin('core.evaluacion_compra', 'compra.codigo_compra', '=', 'evaluacion_compra.codigo_compra');
 
 		switch ($typeuser) {
 		    case Compra::getTypeUser('seller'):
@@ -90,8 +92,8 @@ class Compra extends Model
 
 		// User institution
 
-   		$query->orderBy('compra.fecha_compra','asc');
-   		$query->orderBy('compra.hora_compra','asc');
+   		$query->orderBy('compra.fecha_compra','desc');
+   		$query->orderBy('compra.hora_compra','desc');
 
 		// Get total posts
 		$total_entries = $query->get()->count();
@@ -165,6 +167,7 @@ class Compra extends Model
 		$object->imagen_producto = $purchase->imagen_producto;
 		$object->nombre_producto = $purchase->nombre_producto;
 
+		$object->evaluation_purchase = $purchase->evaluation_purchase;
 		$object->part = Auth::user()->codigo_usuario == $purchase->codigo_usuario ? 'purchaser' : (Auth::user()->codigo_usuario == $purchase->seg_codigo_usuario ? 'seller' : '');
 
 		return $object;

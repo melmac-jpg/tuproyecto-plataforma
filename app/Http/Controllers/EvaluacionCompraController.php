@@ -62,6 +62,7 @@ class EvaluacionCompraController extends Controller
                 if(!$codigo_compra || !is_numeric($codigo_compra)) {
                     abort(403);
                 }
+
                 // Validation user
                 $purchase = Compra::find($codigo_compra);
                 if(!$purchase instanceof Compra) {
@@ -81,13 +82,15 @@ class EvaluacionCompraController extends Controller
                         $evaluationPurchase->fecha_evaluacion_compra = date('Y-m-d H:m:s');
                         $evaluationPurchase->save();
 
-                        foreach ($items as $item) {
-                            if($request->has("evaluacion_item_compra_$item->codigo_item_evaluacion_compra")) {
-                                $responseEvalPurchase = new RespuestaEvalCompra;
-                                $responseEvalPurchase->codigo_evaluacion_compra = $evaluationPurchase->codigo_evaluacion_compra;
-                                $responseEvalPurchase->codigo_item_evaluacion_compra = $item->codigo_item_evaluacion_compra;
-                                $responseEvalPurchase->valor_respuesta_eval_compra = $request->input("evaluacion_item_compra_$item->codigo_item_evaluacion_compra");
-                                $responseEvalPurchase->save();
+                        if( in_array($purchase->codigo_estado, [Estado::getState('confirmed')] )) { 
+                            foreach ($items as $item) {
+                                if($request->has("evaluacion_item_compra_$item->codigo_item_evaluacion_compra")) {
+                                    $responseEvalPurchase = new RespuestaEvalCompra;
+                                    $responseEvalPurchase->codigo_evaluacion_compra = $evaluationPurchase->codigo_evaluacion_compra;
+                                    $responseEvalPurchase->codigo_item_evaluacion_compra = $item->codigo_item_evaluacion_compra;
+                                    $responseEvalPurchase->valor_respuesta_eval_compra = $request->input("evaluacion_item_compra_$item->codigo_item_evaluacion_compra");
+                                    $responseEvalPurchase->save();
+                                }
                             }
                         }
                     
