@@ -40,7 +40,8 @@ app || (app = {});
             'imagen_producto': '',
             'nombre_producto': '',
             'resumen_producto': '',
-            'part': ''
+            'part': '',
+            'evaluation_purchase': false
         }
     });
 
