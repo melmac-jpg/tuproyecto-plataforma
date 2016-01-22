@@ -101,7 +101,7 @@ class ConfirmarCompraController extends Controller
         if(!$product instanceof Producto) {
             abort(404);
         }
-
+        
         $shipping = TipoEnvio::find($request->session()->get("shipping_$purchase->codigo_compra"));
         if(!$shipping instanceof TipoEnvio) {
             abort(404);

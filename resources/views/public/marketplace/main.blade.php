@@ -548,14 +548,48 @@
 					<tbody>
 						<tr>
 							<td>
-								<ul class="inline-list-grid">
+								<ul class="inline-list-grid info-product-purchase">
  									<li class="has-image">
- 										<a href="#"><img src="" alt=""></a>
+ 										<a href="#"><img src="http://placehold.it/350x150" alt=""></a>
  									</li>
+ 									<li><h6 class="clean-header sky-blue-text">Nemo enim ipsam voluptatem quia voluptas sit aspernatur</h6></li>
 								</ul>
+							</td>
+							<td class="text-center">
+								<ul class="inline-list-grid info-seller-purchase">
+									<li class="has-image">
+										<a href="#"><img src="" alt="" class="rounded-img size45"></a>
+									</li>
+									<li>
+										<ul class="no-bullet">
+											<li><span class="sky-blue-text lighter-text text-md"></span></li>
+											<li>
+												<span class="text-md">Bogotá, Colombia</span>
+												<span class="text-xsm light-text">&bull;</span>
+												<span class="text-md"><i class="mdi mdi-email mdi-21"></i>paolaandrea@gmail.com</span>
+											</li>
+											<li>
+												<span class="text-md"><i class="mdi mdi-phone mdi-21">(+57) 5468292</span>
+												<span class="text-xsm light-text">&bull;</span>
+												<span class="text-md"><i class="mdi mdi-cellphone mdi-21"></i>315458789</span>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</td>
+							<td class="text-right">
+								<span class="bold-text sky-blue-text">3-3984-30987657290</span>
 							</td>
 						</tr>
 					</tbody>
+				</table>
+			</div>
+
+			<div class="content-item-list">
+				<table>
+					<tr>
+						<td>data</td>
+					</tr>
 				</table>
 			</div>
 		</div>
@@ -906,7 +940,7 @@
 																			<span class="text-md">{{ Auth::user()->correo_electronico }}</span>
 																		</li>
 																		<li>
-																			<span class="text-xlg dark-text bold-text"><%- precio_producto %></span><em class=" light-text"> Puntos</em>
+																			<span class="text-xlg dark-text bold-text">$<%- precio_producto %></span>
 																		</li>
 																	</ul>
 																</div>

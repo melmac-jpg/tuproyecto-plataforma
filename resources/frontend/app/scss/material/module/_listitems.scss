@@ -706,15 +706,17 @@ ul.inline-list-grid {
 			@include browse-item-base;
 
 			.top-item-list {
-				//
+				background-color: $color-main-wrap-alt;
+				padding: rem-calc(10);
 			}
 
 			.content-item-list {
-				padding: rem-calc(5 12);
+				background-color: $white;
+				padding: rem-calc(15);
 			}
 
 			.bottom-item-list {
-				padding: rem-calc(10 12);
+				padding: rem-calc(10);
 			}
 		}
   }
