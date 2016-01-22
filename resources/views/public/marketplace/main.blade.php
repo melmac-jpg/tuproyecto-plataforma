@@ -209,6 +209,16 @@
 
 	{{-- Section Detail Product --}}
 	<script type="text/template" id="product-detail-tpl">
+		<% if(owner){ %>
+			{{-- dropdown edit form --}}
+			<div id="drop-edit-form" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
+				{{-- Render profile edit form --}}
+			</div>
+			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
+				{{-- Render profile edit form --}}
+			</div>
+		<% } %>
+
 		<div id="wrapper-detail-product" class="wrapper-detail-product editable">
 			<div class="top-product-detail">
 				<div class="row">
@@ -221,9 +231,9 @@
 						<div class="info-product-detail">
 
 							<div id="user-name-container" class="editable-item">
-								<h4 class="name-user-profile purple-blue edit-field bold-header" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name">
+								<h4 class="name-user-profile purple-blue edit-field bold-header" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name">SDA
 									<h3 class="title-detail-product-main lighter-text sky-blue"><%- nombre_producto %></h3>
-									<button class="edit-field edit-field-button"><i class="mdi mdi-pencil"></i></button>
+									<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 								</h4>
 							</div>
 							<p class="dark-text"><%- resumen_producto %></p>
