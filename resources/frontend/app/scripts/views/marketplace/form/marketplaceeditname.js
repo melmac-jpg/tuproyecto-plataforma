@@ -12,11 +12,11 @@ app || (app = {});
     app.MarketPlaceEditName = Backbone.View.extend({
 
         tagName: 'div',
-        id: 'container-form-name',
+        id: 'container-form-infobasic',
         className: 'edit-form',
         template: _.template( ($('#edit-product-name-form-tpl').html() || '') ),
         events: {
-            'submit #form-edit-name-product': 'onEditForm'
+            'submit #form-edit-infobasic-product': 'onEditForm'
         },
 
         /**
@@ -35,8 +35,6 @@ app || (app = {});
         */
         render: function() {
             var attributes = this.model.toJSON();
-
-            console.log('attributes:: ', attributes);
 
             this.$el.html( this.template(attributes) );
 

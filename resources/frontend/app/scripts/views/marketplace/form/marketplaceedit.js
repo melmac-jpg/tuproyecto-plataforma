@@ -33,7 +33,7 @@ app || (app = {});
 
             //Init Attributes
             this.editForms = {
-                'name': {'nameView': 'marketPlaceEditName', 'nameClassView': 'MarketPlaceEditName', 'renderTo': '#drop-edit-form'}
+                'infobasic': {'nameView': 'marketPlaceEditName', 'nameClassView': 'MarketPlaceEditName', 'renderTo': '#drop-edit-form'}
             };
 
             var _this = this; 
@@ -93,8 +93,6 @@ app || (app = {});
                 nameFormTmpl = $editField.data('edit-template');
             }
 
-            console.log('nameFormTmpl:: ', nameFormTmpl);
-
             this.swicthEditForm(nameFormTmpl);
         },
 
@@ -109,8 +107,8 @@ app || (app = {});
             var _this = this;
 
             var toRenderView = {
-                'name' : function() {
-                    _this.renderViewToEdit('name');
+                'infobasic' : function() {
+                    _this.renderViewToEdit('infobasic');
                 },
                 
                 'default' : function() {

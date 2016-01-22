@@ -13,6 +13,7 @@ app || (app = {});
 
         el: '#marketplace-content',
         template: _.template( ($('#product-detail-tpl').html() || '') ),
+        templateTopDetail: _.template( ($('#info-basic-product-tpl').html() || '') ),
         events: {
             'submit #form-buy-product': 'onBuyProduct'
         },
@@ -26,7 +27,12 @@ app || (app = {});
             this.discussionProductList = new app.DiscussionProductList();
 
             // Events Listener
-            this.listenTo( this.model, 'change', this.render );
+            this.listenTo( this.model, 'change:codigo_producto', this.render );
+            this.listenTo( this.model, 'change:nombre_producto change:', this.render );
+            this.listenTo( this.model, 'change:resumen_producto change: get', this.render );
+            this.listenTo( this.model, 'change:nombre_proyecto change: get', this.render );
+            this.listenTo( this.model, 'change:resumen_proyecto change: get', this.render );
+            this.listenTo( this.model, 'change:nombre_categoria_producto change: get', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
         },
@@ -39,6 +45,7 @@ app || (app = {});
             var attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );
+            this.$('#top-product-detail').html( this.templateTopDetail(attributes) );
 
             // Initialize attributes
             this.$fldQuantity = this.$('#quantity-buy');
@@ -65,7 +72,6 @@ app || (app = {});
             });
 
             this.marketplaceEdit = new app.MarketplaceEdit({
-                el: this.$el,
                 model: this.model,
                 parameters: {
                    // 

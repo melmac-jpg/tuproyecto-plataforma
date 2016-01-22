@@ -1,6 +1,6 @@
 <script type="text/template" id="edit-product-name-form-tpl">
 
-	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-name-product') ) !!}
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-infobasic-product') ) !!}
 
 		<div class="row">
 			<div class="columns small-12">

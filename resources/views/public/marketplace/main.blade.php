@@ -226,71 +226,9 @@
 		<% } %>
 
 		<div id="wrapper-detail-product" class="wrapper-detail-product editable">
-			<div class="top-product-detail">
-				<div class="row">
-					<div class="small-6 columns">
-						<div class="product-img-main">
-							<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>"  title="<%- nombre_producto %>" />
-						</div>
-					</div>
-					<div class="small-6 columns">
-						<div class="info-product-detail">
 
-							<div id="user-name-container" class="editable-item">
-								<h4 class="name-user-profile purple-blue edit-field bold-header" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name">SDA
-									<h3 class="title-detail-product-main lighter-text sky-blue"><%- nombre_producto %></h3>
-									<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-								</h4>
-							</div>
-							<p class="dark-text"><%- resumen_producto %></p>
-							{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-buy-product'] ) !!}
-								<ul class="product-detail-features">
-									<li>
-										<em class="text-md light-text">Emprendimiento:</em>
-										<div class="text-left">
-											<label class="label single text-xlg sky-blue label"><%- nombre_proyecto %></label>
-											<p class="thin-text dark-text"><%- resumen_proyecto %></p>
-										</div>
-									</li>
-									<li>
-										<em class="text-md light-text">Categoría: </em>
-										<span class="dark-text"><%- nombre_categoria_producto %></span>
-									</li>
-									<li>
-										<em class="text-md light-text">Clasificación: </em>
-										<span class="dark-text"><%- nombre_clase_producto %></span>
-									</li>
-									<% if(manejo_unidades) { %>
-										<li>
-											<em class="text-md light-text">Disponibles: </em>
-											<span class="dark-text"><%- cantidad_producto %> / Productos</span>
-										</li>
-										<li>
-											<div class="row valign-middle">
-												<div class="mobile-3 tablet-1 columns"><em class="text-md light-text">Cantidad: </em></div>
-												<div class="mobile-6 tablet-2 columns">
-													<input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change" required pattern="greater_than_zero" />
-												</div>
-												<div class="mobile-3 tablet-9 columns">&nbsp;</div>
-											</div>
-										</li>
-									<% } %>
-									<li>
-										<span class="dark-text bold-text text-xlg"><%- precio_producto %></span><em class="light-text"> Puntos</em>
-									</li>
-									<li>
-										<div class="row">
-											<div class="small-6 columns end">
-												{!! Form::submit('Comprar', ['class' => 'button small expand sky-blue btn-shadow btn-lowerc radius']) !!}
-											</div>
-										</div>
-									</li>
-								</ul>
-							{!! Form::close() !!}
-						</div>
-
-					</div>
-				</div>
+			<div id="top-product-detail" class="top-product-detail">
+				{{-- Render top product detail --}}
 			</div>
 
 			<div class="content-product-detail">
@@ -392,6 +330,74 @@
 				</div>
 			</div>
 
+		</div>
+	</script>
+	{{-- Info Basic Product template --}}
+	<script type="text/template" id="info-basic-product-tpl">
+		<div class="row">
+			<div class="small-6 columns">
+				<div class="product-img-main">
+					<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>"  title="<%- nombre_producto %>" />
+				</div>
+			</div>
+			<div class="small-6 columns">
+				<div class="info-product-detail">
+
+					<div id="product-infobasic-container" class="editable-item edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infobasic">
+						<h3 class="title-detail-product-main lighter-text sky-blue">
+							<span class="field-text"><%- nombre_producto %></span>
+							<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+						</h3>
+						<p class="dark-text"><%- resumen_producto %></p>
+					</div>
+
+					{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-buy-product'] ) !!}
+						<ul class="product-detail-features">
+							<li>
+								<em class="text-md light-text">Emprendimiento:</em>
+								<div class="text-left">
+									<label class="label single text-xlg sky-blue label"><%- nombre_proyecto %></label>
+									<p class="thin-text dark-text"><%- resumen_proyecto %></p>
+								</div>
+							</li>
+							<li>
+								<em class="text-md light-text">Categoría: </em>
+								<span class="dark-text"><%- nombre_categoria_producto %></span>
+							</li>
+							<li>
+								<em class="text-md light-text">Clasificación: </em>
+								<span class="dark-text"><%- nombre_clase_producto %></span>
+							</li>
+							<% if(manejo_unidades) { %>
+								<li>
+									<em class="text-md light-text">Disponibles: </em>
+									<span class="dark-text"><%- cantidad_producto %> / Productos</span>
+								</li>
+								<li>
+									<div class="row valign-middle">
+										<div class="mobile-3 tablet-1 columns"><em class="text-md light-text">Cantidad: </em></div>
+										<div class="mobile-6 tablet-2 columns">
+											<input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change" required pattern="greater_than_zero" />
+										</div>
+										<div class="mobile-3 tablet-9 columns">&nbsp;</div>
+									</div>
+								</li>
+							<% } %>
+							<li>
+								<span class="dark-text bold-text text-xlg"><%- precio_producto %></span><em class="light-text"> Puntos</em>
+							</li>
+							<li>
+								<div class="row">
+									<div class="small-6 columns end">
+										{!! Form::submit('Comprar', ['class' => 'button small expand sky-blue btn-shadow btn-lowerc radius']) !!}
+									</div>
+								</div>
+							</li>
+						</ul>
+					{!! Form::close() !!}
+				</div>
+
+			</div>
 		</div>
 	</script>
 
