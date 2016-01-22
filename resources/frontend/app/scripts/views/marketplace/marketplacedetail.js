@@ -28,11 +28,7 @@ app || (app = {});
 
             // Events Listener
             this.listenTo( this.model, 'change:codigo_producto', this.render );
-            this.listenTo( this.model, 'change:nombre_producto change:', this.render );
-            this.listenTo( this.model, 'change:resumen_producto change: get', this.render );
-            this.listenTo( this.model, 'change:nombre_proyecto change: get', this.render );
-            this.listenTo( this.model, 'change:resumen_proyecto change: get', this.render );
-            this.listenTo( this.model, 'change:nombre_categoria_producto change: get', this.render );
+            this.listenTo( this.model, 'change:nombre_producto change:resumen_producto', this.renderInfoBasic );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
         },
@@ -50,6 +46,14 @@ app || (app = {});
             // Initialize attributes
             this.$fldQuantity = this.$('#quantity-buy');
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+
+             // overwrite model id attribute
+            if( this.model.changed.codigo_producto !== undefined ) {
+                // Overwrite id attribute of the model
+                this.model.idAttribute = 'codigo_producto';
+                this.model.set({'codigo_producto': this.model.get('codigo_producto')},{'silent':true});
+            }
+
 
             // Instance of Buttons Actions Product
             this.$buttonsActions = this.$('#buttons-marketplace-product-action');
@@ -130,6 +134,14 @@ app || (app = {});
                 Route.route( 'marketplace.compras.create', queries),
                 { trigger: true}
             );
+        },
+
+        /**
+        * render info basic
+        */
+        renderInfoBasic: function (model, value, opts) {
+
+            this.$('#top-product-detail').html( this.templateTopDetail(this.model.toJSON()) );
         }
    });
 

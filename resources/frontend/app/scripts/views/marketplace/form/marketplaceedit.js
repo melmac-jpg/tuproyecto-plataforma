@@ -108,7 +108,11 @@ app || (app = {});
 
             var toRenderView = {
                 'infobasic' : function() {
-                    _this.renderViewToEdit('infobasic');
+                    _this.renderViewToEdit('infobasic', {
+                        parameters: {
+                            'dropdown': _this.editForms['infobasic'].renderTo
+                        }
+                    });
                 },
                 
                 'default' : function() {
