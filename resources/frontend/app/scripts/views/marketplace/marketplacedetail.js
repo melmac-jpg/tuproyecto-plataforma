@@ -64,6 +64,14 @@ app || (app = {});
                 }
             });
 
+            this.marketplaceEdit = new app.MarketplaceEdit({
+                el: this.$el,
+                model: this.model,
+                parameters: {
+                   // 
+                }
+            });
+
             // reassign plugins
             if( _.has($.fn, 'foundation') ){
                 this.$el.find('#form-buy-product').foundation('abide');

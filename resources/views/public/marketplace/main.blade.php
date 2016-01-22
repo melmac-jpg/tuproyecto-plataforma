@@ -209,7 +209,7 @@
 
 	{{-- Section Detail Product --}}
 	<script type="text/template" id="product-detail-tpl">
-		<div id="wrapper-detail-product" class="wrapper-detail-product">
+		<div id="wrapper-detail-product" class="wrapper-detail-product editable">
 			<div class="top-product-detail">
 				<div class="row">
 					<div class="small-6 columns">
@@ -219,8 +219,13 @@
 					</div>
 					<div class="small-6 columns">
 						<div class="info-product-detail">
-							<h3 class="title-detail-product-main lighter-text sky-blue"><%- nombre_producto %></h3>
 
+							<div id="user-name-container" class="editable-item">
+								<h4 class="name-user-profile purple-blue edit-field bold-header" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name">
+									<h3 class="title-detail-product-main lighter-text sky-blue"><%- nombre_producto %></h3>
+									<button class="edit-field edit-field-button"><i class="mdi mdi-pencil"></i></button>
+								</h4>
+							</div>
 							<p class="dark-text"><%- resumen_producto %></p>
 							{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-buy-product'] ) !!}
 								<ul class="product-detail-features">
