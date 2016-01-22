@@ -22,9 +22,14 @@ app || (app = {});
         */
         initialize : function() {
 
-
-
             //Init Attribute
+
+            this.configAlert = {
+            'wrapper': '#main-wrap',
+            'closeTime': 6000,
+            'speedOpen': 500,
+            'speedClose': 500
+            };
 
             this.evaluationPurchaseModel = new app.EvaluationPurchaseModel();
             this.$buttonRegistration = this.$('.register-calification');

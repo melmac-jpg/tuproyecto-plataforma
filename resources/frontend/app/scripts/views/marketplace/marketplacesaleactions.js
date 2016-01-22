@@ -31,17 +31,9 @@ app || (app = {});
             };
 
             // Init Attributes
-            this.confirmHide = new app.UserContactConfirmHideView({
-                model:this.model,
-                parameters: {
-                    // 
-                } 
-            });
-        
-            this.$modalBase = $('#modal-base-message-tp');
 
             // Events Listener
-            this.listenTo( this.model, 'change', this.render );
+            // this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
@@ -55,7 +47,6 @@ app || (app = {});
         render: function() {
 
             var attributes = this.model.toJSON();
-            // attributes.type_action = this.parameters['type_action'];
 
             this.$el.html( this.template(attributes) );
             
@@ -109,7 +100,12 @@ app || (app = {});
                 '_token': $('meta[name="csrf-token"]').attr('content') 
             };
 
-            this.model.save( data, {patch: true, wait:true} );
+            var _this = this
+            this.model.save( data, {patch: true, wait:true,
+                success: function (model, resp, opts) {
+                    _this.onEvaluation(e);
+                }
+            } );
         },
 
         /**
@@ -126,11 +122,15 @@ app || (app = {});
                 '_token': $('meta[name="csrf-token"]').attr('content') 
             };
 
-            this.model.save( data, {patch: true, wait:true} );
+            var _this = this
+            this.model.save( data, {patch: true, wait:true, 
+                success: function (model, resp, opts) {
+                     _this.onEvaluation(e);
+                }
+            });
         },
 
         onEvaluation: function(e){
-
             e.preventDefault();
 
             app.AppRouter.navigate( Route.route( 'marketplace.ventas.evaluacion.edit', { evaluacion: this.model.get('codigo_compra') }), {trigger: true});
