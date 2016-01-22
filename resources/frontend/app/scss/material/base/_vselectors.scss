@@ -109,3 +109,13 @@
 %bgcolor-gray-light {
 	background-color: #{$gray-light} !important;
 }
+
+%color-gray-dark {
+	color: #{$gray-dark} !important;
+	* {
+		color: #{$gray-dark};
+	}
+}
+%bgcolor-gray-dark {
+	background-color: #{$gray-dark} !important;
+}

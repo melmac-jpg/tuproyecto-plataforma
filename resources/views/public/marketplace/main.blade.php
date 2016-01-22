@@ -86,7 +86,7 @@
 
 							<div class="content-data-list">
 								@include('public.noresults')
-								<ul id='my-buy-list' class="no-bullet">
+								<ul id='my-buy-list' class="mobile-block-grid-1 browse-list-info list-my-purchases">
 									<!-- Render mybuys list -->
 								</ul>
 							</div>
@@ -534,6 +534,32 @@
 
 	{{-- item My Buy list --}}
 	<script type="text/template" id="my-buy-item-list-tpl">
+
+		<div class="item-wrap-lis">
+			<div class="top-item-list">
+				<table>
+					<thead>
+						<tr>
+							<th class="text-left">Emprendimiento</th>
+							<th class="text-left">vendedor</th>
+							<th class="text-right">Número de compra</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<ul class="inline-list-grid">
+ 									<li class="has-image">
+ 										<a href="#"><img src="" alt=""></a>
+ 									</li>
+								</ul>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+
 		<div class="user-network-item">
 			<div class="row collapse">
 				<div class="small-12 columns">
@@ -649,7 +675,7 @@
 									</ul>
 								</div>
 							</li>
-						<% } %>	
+						<% } %>
 					</ul>
 				</div>
 			</div>
@@ -774,7 +800,7 @@
 									</ul>
 								</div>
 							</li>
-						<% } %>	
+						<% } %>
 					</ul>
 				</div>
 			</div>
@@ -945,7 +971,7 @@
 													'required' => 'required'])
 												!!}
 											</div>
-										<% } %>	
+										<% } %>
 										<% if(state_purchase == 'confirmed'){ %>
 											<div class="small-12 columns">
 												<ul id="container-session-items-mentoring" class="list-separator list-ordering light-text no-bullet">

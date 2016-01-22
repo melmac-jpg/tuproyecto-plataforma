@@ -700,7 +700,23 @@ ul.inline-list-grid {
 
 	// list data info
   ul.browse-list-info {
+		@include browse-list-base;
 
+		.item-wrap-list {
+			@include browse-item-base;
+
+			.top-item-list {
+				//
+			}
+
+			.content-item-list {
+				padding: rem-calc(5 12);
+			}
+
+			.bottom-item-list {
+				padding: rem-calc(10 12);
+			}
+		}
   }
 }
 
