@@ -47,14 +47,14 @@
 				</select>
 			</div>
 			<div class="small-6 columns">
-				<label for="codigo_privacidad_contenido">
+				<label for="codigo_clase_producto">
 					<span class="required-star">*</span>
-					Privacidad
+					Clasificacaión
 				</label>
-				<select name="codigo_privacidad_contenido" class="chosen-select" required data-placeholder="Seleccione privacidad...">
+				<select name="codigo_clase_producto" class="chosen-select" required data-placeholder="Seleccione privacidad...">
 					<option value=""></option>
-					@foreach( App\PrivacidadContenido::getPrivaciesContent() as $key => $value)
-						<option value="{{ $key }}">{{ $value }}</option>
+					@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
+						<option value="{{ $key }}" 'selected': ''>{{ $value }}</option>
 					@endforeach
 				</select>
 			</div>
@@ -67,18 +67,6 @@
 					Resumen
 				</label>
 				<textarea name="resumen_producto" rows="2" placeholder="Describe tu producto" required data-abide-validator="maxLength" data-maxlen="200"></textarea>
-			</div>
-			<div class="small-6 columns">
-				<label for="codigo_clase_producto">
-					<span class="required-star">*</span>
-					Clasificacaión
-				</label>
-				<select name="codigo_clase_producto" class="chosen-select" required data-placeholder="Seleccione privacidad...">
-					<option value=""></option>
-					@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
-						<option value="{{ $key }}" 'selected': ''>{{ $value }}</option>
-					@endforeach
-				</select>
 			</div>
 		</div>
 

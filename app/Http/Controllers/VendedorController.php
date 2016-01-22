@@ -33,10 +33,7 @@ class VendedorController extends Controller
         if($request->ajax()) {
             return response()->json(Compra::getProductsUser(Compra::getTypeUser('seller')));
         }
-        if( Auth::user()->hasRole(['seller']) ) {
-            return view('public/marketplace/main');
-        }
-        abort(404);        
+        return view('public/marketplace/main');
     }
 
     /**
@@ -46,6 +43,9 @@ class VendedorController extends Controller
      */
     public function create()
     {
+        if( Auth::user()->hasRole(['seller']) ) {
+            return redirect()->route( 'marketplace.ventas.index' );
+        }
         return view('public/marketplace/main');
     }
 

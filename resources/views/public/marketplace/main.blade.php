@@ -35,10 +35,10 @@
 							<li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.compras.index')%>" title="Mis Compras" aria-controls="my-buys">Mis Compras</a>
 							</li>
+							<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
+								<a href="<%- Route.route('marketplace.ventas.index')%>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas</a>
+							</li>
 							@if( Auth::user()->hasRole(['seller']) )
-								<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
-									<a href="<%- Route.route('marketplace.ventas.index')%>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas</a>
-								</li>
 								<li class="tab-title right <%- tab == 'createProduct' ? 'active' : '' %>">
 									<a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
 										<i class="mdi mdi-shopping mdi-18 vtop icon-tab"></i>
@@ -52,22 +52,19 @@
 			</div>
 		</div>
 
-		{{-- content create seller --}}
-
 		{{-- marketplace content main --}}
 		<div id="marketplace-content-main">
-			@if( !Auth::user()->hasRole(['seller']) )
-				<% if( jQuery.inArray(tab, ['browse', 'createSeller']) !== -1 ) { %>
-					<div id="content-create-seller">
-						<div class="row">
-							<div class="small-12 columns">
-								<p class="right text-md clean-bottom">
-									Aún no eres un vendedor. <a href="<%- Route.route('marketplace.ventas.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Sé un vendedor</a> Crea productos para publicarlos y dar a conocer tu proyecto emprendimiento
-								</p>
-							</div>
+			{{-- content create seller --}}
+			@if( Auth::user()->hasRole(['seller']) === false)
+				<div id="content-create-seller">
+					<div class="row">
+						<div class="small-12 columns">
+							<p class="text-md clean-bottom text-center">
+								Aún no eres un vendedor. <a href="<%- Route.route('marketplace.ventas.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Sé un vendedor</a> Crea productos para publicarlos y dar a conocer tu emprendimiento
+							</p>
 						</div>
 					</div>
-				<% } %>
+				</div>
 			@endif
 			<div class="row">
 				<div class="small-12 columns">
@@ -106,8 +103,8 @@
 								</div>
 							</div>
 						</section>
-						@if( Auth::user()->hasRole(['seller']) )
-							<section class="content <%- $.inArray(tab,['mySales']) != -1 ? 'active' : '' %>" id="my-sales">
+						<section class="content <%- $.inArray(tab,['mySales']) != -1 ? 'active' : '' %>" id="my-sales">
+							@if( Auth::user()->hasRole(['seller']) )
 								<div class="row">
 									<div class="small-12 columns">
 										<div class="content-contacts-list">
@@ -129,8 +126,8 @@
 										</div>
 									</div>
 								</div>
-							</section>
-						@endif
+							@endif
+						</section>
 					</div>
 				</div>
 			</div>
@@ -144,28 +141,28 @@
 			<div class="row col-equal-height">
 				<div class="mobile-3 columns">
 					<div class="top-item-list no-border">
-						<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="item-thumb">
-							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>"/>
+						<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="item-thumb">
+							<img src="<%- imagen_producto %>" alt="<%= nombre_producto %>"/>
 						</a>
 					</div>
 				</div>
 				<div class="mobile-9 columns">
 					<div class="content-item-list no-border text-left">
 						<h5 class="title-trending-marketplace sky-blue bold-header">
-							<a href="<%= Route.route('marketplace.producto', {'product': url_producto}) %>" title="<%- nombre_producto %>">
+							<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
 								<%- nombre_producto %>
 							</a>
 						</h5>
-						<p class="text-md thin-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi reprehenderit voluptate beatae harum aliquam, ab eos totam aliquid quia! Veritatis sed repellendus provident adipisci,</p>
+						<p class="text-md thin-text"><%- window.Misc.maxLen(resumen_producto, 240) %></p>
 						<div class="bottom-item-mask no-border">
 							<ul class="no-bullet options-bottom-item">
 								<li>
-									<span class="text-xlg dark-text bold-text"><%- precio_producto %> </span><em class="text-xlg light-text">pts.</em>
+									<span class="text-xlg dark-text bold-text">$<%- precio_producto %></span>
 								</li>
 								<li>
 									<div class="row">
 										<div class="mobile-4 columns end">
-											<a href="#" class="button expand small sky-blue btn-lowerc btn-bold btn-shadow radius">Reclamar</a>
+											<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="button expand small sky-blue btn-lowerc btn-bold btn-shadow radius">Comprar</a>
 										</div>
 									</div>
 								</li>
