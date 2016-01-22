@@ -35,15 +35,17 @@
 							<li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.compras.index')%>" title="Mis Compras" aria-controls="my-buys">Mis Compras</a>
 							</li>
-							<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.ventas.index')%>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas</a>
-							</li>
-							<li class="tab-title right">
-								<a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
-									<i class="mdi mdi-shopping mdi-18 vtop icon-tab"></i>
-									Crear Producto
-								</a>
-							</li>
+							@if( Auth::user()->hasRole(['seller']) )
+								<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
+									<a href="<%- Route.route('marketplace.ventas.index')%>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas</a>
+								</li>
+								<li class="tab-title right <%- tab == 'createProduct' ? 'active' : '' %>">
+									<a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
+										<i class="mdi mdi-shopping mdi-18 vtop icon-tab"></i>
+										Crear Producto
+									</a>
+								</li>
+							@endif
 						</ul>
 					</div>
 				</div>
@@ -54,17 +56,19 @@
 
 		{{-- marketplace content main --}}
 		<div id="marketplace-content-main">
-			<% if( jQuery.inArray(tab, ['browse', 'createSeller']) !== -1 ) { %>
-			<div id="content-create-seller">
-				<div class="row">
-					<div class="small-12 columns">
-						<p class="right text-md clean-bottom">
-							Aún no eres un vendedor. <a href="<%- Route.route('marketplace.ventas.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Sé un vendedor</a> Crea productos para publicarlos y dar a conocer tu proyecto emprendimiento
-						</p>
+			@if( !Auth::user()->hasRole(['seller']) )
+				<% if( jQuery.inArray(tab, ['browse', 'createSeller']) !== -1 ) { %>
+					<div id="content-create-seller">
+						<div class="row">
+							<div class="small-12 columns">
+								<p class="right text-md clean-bottom">
+									Aún no eres un vendedor. <a href="<%- Route.route('marketplace.ventas.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Sé un vendedor</a> Crea productos para publicarlos y dar a conocer tu proyecto emprendimiento
+								</p>
+							</div>
+						</div>
 					</div>
-				</div>
-			</div>
-			<% } %>
+				<% } %>
+			@endif
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="tabs-content section-content-marketplace">

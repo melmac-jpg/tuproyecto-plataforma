@@ -12,7 +12,8 @@ class Rol extends EntrustRole {
     	switch ($role) :
 		    case 'superadmin': return 1;
 		    case 'admininstitution': return 2;
-		    case 'user': return 3;
+            case 'user': return 3;
+		    case 'seller': return 14;
 			default: return 'Not role identified';
 		endswitch;
     }
