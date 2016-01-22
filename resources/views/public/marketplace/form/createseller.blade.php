@@ -17,7 +17,7 @@
 					</span>
 				</div>
 				<h6 class="title-info dark-text text-center">Conviertete en vendedor.</h6>
-				<p class="description-info text-center text-md">Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi. Temporibus autem quibusdam et aut officiis debitis aut rerum.</p>
+				<p class="description-info text-center text-md">Debes tener en cuenta las condiciones de garantías y políticas para ser vendedor.</p>
 
 				{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-seller') ) !!}
 					<div class="row">
@@ -46,7 +46,7 @@
 								<div class="mobile-11 columns">
 									{!! Form::text('movil_usuario', Auth::user()->movil_usuario, array(
 										'required' => 'required',
-										'placeholder' => '(+57)3143830183)',
+										'placeholder' => 'Celular',
 										'pattern' => '^[-+]?\d+$',
 										'maxlength' => '15'
 									)) !!}

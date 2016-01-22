@@ -40,7 +40,11 @@ class ProductoController extends Controller {
 	 */
 	public function create()
 	{
-		return View::make('public/marketplace/main');
+		// only create products when user contains seller role 
+		if( Auth::user()->hasRole(['seller']) ) {
+			return View::make('public/marketplace/main');
+		}
+		abort(404);
 	}
 
 
