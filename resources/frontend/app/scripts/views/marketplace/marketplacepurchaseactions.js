@@ -31,17 +31,9 @@ app || (app = {});
             };
 
             // Init Attributes
-            this.confirmHide = new app.UserContactConfirmHideView({
-                model:this.model,
-                parameters: {
-                    // 
-                } 
-            });
-        
-            this.$modalBase = $('#modal-base-message-tp');
 
             // Events Listener
-            this.listenTo( this.model, 'change', this.render );
+            // this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
@@ -107,7 +99,12 @@ app || (app = {});
                 '_token': $('meta[name="csrf-token"]').attr('content') 
             };
 
-            this.model.save( data, {patch: true, wait:true} );
+            var _this = this
+            this.model.save( data, {patch: true, wait:true,
+                success: function (model, resp, opts) {
+                    _this.onEvaluation(e);
+                }
+            } );
         },
 
         /**
@@ -124,7 +121,12 @@ app || (app = {});
                 '_token': $('meta[name="csrf-token"]').attr('content') 
             };
 
-            this.model.save( data, {patch: true, wait:true} );
+            var _this = this
+            this.model.save( data, {patch: true, wait:true,
+                success: function (model, resp, opts) {
+                    _this.onEvaluation(e);
+                }
+            } );
         },
 
         onEvaluation: function(e){

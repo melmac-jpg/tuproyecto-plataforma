@@ -923,7 +923,7 @@
 				<div class="content-contacts-list">
 					<div class="panel-info with-title ">
 						<h5 class="title-panel text-left">
-							<span class="field-text">Calificación de la Compra</span>
+							<span class="field-text">Calificación de la <%- part == 'seller' ? 'Venta' : 'Compra' %></span>
 						</h5>
 						<div class="row">
 							<div class="small-6 columns">
@@ -991,15 +991,15 @@
 									<% } %>
 									<div class="row">
 										<div class="small-8 columns">
-											<textarea placeholder="Escribe un comentario (opcional) al vendedor" required="required" name="cometario_evaluacion_compra" cols="50" rows="4" pattern="max_char_textarea"></textarea>
+											<textarea placeholder="Escribe un comentario (opcional) al vendedor" name="cometario_evaluacion_compra" cols="50" rows="4" pattern="max_char_textarea"></textarea>
 											<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
 											<input type="hidden" name="codigo_compra" value="<%= codigo_compra %>" />
 										</div>
 										<div class="small-4 columns">
 											{!! Form::select('tipo_comentario_evaluacion', ['' => 'Seleccione  Tipo'] + App\Comentario::$evaluation, null, [
 												'class'=> 'chosen-select',
-												'data-placeholder' => 'Seleccione un tipo',
-												'required' => 'required'])
+												'data-placeholder' => 'Seleccione un tipo'
+												])
 											!!}
 										</div>
 									</div>

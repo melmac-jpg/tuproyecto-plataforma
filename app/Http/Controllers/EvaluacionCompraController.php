@@ -52,7 +52,6 @@ class EvaluacionCompraController extends Controller
      */
     public function store(Request $request)
     {
-
         if($request->ajax()) {
             $data = $request->all();
             $evaluationPurchase = new EvaluacionCompra;
