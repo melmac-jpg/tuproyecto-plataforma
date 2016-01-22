@@ -535,186 +535,106 @@
 	{{-- item My Buy list --}}
 	<script type="text/template" id="my-buy-item-list-tpl">
 
-		<div class="item-wrap-lis">
-			<div class="top-item-list">
-				<table>
+		<div class="item-wrap-list">
+			<div class="top-item-list no-border">
+				<table class="data-info-item align-top">
 					<thead>
 						<tr>
-							<th class="text-left">Emprendimiento</th>
-							<th class="text-left">vendedor</th>
-							<th class="text-right">Número de compra</th>
+							<th width="40%" class="text-left">Emprendimiento</th>
+							<th width="40%" class="text-left">Vendedor</th>
+							<th width="20%" class="text-right">Número de compra</th>
 						</tr>
 					</thead>
 					<tbody>
 						<tr>
-							<td>
+							<td width="40%">
 								<ul class="inline-list-grid info-product-purchase">
  									<li class="has-image">
- 										<a href="#"><img src="http://placehold.it/350x150" alt=""></a>
+ 										<a href="#"><img src="<%- imagen_proyecto ? imagen_proyecto : 'http://static.tuproyecto.com/images/svg/no-image.svg' %>" alt="<%- nombre_proyecto %>"  title="<%- nombre_proyecto %>" class="" /></a>
  									</li>
- 									<li><h6 class="clean-header sky-blue-text">Nemo enim ipsam voluptatem quia voluptas sit aspernatur</h6></li>
+ 									<li><h6 class="clean-header sky-blue-text"><%- nombre_proyecto %></h6></li>
 								</ul>
 							</td>
-							<td class="text-center">
-								<ul class="inline-list-grid info-seller-purchase">
+							<td width="40%" class="text-center">
+								<ul class="inline-list-grid align-top info-seller-purchase text-left">
 									<li class="has-image">
-										<a href="#"><img src="" alt="" class="rounded-img size45"></a>
+										<a href="#"><img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" class="rounded-img size45"></a>
 									</li>
 									<li>
 										<ul class="no-bullet">
-											<li><span class="sky-blue-text lighter-text text-md"></span></li>
 											<li>
-												<span class="text-md">Bogotá, Colombia</span>
-												<span class="text-xsm light-text">&bull;</span>
-												<span class="text-md"><i class="mdi mdi-email mdi-21"></i>paolaandrea@gmail.com</span>
+												<span class="sky-blue-text lighter-text text-md"><%- [nombre_usuario, primer_apellido, segundo_apellido].join(' ') %></span>
 											</li>
 											<li>
-												<span class="text-md"><i class="mdi mdi-phone mdi-21">(+57) 5468292</span>
+												<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+													<span class="text-md">Bogotá, Colombia</span>
+													<span class="text-xsm light-text">&bull;</span>
+												<% } %>
+												<span class="text-md"><i class="mdi mdi-email mdi-21"></i><%- correo_electronico %></span>
+											</li>
+											<li>
+												<% if( !_.isUndefined(telefono_usuario) &&  !_.isNull(telefono_usuario)) { %>
+													<span class="text-md"><i class="mdi mdi-phone mdi-21"></i><%- telefono_usuario %></span>
+												<% } %>
 												<span class="text-xsm light-text">&bull;</span>
-												<span class="text-md"><i class="mdi mdi-cellphone mdi-21"></i>315458789</span>
+												<span class="text-md"><i class="mdi mdi-cellphone mdi-21"></i><%- movil_usuario %></span>
 											</li>
 										</ul>
 									</li>
 								</ul>
 							</td>
-							<td class="text-right">
-								<span class="bold-text sky-blue-text">3-3984-30987657290</span>
+							<td width="20%" class="text-right">
+								<span class="bold-text sky-blue-text"><%- id %></span>
 							</td>
 						</tr>
 					</tbody>
 				</table>
 			</div>
 
-			<div class="content-item-list">
-				<table>
+			<div class="content-item-list no-border">
+				<table class="data-info-item">
 					<tr>
-						<td>data</td>
+						<td>
+							<ul class="inline-list-grid">
+								<li class="has-image">
+									<a href="#"><img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" class=""></a>
+								</li>
+								<li>
+									<ul class="no-bullet">
+										<li><h6 class="clean-header sky-blue-text"><%- nombre_producto %></h6></li>
+										<li>
+											<span class="dark-text text-lg"><%- valor_total_compra %></span>
+											<span class="text-xsm light-text">&bull;</span>
+											<span class="dark-text text-lg"><%- valor_total_puntos %> <em class="light-text">puntos</em></span>
+										</li>
+										<li><span class="light-text text-md">Cantidad: </span><span class="dark-text text-lg"><%- unidad_producto %></span></li>
+									</ul>
+								</li>
+							</ul>
+						</td>
+						<td>
+							<div><i class="mdi mdi-calendar mdi-21"></i> Fecha de compra</div>
+							<span><%- fecha_compra %></span>
+						</td>
+						<td>
+							<div><i class="mdi mdi-cash-multiple mdi-21"></i> Pago</div>
+							<span><%- nombre_tipo_pago %></span>
+						</td>
+						<td>
+							<div><i class="mdi mdi-package-variant mdi-21"></i> Envío</div>
+							<span><%- nombre_tipo_envio %></span>
+						</td>
+						<td>
+							<% if(!evaluation_purchase){ %>
+								<ul id="buttons-purchase-action" class="no-bullet right">
+									{{-- Render buttoms Purchase --}}
+								</ul>
+							<% } %>
+						</td>
 					</tr>
 				</table>
 			</div>
 		</div>
-
-		<div class="user-network-item">
-			<div class="row collapse">
-				<div class="small-12 columns">
-					<ul class="inline-list-grid network-user-card align-top">
-						<li class="has-image">
-							<img src="<%- imagen_proyecto ? imagen_proyecto : 'http://static.tuproyecto.com/images/svg/no-image.svg' %>" alt="<%- nombre_proyecto %>"  title="<%- nombre_proyecto %>" class="img size45" />
-						</li>
-						<li>
-							<ul class="no-bullet">
-								<li>
-									<span class="name-user text-md"><%- nombre_proyecto %></span>
-								</li>
-							</ul>
-						</li>
-						<li class="has-image">
-							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" class="rounded-img size45">
-						</li>
-						<li>
-							<ul class="no-bullet">
-
-								<li>
-									<span class="name-user text-md"><%- [nombre_usuario, primer_apellido, segundo_apellido].join(' ') %></span>
-								</li>
-								<li>
-									<span class="light-text text-sm">
-										<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-											<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
-										<% } %>
-										<i class="mdi mdi-email"> </i> <span class="text-xsm "><%- correo_electronico %></span>
-									</span>
-								</li>
-								<li>
-									<span class="light-text text-sm">
-										<% if( !_.isUndefined(telefono_usuario) &&  !_.isNull(telefono_usuario)) { %>
-											<span> <i class="mdi mdi-phone"></i> <%- telefono_usuario %></span><span class="vertical-separator">&VerticalSeparator; <i class="mdi mdi-cellphone"> </i> <%- movil_usuario %></span>
-										<% } %>
-									</span>
-								</li>
-							</ul>
-						</li>
-						<li>
-							<ul class="no-bullet">
-								<li>
-									<span class="light-text text-sm">Numero de Compra</span>
-								</li>
-								<li>
-									<span class="light-text text-sm"><%- id %></span>
-								</li>
-							</ul>
-						</li>
-					</ul>
-					<hr>
-					<ul class="inline-list-grid network-user-card align-top">
-						<li class="has-image">
-							<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" class="img size45">
-						</li>
-						<li>
-							<ul class="no-bullet">
-								<li>
-									<span class="name-user text-md"><%- nombre_producto %></span>
-								</li>
-								<li>
-									<span><%- valor_total_compra %></span><span class="vertical-separator">&VerticalSeparator;</span>
-									<span><%- valor_total_puntos %></span> <span class="light-text text-sm">Puntos</span>
-								</li>
-								<li>
-									<span class="light-text text-sm">Cantidad:
-										<span class="text-xsm "><%- unidad_producto %></span>
-									</span>
-								</li>
-							</ul>
-						</li>
-						<li>
-							<ul class="no-bullet">
-								<li>
-									<i class="mdi mdi-calendar"></i> <span class="light-text text-sm">Fecha de compra</span>
-								</li>
-								<li>
-									<span class="light-text text-sm"><%- fecha_compra %></span>
-								</li>
-							</ul>
-						</li>
-						<li>
-							<ul class="no-bullet">
-								<li>
-									<i class="mdi mdi-cash-multiple"></i> <span class="light-text text-sm">Pago</span>
-								</li>
-								<li>
-									<span class="light-text text-sm"><%- nombre_tipo_pago %></span>
-								</li>
-							</ul>
-						</li>
-						<li>
-							<ul class="no-bullet">
-								<li>
-									<i class="mdi mdi-package-variant"></i> <span class="light-text text-sm">Envio</span>
-								</li>
-								<li>
-									<span class="light-text text-sm"><%- nombre_tipo_envio %></span>
-								</li>
-							</ul>
-						</li>
-						<% if(!evaluation_purchase){ %>
-							<li>
-								<div class="bottom-item-mask">
-									<ul class="inline-list">
-										<li >
-											<ul id="buttons-purchase-action" class=" no-bullet right">
-												{{-- Render buttoms Purchase --}}
-											</ul>
-										</li>
-										</br></br>
-									</ul>
-								</div>
-							</li>
-						<% } %>
-					</ul>
-				</div>
-			</div>
-		</div>
-		<hr>
 	</script>
 
 	{{-- item My Sales list --}}
