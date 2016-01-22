@@ -106,29 +106,31 @@
 								</div>
 							</div>
 						</section>
-						<section class="content <%- $.inArray(tab,['mySales']) != -1 ? 'active' : '' %>" id="my-sales">
-							<div class="row">
-								<div class="small-12 columns">
-									<div class="content-contacts-list">
-										<div class="panel-info with-title ">
-											<h5 class="title-panel text-left">
-												<span class="field-text">Mis Ventas</span>
-											</h5>
-											<div class="wrap-pagination">
-												{{-- Render Pagination--}}
+						@if( Auth::user()->hasRole(['seller']) )
+							<section class="content <%- $.inArray(tab,['mySales']) != -1 ? 'active' : '' %>" id="my-sales">
+								<div class="row">
+									<div class="small-12 columns">
+										<div class="content-contacts-list">
+											<div class="panel-info with-title ">
+												<h5 class="title-panel text-left">
+													<span class="field-text">Mis Ventas</span>
+												</h5>
+												<div class="wrap-pagination">
+													{{-- Render Pagination--}}
+												</div>
+												@include('public.noresults')
+												<ul id='my-sales-list' class="no-bullet">
+													<!-- Render mysales list -->
+												</ul>
+												<!--<div class="wrap-pagination">
+													{{-- Render Pagination--}}
+												</div>-->
 											</div>
-											@include('public.noresults')
-											<ul id='my-sales-list' class="no-bullet">
-												<!-- Render mysales list -->
-											</ul>
-											<!--<div class="wrap-pagination">
-												{{-- Render Pagination--}}
-											</div>-->
 										</div>
 									</div>
 								</div>
-							</div>
-						</section>
+							</section>
+						@endif
 					</div>
 				</div>
 			</div>
