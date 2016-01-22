@@ -38,33 +38,34 @@
 							<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.ventas.index')%>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas</a>
 							</li>
-							<li class="tab-title right">
-								<a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
-									<i class="mdi mdi-shopping mdi-18 vtop icon-tab"></i>
-									Crear Producto
-								</a>
-							</li>
+							@if( Auth::user()->hasRole(['seller']) )
+								<li class="tab-title right <%- tab == 'createProduct' ? 'active' : '' %>">
+									<a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
+										<i class="mdi mdi-shopping mdi-18 vtop icon-tab"></i>
+										Crear Producto
+									</a>
+								</li>
+							@endif
 						</ul>
 					</div>
 				</div>
 			</div>
 		</div>
 
-		{{-- content create seller --}}
-
 		{{-- marketplace content main --}}
 		<div id="marketplace-content-main">
-			<% if( jQuery.inArray(tab, ['browse', 'createSeller']) !== -1 ) { %>
-			<div id="content-create-seller">
-				<div class="row">
-					<div class="small-12 columns">
-						<p class="right text-md clean-bottom">
-							Aún no eres un vendedor. <a href="<%- Route.route('marketplace.ventas.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Sé un vendedor</a> Crea productos para publicarlos y dar a conocer tu proyecto emprendimiento
-						</p>
+			{{-- content create seller --}}
+			@if( Auth::user()->hasRole(['seller']) === false)
+				<div id="content-create-seller">
+					<div class="row">
+						<div class="small-12 columns">
+							<p class="text-md clean-bottom text-center">
+								Aún no eres un vendedor. <a href="<%- Route.route('marketplace.ventas.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Sé un vendedor</a> Crea productos para publicarlos y dar a conocer tu emprendimiento
+							</p>
+						</div>
 					</div>
 				</div>
-			</div>
-			<% } %>
+			@endif
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="tabs-content section-content-marketplace">
@@ -96,27 +97,29 @@
 							</div>-->
 						</section>
 						<section class="content <%- $.inArray(tab,['mySales']) != -1 ? 'active' : '' %>" id="my-sales">
-							<div class="row">
-								<div class="small-12 columns">
-									<div class="content-contacts-list">
-										<div class="panel-info with-title ">
-											<h5 class="title-panel text-left">
-												<span class="field-text">Mis Ventas</span>
-											</h5>
-											<div class="wrap-pagination">
-												{{-- Render Pagination--}}
+							@if( Auth::user()->hasRole(['seller']) )
+								<div class="row">
+									<div class="small-12 columns">
+										<div class="content-contacts-list">
+											<div class="panel-info with-title ">
+												<h5 class="title-panel text-left">
+													<span class="field-text">Mis Ventas</span>
+												</h5>
+												<div class="wrap-pagination">
+													{{-- Render Pagination--}}
+												</div>
+												@include('public.noresults')
+												<ul id='my-sales-list' class="no-bullet">
+													<!-- Render mysales list -->
+												</ul>
+												<!--<div class="wrap-pagination">
+													{{-- Render Pagination--}}
+												</div>-->
 											</div>
-											@include('public.noresults')
-											<ul id='my-sales-list' class="no-bullet">
-												<!-- Render mysales list -->
-											</ul>
-											<!--<div class="wrap-pagination">
-												{{-- Render Pagination--}}
-											</div>-->
 										</div>
 									</div>
 								</div>
-							</div>
+							@endif
 						</section>
 					</div>
 				</div>
@@ -131,28 +134,28 @@
 			<div class="row col-equal-height">
 				<div class="mobile-3 columns">
 					<div class="top-item-list no-border">
-						<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="item-thumb">
-							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>"/>
+						<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="item-thumb">
+							<img src="<%- imagen_producto %>" alt="<%= nombre_producto %>"/>
 						</a>
 					</div>
 				</div>
 				<div class="mobile-9 columns">
 					<div class="content-item-list no-border text-left">
 						<h5 class="title-trending-marketplace sky-blue bold-header">
-							<a href="<%= Route.route('marketplace.producto', {'product': url_producto}) %>" title="<%- nombre_producto %>">
+							<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
 								<%- nombre_producto %>
 							</a>
 						</h5>
-						<p class="text-md thin-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi reprehenderit voluptate beatae harum aliquam, ab eos totam aliquid quia! Veritatis sed repellendus provident adipisci,</p>
+						<p class="text-md thin-text"><%- window.Misc.maxLen(resumen_producto, 240) %></p>
 						<div class="bottom-item-mask no-border">
 							<ul class="no-bullet options-bottom-item">
 								<li>
-									<span class="text-xlg dark-text bold-text"><%- precio_producto %> </span><em class="text-xlg light-text">pts.</em>
+									<span class="text-xlg dark-text bold-text">$<%- precio_producto %></span>
 								</li>
 								<li>
 									<div class="row">
 										<div class="mobile-4 columns end">
-											<a href="#" class="button expand small sky-blue btn-lowerc btn-bold btn-shadow radius">Reclamar</a>
+											<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="button expand small sky-blue btn-lowerc btn-bold btn-shadow radius">Comprar</a>
 										</div>
 									</div>
 								</li>
@@ -202,67 +205,20 @@
 
 	{{-- Section Detail Product --}}
 	<script type="text/template" id="product-detail-tpl">
-		<div id="wrapper-detail-product" class="wrapper-detail-product">
-			<div class="top-product-detail">
-				<div class="row">
-					<div class="small-6 columns">
-						<div class="product-img-main">
-							<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>"  title="<%- nombre_producto %>" />
-						</div>
-					</div>
-					<div class="small-6 columns">
-						<div class="info-product-detail">
-							<h3 class="title-detail-product-main lighter-text sky-blue"><%- nombre_producto %></h3>
+		<% if(owner){ %>
+			{{-- dropdown edit form --}}
+			<div id="drop-edit-form" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
+				{{-- Render profile edit form --}}
+			</div>
+			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
+				{{-- Render profile edit form --}}
+			</div>
+		<% } %>
 
-							<p class="dark-text"><%- resumen_producto %></p>
-							{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-buy-product'] ) !!}
-								<ul class="product-detail-features">
-									<li>
-										<em class="text-md light-text">Emprendimiento:</em>
-										<div class="text-left">
-											<label class="label single text-xlg sky-blue label"><%- nombre_proyecto %></label>
-											<p class="thin-text dark-text"><%- resumen_proyecto %></p>
-										</div>
-									</li>
-									<li>
-										<em class="text-md light-text">Categoría: </em>
-										<span class="dark-text"><%- nombre_categoria_producto %></span>
-									</li>
-									<li>
-										<em class="text-md light-text">Clasificación: </em>
-										<span class="dark-text"><%- nombre_clase_producto %></span>
-									</li>
-									<% if(manejo_unidades) { %>
-										<li>
-											<em class="text-md light-text">Disponibles: </em>
-											<span class="dark-text"><%- cantidad_producto %> / Productos</span>
-										</li>
-										<li>
-											<div class="row valign-middle">
-												<div class="mobile-3 tablet-1 columns"><em class="text-md light-text">Cantidad: </em></div>
-												<div class="mobile-6 tablet-2 columns">
-													<input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change" required pattern="greater_than_zero" />
-												</div>
-												<div class="mobile-3 tablet-9 columns">&nbsp;</div>
-											</div>
-										</li>
-									<% } %>
-									<li>
-										<span class="dark-text bold-text text-xlg"><%- precio_producto %></span><em class="light-text"> Puntos</em>
-									</li>
-									<li>
-										<div class="row">
-											<div class="small-6 columns end">
-												{!! Form::submit('Comprar', ['class' => 'button small expand sky-blue btn-shadow btn-lowerc radius']) !!}
-											</div>
-										</div>
-									</li>
-								</ul>
-							{!! Form::close() !!}
-						</div>
+		<div id="wrapper-detail-product" class="wrapper-detail-product editable">
 
-					</div>
-				</div>
+			<div id="top-product-detail" class="top-product-detail">
+				{{-- Render top product detail --}}
 			</div>
 
 			<div class="content-product-detail">
@@ -364,6 +320,74 @@
 				</div>
 			</div>
 
+		</div>
+	</script>
+	{{-- Info Basic Product template --}}
+	<script type="text/template" id="info-basic-product-tpl">
+		<div class="row">
+			<div class="small-6 columns">
+				<div class="product-img-main">
+					<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>"  title="<%- nombre_producto %>" />
+				</div>
+			</div>
+			<div class="small-6 columns">
+				<div class="info-product-detail">
+
+					<div id="product-infobasic-container" class="editable-item edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infobasic">
+						<h3 class="title-detail-product-main lighter-text sky-blue">
+							<span class="field-text"><%- nombre_producto %></span>
+							<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+						</h3>
+						<p class="dark-text"><%- resumen_producto %></p>
+					</div>
+
+					{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-buy-product'] ) !!}
+						<ul class="product-detail-features">
+							<li>
+								<em class="text-md light-text">Emprendimiento:</em>
+								<div class="text-left">
+									<label class="label single text-xlg sky-blue label"><%- nombre_proyecto %></label>
+									<p class="thin-text dark-text"><%- resumen_proyecto %></p>
+								</div>
+							</li>
+							<li>
+								<em class="text-md light-text">Categoría: </em>
+								<span class="dark-text"><%- nombre_categoria_producto %></span>
+							</li>
+							<li>
+								<em class="text-md light-text">Clasificación: </em>
+								<span class="dark-text"><%- nombre_clase_producto %></span>
+							</li>
+							<% if(manejo_unidades) { %>
+								<li>
+									<em class="text-md light-text">Disponibles: </em>
+									<span class="dark-text"><%- cantidad_producto %> / Productos</span>
+								</li>
+								<li>
+									<div class="row valign-middle">
+										<div class="mobile-3 tablet-1 columns"><em class="text-md light-text">Cantidad: </em></div>
+										<div class="mobile-6 tablet-2 columns">
+											<input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change" required pattern="greater_than_zero" />
+										</div>
+										<div class="mobile-3 tablet-9 columns">&nbsp;</div>
+									</div>
+								</li>
+							<% } %>
+							<li>
+								<span class="dark-text bold-text text-xlg"><%- precio_producto %></span><em class="light-text"> Puntos</em>
+							</li>
+							<li>
+								<div class="row">
+									<div class="small-6 columns end">
+										{!! Form::submit('Comprar', ['class' => 'button small expand sky-blue btn-shadow btn-lowerc radius']) !!}
+									</div>
+								</div>
+							</li>
+						</ul>
+					{!! Form::close() !!}
+				</div>
+
+			</div>
 		</div>
 	</script>
 

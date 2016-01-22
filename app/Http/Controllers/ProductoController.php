@@ -40,6 +40,11 @@ class ProductoController extends Controller {
 	 */
 	public function create()
 	{
+		// only create products when user contains seller role 
+		if( Auth::user()->hasRole(['seller']) === false) {
+        	return redirect()->route( 'marketplace.ventas.index' );
+		}
+		
 		return View::make('public/marketplace/main');
 	}
 
@@ -155,7 +160,7 @@ class ProductoController extends Controller {
 		if (Request::ajax()) {
 
 			 // Decrypt src-params
-            list($codigo_producto) = TuProyecto::decryptSrcParams(Input::get('codigo_producto'));
+            list($codigo_producto) = TuProyecto::decryptSrcParams($id);
             if(!$codigo_producto || !is_numeric($codigo_producto)) {
                 App::abort(403);
             }

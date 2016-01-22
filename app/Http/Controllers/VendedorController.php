@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use DB, Log, Auth, Lang;
 
-use App\Usuario, App\TerminosCondiciones, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\AceptacionTerminos, App\Compra;
+use App\Usuario, App\Rol, App\TerminosCondiciones, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\AceptacionTerminos, App\Compra;
 
 class VendedorController extends Controller
 {
@@ -43,6 +43,9 @@ class VendedorController extends Controller
      */
     public function create()
     {
+        if( Auth::user()->hasRole(['seller']) ) {
+            return redirect()->route( 'marketplace.ventas.index' );
+        }
         return view('public/marketplace/main');
     }
 
@@ -57,11 +60,16 @@ class VendedorController extends Controller
         if ($request->ajax()) {
             DB::beginTransaction();
             try {
-                // Set phone and cellphone 
-                Usuario::where('codigo_usuario', Auth::user()->codigo_usuario )
-                        ->update(['telefono_usuario' => $request->telefono_usuario, 'movil_usuario' => $request->movil_usuario]);
+                // Get session user 
+                $user = Auth::user();
 
-                $userInstitution = UsuarioInstitucion::where('codigo_usuario', '=',  Auth::user()->codigo_usuario )->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first();
+                // Set phone and cellphone 
+                $user->telefono_usuario = $request->telefono_usuario;
+                $user->movil_usuario = $request->movil_usuario;
+                $user->save();
+
+                // Get user institution
+                $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 
                 // Terms and sales policies 
                 $terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('sales'));
@@ -77,7 +85,14 @@ class VendedorController extends Controller
                     }
                 }
 
-                
+                // Role seller
+                $role = Rol::join('core.rol_institucion', 'rol.id', '=', 'rol_institucion.codigo_rol')->where('codigo_institucion', $userInstitution->codigo_institucion)->first();
+                if(!$role instanceof Rol){
+                    DB::rollback();
+                    Log::error('Institucion no contiene rol seller');
+                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                } 
+                $user->attachRole($role);
 
                 // Commit Transaction
                 DB::commit();

@@ -387,6 +387,8 @@ module.exports = function(grunt) {
 							'./app/scripts/views/marketplace/marketplacepurchaseevaluation.js',
 							'./app/scripts/views/marketplace/form/createseller.js',
 							'./app/scripts/views/marketplace/form/createproduct.js',
+							'./app/scripts/views/marketplace/form/marketplaceedit.js',
+							'./app/scripts/views/marketplace/form/marketplaceeditname.js',
 							'./app/scripts/views/marketplace/productgalleryimage.js',
 							'./app/scripts/views/marketplace/productgallery.js',
 							'./app/scripts/views/marketplace/marketplacepurchaseactions.js',

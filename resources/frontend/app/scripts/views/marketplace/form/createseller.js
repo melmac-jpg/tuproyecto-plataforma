@@ -13,9 +13,8 @@ app || (app = {});
 
         el: '#content-create-seller',
         template: _.template( ($('#marketplace-create-seller-tpl').html() || '') ),
-        formCreate: '#form-create-seller',
         events:{
-            'submit #form-create-seller': 'onStoreQuery',
+            'submit #form-create-seller': 'onStore',
         },
 
         /**
@@ -38,11 +37,7 @@ app || (app = {});
         render: function(){
 
             var attributes = {};
-
             this.$el.html( this.template(attributes) );
-
-            // Initialize attributes
-            this.$formCreate = $('#form-create-seller');
 
             // trigger libraries
             if( _.has($.fn, 'foundation') ){
@@ -55,7 +50,7 @@ app || (app = {});
         /**
         * Load spinner on the request
         */
-        loadSpinner: function (model, xhr, opts) {
+        loadSpinner: function () {
 
             window.Misc.setSpinner( this.$el );
         },
@@ -63,13 +58,14 @@ app || (app = {});
         /*
         * Post seller with Jquery
         */
-        onStoreQuery: function(e){
+        onStore: function(e){
             e.preventDefault();
-            
+            this.loadSpinner();
+
             var _this = this; 
             $.ajax({
                 type: "POST",
-                url: window.Misc.urlFull( Route.route('marketplace.vendedor.store') ),
+                url: window.Misc.urlFull( Route.route('marketplace.ventas.store') ),
                 data: $('#form-create-seller').serialize(),
                 dataType: "json",
                 success: function (data ) {

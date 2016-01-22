@@ -27,7 +27,6 @@ app || (app = {});
             'nombre_privacidad_producto': '',
             'nombre_categoria_producto': '',
             'codigo_categoria_producto': 0,
-            'codigo_privacidad_contenido': 0,
             'valor_iva_producto': 0,
             'nickname_usuario': '',
             'imagen_usuario': '',

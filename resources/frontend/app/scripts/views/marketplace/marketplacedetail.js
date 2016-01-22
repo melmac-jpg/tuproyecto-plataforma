@@ -13,6 +13,7 @@ app || (app = {});
 
         el: '#marketplace-content',
         template: _.template( ($('#product-detail-tpl').html() || '') ),
+        templateTopDetail: _.template( ($('#info-basic-product-tpl').html() || '') ),
         events: {
             'submit #form-buy-product': 'onBuyProduct'
         },
@@ -26,7 +27,8 @@ app || (app = {});
             this.discussionProductList = new app.DiscussionProductList();
 
             // Events Listener
-            this.listenTo( this.model, 'change', this.render );
+            this.listenTo( this.model, 'change:codigo_producto', this.render );
+            this.listenTo( this.model, 'change:nombre_producto change:resumen_producto', this.renderInfoBasic );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
         },
@@ -39,10 +41,19 @@ app || (app = {});
             var attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );
+            this.$('#top-product-detail').html( this.templateTopDetail(attributes) );
 
             // Initialize attributes
             this.$fldQuantity = this.$('#quantity-buy');
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+
+             // overwrite model id attribute
+            if( this.model.changed.codigo_producto !== undefined ) {
+                // Overwrite id attribute of the model
+                this.model.idAttribute = 'codigo_producto';
+                this.model.set({'codigo_producto': this.model.get('codigo_producto')},{'silent':true});
+            }
+
 
             // Instance of Buttons Actions Product
             this.$buttonsActions = this.$('#buttons-marketplace-product-action');
@@ -61,6 +72,13 @@ app || (app = {});
                 collection: this.discussionProductList,
                 parameters: {
                     'product': this.model.get('url_producto')
+                }
+            });
+
+            this.marketplaceEdit = new app.MarketplaceEdit({
+                model: this.model,
+                parameters: {
+                   // 
                 }
             });
 
@@ -116,6 +134,14 @@ app || (app = {});
                 Route.route( 'marketplace.compras.create', queries),
                 { trigger: true}
             );
+        },
+
+        /**
+        * render info basic
+        */
+        renderInfoBasic: function (model, value, opts) {
+
+            this.$('#top-product-detail').html( this.templateTopDetail(this.model.toJSON()) );
         }
    });
 

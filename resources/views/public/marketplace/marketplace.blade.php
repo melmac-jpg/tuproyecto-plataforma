@@ -113,4 +113,7 @@
 	        </dialog>
 	    </div>
 	</script>
+
+	{{-- Templates edit forms --}}
+	@include('public.marketplace.form.templates')
 @stop
