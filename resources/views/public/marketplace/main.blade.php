@@ -887,7 +887,7 @@
 																			<span class="text-md">{{ Auth::user()->correo_electronico }}</span>
 																		</li>
 																		<li>
-																			<span class="text-xlg dark-text bold-text"><%- precio_producto %></span><em class=" light-text"> Puntos</em>
+																			<span class="text-xlg dark-text bold-text">$<%- precio_producto %></span>
 																		</li>
 																	</ul>
 																</div>
