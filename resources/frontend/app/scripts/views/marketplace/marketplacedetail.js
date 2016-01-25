@@ -54,7 +54,6 @@ app || (app = {});
                 this.model.set({'codigo_producto': this.model.get('codigo_producto')},{'silent':true});
             }
 
-
             // Instance of Buttons Actions Product
             this.$buttonsActions = this.$('#buttons-marketplace-product-action');
             this.modelProduct = this.model.clone();
@@ -78,7 +77,7 @@ app || (app = {});
             this.marketplaceEdit = new app.MarketplaceEdit({
                 model: this.model,
                 parameters: {
-                   // 
+                   //
                 }
             });
 

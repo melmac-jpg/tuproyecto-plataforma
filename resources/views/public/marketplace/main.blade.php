@@ -587,21 +587,21 @@
 									<li>
 										<ul class="no-bullet">
 											<li>
-												<span class="sky-blue-text lighter-text text-md"><%- [nombre_usuario, primer_apellido, segundo_apellido].join(' ') %></span>
+												<span class="sky-blue-text lighter-text text-lg"><%- [nombre_usuario, primer_apellido, segundo_apellido].join(' ') %></span>
 											</li>
 											<li>
 												<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-													<span class="text-md">Bogotá, Colombia</span>
-													<span class="text-xsm light-text">&bull;</span>
+													<span class="text-md gray-base-text">Bogotá, Colombia</span>
+													<span class="text-md gray-base-text">&bull;</span>
 												<% } %>
-												<span class="text-md"><i class="mdi mdi-email mdi-21"></i><%- correo_electronico %></span>
+												<span class="text-md gray-base-text"><i class="mdi mdi-email mdi-21 vtop"></i><%- correo_electronico %></span>
 											</li>
 											<li>
 												<% if( !_.isUndefined(telefono_usuario) &&  !_.isNull(telefono_usuario)) { %>
-													<span class="text-md"><i class="mdi mdi-phone mdi-21"></i><%- telefono_usuario %></span>
+													<span class="text-md gray-base-text"><i class="mdi mdi-phone mdi-21 vtop"></i><%- telefono_usuario %></span>
 												<% } %>
-												<span class="text-xsm light-text">&bull;</span>
-												<span class="text-md"><i class="mdi mdi-cellphone mdi-21"></i><%- movil_usuario %></span>
+												<span class="text-md gray-base-text">&bull;</span>
+												<span class="text-md gray-base-text"><i class="mdi mdi-cellphone mdi-21 vtop"></i><%- movil_usuario %></span>
 											</li>
 										</ul>
 									</li>
