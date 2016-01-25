@@ -83,7 +83,10 @@ app || (app = {});
         */
         onStore: function (e) {
             e.preventDefault();
+
             var data = window.Misc.formToJson( e.target );
+            data.referee = this.parameters.tab;
+
             this.evaluationPurchaseModel.save( data, {patch: true, wait:true} );
         },
 

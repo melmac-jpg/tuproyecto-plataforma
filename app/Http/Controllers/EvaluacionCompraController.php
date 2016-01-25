@@ -76,6 +76,21 @@ class EvaluacionCompraController extends Controller
                     try {
                         // Insert Evaluation Purchase
                         $evaluationPurchase->fill($data);
+                        switch ( $request->get('referee') ) {
+                            case 'compras':
+                                $evaluationPurchase->tipo_evaluacion_compra = Compra::getTypeUser('seller');
+                            break;
+                            
+                            case 'ventas':
+                                $evaluationPurchase->tipo_evaluacion_compra = Compra::getTypeUser('purchaser');
+                            break;
+
+                            default:
+                                DB::rollback();
+                                Log::error('Origen evaluacion no definido');
+                                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);                                
+                            break;
+                        }
                         $evaluationPurchase->codigo_compra = $purchase->codigo_compra;
                         $evaluationPurchase->codigo_estado = Estado::getState('active');
                         $evaluationPurchase->fecha_evaluacion_compra = date('Y-m-d H:m:s');
