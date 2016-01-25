@@ -885,95 +885,130 @@
 		<script type="text/template" id="marketplace-purchase-evaluation-tpl">
 			<div class="row">
 				<div class="small-12 columns">
-					<div class="content-contacts-list">
-						<div class="panel-info with-title ">
-							<h5 class="title-panel text-left">
-								<span class="field-text">Calificación de la <%- tab == 'compras' ? 'Compra' : 'Venta' %></span>
-							</h5>
-							<div class="row">
-								<div class="small-6 columns">
-									<div class="product-img-main">
-										<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>"  title="<%- nombre_producto %>" />
-									</div>
+					<div class="panel-marketplace-purchase-evaluation panel-content">
+
+						<div class="row">
+							<div class="mobile-10 small-9 mobile-centered columns">
+								<div class="wrap-icon-marketplace text-center">
+									<span class="marketplace-circle circle-reflex-bottom">
+										<i class="mdi mdi-star"></i>
+									</span>
 								</div>
-								<div class="small-6 columns">
-									<div class="info-product-detail">
-										<h3 class="title-detail-product-main lighter-text sky-blue"><%- nombre_producto %></h3>
-										<p class="dark-text"><%- resumen_producto %></p>
-										<ul class="product-detail-features no-bullet">
-											<li>
-												<span class="dark-text bold-text text-xlg">$<%- valor_total_compra %></span>
-											</li>
-										</ul>
-									</div>
-								</div>
-								<hr>
-								</br></br>
-								<div class="clearfix">
-									{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-eval-purchase') ) !!}
-										<div class="row">
-											<% if(state_purchase == 'cancelled'){ %>
-												<div class="tablet-5 tablet-left columns">
-													{!! Form::select('codigo_motivo_cancel_compra', ['' => 'Seleccione Motivo'] + App\MotivoCancelacionCompra::getCancellReasonList(), null, [
-														'class'=> 'chosen-select',
-														'data-placeholder' => 'Seleccione un motivo',
-														'required' => 'required'])
-													!!}
-												</div>
-											<% } %>
-											<% if(state_purchase == 'confirmed'){ %>
-												<div class="small-12 columns">
-													<ul id="container-session-items-mentoring" class="list-separator list-ordering light-text no-bullet">
-														@foreach(App\ItemEvaluacionCompra::getItemEvalPurchaseList() as $itemeval)
-															<% if( {{ $itemeval->tipo_item_evaluacion_compra }} == window._tp.typePart[ (tab == 'compras' ? 'seller' : 'purchaser') ]) {  %>
-																<div class="clearfix">
-																	<a data-dropdown="drop-evaluation-{{$itemeval->codigo_item_evaluacion_compra}}" data-options="align:top;is_hover:true;" aria-expanded="false" class="dark-text bold-text text-md">{{$itemeval->nombre_item_evaluacion_compra}}
-																	</a>
-																	<ul id="drop-evaluation-{{$itemeval->codigo_item_evaluacion_compra}}" class="md-dropdown" data-dropdown-content aria-hidden="true" >
-																		{{$itemeval->descripcion_item_eval_compra}}
-																	</ul>
-																	<div class="right stars-rating">
-																		<input type="radio" name="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}" id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_5" value="5" required="required" class="check-star">
-																		<label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_5" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
-																		<input type="radio" name="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}" id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_4" value="4" required="required" class="check-star">
-																		<label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_4" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
-																		<input type="radio" name="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}" id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_3" value="3" required="required" class="check-star">
-																		<label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_3" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
-																		<input type="radio" name="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}" id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_2" value="2" required="required" class="check-star">
-																		<label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_2" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
-																		<input type="radio" name="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}" id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_1" value="1" required="required" class="check-star">
-																		<label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_1" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
-																	</div>
-																</div>
-															<% } %>
-														@endforeach
-													</ul>
-												</div>
-											</div>
-										<% } %>
-										<div class="row">
-											<div class="small-8 columns">
-												<textarea placeholder="Escribe un comentario (opcional) al vendedor" name="cometario_evaluacion_compra" cols="50" rows="4" pattern="max_char_textarea"></textarea>
-												<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
-												<input type="hidden" name="codigo_compra" value="<%= codigo_compra %>" />
-											</div>
-											<div class="small-4 columns">
-												{!! Form::select('tipo_comentario_evaluacion', ['' => 'Seleccione  Tipo'] + App\Comentario::$evaluation, null, [
-													'class'=> 'chosen-select',
-													'data-placeholder' => 'Seleccione un tipo'
-													])
-												!!}
-											</div>
-										</div>
-										<div class="row">
-											<div class="small-12 small columns">
-												<button class="right button tiny sky-blue radius btn-shadow btn-lowerc register-calification" type="submit">Enviar</button>
-											</div>
-										</div>
-									{!! Form::close() !!}
+								<div class="description-content text-center">
+									<h5 class="thin-header sky-blue-text title-info">Calificación de la compra</h5>
+									<p class="text-md thin-text">Nos gustaría saber si salió todo bien con tu compra y ya tienes el producto. Tu comentario es muy importante para el vendedor y para el resto de los usuarios que están interesados en comprarle.</p>
 								</div>
 							</div>
 						</div>
+
+						<div class="content-data-list content-data-products-evaluation">
+							<div class="row">
+								<div class="mobile-10 small-9 mobile-centered columns">
+									<ul class="mobile-block-grid-1 browse-list-mask list-products-evaluation">
+										<li>
+											<div class="item-wrap-list">
+												<div class="row collapse col-equal-height">
+													<div class="mobile-5 columns">
+														<div class="top-item-list no-border">
+															<img src="<%- imagen_producto %>" title="<%- nombre_producto %>" alt="<%- nombre_producto %>">
+														</div>
+													</div>
+													<div class="mobile-7 columns">
+														<div class="content-item-list text-left">
+															<h5 class="title-product-evaluation sky-blue-text"><%- nombre_producto %></h5>
+															<p class="text-md lighter-text dark-text"><%- resumen_producto %></p>
+
+															<div class="bottom-item-list no-border">
+																<ul class="no-bullet options-bottom-item">
+																	<li>
+																		<span class="text-xlg dark-text bold-text">$<%- valor_total_compra %></span>
+																	</li>
+																</ul>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="mobile-10 small-9 small-centered columns">
+								{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-eval-purchase') ) !!}
+
+									<div class="row">
+										<div class="small-12 columns">
+											<ul id="items-purchase-evaluation" class="list-separator list-ordering no-bullet">
+												@foreach(App\ItemEvaluacionCompra::getItemEvalPurchaseList() as $itemeval)
+													<% if( {{ $itemeval->tipo_item_evaluacion_compra }} == window._tp.typePart[ (tab == 'compras' ? 'seller' : 'purchaser') ]) {  %>
+														<li class="clearfix">
+															<a data-dropdown="drop-evaluation-{{$itemeval->codigo_item_evaluacion_compra}}" data-options="align:top;is_hover:true;" aria-expanded="false" class="dark-text bold-text text-md">{{ $itemeval->nombre_item_evaluacion_compra }}
+															</a>
+															<div id="drop-evaluation-{{$itemeval->codigo_item_evaluacion_compra}}" class="md-dropdown content" data-dropdown-content aria-hidden="true" >
+																{{$itemeval->descripcion_item_eval_compra}}
+															</div>
+															<div class="right stars-rating stars-30">
+																<input type="radio" name="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}" id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_5" value="5" required="required" class="check-star">
+																<label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_5" class="label-terms"><i class="mdi mdi-star"></i></label>
+																<input type="radio" name="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}" id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_4" value="4" required="required" class="check-star">
+																<label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_4" class="label-terms"><i class="mdi mdi-star"></i></label>
+																<input type="radio" name="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}" id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_3" value="3" required="required" class="check-star">
+																<label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_3" class="label-terms"><i class="mdi mdi-star"></i></label>
+																<input type="radio" name="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}" id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_2" value="2" required="required" class="check-star">
+																<label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_2" class="label-terms"><i class="mdi mdi-star"></i></label>
+																<input type="radio" name="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}" id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_1" value="1" required="required" class="check-star">
+																<label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_1" class="label-terms"><i class="mdi mdi-star"></i></label>
+															</div>
+														</li>
+													<% } %>
+												@endforeach
+											</ul>
+										</div>
+									</div>
+
+									<% if(state_purchase == 'cancelled'){ %>
+										<div class="row">
+											<div class="small-12 columns">
+												<select name="codigo_motivo_cancel_compra" class="chosen-select" required data-placeholder="Motivo de cancelación de compra">
+													<option value=""></option>
+													@foreach( App\MotivoCancelacionCompra::getCancellReasonList() as $key => $value)
+														<option value="{{ $key }}">{{ $value }}</option>
+													@endforeach
+												</select>
+											</div>
+										</div>
+									<% } %>
+
+									<div class="row">
+										<div class="tablet-8 columns">
+											<textarea placeholder="Escribe un comentario (opcional) al vendedor" name="cometario_evaluacion_compra" cols="50" rows="2" pattern="max_char_textarea"></textarea>
+											<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+											<input type="hidden" name="codigo_compra" value="<%= codigo_compra %>" />
+										</div>
+										<div class="tablet-4 columns">
+											<select name="tipo_comentario_evaluacion" class="chosen-select" required data-placeholder="Elige si tu comentario es positivo, negativo o neutral">
+												<option value=""></option>
+					 							@foreach( App\Comentario::$evaluation as $key => $value)
+													<option value="{{ $key }}">{{ $value }}</option>
+												@endforeach
+											</select>
+										</div>
+									</div>
+
+
+									<div class="row">
+										<div class="tablet-3 tablet-centered columns">
+											<button class="button expand xmedium sky-blue radius btn-shadow register-calification btn-submit" type="submit">Enviar</button>
+										</div>
+									</div>
+
+								{!! Form::close() !!}
+							</div>
+						</div>
+
 					</div>
 				</div>
 			</div>

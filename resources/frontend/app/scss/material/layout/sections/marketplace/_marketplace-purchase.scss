@@ -162,4 +162,25 @@
 			}
 		}
 	}
+
+	.panel-marketplace-purchase-evaluation {
+		padding: rem-calc(40 0 50);
+
+		.content-data-products-evaluation {
+			padding: reml-calc(8 0 0);
+			background-color: $color-main-wrap-alt;
+		}
+
+		ul#items-purchase-evaluation {
+			margin: {
+				bottom: rem-calc(40);
+			}
+		}
+
+		.btn-submit {
+			margin: {
+				top: rem-calc(40);
+			}
+		}
+	}
 }
