@@ -218,7 +218,7 @@ class Producto extends BaseModel {
 		$object->nombre_pais = $product->nombre_pais;
 		$object->rol_usuario_institucion = $product->rol_usuario_institucion;
 
-		$object->owner = Auth::user()->codigo_usuario == $product->codigo_usuario ? true : false;
+		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $product->codigo_usuario) ? true : false;
 
 		return $object;
    	}
