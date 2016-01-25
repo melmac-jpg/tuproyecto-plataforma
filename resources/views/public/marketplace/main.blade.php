@@ -34,7 +34,7 @@
 							</li>
 							@if( Auth::check() )
 								<li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
-									<a href="<%- Route.route('marketplace.compras.index')%>" title="Mis Compras" aria-controls="my-buys">Mis Compras</a>
+									<a href="<%- Route.route('marketplace.compras.index')%>" title="Mis Compras" aria-controls="my-purchases">Mis Compras</a>
 								</li>
 								<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
 									<a href="<%- Route.route('marketplace.ventas.index')%>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas</a>
@@ -54,20 +54,21 @@
 			</div>
 		</div>
 
-		{{-- marketplace content main --}}
-		<div id="marketplace-content-main">
-			{{-- content create seller --}}
-			@if( Auth::check() && Auth::user()->hasRole(['seller']) === false )
-				<div id="content-create-seller">
-					<div class="row">
-						<div class="small-12 columns">
-							<p class="text-md clean-bottom text-center">
-								Aún no eres un vendedor. <a href="<%- Route.route('marketplace.ventas.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Sé un vendedor</a> Crea productos para publicarlos y dar a conocer tu emprendimiento
-							</p>
-						</div>
+		{{-- content create seller --}}
+		@if( Auth::check() && Auth::user()->hasRole(['seller']) === false )
+			<div id="content-create-seller">
+				<div class="row">
+					<div class="small-12 columns">
+						<p class="text-md clean-bottom text-center">
+							Aún no eres un vendedor. <a href="<%- Route.route('marketplace.ventas.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Sé un vendedor</a> Crea productos para publicarlos y dar a conocer tu emprendimiento
+						</p>
 					</div>
 				</div>
-			@endif
+			</div>
+		@endif
+
+		{{-- marketplace content main --}}
+		<div id="marketplace-content-main">
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="tabs-content section-content-marketplace">
@@ -83,47 +84,38 @@
 							<section class="content <%- $.inArray(tab,['createProduct']) != -1 ? 'active' : '' %>" id="create-product-marketplace">
 									{{-- Render create product form--}}
 							</section>
-							<section class="content <%- $.inArray(tab,['myBuys']) != -1 ? 'active' : '' %>" id="my-buys">
-								<div class="wrap-pagination">
+							<section class="content h-hollow-top <%- $.inArray(tab,['myBuys']) != -1 ? 'active' : '' %>" id="my-purchases">
+								<div class="wrap-pagination clearfix">
 									{{-- Render Pagination--}}
 								</div>
 
 								<div class="content-data-list">
 									@include('public.noresults')
-									<ul id='my-buy-list' class="mobile-block-grid-1 browse-list-info list-my-purchases">
-										<!-- Render mybuys list -->
+									<ul id='my-purchases-list' class="mobile-block-grid-1 browse-list-info list-my-purchases">
+										<!-- Render mypurchases list -->
 									</ul>
 								</div>
 
-								<!--<div class="wrap-pagination">
+								<div class="wrap-pagination clearfix">
 									{{-- Render Pagination--}}
-								</div>-->
+								</div>
 							</section>
-							<section class="content <%- $.inArray(tab,['mySales']) != -1 ? 'active' : '' %>" id="my-sales">
-								@if( Auth::user()->hasRole(['seller']) )
-									<div class="row">
-										<div class="small-12 columns">
-											<div class="content-contacts-list">
-												<div class="panel-info with-title ">
-													<h5 class="title-panel text-left">
-														<span class="field-text">Mis Ventas</span>
-													</h5>
-													<div class="wrap-pagination">
-														{{-- Render Pagination--}}
-													</div>
-													@include('public.noresults')
-													<ul id='my-sales-list' class="no-bullet">
-														<!-- Render mysales list -->
-													</ul>
-													<!--<div class="wrap-pagination">
-														{{-- Render Pagination--}}
-													</div>-->
-												</div>
-											</div>
-										</div>
+							@if( Auth::user()->hasRole(['seller']) )
+								<section class="content <%- $.inArray(tab,['mySales']) != -1 ? 'active' : '' %>" id="my-sales">
+									<div class="wrap-pagination clearfix">
+										{{-- Render Pagination--}}
 									</div>
-								@endif
-							</section>
+									<div class="content-data-list">
+										@include('public.noresults')
+										<ul id='my-sales-list' class="mobile-block-grid-1 browse-list-info list-my-sales">
+											<!-- Render mysales list -->
+										</ul>
+									</div>
+									<div class="wrap-pagination clearfix">
+										{{-- Render Pagination--}}
+									</div>
+								</section>
+							@endif
 							@endif
 						</div>
 					</div>
@@ -571,15 +563,15 @@
 						</thead>
 						<tbody>
 							<tr>
-								<td width="40%">
-									<ul class="inline-list-grid info-product-purchase">
+								<td>
+									<ul class="inline-list-grid info-project-purchase align-top">
 	 									<li class="has-image">
-	 										<a href="#"><img src="<%- imagen_proyecto ? imagen_proyecto : 'http://static.tuproyecto.com/images/svg/no-image.svg' %>" alt="<%- nombre_proyecto %>"  title="<%- nombre_proyecto %>" class="" /></a>
+	 										<a href="#" title="<%- nombre_proyecto %>"><img src="<%- imagen_proyecto ? imagen_proyecto : 'http://static.tuproyecto.com/images/svg/no-image.svg' %>" alt="<%- nombre_proyecto %>" class="img-project-purchase" /></a>
 	 									</li>
 	 									<li><h6 class="clean-header sky-blue-text"><%- nombre_proyecto %></h6></li>
 									</ul>
 								</td>
-								<td width="40%" class="text-center">
+								<td class="text-center">
 									<ul class="inline-list-grid align-top info-seller-purchase text-left">
 										<li class="has-image">
 											<a href="#"><img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" class="rounded-img size45"></a>
@@ -587,27 +579,27 @@
 										<li>
 											<ul class="no-bullet">
 												<li>
-													<span class="sky-blue-text lighter-text text-lg"><%- [nombre_usuario, primer_apellido, segundo_apellido].join(' ') %></span>
+													<span class="sky-blue-text thin-text"><%- [nombre_usuario, primer_apellido, segundo_apellido].join(' ') %></span>
 												</li>
 												<li>
 													<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
 														<span class="text-md gray-base-text">Bogotá, Colombia</span>
 														<span class="text-md gray-base-text">&bull;</span>
 													<% } %>
-													<span class="text-md gray-base-text"><i class="mdi mdi-email mdi-21 vtop"></i><%- correo_electronico %></span>
+													<span class="text-md gray-base-text"><i class="mdi mdi-email mdi-18 vtop gray-light-text"></i><%- correo_electronico %></span>
 												</li>
 												<li>
 													<% if( !_.isUndefined(telefono_usuario) &&  !_.isNull(telefono_usuario)) { %>
-														<span class="text-md gray-base-text"><i class="mdi mdi-phone mdi-21 vtop"></i><%- telefono_usuario %></span>
+														<span class="text-md gray-base-text"><i class="mdi mdi-phone mdi-18 vtop gray-light-text"></i><%- telefono_usuario %></span>
 													<% } %>
 													<span class="text-md gray-base-text">&bull;</span>
-													<span class="text-md gray-base-text"><i class="mdi mdi-cellphone mdi-21 vtop"></i><%- movil_usuario %></span>
+													<span class="text-md gray-base-text"><i class="mdi mdi-cellphone mdi-18 vtop gray-light-text"></i><%- movil_usuario %></span>
 												</li>
 											</ul>
 										</li>
 									</ul>
 								</td>
-								<td width="20%" class="text-right">
+								<td class="text-right">
 									<span class="bold-text sky-blue-text"><%- id %></span>
 								</td>
 							</tr>
@@ -616,19 +608,19 @@
 				</div>
 
 				<div class="content-item-list no-border">
-					<table class="data-info-item">
+					<table class="data-info-item align-top">
 						<tr>
-							<td>
-								<ul class="inline-list-grid">
+							<td width="40%">
+								<ul class="inline-list-grid info-product-purchase">
 									<li class="has-image">
-										<a href="#"><img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" class=""></a>
+										<a href="#"><img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" class="img-product-purchase"></a>
 									</li>
 									<li>
 										<ul class="no-bullet">
 											<li><h6 class="clean-header sky-blue-text"><%- nombre_producto %></h6></li>
 											<li>
 												<span class="dark-text text-lg"><%- valor_total_compra %></span>
-												<span class="text-xsm light-text">&bull;</span>
+												<span class="text-md gray-base-text">&bull;</span>
 												<span class="dark-text text-lg"><%- valor_total_puntos %> <em class="light-text">puntos</em></span>
 											</li>
 											<li><span class="light-text text-md">Cantidad: </span><span class="dark-text text-lg"><%- unidad_producto %></span></li>
@@ -636,19 +628,19 @@
 									</li>
 								</ul>
 							</td>
-							<td>
-								<div><i class="mdi mdi-calendar mdi-21"></i> Fecha de compra</div>
-								<span><%- fecha_compra %></span>
+							<td width="15%">
+								<div class="light-text thin-text"><i class="mdi mdi-calendar mdi-21 vcenter secondary"></i> Fecha de compra</div>
+								<span class="text-md dark-text"><%- window.moment(fecha_compra, "YYYY-MM-DD").format("MMMM DD, YYYY") %></span>
 							</td>
-							<td>
-								<div><i class="mdi mdi-cash-multiple mdi-21"></i> Pago</div>
-								<span><%- nombre_tipo_pago %></span>
+							<td width="15%">
+								<div class="light-text thin-text"><i class="mdi mdi-cash-multiple mdi-21 vcenter secondary"></i> Pago</div>
+								<span class="text-md"><%- nombre_tipo_pago %></span>
 							</td>
-							<td>
-								<div><i class="mdi mdi-package-variant mdi-21"></i> Envío</div>
-								<span><%- nombre_tipo_envio %></span>
+							<td width="15%">
+								<div class="light-text thin-text"><i class="mdi mdi-package-variant mdi-21 vcenter secondary"></i> Envío</div>
+								<span class="text-md"><%- nombre_tipo_envio %></span>
 							</td>
-							<td>
+							<td width="15%">
 								<% if(!evaluation_purchase){ %>
 									<ul id="buttons-purchase-action" class="no-bullet right">
 										{{-- Render buttoms Purchase --}}
@@ -663,127 +655,106 @@
 
 		{{-- item My Sales list --}}
 		<script type="text/template" id="my-sales-item-list-tpl">
-			<div class="user-network-item">
-				<div class="row collapse">
-					<div class="small-12 columns">
-						<ul class="inline-list-grid network-user-card align-top">
-							<li class="has-image">
-								<img src="<%- imagen_proyecto ? imagen_proyecto : 'http://static.tuproyecto.com/images/svg/no-image.svg' %>" alt="<%- nombre_proyecto %>"  title="<%- nombre_proyecto %>" class="img size45" />
-							</li>
-							<li>
-								<ul class="no-bullet">
-									<li>
-										<span class="name-user text-md"><%- nombre_proyecto %></span>
-									</li>
-								</ul>
-							</li>
-							<li class="has-image">
-								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" class="rounded-img size45">
-							</li>
-							<li>
-								<ul class="no-bullet">
+			<div class="item-wrap-list">
+				<div class="top-item-list no-border">
+					<table class="data-info-item align-top">
+						<thead>
+							<tr>
+								<th width="40%" class="text-left">Emprendimiento</th>
+								<th width="40%" class="text-left">Comprador</th>
+								<th width="20%" class="text-right">Número de compra</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>
+									<ul class="inline-list-grid info-project-purchase align-top">
+	 									<li class="has-image">
+	 										<a href="#" title="<%- nombre_proyecto %>"><img src="<%- imagen_proyecto ? imagen_proyecto : 'http://static.tuproyecto.com/images/svg/no-image.svg' %>" alt="<%- nombre_proyecto %>" class="img-project-purchase" /></a>
+	 									</li>
+	 									<li><h6 class="clean-header sky-blue-text"><%- nombre_proyecto %></h6></li>
+									</ul>
+								</td>
+								<td class="text-center">
+									<ul class="inline-list-grid align-top info-seller-purchase text-left">
+										<li class="has-image">
+											<a href="#"><img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" class="rounded-img size45"></a>
+										</li>
+										<li>
+											<ul class="no-bullet">
+												<li>
+													<span class="sky-blue-text thin-text"><%- [nombre_usuario, primer_apellido, segundo_apellido].join(' ') %></span>
+												</li>
+												<li>
+													<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+														<span class="text-md gray-base-text">Bogotá, Colombia</span>
+														<span class="text-md gray-base-text">&bull;</span>
+													<% } %>
+													<span class="text-md gray-base-text"><i class="mdi mdi-email mdi-18 vtop gray-light-text"></i><%- correo_electronico %></span>
+												</li>
+												<li>
+													<% if( !_.isUndefined(telefono_usuario) &&  !_.isNull(telefono_usuario)) { %>
+														<span class="text-md gray-base-text"><i class="mdi mdi-phone mdi-18 vtop gray-light-text"></i><%- telefono_usuario %></span>
+													<% } %>
+													<span class="text-md gray-base-text">&bull;</span>
+													<span class="text-md gray-base-text"><i class="mdi mdi-cellphone mdi-18 vtop gray-light-text"></i><%- movil_usuario %></span>
+												</li>
+											</ul>
+										</li>
+									</ul>
+								</td>
+								<td class="text-right">
+									<span class="bold-text sky-blue-text"><%- id %></span>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
 
-									<li>
-										<span class="name-user text-md"><%- [nombre_usuario, primer_apellido, segundo_apellido].join(' ') %></span>
+				<div class="content-item-list no-border">
+					<table class="data-info-item align-top">
+						<tr>
+							<td width="40%">
+								<ul class="inline-list-grid info-product-purchase">
+									<li class="has-image">
+										<a href="#"><img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" class="img-product-purchase"></a>
 									</li>
 									<li>
-										<span class="light-text text-sm">
-											<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-												<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
-											<% } %>
-											<i class="mdi mdi-email"> </i> <span class="text-xsm "><%- correo_electronico %></span>
-										</span>
-									</li>
-									<li>
-										<span class="light-text text-sm">
-											<% if( !_.isUndefined(telefono_usuario) &&  !_.isNull(telefono_usuario)) { %>
-												<span> <i class="mdi mdi-phone"></i> <%- telefono_usuario %></span><span class="vertical-separator">&VerticalSeparator; <i class="mdi mdi-cellphone"> </i> <%- movil_usuario %></span>
-											<% } %>
-										</span>
-									</li>
-								</ul>
-							</li>
-							<li>
-								<ul class="no-bullet">
-									<li>
-										<span class="light-text text-sm">Numero de Compra</span>
-									</li>
-									<li>
-										<span class="light-text text-sm"><%- id %></span>
-									</li>
-								</ul>
-							</li>
-						</ul>
-						<hr>
-						<ul class="inline-list-grid network-user-card align-top">
-							<li class="has-image">
-								<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" class="img size45">
-							</li>
-							<li>
-								<ul class="no-bullet">
-									<li>
-										<span class="name-user text-md"><%- nombre_producto %></span>
-									</li>
-									<li>
-										<span><%- valor_total_compra %></span><span class="vertical-separator">&VerticalSeparator;</span>
-										<span><%- valor_total_puntos %></span> <span class="light-text text-sm">Puntos</span>
-									</li>
-									<li>
-										<span class="light-text text-sm">Cantidad:
-											<span class="text-xsm "><%- unidad_producto %></span>
-										</span>
-									</li>
-								</ul>
-							</li>
-							<li>
-								<ul class="no-bullet">
-									<li>
-										<i class="mdi mdi-calendar"></i> <span class="light-text text-sm">Fecha de compra</span>
-									</li>
-									<li>
-										<span class="light-text text-sm"><%- fecha_compra %></span>
-									</li>
-								</ul>
-							</li>
-							<li>
-								<ul class="no-bullet">
-									<li>
-										<i class="mdi mdi-cash-multiple"></i> <span class="light-text text-sm">Pago</span>
-									</li>
-									<li>
-										<span class="light-text text-sm"><%- nombre_tipo_pago %></span>
-									</li>
-								</ul>
-							</li>
-							<li>
-								<ul class="no-bullet">
-									<li>
-										<i class="mdi mdi-package-variant"></i> <span class="light-text text-sm">Envio</span>
-									</li>
-									<li>
-										<span class="light-text text-sm"><%- nombre_tipo_envio %></span>
-									</li>
-								</ul>
-							</li>
-							<% if(!evaluation_purchase){ %>
-								<li>
-									<div class="bottom-item-mask">
-										<ul class="inline-list">
-											<li >
-												<ul id="buttons-sale-action" class=" no-bullet right">
-													{{-- Render buttoms Sale --}}
-												</ul>
+										<ul class="no-bullet">
+											<li><h6 class="clean-header sky-blue-text"><%- nombre_producto %></h6></li>
+											<li>
+												<span class="dark-text text-lg"><%- valor_total_compra %></span>
+												<span class="text-md gray-base-text">&bull;</span>
+												<span class="dark-text text-lg"><%- valor_total_puntos %> <em class="light-text">puntos</em></span>
 											</li>
-											</br></br>
+											<li><span class="light-text text-md">Cantidad: </span><span class="dark-text text-lg"><%- unidad_producto %></span></li>
 										</ul>
-									</div>
-								</li>
-							<% } %>
-						</ul>
-					</div>
+									</li>
+								</ul>
+							</td>
+							<td width="15%">
+								<div class="light-text thin-text"><i class="mdi mdi-calendar mdi-21 vcenter secondary"></i> Fecha de compra</div>
+								<span class="text-md dark-text"><%- window.moment(fecha_compra, "YYYY-MM-DD").format("MMMM DD, YYYY") %></span>
+							</td>
+							<td width="15%">
+								<div class="light-text thin-text"><i class="mdi mdi-cash-multiple mdi-21 vcenter secondary"></i> Pago</div>
+								<span class="text-md"><%- nombre_tipo_pago %></span>
+							</td>
+							<td width="15%">
+								<div class="light-text thin-text"><i class="mdi mdi-package-variant mdi-21 vcenter secondary"></i> Envío</div>
+								<span class="text-md"><%- nombre_tipo_envio %></span>
+							</td>
+							<td width="15%">
+								<% if(!evaluation_purchase){ %>
+									<ul id="buttons-sale-action" class="no-bullet right">
+										{{-- Render buttoms Purchase --}}
+									</ul>
+								<% } %>
+							</td>
+						</tr>
+					</table>
 				</div>
 			</div>
-			<hr>
 		</script>
 
 		<script type="text/template" id="discussion-confirm-hide-tpl">

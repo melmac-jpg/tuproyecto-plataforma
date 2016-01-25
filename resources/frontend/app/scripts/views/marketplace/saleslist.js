@@ -51,7 +51,6 @@ app || (app = {});
             this.$wrapPagination = this.$('.wrap-pagination');
             this.$postsWrap = this.$('#my-sales-list');
             this.$noResults = this.$('.no-results-filter');
-            this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
 
             this.$wrapPagination.each(function(index, el) {
 
@@ -63,7 +62,7 @@ app || (app = {});
                     }
                 });
                 $(el).html( pagination.render().el );
-            });    
+            });
 
 
             if( this.collection.length )
@@ -78,9 +77,8 @@ app || (app = {});
         */
         addOne: function (purchaseModel) {
 
-           var view = new app.SalesItemView({
-            model: purchaseModel,
-            attributes: this.dataFilter
+            var view = new app.SalesItemView({
+                model: purchaseModel
             });
 
             this.$postsWrap.append( view.render().el );
@@ -100,9 +98,8 @@ app || (app = {});
         */
         loadSpinner: function ( target, xhr, opts ) {
 
-            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
-                this.$spinnerPosts.appendTo( this.$postsWrap );
-                window.Misc.setSpinner( this.$spinnerPosts );
+            if( target instanceof Backbone.Collection ){
+                window.Misc.setSpinner( this.$postsWrap );
             }
         },
 
@@ -116,15 +113,8 @@ app || (app = {});
 
             window.Misc.removeSpinner({
                 'wrap': this.$el,
-                'direct': false,
-                'callback': (function ($elSpinner) {
-                    return function () {
-                        $elSpinner.remove();
-                    };
-                })(this.$spinnerPosts)
+                'direct': false
             });
-
-            window.Misc.removeSpinner({'wrap': this.$postsWrap})
         }
    });
 
