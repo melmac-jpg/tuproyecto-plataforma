@@ -168,8 +168,6 @@ class Compra extends Model
 		$object->nombre_producto = $purchase->nombre_producto;
 
 		$object->evaluation_purchase = $purchase->evaluation_purchase;
-		$object->part = Auth::user()->codigo_usuario == $purchase->codigo_usuario ? 'purchaser' : (Auth::user()->codigo_usuario == $purchase->seg_codigo_usuario ? 'seller' : '');
-
 		return $object;
    	}
 }
