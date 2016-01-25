@@ -128,22 +128,7 @@ class EvaluacionCompraController extends Controller
      */
     public function edit($id)
     {
-        // Decrypt src-params
-        list($codigo_compra) = TuProyecto::decryptSrcParams($id);
-        if(!$codigo_compra || !is_numeric($codigo_compra)) {
-            abort(403);
-        }
-
-        $purchase = Compra::find($codigo_compra);
-        if(!$purchase instanceof Compra) {
-            abort(404);
-        }
-
-        // if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario, $purchase->seg_codigo_usuario]) ){
-        //     abort(404);
-        // }
-
-        return view('public/marketplace/main');
+        // 
     }
 
     /**
@@ -167,5 +152,40 @@ class EvaluacionCompraController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  string  $tab
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function evaluate($tab, $id)
+    {
+        // Decrypt src-params
+        list($codigo_compra) = TuProyecto::decryptSrcParams($id);
+        if(!$codigo_compra || !is_numeric($codigo_compra)) {
+            abort(403);
+        }
+
+        $purchase = Compra::find($codigo_compra);
+        if(!$purchase instanceof Compra) {
+            abort(404);
+        }
+
+        // Only the user evaluate the buyer
+        if( in_array($tab, ['compras'])) {
+            if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ){
+                abort(404);
+            }
+        }
+        // Only the user evaluate the seller
+        if( in_array($tab, ['ventas'])) {
+            if( !in_array(Auth::user()->codigo_usuario, [$purchase->seg_codigo_usuario]) ){
+                abort(404);
+            }
+        }
+        return view('public/marketplace/main');
     }
 }

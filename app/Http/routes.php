@@ -338,18 +338,20 @@ Route::group(['prefix' => 'marketplace'], function()
 {
 	Route::resource('discusion', 'DiscusionProductoController', ['only' => ['index','store','destroy']]);
 
+	//Prefix Eval Purchase
+	Route::resource('evaluacion', 'EvaluacionCompraController', ['only' => ['index', 'store']]);
+	Route::get('{tab}/evaluacion/{purchase}', ['as' => 'marketplace.evaluacion.purchase', 'uses' => 'EvaluacionCompraController@evaluate'])->where('tab', 'compras|ventas');
+
 	//Prefix Seller
 	Route::group(['prefix' => 'ventas'], function() 
 	{
-		Route::resource('evaluacion', 'EvaluacionCompraController', ['only' => ['index', 'edit']]);
+
 	});
 	Route::resource('ventas', 'VendedorController', ['only' => ['index','create','store']]);
 
-	
 	//Prefix Purchaser
 	Route::group(['prefix' => 'compras'], function() 
 	{
-		Route::resource('evaluacion', 'EvaluacionCompraController', ['only' => ['index', 'store', 'edit']]);
 		Route::resource('shipping', 'EnvioCompraController', ['only' => ['edit', 'update']]);
 		Route::resource('payment', 'PagoCompraController', ['only' => ['edit', 'update']]);
 		Route::resource('confirm', 'ConfirmarCompraController', ['only' => ['edit', 'update']]);

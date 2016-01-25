@@ -917,7 +917,7 @@
 					<div class="content-contacts-list">
 						<div class="panel-info with-title ">
 							<h5 class="title-panel text-left">
-								<span class="field-text">Calificación de la <%- tab == 'compras' ? 'Compra' : 'Venta' %></span>
+								<span class="field-text">Calificación de la <%- tab == 'seller' ? 'Compra' : 'Venta' %></span>
 							</h5>
 							<div class="row">
 								<div class="small-6 columns">
@@ -931,7 +931,7 @@
 										<p class="dark-text"><%- resumen_producto %></p>
 										<ul class="product-detail-features no-bullet">
 											<li>
-												<span class="dark-text bold-text text-xlg">$<%- valor_total_compra %>  / <%- valor_total_puntos %> </span><em class="light-text"> Puntos</em>
+												<span class="dark-text bold-text text-xlg">$<%- valor_total_compra %></span>
 											</li>
 										</ul>
 									</div>
@@ -954,8 +954,7 @@
 												<div class="small-12 columns">
 													<ul id="container-session-items-mentoring" class="list-separator list-ordering light-text no-bullet">
 														@foreach(App\ItemEvaluacionCompra::getItemEvalPurchaseList() as $itemeval)
-															<% /*if( {{ $itemeval->tipo_item_evaluacion_compra }} != window._tp.typePart[part]) { */ %>
-															<% if( true ) { %>
+															<% if( {{ $itemeval->tipo_item_evaluacion_compra }} != window._tp.typePart[tab]) {  %>
 																<div class="clearfix">
 																	<a data-dropdown="drop-evaluation-{{$itemeval->codigo_item_evaluacion_compra}}" data-options="align:top;is_hover:true;" aria-expanded="false" class="dark-text bold-text text-md">{{$itemeval->nombre_item_evaluacion_compra}}
 																	</a>

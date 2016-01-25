@@ -36,7 +36,7 @@ app || (app = {});
             'blog(/:category)': 'getBlogMain',
             'marketplace/compras': 'getMarketPlaceBuyer',
             'marketplace/ventas': 'getMarketPlaceSale',            
-            'marketplace/:tab/evaluacion/:evaluacion/edit': 'getPurchaseEvaluation',
+            'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
             'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
             'marketplace/ventas/create': 'getMarketPlaceSeller',
             'marketplace/create': 'getMarketPlaceCreateProduct',
