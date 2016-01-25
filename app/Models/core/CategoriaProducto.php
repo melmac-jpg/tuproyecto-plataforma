@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use Cache;
+use Cache, DB;
 
 use App\Models;
 
@@ -29,6 +29,20 @@ class CategoriaProducto extends Model {
             $query->orderby('nombre_categoria_producto','asc');
             return $query->lists('nombre_categoria_producto', 'codigo_categoria_producto')->toArray(); 
         });
+    }
+
+    public static function getCategoriesList()
+    {
+        // if (Cache::has('_cities')) {
+        //     return Cache::get('_cities');    
+        // }
+
+        // return Cache::rememberForever('_cities', function() {
+            $query = CategoriaProducto::query();
+            $query->select('codigo_categoria_producto as key', DB::raw('upper(nombre_categoria_producto) as value'));
+            $query->orderby('nombre_categoria_producto','asc');
+            return $query->get();      
+        // });
     }	
 
 	public static function getCategoryProduct($category)

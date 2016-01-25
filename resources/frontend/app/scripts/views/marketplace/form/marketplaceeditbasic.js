@@ -1,5 +1,5 @@
 /**
-* Class MarketPlaceEditName extends of Backbone View
+* Class MarketPlaceEditBasic extends of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
 */
@@ -9,12 +9,12 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.MarketPlaceEditName = Backbone.View.extend({
+    app.MarketPlaceEditBasic = Backbone.View.extend({
 
         tagName: 'div',
         id: 'container-form-infobasic',
         className: 'edit-form',
-        template: _.template( ($('#edit-product-name-form-tpl').html() || '') ),
+        template: _.template( ($('#edit-product-basic-form-tpl').html() || '') ),
         events: {
             'submit #form-edit-infobasic-product': 'onEditForm'
         },

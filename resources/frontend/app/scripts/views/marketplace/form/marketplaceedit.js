@@ -33,7 +33,8 @@ app || (app = {});
 
             //Init Attributes
             this.editForms = {
-                'infobasic': {'nameView': 'marketPlaceEditName', 'nameClassView': 'MarketPlaceEditName', 'renderTo': '#drop-edit-form'}
+                'infobasic': {'nameView': 'marketPlaceEditBasic', 'nameClassView': 'MarketPlaceEditBasic', 'renderTo': '#drop-edit-form'},
+                'infoclassification': {'nameView': 'marketPlaceEditClassification', 'nameClassView': 'MarketPlaceEditClassification', 'renderTo': '#drop-edit-form'}
             };
 
             var _this = this; 
@@ -111,6 +112,13 @@ app || (app = {});
                     _this.renderViewToEdit('infobasic', {
                         parameters: {
                             'dropdown': _this.editForms['infobasic'].renderTo
+                        }
+                    });
+                },
+                'infoclassification' : function() {
+                    _this.renderViewToEdit('infoclassification', {
+                        parameters: {
+                            'dropdown': _this.editForms['infoclassification'].renderTo
                         }
                     });
                 },

@@ -14,6 +14,7 @@ app || (app = {});
         el: '#marketplace-content',
         template: _.template( ($('#product-detail-tpl').html() || '') ),
         templateTopDetail: _.template( ($('#info-basic-product-tpl').html() || '') ),
+        templateClassification: _.template( ($('#info-classification-product-tpl').html() || '') ),
         events: {
             'submit #form-buy-product': 'onBuyProduct'
         },
@@ -42,6 +43,7 @@ app || (app = {});
 
             this.$el.html( this.template(attributes) );
             this.$('#top-product-detail').html( this.templateTopDetail(attributes) );
+            this.$('#classification-product-detail').html( this.templateClassification(attributes) );
 
             // Initialize attributes
             this.$fldQuantity = this.$('#quantity-buy');
