@@ -2,4 +2,57 @@
 // ---------------------------------
 %marketplace-mypurchases {
 
+	#my-purchases {
+
+	}
+
+	// my purchases list
+	ul.list-my-purchases, ul.list-my-sales  {
+
+		.item-wrap-list {
+			.top-item-list {
+				padding: rem-calc(10 5);
+			}
+
+			.content-item-list {
+				padding: rem-calc(10 5);
+			}
+		}
+
+		// info product purchase
+		.info-project-purchase {
+
+			.has-image {
+				padding-right: rem-calc(10);
+			}
+
+			img.img-project-purchase {
+				width: 100%;
+				height: auto;
+				min-width: rem-calc(150);
+			}
+		}
+
+		// info seller purchase
+		.info-seller-purchase {
+
+			.has-image {
+				padding-right: rem-calc(10);
+			}
+		}
+
+		// info product purchase
+		.info-product-purchase {
+
+			.has-image {
+				padding-right: rem-calc(10);
+			}
+
+			img.img-product-purchase {
+				width: 100%;
+				height: auto;
+				min-width: rem-calc(100);
+			}
+		}
+	}
 }

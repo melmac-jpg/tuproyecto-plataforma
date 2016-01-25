@@ -732,7 +732,7 @@ ul.inline-list-grid {
 						background-color: $color-main-wrap-alt;
 
 						th {
-							color: $aluminum;
+							color: $jumbo;
 							font: {
 								size: rem-calc(15);
 								weight: 300;
@@ -755,6 +755,10 @@ ul.inline-list-grid {
 				table.data-info-item {
 					tr {
 						background-color: $white;
+
+						td {
+							color: $body-font-color;
+						}
 					}
 				}
 			}
