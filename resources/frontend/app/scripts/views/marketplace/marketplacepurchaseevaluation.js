@@ -54,7 +54,7 @@ app || (app = {});
         render: function() {
 
             var attributes = this.model.toJSON(); 
-            attributes.tab = this.parameters.tab == 'ventas' ? 'seller' : 'purchaser';
+            attributes.tab = this.parameters.tab;
 
             this.$el.html( this.template(attributes) );
 

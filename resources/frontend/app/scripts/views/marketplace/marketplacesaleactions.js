@@ -18,7 +18,7 @@ app || (app = {});
             'click .evaluation-sales': 'onEvaluation'
         },
         parameters: {
-            // 
+            tab: ''
         },
         
         /**
@@ -92,6 +92,7 @@ app || (app = {});
         */
         onCancel: function (e) {
             e.preventDefault();
+            var _this = this
 
             var data = { 
                 'codigo_compra': this.model.get('codigo_compra'),
@@ -100,7 +101,6 @@ app || (app = {});
                 '_token': $('meta[name="csrf-token"]').attr('content') 
             };
 
-            var _this = this
             this.model.save( data, {patch: true, wait:true,
                 success: function (model, resp, opts) {
                     _this.onEvaluation(e);
@@ -112,8 +112,8 @@ app || (app = {});
         * Event for Confirmed Purchase
         */
         onConfirmed: function (e) {
-
             e.preventDefault();
+            var _this = this
 
             var data = { 
                 'codigo_compra': this.model.get('codigo_compra'),
@@ -122,7 +122,6 @@ app || (app = {});
                 '_token': $('meta[name="csrf-token"]').attr('content') 
             };
 
-            var _this = this
             this.model.save( data, {patch: true, wait:true, 
                 success: function (model, resp, opts) {
                      _this.onEvaluation(e);
@@ -133,7 +132,10 @@ app || (app = {});
         onEvaluation: function(e){
             e.preventDefault();
 
-            app.AppRouter.navigate( Route.route( 'marketplace.ventas.evaluacion.edit', { evaluacion: this.model.get('codigo_compra') }), {trigger: true});
+            app.AppRouter.navigate( Route.route( 'marketplace.evaluacion.purchase', { 
+                tab: this.parameters.tab, purchase: this.model.get('codigo_compra') }), 
+                { trigger: true }
+            );        
         },
 
         /**
