@@ -2,6 +2,31 @@
 // -----------------------------
 %marketplace-main {
 
+
+	// styles global for icon panel
+	.wrap-icon-marketplace {
+		margin: {
+			bottom: rem-calc(35);
+		}
+	}
+
+	.marketplace-circle {
+		@include icon-circle(
+			$font-size: rem-calc(65),
+			$padding: rem-calc(20),
+			$color: $white,
+			$bgcolor: $base
+		);
+	}
+
+	.description-content {
+		.title-info {
+			margin: {
+				bottom: rem-calc(30);
+			}
+		}
+	}
+
 	// trending marketplace
 	#content-trending-marketplace {
 		background-color: $white;
@@ -12,7 +37,7 @@
 	// content create seller
 	#content-create-seller {
 		padding: {
-			top: rem-calc(10);
+			top: rem-calc(20);
 		}
 
 		p {
@@ -66,7 +91,7 @@
 	// container sections marketplace
 	#marketplace-content-main {
 		padding: {
-			top: rem-calc(20);
+			top: rem-calc(10);
 		}
 	}
 

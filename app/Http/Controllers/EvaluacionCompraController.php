@@ -76,6 +76,21 @@ class EvaluacionCompraController extends Controller
                     try {
                         // Insert Evaluation Purchase
                         $evaluationPurchase->fill($data);
+                        switch ( $request->get('referee') ) {
+                            case 'compras':
+                                $evaluationPurchase->tipo_evaluacion_compra = Compra::getTypeUser('seller');
+                            break;
+                            
+                            case 'ventas':
+                                $evaluationPurchase->tipo_evaluacion_compra = Compra::getTypeUser('purchaser');
+                            break;
+
+                            default:
+                                DB::rollback();
+                                Log::error('Origen evaluacion no definido');
+                                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);                                
+                            break;
+                        }
                         $evaluationPurchase->codigo_compra = $purchase->codigo_compra;
                         $evaluationPurchase->codigo_estado = Estado::getState('active');
                         $evaluationPurchase->fecha_evaluacion_compra = date('Y-m-d H:m:s');
@@ -95,7 +110,7 @@ class EvaluacionCompraController extends Controller
                     
                         // Commit Transaction
                         DB::commit();
-                        return response()->json(['success' => true, 'message' => Lang::get('mentoring.evaluation.entrepreneur.success')]);
+                        return response()->json(['success' => true, 'message' => Lang::get('purchase.evaluation.success')]);
                     }catch(\Exception $e){
                         DB::rollback();
                         Log::error($e->getMessage());
@@ -128,22 +143,7 @@ class EvaluacionCompraController extends Controller
      */
     public function edit($id)
     {
-        // Decrypt src-params
-        list($codigo_compra) = TuProyecto::decryptSrcParams($id);
-        if(!$codigo_compra || !is_numeric($codigo_compra)) {
-            abort(403);
-        }
-
-        $purchase = Compra::find($codigo_compra);
-        if(!$purchase instanceof Compra) {
-            abort(404);
-        }
-
-        // if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario, $purchase->seg_codigo_usuario]) ){
-        //     abort(404);
-        // }
-
-        return view('public/marketplace/main');
+        // 
     }
 
     /**
@@ -167,5 +167,40 @@ class EvaluacionCompraController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  string  $tab
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function evaluate($tab, $id)
+    {
+        // Decrypt src-params
+        list($codigo_compra) = TuProyecto::decryptSrcParams($id);
+        if(!$codigo_compra || !is_numeric($codigo_compra)) {
+            abort(403);
+        }
+
+        $purchase = Compra::find($codigo_compra);
+        if(!$purchase instanceof Compra) {
+            abort(404);
+        }
+
+        // Only the user evaluate the buyer
+        if( in_array($tab, ['compras'])) {
+            if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ){
+                abort(404);
+            }
+        }
+        // Only the user evaluate the seller
+        if( in_array($tab, ['ventas'])) {
+            if( !in_array(Auth::user()->codigo_usuario, [$purchase->seg_codigo_usuario]) ){
+                abort(404);
+            }
+        }
+        return view('public/marketplace/main');
     }
 }

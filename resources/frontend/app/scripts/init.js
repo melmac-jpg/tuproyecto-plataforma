@@ -1008,6 +1008,13 @@ var app = app || {};
                     }
 
                     return checked;
+                },
+                requiredOf: function(el, required, parent) {
+                    var from  = document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
+                        to    = el.value,
+                        valid = (from.length ? !!(to.length) : true);
+
+                    return valid;
                 }
             }
         },

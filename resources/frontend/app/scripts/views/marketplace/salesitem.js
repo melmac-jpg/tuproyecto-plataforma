@@ -46,7 +46,7 @@ app || (app = {});
                 el: this.buttonsActions,
                 model: this.modelPurchase,
                 parameters: {
-                    // 
+                    tab: 'ventas' 
                 }
             });
 

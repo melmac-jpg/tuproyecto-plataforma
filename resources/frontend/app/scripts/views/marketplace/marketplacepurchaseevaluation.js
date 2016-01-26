@@ -43,7 +43,7 @@ app || (app = {});
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
-            
+
             this.listenTo( this.evaluationPurchaseModel, 'request', this.loadSpinner );
             this.listenTo( this.evaluationPurchaseModel, 'sync', this.responseServerRegistration );
         },
@@ -53,10 +53,25 @@ app || (app = {});
         */
         render: function() {
 
-            var attributes = this.model.toJSON(); 
+            var attributes = this.model.toJSON();
             attributes.tab = this.parameters.tab;
 
             this.$el.html( this.template(attributes) );
+
+            // fires fuctions plugin
+            if( _.has($.fn, 'foundation') ) {
+                this.$el.foundation('abide');
+                $(document).foundation('dropdown', 'reflow');
+            }
+
+            // reassign plugins
+            if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') ) {
+                window.initComponent.chosenTrigger();
+            }
+
+            if( typeof window.initComponent.initConfigForm ) {
+                window.initComponent.initConfigForm();
+            }
 
             return this;
         },
@@ -83,7 +98,10 @@ app || (app = {});
         */
         onStore: function (e) {
             e.preventDefault();
+
             var data = window.Misc.formToJson( e.target );
+            data.referee = this.parameters.tab;
+
             this.evaluationPurchaseModel.save( data, {patch: true, wait:true} );
         },
 
@@ -93,7 +111,7 @@ app || (app = {});
         responseServerRegistration: function ( model, resp, opts ) {
             // response success or error
             var type = resp.success ? 'success' : 'alert',
-                text = resp.success ? 
+                text = resp.success ?
                     (resp.message !== undefined ? resp.message : '...')
                     : resp.errors;
 
@@ -107,14 +125,14 @@ app || (app = {});
                 listError += '</ul>';
 
                 text = listError;
-            } 
-             
+            }
+
             var config = {
                 'text': text,
                 'type': type
             };
             _.extend( this.configAlert, config );
-            
+
             //complete proccess
             window.Misc.removeSpinner({
                 'wrap': this.$el,
@@ -124,7 +142,7 @@ app || (app = {});
                         _this.$buttonRegistration.removeClass('disabled');
                         if(!_.isUndefined(re.success)) {
                             if( re.success ){
-                                // Redirect to Content 
+                                // Redirect to Content
                                 Backbone.history.navigate(_this.model.get('part') == 'seller' ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
                             }
                             window.Misc.showAlertBox( conf );

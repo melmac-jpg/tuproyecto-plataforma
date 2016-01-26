@@ -17,7 +17,7 @@ app || (app = {});
         },
 
         parameters: {
-            // 
+            //
         },
 
         /**
@@ -38,17 +38,17 @@ app || (app = {});
                 'infodescription': {'nameView': 'marketPlaceEditDescription', 'nameClassView': 'MarketPlaceEditDescription', 'renderTo': '#drop-edit-form'}
             };
 
-            var _this = this; 
+            var _this = this;
 
-            this.render = _.wrap(this.render, function(render) { 
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
+                return _this;
             });
 
 
@@ -69,7 +69,7 @@ app || (app = {});
         * Fires before of run render function
         */
         beforeRender: function () {
-            
+
         },
 
         /**
@@ -127,7 +127,6 @@ app || (app = {});
                         }
                     });
                 },
-                
                 'default' : function() {
                     //
                 }
@@ -181,7 +180,7 @@ app || (app = {});
                         window.initComponent.chosenTrigger();
                     }
 
-                    if( typeof window.initComponent.chosenTrigger == 'function' ) {
+                    if( typeof window.initComponent.initConfigForm == 'function' ) {
                         window.initComponent.initConfigForm();
                     }
                 }

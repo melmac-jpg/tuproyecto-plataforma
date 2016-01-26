@@ -71,17 +71,27 @@ class Compra extends Model
 		$query->leftjoin('core.tipo_pago', 'compra.codigo_tipo_pago', '=', 'tipo_pago.codigo_tipo_pago');
 		$query->leftjoin('core.tipo_envio', 'compra.codigo_tipo_envio', '=', 'tipo_envio.codigo_tipo_envio');
 
-		$query->leftjoin('core.evaluacion_compra', 'compra.codigo_compra', '=', 'evaluacion_compra.codigo_compra');
-
 		switch ($typeuser) {
 		    case Compra::getTypeUser('seller'):
+	   			$query->leftJoin('core.evaluacion_compra', function($join) {
+		       		$join->on('compra.codigo_compra', '=', 'evaluacion_compra.codigo_compra')
+						->where('evaluacion_compra.tipo_evaluacion_compra', '=', 2);		      	
+				});
+
      			$query->join('seguridad.usuario', 'compra.codigo_usuario', '=', 'usuario.codigo_usuario');
 				$query->where('compra.seg_codigo_usuario', Auth::user()->codigo_usuario);
-		    	break;
+	    	break;
+
 		    case Compra::getTypeUser('purchaser'):
+			    $query->leftJoin('core.evaluacion_compra', function($join) {
+		       		$join->on('compra.codigo_compra', '=', 'evaluacion_compra.codigo_compra')
+						->where('evaluacion_compra.tipo_evaluacion_compra', '=', 1);		      	
+				});
+
      			$query->join('seguridad.usuario', 'compra.seg_codigo_usuario', '=', 'usuario.codigo_usuario');
 			    $query->where('compra.codigo_usuario', Auth::user()->codigo_usuario);
-		    	break;
+	    	break;
+		    
 		    default:
 					// 
 			break;			
@@ -129,10 +139,8 @@ class Compra extends Model
 		$query->where('compra.codigo_compra', '=', $purchase);
    		$query->orderBy('compra.fecha_compra','asc');
    		$query->orderBy('compra.hora_compra','asc');
-
 		return $query->first();
 	}
-
 
    	/**
 	* Build  Buys User.

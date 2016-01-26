@@ -12,7 +12,6 @@ app || (app = {});
     app.MyBuysListView = Backbone.View.extend({
 
         el: '#marketplace-content',
-        template: _.template( ($('#marketplace-list-tpl').html() || '') ),
         events: {
             //
         },
@@ -49,9 +48,8 @@ app || (app = {});
             // initialize reference
 
             this.$wrapPagination = this.$('.wrap-pagination');
-            this.$postsWrap = this.$('#my-buy-list');
+            this.$postsWrap = this.$('#my-purchases-list');
             this.$noResults = this.$('.no-results-filter');
-            this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
 
             // set paginations
 
@@ -65,7 +63,7 @@ app || (app = {});
                     }
                 });
                 $(el).html( pagination.render().el );
-            });    
+            });
 
             if( this.collection.length )
                 this.$noResults.css('display', 'none');
@@ -79,10 +77,10 @@ app || (app = {});
         */
         addOne: function (purchaseModel) {
 
-           var view = new app.MyBuyItemView({
-            model: purchaseModel,
-            attributes: this.dataFilter
+            var view = new app.MyBuyItemView({
+                model: purchaseModel
             });
+
             this.$postsWrap.append( view.render().el );
         },
 
@@ -100,9 +98,8 @@ app || (app = {});
         */
         loadSpinner: function ( target, xhr, opts ) {
 
-            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
-                this.$spinnerPosts.appendTo( this.$postsWrap );
-                window.Misc.setSpinner( this.$spinnerPosts );
+            if( target instanceof Backbone.Collection ){
+                window.Misc.setSpinner( this.$postsWrap );
             }
         },
 
@@ -116,15 +113,8 @@ app || (app = {});
 
             window.Misc.removeSpinner({
                 'wrap': this.$el,
-                'direct': false,
-                'callback': (function ($elSpinner) {
-                    return function () {
-                        $elSpinner.remove();
-                    };
-                })(this.$spinnerPosts)
+                'direct': false
             });
-
-            window.Misc.removeSpinner({'wrap': this.$postsWrap})
         }
    });
 
