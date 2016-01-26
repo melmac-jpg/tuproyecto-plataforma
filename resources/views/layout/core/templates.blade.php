@@ -696,7 +696,15 @@
 							</ul>
 						<% }else { %>
 							<div class="row">
+								<div class="mobile-3 columns">
+									<a class="button xmedium expand sky-blue radius btn-bold btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-finish-<%- url_producto %>" aria-controls="drop-opts-finish-<%- url_producto %>" data-options="is_hover:true;">Producto publicado</a>
+								</div>
 								<div class="mobile-9 columns">
+									<ul id="drop-opts-finish-<%- url_producto %>" data-dropdown-content class="friendship-dropdown radius inline-list-grid align-top" aria-hidden="true">
+										<li>
+											<a href="#" class="finish-product">Terminar Publicación</a>
+										</li>
+									</ul>
 									<ul class="inline-list-grid align-top">
 										<li class="has-image">
 											<i class="mdi mdi-check mdi-42"></i>
@@ -704,7 +712,7 @@
 										<li>
 											<span class="dark-text bold-text text-md">Producto publicado</span>
 											<br/>
-											<span class="text-md">Puedes editar tu producto. Una vez guardes tus cambios debes solicitar de nuevo su publicación.
+											<span class="text-md">Para editar tu producto primero debes terminar la publicación, una vez guardes tus cambios debes solicitar de nuevo su publicación.
 											</span>
 										</li>
 									</ul>

@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use Cache;
+use Cache, DB;
 
 use App\Models;
 
@@ -29,7 +29,7 @@ class CategoriaProducto extends Model {
             $query->orderby('nombre_categoria_producto','asc');
             return $query->lists('nombre_categoria_producto', 'codigo_categoria_producto')->toArray(); 
         });
-    }	
+    }
 
 	public static function getCategoryProduct($category)
    	{

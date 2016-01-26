@@ -33,7 +33,9 @@ app || (app = {});
 
             //Init Attributes
             this.editForms = {
-                'infobasic': {'nameView': 'marketPlaceEditName', 'nameClassView': 'MarketPlaceEditName', 'renderTo': '#drop-edit-form'}
+                'infobasic': {'nameView': 'marketPlaceEditBasic', 'nameClassView': 'MarketPlaceEditBasic', 'renderTo': '#drop-edit-form'},
+                'infoclassification': {'nameView': 'marketPlaceEditClassification', 'nameClassView': 'MarketPlaceEditClassification', 'renderTo': '#drop-edit-form'},
+                'infodescription': {'nameView': 'marketPlaceEditDescription', 'nameClassView': 'MarketPlaceEditDescription', 'renderTo': '#drop-edit-form'}
             };
 
             var _this = this;
@@ -74,10 +76,7 @@ app || (app = {});
         * Fires before of run render function
         */
         afterRender: function () {
-            // this.swicthEditForm('reasons');
-            // this.swicthEditForm('education');
-            // this.swicthEditForm('specialities');
-            // this.swicthEditForm('interests');
+            // 
         },
 
         /**
@@ -114,7 +113,20 @@ app || (app = {});
                         }
                     });
                 },
-
+                'infoclassification' : function() {
+                    _this.renderViewToEdit('infoclassification', {
+                        parameters: {
+                            'dropdown': _this.editForms['infoclassification'].renderTo
+                        }
+                    });
+                },
+                'infodescription' : function() {
+                    _this.renderViewToEdit('infodescription', {
+                        parameters: {
+                            'dropdown': _this.editForms['infodescription'].renderTo
+                        }
+                    });
+                },
                 'default' : function() {
                     //
                 }

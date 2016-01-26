@@ -169,48 +169,62 @@ class ProductoController extends Controller {
 			if(!$product instanceof Producto) {
 	            App::abort(404);
 			}
-			
+
+
 			$productEntrepreneur = ProductoEmprendimiento::getProject($product->codigo_producto);
 			if(!$productEntrepreneur instanceof ProductoEmprendimiento) {
 	            App::abort(404);
 			}
 			
-			$project = Proyecto::find($productEntrepreneur->codigo_proyecto);
-			if(!$project instanceof Proyecto) {
-	            App::abort(404);
+			if (Input::has('codigo_proyecto')) {
+				$project = Proyecto::find(Input::get('codigo_proyecto'));
+				if(!$project instanceof Proyecto) {
+		            App::abort(404);
+				}
 			}
 
 			// Get all data
 			$data = Input::all();
 			if ($product->isValid($data)) {
 				// Validate users update proyect
-				if(in_array(Auth::user()->codigo_usuario, $project->getAllowedUsers())) {
+				if(Auth::user()->codigo_usuario == $product->codigo_usuario) {
 
 					DB::beginTransaction();
 		        	try {
 			            $product->fill($data);
 
-	            		$state_product = null;
+			            if (Input::has('codigo_proyecto')) {
+				            ProductoEmprendimiento::where('codigo_producto', '=', $product->codigo_producto)->where('codigo_estado', '=', Estado::getState('active'))
+							->update(['codigo_proyecto' => $project->codigo_proyecto]);
+						}	
+
 						switch (Input::get('state_product')) {
 						    case 'pending':
 						    	if(Input::has('add_request')){
 						    		$product->codigo_estado = Estado::getState('review');
-						    		$state_product = 'review';
-						    	}
+						    	}	
 					        break;
 					        case 'review':
 					        	if(Input::has('cancel_request')){
 					        		$product->codigo_estado = Estado::getState('pending');
-					        		$state_product = 'pending';
+						    	}
+						    case 'published':
+					        	if(Input::has('finish_request')){
+					        		$product->codigo_estado = Estado::getState('pending');
 						    	}
 				        	break;
 						}
 						$product->save();
 
+						// Prepare response
+			   			$response = Producto::buildProduct(Producto::getProductUrl($product->url_producto));
+						$response->success = true;
+						$response->state_product = $response->state_product;
+
 						// Commit Transaction
 						DB::commit();
 
-						return Response::json(['success' => true, 'state_product' => $state_product]);
+						return Response::json($response);
 
 					}catch(\Exception $e){
 					    DB::rollback();
