@@ -110,7 +110,7 @@ class EvaluacionCompraController extends Controller
                     
                         // Commit Transaction
                         DB::commit();
-                        return response()->json(['success' => true, 'message' => Lang::get('mentoring.evaluation.entrepreneur.success')]);
+                        return response()->json(['success' => true, 'message' => Lang::get('purchase.evaluation.success')]);
                     }catch(\Exception $e){
                         DB::rollback();
                         Log::error($e->getMessage());

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use Validator;
 
-class EvaluacionCompra extends Model
+class EvaluacionCompra extends BaseModel
 {
   	/**
 	 * The database table used by the model.
@@ -20,6 +20,8 @@ class EvaluacionCompra extends Model
 	public $timestamps = false;
 
 	protected $fillable = ['cometario_evaluacion_compra', 'codigo_motivo_cancel_compra', 'tipo_comentario_evaluacion'];
+
+    protected $nullable = ['cometario_evaluacion_compra', 'tipo_comentario_evaluacion'];
 
     /**
 	* Valid create purchase.
