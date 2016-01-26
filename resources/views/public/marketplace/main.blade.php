@@ -130,7 +130,7 @@
 			<div class="row col-equal-height">
 				<div class="mobile-3 columns">
 					<div class="top-item-list no-border">
-						<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="item-thumb">
+						<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="item-thumb">
 							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>"/>
 						</a>
 					</div>
@@ -138,20 +138,19 @@
 				<div class="mobile-9 columns">
 					<div class="content-item-list no-border text-left">
 						<h5 class="title-trending-marketplace sky-blue bold-header">
-							<a href="<%= Route.route('marketplace.producto', {'product': url_producto}) %>" title="<%- nombre_producto %>">
+							<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
 								<%- nombre_producto %>
 							</a>
 						</h5>
-						<p class="text-md thin-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi reprehenderit voluptate beatae harum aliquam, ab eos totam aliquid quia! Veritatis sed repellendus provident adipisci,</p>
-						<div class="bottom-item-mask no-border">
+						<p class="text-md thin-text"><%- window.Misc.maxLen(resumen_producto, 200) %>
 							<ul class="no-bullet options-bottom-item">
 								<li>
-									<span class="text-xlg dark-text bold-text"><%- precio_producto %> </span><em class="text-xlg light-text">pts.</em>
+									<span class="text-xlg dark-text bold-text">$<%- precio_producto %></span>
 								</li>
 								<li>
 									<div class="row">
 										<div class="mobile-4 columns end">
-											<a href="#" class="button expand small sky-blue btn-lowerc btn-bold btn-shadow radius">Reclamar</a>
+											<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="button expand small sky-blue btn-lowerc btn-bold btn-shadow radius">Comprar</a>
 										</div>
 									</div>
 								</li>
@@ -188,7 +187,7 @@
 						</li>
 					<% }else{  %>
 						<li class="text-left">
-							<span class="dark-text bold-text"><%- precio_producto %> </span><em class="light-text">pts.</em>
+							<span class="dark-text bold-text">$<%- precio_producto %> </span>
 						</li>
 						<li class="text-right">
 							<a href="#" class="button tiny white-skyblue btn-lowerc btn-shadow radius btn-clean-margin is-hovered">Comprar</a>
@@ -340,13 +339,11 @@
 	
 	{{-- Info Basic Product template --}}
 	<script type="text/template" id="info-basic-product-tpl">
-		<!-- div class="<%- (owner && state_product == 'pending') ? 'editable' : '' %>" -->
-			<h3 class="title-detail-product-main lighter-text sky-blue">
-				<span class="field-text"><%- nombre_producto %></span>
-				<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-			</h3>
-			<p class="dark-text"><%- resumen_producto %></p>
-		<!-- /div -->
+		<h3 class="title-detail-product-main lighter-text sky-blue">
+			<span class="field-text"><%- nombre_producto %></span>
+			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+		</h3>
+		<p class="dark-text"><%- window.Misc.maxLen(resumen_producto, 200, '') %></p>
 	</script>
 
 	{{-- Info Classification Product template --}}
@@ -358,7 +355,7 @@
 					<em class="text-md light-text">Emprendimiento:</em>
 					<div class="text-left">
 						<label class="label single text-xlg sky-blue label"><%- nombre_proyecto %></label>
-						<p class="thin-text dark-text"><%- resumen_proyecto %></p>							
+						<p class="thin-text dark-text"><%- window.Misc.maxLen(resumen_proyecto, 140, '') %></p>							
 					</div>	
 				</li>
 				<li>
@@ -372,7 +369,7 @@
 				<% if(manejo_unidades) { %>
 					<li>
 						<em class="text-md light-text">Disponibles: </em>
-						<span class="dark-text"><%- cantidad_producto %> / Productos</span>
+						<span class="dark-text"><%- cantidad_producto > 0 ? cantidad_producto : 'Agotado' %></span>
 					</li>
 					<li>
 						<div class="row valign-middle">
@@ -385,7 +382,7 @@
 					</li>
 				<% } %>
 				<li>
-					<span class="dark-text bold-text text-xlg"><%- precio_producto %></span><em class="light-text"> Puntos</em>
+					<span class="dark-text bold-text text-xlg">$<%- precio_producto %></span>
 				</li>
 				<li>
 					<div class="row">

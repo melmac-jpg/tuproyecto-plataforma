@@ -170,6 +170,10 @@ class ProductoController extends Controller {
 	            App::abort(404);
 			}
 
+            $class = ClaseProducto::find($product->codigo_clase_producto);
+            if(!$class instanceof ClaseProducto) {
+                abort(404);
+            }
 
 			$productEntrepreneur = ProductoEmprendimiento::getProject($product->codigo_producto);
 			if(!$productEntrepreneur instanceof ProductoEmprendimiento) {
@@ -192,17 +196,24 @@ class ProductoController extends Controller {
 					DB::beginTransaction();
 		        	try {
 			            $product->fill($data);
-
-			            if (Input::has('codigo_proyecto')) {
-				            ProductoEmprendimiento::where('codigo_producto', '=', $product->codigo_producto)->where('codigo_estado', '=', Estado::getState('active'))
-							->update(['codigo_proyecto' => $project->codigo_proyecto]);
-						}	
-
 						switch (Input::get('state_product')) {
 						    case 'pending':
+						    	// Valid publication
 						    	if(Input::has('add_request')){
-						    		$product->codigo_estado = Estado::getState('review');
-						    	}	
+						    		if ( $product->isValidPublication($product->toArray()) ) {						    			
+		    			                // Only units to validate product classes that require it
+						                if($class->manejo_unidades) {
+						                    if( intval($product->cantidad_producto) === 0) {
+						                        DB::rollback();
+						                        return response()->json([ 'success' => false, 'errors' => Lang::get('validation.required', ['attribute' => 'unidades']) ]);
+						                    }
+						    				$product->codigo_estado = Estado::getState('review');
+						                }
+						    		}else{
+						    			DB::rollback();
+		    							return response()->json(['success' => false, 'errors' => $product->errors]);
+						    		}						    		
+						    	}
 					        break;
 					        case 'review':
 					        	if(Input::has('cancel_request')){
@@ -215,6 +226,11 @@ class ProductoController extends Controller {
 				        	break;
 						}
 						$product->save();
+			            
+			            if (Input::has('codigo_proyecto')) {
+				            ProductoEmprendimiento::where('codigo_producto', '=', $product->codigo_producto)->where('codigo_estado', '=', Estado::getState('active'))
+							->update(['codigo_proyecto' => $project->codigo_proyecto]);
+						}	
 
 						// Prepare response
 			   			$response = Producto::buildProduct(Producto::getProductUrl($product->url_producto));
@@ -223,9 +239,7 @@ class ProductoController extends Controller {
 
 						// Commit Transaction
 						DB::commit();
-
 						return Response::json($response);
-
 					}catch(\Exception $e){
 					    DB::rollback();
 						Log::error($e->getMessage());
