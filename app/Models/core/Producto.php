@@ -240,4 +240,9 @@ class Producto extends BaseModel {
         return $this->hasOne('App\ProductoInstitucion','codigo_producto','codigo_producto');
     }
 
+	public function usuario()
+    {
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
+    }
+
 }

@@ -4,11 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 
-use Request, Response, Redirect, View, Auth, Input, App, DB, Log, Lang, URL;
+use Request, Response, Redirect, View, Auth, Input, App, DB, Log, Lang, URL, stdClass;
 
 use TuProyecto;
 
-use App\Producto, App\Proyecto, App\Estado, App\ProductoEmprendimiento, App\ClaseProducto, App\ProductoInstitucion, App\RegistroSesion;
+use App\Producto, App\Proyecto, App\Estado, App\ProductoEmprendimiento, App\ClaseProducto, App\ProductoInstitucion, App\RegistroSesion, App\Compra, App\Usuario;
 
 class ProductoController extends Controller {
 
@@ -126,12 +126,15 @@ class ProductoController extends Controller {
 	 */
 	public function show($url)
 	{
+		$product = Producto::getProductUrl($url);
+		if(!$product instanceof Producto) {
+            App::abort(404);
+		}
+		
 		if (Request::ajax()) {
-			$product = Producto::getProductUrl($url);
-			if(!$product instanceof Producto) {
-	            App::abort(404);
-			}
-			return Response::json(Producto::buildProduct($product));
+			$response = Producto::buildProduct($product);
+			$response->averagepurchase = $product->usuario->getAveragePurchase(Compra::getTypeUser('seller'));
+			return Response::json($response);
 		}
 		return View::make('public/marketplace/main');
 	}

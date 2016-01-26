@@ -299,9 +299,28 @@
 											</ul>
 										</div>
 									</div>
-									<hr>
-									<span class="text-xsm "> <%- nombre_producto %> </span>
 									</br>
+									<div class="row">
+										<div class="small-12 columns">
+											<% if(averagepurchase.length > 0) { %>
+												<ul class="no-bullet">
+													<% _.each(averagepurchase, function (average) { %>
+													<li>
+														<ul class="no-bullet">
+															<div class="small-8 columns">
+																<%- average.nombre_item_evaluacion_compra %>
+															</div>
+															<div class="small-4 columns">
+																<%- average.valor_promedio_producto %>
+															</div>
+														</ul>
+													</li>
+													<% }); %>
+												</ul>
+											<% } %>	
+										</div>
+									</div>
+									<hr>
 									<div id="product-infodescription-container" class="editable-item">
 										{{-- Render info description--}}
 									</div>
