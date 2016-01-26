@@ -61,6 +61,7 @@ app || (app = {});
             // fires fuctions plugin
             if( _.has($.fn, 'foundation') ) {
                 this.$el.foundation('abide');
+                $(document).foundation('dropdown', 'reflow');
             }
 
             // reassign plugins

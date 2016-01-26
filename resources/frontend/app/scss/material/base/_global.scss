@@ -728,9 +728,14 @@ ul.list-info-data {
 			color: $base;
 			transition : all 0.2s linear;
 			// opacity : 0;
-
 		}
   }
+
+	&.error {
+		i[class*=star] {
+			color: $alert-color;
+		}
+	}
 
 	&.stars-18 {
 		font-size: rem-calc(18) !important;
