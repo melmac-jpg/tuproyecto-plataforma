@@ -17,6 +17,7 @@ app || (app = {});
         idAttribute: 'codigo_producto',
         defaults: {
             'url_producto': '',
+            'id_producto': 0,
             'codigo_clase_producto': 0,
             'nombre_producto': '',
             'descripcion_producto': '',
@@ -43,6 +44,8 @@ app || (app = {});
             'resumen_proyecto': '',
             'puntos_producto': 0,
             'cantidad_producto': 0,
+            'codigo_clase_producto': 0,
+            'codigo_proyecto': 0,
             'manejo_unidades': false,
             'owner': false
         },

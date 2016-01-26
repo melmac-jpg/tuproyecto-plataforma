@@ -31,20 +31,6 @@ class CategoriaProducto extends Model {
         });
     }
 
-    public static function getCategoriesList()
-    {
-        // if (Cache::has('_cities')) {
-        //     return Cache::get('_cities');    
-        // }
-
-        // return Cache::rememberForever('_cities', function() {
-            $query = CategoriaProducto::query();
-            $query->select('codigo_categoria_producto as key', DB::raw('upper(nombre_categoria_producto) as value'));
-            $query->orderby('nombre_categoria_producto','asc');
-            return $query->get();      
-        // });
-    }	
-
 	public static function getCategoryProduct($category)
    	{
 		return CategoriaProducto::where('url_categoria_producto', '=', strtolower(trim($category)))->first();

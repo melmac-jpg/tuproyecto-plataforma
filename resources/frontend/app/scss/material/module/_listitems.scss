@@ -697,6 +697,80 @@ ul.inline-list-grid {
 			}
 		}
   }
+
+	// list data info
+  ul.browse-list-info {
+		@include browse-list-base;
+
+		.item-wrap-list {
+			@include browse-item-base;
+
+			table.data-info-item {
+				margin: {
+					bottom: 0;
+				}
+
+				tr {
+					th, td {
+						padding: rem-calc(5 15);
+					}
+				}
+			}
+
+			.top-item-list {
+				background-color: $color-main-wrap-alt;
+				padding: rem-calc(10);
+
+				&.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
+
+				table.data-info-item {
+					tr {
+						background-color: $color-main-wrap-alt;
+
+						th {
+							color: $aluminum;
+							font: {
+								size: rem-calc(15);
+								weight: 300;
+							}
+						}
+					}
+				}
+			}
+
+			.content-item-list {
+				background-color: $white;
+				padding: rem-calc(15);
+
+				&.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
+
+				table.data-info-item {
+					tr {
+						background-color: $white;
+					}
+				}
+			}
+
+			.bottom-item-list {
+				padding: rem-calc(10);
+
+				&.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
+
+			}
+		}
+  }
 }
 
 // Styles for list

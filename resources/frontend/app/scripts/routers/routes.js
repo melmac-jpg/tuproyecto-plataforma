@@ -35,9 +35,8 @@ app || (app = {});
             'blog/:category/:article': 'getArticle',
             'blog(/:category)': 'getBlogMain',
             'marketplace/compras': 'getMarketPlaceBuyer',
-            'marketplace/ventas': 'getMarketPlaceSale',
-            'marketplace/compras/evaluacion/:evaluacion/edit': 'getPurchaseEvaluation',
-            'marketplace/ventas/evaluacion/:evaluacion/edit': 'getPurchaseEvaluation',
+            'marketplace/ventas': 'getMarketPlaceSale',            
+            'marketplace/:tab/evaluacion/:evaluacion/edit': 'getPurchaseEvaluation',
             'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
             'marketplace/ventas/create': 'getMarketPlaceSeller',
             'marketplace/create': 'getMarketPlaceCreateProduct',
@@ -836,8 +835,7 @@ app || (app = {});
         * render marketplace purchase evaluation
         * show create form evaluation purchase marketplace
         */
-        getPurchaseEvaluation: function (purchase) {
-
+        getPurchaseEvaluation: function (tab, purchase) {
             this.purchaseModel = new app.PurchaseModel();
             this.purchaseModel.set( {'codigo_compra': purchase}, {'silent':true} );
 
@@ -846,8 +844,12 @@ app || (app = {});
                 this.purchaseEvaluationView.undelegateEvents();
             }
 
-            this.purchaseEvaluationView = new app.MarketPlacePurchaseEvaluationView({model: this.purchaseModel});
-
+            this.purchaseEvaluationView = new app.MarketPlacePurchaseEvaluationView({
+                model: this.purchaseModel,
+                parameters: {
+                    'tab': tab
+                }
+            });
             this.purchaseModel.fetch();
         },
 

@@ -67,6 +67,7 @@ app || (app = {});
         * response of the server
         */
         responseServer: function ( model, resp, opts ) {
+
             window.Misc.removeSpinner({
                 'wrap': this.$el,
                 'direct': true

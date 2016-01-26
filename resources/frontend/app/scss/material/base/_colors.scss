@@ -42,14 +42,21 @@
 
 // colors text custom
 .sky-blue-text {
-	color: $sky-blue !important;
-	* {
-		color: $sky-blue;
-	}
+	@extend %color-sky-blue;
 }
+
 .purple-blue-text {
-	color: $purple-blue !important;
-	* {
-		color: $purple-blue;
-	}
+	@extend %color-purple-blue;
+}
+
+.gray-base-text{
+	@extend %color-gray-base;
+}
+
+.gray-light-text {
+	@extend %color-gray-light;
+}
+
+.gray-dark-text {
+	@extend %color-gray-dark;
 }

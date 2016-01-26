@@ -15,6 +15,7 @@ app || (app = {});
         events: {
             'click .cancel-request-product': 'onCancelRequest',
             'click .add-request-product': 'onAddRequest',
+            'click .finish-product': 'onFinishRequest',
             'click .edit-product': 'onEdit'
         },
         parameters: {
@@ -37,7 +38,7 @@ app || (app = {});
                     // 
                 } 
             });
-        
+       
             this.$modalBase = $('#modal-base-message-tp');
 
             // Events Listener
@@ -45,7 +46,6 @@ app || (app = {});
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
-            // Render
             this.render();
         },
 
@@ -62,7 +62,7 @@ app || (app = {});
             if( _.has($.fn, 'foundation') ) {
                 $(document).foundation('dropdown', 'reflow');
             }
-            
+
             return this;
         },
 
@@ -129,13 +129,28 @@ app || (app = {});
             this.model.save( data, {patch: true, wait:true} );
         },
 
-        onEdit: function(e){
+        /**
+        * Event for Finish Product
+        */
+        onFinishRequest: function (e) {
 
             e.preventDefault();
 
+            var data = { 
+                'codigo_producto': this.model.get('codigo_producto'),
+                'state_product': this.model.get('state_product'), 
+                'finish_request': true, 
+                '_token': $('meta[name="csrf-token"]').attr('content') 
+            };
+
+            this.model.save( data, {patch: true, wait:true} );
+        },
+
+        onEdit: function(e){
+            e.preventDefault();
+
             app.AppRouter.navigate( Route.route( 'marketplace.show', { marketplace: this.model.get('url_producto') }), {trigger: true});
-        }
-        ,
+        },
 
         /**
         * hides products user

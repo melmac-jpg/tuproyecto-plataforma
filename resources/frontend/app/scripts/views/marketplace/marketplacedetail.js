@@ -15,6 +15,7 @@ app || (app = {});
         template: _.template( ($('#product-detail-tpl').html() || '') ),
         templateTopDetail: _.template( ($('#info-basic-product-tpl').html() || '') ),
         templateClassification: _.template( ($('#info-classification-product-tpl').html() || '') ),
+        templateDescription: _.template( ($('#info-description-product-tpl').html() || '') ),
         events: {
             'submit #form-buy-product': 'onBuyProduct'
         },
@@ -28,8 +29,11 @@ app || (app = {});
             this.discussionProductList = new app.DiscussionProductList();
 
             // Events Listener
-            this.listenTo( this.model, 'change:codigo_producto', this.render );
+            this.listenTo( this.model, 'change:id_producto', this.render );
+            this.listenTo( this.model, 'change:state_product', this.toggleEditForm );
             this.listenTo( this.model, 'change:nombre_producto change:resumen_producto', this.renderInfoBasic );
+            this.listenTo( this.model, 'change:codigo_proyecto change:codigo_categoria_producto change:codigo_clase_producto change:precio_producto change:cantidad_producto', this.renderInfoClassification );
+            this.listenTo( this.model, 'change:descripcion_producto', this.renderInfoDescription );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
         },
@@ -42,31 +46,41 @@ app || (app = {});
             var attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );
-            this.$('#top-product-detail').html( this.templateTopDetail(attributes) );
-            this.$('#classification-product-detail').html( this.templateClassification(attributes) );
+            this.$('#product-infobasic-container').html( this.templateTopDetail(attributes) );
+            this.$('#product-infoclasification-container').html( this.templateClassification(attributes) );
+            this.$('#product-infodescription-container').html( this.templateDescription(attributes) );
 
             // Initialize attributes
             this.$fldQuantity = this.$('#quantity-buy');
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
-
-             // overwrite model id attribute
-            if( this.model.changed.codigo_producto !== undefined ) {
-                // Overwrite id attribute of the model
-                this.model.idAttribute = 'codigo_producto';
-                this.model.set({'codigo_producto': this.model.get('codigo_producto')},{'silent':true});
-            }
-
+            this.$buttonsActions = this.$('#buttons-marketplace-product-action');
 
             // Instance of Buttons Actions Product
-            this.$buttonsActions = this.$('#buttons-marketplace-product-action');
-            this.modelProduct = this.model.clone();
             this.buttonsMarketPlace = new app.MarketPlaceProductActionsView({
                 el: this.$buttonsActions,
-                model: this.modelProduct,
+                model: this.model,
                 parameters: {
                     'type_action': ''
                 }
             });
+
+            // overwrite model id attribute
+            if( this.model.changed.id_producto !== undefined ) {
+
+                // Overwrite id attribute of the model
+                this.model.idAttribute = 'codigo_producto';
+                this.model.set({'codigo_producto': this.model.get('codigo_producto')},{'silent':true});
+
+                this.referenceViews();
+            }
+
+            return this;
+        },
+
+        /**
+        * reference to views
+        */
+        referenceViews: function () {
 
             // instance of discussion view
             this.discussionListView = new app.DiscussionProductListView({
@@ -77,13 +91,14 @@ app || (app = {});
                 }
             });
 
+            // instance of edit view
             this.marketplaceEdit = new app.MarketplaceEdit({
                 model: this.model,
                 parameters: {
-                   // 
+                   //
                 }
             });
-
+            
             // reassign plugins
             if( _.has($.fn, 'foundation') ){
                 this.$el.find('#form-buy-product').foundation('abide');
@@ -98,8 +113,6 @@ app || (app = {});
                 // if( parseInt(this.model.get('cantidad_producto')) <= 0 )
                 //     this.$fldQuantity.spinner('option', 'disabled', true );
             }
-
-            return this;
         },
 
         /**
@@ -113,6 +126,7 @@ app || (app = {});
         * response of the server
         */
         responseServer: function ( model, resp, opts ) {
+
             window.Misc.removeSpinner({
                 'wrap': this.$el,
                 'direct': true
@@ -139,11 +153,34 @@ app || (app = {});
         },
 
         /**
+        * render info toggleEditForm
+        */
+        toggleEditForm: function (model, value, opts) {
+            
+            var validate = (this.model.get('owner') && this.model.get('state_product') == 'pending') ? true : false;
+            this.$('#top-product-detail').toggleClass('editable', validate);
+            this.$('#product-infodescription-container').toggleClass('editable', validate);
+        },
+
+        /**
         * render info basic
         */
         renderInfoBasic: function (model, value, opts) {
+            this.$('#product-infobasic-container').html( this.templateTopDetail(this.model.toJSON()) );
+        },
 
-            this.$('#top-product-detail').html( this.templateTopDetail(this.model.toJSON()) );
+        /**
+        * render info classification
+        */
+        renderInfoClassification: function (model, value, opts) {
+            this.$('#product-infoclasification-container').html( this.templateClassification(this.model.toJSON()) );
+        },
+
+        /**
+        * render info description
+        */
+        renderInfoDescription: function (model, value, opts) {
+            this.$('#product-infodescription-container').html( this.templateDescription(this.model.toJSON()) );
         }
    });
 

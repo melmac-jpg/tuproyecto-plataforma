@@ -16,19 +16,24 @@ app || (app = {});
         events: {
             'submit #form-create-eval-purchase': 'onStore'
         },
+        parameters: {
+           tab: ''
+        },
 
         /**
         * Constructor Method
         */
-        initialize : function() {
+        initialize : function(opts) {
+            //Init parameters
+            if(!_.isUndefined(opts) && _.isObject(opts.parameters))
+            this.parameters = $.extend({},this.parameters, opts.parameters);
 
-            //Init Attribute
-
+            //Init parameters
             this.configAlert = {
-            'wrapper': '#main-wrap',
-            'closeTime': 6000,
-            'speedOpen': 500,
-            'speedClose': 500
+                'wrapper': '#main-wrap',
+                'closeTime': 6000,
+                'speedOpen': 500,
+                'speedClose': 500
             };
 
             this.evaluationPurchaseModel = new app.EvaluationPurchaseModel();
@@ -38,8 +43,9 @@ app || (app = {});
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
+            
+            this.listenTo( this.evaluationPurchaseModel, 'request', this.loadSpinner );
             this.listenTo( this.evaluationPurchaseModel, 'sync', this.responseServerRegistration );
-
         },
 
         /*
@@ -47,8 +53,9 @@ app || (app = {});
         */
         render: function() {
 
-            var attributes = this.model.toJSON();
-            
+            var attributes = this.model.toJSON(); 
+            attributes.tab = this.parameters.tab;
+
             this.$el.html( this.template(attributes) );
 
             return this;
@@ -108,13 +115,23 @@ app || (app = {});
             };
             _.extend( this.configAlert, config );
             
-            this.$buttonRegistration.removeClass('disabled');
-            if( resp.success ){
-                // Redirect to Content 
-                Backbone.history.navigate(this.model.get('part') == 'seller' ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
-            }else{
-                window.Misc.showAlertBox( this.configAlert );
-            }
+            //complete proccess
+            window.Misc.removeSpinner({
+                'wrap': this.$el,
+                'direct': false,
+                'callback': (function (conf, re, _this) {
+                    return function () {
+                        _this.$buttonRegistration.removeClass('disabled');
+                        if(!_.isUndefined(re.success)) {
+                            if( re.success ){
+                                // Redirect to Content 
+                                Backbone.history.navigate(_this.model.get('part') == 'seller' ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
+                            }
+                            window.Misc.showAlertBox( conf );
+                        }
+                    }
+                })(this.configAlert, resp, this)
+            });
         }
 
    });

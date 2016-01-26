@@ -31,7 +31,7 @@ class EvaluacionCompraController extends Controller
      */
     public function index()
     {
-        return view('public/marketplace/main');
+        abort(404);
     }
 
     /**
@@ -139,9 +139,9 @@ class EvaluacionCompraController extends Controller
             abort(404);
         }
 
-        if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario, $purchase->seg_codigo_usuario]) ){
-            abort(404);
-        }
+        // if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario, $purchase->seg_codigo_usuario]) ){
+        //     abort(404);
+        // }
 
         return view('public/marketplace/main');
     }
