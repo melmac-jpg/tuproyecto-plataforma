@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use Validator, Input, Auth, DB;
+use Validator, Input, Auth, DB, Lang;
 
 use TuProyecto;
 
@@ -47,11 +47,30 @@ class Producto extends BaseModel {
         return false;
     }
 
-    public static function getPrivacies()
+   	/**
+	* Valid publication product.
+	*/
+   	public function isValidPublication($data)
     {
-    	return [1 => 'Publico', 2  => 'Mi red', 3 => 'Mi Institucion', 4 => 'Privado'];
-   	}
+        $rules = [
+            'precio_producto' => 'required|numeric|min:1',
+          	'nombre_producto' => 'required|max:80',
+          	'resumen_producto' => 'required|max:200',
+          	'imagen_producto' => 'required'
+       	];
 
+        $messages = [
+        	'precio_producto.required' => Lang::get('marketplace.publication.required', ['attribute' => 'precio']),
+        	'precio_producto.min' => Lang::get('marketplace.publication.required', ['attribute' => 'precio'])
+        ];
+
+     	$validator = Validator::make($data, $rules, $messages);
+        if ($validator->passes()) {
+     		return true;
+        }
+        $this->errors = $validator->errors();
+        return false;
+    }
 
    	/**
 	 * SQL used to validate the state of product.

@@ -796,18 +796,6 @@
 					@endforeach
 				</select>
 			</div>
-			<div class="small-6 columns">
-				<label for="resumen_proyecto">
-					<span class="required-star">*</span>
-					Privacidad
-				</label>
-				<select name="privacidad_producto" class="chosen-select" required data-placeholder="Seleccione privacidad...">
-					<option value=""></option>
-					@foreach( App\Producto::getPrivacies() as $key => $value)
-						<option value="{{ $key }}" <%- privacidad_producto == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
-					@endforeach
-				</select>
-			</div>
 		</div>
 
 		<div class="row">
