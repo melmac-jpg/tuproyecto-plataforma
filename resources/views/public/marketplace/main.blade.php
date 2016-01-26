@@ -786,9 +786,8 @@
 		{{-- form create Product --}}
 		<script type="text/template" id="marketplace-create-product-tpl">
 
-			<div id="new-product-content" class="panel-info has-title">
-				<h6 class="title-block-market bold-header purple-blue"><i class="mdi mdi-shopping icon-products-project"></i>Crear Producto
-				</h6>
+			<div id="new-product-content" class="panel-info with-title">
+				<h5 class="title-panel text-left">Nuevo producto</h5>
 				<div class="container-fields-product">
 					@include('public.marketplace.form.createproduct')
 				</div>

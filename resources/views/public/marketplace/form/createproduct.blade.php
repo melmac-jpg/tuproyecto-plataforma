@@ -64,7 +64,7 @@
 			<div class="small-6 columns">
 				<label for="resumen_productoss">
 					<span class="required-star">*</span>
-					Resumen
+					Descripción breve
 				</label>
 				<textarea name="resumen_producto" rows="2" placeholder="Describe tu producto" required data-abide-validator="maxLength" data-maxlen="200"></textarea>
 			</div>
@@ -105,11 +105,11 @@
 		</div>
 
 		<div class="row">
-			<div class="tablet-2 columns small-offset-8">
-				<a href="<%- Route.route('marketplace.index') %>" class="button secondary white btn-shadow tiny expand">Cancelar</a>
+			<div class="tablet-2 tablet-offset-4 columns">
+				<a href="<%- Route.route('marketplace.index') %>" class="button white btn-shadow xmedium expand radius">Cancelar</a>
 			</div>
-			<div class="tablet-2 columns text-right">
-				<input type="submit" value="Crear" class="button tiny expand">
+			<div class="tablet-2 columns text-right end">
+				<input type="submit" value="Guardar" class="button xmedium sky-blue btn-shadow expand radius">
 			</div>
 		</div>
 	{!! Form::close() !!}
