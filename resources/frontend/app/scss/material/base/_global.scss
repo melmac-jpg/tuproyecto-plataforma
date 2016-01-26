@@ -701,9 +701,10 @@ ul.list-info-data {
 
 .stars-rating:not(old){
   display        : inline-block;
-  width          : 7.5em;
+  width          : 5em; //7.5em;
   overflow       : hidden;
   vertical-align : bottom;
+  font-size: rem-calc(24);
 
   > input[type="radio"] {
 		position: absolute;
@@ -720,11 +721,50 @@ ul.list-info-data {
 	  background-size : contain;
 
 		i[class*=star] {
-			color: $gainsboro;
+			@extend .mdi;
+			&:before {
+				content: mdi('star-outline');
+			}
+			color: $base;
 			transition : all 0.2s linear;
 			// opacity : 0;
 		}
   }
+
+	&.error {
+		i[class*=star] {
+			color: $alert-color;
+		}
+	}
+
+	&.stars-18 {
+		font-size: rem-calc(18) !important;
+		label{ font-size: rem-calc(18) !important; }
+	}
+	&.stars-21 {
+		font-size: rem-calc(21) !important;
+		label{ font-size: rem-calc(21) !important; }
+	}
+	&.stars-24 {
+		font-size: rem-calc(24) !important;
+		label{ font-size: rem-calc(24) !important; }
+	}
+	&.stars-30 {
+		font-size: rem-calc(30) !important;
+		label{ font-size: rem-calc(30) !important; }
+	}
+	&.stars-36 {
+		font-size: rem-calc(36) !important;
+		label{ font-size: rem-calc(36) !important; }
+	}
+	&.stars-42 {
+		font-size: rem-calc(42) !important;
+		label{ font-size: rem-calc(42) !important; }
+	}
+	&.stars-48 {
+		font-size: rem-calc(48) !important;
+		label{ font-size: rem-calc(48) !important; }
+	}
 
   > label:hover,
 	> label:hover ~ label,
@@ -732,6 +772,10 @@ ul.list-info-data {
 
 		i[class*=star] {
 			color: $sky-blue;
+
+			&:before {
+				content: mdi('star');
+			}
 		}
 	  // opacity : 1;
 	}

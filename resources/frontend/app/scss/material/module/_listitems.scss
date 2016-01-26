@@ -162,6 +162,20 @@ ul.inline-list-grid {
 	}
 }
 
+// list highlighted
+.list-highlighted {
+	margin: 0;
+	list-style: outside none none;
+
+	> li {
+		padding: rem-calc(10 15);
+
+		&:hover {
+			background-color: $color-main-wrap-alt;
+		}
+	}
+}
+
 // ===========================
 // Styles for list and content
 // ===========================
