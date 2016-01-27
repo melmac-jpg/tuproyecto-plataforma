@@ -159,8 +159,6 @@ app || (app = {});
 
             var _this = this;
 
-            if( e.namespace != 'fndtn.reveal') return;
-
             if( this.$imgCropProduct.data('Jcrop') !== undefined ){
                 // resize crop element
                 this.jcrop_img = this.$imgCropProduct.data('Jcrop');
@@ -433,6 +431,16 @@ app || (app = {});
                 allowResize: true
             },function(){
                 _this.jcrop_img = this;
+
+                var dimDefault = _this.jcrop_img.getBounds();
+
+                _this.changeImageCrop({
+                    imgSet: _this.$imgCropProduct.attr('src'),
+                    minWidth: _this.configImgProduct.minWidthImg,
+                    minHeight: _this.configImgProduct.minHeightImg,
+                    imgWidth: dimDefault[0],
+                    imgHeight: dimDefault[1]
+                });
 
                 if (typeof(callback) === 'function')
                     callback.call();

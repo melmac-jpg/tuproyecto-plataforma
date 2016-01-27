@@ -39,7 +39,7 @@
 				<div class="row">
 					<div class="tablet-6 columns">
 						<div id="image-crop-product" class="crop-product-img">
-							<img id="image-product-tocrop" src="#" class="image-to-crop" />
+							<img id="image-product-tocrop" src="{{ config('tuproyecto.no_image') }}" class="image-to-crop" />
 						</div>
 
 						<input type="hidden" id="crop_type" name="crop_type" />
@@ -53,7 +53,7 @@
 					<div class="tablet-6 columns">
 						<label class="label-terms">Tamaño real (646px por 374px)</label>
 						<div id="preview-img-product" class="crop-preview-img-product">
-							<img id="product-preview-tocrop" src="" />
+							<img id="product-preview-tocrop" src="{{ config('tuproyecto.no_image') }}" />
 						</div>
 					</div>
 				</div>

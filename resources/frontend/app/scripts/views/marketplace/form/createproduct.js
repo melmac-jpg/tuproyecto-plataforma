@@ -285,8 +285,6 @@ app || (app = {});
         openModalImg: function (e) {
             var _this = this;
 
-            if( e.namespace != 'fndtn.reveal') return;
-
             if( this.$imgCropProduct.data('Jcrop') !== undefined ){
                 // resize crop element
                 this.jcrop_img.setOptions({
@@ -557,6 +555,15 @@ app || (app = {});
                 allowResize: true
             },function(){
                 _this.jcrop_img = this;
+                var dimDefault = _this.jcrop_img.getBounds();
+
+                _this.changeImageCrop({
+                    imgSet: _this.$imgCropProduct.attr('src'),
+                    minWidth: _this.configImgProduct.minWidthImg,
+                    minHeight: _this.configImgProduct.minHeightImg,
+                    imgWidth: dimDefault[0],
+                    imgHeight: dimDefault[1]
+                });
 
                 if (typeof(callback) === 'function')
                     callback.call();
@@ -573,7 +580,6 @@ app || (app = {});
             var dimImg = this.jcrop_img !== null ? this.jcrop_img.getBounds() : false,
                 rx = $('#preview-img-product').width() / coords.w,
                 ry = (ratioLesser * $('#preview-img-product').width()) / coords.h;
-
 
             // set content height of content preview
             $('#preview-img-product').height( ratioLesser * $('#preview-img-product').width() );

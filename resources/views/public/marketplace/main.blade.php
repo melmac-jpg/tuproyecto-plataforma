@@ -836,7 +836,7 @@
 		{{-- Product attachement item --}}
 		<script type="text/template" id="product-attachment-item-tpl">
 			<div class="product-gallery-image image-area-drop" data-gallery-img="g-img-<%- codigo_adjunto %>">
-				<img src="<%- direccion_adjunto %>" alt="">
+				<img src="<%- direccion_adjunto ? direccion_adjunto : '{{ config('tuproyecto.no_image') }}' %>" alt="">
 				<a href="#" class="change-image-gallery" data-gallery-img="g-img-<%- codigo_adjunto %>"><i class="mdi mdi-plus"></i></a>
 				<input type="hidden" name="images_gallery" class="img_gallery" value="<%- direccion_adjunto %>">
 			</div>
