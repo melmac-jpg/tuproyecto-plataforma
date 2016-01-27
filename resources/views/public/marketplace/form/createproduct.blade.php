@@ -75,14 +75,13 @@
 				<input type="hidden" name="imagen_producto" id="imagen_producto" value="">
 			</div>
 			<div class="tablet-6 columns">
-				{{--
 				<label for="">
 					Galería de imágenes
 				</label>
 				<small class="description-field-form">Elige varias imágenes para mostrar una vista más detallada de tu producto.</small>
 				<ul id="product-gallery-edit" class="tablet-block-grid-3">
-					Render attachments products
-				</ul> --}}
+					{{-- Render attachments products --}}
+				</ul>
 			</div>
 		</div>
 

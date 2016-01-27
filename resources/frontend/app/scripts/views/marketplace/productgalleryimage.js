@@ -125,12 +125,10 @@ app || (app = {});
             this.$uploaderProductImg.on('complete', this.onCompleteLoadImg);
             this.$formImageCrop.off('submit');
             this.$formImageCrop.on('submit', this.submitCropImage);
-            this.$modalImageCrop.on('opened.fndtn.reveal', this.openModalImg);
-            this.$modalImageCrop.on('closed.fndtn.reveal', this.closeModalImg);
+            this.$modalImageCrop.on('opened', this.openModalImg);
+            $(document).on('closed.fndtn.reveal', this.$modalImageCrop, this.closeModalImg);
 
             this.$modalImageCrop.foundation('reveal', 'open');
-
-            console.log( 'change', this.$imgCropProduct.data('Jcrop') );
 
             if( this.$imgCropProduct.data('Jcrop') !== undefined ){
                 // settings image crop
@@ -163,7 +161,6 @@ app || (app = {});
 
             if( e.namespace != 'fndtn.reveal') return;
 
-            console.log( this.$imgCropProduct.data('Jcrop') !== undefined, this.$imgCropProduct.data('Jcrop'), this );
             if( this.$imgCropProduct.data('Jcrop') !== undefined ){
                 // resize crop element
                 this.jcrop_img = this.$imgCropProduct.data('Jcrop');
@@ -204,11 +201,7 @@ app || (app = {});
         */
         closeModalImg: function (e) {
 
-            console.log( e );
-
             if( e.namespace != 'fndtn.reveal') return;
-
-            console.log( 'closed', this.$imgCropProduct.data('Jcrop'), this );
 
             // check out if already was assigned the jcrop library
             if( this.$imgCropProduct.data('Jcrop') !== undefined ){
@@ -217,8 +210,8 @@ app || (app = {});
             }
 
             // detach events
-            this.$modalImageCrop.off('closed.fndtn.reveal');
-            this.$modalImageCrop.off('opened.fndtn.reveal');
+            this.$modalImageCrop.off('opened');
+            $(document).off('closed.fndtn.reveal');
             this.$uploaderProductImg.off('complete');
         },
 
