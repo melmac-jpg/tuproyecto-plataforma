@@ -999,7 +999,7 @@
 											<div class="small-12 columns">
 												<ul id="items-purchase-evaluation" class="list-highlighted no-bullet">
 													@foreach(App\ItemEvaluacionCompra::getItemEvalPurchaseList() as $itemeval)
-														<% if( {{ $itemeval->tipo_item_evaluacion_compra }} == window._tp.typePart[ (tab == 'compras' ? 'seller' : 'purchaser') ]) {  %>
+														<% if( {{ $itemeval->tipo_item_evaluacion_compra }} == window._tp.typePart[ (tab == 'compras' ? 'purchaser' : 'seller') ]) {  %>
 															<li>
 																<div class="clearfix" data-dropdown="drop-evaluation-{{$itemeval->codigo_item_evaluacion_compra}}" aria-controls="drop-evaluation-{{$itemeval->codigo_item_evaluacion_compra}}" data-options="align:top;is_hover:true;" aria-expanded="false">
 																	<a  class="text-md sky-blue-text">{{ $itemeval->nombre_item_evaluacion_compra }}</a>
@@ -1032,8 +1032,10 @@
 											<div class="small-12 columns">
 												<select name="codigo_motivo_cancel_compra" class="chosen-select" required data-placeholder="Motivo de cancelación">
 													<option value=""></option>
-													@foreach( App\MotivoCancelacionCompra::getCancellReasonList() as $key => $value)
-														<option value="{{ $key }}">{{ $value }}</option>
+													@foreach( App\MotivoCancelacionCompra::getCancellReasonList() as $reason)
+														<% if( {{ $reason->clase_motivo_cancelacion_compra }} == window._tp.typePart[ (tab == 'compras' ? 'purchaser' : 'seller') ]) {  %>
+														<option value="{{ $reason->codigo_motivo_cancel_compra }}">{{ $reason->nombre_motivo_cancel_compra }}</option>
+														<% } %>
 													@endforeach
 												</select>
 											</div>

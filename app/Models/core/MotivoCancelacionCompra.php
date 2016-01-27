@@ -30,9 +30,8 @@ class MotivoCancelacionCompra extends Model
 
         return Cache::rememberForever('_purchasecancellreason_list', function() {
             $query = MotivoCancelacionCompra::query();
-            $query->select('codigo_motivo_cancel_compra', 'nombre_motivo_cancel_compra');
             $query->orderby('nombre_motivo_cancel_compra', 'asc');
-            return $query->lists('nombre_motivo_cancel_compra', 'codigo_motivo_cancel_compra')->toArray();  
+            return $query->get();  
         });
     }
 }
