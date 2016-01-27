@@ -17,7 +17,8 @@ app || (app = {});
         templateClassification: _.template( ($('#info-classification-product-tpl').html() || '') ),
         templateDescription: _.template( ($('#info-description-product-tpl').html() || '') ),
         events: {
-            'submit #form-buy-product': 'onBuyProduct'
+            'submit #form-buy-product': 'onBuyProduct',
+            'click .show-user-likes': 'onShowUserLikes'
         },
 
         /**
@@ -25,8 +26,9 @@ app || (app = {});
         */
         initialize : function() {
             //Init Attribute
-
             this.discussionProductList = new app.DiscussionProductList();
+            this.likeList = new window.app.LikeList();
+            this.$modalBase = $('#modal-base-tp');
 
             // Events Listener
             this.listenTo( this.model, 'change:id_producto', this.render );
@@ -54,6 +56,8 @@ app || (app = {});
             this.$fldQuantity = this.$('#quantity-buy');
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
             this.$buttonsActions = this.$('#buttons-marketplace-product-action');
+            this.$likeLink = this.$('.data-post-share.TPlikelink');
+            this.$countLikes = this.$('.data-count-likes');
 
             // Instance of Buttons Actions Product
             this.buttonsMarketPlace = new app.MarketPlaceProductActionsView({
@@ -72,6 +76,18 @@ app || (app = {});
                 this.model.set({'codigo_producto': this.model.get('codigo_producto')},{'silent':true});
 
                 this.referenceViews();
+            }
+
+            if(window.Misc.checkSession(false)) {
+                //to render like link for post
+                this.likeLinkView = new window.app.LikeView({
+                    el: this.$likeLink,
+                    collection: this.likeList,
+                    attributes: {
+                        'data-srcparams': this.model.get('srcparams')
+                    }
+                });
+                this.likeLinkView.$countLikes = this.$countLikes;
             }
 
             return this;
@@ -152,6 +168,24 @@ app || (app = {});
             );
         },
 
+        /**
+        * show user likes
+        */
+        onShowUserLikes: function (e) {
+            e.preventDefault();
+
+            // to render view user likes
+            this.viewUserLikes = new window.app.UserLikesListView({
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
+            this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
+            this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
+
+            this.$modalBase.foundation('reveal','open');
+        },
+        
         /**
         * render info toggleEditForm
         */

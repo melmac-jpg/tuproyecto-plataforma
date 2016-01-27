@@ -220,6 +220,14 @@ class Like extends Model {
 				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource comment discussion']));
 			}
 			$object->gamification_class = 'discusion.comentario.like';
+		
+		}elseif ($id_recurso === Recurso::getResource('producto.gestion')) {
+			// Product
+			$objResource = Producto::find($codigo_recurso_modulo);
+			if(!$objResource instanceof Producto) {
+				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource product']));
+			}
+			$object->gamification_class = 'marketplace.gestion.like';
 		}
 
 		if(!is_null($objResource)) {

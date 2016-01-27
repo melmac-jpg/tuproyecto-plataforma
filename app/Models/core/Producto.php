@@ -249,7 +249,8 @@ class Producto extends BaseModel {
 		$object->rol_usuario_institucion = $product->rol_usuario_institucion;
 
 		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $product->codigo_usuario) ? true : false;
-
+		// Secure srcparams
+		$object->srcparams = TuProyecto::encryptSrcParams([$product->codigo_producto, Recurso::getResource('producto.gestion')]);
 		return $object;
    	}
 
