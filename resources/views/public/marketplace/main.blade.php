@@ -598,7 +598,7 @@
 					<table class="data-info-item align-top">
 						<thead>
 							<tr>
-								<th width="40%" class="text-left">Emprendimiento</th>
+								<th width="40%" class="text-left"><%- nombre_clase_emprendimiento %></th>
 								<th width="40%" class="text-left">Vendedor</th>
 								<th width="20%" class="text-right">Número de compra</th>
 							</tr>
@@ -608,7 +608,7 @@
 								<td>
 									<ul class="inline-list-grid info-project-purchase align-top">
 	 									<li class="has-image">
-	 										<a href="#" title="<%- nombre_proyecto %>"><img src="<%- imagen_proyecto ? imagen_proyecto : 'http://static.tuproyecto.com/images/svg/no-image.svg' %>" alt="<%- nombre_proyecto %>" class="img-project-purchase" /></a>
+	 										<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_proyecto }))%>" title="<%- nombre_proyecto %>"><img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" class="img-project-purchase" /></a>
 	 									</li>
 	 									<li><h6 class="clean-header sky-blue-text"><%- nombre_proyecto %></h6></li>
 									</ul>
@@ -616,7 +616,9 @@
 								<td class="text-center">
 									<ul class="inline-list-grid align-top info-seller-purchase text-left">
 										<li class="has-image">
-											<a href="#"><img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" class="rounded-img size45"></a>
+											<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>">
+												<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="rounded-img size45">
+											</a>	
 										</li>
 										<li>
 											<ul class="no-bullet">
@@ -655,15 +657,21 @@
 							<td width="40%">
 								<ul class="inline-list-grid info-product-purchase">
 									<li class="has-image">
-										<a href="#"><img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" class="img-product-purchase"></a>
+										<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>">
+											<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="img-product-purchase">
+										</a>
 									</li>
 									<li>
 										<ul class="no-bullet">
 											<li><h6 class="clean-header sky-blue-text"><%- nombre_producto %></h6></li>
 											<li>
-												<span class="dark-text text-lg"><%- valor_total_compra %></span>
-												<span class="text-md gray-base-text">&bull;</span>
-												<span class="dark-text text-lg"><%- valor_total_puntos %> <em class="light-text">puntos</em></span>
+												<% if( !_.isUndefined(valor_total_compra) && valor_total_compra > 0) { %>
+													<span class="dark-text text-lg">$<%- valor_total_compra %></span>
+												<% } %>
+
+												<% if( !_.isUndefined(valor_total_puntos) && valor_total_puntos > 0) { %>
+													<span class="dark-text text-lg"><%- valor_total_puntos %> <em class="light-text">puntos</em></span>
+												<% } %>
 											</li>
 											<li><span class="light-text text-md">Cantidad: </span><span class="dark-text text-lg"><%- unidad_producto %></span></li>
 										</ul>
@@ -683,11 +691,9 @@
 								<span class="text-md"><%- nombre_tipo_envio %></span>
 							</td>
 							<td width="15%">
-								<% if(!evaluation_purchase){ %>
-									<ul id="buttons-purchase-action" class="no-bullet right">
-										{{-- Render buttoms Purchase --}}
-									</ul>
-								<% } %>
+								<ul id="buttons-purchase-action" class="no-bullet right">
+									{{-- Render buttoms Purchase --}}
+								</ul>
 							</td>
 						</tr>
 					</table>
@@ -702,9 +708,9 @@
 					<table class="data-info-item align-top">
 						<thead>
 							<tr>
-								<th width="40%" class="text-left">Emprendimiento</th>
+								<th width="40%" class="text-left"><%- nombre_clase_emprendimiento %></th>
 								<th width="40%" class="text-left">Comprador</th>
-								<th width="20%" class="text-right">Número de compra</th>
+								<th width="20%" class="text-right">Número de venta</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -712,7 +718,7 @@
 								<td>
 									<ul class="inline-list-grid info-project-purchase align-top">
 	 									<li class="has-image">
-	 										<a href="#" title="<%- nombre_proyecto %>"><img src="<%- imagen_proyecto ? imagen_proyecto : 'http://static.tuproyecto.com/images/svg/no-image.svg' %>" alt="<%- nombre_proyecto %>" class="img-project-purchase" /></a>
+	 										<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_proyecto }))%>" title="<%- nombre_proyecto %>"><img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" class="img-project-purchase" /></a>
 	 									</li>
 	 									<li><h6 class="clean-header sky-blue-text"><%- nombre_proyecto %></h6></li>
 									</ul>
@@ -763,7 +769,9 @@
 							<td width="40%">
 								<ul class="inline-list-grid info-product-purchase">
 									<li class="has-image">
-										<a href="#"><img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" class="img-product-purchase"></a>
+										<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>">
+											<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="img-product-purchase">
+										</a>
 									</li>
 									<li>
 										<ul class="no-bullet">
@@ -795,11 +803,9 @@
 								<span class="text-md"><%- nombre_tipo_envio %></span>
 							</td>
 							<td width="15%">
-								<% if(!evaluation_purchase){ %>
-									<ul id="buttons-sale-action" class="no-bullet right">
-										{{-- Render buttoms Purchase --}}
-									</ul>
-								<% } %>
+								<ul id="buttons-sale-action" class="no-bullet right">
+									{{-- Render buttoms Purchase --}}
+								</ul>
 							</td>
 						</tr>
 					</table>
@@ -944,8 +950,8 @@
 									</span>
 								</div>
 								<div class="description-content text-center">
-									<h5 class="thin-header sky-blue-text title-info">Calificación de la compra</h5>
-									<p class="text-md thin-text">Nos gustaría saber si salió todo bien con tu compra y ya tienes el producto. Tu comentario es muy importante para el vendedor y para el resto de los usuarios que están interesados en comprarle.</p>
+									<h5 class="thin-header sky-blue-text title-info">Calificación de la <%- tab == 'compras' ? 'compra' : 'venta' %></h5>
+									<p class="text-md thin-text">Nos gustaría saber si salió todo bien. Tu comentario es muy importante para el para el resto de los usuarios.</p>
 								</div>
 							</div>
 						</div>
@@ -1021,10 +1027,10 @@
 										</div>
 									<% } %>
 
-									<% if(state_purchase == 'cancelled'){ %>
+									<% if(state_purchase == 'cancelled' || state_purchase == 'removed'){ %>
 										<div class="row">
 											<div class="small-12 columns">
-												<select name="codigo_motivo_cancel_compra" class="chosen-select" required data-placeholder="Motivo de cancelación de compra">
+												<select name="codigo_motivo_cancel_compra" class="chosen-select" required data-placeholder="Motivo de cancelación">
 													<option value=""></option>
 													@foreach( App\MotivoCancelacionCompra::getCancellReasonList() as $key => $value)
 														<option value="{{ $key }}">{{ $value }}</option>
@@ -1036,7 +1042,7 @@
 
 									<div class="row">
 										<div class="tablet-8 columns">
-											<textarea placeholder="Escribe un comentario (opcional) al vendedor" name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" pattern="max_char_textarea"></textarea>
+											<textarea placeholder="Escribe un comentario (opcional)" name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" pattern="max_char_textarea"></textarea>
 											<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
 											<input type="hidden" name="codigo_compra" value="<%= codigo_compra %>" />
 										</div>

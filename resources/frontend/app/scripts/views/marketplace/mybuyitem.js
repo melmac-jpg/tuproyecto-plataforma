@@ -37,7 +37,6 @@ app || (app = {});
             this.$el.html( this.template(attributes) );
 
             // Instance of Buttons Actions Purchase
-
             this.buttonsActions = this.$('#buttons-purchase-action');
 
             this.modelPurchase = this.model.clone();

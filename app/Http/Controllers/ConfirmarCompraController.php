@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto, DB, Log, Auth;
 
-use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago, App\Usuario;
+use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago, App\Usuario, App\Estado;
 
 class ConfirmarCompraController extends Controller
 {
@@ -162,6 +162,7 @@ class ConfirmarCompraController extends Controller
 
                 $purchase->codigo_tipo_envio = $shipping->codigo_tipo_envio;
                 $purchase->codigo_tipo_pago = $payment->codigo_tipo_pago;
+                $purchase->codigo_estado = Estado::getState('confirm');
                 $purchase->save();
 
                 DB::commit();
