@@ -130,7 +130,7 @@
 			<div class="row col-equal-height">
 				<div class="mobile-3 columns">
 					<div class="top-item-list no-border">
-						<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="item-thumb">
+						<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="item-thumb">
 							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>"/>
 						</a>
 					</div>
@@ -138,20 +138,19 @@
 				<div class="mobile-9 columns">
 					<div class="content-item-list no-border text-left">
 						<h5 class="title-trending-marketplace sky-blue bold-header">
-							<a href="<%= Route.route('marketplace.producto', {'product': url_producto}) %>" title="<%- nombre_producto %>">
+							<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
 								<%- nombre_producto %>
 							</a>
 						</h5>
-						<p class="text-md thin-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi reprehenderit voluptate beatae harum aliquam, ab eos totam aliquid quia! Veritatis sed repellendus provident adipisci,</p>
-						<div class="bottom-item-mask no-border">
+						<p class="text-md thin-text"><%- window.Misc.maxLen(resumen_producto, 200) %>
 							<ul class="no-bullet options-bottom-item">
 								<li>
-									<span class="text-xlg dark-text bold-text"><%- precio_producto %> </span><em class="text-xlg light-text">pts.</em>
+									<span class="text-xlg dark-text bold-text">$<%- precio_producto %></span>
 								</li>
 								<li>
 									<div class="row">
 										<div class="mobile-4 columns end">
-											<a href="#" class="button expand small sky-blue btn-lowerc btn-bold btn-shadow radius">Reclamar</a>
+											<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="button expand small sky-blue btn-lowerc btn-bold btn-shadow radius">Comprar</a>
 										</div>
 									</div>
 								</li>
@@ -188,7 +187,7 @@
 						</li>
 					<% }else{  %>
 						<li class="text-left">
-							<span class="dark-text bold-text"><%- precio_producto %> </span><em class="light-text">pts.</em>
+							<span class="dark-text bold-text">$<%- precio_producto %> </span>
 						</li>
 						<li class="text-right">
 							<a href="#" class="button tiny white-skyblue btn-lowerc btn-shadow radius btn-clean-margin is-hovered">Comprar</a>
@@ -218,6 +217,18 @@
 					<div class="small-6 columns">
 						<div class="product-img-main">
 							<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>"  title="<%- nombre_producto %>" />
+						</div>
+
+						<div>
+							<a href="#" class="show-user-likes-product">
+								<i class="fa fa-lightbulb-o"></i>
+								<span class="data-count data-count-likes"><%= contador_like %></span>
+							</a>
+							@if (Auth::check())
+								<a href="#" class="data-post-share TPlikelink inst-color-invert" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}">
+									{{  Lang::get('like.like') }}
+								</a>
+							@endif
 						</div>
 					</div>
 					<div class="small-6 columns">
@@ -299,9 +310,28 @@
 											</ul>
 										</div>
 									</div>
-									<hr>
-									<span class="text-xsm "> <%- nombre_producto %> </span>
 									</br>
+									<div class="row">
+										<div class="small-12 columns">
+											<% if(averagepurchase.length > 0) { %>
+												<ul class="no-bullet">
+													<% _.each(averagepurchase, function (average) { %>
+													<li>
+														<ul class="no-bullet">
+															<div class="small-8 columns">
+																<%- average.nombre_item_evaluacion_compra %>
+															</div>
+															<div class="small-4 columns">
+																<%- average.valor_promedio %>
+															</div>
+														</ul>
+													</li>
+													<% }); %>
+												</ul>
+											<% } %>
+										</div>
+									</div>
+									<hr>
 									<div id="product-infodescription-container" class="editable-item">
 										{{-- Render info description--}}
 									</div>
@@ -340,13 +370,11 @@
 
 	{{-- Info Basic Product template --}}
 	<script type="text/template" id="info-basic-product-tpl">
-		<!-- div class="<%- (owner && state_product == 'pending') ? 'editable' : '' %>" -->
-			<h3 class="title-detail-product-main lighter-text sky-blue">
-				<span class="field-text"><%- nombre_producto %></span>
-				<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-			</h3>
-			<p class="dark-text"><%- resumen_producto %></p>
-		<!-- /div -->
+		<h3 class="title-detail-product-main lighter-text sky-blue">
+			<span class="field-text"><%- nombre_producto %></span>
+			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+		</h3>
+		<p class="dark-text"><%- window.Misc.maxLen(resumen_producto, 200, '') %></p>
 	</script>
 
 	{{-- Info Classification Product template --}}
@@ -358,7 +386,7 @@
 					<em class="text-md light-text">Emprendimiento:</em>
 					<div class="text-left">
 						<label class="label single text-xlg sky-blue label"><%- nombre_proyecto %></label>
-						<p class="thin-text dark-text"><%- resumen_proyecto %></p>
+						<p class="thin-text dark-text"><%- window.Misc.maxLen(resumen_proyecto, 140, '') %></p>
 					</div>
 				</li>
 				<li>
@@ -372,7 +400,7 @@
 				<% if(manejo_unidades) { %>
 					<li>
 						<em class="text-md light-text">Disponibles: </em>
-						<span class="dark-text"><%- cantidad_producto %> / Productos</span>
+						<span class="dark-text"><%- cantidad_producto > 0 ? cantidad_producto : 'Agotado' %></span>
 					</li>
 					<li>
 						<div class="row valign-middle">
@@ -385,7 +413,7 @@
 					</li>
 				<% } %>
 				<li>
-					<span class="dark-text bold-text text-xlg"><%- precio_producto %></span><em class="light-text"> Puntos</em>
+					<span class="dark-text bold-text text-xlg">$<%- precio_producto %></span>
 				</li>
 				<li>
 					<div class="row">
@@ -444,7 +472,7 @@
 												<div class="small-9 columns">
 													<ul class="post-social-shared comment-shared-list">
 														<li>
-															<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- like_discucion %></span> emprendedores</a> les gusta esto.</span>
+															<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 														</li>
 													</ul>
 												</div>
@@ -453,7 +481,7 @@
 														<li>
 															<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 																<i class="icon icon-like"></i>
-																<span class="data-count-likes"><%- like_discucion %></span>
+																<span class="data-count-likes"><%- contador_like %></span>
 															</a>
 														</li>
 														<li>
@@ -692,7 +720,9 @@
 								<td class="text-center">
 									<ul class="inline-list-grid align-top info-seller-purchase text-left">
 										<li class="has-image">
-											<a href="#"><img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" class="rounded-img size45"></a>
+											<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>">
+												<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="rounded-img size45">
+											</a>
 										</li>
 										<li>
 											<ul class="no-bullet">
@@ -704,7 +734,9 @@
 														<span class="text-md gray-base-text">Bogotá, Colombia</span>
 														<span class="text-md gray-base-text">&bull;</span>
 													<% } %>
-													<span class="text-md gray-base-text"><i class="mdi mdi-email mdi-18 vtop gray-light-text"></i><%- correo_electronico %></span>
+													<span class="text-md gray-base-text"><i class="mdi mdi-email mdi-18 vtop gray-light-text"></i>
+														<a href="mailto:<%- correo_electronico %>" target="_top"><%- correo_electronico %></a>
+													</span>
 												</li>
 												<li>
 													<% if( !_.isUndefined(telefono_usuario) &&  !_.isNull(telefono_usuario)) { %>
@@ -737,9 +769,13 @@
 										<ul class="no-bullet">
 											<li><h6 class="clean-header sky-blue-text"><%- nombre_producto %></h6></li>
 											<li>
-												<span class="dark-text text-lg"><%- valor_total_compra %></span>
-												<span class="text-md gray-base-text">&bull;</span>
-												<span class="dark-text text-lg"><%- valor_total_puntos %> <em class="light-text">puntos</em></span>
+												<% if( !_.isUndefined(valor_total_compra) && valor_total_compra > 0) { %>
+													<span class="dark-text text-lg">$<%- valor_total_compra %></span>
+												<% } %>
+
+												<% if( !_.isUndefined(valor_total_puntos) && valor_total_puntos > 0) { %>
+													<span class="dark-text text-lg"><%- valor_total_puntos %> <em class="light-text">puntos</em></span>
+												<% } %>
 											</li>
 											<li><span class="light-text text-md">Cantidad: </span><span class="dark-text text-lg"><%- unidad_producto %></span></li>
 										</ul>

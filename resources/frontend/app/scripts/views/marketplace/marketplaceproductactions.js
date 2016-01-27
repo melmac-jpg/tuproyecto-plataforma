@@ -32,6 +32,13 @@ app || (app = {});
             };
 
             // Init Attributes
+            this.configAlert = {
+                'wrapper': '#main-wrap',
+                'closeTime': 6000,
+                'speedOpen': 500,
+                'speedClose': 500
+            };
+
             this.confirmHide = new app.UserContactConfirmHideView({
                 model:this.model,
                 parameters: {
@@ -88,11 +95,38 @@ app || (app = {});
         * response of the server
         */
         responseServer: function ( model, resp, opts ) {
+            // response success or error
+            var text = resp.success ? '' : resp.errors,
+            type = resp.success ? 'success' : 'alert';
+
+            if( _.isObject( resp.errors ) ){
+                var listError = '<ul>';
+                $.each(resp.errors, function(field, item) {
+                     listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+                text = listError;
+            }
+
+            var config = {
+                'text': text,
+                'type': type
+            };
+            _.extend( this.configAlert, config );
 
             //complete proccess
             window.Misc.removeSpinner({
                 'wrap': this.$el,
-                'direct': false
+                'direct': false,
+                'callback': (function (conf, re) {
+                    return function () {
+                        if(!_.isUndefined(re.success)) {
+                            if( !re.success ){
+                                window.Misc.showAlertBox( conf );
+                            }
+                        }
+                    }
+                })(this.configAlert, resp)
             });
         },
 

@@ -60,7 +60,7 @@ class Compra extends Model
    	{
    		$buys = [];
 		$query = Compra::query();
-		$query->select('compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','imagen_usuario','nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','telefono_usuario','movil_usuario','correo_electronico','nombre_ciudad','nombre_pais','nombre_proyecto','imagen_proyecto','imagen_producto','nombre_producto','valor_total_puntos','nombre_tipo_pago','nombre_tipo_envio','unidad_producto','resumen_producto', DB::raw('(CASE WHEN codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase'),  
+		$query->select('compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','imagen_usuario', 'nickname_usuario', 'nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','telefono_usuario','movil_usuario','correo_electronico','nombre_ciudad','nombre_pais','nombre_proyecto','imagen_proyecto','imagen_producto','nombre_producto','valor_total_puntos','nombre_tipo_pago','nombre_tipo_envio','unidad_producto','resumen_producto', DB::raw('(CASE WHEN codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase'),  
 			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')));
 
 		$query->join('core.estado', 'compra.codigo_estado', '=', 'estado.codigo_estado');
@@ -159,7 +159,8 @@ class Compra extends Model
 		$object->nombre_tipo_envio = $purchase->nombre_tipo_envio;
 		$object->unidad_producto = $purchase->unidad_producto;
 		$object->resumen_producto = $purchase->resumen_producto;
-
+		
+		$object->nickname_usuario = $purchase->nickname_usuario;
 		$object->nombre_usuario = $purchase->nombre_usuario;
 		$object->primer_apellido = $purchase->primer_apellido_usuario;
 		$object->segundo_apellido = $purchase->segundo_apellido_usuario;
@@ -168,7 +169,7 @@ class Compra extends Model
 		$object->movil_usuario = $purchase->movil_usuario;
 		$object->correo_electronico = $purchase->correo_electronico;
 		$object->nombre_ciudad = $purchase->nombre_ciudad;
-		$object->nombre_pais= $purchase->nombre_pais;
+		$object->nombre_pais = $purchase->nombre_pais;
 		$object->state_purchase = $purchase->state_purchase;
 		$object->nombre_proyecto = $purchase->nombre_proyecto;
 		$object->imagen_proyecto = $purchase->imagen_proyecto;

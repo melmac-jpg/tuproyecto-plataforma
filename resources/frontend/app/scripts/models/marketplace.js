@@ -47,7 +47,9 @@ app || (app = {});
             'codigo_clase_producto': 0,
             'codigo_proyecto': 0,
             'manejo_unidades': false,
-            'owner': false
+            'owner': false,
+            'averagepurchase': [],
+            'srcparams': ''
         },
 
         /**

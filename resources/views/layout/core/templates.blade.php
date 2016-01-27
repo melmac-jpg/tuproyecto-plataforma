@@ -732,7 +732,7 @@
 	<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
 		<% if(state_purchase == 'pending'){ %>
 			<li>
-				<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchasepurchase-<%- id %>" data-options="is_hover:true;">
+				<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">
 					 Confirmar Compra
 				</a>
 				<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">

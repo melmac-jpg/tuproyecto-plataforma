@@ -583,7 +583,7 @@
 											<div class="small-9 columns">
 												<ul class="post-social-shared comment-shared-list">
 													<li>
-														<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- like_discucion %></span> emprendedores</a> les gusta esto.</span>
+														<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 													</li>
 												</ul>
 											</div>
@@ -592,7 +592,7 @@
 													<li>
 														<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 															<i class="icon icon-like"></i>
-															<span class="data-count-likes"><%- like_discucion %></span>
+															<span class="data-count-likes"><%- contador_like %></span>
 														</a>
 													</li>
 													<li>
@@ -748,7 +748,7 @@
 											<div class="small-8 columns">
 												<ul class="post-social-shared comment-shared-list">
 													<li>
-														<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- like_discucion %></span> emprendedores</a> les gusta esto.</span>
+														<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 													</li>
 												</ul>
 											</div>
@@ -757,7 +757,7 @@
 													<li>
 														<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 															<i class="icon icon-like"></i>
-															<span class="data-count-likes"><%- like_discucion %></span>
+															<span class="data-count-likes"><%- contador_like %></span>
 														</a>
 													</li>
 													<li>

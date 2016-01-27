@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use Validator, Input, Auth, DB;
+use Validator, Input, Auth, DB, Lang;
 
 use TuProyecto;
 
@@ -47,11 +47,30 @@ class Producto extends BaseModel {
         return false;
     }
 
-    public static function getPrivacies()
+   	/**
+	* Valid publication product.
+	*/
+   	public function isValidPublication($data)
     {
-    	return [1 => 'Publico', 2  => 'Mi red', 3 => 'Mi Institucion', 4 => 'Privado'];
-   	}
+        $rules = [
+            'precio_producto' => 'required|numeric|min:1',
+          	'nombre_producto' => 'required|max:80',
+          	'resumen_producto' => 'required|max:200',
+          	'imagen_producto' => 'required'
+       	];
 
+        $messages = [
+        	'precio_producto.required' => Lang::get('marketplace.publication.required', ['attribute' => 'precio']),
+        	'precio_producto.min' => Lang::get('marketplace.publication.required', ['attribute' => 'precio'])
+        ];
+
+     	$validator = Validator::make($data, $rules, $messages);
+        if ($validator->passes()) {
+     		return true;
+        }
+        $this->errors = $validator->errors();
+        return false;
+    }
 
    	/**
 	 * SQL used to validate the state of product.
@@ -112,8 +131,16 @@ class Producto extends BaseModel {
 		            $query->where('producto.codigo_usuario', Auth::user()->codigo_usuario);
 		        });
 		    	break;
+		    case 'project':
+     			$query->where(function($query)
+		        {
+		            $query->where('producto.codigo_usuario', Auth::user()->codigo_usuario);
+		            $query->where('producto_emprendimiento.codigo_proyecto', Input::get('project'));
+		        });
+		    	break;	
 		    default:
 					$query->where('producto.codigo_estado', '=', Estado::getState('active'));
+					$query->where('producto_emprendimiento.codigo_estado', '=', Estado::getState('active'));
 			break;
 		}
 		$total_entries = $query->get()->count();
@@ -222,7 +249,8 @@ class Producto extends BaseModel {
 		$object->rol_usuario_institucion = $product->rol_usuario_institucion;
 
 		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $product->codigo_usuario) ? true : false;
-
+		// Secure srcparams
+		$object->srcparams = TuProyecto::encryptSrcParams([$product->codigo_producto, Recurso::getResource('producto.gestion')]);
 		return $object;
    	}
 
@@ -238,6 +266,11 @@ class Producto extends BaseModel {
     public function productoInstitucion()
     {
         return $this->hasOne('App\ProductoInstitucion','codigo_producto','codigo_producto');
+    }
+
+	public function usuario()
+    {
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
 
 }

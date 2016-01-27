@@ -26,16 +26,32 @@ app || (app = {});
         */
         initialize : function(opts) {
 
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+
             if ( opts !== undefined && _.isObject(opts.parameters) ) {
                 this.parameters = $.extend({},this.parameters, opts.parameters);
             };
 
+            var _this = this; 
+            this.render = _.wrap(this.render, function(render) { 
+
+                _this.trigger('beforeRender');
+
+                render(); 
+
+                _this.trigger('afterRender');
+
+                return _this; 
+            });
+
             // Init Attributes
 
             // Events Listener
-            // this.listenTo( this.model, 'change', this.render );
+            this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
+            this.on( 'beforeRender', this.beforeRender );
+            this.on( 'afterRender', this.afterRender );
 
             // Render
             this.render();
@@ -47,13 +63,30 @@ app || (app = {});
         render: function() {
 
             var attributes = this.model.toJSON();
+
             this.$el.html( this.template(attributes) );
-            
-            if( _.has($.fn, 'foundation') ) {
+
+            return this;
+        },
+
+        /** 
+        * Fires before of run render function
+        */ 
+        beforeRender: function () {
+            // body...
+        },
+
+        /**
+        * Fires after of run render function
+        */
+        afterRender: function () {
+
+            var _this = this;
+            // reflow foundation plugins
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
                 $(document).foundation('dropdown', 'reflow');
             }
-            
-            return this;
         },
 
         /*
