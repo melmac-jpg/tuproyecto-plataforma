@@ -720,7 +720,9 @@
 								<td class="text-center">
 									<ul class="inline-list-grid align-top info-seller-purchase text-left">
 										<li class="has-image">
-											<a href="#"><img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" class="rounded-img size45"></a>
+											<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>">
+												<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="rounded-img size45">
+											</a>
 										</li>
 										<li>
 											<ul class="no-bullet">
@@ -732,7 +734,9 @@
 														<span class="text-md gray-base-text">Bogotá, Colombia</span>
 														<span class="text-md gray-base-text">&bull;</span>
 													<% } %>
-													<span class="text-md gray-base-text"><i class="mdi mdi-email mdi-18 vtop gray-light-text"></i><%- correo_electronico %></span>
+													<span class="text-md gray-base-text"><i class="mdi mdi-email mdi-18 vtop gray-light-text"></i>
+														<a href="mailto:<%- correo_electronico %>" target="_top"><%- correo_electronico %></a>
+													</span>
 												</li>
 												<li>
 													<% if( !_.isUndefined(telefono_usuario) &&  !_.isNull(telefono_usuario)) { %>
@@ -765,9 +769,13 @@
 										<ul class="no-bullet">
 											<li><h6 class="clean-header sky-blue-text"><%- nombre_producto %></h6></li>
 											<li>
-												<span class="dark-text text-lg"><%- valor_total_compra %></span>
-												<span class="text-md gray-base-text">&bull;</span>
-												<span class="dark-text text-lg"><%- valor_total_puntos %> <em class="light-text">puntos</em></span>
+												<% if( !_.isUndefined(valor_total_compra) && valor_total_compra > 0) { %>
+													<span class="dark-text text-lg">$<%- valor_total_compra %></span>
+												<% } %>
+												
+												<% if( !_.isUndefined(valor_total_puntos) && valor_total_puntos > 0) { %>
+													<span class="dark-text text-lg"><%- valor_total_puntos %> <em class="light-text">puntos</em></span>
+												<% } %>
 											</li>
 											<li><span class="light-text text-md">Cantidad: </span><span class="dark-text text-lg"><%- unidad_producto %></span></li>
 										</ul>
