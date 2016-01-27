@@ -218,6 +218,18 @@
 						<div class="product-img-main">
 							<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>"  title="<%- nombre_producto %>" />
 						</div>
+
+						<div>
+							<a href="#" class="show-user-likes">
+								<i class="fa fa-lightbulb-o"></i>
+								<span class="data-count data-count-likes"><%= contador_like %></span>
+							</a>
+							@if (Auth::check())
+								<a href="#" class="data-post-share TPlikelink inst-color-invert" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}">
+									{{  Lang::get('like.like') }}
+								</a>
+							@endif
+						</div>
 					</div>
 					<div class="small-6 columns">
 						<div class="info-product-detail">
@@ -310,7 +322,7 @@
 																<%- average.nombre_item_evaluacion_compra %>
 															</div>
 															<div class="small-4 columns">
-																<%- average.valor_promedio_producto %>
+																<%- average.valor_promedio %>
 															</div>
 														</ul>
 													</li>

@@ -48,7 +48,8 @@ app || (app = {});
             'codigo_proyecto': 0,
             'manejo_unidades': false,
             'owner': false,
-            'averagepurchase': []
+            'averagepurchase': [],
+            'srcparams': ''
         },
 
         /**
