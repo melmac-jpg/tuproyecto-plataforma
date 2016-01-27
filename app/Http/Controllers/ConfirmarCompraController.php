@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use TuProyecto, DB, Log, Auth;
+use TuProyecto, DB, Log, Auth, Lang, URL, SendEmail;
 
 use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago, App\Usuario;
 
@@ -142,6 +142,11 @@ class ConfirmarCompraController extends Controller
                 abort(404);
             }
 
+            $product = Producto::find($purchase->codigo_producto);
+            if(!$product instanceof Producto) {
+                abort(404);
+            }
+
             // Validate secure transaction, only the buyer   
             if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
                 abort(403);   
@@ -163,6 +168,31 @@ class ConfirmarCompraController extends Controller
                 $purchase->codigo_tipo_envio = $shipping->codigo_tipo_envio;
                 $purchase->codigo_tipo_pago = $payment->codigo_tipo_pago;
                 $purchase->save();
+
+                // Mail notification
+                $data = [];
+                $data['_subject'] = Lang::get('purchase.confirm.sale.subject');
+                $data['_template'] = 'emails.purchase.notificationsale';
+
+                // Data Template
+                $data['_name_user_action'] = $purchase->purchaser->nombre_usuario.''.$purchase->purchaser->primer_apellido_usuario;
+                $data['_url_user_action'] = URL::route('usuario.nickname',['nickname' =>$purchase->purchaser->nickname_usuario], false);
+                $data['_to'] = $purchase->seller->correo_electronico;
+                $data['_to_name'] = $purchase->seller->nombre_usuario;
+                $data['_institution'] = $purchase->seller->codigo_institucion;
+                $data['_url_product'] = URL::route('marketplace.show',['marketplace' =>$purchase->url_producto], false);
+                $data['_name_product'] = $product->nombre_producto;
+                $data['_image_product'] = $product->imagen_producto;
+                $data['_total_value_purchase'] = $purchase->valor_total_compra;
+                $data['_total_value_points'] = $purchase->valor_total_puntos;
+                $data['_product_unit'] = $purchase->unidad_producto;
+                $data['_payment'] = $payment->nombre_tipo_pago;
+                $data['_shipping'] = $shipping->nombre_tipo_envio;
+                $data['_email_purchaser'] = $purchase->purchaser->correo_electronico;
+                $data['_phone_purchaser'] = $purchase->purchaser->telefono_usuario;
+                $data['_cellphone_purchaser'] = $purchase->purchaser->movil_usuario;
+
+                SendEmail::notification($data);
 
                 DB::commit();
                 return redirect()->route( 'marketplace.compras.success', ['purchase' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])] );

@@ -179,4 +179,18 @@ class Compra extends Model
 		$object->evaluation_purchase = $purchase->evaluation_purchase;
 		return $object;
    	}
+
+   	/**
+	 * Defining Relations
+	*/
+
+	public function purchaser()
+    {
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
+    }
+
+    public function seller()
+    {
+        return $this->hasOne('App\Usuario','codigo_usuario','seg_codigo_usuario');
+    }
 }
