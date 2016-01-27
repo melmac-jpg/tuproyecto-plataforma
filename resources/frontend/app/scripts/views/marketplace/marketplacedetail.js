@@ -78,6 +78,17 @@ app || (app = {});
                 this.referenceViews();
             }
 
+            // reassign plugin
+            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
+                window.initComponent.spinnerTrigger();
+
+                // validate product quantity
+                this.$fldQuantity.spinner('option', 'max', this.model.get('cantidad_producto') );
+
+                // if( parseInt(this.model.get('cantidad_producto')) <= 0 )
+                //     this.$fldQuantity.spinner('option', 'disabled', true );
+            }
+
             if(window.Misc.checkSession(false)) {
                 //to render like link for post
                 this.likeLinkView = new window.app.LikeView({
@@ -114,20 +125,10 @@ app || (app = {});
                    //
                 }
             });
-            
+
             // reassign plugins
             if( _.has($.fn, 'foundation') ){
                 this.$el.find('#form-buy-product').foundation('abide');
-            }
-
-            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
-                window.initComponent.spinnerTrigger();
-
-                // validate product quantity
-                this.$fldQuantity.spinner('option', 'max', this.model.get('cantidad_producto') );
-
-                // if( parseInt(this.model.get('cantidad_producto')) <= 0 )
-                //     this.$fldQuantity.spinner('option', 'disabled', true );
             }
         },
 
@@ -185,12 +186,12 @@ app || (app = {});
 
             this.$modalBase.foundation('reveal','open');
         },
-        
+
         /**
         * render info toggleEditForm
         */
         toggleEditForm: function (model, value, opts) {
-            
+
             var validate = (this.model.get('owner') && this.model.get('state_product') == 'pending') ? true : false;
             this.$('#top-product-detail').toggleClass('editable', validate);
             this.$('#product-infodescription-container').toggleClass('editable', validate);

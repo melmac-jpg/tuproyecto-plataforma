@@ -328,7 +328,7 @@
 													</li>
 													<% }); %>
 												</ul>
-											<% } %>	
+											<% } %>
 										</div>
 									</div>
 									<hr>
@@ -367,7 +367,7 @@
 			</div>
 		</div>
 	</script>
-	
+
 	{{-- Info Basic Product template --}}
 	<script type="text/template" id="info-basic-product-tpl">
 		<h3 class="title-detail-product-main lighter-text sky-blue">
@@ -386,8 +386,8 @@
 					<em class="text-md light-text">Emprendimiento:</em>
 					<div class="text-left">
 						<label class="label single text-xlg sky-blue label"><%- nombre_proyecto %></label>
-						<p class="thin-text dark-text"><%- window.Misc.maxLen(resumen_proyecto, 140, '') %></p>							
-					</div>	
+						<p class="thin-text dark-text"><%- window.Misc.maxLen(resumen_proyecto, 140, '') %></p>
+					</div>
 				</li>
 				<li>
 					<em class="text-md light-text">Categoría: </em>
@@ -772,7 +772,7 @@
 												<% if( !_.isUndefined(valor_total_compra) && valor_total_compra > 0) { %>
 													<span class="dark-text text-lg">$<%- valor_total_compra %></span>
 												<% } %>
-												
+
 												<% if( !_.isUndefined(valor_total_puntos) && valor_total_puntos > 0) { %>
 													<span class="dark-text text-lg"><%- valor_total_puntos %> <em class="light-text">puntos</em></span>
 												<% } %>
