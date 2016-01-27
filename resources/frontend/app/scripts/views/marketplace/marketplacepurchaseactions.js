@@ -166,10 +166,12 @@ app || (app = {});
         onEvaluation: function(e){
             e.preventDefault();
 
-            app.AppRouter.navigate( Route.route( 'marketplace.evaluacion.purchase', { 
-                tab: this.parameters.tab, purchase: this.model.get('codigo_compra') }), 
-                { trigger: true }
-            );
+            if( !this.model.get('evaluation_purchase') ){
+                app.AppRouter.navigate( Route.route( 'marketplace.evaluacion.purchase', { 
+                    tab: this.parameters.tab, purchase: this.model.get('codigo_compra') }), 
+                    { trigger: true }
+                );
+            }
         },
 
         /**

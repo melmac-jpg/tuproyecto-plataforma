@@ -15,7 +15,7 @@
 		<br>
 		<h3 class="clean-header sky-blue-text">Pago</h3>
 		<span class="dark-text text-lg">{{{ $_payment }}}</span>
-		
+
 		<h3 class="clean-header sky-blue-text">Envio</h3>
 		<span class="dark-text text-lg">{{{ $_shipping }}}</span>
 
@@ -24,6 +24,6 @@
 		<br>
 		<span class="dark-text text-lg">{{{ $_email_purchaser }}}</span>
 		<br>
-		<span class="dark-text text-lg">{{{ $_phone_purchaser }}}</span>-<span class="dark-text text-lg">{{{ $_cellphone_purchaser }}}</span>
+		<span class="dark-text text-lg">{{{ $_phones_purchaser }}}</span>
 	</p>	
 @stop

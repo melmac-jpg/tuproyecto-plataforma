@@ -5,5 +5,5 @@ return array(
 
     'evaluation.success' => 'Tu evaluación fue registrada. Es muy importante conocer tu opinión.',
 
-    'confirm.sale.subject' => 'Confirmacion Venta'
+    'confirm.sale.subject' => 'Vendiste :product'
 );

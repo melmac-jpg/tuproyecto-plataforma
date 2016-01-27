@@ -185,6 +185,13 @@ class CompraController extends Controller
                 $state_purchase = null;
                 switch ($request->input('state_purchase')) {
                     case 'pending':
+                        if($request->has('cancel_purchase')) {
+                            $purchase->codigo_estado = Estado::getState('removed');
+                            $state_purchase = 'removed';
+                        }
+                    break;
+                    
+                    case 'confirm':  
                         if($request->has('cancel_purchase') || $request->has('cancel_sale')){
                             $purchase->codigo_estado = Estado::getState('cancelled');
                             $state_purchase = 'cancelled';
@@ -194,6 +201,9 @@ class CompraController extends Controller
                             $state_purchase = 'confirmed';
                         }
                     break;
+
+                    default:
+                        break;
                 }
                 $purchase->save();
 
