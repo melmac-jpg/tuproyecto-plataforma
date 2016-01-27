@@ -67,7 +67,7 @@ class Compra extends Model
    	{
    		$buys = [];
 		$query = Compra::query();
-		$query->select('compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','imagen_usuario', 'nickname_usuario', 'nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','telefono_usuario','movil_usuario','correo_electronico','nombre_ciudad','nombre_pais','url_proyecto', 'nombre_proyecto','imagen_proyecto', 'url_producto', 'imagen_producto','nombre_producto','valor_total_puntos','nombre_tipo_pago','nombre_tipo_envio','compra.unidad_producto','resumen_producto', DB::raw('(CASE WHEN codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase'),  
+		$query->select('compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','imagen_usuario', 'nickname_usuario', 'nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','telefono_usuario','movil_usuario','correo_electronico','nombre_ciudad','nombre_pais','url_proyecto', 'nombre_clase_emprendimiento', 'nombre_proyecto','imagen_proyecto', 'url_producto', 'imagen_producto','nombre_producto','valor_total_puntos','nombre_tipo_pago','nombre_tipo_envio','compra.unidad_producto','resumen_producto', DB::raw('(CASE WHEN codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase'),  
 			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')));
 
 		$query->join('core.estado', 'compra.codigo_estado', '=', 'estado.codigo_estado');
