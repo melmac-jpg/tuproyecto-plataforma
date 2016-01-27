@@ -131,8 +131,16 @@ class Producto extends BaseModel {
 		            $query->where('producto.codigo_usuario', Auth::user()->codigo_usuario);
 		        });
 		    	break;
+		    case 'project':
+     			$query->where(function($query)
+		        {
+		            $query->where('producto.codigo_usuario', Auth::user()->codigo_usuario);
+		            $query->where('producto_emprendimiento.codigo_proyecto', Input::get('project'));
+		        });
+		    	break;	
 		    default:
 					$query->where('producto.codigo_estado', '=', Estado::getState('active'));
+					$query->where('producto_emprendimiento.codigo_estado', '=', Estado::getState('active'));
 			break;
 		}
 		$total_entries = $query->get()->count();

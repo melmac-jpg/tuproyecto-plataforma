@@ -664,32 +664,30 @@
 
 {{-- Products --}}
 <script type="text/template" id="products-formproject-tpl">
-	<div class="row">
-		<div class="small-12 columns text-left">
-			<p>Asocia productos.</p>
+	<div id="content-product-project">
+		<div class="row">
+			<div class="medium-9 columns">
+				<label class="inst-color-invert">Productos</label>
+			</div>
 		</div>
-	</div>
-
-	<hr />
-
-	<div class="row">
-		<div class="medium-9 columns">
-			<label class="inst-color-invert">Productos</label>
-		</div>
-		<div class="medium-3 columns">
-			<a href="#" class="right text-center button tiny inst-bgcolor inst-color add-product-to-project">
-				<i class="icon icon-add-product icon-18 vcenter"></i>
-				Agregar producto
-			</a>
-		</div>
-	</div>
-
-	<div class="row">
-		<div class="small-12 columns">
-			<div class="content-data-list content-product-project-list">
-				<ul id="products-project-list" class="list-chip-info">
-					<!-- Render team list -->
-				</ul>
+		<div class="row">
+			<div class="small-12 columns">
+				<div class="wrap-pagination">
+					<!-- Render Pagination-->
+				</div>
+			</div>
+			<div class="small-12 columns">
+				<div class="content-data-list content-product-project-list">
+					@include('public.noresults')
+					<ul id="products-project-list" class="list-chip-info browse-list-project">
+						<!-- Render product list -->
+					</ul>
+					<div class="small-12 columns">
+						<div class="wrap-pagination">
+							<!-- Render Pagination-->
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -698,165 +696,31 @@
 <script type="text/template" id="product-project-item-list-tpl">
 	<div class="item-chip-info">
 		<div class="row collapse valign-middle">
-			<div class="small-1 columns">
+			<div class="small-2 columns">
 				<div class="img-chip-info">
-					<img src="<%- imagen_producto %>" alt="" title="" >
+					<a href="<%= window.Misc.urlFull( Route.route('marketplace.show', {'marketplace': url_producto})) %>" title="<%- nombre_producto %>" class="item-thumb">
+						<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>"/>
+					</a>
 				</div>
 			</div>
 
 			<div class="small-9 columns">
 				<div class="content-chip-info">
-					<ul class="info-item-list">
-						<li><label><%- nombre_producto %></label></li>
-						<li><%- descripcion_producto %></li>
-						<li><%- nombre_categoria_producto %></li>
-						<li><%- nombre_privacidad_producto %></li>
+					<ul class="info-item-list no-bullet">
+						<li>
+							<h4 class="title-detail-product-main lighter-text sky-blue">
+								<span class="field-text"><%- nombre_producto %></span>
+							</h4>
+						</li>	
+						<li><p class="dark-text"><%- window.Misc.maxLen(resumen_producto, 200, '') %></p></li>
+						<li><span class="dark-text"><%- nombre_categoria_producto %></span></li>
 					</ul>
 				</div>
 			</div>
-			<div class="small-2 columns">
-				<a href="#" class="button tiny on-edit-product">Editar</a>
-			</div>
 		</div>
-		<a href="#" title="Quitar" class="close close-chip-info on-remove-product" >x</a>
+		<!--<a href="#" title="Quitar" class="close close-chip-info on-remove-product" >x</a>-->
 	</div>
 </script>
-{{-- edit form products --}}
-<script type="text/template" id="edit-product-project-tpl">
-	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-product')) !!}
-
-		<div class="row valign-middle">
-			<div class="small-6 columns">
-				<label for="resumen_proyecto">
-					<span class="required-star">*</span>
-					Imagen
-				</label>
-				<div id="uploader-image-product" class="uploader-avatar"></div>
-				<div id="image-crop-product" class="crop-avatar-img">
-					<img id="image-product-tocrop" src="<%- imagen_producto %>" class="image-to-crop" />
-				</div>
-				<input type="hidden" id="crop_type" name="crop_type" />
-				<input type="hidden" id="file_name" name="file_name" />
-				<input type="hidden" id="file_type" name="file_type" />
-				<input type="hidden" class="crop-x" name="x" />
-				<input type="hidden" class="crop-y" name="y" />
-				<input type="hidden" class="crop-w" name="w" />
-				<input type="hidden" class="crop-h" name="h" />
-				<input type="hidden" name="imagen_producto" id="imagen_producto" value="<%- imagen_producto %>">
-			</div>
-			<div class="small-6 columns">
-				<label class="label-terms">Vista previa : Tamaño real (646px por 374px)</label>
-				<div id="preview-img-product" class="crop-preview-img-product">
-					<img id="product-preview-tocrop" src="<%- imagen_producto %>" />
-				</div>
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-12 columns">
-				<label for="resumen_proyecto">
-					<span class="required-star">*</span>
-					Nombre
-				</label>
-				<input type="text" name="nombre_producto" value="<%- nombre_producto %>" placeholder="Nombre del producto" required>
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-6 columns">
-				<label for="precio_producto">
-					<span class="required-star"></span>
-					Precio
-				</label>
-				<input type="text" name="precio_producto" value="<%- precio_producto %>" placeholder="Precio del producto" pattern="number" >
-			</div>
-			<div class="small-6 columns">
-				<label for="codigo_iva_producto">
-					Iva
-				</label>
-				<select name="codigo_iva_producto" class="chosen-select-deselect" data-placeholder="Seleccione iva">
-					<option value=""></option>
-					@foreach( App\IvaProducto::getIva() as $key => $value)
-						<option value="{{ $key }}" <%- codigo_iva_producto == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
-					@endforeach
-				</select>
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-6 columns">
-				<label for="codigo_categoria_producto">
-					<span class="required-star">*</span>
-					Categoría
-				</label>
-				<select name="codigo_categoria_producto" class="chosen-select" required data-placeholder="Seleccione una categoria">
-					<option value=""></option>
-					@foreach( App\CategoriaProducto::getCategories() as $key => $value)
-						<option value="{{ $key }}" <%- codigo_categoria_producto == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
-					@endforeach
-				</select>
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-12 columns">
-				<label for="resumen_proyecto">
-					<span class="required-star">*</span>
-					Descripción
-				</label>
-				<textarea name="descripcion_producto" rows="2" placeholder="Describe tu producto" required data-abide-validator="maxLength" data-maxlen="200"><%- descripcion_producto %></textarea>
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-12 medium-4 small-offset-8 columns">
-				<input type="submit" value="<%- editable ? 'Editar producto' : 'Crear producto' %>" class="button tiny expand inst-bgcolor inst-color">
-			</div>
-		</div>
-	{!! Form::close() !!}
-</script>
-{{-- Template for product image uploader --}}
-<script type="text/template" id="qq-product-img-template">
-    <div class="qq-uploader-selector qq-uploader-avatar" qq-drop-area-text="Arrastra una imagen aquí">
-    	<div class="qq-upload-drop-area-selector" qq-hide-dropzone>
-            <span class="qq-upload-drop-area-text-selector"></span>
-        </div>
-        <small class="description-field-form">
-        	<span>Arrastra el cuadrado para cambiar la posición y el tamaño.</span>
-            <div class="qq-upload-button-selector qq-upload-btn-avatar">
-	            <div>Cambiar foto.</div>
-	        </div>
-        </small>
-        <ul class="qq-upload-list-selector" aria-live="polite" aria-relevant="additions removals">
-        	<li></li>
-        </ul>
-
-        <dialog class="qq-alert-dialog-selector">
-            <div class="qq-dialog-message-selector"></div>
-            <div class="qq-dialog-buttons">
-                <button class="qq-cancel-button-selector">Cerrar</button>
-            </div>
-        </dialog>
-
-        <dialog class="qq-confirm-dialog-selector">
-            <div class="qq-dialog-message-selector"></div>
-            <div class="qq-dialog-buttons">
-                <button class="qq-cancel-button-selector">No</button>
-                <button class="qq-ok-button-selector">Si</button>
-            </div>
-        </dialog>
-
-        <dialog class="qq-prompt-dialog-selector">
-            <div class="qq-dialog-message-selector"></div>
-            <input type="text">
-            <div class="qq-dialog-buttons">
-                <button class="qq-cancel-button-selector">Cancelar</button>
-                <button class="qq-ok-button-selector">Continuar</button>
-            </div>
-        </dialog>
-    </div>
-</script>
-
 {{-- Projections --}}
 <script type="text/template" id="projections-formproject-tpl">
 	<div class="coming-soon-box">
