@@ -18,7 +18,7 @@ app || (app = {});
         templateDescription: _.template( ($('#info-description-product-tpl').html() || '') ),
         events: {
             'submit #form-buy-product': 'onBuyProduct',
-            'click .show-user-likes': 'onShowUserLikes'
+            'click .show-user-likes-product': 'onShowUserLikes'
         },
 
         /**

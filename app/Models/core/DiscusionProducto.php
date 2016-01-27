@@ -24,7 +24,7 @@ class DiscusionProducto extends Model
    	{
    		$discussions = [];
 		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_producto.fecha_discucion_producto','discucion.contador_comentarios_discucion','discucion.likes_discucion');
+		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_producto.fecha_discucion_producto','discucion.contador_comentarios_discucion','discucion.contador_like');
 
 		$query->join('core.discucion_producto', 'discucion.codigo_discucion', '=', 'discucion_producto.codigo_discucion');
 		$query->join('core.producto', 'discucion_producto.codigo_producto', '=', 'producto.codigo_producto');
@@ -65,7 +65,7 @@ class DiscusionProducto extends Model
    	public static function getDataDiscussion($discussion)
    	{
    		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_producto.codigo_producto', 'discucion_producto.fecha_discucion_producto','discucion.contador_comentarios_discucion','discucion.likes_discucion');
+		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_producto.codigo_producto', 'discucion_producto.fecha_discucion_producto','discucion.contador_comentarios_discucion','discucion.contador_like');
 		$query->join('core.discucion_producto', 'discucion.codigo_discucion', '=', 'discucion_producto.codigo_discucion');
 		// User Discussion
 		$query->join('seguridad.usuario', 'discucion.codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -100,7 +100,7 @@ class DiscusionProducto extends Model
 		$object->fecha_discucion_producto = $post->fecha_discucion_producto;
 
 		$object->contador_comentarios_discucion = $post->contador_comentarios_discucion;
-		$object->likes_discucion = $post->likes_discucion;
+		$object->contador_like = $post->contador_like;
 		$object->owner = Auth::user()->codigo_usuario == $post->codigo_usuario ? true : false;
 
 		$object->srcparams = TuProyecto::encryptSrcParams([$post->codigo_discucion, Recurso::getResource('discusion.gestion')]);
