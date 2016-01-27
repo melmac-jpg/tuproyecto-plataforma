@@ -86,30 +86,28 @@ app || (app = {});
                 // instance gallery view
             }
 
-            // this.galleryImages = new app.ProductGallery({
-            //     el: this.$galleryEdit,
-            //     collection: this.gallery,
-            //     parameters: {
-            //         'codigo_producto': this.model.get('codigo_producto'),
-            //         dataFilter: {
-            //             'product': this.model.get('codigo_producto')
-            //         }
-            //     }
-            // });
+            this.galleryImages = new app.ProductGallery({
+                el: this.$galleryEdit,
+                collection: this.gallery,
+                parameters: {
+                    'codigo_producto': this.model.get('codigo_producto'),
+                    dataFilter: {
+                        'product': this.model.get('codigo_producto')
+                    }
+                }
+            });
 
-            // this.gallery.add([
-            //     new app.AttachmentModel(),
-            //     new app.AttachmentModel(),
-            //     new app.AttachmentModel(),
-            //     new app.AttachmentModel(),
-            //     new app.AttachmentModel(),
-            //     new app.AttachmentModel(),
-            //     new app.AttachmentModel(),
-            //     new app.AttachmentModel(),
-            //     new app.AttachmentModel()
-            // ]);
-
-            // this.galleryImages.trigger('getdata');
+            this.gallery.add([
+                new app.AttachmentModel(),
+                new app.AttachmentModel(),
+                new app.AttachmentModel(),
+                new app.AttachmentModel(),
+                new app.AttachmentModel(),
+                new app.AttachmentModel(),
+                new app.AttachmentModel(),
+                new app.AttachmentModel(),
+                new app.AttachmentModel()
+            ]);
         },
 
         /**
@@ -254,8 +252,8 @@ app || (app = {});
             this.$uploaderProductImg.on('complete', this.onCompleteLoadImg);
             this.$formImageCrop.off('submit');
             this.$formImageCrop.on('submit', this.submitCropImage);
-            this.$modalImageCrop.on('opened.fndtn.reveal', this.openModalImg);
-            this.$modalImageCrop.on('closed.fndtn.reveal', this.closeModalImg);
+            this.$modalImageCrop.on('opened', this.openModalImg);
+            $(document).on('closed.fndtn.reveal', this.$modalImageCrop, this.closeModalImg);
 
             this.$modalImageCrop.foundation('reveal', 'open');
 
@@ -285,9 +283,8 @@ app || (app = {});
         * handler event with avatar modal is opened
         */
         openModalImg: function (e) {
-
             var _this = this;
-            console.log( e );
+
             if( e.namespace != 'fndtn.reveal') return;
 
             if( this.$imgCropProduct.data('Jcrop') !== undefined ){
@@ -338,8 +335,8 @@ app || (app = {});
             }
 
             // detach events
-            this.$modalImageCrop.off('closed.fndtn.reveal');
-            this.$modalImageCrop.off('opened.fndtn.reveal');
+            this.$modalImageCrop.off('opened');
+            $(document).off('closed.fndtn.reveal');
             this.$uploaderProductImg.off('complete');
         },
 
