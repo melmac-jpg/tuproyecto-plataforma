@@ -1,8 +1,8 @@
 @if (Auth::check())
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-create-product')) !!}
 		<div class="row">
-			<div class="small-12 columns">
-				<label for="resumen_proyecto">
+			<div class="tablet-6 columns">
+				<label for="codigo_proyecto">
 					<span class="required-star">*</span>
 					Emprendimiento
 				</label>
@@ -13,28 +13,29 @@
 					@endforeach
 				</select>
 			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-6 columns">
-				<label for="resumen_proyecto">
+			<div class="tablet-6 columns">
+				<label for="nombre_producto">
 					<span class="required-star">*</span>
-					Título
+					Nombre
 				</label>
 				<input type="text" name="nombre_producto" value="" placeholder="Nombre del producto" required>
 			</div>
-
-			<div class="small-6 columns">
-				<label for="precio_producto">
-					<span class="required-star">*</span>
-					Precio
-				</label>
-				<input type="text" name="precio_producto" value="" placeholder="Precio del producto" pattern="number" required>
-			</div>
 		</div>
 
 		<div class="row">
-			<div class="small-6 columns">
+			<div class="tablet-3 columns">
+				<label for="precio_producto">
+					Precio
+				</label>
+				<input type="text" name="precio_producto" value="" placeholder="Precio del producto" pattern="number">
+			</div>
+			<div class="tablet-3 columns">
+				<label for="cantidad_producto">
+					Unidades
+				</label>
+				<input type="text" name="cantidad_producto" value="" placeholder="Unidades del producto" pattern="number">
+			</div>
+			<div class="tablet-3 columns">
 				<label for="codigo_categoria_producto">
 					<span class="required-star">*</span>
 					Categoría
@@ -46,12 +47,12 @@
 					@endforeach
 				</select>
 			</div>
-			<div class="small-6 columns">
+			<div class="tablet-3 columns">
 				<label for="codigo_clase_producto">
 					<span class="required-star">*</span>
-					Clasificacaión
+					Clasificación
 				</label>
-				<select name="codigo_clase_producto" class="chosen-select" required data-placeholder="Seleccione privacidad...">
+				<select name="codigo_clase_producto" class="chosen-select" required data-placeholder="Seleccione clasificación...">
 					<option value=""></option>
 					@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
 						<option value="{{ $key }}" 'selected': ''>{{ $value }}</option>
@@ -61,46 +62,44 @@
 		</div>
 
 		<div class="row">
-			<div class="small-6 columns">
-				<label for="resumen_productoss">
-					<span class="required-star">*</span>
-					Descripción breve
-				</label>
-				<textarea name="resumen_producto" rows="2" placeholder="Describe tu producto" required data-abide-validator="maxLength" data-maxlen="200"></textarea>
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-6 columns">
+			<div class="tablet-6 columns">
 				<label for="imagen_producto">
 					<span class="required-star">*</span>
 					Imagen principal
 				</label>
 				<small class="description-field-form">Elige una imagen principal para publicar tu producto.</small>
 				<div id="product-main-image" class="image-area-drop" >
-					<img src="<%- 'imagen_producto' %>" alt="<%- 'nombre_producto' %>">
+					<img src="{{ config('tuproyecto.no_image') }}" alt="">
 					<a href="#" id="btn-upload-img-product" class="change-image-produt"><i class="mdi mdi-plus"></i></a>
 				</div>
-				<input type="hidden" name="imagen_producto" id="imagen_producto" value="<%- 'imagen_producto' %>">
+				<input type="hidden" name="imagen_producto" id="imagen_producto" value="">
 			</div>
-			<div class="small-6 columns">
+			<div class="tablet-6 columns">
+				{{--
 				<label for="">
 					Galería de imágenes
 				</label>
 				<small class="description-field-form">Elige varias imágenes para mostrar una vista más detallada de tu producto.</small>
 				<ul id="product-gallery-edit" class="tablet-block-grid-3">
-					{{-- Render attachments products --}}
-				</ul>
+					Render attachments products
+				</ul> --}}
 			</div>
 		</div>
 
 		<div class="row">
-			<div class="small-12 columns">
-				<label for="descripcion_producto">
+			<div class="tablet-6 columns">
+				<label for="resumen_productoss">
 					<span class="required-star">*</span>
+					Descripción breve
+				</label>
+				<textarea name="resumen_producto" rows="2" placeholder="Describe tu producto" required data-abide-validator="maxLength" data-maxlen="200"></textarea>
+			</div>
+
+			<div class="tablet-6 columns">
+				<label for="descripcion_producto">
 					Descripción Detalla
 				</label>
-				<textarea name="descripcion_producto" rows="2" placeholder="Descripción" required data-abide-validator="maxLength" data-maxlen="200"></textarea>
+				<textarea name="descripcion_producto" rows="2" placeholder="Descripción" data-abide-validator="maxLength" data-maxlen="200"></textarea>
 			</div>
 		</div>
 

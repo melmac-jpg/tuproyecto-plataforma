@@ -902,7 +902,6 @@ var app = app || {};
         initTabs: function () {
             $(document).on('toggled', '[data-tab].tabs-route', function(event, tab) {
 
-                console.log( 'tabs-route::');
                 var $elTab = $(event.currentTarget),
                     refTab = $elTab.find('dd.active a, .tab-title.active a').attr('aria-controls');
 

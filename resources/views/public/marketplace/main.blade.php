@@ -337,7 +337,7 @@
 			</div>
 		</div>
 	</script>
-	
+
 	{{-- Info Basic Product template --}}
 	<script type="text/template" id="info-basic-product-tpl">
 		<!-- div class="<%- (owner && state_product == 'pending') ? 'editable' : '' %>" -->
@@ -358,8 +358,8 @@
 					<em class="text-md light-text">Emprendimiento:</em>
 					<div class="text-left">
 						<label class="label single text-xlg sky-blue label"><%- nombre_proyecto %></label>
-						<p class="thin-text dark-text"><%- resumen_proyecto %></p>							
-					</div>	
+						<p class="thin-text dark-text"><%- resumen_proyecto %></p>
+					</div>
 				</li>
 				<li>
 					<em class="text-md light-text">Categoría: </em>
