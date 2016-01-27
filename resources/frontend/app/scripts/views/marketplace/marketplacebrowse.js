@@ -118,7 +118,7 @@ app || (app = {});
         */
         responseServer: function ( target, resp, opts ) {
 
-            if( !target.length )
+            if( !target.length && !target.attributes)
                 this.$noResults.fadeIn('fast');
 
             window.Misc.removeSpinner({

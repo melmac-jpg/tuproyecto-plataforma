@@ -37,6 +37,11 @@ class Compra extends Model
         return false;
     }
 
+    /**
+	 * Domain 1 Vendedor, 2 comprador.
+	 *
+	 * @var string $type
+	 */
     public static function getTypeUser($type) {
         switch ($type):
             case 'seller': return 1;
@@ -51,22 +56,25 @@ class Compra extends Model
 	 * @var string
 	 */
 	public static $raw_purchase = '(CASE 
-			WHEN (COALESCE(compra.codigo_estado, 0) = 14)  THEN \'pending\'
 			WHEN (COALESCE(compra.codigo_estado, 0) = 3)  THEN \'cancelled\'
-			WHEN (COALESCE(compra.codigo_estado, 0) = 7) THEN \'confirmed\'	 
+			WHEN (COALESCE(compra.codigo_estado, 0) = 6)  THEN \'confirm\'
+			WHEN (COALESCE(compra.codigo_estado, 0) = 7) THEN \'confirmed\' 	 
+			WHEN (COALESCE(compra.codigo_estado, 0) = 13) THEN \'removed\' 	 
+			WHEN (COALESCE(compra.codigo_estado, 0) = 14)  THEN \'pending\'
 		END)';
 
     public static function getProductsUser($typeuser)
    	{
    		$buys = [];
 		$query = Compra::query();
-		$query->select('compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','imagen_usuario', 'nickname_usuario', 'nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','telefono_usuario','movil_usuario','correo_electronico','nombre_ciudad','nombre_pais','nombre_proyecto','imagen_proyecto','imagen_producto','nombre_producto','valor_total_puntos','nombre_tipo_pago','nombre_tipo_envio','unidad_producto','resumen_producto', DB::raw('(CASE WHEN codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase'),  
+		$query->select('compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','imagen_usuario', 'nickname_usuario', 'nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','telefono_usuario','movil_usuario','correo_electronico','nombre_ciudad','nombre_pais','url_proyecto', 'nombre_clase_emprendimiento', 'nombre_proyecto','imagen_proyecto', 'url_producto', 'imagen_producto','nombre_producto','valor_total_puntos','nombre_tipo_pago','nombre_tipo_envio','compra.unidad_producto','resumen_producto', DB::raw('(CASE WHEN codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase'),  
 			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')));
 
 		$query->join('core.estado', 'compra.codigo_estado', '=', 'estado.codigo_estado');
 		$query->join('core.producto', 'compra.codigo_producto', '=', 'producto.codigo_producto');
 		$query->join('core.producto_emprendimiento', 'compra.codigo_producto', '=', 'producto_emprendimiento.codigo_producto');
 		$query->join('core.proyecto', 'producto_emprendimiento.codigo_proyecto', '=', 'proyecto.codigo_proyecto');
+		$query->join('core.clase_emprendimiento', 'proyecto.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
 
 		$query->leftjoin('core.tipo_pago', 'compra.codigo_tipo_pago', '=', 'tipo_pago.codigo_tipo_pago');
 		$query->leftjoin('core.tipo_envio', 'compra.codigo_tipo_envio', '=', 'tipo_envio.codigo_tipo_envio');
@@ -75,17 +83,18 @@ class Compra extends Model
 		    case Compra::getTypeUser('seller'):
 	   			$query->leftJoin('core.evaluacion_compra', function($join) {
 		       		$join->on('compra.codigo_compra', '=', 'evaluacion_compra.codigo_compra')
-						->where('evaluacion_compra.tipo_evaluacion_compra', '=', 2);		      	
+						->where('evaluacion_compra.tipo_evaluacion_compra', '=', Compra::getTypeUser('purchaser'));		      	
 				});
 
      			$query->join('seguridad.usuario', 'compra.codigo_usuario', '=', 'usuario.codigo_usuario');
 				$query->where('compra.seg_codigo_usuario', Auth::user()->codigo_usuario);
+				$query->whereIn('compra.codigo_estado', [Estado::getState('confirm'), Estado::getState('confirmed'), Estado::getState('cancelled')]);
 	    	break;
 
 		    case Compra::getTypeUser('purchaser'):
 			    $query->leftJoin('core.evaluacion_compra', function($join) {
 		       		$join->on('compra.codigo_compra', '=', 'evaluacion_compra.codigo_compra')
-						->where('evaluacion_compra.tipo_evaluacion_compra', '=', 1);		      	
+						->where('evaluacion_compra.tipo_evaluacion_compra', '=', Compra::getTypeUser('seller'));		      	
 				});
 
      			$query->join('seguridad.usuario', 'compra.seg_codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -129,7 +138,7 @@ class Compra extends Model
 	public static function getPurchase($purchase)
 	{
 		$query = Compra::query();
-		$query->select('compra.codigo_usuario', 'compra.seg_codigo_usuario', 'compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','nombre_proyecto','imagen_proyecto','imagen_producto','nombre_producto','valor_total_puntos','unidad_producto','resumen_producto',
+		$query->select('compra.codigo_usuario', 'compra.seg_codigo_usuario', 'compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','nombre_proyecto', 'imagen_proyecto','imagen_producto','nombre_producto','valor_total_puntos','unidad_producto','resumen_producto',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')));
 
 		$query->join('core.producto', 'compra.codigo_producto', '=', 'producto.codigo_producto');
@@ -157,8 +166,12 @@ class Compra extends Model
 		$object->hora_compra = $purchase->hora_compra;
 		$object->nombre_tipo_pago = $purchase->nombre_tipo_pago;
 		$object->nombre_tipo_envio = $purchase->nombre_tipo_envio;
+		$object->state_purchase = $purchase->state_purchase;
+		
+		$object->url_producto = $purchase->url_producto;
 		$object->unidad_producto = $purchase->unidad_producto;
 		$object->resumen_producto = $purchase->resumen_producto;
+		$object->nombre_producto = $purchase->nombre_producto;
 		
 		$object->nickname_usuario = $purchase->nickname_usuario;
 		$object->nombre_usuario = $purchase->nombre_usuario;
@@ -170,13 +183,28 @@ class Compra extends Model
 		$object->correo_electronico = $purchase->correo_electronico;
 		$object->nombre_ciudad = $purchase->nombre_ciudad;
 		$object->nombre_pais = $purchase->nombre_pais;
-		$object->state_purchase = $purchase->state_purchase;
+
+		$object->url_proyecto = $purchase->url_proyecto;
 		$object->nombre_proyecto = $purchase->nombre_proyecto;
 		$object->imagen_proyecto = $purchase->imagen_proyecto;
 		$object->imagen_producto = $purchase->imagen_producto;
-		$object->nombre_producto = $purchase->nombre_producto;
+		$object->nombre_clase_emprendimiento = $purchase->nombre_clase_emprendimiento;
 
 		$object->evaluation_purchase = $purchase->evaluation_purchase;
 		return $object;
    	}
+
+   	/**
+	 * Defining Relations
+	*/
+
+	public function purchaser()
+    {
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
+    }
+
+    public function seller()
+    {
+        return $this->hasOne('App\Usuario','codigo_usuario','seg_codigo_usuario');
+    }
 }

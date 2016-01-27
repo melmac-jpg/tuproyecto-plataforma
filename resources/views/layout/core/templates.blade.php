@@ -733,15 +733,26 @@
 		<% if(state_purchase == 'pending'){ %>
 			<li>
 				<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">
-					 Confirmar Compra
+					 Completar compra
 				</a>
 				<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
-					<li> <a href="#" class="cancel-purchase">Cancelar Compra</a></li>
-
-					<li><a href="#" class="confirm-purchase">Compra realizada</a></li>
+					<li>
+						<a href="<%- window.Misc.urlFull(Route.route('marketplace.compras.shipping.edit', {'shipping': codigo_compra})) %>">Completar compra</a>
+					</li>
+					<li> <a href="#" class="cancel-purchase">Cancelar compra</a></li>
 				</ul>
 			</li>
-		<% }else{ %>
+		<% }else if(state_purchase == 'confirm'){ %>
+			<li>
+				<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">
+					 Confirmar compra
+				</a>
+				<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+					<li><a href="#" class="confirm-purchase">Compra realizada</a></li>
+					<li> <a href="#" class="cancel-purchase">Cancelar compra</a></li>
+				</ul>
+			</li>
+		<% }else if(!evaluation_purchase) { %>
 			<li>
 				<a href="#" class="button xsmall sky-blue radius btn-shadow btn-lowerc evaluation-purchase">Calificar</a>
 			</li>
@@ -752,7 +763,7 @@
 {{-- section Buttons Marketplace Sales --}}
 <script type="text/template" id="buttons-sales-tpl">
 	<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
-		<% if(state_purchase == 'pending'){ %>
+		<% if(state_purchase == 'confirm'){ %>
 			<li>
 				<a class="button small sky-blue radius btn-bold btn-shadow btn-lowerc" data-dropdown="drop-opts-sale-<%- id %>" aria-controls="drop-opts-sale-<%- id %>" data-options="is_hover:true;">
 					 Confirmar Venta
@@ -763,7 +774,7 @@
 					<li> <a href="#" class="cancel-sale">Cancelar Venta</a></li>
 				</ul>
 			</li>
-		<% }else{ %>
+		<% }else if(!evaluation_purchase) { %>
 			<li>
 				<a href="#" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc evaluation-sales">Calificar</a>
 			</li>
