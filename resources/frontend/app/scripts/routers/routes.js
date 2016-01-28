@@ -810,8 +810,13 @@ app || (app = {});
         * render marketplace base
         * show create form product marketplace
         */
-        getPurchaseOrder: function (queryString) {
+        getPurchaseOrder: function (queryString) {                
             var queries = this.parseQueryString(queryString);
+
+            if(!window.Misc.checkSession(false)) {
+                window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.create', queries)) );
+                return;   
+            }
 
             this.marketPlaceModel = new app.MarketPlaceModel();
             this.marketPlaceModel.idAttribute = 'url_producto';

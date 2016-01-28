@@ -37,6 +37,8 @@ class Institucion extends Model {
 			return 'cecar';
 		}elseif (strpos(Request::getHost(), 'fundacionterpel') !== false) {
 			return 'fundacionterpel';
+		}elseif (strpos(Request::getHost(), 'redmentor') !== false) {
+			return 'mentor';
 		}
 		return 'tuproyecto';
 	}
