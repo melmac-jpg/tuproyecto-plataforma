@@ -3,19 +3,43 @@
 @section('content')
 	<section id="marketplace-wrapper">
 
-		<div class="row">
-			<div class="mobile-10 columns">
-				<div class="navegation-bc"></div>
+		<div class="fx-main-content">
+
+			{{-- @if(isset($categories) && count($categories) > 0) --}}
+				<div class="fx-col-left is-hide">
+					<div class="wrapper-side-nav sticky-side-nav">
+						<a href="#" class="hide-fx-left-btn on">
+							<span class="title-side-nav text-sm">Categorías</span>
+							<i class="side-nav-arrow"></i>
+						</a>
+						<ul class="side-nav-slide">
+							<li class="divider"></li>
+							{{-- @foreach ($categories as $category)
+								<li><a href="{{ route('blog.categoria', ['category' => $category->url_tipo_contenido], false) }}">{{{ ucwords(strtolower($category->nombre_tipo_contenido)) }}}</a></li>
+							@endforeach --}}
+						</ul>
+					</div>
+				</div>
+			{{-- @endif --}}
+
+			<div class="fx-col-content">
+				<div class="row">
+					<div class="mobile-10 columns">
+						<div class="navegation-bc"></div>
+					</div>
+					<div class="mobile-2 columns">
+						@include('public/social')
+					</div>
+				</div>
+
+				<section id="marketplace-content" class="marketplace-content">
+					{{-- MarketPlace dinamic content --}}
+					@yield('marketplace.content')
+				</section>
 			</div>
-			<div class="mobile-2 columns">
-				@include('public/social')
-			</div>
+
 		</div>
 
-		<section id="marketplace-content" class="marketplace-content">
-			{{-- MarketPlace dinamic content --}}
-			@yield('marketplace.content')
-		</section>
 	</section>
 
 	{{-- modal crop image product --}}
