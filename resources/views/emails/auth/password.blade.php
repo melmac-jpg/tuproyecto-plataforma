@@ -11,6 +11,6 @@
 		</p>
 		{!! Lang::get('passwords.mail.expire', ['minutes' => config('auth.password.expire', 60)]) !!}
 		<p><span>{!! Lang::get('passwords.mail.alert') !!}</span></p>
-	</div>password
+	</div>
 @stop
 

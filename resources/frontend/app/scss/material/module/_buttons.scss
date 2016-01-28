@@ -3,22 +3,22 @@
 // Styles for buttons
 // ----------------------
 
-// 
+//
 // Variables
-// 
+//
 $box-shadow-button: 1px 2px 4px $iron !default;
 $box-shadow-button-active: 0px 1px 4px $gainsboro !default;
 
 button, .button {
 	text-transform: uppercase;
 	text-decoration: none;
-	
+
 	&:hover, &:focus {
 		text-decoration: none;
 	}
-	
+
 	// reset case
-	&.btn-lowerc {
+	&.btn-lowerc, &.btn-resetc {
 		text-transform: none !important;
 	}
 
@@ -26,14 +26,14 @@ button, .button {
 	&.btn-bold, &.bold-btn {
 		font-weight: $font-weight-bold !important;
 	}
-	
+
 	&.sky-blue { @include button-style($bg:$sky-blue, $bg-hover:$sky-blue-button-bg-hover, $border-color:$sky-blue-button-border-color); }
 
 	&.purple-blue { @include button-style($bg:$purple-blue, $bg-hover:$sky-blue-button-bg-hover, $border-color:$sky-blue-button-border-color); }
 
 	&.white { @include button-style($bg:$white, $bg-hover: scale-color($white, $lightness: -5%), $border-color: scale-color($white, $lightness: -5%)); }
 
-  &.white-skyblue { @include button-style($bg:$white, $bg-hover: scale-color($white, $lightness: -5%), $border-color: scale-color($white, $lightness: -5%)); 
+  &.white-skyblue { @include button-style($bg:$white, $bg-hover: scale-color($white, $lightness: -5%), $border-color: scale-color($white, $lightness: -5%));
   	color: $sky-blue;
   }
   &.secondary-skyblue {
@@ -61,7 +61,7 @@ button, .button {
 
 		&.white{ @include button-style($bg:$white, $disabled:true, $bg-hover: scale-color($white, $lightness: -5%), $border-color: scale-color($white, $lightness: -5%)); }
 
-		&.white-skyblue { @include button-style($bg:$white, $disabled:true, $bg-hover: scale-color($white, $lightness: -5%), $border-color: scale-color($white, $lightness: -5%)); 
+		&.white-skyblue { @include button-style($bg:$white, $disabled:true, $bg-hover: scale-color($white, $lightness: -5%), $border-color: scale-color($white, $lightness: -5%));
 	  	color: $sky-blue;
 	  }
 	  &.secondary-skyblue {
@@ -81,24 +81,29 @@ button, .button {
 	    color: $white;
 	  }
 	}
-	
+
 	// buttons sizes
 	&.xtiny { @include button-size($padding:$button-xtny); font-size: $button-font-xtny; }
 	&.xsmall { @include button-size($padding:$button-xsml); font-size: $button-font-xsml; }
 	&.xmedium { @include button-size($padding:$button-xmed); font-size: $button-font-xmed; }
 	&.expand { @include button-size($padding:null,$full-width:true); }
-	
+
 	// button shadow
 	&.btn-shadow {
 		@include box-shadow( $box-shadow-button !important );
 	}
-	
+
 	// buttons social
 	&.social-btn-register {
 		padding: {
 			left: rem-calc(20);
 			right: rem-calc(10);
 		}
+	}
+
+	// button clean margin
+	&.btn-clean-margin {
+		margin: 0;
 	}
 
   .icon-btn {
@@ -108,12 +113,12 @@ button, .button {
       right: rem-calc(5);
     }
   }
-  
+
   // modal close button
   &.#{$close-reveal-modal-class} {
     color: inherit !important;
     position: static !important;
-    
+
     font: {
       family: $button-font-family !important;
       weight: $button-font-weight !important;

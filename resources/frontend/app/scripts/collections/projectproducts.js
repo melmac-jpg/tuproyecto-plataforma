@@ -15,11 +15,11 @@ app || (app = {});
         url: function (){
            return window.Misc.urlFull( Route.route('marketplace.index') );
         },
-        model: app.ProjectProductModel,
+        model: app.MarketPlaceModel,
 
         state: {
             firstPage: 0,
-            pageSize: 10 //number of records to show by page
+            pageSize: 6 //number of records to show by page
         },
 
         queryParams: {

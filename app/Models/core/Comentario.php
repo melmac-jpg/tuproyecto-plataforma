@@ -18,6 +18,8 @@ class Comentario extends Model {
 
 	public $timestamps = false;
 
+	public static $evaluation = [ 1 => 'Positivo', 2 => 'Negativo', 3 => 'Neutro'];
+
    	/**
 	 * Defining Relations
 	*/

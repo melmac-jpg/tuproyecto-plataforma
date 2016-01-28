@@ -20,7 +20,7 @@ app || (app = {});
             'codigo_usuario': 0,
             'texto_discucion': '',
             'contador_comentarios_discucion': 0,
-            'like_discucion': 0,
+            'contador_like': 0,
             'nickname_usuario': '',
             'imagen_usuario': '',
             'nombre_usuario': '',

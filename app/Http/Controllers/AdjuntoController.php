@@ -7,9 +7,8 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-class CompradorController extends Controller
+class AdjuntoController extends Controller
 {
-
     /**
      * Instantiate a new CompradorController instance.
      */
@@ -17,15 +16,15 @@ class CompradorController extends Controller
     {
         $this->middleware('auth');
     }
-
+    
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Request $request)
+    public function index()
     {
-        return view('public/marketplace/main');
+        abort(404);
     }
 
     /**
@@ -35,7 +34,7 @@ class CompradorController extends Controller
      */
     public function create()
     {
-        // 
+        //
     }
 
     /**

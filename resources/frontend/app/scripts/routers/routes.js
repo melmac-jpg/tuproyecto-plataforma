@@ -34,10 +34,14 @@ app || (app = {});
             'aprende(/:type)': 'getLearnMain',
             'blog/:category/:article': 'getArticle',
             'blog(/:category)': 'getBlogMain',
-            'marketplace/vendedor/create': 'getMarketPlaceSeller',
+            'marketplace/compras': 'getMarketPlaceBuyer',
+            'marketplace/ventas': 'getMarketPlaceSale',            
+            'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
+            'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
+            'marketplace/ventas/create': 'getMarketPlaceSeller',
             'marketplace/create': 'getMarketPlaceCreateProduct',
-            'marketplace/:product': 'getProduct',
-            'marketplace(/)': 'getMarketPlaceMain',
+            'marketplace/:product': 'getMarketPlaceProduct',
+            'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
             'calendario/evento/:event': 'getEvent',
             'calendario(/evento)': 'getCalendarMain',
         },
@@ -58,7 +62,7 @@ app || (app = {});
                 model: new app.SocialLoginModel()
             });
             this.userSingUpView = new app.UserSingUpView({});
-            
+
             /*Global Resources*/
             this.sectionTitleView = new app.SectionTitleView();
 
@@ -136,7 +140,7 @@ app || (app = {});
             this.basesArticleView = new app.BasesArticleView();
 
             /*MarketPlace Resources*/
-            this.basesMarketPlaceView = new app.BasesMarketPlaceView();
+            this.baseMarketPlaceView = new app.BaseMarketPlaceView();
 
             /*Calendar events Resources*/
             this.calendarEventList = new app.EventList();
@@ -147,7 +151,7 @@ app || (app = {});
 
             //Events handlers
             this.on('route', this.checkSection );
-            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct', this.buildBreadcrumb );
+            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale', this.buildBreadcrumb );
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
@@ -659,7 +663,7 @@ app || (app = {});
                 this.courseModel.set( {'url_curso': course}, {'silent':true} );
 
                 this.courseModel.fetch();
-                
+
                 this.courseClassView = new app.CourseClassView({ model: this.courseModel, parameters: parameters });
             }
         },
@@ -705,10 +709,19 @@ app || (app = {});
         /**
         * Init Main MarketPlace
         */
-        getMarketPlaceMain: function () {
-            
-            // Render view
-            this.basesMarketPlaceView.render();
+        getMarketPlaceMain: function (queryString) {
+
+            var queries = this.parseQueryString(queryString);
+
+            var parameters = {
+                tab: 'browse',
+                action: '',
+                dataFilter: queries
+            };
+
+            // Render view marketplace base
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
         },
 
         /**
@@ -716,7 +729,7 @@ app || (app = {});
         * @param String theme
         * @param String show
         */
-        getProduct: function (product) {
+        getMarketPlaceProduct: function (product) {
 
             this.marketPlaceModel = new app.MarketPlaceModel();
             this.marketPlaceModel.idAttribute = 'url_producto';
@@ -736,30 +749,108 @@ app || (app = {});
         * @param Strign queryString
         */
         getMarketPlaceSeller: function () {
+            var parameters = {
+                tab: 'createSeller',
+                action: '',
+                dataFilter: {}
+            };
 
-            // Instance create seller form for marketplace
-            if ( this.marketPlaceCreateSellerView instanceof Backbone.View ){
-                this.marketPlaceCreateSellerView.stopListening();
-                this.marketPlaceCreateSellerView.undelegateEvents();
-            }
-
-            this.marketPlaceCreateSellerView = new app.MarketPlaceCreateSellerView();
-            this.marketPlaceCreateSellerView.render();
+            // Render view marketplace base
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
         },
 
         /**
         * show create form product marketplace
         */
         getMarketPlaceCreateProduct: function () {
+            var parameters = {
+                tab: 'createProduct',
+                action: '',
+                dataFilter: {}
+            };
 
-            // Instance create product form for marketplace 
-            if ( this.marketPlaceCreateProductView instanceof Backbone.View ){
-                this.marketPlaceCreateProductView.stopListening();
-                this.marketPlaceCreateProductView.undelegateEvents();
+            // Render view marketplace base
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
+        },
+
+        /**
+        * show Buys form product marketplace
+        */
+        getMarketPlaceBuyer: function () {
+            var parameters = {
+                tab: 'myBuys',
+                action: '',
+                dataFilter: {}
+            };
+
+            // Render view marketplace base
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
+        },
+
+        /**
+        * show Sales form product marketplace
+        */
+        getMarketPlaceSale: function () {
+
+            var parameters = {
+                tab: 'mySales',
+                action: '',
+                dataFilter: {}
+            };
+
+            // Render view marketplace base
+            this.baseMarketPlaceView.parameters = parameters;
+            this.baseMarketPlaceView.render();
+        },
+
+        /**
+        * render marketplace base
+        * show create form product marketplace
+        */
+        getPurchaseOrder: function (queryString) {
+            var queries = this.parseQueryString(queryString);
+
+            this.marketPlaceModel = new app.MarketPlaceModel();
+            this.marketPlaceModel.idAttribute = 'url_producto';
+            this.marketPlaceModel.set( {'url_producto': queries.product}, {'silent':true} );
+
+            if ( this.marketPlacePurchaseView instanceof Backbone.View ){
+                this.marketPlacePurchaseView.stopListening();
+                this.marketPlacePurchaseView.undelegateEvents();
             }
 
-            this.marketPlaceCreateProductView = new app.MarketPlaceCreateProductView();
-            this.marketPlaceCreateProductView.render();
+            this.marketPlacePurchaseView = new app.MarketPlacePurchaseView({
+                model: this.marketPlaceModel,
+                parameters: {
+                    'dataFilter': queries
+                }
+            });
+            this.marketPlaceModel.fetch();
+        },
+
+        /**
+        * render marketplace purchase evaluation
+        * show create form evaluation purchase marketplace
+        */
+        getPurchaseEvaluation: function (tab, purchase) {
+            this.purchaseModel = new app.PurchaseModel();
+            this.purchaseModel.set( {'codigo_compra': purchase}, {'silent':true} );
+
+            if ( this.purchaseEvaluationView instanceof Backbone.View ){
+                this.purchaseEvaluationView.stopListening();
+                this.purchaseEvaluationView.undelegateEvents();
+            }
+
+            this.purchaseEvaluationView = new app.MarketPlacePurchaseEvaluationView({
+                model: this.purchaseModel,
+                parameters: {
+                    'tab': tab
+                }
+            });
+            this.purchaseModel.fetch();
         },
 
         /**

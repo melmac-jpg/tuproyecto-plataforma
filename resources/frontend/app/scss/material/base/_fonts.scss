@@ -481,7 +481,7 @@ span {
 			color: $sky-blue;
 		}
 	}
-	
+
 	&.span-xsmall {
 		font-size: rem-calc($text-small - 1) !important;
 		a {
@@ -530,6 +530,7 @@ span {
 		padding: {
 			left: 0px;
 		}
+		margin-top: inherit;
 	}
 	&.title {
 		@include label($bg: transparent);

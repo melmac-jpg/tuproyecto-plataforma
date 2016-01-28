@@ -11,12 +11,13 @@ app || (app = {});
 
     app.ProductProjectListView = Backbone.View.extend({
 
-        el: '#products-project-list',
+        el: '#content-product-project',
         events: {
         },
         parameters: {
             'modal-form': null,
             'carousel-form':null,
+            'project': ''
         },
 
         /**
@@ -28,10 +29,7 @@ app || (app = {});
             _.extend(this.parameters, opts.parameters);
 
             this.$carouselForm = this.parameters['carousel-form'];
-            this.$modalProduct = $('#modal-inside-form-base');
-            this.$formCreate = null;
             this.added = null;
-            this.modelEdit = {};
             this.configAlert = {
                 'wrapper': this.parameters['modal-form']+' .content-modal',
                 'closeTime': 10000,
@@ -44,32 +42,51 @@ app || (app = {});
             this.listenTo( this.collection, 'reset', this.addAll );
             this.listenTo( this.collection, 'request', this.loadSpinner );
             this.listenTo( this.collection, 'sync', this.responseServer );
-            this.listenTo( this.collection, 'editOne', this.onEditOne );
-            this.on( 'onCreate', this.onCreate );
         },
 
         /*
         * Render View Element
         */
         render: function () {
+            var attributes = {}, 
+            _this = this;
+
+            this.$noResults = this.$('.no-results-filter');
+            this.$wrapPagination = this.$('.wrap-pagination');
+            this.$wrapperData = this.$('.browse-list-project');
+
+            this.$wrapPagination.each(function(index, el) {
+                var pagination = new app.Paginator({
+                    className: 'right pagination inner-title-section',
+                    collection: _this.collection,
+                    attributes: {
+                        data: { 'project': _this.parameters['project'],
+                                'type': 'project'}
+                    }
+                });
+
+                $(el).html( pagination.render().el );
+            }); 
 
             return this;
         },
 
         /**
         * Render view article by model
-        * @param Object projectTeamModel Model instance
+        * @param Object marketPlaceModel Model instance
         */
-        addOne: function (projectProductModel) {
+        addOne: function (marketPlaceModel) {
 
-            var view = new app.ProductProjectItemView( {model: projectProductModel} );
+            var view = new app.ProductProjectItemView({ model: marketPlaceModel });
 
-            if( projectProductModel.isNew() ){
-                this.$el.prepend( view.render().el );
+            if( marketPlaceModel.isNew() ){
+                this.$wrapperData.prepend( view.render().el );
                 this.added = view.render().el;
             }else{
-                this.$el.append( view.render().el );
+                this.$wrapperData.append( view.render().el ); 
             }
+            
+            // this.$wrapperData.append( view.render().el );
 
             // refresh form slick
             this.$carouselForm.slick('setPosition');
@@ -80,7 +97,7 @@ app || (app = {});
         */
         addAll: function () { 
 
-            this.$el.html('');
+            this.$wrapperData.html('');
             this.collection.forEach( this.addOne, this );
         },
 
@@ -93,7 +110,7 @@ app || (app = {});
                 window.Misc.setSpinner( $(this.added) );
                 this.added = null;
             }else{
-                window.Misc.setSpinner(this.$el);
+                window.Misc.setSpinner(this.$wrapperData);
             }
         },
 
@@ -112,7 +129,6 @@ app || (app = {});
                     text = resp.success ? 
                         (resp.message !== undefined ? resp.message : '...')
                         : resp.errors;
-
 
                 if( _.isObject( resp.errors ) ){
 
@@ -135,57 +151,12 @@ app || (app = {});
                 //complete proccess
                 if( resp.success !== undefined ){
                     if( resp.success ){
-                        
-                        this.$formCreate[0].reset();
-                        this.$formCreate.find('.chosen-select')
-                                      .trigger("chosen:updated");
-
-                        this.$modalProduct.dialog('close');
+                       // 
                     }else{
                         window.Misc.showAlertBox( this.configAlert );
                     }
                 }
-
-                if( this.$formCreate !== null )
-                    this.$formCreate.find(':submit').removeClass('disabled');
             }  
-        },
-
-        /**
-        * create new product to the project
-        * @param Object form
-        * @param Object opts
-        */
-        onCreate: function (form, opts) {
-            opts || ( opts = {} );
-            
-            this.$formCreate = $(form);
-            
-            var data = window.Misc.formToJson(form);
-            _.extend(data, opts);
-
-            if( this.modelEdit instanceof Backbone.Model ){
-                data.codigo_producto = this.modelEdit.get('codigo_producto');
-                this.modelEdit.save(data, {patch:true});
-                this.modelEdit = {};
-            }else{
-                this.collection.create(data, {patch:true});
-            }
-        },
-
-        /**
-        * trigger event that open modal
-        * @param Object model
-        */
-        onEditOne: function (model) {
-            var opts = {
-                editable: true,
-                title: 'Editar producto'
-            };
-            _.extend(opts, model.attributes);
-            this.modelEdit = model;
-            
-            this.productProjectView.trigger('openform', opts)
         }
     });
 

@@ -32,7 +32,7 @@ hr {
 .h-hollow-top {
 	position: relative;
 	border-top: 1px solid scale-color($bgcolor-main-wrap, $lightness: -12%);
-	
+
 	&:before{
 		content: "";
 		position: absolute;
@@ -60,4 +60,8 @@ hr {
 .h-hollow-both {
 	@extend .h-hollow-top;
 	@extend .h-hollow-bottom;
+}
+
+.no-change {
+	cursor: default;
 }

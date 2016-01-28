@@ -15,22 +15,22 @@ $box-shadow-browse-item: $box-shadow-item !default;
 // @mixins
 //
 
-// 
+//
 // list base styles
 // @param $padding
 // @param $padding-item
-// 
+//
 @mixin browse-list-base( $padding: $padding-browse-list, $padding-item: $padding-browse-item ) {
 
 	padding: $padding;
 	@include redefine-padding-gb( $padding-item );
 }
 
-// 
+//
 // list item base styles
 // @param $bg
 // @param $box-shadow
-// 
+//
 @mixin browse-item-base( $bg: $bg-browse-item, $box-shadow: $box-shadow-browse-item ){
 	float: left;
 	width: 100%;
@@ -38,10 +38,10 @@ $box-shadow-browse-item: $box-shadow-item !default;
 	@include box-shadow($box-shadow);
 }
 
-// 
+//
 // list grid base styles
 // @param $width-tb
-// 
+//
 @mixin base-list-grid($width-tb:100%) {
 	width: $width-tb;
 	display: table;
@@ -147,7 +147,7 @@ ul.inline-list-grid {
 	@include base-list-grid;
 }
 
-// list with separator 
+// list with separator
 .list-separator {
 	margin: 0;
 	list-style-position: inside;
@@ -162,52 +162,84 @@ ul.inline-list-grid {
 	}
 }
 
+// list highlighted
+.list-highlighted {
+	margin: 0;
+	list-style: outside none none;
+
+	> li {
+		padding: rem-calc(10 15);
+
+		&:hover {
+			background-color: $color-main-wrap-alt;
+		}
+	}
+}
+
 // ===========================
 // Styles for list and content
 // ===========================
 .content-data-list {
-	
+
 	// styles for mask browse list
 	ul.browse-list-mask {
 
 		@include browse-list-base;
 
-		.item-mask-list{
+		.item-mask-list, .item-wrap-list {
 			@include browse-item-base;
 
-			.top-item-mask{
+			.top-item-mask, .top-item-list {
 				background-color: $white;
 				margin: rem-calc(5);
 
 				&.no-border {
 					margin: 0;
+					padding: 0;
+					border: none;
 				}
 			}
-			.content-item-mask{
+			.content-item-mask, .content-item-list {
 				background-color: $white;
 				margin: rem-calc(5);
 				padding: rem-calc(10 12);
+
+				&.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
 			}
-			.bottom-item-mask{
+			.bottom-item-mask, .bottom-item-list {
 				background-color: $white;
 				margin: rem-calc(5);
 				padding: rem-calc(10 12);
 				border-top: 2px solid $light-blue;
+
+				&.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
 			}
 
-			.mask-thumb {
+			.mask-thumb, .item-thumb {
 				img {
 					width: 100%;
 					height: auto;
 				}
 			}
 
-			.title-item-mask{
+			.title-item-mask, .title-item-list {
 				margin: 0px;
 				height: rem-calc(38);
 				font: {
 					size: rem-calc(14);
 					weight: bold;
+				}
+
+				a {
+					color: inherit;
 				}
 			}
 
@@ -223,7 +255,7 @@ ul.inline-list-grid {
 					}
 				}
 			}
-			ul.list-icons-mask{
+			ul.list-icons-mask {
 				display: inline-block;
 				position: absolute;
 				right: 0px;
@@ -237,73 +269,118 @@ ul.inline-list-grid {
 					}
 				}
 			}
+
+			&:hover, &:active {
+
+				.is-hovered {
+					&:not(.button):not(button){
+						color: $sky-blue;
+					}
+
+					&button, &.button {
+						@extend .sky-blue;
+					}
+				}
+			}
 		}
 	}
-	
+
 	// styles for block browse list
 	ul.browse-list-block {
 
 		@include browse-list-base;
 
-		.item-block-list {
+		.item-block-list, .item-wrap-list {
 			@include browse-item-base;
 
-			.picture-item-block {
+			.picture-item-block, .top-item-list {
 				margin: rem-calc(5);
 				img {
 					width: 100%;
 					height: auto;
 				}
+
+				&.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
 			}
-			.content-item-block {
+			.content-item-block, .content-item-list {
 				margin: rem-calc(5);
 				padding: rem-calc(12);
+
+				&.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
 			}
 
-			.title-item-block {
+			.title-item-block, .title-item-list {
 				border-bottom: 2px solid $smoke;
+
+				a {
+					color: inherit;
+				}
 			}
 		}
 	}
-	
+
 	// styles for mask card list
 	ul.browse-list-card {
 		@include browse-list-base;
 
-		.item-card-list {
+		.item-card-list, .item-wrap-list {
 			@include browse-item-base;
 
-			.top-item-card {
+			.top-item-card, .top-item-list {
 				img {
 					width: 100%;
 					height: auto;
 				}
 			}
 
-			.content-item-card {
+			.content-item-card, .content-item-list {
 				padding: rem-calc(20 25 10);
+
+				&.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
 			}
 
-			.bottom-item-card {
+			.bottom-item-card, .bottom-item-list {
 				padding: rem-calc(10 25 20);
+
+				&.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
 			}
 
-			.card-thumb {
+			.card-thumb, .item-thumb {
 				img {
 					width: 100%;
 					height: auto;
 				}
 			}
 
-			.title-item-card {
+			.title-item-card, .title-item-list {
 				height: rem-calc(46);
 				font: {
 					weight: 300;
 				}
+
+				a {
+					color: inherit;
+				}
 			}
 		}
 	}
-	
+
 	// styles for data browse list
 	ul.browse-list-data {
 		@include browse-list-base($padding: 0, $padding-item: rem-calc(10 0) );
@@ -312,63 +389,91 @@ ul.inline-list-grid {
 			border-bottom: 1px solid $hr-border-color;
 		}
 
-		.item-data-list {
+		.item-data-list, .item-wrap-list {
 			@include browse-item-base($box-shadow: none);
 		}
 
-		.picture-item-data {
+		.picture-item-data, .top-item-list {
 			display: inline-block;
 			vertical-align: top;
 		}
 
-		.content-item-data {
+		.content-item-data, .content-item-list {
 			display: inline-block;
 			vertical-align: top;
 			padding: {
 				left: rem-calc(10);
 			}
+
+			&.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
 		}
 
-		.data-thumbnail {
+		.data-thumbnail, .item-thumb {
 			img {
 				width: 100%;
 				height: auto;
 			}
 		}
 	}
-	
+
 	// styles for event browse list
 	ul.browse-list-event {
 		@include browse-list-base($padding: rem-calc(5 0 0));
 
-		.item-event-list {
+		.item-event-list, .item-wrap-list {
 			@include browse-item-base;
 
-			.top-item-event {
+			.top-item-event, .top-item-list {
 				padding: rem-calc(15 15 10);
+
+				&.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
 			}
 
-			.content-item-event {
+			.content-item-event, .content-item-list {
 				padding: rem-calc(10 15 15);
+
+				&.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
 
 				a:hover {
 					color: $sky-blue;
 				}
 			}
 
-			.bottom-item-event {
+			.bottom-item-event, .bottom-item-list {
 				padding: rem-calc(15);
 				background-color: $color-main-wrap-alt;
 				font: {
 					size: rem-calc(14);
 				}
+
+				&.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
 			}
 
-			.title-item-event {
+			.title-item-event, .title-item-list {
 				color: $sky-blue;
 				height: rem-calc(70);
 				margin: {
 					top: 0;
+				}
+
+				a {
+					color: inherit;
 				}
 			}
 
@@ -391,28 +496,38 @@ ul.inline-list-grid {
 			}
 		}
 	}
-	
+
 	// styles for piece browse list
   ul.browse-list-piece {
     @include browse-list-base($padding: 0);
 
-    .item-piece-list {
+    .item-piece-list, .item-wrap-list {
       @include browse-item-base;
 
-      .picture-item-piece {
+      .picture-item-piece, .top-item-list {
         padding: rem-calc(15 0 15 15);
 
         img {
           width: 100%;
           height: auto;
         }
+
+        &.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
       }
 
-      .title-item-piece {
+      .title-item-piece, .title-item-list {
         display: block;
+
+        a {
+					color: inherit;
+				}
       }
 
-      .content-item-piece {
+      .content-item-piece, .content-item-list {
         padding: rem-calc(15);
 
         .description-piece-content {
@@ -423,12 +538,24 @@ ul.inline-list-grid {
           }
         }
 
+        &.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
+
         .footer-piece-content {
           position: absolute;
           width: 100%;
           left: 0px;
           bottom: 0px;
           padding: rem-calc(0 15 15);
+
+          &.no-border {
+						margin: 0;
+						padding: 0;
+						border: none;
+					}
         }
       }
 
@@ -462,25 +589,25 @@ ul.inline-list-grid {
       }
     }
   }
-	
+
 	// styles for user card browse list
   ul.browse-list-carduser {
-		
+
 		@include browse-list-base;
 
-		.item-carduser-list {
+		.item-carduser-list, .item-wrap-list {
 			@include browse-item-base;
 
-			.top-item-carduser {
+			.top-item-carduser, .top-item-list {
 				padding: rem-calc(12);
 				border-bottom: 1px solid $hr-border-color;
 			}
 
-			.content-item-carduser {
+			.content-item-carduser, .content-item-list {
 				padding: rem-calc(5 12);
 			}
 
-			.bottom-item-carduser {
+			.bottom-item-carduser, .bottom-item-list {
 				padding: rem-calc(10 12);
 			}
 
@@ -506,7 +633,7 @@ ul.inline-list-grid {
 				display: table;
 				list-style: outside none none;
 				margin: 0;
-				
+
 				> li {
 					display: table-cell;
 					vertical-align: middle;
@@ -581,6 +708,84 @@ ul.inline-list-grid {
 						@extend .sky-blue;
 					}
 				}
+			}
+		}
+  }
+
+	// list data info
+  ul.browse-list-info {
+		@include browse-list-base;
+
+		.item-wrap-list {
+			@include browse-item-base;
+
+			table.data-info-item {
+				margin: {
+					bottom: 0;
+				}
+
+				tr {
+					th, td {
+						padding: rem-calc(5 15);
+					}
+				}
+			}
+
+			.top-item-list {
+				background-color: $color-main-wrap-alt;
+				padding: rem-calc(10);
+
+				&.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
+
+				table.data-info-item {
+					tr {
+						background-color: $color-main-wrap-alt;
+
+						th {
+							color: $jumbo;
+							font: {
+								size: rem-calc(15);
+								weight: 300;
+							}
+						}
+					}
+				}
+			}
+
+			.content-item-list {
+				background-color: $white;
+				padding: rem-calc(15);
+
+				&.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
+
+				table.data-info-item {
+					tr {
+						background-color: $white;
+
+						td {
+							color: $body-font-color;
+						}
+					}
+				}
+			}
+
+			.bottom-item-list {
+				padding: rem-calc(10);
+
+				&.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
+
 			}
 		}
   }
@@ -668,7 +873,7 @@ ul.list-chip-info {
 ul.list-circles-entrepreneurship {
   margin: 0;
   list-style: outside none none;
-  
+
   > li {
     display: inline-block;
     vertical-align: middle;
@@ -681,7 +886,7 @@ ul.list-circles-entrepreneurship {
         left: rem-calc(15);
       }
     }
-    
+
     .circle-entrepreneurship {
       @include icon-circle( $color: $white, $bgcolor: $gainsboro );
     }

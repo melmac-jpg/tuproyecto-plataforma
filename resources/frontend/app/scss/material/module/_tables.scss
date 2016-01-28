@@ -10,6 +10,24 @@
 table {
 	width: 100%;
 
+	&.align-top {
+		td {
+			vertical-align: top !important;
+		}
+	}
+
+	&.align-center {
+		td {
+			vertical-align: middle !important;
+		}
+	}
+
+	&.align-bottom {
+		td {
+			vertical-align: bottom !important;
+		}
+	}
+
 	tr {
 		th {
 			color: $body-font-color;
@@ -84,18 +102,6 @@ table {
 				padding: {
 					top: rem-calc(14);
 					bottom: rem-calc(14);
-				}
-
-				&.vtop {
-		    	vertical-align: top;
-		    }
-
-				&.vcenter {
-					vertical-align: middle;
-				}
-
-				&.vbottom {
-					vertical-align: bottom;
 				}
 			}
 		}

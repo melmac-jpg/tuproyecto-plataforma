@@ -1,0 +1,233 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+use Auth, Lang, Log, DB, TuProyecto;
+
+use App\Producto, App\ClaseProducto, App\Compra, App\DetalleCompra, App\Estado;
+
+class CompraController extends Controller
+{
+    /**
+     * Instantiate a new CompradorController instance.
+     */
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Request $request)
+    {
+        if($request->ajax()) {
+            return response()->json(Compra::getProductsUser(Compra::getTypeUser('purchaser')));
+        }
+
+        return view('public/marketplace/main');
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create(Request $request)
+    {
+        if(!$request->has('product')) {
+            abort(404);  
+        }
+
+        $product = Producto::getProductUrl($request->get('product'));
+        if(!$product instanceof Producto) {
+            abort(404);  
+        }
+
+        return view('public/marketplace/main');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        if ($request->ajax()) {
+            $purchase = new Compra;
+            if ($purchase->isValid($request->all())) {
+
+                // Decrypt src-params
+                list($codigo_producto) = TuProyecto::decryptSrcParams($request->get('codigo_producto'));
+                if(!$codigo_producto || !is_numeric($codigo_producto)) {
+                    abort(403);
+                }
+
+                $product = Producto::find($codigo_producto);
+                if(!$product instanceof Producto) {
+                    abort(404);
+                }
+
+                $class = ClaseProducto::find($product->codigo_clase_producto);
+                if(!$class instanceof ClaseProducto) {
+                    abort(404);
+                }
+
+                // Only units to validate product classes that require it
+                if($class->manejo_unidades) {
+                    if( intval($request->get('unidades')) === 0) {
+                        return response()->json([ 'success' => false, 'errors' => Lang::get('validation.required', ['attribute' => 'unidades']) ]);
+                    }
+
+                    if( intval($request->get('unidades')) > $product->cantidad_producto) {
+                        return response()->json([ 'success' => false, 'errors' => Lang::get('purchase.units.insufficient', ['units' => $product->cantidad_producto]) ]); 
+                    }
+                }
+                
+                DB::beginTransaction();
+                try {                    
+                    // Purchase
+                    $purchase->codigo_producto = $product->codigo_producto;
+                    if($class->manejo_unidades) {
+                        $purchase->unidad_producto = intval($request->get('unidades'));
+                    }
+                    $purchase->valor_total_compra = $product->precio_producto;
+                    $purchase->codigo_usuario = Auth::user()->codigo_usuario;
+                    $purchase->seg_codigo_usuario = $product->codigo_usuario;
+                    $purchase->codigo_estado = Estado::getState('pending');
+                    $purchase->fecha_compra = date('Y-m-d');
+                    $purchase->hora_compra = date('H:i:s');
+                    $purchase->save();
+                                               
+                    // Commit Transaction
+                    DB::commit();
+                    return response()->json(['success' => true, 'codigo_compra' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]);
+                }catch(\Exception $e){
+                    DB::rollback();
+                    Log::error($e->getMessage());
+                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                }
+            }
+            return response()->json(['success' => false, 'errors' => $purchase->errors]);
+        }
+        abort(404);
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show(Request $request, $id)
+    {
+        if ($request->ajax()) {
+            // Decrypt id
+            list($codigo_compra) = TuProyecto::decryptSrcParams( $id);
+            if(!$codigo_compra || !is_numeric($codigo_compra)) {
+                abort(403);
+            }
+
+            $purchase = Compra::getPurchase($codigo_compra);
+            if(!$purchase instanceof Compra) {
+                abort(404);  
+            }
+            return response()->json(Compra::buildProductUser($purchase));
+        } 
+        abort(404);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        if ($request->ajax()) {
+
+            // Decrypt src-params
+            list($codigo_compra) = TuProyecto::decryptSrcParams($request->input('codigo_compra'));
+            if(!$codigo_compra || !is_numeric($codigo_compra)) {
+                App::abort(403);
+            }
+
+            $purchase = Compra::find($codigo_compra);
+            if(!$purchase instanceof Compra) {
+                abort(404);
+            }
+
+            DB::beginTransaction();
+            try {
+
+                $state_purchase = null;
+                switch ($request->input('state_purchase')) {
+                    case 'pending':
+                        if($request->has('cancel_purchase')) {
+                            $purchase->codigo_estado = Estado::getState('removed');
+                            $state_purchase = 'removed';
+                        }
+                    break;
+                    
+                    case 'confirm':  
+                        if($request->has('cancel_purchase') || $request->has('cancel_sale')){
+                            $purchase->codigo_estado = Estado::getState('cancelled');
+                            $state_purchase = 'cancelled';
+                        }
+                        if($request->has('confirmed_purchase') || $request->has('confirmed_sale') ){
+                            $purchase->codigo_estado = Estado::getState('confirmed');
+                            $state_purchase = 'confirmed';
+                        }
+                    break;
+
+                    default:
+                        break;
+                }
+                $purchase->save();
+
+                // Commit Transaction
+                DB::commit();
+                return response()->json(['success' => false, 'state_purchase' => $state_purchase]);
+
+            }catch(\Exception $e){
+                DB::rollback();
+                Log::error($e->getMessage());
+                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+            }
+        }
+        abort(404);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

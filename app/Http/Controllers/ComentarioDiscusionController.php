@@ -39,7 +39,7 @@ class ComentarioDiscusionController extends Controller
                 if(!$discussion instanceof Discusion) {
                     abort(404);
                 }
-                return response()->json($discussion->getComments($discussion->codigo_discucion));
+                return response()->json(ComentarioDiscusion::getComments($discussion->codigo_discucion));
             }
         }
         abort(404);

@@ -14,8 +14,7 @@ app || (app = {});
         tagName: 'li',
         template: _.template( ($('#product-project-item-list-tpl').html() || '') ),
         events: {
-            'click .on-remove-product': 'onClose',
-            'click .on-edit-product': 'onEdit'
+            // 
         },
         parameters: {
             'modal-form': null,
@@ -106,29 +105,6 @@ app || (app = {});
                         }
                     }
                 })(this.configAlert, resp)
-            });
-        },
-
-        /**
-        *
-        */
-        onEdit: function  (e) {
-            e.preventDefault();
-            
-            this.model.collection.trigger('editOne', this.model);
-        },
-
-        /**
-        * destroy produtc
-        */
-        onClose: function (e) {
-            e.preventDefault();
-
-            this.model.destroy({data: { 
-                'codigo_producto': this.model.get('codigo_producto'), 
-                '_token': $('meta[name="csrf-token"]').attr('content') }, 
-                processData: true, 
-                wait: true 
             });
         }
     });

@@ -115,6 +115,9 @@
 
 			@extend %marketplace-browse !optional;
 			@extend %marketplace-detail !optional;
+			@extend %marketplace-purchase !optional;
+			@extend %marketplace-mypurchases !optional;
+			@extend %marketplace-createproduct !optional;
 		}
 	}
 

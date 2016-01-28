@@ -58,7 +58,8 @@ module.exports = function(grunt) {
 					 		'./app/libs/jquery.ui/ui/position.js',
 					 		'./app/libs/jquery.ui/ui/effect.js',
 					 		'./app/libs/jquery.ui/ui/autocomplete.js',
-						 	'./app/libs/jquery.ui/ui/dialog.js'
+						 	'./app/libs/jquery.ui/ui/dialog.js',
+						 	'./app/libs/jquery.ui/ui/spinner.js'
 						],
 					 '../../public/js/vendor/vendor.min.js': [
 						 	'./app/libs/foundation/js/foundation.js',
@@ -133,7 +134,8 @@ module.exports = function(grunt) {
 							'./app/scripts/models/mentoringcalificationtask.js',
 							'./app/scripts/models/mentoringitem.js',
 							'./app/scripts/models/marketplace.js',
-							'./app/scripts/models/projectproduct.js',
+							'./app/scripts/models/purchase.js',
+							'./app/scripts/models/purchasedetail.js',
 							'./app/scripts/models/mentorentrepreneur.js',
 							'./app/scripts/models/calendar.js',
 							'./app/scripts/models/userreason.js',
@@ -145,6 +147,9 @@ module.exports = function(grunt) {
 							'./app/scripts/models/discussioncomment.js',
 							'./app/scripts/models/usernote.js',
 							'./app/scripts/models/userdiscussion.js',
+							'./app/scripts/models/discussionproduct.js',
+							'./app/scripts/models/attachment.js',
+							'./app/scripts/models/evaluationpurchase.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',
@@ -186,6 +191,12 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/usernetworks.js',
 							'./app/scripts/collections/users.js',
 							'./app/scripts/collections/userdiscussions.js',
+							'./app/scripts/collections/discussionproducts.js',
+							'./app/scripts/collections/buys.js',
+							'./app/scripts/collections/productattachments.js',
+							'./app/scripts/collections/purchasedetails.js',
+							'./app/scripts/collections/sales.js',
+							'./app/scripts/collections/saledetails.js',
 							'./app/scripts/views/breadcrumb.js',
 							'./app/scripts/views/paginator.js',
 							'./app/scripts/views/tagcloud.js',
@@ -359,8 +370,30 @@ module.exports = function(grunt) {
 							'./app/scripts/views/marketplace/marketplaceproductitem.js',
 							'./app/scripts/views/marketplace/marketplacetrendingitem.js',
 							'./app/scripts/views/marketplace/marketplacetrendinglist.js',
+							'./app/scripts/views/marketplace/discussionproductlist.js',
+							'./app/scripts/views/marketplace/discussionproductitem.js',
+							'./app/scripts/views/marketplace/marketplacediscussioncommentlist.js',
+							'./app/scripts/views/marketplace/marketplacediscussioncommentitem.js',
+							'./app/scripts/views/marketplace/marketplacepurchase.js',
+							'./app/scripts/views/marketplace/discussionhide.js',
+							'./app/scripts/views/marketplace/mybuylist.js',
+							'./app/scripts/views/marketplace/mybuyitem.js',
+							'./app/scripts/views/marketplace/saleslist.js',
+							'./app/scripts/views/marketplace/salesitem.js',
+							'./app/scripts/views/marketplace/saledetaillist.js',
+							'./app/scripts/views/marketplace/saledetailitem.js',
+							'./app/scripts/views/marketplace/marketplaceproductactions.js',
+							'./app/scripts/views/marketplace/marketplacesaleactions.js',
+							'./app/scripts/views/marketplace/marketplacepurchaseevaluation.js',
 							'./app/scripts/views/marketplace/form/createseller.js',
 							'./app/scripts/views/marketplace/form/createproduct.js',
+							'./app/scripts/views/marketplace/form/marketplaceedit.js',
+							'./app/scripts/views/marketplace/form/marketplaceeditbasic.js',
+							'./app/scripts/views/marketplace/form/marketplaceeditclassification.js',
+							'./app/scripts/views/marketplace/form/marketplaceeditdescription.js',
+							'./app/scripts/views/marketplace/productgalleryimage.js',
+							'./app/scripts/views/marketplace/productgallery.js',
+							'./app/scripts/views/marketplace/marketplacepurchaseactions.js',
 							'./app/scripts/views/calendar/eventitem.js',
 							'./app/scripts/views/calendar/eventlist.js',
 							'./app/scripts/views/calendar/event.js',
@@ -484,7 +517,11 @@ module.exports = function(grunt) {
   				//move fine-uploader images to public/img
   				{expand: true, cwd: './app/libs/fine-uploader/client/placeholders/', src: ['**.png','**.gif'], dest: '../../public/img/', filter: 'isFile'},
 
-  				{expand: true, cwd: './app/libs/mediaelement/build/', src: ['*.png','*.svg'], dest: '../../public/img/mediaelement/', filter: 'isFile'}
+  				//move mediaelement images to public/img/mediaelement
+  				{expand: true, cwd: './app/libs/mediaelement/build/', src: ['*.png','*.svg'], dest: '../../public/img/mediaelement/', filter: 'isFile'},
+
+  				//move jQuery ui images to public/img/jquery.ui/ directory
+  				{expand: true, cwd: './app/libs/jquery.ui/themes/base/images/', src: ['**.png'], dest: '../../public/img/jquery.ui/', filter: 'isFile'}
 				]
 			},
 			js: {

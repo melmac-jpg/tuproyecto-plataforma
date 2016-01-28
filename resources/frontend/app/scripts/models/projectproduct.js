@@ -24,11 +24,12 @@ app || (app = {});
             'iva_producto': 0,
             'imagen_producto': '',
             'url_categoria_producto': '',
-            'currency': '',
             'nombre_categoria_producto': '',
             'codigo_categoria_producto': 0,
             'privacidad_producto': 0,
-            'nombre_privacidad_producto': ''
+            'nombre_privacidad_producto': '',
+            'cantidad_producto': 0,
+            'manejo_unidades': false
         },
 
         /**
@@ -45,7 +46,21 @@ app || (app = {});
         * @param Object. modified attributes model
         */
         validate: function (attrs) {
-            
+
+        },
+
+        /**
+        * reset attributes in default
+        */
+        resetAttrs: function (opts) {
+            opts || (opts = {});
+
+            var setAttrs = {};
+            setAttrs[this.idAttribute] = null;
+
+            this.clear({silent:true});
+            _.extend(setAttrs, this.defaults);
+            this.set( setAttrs, opts );
         }
     });
 

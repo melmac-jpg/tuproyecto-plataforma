@@ -49,6 +49,7 @@ var app = app || {};
             this.animatedAccordion();
             this.editingForm();
             this.initTabs();
+            this.spinnerTrigger();
 
             $(window).stellar();
         },
@@ -100,7 +101,7 @@ var app = app || {};
                         textLen = ' Palabras';
                     break;
 
-                    default: 
+                    default:
                         hasLength = textFld.length; textLen = ' Carateres';
                     break;
                 }
@@ -128,7 +129,7 @@ var app = app || {};
                     }
                 };
 
-            // chosen events listener 
+            // chosen events listener
             $(document).off('chosen:ready', 'select[data-chosenopts]', this.getItemsChosen);
             $(document).on('chosen:ready', 'select[data-chosenopts]', this.getItemsChosen);
             $(document).on('chosen:ready', 'select[class*=chosen-select]', function (event, params) {
@@ -198,7 +199,7 @@ var app = app || {};
                                 htmlOpts = !optsChosen.noempty ? '<option value=""></option>' : '';
 
                             $.each(res, function(key, item) {
-                                 htmlOpts += '<option';  
+                                 htmlOpts += '<option';
                                  htmlOpts += optsChosen.setvalue == item.key ? ' selected' : '';
                                  htmlOpts += ' value="'+ item.key +'">'+ item.value +'</option>';
                             });
@@ -241,7 +242,7 @@ var app = app || {};
                                     }];
 
                                 $.each(res, function(key, item) {
-                                    htmlOpts += '<option';  
+                                    htmlOpts += '<option';
                                     htmlOpts += optsChosen.setvalue == item.key ? ' selected' : '';
                                     htmlOpts += ' value="'+ item.key +'">'+ item.value +'</option>';
                                     arrayResults.push({
@@ -279,7 +280,7 @@ var app = app || {};
                     // body...
                 }
             };
-    
+
             if (stuffToItem[typeSet]) {
                 stuffToItem[typeSet]();
             } else {
@@ -414,9 +415,9 @@ var app = app || {};
                     // pauseOnDotsHover: true
                 },
                 '.slick-browse': {
-                    dots: false,
-                    slidesToShow: 5,
-                    slidesToScroll: 5,
+                    dots: true,
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
                     centerMode: false,
                     autoplay: false,
                     autoplaySpeed: 6000,
@@ -479,7 +480,7 @@ var app = app || {};
         * Trigger fullcalendar plugin config
         */
         calendarTrigger: function () {
-            // 
+            //
         },
 
         /**
@@ -550,7 +551,7 @@ var app = app || {};
                     }
 
                     settings = $.extend({}, config[selector], settings);
-                        
+
                     if( !$el.parent('[class*="sticky-wrapper"]').length ){
                         $el.sticky( settings );
 
@@ -857,9 +858,11 @@ var app = app || {};
             });
         },
 
-        // 
+        /**
+        * functionality of editable form
+        */
         editingForm: function () {
-            
+
             $(document).on('dblclick', '.editable-item .field-for-edit > p', function (event) {
                 event.preventDefault();
 
@@ -898,16 +901,54 @@ var app = app || {};
         */
         initTabs: function () {
             $(document).on('toggled', '[data-tab].tabs-route', function(event, tab) {
-                
-                console.log( 'tabs-route::');
+
                 var $elTab = $(event.currentTarget),
                     refTab = $elTab.find('dd.active a, .tab-title.active a').attr('aria-controls');
 
                 $('#'+refTab).addClass('active,')
                              .siblings('.content').removeClass('active');
             });
-        }
+        },
 
+        /**
+        * spinner for text fields
+        */
+        spinnerTrigger: function () {
+            var config = {
+                '.spinner-currency' : {
+                    step: 5,
+                    start: 1000,
+                    min: 0,
+                    numberFormat: "C",
+                    culture: 'en-US'
+                },
+                '.spinner-quantity': {
+                    step: 1,
+                    start: 1,
+                    min: 0
+                }
+            };
+
+            for (var selector in config) {
+                $(selector).each(function(index, el) {
+                    var $el = $(el);
+
+                    if( !$el.spinner( "instance" ) )
+                        $el.spinner(config[selector]);
+
+                    if( $el.hasClass('no-change') ) {
+
+                        $el.focus(function () {
+                            // $(this).blur();
+                        });
+
+                        $el.on("keydown", function (event) {
+                            event.preventDefault();
+                        });
+                    }
+                });
+            }
+        }
     };
 
     //Init Foundation Plugins
@@ -920,7 +961,9 @@ var app = app || {};
                 'max_char_textarea': /^(.[\n\r]*?){10,}/,
                 'alpha_numeric_esp': /^[\s\wá-źÁ-Ź]+$/,
                 'alpha_dash': /^[a-zA-Z_-]+$/,
-                'alpha_num_dash': /^[a-zA-Z0-9_-]+$/
+                'alpha_num_dash': /^[a-zA-Z0-9_-]+$/,
+                'greater_than_zero': /^[1-9]\d*(\.?\d+)?$/,
+                'number_positive': /^[0-9]\d*(\.?\d+)?$/
             },
             validators: {
                 maxLength: function(el, required, parent) {
@@ -952,7 +995,7 @@ var app = app || {};
                     var checked = 0;
 
                     if ( $el.is( ":checkbox" ) ) {
-                        
+
                         $( 'input[type="checkbox"].'+ $el.attr('class') +':checked, input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]:checked' ).each(function(index, el) {
                             checked++;
                         });
@@ -966,6 +1009,13 @@ var app = app || {};
                     }
 
                     return checked;
+                },
+                requiredOf: function(el, required, parent) {
+                    var from  = document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
+                        to    = el.value,
+                        valid = (from.length ? !!(to.length) : true);
+
+                    return valid;
                 }
             }
         },

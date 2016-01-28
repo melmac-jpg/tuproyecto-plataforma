@@ -15,12 +15,18 @@ app || (app = {});
         events: {
 
         },
-        dataFilter: { 'typeData': 'trending' },
+        parameters: {
+            dataFilter: { 'type': 'trending' }
+        },
 
         /**
         * Constructor Method
         */
-        initialize: function(){
+        initialize: function(opts){
+
+            // extends parameters
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $.extend({},this.parameters, opts.parameters);
 
             var _this = this;
             // Events Listener
@@ -29,6 +35,8 @@ app || (app = {});
             this.listenTo( this.collection, 'request', this.loadSpinner );
             this.listenTo( this.collection, 'sync', this.responseServer );
             this.on('getdata', this.getFirstData);
+
+            this.collection.state.pageSize = 8;
         },
 
         /*
@@ -59,8 +67,18 @@ app || (app = {});
         * get reset data
         *
         */
-        getFirstData: function  () {
-            this.collection.getFirstPage( {reset:true, data: this.dataFilter} );
+        getFirstData: function  (dataFilter, replace) {
+
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
+
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+
+            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
         },
 
         /**
@@ -69,11 +87,18 @@ app || (app = {});
         */
         addOne: function (marketPlaceModel) {
 
+            var _this = this;
+
             var view = new app.MarketPlaceTrendingItemView({
                 model: marketPlaceModel,
                 attributes: this.dataFilter
             });
             this.$wrapperData.slick('slickAdd', view.render().el.outerHTML );
+
+            // refresh form slick
+            window.setTimeout(function () {
+                _this.$wrapperData.slick('setPosition');
+            }, 100);
         },
 
         /**

@@ -651,7 +651,7 @@
                 if( url !== undefined && url != ''){
                     window.location = url;
                 }else{
-                    window.location.reload();    
+                    window.location.reload();
                 }
             }
 
@@ -878,7 +878,7 @@
                                 patt = /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}youtube\.com\/(watch\?v=|v\/|embed\/)/i;
                             break;
 
-                            case 'watch': 
+                            case 'watch':
                                 patt = /(v\/|u\/\w\/|embed\/|\&v=)/gi;
                             break;
 
@@ -1021,7 +1021,7 @@
                 if( settings.closeTime > 0 && $.isNumeric(settings.closeTime) ){
                     $alertBox.delay( settings.closeTime ).slideUp( settings.speedClose );
                 }
-                
+
                 $alertBox.foundation('alert', 'reflow');
         }
 
@@ -1079,7 +1079,7 @@
 
             return (/^(true|1)$/i).test( str.toString() );
         }
-        
+
         /**
         * Removes html tags
         * @param String str
@@ -1185,7 +1185,7 @@
         ,   getCsrf: function () {
 
             var csrf = {};
-            
+
             return csrf = {
                 getCookie: function (name) {
                     var cookieValue = null;
@@ -1318,7 +1318,7 @@
 
             maxlength || (maxlength = str.length);
             strCont || (strCont = '...');
-            
+
             var strTrunk = str.slice(0, maxlength);
 
             if( str.length != strTrunk.length ) {
@@ -1356,7 +1356,7 @@
             var hours = Math.floor(sec_numb / 3600);
             var minutes = Math.floor((sec_numb - (hours * 3600)) / 60) + hours * 60;
             var seconds = sec_numb - (hours * 3600) - (minutes * 60);
-         
+
             if (seconds < 10) { seconds = "0" + seconds; }
             return minutes + ':' + seconds;
         }

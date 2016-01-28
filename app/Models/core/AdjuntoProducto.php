@@ -18,4 +18,18 @@ class AdjuntoProducto extends Model {
 	public $timestamps = false;
 
 	public $incrementing = false;
+
+	public static function getAttached($codigo_producto)
+	{
+		$query = AdjuntoProducto::query();
+		$query->select('adjunto.codigo_adjunto', 'codigo_tipo_adjunto', 'direccion_adjunto', 'nombre_adjunto');
+    	$query->join('core.adjunto', 'adjunto_producto.codigo_adjunto', '=', 'adjunto.codigo_adjunto');
+		$query->where('adjunto_producto.codigo_estado', '=', Estado::getState('active'));
+		$query->where('adjunto.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
+		$query->where('adjunto_producto.codigo_producto', '=', $codigo_producto);
+		$query->orderBy('adjunto.codigo_adjunto', 'asc');
+
+        // Get posts
+		return $query->get();
+   	}
 }

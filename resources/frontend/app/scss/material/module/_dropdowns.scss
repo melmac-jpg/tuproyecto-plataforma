@@ -24,7 +24,7 @@
   }
   width: auto !important;
 
-  @include box-shadow(2px 2px 12px $base);
+  @include box-shadow(0px 1px 15px $tuatara);
 
   // Sizes
   &.tiny    { max-width: 200px; }
@@ -240,6 +240,8 @@
 	}
 }
 
+// Sytles for states dropdowns
+// ---------------------------
 .friendship-dropdown {
 
 	@include dropdown-container (
@@ -314,4 +316,31 @@
       left:0!important;
     }
   }
+}
+
+.action-state-drop {
+	text-decoration: none;
+	&:hover {
+		text-decoration: none;
+
+		> span {
+			color: $sky-blue;
+		}
+	}
+
+	.icon-drop {
+		color: $charcoal;
+		vertical-align: middle;
+
+		&.icon-left {
+			margin-right: rem-calc(2);
+		}
+		&.icon-right {
+			margin-left: rem-calc(2);
+		}
+	}
+
+	> span {
+		color: $charcoal;
+	}
 }

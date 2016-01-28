@@ -51,6 +51,17 @@
 // a. Base
 // - - - - - - - - - - - - - - - - - - - - - - - - -
 
+.ui-state-default .ui-icon {
+	background-image: url(../img/jquery.ui/ui-icons_222222_256x240.png);
+}
+.ui-widget-header .ui-state-default {
+	background-image: url(../img/jquery.ui/ui-bg_glass_75_e6e6e6_1x400.png);
+}
+
+.ui-widget-content {
+	background-image: url(../img/jquery.ui/ui-bg_flat_75_ffffff_40x100.png);
+}
+
 // This is the default html and body font-size for the base rem value.
 $rem-base: 16px;
 
@@ -1326,7 +1337,7 @@ $tabs-navigation-padding: rem-calc(16);
 $tabs-navigation-bg-color: $color-main-wrap-alt;
 $tabs-navigation-active-bg-color: transparent;
 $tabs-navigation-hover-bg-color: transparent;
-$tabs-navigation-font-color: $purple-blue;
+$tabs-navigation-font-color: $gray-base;
 $tabs-navigation-active-font-color: $sky-blue;
 $tabs-navigation-font-size: rem-calc(13);
 $tabs-navigation-font-family: $font-family-sanfrancisco;

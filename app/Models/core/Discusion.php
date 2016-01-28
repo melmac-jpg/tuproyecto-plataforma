@@ -39,7 +39,7 @@ class Discusion extends Model
    	{
    		$discussions = [];
 		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_curso.fecha_discucion_curso', 'discucion_curso.hora_discucion_curso','discucion.contador_comentarios_discucion','discucion.likes_discucion');
+		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_curso.fecha_discucion_curso', 'discucion_curso.hora_discucion_curso','discucion.contador_comentarios_discucion','discucion.contador_like');
 
 		$query->join('aprende.discucion_curso', 'discucion.codigo_discucion', '=', 'discucion_curso.codigo_discucion');
 		$query->join('aprende.curso', 'discucion_curso.codigo_curso', '=', 'curso.codigo_curso');
@@ -81,7 +81,7 @@ class Discusion extends Model
    	public static function getDataDiscussion($discussion)
    	{
    		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_curso.codigo_curso', 'discucion_curso.fecha_discucion_curso', 'discucion_curso.hora_discucion_curso','discucion.contador_comentarios_discucion','discucion.likes_discucion');
+		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_curso.codigo_curso', 'discucion_curso.fecha_discucion_curso', 'discucion_curso.hora_discucion_curso','discucion.contador_comentarios_discucion','discucion.contador_like');
 		$query->join('aprende.discucion_curso', 'discucion.codigo_discucion', '=', 'discucion_curso.codigo_discucion');
 		// User Discussion
 		$query->join('seguridad.usuario', 'discucion.codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -114,50 +114,11 @@ class Discusion extends Model
 		$object->hora_discucion_curso = $post->hora_discucion_curso;
 
 		$object->contador_comentarios_discucion = $post->contador_comentarios_discucion;
-		$object->likes_discucion = $post->likes_discucion;
+		$object->contador_like = $post->contador_like;
 		$object->owner = Auth::user()->codigo_usuario == $post->codigo_usuario ? true : false;
 
 		$object->srcparams = TuProyecto::encryptSrcParams([$post->codigo_discucion, Recurso::getResource('discusion.gestion')]);
 		return $object;
-   	}
-
-   	/**
-	 * Get comments Discussion.
-	 */
-  	public function getComments($discussion)
-   	{
-   		$comments = [];
-		$query = ComentarioDiscusion::query();
-		$query->select('comentario.codigo_usuario','comentario_discucion.codigo_comentario', 'comentario_discucion.codigo_discucion', 'comentario.texto_comentario', 'comentario.fecha_comentario', 'comentario.hora_comentario', 'comentario.contador_like', 'usuario.imagen_usuario', 'usuario.nickname_usuario','usuario.nombre_usuario','usuario.primer_apellido_usuario','usuario.segundo_apellido_usuario');
-
-		$query->join('core.comentario', 'comentario_discucion.codigo_comentario', '=', 'comentario.codigo_comentario');
-		$query->join('seguridad.usuario', 'comentario.codigo_usuario', '=', 'usuario.codigo_usuario');
-
-		$query-> where('comentario_discucion.codigo_estado', Estado::getState('active'));
-		$query-> where('comentario_discucion.codigo_discucion', $discussion);
-
-		if(Input::has('sort_by')){
-   			$query->orderBy( Input::get('sort_by') == 'id_comentario' ? 'codigo_comentario' : Input::get('sort_by'), Input::has('order') ? Input::get('order'): 'asc');
-		}
-		$query->orderBy('comentario.fecha_comentario','asc');
-		$query->orderBy('comentario.hora_comentario','asc');
-
-		// Get total posts
-		$total_entries = $query->get()->count();
-
-		// Get posts
-		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
-
-		if(count($data) > 0) {
-			foreach ($data as $comment) {
-				$comments[] = ComentarioDiscusion::buildComment($comment);
-			}
-		}
-
-		$response = new \stdClass();
-		$response->total_entries = $total_entries;
-		$response->items = $comments;
-   		return $response;
    	}
 
    	/**

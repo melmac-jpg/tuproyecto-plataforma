@@ -4,11 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 
-use Request, Response, Redirect, View, Auth, Input, App, DB, Log, Lang, URL;
+use Request, Response, Redirect, View, Auth, Input, App, DB, Log, Lang, URL, stdClass;
 
 use TuProyecto;
 
-use App\Producto, App\Proyecto, App\Estado, App\ProductoEmprendimiento, App\ClaseProducto, App\ProductoInstitucion, App\RegistroSesion;
+use App\Producto, App\Proyecto, App\Estado, App\ProductoEmprendimiento, App\ClaseProducto, App\ProductoInstitucion, App\RegistroSesion, App\Compra, App\Usuario, App\Adjunto, App\AdjuntoProducto, App\TipoAdjunto, App\PrivacidadContenido;
 
 class ProductoController extends Controller {
 
@@ -40,6 +40,11 @@ class ProductoController extends Controller {
 	 */
 	public function create()
 	{
+		// only create products when user contains seller role 
+		if( Auth::user()->hasRole(['seller']) === false) {
+        	return redirect()->route( 'marketplace.ventas.index' );
+		}
+		
 		return View::make('public/marketplace/main');
 	}
 
@@ -73,8 +78,8 @@ class ProductoController extends Controller {
 	        	try {
 					// Product
 					$product->fill($data);
-					$product->codigo_estado = Estado::getState('active');
-					$product->codigo_clase_producto = ClaseProducto::getClassProduct('product');
+					$product->codigo_estado = Estado::getState('pending');
+					$product->codigo_usuario = Auth::user()->codigo_usuario;
 					$product->url_producto = $seo_url;
 		   			$product->save();
 
@@ -85,15 +90,36 @@ class ProductoController extends Controller {
 					$productEntrepreneur->codigo_estado = Estado::getState('active');
 		   			$productEntrepreneur->save();
 
-		   			//Prduuct Institution
+		   			// Product Institution
 		   			$productInstitution = new ProductoInstitucion;
 		            $productInstitution->codigo_producto = $product->codigo_producto;
 		            $productInstitution->codigo_institucion = RegistroSesion::getInstitution();
-					$productInstitution->codigo_privacidad_contenido = Input::get('codigo_privacidad_producto');
 					$productInstitution->codigo_estado = Estado::getState('active');
                     $productInstitution->fecha_producto_institucion = date('Y-m-d');
                     $productInstitution->hora_producto_institucion = date('H:i:s');
 					$productInstitution->save();
+
+					// Images gallery
+					$images_gallery = Input::get('images_gallery');
+					if(is_array($images_gallery)) { 
+						foreach ($images_gallery as $image) {
+							if(isset($image['direccion_adjunto']) && !empty($image['direccion_adjunto'])){
+								// Attached
+								$attached = new Adjunto();
+								$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('image');
+					   			$attached->direccion_adjunto = $image['direccion_adjunto'];
+					   			$attached->codigo_privacidad_contenido =  PrivacidadContenido::getPrivacy('public');
+					   			$attached->save();
+
+								// Product Attached
+								$attachedProduct = new AdjuntoProducto();
+								$attachedProduct->codigo_adjunto = $attached->codigo_adjunto;
+								$attachedProduct->codigo_producto = $product->codigo_producto;
+								$attachedProduct->codigo_estado = Estado::getState('active');
+					   			$attachedProduct->save();
+					   		}	
+						}
+					}		
 
 		   			// Prepare response
 					$response = Producto::buildProduct($product);
@@ -122,12 +148,15 @@ class ProductoController extends Controller {
 	 */
 	public function show($url)
 	{
+		$product = Producto::getProductUrl($url);
+		if(!$product instanceof Producto) {
+            App::abort(404);
+		}
+		
 		if (Request::ajax()) {
-			$product = Producto::getProductUrl($url);
-			if(!$product instanceof Producto) {
-	            App::abort(404);
-			}
-			return Response::json(Producto::buildProduct($product));
+			$response = Producto::buildProduct($product);
+			$response->averagepurchase = $product->usuario->getAveragePurchase(Compra::getTypeUser('seller'));
+			return Response::json($response);
 		}
 		return View::make('public/marketplace/main');
 	}
@@ -155,47 +184,93 @@ class ProductoController extends Controller {
 	{
 		if (Request::ajax()) {
 
-			$product = Producto::find(Input::get('codigo_producto'));
+			 // Decrypt src-params
+            list($codigo_producto) = TuProyecto::decryptSrcParams($id);
+            if(!$codigo_producto || !is_numeric($codigo_producto)) {
+                App::abort(403);
+            }
+
+			$product = Producto::find($codigo_producto);
 			if(!$product instanceof Producto) {
 	            App::abort(404);
 			}
-			
+
+            $class = ClaseProducto::find($product->codigo_clase_producto);
+            if(!$class instanceof ClaseProducto) {
+                abort(404);
+            }
+
 			$productEntrepreneur = ProductoEmprendimiento::getProject($product->codigo_producto);
 			if(!$productEntrepreneur instanceof ProductoEmprendimiento) {
 	            App::abort(404);
 			}
 			
-			$project = Proyecto::find($productEntrepreneur->codigo_proyecto);
-			if(!$project instanceof Proyecto) {
-	            App::abort(404);
+			if (Input::has('codigo_proyecto')) {
+				$project = Proyecto::find(Input::get('codigo_proyecto'));
+				if(!$project instanceof Proyecto) {
+		            App::abort(404);
+				}
 			}
 
 			// Get all data
 			$data = Input::all();
-			if ($product->isValid($data)) {
-				// Validate users update proyect
-				if(in_array(Auth::user()->codigo_usuario, $project->getAllowedUsers())) {
-					DB::beginTransaction();
-		        	try {
-			            $product->fill($data);
-	            		$product->save();
+			// Validate users update proyect
+			if(Auth::user()->codigo_usuario == $product->codigo_usuario) {
 
-					    // Prepare response
-			   			$response = Producto::buildProduct($product);
-						$response->success = true;
-
-						// Commit Transaction
-						DB::commit();
-						return Response::json($response);
-					}catch(\Exception $e){
-					    DB::rollback();
-						Log::error($e->getMessage());
-						return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+				DB::beginTransaction();
+	        	try {
+		            $product->fill($data);
+					switch (Input::get('state_product')) {
+					    case 'pending':
+					    	// Valid publication
+					    	if(Input::has('add_request')){
+					    		if ( $product->isValidPublication($product->toArray()) ) {						    			
+	    			                // Only units to validate product classes that require it
+					                if($class->manejo_unidades) {
+					                    if( intval($product->cantidad_producto) === 0) {
+					                        DB::rollback();
+					                        return response()->json([ 'success' => false, 'errors' => Lang::get('validation.required', ['attribute' => 'unidades']) ]);
+					                    }
+					    				$product->codigo_estado = Estado::getState('review');
+					                }
+					    		}else{
+					    			DB::rollback();
+	    							return response()->json(['success' => false, 'errors' => $product->errors]);
+					    		}						    		
+					    	}
+				        break;
+				        case 'review':
+				        	if(Input::has('cancel_request')){
+				        		$product->codigo_estado = Estado::getState('pending');
+					    	}
+					    case 'published':
+				        	if(Input::has('finish_request')){
+				        		$product->codigo_estado = Estado::getState('pending');
+					    	}
+			        	break;
 					}
+					$product->save();
+		            
+		            if (Input::has('codigo_proyecto')) {
+			            ProductoEmprendimiento::where('codigo_producto', '=', $product->codigo_producto)->where('codigo_estado', '=', Estado::getState('active'))
+						->update(['codigo_proyecto' => $project->codigo_proyecto]);
+					}	
+
+					// Prepare response
+		   			$response = Producto::buildProduct(Producto::getProductUrl($product->url_producto));
+					$response->success = true;
+					$response->state_product = $response->state_product;
+
+					// Commit Transaction
+					DB::commit();
+					return Response::json($response);
+				}catch(\Exception $e){
+				    DB::rollback();
+					Log::error($e->getMessage());
+					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 				}
-				return Response::json(array('success' => false, 'errors' => $product->errors));
 			}
-			App::abort(403);
+			return Response::json(array('success' => false, 'errors' => $product->errors));
 		}
 		App::abort(404);
 	}

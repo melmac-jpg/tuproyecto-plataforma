@@ -28,7 +28,7 @@ app || (app = {});
         },
         parameters: {
             tab: 'muro',
-            dataFilter:''
+            dataFilter: {}
         },
         isDefault: true,
 
@@ -36,7 +36,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'setCoords', 'submitCropAvatar', 'onSuccessCrop', 'onErrorCrop', 'onLoadAvatar', 'onCompleteLoadAvatar');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'setCoords', 'submitCropAvatar', 'onSuccessCrop', 'onErrorCrop', 'onLoadAvatar', 'onCompleteLoadAvatar', 'openModalAvatar');
 
             // extends parameters
             if( opts.parameters !== undefined && _.isObject(opts.parameters) )
@@ -50,6 +50,7 @@ app || (app = {});
             this.$imgCropUser = $('#image-user-tocrop');
             this.$uploaderAvatar = $('#fineuploader-image-avatar');
             this.$previewAvatar = $('#avatar-preview-tocrop');
+            this.jcrop_avatar = null;
             this.wallPostList = new app.WallPostList();
             this.projectList = new app.ProjectUserList();
             this.teamList = new app.TeamList();
@@ -59,7 +60,7 @@ app || (app = {});
             this.specialitiesList = new app.UserSpecialitiesList();
             this.interestsList = new app.UserInterestsList();
             this.mentorEntrepreneurModel = new app.MentorEntrepreneurModel();
-            
+
             this.userNetworkModel = new app.UserNetworkModel();
             this.userDiscussionModel = new app.UserDiscussionModel();
             this.userNetworkList = new app.UserNetworkList();
@@ -80,16 +81,16 @@ app || (app = {});
                 'speedClose': 500
             };
 
-            var _this = this; 
-            this.render = _.wrap(this.render, function(render) { 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
+                return _this;
             });
 
             // Events Listener
@@ -102,10 +103,12 @@ app || (app = {});
             // Events customize
             this.$formAvatarCrop.off('submit');
             this.$formAvatarCrop.on('submit', this.submitCropAvatar);
+            $(document).off('opened.fndtn.reveal', this.$modalAvatarCrop[0]);
+            $(document).on('opened.fndtn.reveal', this.$modalAvatarCrop[0], this.openModalAvatar);
 
             // Change modal title
             this.$modalBase.find('.inner-title-modal').html('Solicitud Mentoria').attr('area-title');
-           
+
         },
 
         /*
@@ -135,11 +138,10 @@ app || (app = {});
 
             // Instance views tabs content
             this.referenceToViews();
-
         },
 
         /**
-        *
+        * reference to instande views
         */
         referenceToViews: function () {
 
@@ -154,7 +156,7 @@ app || (app = {});
 
                     // projects list
                     this.projectListView = new app.UserProjectListView( {
-                        collection: this.projectList, 
+                        collection: this.projectList,
                         attributes:{
                             viewShow: 'user',
                             'srcparams-user': this.model.get('srcparams')
@@ -211,7 +213,7 @@ app || (app = {});
                         }
                     });
 
-                    if( this.model.get('owner') ) { 
+                    if( this.model.get('owner') ) {
                         this.$wrapperPendingFriendship.css('display', 'none');
 
                         // instance of Pending Friendship view
@@ -237,7 +239,7 @@ app || (app = {});
             }
 
             if(window.Misc.checkSession(false)) {
-                
+
                 // if id attribute has changed
                 if( this.model.hasChanged('id') ){
                      // Instance edit profile view
@@ -252,7 +254,7 @@ app || (app = {});
                     });
 
                     // Only show if not owner profile
-                    if( !this.model.get('owner') ) { 
+                    if( !this.model.get('owner') ) {
 
                         this.userNetworkModel.set({'seg_codigo_usuario': this.model.get('srcparams'), 'state_friendship' : this.model.get('state_friendship'), 'owner': true });
                         this.buttonsFriendly = new app.UserButtonsFriendlyView({
@@ -279,7 +281,7 @@ app || (app = {});
                     data: {codigo_usuario: this.model.get('codigo_usuario')},
                     reset: true
                 });
-                
+
                 // Reason
                 this.reasonList.fetch({
                     data: {codigo_usuario: this.model.get('codigo_usuario')},
@@ -348,22 +350,22 @@ app || (app = {});
         /**
         * Fires before of run render function
         */
-        beforeRender: function() { 
+        beforeRender: function() {
 
             // check out if already was assigned the jcrop library
             if( this.$imgCropUser.data('Jcrop') !== undefined ){
                 this.jcrop_avatar = this.$imgCropUser.data('Jcrop');
                 this.jcrop_avatar.destroy();
             }
-        }, 
+        },
 
         /**
         * Fires before of run render function
         */
-        afterRender: function() { 
+        afterRender: function() {
 
             this.ready();
-        }, 
+        },
 
         /**
         * fires libraries js
@@ -389,9 +391,8 @@ app || (app = {});
 
             //trigger functions
             this.renderUploaderAvatar();
-            this.setAvatarCrop();
         },
-        
+
         /**
         * Event associate with Linkedin
         */
@@ -494,7 +495,7 @@ app || (app = {});
             if(!this.isDefault){
                 app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'mensajes'}), {trigger: false} );
             }
-            
+
             this.parameters.tab = 'mensajes';
 
 
@@ -508,11 +509,11 @@ app || (app = {});
                 // e.preventDefault();
 
             var data = {'srcparams-user': this.model.get('srcparams')};
-            
+
             data.type = 'user';
             this.projectListView.attributes.data = data;
-            
-            // Render project list view 
+
+            // Render project list view
             this.projectListView.render();
 
             // Fetch data
@@ -534,10 +535,10 @@ app || (app = {});
             //     e.preventDefault();
 
 
-            // Render project list view 
+            // Render project list view
             this.teamListView.render();
 
-            // Fetch data 
+            // Fetch data
             this.teamList.getFirstPage( {reset: true, data:{'srcparams-user':this.model.get('srcparams')}} );
 
             // set route
@@ -555,10 +556,10 @@ app || (app = {});
         //     if( e !== undefined )
         //         e.preventDefault();
 
-        //     // Render project list view 
+        //     // Render project list view
         //     this.surveyListView.render();
 
-        //     // Fetch data 
+        //     // Fetch data
         //     this.surveysList.getFirstPage( {reset: true, data:{'srcparams-user':this.model.get('srcparams')}} );
 
         //     // set route
@@ -618,24 +619,66 @@ app || (app = {});
             var _this = this;
             this.$modalAvatarCrop.foundation('reveal', 'open');
 
-            // settings image crop
-            this.jcrop_avatar.setImage( this.model.get('imagen_usuario'), function () {
+            if( _.isObject(this.jcrop_avatar) ){
 
-                var dimImg = this.getBounds();
+                this.jcrop_avatar.setImage( this.model.get('imagen_usuario'), function () {
 
-                _this.changeImageCrop({
-                    imgSet: _this.model.get('imagen_usuario'),
-                    minWidth: _this.configAvatar.minWidthImg,
-                    minHeight: _this.configAvatar.minHeightImg,
-                    imgWidth: dimImg[0],
-                    imgHeight: dimImg[1]
+                    var dimImg = this.getBounds();
+
+                    _this.changeImageCrop({
+                        imgSet: _this.model.get('imagen_usuario'),
+                        minWidth: _this.configAvatar.minWidthImg,
+                        minHeight: _this.configAvatar.minHeightImg,
+                        imgWidth: dimImg[0],
+                        imgHeight: dimImg[1]
+                    });
+
+                    // Add values to the crop form
+                    _this.$formAvatarCrop.find('input#crop_type').val( 'url' );
+                    _this.$formAvatarCrop.find('input#file_name').val( _this.model.get('imagen_usuario') );
+                    _this.$formAvatarCrop.find('input#file_type').val( (_this.model.get('imagen_usuario').split('.').slice(-1)) );
                 });
+            }
+        },
 
-                // Add values to the crop form
-                _this.$formAvatarCrop.find('input#crop_type').val( 'url' );
-                _this.$formAvatarCrop.find('input#file_name').val( _this.model.get('imagen_usuario') );
-                _this.$formAvatarCrop.find('input#file_type').val( (_this.model.get('imagen_usuario').split('.').slice(-1)) );
-            });
+        /**
+        * handler event with avatar modal is opened
+        */
+        openModalAvatar: function (e) {
+
+            var _this = this;
+
+            if( e.namespace != 'fndtn.reveal') return;
+
+            if( _.isObject(this.jcrop_avatar) ){
+                // resize crop element
+                this.jcrop_avatar.setOptions({
+                    boxWidth: $('#image-crop-avatar').width(),
+                    boxHeight: 0
+                });
+            }else {
+                // create crop if does not exist
+                this.setAvatarCrop(function () {
+                    // settings image crop
+                    _this.jcrop_avatar.setImage( _this.model.get('imagen_usuario'), function () {
+
+                        var dimImg = this.getBounds();
+
+                        _this.changeImageCrop({
+                            imgSet: _this.model.get('imagen_usuario'),
+                            minWidth: _this.configAvatar.minWidthImg,
+                            minHeight: _this.configAvatar.minHeightImg,
+                            imgWidth: dimImg[0],
+                            imgHeight: dimImg[1]
+                        });
+
+                        // Add values to the crop form
+                        _this.$formAvatarCrop.find('input#crop_type').val( 'url' );
+                        _this.$formAvatarCrop.find('input#file_name').val( _this.model.get('imagen_usuario') );
+                        _this.$formAvatarCrop.find('input#file_type').val( (_this.model.get('imagen_usuario').split('.').slice(-1)) );
+                    });
+                });
+            }
         },
 
         /**
@@ -784,24 +827,43 @@ app || (app = {});
             this.$uploaderAvatar.find('.qq-uploader').css( {'border': 'none'} );
 
             // settings image crop
-            this.jcrop_avatar.setImage(res.file_path, function () {
+            if( _this.jcrop_avatar !== null ){
+                this.jcrop_avatar.setImage(res.file_path, function () {
 
-                var dimImg = [res.file_width, res.file_height];
+                    var dimImg = [res.file_width, res.file_height];
 
-                _this.changeImageCrop({
-                    imgSet: res.file_path,
-                    minWidth: _this.configAvatar.minWidthImg,
-                    minHeight: _this.configAvatar.minHeightImg,
-                    imgWidth: res.file_width,
-                    imgHeight: res.file_height
+                    _this.changeImageCrop({
+                        imgSet: res.file_path,
+                        minWidth: _this.configAvatar.minWidthImg,
+                        minHeight: _this.configAvatar.minHeightImg,
+                        imgWidth: res.file_width,
+                        imgHeight: res.file_height
+                    }, function () {
+                        window.Misc.removeSpinner({
+                            'wrap': _this.$modalAvatarCrop,
+                            'direct': false
+                        });
+                    });
                 });
+            } else {
+                this.$imgCropUser.attr('src', res.file_path);
 
-                window.Misc.removeSpinner({
-                    'wrap': _this.$modalAvatarCrop,
-                    'direct': false
+                this.setAvatarCrop(function () {
+
+                    _this.changeImageCrop({
+                        imgSet: res.file_path,
+                        minWidth: _this.configAvatar.minWidthImg,
+                        minHeight: _this.configAvatar.minHeightImg,
+                        imgWidth: res.file_width,
+                        imgHeight: res.file_height
+                    });
+
+                    window.Misc.removeSpinner({
+                        'wrap': _this.$modalAvatarCrop,
+                        'direct': false
+                    });
                 });
-
-            });
+            }
 
             // Add values to the crop form
             this.$formAvatarCrop.find('input#crop_type').val( 'name' );
@@ -812,7 +874,7 @@ app || (app = {});
         /**
         * set image crop plugin
         */
-        setAvatarCrop: function () {
+        setAvatarCrop: function (callback) {
             //images crop
             var _this = this;
 
@@ -827,12 +889,15 @@ app || (app = {});
                 bgOpacity: .4,
                 setSelect: [ 0, 0, this.configAvatar.minWidthImg, this.configAvatar.minHeightImg ],
                 aspectRatio:  this.configAvatar.minWidthImg / this.configAvatar.minHeightImg,
-                boxWidth: 260,
+                boxWidth: $('#image-crop-avatar').width(),
                 boxHeight: 0,
                 allowSelect: false,
                 allowResize: true
             },function(){
                 _this.jcrop_avatar = this;
+
+                if (typeof(callback) === 'function')
+                    callback.call();
             });
         },
 
@@ -841,9 +906,14 @@ app || (app = {});
         * @param Object coords
         */
         setCoords: function (coords){
-            var dimImg = this.jcrop_avatar !== undefined ? this.jcrop_avatar.getBounds() : false,
-                rx = this.configAvatar.minWidthImg / coords.w,
-                ry = this.configAvatar.minHeightImg / coords.h;
+
+            var ratioLesser = this.configAvatar.minHeightImg / this.configAvatar.minWidthImg;
+            var dimImg = this.jcrop_avatar !== null ? this.jcrop_avatar.getBounds() : false,
+                rx = $('#preview-user-avatar').width() / coords.w,
+                ry = (ratioLesser * $('#preview-user-avatar').width()) / coords.h;
+
+            // set content height of content preview
+            $('#preview-user-avatar').height( ratioLesser * $('#preview-user-avatar').width() );
 
             this.$formAvatarCrop.find('input.crop-x').val( coords.x );
             this.$formAvatarCrop.find('input.crop-y').val( coords.y );
@@ -890,7 +960,7 @@ app || (app = {});
             // response success or error
             var confCrop = {},
                 type = resp.success ? 'success' : 'alert',
-                text = resp.success ? 
+                text = resp.success ?
                     (resp.message !== undefined ? resp.message : '')
                     : resp.errors;
 
@@ -960,7 +1030,7 @@ app || (app = {});
 
             if( e !== undefined)
                 e.preventDefault();
-                
+
             var requestMentoring = new app.RequestMentoringView( {model:this.mentorEntrepreneurModel} );
 
             requestMentoring.codigo_usuario = this.model.get('codigo_usuario');

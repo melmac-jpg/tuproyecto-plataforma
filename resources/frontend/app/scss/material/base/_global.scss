@@ -168,7 +168,7 @@ form {
 			}
 		}
 	}
-	
+
 	.strip-bottom {
 		border-bottom: 1px solid $background-body;
 	}
@@ -243,7 +243,7 @@ form {
 			}
 		}
 	}
-	
+
 	&[data-abide]{
 		.error{
 			input, textarea, select {
@@ -261,8 +261,34 @@ form {
 				}
 			}
 		}
+
+
+		// input spinner
+		.ui-spinner {
+			width: 100%;
+			display: block;
+			background-color: none;
+			margin: {
+				bottom: 0;
+			}
+			margin-bottom: $form-spacing;
+
+			.ui-spinner-input {
+				margin-bottom: 0px;
+		    border: none;
+			}
+
+			&.error {
+				border: 1px solid $alert-color;
+
+				input {
+					margin-bottom: 0;
+					@include box-shadow(none);
+				}
+			}
+		}
 	}
-	
+
 	// Styles checks awesome
 	input[type="checkbox"].checkfine {
 		display: none;
@@ -292,7 +318,7 @@ form {
 			vertical-align: super;
 		}
 	}
-	
+
 	// Styles radios stages form
 	ul.list-stages-check {
 		@include redefine-padding-gb( rem-calc(0 10 20), rem-calc(10), rem-calc(10) );
@@ -306,7 +332,7 @@ form {
 				position: absolute;
 				left: -9999px;
 				@include opacity(0);
-				
+
 				&:not(:checked) + label{
 					@include transition( all 10s ease-in 0s );
 
@@ -388,25 +414,25 @@ form {
 			}
 		}
 	}
-	
+
 	// Styles save section form
 	.save-section{
 		margin: {
 			top: rem-calc(70) !important;
-			bottom: rem-calc(70) !important;
+			bottom: rem-calc(40) !important;
 		}
 	}
-	
+
 	// Styles tabs form
 	.wrapper-tabs-form {
 		ul.tabs-form-tp {
 			width: 100%;
 			max-width: 100%;
 			border-right: 1px solid $background-body;
-			
+
 			li.tab-title {
 				border-top: 1px solid scale-color($form-color-alter, $lightness: 20%);
-				border-left: 1px solid scale-color($form-color-alter, $lightness: 20%); 
+				border-left: 1px solid scale-color($form-color-alter, $lightness: 20%);
 				margin: {
 					bottom: rem-calc(3) !important;
 				}
@@ -596,7 +622,7 @@ form {
 			}
 		}
 	}
-	
+
 	.chosen-drop {
 		border: none;
 		@include opacity(0);
@@ -689,9 +715,10 @@ ul.list-info-data {
 
 .stars-rating:not(old){
   display        : inline-block;
-  width          : 7.5em;
+  width          : 5em; //7.5em;
   overflow       : hidden;
   vertical-align : bottom;
+  font-size: rem-calc(24);
 
   > input[type="radio"] {
 		position: absolute;
@@ -706,13 +733,52 @@ ul.list-info-data {
 	  // background      : red;
 	  float           : right;
 	  background-size : contain;
-		
+
 		i[class*=star] {
-			color: $gainsboro;
+			@extend .mdi;
+			&:before {
+				content: mdi('star-outline');
+			}
+			color: $base;
 			transition : all 0.2s linear;
 			// opacity : 0;
 		}
   }
+
+	&.error {
+		i[class*=star] {
+			color: $alert-color;
+		}
+	}
+
+	&.stars-18 {
+		font-size: rem-calc(18) !important;
+		label{ font-size: rem-calc(18) !important; }
+	}
+	&.stars-21 {
+		font-size: rem-calc(21) !important;
+		label{ font-size: rem-calc(21) !important; }
+	}
+	&.stars-24 {
+		font-size: rem-calc(24) !important;
+		label{ font-size: rem-calc(24) !important; }
+	}
+	&.stars-30 {
+		font-size: rem-calc(30) !important;
+		label{ font-size: rem-calc(30) !important; }
+	}
+	&.stars-36 {
+		font-size: rem-calc(36) !important;
+		label{ font-size: rem-calc(36) !important; }
+	}
+	&.stars-42 {
+		font-size: rem-calc(42) !important;
+		label{ font-size: rem-calc(42) !important; }
+	}
+	&.stars-48 {
+		font-size: rem-calc(48) !important;
+		label{ font-size: rem-calc(48) !important; }
+	}
 
   > label:hover,
 	> label:hover ~ label,
@@ -720,6 +786,10 @@ ul.list-info-data {
 
 		i[class*=star] {
 			color: $sky-blue;
+
+			&:before {
+				content: mdi('star');
+			}
 		}
 	  // opacity : 1;
 	}
@@ -876,7 +946,7 @@ ul.social-box-icons {
 			padding: rem-calc(5 10);
 			background-color: $white;
 			@include box-shadow($box-shadow-item);
-			
+
 			&.radius { @include radius; }
       &.round  { @include radius($global-rounded); }
 		}
@@ -897,7 +967,7 @@ ul.list-user-likes {
 				top: rem-calc(0);
 			}
 		}
-		
+
 		&:nth-last-child(1n+2){
 			border-bottom: 1px solid $hr-border-color;
 		}
@@ -923,7 +993,7 @@ ul.list-user-likes {
 					height: rem-calc(45);
 				}
 			}
-			
+
 			.name-user {
 				display: block;
 				text-transform: capitalize;
@@ -946,8 +1016,9 @@ ul.list-user-likes {
 // Styles for crop preview product
 .crop-preview-img-product {
 	position: relative;
-	width: 235px;
-	height: 136px;
+	width: 100%;
+	height: auto;
+	min-height: 150px;
 	overflow: hidden;
 	margin: {
 		top: rem-calc(15);
@@ -956,7 +1027,7 @@ ul.list-user-likes {
 	}
 }
 
-// Style for profile photo edit
+// Styles for profile photo edit
 // ----------------------------
 .edit-photo, .change-photo{
 	text-transform: none;
@@ -1041,7 +1112,7 @@ a.content-close{
 	}
 	.fc-event {
 		&.available {
-			
+
 		}
 		&.confirm {
 			background-color: $warning-color;

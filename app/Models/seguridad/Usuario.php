@@ -587,6 +587,15 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		SendEmail::notification($data);
    	}
 
+	public function getAveragePurchase($type)
+   	{
+   		return $this->promediocompra()->select('nombre_item_evaluacion_compra', 'valor_promedio')
+   			->join('core.item_evaluacion_compra', 'promedio_compra.codigo_item_evaluacion_compra', '=', 'item_evaluacion_compra.codigo_item_evaluacion_compra')
+   			->where('item_evaluacion_compra.tipo_item_evaluacion_compra', '=', $type)
+   			->where('item_evaluacion_compra.codigo_estado', '=', Estado::getState('active'))
+   			->orderby('nombre_item_evaluacion_compra','asc')->get()->toArray();
+   	}
+
 	/**
 	 * Defining Relations
 	*/
@@ -614,6 +623,11 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
     public function intereses()
     {
         return $this->hasMany('App\SectorInteresUsuario','codigo_usuario','codigo_usuario');
+    }
+
+    public function promediocompra()
+    {
+        return $this->hasMany('App\PromedioCompra','codigo_usuario','codigo_usuario');
     }
 
     /**
