@@ -119,29 +119,29 @@ class Producto extends BaseModel {
 
 		switch (Input::get('type')) {
 		    case 'trending':
-     			$query->where(function($query)
-		        {
-		        	$query->where('producto.codigo_estado', '=', Estado::getState('active'));
-		            $query->where('producto.contador_like', '>', 0);
-    		   		$query->orderBy('producto.contador_like','desc');
-		        });
-		    	break;
+     			$query->where('producto.codigo_estado', '=', Estado::getState('active'));
+	            $query->where('producto.contador_like', '>', 0);
+		   		$query->orderBy('producto.contador_like','desc');
+	        break;
+		
 		    case 'owner':
-     			$query->where(function($query)
-		        {
-		            $query->where('producto.codigo_usuario', Auth::user()->codigo_usuario);
-		        });
-		    	break;
+     			$query->where('producto.codigo_usuario', Auth::user()->codigo_usuario);
+	        break;
+		
 		    case 'project':
-     			$query->where(function($query)
-		        {
-		            $query->where('producto.codigo_usuario', Auth::user()->codigo_usuario);
-		            $query->where('producto_emprendimiento.codigo_proyecto', Input::get('project'));
-		        });
-		    	break;	
+	            $query->where('producto.codigo_usuario', Auth::user()->codigo_usuario);
+	            $query->where('producto_emprendimiento.codigo_proyecto', Input::get('project'));
+    		break;	
+	
 		    default:
+	    		$query->where(function($query)
+	        	{
 					$query->where('producto.codigo_estado', '=', Estado::getState('active'));
-					$query->where('producto_emprendimiento.codigo_estado', '=', Estado::getState('active'));
+					if(Auth::check()) {
+     					$query->orWhere('producto.codigo_usuario', Auth::user()->codigo_usuario);
+					}
+				});
+				$query->where('producto_emprendimiento.codigo_estado', '=', Estado::getState('active'));
 			break;
 		}
 		$total_entries = $query->get()->count();
