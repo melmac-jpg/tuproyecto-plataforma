@@ -214,66 +214,63 @@ class ProductoController extends Controller {
 
 			// Get all data
 			$data = Input::all();
-			if ($product->isValid($data)) {
-				// Validate users update proyect
-				if(Auth::user()->codigo_usuario == $product->codigo_usuario) {
+			// Validate users update proyect
+			if(Auth::user()->codigo_usuario == $product->codigo_usuario) {
 
-					DB::beginTransaction();
-		        	try {
-			            $product->fill($data);
-						switch (Input::get('state_product')) {
-						    case 'pending':
-						    	// Valid publication
-						    	if(Input::has('add_request')){
-						    		if ( $product->isValidPublication($product->toArray()) ) {						    			
-		    			                // Only units to validate product classes that require it
-						                if($class->manejo_unidades) {
-						                    if( intval($product->cantidad_producto) === 0) {
-						                        DB::rollback();
-						                        return response()->json([ 'success' => false, 'errors' => Lang::get('validation.required', ['attribute' => 'unidades']) ]);
-						                    }
-						    				$product->codigo_estado = Estado::getState('review');
-						                }
-						    		}else{
-						    			DB::rollback();
-		    							return response()->json(['success' => false, 'errors' => $product->errors]);
-						    		}						    		
-						    	}
-					        break;
-					        case 'review':
-					        	if(Input::has('cancel_request')){
-					        		$product->codigo_estado = Estado::getState('pending');
-						    	}
-						    case 'published':
-					        	if(Input::has('finish_request')){
-					        		$product->codigo_estado = Estado::getState('pending');
-						    	}
-				        	break;
-						}
-						$product->save();
-			            
-			            if (Input::has('codigo_proyecto')) {
-				            ProductoEmprendimiento::where('codigo_producto', '=', $product->codigo_producto)->where('codigo_estado', '=', Estado::getState('active'))
-							->update(['codigo_proyecto' => $project->codigo_proyecto]);
-						}	
-
-						// Prepare response
-			   			$response = Producto::buildProduct(Producto::getProductUrl($product->url_producto));
-						$response->success = true;
-						$response->state_product = $response->state_product;
-
-						// Commit Transaction
-						DB::commit();
-						return Response::json($response);
-					}catch(\Exception $e){
-					    DB::rollback();
-						Log::error($e->getMessage());
-						return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+				DB::beginTransaction();
+	        	try {
+		            $product->fill($data);
+					switch (Input::get('state_product')) {
+					    case 'pending':
+					    	// Valid publication
+					    	if(Input::has('add_request')){
+					    		if ( $product->isValidPublication($product->toArray()) ) {						    			
+	    			                // Only units to validate product classes that require it
+					                if($class->manejo_unidades) {
+					                    if( intval($product->cantidad_producto) === 0) {
+					                        DB::rollback();
+					                        return response()->json([ 'success' => false, 'errors' => Lang::get('validation.required', ['attribute' => 'unidades']) ]);
+					                    }
+					    				$product->codigo_estado = Estado::getState('review');
+					                }
+					    		}else{
+					    			DB::rollback();
+	    							return response()->json(['success' => false, 'errors' => $product->errors]);
+					    		}						    		
+					    	}
+				        break;
+				        case 'review':
+				        	if(Input::has('cancel_request')){
+				        		$product->codigo_estado = Estado::getState('pending');
+					    	}
+					    case 'published':
+				        	if(Input::has('finish_request')){
+				        		$product->codigo_estado = Estado::getState('pending');
+					    	}
+			        	break;
 					}
+					$product->save();
+		            
+		            if (Input::has('codigo_proyecto')) {
+			            ProductoEmprendimiento::where('codigo_producto', '=', $product->codigo_producto)->where('codigo_estado', '=', Estado::getState('active'))
+						->update(['codigo_proyecto' => $project->codigo_proyecto]);
+					}	
+
+					// Prepare response
+		   			$response = Producto::buildProduct(Producto::getProductUrl($product->url_producto));
+					$response->success = true;
+					$response->state_product = $response->state_product;
+
+					// Commit Transaction
+					DB::commit();
+					return Response::json($response);
+				}catch(\Exception $e){
+				    DB::rollback();
+					Log::error($e->getMessage());
+					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 				}
-				return Response::json(array('success' => false, 'errors' => $product->errors));
 			}
-			App::abort(403);
+			return Response::json(array('success' => false, 'errors' => $product->errors));
 		}
 		App::abort(404);
 	}
