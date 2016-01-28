@@ -916,15 +916,16 @@ var app = app || {};
         spinnerTrigger: function () {
             var config = {
                 '.spinner-currency' : {
-                    step: 50,
+                    step: 5,
                     start: 1000,
+                    min: 0,
                     numberFormat: "C",
                     culture: 'en-US'
                 },
                 '.spinner-quantity': {
                     step: 1,
                     start: 1,
-                    min:0
+                    min: 0
                 }
             };
 
@@ -961,7 +962,8 @@ var app = app || {};
                 'alpha_numeric_esp': /^[\s\wá-źÁ-Ź]+$/,
                 'alpha_dash': /^[a-zA-Z_-]+$/,
                 'alpha_num_dash': /^[a-zA-Z0-9_-]+$/,
-                'greater_than_zero': /^([1-9]{1})([0-9]*)$/
+                'greater_than_zero': /^[1-9]\d*(\.?\d+)?$/,
+                'number_positive': /^[0-9]\d*(\.?\d+)?$/
             },
             validators: {
                 maxLength: function(el, required, parent) {

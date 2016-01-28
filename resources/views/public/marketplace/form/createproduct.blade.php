@@ -18,7 +18,7 @@
 					<span class="required-star">*</span>
 					Nombre
 				</label>
-				<input type="text" name="nombre_producto" value="" placeholder="Nombre del producto" required>
+				<input type="text" name="nombre_producto" value="" placeholder="Nombre del producto" required data-abide-validator="maxLength" data-maxlen="60">
 			</div>
 		</div>
 
@@ -27,13 +27,13 @@
 				<label for="precio_producto">
 					Precio
 				</label>
-				<input type="text" name="precio_producto" value="" placeholder="Precio del producto" pattern="number">
+				<input type="text" name="precio_producto" value="" placeholder="Precio del producto" pattern="number_positive" class="spinner-currency">
 			</div>
 			<div class="tablet-3 columns">
 				<label for="cantidad_producto">
 					Unidades
 				</label>
-				<input type="text" name="cantidad_producto" value="" placeholder="Unidades del producto" pattern="number">
+				<input type="text" name="cantidad_producto" value="" placeholder="Unidades del producto" pattern="number_positive" class="spinner-quantity no-change">
 			</div>
 			<div class="tablet-3 columns">
 				<label for="codigo_categoria_producto">
@@ -72,7 +72,8 @@
 					<img src="{{ config('tuproyecto.no_image') }}" alt="">
 					<a href="#" id="btn-upload-img-product" class="change-image-produt"><i class="mdi mdi-plus"></i></a>
 				</div>
-				<input type="hidden" name="imagen_producto" id="imagen_producto" value="">
+				<input type="hidden" name="imagen_producto" id="imagen_producto" value="" required>
+				<small class="error">Agrega una imagen para tu producto</small>
 			</div>
 			<div class="tablet-6 columns">
 				<label for="">
@@ -98,16 +99,20 @@
 				<label for="descripcion_producto">
 					Descripción Detalla
 				</label>
-				<textarea name="descripcion_producto" rows="2" placeholder="Descripción" data-abide-validator="maxLength" data-maxlen="200"></textarea>
+				<div class="textarea-post-discussion">
+					<textarea name="descripcion_producto" rows="2" placeholder="Descripción" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
+				</div>
 			</div>
 		</div>
 
-		<div class="row">
-			<div class="tablet-2 tablet-offset-4 columns">
-				<a href="<%- Route.route('marketplace.index') %>" class="button white btn-shadow xmedium expand radius">Cancelar</a>
-			</div>
-			<div class="tablet-2 columns text-right end">
-				<input type="submit" value="Guardar" class="button xmedium sky-blue btn-shadow expand radius">
+		<div class="save-section">
+			<div class="row">
+				<div class="tablet-2 tablet-offset-4 columns">
+					<a href="<%- Route.route('marketplace.index') %>" class="button white btn-shadow xmedium expand radius">Cancelar</a>
+				</div>
+				<div class="tablet-2 columns text-right end">
+					<input type="submit" value="Guardar" class="button xmedium sky-blue btn-shadow expand radius">
+				</div>
 			</div>
 		</div>
 	{!! Form::close() !!}
