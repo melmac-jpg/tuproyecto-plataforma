@@ -19,6 +19,7 @@ class TipoAdjunto extends Model {
 		    case 'flash': return 3;
 		    case 'vimeo': return 4;
 		    case 'html': return 5;
+		    case 'image': return 6;
 			default: return 'Not attached identified';
 		endswitch;
     }

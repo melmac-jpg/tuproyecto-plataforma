@@ -26,7 +26,7 @@ class Producto extends BaseModel {
 
    	protected $fillable = ['nombre_producto','descripcion_producto','codigo_categoria_producto','imagen_producto','precio_producto', 'codigo_iva_producto', 'codigo_clase_producto', 'resumen_producto','cantidad_producto'];
 
-	protected $nullable = ['codigo_iva_producto'];
+	protected $nullable = ['codigo_iva_producto','precio_producto','cantidad_producto'];
 
    	/**
 	* Valid create Product.
@@ -34,9 +34,10 @@ class Producto extends BaseModel {
    	public function isValid($data)
     {
         $rules = array(
-            // 'nombre_producto' => 'required|max:80',
-            // 'descripcion_producto' => 'required|string|words:1,200',
-            // 'codigo_proyecto' => 'required'
+            'nombre_producto' => 'required|max:60',
+            'resumen_producto' => 'required|string|words:1,200',
+            'codigo_proyecto' => 'required',
+            'imagen_producto' => 'required'
        	);
 
      	$validator = Validator::make($data, $rules);

@@ -25,7 +25,7 @@ class AdjuntoProducto extends Model {
 		$query->select('adjunto.codigo_adjunto', 'codigo_tipo_adjunto', 'direccion_adjunto', 'nombre_adjunto');
     	$query->join('core.adjunto', 'adjunto_producto.codigo_adjunto', '=', 'adjunto.codigo_adjunto');
 		$query->where('adjunto_producto.codigo_estado', '=', Estado::getState('active'));
-		
+		$query->where('adjunto.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
 		$query->where('adjunto_producto.codigo_producto', '=', $codigo_producto);
 		$query->orderBy('adjunto.codigo_adjunto', 'asc');
 
