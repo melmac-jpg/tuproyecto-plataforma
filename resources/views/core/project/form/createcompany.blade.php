@@ -69,7 +69,7 @@
 						<div class="small-6 columns text-center">
 							<label for="entidad_apoyo_emprendimiento" class="text-center">Entidad de apoyo</label>
 							<small class="description-field-form text-center">¿Tu empresa es una entidad de apoyo al emprendimiento?</small>
-							<input name="entidad_apoyo_emprendimiento" type="checkbox" value="true">
+							<input name="entidad_apoyo_emprendimiento" id="entidad_apoyo_emprendimiento" type="checkbox" value="true">
 						</div>
 					</div>
 

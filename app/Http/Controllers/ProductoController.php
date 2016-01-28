@@ -238,8 +238,8 @@ class ProductoController extends Controller {
 					                        DB::rollback();
 					                        return response()->json([ 'success' => false, 'errors' => Lang::get('validation.required', ['attribute' => 'unidades']) ]);
 					                    }
-					    				$product->codigo_estado = Estado::getState('review');
 					                }
+				    				$product->codigo_estado = Estado::getState('review');
 					    		}else{
 					    			DB::rollback();
 	    							return response()->json(['success' => false, 'errors' => $product->errors]);
