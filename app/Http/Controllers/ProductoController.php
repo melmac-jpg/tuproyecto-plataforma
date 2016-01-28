@@ -8,7 +8,7 @@ use Request, Response, Redirect, View, Auth, Input, App, DB, Log, Lang, URL, std
 
 use TuProyecto;
 
-use App\Producto, App\Proyecto, App\Estado, App\ProductoEmprendimiento, App\ClaseProducto, App\ProductoInstitucion, App\RegistroSesion, App\Compra, App\Usuario;
+use App\Producto, App\Proyecto, App\Estado, App\ProductoEmprendimiento, App\ClaseProducto, App\ProductoInstitucion, App\RegistroSesion, App\Compra, App\Usuario, App\Adjunto, App\AdjuntoProducto, App\TipoAdjunto, App\PrivacidadContenido;
 
 class ProductoController extends Controller {
 
@@ -98,6 +98,28 @@ class ProductoController extends Controller {
                     $productInstitution->fecha_producto_institucion = date('Y-m-d');
                     $productInstitution->hora_producto_institucion = date('H:i:s');
 					$productInstitution->save();
+
+					// Images gallery
+					$images_gallery = Input::get('images_gallery');
+					if(is_array($images_gallery)) { 
+						foreach ($images_gallery as $image) {
+							if(isset($image['direccion_adjunto']) && !empty($image['direccion_adjunto'])){
+								// Attached
+								$attached = new Adjunto();
+								$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('image');
+					   			$attached->direccion_adjunto = $image['direccion_adjunto'];
+					   			$attached->codigo_privacidad_contenido =  PrivacidadContenido::getPrivacy('public');
+					   			$attached->save();
+
+								// Product Attached
+								$attachedProduct = new AdjuntoProducto();
+								$attachedProduct->codigo_adjunto = $attached->codigo_adjunto;
+								$attachedProduct->codigo_producto = $product->codigo_producto;
+								$attachedProduct->codigo_estado = Estado::getState('active');
+					   			$attachedProduct->save();
+					   		}	
+						}
+					}		
 
 		   			// Prepare response
 					$response = Producto::buildProduct($product);

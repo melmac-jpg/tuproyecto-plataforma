@@ -238,9 +238,6 @@ app || (app = {});
                     }
                 })(this.configAlert, resp, this.$formCreate)
             });
-
-            //if success response is true, the model is clean
-            if( resp.success ) this.model.resetAttrs( {silent: true} );
         },
 
         //============ Functions and Event handlers for product image ===========
