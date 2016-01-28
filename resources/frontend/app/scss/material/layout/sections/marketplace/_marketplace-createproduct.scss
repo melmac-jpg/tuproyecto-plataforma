@@ -38,5 +38,10 @@
 				}
 			}
 		}
+
+		// images gallery list
+		#product-gallery-edit {
+			@include redefine-padding-gb( rem-calc(0 6 8) );
+		}
 	}
 }

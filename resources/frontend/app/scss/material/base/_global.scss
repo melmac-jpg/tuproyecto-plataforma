@@ -262,15 +262,29 @@ form {
 			}
 		}
 
-		span.ui-spinner.error {
+
+		// input spinner
+		.ui-spinner {
+			width: 100%;
 			display: block;
-			background: none;
+			background-color: none;
 			margin: {
 				bottom: 0;
 			}
-			border: 1px solid $alert-color;
-			> input {
-				border: none;
+			margin-bottom: $form-spacing;
+
+			.ui-spinner-input {
+				margin-bottom: 0px;
+		    border: none;
+			}
+
+			&.error {
+				border: 1px solid $alert-color;
+
+				input {
+					margin-bottom: 0;
+					@include box-shadow(none);
+				}
 			}
 		}
 	}
@@ -405,7 +419,7 @@ form {
 	.save-section{
 		margin: {
 			top: rem-calc(70) !important;
-			bottom: rem-calc(70) !important;
+			bottom: rem-calc(40) !important;
 		}
 	}
 

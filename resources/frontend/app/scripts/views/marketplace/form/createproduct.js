@@ -66,7 +66,6 @@ app || (app = {});
             this.on( 'afterRender', this.afterRender );
 
             // Events customize
-
         },
 
         /*
@@ -81,6 +80,7 @@ app || (app = {});
             // Initialize attributes
             this.$formCreate = this.$('#form-create-product');
             this.$galleryEdit = this.$('#product-gallery-edit');
+            this.$wysiwygSingle = this.$('.wysiwyg-single');
 
             if( this.model.changed.codigo_producto !== undefined ){
                 // instance gallery view
@@ -108,6 +108,9 @@ app || (app = {});
                 new app.AttachmentModel(),
                 new app.AttachmentModel()
             ]);
+
+            // trigger wysiwyg
+            this.wysiwygTrigger();
         },
 
         /**
@@ -174,6 +177,10 @@ app || (app = {});
 
             var data = window.Misc.formToJson( e.target );
             data['images_gallery'] = this.gallery.toJSON();
+
+            data.descripcion_producto = window.Misc.stripTags( data.descripcion_producto, 'a' );
+            data.descripcion_producto = data.descripcion_producto.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
+            data.descripcion_producto = window.Misc.urlWrapLink( data.descripcion_producto );
 
             this.model.save( data, {patch:true, wait:true} );
         },
@@ -691,7 +698,77 @@ app || (app = {});
                 'direct': false
             });
             window.Misc.showAlertBox( confCrop );
-         }
+         },
+
+        /**
+        * Trigger wysiwyg
+        */
+        wysiwygTrigger:  function () {
+
+            this.$wysiwygSingle.each(function(index, element) {
+
+                $(element).wysiwyg({
+                    classes: 'some-more-classes',
+                    toolbar: 'bottom-selection',
+                    dropfileclick: 'Drop image or click',
+                    placeholderUrl: 'www.example.com',
+                    maxImageSize: [600,200],
+                     // Submit-Button
+                    submit: {
+                        title: 'Submit',
+                        image: '\uf00c' // <img src="path/to/image.png" width="16" height="16" alt="" />
+                    },
+                    buttons: {
+                        // insertimage: {
+                        //     title: 'Insertar imagen', //Insert image
+                        //     image: '\uf030',
+                        //     //showstatic: true,    // wanted on the toolbar
+                        //     showselection: false    // wanted on selection
+                        // },
+                        insertlink: {
+                            title: 'Insertar link', //Insert Link
+                            image: '\uf08e'
+                        },
+                        orderedList: {
+                            title: 'Lista Ordenada', //Ordered list
+                            image: '\uf0cb',
+                            //showstatic: true,    // wanted on the toolbar
+                            showselection: false    // wanted on selection
+                        },
+                        unorderedList: {
+                            title: 'Lista Desordenada', //Unordered list
+                            image: '\uf0ca',
+                            //showstatic: true,    // wanted on the toolbar
+                            showselection: false    // wanted on selection
+                        },
+                        removeformat: {
+                            title: 'Retirar Formato', //Remove format
+                            image: '\uf12d'
+                        }
+                    }
+                    // onImageUpload: this.onImageUpload,
+                    // onKeyEnter: function (argument) {
+                    //     console.log('llega', argument);
+                    // }
+                })
+                .change(function(e){
+                    var currentEditor = $(e.target).data('wysiwyg').wysiwygeditor.getElement();
+                    var linksEditor = $( currentEditor ).find('a');
+
+                    linksEditor.each(function(index, el) {
+                        var hrefLink = $(el).attr('href');
+
+                        if( ! /^http(s)?/.test(hrefLink) )
+                            hrefLink = 'http://'+ hrefLink;
+
+                        $(el).attr({
+                            'href': hrefLink,
+                            'target': '_blank'
+                        });
+                    });
+                });
+            });
+        }
    });
 
 })(jQuery, this, this.document);
