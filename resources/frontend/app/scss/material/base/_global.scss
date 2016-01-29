@@ -261,32 +261,6 @@ form {
 				}
 			}
 		}
-
-
-		// input spinner
-		.ui-spinner {
-			width: 100%;
-			display: block;
-			background-color: transparent;
-			margin: {
-				bottom: 0;
-			}
-			margin-bottom: $form-spacing;
-
-			.ui-spinner-input {
-				margin-bottom: 0px;
-		    border: none;
-			}
-
-			&.error {
-				border: 1px solid $alert-color;
-
-				input {
-					margin-bottom: 0;
-					@include box-shadow(none);
-				}
-			}
-		}
 	}
 
 	// Styles checks awesome

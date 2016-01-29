@@ -785,7 +785,12 @@
 													<span class="dark-text text-lg"><%- valor_total_puntos %> <em class="light-text">puntos</em></span>
 												<% } %>
 											</li>
-											<li><span class="light-text text-md">Cantidad: </span><span class="dark-text text-lg"><%- unidad_producto %></span></li>
+											<% if( !_.isUndefined(unidad_producto) && unidad_producto > 0) { %>
+												<li>
+													<span class="light-text text-md">Cantidad: </span>
+													<span class="dark-text text-lg"><%- unidad_producto %></span>
+												</li>
+											<% } %>
 										</ul>
 									</li>
 								</ul>

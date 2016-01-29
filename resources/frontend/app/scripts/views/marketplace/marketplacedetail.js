@@ -51,7 +51,6 @@ app || (app = {});
             this.$('#product-infobasic-container').html( this.templateTopDetail(attributes) );
             this.$('#product-infoclasification-container').html( this.templateClassification(attributes) );
             this.$('#product-infodescription-container').html( this.templateDescription(attributes) );
-            window.initComponent.spinnerTrigger();
 
             // Initialize attributes
             this.$fldQuantity = this.$('#quantity-buy');
@@ -94,7 +93,9 @@ app || (app = {});
 
             // reassign plugin
             if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
-                // window.initComponent.spinnerTrigger();
+
+                if( this.$fldQuantity.length )
+                    window.initComponent.spinnerTrigger();
 
                 // validate product quantity
                 this.$fldQuantity.spinner('option', 'max', this.model.get('cantidad_producto') );
