@@ -201,6 +201,8 @@ app || (app = {});
         */
         getBrowse: function () {
 
+            console.log( 'this.parameters.dataFilter:: ', this.parameters.dataFilter );
+
             if( this.marketplaceBrowseListView instanceof Backbone.View ) {
                 this.marketplaceBrowseListView.stopListening();
                 this.marketplaceBrowseListView.undelegateEvents();

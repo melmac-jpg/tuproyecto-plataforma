@@ -155,6 +155,7 @@ app || (app = {});
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
+            this.on('route:getMarketPlaceMain', this.filterMenu);
         },
 
         /**
@@ -227,6 +228,31 @@ app || (app = {});
         */
         buildBreadcrumb : function () {
             this.breadcrumbModel.fetch( {data: {'path': Backbone.history.fragment}} );
+        },
+
+        /**
+        * get filter menu
+        */
+        filterMenu : function () {
+
+            var section = Backbone.history.fragment.split('?')[0],
+                queries = this.parseQueryString( Backbone.history.location.search.split('?')[1] );
+
+            var parameters = {
+                'section': section,
+                'dataFilter': queries
+            };
+
+            // Instance view Filter Menu for marketplace
+            if ( this.menuFilterView instanceof Backbone.View ){
+                this.menuFilterView.stopListening();
+                this.menuFilterView.undelegateEvents();
+            }
+
+            this.menuFilterView = new app.MenuFilterView( {parameters:parameters} );
+
+            // Render view filter menu
+            this.menuFilterView.render();
         },
 
         /*

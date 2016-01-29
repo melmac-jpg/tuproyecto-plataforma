@@ -3,6 +3,33 @@
 @section('marketplace.content')
 
 {{-- ------------------ MarketPlace Templates JS -------------------- --}}
+	<script type="text/template" id="marketplace-sidemenu-filter-tpl">
+		<a href="#" class="hide-fx-left-btn on">
+			<span class="title-side-nav text-sm">Filtrar Por</span>
+			<i class="side-nav-arrow"></i>
+		</a>
+		<ul class="side-nav-slide">
+			<li class="divider"></li>
+			<li class=" <%- type == 'owner' ? 'active' : '' %>" >
+				<a href="<%- Route.route('marketplace.index', {'type': 'owner' }) %>">Mis productos</a>
+			</li>
+			@foreach( App\CategoriaProducto::getCategories() as $key => $value)
+				<li>
+					<a href="{{ route('marketplace.index', ['category' => $key], false) }}">{{ $value }}</a>
+				</li>
+			@endforeach
+			<li class="divider"></li>
+				<span class="title-side-nav text-sm">Filtrar Por tipo de Producto</span>
+			<li class="divider"></li>
+
+			@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
+				<li>
+					<input type="radio" name="codigo_clase_producto" id="codigo_clase_producto_{{$key}}" value="{{ $key }}" class="check-filter"> {{ $value }}
+				</li>
+			@endforeach
+		</ul>
+	</script>
+
 	{{-- Section Products --}}
 	<script type="text/template" id="marketplace-list-tpl">
 		{{-- marketplace trending --}}

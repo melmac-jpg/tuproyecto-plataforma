@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['jQuery, Foundation', 'Backbone', '_', 'Route', 'tagsInput']
 				// }
@@ -198,6 +198,7 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/sales.js',
 							'./app/scripts/collections/saledetails.js',
 							'./app/scripts/views/breadcrumb.js',
+							'./app/scripts/views/menufilter.js',
 							'./app/scripts/views/paginator.js',
 							'./app/scripts/views/tagcloud.js',
 							'./app/scripts/views/previewpost.js',
