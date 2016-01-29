@@ -162,7 +162,7 @@ class ProductoController extends Controller {
 
 		if (Request::ajax()) {
 			$response = Producto::buildProduct($product);
-			$response->averagepurchase = $product->usuario->getAveragePurchase(Compra::getTypeUser('seller'));
+			$response->averagepurchase = $product->usuario->getAveragePurchase(Compra::getTypeUser('purchaser'));
 			return Response::json($response);
 		}
 		return View::make('public/marketplace/main');
