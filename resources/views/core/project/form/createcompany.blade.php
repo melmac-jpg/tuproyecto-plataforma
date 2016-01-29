@@ -12,7 +12,7 @@
 					@if(isset($stages) && count($stages) > 0)
 					<div class="row">
 						<div class="small-12 columns">
-							<label class="text-center">¿En qué etapa te encuentras?</label>
+							<label class="text-center">¿Clasificación de tu empresa?</label>
 							<ul class="small-block-grid-{{count($stages)}} list-stages-check text-center" data-equalizer="stages-equalizer-prj">
 								@foreach ($stages as $stage)
 									<li>
@@ -34,6 +34,7 @@
 						</div>
 					</div>
 					@endif
+
 					<div class="row">
 						<div class="small-6 columns">
 							<label for="identificacion_proyecto" class="text-center">Nit de tu empresa</label>
@@ -52,6 +53,23 @@
 								'data-abide-validator' => 'maxLength',
 								'data-maxlen' => '80'
 							)) !!}
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="small-6 columns">
+							<label for="nombre_proyecto" class="text-center">Tipo Empresa</label>
+							<small class="description-field-form text-center">Selecciona un tipo de empresa.</small>
+							{!! Form::select('codigo_categoria_clase_espacio', ['' => ''] + App\CategoriaClaseEspacio::getCategoryClassSpace(App\ClaseEmprendimiento::getClass('company')), null, [
+								'class'=> 'chosen-select',
+								'data-placeholder' => 'Seleccione tipo',
+								'required' => 'required'])
+							!!}
+						</div>
+						<div class="small-6 columns text-center">
+							<label for="entidad_apoyo_emprendimiento" class="text-center">Entidad de apoyo</label>
+							<small class="description-field-form text-center">¿Tu empresa es una entidad de apoyo al emprendimiento?</small>
+							<input name="entidad_apoyo_emprendimiento" id="entidad_apoyo_emprendimiento" type="checkbox" value="true">
 						</div>
 					</div>
 

@@ -153,9 +153,16 @@ class ProductoController extends Controller {
             App::abort(404);
 		}
 		
+		// Only owner user and product active
+		if(!in_array($product->codigo_estado, [Estado::getState('active')])) {
+			if( !Auth::check() || !in_array(Auth::user()->codigo_usuario, [$product->codigo_usuario]) ) {
+				abort(404);
+			}
+		}
+
 		if (Request::ajax()) {
 			$response = Producto::buildProduct($product);
-			$response->averagepurchase = $product->usuario->getAveragePurchase(Compra::getTypeUser('seller'));
+			$response->averagepurchase = $product->usuario->getAveragePurchase(Compra::getTypeUser('purchaser'));
 			return Response::json($response);
 		}
 		return View::make('public/marketplace/main');
@@ -231,8 +238,8 @@ class ProductoController extends Controller {
 					                        DB::rollback();
 					                        return response()->json([ 'success' => false, 'errors' => Lang::get('validation.required', ['attribute' => 'unidades']) ]);
 					                    }
-					    				$product->codigo_estado = Estado::getState('review');
 					                }
+				    				$product->codigo_estado = Estado::getState('review');
 					    		}else{
 					    			DB::rollback();
 	    							return response()->json(['success' => false, 'errors' => $product->errors]);

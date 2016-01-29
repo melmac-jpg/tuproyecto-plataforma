@@ -227,7 +227,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
    	public static function getDataUser($nickname)
    	{
    		$query = Usuario::query();
-		$query->select('usuario.*', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'rol_usuario_institucion',  
+		$query->select('usuario.*', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'rol_usuario_institucion', DB::raw('(CASE WHEN mentor.role_id IS NOT NULL THEN true ELSE false END) AS mentor'),
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship')),
 			(Auth::check() ? DB::raw(sprintf('%s %s', Auth::user()->codigo_usuario, 'as friendship_codigo_usuario')) : DB::raw('\'\' as friendship_codigo_usuario'))	
 		);
@@ -241,6 +241,13 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());        
 		});
+
+		// Mentor
+		$query->leftjoin('seguridad.rol_usuario as mentor', function($join) {
+			$join->on('mentor.codigo_institucion', '=', 'usuario_institucion.codigo_institucion')
+				->on('mentor.user_id', '=', 'usuario_institucion.codigo_usuario')
+				->where('mentor.role_id', '=', Rol::getRole('mentor'));
+        });
 
         // State friendship
         if(Auth::check()) {
@@ -402,6 +409,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$object->facebook_usuario = $user->facebook_usuario;
 		$object->linkedin_usuario = $user->linkedin_usuario;
 
+		$object->mentor = $user->mentor;
 		$object->owner = false;
 		if(Auth::check()) {
 			$object->state_friendship = $user->state_friendship;

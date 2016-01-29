@@ -20,15 +20,17 @@ class CategoriaClaseEspacio extends Model {
 
    	public $timestamps = false;
 
-   	public static function getCategoryClassSpace()
+   	public static function getCategoryClassSpace($category)
     {
-        if (Cache::has('_get_category_class_space')) {
-            return Cache::get('_get_category_class_space');    
+        $cache = sprintf('_%s_%s', '_get_category_class_space', $category);
+        if (Cache::has($cache)) {
+            return Cache::get($cache);    
         }
 
-        return Cache::rememberForever('_get_category_class_space', function() {
+        return Cache::rememberForever($cache, function() use ($category) {
             $query = CategoriaClaseEspacio::query();
             $query->select('codigo_categoria_clase_espacio', 'nombre_categoria_clase_espacio');
+            $query->where('codigo_clase_emprendimiento', $category);
             $query->orderby('nombre_categoria_clase_espacio', 'asc');
             return $query->lists('nombre_categoria_clase_espacio', 'codigo_categoria_clase_espacio')->toArray();  
         });

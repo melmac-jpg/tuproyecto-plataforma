@@ -4,13 +4,11 @@
 	<section id="marketplace-wrapper">
 
 		<div class="fx-main-content">
-
 			<div class="fx-col-left is-hide">
 				<div id="side-menu-filter" class="wrapper-side-nav sticky-side-nav">
 					{{-- Render side menu filter --}}
 				</div>
 			</div>
-
 			<div class="fx-col-content">
 				<div class="row">
 					<div class="mobile-10 columns">
@@ -128,5 +126,7 @@
 	</script>
 
 	{{-- Templates edit forms --}}
-	@include('public.marketplace.form.templates')
+	@if( Auth::check() )
+		@include('public.marketplace.form.templates')
+	@endif
 @stop

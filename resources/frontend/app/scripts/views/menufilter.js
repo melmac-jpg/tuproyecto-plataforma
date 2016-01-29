@@ -40,7 +40,6 @@ app || (app = {});
 
             this.switchSection( this.parameters['section'] );
 
-
             return this;
         },
 
@@ -93,7 +92,7 @@ app || (app = {});
 
                 	attributes.type || (attributes.type = '') 
                 	attributes.category || (attributes.category = '') 
-                    
+
                     _this.$el.html( _this.templateMarketplace(attributes) );
                 },
                 'default' : function() {

@@ -12,7 +12,7 @@
 						<div class="small-12 columns">
 							<label for="nombre_proyecto" class="text-center">Tipo Grupo</label>
 							<small class="description-field-form text-center">Selecciona un tipo de grupo.</small>
-							{!! Form::select('codigo_categoria_clase_espacio', ['' => ''] + App\CategoriaClaseEspacio::getCategoryClassSpace(), null, [
+							{!! Form::select('codigo_categoria_clase_espacio', ['' => ''] + App\CategoriaClaseEspacio::getCategoryClassSpace(App\ClaseEmprendimiento::getClass('group')), null, [
 								'class'=> 'chosen-select',
 								'data-placeholder' => 'Seleccione tipo',
 								'required' => 'required'])
