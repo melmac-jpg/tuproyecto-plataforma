@@ -406,8 +406,7 @@
 						<div class="row valign-middle">
 							<div class="mobile-3 tablet-1 columns"><em class="text-md light-text">Cantidad: </em></div>
 							<div class="mobile-6 tablet-2 columns">
-								<!--<input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change" required pattern="greater_than_zero" />-->
-								<input type="text" name="unidades" id="quantity-buy" value="0" />
+								<input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change" required pattern="greater_than_zero" />
 							</div>
 							<div class="mobile-3 tablet-9 columns">&nbsp;</div>
 						</div>
@@ -619,7 +618,7 @@
 										<li class="has-image">
 											<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>">
 												<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="rounded-img size45">
-											</a>	
+											</a>
 										</li>
 										<li>
 											<ul class="no-bullet">

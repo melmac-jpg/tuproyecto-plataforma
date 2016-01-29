@@ -933,6 +933,8 @@ var app = app || {};
                 $(selector).each(function(index, el) {
                     var $el = $(el);
 
+                    console.log( this, el );
+
                     if( !$el.spinner( "instance" ) )
                         $el.spinner(config[selector]);
 
