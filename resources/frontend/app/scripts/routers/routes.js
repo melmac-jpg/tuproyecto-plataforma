@@ -155,7 +155,7 @@ app || (app = {});
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
-            this.on('route:getMarketPlaceMain', this.filterMenu);
+            // this.on('route:getMarketPlaceMain', this.filterMenu);
         },
 
         /**
