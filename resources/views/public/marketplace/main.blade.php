@@ -8,27 +8,34 @@
 			<span class="title-side-nav text-sm">Filtrar Por</span>
 			<i class="side-nav-arrow"></i>
 		</a>
-		<ul class="side-nav-slide">
-			<li class="divider"></li>
-			<li class=" <%- type == 'owner' ? 'active' : '' %>" >
-				<a href="<%- Route.route('marketplace.index', {'type': 'owner' }) %>">Mis productos</a>
-			</li>
-			@foreach( App\CategoriaProducto::getCategories() as $key => $value)
-				<li class="<%- category == '{{ $key }}' ? 'active' : '' %>" >
-					<a href="{{ route('marketplace.index', ['category' => $key], false) }}">{{ $value }}</a>
+		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}
+			<ul class="side-nav-slide">
+				<li class="divider"></li>
+				<li> <a href="#" class="clean-filters">limpiar</a> </li>
+				<li class=" <%- type == 'owner' ? 'active' : '' %>" >
+					{{-- <a href="<%- Route.route('marketplace.index', {'type': 'owner' }) %>">Mis productos</a> --}}
+					<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter">
+					<label for="type-owner">Mis productos</label>
 				</li>
-			@endforeach
-			<li class="divider"></li>
-				<span class="title-side-nav text-sm">Filtrar Por tipo de Producto</span>
-			<li class="divider"></li>
+				@foreach( App\CategoriaProducto::getCategories() as $key => $value)
+					<li class="<%- category == '{{ $key }}' ? 'active' : '' %>" >
+						<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter" >
+						<label for="category-{{ $key }}">{{ $value }}</label>
+						{{-- <a href="{{ route('marketplace.index', ['category' => $key], false) }}"></a> --}}
+					</li>
+				@endforeach
+				<li class="divider"></li>
+					<span class="title-side-nav text-sm">Filtrar Por tipo de Producto</span>
+				<li class="divider"></li>
 
-			@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
-				<li>
-					<input type="radio" name="codigo_clase_producto" id="codigo_clase_producto_{{$key}}" value="{{ $key }}" class="check-filter">
-					<label for="codigo_clase_producto_{{$key}}">{{ $value }}</label>
-				</li>
-			@endforeach
-		</ul>
+				@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
+					<li>
+						<input type="radio" name="class_product" id="class_product_{{ $key }}" value="{{ $key }}" class="check-filter">
+						<label for="class_product_{{ $key }}">{{ $value }}</label>
+					</li>
+				@endforeach
+			</ul>
+		{!! Form::close() !!}
 	</script>
 
 	{{-- Section Products --}}
@@ -434,8 +441,7 @@
 						<div class="row valign-middle">
 							<div class="mobile-3 tablet-1 columns"><em class="text-md light-text">Cantidad: </em></div>
 							<div class="mobile-6 tablet-2 columns">
-								{{-- <input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change" required pattern="greater_than_zero" /> --}}
-								<input type="text" name="unidades" id="quantity-buy" value="0" />
+								<input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change" required pattern="greater_than_zero" />
 							</div>
 							<div class="mobile-3 tablet-9 columns">&nbsp;</div>
 						</div>

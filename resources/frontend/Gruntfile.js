@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['jQuery, Foundation', 'Backbone', '_', 'Route', 'tagsInput']
 				// }
@@ -87,11 +87,11 @@ module.exports = function(grunt) {
 						 	'./app/libs/stellar/src/jquery.stellar.js',
 						 	'./app/libs/froogaloop/froogaloop.js',
 						 	'./app/libs/mediaelement/build/mediaelement-and-player.js',
-						 	// './app/libs/globalize/dist/globalize.js',
-						 	// './app/libs/globalize/dist/globalize/message.js',
-						 	// './app/libs/globalize/dist/globalize/number.js',
-						 	// './app/libs/globalize/dist/globalize/plural.js',
-						 	// './app/libs/globalize/dist/globalize/currency.js',
+						 	'./app/libs/globalize/dist/globalize.js',
+						 	'./app/libs/globalize/dist/globalize/message.js',
+						 	'./app/libs/globalize/dist/globalize/number.js',
+						 	'./app/libs/globalize/dist/globalize/plural.js',
+						 	'./app/libs/globalize/dist/globalize/currency.js',
 						 	'./app/scripts/helpers/events-priority.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						],
