@@ -930,14 +930,16 @@ var app = app || {};
             };
 
             for (var selector in config) {
+
                 $(selector).each(function(index, el) {
                     var $el = $(el);
 
+                    $el.on( "spincreate", function( event, ui ) {
+                        $(this).spinner(config[selector]);
+                    });
 
                     if( !$el.spinner( "instance" ) )
                         $el.spinner(config[selector]);
-
-                    console.log( 'spinner::', el, $el, $el.spinner( "instance" ) );
 
                     if( $el.hasClass('no-change') ) {
 

@@ -3,6 +3,34 @@
 @section('marketplace.content')
 
 {{-- ------------------ MarketPlace Templates JS -------------------- --}}
+	<script type="text/template" id="marketplace-sidemenu-filter-tpl">
+		<a href="#" class="hide-fx-left-btn on">
+			<span class="title-side-nav text-sm">Filtrar Por</span>
+			<i class="side-nav-arrow"></i>
+		</a>
+		<ul class="side-nav-slide">
+			<li class="divider"></li>
+			<li class=" <%- type == 'owner' ? 'active' : '' %>" >
+				<a href="<%- Route.route('marketplace.index', {'type': 'owner' }) %>">Mis productos</a>
+			</li>
+			@foreach( App\CategoriaProducto::getCategories() as $key => $value)
+				<li class="<%- category == '{{ $key }}' ? 'active' : '' %>" >
+					<a href="{{ route('marketplace.index', ['category' => $key], false) }}">{{ $value }}</a>
+				</li>
+			@endforeach
+			<li class="divider"></li>
+				<span class="title-side-nav text-sm">Filtrar Por tipo de Producto</span>
+			<li class="divider"></li>
+
+			@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
+				<li>
+					<input type="radio" name="codigo_clase_producto" id="codigo_clase_producto_{{$key}}" value="{{ $key }}" class="check-filter">
+					<label for="codigo_clase_producto_{{$key}}">{{ $value }}</label>
+				</li>
+			@endforeach
+		</ul>
+	</script>
+
 	{{-- Section Products --}}
 	<script type="text/template" id="marketplace-list-tpl">
 		{{-- marketplace trending --}}
@@ -406,7 +434,8 @@
 						<div class="row valign-middle">
 							<div class="mobile-3 tablet-1 columns"><em class="text-md light-text">Cantidad: </em></div>
 							<div class="mobile-6 tablet-2 columns">
-								<input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change" required pattern="greater_than_zero" />
+								{{-- <input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change" required pattern="greater_than_zero" /> --}}
+								<input type="text" name="unidades" id="quantity-buy" value="0" />
 							</div>
 							<div class="mobile-3 tablet-9 columns">&nbsp;</div>
 						</div>
