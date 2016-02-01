@@ -113,7 +113,7 @@ class AdjuntoProductoController extends Controller
                 // Update Product Image
                 if($request->has('imagen_producto')){
                     Producto::where('codigo_producto', $product->codigo_producto)
-                        ->update(['imagen_producto' => $request->input('imagen_producto'));  
+                        ->update(['imagen_producto' => $request->input('imagen_producto')]);  
                 }
 
                 // Images gallery
@@ -126,8 +126,7 @@ class AdjuntoProductoController extends Controller
 
                             if($validationAttached instanceof AdjuntoProducto){
                                 // Update Attached Image
-                                AdjuntoProducto::where('codigo_adjunto', $image['codigo_adjunto'] )->where('codigo_producto', $product->codigo_producto)
-                                    ->update(['direccion_adjunto' => $image['direccion_adjunto']); 
+                                AdjuntoProducto::where('codigo_adjunto', $image['codigo_adjunto'] )->where('codigo_producto', $product->codigo_producto)->update(['direccion_adjunto' => $image['direccion_adjunto']]); 
                             }else{
                                  // Attached
                                 $attached = new Adjunto();
