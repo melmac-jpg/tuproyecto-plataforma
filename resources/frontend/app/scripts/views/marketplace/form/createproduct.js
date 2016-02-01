@@ -151,6 +151,9 @@ app || (app = {});
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
 
+            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
+                window.initComponent.spinnerTrigger();
+
             // trigger functions
             this.renderUploaderProductImg();
         },

@@ -129,10 +129,12 @@ class Producto extends BaseModel {
 	        break;
 		
 		    case 'project':
-	            $query->where('producto.codigo_usuario', Auth::user()->codigo_usuario);
-	            $query->where('producto_emprendimiento.codigo_proyecto', Input::get('project'));
+     			$query->where(function($query)
+		        {
+		            $query->where('producto.codigo_usuario',Auth::user()->codigo_usuario);
+		            $query->where('producto_emprendimiento.codigo_proyecto', Input::get('project'));
+		        });
     		break;	
-	
 		    default:
 	    		$query->where(function($query)
 	        	{
@@ -144,6 +146,14 @@ class Producto extends BaseModel {
 				$query->where('producto_emprendimiento.codigo_estado', '=', Estado::getState('active'));
 			break;
 		}
+
+		if(Input::has('category')){
+			$query->where('producto.codigo_categoria_producto', Input::get('category'));
+		}
+		if(Input::has('class')){
+			$query->where('producto.codigo_clase_producto', Input::get('class'));
+		}
+
 		$total_entries = $query->get()->count();
 
     	$query->skip(Input::get('offset'))->take(Input::get('limit'));
