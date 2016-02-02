@@ -29,8 +29,6 @@ app || (app = {});
 	    	// extends parameters
 	        if( opts !== undefined && _.isObject(opts.parameters) )
 	            this.parameters = $.extend({},this.parameters, opts.parameters);
-
-
         },
 
         /*
@@ -58,7 +56,7 @@ app || (app = {});
         switchSection: function (section) {
 
         	section || (section = 'default');
-        	
+
         	var _this = this;
 
         	toSection = {
@@ -88,10 +86,13 @@ app || (app = {});
 
             var toRenderView = {
                 'marketplace' : function() {
-                	var attributes = _this.parameters.dataFilter;
+                	var attributes = {
+                        type : '',
+                        category: '',
+                        class_product: ''
+                    };
 
-                	attributes.type || (attributes.type = '') 
-                	attributes.category || (attributes.category = '') 
+                    _.extend(attributes, _this.parameters.dataFilter);
 
                     _this.$el.html( _this.templateMarketplace(attributes) );
                 },
