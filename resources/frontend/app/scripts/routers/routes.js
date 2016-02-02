@@ -612,7 +612,7 @@ app || (app = {});
 
             // $('#lecture-course').html('');
 
-            var data = { category_url: category, type: type };
+            var data = { category: category, type: type };
             var parameters = {
                 dataFilter: data,
                 type: type
