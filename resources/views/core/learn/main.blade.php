@@ -14,7 +14,7 @@
 			@foreach( App\CategoriaCurso::getCategoriesCourse() as $key => $value)
 				<li class="<%- category == '{{ $value }}' ? 'active' : '' %>" >
 					{{--<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter" >
-					<label for="category-{{ $key }}">{{ $value }}</label> --}}
+					<label for="category-{{ $key }}">{{ ucfirst($value) }}</label> --}}
 
 					<a href="<%= Route.route( 'aprende.categoria' , { 'type': type, 'category': '{{ $value }}' }) %>" title="" class="mask-thumb">{{ $value }}</a>
 				</li>

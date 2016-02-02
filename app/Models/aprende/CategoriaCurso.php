@@ -34,7 +34,7 @@ class CategoriaCurso extends Model {
 
         return Cache::rememberForever($cache, function() {
             $query = CategoriaCurso::query();
-            $query->select('codigo_categoria_curso', 'url_categoria_curso');  
+            $query->select('codigo_categoria_curso', 'url_categoria_curso');
             $query->orderby('url_categoria_curso','asc');
             return $query->lists('url_categoria_curso', 'codigo_categoria_curso')->toArray(); 
         });
