@@ -31,7 +31,7 @@ app || (app = {});
             'aprende/:type/:category/:course/contenido': 'getCourseContent',
             'aprende/:type/:category/:course': 'getCourse',
             'aprende/:type/:category': 'getLearnCategory',
-            'aprende(/:type)': 'getLearnMain',
+            'aprende(/)(?*queryString)': 'getLearnMain',
             'blog/:category/:article': 'getArticle',
             'blog(/:category)': 'getBlogMain',
             'marketplace/compras': 'getMarketPlaceBuyer',
@@ -155,7 +155,7 @@ app || (app = {});
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
-            this.on('route:getMarketPlaceMain', this.filterMenu);
+            this.on('route:getMarketPlaceMain route:getLearnMain', this.filterMenu);
         },
 
         /**
@@ -236,7 +236,7 @@ app || (app = {});
         filterMenu : function () {
 
             var section = Backbone.history.fragment.split('?')[0],
-                queries = this.parseQueryString( Backbone.history.location.search.split('?')[1] );
+                queries = this.parseQueryString( Backbone.history.location.search.split('?')[1] );   
 
             var parameters = {
                 'section': section,
@@ -582,20 +582,20 @@ app || (app = {});
         /**
         * Init Main Learn
         */
-        getLearnMain: function (type) {
+        getLearnMain: function (queryString) {
+
+            var queries = this.parseQueryString(queryString);
+
+            var parameters = {
+                dataFilter: queries
+            };
+
             $('#lecture-course').html('');
 
-            var data = {};
-            type || (type = 'cursos');
-            this.courseListView.attributes.type = type
-
-            data.type = type;
-            this.courseListView.attributes.data = data;
-
-            // Render view
+            // Render view courseListView base
+            this.courseListView.parameters = parameters;
             this.courseListView.render();
-            // Fetch data
-            this.courseList.getFirstPage( {reset: true, data: data } );
+            this.courseListView.trigger('getData');
         },
 
         /**
@@ -605,17 +605,20 @@ app || (app = {});
         */
         getLearnCategory: function (type, category) {
 
+
             $('#lecture-course').html('');
 
-            var data = { category: category, type: type };
-            !type || (this.courseListView.attributes.type = type);
+            var data = { category_url: category, type: type };
 
-            this.courseListView.attributes.data = data;
+            var parameters = {
+                dataFilter: data
+            };
+
+            this.courseListView.parameters = parameters;
 
             // Render view
             this.courseListView.render();
-            // Fetch data
-            this.courseList.getFirstPage( {reset: true, data: data } );
+            this.courseListView.trigger('getData');
         },
 
         /**

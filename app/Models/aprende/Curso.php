@@ -117,9 +117,14 @@ class Curso extends Model {
 			}
 		}
 
+		if(Input::has('category_url')) {
+			$category_url = Input::get('category_url');
+ 			$query->whereRaw("trim(lower(url_categoria_curso)) = trim(lower('$category_url'))");		
+ 		}
+
 		if(Input::has('category')) {
 			$category = Input::get('category');
- 			$query->whereRaw("trim(lower(url_categoria_curso)) = trim(lower('$category'))");		
+ 			$query->where('curso.codigo_categoria_curso', Input::get('category'));		
  		}
 
    		$query->orderBy('curso.codigo_curso','desc');

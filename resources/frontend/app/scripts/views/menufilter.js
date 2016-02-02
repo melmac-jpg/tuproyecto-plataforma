@@ -13,6 +13,7 @@ app || (app = {});
 
     	el: '#side-menu-filter',
         templateMarketplace: _.template( ($('#marketplace-sidemenu-filter-tpl').html() || '') ),
+        templateLearn: _.template( ($('#learn-sidemenu-filter-tpl').html() || '') ),
         events: {
            'change .check-filter': 'onChecked',
         },
@@ -36,7 +37,13 @@ app || (app = {});
         */
         render: function(){
 
-            this.switchSection( this.parameters['section'] );
+            if( this.parameters['section'] == 'aprende' || this.parameters['section'] == 'aprende/cursos' || this.parameters['section'] == 'aprende/miscursos'){
+                section = 'aprende'
+            }else{
+                section = this.parameters['section']
+            }
+
+            this.switchSection( section );
 
             return this;
         },
@@ -56,13 +63,15 @@ app || (app = {});
         switchSection: function (section) {
 
         	section || (section = 'default');
-
         	var _this = this;
 
         	toSection = {
         		'marketplace': function () {
         			_this.switchAction('marketplace');
         		},
+                'aprende': function () {
+                    _this.switchAction('aprende');
+                },
         		'default' : function() {
                     //
                 }
@@ -95,6 +104,17 @@ app || (app = {});
                     _.extend(attributes, _this.parameters.dataFilter);
 
                     _this.$el.html( _this.templateMarketplace(attributes) );
+                },
+                'aprende' : function(){
+                    var attributes = {
+                        type : '',
+                        category: ''
+                    };
+
+                    _.extend(attributes, _this.parameters.dataFilter);
+
+                    _this.$el.html( _this.templateLearn(attributes) );
+
                 },
                 'default' : function() {
                     //
