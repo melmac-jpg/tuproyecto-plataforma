@@ -155,7 +155,7 @@ app || (app = {});
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
-            // this.on('route:getMarketPlaceMain', this.filterMenu);
+            this.on('route:getMarketPlaceMain', this.filterMenu);
         },
 
         /**
@@ -757,6 +757,8 @@ app || (app = {});
         */
         getMarketPlaceProduct: function (product) {
 
+            var _this = this;
+
             this.marketPlaceModel = new app.MarketPlaceModel();
             this.marketPlaceModel.idAttribute = 'url_producto';
             this.marketPlaceModel.set( {'url_producto': product}, {'silent':true} );
@@ -767,7 +769,11 @@ app || (app = {});
             }
 
             this.marketPlaceDetailView = new app.MarketPlaceDetailView({ model: this.marketPlaceModel });
-            this.marketPlaceModel.fetch();
+            this.marketPlaceModel.fetch({
+                'success': function (model, resp, opts) {
+                    _this.marketPlaceDetailView.ready();
+                }
+            });
         },
 
         /**

@@ -8,6 +8,11 @@
 // ====================
 form {
 
+	.ui-spinner.error {
+		display: block;
+		background: transparent;
+	}
+
 	input[type="radio"], input[type="checkbox"] {
 
 		&.check-btn {

@@ -254,10 +254,14 @@
 							<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>"  title="<%- nombre_producto %>" />
 						</div>
 
+						<ul id="product-gallery-marketplace" class="mobile-block-grid-3 tablet-block-grid-6 slick-gallery">
+
+						</ul>
+
 						<div>
 							<a href="#" class="show-user-likes-product">
 								<i class="fa fa-lightbulb-o"></i>
-								<span class="data-count data-count-likes"><%= contador_like %></span>
+								<span class="data-count data-count-likes"><%- contador_like %></span>
 							</a>
 							@if (Auth::check())
 								<a href="#" class="data-post-share TPlikelink inst-color-invert" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}">
@@ -441,8 +445,7 @@
 						<div class="row valign-middle">
 							<div class="mobile-3 tablet-1 columns"><em class="text-md light-text">Cantidad: </em></div>
 							<div class="mobile-6 tablet-2 columns">
-								{{-- <input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change" required pattern="greater_than_zero" /> --}}
-								<input type="text" name="unidades" id="quantity-buy" value="0" />
+								<input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change" required pattern="greater_than_zero" />
 							</div>
 							<div class="mobile-3 tablet-9 columns">&nbsp;</div>
 						</div>
