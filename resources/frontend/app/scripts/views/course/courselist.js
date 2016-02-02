@@ -16,28 +16,42 @@ app || (app = {});
         events: {
 
         },
+        parameters: {
+            dataFilter: {},
+            type: 'cursos'
+        }
+        ,
 
         /**
         * Constructor Method
-        */  
-        initialize: function(){
+        */
+        initialize: function(opts){
+
+            // extends parameters
+
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $extend({}, this.parameters, opts.parameters);
+
+
             // Events Listener
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
             this.listenTo( this.collection, 'request', this.loadSpinner );
             this.listenTo( this.collection, 'sync', this.responseServer );
+            this.on('getData', this.getFirstData);
+
         },
 
         /*
         * Render View Element
         */
         render: function () {
-            var attributes = {}, 
+            var attributes = {},
                 _this = this;
 
-            if( _.isObject(this.attributes) && this.attributes.type !== undefined ){
-                attributes.type = this.attributes.type;
-            }
+            attributes.type = this.parameters['type'];
+            attributes.dataFilter = this.parameters['dataFilter'];
+
             this.$el.html( this.template(attributes) );
 
             //Init Attributes
@@ -50,14 +64,34 @@ app || (app = {});
                     className: 'right pagination inner-title-section',
                     collection: _this.collection,
                     attributes: {
-                        data: _this.attributes.data || {}
+                        data: _this.parameters.dataFilter
                     }
                 });
 
                 $(el).html( pagination.render().el );
             });
-            
+
             return this;
+        },
+
+        /**
+        * get reset data
+        * @param dataFilter Object
+        * @param replace Boolean
+        */
+        getFirstData: function  (dataFilter, replace) {
+
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
+
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+
+            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+            this.pageOld = this.collection.state.currentPage;
         },
 
         /**
@@ -66,7 +100,7 @@ app || (app = {});
         */
         addOne: function (courseModel) {
             var view = new app.CourseItemView({
-                model: courseModel, 
+                model: courseModel,
                 attributes: (_.isObject(this.attributes) && this.attributes.type !== undefined) ? {type: this.attributes.type} : {}
             });
             this.$wrapperData.append( view.render().el );
@@ -94,7 +128,7 @@ app || (app = {});
 
             if( !target.length )
                 this.$noResults.fadeIn('fast');
-            
+
             window.Misc.removeSpinner({
                 'wrap': this.$el,
                 'direct': false
