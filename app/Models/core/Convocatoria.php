@@ -51,7 +51,7 @@ class Convocatoria extends Model {
         $query->select('convocatoria.codigo_convocatoria', 'nombre_convocatoria', 'url_convocatoria', 'imagen_convocatoria', 'tipo_convocatoria', 'url_externa_convocatoria');        
         $query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');        
         $query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-        $query->where('convocatoria.codigo_estado', '!=', Estado::getState('removed'));
+        $query->whereIn('convocatoria_institucion.codigo_estado', [Estado::getState('active'), Estado::getState('closed')]);
 
         // Get total posts
         $total_entries = $query->get()->count();

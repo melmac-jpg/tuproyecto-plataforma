@@ -31,11 +31,11 @@ app || (app = {});
             'aprende/:type/:category/:course/contenido': 'getCourseContent',
             'aprende/:type/:category/:course': 'getCourse',
             'aprende/:type/:category': 'getLearnCategory',
-            'aprende(/:type)': 'getLearnMain',
+            'aprende(/:type)(?*queryString)': 'getLearnMain',
             'blog/:category/:article': 'getArticle',
             'blog(/:category)': 'getBlogMain',
             'marketplace/compras': 'getMarketPlaceBuyer',
-            'marketplace/ventas': 'getMarketPlaceSale',            
+            'marketplace/ventas': 'getMarketPlaceSale',
             'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
             'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
             'marketplace/ventas/create': 'getMarketPlaceSeller',
@@ -155,6 +155,7 @@ app || (app = {});
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
+            this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory', this.filterMenu);
         },
 
         /**
@@ -227,6 +228,32 @@ app || (app = {});
         */
         buildBreadcrumb : function () {
             this.breadcrumbModel.fetch( {data: {'path': Backbone.history.fragment}} );
+        },
+
+        /**
+        * get filter menu
+        */
+        filterMenu : function () {
+
+            var section = Backbone.history.fragment.split('?')[0],
+                queries = this.parseQueryString( Backbone.history.location.search.split('?')[1] );
+
+            var parameters = {
+                'section': section,
+                'dataFilter': queries,
+                'params': _.toArray(arguments)
+            };
+
+            // Instance view Filter Menu for marketplace
+            if ( this.menuFilterView instanceof Backbone.View ){
+                this.menuFilterView.stopListening();
+                this.menuFilterView.undelegateEvents();
+            }
+
+            this.menuFilterView = new app.MenuFilterView( {parameters:parameters} );
+
+            // Render view filter menu
+            this.menuFilterView.render();
         },
 
         /*
@@ -556,20 +583,22 @@ app || (app = {});
         /**
         * Init Main Learn
         */
-        getLearnMain: function (type) {
+        getLearnMain: function (type, queryString) {
+
+            type || ( type = 'cursos' );
+
+            var queries = this.parseQueryString(queryString);
+            var parameters = {
+                dataFilter: queries,
+                type: type
+            };
+
             $('#lecture-course').html('');
 
-            var data = {};
-            type || (type = 'cursos');
-            this.courseListView.attributes.type = type
-
-            data.type = type;
-            this.courseListView.attributes.data = data;
-
-            // Render view
+            // Render view courseListView base
+            this.courseListView.parameters = parameters;
             this.courseListView.render();
-            // Fetch data
-            this.courseList.getFirstPage( {reset: true, data: data } );
+            this.courseListView.trigger('getData', {type: type});
         },
 
         /**
@@ -579,17 +608,20 @@ app || (app = {});
         */
         getLearnCategory: function (type, category) {
 
-            $('#lecture-course').html('');
+            type || ( type = 'cursos' );
+
+            // $('#lecture-course').html('');
 
             var data = { category: category, type: type };
-            !type || (this.courseListView.attributes.type = type);
-
-            this.courseListView.attributes.data = data;
+            var parameters = {
+                dataFilter: data,
+                type: type
+            };
 
             // Render view
+            this.courseListView.parameters = parameters;
             this.courseListView.render();
-            // Fetch data
-            this.courseList.getFirstPage( {reset: true, data: data } );
+            this.courseListView.trigger('getData');
         },
 
         /**
@@ -731,6 +763,8 @@ app || (app = {});
         */
         getMarketPlaceProduct: function (product) {
 
+            var _this = this;
+
             this.marketPlaceModel = new app.MarketPlaceModel();
             this.marketPlaceModel.idAttribute = 'url_producto';
             this.marketPlaceModel.set( {'url_producto': product}, {'silent':true} );
@@ -741,7 +775,11 @@ app || (app = {});
             }
 
             this.marketPlaceDetailView = new app.MarketPlaceDetailView({ model: this.marketPlaceModel });
-            this.marketPlaceModel.fetch();
+            this.marketPlaceModel.fetch({
+                'success': function (model, resp, opts) {
+                    _this.marketPlaceDetailView.ready();
+                }
+            });
         },
 
         /**
@@ -810,12 +848,12 @@ app || (app = {});
         * render marketplace base
         * show create form product marketplace
         */
-        getPurchaseOrder: function (queryString) {                
+        getPurchaseOrder: function (queryString) {
             var queries = this.parseQueryString(queryString);
 
             if(!window.Misc.checkSession(false)) {
                 window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.create', queries)) );
-                return;   
+                return;
             }
 
             this.marketPlaceModel = new app.MarketPlaceModel();

@@ -42,6 +42,7 @@ app || (app = {});
 
             $( window ).off("scroll");
             $( window ).on("scroll", this.onLoadMore);
+
         },
 
         /*
@@ -55,9 +56,26 @@ app || (app = {});
             // initialize reference
             this.$postsWrap = this.$('#marketplace-product-list');
             this.$noResults = this.$('.no-results-filter');
+            this.$blockFiltersMenu = $('.wrapper-side-nav');
 
-            if( this.collection.length )
-                this.$noResults.css('display', 'none');
+            // set block filter
+            this.$blockFiltersMenu.each(function(index, el) {
+                var blockFilterMenu = new app.FilterData({
+                    el: el,
+                    collection: _this.collection,
+                    parameters: {
+                        'nameForm': '#form-filters-marketplace',
+                        'callBackFilter': function (newDataFilter) {
+
+                            app.AppRouter.navigate( Route.route('marketplace.index', newDataFilter), {trigger: false, replace: true} );
+                            _this.trigger('getdata', newDataFilter, true);
+                        },
+                        'dataFilter': _.extend({
+
+                        }, _this.parameters.dataFilter)
+                    }
+                });
+            });
         },
 
         /**
@@ -77,6 +95,7 @@ app || (app = {});
             }
 
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+            this.pageOld = this.collection.state.currentPage;
         },
 
         /**
@@ -86,8 +105,8 @@ app || (app = {});
         addOne: function (marketPlaceModel) {
 
            var view = new app.MarketPlaceProductItemView({
-            model: marketPlaceModel,
-            attributes: this.dataFilter
+                model: marketPlaceModel,
+                attributes: this.dataFilter
             });
 
             this.$postsWrap.append( view.render().el );
@@ -118,8 +137,11 @@ app || (app = {});
         */
         responseServer: function ( target, resp, opts ) {
 
-            if( !target.length && !target.attributes)
+            if( target instanceof Backbone.Collection && !target.length ){
                 this.$noResults.fadeIn('fast');
+            }else {
+                this.$noResults.css('display', 'none');
+            }
 
             window.Misc.removeSpinner({
                 'wrap': this.$el,
@@ -152,7 +174,7 @@ app || (app = {});
                 if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
 
                     this.collection.getNextPage({
-                        data: this.dataFilter,
+                        data: _.clone(this.parameters.dataFilter),
                         wait: true,
                         success: function (collection) {
                             _this.pageOld = collection.state.currentPage;

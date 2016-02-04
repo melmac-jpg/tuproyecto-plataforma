@@ -431,6 +431,24 @@ var app = app || {};
                     prevArrow: '<button type="button" class="slick-prev">Previous</button>',
                     nextArrow: '<button type="button" class="slick-next">Next</button>'
                     // pauseOnDotsHover: true
+                },
+                '.slick-gallery': {
+                    dots: false,
+                    slidesToShow: 6,
+                    slidesToScroll: 1,
+                    centerMode: true,
+                    autoplay: false,
+                    autoplaySpeed: 6000,
+                    infinite: false,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '5px',
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>'
+                    // pauseOnDotsHover: true
                 }
             };
 
@@ -554,8 +572,6 @@ var app = app || {};
 
                     if( !$el.parent('[class*="sticky-wrapper"]').length ){
                         $el.sticky( settings );
-
-                        $(document).on('sticky-update', el, function() { console.log('Update::', this); });
                     }
 
                 });
@@ -930,6 +946,7 @@ var app = app || {};
             };
 
             for (var selector in config) {
+
                 $(selector).each(function(index, el) {
                     var $el = $(el);
 

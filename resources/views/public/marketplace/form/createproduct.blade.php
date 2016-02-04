@@ -92,7 +92,7 @@
 					<span class="required-star">*</span>
 					Descripción breve
 				</label>
-				<textarea name="resumen_producto" rows="2" placeholder="Describe tu producto" required data-abide-validator="maxLength" data-maxlen="200"></textarea>
+				<textarea name="resumen_producto" rows="5" placeholder="Describe tu producto" required data-abide-validator="maxLength" data-maxlen="200"></textarea>
 			</div>
 
 			<div class="tablet-6 columns">

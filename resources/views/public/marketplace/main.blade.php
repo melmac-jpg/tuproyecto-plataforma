@@ -3,6 +3,41 @@
 @section('marketplace.content')
 
 {{-- ------------------ MarketPlace Templates JS -------------------- --}}
+	<script type="text/template" id="marketplace-sidemenu-filter-tpl">
+		<a href="#" class="hide-fx-left-btn on">
+			<span class="title-side-nav text-sm">Filtrar Por</span>
+			<i class="side-nav-arrow"></i>
+		</a>
+		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}
+			<ul class="side-nav-slide">
+				<li class="divider"></li>
+				<li> <a href="#" class="clean-filters">limpiar</a> </li>
+				<li class=" <%- type == 'owner' ? 'active' : '' %>" >
+					{{-- <a href="<%- Route.route('marketplace.index', {'type': 'owner' }) %>">Mis productos</a> --}}
+					<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter">
+					<label for="type-owner">Mis productos</label>
+				</li>
+				@foreach( App\CategoriaProducto::getCategories() as $key => $value)
+					<li class="<%- category == '{{ $key }}' ? 'active' : '' %>" >
+						<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter" >
+						<label for="category-{{ $key }}">{{ $value }}</label>
+						{{-- <a href="{{ route('marketplace.index', ['category' => $key], false) }}"></a> --}}
+					</li>
+				@endforeach
+				<li class="divider"></li>
+					<span class="title-side-nav text-sm">Filtrar Por tipo de Producto</span>
+				<li class="divider"></li>
+
+				@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
+					<li>
+						<input type="radio" name="class_product" id="class_product_{{ $key }}" value="{{ $key }}" class="check-filter">
+						<label for="class_product_{{ $key }}">{{ $value }}</label>
+					</li>
+				@endforeach
+			</ul>
+		{!! Form::close() !!}
+	</script>
+
 	{{-- Section Products --}}
 	<script type="text/template" id="marketplace-list-tpl">
 		{{-- marketplace trending --}}
@@ -219,10 +254,14 @@
 							<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>"  title="<%- nombre_producto %>" />
 						</div>
 
+						<ul id="product-gallery-marketplace" class="mobile-block-grid-3 tablet-block-grid-6 slick-gallery">
+
+						</ul>
+
 						<div>
 							<a href="#" class="show-user-likes-product">
 								<i class="fa fa-lightbulb-o"></i>
-								<span class="data-count data-count-likes"><%= contador_like %></span>
+								<span class="data-count data-count-likes"><%- contador_like %></span>
 							</a>
 							@if (Auth::check())
 								<a href="#" class="data-post-share TPlikelink inst-color-invert" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}">
@@ -406,8 +445,7 @@
 						<div class="row valign-middle">
 							<div class="mobile-3 tablet-1 columns"><em class="text-md light-text">Cantidad: </em></div>
 							<div class="mobile-6 tablet-2 columns">
-								<!--<input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change" required pattern="greater_than_zero" />-->
-								<input type="text" name="unidades" id="quantity-buy" value="0" />
+								<input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change" required pattern="greater_than_zero" />
 							</div>
 							<div class="mobile-3 tablet-9 columns">&nbsp;</div>
 						</div>
@@ -619,7 +657,7 @@
 										<li class="has-image">
 											<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>">
 												<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="rounded-img size45">
-											</a>	
+											</a>
 										</li>
 										<li>
 											<ul class="no-bullet">

@@ -15,7 +15,8 @@ app || (app = {});
         events: {
             'change select.change-choice': 'onChoice',
             'change .check-filter': 'onChecked',
-            'keyup .keyup-search': 'onSearchName'
+            'keyup .keyup-search': 'onSearchName',
+            'click .clean-filters': 'onCleanFilters'
         },
         parameters: {
             nameForm: '',
@@ -70,9 +71,15 @@ app || (app = {});
         */
         onChecked: function (e) {
 
-            var $formFilter = $(e.currentTarget).parents('form');
+            var $formFilter = $(e.currentTarget).parents('form'),
+                $check = $(e.target);
+                replaces = {};
 
-            this.filter( $formFilter );
+            console.log( 'form::', $formFilter );    
+
+            replaces[ $check.attr('name') ] = $check.prop('checked');
+
+            this.filter( $formFilter, replaces);
         },
 
         /**
@@ -86,18 +93,45 @@ app || (app = {});
         },
 
         /**
+        * clean data filters
+        */
+        onCleanFilters: function (e){
+
+            e.preventDefault();
+            var $formFilter = $(e.currentTarget).parents('form');
+
+            $formFilter[0].reset();
+
+            this.filter( $formFilter, 'reset' );
+        }
+        ,
+
+        /**
         * filter form data
         * @param Object|jQuery $formFilter
         */
-        filter: function ($formFilter) {
+        filter: function ($formFilter, replaces) {
+
+            replaces || (replaces = {});
 
             var _this = this,
                 data = window.Misc.formToJson( $formFilter );
 
+            // replace data attributes
+            if( _.isObject(replaces) ) {
+                _.each(replaces, function (value, key) {
+                    if( value == false )
+                        data[ key ] = '';
+                });
+            }else if( replaces.toLowerCase() == 'reset' ) {
+                this.parameters.dataFilter = {};
+            }
+
+            // extend dataFilter
             _.extend(this.parameters.dataFilter, data);
 
-
-            if( ({}).hasOwnProperty.call(this.parameters.dataFilter, '_token') ){
+            // delete form token
+            if( ({}).hasOwnProperty.call(this.parameters.dataFilter, '_token') ) {
                 delete this.parameters.dataFilter['_token'];
             }
 
@@ -111,7 +145,6 @@ app || (app = {});
 
 
             $formFilter.find(':submit').addClass('disabled');
-
 
             if( typeof this.parameters.callBackFilter == 'function' ) {
                 this.parameters.callBackFilter.call(null, this.parameters.dataFilter );
