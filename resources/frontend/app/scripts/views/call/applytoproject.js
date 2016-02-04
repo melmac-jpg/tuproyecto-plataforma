@@ -14,8 +14,8 @@ app || (app = {});
         // className: 'call-apply-project',
         template: _.template( ($('#call-apply-project-tpl').html() || '') ),
         events: {
-            'submit #form-call-apply-project': 'onStore'
-            // 'click .show-user-likes': 'onShowUserLikes',
+            'submit #form-call-apply-project': 'onStore',
+            'click .create-project': 'onModal'
         },
 
         /**
@@ -52,6 +52,10 @@ app || (app = {});
                 this.$el.foundation('abide');
 
             return this;
+        },
+
+        onModal: function (){
+            // 
         },
 
         /**
