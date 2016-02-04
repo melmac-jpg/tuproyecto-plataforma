@@ -58,6 +58,7 @@ app || (app = {});
             this.$noResults = this.$('.no-results-filter');
             this.$wrapPagination = this.$('.wrap-pagination');
             this.$wrapperData = this.$('.browse-list-courses');
+            // this.$blockFiltersMenu = $('.wrapper-side-nav');
 
             this.$wrapPagination.each(function(index, el) {
                 var pagination = new app.Paginator({
@@ -70,6 +71,26 @@ app || (app = {});
 
                 $(el).html( pagination.render().el );
             });
+
+
+            // set block filter
+            // this.$blockFiltersMenu.each(function(index, el) {
+            //     var blockFilterMenu = new app.FilterData({
+            //         el: el,
+            //         collection: _this.collection,
+            //         parameters: {
+            //             'nameForm': '#form-filters-learn',
+            //             'callBackFilter': function (newDataFilter) {
+
+            //                 app.AppRouter.navigate( Route.route('aprende.index', newDataFilter), {trigger: false, replace: true} );
+            //                 _this.trigger('getdata', newDataFilter, true);
+            //             },
+            //             'dataFilter': _.extend({
+
+            //             }, _this.parameters.dataFilter)
+            //         }
+            //     });
+            // });
 
             return this;
         },
