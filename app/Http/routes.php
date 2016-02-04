@@ -247,16 +247,7 @@ Route::resource('proyecto', 'ProyectoController', ['only' => ['index','store','u
 Route::group(array('prefix' => 'convocatoria'), function()
 {
 	/*
-	| Prefix Calls Teams
-	*/
-	Route::group(array('prefix' => 'grupo'), function()
-	{
-		Route::get('equipos', array('as' => 'convocatoria.grupo.equipos', 'uses' => 'FaseGrupoController@getTeams'));
-	});
-	Route::resource('grupo', 'FaseGrupoController', ['only' => ['index','store']]);
-
-	/*
-	| Prefix Calls Teams
+	| Prefix Calls Project
 	*/
 	Route::group(array('prefix' => 'proyecto'), function()
 	{

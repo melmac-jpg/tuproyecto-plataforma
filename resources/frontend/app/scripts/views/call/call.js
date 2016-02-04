@@ -25,7 +25,6 @@ app || (app = {});
             // Init Attributes
             this.stageUserModel = new app.CallStageUserModel();
             this.stageProjectModel = new app.CallStageProjectModel();
-            this.stageTeamModel = new app.CallStageTeamModel();
             this.$modalBase = $('#modal-base-tp');
             this.$modalBase.find('.content-modal').addClass('reset-content');
             this.projectEditView = app.AppRouter.projectEditView;
@@ -110,16 +109,6 @@ app || (app = {});
                         _this.$modalBase.find('.content-modal').html( applyToUser.render().el );
                         applyToUser.ready()
 
-                        _this.$modalBase.foundation('reveal', 'open');
-                    },
-
-                    3 : function() {
-                        var applyToTeam = new app.ApplyToTeamView( {model: _this.stageTeamModel} );
-                        applyToTeam.codigo_convocatoria = _this.model.get('codigo_convocatoria');
-                        
-                        _this.$modalBase.find('.content-modal').html( applyToTeam.render().el );
-                        applyToTeam.ready();
-                        
                         _this.$modalBase.foundation('reveal', 'open');
                     },
 

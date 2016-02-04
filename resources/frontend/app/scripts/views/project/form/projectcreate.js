@@ -42,6 +42,8 @@ app || (app = {});
         render: function(){
             //Init Attributes
             this.projectEditView = app.AppRouter.projectEditView;
+
+
             
             return this;
         },

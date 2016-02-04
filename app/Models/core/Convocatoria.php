@@ -108,7 +108,7 @@ class Convocatoria extends Model {
         $object->documentos = $documents;
 
         // Open call
-        $object->opened = false;
+        $object->opened = true;
         // Fase register
         $fase = Fase::where('codigo_convocatoria', $call->codigo_convocatoria)
             ->where('codigo_estado', Estado::getState('active'))->where('fase_registro', true)
@@ -160,20 +160,6 @@ class Convocatoria extends Model {
                             ->where('registro_fase_usuario.codigo_usuario', Auth::user()->codigo_usuario)
                             ->first();
                     if($fase instanceof RegistroFaseUsuario){     
-                        $object->registered = true;
-                        $object->requirements = Convocatoria::validateRequirements($object->codigo_orientacion_convocatoria, $fase->codigo_fase, $call->codigo_convocatoria);
-                    }
-                break;
-                
-                // Case 3 (Teams)
-                case OrientacionConvocatoria::getOrientation('team'):
-                    $fase = RegistroFaseGrupo::join('core.fase', 'registro_fase_grupo.codigo_fase', '=', 'fase.codigo_fase')
-                            ->join('core.grupo', 'registro_fase_grupo.codigo_grupo', '=', 'grupo.codigo_grupo')
-                            ->where('fase.codigo_convocatoria', $call->codigo_convocatoria)
-                            ->where('registro_fase_grupo.codigo_estado', Estado::getState('active'))
-                            ->where('grupo.codigo_usuario', Auth::user()->codigo_usuario)
-                            ->first();
-                    if($fase instanceof RegistroFaseGrupo){     
                         $object->registered = true;
                         $object->requirements = Convocatoria::validateRequirements($object->codigo_orientacion_convocatoria, $fase->codigo_fase, $call->codigo_convocatoria);
                     }
@@ -259,7 +245,7 @@ class Convocatoria extends Model {
                                 $data->name = sprintf('%s - %s (%s)', $requirement->nombre_requisito_convocatoria, $source->nombre_encuesta, $project->nombre_proyecto);
                                 if(!$survey instanceof ProyectoEncuesta){
                                     $data->msg = Lang::get('validation.survey');
-                                    $data->redirect = 'http://red.'.Institucion::getDomainIntegrateHost().'/surveys/'.$requirement->codigo_registro_modulo.'?u='.Auth::user()->codigo_usuario.'&p='.$project->codigo_proyecto;                                     
+                                    $data->redirect = '#';                                     
                                     $data->success = false;
                                     // Global validation requirements
                                     $response->success = false;
@@ -289,7 +275,7 @@ class Convocatoria extends Model {
                             $data->name = sprintf('%s - %s', $requirement->nombre_requisito_convocatoria, $source->nombre_encuesta);  
                             if(!$survey instanceof UsuarioEncuesta){
                                 $data->msg = Lang::get('validation.survey');     
-                                $data->redirect = 'http://red.'.Institucion::getDomainIntegrateHost().'/redirectintegrate?codigo_usuario='.Auth::user()->codigo_usuario.'&action_integrate='.$requirement->codigo_registro_modulo.'/'.Auth::user()->codigo_usuario.'/0/0/showSurvey'; 
+                                $data->redirect = '#'; 
                                 $data->success = false;
                                 // Global validation requirements
                                 $response->success = false;
@@ -300,7 +286,7 @@ class Convocatoria extends Model {
                         case Modulo::getModule('users'):
                             $user = ObligatorioUsuario::validate(Auth::user()->codigo_usuario, $codigo_fase);
                             if(!$user->success){
-                                $data->redirect = 'http://red.'.Institucion::getDomainIntegrateHost().'/redirectintegrate?codigo_usuario='.Auth::user()->codigo_usuario.'&action_integrate=editarperfil'; 
+                                $data->redirect = '#'; 
                                 $data->msg = $user->errors;
                                 $data->success = false;
                                 // Global validation requirements
@@ -312,15 +298,6 @@ class Convocatoria extends Model {
                     $datas[] = $data;
                 }
             break;
-
-            // Case 3 (Teams)
-            case OrientacionConvocatoria::getOrientation('team'):
-                $teams = RegistroFaseGrupo::join('core.fase', 'registro_fase_grupo.codigo_fase', '=', 'fase.codigo_fase')
-                        ->join('core.grupo', 'registro_fase_grupo.codigo_grupo', '=', 'grupo.codigo_grupo')
-                        ->where('fase.codigo_convocatoria', $codigo_convocatoria)
-                        ->where('registro_fase_grupo.codigo_estado', Estado::getState('active'))
-                        ->where('grupo.codigo_usuario', Auth::user()->codigo_usuario)
-                        ->get();
                     
                 foreach ($requirements as $requirement) {
                     switch ($requirement->codigo_modulo) {
@@ -332,7 +309,7 @@ class Convocatoria extends Model {
 
                             $user = ObligatorioUsuario::validate(Auth::user()->codigo_usuario, $codigo_fase);
                             if(!$user->success){
-                                $data->redirect = 'http://red.'.Institucion::getDomainIntegrateHost().'/redirectintegrate?codigo_usuario='.Auth::user()->codigo_usuario.'&action_integrate=editarperfil'; 
+                                $data->redirect = '#'; 
                                 $data->msg = $user->errors;
                                 $data->success = false;
                                 // Global validation requirements
@@ -340,52 +317,7 @@ class Convocatoria extends Model {
                             }
                             $datas[] = $data;
                         break;
-
-                        // Teams
-                        case Modulo::getModule('teams'):
-                            foreach ($teams as $team) {
-                                $data = new \stdClass();
-                                $data->success = true;
-
-                                $group = ObligatorioGrupo::validate($team->codigo_grupo, $codigo_fase);
-                                $data->name = sprintf('%s (%s)', $requirement->nombre_requisito_convocatoria, $team->nombre_grupo);
-                                
-                                if(!$group->success){
-                                    $data->redirect = 'http://red.'.Institucion::getDomainIntegrateHost().'/redirectintegrate?codigo_usuario='.Auth::user()->codigo_usuario.'&action_integrate=u/'.Auth::user()->codigo_usuario.'/'.Auth::user()->nickname_usuario; 
-                                    $data->msg = $group->errors;
-                                    $data->success = false;
-                                    // Global validation requirements
-                                    $response->success = false;
-                                }
-                                $datas[] = $data;
-                            }
-                        break;
-
-                        // Survey
-                        case Modulo::getModule('surveys'): 
-                            foreach ($teams as $team) {
-                                $data = new \stdClass();
-                                $data->success = true;
-
-                                $survey = GrupoEncuesta::where('codigo_grupo', '=', $team->codigo_grupo)
-                                    ->where('codigo_encuesta','=', $requirement->codigo_registro_modulo)->where('codigo_estado', Estado::getState('complete'))
-                                    ->first(); 
-
-                                $source = Encuesta::find($requirement->codigo_registro_modulo);
-                                $data->name = sprintf('%s - %s (%s)', $requirement->nombre_requisito_convocatoria, $source->nombre_encuesta, $team->nombre_grupo);
-
-                                if(!$survey instanceof GrupoEncuesta){
-                                    $data->msg = Lang::get('validation.survey');     
-                                    $data->redirect = 'http://red.'.Institucion::getDomainIntegrateHost().'/redirectintegrate?codigo_usuario='.Auth::user()->codigo_usuario.'&action_integrate='.$requirement->codigo_registro_modulo.'/'.Auth::user()->codigo_usuario.'/0/'.$team->codigo_grupo.'/showSurvey'; 
-                                    $data->success = false;
-                                    // Global validation requirements
-                                    $response->success = false;
-                                }
-                                $datas[] = $data;
-                            }
-                        break;
                     }
-
                 }
             break;
         }
