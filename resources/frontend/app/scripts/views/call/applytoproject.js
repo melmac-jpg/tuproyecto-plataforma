@@ -23,6 +23,8 @@ app || (app = {});
         */
         initialize: function(){
             //Init Attributes
+
+            this.$modalCreateProject = $('#modal-create-project');
             this.configAlert = {
                 'wrapper': '#modal-base-tp',
                 'closeTime': 7000,
@@ -55,7 +57,9 @@ app || (app = {});
         },
 
         onModal: function (){
-            // 
+
+            this.$modalCreateProject.find('#form-create-project').attr('data-type', 'call');
+            this.$modalCreateProject.foundation('reveal', 'open');
         },
 
         /**

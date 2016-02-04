@@ -247,7 +247,7 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns">
-					<a href="#" class="create-project" data-reveal-id="modal-create-project">
+					<a href="#" class="create-project">
 						<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
 							<i class="mdi mdi-clipboard-text"></i>
 						</span>

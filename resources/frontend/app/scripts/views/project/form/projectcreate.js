@@ -42,8 +42,6 @@ app || (app = {});
         render: function(){
             //Init Attributes
             this.projectEditView = app.AppRouter.projectEditView;
-
-
             
             return this;
         },
@@ -104,28 +102,28 @@ app || (app = {});
             window.Misc.removeSpinner({
                 'wrap': this.$el,
                 'direct': false,
-                'callback': (function (conf, re, $formReset) {
+                'callback': (function (conf, re, _this, $formReset) {
                     return function () {
                         $formReset.find(':submit').removeClass('disabled');
 
                         if( re.success !== undefined ){
                             if( re.success ){
-
                                 $formReset[0].reset();
                                 $formReset.find('.chosen-select')
                                           .trigger("chosen:updated");
+                                if($formReset.data('type')){
+                                    console.log( 'la locura' );
+                                }else{
+                                    _this.projectEditView.model.set(_this.model.toJSON(), {silent:true});
+                                    _this.projectEditView.render();
+                                }
                             }else{
                                 window.Misc.showAlertBox( conf );
                             }
                         }
                     };
-                })(this.configAlert, resp, this.$formCreate)
+                })(this.configAlert, resp, this, this.$formCreate)
             });
-
-            if( resp.success ){
-                this.projectEditView.model.set(this.model.toJSON(), {silent:true});
-                this.projectEditView.render();
-            }
         }
     });
     

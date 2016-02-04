@@ -108,7 +108,7 @@ class Convocatoria extends Model {
         $object->documentos = $documents;
 
         // Open call
-        $object->opened = true;
+        $object->opened = false;
         // Fase register
         $fase = Fase::where('codigo_convocatoria', $call->codigo_convocatoria)
             ->where('codigo_estado', Estado::getState('active'))->where('fase_registro', true)
@@ -296,28 +296,6 @@ class Convocatoria extends Model {
                     }
 
                     $datas[] = $data;
-                }
-            break;
-                    
-                foreach ($requirements as $requirement) {
-                    switch ($requirement->codigo_modulo) {
-                        // User
-                        case Modulo::getModule('users'):
-                            $data = new \stdClass();
-                            $data->name = $requirement->nombre_requisito_convocatoria;
-                            $data->success = true;
-
-                            $user = ObligatorioUsuario::validate(Auth::user()->codigo_usuario, $codigo_fase);
-                            if(!$user->success){
-                                $data->redirect = '#'; 
-                                $data->msg = $user->errors;
-                                $data->success = false;
-                                // Global validation requirements
-                                $response->success = false;
-                            }
-                            $datas[] = $data;
-                        break;
-                    }
                 }
             break;
         }
