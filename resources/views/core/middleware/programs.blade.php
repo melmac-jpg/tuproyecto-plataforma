@@ -32,18 +32,6 @@
 						</div>
 					</div>
 
-					<ul class="nav-interactive tabs-sub-nav" data-tab>
-						<li class="tab-title active">
-							<a href="#wrapper-posts-discussion">Discusiones</a>
-						</li>
-						<li class="tab-title">
-							<a href="#side-course-students">Estudiantes</i></a>
-						</li>
-						<li class="tab-title">
-							<a href="#side-course-developer">Desarrolladores</a>
-						</li>
-					</ul>
-
 					<div class="row">
 						<div class="small-12 columns">
 							<div class="tabs-content">

@@ -252,7 +252,7 @@ Route::group(array('prefix' => 'convocatoria'), function()
 	Route::group(array('prefix' => 'proyecto'), function()
 	{
 		Route::get('proyectos', ['as' => 'convocatoria.proyecto.proyectos', 'uses' => 'FaseProyectoController@getProjects']);
-		Route::get('aplicar/{proyecto}/{convocatoria}/{fase}', ['as' => 'convocatoria.proyecto.aplicar', 'uses' => 'FaseProyectoController@apply']);
+		Route::get('aplicar/{convocatoria}/{fase}/{proyecto}', ['as' => 'convocatoria.proyecto.aplicar', 'uses' => 'FaseProyectoController@apply']);
 	});
 	Route::resource('proyecto', 'FaseProyectoController', ['only' => ['index','store']]);
 

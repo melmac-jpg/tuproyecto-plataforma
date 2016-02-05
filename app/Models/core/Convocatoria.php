@@ -71,19 +71,22 @@ class Convocatoria extends Model {
             // Registro fase
             $query->leftJoin('core.registro_fase', function($join) {
                $join->on('fase.codigo_fase', '=', 'registro_fase.codigo_fase')
-                    ->where('registro_fase.codigo_usuario', '=', Auth::user()->codigo_usuario)
-                    ->where('registro_fase.codigo_estado', '=', Estado::getState('pending'));
+                    ->where('registro_fase.codigo_usuario', '=', Auth::user()->codigo_usuario);
             });
             // Registro fase usuario
             $query->leftJoin('core.registro_fase_usuario', function($join) {
                $join->on('fase.codigo_fase', '=', 'registro_fase_usuario.codigo_fase')
-                    ->where('registro_fase_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario)
-                    ->where('registro_fase_usuario.codigo_estado', '=', Estado::getState('pending'));
+                    ->where('registro_fase_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario);
             });
             $query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
             $query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('internal'));
             $query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
             $query->whereIn('convocatoria_institucion.codigo_estado', [Estado::getState('active'), Estado::getState('closed')]);
+
+            $query->where(function ($query) {
+                $query->where('registro_fase.codigo_estado', '=', Estado::getState('pending'))
+                      ->orWhere('registro_fase_usuario.codigo_estado', '=', Estado::getState('pending'));
+            });
 
             $query->whereRaw('CURRENT_DATE between fase.fecha_inicio_fase and fase.fecha_fin_fase');
             $query->where('fase.fase_registro', '=', 'true');

@@ -50,7 +50,7 @@ class Programs
     {       
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
             $program = Convocatoria::applySteps();
-            if($program->count()) {
+            if($program instanceof Convocatoria) {
                 switch ($program->codigo_orientacion_convocatoria) {
                     case OrientacionConvocatoria::getOrientation('project'):
                             return redirect()->route('convocatoria.proyecto.aplicar', ['convocatoria' => TuProyecto::encryptSrcParams([$program->codigo_convocatoria]), 'fase' => TuProyecto::encryptSrcParams([$program->codigo_fase]), 'proyecto' => TuProyecto::encryptSrcParams([$program->codigo_proyecto])]);
