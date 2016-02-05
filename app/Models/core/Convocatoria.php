@@ -8,6 +8,8 @@ use App\Models;
 
 use Input, Auth, Lang, URL;
 
+use TuProyecto;
+
 class Convocatoria extends Model {
 
     /**
@@ -63,7 +65,7 @@ class Convocatoria extends Model {
         if(count($data) > 0) {
             foreach ($data as $call) {
                 $convocatoria = new \stdClass();
-                $convocatoria->codigo_convocatoria = $call->codigo_convocatoria;
+                $convocatoria->codigo_convocatoria = TuProyecto::encryptSrcParams([$call->codigo_convocatoria]);
                 $convocatoria->nombre_convocatoria = $call->nombre_convocatoria;
                 $convocatoria->url_convocatoria = $call->url_convocatoria;
                 $convocatoria->imagen_convocatoria = $call->imagen_convocatoria;
@@ -85,7 +87,7 @@ class Convocatoria extends Model {
     public static function buildCall($call)
     {
         $object = new \stdClass();
-        $object->codigo_convocatoria = $call->codigo_convocatoria;
+        $object->codigo_convocatoria = TuProyecto::encryptSrcParams([$call->codigo_convocatoria]);
         $object->nombre_convocatoria = $call->nombre_convocatoria;
         $object->imagen_convocatoria = $call->imagen_convocatoria;
         $object->descripcion_convocatoria = $call->descripcion_convocatoria;
