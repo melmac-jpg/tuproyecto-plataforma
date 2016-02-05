@@ -255,18 +255,25 @@
 						</div>
 
 						<ul id="product-gallery-marketplace" class="mobile-block-grid-3 tablet-block-grid-6 slick-gallery">
-
+							{{-- Render gallery --}}
 						</ul>
 
-						<div>
-							<a href="#" class="show-user-likes-product">
-								<i class="fa fa-lightbulb-o"></i>
-								<span class="data-count data-count-likes"><%- contador_like %></span>
-							</a>
-							@if (Auth::check())
-								<a href="#" class="data-post-share TPlikelink inst-color-invert" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}">
-									{{  Lang::get('like.like') }}
-								</a>
+						<div class="text-right">
+							@if ( Auth::check() )
+								<ul id="drop-liked-product" class="post-social-shared product-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+									<li>
+										<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+									</li>
+								</ul>
+
+								<ul class="social-box-icons">
+									<li>
+										<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-product" aria-controls="drop-liked-product" data-options="align:top;is_hover:true;hover_timeout:500">
+											<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
+											<span class="data-count-likes text-md"><%- contador_like %></span>
+										</a>
+									</li>
+								</ul>
 							@endif
 						</div>
 					</div>
@@ -885,7 +892,7 @@
 
 		{{-- Product attachement item --}}
 		<script type="text/template" id="product-attachment-item-tpl">
-			<div class="product-gallery-image image-area-drop" data-gallery-img="g-img-<%- codigo_adjunto %>">
+			<div class="product-gallery-image image-area-drop light-preview-image" data-gallery-img="g-img-<%- codigo_adjunto %>" data-lightbox="<%- direccion_adjunto ? direccion_adjunto : '{{ config('tuproyecto.no_image') }}' %>">
 				<img src="<%- direccion_adjunto ? direccion_adjunto : '{{ config('tuproyecto.no_image') }}' %>" alt="">
 				<a href="#" class="change-image-gallery" data-gallery-img="g-img-<%- codigo_adjunto %>"><i class="mdi mdi-plus"></i></a>
 				<input type="hidden" name="images_gallery" class="img_gallery" value="<%- direccion_adjunto %>">
