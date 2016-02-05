@@ -11,7 +11,7 @@
 			<span class="light-text text-md">Cantidad: </span><span class="dark-text text-lg">{{{ $_product_unit }}}</span>
 		<br>
 			<span class="dark-text text-lg">$ {{{ $_total_value_purchase }}}</span>
-			<span class="dark-text text-lg">{{{ $_total_value_points }}} <em class="light-text">puntos</em></span>
+			{{-- <span class="dark-text text-lg">{{{ $_total_value_points }}} <em class="light-text">puntos</em></span> --}}
 		<br>
 		<h3 class="clean-header sky-blue-text">Pago</h3>
 		<span class="dark-text text-lg">{{{ $_payment }}}</span>
