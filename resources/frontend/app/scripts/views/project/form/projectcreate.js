@@ -22,6 +22,8 @@ app || (app = {});
         initialize: function () {
             //Init Attributes
             // this.projectEditView = new app.ProjectEditView( {model:this.model} );
+
+            this.stageProjectModel = new app.CallStageProjectModel();
             this.$formCreate = this.$('#form-create-project');
             this.configAlert = {
                 'wrapper': this.$formCreate,
@@ -34,6 +36,7 @@ app || (app = {});
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
+            this.listenTo( this.stageProjectModel, 'sync', this.responseServerProject );
         },
 
         /*
@@ -66,6 +69,50 @@ app || (app = {});
         loadSpinner: function (model, xhr, opts) {
             
             window.Misc.setSpinner( this.$el );
+        },
+
+        /**
+        * response call stage Project of the server
+        */
+        responseServerProject: function ( model, resp, opts ) {
+            // response success or error
+
+            var text = resp.success ? '' : resp.errors,
+                type = resp.success ? 'success' : 'alert';
+
+            if( _.isObject( resp.errors ) ){
+
+                var listError = '<ul>';
+
+                $.each(resp.errors, function(field, item) {
+                     listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+
+                text = listError;
+            }
+             
+            var config = {
+                'text': text,
+                'type': type
+            };
+            _.extend( this.configAlert, config );
+
+            //complete proccess
+            window.Misc.removeSpinner({
+                'wrap': this.$el,
+                'direct': false,
+                'callback': (function (conf, re, _this) {
+                    return function () {
+                        if( re.success ){
+                           window.location.reload();
+
+                        }else{
+                            window.Misc.showAlertBox( conf );
+                        }
+                    }
+                })(this.configAlert, resp, this)
+            });
         },
 
         /**
@@ -112,7 +159,8 @@ app || (app = {});
                                 $formReset.find('.chosen-select')
                                           .trigger("chosen:updated");
                                 if($formReset.data('type')){
-                                    console.log( 'la locura' );
+                                    var data = { 'codigo_convocatoria': $formReset.data('call'), 'codigo_proyecto': re.codigo_proyecto }
+                                    _this.stageProjectModel.save( data, {patch: true, wait:true} );
                                 }else{
                                     _this.projectEditView.model.set(_this.model.toJSON(), {silent:true});
                                     _this.projectEditView.render();

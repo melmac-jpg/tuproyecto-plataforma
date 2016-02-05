@@ -78,6 +78,9 @@ app || (app = {});
             this.verifyAccount = new app.VerifyAccountView( );
             this.verifyProfile = new app.VerifyProfileView( {model: this.userModel} );
 
+            this.applyProgramsView = new app.ApplyProgramsView();
+             $(document).foundation('tab', 'reflow');
+
             this.eventModel = new app.EventModel();
             this.eventModal = new app.EventModalView( {model: this.eventModel} );
             $('#main-wrap').prepend( this.eventModal.render().el );

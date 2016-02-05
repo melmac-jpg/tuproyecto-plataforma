@@ -6,7 +6,9 @@ use App\Http\Requests;
 
 use App\Http\Controllers\Controller;
 
-use Request, View, Response, App, Lang, Log, DB, Input, Auth, TuProyecto;
+use TuProyecto;
+
+use Request, View, Response, App, Lang, Log, DB, Input, Auth;
 
 use App\RegistroFase, App\Convocatoria, App\Estado, App\Fase, App\Modulo, App\Encuesta, App\ProyectoEncuesta, App\Proyecto, App\RequisitoFase, App\OrientacionConvocatoria;
 
@@ -57,7 +59,13 @@ class FaseProyectoController extends Controller {
 					App::abort(404);
 				}
 
-				$call = Convocatoria::find(Input::get('codigo_convocatoria'));
+				// Decrypt src-params
+				list($codigo_convocatoria) = TuProyecto::decryptSrcParams(Input::get('codigo_convocatoria'));
+				if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
+					App::abort(403);
+				}
+
+				$call = Convocatoria::find($codigo_convocatoria);
 				if(!$call instanceof Convocatoria) {
 					App::abort(404);
 				}

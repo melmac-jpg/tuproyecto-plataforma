@@ -234,9 +234,16 @@
 		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) !!}
 			<div class="row">
 				<div class="small-12 medium-8 medium-centered columns">
-					<select name="codigo_proyecto" class="chosen-select" data-chosenopts="{'url':'{{ URL::route('convocatoria.proyecto.proyectos') }}','type':'setitems','data':{'codigo_convocatoria':'<%- codigo_convocatoria %>'} }" data-placeholder="Proyectos" required>
+					<!--<select name="codigo_proyecto" class="chosen-select" data-chosenopts="{'url':'{{ URL::route('convocatoria.proyecto.proyectos') }}','type':'setitems','data':{'codigo_convocatoria':'<%- codigo_convocatoria %>'} }" data-placeholder="Proyectos" required>
 						<option value=""></option>
-					</select>
+					</select>-->
+					{!! Form::select('codigo_proyecto', ['' => Lang::get('app.default.select')] + App\Proyecto::getProyectsUser(), '',
+						array(
+							'class' => 'chosen-select',
+							'required' => 'required',
+							'data-placeholder' => 'Elige un proyecto.'
+						))
+					!!}
 				</div>
 			</div>
 
@@ -246,10 +253,15 @@
 				</div>
 			</div>
 			<div class="row">
-				<div class="small-12 columns">
-					<a href="#" class="create-project">
+				<div class="small-12 medium-3 medium-centered columns">
+					<a href="#" id="project" class="create-form">
 						<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
 							<i class="mdi mdi-clipboard-text"></i>
+						</span>
+					</a>
+					<a href="#" id="company" class="create-form">
+						<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
+							<i class="mdi mdi-briefcase"></i>
 						</span>
 					</a>
 				</div>
