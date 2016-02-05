@@ -22,6 +22,7 @@ app || (app = {});
         initialize: function () {
 
             //Init Attributes
+            this.stageProjectModel = new app.CallStageProjectModel();
             this.$formCreate = this.$('#form-create-company');
             this.configAlert = {
                 'wrapper': this.$formCreate,
@@ -34,6 +35,7 @@ app || (app = {});
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
+            this.listenTo( this.stageProjectModel, 'sync', this.responseServerCompany );
         },
 
         /*
@@ -66,6 +68,50 @@ app || (app = {});
         loadSpinner: function (model, xhr, opts) {
             
             window.Misc.setSpinner( this.$el );
+        },
+
+        /**
+        * response call stage Company of the server
+        */
+        responseServerCompany: function ( model, resp, opts ) {
+            // response success or error
+
+            var text = resp.success ? '' : resp.errors,
+                type = resp.success ? 'success' : 'alert';
+
+            if( _.isObject( resp.errors ) ){
+
+                var listError = '<ul>';
+
+                $.each(resp.errors, function(field, item) {
+                     listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+
+                text = listError;
+            }
+             
+            var config = {
+                'text': text,
+                'type': type
+            };
+            _.extend( this.configAlert, config );
+
+            //complete proccess
+            window.Misc.removeSpinner({
+                'wrap': this.$el,
+                'direct': false,
+                'callback': (function (conf, re, _this) {
+                    return function () {
+                        if( re.success ){
+                           window.location.reload();
+
+                        }else{
+                            window.Misc.showAlertBox( conf );
+                        }
+                    }
+                })(this.configAlert, resp, this)
+            });
         },
 
         /**
@@ -102,7 +148,7 @@ app || (app = {});
             window.Misc.removeSpinner({
                 'wrap': this.$el,
                 'direct': false,
-                'callback': (function (conf, re, $formReset) {
+                'callback': (function (conf, re, _this, $formReset) {
                     return function () {
                         $formReset.find(':submit').removeClass('disabled');
 
@@ -112,18 +158,22 @@ app || (app = {});
                                 $formReset[0].reset();
                                 $formReset.find('.chosen-select')
                                           .trigger("chosen:updated");
+
+                                if($formReset.data('type')){
+                                    var data = { 'codigo_convocatoria': $formReset.data('call'), 'codigo_proyecto': re.codigo_proyecto }
+                                    _this.stageProjectModel.save( data, {patch: true, wait:true} );
+                                    // window.location.reload();
+                                }else{
+                                    _this.companyEditView.model.set(_this.model.toJSON(), {silent:true});
+                                    _this.companyEditView.render();
+                                }          
                             }else{
                                 window.Misc.showAlertBox( conf );
                             }
                         }
                     };
-                })(this.configAlert, resp, this.$formCreate)
+                })(this.configAlert, resp, this, this.$formCreate)
             });
-
-            if( resp.success ){
-                this.companyEditView.model.set(this.model.toJSON(), {silent:true});
-                this.companyEditView.render();
-            }
         }
     });
     
