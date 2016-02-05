@@ -209,7 +209,7 @@ class FaseProyectoController extends Controller {
 			abort(404);
 		}
 
-		if($program->codigo_orientacion_convocatoria == OrientacionConvocatoria::getOrientation('project')){
+		if($program->codigo_orientacion_convocatoria == OrientacionConvocatoria::getOrientation('project')) {
 			// Decrypt codigo_proyecto
 	        list($codigo_proyecto) = TuProyecto::decryptSrcParams($codigo_proyecto);
 	        if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {

@@ -54,7 +54,7 @@ class Requirements
                     switch ($requirement->codigo_modulo) {
                         case Modulo::getModule('surveys'):
                             return redirect()->route('step.encuesta.show', ['encuesta' => sprintf('survey-%s', $requirement->codigo_recurso_modulo)]);
-                            break;
+                        break;
                     }
                 }
             }
