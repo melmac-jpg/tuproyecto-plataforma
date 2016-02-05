@@ -4,41 +4,6 @@
 %marketplace-createproduct {
 
 	#new-product-content {
-
-		.image-area-drop {
-			position: relative;
-
-			> a {
-				position: absolute;
-				top: 0px;
-				left: 0px;
-				width: 100%;
-				height: 100%;
-				background-color: transparentize($black, .4);
-				color: $white;
-				font-size: rem-calc(38);
-				text-align: center;
-				@include opacity(0);
-				@include transition( all 0.2s linear );
-
-				> i {
-					position: absolute;
-					top: 50%;
-					left: 50%;
-					margin: {
-						top: -0.5em;
-						left: -0.5em;
-					}
-				}
-			}
-
-			&:hover, &:focus {
-				a {
-					@include opacity(1);
-				}
-			}
-		}
-
 		// images gallery list
 		#product-gallery-edit {
 			@include redefine-padding-gb( rem-calc(0 6 8) );

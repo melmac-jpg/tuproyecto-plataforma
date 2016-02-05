@@ -868,7 +868,7 @@ ul.post-social-shared {
 // Styles for social icon
 // ----------------------
 ul.social-box-icons {
-	list-style: none none outside;
+	list-style: outside none none;
 	margin: 0;
 
 	> li {
@@ -923,6 +923,43 @@ ul.social-box-icons {
 
 			&.radius { @include radius; }
       &.round  { @include radius($global-rounded); }
+		}
+
+		.button, button {
+			@include button-style($bg:$white, $bg-hover: $white, $border-color: scale-color($white, $lightness: -5%));
+			color: $sky-blue;
+
+			&:hover {
+				@include box-shadow( 2px 2px 10px $base !important );
+				color: $sky-blue;
+			}
+			&:focus {
+				color: $sky-blue;
+			}
+		}
+
+		// styles for button like
+		.TPlikelink {
+			font-size: rem-calc(18);
+
+			.data-count-likes {
+				font-size: rem-calc(12);
+			}
+
+			i {
+				@extend .#{$mdi-css-prefix};
+				&:before {
+					content: mdi('thumb-up-outline');
+				}
+			}
+
+			&.ilike {
+				i {
+					&:before {
+						content: mdi('thumb-up');
+					}
+				}
+			}
 		}
 	}
 }

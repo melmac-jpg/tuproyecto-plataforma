@@ -19,6 +19,9 @@
 				height: rem-calc(335);
 				max-height: rem-calc(335);
 				overflow: hidden;
+				margin: {
+					bottom: rem-calc(12);
+				}
 
 				img {
 					position: absolute;
@@ -69,6 +72,17 @@
 		.content-state-product {
 			margin: {
 				bottom: rem-calc(25);
+			}
+		}
+
+		// product gallery image
+		ul#product-gallery-marketplace {
+			margin: {
+				bottom: rem-calc(12);
+			}
+
+			.product-gallery-image {
+				padding: rem-calc(0 5);
 			}
 		}
 	}

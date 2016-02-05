@@ -18,7 +18,7 @@ app || (app = {});
         templateDescription: _.template( ($('#info-description-product-tpl').html() || '') ),
         events: {
             'submit #form-buy-product': 'onBuyProduct',
-            'click .show-user-likes-product': 'onShowUserLikes'
+            'click .product-shared-list .show-user-likes': 'onShowUserLikes'
         },
 
         /**
@@ -68,9 +68,6 @@ app || (app = {});
             var attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );
-            this.$('#product-infobasic-container').html( this.templateTopDetail(attributes) );
-            this.$('#product-infoclasification-container').html( this.templateClassification(attributes) );
-            this.$('#product-infodescription-container').html( this.templateDescription(attributes) );
 
             // Initialize attributes
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
@@ -85,6 +82,9 @@ app || (app = {});
                 // Overwrite id attribute of the model
                 this.model.idAttribute = 'codigo_producto';
                 this.model.set( {'codigo_producto': this.model.get('codigo_producto')}, {'silent':true} );
+
+                // reference to views
+                this.referenceViews();
             }
         },
 
@@ -110,14 +110,10 @@ app || (app = {});
 
             var _this = this;
 
-            // trigger functions
-            if( this.model.changed.id_producto !== undefined ) {
-                this.referenceViews();
-            }
-
             // trigger libraries
             if( _.has($.fn, 'foundation') ){
                 this.$el.find('#form-buy-product').foundation('abide');
+                $(document).foundation('dropdown', 'reflow');
             }
 
             // reload plugins
@@ -133,6 +129,9 @@ app || (app = {});
 
             if( typeof(window.initComponent.configSlick) == 'function' && _.has($.fn, 'slick') )
                 window.initComponent.configSlick();
+
+            if( typeof(window.initComponent.initLightBox) == 'function' && _.has($.fn, 'imageLightbox') )
+                window.initComponent.initLightBox();
         },
 
         /**
@@ -171,37 +170,27 @@ app || (app = {});
                 collection: this.gallery,
                 parameters: {
                     'codigo_producto': this.model.get('codigo_producto'),
+                    thumbs: 9,
                     dataFilter: {
                         'product': this.model.get('codigo_producto')
                     }
                 }
             });
-
-            // this.gallery.add([
-            //     new app.AttachmentModel(),
-            //     new app.AttachmentModel(),
-            //     new app.AttachmentModel(),
-            //     new app.AttachmentModel(),
-            //     new app.AttachmentModel(),
-            //     new app.AttachmentModel(),
-            //     new app.AttachmentModel(),
-            //     new app.AttachmentModel(),
-            //     new app.AttachmentModel()
-            // ]);
+            this.galleryImages.trigger('getdata');
 
             // likes
-            // if(window.Misc.checkSession(false)) {
-            //     //to render like link for post
-            //     this.likeLinkView = new window.app.LikeView({
-            //         el: this.$likeLink,
-            //         collection: this.likeList,
-            //         attributes: {
-            //             'data-srcparams': this.model.get('srcparams')
-            //         }
-            //     });
+            if( window.Misc.checkSession(false) ) {
+                //to render like link for post
+                this.likeLinkView = new window.app.LikeView({
+                    el: this.$likeLink,
+                    collection: this.likeList,
+                    attributes: {
+                        'data-srcparams': this.model.get('srcparams')
+                    }
+                });
 
-            //     this.likeLinkView.$countLikes = this.$countLikes;
-            // }
+                this.likeLinkView.$countLikes = this.$countLikes;
+            }
         },
 
         /**
@@ -235,10 +224,7 @@ app || (app = {});
                 queries.quantity = data.unidades;
             }
 
-            app.AppRouter.navigate(
-                Route.route( 'marketplace.compras.create', queries),
-                { trigger: true}
-            );
+            app.AppRouter.navigate( Route.route( 'marketplace.compras.create', queries), { trigger: true} );
         },
 
         /**
@@ -248,15 +234,15 @@ app || (app = {});
             e.preventDefault();
 
             // to render view user likes
-            // this.viewUserLikes = new window.app.UserLikesListView({
-            //     attributes: {
-            //         'data-srcparams': this.model.get('srcparams')
-            //     }
-            // });
-            // this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
-            // this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
+            this.viewUserLikes = new window.app.UserLikesListView({
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
+            this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
+            this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
 
-            // this.$modalBase.foundation('reveal','open');
+            this.$modalBase.foundation('reveal','open');
         },
 
         /**

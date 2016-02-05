@@ -105,3 +105,40 @@
 		}
 	}
 }
+
+// styles for carousel form's gallery
+.slick-gallery {
+	margin: 0;
+	padding: rem-calc(0 20);
+
+	.slick-prev, .slick-next {
+		top: 50%;
+		// margin-top: rem-calc(-50);
+		font-size: rem-calc(20);
+		width: 1em;
+		height: 1em;
+		bottom: 0;
+		margin: rem-calc(-10 0 5);
+
+		&:before{
+			@extend .#{$mdi-css-prefix};
+			color: $jumbo;
+		}
+	}
+
+	.slick-prev {
+		left: 0;
+
+		&:before{
+			content: mdi('chevron-left');
+		}
+	}
+
+	.slick-next {
+		right: 0;
+
+		&:before{
+			content: mdi('chevron-right');
+		}
+	}
+}
