@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
 
-use Input, Auth, Lang, URL;
+use Input, Auth, Lang, URL, DB;
 
 use TuProyecto;
 
@@ -54,8 +54,41 @@ class Convocatoria extends Model {
         // }
 
         // return Cache::rememberForever($cache, function() {
-            $query = PasoIngresoInstitucion::query();
-            return $query->get();
+            $query = Convocatoria::query();
+            $query->select('convocatoria.codigo_orientacion_convocatoria', 'convocatoria.codigo_convocatoria', 'registro_fase.codigo_proyecto', 
+                DB::raw('(CASE 
+                    WHEN convocatoria.codigo_orientacion_convocatoria = '.OrientacionConvocatoria::getOrientation('project').' THEN registro_fase.codigo_fase 
+                    WHEN convocatoria.codigo_orientacion_convocatoria = '.OrientacionConvocatoria::getOrientation('user').' THEN registro_fase_usuario.codigo_fase 
+                END) as codigo_fase'),
+                DB::raw('(CASE 
+                    WHEN convocatoria.codigo_orientacion_convocatoria = '.OrientacionConvocatoria::getOrientation('project').' THEN registro_fase.codigo_usuario
+                    WHEN convocatoria.codigo_orientacion_convocatoria = '.OrientacionConvocatoria::getOrientation('user').' THEN registro_fase_usuario.codigo_usuario 
+                END) as codigo_usuario')
+            );
+            
+            $query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');        
+            $query->join('core.fase','fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');        
+            // Registro fase
+            $query->leftJoin('core.registro_fase', function($join) {
+               $join->on('fase.codigo_fase', '=', 'registro_fase.codigo_fase')
+                    ->where('registro_fase.codigo_usuario', '=', Auth::user()->codigo_usuario)
+                    ->where('registro_fase.codigo_estado', '=', Estado::getState('pending'));
+            });
+            // Registro fase usuario
+            $query->leftJoin('core.registro_fase_usuario', function($join) {
+               $join->on('fase.codigo_fase', '=', 'registro_fase_usuario.codigo_fase')
+                    ->where('registro_fase_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario)
+                    ->where('registro_fase_usuario.codigo_estado', '=', Estado::getState('pending'));
+            });
+            $query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
+            $query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('internal'));
+            $query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+            $query->whereIn('convocatoria_institucion.codigo_estado', [Estado::getState('active'), Estado::getState('closed')]);
+
+            $query->whereRaw('CURRENT_DATE between fase.fecha_inicio_fase and fase.fecha_fin_fase');
+            $query->where('fase.fase_registro', '=', 'true');
+
+            return $query->first();
         // });
     }
 

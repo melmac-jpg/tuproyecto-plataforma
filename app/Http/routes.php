@@ -261,7 +261,7 @@ Route::group(array('prefix' => 'convocatoria'), function()
 	*/
 	Route::group(array('prefix' => 'usuario'), function()
 	{
-
+		Route::get('aplicar/{convocatoria}/{fase}', ['as' => 'convocatoria.usuario.aplicar', 'uses' => 'FaseProyectoController@apply']);
 	});
 	Route::resource('usuario', 'FaseUsuarioController', ['only' => ['index','store']]);
 
@@ -374,6 +374,11 @@ Route::group(['prefix' => 'encuesta'], function()
 {
 	Route::get('callback', ['as' => 'encuesta.callback', 'uses' => 'EncuestaController@callback']);	
 });
+
+/*
+| Prefix Search
+*/
+Route::resource('search', 'SearchController', ['only' => ['index']]);
 
 /*
 | Prefix Live
