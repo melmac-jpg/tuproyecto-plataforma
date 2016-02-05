@@ -6,7 +6,7 @@ use App\Http\Requests;
 
 use App\Http\Controllers\Controller;
 
-use Request, View, Response, App, Lang, Log, DB, Input, Auth;
+use Request, View, Response, App, Lang, Log, DB, Input, Auth, TuProyecto;
 
 use App\RegistroFase, App\Convocatoria, App\Estado, App\Fase, App\Modulo, App\Encuesta, App\ProyectoEncuesta, App\Proyecto, App\RequisitoFase;
 
@@ -163,7 +163,7 @@ class FaseProyectoController extends Controller {
 	 */
 	public function edit($id)
 	{
-		//
+		// 
 	}
 
 
@@ -190,7 +190,39 @@ class FaseProyectoController extends Controller {
 		//
 	}
 
-		/**
+	/**
+	 * Show the form for apply the specified phase program.
+	 *
+	 * @param  string encrypted  $codigo_proyecto
+	 * @param  string encrypted  $codigo_convocatoria
+	 * @param  string encrypted  $codigo_fase
+	 * @return Response
+	 */
+	public function apply($codigo_proyecto, $codigo_convocatoria, $codigo_fase)
+	{
+		// Decrypt codigo_proyecto
+        list($codigo_proyecto) = TuProyecto::decryptSrcParams($codigo_proyecto);
+        if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
+            abort(403);
+        }
+		$project = Proyecto::find($codigo_proyecto);
+		if(!$project instanceof Proyecto) {
+			abort(404);
+		}
+
+		list($codigo_convocatoria) = TuProyecto::decryptSrcParams($codigo_convocatoria);
+        if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
+            abort(403);
+        }
+		$program = Convocatoria::find($codigo_convocatoria);
+		if(!$program instanceof Convocatoria) {
+			abort(404);
+		}
+
+		return view('core.middleware.programs', ['program' => $program]);
+	}
+
+	/**
 	 * Display a groups.
 	 *
 	 * @return Response

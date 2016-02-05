@@ -5,6 +5,10 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Contracts\Auth\Guard;
 
+use TuProyecto;
+
+use App\Convocatoria;
+
 class Programs
 {
     /**
@@ -20,7 +24,8 @@ class Programs
      * @var array
      */
     protected $except = [
-        'logout'
+        'logout',
+        'convocatoria/*/aplicar/*'
     ];
 
     /**
@@ -42,9 +47,12 @@ class Programs
      * @return mixed
      */
     public function handle($request, Closure $next)
-    {
+    {       
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
-            die('Ingreso Middleware Programs');
+            $programs = Convocatoria::applySteps();
+            if($programs->count()) {
+                return redirect()->route('convocatoria.proyecto.aplicar', ['proyecto' => TuProyecto::encryptSrcParams([2]), 'convocatoria' => TuProyecto::encryptSrcParams([2]), 'fase' => TuProyecto::encryptSrcParams([2])]);
+            }
         }
         return $next($request);
     }

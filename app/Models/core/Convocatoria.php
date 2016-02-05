@@ -44,6 +44,19 @@ class Convocatoria extends Model {
         return Convocatoria::where('url_convocatoria', '=', strtolower(trim($call)))->first();
     }    
     
+    public static function applySteps()
+    {
+        // $cache = sprintf('_%s_%s_%s', 'requirements_program_middleware', RegistroSesion::getInstitution(), Auth::user()->codigo_usuario);
+        // if (Cache::has($cache)) {
+            // return Cache::get($cache);    
+        // }
+
+        // return Cache::rememberForever($cache, function() {
+            $query = PasoIngresoInstitucion::query();
+            return $query->get();
+        // });
+    }
+
     public static function getCalls()
     {
         $calls = array();
