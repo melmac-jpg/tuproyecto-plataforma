@@ -7,7 +7,7 @@ use Illuminate\Contracts\Auth\Guard;
 
 use TuProyecto;
 
-use App\Convocatoria;
+use App\Convocatoria, App\OrientacionConvocatoria;
 
 class Programs
 {
@@ -49,9 +49,17 @@ class Programs
     public function handle($request, Closure $next)
     {       
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
-            $programs = Convocatoria::applySteps();
-            if($programs->count()) {
-                return redirect()->route('convocatoria.proyecto.aplicar', ['proyecto' => TuProyecto::encryptSrcParams([2]), 'convocatoria' => TuProyecto::encryptSrcParams([2]), 'fase' => TuProyecto::encryptSrcParams([2])]);
+            $program = Convocatoria::applySteps();
+            if($program->count()) {
+                switch ($program->codigo_orientacion_convocatoria) {
+                    case OrientacionConvocatoria::getOrientation('project'):
+                            return redirect()->route('convocatoria.proyecto.aplicar', ['convocatoria' => TuProyecto::encryptSrcParams([$program->codigo_convocatoria]), 'fase' => TuProyecto::encryptSrcParams([$program->codigo_fase]), 'proyecto' => TuProyecto::encryptSrcParams([$program->codigo_proyecto])]);
+                        break;
+                    
+                    case OrientacionConvocatoria::getOrientation('user'):
+                            return redirect()->route('convocatoria.usuario.aplicar', ['convocatoria' => TuProyecto::encryptSrcParams([$program->codigo_convocatoria]), 'fase' => TuProyecto::encryptSrcParams([$program->codigo_fase])]);
+                        break;
+                }
             }
         }
         return $next($request);
