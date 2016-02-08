@@ -26,6 +26,14 @@
 
   @include box-shadow(0px 1px 15px $tuatara);
 
+  &.radius {
+  	@include radius($f-dropdown-radius);
+  }
+
+  &.round {
+  	@include radius($global-rounded);
+  }
+
   // Sizes
   &.tiny    { max-width: 200px; }
   &.small   { max-width: 300px; }
@@ -42,6 +50,16 @@
 
   &.drop-card {
   	padding: rem-calc(10) !important;
+  }
+
+  &.drop-strip {
+  	padding: rem-calc(5 10) !important;
+
+  	> li {
+  		> * {
+  			white-space: nowrap;
+  		}
+  	}
   }
 }
 
@@ -277,7 +295,11 @@
   @include box-shadow(0px 0px 14px $iron);
 
   &.radius {
-  	@include radius($global-radius);
+  	@include radius($f-dropdown-radius);
+  }
+
+  &.round {
+  	@include radius($global-rounded);
   }
 
 	li {
@@ -318,6 +340,7 @@
   }
 }
 
+// styles for action on dropdown
 .action-state-drop {
 	text-decoration: none;
 	&:hover {

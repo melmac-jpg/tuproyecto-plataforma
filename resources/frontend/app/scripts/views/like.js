@@ -10,7 +10,7 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.LikeView = Backbone.View.extend({
-        
+
         tagName: 'a',
         className: 'TPlikelink inst-color-invert',
         attributes: {
@@ -47,9 +47,9 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
-            
+
             var attributes = this.model.toJSON();
-            
+
             if( !this.$el.hasClass('no-text-like') ){
                 this.$el.html( attributes.value_txt );
             }else{
@@ -57,7 +57,7 @@ app || (app = {});
             }
 
             this.$el.attr('title', attributes.value_txt);
-            
+
             if( this.model.id !== undefined ){
                 this.$el.data('srcparams', attributes.srcparams);
             }else{
@@ -66,13 +66,13 @@ app || (app = {});
 
             return this;
         },
-        
+
         /**
         * to render view like per model
         * @param Object categoryModel Model instance
         */
         addOne: function (model) {
-            
+
             this.model.set( model.toJSON() );
         },
 
@@ -80,17 +80,17 @@ app || (app = {});
         * to render all view likes of the collection
         */
         addAll: function (collection) {
-            
+
             // count likes in element
             this.refreshCountLikes();
-            
+
             // add model to the view if it was liked it by authenticated user
             if( this.collection.getModelLikeAuth() !== undefined )
                 this.model.set( this.collection.getModelLikeAuth().toJSON() );
-            
+
             // console.log( this.model );
         },
-        
+
         /**
         * remove like of the collection
         * @param Object model
@@ -98,36 +98,36 @@ app || (app = {});
         * @param Object opts
         */
         removeOne: function (model, collection, opts) {
-            
+
             this.model.destroy( {wait:true} );
         },
-        
+
         /**
         * refresh count likes
         */
         refreshCountLikes: function () {
-            
+
             // count likes in element
             if( this.$countLikes.length )
                 this.$countLikes.html( this.collection.length );
         },
-        
+
         /**
         * I Like or Unlike event
         */
         onILike: function (e) {
             // console.log( this.$el.data() );
             e.preventDefault();
-            e.stopPropagation();
-            
+            // e.stopPropagation();
+
             var data = {},
                 _this = this;
 
             data.srcparams = this.$el.data('srcparams');
             data._token = this.$el.data('csrf-token');
-            
+
             if( !this.$el.hasClass('disabled') ){
-                
+
                 if( this.model.id !== undefined ){
                     this.collection.remove( this.model );
                 }else{
@@ -141,18 +141,18 @@ app || (app = {});
                 }
             }
         },
-        
+
         /**
         * Unlike
         */
         unLike: function (model, collection, opts) {
             // console.log('Unlike::', model, collection, opts);
-            
+
             this.model.clear({silent:true});
             this.model.set( 'value_txt', opts.xhr.responseJSON['value_txt'] );
             this.refreshCountLikes();
         },
-        
+
         /**
         * fetch likes
         */
@@ -161,7 +161,7 @@ app || (app = {});
                 this.collection.fetch( {data:{'srcparams':this.attributes['data-srcparams']}, reset:true} );
             }
         },
-        
+
         /**
         * request of server
         */

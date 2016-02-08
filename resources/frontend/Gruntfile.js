@@ -87,11 +87,12 @@ module.exports = function(grunt) {
 						 	'./app/libs/stellar/src/jquery.stellar.js',
 						 	'./app/libs/froogaloop/froogaloop.js',
 						 	'./app/libs/mediaelement/build/mediaelement-and-player.js',
-						 	'./app/libs/globalize/dist/globalize.js',
-						 	'./app/libs/globalize/dist/globalize/message.js',
-						 	'./app/libs/globalize/dist/globalize/number.js',
-						 	'./app/libs/globalize/dist/globalize/plural.js',
-						 	'./app/libs/globalize/dist/globalize/currency.js',
+						 	'./app/libs/imagelightbox/src/imagelightbox.js',
+						 	// './app/libs/globalize/dist/globalize.js',
+						 	// './app/libs/globalize/dist/globalize/message.js',
+						 	// './app/libs/globalize/dist/globalize/number.js',
+						 	// './app/libs/globalize/dist/globalize/plural.js',
+						 	// './app/libs/globalize/dist/globalize/currency.js',
 						 	'./app/scripts/helpers/events-priority.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						],
@@ -478,7 +479,8 @@ module.exports = function(grunt) {
 			    		'./app/libs/perfect-scrollbar/css/perfect-scrollbar.css',
 			    		'./app/libs/alertify.js/themes/alertify.core.css',
 			    		'./app/libs/alertify.js/themes/alertify.default.css',
-			    		'./app/libs/mediaelement/build/mediaelementplayer.css'
+			    		'./app/libs/mediaelement/build/mediaelementplayer.css',
+			    		'./app/libs/imagelightbox/src/imagelightbox.css'
 			    	],
 			    	'../../public/css/vendor-landing.min.css': [
 			    		'./app/libs/perfect-scrollbar/css/perfect-scrollbar.css'
