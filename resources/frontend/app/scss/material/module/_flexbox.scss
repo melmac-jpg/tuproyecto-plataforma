@@ -21,7 +21,7 @@
 
 		&.is-hide {
 			margin: {
-				left: rem-calc(-245);
+				left: rem-calc(-245) !important;
 			}
 		}
 	}
@@ -31,7 +31,7 @@
 
 		&.is-hide {
 			margin: {
-				right: rem-calc(-245);
+				right: rem-calc(-245) !important;
 			}
 		}
 	}
@@ -47,9 +47,11 @@
 		position: absolute;
 		display: inline-block;
 		right: rem-calc(15);
-		top: rem-calc(7);
+		top: 50%;
 		font-size: rem-calc(20);
 		text-align: right;
+		line-height: 1;
+		margin-top: rem-calc(-10);
 
 		&:before {
 			@include fa-icon;
@@ -72,6 +74,7 @@
 		@include transition(right .4s);
 		&.on {
 			right: rem-calc(-40);
+			padding-right: rem-calc(35);
 			@include box-shadow($box-shadow-item);
 
 			.side-nav-arrow {
