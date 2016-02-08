@@ -73,8 +73,6 @@ app || (app = {});
         * fires libraries js
         */
         ready: function () {
-
-            console.log( 'entro' );
             // trigger libraries
             if( _.has($.fn, 'foundation') ){
                 $(document).foundation('tab', 'reflow');
