@@ -37,8 +37,6 @@
 						</div>
 					<% } %>
 				</div>
-			@else
-				@include('public.unauth', array('message' => Lang::get('call.unauth.comment')))
 			@endif
 		</div>
 
@@ -229,65 +227,66 @@
 		</div>
 	</script>
 
-	{{-- form apply to project --}}
-	<script type="text/template" id="call-apply-project-tpl">
-		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) !!}
-			<div class="row">
-				<div class="small-12 medium-8 medium-centered columns">
-					<!--<select name="codigo_proyecto" class="chosen-select" data-chosenopts="{'url':'{{ URL::route('convocatoria.proyecto.proyectos') }}','type':'setitems','data':{'codigo_convocatoria':'<%- codigo_convocatoria %>'} }" data-placeholder="Proyectos" required>
-						<option value=""></option>
-					</select>-->
-					{!! Form::select('codigo_proyecto', ['' => Lang::get('app.default.select')] + App\Proyecto::getProyectsUser(), '',
-						array(
-							'class' => 'chosen-select',
-							'required' => 'required',
-							'data-placeholder' => 'Elige un proyecto.'
-						))
-					!!}
+	@if (Auth::check())	
+		{{-- form apply to project --}}
+		<script type="text/template" id="call-apply-project-tpl">
+			{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) !!}
+				<div class="row">
+					<div class="small-12 medium-8 medium-centered columns">
+						<!--<select name="codigo_proyecto" class="chosen-select" data-chosenopts="{'url':'{{ URL::route('convocatoria.proyecto.proyectos') }}','type':'setitems','data':{'codigo_convocatoria':'<%- codigo_convocatoria %>'} }" data-placeholder="Proyectos" required>
+							<option value=""></option>
+						</select>-->
+						{!! Form::select('codigo_proyecto', ['' => Lang::get('app.default.select')] + App\Proyecto::getProyectsUser(), '',
+							array(
+								'class' => 'chosen-select',
+								'required' => 'required',
+								'data-placeholder' => 'Elige un proyecto.'
+							))
+						!!}
+					</div>
 				</div>
-			</div>
 
-			<div class="row">
-				<div class="small-12 medium-8 medium-centered columns">
-					{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
+				<div class="row">
+					<div class="small-12 medium-8 medium-centered columns">
+						{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
+					</div>
 				</div>
-			</div>
-			<div class="row">
-				<div class="small-12 medium-3 medium-centered columns">
-					<a href="#" id="project" class="create-form">
-						<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
-							<i class="mdi mdi-clipboard-text"></i>
-						</span>
-					</a>
-					<a href="#" id="company" class="create-form">
-						<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
-							<i class="mdi mdi-briefcase"></i>
-						</span>
-					</a>
+				<div class="row">
+					<div class="small-12 medium-3 medium-centered columns">
+						<a href="#" id="project" class="create-form">
+							<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
+								<i class="mdi mdi-clipboard-text"></i>
+							</span>
+						</a>
+						<a href="#" id="company" class="create-form">
+							<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
+								<i class="mdi mdi-briefcase"></i>
+							</span>
+						</a>
+					</div>
 				</div>
-			</div>
-		{!! Form::close() !!}
-	</script>
+			{!! Form::close() !!}
+		</script>
 
-	{{-- form apply to user --}}
-	<script type="text/template" id="call-apply-user-tpl">
-		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-user')) !!}
-			<div class="row">
-				<div class="small-12 medium-10 medium-centered columns text-left terms-content">
-					<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
-					<label for="aceptacion_terminos" class="label-terms">
-						Acepto los términos y políticas para esta convocatoria
-					</label>
-					<small class="error">Para poder participar en esta convocatoria, debes aceptar los términos y políticas de la misma.</small>
+		{{-- form apply to user --}}
+		<script type="text/template" id="call-apply-user-tpl">
+			{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-user')) !!}
+				<div class="row">
+					<div class="small-12 medium-10 medium-centered columns text-left terms-content">
+						<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
+						<label for="aceptacion_terminos" class="label-terms">
+							Acepto los términos y políticas para esta convocatoria
+						</label>
+						<small class="error">Para poder participar en esta convocatoria, debes aceptar los términos y políticas de la misma.</small>
+					</div>
 				</div>
-			</div>
 
-			<div class="row">
-				<div class="small-12 medium-8 medium-centered columns">
-					{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
+				<div class="row">
+					<div class="small-12 medium-8 medium-centered columns">
+						{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
+					</div>
 				</div>
-			</div>
-		{!! Form::close() !!}
-	</script>
-
+			{!! Form::close() !!}
+		</script>
+	@endif
 @stop
