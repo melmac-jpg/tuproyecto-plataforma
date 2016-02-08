@@ -79,7 +79,6 @@ app || (app = {});
             this.verifyProfile = new app.VerifyProfileView( {model: this.userModel} );
 
             this.applyProgramsView = new app.ApplyProgramsView();
-             $(document).foundation('tab', 'reflow');
 
             this.eventModel = new app.EventModel();
             this.eventModal = new app.EventModalView( {model: this.eventModel} );

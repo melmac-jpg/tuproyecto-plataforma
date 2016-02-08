@@ -16,7 +16,7 @@
 						<div class="row">
 							<div class="small-12 columns">
 								<div id="programs-submenu-tabs">
-									<ul id="programs-tabs-filter" class="tabs-sub-nav" data-tab data-tab-init="is_hover:false">
+									<ul id="programs-tabs-filter" class="tabs-sub-nav" data-tab>
 										<li class="tab-title active">
 											<a href="#vista1" title="Vista 1" aria-controls="vista1">Vista 1</a>
 										</li>
@@ -31,7 +31,6 @@
 							</div>
 						</div>
 					</div>
-
 					<div class="row">
 						<div class="small-12 columns">
 							<div class="tabs-content">
