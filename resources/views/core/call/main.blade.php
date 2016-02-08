@@ -4,7 +4,7 @@
 	{{-- template detail view call --}}
 	<script type="text/template" id="call-detail-tpl">
 		<div class="row">	
-			<div class="small-12 columns">	
+			<div class="small-12 columns text-center">	
 				<h2 id="title-call-main" class="title-course-main bold-header h-hollow-bottom"><%- nombre_convocatoria %></h2>
 				<div id="content-img-call">
 					<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
@@ -12,11 +12,12 @@
 			</div>
 		</div>
 
+		<br />
 		<div class="row">
 			@if (Auth::check())
-				<div class="small-12 columns">
+				<div class="small-12 columns text-center">
 					<% if( (!registered || codigo_orientacion_convocatoria != 2) && opened ){ %>
-						<a href="#" title="" id="link-join-call" class="button small expand" area-title="¡Participa en esta convocatoria!">Participar en esta convocatoria</a>
+						<a href="#" title="" id="link-join-call" class="button small" area-title="¡Participa en esta convocatoria!">Participar en esta convocatoria</a>
 					<% } %>
 
 					<% if(registered){%>
@@ -47,9 +48,11 @@
 						<li class="tab-title<%- requirements.success !== false ? ' active' : '' %>">
 							<a href="#content-description-call" title="Descripción" class="linkto- inst-color">Descripción</a>
 						</li>
-						<li class="tab-title">
-							<a href="#content-terms-call" title="Términos" class="linkto- inst-color">Términos</a>
-						</li>
+						<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
+							<li class="tab-title">
+								<a href="#content-terms-call" title="Términos" class="linkto- inst-color">Términos</a>
+							</li>
+						<% } %>
 						<% if (!_.isUndefined(politicas_convocatoria) && !_.isNull(politicas_convocatoria)) { %>
 							<li class="tab-title">
 								<a href="#content-policies-call" title="Términos" class="linkto- inst-color">Políticas</a>
@@ -85,13 +88,14 @@
 							<%= descripcion_convocatoria %>
 						</div>
 					</div>
-
-					<div class="content" id="content-terms-call">
-						<div class="call-content-inner">
-							<h3 class="title-course-main bold-header h-hollow-bottom">Términos de la convocatoria</h3>
-							<%= terminos_convocatoria %>
+					<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
+						<div class="content" id="content-terms-call">
+							<div class="call-content-inner">
+								<h3 class="title-course-main bold-header h-hollow-bottom">Términos de la convocatoria</h3>
+								<%= terminos_convocatoria %>
+							</div>
 						</div>
-					</div>
+					<% }%>
 
 					<% if (!_.isUndefined(politicas_convocatoria) && !_.isNull(politicas_convocatoria)) { %>
 						<div class="content" id="content-policies-call">
@@ -233,9 +237,6 @@
 			{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) !!}
 				<div class="row">
 					<div class="small-12 medium-8 medium-centered columns">
-						<!--<select name="codigo_proyecto" class="chosen-select" data-chosenopts="{'url':'{{ URL::route('convocatoria.proyecto.proyectos') }}','type':'setitems','data':{'codigo_convocatoria':'<%- codigo_convocatoria %>'} }" data-placeholder="Proyectos" required>
-							<option value=""></option>
-						</select>-->
 						{!! Form::select('codigo_proyecto', ['' => Lang::get('app.default.select')] + App\Proyecto::getProyectsUser(), '',
 							array(
 								'class' => 'chosen-select',
@@ -252,16 +253,20 @@
 					</div>
 				</div>
 				<div class="row">
-					<div class="small-12 medium-3 medium-centered columns">
+					<div class="small-6 columns">
 						<a href="#" id="project" class="create-form">
 							<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
 								<i class="mdi mdi-clipboard-text"></i>
 							</span>
+							Crear emprendimiento
 						</a>
+					</div>
+					<div class="small-6 columns text-right">
 						<a href="#" id="company" class="create-form">
 							<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
 								<i class="mdi mdi-briefcase"></i>
 							</span>
+							Crear empresa
 						</a>
 					</div>
 				</div>
