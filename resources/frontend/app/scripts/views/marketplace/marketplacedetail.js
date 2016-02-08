@@ -169,6 +169,7 @@ app || (app = {});
                 el: this.$galleryEdit,
                 collection: this.gallery,
                 parameters: {
+                    viewItemImage: 'ProductDetailGalleryImage',
                     'codigo_producto': this.model.get('codigo_producto'),
                     thumbs: 9,
                     dataFilter: {

@@ -15,6 +15,7 @@ app || (app = {});
         events: {
         },
         parameters: {
+            viewItemImage: 'ProductGalleryImage',
             codigo_producto: null,
             thumbs: 9,
             dataFilter: {}
@@ -75,7 +76,7 @@ app || (app = {});
 
             var _this = this;
 
-            var view = new app.ProductGalleryImage({
+            var view = new app[ this.parameters.viewItemImage ]({
                 model: galleryImageModel,
                 parameters: {
                     cod_involved: this.parameters.codigo_producto
