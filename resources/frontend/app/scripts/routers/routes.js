@@ -157,7 +157,23 @@ app || (app = {});
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
-            this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory', this.filterMenu);
+            this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory route:getCourse', this.filterMenu);
+        },
+
+        isOpenedMenu: false,
+
+        /**
+        * execute before a route
+        */
+        execute: function (callback, args, name) {
+            // clean menu filter
+            this.isOpenedMenu = $('.fx-col-left, .fx-col-right').hasClass('is-hide');
+            $('#side-menu-filter').html('');
+            $('.fx-col-left, .fx-col-right').addClass('is-hide');
+            // clean breadcrumb
+            // $('.navegation-bc .breadcrumbs').html('');
+
+            if (callback) callback.apply(this, args);
         },
 
         /**
@@ -236,6 +252,8 @@ app || (app = {});
         * get filter menu
         */
         filterMenu : function () {
+
+            $('.fx-col-left, .fx-col-right').toggleClass('is-hide', this.isOpenedMenu);
 
             var section = Backbone.history.fragment.split('?')[0],
                 queries = this.parseQueryString( Backbone.history.location.search.split('?')[1] );

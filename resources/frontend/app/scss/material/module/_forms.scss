@@ -15,6 +15,7 @@ form {
 
 	input[type="radio"], input[type="checkbox"] {
 
+		// button check
 		&.check-btn {
 			position: absolute;
 			left: -9999px;
@@ -40,6 +41,7 @@ form {
 			}
 		}
 
+		// roles check
 		&.role-check {
 			position: absolute;
 			left: -9999px;
@@ -159,6 +161,66 @@ form {
 					&:before {
 						content: mdi('checkbox-marked-outline');
 					}
+				}
+			}
+		}
+
+		// filter checks
+		&.filter-check, &.filter-radio {
+			position: absolute;
+			left: -9999px;
+			@include opacity(0);
+
+			& + label {
+				display: inline-block;
+				padding: rem-calc(5 20);
+				cursor: pointer;
+				margin: 0;
+				color: $gray-light;
+				font: {
+					size: rem-calc(15);
+					weight: 500;
+				}
+
+				&:before {
+					content: '';
+					vertical-align: top;
+					@extend .#{$mdi-css-prefix};
+					margin-right: rem-calc(5);
+					font-size: rem-calc(18);
+				}
+			}
+
+			&:checked + label, + label:hover {
+				color: $sky-blue !important;
+			}
+		}
+		&.filter-check {
+
+			& + label {
+				&:before {
+					content: mdi('checkbox-blank-outline');
+				}
+			}
+
+			&:checked + label {
+				&:before {
+					content: mdi('checkbox-marked');
+				}
+			}
+		}
+
+		&.filter-radio {
+
+			& + label {
+				&:before {
+					content: mdi('radiobox-blank');
+				}
+			}
+
+			&:checked + label {
+				&:before {
+					content: mdi('radiobox-marked');
 				}
 			}
 		}
