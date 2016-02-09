@@ -202,7 +202,11 @@ class EncuestaController extends Controller
                     }  
                 }
             }
-            return redirect()->route($request->has('redirect') ? $request->redirect: 'home');
+            // Evaluate redirect
+            if($request->has('redirect')){
+                return redirect($request->redirect);    
+            }
+            return redirect()->route('home');
         }
         abort(403);        
     }
