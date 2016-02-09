@@ -75,6 +75,8 @@ app || (app = {});
                 $check = $(e.target);
                 replaces = {};
 
+            console.log( 'form::', $formFilter );    
+
             replaces[ $check.attr('name') ] = $check.prop('checked');
 
             this.filter( $formFilter, replaces);

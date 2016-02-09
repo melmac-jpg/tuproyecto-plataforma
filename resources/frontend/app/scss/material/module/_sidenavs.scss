@@ -13,11 +13,11 @@
 		display: inline-block;
 		font: {
 			style: italic;
-			weight: 300;
+			weight: 200;
 		}
 		margin: 0;
-		padding: rem-calc(14 74 14 14);
-		@extend .light-text;
+		padding: rem-calc(14);
+		color: $base;
 	}
 }
 
@@ -33,6 +33,10 @@
 			&:hover, &:focus {
 				text-decoration: none;
 			}
+		}
+
+		label {
+			width: 100%;
 		}
 	}
 }

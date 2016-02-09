@@ -1,4 +1,4 @@
-@if( in_array(Request::segment(1), ['muro', 'proyecto', 'convocatoria', 'foro']) )
+@if( in_array(Request::segment(1), ['muro', 'proyecto', 'foro']) )
 	<div class="social-accounts {{-- inst-bgcolor inst-color --}} inst-color-invert">
 		<div class="row collapse">
 			<div class="small-12 columns text-center">

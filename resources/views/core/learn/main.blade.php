@@ -3,20 +3,37 @@
 @section('learn.content')
 
 	{{-- ------------------ Course Templates JS -------------------- --}}
+	<script type="text/template" id="learn-sidemenu-filter-tpl">
+		<a href="#" class="hide-fx-left-btn on">
+			<span class="title-side-nav text-sm">Categorías de cursos</span>
+			<i class="side-nav-arrow"></i>
+		</a>
+		<ul class="side-nav-slide">
+			<li class="divider"></li>
+			<li class="<%- category == '' ? 'active' : '' %>" >
+				<a href="<%= Route.route('aprende.tipo', {'type': type}) %>" title="Todas" class="mask-thumb">Todas</a>
+			</li>
+			@foreach( App\CategoriaCurso::getCategoriesCourse() as $category)
+				<li class="<%- category == '{{ $category->url_categoria_curso }}' ? 'active' : '' %>" >
+					<a href="<%= Route.route( 'aprende.categoria' , { 'type': type, 'category': '{{ $category->url_categoria_curso }}' }) %>" title="{{ $category->nombre_categoria_curso }}">{{ $category->nombre_categoria_curso }}</a>
+				</li>
+			@endforeach
+		</ul>
+	</script>
 	{{-- Section Courses --}}
 	<script type="text/template" id="course-list-tpl">
 		<div id="content-learn-courses">
 			<div class="row">
 				<div class="small-6 columns">
 					<ul class="buttons-sub-nav">
-						<li class="<%= type.toLowerCase() =='cursos' ? 'active':'' %>">
+						<li class="<%= type.toLowerCase() == 'cursos' ? 'active':'' %>">
 							<a href="<%= Route.route('aprende.tipo', {'type': 'cursos'}) %>" title="Cursos" class="button radius"><i class="mdi mdi-school"></i>Cursos</a>
 						</li>
-						{{-- <li class="<%= type.toLowerCase() =='webinars' ? 'active':'' %>">
+						{{-- <li class="<%= type.toLowerCase() == 'webinars' ? 'active':'' %>">
 							<a href="#" title="Mis Cursos" class="button radius">Webinars</a>
 						</li> --}}
 						@if(Auth::check())
-						<li class="<%= type.toLowerCase() =='miscursos' ? 'active':'' %>">
+						<li class="<%= type.toLowerCase() == 'miscursos' ? 'active':'' %>">
 							<a href="<%= Route.route('aprende.tipo', {'type': 'miscursos'}) %>" title="Mis Cursos" class="button radius"><i class="icon icon-profile-courses"></i>Mis Cursos</a>
 						</li>
 						@endif

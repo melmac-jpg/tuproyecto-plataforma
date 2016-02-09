@@ -27,13 +27,13 @@ class Curso extends Model {
 	public static function getCourseUrl($course, $category = null, $theme = null, $class = null )
 	{
 		$query = Curso::query();
-		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'fecha_apertura_curso', 
+		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'fecha_apertura_curso',
 			'fecha_cierre_curso', 'url_externa_curso', 'codigo_orientacion_curso', 'nombre_categoria_curso', 'contador_inscritos',
 			// Validations course registration
-			// Inscripcion 
-			(Auth::check() ? 
+			// Inscripcion
+			(Auth::check() ?
 			DB::raw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS inscripcion') : DB::raw('false AS inscripcion')),
-			// Advance 
+			// Advance
 			(Auth::check() ? DB::raw('COALESCE(inscripcion_curso.porcentaje_progreso, 0) AS porcentaje_progreso') : DB::raw('0 AS porcentaje_progreso')),
 			// Usuario
 			(Auth::check() ? DB::raw('COALESCE(inscripcion_curso.codigo_usuario, 0) AS codigo_usuario') : DB::raw('0 AS codigo_usuario'))
@@ -46,7 +46,7 @@ class Curso extends Model {
 				$join->on('inscripcion_curso.codigo_curso', '=', 'curso.codigo_curso')
 					->where('inscripcion_curso.codigo_usuario', '=', Auth::user()->codigo_usuario)
 					->where('inscripcion_curso.codigo_estado', '=', Estado::getState('active'));
-	        }); 
+	        });
 		}
 
 		if($category){
@@ -85,10 +85,10 @@ class Curso extends Model {
 		$query = Curso::query();
 		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso','url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'codigo_orientacion_curso',
 			// Validations course registration
-			// Inscripcion 
-			(Auth::check() ? 
+			// Inscripcion
+			(Auth::check() ?
 			DB::raw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS inscripcion') : DB::raw('false AS inscripcion')),
-			// Advance 
+			// Advance
 			(Auth::check() ? DB::raw('COALESCE(inscripcion_curso.porcentaje_progreso, 0) AS porcentaje_progreso') : DB::raw('0 AS porcentaje_progreso'))
 		);
     	$query->join('aprende.categoria_curso', 'curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
@@ -99,7 +99,7 @@ class Curso extends Model {
 				$join->on('inscripcion_curso.codigo_curso', '=', 'curso.codigo_curso')
 					->where('inscripcion_curso.codigo_usuario', '=', Auth::user()->codigo_usuario)
 					->where('inscripcion_curso.codigo_estado', '=', Estado::getState('active'));
-	        });       
+	        });
 	    }
 
 		// Filters
@@ -119,7 +119,7 @@ class Curso extends Model {
 
 		if(Input::has('category')) {
 			$category = Input::get('category');
- 			$query->whereRaw("trim(lower(url_categoria_curso)) = trim(lower('$category'))");		
+ 			$query->whereRaw("trim(lower(url_categoria_curso)) = trim(lower('$category'))");
  		}
 
    		$query->orderBy('curso.codigo_curso','desc');
@@ -166,7 +166,7 @@ class Curso extends Model {
 		$object->codigo_curso = TuProyecto::encryptSrcParams([$course->codigo_curso]);
 		$object->codigo_usuario = TuProyecto::encryptSrcParams([$course->codigo_usuario]);
 		$object->imagen_curso = $course->imagen_curso;
-		
+
 		$object->nombre_curso = ucfirst(strtolower($course->nombre_curso));
 		$object->nombre_corto_curso =  ucfirst(TuProyecto::cutStrictFormatString($course->nombre_curso, 70));
 		$object->descripcion_curso =  $course->descripcion_curso;
@@ -181,7 +181,7 @@ class Curso extends Model {
 		$object->fecha_cierre_curso = $course->fecha_cierre_curso;
 
 		$datasponsors = $course->patrocinadores()->get();
-		
+
 		$sponsors = [];
 		if(count($datasponsors) > 0) {
 			foreach ($datasponsors as $sponsor) {
@@ -195,7 +195,7 @@ class Curso extends Model {
 		}
 
 		$object->organizadores = $sponsors;
-		
+
 		$object->inscripcion = $course->inscripcion;
 		$object->porcentaje_progreso = $course->porcentaje_progreso;
 		return $object;

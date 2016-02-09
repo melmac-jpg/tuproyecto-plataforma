@@ -14,8 +14,9 @@ app || (app = {});
         // className: 'call-apply-project',
         template: _.template( ($('#call-apply-project-tpl').html() || '') ),
         events: {
-            'submit #form-call-apply-project': 'onStore'
-            // 'click .show-user-likes': 'onShowUserLikes',
+            'submit #form-call-apply-project': 'onStore',
+            'click .create-form': 'onShowForm'
+
         },
 
         /**
@@ -23,6 +24,11 @@ app || (app = {});
         */
         initialize: function(){
             //Init Attributes
+
+            this.$modalCreateProject = $('#modal-create-project');
+            this.$modalCreateCompany = $('#modal-create-company');
+            this.$modalBase = $('#modal-base-tp');
+            
             this.configAlert = {
                 'wrapper': '#modal-base-tp',
                 'closeTime': 7000,
@@ -52,6 +58,49 @@ app || (app = {});
                 this.$el.foundation('abide');
 
             return this;
+        },
+
+        /**
+        * Show form for create project or company
+        */
+
+        onShowForm: function (e){
+
+            e.preventDefault();
+            this.$modalBase.foundation('reveal', 'close');
+
+            var type = e.currentTarget.id;
+
+            var _this = this,
+                typeApply = e.currentTarget.id,
+                stuffToDo = {
+                    'project' : function() {
+
+                        _this.$modalCreateProject.find('#form-create-project').attr( {
+                            'data-type': "call", 
+                            'data-call': _this.codigo_convocatoria
+                        });
+                        _this.$modalCreateProject.foundation('reveal', 'open'); 
+                    },
+
+                    'company' : function() {
+
+                        _this.$modalCreateCompany.find('#form-create-company').attr( {
+                            'data-type': "call", 
+                            'data-call': _this.codigo_convocatoria
+                        });
+                        _this.$modalCreateCompany.foundation('reveal', 'open');
+                    },
+
+                    'default' : function() {
+                    }
+                };
+
+            if (stuffToDo[typeApply]) {
+                stuffToDo[typeApply]();
+            } else {
+                stuffToDo['default']();
+            }
         },
 
         /**

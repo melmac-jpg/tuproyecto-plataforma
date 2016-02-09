@@ -18,17 +18,33 @@ app || (app = {});
         templateDescription: _.template( ($('#info-description-product-tpl').html() || '') ),
         events: {
             'submit #form-buy-product': 'onBuyProduct',
-            'click .show-user-likes-product': 'onShowUserLikes'
+            'click .product-shared-list .show-user-likes': 'onShowUserLikes'
         },
 
         /**
         * Constructor Method
         */
         initialize : function() {
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+
             //Init Attribute
             this.discussionProductList = new app.DiscussionProductList();
-            this.likeList = new window.app.LikeList();
+            this.likeList = new app.LikeList();
+            this.gallery = new app.AttachmentList();
             this.$modalBase = $('#modal-base-tp');
+
+            var _this = this;
+
+            this.render = _.wrap(this.render, function(render) {
+
+                _this.trigger('beforeRender');
+
+                render();
+
+                _this.trigger('afterRender');
+
+                return _this;
+            });
 
             // Events Listener
             this.listenTo( this.model, 'change:id_producto', this.render );
@@ -38,6 +54,10 @@ app || (app = {});
             this.listenTo( this.model, 'change:descripcion_producto', this.renderInfoDescription );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
+
+            // Events Listener custome
+            this.on( 'beforeRender', this.beforeRender );
+            this.on( 'afterRender', this.afterRender );
         },
 
         /*
@@ -48,25 +68,13 @@ app || (app = {});
             var attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );
-            this.$('#product-infobasic-container').html( this.templateTopDetail(attributes) );
-            this.$('#product-infoclasification-container').html( this.templateClassification(attributes) );
-            this.$('#product-infodescription-container').html( this.templateDescription(attributes) );
 
             // Initialize attributes
-            this.$fldQuantity = this.$('#quantity-buy');
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
             this.$buttonsActions = this.$('#buttons-marketplace-product-action');
+            this.$galleryEdit = this.$('#product-gallery-marketplace');
             this.$likeLink = this.$('.data-post-share.TPlikelink');
             this.$countLikes = this.$('.data-count-likes');
-
-            // Instance of Buttons Actions Product
-            this.buttonsMarketPlace = new app.MarketPlaceProductActionsView({
-                el: this.$buttonsActions,
-                model: this.model,
-                parameters: {
-                    'type_action': ''
-                }
-            });
 
             // overwrite model id attribute
             if( this.model.changed.id_producto !== undefined ) {
@@ -75,36 +83,55 @@ app || (app = {});
                 this.model.idAttribute = 'codigo_producto';
                 this.model.set( {'codigo_producto': this.model.get('codigo_producto')}, {'silent':true} );
 
+                // reference to views
                 this.referenceViews();
             }
+        },
 
-            if(window.Misc.checkSession(false)) {
-                //to render like link for post
-                this.likeLinkView = new window.app.LikeView({
-                    el: this.$likeLink,
-                    collection: this.likeList,
-                    attributes: {
-                        'data-srcparams': this.model.get('srcparams')
-                    }
-                });
+        /**
+        * Fires before of run render function
+        */
+        beforeRender: function () {
+            //
+        },
 
-                this.likeLinkView.$countLikes = this.$countLikes;
+        /**
+        * Fires before of run render function
+        */
+        afterRender: function () {
+
+            this.ready();
+        },
+
+        /**
+        * fires libraries js
+        */
+        ready: function () {
+
+            var _this = this;
+
+            // trigger libraries
+            if( _.has($.fn, 'foundation') ){
+                this.$el.find('#form-buy-product').foundation('abide');
+                $(document).foundation('dropdown', 'reflow');
             }
 
-            // reassign plugin
+            // reload plugins
             if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
-
-                if( this.$fldQuantity.length )
-                    window.initComponent.spinnerTrigger();
+                window.initComponent.spinnerTrigger();
 
                 // validate product quantity
-                // this.$fldQuantity.spinner('option', 'max', this.model.get('cantidad_producto') );
+                this.$('#quantity-buy').spinner('option', 'max', this.model.get('cantidad_producto') );
 
                 // if( parseInt(this.model.get('cantidad_producto')) <= 0 )
-                //     this.$fldQuantity.spinner('option', 'disabled', true );
+                //     this.$('#quantity-buy').spinner('option', 'disabled', true );
             }
 
-            return this;
+            if( typeof(window.initComponent.configSlick) == 'function' && _.has($.fn, 'slick') )
+                window.initComponent.configSlick();
+
+            if( typeof(window.initComponent.initLightBox) == 'function' && _.has($.fn, 'imageLightbox') )
+                window.initComponent.initLightBox();
         },
 
         /**
@@ -129,9 +156,41 @@ app || (app = {});
                 }
             });
 
-            // reassign plugins
-            if( _.has($.fn, 'foundation') ){
-                this.$el.find('#form-buy-product').foundation('abide');
+            // Instance of Buttons Actions Product
+            this.buttonsMarketPlace = new app.MarketPlaceProductActionsView({
+                el: this.$buttonsActions,
+                model: this.model,
+                parameters: {
+                    'type_action': ''
+                }
+            });
+
+            this.galleryImages = new app.ProductGallery({
+                el: this.$galleryEdit,
+                collection: this.gallery,
+                parameters: {
+                    viewItemImage: 'ProductDetailGalleryImage',
+                    'codigo_producto': this.model.get('codigo_producto'),
+                    thumbs: 9,
+                    dataFilter: {
+                        'product': this.model.get('codigo_producto')
+                    }
+                }
+            });
+            this.galleryImages.trigger('getdata');
+
+            // likes
+            if( window.Misc.checkSession(false) ) {
+                //to render like link for post
+                this.likeLinkView = new window.app.LikeView({
+                    el: this.$likeLink,
+                    collection: this.likeList,
+                    attributes: {
+                        'data-srcparams': this.model.get('srcparams')
+                    }
+                });
+
+                this.likeLinkView.$countLikes = this.$countLikes;
             }
         },
 
@@ -166,10 +225,7 @@ app || (app = {});
                 queries.quantity = data.unidades;
             }
 
-            app.AppRouter.navigate(
-                Route.route( 'marketplace.compras.create', queries),
-                { trigger: true}
-            );
+            app.AppRouter.navigate( Route.route( 'marketplace.compras.create', queries), { trigger: true} );
         },
 
         /**
@@ -205,6 +261,7 @@ app || (app = {});
         */
         renderInfoBasic: function (model, value, opts) {
             this.$('#product-infobasic-container').html( this.templateTopDetail(this.model.toJSON()) );
+            this.ready();
         },
 
         /**
@@ -212,6 +269,7 @@ app || (app = {});
         */
         renderInfoClassification: function (model, value, opts) {
             this.$('#product-infoclasification-container').html( this.templateClassification(this.model.toJSON()) );
+            this.ready();
         },
 
         /**
@@ -219,6 +277,7 @@ app || (app = {});
         */
         renderInfoDescription: function (model, value, opts) {
             this.$('#product-infodescription-container').html( this.templateDescription(this.model.toJSON()) );
+            this.ready();
         }
    });
 

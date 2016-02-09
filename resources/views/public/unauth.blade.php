@@ -6,7 +6,7 @@
 		<div class="small-12 columns text-right btns-noauth">
 			<div class="row collapse">
 				<div class="large-8 columns">
-					<p class="inst-color-invert">Ingresa gratis a la plataforma</p>
+					<p class="inst-color-invert">Haz parte de nuestra comunidad</p>
 				</div>
 				<div class="large-2 columns">
 					<a href="{{ URL::route('home') }}" class="button tiny expand">

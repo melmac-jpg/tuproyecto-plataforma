@@ -31,7 +31,7 @@ app || (app = {});
             'aprende/:type/:category/:course/contenido': 'getCourseContent',
             'aprende/:type/:category/:course': 'getCourse',
             'aprende/:type/:category': 'getLearnCategory',
-            'aprende(/:type)': 'getLearnMain',
+            'aprende(/:type)(?*queryString)': 'getLearnMain',
             'blog/:category/:article': 'getArticle',
             'blog(/:category)': 'getBlogMain',
             'marketplace/compras': 'getMarketPlaceBuyer',
@@ -77,6 +77,8 @@ app || (app = {});
             this.userModel = new app.UserModel();
             this.verifyAccount = new app.VerifyAccountView( );
             this.verifyProfile = new app.VerifyProfileView( {model: this.userModel} );
+
+            this.applyProgramsView = new app.ApplyProgramsView();
 
             this.eventModel = new app.EventModel();
             this.eventModal = new app.EventModalView( {model: this.eventModel} );
@@ -155,7 +157,23 @@ app || (app = {});
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
-            // this.on('route:getMarketPlaceMain', this.filterMenu);
+            this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory route:getCourse route:getBlogMain route:getArticle', this.filterMenu);
+        },
+
+        isOpenedMenu: false,
+
+        /**
+        * execute before a route
+        */
+        execute: function (callback, args, name) {
+            // clean menu filter
+            this.isOpenedMenu = $('.fx-col-left, .fx-col-right').hasClass('is-hide');
+            $('#side-menu-filter').html('');
+            $('.fx-col-left, .fx-col-right').addClass('is-hide');
+            // clean breadcrumb
+            // $('.navegation-bc .breadcrumbs').html('');
+
+            if (callback) callback.apply(this, args);
         },
 
         /**
@@ -235,12 +253,15 @@ app || (app = {});
         */
         filterMenu : function () {
 
+            $('.fx-col-left, .fx-col-right').toggleClass('is-hide', this.isOpenedMenu);
+
             var section = Backbone.history.fragment.split('?')[0],
                 queries = this.parseQueryString( Backbone.history.location.search.split('?')[1] );
 
             var parameters = {
                 'section': section,
-                'dataFilter': queries
+                'dataFilter': queries,
+                'params': _.toArray(arguments)
             };
 
             // Instance view Filter Menu for marketplace
@@ -582,20 +603,22 @@ app || (app = {});
         /**
         * Init Main Learn
         */
-        getLearnMain: function (type) {
+        getLearnMain: function (type, queryString) {
+
+            type || ( type = 'cursos' );
+
+            var queries = this.parseQueryString(queryString);
+            var parameters = {
+                dataFilter: queries,
+                type: type
+            };
+
             $('#lecture-course').html('');
 
-            var data = {};
-            type || (type = 'cursos');
-            this.courseListView.attributes.type = type
-
-            data.type = type;
-            this.courseListView.attributes.data = data;
-
-            // Render view
+            // Render view courseListView base
+            this.courseListView.parameters = parameters;
             this.courseListView.render();
-            // Fetch data
-            this.courseList.getFirstPage( {reset: true, data: data } );
+            this.courseListView.trigger('getData', {type: type});
         },
 
         /**
@@ -605,17 +628,20 @@ app || (app = {});
         */
         getLearnCategory: function (type, category) {
 
-            $('#lecture-course').html('');
+            type || ( type = 'cursos' );
+
+            // $('#lecture-course').html('');
 
             var data = { category: category, type: type };
-            !type || (this.courseListView.attributes.type = type);
-
-            this.courseListView.attributes.data = data;
+            var parameters = {
+                dataFilter: data,
+                type: type
+            };
 
             // Render view
+            this.courseListView.parameters = parameters;
             this.courseListView.render();
-            // Fetch data
-            this.courseList.getFirstPage( {reset: true, data: data } );
+            this.courseListView.trigger('getData');
         },
 
         /**
@@ -756,6 +782,8 @@ app || (app = {});
         * @param String show
         */
         getMarketPlaceProduct: function (product) {
+
+            var _this = this;
 
             this.marketPlaceModel = new app.MarketPlaceModel();
             this.marketPlaceModel.idAttribute = 'url_producto';

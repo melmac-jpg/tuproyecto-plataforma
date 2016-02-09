@@ -29,12 +29,6 @@ class Contenido extends Model {
 		endswitch;
 	}
 
-    public static function getGlobalData()
-    {
-    	$categories = TipoContenido::getTypes();
-    	return ['categories' => $categories];
-    }
-
 	public static function getArticle($article)
 	{
 		$query = Contenido::query();
@@ -60,7 +54,7 @@ class Contenido extends Model {
       	});
 
 		if($landing) {
-			$query->where('contenido.landing_contenido', true);
+			$query->where('contenido_institucion.landing_contenido', true);
 		}
 		$query->orderBy('contenido.fecha_contenido','desc');
 		$query->orderBy('contenido.hora_contenido','desc');

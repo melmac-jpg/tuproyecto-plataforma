@@ -5,33 +5,39 @@
 {{-- ------------------ MarketPlace Templates JS -------------------- --}}
 	<script type="text/template" id="marketplace-sidemenu-filter-tpl">
 		<a href="#" class="hide-fx-left-btn on">
-			<span class="title-side-nav text-sm">Filtrar Por</span>
+			<span class="title-side-nav text-sm">Filtrar Por...</span>
 			<i class="side-nav-arrow"></i>
 		</a>
 		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}
 			<ul class="side-nav-slide">
 				<li class="divider"></li>
-				<li> <a href="#" class="clean-filters">limpiar</a> </li>
-				<li class=" <%- type == 'owner' ? 'active' : '' %>" >
-					{{-- <a href="<%- Route.route('marketplace.index', {'type': 'owner' }) %>">Mis productos</a> --}}
-					<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter">
-					<label for="type-owner">Mis productos</label>
+				<li>
+					<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
+					<label for="type-owner">
+						Mis productos
+						<i class="right mdi mdi-shopping mdi-18"></i>
+					</label>
+				</li>
+				<li><span class="title-side-nav text-sm">Filtrar por categoría</span></li>
+				<li>
+					<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
+					<label for="category-all">Todos</label>
 				</li>
 				@foreach( App\CategoriaProducto::getCategories() as $key => $value)
-					<li class="<%- category == '{{ $key }}' ? 'active' : '' %>" >
-						<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter" >
+					<li>
+						<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- category == '{{ $key }}' ? 'checked' : '' %> >
 						<label for="category-{{ $key }}">{{ $value }}</label>
-						{{-- <a href="{{ route('marketplace.index', ['category' => $key], false) }}"></a> --}}
 					</li>
 				@endforeach
-				<li class="divider"></li>
-					<span class="title-side-nav text-sm">Filtrar Por tipo de Producto</span>
-				<li class="divider"></li>
-
+				<li><span class="title-side-nav text-sm">Filtrar por tipo de producto</span></li>
+				<li>
+					<input type="radio" name="class_product" id="class_product_all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
+					<label for="class_product_all" class="gray-base-text">Todos</label>
+				</li>
 				@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
 					<li>
-						<input type="radio" name="class_product" id="class_product_{{ $key }}" value="{{ $key }}" class="check-filter">
-						<label for="class_product_{{ $key }}">{{ $value }}</label>
+						<input type="radio" name="class_product" id="class_product_{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- class_product == '{{ $key }}' ? 'checked' : '' %>>
+						<label for="class_product_{{ $key }}" class="gray-base-text">{{ $value }}</label>
 					</li>
 				@endforeach
 			</ul>
@@ -254,15 +260,26 @@
 							<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>"  title="<%- nombre_producto %>" />
 						</div>
 
-						<div>
-							<a href="#" class="show-user-likes-product">
-								<i class="fa fa-lightbulb-o"></i>
-								<span class="data-count data-count-likes"><%= contador_like %></span>
-							</a>
-							@if (Auth::check())
-								<a href="#" class="data-post-share TPlikelink inst-color-invert" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}">
-									{{  Lang::get('like.like') }}
-								</a>
+						<ul id="product-gallery-marketplace" class="mobile-block-grid-3 tablet-block-grid-6 slick-gallery">
+							{{-- Render gallery --}}
+						</ul>
+
+						<div class="text-right">
+							@if ( Auth::check() )
+								<ul id="drop-liked-product" class="post-social-shared product-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+									<li>
+										<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+									</li>
+								</ul>
+
+								<ul class="social-box-icons">
+									<li>
+										<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-product" aria-controls="drop-liked-product" data-options="align:top;is_hover:true;hover_timeout:500">
+											<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
+											<span class="data-count-likes text-md"><%- contador_like %></span>
+										</a>
+									</li>
+								</ul>
 							@endif
 						</div>
 					</div>
@@ -441,8 +458,7 @@
 						<div class="row valign-middle">
 							<div class="mobile-3 tablet-1 columns"><em class="text-md light-text">Cantidad: </em></div>
 							<div class="mobile-6 tablet-2 columns">
-								{{-- <input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change" required pattern="greater_than_zero" /> --}}
-								<input type="text" name="unidades" id="quantity-buy" value="0" />
+								<input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change" required pattern="greater_than_zero" />
 							</div>
 							<div class="mobile-3 tablet-9 columns">&nbsp;</div>
 						</div>
@@ -886,6 +902,11 @@
 				<img src="<%- direccion_adjunto ? direccion_adjunto : '{{ config('tuproyecto.no_image') }}' %>" alt="">
 				<a href="#" class="change-image-gallery" data-gallery-img="g-img-<%- codigo_adjunto %>"><i class="mdi mdi-plus"></i></a>
 				<input type="hidden" name="images_gallery" class="img_gallery" value="<%- direccion_adjunto %>">
+			</div>
+		</script>
+		<script type="text/template" id="product-detail-attachment-item-tpl">
+			<div class="product-gallery-image light-preview-image" data-gallery-img="g-img-<%- codigo_adjunto %>" data-lightbox="<%- direccion_adjunto ? direccion_adjunto : '{{ config('tuproyecto.no_image') }}' %>">
+				<a href="#" class="change-image-gallery" data-gallery-img="g-img-<%- codigo_adjunto %>"><img src="<%- direccion_adjunto ? direccion_adjunto : '{{ config('tuproyecto.no_image') }}' %>" alt=""></a>
 			</div>
 		</script>
 

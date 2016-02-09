@@ -15,7 +15,9 @@ app || (app = {});
         events: {
         },
         parameters: {
+            viewItemImage: 'ProductGalleryImage',
             codigo_producto: null,
+            thumbs: 9,
             dataFilter: {}
         },
 
@@ -72,15 +74,31 @@ app || (app = {});
         */
         addOne: function (galleryImageModel) {
 
+            var _this = this;
 
-            var view = new app.ProductGalleryImage({
+            var view = new app[ this.parameters.viewItemImage ]({
                 model: galleryImageModel,
                 parameters: {
                     cod_involved: this.parameters.codigo_producto
                 }
             });
 
-            this.$el.append( view.render().el );
+            // if element content is a carrousel to do another thing
+            if( this.$el.hasClass('slick-initialized') ) {
+
+                this.$el.slick('slickAdd', view.render().el.outerHTML );
+
+                // refresh form slick
+                window.setTimeout(function () {
+                    _this.$el.slick('setPosition');
+                }, 100);
+
+            }else {
+                this.$el.append( view.render().el );
+            }
+
+            if( typeof(window.initComponent.initLightBox) == 'function' && _.has($.fn, 'imageLightbox') )
+                window.initComponent.initLightBox();
         },
 
         /**
@@ -88,7 +106,16 @@ app || (app = {});
         */
         addAll: function () {
 
-            this.$el.html('');
+            while( this.collection.length < parseInt(this.parameters.thumbs) ){
+                this.collection.push( new app.AttachmentModel(), {silent:true} );
+            }
+
+            if( this.$el.hasClass('slick-initialized') ) {
+                this.$el.find('.slick-track').html('');
+            }else {
+                this.$el.html('');
+            }
+
             this.collection.forEach( this.addOne, this );
         },
 

@@ -536,13 +536,12 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 				$encuesta->redirect = '';
 				switch ($survey->codigo_orientacion_encuesta) {
 					case OrientacionEncuesta::getOrientation('projects'):
-                    	$encuesta->redirect = 'http://red.'.Institucion::getDomainIntegrateHost().'/redirectintegrate?codigo_usuario='.Auth::user()->codigo_usuario.'&action_integrate='.$survey->codigo_encuesta.'/'.Auth::user()->codigo_usuario_mysql.'/'.$survey->reference_codigo.'/0/showSurvey';
+                    	$encuesta->redirect = '#';
 						break;
 					case OrientacionEncuesta::getOrientation('users'):
-                        $encuesta->redirect = 'http://red.'.Institucion::getDomainIntegrateHost().'/redirectintegrate?codigo_usuario='.Auth::user()->codigo_usuario.'&action_integrate='.$survey->codigo_encuesta.'/'.Auth::user()->codigo_usuario_mysql.'/0/0/showSurvey';
+                        $encuesta->redirect = '#';
 						break;
 					case OrientacionEncuesta::getOrientation('teams'):
-                        $encuesta->redirect = 'http://red.'.Institucion::getDomainIntegrateHost().'/redirectintegrate?codigo_usuario='.Auth::user()->codigo_usuario.'&action_integrate='.$survey->codigo_encuesta.'/'.Auth::user()->codigo_usuario_mysql.'/0/'.$survey->reference_codigo.'/showSurvey';
 						break;
 				}
 

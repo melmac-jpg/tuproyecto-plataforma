@@ -50,6 +50,7 @@ var app = app || {};
             this.editingForm();
             this.initTabs();
             this.spinnerTrigger();
+            this.initLightBox();
 
             $(window).stellar();
         },
@@ -431,6 +432,25 @@ var app = app || {};
                     prevArrow: '<button type="button" class="slick-prev">Previous</button>',
                     nextArrow: '<button type="button" class="slick-next">Next</button>'
                     // pauseOnDotsHover: true
+                },
+                '.slick-gallery': {
+                    dots: false,
+                    slidesToShow: 5,
+                    slidesToScroll: 1,
+                    centerMode: true,
+                    centerPadding: '25px',
+                    focusOnSelect: true,
+                    autoplay: false,
+                    autoplaySpeed: 6000,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>'
+                    // pauseOnDotsHover: true
                 }
             };
 
@@ -554,8 +574,6 @@ var app = app || {};
 
                     if( !$el.parent('[class*="sticky-wrapper"]').length ){
                         $el.sticky( settings );
-
-                        $(document).on('sticky-update', el, function() { console.log('Update::', this); });
                     }
 
                 });
@@ -934,10 +952,6 @@ var app = app || {};
                 $(selector).each(function(index, el) {
                     var $el = $(el);
 
-                    $el.on( "spincreate", function( event, ui ) {
-                        $(this).spinner(config[selector]);
-                    });
-
                     if( !$el.spinner( "instance" ) )
                         $el.spinner(config[selector]);
 
@@ -952,6 +966,144 @@ var app = app || {};
                         });
                     }
                 });
+            }
+        },
+
+        /**
+        * init lightbox
+        */
+        initLightBox: function () {
+
+            // actions for settings lightbox
+            var activityIndicatorOn = function () {
+                    $('<div id="imagelightbox-loading"><div></div></div>').appendTo('body');
+                },
+                activityIndicatorOff = function () {
+                    $('#imagelightbox-loading').remove();
+                },
+
+                overlayOn = function () {
+                    $('<div id="imagelightbox-overlay"></div>').appendTo('body');
+                },
+                overlayOff = function () {
+                    $('#imagelightbox-overlay').remove();
+                },
+
+                closeButtonOn = function (instance) {
+                    $('<a href="#" id="imagelightbox-close"></a>').appendTo('body').on('click', function () {
+                        $(this).remove();
+                        instance.quitImageLightbox();
+                        return false;
+                    });
+                },
+                closeButtonOff = function () {
+                    $('#imagelightbox-close').remove();
+                },
+
+                captionOn = function () {
+                    var description = $('a[href="' + $('#imagelightbox').attr('src') + '"] img').attr('alt');
+                    if (description.length > 0)
+                        $('<div id="imagelightbox-caption">' + description + '</div>').appendTo('body');
+                },
+                captionOff = function () {
+                    $('#imagelightbox-caption').remove();
+                },
+
+                navigationOn = function (instance, selector) {
+                    var images = $(selector);
+                    if (images.length) {
+                        var nav = $('<div id="imagelightbox-nav"></div>');
+                        for (var i = 0; i < images.length; i++)
+                            nav.append('<a href="#"></a>');
+
+                        nav.appendTo('body');
+                        nav.on('click touchend', function () {
+                            return false;
+                        });
+
+                        var navItems = nav.find('a');
+                        navItems.on('click touchend', function () {
+                            var $this = $(this);
+                            if (images.eq($this.index()).attr('href') != $('#imagelightbox').attr('src'))
+                                instance.switchImageLightbox($this.index());
+
+                            navItems.removeClass('active');
+                            navItems.eq($this.index()).addClass('active');
+
+                            return false;
+                        })
+                                .on('touchend', function () {
+                                    return false;
+                                });
+                    }
+                },
+                navigationUpdate = function (selector) {
+                    var items = $('#imagelightbox-nav').find('a');
+                    items.removeClass('active');
+                    items.eq($(selector).filter('[href="' + $('#imagelightbox').attr('src') + '"]').index(selector)).addClass('active');
+                },
+                navigationOff = function () {
+                    $('#imagelightbox-nav').remove();
+                },
+                arrowsOn = function( instance, selector ) {
+                    var $arrows = $( '<button type="button" class="imagelightbox-arrow imagelightbox-arrow-left"></button>' +
+                                     '<button type="button" class="imagelightbox-arrow imagelightbox-arrow-right"></button>' );
+                    $arrows.appendTo( 'body' );
+                    $arrows.on( 'click touchend', function( e ) {
+                        e.preventDefault();
+
+                        var $this = $( this );
+
+                        if( $this.hasClass('imagelightbox-arrow-left')) {
+                            instance.loadPreviousImage();
+                        } else {
+                            instance.loadNextImage();
+                        }
+
+                        return false;
+                    });
+                },
+                arrowsOff = function() {
+                    $('.imagelightbox-arrow').remove();
+                };
+
+            var config = {
+                '.light-preview-image': {
+                    // selector:       'id="imagelightbox"',   // string;
+                    allowedTypes:   'png|jpg|jpeg|gif',     // string;
+                    animationSpeed: 250,                    // integer;
+                    preloadNext:    true,                   // bool;            silently preload the next image
+                    enableKeyboard: true,                   // bool;            enable keyboard shortcuts (arrows Left/Right and Esc)
+                    quitOnEnd:      false,                  // bool;            quit after viewing the last image
+                    quitOnImgClick: false,                  // bool;            quit when the viewed image is clicked
+                    quitOnDocClick: true,
+                    onEnd: function () {
+                        overlayOff();
+                        closeButtonOff();
+                        activityIndicatorOff();
+                        arrowsOff();
+                        // navigationOff();
+                    },
+                    onLoadStart: function () {
+                        activityIndicatorOn();
+                    },
+                    onLoadEnd: function () {
+                        $( '.imagelightbox-arrow' ).css( 'display', 'block' );
+                        activityIndicatorOff();
+                    }
+                }
+            };
+
+            for (var selector in config) {
+
+                var instance = $(selector).imageLightbox( _.extend({
+                    onStart: function () {
+                        overlayOn();
+                        closeButtonOn(instance);
+                        arrowsOn( instance, selector );
+                        // navigationOn(instance, selector);
+                    }
+                }, config[selector]) );
             }
         }
     };

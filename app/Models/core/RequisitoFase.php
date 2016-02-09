@@ -18,4 +18,7 @@ class RequisitoFase extends Model {
 	public $timestamps = false;
 
     public $incrementing = false;
+
+
+    
 }

@@ -91,23 +91,14 @@ app || (app = {});
                 collection: this.gallery,
                 parameters: {
                     'codigo_producto': this.model.get('codigo_producto'),
+                    thumbs: 9,
                     dataFilter: {
                         'product': this.model.get('codigo_producto')
                     }
                 }
             });
 
-            this.gallery.add([
-                new app.AttachmentModel(),
-                new app.AttachmentModel(),
-                new app.AttachmentModel(),
-                new app.AttachmentModel(),
-                new app.AttachmentModel(),
-                new app.AttachmentModel(),
-                new app.AttachmentModel(),
-                new app.AttachmentModel(),
-                new app.AttachmentModel()
-            ]);
+            this.gallery.reset();
 
             // trigger wysiwyg
             this.wysiwygTrigger();

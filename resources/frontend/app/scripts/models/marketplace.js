@@ -49,7 +49,9 @@ app || (app = {});
             'manejo_unidades': false,
             'owner': false,
             'averagepurchase': [],
-            'srcparams': ''
+            'srcparams': '',
+            'contador_like': 0,
+            'nombre_pais': ''
         },
 
         /**

@@ -247,29 +247,24 @@ Route::resource('proyecto', 'ProyectoController', ['only' => ['index','store','u
 Route::group(array('prefix' => 'convocatoria'), function()
 {
 	/*
-	| Prefix Calls Teams
-	*/
-	Route::group(array('prefix' => 'grupo'), function()
-	{
-		Route::get('equipos', array('as' => 'convocatoria.grupo.equipos', 'uses' => 'FaseGrupoController@getTeams'));
-	});
-	Route::resource('grupo', 'FaseGrupoController', ['only' => ['index','store']]);
-
-	/*
-	| Prefix Calls Teams
+	| Prefix Calls Project
 	*/
 	Route::group(array('prefix' => 'proyecto'), function()
 	{
-		Route::get('proyectos', array('as' => 'convocatoria.proyecto.proyectos', 'uses' => 'FaseProyectoController@getProjects'));
+		Route::get('aplicar/{convocatoria}/{fase}/{proyecto}', ['as' => 'convocatoria.proyecto.aplicar', 'uses' => 'FaseProyectoController@apply']);
 	});
 	Route::resource('proyecto', 'FaseProyectoController', ['only' => ['index','store']]);
 
 	/*
 	| Prefix Calls Users
 	*/
+	Route::group(array('prefix' => 'usuario'), function()
+	{
+		Route::get('aplicar/{convocatoria}/{fase}', ['as' => 'convocatoria.usuario.aplicar', 'uses' => 'FaseProyectoController@apply']);
+	});
 	Route::resource('usuario', 'FaseUsuarioController', ['only' => ['index','store']]);
 
-	Route::get('{convocatoria}', array('as' => 'convocatoria.convocatoria', 'uses' => 'ConvocatoriaController@showUrl'));
+	Route::get('{convocatoria}', ['as' => 'convocatoria.convocatoria', 'uses' => 'ConvocatoriaController@showUrl']);
 });
 Route::resource('convocatoria', 'ConvocatoriaController', ['only' => ['index']]);
 
@@ -378,6 +373,11 @@ Route::group(['prefix' => 'encuesta'], function()
 {
 	Route::get('callback', ['as' => 'encuesta.callback', 'uses' => 'EncuestaController@callback']);	
 });
+
+/*
+| Prefix Search
+*/
+Route::resource('search', 'SearchController', ['only' => ['index']]);
 
 /*
 | Prefix Live

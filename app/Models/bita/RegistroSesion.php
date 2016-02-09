@@ -72,7 +72,7 @@ class RegistroSesion extends Model {
 
 	public static function entrySteps()
 	{
-		$cache = sprintf('_%s_%s_s', 'requirements_middleware', RegistroSesion::getInstitution(), Auth::user()->codigo_usuario);
+		$cache = sprintf('_%s_%s_%s', 'requirements_middleware', RegistroSesion::getInstitution(), Auth::user()->codigo_usuario);
         if (Cache::has($cache)) {
             return Cache::get($cache);    
         }

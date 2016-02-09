@@ -87,6 +87,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/stellar/src/jquery.stellar.js',
 						 	'./app/libs/froogaloop/froogaloop.js',
 						 	'./app/libs/mediaelement/build/mediaelement-and-player.js',
+						 	'./app/libs/imagelightbox/src/imagelightbox.js',
 						 	// './app/libs/globalize/dist/globalize.js',
 						 	// './app/libs/globalize/dist/globalize/message.js',
 						 	// './app/libs/globalize/dist/globalize/number.js',
@@ -122,7 +123,6 @@ module.exports = function(grunt) {
 							'./app/scripts/models/projectbusinessmodel.js',
 							'./app/scripts/models/call.js',
 							'./app/scripts/models/callstageproject.js',
-							'./app/scripts/models/callstageteam.js',
 							'./app/scripts/models/callstageuser.js',
 							'./app/scripts/models/team.js',
 							'./app/scripts/models/survey.js',
@@ -288,7 +288,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/call/calllist.js',
 							'./app/scripts/views/call/callitem.js',
 							'./app/scripts/views/call/applytoproject.js',
-							'./app/scripts/views/call/applytoteam.js',
 							'./app/scripts/views/call/applytouser.js',
 							'./app/scripts/views/user/profile.js',
 							'./app/scripts/views/user/userprojectlist.js',
@@ -397,6 +396,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/marketplace/form/marketplaceeditbasic.js',
 							'./app/scripts/views/marketplace/form/marketplaceeditclassification.js',
 							'./app/scripts/views/marketplace/form/marketplaceeditdescription.js',
+							'./app/scripts/views/marketplace/productdetailgalleryimage.js',
 							'./app/scripts/views/marketplace/productgalleryimage.js',
 							'./app/scripts/views/marketplace/productgallery.js',
 							'./app/scripts/views/marketplace/marketplacepurchaseactions.js',
@@ -405,6 +405,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/calendar/event.js',
 							'./app/scripts/views/middleware/verifyaccount.js',
 							'./app/scripts/views/middleware/profile.js',
+							'./app/scripts/views/middleware/programs/applyprograms.js',
 							'./app/scripts/views/filterdata.js',
 							'./app/scripts/routers/routes.js',
 							'./app/scripts/init.js',
@@ -479,7 +480,8 @@ module.exports = function(grunt) {
 			    		'./app/libs/perfect-scrollbar/css/perfect-scrollbar.css',
 			    		'./app/libs/alertify.js/themes/alertify.core.css',
 			    		'./app/libs/alertify.js/themes/alertify.default.css',
-			    		'./app/libs/mediaelement/build/mediaelementplayer.css'
+			    		'./app/libs/mediaelement/build/mediaelementplayer.css',
+			    		'./app/libs/imagelightbox/src/imagelightbox.css'
 			    	],
 			    	'../../public/css/vendor-landing.min.css': [
 			    		'./app/libs/perfect-scrollbar/css/perfect-scrollbar.css'
