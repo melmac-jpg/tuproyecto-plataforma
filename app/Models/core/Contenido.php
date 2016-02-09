@@ -29,12 +29,6 @@ class Contenido extends Model {
 		endswitch;
 	}
 
-    public static function getGlobalData()
-    {
-    	$categories = TipoContenido::getTypes();
-    	return ['categories' => $categories];
-    }
-
 	public static function getArticle($article)
 	{
 		$query = Contenido::query();

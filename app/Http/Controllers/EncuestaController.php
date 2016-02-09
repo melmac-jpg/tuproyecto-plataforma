@@ -9,7 +9,8 @@ use App\Http\Controllers\Controller;
 
 use Auth, Cache;
 
-use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo;
+use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, 
+    App\ProyectoEncuesta, App\UsuarioEncuesta;
 
 class EncuestaController extends Controller
 {
@@ -124,7 +125,8 @@ class EncuestaController extends Controller
                 ->where('codigo_estado', Estado::getState('active'))
                 ->where('codigo_modulo', Modulo::getModule('surveys'))
                 ->where('codigo_recurso_modulo', $survey->codigo_encuesta)->first();
-            if($step instanceof PasoIngresoInstitucion){
+            if($step instanceof PasoIngresoInstitucion)
+            {
                 $response = PasoUsuario::query()
                     ->where('codigo_institucion', $step->codigo_institucion)
                     ->where('codigo_paso_ingreso', $step->codigo_paso_ingreso)
@@ -142,19 +144,59 @@ class EncuestaController extends Controller
                 // Remove cache Requirements Middleware
                 Cache::forget( sprintf('_%s_%s_s', 'requirements_middleware', $response->codigo_institucion, $response->codigo_usuario) );
             }
-
-            // Check stage middleware programs
-            $phase = RequisitoFase::query()
-                ->where('codigo_estado', Estado::getState('active'))
-                ->where('codigo_modulo', Modulo::getModule('surveys'))
-                ->where('codigo_registro_modulo', $survey->codigo_encuesta)->first();
-            if($phase instanceof RequisitoFase) {
             
+            // Get project resource
+            if ($request->has('project')) {
+                $project = Proyecto::find($request->get('project'));
             }
 
-            var_dump('Hola mundo callback')
-            die();
-            // return redirect()->route($request->has('redirect') ? $request->redirect: 'home');
+            // Check stage middleware programs
+            $phase = RequisitoFase::join('core.fase', 'requisito_fase.codigo_fase', '=', 'fase.codigo_fase')
+                ->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria')
+                ->where('requisito_fase.codigo_estado', Estado::getState('active'))
+                ->where('requisito_fase.codigo_modulo', Modulo::getModule('surveys'))
+                ->where('requisito_fase.codigo_registro_modulo', $survey->codigo_encuesta)
+                ->get();
+            if($phase->count() > 0) 
+            {
+                foreach ($phase as $value) {
+                    switch ($value->codigo_orientacion_convocatoria) {
+                        // Case 1 (Project)
+                        case OrientacionConvocatoria::getOrientation('project'):
+                            if($project instanceof Proyecto) {
+                                // Project survey
+                                $projectSurvey = ProyectoEncuesta::where('codigo_proyecto', '=', $project->codigo_proyecto)->where('codigo_encuesta','=', $survey->codigo_encuesta)->first();
+                                if(!$projectSurvey instanceof ProyectoEncuesta) {
+                                    $projectSurvey = new ProyectoEncuesta;
+                                    $projectSurvey->codigo_encuesta = $survey->codigo_encuesta;
+                                    $projectSurvey->codigo_proyecto = $project->codigo_proyecto;
+                                    $projectSurvey->codigo_estado = Estado::getState('complete');
+                                    $projectSurvey->fecha_proyecto_encuesta = date('Y-m-d');
+                                    $projectSurvey->hora_proyecto_encuesta = date('H:i:s');
+                                    $projectSurvey->save();
+                                }
+                            }
+                        break;    
+                        
+                        // Case 2 (User)
+                        case OrientacionConvocatoria::getOrientation('user'):
+                            // User survey
+                            $userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $survey->codigo_encuesta)
+                                ->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario)->first(); 
+                            if(!$userSurvey instanceof UsuarioEncuesta) {
+                                $userSurvey = new UsuarioEncuesta;
+                                $userSurvey->codigo_encuesta = $survey->codigo_encuesta;
+                                $userSurvey->codigo_usuario = Auth::user()->codigo_usuario;
+                                $userSurvey->codigo_estado = Estado::getState('complete');
+                                $userSurvey->fecha_usuario_encuesta = date('Y-m-d');
+                                $userSurvey->hora_usuario_encuesta = date('H:i:s');
+                                $userSurvey->save();
+                            }
+                        break;
+                    }  
+                }
+            }
+            return redirect()->route($request->has('redirect') ? $request->redirect: 'home');
         }
         abort(403);        
     }

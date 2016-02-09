@@ -28,8 +28,7 @@ class BlogController extends Controller {
 		if(Request::ajax()){
 			return Response::json(Contenido::getArticles());
 		}	
-		$data = Contenido::getGlobalData();	
-		return View::make('public/blog/main', $data);
+		return View::make('public/blog/main');
     }
 
 	/**
@@ -130,7 +129,7 @@ class BlogController extends Controller {
 		if (Request::ajax()) {
 			return Response::json(Contenido::buildArticle($article));
 		}
-		$data = Contenido::getGlobalData();	
+		$data = [];	
 		$data['category'] = $category;
 		$data['article'] = $article;
 		return View::make('public/blog/main', $data);
@@ -147,7 +146,6 @@ class BlogController extends Controller {
 		if(!$typeCategory instanceof TipoContenido) {
             App::abort(404);
 		}
-		$data = Contenido::getGlobalData();	
-		return View::make('public/blog/main', $data);
+		return View::make('public/blog/main');
 	}
 }

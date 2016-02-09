@@ -237,11 +237,11 @@
 			{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) !!}
 				<div class="row">
 					<div class="small-12 medium-8 medium-centered columns">
-						{!! Form::select('codigo_proyecto', ['' => Lang::get('app.default.select')] + App\Proyecto::getProyectsUser(), '',
+						{!! Form::select('codigo_proyecto', ['' => 'Selecciona un emprendimiento o una empresa'] + App\Proyecto::getProyectsUser(), '',
 							array(
 								'class' => 'chosen-select',
 								'required' => 'required',
-								'data-placeholder' => 'Elige un proyecto.'
+								'data-placeholder' => 'Selecciona un emprendimiento o una empresa.'
 							))
 						!!}
 					</div>
@@ -252,6 +252,15 @@
 						{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
 					</div>
 				</div>
+				
+				<br />
+				<div class="row">
+					<div class="small-12 columns text-center">
+						<span>Para participar en esta convocatoria debes elegir un emprendimiento o una empresa creados anteriormente. Si no has creado ninguno de los dos, puedes hacerlo aquí:</span>
+					</div>
+				</div>
+
+				<br />
 				<div class="row">
 					<div class="small-6 columns">
 						<a href="#" id="project" class="create-form">

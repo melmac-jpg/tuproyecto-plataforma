@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
 
-use Input, Auth, Lang, URL, DB;
+use Input, Auth, Lang, URL, DB, Request;
 
 use TuProyecto;
 
@@ -296,7 +296,7 @@ class Convocatoria extends Model {
                                 $data->name = sprintf('%s - %s (%s)', $requirement->nombre_requisito_convocatoria, $source->nombre_encuesta, $project->nombre_proyecto);
                                 if(!$survey instanceof ProyectoEncuesta){
                                     $data->msg = Lang::get('validation.survey');
-                                    $data->redirect = sprintf('http://www.surveygizmo.com/s3/%s/%s?%s=%s', $source->codigo_surveygizmo, $source->name_surveygizmo, $source->keyname_surveygizmo, Auth::user()->codigo_usuario);                                     
+                                    $data->redirect = sprintf('http://www.surveygizmo.com/s3/%s/%s?%s=%s&redirect=%s', $source->codigo_surveygizmo, $source->name_surveygizmo, $source->keyname_surveygizmo, Auth::user()->codigo_usuario, Request::url());                                     
                                     $data->success = false;
                                     // Global validation requirements
                                     $response->success = false;
@@ -309,7 +309,7 @@ class Convocatoria extends Model {
             break;
                 
             // Case 2 (User)
-            case '2':
+            case OrientacionConvocatoria::getOrientation('user'):
                 foreach ($requirements as $requirement) {
                     $data = new \stdClass();
                     $data->name = $requirement->nombre_requisito_convocatoria;
