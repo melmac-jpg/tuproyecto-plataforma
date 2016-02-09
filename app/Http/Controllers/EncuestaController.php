@@ -166,7 +166,10 @@ class EncuestaController extends Controller
                             if($project instanceof Proyecto) {
                                 // Project survey
                                 $projectSurvey = ProyectoEncuesta::where('codigo_proyecto', '=', $project->codigo_proyecto)->where('codigo_encuesta','=', $survey->codigo_encuesta)->first();
-                                if(!$projectSurvey instanceof ProyectoEncuesta) {
+                                if($projectSurvey instanceof ProyectoEncuesta) {
+                                    // Update state
+                                    ProyectoEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_proyecto', $project->codigo_proyecto)->update(['codigo_estado' => Estado::getState('complete')]);
+                                }else{
                                     $projectSurvey = new ProyectoEncuesta;
                                     $projectSurvey->codigo_encuesta = $survey->codigo_encuesta;
                                     $projectSurvey->codigo_proyecto = $project->codigo_proyecto;
@@ -174,9 +177,6 @@ class EncuestaController extends Controller
                                     $projectSurvey->fecha_proyecto_encuesta = date('Y-m-d');
                                     $projectSurvey->hora_proyecto_encuesta = date('H:i:s');
                                     $projectSurvey->save();
-                                }else{
-                                    // Update state
-                                    ProyectoEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_proyecto', $project->codigo_proyecto)->update(['codigo_estado' => Estado::getState('complete')]);
                                 }
                             }
                         break;    
@@ -186,7 +186,10 @@ class EncuestaController extends Controller
                             // User survey
                             $userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $survey->codigo_encuesta)
                                 ->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario)->first(); 
-                            if(!$userSurvey instanceof UsuarioEncuesta) {
+                            if($userSurvey instanceof UsuarioEncuesta) {
+                                // Update state
+                                UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
+                            }else{
                                 $userSurvey = new UsuarioEncuesta;
                                 $userSurvey->codigo_encuesta = $survey->codigo_encuesta;
                                 $userSurvey->codigo_usuario = Auth::user()->codigo_usuario;
@@ -194,9 +197,6 @@ class EncuestaController extends Controller
                                 $userSurvey->fecha_usuario_encuesta = date('Y-m-d');
                                 $userSurvey->hora_usuario_encuesta = date('H:i:s');
                                 $userSurvey->save();
-                            }else{
-                                // Update state
-                                UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
                             }
                         break;
                     }  
