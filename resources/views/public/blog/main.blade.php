@@ -10,8 +10,8 @@
 		</a>
 		<ul class="side-nav-slide">
 			<li class="divider"></li>
-			@foreach ($categories as $category)
-				<li class="<%- category == '{{ $category->url_categoria_curso }}' ? 'active' : '' %>">
+			@foreach (App\TipoContenido::getTypes() as $category)
+				<li class="<%- category == '{{ $category->url_tipo_contenido }}' ? 'active' : '' %>">
 					<a href="<%= Route.route( 'blog.categoria', {'category': '{{ $category->url_tipo_contenido }}' }) %>">{{{ $category->nombre_tipo_contenido }}}</a>
 				</li>
 			@endforeach

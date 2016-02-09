@@ -3,6 +3,9 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+
+use Cache;
+
 use App\Models;
 
 class TipoContenido extends Model {
@@ -33,14 +36,14 @@ class TipoContenido extends Model {
 
     public static function getTypes()
     {
-        // if (Cache::has('_cities')) {
-        //     return Cache::get('_cities');    
-        // }
+        if (Cache::has('_blog_content_type')) {
+            return Cache::get('_blog_content_type');    
+        }
 
-        // return Cache::rememberForever('_cities', function() {
+        return Cache::rememberForever('_blog_content_type', function() {
             $query = TipoContenido::query();
             $query->orderby('nombre_tipo_contenido', 'asc');
             return $query->get();      
-        // });
+        });
     }
 }

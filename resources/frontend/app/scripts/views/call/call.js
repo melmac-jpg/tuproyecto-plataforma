@@ -97,6 +97,7 @@ app || (app = {});
                         var applyToProject = new app.ApplyToProjectView( {model:_this.stageProjectModel} );
                         applyToProject.codigo_convocatoria = _this.model.get('codigo_convocatoria');
 
+                        _this.$modalBase.addClass('xmedium');
                         _this.$modalBase.find('.content-modal').html( applyToProject.render().el );
                         applyToProject.ready();
 
