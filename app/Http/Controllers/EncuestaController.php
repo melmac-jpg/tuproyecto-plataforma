@@ -144,15 +144,17 @@ class EncuestaController extends Controller
             }
 
             // Check stage middleware programs
-            $step = RequisitoFase::query()
-                ->where('codigo_institucion', RegistroSesion::getInstitution())
-                ->where('paso_ingreso_institucion.codigo_estado', Estado::getState('active'))
+            $phase = RequisitoFase::query()
+                ->where('codigo_estado', Estado::getState('active'))
                 ->where('codigo_modulo', Modulo::getModule('surveys'))
-                ->where('paso_ingreso_institucion.codigo_recurso_modulo', $survey->codigo_encuesta)->first();
-            if($step instanceof PasoIngresoInstitucion){
+                ->where('codigo_registro_modulo', $survey->codigo_encuesta)->first();
+            if($phase instanceof RequisitoFase) {
+            
             }
 
-            return redirect()->route($request->has('redirect') ? $request->redirect: 'home');
+            var_dump('Hola mundo callback')
+            die();
+            // return redirect()->route($request->has('redirect') ? $request->redirect: 'home');
         }
         abort(403);        
     }
