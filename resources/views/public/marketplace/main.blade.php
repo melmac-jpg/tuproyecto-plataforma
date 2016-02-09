@@ -32,7 +32,7 @@
 				<li><span class="title-side-nav text-sm">Filtrar por tipo de producto</span></li>
 				<li>
 					<input type="radio" name="class_product" id="class_product_all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
-					<label for="class_product_all">Todos</label>
+					<label for="class_product_all" class="gray-base-text">Todos</label>
 				</li>
 				@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
 					<li>

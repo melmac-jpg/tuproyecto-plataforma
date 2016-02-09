@@ -15,7 +15,7 @@
 			</li>
 			@foreach( App\CategoriaCurso::getCategoriesCourse() as $category)
 				<li class="<%- category == '{{ $category->url_categoria_curso }}' ? 'active' : '' %>" >
-					<a href="<%= Route.route( 'aprende.categoria' , { 'type': type, 'category': '{{ $category->url_categoria_curso }}' }) %>" title="{{ $category->nombre_categoria_curso }}" class="mask-thumb">{{ $category->nombre_categoria_curso }}</a>
+					<a href="<%= Route.route( 'aprende.categoria' , { 'type': type, 'category': '{{ $category->url_categoria_curso }}' }) %>" title="{{ $category->nombre_categoria_curso }}">{{ $category->nombre_categoria_curso }}</a>
 				</li>
 			@endforeach
 		</ul>

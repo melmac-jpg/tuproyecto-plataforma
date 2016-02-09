@@ -3,6 +3,20 @@
 @section('blog.content')
 
 	{{-- ------------------ Blog Templates JS -------------------- --}}
+	<script type="text/template" id="blog-sidemenu-filter-tpl">
+		<a href="#" class="hide-fx-left-btn on">
+			<span class="title-side-nav text-sm">Categorías</span>
+			<i class="side-nav-arrow"></i>
+		</a>
+		<ul class="side-nav-slide">
+			<li class="divider"></li>
+			@foreach ($categories as $category)
+				<li class="<%- category == '{{ $category->url_categoria_curso }}' ? 'active' : '' %>">
+					<a href="<%= Route.route( 'blog.categoria', {'category': '{{ $category->url_tipo_contenido }}' }) %>">{{{ $category->nombre_tipo_contenido }}}</a>
+				</li>
+			@endforeach
+		</ul>
+	</script>
 	{{-- Section Blogs --}}
 	<script type="text/template" id="blog-list-tpl">
 		<hr class="no-margin" />
