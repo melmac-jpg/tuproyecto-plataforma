@@ -296,7 +296,7 @@ class Convocatoria extends Model {
                                 $data->name = sprintf('%s - %s (%s)', $requirement->nombre_requisito_convocatoria, $source->nombre_encuesta, $project->nombre_proyecto);
                                 if(!$survey instanceof ProyectoEncuesta){
                                     $data->msg = Lang::get('validation.survey');
-                                    $data->redirect = sprintf('http://www.surveygizmo.com/s3/%s/%s?%s=%s&redirect=%s', $source->codigo_surveygizmo, $source->name_surveygizmo, $source->keyname_surveygizmo, Auth::user()->codigo_usuario, Request::url());                                     
+                                    $data->redirect = sprintf('http://www.surveygizmo.com/s3/%s/%s?%s=%s&redirect=%s', $source->codigo_surveygizmo, $source->name_surveygizmo, $source->keyname_surveygizmo, $project->codigo_proyecto, Request::url());                                     
                                     $data->success = false;
                                     // Global validation requirements
                                     $response->success = false;
