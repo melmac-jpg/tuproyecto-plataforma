@@ -174,6 +174,9 @@ class EncuestaController extends Controller
                                     $projectSurvey->fecha_proyecto_encuesta = date('Y-m-d');
                                     $projectSurvey->hora_proyecto_encuesta = date('H:i:s');
                                     $projectSurvey->save();
+                                }else{
+                                    // Update state
+                                    ProyectoEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_proyecto', $project->codigo_proyecto)->update(['codigo_estado' => Estado::getState('complete')]);
                                 }
                             }
                         break;    
@@ -191,6 +194,9 @@ class EncuestaController extends Controller
                                 $userSurvey->fecha_usuario_encuesta = date('Y-m-d');
                                 $userSurvey->hora_usuario_encuesta = date('H:i:s');
                                 $userSurvey->save();
+                            }else{
+                                // Update state
+                                UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
                             }
                         break;
                     }  
