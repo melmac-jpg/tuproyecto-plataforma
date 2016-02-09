@@ -63,7 +63,6 @@ app || (app = {});
             // Events Listener
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
-
         },
 
         /*
