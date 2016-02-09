@@ -43,7 +43,7 @@ class ClaseProducto extends Model {
 
         return Cache::rememberForever('_classproduct_list', function() {
             $query = ClaseProducto::query();
-            $query->select('codigo_clase_producto', DB::raw('upper(nombre_clase_producto) as nombre_clase_producto'));
+            $query->select('codigo_clase_producto', 'nombre_clase_producto');
             $query->orderby('nombre_clase_producto', 'asc');
             return $query->lists('nombre_clase_producto','codigo_clase_producto')->toArray();    
         });

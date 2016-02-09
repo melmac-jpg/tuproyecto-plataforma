@@ -5,33 +5,39 @@
 {{-- ------------------ MarketPlace Templates JS -------------------- --}}
 	<script type="text/template" id="marketplace-sidemenu-filter-tpl">
 		<a href="#" class="hide-fx-left-btn on">
-			<span class="title-side-nav text-sm">Filtrar Por</span>
+			<span class="title-side-nav text-sm">Filtrar Por...</span>
 			<i class="side-nav-arrow"></i>
 		</a>
 		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}
 			<ul class="side-nav-slide">
 				<li class="divider"></li>
-				<li> <a href="#" class="clean-filters">limpiar</a> </li>
-				<li class=" <%- type == 'owner' ? 'active' : '' %>" >
-					{{-- <a href="<%- Route.route('marketplace.index', {'type': 'owner' }) %>">Mis productos</a> --}}
-					<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter">
-					<label for="type-owner">Mis productos</label>
+				<li>
+					<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
+					<label for="type-owner">
+						Mis productos
+						<i class="right mdi mdi-shopping mdi-18"></i>
+					</label>
+				</li>
+				<li><span class="title-side-nav text-sm">Filtrar por categoría</span></li>
+				<li>
+					<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
+					<label for="category-all">Todos</label>
 				</li>
 				@foreach( App\CategoriaProducto::getCategories() as $key => $value)
-					<li class="<%- category == '{{ $key }}' ? 'active' : '' %>" >
-						<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter" >
+					<li>
+						<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- category == '{{ $key }}' ? 'checked' : '' %> >
 						<label for="category-{{ $key }}">{{ $value }}</label>
-						{{-- <a href="{{ route('marketplace.index', ['category' => $key], false) }}"></a> --}}
 					</li>
 				@endforeach
-				<li class="divider"></li>
-					<span class="title-side-nav text-sm">Filtrar Por tipo de Producto</span>
-				<li class="divider"></li>
-
+				<li><span class="title-side-nav text-sm">Filtrar por tipo de producto</span></li>
+				<li>
+					<input type="radio" name="class_product" id="class_product_all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
+					<label for="class_product_all" class="gray-base-text">Todos</label>
+				</li>
 				@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
 					<li>
-						<input type="radio" name="class_product" id="class_product_{{ $key }}" value="{{ $key }}" class="check-filter">
-						<label for="class_product_{{ $key }}">{{ $value }}</label>
+						<input type="radio" name="class_product" id="class_product_{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- class_product == '{{ $key }}' ? 'checked' : '' %>>
+						<label for="class_product_{{ $key }}" class="gray-base-text">{{ $value }}</label>
 					</li>
 				@endforeach
 			</ul>
@@ -892,10 +898,15 @@
 
 		{{-- Product attachement item --}}
 		<script type="text/template" id="product-attachment-item-tpl">
-			<div class="product-gallery-image image-area-drop light-preview-image" data-gallery-img="g-img-<%- codigo_adjunto %>" data-lightbox="<%- direccion_adjunto ? direccion_adjunto : '{{ config('tuproyecto.no_image') }}' %>">
+			<div class="product-gallery-image image-area-drop" data-gallery-img="g-img-<%- codigo_adjunto %>">
 				<img src="<%- direccion_adjunto ? direccion_adjunto : '{{ config('tuproyecto.no_image') }}' %>" alt="">
 				<a href="#" class="change-image-gallery" data-gallery-img="g-img-<%- codigo_adjunto %>"><i class="mdi mdi-plus"></i></a>
 				<input type="hidden" name="images_gallery" class="img_gallery" value="<%- direccion_adjunto %>">
+			</div>
+		</script>
+		<script type="text/template" id="product-detail-attachment-item-tpl">
+			<div class="product-gallery-image light-preview-image" data-gallery-img="g-img-<%- codigo_adjunto %>" data-lightbox="<%- direccion_adjunto ? direccion_adjunto : '{{ config('tuproyecto.no_image') }}' %>">
+				<a href="#" class="change-image-gallery" data-gallery-img="g-img-<%- codigo_adjunto %>"><img src="<%- direccion_adjunto ? direccion_adjunto : '{{ config('tuproyecto.no_image') }}' %>" alt=""></a>
 			</div>
 		</script>
 

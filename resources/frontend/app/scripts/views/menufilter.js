@@ -14,8 +14,9 @@ app || (app = {});
     	el: '#side-menu-filter',
         templateMarketplace: _.template( ($('#marketplace-sidemenu-filter-tpl').html() || '') ),
         templateLearn: _.template( ($('#learn-sidemenu-filter-tpl').html() || '') ),
+        templateBlog: _.template( ($('#blog-sidemenu-filter-tpl').html() || '') ),
         events: {
-           'change .check-filter': 'onChecked',
+           //
         },
         parameters: {
         	section: '',
@@ -39,6 +40,8 @@ app || (app = {});
 
             if( /^aprende\//.test(this.parameters['section']) ){
                 section = 'aprende';
+            }else if( /^blog\//.test(this.parameters['section']) ) {
+                section = 'blog';
             }else{
                 section = this.parameters['section'];
             }
@@ -46,15 +49,6 @@ app || (app = {});
             this.switchSection( section );
 
             return this;
-        },
-
-        /**
-        * change checked option filters
-        */
-        onChecked: function (e) {
-
-            var $filterclass = e.currentTarget.value;
-            this.parameters.dataFilter = { clase: $filterclass }
         },
 
         /**
@@ -71,6 +65,9 @@ app || (app = {});
         		},
                 'aprende': function () {
                     _this.switchAction('aprende');
+                },
+                'blog': function () {
+                    _this.switchAction('blog');
                 },
         		'default' : function() {
                     //
@@ -116,6 +113,17 @@ app || (app = {});
 
                     _this.$el.html( _this.templateLearn(attributes) );
 
+                },
+                'blog': function () {
+
+                    var attributes = {
+                        category: _.isString(_this.parameters.params[0]) ? _this.parameters.params[0] : '',
+                        article: _.isString(_this.parameters.params[1]) ? _this.parameters.params[1] : ''
+                    };
+
+                    _.extend(attributes, _this.parameters.dataFilter);
+
+                    _this.$el.html( _this.templateBlog(attributes) );
                 },
                 'default' : function() {
                     //
