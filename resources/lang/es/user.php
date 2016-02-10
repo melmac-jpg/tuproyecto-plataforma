@@ -6,6 +6,8 @@ return array(
 
     'select.chanel.register' => 'Seleccione canal de registro',
 
+    'search' => 'Buscar contactos',
+
     'mail.welcome' => 'A partir de este momento haces parte de nuestra comunidad.',
 	'mail.acceptinvitation.subject' => 'Bienvenido, ya haces parte de nuestra comunidad.',
     'mail.acceptinvitation.password' => 'Te confirmamos que tu contraseña temporal es: :password <br/>Haz clic en el siguiente enlace para cambiar tu contraseña.',
