@@ -36,6 +36,10 @@ $box-shadow-browse-item: $box-shadow-item !default;
 	width: 100%;
 	background-color: $bg;
 	@include box-shadow($box-shadow);
+
+	img {
+		width: 100%;
+	}
 }
 
 //
