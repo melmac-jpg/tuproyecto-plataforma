@@ -6,6 +6,8 @@ return array(
 
     'select.chanel.register' => 'Select chanel register',
 
+    'search' => 'Search friends',
+
     'mail.welcome' => 'From the moment you make part of our community.',
 	'mail.acceptinvitation.subject' => 'Welcome, and make it part of our community.',
     'mail.acceptinvitation.password' => 'You confirm that your temporary password is: :password <br/>Click the following link to change your password.',
