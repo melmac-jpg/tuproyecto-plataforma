@@ -169,3 +169,7 @@
 	@extend %reset-form !optional;
 	@extend %deactivation-account-form !optional;
 }
+
+#content-img-call{
+	background-color: $white;
+}
