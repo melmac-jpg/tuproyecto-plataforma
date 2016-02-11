@@ -274,6 +274,8 @@ app || (app = {});
 
             // Render view filter menu
             this.menuFilterView.render();
+
+            $('.hide-fx-left-btn, .hide-fx-right-btn').toggleClass('on', this.isOpenedMenu);
         },
 
         /*
