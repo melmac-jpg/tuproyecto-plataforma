@@ -11,7 +11,6 @@ app || (app = {});
 
     app.RequirementUserProfileView = Backbone.View.extend({
 
-        // tagName: 'li',
         template: _.template( ($('#requirement-profile-user').html() || '') ),
         events: {
         },
@@ -86,7 +85,6 @@ app || (app = {});
                         data: {codigo_usuario: this.model.get('codigo_usuario')},
                         reset: true
                     });
-
 
                     // Specialities
                     this.specialitiesList.fetch({

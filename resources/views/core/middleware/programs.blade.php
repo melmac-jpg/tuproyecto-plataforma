@@ -27,17 +27,14 @@
 				</div>
 			</div>
 		</div>
-
 		<div id="user-profile-content">
 			<div class="row">
-				<div class="small-12 columns">
-					<div class="tabs-content">
-						@foreach( App\Fase::getRequirementProgram($program->codigo_convocatoria) as $requirement)
-							<section class="content" id="requirement_{{ $requirement->codigo_requisito_convocatoria }}">
-									{{-- Render view requirement--}}
-							</section>
-						@endforeach
-					</div>
+				<div class="tabs-content">
+					@foreach( App\Fase::getRequirementProgram($program->codigo_convocatoria) as $requirement)
+						<div class="content" id="requirement_{{ $requirement->codigo_requisito_convocatoria }}">
+								{{-- Render view requirement--}}
+						</div>
+					@endforeach
 				</div>
 			</div>
 		</div>
@@ -107,154 +104,171 @@
 				</div>
 			</div>
 		</div>
+
 		<div class="row">
 			<div class="small-12 columns">
-				<div class="row">
-					<div class="small-12 columns">
-						<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
-							<div id="user-basic-container" class="editable-item clearfix">
-								<h5 class="title-panel text-left">
-									<span class="field-text">Actualización Datos</span>
-									<button class="edit-field-button edit-field right" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" aria-expanded="false" data-options="align:left;" data-edit-template="basic"><i class="mdi mdi-pencil"></i></button>
-								</h5>
+				<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+					<div id="user-basic-container" class="editable-item clearfix">
+						<h5 class="title-panel text-left">
+							<span class="field-text">Actualización Datos</span>
+							<button class="edit-field-button edit-field right" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" aria-expanded="false" data-options="align:left;" data-edit-template="basic"><i class="mdi mdi-pencil"></i></button>
+						</h5>
+					</div>
+					<ul class="data-basic-profile tablet-block-grid-2">
+						<li>
+							<div class="item-basic-profile">
+								<span class="icon-data-basic"><i class="mdi mdi-web"></i></span>
+								<em>
+									<% if (!_.isUndefined(pagina_web_usuario) && !_.isNull(pagina_web_usuario) && window.Misc.isUrl(pagina_web_usuario)) { %>
+										<a href="<%- pagina_web_usuario %>" target="_blank"><%- pagina_web_usuario %></a>
+									<% } %>
+								</em>
 							</div>
-							<ul class="data-basic-profile tablet-block-grid-2">
-								<li>
-									<div class="item-basic-profile">
-										<span class="icon-data-basic"><i class="mdi mdi-web"></i></span>
-										<em>
-											<% if (!_.isUndefined(pagina_web_usuario) && !_.isNull(pagina_web_usuario) && window.Misc.isUrl(pagina_web_usuario)) { %>
-												<a href="<%- pagina_web_usuario %>" target="_blank"><%- pagina_web_usuario %></a>
-											<% } %>
-										</em>
-									</div>
-								</li>
-								<li>
-									<div class="item-basic-profile">
-										<span class="icon-data-basic"><i class="mdi mdi-cake"></i></span>
-										<em><%- window.moment(fecha_nacimiento_usuario, "YYYY MM DD").format("Do MMMM") %></em>
-									</div>
-								</li>
+						</li>
+						<li>
+							<div class="item-basic-profile">
+								<span class="icon-data-basic"><i class="mdi mdi-cake"></i></span>
+								<em><%- window.moment(fecha_nacimiento_usuario, "YYYY MM DD").format("Do MMMM") %></em>
+							</div>
+						</li>
 
-								</li>
-								<% if(owner) { %>
-									<li>
-										<div class="item-basic-profile">
-											<span class="icon-data-basic"><i class="mdi mdi-email"></i></span>
-											<em><%- correo_electronico %></em>
-											<span class="right light-text"><i class="mdi mdi-lock"></i></span>
-										</div>
-									</li>
-									<li>
-										<div class="item-basic-profile">
-											<span class="icon-data-basic"><i class="mdi mdi-home"></i></span>
-											<em><%- direccion_usuario %> <%- barrio_usuario %></em>
-											<span class="right light-text"><i class="mdi mdi-lock"></i></span>
-										</div>
-									</li>
-									<li>
-										<div class="item-basic-profile">
-											<span class="icon-data-basic"><i class="mdi mdi-cellphone-android"></i></span>
-											<em><%- movil_usuario %></em>
-											<span class="right light-text"><i class="mdi mdi-lock"></i></span>
-										</div>
-									</li>
-									<li>
-										<div class="item-basic-profile">
-											<span class="icon-data-basic"><i class="mdi mdi-phone"></i></span>
-											<em><%- telefono_usuario %></em>
-											<span class="right light-text"><i class="mdi mdi-lock"></i></span>
-										</div>
-									</li>
-									<li>
-										<div class="item-basic-profile">
-											<span class="icon-data-basic"><i class="mdi mdi-gender-male-female"></i></span>
-											<em><%- nombre_genero %></em>
-											<span class="right light-text"><i class="mdi mdi-lock"></i></span>
-										</div>
-									</li>
-									<li>
-										<div class="item-basic-profile">
-											<span class="icon-data-basic"><i class="mdi mdi-human-male-female"></i></span>
-											<em><%- nombre_estado_civil %></em>
-											<span class="right light-text"><i class="mdi mdi-lock"></i></span>
-										</div>
-									</li>
-									<li>
-										<div class="item-basic-profile">
-											<span class="icon-data-basic"><i class="mdi mdi-account-key"></i></span>
-											<em><%- identificacion_usuario %></em>
-											<span class="right light-text"><i class="mdi mdi-lock"></i></span>
-										</div>
-									</li>
-								<% } %>
+						</li>
+						<% if(owner) { %>
+							<li>
+								<div class="item-basic-profile">
+									<span class="icon-data-basic"><i class="mdi mdi-email"></i></span>
+									<em><%- correo_electronico %></em>
+									<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+								</div>
+							</li>
+							<li>
+								<div class="item-basic-profile">
+									<span class="icon-data-basic"><i class="mdi mdi-home"></i></span>
+									<em><%- direccion_usuario %> <%- barrio_usuario %></em>
+									<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+								</div>
+							</li>
+							<li>
+								<div class="item-basic-profile">
+									<span class="icon-data-basic"><i class="mdi mdi-cellphone-android"></i></span>
+									<em><%- movil_usuario %></em>
+									<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+								</div>
+							</li>
+							<li>
+								<div class="item-basic-profile">
+									<span class="icon-data-basic"><i class="mdi mdi-phone"></i></span>
+									<em><%- telefono_usuario %></em>
+									<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+								</div>
+							</li>
+							<li>
+								<div class="item-basic-profile">
+									<span class="icon-data-basic"><i class="mdi mdi-gender-male-female"></i></span>
+									<em><%- nombre_genero %></em>
+									<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+								</div>
+							</li>
+							<li>
+								<div class="item-basic-profile">
+									<span class="icon-data-basic"><i class="mdi mdi-human-male-female"></i></span>
+									<em><%- nombre_estado_civil %></em>
+									<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+								</div>
+							</li>
+							<li>
+								<div class="item-basic-profile">
+									<span class="icon-data-basic"><i class="mdi mdi-account-key"></i></span>
+									<em><%- identificacion_usuario %></em>
+									<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+								</div>
+							</li>
+						<% } %>
+					</ul>
+					<% if(owner) { %>
+						<br>
+						<em class="text-md light-text">Los campos marcados con (<i class="mdi mdi-lock"></i>) no son visibles al público y son de uso exclusivo para programas y convocatorias.</em>
+					<% } %>
+				</div>
+			</div>
+		</div>
+
+		@if (Auth::check())
+			<div class="row">
+				<div class="small-12 columns">
+					<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+						<div id="user-education-container" class="editable-item">
+							<h5 class="title-panel text-left">
+								<span class="field-text">Educación</span>
+								<button class="edit-field-button right edit-field" data-edit-template="education"><i class="mdi mdi-pencil"></i></button>
+							</h5>
+							<div class="field-editing content-form-editing">
+								{{-- Render template edit form--}}
+							</div>
+							<ul class="list-info-profile list-education-profile disc text-md">
+								{{-- Render views item of reason --}}
 							</ul>
-							<% if(owner) { %>
-								<br>
-								<em class="text-md light-text">Los campos marcados con (<i class="mdi mdi-lock"></i>) no son visibles al público y son de uso exclusivo para programas y convocatorias.</em>
-							<% } %>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="small-12 columns">
+					<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+						<div id="user-reasons-container" class="editable-item">
+							<h5 class="title-panel text-left">
+								<span class="field-text">Razones</span>
+								<button class="edit-field-button right edit-field" data-edit-template="reasons"><i class="mdi mdi-pencil"></i></button>
+							</h5>
+							<div class="field-editing content-form-editing">
+								{{-- Render template edit form--}}
+							</div>
+							<ul class="list-info-profile list-reasons-profile disc text-md">
+								{{-- Render views item of reason --}}
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="small-6 columns">
+					<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+						<div id="user-interests-container" class="editable-item">
+							<h5 class="title-panel text-left">
+								<span class="field-text">Intereses</span>
+								<button class="edit-field-button right edit-field" data-edit-template="interests"><i class="mdi mdi-pencil"></i></button>
+							</h5>
+							<div class="field-editing content-form-editing">
+								{{-- Render template edit form--}}
+							</div>
+							<ul class="list-info-profile list-interests-profile disc text-md">
+								{{-- Render views item of reason --}}
+							</ul>
 						</div>
 					</div>
 				</div>
 
-				@if (Auth::check())
-					<div class="row">
-						<div class="small-6 columns">
-							<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
-								<div id="user-interests-container" class="editable-item">
-									<h5 class="title-panel text-left">
-										<span class="field-text">Intereses</span>
-										<button class="edit-field-button right edit-field" data-edit-template="interests"><i class="mdi mdi-pencil"></i></button>
-									</h5>
-									<div class="field-editing content-form-editing">
-										{{-- Render template edit form--}}
-									</div>
-									<ul class="list-info-profile list-interests-profile disc text-md">
-										{{-- Render views item of reason --}}
-									</ul>
-								</div>
+				<div class="small-6 columns">
+					<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+						<div id="user-specialities-container" class="editable-item" >
+							<h5 class="title-panel text-left">
+								<span class="field-text">Especialidades</span>
+								<button class="edit-field-button right edit-field" data-edit-template="specialities"><i class="mdi mdi-pencil"></i></button>
+							</h5>
+							<div class="field-editing content-form-editing">
+								{{-- Render template edit form--}}
 							</div>
-						</div>
-
-						<div class="small-6 columns">
-							<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
-								<div id="user-specialities-container" class="editable-item" >
-									<h5 class="title-panel text-left">
-										<span class="field-text">Especialidades</span>
-										<button class="edit-field-button right edit-field" data-edit-template="specialities"><i class="mdi mdi-pencil"></i></button>
-									</h5>
-									<div class="field-editing content-form-editing">
-										{{-- Render template edit form--}}
-									</div>
-									<ul class="list-info-profile list-specialities-profile disc text-md">
-										{{-- Render views item of reason --}}
-									</ul>
-								</div>
-							</div>
+							<ul class="list-info-profile list-specialities-profile disc text-md">
+								{{-- Render views item of reason --}}
+							</ul>
 						</div>
 					</div>
-
-					<div class="row">
-						<div class="small-12 columns">
-							<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
-								<div id="user-education-container" class="editable-item">
-									<h5 class="title-panel text-left">
-										<span class="field-text">Educación</span>
-										<button class="edit-field-button right edit-field" data-edit-template="education"><i class="mdi mdi-pencil"></i></button>
-									</h5>
-									<div class="field-editing content-form-editing">
-										{{-- Render template edit form--}}
-									</div>
-									<ul class="list-info-profile list-education-profile disc text-md">
-										{{-- Render views item of reason --}}
-									</ul>
-								</div>
-							</div>
-						</div>
-					</div>
-				@endif
+				</div>
 			</div>
-		</div>
+		@endif
+		
 	<% if(owner){ %>
 		{{-- dropdown edit form --}}
 		<div id="drop-edit-form" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
@@ -264,6 +278,12 @@
 			{{-- Render profile edit form --}}
 		</div>
 	<% } %>	
+	</script>
+
+	
+	<script type="text/template" id="reason-item-user-tpl">
+		<em><%- nombre_razon_registro %></em>
+		<a href="#" title="Borrar" class="close remove-reason">&#215;</a>
 	</script>	
 
 	<script type="text/template" id="education-item-user-tpl">
@@ -282,9 +302,78 @@
 		<a href="#" title="Borrar" class="close remove-interest">&#215;</a>
 	</script>
 
-	<script type="text/template" id="requirement-project">
-		<p>Requerimientos Proyecto</p>
-	</script>
+	{{-- Templates for project --}}
 
+	<script type="text/template" id="requirement-project">
+		<div class="panel-info with-title">	
+			<div id="user-basic-container" class="editable-item clearfix">
+				<h5 class="title-panel text-left">
+					<span class="field-text">Datos Principales</span>
+				</h5>
+			</div>
+			<div id="profile-header-content" class="<%- owner ? 'editable' : '' %>">
+				<div class="row">
+					<div class="tablet-2 columns">
+						<div id="profile-picture-avatar">
+							<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="image-user-profile">
+						</div>
+					</div>
+					<div class="tablet-10 columns">
+						<div class="profile-info-detail">
+							<div class="row col-equal-height">
+								<div class="mobile-12 columns">
+									<div id="project-name-container" class="editable-item">
+										<h4 class="purple-blue edit-field bold-header" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name-project">
+											<span class="field-text"><%- nombre_proyecto %></span>
+											<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+										</h4>
+										<div class="editable-item clearfix">
+										<span><%- resumen_proyecto %> </span>
+										</div>
+										<div id="project-location-container" class="editable-item clearfix">
+											<span class="location-user-profile edit-field left" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
+												<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
+													<i class="mdi mdi-map-marker-radius"></i>
+													<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
+												<% } %>
+												<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+											</span>
+										</div>
+										<div id="project-tag-container" class="editable-item">
+											<div class="content-description-profile field-for-edit edit-field clearfix" data-edit-template="tags">
+												<ul class="tags-list-post no-bullet">
+													<% if(tags.length > 0) { %>
+														<li>
+														<% _.each(tags, function(tag) { %>
+															<%= tag.texto_tag %> 
+														<% }); %>
+														</li>
+													<% } %>
+												</ul>
+												<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+											</div>
+											<div class="field-editing">
+												{{-- Render template edit form--}}
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>	
+			</div>
+		</div>
+
+	<% if(owner){ %>
+		{{-- dropdown edit form --}}
+		<div id="drop-edit-form" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
+			{{-- Render profile edit form --}}
+		</div>
+		<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
+			{{-- Render profile edit form --}}
+		</div>
+	<% } %>	
+	</script>
 
 @stop

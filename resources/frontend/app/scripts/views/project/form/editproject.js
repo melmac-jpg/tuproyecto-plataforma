@@ -1,0 +1,185 @@
+/**
+* Class EditProject extends of Backbone View
+* @author TuProyecto || Desarrollador : @xindykatalina
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function ($, window, document, undefined) {
+
+    app.EditProject = Backbone.View.extend({
+
+        el: '#project-content',
+        events: {
+            'click .edit-field': 'onOpenEditForm'
+        },
+
+        parameters: {
+            'viewProfile': null
+        },
+
+        /**
+        * Constructor Method
+        */
+        initialize : function(opts) {
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+
+            // Extend options parameters
+            if( _.isObject(opts.parameters) ){
+                _.extend(this.parameters, opts.parameters);
+            }
+
+            //Init Attributes
+            this.editForms = {
+                'name-project': {'nameView': 'projectEditName', 'nameClassView': 'ProjectEditName', 'renderTo': '#drop-edit-form'},
+                'location-project': {'nameView': 'projectEditLocation', 'nameClassView': 'ProjectEditLocation', 'renderTo': '#drop-edit-form'},
+                'tags': {'nameView': 'projectEditTag', 'nameClassView': 'ProjectEditTag', 'renderTo': '#project-tag-container .field-editing'}
+            };
+
+            var _this = this; 
+
+            this.render = _.wrap(this.render, function(render) { 
+
+                _this.trigger('beforeRender');
+
+                render(); 
+
+                _this.trigger('afterRender');
+
+                return _this; 
+            });
+
+
+            // Events Listener
+            this.on( 'beforeRender', this.beforeRender );
+            this.on( 'afterRender', this.afterRender );
+        },
+
+        /*
+        * Render View Element
+        */
+        render: function() {
+
+            return this;
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        beforeRender: function () {
+            
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        afterRender: function () {
+        	// 
+        },
+
+        /**
+        * open edit form
+        */
+        onOpenEditForm: function (e) {
+            e.preventDefault();
+
+            var nameFormTmpl = '',
+                $editField = $(e.currentTarget);
+
+            if( $editField.data('edit-template') ) {
+                nameFormTmpl = $editField.data('edit-template');
+            }
+
+            this.swicthEditForm(nameFormTmpl);
+        },
+
+        /**
+        * switch for edit forms
+        * @param String nameForm
+        */
+        swicthEditForm: function (nameForm) {
+
+            nameForm || (nameForm = '');
+
+            var _this = this;
+
+            var toRenderView = {
+                'name-project' : function() {
+                    _this.renderViewToEdit('name-project');
+                },
+
+                'location-project' : function() {
+                    _this.renderViewToEdit('location-project');
+                },
+
+                'tags' : function() {
+                    _this.renderViewToEdit('tags');
+                },
+
+                'default' : function() {
+                    // 
+                }
+            };
+
+            if (toRenderView[nameForm]) {
+                toRenderView[nameForm]();
+            } else {
+                toRenderView['default']();
+            }
+        },
+
+        /**
+        * to render edit view
+        * @param String nameForm
+        * @param Object params
+        */
+        renderViewToEdit: function (nameForm, params) {
+
+            params || (params = {});
+
+            var config = {
+                model: this.model
+            };
+            _.extend( config, params );
+
+            // if it exists form template
+            if( this.editForms[nameForm] ) {
+
+                if( this[this.editForms[nameForm].nameView] instanceof Backbone.View ){
+                    this[this.editForms[nameForm].nameView].stopListening();
+                    this[this.editForms[nameForm].nameView].undelegateEvents();
+                    // this[this.editForms[nameForm].nameView].remove();
+                }
+
+                if( window.app[this.editForms[nameForm].nameClassView] !== undefined ) {
+
+                    this[this.editForms[nameForm].nameView] = new window.app[this.editForms[nameForm].nameClassView]( config );
+                    // set view inside container
+                    if( this.editForms[nameForm].renderTo ){
+                        this.$(this.editForms[nameForm].renderTo).html( this[this.editForms[nameForm].nameView].render().el );
+                        if( typeof this[this.editForms[nameForm].nameView].renderTagsPost == 'function' )
+                        	this[this.editForms[nameForm].nameView].renderTagsPost();
+                    }else {
+                        this[this.editForms[nameForm].nameView].render();
+                    }
+
+                    // trigger fuctions plugin
+                    if( _.has($.fn, 'foundation') ) {
+                        this[this.editForms[nameForm].nameView].$el.foundation('abide');
+                    }
+
+                    if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') ) {
+                        window.initComponent.chosenTrigger();
+                    }
+
+                    if( typeof window.initComponent.chosenTrigger == 'function' ) {
+                        window.initComponent.initConfigForm();
+                    }
+                }
+            }
+        }
+    });
+
+})(jQuery, this, this.document);

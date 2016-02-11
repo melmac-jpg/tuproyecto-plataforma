@@ -26,6 +26,8 @@ app || (app = {});
             'codigo_categoria_proyecto': 0,
             'codigo_clase_emprendimiento': 0,
             'codigo_ciudad': '',
+            'nombre_ciudad': '',
+            'nombre_pais': '',
             'proyecto_grupo': 0,
             'codigo_privacidad_contenido': 0,
             'nickname_usuario': '',

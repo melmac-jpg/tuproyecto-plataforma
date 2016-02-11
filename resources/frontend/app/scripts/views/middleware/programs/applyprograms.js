@@ -117,7 +117,13 @@ app || (app = {});
 
                     4 : function() {
 
-                        var requirementProjectView = new app.RequirementProjectView();
+                        _this.projectModel = new app.ProjectModel();
+                        _this.projectModel.idAttribute = 'url_proyecto';
+                        _this.projectModel.set({'url_proyecto': 'project-call-reto'},{'silent':true});
+
+                        _this.projectModel.fetch();
+
+                        var requirementProjectView = new app.RequirementProjectView({model: _this.projectModel});
 
                         _this.$el.find('#requirement_4').html( requirementProjectView.render().el);
                     },

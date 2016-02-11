@@ -870,3 +870,68 @@
 		{{-- <div class="backdrop"></div> --}}
 	</div>
 </script>
+
+
+{{-- New Templates for project --}}
+
+<script type="text/template" id="edit-project-name-form-tpl">
+
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-name') ) !!}
+
+		<div class="row">
+			<div class="columns small-12">
+				<input type="text" name="nombre_proyecto" value="<%- nombre_proyecto %>" placeholder="Nombre" required>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="columns small-12">
+				<input type="text" name="resumen_proyecto" value="<%- resumen_proyecto %>" placeholder="Resumen" required>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="columns tablet-3 tablet-offset-9">
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			</div>
+		</div>
+	{!! Form::close() !!}
+</script>
+
+<script type="text/template" id="edit-project-location-form-tpl">
+
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-location') ) !!}
+
+		<div class="row">
+			<div class="columns small-12">
+				<select name="codigo_ciudad" class="chosen-select-deselect" required data-placeholder="Seleccione una ubicación">
+					<option value=""></option>
+					@foreach( App\Ciudad::getCities() as $city)
+						<option value="{{ $city->key }}" <%- codigo_ciudad == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
+					@endforeach
+				</select>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="columns tablet-3 tablet-offset-9">
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			</div>
+		</div>
+	{!! Form::close() !!}
+
+</script>
+
+<script type="text/template" id="edit-project-tags-form-tpl">
+
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-tags') ) !!}
+
+		<div class="row col-equal-height">
+			<div class="small-6 columns">
+				<input type="text" id="tags_proyecto" name="tags_proyecto" class="edit-field-text" value="" placeholder="Nombre">
+			</div>
+		</div>
+	{!! Form::close() !!}
+
+</script>
+

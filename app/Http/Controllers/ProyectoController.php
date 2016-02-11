@@ -8,7 +8,7 @@ use Request, Response, View, Auth, Input, App, DB, Log, Lang, URL;
 
 use TuProyecto, SendEmail;
 
-use App\Proyecto, App\ModeloNegocio, App\Estado, App\ProyectoInstitucion, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto;
+use App\Proyecto, App\ModeloNegocio, App\Estado, App\ProyectoInstitucion, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagProyecto;
 
 class ProyectoController extends Controller {
 
@@ -226,8 +226,9 @@ class ProyectoController extends Controller {
 								}
 								$project->url_proyecto = Input::get('url_edit_proyecto');
 							}
-
-							$project->nombre_proyecto = Input::get('nombre_proyecto');
+							if (Input::has('nombre_proyecto')) {
+								$project->nombre_proyecto = Input::get('nombre_proyecto');
+							}
 
 							//Project Institution
 				   			$projectInstitution = ProyectoInstitucion::where('codigo_proyecto',$project ->codigo_proyecto)->where('codigo_estado', Estado::getState('active'))->first();
@@ -253,8 +254,25 @@ class ProyectoController extends Controller {
 							
 							$project->save();
 
+							// Tags
+				   			$tags_proyecto = Input::get('tags_proyecto');
+				   			if($tags_proyecto) {
+					   			Tag::setTags($tags_proyecto);
+						   		foreach(explode(',', $tags_proyecto) as $item) {
+						   			$tag = Tag::getTag($item);
+									if(!$tag instanceof Tag) {
+										throw new Exception('tag not found');
+									}
+									$tagproject = new TagProyecto();
+									$tagproject->codigo_proyecto = $project->codigo_proyecto;
+									$tagproject->codigo_tag = $tag->codigo_tag;
+									$tagproject->codigo_estado = Estado::getState('active');
+									$tagproject->save();
+								}
+							}
+
 							// Prepare response
-							$response = Proyecto::buildProject($project);
+							$response = Proyecto::buildProject(Proyecto::getProjectUrl($project->url_proyecto));
 							$response->success = true;
 
 							DB::commit();
