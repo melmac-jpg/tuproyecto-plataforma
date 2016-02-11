@@ -25,7 +25,7 @@ app || (app = {});
             'proyecto(-:type)': 'getProjectMain',
             'convocatoria(/)': 'getCallMain',
             'convocatoria/:convocatoria': 'getCall',
-            'convocatoria/:type/aplicar/:program/:stage/:project': 'getMiddlewarePrograms',
+            'convocatoria/aplicar/:nickname/:program/:stage/:project': 'getMiddlewarePrograms',
             'usuario(/)(?*queryString)': 'getUserMain',
             'usuario/:nickname(/:tab)(?*queryString)': 'getUser',
             'aprende/:type/:category/:course/contenido/:theme/:clase': 'getCourseClass',
@@ -580,7 +580,7 @@ app || (app = {});
         * @param String encrypted stage
         * @param String encrypted project
         */
-        getMiddlewarePrograms: function (type, program, stage, project) {
+        getMiddlewarePrograms: function (nickname, program, stage, project) {
             
             project || (project = null);
             this.applyProgramsView.render();
