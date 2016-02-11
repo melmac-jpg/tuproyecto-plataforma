@@ -342,13 +342,7 @@
 										<div id="project-tag-container" class="editable-item">
 											<div class="content-description-profile field-for-edit edit-field clearfix" data-edit-template="tags">
 												<ul class="tags-list-post no-bullet">
-													<% if(tags.length > 0) { %>
-														<li>
-														<% _.each(tags, function(tag) { %>
-															<%= tag.texto_tag %> 
-														<% }); %>
-														</li>
-													<% } %>
+													<%- tags %>
 												</ul>
 												<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 											</div>

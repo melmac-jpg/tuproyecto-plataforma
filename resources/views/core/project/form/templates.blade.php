@@ -931,6 +931,12 @@
 				<input type="text" id="tags_proyecto" name="tags_proyecto" class="edit-field-text" value="" placeholder="Nombre">
 			</div>
 		</div>
+
+		<div class="row">
+			<div class="columns tablet-3 tablet-offset-9">
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			</div>
+		</div>
 	{!! Form::close() !!}
 
 </script>

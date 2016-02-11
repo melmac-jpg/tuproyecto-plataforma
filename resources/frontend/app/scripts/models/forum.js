@@ -21,7 +21,7 @@ app || (app = {});
             'codigo_categoria_foro': 0,
             'nombre_categoria_foro': 0,
             'tags_foro': '',
-            'tags': [],
+            'tags': '',
             'url_foro': '',
             'url_categoria_foro': '',
             'nombre_usuario': '',

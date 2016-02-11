@@ -161,6 +161,7 @@ app || (app = {});
                         this.$(this.editForms[nameForm].renderTo).html( this[this.editForms[nameForm].nameView].render().el );
                         if( typeof this[this.editForms[nameForm].nameView].renderTagsPost == 'function' )
                         	this[this.editForms[nameForm].nameView].renderTagsPost();
+                        	this[this.editForms[nameForm].nameView].renderImportTags();
                     }else {
                         this[this.editForms[nameForm].nameView].render();
                     }

@@ -312,17 +312,7 @@ class Proyecto extends BaseModel {
 		$object->slug_institucion = $institution->slug_institucion;
 		$object->background_body = Institucion::color($institution->codigo_institucion);
 
-		$labels = $project->tags()->get();
-		$tags = array();
-		if(count($labels) > 0) {
-			foreach ($labels as $label) {
-				$tag = new \stdClass();
-				$tag->codigo_tag = $label->codigo_tag;
-				$tag->texto_tag = $label->tag->texto_tag;
-				$tags[] = $tag;
-			}
-		}
-		$object->tags = $tags;
+		$object->tags = $project->tags()->get()->implode('texto_tag', ',');
 		$object->updated_at = $project->updated_at;
 
 		$object->owner = false;
@@ -387,7 +377,7 @@ class Proyecto extends BaseModel {
 
     public function tags()
     {
-        return $this->hasMany('App\TagProyecto','codigo_proyecto','codigo_proyecto');
+        return $this->belongsToMany('App\Tag', 'core.tag_proyecto', 'codigo_proyecto', 'codigo_tag');
     }
 
     public function comentarios()

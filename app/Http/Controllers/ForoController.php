@@ -69,22 +69,44 @@ class ForoController extends Controller {
 		   			$foro->fecha_apertura_foro = date('Y-m-d');
 		   			$foro->hora_apertura_foro = date('H:i:s');
 		   			$foro->save();
-		   			// Tags
-		   			$tags_foro = Input::get('tags_foro');
-		   			if($tags_foro) {
-			   			Tag::setTags($tags_foro);
-				   		foreach(explode(',', $tags_foro) as $item) {
-				   			$tag = Tag::getTag($item);
-							if(!$tag instanceof Tag) {
-								throw new Exception('tag not found');
+
+	   				// Tags forum
+		   			$inputTags = explode(',', Input::get('tags_foro'));
+					$tags = $foro->tags()->get();
+					// foreach ($tags as $tag) {
+					// 	if(!in_array($tag->texto_tag, $inputTags)) {
+					// 		$foro->tags()->detach($tag);
+					// 	}
+					// }
+
+					if(Input::has('tags_foro') && is_array($inputTags) && count($inputTags) > 0) {
+				   		foreach($inputTags as $item) {							
+							if(!$tags->contains('texto_tag', $item)){
+		   			  			$tag = Tag::firstOrCreate(['texto_tag' => $item]);
+								if(!$tag instanceof Tag) {
+									throw new Exception('tag not found');
+								}
+								$foro->tags()->attach($tag);
 							}
-							$tagforo = new TagForo();
-							$tagforo->codigo_foro = $foro->codigo_foro;
-							$tagforo->codigo_tag = $tag->codigo_tag;
-							$tagforo->codigo_estado = Estado::getState('active');
-							$tagforo->save();
-						}
+					   	}
 					}
+
+		   // 			// Tags
+		   // 			$tags_foro = Input::get('tags_foro');
+		   // 			if($tags_foro) {
+			  //  			Tag::setTags($tags_foro);
+				 //   		foreach(explode(',', $tags_foro) as $item) {
+				 //   			$tag = Tag::getTag($item);
+					// 		if(!$tag instanceof Tag) {
+					// 			throw new Exception('tag not found');
+					// 		}
+					// 		$tagforo = new TagForo();
+					// 		$tagforo->codigo_foro = $foro->codigo_foro;
+					// 		$tagforo->codigo_tag = $tag->codigo_tag;
+					// 		$tagforo->codigo_estado = Estado::getState('active');
+					// 		$tagforo->save();
+					// 	}
+					// }
 
 		   			$forumInstitution = new ForoInstitucion;
 		   			$forumInstitution->codigo_foro = $foro->codigo_foro;

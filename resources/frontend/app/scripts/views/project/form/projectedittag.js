@@ -61,7 +61,7 @@ app || (app = {});
 
             var data = window.Misc.formToJson( this.$formEdit );
             // if the value was not modified
-            if( window.Misc.trim(data['tags_proyecto']) == window.Misc.trim(this.model.get('tags_proyecto')) ){
+            if( window.Misc.trim(data['tags_proyecto']) == window.Misc.trim(this.model.get('tags')) ){
                 this.close();
                 this.$editFieldTxt.blur();
 
@@ -95,10 +95,8 @@ app || (app = {});
         */
         revertOnEscape: function  (e) {
 
-            if( e.which === 27 ){
-                this.close();
-                this.$editFieldTxt.blur();
-            }
+            this.close();
+            this.$editFieldTxt.blur();
         },
 
         /**
@@ -107,7 +105,7 @@ app || (app = {});
         close: function () {
 
             this.$el.parents('.editable-item').removeClass('editing');
-            this.$editFieldTxt.val( this.model.get('tags_proyecto') );
+            this.$editFieldTxt.val( this.model.get('tags') );
         },
 
         /**
@@ -126,6 +124,13 @@ app || (app = {});
                 'minChars' : 1,
                 'placeholderColor' : '#666666'
             });
+        },
+
+        /**
+        * Init ImportTags Input
+        */
+        renderImportTags: function () {
+            this.$tags_proyecto.importTags(this.model.get('tags'));
         }
     });
 

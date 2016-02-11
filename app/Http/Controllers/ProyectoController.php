@@ -253,22 +253,26 @@ class ProyectoController extends Controller {
 							}
 							
 							$project->save();
-
-							// Tags
-				   			$tags_proyecto = Input::get('tags_proyecto');
-				   			if($tags_proyecto) {
-					   			Tag::setTags($tags_proyecto);
-						   		foreach(explode(',', $tags_proyecto) as $item) {
-						   			$tag = Tag::getTag($item);
-									if(!$tag instanceof Tag) {
-										throw new Exception('tag not found');
-									}
-									$tagproject = new TagProyecto();
-									$tagproject->codigo_proyecto = $project->codigo_proyecto;
-									$tagproject->codigo_tag = $tag->codigo_tag;
-									$tagproject->codigo_estado = Estado::getState('active');
-									$tagproject->save();
+							
+							// Tags project
+				   			$inputTags = explode(',', Input::get('tags_proyecto'));
+							$tags = $project->tags()->get();
+							foreach ($tags as $tag) {
+								if(!in_array($tag->texto_tag, $inputTags)) {
+									$project->tags()->detach($tag);
 								}
+							}
+
+							if(Input::has('tags_proyecto') && is_array($inputTags) && count($inputTags) > 0) {
+						   		foreach($inputTags as $item) {							
+									if(!$tags->contains('texto_tag', $item)){
+				   			  			$tag = Tag::firstOrCreate(['texto_tag' => $item]);
+										if(!$tag instanceof Tag) {
+											throw new Exception('tag not found');
+										}
+										$project->tags()->attach($tag);
+									}
+							   	}
 							}
 
 							// Prepare response

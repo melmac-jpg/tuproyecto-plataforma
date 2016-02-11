@@ -319,17 +319,19 @@ class Foro extends Model {
 		$object->contador_comentario = $forum->contador_comentario;
 		$object->contador_like = $forum->contador_like;
 
-		$labels = $forum->tags()->get();
-		$tags = array();
-		if(count($labels) > 0) {
-			foreach ($labels as $label) {
-				$tag = new \stdClass();
-				$tag->codigo_tag = $label->codigo_tag;
-				$tag->texto_tag = $label->tag->texto_tag;
-				$tags[] = $tag;
-			}
-		}
-		$object->tags = $tags;
+		// $labels = $forum->tags()->get();
+		// $tags = array();
+		// if(count($labels) > 0) {
+		// 	foreach ($labels as $label) {
+		// 		$tag = new \stdClass();
+		// 		$tag->codigo_tag = $label->codigo_tag;
+		// 		$tag->texto_tag = $label->tag->texto_tag;
+		// 		$tags[] = $tag;
+		// 	}
+		// }
+		// $object->tags = $tags;
+
+		$object->tags = $forum->tags()->get()->implode('texto_tag', ',');
 
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$forum->codigo_foro, Recurso::getResource('foro.gestion')]);
@@ -379,6 +381,6 @@ class Foro extends Model {
 
     public function tags()
     {
-        return $this->hasMany('App\TagForo','codigo_foro','codigo_foro');
+        return $this->belongsToMany('App\Tag', 'core.tag_foro', 'codigo_foro', 'codigo_tag');   
     }
 }
