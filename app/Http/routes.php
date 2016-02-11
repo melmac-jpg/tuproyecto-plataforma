@@ -246,22 +246,9 @@ Route::resource('proyecto', 'ProyectoController', ['only' => ['index','store','u
 */
 Route::group(array('prefix' => 'convocatoria'), function()
 {
-	/*
-	| Prefix Calls Project
-	*/
-	Route::group(array('prefix' => 'proyecto'), function()
-	{
-		Route::get('aplicar/{convocatoria}/{fase}/{proyecto}', ['as' => 'convocatoria.proyecto.aplicar', 'uses' => 'FaseProyectoController@apply']);
-	});
-	Route::resource('proyecto', 'FaseProyectoController', ['only' => ['index','store']]);
+	Route::get('aplicar/{nickname}/{convocatoria}/{fase}/{proyecto}', ['as' => 'convocatoria.proyecto.aplicar', 'uses' => 'ConvocatoriaController@apply']);
 
-	/*
-	| Prefix Calls Users
-	*/
-	Route::group(array('prefix' => 'usuario'), function()
-	{
-		Route::get('aplicar/{convocatoria}/{fase}', ['as' => 'convocatoria.usuario.aplicar', 'uses' => 'FaseProyectoController@apply']);
-	});
+	Route::resource('proyecto', 'FaseProyectoController', ['only' => ['index','store']]);
 	Route::resource('usuario', 'FaseUsuarioController', ['only' => ['index','store']]);
 
 	Route::get('{convocatoria}', ['as' => 'convocatoria.convocatoria', 'uses' => 'ConvocatoriaController@showUrl']);
