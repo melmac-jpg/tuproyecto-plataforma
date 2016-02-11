@@ -16,11 +16,20 @@ app || (app = {});
         events: {
             'click .program-tabs': 'onRequirement'
         },
+        parameters: {
+            'nickname': '',
+            'project': ''
+        },
 
         /**
         * Constructor Method
         */
-        initialize: function(){
+        initialize: function(opts){
+
+            if( opts !== undefined && _.isObject(opts.parameters) ){
+                _.extend(this.parameters, opts.parameters)
+            }
+
             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
             //Init Attributes
@@ -41,6 +50,8 @@ app || (app = {});
             this.on('beforeRender', this.beforeRender);
             this.on('afterRender', this.afterRender);
 
+            
+
         },
 
         /*
@@ -50,7 +61,6 @@ app || (app = {});
 
         	var attributes = {};
             this.$el.html( this.template(attributes) );
-    
         },
 
         /**
@@ -101,7 +111,7 @@ app || (app = {});
 
                         _this.userModel = new app.UserModel();
                         _this.userModel.idAttribute = 'nickname_usuario';
-                        _this.userModel.set({'nickname_usuario': 'xindykatalina'}, {'silent':true});
+                        _this.userModel.set({'nickname_usuario': _this.parameters['nickname']}, {'silent':true});
                         
                         _this.userModel.fetch();
  
@@ -119,7 +129,7 @@ app || (app = {});
 
                         _this.projectModel = new app.ProjectModel();
                         _this.projectModel.idAttribute = 'url_proyecto';
-                        _this.projectModel.set({'url_proyecto': 'project-call-reto'},{'silent':true});
+                        _this.projectModel.set({'url_proyecto': _this.parameters['project']},{'silent':true});
 
                         _this.projectModel.fetch();
 

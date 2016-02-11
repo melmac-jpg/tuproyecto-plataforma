@@ -90,24 +90,7 @@ class ForoController extends Controller {
 							}
 					   	}
 					}
-
-		   // 			// Tags
-		   // 			$tags_foro = Input::get('tags_foro');
-		   // 			if($tags_foro) {
-			  //  			Tag::setTags($tags_foro);
-				 //   		foreach(explode(',', $tags_foro) as $item) {
-				 //   			$tag = Tag::getTag($item);
-					// 		if(!$tag instanceof Tag) {
-					// 			throw new Exception('tag not found');
-					// 		}
-					// 		$tagforo = new TagForo();
-					// 		$tagforo->codigo_foro = $foro->codigo_foro;
-					// 		$tagforo->codigo_tag = $tag->codigo_tag;
-					// 		$tagforo->codigo_estado = Estado::getState('active');
-					// 		$tagforo->save();
-					// 	}
-					// }
-
+					
 		   			$forumInstitution = new ForoInstitucion;
 		   			$forumInstitution->codigo_foro = $foro->codigo_foro;
 		   			$forumInstitution->codigo_institucion = RegistroSesion::getInstitution();

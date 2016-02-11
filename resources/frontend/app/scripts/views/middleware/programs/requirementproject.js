@@ -52,20 +52,15 @@ app || (app = {});
             var _this = this;
 
             if(window.Misc.checkSession(false)) {
-             
-
-                // if id attribute has changed
-                // if( this.model.hasChanged('id') ){
-
-                     // Instance edit profile view
-                    this.editProject = new app.EditProject({
-                        el: '#calls-content',
-                        model: this.model,
-                        parameters: {
-                            // 
-                        }
-                    });
-                // }
+    
+                // Instance edit profile view
+                this.editProject = new app.EditProject({
+                    el: '#calls-content',
+                    model: this.model,
+                    parameters: {
+                        // 
+                    }
+                });
 
                 if( this.editProject )
                     this.editProject.render();

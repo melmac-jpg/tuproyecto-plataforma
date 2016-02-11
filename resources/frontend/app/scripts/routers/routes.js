@@ -583,6 +583,13 @@ app || (app = {});
         getMiddlewarePrograms: function (nickname, program, stage, project) {
             
             project || (project = null);
+
+            var parameters = {
+                nickname: nickname,
+                project: project
+            };
+
+            this.applyProgramsView.parameters = parameters;
             this.applyProgramsView.render();
         },
 

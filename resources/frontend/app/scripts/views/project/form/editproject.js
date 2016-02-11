@@ -15,7 +15,6 @@ app || (app = {});
         events: {
             'click .edit-field': 'onOpenEditForm'
         },
-
         parameters: {
             'viewProfile': null
         },
