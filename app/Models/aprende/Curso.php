@@ -21,6 +21,8 @@ class Curso extends Model {
 
    	protected $primaryKey = 'codigo_curso';
 
+	public $timestamps = false;
+
    	/**
 	* Course data detail from url.
 	*/
