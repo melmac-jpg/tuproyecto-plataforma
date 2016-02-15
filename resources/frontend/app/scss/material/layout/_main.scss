@@ -149,6 +149,10 @@
 			@extend %profile-user !optional;
 		}
 	}
+
+	#search-wrapper {
+		@extend %search-main !optional;
+	}
 }
 
 /**
