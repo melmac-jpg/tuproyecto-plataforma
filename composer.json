@@ -13,7 +13,8 @@
         "laravel/socialite": "~2.0",
         "intervention/image": "^2.3",
         "leafo/scssphp": "0.0.12",
-        "lord/laroute" : "2.*"
+        "lord/laroute" : "2.*",
+        "algolia/algoliasearch-client-php": "1.7.*"
     },
     "require-dev": {
         "fzaninotto/faker": "~1.4",
