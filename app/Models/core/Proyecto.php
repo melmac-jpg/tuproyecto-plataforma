@@ -51,8 +51,8 @@ class Proyecto extends BaseModel {
    	public function isValid($data)
     {
         $rules = array(
-            'nombre_proyecto' => 'required|max:80',
-            'resumen_proyecto' => 'required|string|words:1,200'
+            // 'nombre_proyecto' => 'required|max:80',
+            // 'resumen_proyecto' => 'required|string|words:1,200'
         );
 
      	$validator = Validator::make($data, $rules);
@@ -69,13 +69,13 @@ class Proyecto extends BaseModel {
     public function isValidUpdate($data)
     {
         $rules = array(
-            'resumen_proyecto' => 'required|string|words:1,200',
-            'codigo_ciudad' => 'required|numeric|integer|min:1',
-            'imagen_proyecto' => 'string',
-            'video_proyecto' => 'string',
-            'facebook_proyecto' => 'string',
-            'twitter_proyecto' => 'string',
-            'linkedin_proyecto' => 'string'
+            // 'resumen_proyecto' => 'required|string|words:1,200',
+            // 'codigo_ciudad' => 'required|numeric|integer|min:1',
+            // 'imagen_proyecto' => 'string',
+            // 'video_proyecto' => 'string',
+            // 'facebook_proyecto' => 'string',
+            // 'twitter_proyecto' => 'string',
+            // 'linkedin_proyecto' => 'string'
 		);
 
      	$validator = Validator::make($data, $rules);
@@ -92,8 +92,16 @@ class Proyecto extends BaseModel {
 
 	public static function getProjectUrl($project)
 	{
-		return Proyecto::select('proyecto.*', 'proyecto.codigo_usuario as owner')
-			->whereRaw("trim(lower(url_proyecto)) = trim(lower('$project'))")->first();
+		$query = Proyecto::query();
+		$query->select('proyecto.*', 'proyecto.codigo_usuario as owner', 'nombre_ciudad', 'nombre_pais');
+
+		// City / Country
+		$query->leftjoin('core.ciudad', 'proyecto.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
+		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+
+		$query->whereRaw(("trim(lower(url_proyecto)) = trim(lower('$project'))"));
+
+		return $query->first();
 	}
 
    	public static function getLastProjects($codigo_institucion, $privacidad_institucion, $limit = 8)
@@ -272,6 +280,8 @@ class Proyecto extends BaseModel {
 
 		$object->codigo_clase_emprendimiento = $project->codigo_clase_emprendimiento;
 		$object->codigo_ciudad = $project->codigo_ciudad;
+		$object->nombre_ciudad = $project->nombre_ciudad;
+		$object->nombre_pais = $project->nombre_pais;
 		
 		$object->nombre_proyecto = ucfirst(strtolower($project->nombre_proyecto));
 		$object->nombre_corto_proyecto =  ucfirst(TuProyecto::cutStrictFormatString($project->nombre_proyecto, 70));
@@ -302,17 +312,7 @@ class Proyecto extends BaseModel {
 		$object->slug_institucion = $institution->slug_institucion;
 		$object->background_body = Institucion::color($institution->codigo_institucion);
 
-		$labels = $project->tags()->get();
-		$tags = array();
-		if(count($labels) > 0) {
-			foreach ($labels as $label) {
-				$tag = new \stdClass();
-				$tag->codigo_tag = $label->codigo_tag;
-				$tag->texto_tag = $label->tag->texto_tag;
-				$tags[] = $tag;
-			}
-		}
-		$object->tags = $tags;
+		$object->tags = $project->tags()->get()->implode('texto_tag', ',');
 		$object->updated_at = $project->updated_at;
 
 		$object->owner = false;
@@ -377,7 +377,7 @@ class Proyecto extends BaseModel {
 
     public function tags()
     {
-        return $this->hasMany('App\TagProyecto','codigo_proyecto','codigo_proyecto');
+        return $this->belongsToMany('App\Tag', 'core.tag_proyecto', 'codigo_proyecto', 'codigo_tag');
     }
 
     public function comentarios()

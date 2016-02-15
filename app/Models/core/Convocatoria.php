@@ -55,7 +55,7 @@ class Convocatoria extends Model {
 
         // return Cache::rememberForever($cache, function() {
             $query = Convocatoria::query();
-            $query->select('convocatoria.codigo_orientacion_convocatoria', 'convocatoria.codigo_convocatoria', 'registro_fase.codigo_proyecto', 
+            $query->select('convocatoria.codigo_orientacion_convocatoria', 'convocatoria.codigo_convocatoria', 'proyecto.url_proyecto', 
                 DB::raw('(CASE 
                     WHEN convocatoria.codigo_orientacion_convocatoria = '.OrientacionConvocatoria::getOrientation('project').' THEN registro_fase.codigo_fase 
                     WHEN convocatoria.codigo_orientacion_convocatoria = '.OrientacionConvocatoria::getOrientation('user').' THEN registro_fase_usuario.codigo_fase 
@@ -66,13 +66,17 @@ class Convocatoria extends Model {
                 END) as codigo_usuario')
             );
             
-            $query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');        
+            $query->join('core.convocatoria_institucion', 'convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');        
             $query->join('core.fase','fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');        
             // Registro fase
             $query->leftJoin('core.registro_fase', function($join) {
                $join->on('fase.codigo_fase', '=', 'registro_fase.codigo_fase')
                     ->where('registro_fase.codigo_usuario', '=', Auth::user()->codigo_usuario);
             });
+            
+            // Project
+            $query->leftJoin('core.proyecto', 'registro_fase.codigo_proyecto', '=', 'proyecto.codigo_proyecto');
+
             // Registro fase usuario
             $query->leftJoin('core.registro_fase_usuario', function($join) {
                $join->on('fase.codigo_fase', '=', 'registro_fase_usuario.codigo_fase')

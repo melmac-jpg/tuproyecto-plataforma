@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
+use App\RegistroSesion;
+
 class SearchController extends Controller
 {
     /**
@@ -14,9 +16,17 @@ class SearchController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
-    {
-        return view('public.search.search');
+    public function index(Request $request)
+    {   
+        $answer = [];
+        if($request->has('search')) {
+            $client = new \AlgoliaSearch\Client("CDVN7BI554", "ae8a7667af680962dee72b0d3b47026a");
+            $index = $client->initIndex("content");
+            $answer = $index->search($request->search, [
+                'numericFilters' => [ '_institutions='.RegistroSesion::getInstitution() ]
+            ]);
+        }
+        return view('public.search.search', [ 'answer' => $answer ]);
     }
 
     /**

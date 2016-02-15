@@ -25,6 +25,7 @@ app || (app = {});
             'proyecto(-:type)': 'getProjectMain',
             'convocatoria(/)': 'getCallMain',
             'convocatoria/:convocatoria': 'getCall',
+            'convocatoria/aplicar/:nickname/:program/:stage/:project': 'getMiddlewarePrograms',
             'usuario(/)(?*queryString)': 'getUserMain',
             'usuario/:nickname(/:tab)(?*queryString)': 'getUser',
             'aprende/:type/:category/:course/contenido/:theme/:clase': 'getCourseClass',
@@ -78,8 +79,6 @@ app || (app = {});
             this.verifyAccount = new app.VerifyAccountView( );
             this.verifyProfile = new app.VerifyProfileView( {model: this.userModel} );
 
-            this.applyProgramsView = new app.ApplyProgramsView();
-
             this.eventModel = new app.EventModel();
             this.eventModal = new app.EventModalView( {model: this.eventModel} );
             $('#main-wrap').prepend( this.eventModal.render().el );
@@ -131,6 +130,7 @@ app || (app = {});
             /*Call Resources*/
             this.callList = new app.CallList();
             this.callListView = new app.CallListView( {collection:this.callList} );
+            this.applyProgramsView = new app.ApplyProgramsView();
 
             /*Course Resources*/
             this.courseList = new app.CourseList();
@@ -572,6 +572,25 @@ app || (app = {});
             }
 
             this.callView = new app.CallView({ model: this.callModel });
+        },
+
+        /**
+        * show view Middleware Programs
+        * @param String encrypted call
+        * @param String encrypted stage
+        * @param String encrypted project
+        */
+        getMiddlewarePrograms: function (nickname, program, stage, project) {
+            
+            project || (project = null);
+
+            var parameters = {
+                nickname: nickname,
+                project: project
+            };
+
+            this.applyProgramsView.parameters = parameters;
+            this.applyProgramsView.render();
         },
 
         /**

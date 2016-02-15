@@ -20,6 +20,8 @@ class Contenido extends Model {
 
 	protected $primaryKey = 'codigo_contenido';
 
+	public $timestamps = false;
+
 	public static function getPrivacy($privacy)
 	{
 		switch ($privacy) :

@@ -28,4 +28,8 @@
 		</section>
 
 	</section>
+
+	{{-- Templates edit forms --}}
+	@include('core.user.form.templates')
+	@include('core.project.form.templates')
 @stop

@@ -109,7 +109,12 @@
 										<i class="mdi mdi-account mdi-18 vtop"></i>
 									</a>
 								</li>
-								{{-- <li><a href="#">Editar perfil</a></li> --}}
+								<li>
+									<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
+										{{ Lang::get('user.search') }}
+										<i class="mdi mdi-account-search mdi-18 vtop"></i>
+									</a>
+								</li>
 								<li>
 									<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
 										{{ Lang::get('app.logout') }}
@@ -162,7 +167,12 @@
 								<i class="mdi mdi-account mdi-18 vtop"></i>
 							</a>
 						</li>
-						{{-- <li><a href="#">Editar perfil</a></li> --}}
+						<li>
+							<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
+								{{ Lang::get('user.search') }}
+								<i class="mdi mdi-account-search mdi-18 vtop"></i>
+							</a>
+						</li>
 						<li>
 							<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
 								{{ Lang::get('app.logout') }}
