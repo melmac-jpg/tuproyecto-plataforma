@@ -71,7 +71,6 @@ class Algolia extends Command
             'https://lh6.googleusercontent.com/-NtJLiTZeioY/Uk8mE2BraXI/AAAAAAAABlc/0J7qX7azPUo/w370-h206-c/sinimagenproducto.png'
         ]);
         $query->where('contenido.codigo_estado', Estado::getState('active'));
-        $query->where('contenido.privacidad_contenido', Contenido::getPrivacy('public'));
         $query->whereIn('contenido.sync_algolia', [1,3]);
 
         $articles = $query->get();
