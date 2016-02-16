@@ -6,8 +6,14 @@
 		<div class="fx-main-content">
 
 			<div class="fx-col-left is-hide">
-				<div id="side-menu-filter" class="wrapper-side-nav sticky-side-nav">
-					{{-- Render side menu filter --}}
+				<div id="side-menu-filter" class="wrapper-side-nav sticky-side-nav is-hide">
+					<a href="#" class="hide-fx-left-btn on">
+						<span class="title-side-nav text-sm">Categorías</span>
+						<i class="side-nav-arrow"></i>
+					</a>
+					<ul class="side-nav-slide">
+						<li class="divider"></li>
+					</ul>
 				</div>
 			</div>
 			<div class="fx-col-content">
