@@ -28,7 +28,7 @@ app || (app = {});
         initialize: function (opts) {
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onLoadImg', 'onCompleteLoadImg', 'setCoords', 'submitCrop', 'onSuccessCrop', 'onErrorCrop');
             _.extend(this.parameters, opts.parameters);
-            
+
             this.events[ 'submit '+ this.formCreate ] = 'onStore';
             //Initialize Attributes
             this.$modalForm = this.parameters['modal-form'];
@@ -48,17 +48,17 @@ app || (app = {});
                 minHeightImg : 460
             };
 
-            var _this = this; 
-            this.render = _.wrap(this.render, function(render) { 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
-            }); 
+                return _this;
+            });
 
             //Events Listener
             this.listenTo( this.model, 'change', this.render );
@@ -93,14 +93,14 @@ app || (app = {});
         /**
         * Fires before of run render function
         */
-        beforeRender: function() { 
+        beforeRender: function() {
 
             // check out if already was assigned the jcrop library
             if( this.$imgCrop.data('Jcrop') !== undefined ){
                 this.jcrop_pj = this.$imgCrop.data('Jcrop');
                 this.jcrop_pj.destroy();
             }
-        }, 
+        },
 
         /**
         * fires libraries js
@@ -414,14 +414,16 @@ app || (app = {});
             var $fldVideo = $(e.target),
                 urlVideo = $fldVideo.val();
 
+
             if( window.Misc.isUrl(urlVideo) ){
-                
+
                 urlVideo = window.Misc.convertVideoEmbed(urlVideo, 'embed');
+                console.log( urlVideo );
                 if( urlVideo ){
                     this.$videoPreview.attr('src', urlVideo);
                 }
             }
         }
     });
-    
+
 })(jQuery, this, this.document);
