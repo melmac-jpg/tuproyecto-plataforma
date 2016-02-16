@@ -33,7 +33,7 @@
 							{!! Form::open(['route' => 'search.index', 'method' => 'get']) !!}
 								<div class="row collapse">
 									<div class="mobile-10 columns">
-										<input type="text" id="search" name="search" value="{{ request('search', '') }}" placeholder="Buscar en la red..."/>
+										<input type="text" id="search" name="search" value="{{ request('search', '') }}" placeholder="Buscar articulos, cursos o foros..."/>
 									</div>
 									<div class="mobile-2 columns">
 										{!! Form::submit('Buscar', array('class' => 'postfix button sky-blue small radius postfix')) !!}
@@ -50,7 +50,7 @@
 									<ul class="browse-list-mask small-block-grid-1">
 										@foreach ($answer['hits'] as $hit)
 											<li>
-												<a href="#">
+												<a href="{{ TuProyecto::getRouteSearch($hit) }}">
 												    <div class="item-wrap-list">
 
 												    	<div class="row collapse col-equal-height">
