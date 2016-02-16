@@ -36,8 +36,9 @@ app || (app = {});
         */
         render: function() {
             var attributes = this.model.toJSON();
-
             this.$el.html( this.template(attributes) );
+            // Initialize references
+            this.$tags_proyecto = this.$('#tags_proyecto');
 
             return this;
         },
@@ -56,6 +57,7 @@ app || (app = {});
         loadSpinner: function ( target, xhr, opts ) {
             window.Misc.setSpinner( this.$el );
         }
+
     });
 
 })(jQuery, this, this.document);

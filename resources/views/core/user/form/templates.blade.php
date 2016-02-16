@@ -371,3 +371,25 @@
 	{!! Form::close() !!}
 
 </script>
+
+<script type="text/template" id="reason-item-user-tpl">
+	<em><%- nombre_razon_registro %></em>
+	<a href="#" title="Borrar" class="close remove-reason">&#215;</a>
+</script>
+
+<script type="text/template" id="education-item-user-tpl">
+	<em><%- nombre_nivel_educacion %></em>
+	<em><%- disciplina %></em>
+
+	<a href="#" title="Borrar" class="close remove-education">&#215;</a>
+</script>
+
+<script type="text/template" id="speciality-item-user-tpl">
+	<em><%- nombre_especialidad %></em>
+	<a href="#" title="Borrar" class="close remove-speciality">&#215;</a>
+</script>
+
+<script type="text/template" id="interest-item-user-tpl">
+	<em><%- nombre_sector_interes %></em>
+	<a href="#" title="Borrar" class="close remove-interest">&#215;</a>
+</script>

@@ -59,7 +59,6 @@ app || (app = {});
                 return _this; 
             });
 
-
             // Events Listener
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
@@ -68,7 +67,15 @@ app || (app = {});
         /*
         * Render View Element
         */
-        render: function() {
+        render: function() {;
+            
+            // delegate events of programs
+            if( $(this.el).attr('id') != 'user-content' ){
+                $(this.el).off();
+                this.delegateEvents({
+                    'click .edit-field': 'onOpenEditForm'
+                });
+            }    
 
             return this;
         },
@@ -84,6 +91,12 @@ app || (app = {});
         * Fires before of run render function
         */
         afterRender: function () {
+
+            if( _.has($.fn, 'foundation') ){
+                $(document).foundation('tab', 'reflow');
+                $(document).foundation('dropdown', 'reflow');
+            }
+            
             this.swicthEditForm('reasons');
             this.swicthEditForm('education');
             this.swicthEditForm('specialities');

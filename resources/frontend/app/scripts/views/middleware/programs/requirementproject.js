@@ -11,7 +11,7 @@ app || (app = {});
 
     app.RequirementProjectView = Backbone.View.extend({
 
-        template: _.template( ($('#requirement-project').html() || '') ),
+        template: _.template( ($('#requirement-project').html() || '') ), 
         events: {
         },
 
@@ -39,11 +39,10 @@ app || (app = {});
                 // Overwrite id attribute of the model
                 this.model.idAttribute = 'url_proyecto';
                 this.model.set({'url_proyecto': this.model.get('url_proyecto')},{'silent':true});
+                // Instance views tabs content
             }
 
-            // Instance views tabs content
             this.referenceToViews();
-
             return this;
         },
 
@@ -52,15 +51,17 @@ app || (app = {});
             var _this = this;
 
             if(window.Misc.checkSession(false)) {
-    
-                // Instance edit profile view
-                this.editProject = new app.EditProject({
-                    el: '#calls-content',
-                    model: this.model,
-                    parameters: {
-                        // 
-                    }
-                });
+                if( this.model.hasChanged('id') ){
+
+                    // Instance edit profile view
+                    this.editProject = new app.EditProject({
+                        el: this.$el,
+                        model: this.model,
+                        parameters: {
+                            // 
+                        }
+                    });
+                }
 
                 if( this.editProject )
                     this.editProject.render();
