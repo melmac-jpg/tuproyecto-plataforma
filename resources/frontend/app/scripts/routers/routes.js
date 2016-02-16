@@ -158,7 +158,7 @@ app || (app = {});
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
-            this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory route:getCourse route:getBlogMain route:getArticle', this.filterMenu);
+            this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory route:getCourse route:getBlogMain route:getArticle route:getSearchMain', this.filterMenu);
         },
 
         isOpenedMenu: false,
@@ -582,7 +582,7 @@ app || (app = {});
         * @param String encrypted project
         */
         getMiddlewarePrograms: function (nickname, program, stage, project) {
-            
+
             project || (project = null);
 
             var parameters = {
@@ -989,7 +989,7 @@ app || (app = {});
         * @param String queryString
         */
         getSearchMain: function (queryString) {
-            // 
+            //
         }
 
     }) );
