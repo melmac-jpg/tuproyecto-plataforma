@@ -128,7 +128,8 @@ class Contenido extends Model {
       	});
 
 		$query->where('contenido.codigo_estado', '=', Estado::getState('active'));
-		
+		$query->where('contenido.privacidad_contenido', Contenido::getPrivacy('public'));
+
 		if(Input::has('category')) {
 			$category = Input::get('category');
  			$query->whereRaw("trim(lower(url_tipo_contenido)) = trim(lower('$category'))");
