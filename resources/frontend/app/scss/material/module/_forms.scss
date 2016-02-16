@@ -265,6 +265,56 @@ form {
 			}
 		}
 	}
+
+	.field-search {
+		background-color: transparent;
+		border-bottom: 1px solid $sky-blue;
+		display: block;
+		width: 100%;
+
+		input[type="text"] {
+			display: inline-block;
+			vertical-align: middle;
+			background: transparent;
+			border: none;
+			border-color: transparent;
+			margin: 0px;
+			padding: rem-calc(10 0);
+			width: 1px;
+			@include box-shadow( none );
+			@include transition(all 2s linear);
+
+			&[aria-invalid*="true"]{
+	      margin: {
+	        bottom: 0;
+	      }
+	    }
+
+	    &:focus, &:hover {
+				background-color: inherit;
+			}
+		}
+
+		.btn-search {
+			display: inline-block;
+			vertical-align: middle;
+			background-color: transparent;
+			border: none;
+			color: $base;
+			font-size: rem-calc(30);
+			margin: 0;
+
+			&:focus, &:hover {
+				background-color: inherit;
+			}
+
+		}
+		&:focus {
+			input[type="text"] {
+				width: 100px;
+			}
+		}
+	}
 }
 
 // ================
