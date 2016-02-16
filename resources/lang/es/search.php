@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'title' => 'Buscar articulos, cursos o foros...',
-    'description' => 'Podemos ayudarte encontrar contenido de la red (articulos, cursos o foros....).'
+    'title' => 'Buscar artículos, cursos o foros...',
+    'description' => 'Podemos ayudarte encontrar contenido de la red (artículos, cursos o foros....).'
 ];

@@ -60,6 +60,8 @@ app || (app = {});
             }
 
             var data = window.Misc.formToJson( this.$formEdit );
+            data.update_tags = 'true';
+            
             // if the value was not modified
             if( window.Misc.trim(data['tags_proyecto']) == window.Misc.trim(this.model.get('tags')) ){
                 this.close();

@@ -13,7 +13,7 @@ app || (app = {});
 
         el: '#project-content',
         events: {
-            'click .edit-field': 'onOpenEditForm'
+            //
         },
         parameters: {
             'viewProfile': null
@@ -23,6 +23,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
+
             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
             // Extend options parameters
@@ -34,7 +35,8 @@ app || (app = {});
             this.editForms = {
                 'name-project': {'nameView': 'projectEditName', 'nameClassView': 'ProjectEditName', 'renderTo': '#drop-edit-form'},
                 'location-project': {'nameView': 'projectEditLocation', 'nameClassView': 'ProjectEditLocation', 'renderTo': '#drop-edit-form'},
-                'tags': {'nameView': 'projectEditTag', 'nameClassView': 'ProjectEditTag', 'renderTo': '#project-tag-container .field-editing'}
+                'tags': {'nameView': 'projectEditTag', 'nameClassView': 'ProjectEditTag', 'renderTo': '#project-tag-container .field-editing'},
+                'video-project': {'nameView': 'projectEditVideo', 'nameClassView': 'ProjectEditVideo', 'renderTo': '#drop-edit-form-alt'}
             };
 
             var _this = this; 
@@ -50,16 +52,22 @@ app || (app = {});
                 return _this; 
             });
 
-
             // Events Listener
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
+
         },
 
         /*
         * Render View Element
         */
         render: function() {
+
+            // delegate events
+            $(this.el).off();
+            this.delegateEvents({
+                'click .edit-field': 'onOpenEditForm'
+            });
 
             return this;
         },
@@ -75,7 +83,10 @@ app || (app = {});
         * Fires before of run render function
         */
         afterRender: function () {
-        	// 
+        	if( _.has($.fn, 'foundation') ){
+                $(document).foundation('tab', 'reflow');
+                $(document).foundation('dropdown', 'reflow');
+            }
         },
 
         /**
@@ -115,6 +126,10 @@ app || (app = {});
 
                 'tags' : function() {
                     _this.renderViewToEdit('tags');
+                },
+
+                'video-project' : function() {
+                    _this.renderViewToEdit('video-project');
                 },
 
                 'default' : function() {
@@ -160,6 +175,7 @@ app || (app = {});
                         this.$(this.editForms[nameForm].renderTo).html( this[this.editForms[nameForm].nameView].render().el );
                         if( typeof this[this.editForms[nameForm].nameView].renderTagsPost == 'function' )
                         	this[this.editForms[nameForm].nameView].renderTagsPost();
+                        if( typeof this[this.editForms[nameForm].nameView].renderImportTags == 'function' )
                         	this[this.editForms[nameForm].nameView].renderImportTags();
                     }else {
                         this[this.editForms[nameForm].nameView].render();

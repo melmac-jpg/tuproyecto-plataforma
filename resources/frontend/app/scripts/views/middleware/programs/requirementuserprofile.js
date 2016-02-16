@@ -19,7 +19,6 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function(){
-            
             //Init Attributes
             this.reasonList = new app.UserReasonList();
             this.educationList = new app.UserEducationList();
@@ -28,7 +27,6 @@ app || (app = {});
 
             // Events Listener
             this.listenTo( this.model, "change", this.render );
-
         },
 
         /*
@@ -44,9 +42,9 @@ app || (app = {});
                 // Overwrite id attribute of the model
                 this.model.idAttribute = 'codigo_usuario';
                 this.model.set({'codigo_usuario': this.model.get('codigo_usuario')},{'silent':true});
+                // Instance views tabs content
             }
 
-            // Instance views tabs content
             this.referenceToViews();
             return this;
         },
@@ -58,50 +56,46 @@ app || (app = {});
 
             var _this = this;
 
-            if(window.Misc.checkSession(false)) {
-
-                // if id attribute has changed
-                if( this.model.hasChanged('id') ){
-                     // Instance edit profile view
-                    this.editProfile = new app.UserEditProfile({
-                        el: '#calls-content',
-                        model: this.model,
-                        parameters: {
-                            'reasonsList': this.reasonList,
-                            'educationList': this.educationList,
-                            'specialitiesList': this.specialitiesList,
-                            'interestsList': this.interestsList
-                        }
-                    });
-
-                    // Education
-                    this.educationList.fetch({
-                        data: {codigo_usuario: this.model.get('codigo_usuario')},
-                        reset: true
-                    });
-
-                    // Reason
-                    this.reasonList.fetch({
-                        data: {codigo_usuario: this.model.get('codigo_usuario')},
-                        reset: true
-                    });
-
-                    // Specialities
-                    this.specialitiesList.fetch({
-                        data: {codigo_usuario: this.model.get('codigo_usuario')},
-                        reset: true
-                    });
-
-                    // Interests
-                    this.interestsList.fetch({
-                        data: {codigo_usuario: this.model.get('codigo_usuario')},
-                        reset: true
-                    });
-                }
-
-                if( this.editProfile )
-                    this.editProfile.render();
+            // if id attribute has changed
+            if( this.model.hasChanged('id') ){
+                 // Instance edit profile view
+                var editProfile = new app.UserEditProfile({
+                    el: this.$el,
+                    model: this.model,
+                    parameters: {
+                        'reasonsList': this.reasonList,
+                        'educationList': this.educationList,
+                        'specialitiesList': this.specialitiesList,
+                        'interestsList': this.interestsList
+                    }
+                });
             }
+            if( editProfile )
+                editProfile.render();
+
+            // Education
+            this.educationList.fetch({
+                data: {codigo_usuario: this.model.get('codigo_usuario')},
+                reset: true
+            });
+
+            // Reason
+            this.reasonList.fetch({
+                data: {codigo_usuario: this.model.get('codigo_usuario')},
+                reset: true
+            });
+
+            // Specialities
+            this.specialitiesList.fetch({
+                data: {codigo_usuario: this.model.get('codigo_usuario')},
+                reset: true
+            });
+
+            // Interests
+            this.interestsList.fetch({
+                data: {codigo_usuario: this.model.get('codigo_usuario')},
+                reset: true
+            });
         }
     });
 
