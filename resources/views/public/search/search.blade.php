@@ -78,7 +78,7 @@
 																			</li>
 																			<li class="text-right no-warp">
 																				<span class="gray-light-text icon-section-search">
-																					{{-- {{ Lang::choice("blog.{$hit['lang']}", 1) }} --}}
+																					{{ Lang::choice($hit['lang'], 1) }}
 																					<i class="mdi {{ config('tuproyecto.icon.'.$hit['type']) }} mdi-30 vcenter"></i>
 																				</span>
 																			</li>
