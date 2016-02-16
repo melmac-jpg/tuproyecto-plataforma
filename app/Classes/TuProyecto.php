@@ -265,9 +265,9 @@ class TuProyecto
 	public static function getIconSections() 
 	{ 
 		return [ 
-	        'article' => ['title' => 'Articulo', 'icon' => 'mdi-pen'],
-	        'forum' => ['title' => 'Foro', 'icon' => 'mdi-comment-multiple-outline'],
-	        'learn' => ['title' => 'Curso', 'icon' => 'mdi-chair-school']
+	        'article' => ['title' => Lang::choice('blog.article', 1), 'icon' => config('tuproyecto.icon.article')],
+	        'forum' => ['title' => Lang::get('forum.forum'), 'icon' => config('tuproyecto.icon.forum')],
+	        'learn' => ['title' => Lang::choice('learn.course', 1), 'icon' => config('tuproyecto.icon.learn')]
 	    ];
 	}
 

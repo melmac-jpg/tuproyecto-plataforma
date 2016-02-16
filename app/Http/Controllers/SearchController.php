@@ -12,21 +12,25 @@ use App\RegistroSesion;
 class SearchController extends Controller
 {
     /**
+     * Instantiate a new SearchController instance.
+     */
+    public function __construct()
+    {
+        // 
+    }
+
+    /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
     public function index(Request $request)
     {   
-        $answer = [];
-
-        if($request->has('search')) {
-            $client = new \AlgoliaSearch\Client(config('algolia.id'), config('algolia.search_api_key'));
-            $index = $client->initIndex("content");
-            $answer = $index->search($request->search, [
-                'numericFilters' => [ '_institutions='.RegistroSesion::getInstitution() ]
-            ]);
-        }
+        $client = new \AlgoliaSearch\Client(config('algolia.id'), config('algolia.search_api_key'));
+        $index = $client->initIndex("content");
+        $answer = $index->search(($request->has('search') ? $request->search : ''), [
+            'numericFilters' => [ '_institutions='.RegistroSesion::getInstitution() ]
+        ]);
 
         return view('public.search.search', [ 'answer' => $answer ]);
     }
