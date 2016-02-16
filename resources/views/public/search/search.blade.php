@@ -22,14 +22,20 @@
 
 				<section id="search-content" class="search-content clearfix">
 					{{-- Content dinamic content  --}}
-					{!! Form::open(['route' => 'search.index', 'method' => 'get']) !!}
 					<div class="row">
 						<div class="small-12 columns">
-							<input type="text" id="search" name="search" value="{{ request('search', '') }}"/>
-							{!! Form::submit('Buscar') !!}
+							{!! Form::open(['route' => 'search.index', 'method' => 'get']) !!}
+								<div class="row collapse">
+									<div class="mobile-10 columns">
+										<input type="text" id="search" name="search" value="{{ request('search', '') }}" placeholder="Buscar en la red..."/>
+									</div>
+									<div class="mobile-2 columns">
+										{!! Form::submit('Buscar', array('class' => 'postfix button sky-blue small radius postfix')) !!}
+									</div>
+								</div>
+							{!! Form::close() !!}
 						</div>
 					</div>
-					{!! Form::close() !!}
 
 					<div class="row">
 						<div class="small-12 columns">
@@ -55,9 +61,9 @@
 															    	{{-- <span class="lighter-text">{!! isset($hit['_highlightResult']['occupation']) ? $hit['_highlightResult']['occupation']['value'] : $hit['occupation'] !!}</span> --}}
 
 													    			<div class="bottom-item-list">
-																		<div class="row collapse valign-middle">
-																			<div class="mobile-9 tablet-10 columns">
-																				<ul class="tags-icon-list">
+																		<ul class="inline-list-grid align-bottom">
+																			<li>
+																				<ul class="tags-icon-list without-make">
 																					<li><span class="tag-item">Mercado</span></li>
 																					<li><span class="tag-item">Finanzas</span></li>
 																					<li><span class="tag-item">Informatica</span></li>
@@ -71,14 +77,14 @@
 																					<li><span class="tag-item">Informatica</span></li>
 																					<li><span class="tag-item">Informatica</span></li>
 																				</ul>
-																			</div>
-																			<div class="mobile-3 tablet-2 columns text-right">
+																			</li>
+																			<li class="text-right no-warp">
 																				<span class="gray-light-text">
 																					Producto
 																					<i class="mdi mdi-barcode mdi-36 vcenter"></i>
 																				</span>
-																			</div>
-																		</div>
+																			</li>
+																		</ul>
 													    			</div>
 												    			</div>
 												    		</div>

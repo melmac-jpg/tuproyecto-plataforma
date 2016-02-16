@@ -62,6 +62,10 @@ $box-shadow-browse-item: $box-shadow-item !default;
 			width: 1%;
 		}
 
+		&.no-warp {
+			white-space: nowrap;
+		}
+
 		&:not(:last-of-type) {
 			padding: {
 				right: rem-calc(5);
@@ -900,15 +904,15 @@ ul.list-circles-entrepreneurship {
 
 // tags list styles
 ul.tags-icon-list {
-	margin: rem-calc(5 -2 0);
+	margin: rem-calc(0 -2);
 	list-style: outside none none;
 
 	> li {
 		display: inline-block;
 		vertical-align: middle;
-		margin: rem-calc(0 2 10);
+		margin: rem-calc(0 2 8);
 
-		span.tag-item {
+		.tag-item {
 			position: relative;
 			display: inline-block;
 			background-color: $color-main-wrap-alt;
@@ -920,28 +924,36 @@ ul.tags-icon-list {
 				size: rem-calc(12);
 			}
 			@include border-radius(1500px);
-			@include box-shadow(2px 2px 6px $iron);
+			@include box-shadow(2px 2px 4px $iron);
 
 			&:before {
 				content: "";
 				display: inline-block;
 				vertical-align: middle;
-				background-color: $gainsboro;
-				color: $gainsboro;
+				background-color: $iron;
+				color: $iron;
 				margin-right: rem-calc(5);
 				width: 5px;
 				height: 5px;
 				@include border-radius(50%);
 			}
+		}
+	}
 
-			&:hover, &.active {
-				background-color: $sky-blue;
-				color: $white;
-				@include box-shadow(2px 2px 2px $iron);
+	&:not(.without-make) {
 
-				&:before {
+		> li {
+			.tag-item {
+
+				&:hover, &.active {
+					background-color: $sky-blue;
 					color: $white;
-					background-color: $white;
+					@include box-shadow(2px 2px 1px $iron);
+
+					&:before {
+						color: $white;
+						background-color: $white;
+					}
 				}
 			}
 		}
