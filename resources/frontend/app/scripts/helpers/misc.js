@@ -882,6 +882,10 @@
                                 patt = /(v\/|u\/\w\/|embed\/|\&v=)/gi;
                             break;
 
+                            case 'embed':
+                                patt || (patt = patt);
+                            break;
+
                             default: patt = ''; break;
                         }
 
@@ -892,6 +896,7 @@
                             'default': 'embed/',
                             'watch': 'watch?v='
                         };
+
                         urlVideo = urlVideo.replace( patt, typeEmbed[type] );
                     },
                     'vimeo' : function(type) {},
