@@ -261,4 +261,13 @@ class TuProyecto
 		}
 		return $months;
 	}
+
+	public static function getIconSections() 
+	{ 
+		return [ 
+	        'article' => ['title' => 'Articulo', 'icon' => 'mdi-pen'],
+	        'forum' => ['title' => 'Foro', 'icon' => 'mdi-comment-multiple-outline'],
+	        'learn' => ['title' => 'Curso', 'icon' => 'mdi-chair-school']
+	    ];
+	}
 }

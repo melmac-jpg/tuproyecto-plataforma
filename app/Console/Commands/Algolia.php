@@ -67,6 +67,9 @@ class Algolia extends Command
                 WHERE tc.codigo_contenido = contenido.codigo_contenido) as tags")
         );
         $query->join('core.tipo_contenido', 'contenido.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
+        $query->whereNotIn('contenido.imagen_contenido', [
+            'https://lh6.googleusercontent.com/-NtJLiTZeioY/Uk8mE2BraXI/AAAAAAAABlc/0J7qX7azPUo/w370-h206-c/sinimagenproducto.png'
+        ]);
         $query->where('contenido.codigo_estado', Estado::getState('active'));
         $query->where('contenido.privacidad_contenido', Contenido::getPrivacy('public'));
         // $query->whereIn('contenido.sync_algolia', [1,3]);

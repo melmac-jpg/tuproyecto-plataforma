@@ -19,6 +19,7 @@ class SearchController extends Controller
     public function index(Request $request)
     {   
         $answer = [];
+
         if($request->has('search')) {
             $client = new \AlgoliaSearch\Client(config('algolia.id'), config('algolia.search_api_key'));
             $index = $client->initIndex("content");
@@ -26,6 +27,7 @@ class SearchController extends Controller
                 'numericFilters' => [ '_institutions='.RegistroSesion::getInstitution() ]
             ]);
         }
+
         return view('public.search.search', [ 'answer' => $answer ]);
     }
 

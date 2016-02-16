@@ -34,7 +34,8 @@
     "videojs-youtube": "~2.0.3",
     "wysiwyg.js": "wysiwygjs/wysiwyg.js",
     "globalize": "~1.1.0",
-    "imagelightbox": "imagelightbox2#^0.3.4"
+    "imagelightbox": "imagelightbox2#^0.3.4",
+    "HTML5-Desktop-Notifications": "html5-desktop-notifications#*"
   },
   "devDependencies": {}
 }
