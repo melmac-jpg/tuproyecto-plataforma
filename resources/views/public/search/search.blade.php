@@ -56,32 +56,22 @@
 												    		<div class="mobile-9 columns">
 												    			<div class="content-item-list">
 															    	<h6 class="dark-text bold-header is-hovered">{!! isset($hit['_highlightResult']['title']) ? $hit['_highlightResult']['title']['value'] : $hit['title'] !!}</h6>
-															    	<p class="text-md light-text clean-bottom">{!! isset($hit['_highlightResult']['description']) ? $hit['_highlightResult']['description']['value'] : $hit['description'] !!}</p>
-															    	{{-- <span>{!! isset($hit['_highlightResult']['lastname']) ? $hit['_highlightResult']['lastname']['value'] : $hit['lastname'] !!}</span> --}}
-															    	{{-- <span class="lighter-text">{!! isset($hit['_highlightResult']['occupation']) ? $hit['_highlightResult']['occupation']['value'] : $hit['occupation'] !!}</span> --}}
-
+															    	<p class="text-md light-text clean-bottom">{!! isset($hit['_highlightResult']['description']) ? TuProyecto::cutFormatString($hit['_highlightResult']['description']['value'], 200) : TuProyecto::cutFormatString($hit['description'], 200) !!}</p>
 													    			<div class="bottom-item-list">
 																		<ul class="inline-list-grid align-bottom">
 																			<li>
 																				<ul class="tags-icon-list without-make">
-																					<li><span class="tag-item">Mercado</span></li>
-																					<li><span class="tag-item">Finanzas</span></li>
-																					<li><span class="tag-item">Informatica</span></li>
-																					<li><span class="tag-item">Informatica</span></li>
-																					<li><span class="tag-item">Informatica</span></li>
-																					<li><span class="tag-item">Informatica</span></li>
-																					<li><span class="tag-item">Informatica</span></li>
-																					<li><span class="tag-item">Informatica</span></li>
-																					<li><span class="tag-item">Informatica</span></li>
-																					<li><span class="tag-item">Informatica</span></li>
-																					<li><span class="tag-item">Informatica</span></li>
-																					<li><span class="tag-item">Informatica</span></li>
+																					@if(isset($hit['_highlightResult']['_tags']) && is_array($hit['_highlightResult']['_tags']))
+																						@foreach($hit['_highlightResult']['_tags'] as $tag)
+																							<li><span class="tag-item">{!! $tag['value'] !!}</span></li>
+																						@endforeach
+																					@endif
 																				</ul>
 																			</li>
 																			<li class="text-right no-warp">
-																				<span class="gray-light-text">
-																					Producto
-																					<i class="mdi mdi-barcode mdi-36 vcenter"></i>
+																				<span class="gray-light-text icon-section-search">
+																					{{ TuProyecto::getIconSections()[$hit['_highlightResult']['type']['value']] ['title'] }}
+																					<i class="mdi {{ TuProyecto::getIconSections()[$hit['_highlightResult']['type']['value']] ['icon'] }} mdi-30 vcenter"></i>
 																				</span>
 																			</li>
 																		</ul>
