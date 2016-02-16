@@ -119,8 +119,10 @@ return array(
 
 	'icon' => [ 
 		'forum' => 'mdi-pen',
+
 		'article' => 'mdi-comment-multiple-outline',
-		'learn' => 'mdi-chair-school',
+		
+		'course' => 'mdi-chair-school',
 	],
 
 
