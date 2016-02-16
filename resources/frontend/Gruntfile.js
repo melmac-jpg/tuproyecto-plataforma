@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: false
+					drop_console: true
 				},
-				beautify: true,
-				mangle: false
+				beautify: false,
+				mangle: true
 				// mangle: {
 				// 	except: ['jQuery, Foundation', 'Backbone', '_', 'Route', 'tagsInput']
 				// }
@@ -88,6 +88,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/froogaloop/froogaloop.js',
 						 	'./app/libs/mediaelement/build/mediaelement-and-player.js',
 						 	'./app/libs/imagelightbox/src/imagelightbox.js',
+						 	'./app/libs/HTML5-Desktop-Notifications/desktop-notify.js',
 						 	// './app/libs/globalize/dist/globalize.js',
 						 	// './app/libs/globalize/dist/globalize/message.js',
 						 	// './app/libs/globalize/dist/globalize/number.js',

@@ -45,6 +45,7 @@ app || (app = {});
             'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
             'calendario/evento/:event': 'getEvent',
             'calendario(/evento)': 'getCalendarMain',
+            'search(/)(?*queryString)': 'getSearchMain'
         },
 
         /**
@@ -152,11 +153,11 @@ app || (app = {});
 
             //Events handlers
             this.on('route', this.checkSection );
-            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale', this.buildBreadcrumb );
+            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain', this.buildBreadcrumb );
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
-            this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory route:getCourse route:getBlogMain route:getArticle', this.filterMenu);
+            this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory route:getCourse route:getBlogMain route:getArticle route:getSearchMain', this.filterMenu);
         },
 
         isOpenedMenu: false,
@@ -580,7 +581,7 @@ app || (app = {});
         * @param String encrypted project
         */
         getMiddlewarePrograms: function (nickname, program, stage, project) {
-            
+
             project || (project = null);
 
             var parameters = {
@@ -986,6 +987,14 @@ app || (app = {});
             });
             this.userListView.render();
             this.userListView.trigger('getdata');
+        },
+
+        /**
+        * show search view
+        * @param String queryString
+        */
+        getSearchMain: function (queryString) {
+            //
         }
 
     }) );
