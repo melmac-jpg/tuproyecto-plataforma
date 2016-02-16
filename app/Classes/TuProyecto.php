@@ -261,4 +261,32 @@ class TuProyecto
 		}
 		return $months;
 	}
+
+	public static function getIconSections() 
+	{ 
+		return [ 
+	        'article' => ['title' => Lang::choice('blog.article', 1), 'icon' => config('tuproyecto.icon.article')],
+	        'forum' => ['title' => Lang::get('forum.forum'), 'icon' => config('tuproyecto.icon.forum')],
+	        'learn' => ['title' => Lang::choice('learn.course', 1), 'icon' => config('tuproyecto.icon.learn')]
+	    ];
+	}
+
+	public static function getRouteSearch($hit) 
+	{ 
+		$route = '#';
+		switch ($hit['type']) {
+			case 'article':
+				$route = URL::route('blog.categoria.articulo', ['article' => $hit['url'], 'category' => $hit['url_category']], true);
+			break;
+
+			case 'forum':
+				$route = URL::route('foro.categoria.tema', ['theme' => $hit['url'], 'category' => $hit['url_category']], true);
+			break;
+
+			case 'learn':
+				$route = URL::route('aprende.categoria.curso', ['course' => $hit['url'], 'category' => $hit['url_category'], 'type' => 'cursos'], true);
+			break;
+		}
+		return $route;
+	}	
 }

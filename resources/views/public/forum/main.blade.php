@@ -176,12 +176,8 @@
 								</div>
 								<div class="large-7 off large-offset-1 columns tags-post-post">
 									<ul class="tags-list-post inst-color-invert">
-										<% if(tags.length > 0) { %>
-											<li><strong>Tags:</strong></li>
-											<% _.each(tags, function(tag) { %>
-												<li><%= tag.texto_tag %></li>
-											<% }); %>
-										<% } %>
+										<li><strong>Tags:</strong></li>
+										<li><%= tags %></li>
 									</ul>
 								</div>
 							</div>

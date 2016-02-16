@@ -14,6 +14,16 @@
 // a. Styles Base
 // ==============
 
+.highlight-search {
+	color: $sky-blue !important;
+	font-style: normal;
+}
+
+.tab-highlight-search {
+	background-color: $sky-blue !important;
+	color: $white;
+}
+
 // =================================
 // 01. Styles for images without url
 // =================================

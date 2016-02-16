@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
 
+use Cache;
+
 class Fase extends Model {
 
 	/**
@@ -20,17 +22,20 @@ class Fase extends Model {
 
    	public static function getRequirementProgram($program)
     {
-        // $cache = sprintf('_%s_%s', 'requirement_program', $program);
-        // if (Cache::has($cache)) {
-        //     return Cache::get($cache);    
-        // }
+        $cache = sprintf('_%s_%s', 'requirement_program', $program);
+        if (Cache::has($cache)) {
+            return Cache::get($cache);    
+        }
 
-        // return Cache::rememberForever($cache, function() {
-        //     $query = Fase::query();
-        //     $query->select('codigo_requisito_convocatoria', 'nombre_requisito_convocatoria');
-        //     $query->where('codigo_convocatoria', $program);
-        //     $query->orderby('nombre_categoria_proyecto','asc');
-        // 	return $query->lists('nombre_categoria_proyecto', 'codigo_categoria_proyecto')->toArray();
-        // });
+        return Cache::rememberForever($cache, function() use ($program)  {
+            $query = Fase::query();
+            $query->select('requisito_convocatoria.codigo_requisito_convocatoria', 'nombre_requisito_convocatoria');
+        	$query->join('core.requisito_fase','fase.codigo_fase', '=', 'requisito_fase.codigo_fase');
+            $query->join('core.requisito_convocatoria','requisito_fase.codigo_requisito_convocatoria', '=', 'requisito_convocatoria.codigo_requisito_convocatoria');
+
+            $query->where('fase.codigo_convocatoria', $program);
+            $query->orderby('nombre_requisito_convocatoria','asc');
+        	return $query->get();
+        });
     }
 }

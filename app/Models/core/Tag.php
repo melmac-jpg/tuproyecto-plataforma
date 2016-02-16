@@ -16,10 +16,7 @@ class Tag extends Model {
 
 	public $timestamps = false;
 
-   	public static function getTag($tag)
-   	{
-		return Tag::where('texto_tag', '=', strtolower(trim($tag)))->first();
-   	}
+    protected $fillable = ['texto_tag'];
 
     public static function getTags()
     {
@@ -30,20 +27,5 @@ class Tag extends Model {
         }
         $query->orderby('texto_tag','asc');
     	return $query->get();
-    }
-
-    public static function setTags($tags)
-    {
-    	if($tags) {
-    		$tags = explode(',', $tags);
-    		foreach($tags as $item) {
-				$tag = Tag::getTag($item);
-				if(!$tag instanceof Tag) {
-					$tag = new Tag();
-					$tag->texto_tag = strtolower(trim($item));
-					$tag->save();
-				}
-			}
-   		}
     }
 }

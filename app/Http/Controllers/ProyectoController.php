@@ -8,7 +8,7 @@ use Request, Response, View, Auth, Input, App, DB, Log, Lang, URL;
 
 use TuProyecto, SendEmail;
 
-use App\Proyecto, App\ModeloNegocio, App\Estado, App\ProyectoInstitucion, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto;
+use App\Proyecto, App\ModeloNegocio, App\Estado, App\ProyectoInstitucion, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagProyecto;
 
 class ProyectoController extends Controller {
 
@@ -226,8 +226,9 @@ class ProyectoController extends Controller {
 								}
 								$project->url_proyecto = Input::get('url_edit_proyecto');
 							}
-
-							$project->nombre_proyecto = Input::get('nombre_proyecto');
+							if (Input::has('nombre_proyecto')) {
+								$project->nombre_proyecto = Input::get('nombre_proyecto');
+							}
 
 							//Project Institution
 				   			$projectInstitution = ProyectoInstitucion::where('codigo_proyecto',$project ->codigo_proyecto)->where('codigo_estado', Estado::getState('active'))->first();
@@ -252,9 +253,30 @@ class ProyectoController extends Controller {
 							}
 							
 							$project->save();
+							
+							// Tags project
+				   			$inputTags = explode(',', Input::get('tags_proyecto'));
+							$tags = $project->tags()->get();
+							foreach ($tags as $tag) {
+								if(!in_array($tag->texto_tag, $inputTags)) {
+									$project->tags()->detach($tag);
+								}
+							}
+
+							if(Input::has('tags_proyecto') && is_array($inputTags) && count($inputTags) > 0) {
+						   		foreach($inputTags as $item) {							
+									if(!$tags->contains('texto_tag', $item)){
+				   			  			$tag = Tag::firstOrCreate(['texto_tag' => $item]);
+										if(!$tag instanceof Tag) {
+											throw new Exception('tag not found');
+										}
+										$project->tags()->attach($tag);
+									}
+							   	}
+							}
 
 							// Prepare response
-							$response = Proyecto::buildProject($project);
+							$response = Proyecto::buildProject(Proyecto::getProjectUrl($project->url_proyecto));
 							$response->success = true;
 
 							DB::commit();

@@ -1,0 +1,21 @@
+// Styles for search main
+// -----------------------------
+%search-main {
+
+	.content-result-searches {
+
+		.bottom-item-list {
+			width: 99%;
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			border: none;
+		}
+
+		.icon-section-search {
+			i {
+				margin-left: rem-calc(15);
+			}
+		}
+	}
+}

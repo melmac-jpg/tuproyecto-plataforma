@@ -7,6 +7,8 @@ use Illuminate\Contracts\Auth\Guard;
 
 use TuProyecto;
 
+use Auth;
+
 use App\Convocatoria, App\OrientacionConvocatoria;
 
 class Programs
@@ -25,7 +27,7 @@ class Programs
      */
     protected $except = [
         'logout',
-        'convocatoria/*/aplicar/*'
+        'convocatoria/aplicar/*'
     ];
 
     /**
@@ -53,11 +55,11 @@ class Programs
         //     if($program instanceof Convocatoria) {
         //         switch ($program->codigo_orientacion_convocatoria) {
         //             case OrientacionConvocatoria::getOrientation('project'):
-        //                     return redirect()->route('convocatoria.proyecto.aplicar', ['convocatoria' => TuProyecto::encryptSrcParams([$program->codigo_convocatoria]), 'fase' => TuProyecto::encryptSrcParams([$program->codigo_fase]), 'proyecto' => TuProyecto::encryptSrcParams([$program->codigo_proyecto])]);
+        //                     return redirect()->route('convocatoria.proyecto.aplicar', ['convocatoria' => TuProyecto::encryptSrcParams([$program->codigo_convocatoria]), 'fase' => TuProyecto::encryptSrcParams([$program->codigo_fase]), 'nickname' => Auth::user()->nickname_usuario, 'proyecto' => $program->url_proyecto]);
         //                 break;
                     
         //             case OrientacionConvocatoria::getOrientation('user'):
-        //                     return redirect()->route('convocatoria.usuario.aplicar', ['convocatoria' => TuProyecto::encryptSrcParams([$program->codigo_convocatoria]), 'fase' => TuProyecto::encryptSrcParams([$program->codigo_fase])]);
+        //                     return redirect()->route('convocatoria.usuario.aplicar', ['convocatoria' => TuProyecto::encryptSrcParams([$program->codigo_convocatoria]), 'fase' => TuProyecto::encryptSrcParams([$program->codigo_fase]), 'nickname' => Auth::user()->nickname_usuario]);
         //                 break;
         //         }
         //     }

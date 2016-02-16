@@ -15,6 +15,7 @@ app || (app = {});
         templateMarketplace: _.template( ($('#marketplace-sidemenu-filter-tpl').html() || '') ),
         templateLearn: _.template( ($('#learn-sidemenu-filter-tpl').html() || '') ),
         templateBlog: _.template( ($('#blog-sidemenu-filter-tpl').html() || '') ),
+        templateSearch: _.template( ($('#search-sidemenu-filter-tpl').html() || '') ),
         events: {
            //
         },
@@ -68,6 +69,9 @@ app || (app = {});
                 },
                 'blog': function () {
                     _this.switchAction('blog');
+                },
+                'search': function () {
+                    _this.switchAction('search');
                 },
         		'default' : function() {
                     //
@@ -124,6 +128,16 @@ app || (app = {});
                     _.extend(attributes, _this.parameters.dataFilter);
 
                     _this.$el.html( _this.templateBlog(attributes) );
+                },
+                'search': function () {
+                    var attributes = {
+                        search: '',
+                        type: ''
+                    };
+
+                    _.extend(attributes, _this.parameters.dataFilter);
+
+                    _this.$el.html( _this.templateSearch(attributes) );
                 },
                 'default' : function() {
                     //

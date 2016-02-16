@@ -6,9 +6,11 @@ use App\Http\Requests;
 
 use App\Http\Controllers\Controller;
 
-use Request, View, Response, App;
+use TuProyecto;
 
-use App\Convocatoria, App\Fase;
+use Request, View, Response, App, Auth;
+
+use App\Convocatoria, App\Fase, App\OrientacionConvocatoria, App\Proyecto, App\Usuario;
 
 class ConvocatoriaController extends Controller {
 
@@ -102,6 +104,46 @@ class ConvocatoriaController extends Controller {
 	{
 		//
 	}
+
+	/**
+	 * Show the form for apply the specified phase program.
+	 *
+	 * @param  string $url_proyecto
+	 * @param  string encrypted  $codigo_convocatoria
+	 * @param  string $nickname_usuario
+	 * @param  string encrypted  $codigo_fase
+	 * @return Response
+	 */
+	public function apply($nickname_usuario, $codigo_convocatoria, $codigo_fase, $url_proyecto = null)
+	{
+		$user = Usuario::getUser($nickname_usuario);
+		if(!$user instanceof Usuario) {
+			abort(404);
+		}
+
+		if(Auth::user()->codigo_usuario != $user->codigo_usuario) {
+			abort(403);
+		}
+
+		list($codigo_convocatoria) = TuProyecto::decryptSrcParams($codigo_convocatoria);
+        if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
+            abort(403);
+        }
+		$program = Convocatoria::find($codigo_convocatoria);
+		if(!$program instanceof Convocatoria) {
+			abort(404);
+		}
+
+		if($program->codigo_orientacion_convocatoria == OrientacionConvocatoria::getOrientation('project')) {
+			$project = Proyecto::getProjectUrl($url_proyecto);
+			if(!$project instanceof Proyecto) {
+				abort(404);
+			}
+		}
+
+		return view('core.middleware.programs', ['program' => $program]);
+	}
+
 
 	/**
 	 * Display the resource from url.
