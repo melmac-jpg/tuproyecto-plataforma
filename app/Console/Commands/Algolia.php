@@ -72,10 +72,9 @@ class Algolia extends Command
         ]);
         $query->where('contenido.codigo_estado', Estado::getState('active'));
         $query->where('contenido.privacidad_contenido', Contenido::getPrivacy('public'));
-        // $query->whereIn('contenido.sync_algolia', [1,3]);
+        $query->whereIn('contenido.sync_algolia', [1,3]);
 
-        $articles = $query->take(5)->get();
-        // $articles = $query->get();
+        $articles = $query->get();
 
         if($articles->count()) {
             $this->sycn('article', $articles);
@@ -101,10 +100,9 @@ class Algolia extends Command
         $query->join('core.categoria_foro', 'foro.codigo_categoria_foro', '=', 'categoria_foro.codigo_categoria_foro');
         $query->where('foro.codigo_estado', Estado::getState('active'));
         $query->where('foro.foro_grupo', false);
-        // $query->whereIn('contenido.sync_algolia', [1,3]);
+        $query->whereIn('contenido.sync_algolia', [1,3]);
 
-        $forums = $query->take(5)->get();
-        // $forums = $query->get();
+        $forums = $query->get();
 
         if($forums->count()) {
             $this->sycn('forum', $forums);
@@ -127,10 +125,9 @@ class Algolia extends Command
         $query->join('aprende.categoria_curso', 'curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
         $query->where('curso.codigo_estado', Estado::getState('active'));
         $query->where('curso.codigo_privacidad_contenido', PrivacidadContenido::getPrivacy('public'));
-        // $query->whereIn('curso.sync_algolia', [1,3]);
+        $query->whereIn('curso.sync_algolia', [1,3]);
 
-        $courses = $query->take(5)->get();
-        // $courses = $query->get();
+        $courses = $query->get();
 
         if($courses->count()) {
             $this->sycn('learn', $courses);
@@ -149,9 +146,9 @@ class Algolia extends Command
             $objectID = sprintf('%s-%s', $type, $post->id);
             // Only sync content whit institution
             if($post->instituciones) {
-                // switch ($post->sync_algolia) {
-                //     // Por Sincronizar
-                //     case '1':
+                switch ($post->sync_algolia) {
+                    // Por Sincronizar
+                    case '1':
                         echo " Sincronizar $post->title $objectID";
                         $res = $this->index->saveObject([
                             'objectID' => $objectID,
@@ -167,15 +164,14 @@ class Algolia extends Command
                             '_institutions' => ($post->instituciones ? array_map('intval', explode(',', $post->instituciones)) : []),
                             '_tags' => ($post->tags ? explode(',', $post->tags) : [])
                         ]);
-                //     break;
+                    break;
                     
-                //     // 3 - Eliminar indice
-                //     case '3':
-                //         $this->index->deleteObject($objectID);
-                //     break;
-                // }
+                    // 3 - Eliminar indice
+                    case '3':
+                        $this->index->deleteObject($objectID);
+                    break;
+                }
             }
-            echo "Dato $post->title $objectID \n";
         }
     }
 }
