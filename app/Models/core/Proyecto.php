@@ -51,32 +51,9 @@ class Proyecto extends BaseModel {
    	public function isValid($data)
     {
         $rules = array(
-            // 'nombre_proyecto' => 'required|max:80',
-            // 'resumen_proyecto' => 'required|string|words:1,200'
+            'nombre_proyecto' => 'required|max:80',
+            'resumen_proyecto' => 'required|string|words:1,200'
         );
-
-     	$validator = Validator::make($data, $rules);
-        if ($validator->passes()) {
-     		return true;
-        }
-        $this->errors = $validator->errors();
-        return false;
-    }
-
-   	/**
-	* Valid update Project.
-	*/
-    public function isValidUpdate($data)
-    {
-        $rules = array(
-            // 'resumen_proyecto' => 'required|string|words:1,200',
-            // 'codigo_ciudad' => 'required|numeric|integer|min:1',
-            // 'imagen_proyecto' => 'string',
-            // 'video_proyecto' => 'string',
-            // 'facebook_proyecto' => 'string',
-            // 'twitter_proyecto' => 'string',
-            // 'linkedin_proyecto' => 'string'
-		);
 
      	$validator = Validator::make($data, $rules);
         if ($validator->passes()) {
@@ -262,6 +239,7 @@ class Proyecto extends BaseModel {
    	public static function buildProject($project)
    	{
 		$object = new \stdClass();
+		$object->id = $project->codigo_proyecto;
 		$object->codigo_proyecto = $project->codigo_proyecto;
 		$object->imagen_proyecto = $project->imagen_proyecto;
 		$object->video_proyecto = $project->video_proyecto;

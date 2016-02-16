@@ -27,7 +27,7 @@ app || (app = {});
         initialize: function(opts){
 
             if( opts !== undefined && _.isObject(opts.parameters) ){
-                _.extend(this.parameters, opts.parameters)
+                this.parameters = $.extend({},this.parameters, opts.parameters);
             }
 
             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
@@ -50,7 +50,7 @@ app || (app = {});
             this.on('beforeRender', this.beforeRender);
             this.on('afterRender', this.afterRender);
 
-            
+            return this;
 
         },
 
@@ -61,6 +61,8 @@ app || (app = {});
 
         	var attributes = {};
             this.$el.html( this.template(attributes) );
+
+            this.$cleantab = this.$('.clean_tab');
         },
 
         /**
@@ -76,9 +78,6 @@ app || (app = {});
         afterRender: function() {
 
             this.ready();
-
-            // get section
-            // this.stuffTab();
         },
 
         /**
@@ -87,7 +86,6 @@ app || (app = {});
         ready: function () {
             // trigger libraries
             if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
                 $(document).foundation('tab', 'reflow');
                 $(document).foundation('dropdown', 'reflow');
             }
@@ -101,41 +99,46 @@ app || (app = {});
             e.preventDefault();
 
             var _this = this,
-                typeRequirement = e.currentTarget.id,
+                typeRequirement = $(e.currentTarget).attr('href'),
                 stuffTab = {
-                    1 : function() {
-                       // 
-                    },
 
-                    2 : function() {
+                    '#requirement_2' : function() {
 
                         _this.userModel = new app.UserModel();
                         _this.userModel.idAttribute = 'nickname_usuario';
                         _this.userModel.set({'nickname_usuario': _this.parameters['nickname']}, {'silent':true});
+
+                        if ( _this.requirementUserProfileView instanceof Backbone.View ){
+                            _this.requirementUserProfileView.stopListening();
+                            _this.requirementUserProfileView.undelegateEvents();
+
+                        }
                         
+                        _this.requirementUserProfileView = new app.RequirementUserProfileView({
+                            el: _this.$(typeRequirement),
+                            model: _this.userModel
+                        });                        
+
                         _this.userModel.fetch();
- 
-                        var requirementUserProfileView = new app.RequirementUserProfileView({model: _this.userModel});
-
-                        _this.$el.find('#requirement_2').html( requirementUserProfileView.render().el);
                     },
 
-                    3 : function() {
-
-                        // 
-                    },
-
-                    4 : function() {
+                    '#requirement_4' : function() {
 
                         _this.projectModel = new app.ProjectModel();
                         _this.projectModel.idAttribute = 'url_proyecto';
-                        _this.projectModel.set({'url_proyecto': _this.parameters['project']},{'silent':true});
+                        _this.projectModel.set({'url_proyecto': _this.parameters['project']}, {'silent':true});
+
+                        if ( _this.requirementProjectView instanceof Backbone.View ){
+                            _this.requirementProjectView.stopListening();
+                            _this.requirementProjectView.undelegateEvents();
+                        }
+
+                        _this.requirementProjectView = new app.RequirementProjectView({
+                            el: _this.$(typeRequirement),
+                            model: _this.projectModel
+                        });
 
                         _this.projectModel.fetch();
-
-                        var requirementProjectView = new app.RequirementProjectView({model: _this.projectModel});
-
-                        _this.$el.find('#requirement_4').html( requirementProjectView.render().el);
                     },
 
                     'default' : function() {

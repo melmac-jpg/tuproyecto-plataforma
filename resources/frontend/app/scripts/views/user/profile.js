@@ -505,6 +505,7 @@ app || (app = {});
         * Event to show user projects
         */
         onGetProjects: function (e) {
+            
             // if( e !== undefined )
                 // e.preventDefault();
 

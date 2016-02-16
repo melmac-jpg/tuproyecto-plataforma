@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: false
+					drop_console: true
 				},
-				beautify: true,
-				mangle: false
+				beautify: false,
+				mangle: true
 				// mangle: {
 				// 	except: ['jQuery, Foundation', 'Backbone', '_', 'Route', 'tagsInput']
 				// }
@@ -289,6 +289,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/project/form/projecteditname.js',
 							'./app/scripts/views/project/form/projecteditlocation.js',
 							'./app/scripts/views/project/form/projectedittag.js',
+							'./app/scripts/views/project/form/projecteditvideo.js',
 							'./app/scripts/views/call/call.js',
 							'./app/scripts/views/call/calllist.js',
 							'./app/scripts/views/call/callitem.js',

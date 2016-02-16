@@ -875,9 +875,7 @@
 {{-- New Templates for project --}}
 
 <script type="text/template" id="edit-project-name-form-tpl">
-
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-name') ) !!}
-
 		<div class="row">
 			<div class="columns small-12">
 				<input type="text" name="nombre_proyecto" value="<%- nombre_proyecto %>" placeholder="Nombre" required>
@@ -890,6 +888,8 @@
 			</div>
 		</div>
 
+		<input type="hidden" id="tags_proyecto" name="tags_proyecto" class="edit-field-text" value="" placeholder="Nombre">
+
 		<div class="row">
 			<div class="columns tablet-3 tablet-offset-9">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
@@ -899,9 +899,7 @@
 </script>
 
 <script type="text/template" id="edit-project-location-form-tpl">
-
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-location') ) !!}
-
 		<div class="row">
 			<div class="columns small-12">
 				<select name="codigo_ciudad" class="chosen-select-deselect" required data-placeholder="Seleccione una ubicación">
@@ -913,31 +911,61 @@
 			</div>
 		</div>
 
+		<input type="hidden" id="tags_proyecto" name="tags_proyecto" class="edit-field-text" value="" placeholder="Nombre">
+
 		<div class="row">
 			<div class="columns tablet-3 tablet-offset-9">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
 	{!! Form::close() !!}
-
 </script>
 
 <script type="text/template" id="edit-project-tags-form-tpl">
-
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-tags') ) !!}
-
 		<div class="row col-equal-height">
 			<div class="small-6 columns">
 				<input type="text" id="tags_proyecto" name="tags_proyecto" class="edit-field-text" value="" placeholder="Nombre">
 			</div>
 		</div>
 
-		<div class="row">
-			<div class="columns tablet-3 tablet-offset-9">
+		<div class="row col-equal-height">
+			<div class="tablet-3 tablet-offset-6 columns">
+				<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
+			</div>
+			<div class="tablet-3 columns">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
 	{!! Form::close() !!}
+</script>
 
+
+<script type="text/template" id="edit-project-video-form-tpl">
+	<div class="row">
+		<div class="small-12 columns">
+			{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-video-project') ) !!}
+				<div class="row">
+					<div class="small-12 columns">
+						<div class="columns small-6">
+							<div class="video-content-preview flex-video widescreen vimeo">
+								<i class="icon icon-cam-video icon-placeholder"></i>
+								<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_proyecto,'embed') %>" scrolling="no" frameborder="0"></iframe>
+							</div>
+						</div>
+						<div class="columns small-6">
+							<small class="description-field-form text-left strip-bottom">Vídeo de Youtube</small>
+							<input type="text" name="video_proyecto" id="video-project-txt" placeholder="Introduce una URL de un vídeo en Youtube" value="<%- video_proyecto %>">
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="columns tablet-3 tablet-offset-9">
+						{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+					</div>
+				</div>
+			{!! Form::close() !!}
+		</div	
+	</div>
 </script>
 

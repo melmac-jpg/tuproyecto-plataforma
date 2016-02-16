@@ -12,19 +12,19 @@
 				<li class="divider"></li>
 				<li>
 					<input type="radio" name="type" id="type-all" value="" class="check-filter filter-radio" <%- type == '' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-all">Todos</label>
+					<label for="type-all">{{ Lang::choice('app.all', 0) }}</label>
 				</li>
 				<li>
-					<input type="radio" name="type" id="type-courses" value="learn" class="check-filter filter-radio" <%- type == 'learn' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-courses">Cursos</label>
+					<input type="radio" name="type" id="type-courses" value="course" class="check-filter filter-radio" <%- type == 'course' ? 'checked' : '' %> onChange="this.form.submit()">
+					<label for="type-courses">{{ Lang::choice('learn.course', 0) }}</label>
 				</li>
 				<li>
 					<input type="radio" name="type" id="type-articles" value="article" class="check-filter filter-radio" <%- type == 'article' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-articles">Articulos</label>
+					<label for="type-articles">{{ Lang::choice('blog.article', 0) }}</label>
 				</li>
 				<li>
 					<input type="radio" name="type" id="type-forums" value="forum" class="check-filter filter-radio" <%- type == 'forum' ? 'checked' : '' %> onChange="this.form.submit()">
-					<label for="type-forums">Foros</label>
+					<label for="type-forums">{{ Lang::choice('forum.forum', 0) }}</label>
 				</li>
 			</ul>
 			<input type="hidden" name="search" value="<%- search %>">

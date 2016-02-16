@@ -131,7 +131,6 @@ app || (app = {});
             /*Call Resources*/
             this.callList = new app.CallList();
             this.callListView = new app.CallListView( {collection:this.callList} );
-            this.applyProgramsView = new app.ApplyProgramsView();
 
             /*Course Resources*/
             this.courseList = new app.CourseList();
@@ -590,7 +589,13 @@ app || (app = {});
                 project: project
             };
 
-            this.applyProgramsView.parameters = parameters;
+            // remove events if the view exist 
+            if ( this.applyProgramsView instanceof Backbone.View ){
+                this.applyProgramsView.stopListening();
+                this.applyProgramsView.undelegateEvents();
+            }
+
+            this.applyProgramsView = new app.ApplyProgramsView({parameters: parameters});
             this.applyProgramsView.render();
         },
 

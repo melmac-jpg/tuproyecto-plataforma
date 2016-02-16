@@ -29,7 +29,8 @@ class SearchController extends Controller
         $client = new \AlgoliaSearch\Client(config('algolia.id'), config('algolia.search_api_key'));
         $index = $client->initIndex("content");
         $answer = $index->search(($request->has('search') ? $request->search : ''), [
-            'numericFilters' => [ '_institutions='.RegistroSesion::getInstitution() ]
+            'numericFilters' => [ '_institutions='.RegistroSesion::getInstitution() ],
+            'facetFilters' => [ $request->has('type') ? "type:$request->type" : '' ]
         ]);
 
 		return view('public.search.main', [ 'answer' => $answer ]);

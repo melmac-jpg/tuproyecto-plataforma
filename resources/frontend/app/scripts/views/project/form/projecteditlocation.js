@@ -38,6 +38,7 @@ app || (app = {});
 
             this.$el.html( this.template(attributes) );
 
+             // Initialize references
             return this;
         },
 
@@ -55,6 +56,7 @@ app || (app = {});
         loadSpinner: function ( target, xhr, opts ) {
             window.Misc.setSpinner( this.$el );
         }
+
     });
 
 })(jQuery, this, this.document);

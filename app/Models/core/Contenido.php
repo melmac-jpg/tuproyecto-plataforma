@@ -47,7 +47,6 @@ class Contenido extends Model {
 		$query->join('seguridad.usuario', 'contenido.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->join('core.tipo_contenido', 'contenido.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
 		$query->where('contenido.codigo_estado', Estado::getState('active'));
-		$query->where('contenido.privacidad_contenido', Contenido::getPrivacy('public'));
 
 		$query->join('core.contenido_institucion', function($join) {
        		$join->on('contenido.codigo_contenido', '=', 'contenido_institucion.codigo_contenido')
@@ -78,7 +77,6 @@ class Contenido extends Model {
       	});
 
 		$query->where('contenido.codigo_estado', Estado::getState('active'));
-		$query->where('contenido.privacidad_contenido', Contenido::getPrivacy('public'));
 
 		$query->orderBy('contenido.fecha_contenido','desc');
 		$query->orderBy('contenido.hora_contenido','desc');
@@ -100,7 +98,6 @@ class Contenido extends Model {
 
 		$query->where('contenido.codigo_estado', Estado::getState('active'));
 		$query->where('contenido.codigo_tipo_contenido', TipoContenido::getType('platform'));
-		$query->where('contenido.privacidad_contenido', Contenido::getPrivacy('public'));
 
 		$query->orderBy('contenido.fecha_contenido','desc');
 		$query->orderBy('contenido.hora_contenido','desc');
@@ -128,7 +125,7 @@ class Contenido extends Model {
       	});
 
 		$query->where('contenido.codigo_estado', '=', Estado::getState('active'));
-		
+
 		if(Input::has('category')) {
 			$category = Input::get('category');
  			$query->whereRaw("trim(lower(url_tipo_contenido)) = trim(lower('$category'))");

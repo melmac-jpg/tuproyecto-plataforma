@@ -17,7 +17,7 @@
 							<ul id="programs-tabs-filter" class="tabs-sub-nav" data-tab>
 								@foreach( App\Fase::getRequirementProgram($program->codigo_convocatoria) as $requirement)
 									<li class="tab-title">
-										<a href="#requirement_{{ $requirement->codigo_requisito_convocatoria }}" id="{{ $requirement->codigo_requisito_convocatoria }}" title="{{ $requirement->nombre_requisito_convocatoria }}" aria-controls="requirement_{{ $requirement->codigo_requisito_convocatoria }}" class= "program-tabs" >{{ $requirement->nombre_requisito_convocatoria }}
+										<a href="#requirement_{{ $requirement->codigo_requisito_convocatoria }}" title="{{ $requirement->nombre_requisito_convocatoria }}" aria-controls="requirement_{{ $requirement->codigo_requisito_convocatoria }}" class= "program-tabs" >{{ $requirement->nombre_requisito_convocatoria }}
 										</a>
 									</li>
 								@endforeach                
@@ -31,7 +31,7 @@
 			<div class="row">
 				<div class="tabs-content">
 					@foreach( App\Fase::getRequirementProgram($program->codigo_convocatoria) as $requirement)
-						<div class="content" id="requirement_{{ $requirement->codigo_requisito_convocatoria }}">
+						<div class="content clean_tab" id="requirement_{{ $requirement->codigo_requisito_convocatoria }}">
 								{{-- Render view requirement--}}
 						</div>
 					@endforeach
@@ -280,28 +280,6 @@
 	<% } %>	
 	</script>
 
-	
-	<script type="text/template" id="reason-item-user-tpl">
-		<em><%- nombre_razon_registro %></em>
-		<a href="#" title="Borrar" class="close remove-reason">&#215;</a>
-	</script>	
-
-	<script type="text/template" id="education-item-user-tpl">
-		<em><%- nombre_nivel_educacion %></em>
-		<em><%- disciplina %></em>
-		<a href="#" title="Borrar" class="close remove-education">&#215;</a>
-	</script>
-
-	<script type="text/template" id="speciality-item-user-tpl">
-		<em><%- nombre_especialidad %></em>
-		<a href="#" title="Borrar" class="close remove-speciality">&#215;</a>
-	</script>
-
-	<script type="text/template" id="interest-item-user-tpl">
-		<em><%- nombre_sector_interes %></em>
-		<a href="#" title="Borrar" class="close remove-interest">&#215;</a>
-	</script>
-
 	{{-- Templates for project --}}
 
 	<script type="text/template" id="requirement-project">
@@ -330,25 +308,25 @@
 										<div class="editable-item clearfix">
 										<span><%- resumen_proyecto %> </span>
 										</div>
-										<div id="project-location-container" class="editable-item clearfix">
-											<span class="location-user-profile edit-field left" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
-												<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
-													<i class="mdi mdi-map-marker-radius"></i>
-													<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
-												<% } %>
-												<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-											</span>
+									</div>	
+									<div id="project-location-container" class="editable-item clearfix">
+										<span class="location-user-profile edit-field left" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
+											<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
+												<i class="mdi mdi-map-marker-radius"></i>
+												<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
+											<% } %>
+											<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+										</span>
+									</div>
+									<div id="project-tag-container" class="editable-item">
+										<div class="content-description-profile field-for-edit edit-field clearfix" data-edit-template="tags">
+											<ul class="tags-list-post no-bullet">
+												<%- tags %>
+											</ul>
+											<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 										</div>
-										<div id="project-tag-container" class="editable-item">
-											<div class="content-description-profile field-for-edit edit-field clearfix" data-edit-template="tags">
-												<ul class="tags-list-post no-bullet">
-													<%- tags %>
-												</ul>
-												<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-											</div>
-											<div class="field-editing">
-												{{-- Render template edit form--}}
-											</div>
+										<div class="field-editing">
+											{{-- Render template edit form--}}
 										</div>
 									</div>
 								</div>
@@ -356,6 +334,37 @@
 						</div>
 					</div>
 				</div>	
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="small-12 columns">
+				<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+					<div id="user-basic-container" class="editable-item clearfix">
+						<h5 class="title-panel text-left">
+							<span class="field-text">Video</span>
+							<button class="edit-field-button edit-field right" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" aria-expanded="false" data-options="align:left;" data-edit-template="video-project"><i class="mdi mdi-pencil"></i></button>
+						</h5>
+					</div>
+					
+					<div class="row">
+						<div class="small-12 columns">
+							<div class="row">
+								<div class="small-12 medium-4 columns">
+									<div class="video-content-preview flex-video widescreen vimeo">
+										<i class="icon icon-cam-video icon-placeholder"></i>
+										<!--<i class="mdi mdi-file-video"></i>-->
+										<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_proyecto,'embed') %>" scrolling="no" frameborder="0"></iframe>
+									</div>
+								</div>
+								<div class="small-2 medium-8 columns">
+									<h3><span class="field-text">Sube un video</span></h3>
+									<span class="field-text">Sube o actualiza un video acerca de tu emprendimiento.</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 

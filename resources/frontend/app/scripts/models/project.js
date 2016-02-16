@@ -16,6 +16,7 @@ app || (app = {});
         },
         idAttribute: 'codigo_proyecto',
         defaults: {
+            'id': 0,
             'url_proyecto': '',
             'url_edit_proyecto': '',
             'nombre_proyecto': '',

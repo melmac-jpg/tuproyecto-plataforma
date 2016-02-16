@@ -207,90 +207,84 @@ class ProyectoController extends Controller {
 			// Validate users update proyect
 			if(in_array(Auth::user()->codigo_usuario, $project->getAllowedUsers())) {
 				$data = Input::all();
-				// Valid minimal data project
-				if ($project->isValid($data)){
-					// Valid update
-					if ($project->isValidUpdate($data)){
 						
-						DB::beginTransaction();
-			        	try{
-			        		$project->fill($data);
+				DB::beginTransaction();
+	        	try{
+	        		$project->fill($data);
 
-							if(Input::has('url_edit_proyecto') && Input::get('url_edit_proyecto') != $project->url_proyecto){
-						   		// Validate unique url
-								$objProject = Proyecto::getProjectUrl(Input::get('url_edit_proyecto'));
-								if($objProject instanceof Proyecto) {
-									$project_url = URL::route('proyecto.proyecto', array('project' => $objProject->url_proyecto));
-									DB::rollback();
-									return Response::json(array('success' => false, 'errors' => Lang::get('project.error.title', array('url' => $project_url))));
-								}
-								$project->url_proyecto = Input::get('url_edit_proyecto');
-							}
-							if (Input::has('nombre_proyecto')) {
-								$project->nombre_proyecto = Input::get('nombre_proyecto');
-							}
+					if(Input::has('url_edit_proyecto') && Input::get('url_edit_proyecto') != $project->url_proyecto){
+				   		// Validate unique url
+						$objProject = Proyecto::getProjectUrl(Input::get('url_edit_proyecto'));
+						if($objProject instanceof Proyecto) {
+							$project_url = URL::route('proyecto.proyecto', array('project' => $objProject->url_proyecto));
+							DB::rollback();
+							return Response::json(array('success' => false, 'errors' => Lang::get('project.error.title', array('url' => $project_url))));
+						}
+						$project->url_proyecto = Input::get('url_edit_proyecto');
+					}
+					if (Input::has('nombre_proyecto')) {
+						$project->nombre_proyecto = Input::get('nombre_proyecto');
+					}
 
-							//Project Institution
-				   			$projectInstitution = ProyectoInstitucion::where('codigo_proyecto',$project ->codigo_proyecto)->where('codigo_estado', Estado::getState('active'))->first();
-				   			if($projectInstitution instanceof ProyectoInstitucion) {
+					//Project Institution
+		   			$projectInstitution = ProyectoInstitucion::where('codigo_proyecto',$project ->codigo_proyecto)->where('codigo_estado', Estado::getState('active'))->first();
+		   			if($projectInstitution instanceof ProyectoInstitucion) {
 
-				   				$data = [];
-				   				if(Input::has('codigo_categoria_proyecto') && Input::get('codigo_categoria_proyecto')!=0){
-				   					$data['codigo_categoria_proyecto'] = Input::get('codigo_categoria_proyecto');
-								}
-								if(Input::has('codigo_privacidad_contenido') && Input::get('codigo_privacidad_contenido')!=0 ){
-									$data['codigo_privacidad_contenido'] = Input::get('codigo_privacidad_contenido');
-								}
-								if(Input::has('codigo_etapa_proyecto') && Input::get('codigo_etapa_proyecto')!=0){
-									$data['codigo_etapa_proyecto'] = Input::get('codigo_etapa_proyecto');
-								}
+		   				$data = [];
+		   				if(Input::has('codigo_categoria_proyecto') && Input::get('codigo_categoria_proyecto')!=0){
+		   					$data['codigo_categoria_proyecto'] = Input::get('codigo_categoria_proyecto');
+						}
+						if(Input::has('codigo_privacidad_contenido') && Input::get('codigo_privacidad_contenido')!=0 ){
+							$data['codigo_privacidad_contenido'] = Input::get('codigo_privacidad_contenido');
+						}
+						if(Input::has('codigo_etapa_proyecto') && Input::get('codigo_etapa_proyecto')!=0){
+							$data['codigo_etapa_proyecto'] = Input::get('codigo_etapa_proyecto');
+						}
 
-					         	// Set data
-					         	if(is_array($data) && count($data)) { 
-									ProyectoInstitucion::where('codigo_proyecto', '=', $project->codigo_proyecto)->where('codigo_estado', '=', Estado::getState('active'))
-									->update($data);				            
-								}
-							}
-							
-							$project->save();
-							
-							// Tags project
-				   			$inputTags = explode(',', Input::get('tags_proyecto'));
-							$tags = $project->tags()->get();
-							foreach ($tags as $tag) {
-								if(!in_array($tag->texto_tag, $inputTags)) {
-									$project->tags()->detach($tag);
-								}
-							}
-
-							if(Input::has('tags_proyecto') && is_array($inputTags) && count($inputTags) > 0) {
-						   		foreach($inputTags as $item) {							
-									if(!$tags->contains('texto_tag', $item)){
-				   			  			$tag = Tag::firstOrCreate(['texto_tag' => $item]);
-										if(!$tag instanceof Tag) {
-											throw new Exception('tag not found');
-										}
-										$project->tags()->attach($tag);
-									}
-							   	}
-							}
-
-							// Prepare response
-							$response = Proyecto::buildProject(Proyecto::getProjectUrl($project->url_proyecto));
-							$response->success = true;
-
-							DB::commit();
-							return Response::json($response);
-
-						}catch(\Exception $e){
-						    DB::rollback();
-							Log::error($e->getMessage());
-							return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+			         	// Set data
+			         	if(is_array($data) && count($data)) { 
+							ProyectoInstitucion::where('codigo_proyecto', '=', $project->codigo_proyecto)->where('codigo_estado', '=', Estado::getState('active'))
+							->update($data);				            
 						}
 					}
-					return Response::json(array('success' => false, 'errors' => $project->errors));
+					
+					$project->save();
+
+					// Tags project
+			   		if(Input::get('update_tags')){
+			   			$inputTags = explode(',', Input::get('tags_proyecto'));
+						$tags = $project->tags()->get();
+						foreach ($tags as $tag) {
+							if(!in_array($tag->texto_tag, $inputTags)) {
+								$project->tags()->detach($tag);
+							}
+						}
+		   			}
+
+					if(Input::has('tags_proyecto') && is_array($inputTags) && count($inputTags) > 0) {
+				   		foreach($inputTags as $item) {							
+							if(!$tags->contains('texto_tag', $item)){
+		   			  			$tag = Tag::firstOrCreate(['texto_tag' => $item]);
+								if(!$tag instanceof Tag) {
+									throw new Exception('tag not found');
+								}
+								$project->tags()->attach($tag);
+							}
+					   	}
+					}
+
+					// Prepare response
+					$response = Proyecto::buildProject(Proyecto::getProjectUrl($project->url_proyecto));
+					$response->success = true;
+
+					DB::commit();
+					return Response::json($response);
+
+				}catch(\Exception $e){
+				    DB::rollback();
+					Log::error($e->getMessage());
+					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 				}
-				return Response::json(array('success' => false, 'errors' => $project->errors));
 			}
 			App::abort(403);
 		}
