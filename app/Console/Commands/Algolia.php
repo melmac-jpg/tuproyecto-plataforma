@@ -79,8 +79,8 @@ class Algolia extends Command
             $this->sycn('article', $articles);
 
             // Update state sync algolia
-            Contenido::where('codigo_estado', Estado::getState('active'))->where('privacidad_contenido', Contenido::getPrivacy('public'))->where('sync_algolia', 1)->update(['sync_algolia' => 0]);
-            Contenido::where('codigo_estado', Estado::getState('active'))->where('privacidad_contenido', Contenido::getPrivacy('public'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
+            Contenido::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0]);
+            Contenido::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
         }
     }
 
@@ -99,7 +99,7 @@ class Algolia extends Command
         $query->join('core.categoria_foro', 'foro.codigo_categoria_foro', '=', 'categoria_foro.codigo_categoria_foro');
         $query->where('foro.codigo_estado', Estado::getState('active'));
         $query->where('foro.foro_grupo', false);
-        $query->whereIn('contenido.sync_algolia', [1,3]);
+        $query->whereIn('foro.sync_algolia', [1,3]);
 
         $forums = $query->get();
 
@@ -123,7 +123,6 @@ class Algolia extends Command
         );
         $query->join('aprende.categoria_curso', 'curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
         $query->where('curso.codigo_estado', Estado::getState('active'));
-        $query->where('curso.codigo_privacidad_contenido', PrivacidadContenido::getPrivacy('public'));
         $query->whereIn('curso.sync_algolia', [1,3]);
 
         $courses = $query->get();
@@ -132,8 +131,8 @@ class Algolia extends Command
             $this->sycn('learn', $courses);
 
             // Update state sync algolia
-            Curso::where('codigo_estado', Estado::getState('active'))->where('curso.codigo_privacidad_contenido', PrivacidadContenido::getPrivacy('public'))->where('sync_algolia', 1)->update(['sync_algolia' => 0]);
-            Curso::where('codigo_estado', Estado::getState('active'))->where('curso.codigo_privacidad_contenido', PrivacidadContenido::getPrivacy('public'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
+            Curso::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0]);
+            Curso::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 3)->update(['sync_algolia' => 2]);
         }
     }
     
@@ -148,7 +147,6 @@ class Algolia extends Command
                 switch ($post->sync_algolia) {
                     // Por Sincronizar
                     case '1':
-                        echo " Sincronizar $post->title $objectID";
                         $res = $this->index->saveObject([
                             'objectID' => $objectID,
                             'type' => $type,
