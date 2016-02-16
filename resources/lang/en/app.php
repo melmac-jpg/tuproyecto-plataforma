@@ -8,6 +8,7 @@ return array(
     'logout' => 'Logout',
     'profile' => 'My account',
     'home' => 'Home',
+    'all' => 'Everyone|All',
 
     'of' => 'of',
 
