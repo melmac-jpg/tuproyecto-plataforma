@@ -15,7 +15,8 @@ app || (app = {});
         template: _.template( ($('#call-detail-tpl').html() || '') ),
         events: {
             'click #link-join-call': 'onToJoin',
-            'click .call-edit-project': 'onShowEditProject'
+            'click .call-edit-project': 'onShowEditProject',
+            'click .program-shared-list .show-user-likes': 'onShowUserLikes'
         },
 
         /**
@@ -24,6 +25,7 @@ app || (app = {});
         initialize : function() {
             // Init Attributes
             this.stageUserModel = new app.CallStageUserModel();
+            this.likeList = new app.LikeList();
             this.stageProjectModel = new app.CallStageProjectModel();
             this.discussionProgramList = new app.DiscussionProgramList();
             this.faqProgramList = new app.FaqProgramList();
@@ -56,6 +58,9 @@ app || (app = {});
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
             this.$wrapperFaq = this.$('#faq-programs');
 
+            this.$likeLink = this.$('.data-post-share.TPlikelink');
+            this.$countLikes = this.$('.data-count-likes');
+
              // redefine id attribute model
             if( this.model.changed.codigo_convocatoria !== undefined ) {
                 // Overwrite id attribute of the model
@@ -68,6 +73,7 @@ app || (app = {});
          	if( _.has($.fn, 'foundation') ){
         	    this.$el.foundation('abide');
         	    $(document).foundation('tab', 'reflow');
+                $(document).foundation('dropdown', 'reflow');
             }
 
             // Change modal title
@@ -91,6 +97,24 @@ app || (app = {});
                 'wrap': this.$el,
                 'direct': true
             });
+        },
+
+        /**
+        * show user likes
+        */
+        onShowUserLikes: function (e) {
+            e.preventDefault();
+
+            // to render view user likes
+            this.viewUserLikes = new window.app.UserLikesListView({
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
+            this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
+            this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
+
+            this.$modalBase.foundation('reveal','open');
         },
 
         /**
@@ -170,6 +194,19 @@ app || (app = {});
                 }
             });
 
+            // likes
+            if( window.Misc.checkSession(false) ) {
+                //to render like link for post
+                this.likeLinkView = new window.app.LikeView({
+                    el: this.$likeLink,
+                    collection: this.likeList,
+                    attributes: {
+                        'data-srcparams': this.model.get('srcparams')
+                    }
+                });
+
+                this.likeLinkView.$countLikes = this.$countLikes;
+            }
         }
    });
 

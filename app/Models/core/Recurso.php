@@ -31,6 +31,7 @@ class Recurso extends Model {
 		    case 'discusion.gestion': return 11;
 		    case 'discusion.comentario': return 12;
 		    case 'producto.gestion': return 13;
+		    case 'convocatoria.gestion': return 14;
 			default: return 'Not resource identified';
 		endswitch;
     }

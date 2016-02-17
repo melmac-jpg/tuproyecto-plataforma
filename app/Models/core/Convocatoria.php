@@ -222,6 +222,9 @@ class Convocatoria extends Model {
                 break;
             }
         }
+
+        // Secure srcparams
+        $object->srcparams = TuProyecto::encryptSrcParams([$call->codigo_convocatoria, Recurso::getResource('convocatoria.gestion')]);
         return $object;
     }
 
