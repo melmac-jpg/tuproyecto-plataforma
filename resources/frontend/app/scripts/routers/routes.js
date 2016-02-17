@@ -553,8 +553,7 @@ app || (app = {});
         getCallMain: function () {
             //Render view
             this.callListView.render();
-            // Fetch data
-            this.callList.fetch( {reset:true} );
+            this.callListView.trigger('getdata');
         },
 
         /**
