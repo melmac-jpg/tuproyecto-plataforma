@@ -95,18 +95,21 @@
 					<div class="content" id="content-discussion-call">
 						<div class="row">
 							<div class="small-6 columns">
-								<section id="mentoring-wrapper">
-									<section id="mentoring-content" class="mentoring-content">
-										<div id="container-sections-mentoring">
-											<div class="row valign-middle">
-												<div class="small-12 columns">
-													<span class="light-text text-sm">Preguntas frecuentes</span>
-													</br></br>
-												</div>
-											</div>
-										</div>
-									</<section>
-								</section>
+								<div class="panel-info with-title">
+									<div id="user-basic-container" class="editable-item clearfix">
+										<h5 class="title-panel text-left">
+											<i class="mdi mdi-help-circle mdi-36">
+											<span class="dark-text bold-text text-md">Preguntas Frecuentes (FAQs)</span> 
+											</i>
+										</h5>
+									</div>
+									<div class="content" id="faq-programs">
+										@include('public.noresults', ['message' => 'No hay preguntas frecuentes'])
+										<ul id="program-faq-wrap" class="list-separator list-ordering light-text no-bullet">
+											{{-- Render Attachments template --}}
+										</ul>
+									</div>
+								</div>
 							</div>
 							<div class="small-6 columns">
 								<div class="product-img-main">
@@ -513,5 +516,18 @@
 
 	<script type="text/template" id="discussion-confirm-hide-tpl">
 		<p>{{ Lang::get('marketplace.remove.entry.confirm') }}</p>
+	</script>
+
+	{{-- Item Faq program list --}}
+	<script type="text/template" id="program-faq-list-tpl">
+		<span class="dark-text bold-text text-md">
+			<%- texto_preguntas_frecuentes %>
+		</span>
+		</br>
+		<span class="light-text text-sm">
+			<%= respuesta_preguntas_frecuentes %>
+		</span>
+		</br></br>
+
 	</script>
 @stop

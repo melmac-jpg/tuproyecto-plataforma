@@ -356,7 +356,16 @@ Route::group(['prefix' => 'adjunto'], function()
 Route::resource('adjunto', 'AdjuntoController', ['only' => ['index']]);
 
 /*
-| Prefix Suevey
+| Prefix Faq
+*/
+Route::group(['prefix' => 'faq'], function()
+{
+	Route::resource('faqconvocatoria', 'FaqConvocatoriaController', ['only' => ['index']]);
+});
+Route::resource('faq', 'PreguntaFrecuenteController', ['only' => ['index']]);
+
+/*
+| Prefix Survey
 */
 Route::group(['prefix' => 'encuesta'], function()
 {

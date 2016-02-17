@@ -26,6 +26,8 @@ app || (app = {});
             this.stageUserModel = new app.CallStageUserModel();
             this.stageProjectModel = new app.CallStageProjectModel();
             this.discussionProgramList = new app.DiscussionProgramList();
+            this.faqProgramList = new app.FaqProgramList();
+
             this.$modalBase = $('#modal-base-tp');
             this.$modalBase.find('.content-modal').addClass('reset-content');
             this.projectEditView = app.AppRouter.projectEditView;
@@ -52,6 +54,7 @@ app || (app = {});
 
             // Initialize attributes
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+            this.$wrapperFaq = this.$('#faq-programs');
 
              // redefine id attribute model
             if( this.model.changed.codigo_convocatoria !== undefined ) {
@@ -157,6 +160,16 @@ app || (app = {});
                     'program': this.model.get('url_convocatoria')
                 }
             });
+
+            // intance of attached view
+            this.faqProgramListView = new app.FaqProgramListView({
+                el: this.$wrapperFaq,
+                collection: this.faqProgramList,
+                parameters: {
+                    'program': this.model.get('url_convocatoria')
+                }
+            });
+
         }
    });
 
