@@ -149,7 +149,8 @@ class Convocatoria extends Model {
         $object->codigo_orientacion_convocatoria = $call->codigo_orientacion_convocatoria;
         $object->codigo_estado = $call->codigo_estado;
         $object->url_convocatoria = $call->url_convocatoria;
-
+        $object->contador_like = $call->contador_like;
+        
         // Documents
         $docs = $call->documentos()->get();
         $documents = array();
