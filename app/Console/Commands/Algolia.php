@@ -76,7 +76,7 @@ class Algolia extends Command
         $articles = $query->get();
 
         if($articles->count()) {
-            $this->sycn('article', $articles);
+            $this->sycn('article', 'blog.article', $articles);
 
             // Update state sync algolia
             Contenido::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0]);
@@ -104,7 +104,7 @@ class Algolia extends Command
         $forums = $query->get();
 
         if($forums->count()) {
-            $this->sycn('forum', $forums);
+            $this->sycn('forum', 'forum.forum', $forums);
 
             // Update state sync algolia
             Foro::where('codigo_estado', Estado::getState('active'))->where('foro_grupo', false)->where('sync_algolia', 1)->update(['sync_algolia' => 0]);
@@ -128,7 +128,7 @@ class Algolia extends Command
         $courses = $query->get();
 
         if($courses->count()) {
-            $this->sycn('learn', $courses);
+            $this->sycn('course', 'learn.course', $courses);
 
             // Update state sync algolia
             Curso::where('codigo_estado', Estado::getState('active'))->where('sync_algolia', 1)->update(['sync_algolia' => 0]);
@@ -137,7 +137,7 @@ class Algolia extends Command
     }
     
 
-    public function sycn($type, $data)
+    public function sycn($type, $lang, $data)
     {
         foreach ($data as $post) 
         {
@@ -158,6 +158,7 @@ class Algolia extends Command
                             'likes' => $post->likes ?: 0,   
                             'comments' => $post->comments ?: 0,
                             'participants' => $post->participants ?: 0,
+                            'lang' => $lang,
                             '_institutions' => ($post->instituciones ? array_map('intval', explode(',', $post->instituciones)) : []),
                             '_tags' => ($post->tags ? explode(',', $post->tags) : [])
                         ]);

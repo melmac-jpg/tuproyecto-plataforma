@@ -8,6 +8,7 @@ return array(
     'logout' => 'Cerrar sesión',
     'profile' => 'Mi Cuenta',
     'home' => 'Inicio',
+    'all' => 'Todo|Todos',
 
     'of' => 'de',
     

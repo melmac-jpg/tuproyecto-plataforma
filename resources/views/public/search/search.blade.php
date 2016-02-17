@@ -78,8 +78,8 @@
 																			</li>
 																			<li class="text-right no-warp">
 																				<span class="gray-light-text icon-section-search">
-																					{{ TuProyecto::getIconSections()[$hit['_highlightResult']['type']['value']] ['title'] }}
-																					<i class="mdi {{ TuProyecto::getIconSections()[$hit['_highlightResult']['type']['value']] ['icon'] }} mdi-30 vcenter"></i>
+																					{{ Lang::choice($hit['lang'], 1) }}
+																					<i class="mdi {{ config('tuproyecto.icon.'.$hit['type']) }} mdi-30 vcenter"></i>
 																				</span>
 																			</li>
 																		</ul>
