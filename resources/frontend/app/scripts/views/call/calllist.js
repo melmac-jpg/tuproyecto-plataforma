@@ -1,5 +1,5 @@
 /**
-* Class CallListView extend of Backbone View
+* Class CallListView of Backbone View
 * @author TuProyecto || Desarrollador : @krobing
 * @link http://TuProyecto.com
 */
@@ -14,73 +14,125 @@ app || (app = {});
         el: '#calls-content',
         template: _.template( ($('#list-call-tpl').html() || '') ),
         events: {
-
+            //
+        },
+        parameters: {
+            dataFilter: {}
         },
 
         /**
         * Constructor Method
-        */  
-        initialize: function(){
-            // Init attributes
+        */
+        initialize : function(opts){
+            _.bindAll(this, 'onLoadMore');
 
-            // Events Listener
+            // extends parameters
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $.extend({},this.parameters, opts.parameters);
+
+            //Init Attributes
+            this.pageOld = this.collection.state.currentPage;
+            this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
+
+            // Events Listeners
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
-            this.listenTo( this.collection, 'request', this.loadSpinner );
-            this.listenTo( this.collection, 'sync', this.responseServer );
+            this.listenTo( this.collection, 'request', this.loadSpinner);
+            this.listenTo( this.collection, 'sync', this.responseServer);
+            this.on('getdata', this.getFirstData);
+
+            $( window ).off("scroll");
+            $( window ).on("scroll", this.onLoadMore);
+
         },
 
         /*
         * Render View Element
         */
-        render: function () {
-            var attributes = {}, 
+        render: function(){
+
+            var attributes = {},
                 _this = this;
-            // attributes.viewShow = this.attributes.viewShow;
+
             this.$el.html( this.template(attributes) );
 
-            //Init Attributes
+            // initialize reference
+            this.$postsWrap = this.$('#browse-list-call');
             this.$noResults = this.$('.no-results-filter');
-            this.$wrapPagination = this.$('.wrap-pagination');
-            this.$wrapperData = this.$('#browse-list-call');
+            // this.$blockFiltersMenu = $('.wrapper-side-nav');
 
-            this.$wrapPagination.each(function(index, el) {
-                var pagination = new app.Paginator({
-                    className: 'right pagination inner-title-section',
-                    collection: _this.collection,
-                    attributes: {
-                        // data: _this.attributes.data
-                    }
-                });
+            // // set block filter
+            // this.$blockFiltersMenu.each(function(index, el) {
+            //     var blockFilterMenu = new app.FilterData({
+            //         el: el,
+            //         collection: _this.collection,
+            //         parameters: {
+            //             'nameForm': '#form-filters-marketplace',
+            //             'callBackFilter': function (newDataFilter) {
 
-                $(el).html( pagination.render().el );
+            //                 app.AppRouter.navigate( Route.route('marketplace.index', newDataFilter), {trigger: false, replace: true} );
+            //                 _this.trigger('getdata', newDataFilter, true);
+            //             },
+            //             'dataFilter': _.extend({
+
+            //             }, _this.parameters.dataFilter)
+            //         }
+            //     });
+            // });
+        },
+
+        /**
+        * get reset data
+        * @param dataFilter Object
+        * @param replace Boolean
+        */
+        getFirstData: function  (dataFilter, replace) { 
+
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
+
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+
+            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+            this.pageOld = this.collection.state.currentPage;
+        },
+
+        /**
+        * Render view comment by model
+        * @param Object callModel Model instance
+        */
+        addOne: function (callModel) {
+
+           var view = new app.CallItemView({
+                model: callModel,
+                attributes: this.dataFilter
             });
 
-            return this;
+            this.$postsWrap.append( view.render().el );
         },
 
         /**
-        * Render view theme by model
-        * @param Object themeModel Model instance
-        */
-        addOne: function (callModel) { 
-            var view = new app.CallItemView( {model:callModel} );
-            this.$wrapperData.append( view.render().el );
-        },
-
-        /**
-        * Render all view theme of the collection
+        * Render all view Calls of the collection
         */
         addAll: function () {
-            this.$wrapperData.html('');
+
+            this.$postsWrap.html('');
             this.collection.forEach( this.addOne, this );
         },
 
         /**
         * Load spinner on the request
         */
-        loadSpinner: function (target, xhr, opts) {
-            window.Misc.setSpinner( this.$wrapperData );
+        loadSpinner: function ( target, xhr, opts ) {
+
+            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
+                this.$spinnerPosts.appendTo( this.$el );
+                window.Misc.setSpinner( this.$spinnerPosts );
+            }
         },
 
         /**
@@ -88,14 +140,52 @@ app || (app = {});
         */
         responseServer: function ( target, resp, opts ) {
 
-            if( !target.length )
+            if( target instanceof Backbone.Collection && !target.length ){
                 this.$noResults.fadeIn('fast');
-            
+            }else {
+                this.$noResults.css('display', 'none');
+            }
+
             window.Misc.removeSpinner({
                 'wrap': this.$el,
-                'direct': false
+                'direct': false,
+                'callback': (function ($elSpinner) {
+                    return function () {
+                        $elSpinner.remove();
+                    };
+                })(this.$spinnerPosts)
             });
+
+            window.Misc.removeSpinner({'wrap': this.$postsWrap})
+        },
+
+
+        /**
+        * load more posts
+        */
+        onLoadMore: function (e) {
+
+            e.preventDefault();
+            var _this = this;
+
+            var scrollHeight = $(document).height();
+            var scrollPosition = $(window).height() + $(window).scrollTop();
+
+            if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
+
+                // when scroll to bottom of the page
+                if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
+
+                    this.collection.getNextPage({
+                        data: _.clone(this.parameters.dataFilter),
+                        wait: true,
+                        success: function (collection) {
+                            _this.pageOld = collection.state.currentPage;
+                        }
+                    });
+                }
+            }
         }
-    });
+   });
 
 })(jQuery, this, this.document);
