@@ -18,11 +18,11 @@
 						{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
 							<div class="row collapse">
 								<div class="mobile-12 columns">
-									<div class="field-search">
-										<label class="btn-search">
-											<i class="mdi mdi-magnify"></i>
-										</label>
-										<input type="text" name="search" value="{{ request('search', '') }}" placeholder="Busqueda...">
+									<div class="field-search text-right">
+										<button type="button" class="btn-search">
+											<input type="text" name="search" value="" placeholder="Buscar en la red...">
+											<i class="mdi mdi-magnify icon-search"></i>
+										</button>
 									</div>
 								</div>
 							</div>

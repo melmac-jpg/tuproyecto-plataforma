@@ -267,12 +267,16 @@ form {
 	}
 
 	.field-search {
+		position: relative;
 		background-color: transparent;
-		border-bottom: 1px solid $sky-blue;
 		display: block;
-		width: 100%;
+    height: $topbar-height;
+		width: rem-calc(150);
 
 		input[type="text"] {
+			position: relative;
+			top: 0px;
+			left: 0px;
 			display: inline-block;
 			vertical-align: middle;
 			background: transparent;
@@ -280,9 +284,10 @@ form {
 			border-color: transparent;
 			margin: 0px;
 			padding: rem-calc(10 0);
-			width: 1px;
+	    width: 0px;
+	    height: auto;
 			@include box-shadow( none );
-			@include transition(all 2s linear);
+			@include transition(all 200ms linear);
 
 			&[aria-invalid*="true"]{
 	      margin: {
@@ -293,25 +298,52 @@ form {
 	    &:focus, &:hover {
 				background-color: inherit;
 			}
+
+			&:focus {
+				width: 410px;
+				margin-right: rem-calc(30);
+			}
 		}
 
 		.btn-search {
+			position: absolute;
+			top: 50%;
+			left: auto;
+			right: 0px;
+			width: auto;
+			height: auto;
+			margin: rem-calc(-20 0 0);
+			white-space: nowrap;
 			display: inline-block;
 			vertical-align: middle;
-			background-color: transparent;
+			background-color: $white;
 			border: none;
+			border-color: transparent;
+			border-bottom: 1px solid $sky-blue;
+			outline: none;
+			border-bottom: none;
 			color: $base;
+			padding: 0;
 			font-size: rem-calc(30);
-			margin: 0;
+			@include box-shadow( none );
+			z-index: 99;
 
-			&:focus, &:hover {
-				background-color: inherit;
+			.icon-search {
+				position: absolute;
+				right: 0px;
+				top: 50%;
+				margin-top: rem-calc(-15);
 			}
 
-		}
-		&:focus {
-			input[type="text"] {
-				width: 100px;
+			&:focus, &:hover {
+				background-color: $white;
+			}
+
+			&:focus {
+				& ~ input[type="text"], input[type="text"] {
+					width: 410px;
+					margin-right: rem-calc(30);
+				}
 			}
 		}
 	}
