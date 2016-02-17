@@ -12,6 +12,27 @@
 			</div>
 		</div>
 
+		<div class="row">
+			<div class="small-12 columns text-center">	
+				@if ( Auth::check() )
+					<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+						<li>
+							<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+						</li>
+					</ul>
+
+					<ul class="social-box-icons">
+						<li>
+							<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
+								<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
+								<span class="data-count-likes text-md"><%- contador_like %></span>
+							</a>
+						</li>
+					</ul>
+				@endif
+			</div>
+		</div>
+
 		<br />
 		<div class="row">
 			@if (Auth::check())
@@ -47,6 +68,9 @@
 					<ul class="tabs-sub-nav tabs tabs-route" data-tab >
 						<li class="tab-title<%- requirements.success !== false ? ' active' : '' %>">
 							<a href="#content-description-call" title="Descripción" class="linkto- inst-color">Descripción</a>
+						</li>
+						<li class="tab-title">
+							<a href="#content-discussion-call" title="Discusiones" class="linkto- inst-color">Discusiones</a>
 						</li>
 						<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
 							<li class="tab-title">
@@ -88,6 +112,53 @@
 							<%= descripcion_convocatoria %>
 						</div>
 					</div>
+					</br></br>
+					<div class="content" id="content-discussion-call">
+						<div class="row">
+							<div class="small-6 columns">
+								<div class="panel-info with-title">
+									<div id="user-basic-container" class="editable-item clearfix">
+										<h5 class="title-panel text-left">
+											<i class="mdi mdi-help-circle mdi-36">
+											<span class="dark-text bold-text text-md">Preguntas Frecuentes (FAQs)</span> 
+											</i>
+										</h5>
+									</div>
+									<div class="content" id="faq-programs">
+										@include('public.noresults', ['message' => 'No hay preguntas frecuentes'])
+										<ul id="program-faq-wrap" class="list-separator list-ordering light-text no-bullet">
+											{{-- Render Attachments template --}}
+										</ul>
+									</div>
+								</div>
+							</div>
+							<div class="small-6 columns">
+								<div class="product-img-main">
+									<section id="mentoring-wrapper">
+										<section id="mentoring-content" class="mentoring-content">
+											<div id="container-sections-mentoring">
+												<div class="content active" id="wrapper-posts-discussion">
+													{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-program') ) !!}
+														<div class="textarea-post-discussion clearfix">
+															<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
+															<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+															<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+														</div>
+														<input type="hidden" name="codigo_convocatoria" value="<%= codigo_convocatoria %>" />
+													{!! Form::close() !!}
+													@include('public.noresults', ['message' => 'No hay discusiones'])
+													<section id="discussion-posts-wrap" class="">
+														{{-- Render Tasks template --}}
+													</section>
+												</div>
+											</div>
+										</<section>
+									</section>
+								</div>
+							</div>
+						</div>
+					</div>
+
 					<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
 						<div class="content" id="content-terms-call">
 							<div class="call-content-inner">
@@ -197,11 +268,6 @@
 	<script type="text/template" id="list-call-tpl">
 		<div class="row">
 			<div class="small-12 columns">
-				<div>
-					<div class="row collapse">
-						<div class="small-12 columns wrap-pagination"></div>
-					</div>
-				</div>
 				<div class="content-project-list content-data-list content-course-list h-hollow-both">
 					@include('public.noresults')
 					<ul id="browse-list-call" class="small-block-grid-3 medium-block-grid-4 large-block-grid-5 browse-list-mask browse-list-projects">
@@ -303,4 +369,181 @@
 			{!! Form::close() !!}
 		</script>
 	@endif
+
+
+	{{-- post Discussion template --}}
+	<script type="text/template" id="discussion-program-item-tpl">
+		<% if(owner){ %>
+			<a href="#" class="close content-close discussion-post-hide" title="Remover Discusión">×</a>
+		<% } %>
+		<div class="post-user-data-box">
+			<div class="row">
+				<div class="small-12 columns">
+					<ul class="post-user-card">
+						<li>
+							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
+							</a>
+						</li>
+						<li>
+							<ul class="post-user-data">
+								<li>
+									<span>
+										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+									</span>
+									<span class="text-xsm light-text">&bull;</span>
+									<span class="light-text"><%- window.moment([fecha_discusion_convocatoria].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
+								</li>
+								<li>
+									{{-- post content box --}}
+									<div class="post-content-box">
+										<div class="row collapse">
+											<div class="small-12 columns">
+												<div class="text-description-post container-more"><%= texto_discucion %></div>
+											</div>
+										</div>
+									</div>
+								</li>
+								<li>
+									{{-- footer box --}}
+									<div class="post-footer-box">
+										<div>
+											<div class="row">
+												<div class="small-9 columns">
+													<ul class="post-social-shared comment-shared-list">
+														<li>
+															<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+														</li>
+													</ul>
+												</div>
+												<div class="small-3 columns">
+													<ul class="right footer-box-icons post-icons-list">
+														<li>
+															<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+																<i class="icon icon-like"></i>
+																<span class="data-count-likes"><%- contador_like %></span>
+															</a>
+														</li>
+														<li>
+															<a href="#" class="show-comment-field" title="Haz un comentario">
+																<i class="icon icon-comment"></i>
+																<span class="data-count-comments"><%= contador_comentarios_discucion %></span>
+															</a>
+														</li>
+													</ul>
+												</div>
+											</div>
+										</div>
+									</div>
+								</li>
+								<li>
+									{{-- Discussion comments box--}}
+									<div class="post-comments-box discussion-comments-box hidesoft">
+										@if( Auth::check() )
+											<div class="user-comment discussion-user-comment">
+												<div class="row">
+													<div class="small-12 columns">
+														<ul class="post-user-card">
+															<li>
+																<a href="{{ URL::route('usuario.nickname', Auth::user()->nickname_usuario) }}" class="picture-comment-post" title="{{ Auth::user()->getName() }}">
+																	<img src="{{{ Auth::user()->imagen_usuario ? Auth::user()->imagen_usuario :  Config::get('tuproyecto.avatar_image') }}}" alt="{{{ Auth::user()->nickname_usuario }}}" class="rounded-img size35" />
+																</a>
+															</li>
+															<li>
+																<div class="comment-post-field textarea-post-discussion ">
+																	{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-discussion') ) !!}
+																		<div class="row collapse">
+																			<div class="small-10 columns">
+																				<textarea name="texto_comentario_discucion" placeholder="Escribe un comentario" rows="1" class="comment-discussion" required="required" autofocus></textarea>
+																			</div>
+																			<div class="small-2 columns">
+																				<button class="right button expand tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+																			</div>
+																		</div>
+																		<input type="hidden" name="codigo_discucion" value="<%- codigo_discucion %>">
+																	{!! Form::close() !!}
+																</div>
+															</li>
+														</ul>
+													</div>
+												</div>
+											</div>
+										@endif
+
+										<section class="comments-discussion-list hidesoft">
+											{{-- Render user commnet--}}
+										</section>
+									</div>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</script>
+
+	{{-- comment Discussion template --}}
+	<script type="text/template" id="comment-discussion-program-tpl">
+		<div class="row">
+			<div class="small-12 columns">
+				<ul class="post-user-card">
+					<li>
+						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="" class="picture-comment-post">
+							<img src="<%- imagen_usuario ? imagen_usuario : window.Misc.dv().avatar %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size35">
+						</a>
+					</li>
+					<li>
+						<ul class="post-user-data">
+							<li>
+								<span>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="nickname-comment-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+								<span>
+								<span class="text-xsm light-text">&bull;</span>
+								<span class="light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
+							</li>
+							<li>
+								<div class="comment-content-post">
+									<div class="text-description-comment container-more">
+										<%= texto_comentario %>
+									</div>
+								</div>
+							</li>
+							<li>
+								<ul class="comment-icons-list">
+									<li>
+										<a href="#" class="TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+											<i class="icon icon-like"></i>
+											<span class="data-count-likes"><%- contador_like %></span>
+										</a>
+									</li>
+									<li><span class="text-xsm light-text">&bull;</span></li>
+									<li>
+										<span><a href="#" class="show-user-likes">A quién le gusta esto.</a></span>
+									</li>
+								</ul>
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</script>
+
+	<script type="text/template" id="discussion-confirm-hide-tpl">
+		<p>{{ Lang::get('marketplace.remove.entry.confirm') }}</p>
+	</script>
+
+	{{-- Item Faq program list --}}
+	<script type="text/template" id="program-faq-list-tpl">
+		<span class="dark-text bold-text text-md">
+			<%- texto_preguntas_frecuentes %>
+		</span>
+		</br>
+		<span class="light-text text-sm">
+			<%= respuesta_preguntas_frecuentes %>
+		</span>
+		</br></br>
+
+	</script>
 @stop

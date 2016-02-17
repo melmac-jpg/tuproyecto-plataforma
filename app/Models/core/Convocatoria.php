@@ -148,7 +148,9 @@ class Convocatoria extends Model {
         $object->terminos_convocatoria = $call->terminos_convocatoria;
         $object->codigo_orientacion_convocatoria = $call->codigo_orientacion_convocatoria;
         $object->codigo_estado = $call->codigo_estado;
-
+        $object->url_convocatoria = $call->url_convocatoria;
+        $object->contador_like = $call->contador_like;
+        
         // Documents
         $docs = $call->documentos()->get();
         $documents = array();
@@ -221,6 +223,9 @@ class Convocatoria extends Model {
                 break;
             }
         }
+
+        // Secure srcparams
+        $object->srcparams = TuProyecto::encryptSrcParams([$call->codigo_convocatoria, Recurso::getResource('convocatoria.gestion')]);
         return $object;
     }
 
