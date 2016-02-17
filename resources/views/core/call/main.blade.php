@@ -268,11 +268,6 @@
 	<script type="text/template" id="list-call-tpl">
 		<div class="row">
 			<div class="small-12 columns">
-				<div>
-					<div class="row collapse">
-						<div class="small-12 columns wrap-pagination"></div>
-					</div>
-				</div>
 				<div class="content-project-list content-data-list content-course-list h-hollow-both">
 					@include('public.noresults')
 					<ul id="browse-list-call" class="small-block-grid-3 medium-block-grid-4 large-block-grid-5 browse-list-mask browse-list-projects">
