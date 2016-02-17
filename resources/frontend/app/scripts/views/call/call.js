@@ -15,7 +15,8 @@ app || (app = {});
         template: _.template( ($('#call-detail-tpl').html() || '') ),
         events: {
             'click #link-join-call': 'onToJoin',
-            'click .call-edit-project': 'onShowEditProject'
+            'click .call-edit-project': 'onShowEditProject',
+            'click .program-shared-list .show-user-likes': 'onShowUserLikes'
         },
 
         /**
@@ -24,7 +25,11 @@ app || (app = {});
         initialize : function() {
             // Init Attributes
             this.stageUserModel = new app.CallStageUserModel();
+            this.likeList = new app.LikeList();
             this.stageProjectModel = new app.CallStageProjectModel();
+            this.discussionProgramList = new app.DiscussionProgramList();
+            this.faqProgramList = new app.FaqProgramList();
+
             this.$modalBase = $('#modal-base-tp');
             this.$modalBase.find('.content-modal').addClass('reset-content');
             this.projectEditView = app.AppRouter.projectEditView;
@@ -39,31 +44,42 @@ app || (app = {});
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
-
-            this.model.fetch();
         },
 
         /*
         * Render View Element
         */
         render: function() {
+
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
+
+            // Initialize attributes
+            this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+            this.$wrapperFaq = this.$('#faq-programs');
+
+            this.$likeLink = this.$('.data-post-share.TPlikelink');
+            this.$countLikes = this.$('.data-count-likes');
 
              // redefine id attribute model
             if( this.model.changed.codigo_convocatoria !== undefined ) {
                 // Overwrite id attribute of the model
                 this.model.idAttribute = 'codigo_convocatoria';
                 this.model.set({'codigo_convocatoria': this.model.get('codigo_convocatoria')},{'silent':true});
+                 // reference to views
+                this.referenceViews();
             }
 
          	if( _.has($.fn, 'foundation') ){
         	    this.$el.foundation('abide');
         	    $(document).foundation('tab', 'reflow');
+                $(document).foundation('dropdown', 'reflow');
             }
 
             // Change modal title
             this.$modalBase.find('.inner-title-modal').html( this.$('#link-join-call').attr('area-title') );
+
+            return this;
         },
         
         /**
@@ -81,6 +97,24 @@ app || (app = {});
                 'wrap': this.$el,
                 'direct': true
             });
+        },
+
+        /**
+        * show user likes
+        */
+        onShowUserLikes: function (e) {
+            e.preventDefault();
+
+            // to render view user likes
+            this.viewUserLikes = new window.app.UserLikesListView({
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
+            this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
+            this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
+
+            this.$modalBase.foundation('reveal','open');
         },
 
         /**
@@ -135,6 +169,44 @@ app || (app = {});
 
             this.projectEditView.model.set(this.projectModel.toJSON(), {silent:true});
             this.projectEditView.render();
+        },
+
+        /**
+        * reference to views
+        */
+        referenceViews: function () {
+
+            // instance of discussion view
+            this.discussionListView = new app.DiscussionProgramListView({
+                el: this.$wrapperDiscussion,
+                collection: this.discussionProgramList,
+                parameters: {
+                    'program': this.model.get('url_convocatoria')
+                }
+            });
+
+            // intance of attached view
+            this.faqProgramListView = new app.FaqProgramListView({
+                el: this.$wrapperFaq,
+                collection: this.faqProgramList,
+                parameters: {
+                    'program': this.model.get('url_convocatoria')
+                }
+            });
+
+            // likes
+            if( window.Misc.checkSession(false) ) {
+                //to render like link for post
+                this.likeLinkView = new window.app.LikeView({
+                    el: this.$likeLink,
+                    collection: this.likeList,
+                    attributes: {
+                        'data-srcparams': this.model.get('srcparams')
+                    }
+                });
+
+                this.likeLinkView.$countLikes = this.$countLikes;
+            }
         }
    });
 

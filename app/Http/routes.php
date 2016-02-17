@@ -246,6 +246,8 @@ Route::resource('proyecto', 'ProyectoController', ['only' => ['index','store','u
 */
 Route::group(array('prefix' => 'convocatoria'), function()
 {
+	Route::resource('discusion', 'DiscusionConvocatoriaController', ['only' => ['index','store','destroy']]);
+
 	Route::get('aplicar/{nickname}/{convocatoria}/{fase}/{proyecto}', ['as' => 'convocatoria.proyecto.aplicar', 'uses' => 'ConvocatoriaController@apply']);
 
 	Route::resource('proyecto', 'FaseProyectoController', ['only' => ['index','store']]);
@@ -354,7 +356,16 @@ Route::group(['prefix' => 'adjunto'], function()
 Route::resource('adjunto', 'AdjuntoController', ['only' => ['index']]);
 
 /*
-| Prefix Suevey
+| Prefix Faq
+*/
+Route::group(['prefix' => 'faq'], function()
+{
+	Route::resource('faqconvocatoria', 'FaqConvocatoriaController', ['only' => ['index']]);
+});
+Route::resource('faq', 'PreguntaFrecuenteController', ['only' => ['index']]);
+
+/*
+| Prefix Survey
 */
 Route::group(['prefix' => 'encuesta'], function()
 {

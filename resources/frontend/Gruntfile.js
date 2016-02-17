@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['jQuery, Foundation', 'Backbone', '_', 'Route', 'tagsInput']
 				// }
@@ -156,6 +156,8 @@ module.exports = function(grunt) {
 							'./app/scripts/models/discussionproduct.js',
 							'./app/scripts/models/attachment.js',
 							'./app/scripts/models/evaluationpurchase.js',
+							'./app/scripts/models/discussionprogram.js',
+							'./app/scripts/models/faq.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',
@@ -203,6 +205,8 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/purchasedetails.js',
 							'./app/scripts/collections/sales.js',
 							'./app/scripts/collections/saledetails.js',
+							'./app/scripts/collections/discussionprograms.js',
+							'./app/scripts/collections/faqprograms.js',
 							'./app/scripts/views/breadcrumb.js',
 							'./app/scripts/views/menufilter.js',
 							'./app/scripts/views/paginator.js',
@@ -295,6 +299,13 @@ module.exports = function(grunt) {
 							'./app/scripts/views/call/callitem.js',
 							'./app/scripts/views/call/applytoproject.js',
 							'./app/scripts/views/call/applytouser.js',
+							'./app/scripts/views/call/discussionprogramlist.js',
+							'./app/scripts/views/call/discussionprogramitem.js',
+							'./app/scripts/views/call/discussionprogramcommentlist.js',
+							'./app/scripts/views/call/discussionprogramcommentitem.js',
+							'./app/scripts/views/call/discussionprogramhide.js',
+							'./app/scripts/views/call/faqprogramlist.js',
+							'./app/scripts/views/call/faqprogramitem.js',
 							'./app/scripts/views/user/profile.js',
 							'./app/scripts/views/user/userprojectlist.js',
 							'./app/scripts/views/user/userteamitem.js',
