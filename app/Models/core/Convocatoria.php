@@ -148,6 +148,7 @@ class Convocatoria extends Model {
         $object->terminos_convocatoria = $call->terminos_convocatoria;
         $object->codigo_orientacion_convocatoria = $call->codigo_orientacion_convocatoria;
         $object->codigo_estado = $call->codigo_estado;
+        $object->url_convocatoria = $call->url_convocatoria;
 
         // Documents
         $docs = $call->documentos()->get();

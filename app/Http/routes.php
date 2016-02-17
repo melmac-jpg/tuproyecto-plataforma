@@ -246,6 +246,8 @@ Route::resource('proyecto', 'ProyectoController', ['only' => ['index','store','u
 */
 Route::group(array('prefix' => 'convocatoria'), function()
 {
+	Route::resource('discusion', 'DiscusionConvocatoriaController', ['only' => ['index','store','destroy']]);
+
 	Route::get('aplicar/{nickname}/{convocatoria}/{fase}/{proyecto}', ['as' => 'convocatoria.proyecto.aplicar', 'uses' => 'ConvocatoriaController@apply']);
 
 	Route::resource('proyecto', 'FaseProyectoController', ['only' => ['index','store']]);

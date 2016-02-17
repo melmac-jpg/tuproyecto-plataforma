@@ -25,6 +25,7 @@ app || (app = {});
             // Init Attributes
             this.stageUserModel = new app.CallStageUserModel();
             this.stageProjectModel = new app.CallStageProjectModel();
+            this.discussionProgramList = new app.DiscussionProgramList();
             this.$modalBase = $('#modal-base-tp');
             this.$modalBase.find('.content-modal').addClass('reset-content');
             this.projectEditView = app.AppRouter.projectEditView;
@@ -39,22 +40,26 @@ app || (app = {});
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
-
-            this.model.fetch();
         },
 
         /*
         * Render View Element
         */
         render: function() {
+
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
+
+            // Initialize attributes
+            this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
 
              // redefine id attribute model
             if( this.model.changed.codigo_convocatoria !== undefined ) {
                 // Overwrite id attribute of the model
                 this.model.idAttribute = 'codigo_convocatoria';
                 this.model.set({'codigo_convocatoria': this.model.get('codigo_convocatoria')},{'silent':true});
+                 // reference to views
+                this.referenceViews();
             }
 
          	if( _.has($.fn, 'foundation') ){
@@ -64,6 +69,8 @@ app || (app = {});
 
             // Change modal title
             this.$modalBase.find('.inner-title-modal').html( this.$('#link-join-call').attr('area-title') );
+
+            return this;
         },
         
         /**
@@ -135,6 +142,21 @@ app || (app = {});
 
             this.projectEditView.model.set(this.projectModel.toJSON(), {silent:true});
             this.projectEditView.render();
+        },
+
+        /**
+        * reference to views
+        */
+        referenceViews: function () {
+
+            // instance of discussion view
+            this.discussionListView = new app.DiscussionProgramListView({
+                el: this.$wrapperDiscussion,
+                collection: this.discussionProgramList,
+                parameters: {
+                    'program': this.model.get('url_convocatoria')
+                }
+            });
         }
    });
 
