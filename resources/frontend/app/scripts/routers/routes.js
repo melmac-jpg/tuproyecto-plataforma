@@ -562,6 +562,7 @@ app || (app = {});
         * @param String call
         */
         getCall: function (call) {
+
             this.callModel = new app.CallModel();
             this.callModel.idAttribute = 'url_convocatoria';
             this.callModel.set('url_convocatoria', call, {silent:true});
@@ -572,6 +573,8 @@ app || (app = {});
             }
 
             this.callView = new app.CallView({ model: this.callModel });
+            this.callModel.fetch();
+            
         },
 
         /**

@@ -32,7 +32,8 @@ app || (app = {});
             'registered': false,
             'opened': false,
             'codigo_estado': 0,
-            'contador_like': 0
+            'contador_like': 0,
+            'srcparams': ''
         },
 
         /**
