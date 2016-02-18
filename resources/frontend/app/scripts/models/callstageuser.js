@@ -16,6 +16,17 @@ app || (app = {});
         },
         idAttribute: 'codigo_fase',
         defaults: {
+            'codigo_usuario': 0,
+            'nombre_usuario': '',
+            'primer_apellido_usuario': '',
+            'segundo_apellido_usuario': '',
+            'imagen_usuario': '',
+            'nickname_usuario': '',
+            'profesion_usuario': '',
+            'nombre_ciudad': '',
+            'nombre_pais': '',
+            'rol_usuario_institucion': '',
+            'contador_inscritos': 0
         },
 
         /**

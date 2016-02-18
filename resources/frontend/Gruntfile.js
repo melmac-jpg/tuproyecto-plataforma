@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: false
+					drop_console: true
 				},
-				beautify: true,
-				mangle: false
+				beautify: false,
+				mangle: true
 				// mangle: {
 				// 	except: ['jQuery, Foundation', 'Backbone', '_', 'Route', 'tagsInput']
 				// }
@@ -207,6 +207,8 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/saledetails.js',
 							'./app/scripts/collections/discussionprograms.js',
 							'./app/scripts/collections/faqprograms.js',
+							'./app/scripts/collections/participantsprogramprojects.js',
+							'./app/scripts/collections/participantsprogramuser.js',
 							'./app/scripts/views/breadcrumb.js',
 							'./app/scripts/views/menufilter.js',
 							'./app/scripts/views/paginator.js',
@@ -306,6 +308,10 @@ module.exports = function(grunt) {
 							'./app/scripts/views/call/discussionprogramhide.js',
 							'./app/scripts/views/call/faqprogramlist.js',
 							'./app/scripts/views/call/faqprogramitem.js',
+							'./app/scripts/views/call/participantsprogramprojectitem.js',
+							'./app/scripts/views/call/participantsprogramprojectlist.js',
+							'./app/scripts/views/call/participantsprogramuserlist.js',
+							'./app/scripts/views/call/participantsprogramusertitem.js',
 							'./app/scripts/views/user/profile.js',
 							'./app/scripts/views/user/userprojectlist.js',
 							'./app/scripts/views/user/userteamitem.js',

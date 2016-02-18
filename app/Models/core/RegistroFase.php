@@ -6,7 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
 
-use Auth, Validator;
+use TuProyecto;
+
+use Request, View, Response, App, Lang, Log, DB, Input, Auth, Validator;
 
 class RegistroFase extends Model {
 
