@@ -558,7 +558,7 @@
 	<script type="text/template" id="participant-program-item-tpl">
 		@if (Auth::check())
 			<div class="row valign-middle">
-				<div class="small-9 columns">
+				<div class="small-12 columns">
 					<ul class="inline-list-grid filter-result-user-card align-top no-bullet">
 						<li class="has-image">
 							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">

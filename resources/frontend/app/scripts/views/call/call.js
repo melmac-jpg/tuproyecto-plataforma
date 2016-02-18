@@ -130,12 +130,13 @@ app || (app = {});
                 typeApply = this.model.get('codigo_orientacion_convocatoria'),
                 stuffToDo = {
                     1 : function() {
-                        // to render view user likes
+                        // to render view participants
                         _this.participantsProgramProjectListView = new window.app.ParticipantsProgramProjectListView({
                             parameters: {
                                 'program': _this.model.get('url_convocatoria')
                             }
                         });
+                        _this.$modalBase.find('.inner-title-modal').html( 'Participantes en esta Convocatoria' );
                         _this.$modalBase.find('.content-modal').html( _this.participantsProgramProjectListView.render().el );
                         _this.$modalBase.find('.content-modal').append( _this.participantsProgramProjectListView.$wrapViewMore );
 
