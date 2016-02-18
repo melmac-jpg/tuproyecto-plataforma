@@ -8,7 +8,7 @@
 (function ($, window, document, undefined) {
 
     var InitAnimated = function () {
-        // 
+        //
     };
 
     InitAnimated.prototype = {
@@ -24,11 +24,12 @@
 
             // Extends default config
             this.settings = $.extend({}, this.defaults, opts);
-            
+
             // Initialize Methods
             this.slidingMenuSide();
             // this.dropdownsMotion();
             this.configOffCanvas();
+            this.focusTo();
         },
 
         /**
@@ -42,7 +43,7 @@
                 var $btnShow = $(event.currentTarget),
                     $colLeft = $('.fx-main-content .fx-col-left'),
                     $colRight = $('.fx-main-content .fx-col-right');
-                
+
                 if( $btnShow.hasClass('hide-fx-left-btn') ){
 
                     if( $colLeft.hasClass('is-hide') ){
@@ -115,7 +116,7 @@
             $(document).on('open.fndtn.offcanvas', '[data-offcanvas]', function (event) {
 
                 var $btnToggle = $('.left-off-canvas-toggle.md-animated-icon.md-hamburger__icon');
-                
+
                 if( $(event.target).data('offcanvas') !== undefined ){
                     $('.left-off-canvas-menu').addClass('show-right-off-canvas');
 
@@ -133,6 +134,21 @@
                 $btnToggle.removeClass('active');
                 $btnToggle.addClass('no-active');
             });
+        },
+
+        /**
+        * focus to
+        */
+        focusTo: function () {
+            $(document).on('focus', '[data-focuses]', function (e) {
+
+                var $el = $(e.currentTarget);
+
+                if( $el.data('focuses') ) {
+
+                    $('#'+ $el.data('focuses')).focus();
+                }
+            })
         }
     };
 

@@ -19,8 +19,8 @@
 							<div class="row collapse">
 								<div class="mobile-12 columns">
 									<div class="field-search text-right">
-										<button type="button" class="btn-search">
-											<input type="text" name="search" value="" placeholder="Buscar en la red.">
+										<button type="button" class="btn-search" data-focuses="search-txt">
+											<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red." >
 											<i class="mdi mdi-magnify icon-search"></i>
 										</button>
 									</div>

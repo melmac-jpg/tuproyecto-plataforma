@@ -153,6 +153,19 @@
 	#search-wrapper {
 		@extend %search-main !optional;
 	}
+
+	/**
+	* ===========================
+	* Styles for programs section
+	* ===========================
+	*/
+	#calls-wrapper {
+		@extend %programs-main !optional;
+
+		#calls-content {
+
+		}
+	}
 }
 
 /**

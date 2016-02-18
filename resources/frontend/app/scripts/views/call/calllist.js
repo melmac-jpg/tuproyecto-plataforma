@@ -86,7 +86,7 @@ app || (app = {});
         * @param dataFilter Object
         * @param replace Boolean
         */
-        getFirstData: function  (dataFilter, replace) { 
+        getFirstData: function  (dataFilter, replace) {
 
             dataFilter || (dataFilter = {});
             replace || (replace = false);
