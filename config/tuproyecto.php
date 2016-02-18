@@ -104,7 +104,7 @@ return array(
 	|
 	*/
 
-	'image_forum' => 'http://static.tuproyecto.com/images/social/forum.png',
+	'image_forum' => 'http://static.tuproyecto.com/images/social/foro.png',
 
 	'image_project' => 'http://static.tuproyecto.com/images/social/project.png',
 

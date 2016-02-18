@@ -88,7 +88,7 @@ class Algolia extends Command
     {
         // Sync content forum
         $query = Foro::query();
-        $query->select('sync_algolia', DB::raw('foro.codigo_foro as id'), DB::raw('foro.titulo_foro as title'), DB::raw('foro.descripcion_foro as description'), DB::raw('foro.url_foro as url'), DB::raw('categoria_foro.url_categoria_foro as url_category'), DB::raw('foro.contador_like as likes'), DB::raw('foro.contador_comentario as comments'), 
+        $query->select('sync_algolia', DB::raw('foro.codigo_foro as id'), DB::raw('foro.titulo_foro as title'), DB::raw("'".config('tuproyecto.image_forum')."' as image"), DB::raw('foro.descripcion_foro as description'), DB::raw('foro.url_foro as url'), DB::raw('categoria_foro.url_categoria_foro as url_category'), DB::raw('foro.contador_like as likes'), DB::raw('foro.contador_comentario as comments'), 
 
             DB::raw("(SELECT string_agg(cf.codigo_institucion::text, ',') FROM core.foro_institucion as cf 
                 WHERE cf.codigo_foro = foro.codigo_foro AND cf.codigo_estado = ".Estado::getState('active').") as instituciones"),
@@ -114,7 +114,7 @@ class Algolia extends Command
 
     public function indexCourse()
     {
-        // Sync content forum
+        // Sync content course
         $query = Curso::query();
         $query->select('sync_algolia', DB::raw('curso.codigo_curso as id'), DB::raw('curso.nombre_curso as title'), DB::raw('curso.imagen_curso as image'), DB::raw('curso.descripcion_curso as description'), DB::raw('curso.url_curso as url'), DB::raw('categoria_curso.url_categoria_curso as url_category'), DB::raw('curso.contador_inscritos as participants'),
 
