@@ -8,6 +8,10 @@ use App\Models;
 
 use Cache;
 
+use TuProyecto;
+
+use Request, View, Response, App, Lang, Log, DB, Input, Auth;
+
 class Fase extends Model {
 
 	/**
@@ -38,4 +42,89 @@ class Fase extends Model {
         	return $query->get();
         });
     }
+
+    public static function getParticipantsProgram(convocatoria $program)
+    {
+        $participants = [];
+        $query = Fase::query();
+        $query->select('contador_inscritos', 'registro.codigo_fase', 'registro.codigo_usuario', 'nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion');
+
+        switch ($program->codigo_orientacion_convocatoria) {
+            case OrientacionConvocatoria::getOrientation('project'):
+                $query->join('core.registro_fase as registro' , 'fase.codigo_fase', '=', 'registro.codigo_fase');
+            break;
+            case OrientacionConvocatoria::getOrientation('user'):
+                $query->join('core.registro_fase_usuario as registro', 'fase.codigo_fase', '=', 'registro.codigo_fase');
+            break;
+        }
+        
+        $query->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
+
+        // User Program
+        $query->join('seguridad.usuario', 'registro.codigo_usuario', '=', 'usuario.codigo_usuario');
+
+        // City / Country
+        $query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
+        $query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+
+        // User institution
+        $query->join('core.usuario_institucion', function($join){
+            $join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
+                ->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+                ->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+        });
+
+        $query->join('core.convocatoria_institucion', function($join) {
+            $join->on('convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria')
+                ->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+                ->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
+        });
+
+        $query-> where('convocatoria.codigo_convocatoria', $program->codigo_convocatoria);
+        $query-> where('registro.codigo_usuario', '!=', Auth::user()->codigo_usuario);
+        $query-> where('convocatoria.codigo_estado', Estado::getState('active'));
+
+        $query->orderBy('usuario.codigo_usuario','asc');
+
+        // Get total posts
+        $total_entries = $query->get()->count();
+
+        // Get posts
+        $data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+
+        if(count($data) > 0) {
+            foreach ($data as $participant) {
+                $participants[] = Fase::buildParticipantProgram($participant);
+            }
+        }
+
+        $response = new \stdClass();
+        $response->total_entries = $total_entries;
+        $response->items = $participants;
+        return $response;
+    }
+
+    /**
+    * Build ParticipantProgram.
+    */
+    public static function buildParticipantProgram($partcipant)
+    {
+        $object = new \stdClass();
+        $object->codigo_fase = TuProyecto::encryptSrcParams([$partcipant->codigo_fase]);
+        $object->codigo_usuario = TuProyecto::encryptSrcParams([$partcipant->codigo_usuario]);
+        $object->nombre_usuario = $partcipant->nombre_usuario;
+        $object->primer_apellido_usuario = $partcipant->primer_apellido_usuario;
+        $object->segundo_apellido_usuario = $partcipant->segundo_apellido_usuario;
+        $object->imagen_usuario = $partcipant->imagen_usuario;
+        $object->nickname_usuario = $partcipant->nickname_usuario;
+        $object->profesion_usuario = $partcipant->profesion_usuario;
+        $object->nombre_ciudad = $partcipant->nombre_ciudad;
+        $object->nombre_pais = $partcipant->nombre_pais;
+
+        $object->rol_usuario_institucion = $partcipant->rol_usuario_institucion;
+        $object->contador_inscritos = $partcipant->contador_inscritos;
+
+        return $object;
+    }
+
 }

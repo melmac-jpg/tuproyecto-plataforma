@@ -16,7 +16,8 @@ app || (app = {});
         events: {
             'click #link-join-call': 'onToJoin',
             'click .call-edit-project': 'onShowEditProject',
-            'click .program-shared-list .show-user-likes': 'onShowUserLikes'
+            'click .program-shared-list .show-user-likes': 'onShowUserLikes',
+            'click .show-participants-program': 'onShowParticipantsProgram'
         },
 
         /**
@@ -29,6 +30,7 @@ app || (app = {});
             this.stageProjectModel = new app.CallStageProjectModel();
             this.discussionProgramList = new app.DiscussionProgramList();
             this.faqProgramList = new app.FaqProgramList();
+
 
             this.$modalBase = $('#modal-base-tp');
             this.$modalBase.find('.content-modal').addClass('reset-content');
@@ -118,6 +120,44 @@ app || (app = {});
         },
 
         /**
+        * show participants Program
+        */
+        onShowParticipantsProgram: function (e) {
+           
+            e.preventDefault();
+
+            var _this = this,
+                typeApply = this.model.get('codigo_orientacion_convocatoria'),
+                stuffToDo = {
+                    1 : function() {
+                        // to render view user likes
+                        _this.participantsProgramProjectListView = new window.app.ParticipantsProgramProjectListView({
+                            parameters: {
+                                'program': _this.model.get('url_convocatoria')
+                            }
+                        });
+                        _this.$modalBase.find('.content-modal').html( _this.participantsProgramProjectListView.render().el );
+                        _this.$modalBase.find('.content-modal').append( _this.participantsProgramProjectListView.$wrapViewMore );
+
+                        _this.$modalBase.foundation('reveal','open');
+                    },
+
+                    2 : function() {
+                        // 
+                    },
+
+                    'default' : function() {
+                    }
+                };
+
+            if (stuffToDo[typeApply]) {
+                stuffToDo[typeApply]();
+            } else {
+                stuffToDo['default']();
+            }
+        },
+
+        /**
         * Event join to call
         */
         onToJoin: function (e) {
@@ -185,7 +225,7 @@ app || (app = {});
                 }
             });
 
-            // intance of attached view
+            // intance of faqProgram view
             this.faqProgramListView = new app.FaqProgramListView({
                 el: this.$wrapperFaq,
                 collection: this.faqProgramList,

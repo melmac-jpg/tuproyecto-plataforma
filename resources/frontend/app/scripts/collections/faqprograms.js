@@ -15,7 +15,7 @@ app || (app = {});
         url: function (){
            return window.Misc.urlFull( Route.route('faq.faqconvocatoria.index') );
         },
-        model: app.CourseAttachmentModel,
+        model: app.FaqModel,
 
         state: {
             firstPage: 0,
