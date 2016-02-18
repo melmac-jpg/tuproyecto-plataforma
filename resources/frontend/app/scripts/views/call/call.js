@@ -33,6 +33,7 @@ app || (app = {});
 
 
             this.$modalBase = $('#modal-base-tp');
+            this.$modalBaseMaterial = $('#modal-base-material');
             this.$modalBase.find('.content-modal').addClass('reset-content');
             this.projectEditView = app.AppRouter.projectEditView;
             this.configAlert = {
@@ -80,6 +81,11 @@ app || (app = {});
 
             // Change modal title
             this.$modalBase.find('.inner-title-modal').html( this.$('#link-join-call').attr('area-title') );
+            this.$modalBaseMaterial.find('.content-modal').addClass('scroll-user-likes');
+
+            if( typeof window.initComponent.configScrollbar == 'function' )
+                window.initComponent.configScrollbar();
+
 
             return this;
         },
@@ -136,11 +142,11 @@ app || (app = {});
                                 'program': _this.model.get('url_convocatoria')
                             }
                         });
-                        _this.$modalBase.find('.inner-title-modal').html( 'Participantes en esta Convocatoria' );
-                        _this.$modalBase.find('.content-modal').html( _this.participantsProgramProjectListView.render().el );
-                        _this.$modalBase.find('.content-modal').append( _this.participantsProgramProjectListView.$wrapViewMore );
+                        _this.$modalBaseMaterial.find('.inner-title-modal').html( 'Participantes en esta Convocatoria' );
+                        _this.$modalBaseMaterial.find('.content-modal').html( _this.participantsProgramProjectListView.render().el );
+                        _this.$modalBaseMaterial.find('.content-modal').append( _this.participantsProgramProjectListView.$wrapViewMore );
 
-                        _this.$modalBase.foundation('reveal','open');
+                        _this.$modalBaseMaterial.foundation('reveal','open');
                     },
 
                     2 : function() {

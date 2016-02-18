@@ -2,9 +2,41 @@
 
 @section('call.content')
 	{{-- template detail view call --}}
+	<script type="text/template" id="programs-sidemenu-filter-tpl">
+		<a href="#" class="hide-fx-left-btn on">
+			<span class="title-side-nav text-sm">Filtrar Por...</span>
+			<i class="side-nav-arrow"></i>
+		</a>
+		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-programs'))  !!}
+			<ul class="side-nav-slide">
+				<li class="divider"></li>
+				<li>
+					<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" >
+					<label for="category-all">Todos</label>
+				</li>
+				{{--
+					<li>
+						<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- category == '{{ $key }}' ? 'checked' : '' %> >
+						<label for="category-{{ $key }}">{{ $value }}</label>
+					</li>
+				--}}
+				<li><span class="title-side-nav text-sm">Filtrar por tipo de producto</span></li>
+				<li>
+					<input type="radio" name="class_product" id="class_product_all" value="" class="check-filter filter-radio" >
+					<label for="class_product_all" class="gray-base-text">Todos</label>
+				</li>
+				{{--
+					<li>
+						<input type="radio" name="class_product" id="class_product_{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- class_product == '{{ $key }}' ? 'checked' : '' %>>
+						<label for="class_product_{{ $key }}" class="gray-base-text">{{ $value }}</label>
+					</li>
+				--}}
+			</ul>
+		{!! Form::close() !!}
+	</script>
 	<script type="text/template" id="call-detail-tpl">
-		<div class="row">	
-			<div class="small-12 columns text-center">	
+		<div class="row">
+			<div class="small-12 columns text-center">
 				<h2 id="title-call-main" class="title-course-main bold-header h-hollow-bottom"><%- nombre_convocatoria %></h2>
 				<div id="content-img-call">
 					<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
@@ -13,7 +45,7 @@
 		</div>
 
 		<div class="row">
-			<div class="small-12 columns text-center">	
+			<div class="small-12 columns text-center">
 				@if ( Auth::check() )
 					<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
 						<li>
@@ -32,7 +64,7 @@
 						<li>
 							<a href="#" class="button xtiny radius btn-shadow btn-resetc show-participants-program" title="Participantes">
 								<i class="mdi mdi-account-multiple mdi-24 icon-btn"></i>
-								<span class="text-md">3528</span>
+								<span class="text-md"><%- contador_inscritos %></span>
 								<span class="text-md">Participantes Inscritos</span>
 							</a>
 						</li>
@@ -128,7 +160,7 @@
 									<div id="user-basic-container" class="editable-item clearfix">
 										<h5 class="title-panel text-left">
 											<i class="mdi mdi-help-circle mdi-36">
-											<span class="dark-text bold-text text-md">Preguntas Frecuentes (FAQs)</span> 
+											<span class="dark-text bold-text text-md">Preguntas Frecuentes (FAQs)</span>
 											</i>
 										</h5>
 									</div>
@@ -274,38 +306,86 @@
 
 	{{-- template call list --}}
 	<script type="text/template" id="list-call-tpl">
-		<div class="row">
-			<div class="small-12 columns">
-				<div class="content-project-list content-data-list content-course-list h-hollow-both">
-					@include('public.noresults')
-					<ul id="browse-list-call" class="small-block-grid-3 medium-block-grid-4 large-block-grid-5 browse-list-mask browse-list-projects">
-						<!-- Render call list -->
-					</ul>
+		<div id="content-browse-programs">
+			<div class="row">
+				<div class="small-12 columns">
+					<div class="content-data-list content-programs-list h-hollow-top">
+						@include('public.noresults')
+						<ul id="browse-list-call" class="mobile-block-grid-1 browse-list-mask browse-list-programs">
+							<!-- Render call list -->
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</script>
+	{{-- template item call list --}}
+	<script type="text/template" id="item-call-list-tpl">
+		<div class="item-wrap-list">
+			<div class="row collapse col-equal-height">
+				<div class="mobile-3 columns">
+					<div class="top-item-list no-border">
+						<% if(tipo_convocatoria === 2) { %>
+							<a href="<%- url_externa_convocatoria %>" title="<%- nombre_convocatoria %>" target="_blank" class="item-thumb">
+								<img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
+							</a>
+						<% }else{ %>
+							<a href="<%= Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="item-thumb">
+								<img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
+							</a>
+						<% } %>
+					</div>
+				</div>
+				<div class="mobile-9 columns">
+					<div class="content-item-list">
+						<h5 class="dark-text bold-header is-hovered">
+							<a href="<%= Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered"><%- nombre_convocatoria %></a>
+						</h5>
+						<p class="description-program-item text-md light-text"><%- resumen_convocatoria %></p>
+						<span class="text-xmd light-text thin-text">Abierto hasta el 
+							<span class="dark-text thin-text"><%- window.moment([fecha_cierre_convocatoria].join(' '), "DD-MM-AAAA").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %>
+							</span>
+						</span>
+
+						<div class="bottom-item-list">
+							<ul class="inline-list-grid align-center">
+								<li>
+									<ul class="social-box-icons">
+										<li>
+											<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+												<i class="mdi mdi-thumb-up-outline sky-blue mdi-18 icon-btn"></i>
+											</a>
+										</li>
+										<li><span class="text-xmd gray-light-text">&bull;</span></li>
+										<li>
+											<span class="text-xmd light-text">A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+										</li>
+										<li><span class="text-xmd gray-light-text">&bull;</span></li>
+										<li>
+											<span class="text-sm">
+												<span class="gray-light-text bold-text is-hovered">
+													<a href="#" class="show-participants-program" title="Participantes">
+														<i class="mdi mdi-account-multiple mdi-24 vtop secondary is-hovered"></i>
+														<span class="gray-light-text bold-text is-hovered"><%- contador_inscritos %> participantes </span>
+													</a>
+												</span>
+											</span>
+										</li>
+									
+									</ul>
+								</li>
+								<li class="text-right">
+									{{-- botones de participar en convocatoria --}}
+								</li>
+							</ul>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
 	</script>
 
-	<script type="text/template" id="item-call-list-tpl">
-		<div class="item-mask-list">
-			<div class="top-item-project">
-				<h5 class="title-item-mask"><%- nombre_convocatoria %></h5>
-			</div>
-			<div class="img-item-project">
-				<% if(tipo_convocatoria === 2) { %>
-					<a href="<%- url_externa_convocatoria %>" title="<%- nombre_convocatoria %>" target="_blank">
-						<img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
-					</a>
-				<% }else{ %>
-					<a href="<%= Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>">
-						<img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
-					</a>
-				<% } %>
-			</div>
-		</div>
-	</script>
-
-	@if (Auth::check())	
+	@if (Auth::check())
 		{{-- form apply to project --}}
 		<script type="text/template" id="call-apply-project-tpl">
 			{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) !!}
@@ -326,7 +406,7 @@
 						{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
 					</div>
 				</div>
-				
+
 				<br />
 				<div class="row">
 					<div class="small-12 columns text-center">
@@ -557,7 +637,7 @@
 	{{-- Template for Participants --}}
 	<script type="text/template" id="participant-program-item-tpl">
 		@if (Auth::check())
-			<div class="row valign-middle">
+			<div class="row collapse info-user-likes">
 				<div class="small-12 columns">
 					<ul class="inline-list-grid filter-result-user-card align-top no-bullet">
 						<li class="has-image">

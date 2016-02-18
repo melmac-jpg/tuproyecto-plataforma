@@ -157,7 +157,7 @@ app || (app = {});
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
-            this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory route:getCourse route:getBlogMain route:getArticle route:getSearchMain', this.filterMenu);
+            this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory route:getCourse route:getBlogMain route:getArticle route:getSearchMain route:getCallMain', this.filterMenu);
         },
 
         isOpenedMenu: false,
@@ -573,7 +573,7 @@ app || (app = {});
 
             this.callView = new app.CallView({ model: this.callModel });
             this.callModel.fetch();
-            
+
         },
 
         /**
@@ -591,7 +591,7 @@ app || (app = {});
                 project: project
             };
 
-            // remove events if the view exist 
+            // remove events if the view exist
             if ( this.applyProgramsView instanceof Backbone.View ){
                 this.applyProgramsView.stopListening();
                 this.applyProgramsView.undelegateEvents();
