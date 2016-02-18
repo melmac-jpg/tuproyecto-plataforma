@@ -29,7 +29,16 @@ class FaseProyectoController extends Controller {
 	 */
 	public function index()
 	{
-		App::abort(404);
+		if (Request::ajax()) {
+            if(Input::has('program')) {
+                $program = Convocatoria::getCall(Input::get('program'));
+                if(!$program instanceof Convocatoria) {
+                    abort(404);
+                }
+                return Response::json(Fase::getParticipantsProgram($program));
+            }
+        }
+        App::abort(404);
 	}
 
 

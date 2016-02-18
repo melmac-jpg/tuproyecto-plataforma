@@ -6,7 +6,12 @@ use App\Http\Requests;
 
 use App\Http\Controllers\Controller;
 
+use TuProyecto;
+
 use Request, View, Response, App, Lang, Log, DB, Input, Auth;
+
+use App\RegistroFaseUsuario, App\Estado, App\Fase, App\Convocatoria;
+
 
 class FaseUsuarioController extends Controller {
 
@@ -17,7 +22,16 @@ class FaseUsuarioController extends Controller {
 	 */
 	public function index()
 	{
-		App::abort(404);
+		if (Request::ajax()) {
+            if(Input::has('program')) {
+                $program = Convocatoria::getCall(Input::get('program'));
+                if(!$program instanceof Convocatoria) {
+                    abort(404);
+                }
+                return Response::json(Fase::getParticipantsProgram($program));
+            }
+        }
+        App::abort(404);
 	}
 
 

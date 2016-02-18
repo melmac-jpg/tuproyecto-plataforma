@@ -32,9 +32,11 @@ class Convocatoria extends Model {
     public static function getOpenCalls()
     {
         $query = Convocatoria::query();
-        $query->where('convocatoria.codigo_estado', Estado::getState('active'));
         $query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');        
         $query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+        $query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
+        $query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
+        $query->whereRaw('convocatoria.fecha_cierre_convocatoria >= now()');
         $query->orderBy('convocatoria.fecha_creacion_convocatoria','desc');
         $query->orderBy('convocatoria.hora_creacion_convocatoria','desc');
 
@@ -43,7 +45,12 @@ class Convocatoria extends Model {
 
     public static function getCall($call)
     {
-        return Convocatoria::where('url_convocatoria', '=', strtolower(trim($call)))->first();
+        return Convocatoria::join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria')   
+            ->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+            ->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'))
+            ->where('convocatoria.codigo_estado', '=', Estado::getState('active'))    
+            ->whereRaw("trim(lower(url_convocatoria)) != ''")
+            ->whereRaw("trim(lower(url_convocatoria)) = trim(lower('$call'))")->first();
     }    
     
     public static function applySteps()
@@ -82,10 +89,11 @@ class Convocatoria extends Model {
                $join->on('fase.codigo_fase', '=', 'registro_fase_usuario.codigo_fase')
                     ->where('registro_fase_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario);
             });
-            $query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
-            $query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('internal'));
             $query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-            $query->whereIn('convocatoria_institucion.codigo_estado', [Estado::getState('active'), Estado::getState('closed')]);
+            $query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
+            $query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
+            $query->whereRaw('convocatoria.fecha_cierre_convocatoria >= now()');
+            $query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('internal'));
 
             $query->where(function ($query) {
                 $query->where('registro_fase.codigo_estado', '=', Estado::getState('pending'))
@@ -106,7 +114,9 @@ class Convocatoria extends Model {
         $query->select('convocatoria.codigo_convocatoria', 'nombre_convocatoria', 'url_convocatoria', 'imagen_convocatoria', 'tipo_convocatoria', 'url_externa_convocatoria');        
         $query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');        
         $query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-        $query->whereIn('convocatoria_institucion.codigo_estado', [Estado::getState('active'), Estado::getState('closed')]);
+        $query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
+        $query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
+        $query->whereRaw('convocatoria.fecha_cierre_convocatoria >= now()');
 
         // Get total posts
         $total_entries = $query->get()->count();

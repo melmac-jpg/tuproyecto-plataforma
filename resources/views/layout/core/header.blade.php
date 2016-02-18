@@ -14,23 +14,20 @@
 						<h1 class="institution-name bold-header">{{{ Cookie::get('_inst_name') }}}</h1>
 					</li>
 					{{-- Form search --}}
-					{{-- <li class="has-form">
-						{{ Form::open(array('action' => null, 'id' => 'form-search')) }}
+					<li class="has-form">
+						{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
 							<div class="row collapse">
-								<div class="small-2 columns">
-									<span class="prefix"><i class="fa fa-bars"></i></span>
-								</div>
-								<div class="small-8 columns">
-									<input type="text" name="filter" placeholder="Busqueda...">
-								</div>
-								<div class="small-2 columns">
-									<button class="button postfix">
-										<i class="fa fa-search"></i>
-									</button>
+								<div class="mobile-12 columns">
+									<div class="field-search text-right">
+										<button type="button" class="btn-search" data-focuses="search-txt">
+											<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red." >
+											<i class="mdi mdi-magnify icon-search"></i>
+										</button>
+									</div>
 								</div>
 							</div>
-						{{ Form::close() }}
-					</li> --}}
+						{!! Form::close() !!}
+					</li>
 				</ul>
 
 				{{-- Right Nav Section --}}
@@ -216,7 +213,7 @@
 		@if($item instanceof App\MenuInstitucion)
 			<li>{!! link_to_route('blog.index', $item->nombre_item_menu, [], ['data-section' => 'blog']) !!}</li>
 		@endif
-		
+
 		{{--*/ $item = App\Menu::has(App\Modulo::getModule('marketplace'), App\TipoMenu::getType('platform')); /*--}}
 		@if($item instanceof App\MenuInstitucion)
 			<li>{!! link_to_route('marketplace.index', $item->nombre_item_menu, [], ['data-section' => 'marketplace']) !!}</li>
