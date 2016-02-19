@@ -1,7 +1,8 @@
 @extends('core.call.call')
 
 @section('call.content')
-	{{-- template detail view call --}}
+	{{-- ------------------ Programs Templates JS -------------------- --}}
+	{{-- template menu aside filter --}}
 	<script type="text/template" id="programs-sidemenu-filter-tpl">
 		<a href="#" class="hide-fx-left-btn on">
 			<span class="title-side-nav text-sm">Filtrar Por...</span>
@@ -34,42 +35,53 @@
 			</ul>
 		{!! Form::close() !!}
 	</script>
+	{{-- template detail view call --}}
 	<script type="text/template" id="call-detail-tpl">
-		<div class="row">
-			<div class="small-12 columns text-center">
-				<h2 id="title-call-main" class="title-course-main bold-header h-hollow-bottom"><%- nombre_convocatoria %></h2>
+
+		<div id="content-program-detail">
+
+			<hr class="no-margin">
+			<div class="top-program-detail">
 				<div id="content-img-call">
 					<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
 				</div>
-			</div>
-		</div>
 
-		<div class="row">
-			<div class="small-12 columns text-center">
-				@if ( Auth::check() )
-					<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
-						<li>
-							<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-						</li>
-					</ul>
+				<div class="row">
+					<div class="small-12 columns">
+						{{-- <h2 id="title-call-main" class="title-course-main bold-header h-hollow-bottom"><%- nombre_convocatoria %></h2> --}}
 
-					<ul class="social-box-icons">
-						<li>
-							<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
-								<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
-								<span class="data-count-likes text-md"><%- contador_like %></span>
-							</a>
-						</li>
-
-						<li>
-							<a href="#" class="button xtiny radius btn-shadow btn-resetc show-participants-program" title="Participantes">
-								<i class="mdi mdi-account-multiple mdi-24 icon-btn"></i>
-								<span class="text-md"><%- contador_inscritos %></span>
-								<span class="text-md">Participantes Inscritos</span>
-							</a>
-						</li>
-					</ul>
-				@endif
+						@if ( Auth::check() )
+							<div class="row">
+								<div class="tablet-4 columns">
+									<ul class="left social-box-icons">
+										<li>
+											<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+												<li>
+													<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+												</li>
+											</ul>
+											<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
+												<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
+												<span class="data-count-likes text-md"><%- contador_like %></span>
+											</a>
+										</li>
+									</ul>
+								</div>
+								<div class="tablet-8 columns">
+									<ul class="right social-box-icons">
+										<li>
+											<a href="#" class="button xtiny radius btn-shadow btn-resetc show-participants-program" title="Participantes">
+												<i class="mdi mdi-account-multiple mdi-24 icon-btn"></i>
+												<span class="text-md"><%- contador_inscritos %></span>
+												<span class="text-md">Participantes Inscritos</span>
+											</a>
+										</li>
+									</ul>
+								</div>
+							</div>
+						@endif
+					</div>
+				</div>
 			</div>
 		</div>
 
@@ -342,7 +354,7 @@
 							<a href="<%= Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered"><%- nombre_convocatoria %></a>
 						</h5>
 						<p class="description-program-item text-md light-text"><%- resumen_convocatoria %></p>
-						<span class="text-xmd light-text thin-text">Abierto hasta el 
+						<span class="text-xmd light-text thin-text">Abierto hasta el
 							<span class="dark-text thin-text"><%- window.moment([fecha_cierre_convocatoria].join(' '), "DD-MM-AAAA").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %>
 							</span>
 						</span>
@@ -375,7 +387,7 @@
 												</span>
 											</span>
 										</li>
-									
+
 									</ul>
 								</li>
 								<li class="text-right">
