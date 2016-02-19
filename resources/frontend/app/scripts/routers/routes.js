@@ -130,7 +130,6 @@ app || (app = {});
 
             /*Call Resources*/
             this.callList = new app.CallList();
-            this.callListView = new app.CallListView( {collection:this.callList} );
 
             /*Course Resources*/
             this.courseList = new app.CourseList();
@@ -557,6 +556,13 @@ app || (app = {});
             var parameters = {
                 dataFilter: queries
             };
+
+            if ( this.callListView instanceof Backbone.View ){
+                this.callListView.stopListening();
+                this.callListView.undelegateEvents();
+            }
+
+            this.callListView = new app.CallListView( {collection:this.callList} );
 
             // Render list program
             this.callListView.parameters = parameters;
