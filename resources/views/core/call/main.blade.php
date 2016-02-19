@@ -355,6 +355,10 @@
 											<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 												<i class="mdi mdi-thumb-up-outline sky-blue mdi-18 icon-btn"></i>
 											</a>
+											<!--<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
+												<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
+												<span class="data-count-likes text-md"><%- contador_like %></span>
+											</a>-->
 										</li>
 										<li><span class="text-xmd gray-light-text">&bull;</span></li>
 										<li>

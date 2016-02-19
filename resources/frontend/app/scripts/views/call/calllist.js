@@ -108,6 +108,7 @@ app || (app = {});
         addOne: function (callModel) {
 
            var view = new app.CallItemView({
+                // el: '#calls-content',
                 model: callModel,
                 attributes: this.dataFilter
             });

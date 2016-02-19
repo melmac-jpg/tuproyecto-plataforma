@@ -60,7 +60,7 @@
 <div id="modal-base-material" class="reveal-modal-main tiny clearfix" data-reveal>
 	{{-- Title modal --}}
 	<div class="title-modal-top">
-		<h6 class="inner-title-modal text-left">Personas a las que les gusta esto</h6>
+		<h6 class="inner-title-modal text-center">Personas a las que les gusta esto</h6>
 	</div>
 	{{-- Content modal --}}
 	<div class="content-modal">

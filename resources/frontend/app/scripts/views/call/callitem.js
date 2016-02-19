@@ -31,7 +31,6 @@ app || (app = {});
 
             this.likeList = new app.LikeList();
 
-
             // Events Listener
             this.listenTo( this.model, "change", this.render );
         },
@@ -43,6 +42,14 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
             // attributes.viewShow = this.attributes.viewShow;
+
+            this.$likeLink = this.$('.data-post-share.TPlikelink');
+            console.log( 'this.$likeLink::', this.$likeLink );
+            console.log( 'el::', this.$el );
+
+            
+            this.$countLikes = this.$('.data-count-likes');
+
             
             this.$el.html( this.template(attributes) );
 
@@ -53,6 +60,22 @@ app || (app = {});
 
             if( typeof window.initComponent.configScrollbar == 'function' )
                 window.initComponent.configScrollbar();
+
+            
+
+            // likes
+            if( window.Misc.checkSession(false) ) {
+                //to render like link for post
+                this.likeLinkView = new window.app.LikeView({
+                    el: this.$likeLink,
+                    collection: this.likeList,
+                    attributes: {
+                        'data-srcparams': this.model.get('srcparams')
+                    }
+                });
+
+                this.likeLinkView.$countLikes = this.$countLikes;
+            }
 
             return this;
         },
