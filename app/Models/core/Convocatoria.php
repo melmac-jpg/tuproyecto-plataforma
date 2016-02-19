@@ -118,6 +118,20 @@ class Convocatoria extends Model {
 		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
 		$query->whereRaw('convocatoria.fecha_cierre_convocatoria >= now()');
 
+		switch (Input::get('type')) {
+		    case Convocatoria::getCallType('internal'):
+					$query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('internal'));
+	        break;
+
+		    case Convocatoria::getCallType('external'):
+     				$query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('external'));
+    		break;
+
+		    default:
+				 // 
+			break;
+		}
+
 		// Get total posts
 		$total_entries = $query->get()->count();
 
@@ -157,6 +171,8 @@ class Convocatoria extends Model {
 		$object->contador_inscritos = $call->contador_inscritos;
 		$object->resumen_convocatoria = $call->resumen_convocatoria;
 		$object->fecha_cierre_convocatoria = $call->fecha_cierre_convocatoria;
+		$object->tipo_convocatoria = $call->tipo_convocatoria;
+		$object->url_externa_convocatoria = $call->url_externa_convocatoria;
 
 		// Documents
 		$docs = $call->documentos()->get();
