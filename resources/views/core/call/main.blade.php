@@ -52,7 +52,7 @@
 
 						@if ( Auth::check() )
 							<div class="row">
-								<div class="tablet-4 columns">
+								<div class="tablet-2 columns">
 									<ul class="left social-box-icons">
 										<li>
 											<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
@@ -67,16 +67,58 @@
 										</li>
 									</ul>
 								</div>
-								<div class="tablet-8 columns">
-									<ul class="right social-box-icons">
-										<li>
-											<a href="#" class="button xtiny radius btn-shadow btn-resetc show-participants-program" title="Participantes">
-												<i class="mdi mdi-account-multiple mdi-24 icon-btn"></i>
-												<span class="text-md"><%- contador_inscritos %></span>
-												<span class="text-md">Participantes Inscritos</span>
-											</a>
-										</li>
-									</ul>
+								<div class="tablet-10 columns">
+									<div class="row">
+										<div class="tablet-6 columns">
+											<ul class="right inline-list-grid align-top">
+												<li class="has-image">
+													<i class="mdi mdi-bullhorn mdi-48"></i>
+												</li>
+												<li>
+													<span class="dark-text bold-text">Convocatoria abierta</span>
+													<br>
+													<span class="text-md gray-base-text">Esta convocatoria se cierra en:</span>
+												</li>
+												<li>
+													<ul class="format-countdown inline-list-items">
+														<li>
+															<span class="bold-text text-xlg">06</span>
+															<span class="text-sm light-text">días</span>
+														</li>
+														<li><span class="text-xlg light-text">:</span></li>
+														<li>
+															<span class="bold-text text-xlg">05</span>
+															<span class="text-sm light-text">hor</span>
+														</li>
+														<li><span class="text-xlg light-text">:</span></li>
+														<li>
+															<span class="bold-text text-xlg">23</span>
+															<span class="text-sm light-text">min</span>
+														</li>
+														<li><span class="text-xlg light-text">:</span></li>
+														<li>
+															<span class="bold-text text-xlg">56</span>
+															<span class="text-sm light-text">seg</span>
+														</li>
+													</ul>
+												</li>
+											</ul>
+										</div>
+										<div class="tablet-6 columns text-right">
+											<div class="row valign-middle">
+												<div class="small-7 columns">
+													<a href="#" class="button white-skyblue xtiny expand radius btn-shadow btn-resetc show-participants-program" title="Participantes">
+														<i class="mdi mdi-account-multiple mdi-30 icon-btn"></i>
+														<span class="text-xlg bold-text gray-base-text"><%- contador_inscritos %></span>
+														<span class="text-xsm thin-text">Participantes Inscritos</span>
+													</a>
+												</div>
+												<div class="small-5 columns">
+													<a href="#" class="button sky-blue xmedium expand radius btn-shadow">Participar</a>
+												</div>
+											</div>
+										</div>
+									</div>
 								</div>
 							</div>
 						@endif
@@ -86,14 +128,14 @@
 		</div>
 
 		<br />
-		<div class="row">
+		{{-- <div class="row">
 			@if (Auth::check())
 				<div class="small-12 columns text-center">
 					<% if( (!registered || codigo_orientacion_convocatoria != 2) && opened ){ %>
 						<a href="#" title="" id="link-join-call" class="button small" area-title="¡Participa en esta convocatoria!">Participar en esta convocatoria</a>
 					<% } %>
 
-					<% if(registered){%>
+					<% if(registered){ %>
 						<div data-alert class="notice-box-tp text-center <%- requirements.success ? 'success' : 'warning' %>">
 							<span>
 								<% if( requirements.success ) {%>
@@ -112,7 +154,7 @@
 					<% } %>
 				</div>
 			@endif
-		</div>
+		</div> --}}
 
 		<div class="row">
 			<div class="small-12 columns">
