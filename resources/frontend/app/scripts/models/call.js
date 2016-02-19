@@ -20,7 +20,9 @@ app || (app = {});
             'nombre_convocatoria' : '',
             'imagen_convocatoria' : '',
             'banner_convocatoria' : '',
+            'contador_inscritos' : 0,
             'descripcion_convocatoria' : '',
+            'resumen_convocatoria' : '',
             'tipo_convocatoria': '',
             'url_externa_convocatoria': '',
             'terminos_convocatoria' : '',
@@ -33,7 +35,8 @@ app || (app = {});
             'opened': false,
             'codigo_estado': 0,
             'contador_like': 0,
-            'srcparams': ''
+            'srcparams': '',
+            'fecha_cierre_convocatoria': ''
         },
 
         /**

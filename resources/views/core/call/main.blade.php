@@ -64,7 +64,7 @@
 						<li>
 							<a href="#" class="button xtiny radius btn-shadow btn-resetc show-participants-program" title="Participantes">
 								<i class="mdi mdi-account-multiple mdi-24 icon-btn"></i>
-								<span class="text-md">3528</span>
+								<span class="text-md"><%- contador_inscritos %></span>
 								<span class="text-md">Participantes Inscritos</span>
 							</a>
 						</li>
@@ -341,8 +341,11 @@
 						<h5 class="dark-text bold-header is-hovered">
 							<a href="<%= Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered"><%- nombre_convocatoria %></a>
 						</h5>
-						<p class="description-program-item text-md light-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Laudantium hic sequi molestiae, debitis consequuntur ratione. Molestiae sed, incidunt ut magnam? Incidunt, facere! Modi magnam voluptas accusantium cum debitis, repellat illum.</p>
-						<span class="text-xmd light-text thin-text">Abierto hasta el <spa class="dark-text thin-text">18 de noviembre, 2016</span></span>
+						<p class="description-program-item text-md light-text"><%- resumen_convocatoria %></p>
+						<span class="text-xmd light-text thin-text">Abierto hasta el 
+							<span class="dark-text thin-text"><%- window.moment([fecha_cierre_convocatoria].join(' '), "DD-MM-AAAA").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %>
+							</span>
+						</span>
 
 						<div class="bottom-item-list">
 							<ul class="inline-list-grid align-center">
@@ -360,10 +363,15 @@
 										<li><span class="text-xmd gray-light-text">&bull;</span></li>
 										<li>
 											<span class="text-sm">
-												<i class="mdi mdi-account-multiple mdi-24 vtop secondary is-hovered"></i>
-												<span class="gray-light-text bold-text is-hovered">3528 participantes</span>
+												<span class="gray-light-text bold-text is-hovered">
+													<a href="#" class="show-participants-program" title="Participantes">
+														<i class="mdi mdi-account-multiple mdi-24 vtop secondary is-hovered"></i>
+														<span class="gray-light-text bold-text is-hovered"><%- contador_inscritos %> participantes </span>
+													</a>
+												</span>
 											</span>
 										</li>
+									
 									</ul>
 								</li>
 								<li class="text-right">
@@ -629,8 +637,8 @@
 	{{-- Template for Participants --}}
 	<script type="text/template" id="participant-program-item-tpl">
 		@if (Auth::check())
-			<div class="row valign-middle">
-				<div class="small-9 columns">
+			<div class="row collapse info-user-likes">
+				<div class="small-12 columns">
 					<ul class="inline-list-grid filter-result-user-card align-top no-bullet">
 						<li class="has-image">
 							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">

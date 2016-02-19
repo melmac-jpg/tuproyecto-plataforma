@@ -111,7 +111,7 @@ class Convocatoria extends Model {
     {
         $calls = array();
         $query = Convocatoria::query();
-        $query->select('convocatoria.codigo_convocatoria', 'nombre_convocatoria', 'url_convocatoria', 'imagen_convocatoria', 'tipo_convocatoria', 'url_externa_convocatoria');        
+        $query->select('convocatoria.*');        
         $query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');        
         $query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
         $query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
@@ -128,13 +128,7 @@ class Convocatoria extends Model {
         if(count($data) > 0) {
             foreach ($data as $call) {
                 $convocatoria = new \stdClass();
-                $convocatoria->codigo_convocatoria = TuProyecto::encryptSrcParams([$call->codigo_convocatoria]);
-                $convocatoria->nombre_convocatoria = $call->nombre_convocatoria;
-                $convocatoria->url_convocatoria = $call->url_convocatoria;
-                $convocatoria->imagen_convocatoria = $call->imagen_convocatoria;
-                $convocatoria->tipo_convocatoria = $call->tipo_convocatoria;
-                $convocatoria->url_externa_convocatoria = $call->url_externa_convocatoria;
-                $calls[] = $convocatoria;
+                $calls[] = Convocatoria::buildCall($call);
             }
         }
 
@@ -160,6 +154,9 @@ class Convocatoria extends Model {
         $object->codigo_estado = $call->codigo_estado;
         $object->url_convocatoria = $call->url_convocatoria;
         $object->contador_like = $call->contador_like;
+        $object->contador_inscritos = $call->contador_inscritos;
+        $object->resumen_convocatoria = $call->resumen_convocatoria;
+        $object->fecha_cierre_convocatoria = $call->fecha_cierre_convocatoria;
         
         // Documents
         $docs = $call->documentos()->get();
