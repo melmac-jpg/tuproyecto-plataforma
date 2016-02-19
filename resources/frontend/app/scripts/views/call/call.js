@@ -34,8 +34,6 @@ app || (app = {});
 
             this.$modalBase = $('#modal-base-tp');
             this.$modalBase.find('.content-modal').addClass('reset-content');
-            this.$modalBaselike = $('#modal-base-tp');
-            this.$modalBaselike.find('.content-modal').addClass('reset-content');
             this.$modalBaseMaterial = $('#modal-base-material');
             this.projectEditView = app.AppRouter.projectEditView;
             this.configAlert = {
@@ -75,12 +73,6 @@ app || (app = {});
                 this.referenceViews();
             }
 
-            console.log( '2::', this.$likeLink );
-
-            console.log( 'el::', this.$el );
-
-
-
          	if( _.has($.fn, 'foundation') ){
         	    this.$el.foundation('abide');
         	    $(document).foundation('tab', 'reflow');
@@ -89,7 +81,6 @@ app || (app = {});
 
             // Change modal title
             this.$modalBase.find('.inner-title-modal').html( this.$('#link-join-call').attr('area-title') );
-            this.$modalBaselike.find('.inner-title-modal').html( this.$('#link-join-call').attr('area-title') );
             this.$modalBaseMaterial.find('.content-modal').addClass('scroll-user-likes');
 
             if( typeof window.initComponent.configScrollbar == 'function' )
@@ -129,11 +120,11 @@ app || (app = {});
                 }
             });
 
-            this.$modalBaselike.find('.inner-title-modal').html( 'Personas a las que les gusta esto' );
-            this.$modalBaselike.find('.content-modal').html( this.viewUserLikes.render().el );
-            this.$modalBaselike.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
+            this.$modalBase.find('.inner-title-modal').html( 'Personas a las que les gusta esto' );
+            this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
+            this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
 
-            this.$modalBaselike.foundation('reveal','open');
+            this.$modalBase.foundation('reveal','open');
         },
 
         /**

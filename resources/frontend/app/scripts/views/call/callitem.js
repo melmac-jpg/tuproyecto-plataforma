@@ -10,7 +10,7 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.CallItemView = Backbone.View.extend({
-
+        
         tagName: 'li',
         template: _.template( ($('#item-call-list-tpl').html() || '') ),
         events: {
@@ -22,7 +22,6 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function(){
-
 
             //Init Attributes
             this.$modalBase = $('#modal-base-tp');
@@ -41,17 +40,12 @@ app || (app = {});
         render: function(){
 
             var attributes = this.model.toJSON();
-            // attributes.viewShow = this.attributes.viewShow;
-
-            this.$likeLink = this.$('.data-post-share.TPlikelink');
-            console.log( 'this.$likeLink::', this.$likeLink );
-            console.log( 'el::', this.$el );
-
-            
-            this.$countLikes = this.$('.data-count-likes');
-
             
             this.$el.html( this.template(attributes) );
+
+            // reference to elements
+            this.$countLikes = this.$('.data-count-likes');
+            this.$likeLink = this.$('.data-post-share.TPlikelink');
 
             if( _.has($.fn, 'foundation') )
                 $(document).foundation('dropdown', 'reflow');
@@ -60,8 +54,6 @@ app || (app = {});
 
             if( typeof window.initComponent.configScrollbar == 'function' )
                 window.initComponent.configScrollbar();
-
-            
 
             // likes
             if( window.Misc.checkSession(false) ) {
@@ -134,8 +126,6 @@ app || (app = {});
         */
         onShowUserLikes: function (e) {
 
-
-            console.log( 'entro' );
             e.preventDefault();
 
             // to render view user likes

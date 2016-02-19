@@ -23,7 +23,7 @@ app || (app = {});
             'mentoria/:rol/sesiones/evaluacion/create(?*queryString)': 'toMentoringEvalSession',
             'proyecto(-:type)/:proyecto': 'getProject',
             'proyecto(-:type)': 'getProjectMain',
-            'convocatoria(/)': 'getCallMain',
+            'convocatoria(/)(?*queryString)': 'getCallMain',
             'convocatoria/:convocatoria': 'getCall',
             'convocatoria/aplicar/:nickname/:program/:stage/:project': 'getMiddlewarePrograms',
             'usuario(/)(?*queryString)': 'getUserMain',
@@ -550,8 +550,16 @@ app || (app = {});
         /**
         * Init Main Calls
         */
-        getCallMain: function () {
-            //Render view
+        getCallMain: function (queryString) {
+            
+            var queries = this.parseQueryString(queryString);
+
+            var parameters = {
+                dataFilter: queries
+            };
+
+            // Render list program
+            this.callListView.parameters = parameters;
             this.callListView.render();
             this.callListView.trigger('getdata');
         },

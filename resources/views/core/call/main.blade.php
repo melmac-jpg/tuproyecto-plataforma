@@ -12,26 +12,18 @@
 			<ul class="side-nav-slide">
 				<li class="divider"></li>
 				<li>
-					<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" >
-					<label for="category-all">Todos</label>
+					<input type="radio" name="type" id="type-all" value="" class="check-filter filter-radio"  <%- type == '' ? 'checked' : '' %>>
+					<label for="type-all">{{ Lang::choice('app.all', 0) }}</label>
 				</li>
-				{{--
-					<li>
-						<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- category == '{{ $key }}' ? 'checked' : '' %> >
-						<label for="category-{{ $key }}">{{ $value }}</label>
-					</li>
-				--}}
-				<li><span class="title-side-nav text-sm">Filtrar por tipo de producto</span></li>
+				<li><span class="title-side-nav text-sm">Filtrar por tipo de convocatoria</span></li>
 				<li>
-					<input type="radio" name="class_product" id="class_product_all" value="" class="check-filter filter-radio" >
-					<label for="class_product_all" class="gray-base-text">Todos</label>
+					<input type="radio" name="type" id="type-internal" value="1" class="check-filter filter-radio" <%- type == '1' ? 'checked' : '' %> >
+					<label for="type-internal">{{ Lang::choice('app.internal', 0) }}</label>
 				</li>
-				{{--
-					<li>
-						<input type="radio" name="class_product" id="class_product_{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- class_product == '{{ $key }}' ? 'checked' : '' %>>
-						<label for="class_product_{{ $key }}" class="gray-base-text">{{ $value }}</label>
-					</li>
-				--}}
+				<li>
+					<input type="radio" name="type" id="type-external" value="2" class="check-filter filter-radio" <%- type == '2' ? 'checked' : '' %> >
+					<label for="type-external">{{ Lang::choice('app.external', 0) }}</label>
+				</li>
 			</ul>
 		{!! Form::close() !!}
 	</script>
@@ -134,9 +126,7 @@
 								<a href="#content-policies-call" title="Términos" class="linkto- inst-color">Políticas</a>
 							</li>
 						<% } %>
-						<li class="tab-title" >
-							<a href="#content-stages-call" title="Cronograma" class="linkto- inst-color">Cronograma</a>
-						</li>
+
 						@if (Auth::check())
 							<% if(registered){%>
 								<li class="tab-title @if (Auth::check()) <%- !requirements.success ? ' active' : '' %> @endif">
@@ -228,24 +218,6 @@
 							</div>
 						</div>
 					<% }%>
-
-					<div class="content" id="content-stages-call">
-						<div class="call-content-inner">
-							<h3 class="title-course-main bold-header h-hollow-bottom">Fases de la convocatoria</h3>
-							<ul class="list-content-tabs">
-								<% _.each(fases, function(fase) { %>
-									<li>
-										<div class="item-content-tabs">
-											<label><%- fase.nombre_fase %> &middot; <span class="date-call"><%- fase.fecha_inicio_fase %> / <%- fase.fecha_fin_fase %></span></label>
-											<div class="content-item-call">
-												<p><%= fase.descripcion_fase %></p>
-											</div>
-										</div>
-									</li>
-								<% }); %>
-							</ul>
-						</div>
-					</div>
 
 					@if (Auth::check())
 						<% if(registered){%>
@@ -367,10 +339,6 @@
 											<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 												<i class="mdi mdi-thumb-up-outline sky-blue mdi-18 icon-btn"></i>
 											</a>
-											<!--<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
-												<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
-												<span class="data-count-likes text-md"><%- contador_like %></span>
-											</a>-->
 										</li>
 										<li><span class="text-xmd gray-light-text">&bull;</span></li>
 										<li>

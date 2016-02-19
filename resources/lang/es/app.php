@@ -9,6 +9,8 @@ return array(
     'profile' => 'Mi Cuenta',
     'home' => 'Inicio',
     'all' => 'Todo|Todos',
+    'internal' => 'Interna|Internas',
+    'external' => 'Externa|Externas',
 
     'of' => 'de',
     
