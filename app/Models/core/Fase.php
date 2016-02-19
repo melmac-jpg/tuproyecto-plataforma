@@ -49,7 +49,7 @@ class Fase extends Model {
     {
         $participants = [];
         $query = Fase::query();
-        $query->select( 'registro.codigo_fase', 'nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', DB::raw('COALESCE(invitation.codigo_usuario, answer.seg_codigo_usuario) as codigo_usuario'), 
+        $query->select( 'registro.codigo_fase', 'nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', DB::raw('COALESCE(invitation.codigo_usuario, answer.seg_codigo_usuario) as codigo_usuario'), 
             DB::raw('COALESCE(invitation.seg_codigo_usuario, answer.codigo_usuario) as seg_codigo_usuario'),
             (Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship')));
 
@@ -70,13 +70,6 @@ class Fase extends Model {
         // City / Country
         $query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
         $query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
-
-        // User institution
-        $query->join('core.usuario_institucion', function($join){
-            $join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
-                ->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-                ->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
-        });
 
         $query->join('core.convocatoria_institucion', function($join) {
             $join->on('convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria')
@@ -139,8 +132,6 @@ class Fase extends Model {
         $object->nombre_ciudad = $partcipant->nombre_ciudad;
         $object->nombre_pais = $partcipant->nombre_pais;
         $object->state_friendship = $partcipant->state_friendship;
-
-        $object->rol_usuario_institucion = $partcipant->rol_usuario_institucion;
         $object->srcparams = TuProyecto::encryptSrcParams([$partcipant->codigo_usuario]);
         $object->seg_codigo_usuario = TuProyecto::encryptSrcParams([$partcipant->seg_codigo_usuario]);
 
