@@ -348,7 +348,7 @@
 										<li>
 											<span class="text-sm">
 												<span class="gray-light-text bold-text is-hovered">
-													<a href="#" class="show-participants-program" title="Participantes">
+													<a href="#" class="show-participants-program-list" title="Participantes">
 														<i class="mdi mdi-account-multiple mdi-24 vtop secondary is-hovered"></i>
 														<span class="gray-light-text bold-text is-hovered"><%- contador_inscritos %> participantes </span>
 													</a>
@@ -622,7 +622,7 @@
 	<script type="text/template" id="participant-program-item-tpl">
 		@if (Auth::check())
 			<div class="row collapse info-user-likes">
-				<div class="small-12 columns">
+				<div class="small-9 columns">
 					<ul class="inline-list-grid filter-result-user-card align-top no-bullet">
 						<li class="has-image">
 							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
@@ -663,12 +663,16 @@
 						</li>
 					</ul>
 				</div>
-				<!--<div class="small-3 columns">
+				<div class="small-3 columns">
 					<ul id="buttons-connect-friendship" class="stages-friendship-user right">
 						{{-- Render buttoms follows --}}
 					</ul>
-				</div>-->
+				</div>
 			</div>
 		@endif
+	</script>
+
+	<script type="text/template" id="user-confirm-contact-tpl">
+	<p>{{ Lang::get('user.contact.remove.confirm') }}</p>
 	</script>
 @stop

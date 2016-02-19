@@ -54,6 +54,7 @@ app || (app = {});
         */
         render: function() {
 
+
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
 
@@ -73,19 +74,18 @@ app || (app = {});
                 this.referenceViews();
             }
 
-         	if( _.has($.fn, 'foundation') ){
-        	    this.$el.foundation('abide');
-        	    $(document).foundation('tab', 'reflow');
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+                $(document).foundation('tab', 'reflow');
                 $(document).foundation('dropdown', 'reflow');
             }
 
-            // Change modal title
+            // Change modal title 
             this.$modalBase.find('.inner-title-modal').html( this.$('#link-join-call').attr('area-title') );
             this.$modalBaseMaterial.find('.content-modal').addClass('scroll-user-likes');
 
             if( typeof window.initComponent.configScrollbar == 'function' )
                 window.initComponent.configScrollbar();
-
 
             return this;
         },
@@ -138,12 +138,19 @@ app || (app = {});
                 typeApply = this.model.get('codigo_orientacion_convocatoria'),
                 stuffToDo = {
                     1 : function() {
+                        
+                        if ( _this.participantsProgramProjectListView instanceof Backbone.View ){
+                            _this.participantsProgramProjectListView.stopListening();
+                            _this.participantsProgramProjectListView.undelegateEvents();
+
+                        }
                         // to render view participants project
                         _this.participantsProgramProjectListView = new window.app.ParticipantsProgramProjectListView({
                             parameters: {
                                 'program': _this.model.get('url_convocatoria')
                             }
                         });
+
                         _this.$modalBaseMaterial.addClass('small');
                         _this.$modalBaseMaterial.find('.inner-title-modal').html( 'Participantes en esta Convocatoria' );
                         _this.$modalBaseMaterial.find('.content-modal').html( _this.participantsProgramProjectListView.render().el );
@@ -153,12 +160,19 @@ app || (app = {});
                     },
 
                     2 : function() {
+
+                        if ( _this.participantsProgramUserListView instanceof Backbone.View ){
+                            _this.participantsProgramUserListView.stopListening();
+                            _this.participantsProgramUserListView.undelegateEvents();
+
+                        }
                         // to render view participants user
                         _this.participantsProgramUserListView = new window.app.ParticipantsProgramUserListView({
                             parameters: {
                                 'program': _this.model.get('url_convocatoria')
                             }
                         });
+
                         _this.$modalBaseMaterial.addClass('small');
                         _this.$modalBaseMaterial.find('.inner-title-modal').html( 'Participantes en esta Convocatoria' );
                         _this.$modalBaseMaterial.find('.content-modal').html( _this.participantsProgramUserListView.render().el );
