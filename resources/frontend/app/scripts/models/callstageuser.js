@@ -25,7 +25,6 @@ app || (app = {});
             'profesion_usuario': '',
             'nombre_ciudad': '',
             'nombre_pais': '',
-            'rol_usuario_institucion': '',
             'contador_inscritos': 0,
             'srcparams': '',
             'state_friendship': '',

@@ -645,17 +645,6 @@
 									</span>
 								</li>
 								<li>
-									<ul class="list-circles-entrepreneurship no-bullet">
-										@foreach(App\RolInstitucion::getRoles() as $rol)
-											<% if( $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 ){ %>
-												<li class="rol-type-{{ $rol->id }} <%- $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'has-rol' : '' %>">
-													<span class="circle-entrepreneurship tiny icon-12" title="{{ $rol->title }}">
-														<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
-													</span>
-												</li>
-											<% } %>
-										@endforeach
-									</ul>
 									<span class="text-xsm "><%- profesion_usuario %></span>
 								<li>
 							</ul>
