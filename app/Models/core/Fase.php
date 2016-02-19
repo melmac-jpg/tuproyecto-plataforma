@@ -47,7 +47,7 @@ class Fase extends Model {
     {
         $participants = [];
         $query = Fase::query();
-        $query->select('contador_inscritos', 'registro.codigo_fase', 'registro.codigo_usuario', 'nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion');
+        $query->select( 'registro.codigo_fase', 'registro.codigo_usuario', 'nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion');
 
         switch ($program->codigo_orientacion_convocatoria) {
             case OrientacionConvocatoria::getOrientation('project'):
@@ -122,7 +122,6 @@ class Fase extends Model {
         $object->nombre_pais = $partcipant->nombre_pais;
 
         $object->rol_usuario_institucion = $partcipant->rol_usuario_institucion;
-        $object->contador_inscritos = $partcipant->contador_inscritos;
 
         return $object;
     }

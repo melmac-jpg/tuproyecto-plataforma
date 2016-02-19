@@ -31,7 +31,6 @@ app || (app = {});
                 _.extend(this.parameters, opts.parameters);
             }
 
-
             //Init Attributes
             this.$modalBase = $('#modal-base-material');
             this.$elmSpinner = this.$el;
@@ -128,4 +127,5 @@ app || (app = {});
    });
 
 })(jQuery, this, this.document);
+
 
