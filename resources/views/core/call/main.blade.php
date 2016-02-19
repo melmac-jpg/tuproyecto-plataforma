@@ -5,7 +5,7 @@
 	{{-- template menu aside filter --}}
 	<script type="text/template" id="programs-sidemenu-filter-tpl">
 		<a href="#" class="hide-fx-left-btn on">
-			<span class="title-side-nav text-sm">Filtrar Por...</span>
+			<span class="title-side-nav text-sm">Filtrar convocatorias</span>
 			<i class="side-nav-arrow"></i>
 		</a>
 		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-programs'))  !!}
@@ -15,7 +15,6 @@
 					<input type="radio" name="type" id="type-all" value="" class="check-filter filter-radio"  <%- type == '' ? 'checked' : '' %>>
 					<label for="type-all">{{ Lang::choice('app.all', 0) }}</label>
 				</li>
-				<li><span class="title-side-nav text-sm">Filtrar por tipo de convocatoria</span></li>
 				<li>
 					<input type="radio" name="type" id="type-internal" value="1" class="check-filter filter-radio" <%- type == '1' ? 'checked' : '' %> >
 					<label for="type-internal">{{ Lang::choice('app.internal', 0) }}</label>
