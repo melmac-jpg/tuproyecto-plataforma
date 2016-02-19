@@ -163,7 +163,7 @@
 		@extend %programs-main !optional;
 
 		#calls-content {
-
+			@extend %programs-detail !optional;
 		}
 	}
 }
