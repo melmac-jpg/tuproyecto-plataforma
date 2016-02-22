@@ -17,6 +17,7 @@ app || (app = {});
         templateBlog: _.template( ($('#blog-sidemenu-filter-tpl').html() || '') ),
         templateSearch: _.template( ($('#search-sidemenu-filter-tpl').html() || '') ),
         templatePrograms: _.template( ($('#programs-sidemenu-filter-tpl').html() || '') ),
+        templateProjects: _.template( ($('#project-sidemenu-filter-tpl').html() || '') ),
         events: {
            //
         },
@@ -76,6 +77,9 @@ app || (app = {});
                 },
                 'convocatoria': function () {
                     _this.switchAction('convocatoria');
+                },
+                'proyecto': function () {
+                    _this.switchAction('proyecto');
                 },
         		'default' : function() {
                     //
@@ -151,6 +155,16 @@ app || (app = {});
                     _.extend(attributes, _this.parameters.dataFilter);
 
                     _this.$el.html( _this.templatePrograms(attributes) );
+                },
+                'proyecto' : function() {
+                    var attributes = {
+                        type : '',
+                        category: ''
+                    };
+
+                    _.extend(attributes, _this.parameters.dataFilter);
+
+                    _this.$el.html( _this.templateProjects(attributes) );
                 },
                 'default' : function() {
                     //

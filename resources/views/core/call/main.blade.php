@@ -423,7 +423,7 @@
 										<li>
 											<span class="text-sm">
 												<span class="gray-light-text bold-text is-hovered">
-													<a href="#" class="show-participants-program" title="Participantes">
+													<a href="#" class="show-participants-program-list" title="Participantes">
 														<i class="mdi mdi-account-multiple mdi-24 vtop secondary is-hovered"></i>
 														<span class="gray-light-text bold-text is-hovered"><%- contador_inscritos %> participantes </span>
 													</a>
@@ -697,7 +697,7 @@
 	<script type="text/template" id="participant-program-item-tpl">
 		@if (Auth::check())
 			<div class="row collapse info-user-likes">
-				<div class="small-12 columns">
+				<div class="small-9 columns">
 					<ul class="inline-list-grid filter-result-user-card align-top no-bullet">
 						<li class="has-image">
 							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
@@ -721,29 +721,22 @@
 									</span>
 								</li>
 								<li>
-									<ul class="list-circles-entrepreneurship no-bullet">
-										@foreach(App\RolInstitucion::getRoles() as $rol)
-											<% if( $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 ){ %>
-												<li class="rol-type-{{ $rol->id }} <%- $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'has-rol' : '' %>">
-													<span class="circle-entrepreneurship tiny icon-12" title="{{ $rol->title }}">
-														<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
-													</span>
-												</li>
-											<% } %>
-										@endforeach
-									</ul>
 									<span class="text-xsm "><%- profesion_usuario %></span>
 								<li>
 							</ul>
 						</li>
 					</ul>
 				</div>
-				<!--<div class="small-3 columns">
+				<div class="small-3 columns">
 					<ul id="buttons-connect-friendship" class="stages-friendship-user right">
 						{{-- Render buttoms follows --}}
 					</ul>
-				</div>-->
+				</div>
 			</div>
 		@endif
+	</script>
+
+	<script type="text/template" id="user-confirm-contact-tpl">
+	<p>{{ Lang::get('user.contact.remove.confirm') }}</p>
 	</script>
 @stop
