@@ -12,38 +12,35 @@
 			<ul class="side-nav-slide">
 				<li class="divider"></li>
 				<li>
-					<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" >
-					<label for="category-all">Todos</label>
+					<input type="radio" name="type" id="type-all" value="" class="check-filter filter-radio"  <%- type == '' ? 'checked' : '' %>>
+					<label for="type-all">{{ Lang::choice('app.all', 0) }}</label>
 				</li>
-				{{--
-					<li>
-						<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- category == '{{ $key }}' ? 'checked' : '' %> >
-						<label for="category-{{ $key }}">{{ $value }}</label>
-					</li>
-				--}}
-				<li><span class="title-side-nav text-sm">Filtrar por tipo de producto</span></li>
+				<li><span class="title-side-nav text-sm">Filtrar por tipo de convocatoria</span></li>
 				<li>
-					<input type="radio" name="class_product" id="class_product_all" value="" class="check-filter filter-radio" >
-					<label for="class_product_all" class="gray-base-text">Todos</label>
+					<input type="radio" name="type" id="type-internal" value="1" class="check-filter filter-radio" <%- type == '1' ? 'checked' : '' %> >
+					<label for="type-internal">{{ Lang::choice('app.internal', 0) }}</label>
 				</li>
-				{{--
-					<li>
-						<input type="radio" name="class_product" id="class_product_{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- class_product == '{{ $key }}' ? 'checked' : '' %>>
-						<label for="class_product_{{ $key }}" class="gray-base-text">{{ $value }}</label>
-					</li>
-				--}}
+				<li>
+					<input type="radio" name="type" id="type-external" value="2" class="check-filter filter-radio" <%- type == '2' ? 'checked' : '' %> >
+					<label for="type-external">{{ Lang::choice('app.external', 0) }}</label>
+				</li>
 			</ul>
 		{!! Form::close() !!}
 	</script>
 	{{-- template detail view call --}}
 	<script type="text/template" id="call-detail-tpl">
-
 		<div id="content-program-detail">
 
 			<hr class="no-margin">
 			<div class="top-program-detail">
 				<div id="content-img-call">
-					<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
+					<div class="row">
+						<div class="small-12 columns">
+							<figure class="program-main-image">
+								<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
+							</figure>
+						</div>
+					</div>
 				</div>
 
 				<div class="row">
@@ -79,25 +76,25 @@
 													<br>
 													<span class="text-md gray-base-text">Esta convocatoria se cierra en:</span>
 												</li>
-												<li>
+												<li class="no-warp">
 													<ul class="format-countdown inline-list-items">
 														<li>
-															<span class="bold-text text-xlg">06</span>
+															<span class="heavy-text text-bg">06</span>
 															<span class="text-sm light-text">días</span>
 														</li>
-														<li><span class="text-xlg light-text">:</span></li>
+														<li><span class="text-bg heavy-text light-text">:</span></li>
 														<li>
-															<span class="bold-text text-xlg">05</span>
+															<span class="heavy-text text-bg">05</span>
 															<span class="text-sm light-text">hor</span>
 														</li>
-														<li><span class="text-xlg light-text">:</span></li>
+														<li><span class="text-bg heavy-text light-text">:</span></li>
 														<li>
-															<span class="bold-text text-xlg">23</span>
+															<span class="heavy-text text-bg">23</span>
 															<span class="text-sm light-text">min</span>
 														</li>
-														<li><span class="text-xlg light-text">:</span></li>
+														<li><span class="text-bg heavy-text light-text">:</span></li>
 														<li>
-															<span class="bold-text text-xlg">56</span>
+															<span class="heavy-text text-bg">56</span>
 															<span class="text-sm light-text">seg</span>
 														</li>
 													</ul>
@@ -105,7 +102,7 @@
 											</ul>
 										</div>
 										<div class="tablet-6 columns text-right">
-											<div class="row valign-middle">
+											<div class="row">
 												<div class="small-7 columns">
 													<a href="#" class="button white-skyblue xtiny expand radius btn-shadow btn-resetc show-participants-program" title="Participantes">
 														<i class="mdi mdi-account-multiple mdi-30 icon-btn"></i>
@@ -124,10 +121,217 @@
 						@endif
 					</div>
 				</div>
+
+				<div class="row">
+					<div class="small-12 columns">
+						<div id="content-stages-call" class="program-schedule panel-content">
+                            <ul class="list-program-stages inline-list-grid">
+                                <% _.each(fases, function(fase, index) { %>
+                                    <li>
+										<div id="drop-stage-<%- index %>" data-dropdown-content class="md-dropdown radius content" aria-hidden="true">
+											<h5 class="dark-text"><%- fase.nombre_fase %></h5>
+											<div class="text-sm"><%= fase.descripcion_fase %></div>
+										</div>
+										<% var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment()) %>
+                                        <div class="item-program-stage <%- (diffStage < 0) ? 'finalized' : '' %>" data-dropdown="drop-stage-<%- index %>" aria-controls="drop-stage-<%- index %>" aria-expanded="false" data-options="is_hover:true;align:top">
+                                            <label class="label single text-lg"><%- fase.nombre_fase %></label>
+                                            <div class="progress progress-stage">
+                                            	<span class="meter meter-progress-stage"></span>
+                                            </div>
+                                            <span class="date-program">Cierra el <%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('D [de] MMMM') %><br><span><%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('YYYY') %></span></span>
+                                        </div>
+                                    </li>
+                                <% }); %>
+                            </ul>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="main-program-detail">
+				<div class="row">
+					<div class="small-12 columns">
+						<div id="call-submenu-filter">
+							<ul class="tabs-sub-nav tabs tabs-route" data-tab >
+								<li class="tab-title<%- requirements.success !== false ? ' active' : '' %>">
+									<a href="#content-description-call" title="Descripción" class="linkto- inst-color">Descripción</a>
+								</li>
+								<li class="tab-title">
+									<a href="#content-discussion-call" title="Discusiones" class="linkto- inst-color">Discusiones</a>
+								</li>
+								<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
+									<li class="tab-title">
+										<a href="#content-terms-call" title="Términos" class="linkto- inst-color">Términos</a>
+									</li>
+								<% } %>
+								<% if (!_.isUndefined(politicas_convocatoria) && !_.isNull(politicas_convocatoria)) { %>
+									<li class="tab-title">
+										<a href="#content-policies-call" title="Términos" class="linkto- inst-color">Políticas</a>
+									</li>
+								<% } %>
+
+								@if (Auth::check())
+									<% if(registered){%>
+										<li class="tab-title @if (Auth::check()) <%- !requirements.success ? ' active' : '' %> @endif">
+											<a href="#content-requirements-call" title="Requisitos" class="linkto- inst-color">Requisitos</a>
+										</li>
+									<% } %>
+								@endif
+
+								<% if(documentos.length) { %>
+									<li class="tab-title">
+										<a href="#content-documents-call" title="Documentos" class="linkto- inst-color">Documentos</a>
+									</li>
+								<% } %>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="small-12 columns">
+						<div class="tabs-content">
+							<div class="content<%- requirements.success !== false ? ' active' : '' %>" id="content-description-call">
+								<div class="call-content-inner">
+									<h3 class="title-course-main bold-header h-hollow-bottom">Descripción de la convocatoria</h3>
+									<%= descripcion_convocatoria %>
+								</div>
+							</div>
+							</br></br>
+							<div class="content" id="content-discussion-call">
+								<div class="row">
+									<div class="small-6 columns">
+										<div class="panel-info with-title">
+											<div id="user-basic-container" class="editable-item clearfix">
+												<h5 class="title-panel text-left">
+													<i class="mdi mdi-help-circle mdi-36">
+													<span class="dark-text bold-text text-md">Preguntas Frecuentes (FAQs)</span>
+													</i>
+												</h5>
+											</div>
+											<div class="content" id="faq-programs">
+												@include('public.noresults', ['message' => 'No hay preguntas frecuentes'])
+												<ul id="program-faq-wrap" class="list-separator list-ordering light-text no-bullet">
+													{{-- Render Attachments template --}}
+												</ul>
+											</div>
+										</div>
+									</div>
+									<div class="small-6 columns">
+										<div class="product-img-main">
+											<section id="mentoring-wrapper">
+												<section id="mentoring-content" class="mentoring-content">
+													<div id="container-sections-mentoring">
+														<div class="content active" id="wrapper-posts-discussion">
+															{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-program') ) !!}
+																<div class="textarea-post-discussion clearfix">
+																	<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
+																	<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+																	<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+																</div>
+																<input type="hidden" name="codigo_convocatoria" value="<%= codigo_convocatoria %>" />
+															{!! Form::close() !!}
+															@include('public.noresults', ['message' => 'No hay discusiones'])
+															<section id="discussion-posts-wrap" class="">
+																{{-- Render Tasks template --}}
+															</section>
+														</div>
+													</div>
+												</<section>
+											</section>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
+								<div class="content" id="content-terms-call">
+									<div class="call-content-inner">
+										<h3 class="title-course-main bold-header h-hollow-bottom">Términos de la convocatoria</h3>
+										<%= terminos_convocatoria %>
+									</div>
+								</div>
+							<% }%>
+
+							<% if (!_.isUndefined(politicas_convocatoria) && !_.isNull(politicas_convocatoria)) { %>
+								<div class="content" id="content-policies-call">
+									<div class="call-content-inner">
+										<h3 class="title-course-main bold-header h-hollow-bottom">Políticas de la convocatoria</h3>
+										<%= politicas_convocatoria %>
+									</div>
+								</div>
+							<% }%>
+
+							@if (Auth::check())
+								<% if(registered){%>
+									<div class="content @if (Auth::check()) <%- !requirements.success ? ' active' : '' %> @endif" id="content-requirements-call">
+										<div class="call-content-inner">
+											<h3 class="title-course-main bold-header h-hollow-bottom">Requisitos de la convocatoria</h3>
+											<ul class="list-requirements-call">
+												<% _.each(requirements.data, function(requirement) { %>
+													<li>
+														<% if( requirement.success ) { %>
+															<i class="fa fa-check-square check-succes"></i>
+														<% }else{ %>
+															<span class="fa-stack fa-lg check-error">
+																<i class="fa fa fa-square fa-stack-2x"></i>
+																<i class="fa fa-times fa-stack-1x fa-inverse"></i>
+															</span>
+														<% } %>
+
+														<a href="<%- requirement.redirect ? requirement.redirect : '#' %>" class="<%- requirement.success ? 'disabled' : '' %> <%- requirement.class ? requirement.class : '' %>" <% if(requirement.data){ %>data-project="<%- requirement.data %>"<% } %> target="_blank"><%- requirement.name %>
+															<% if( !requirement.success ){ %>
+																<span class="sub-text">(Completar)</span>
+															<% } %>
+														</a>
+
+														<% if( !requirement.success ){ %>
+															<ul class="sub-list-content">
+																<% if( _.isObject(requirement.msg) ){ %>
+																	<% _.each(requirement.msg, function (field) { %>
+
+																	<li><%- field[0] %></li>
+
+																	<% }); %>
+																<% }else{ %>
+
+																	<li><%- requirement.msg %></li>
+
+																<% } %>
+															</ul>
+														<% } %>
+													</li>
+												<% }); %>
+											</ul>
+										</div>
+									</div>
+								<% }%>
+							@endif
+
+							<% if(documentos.length) { %>
+								<div class="content" id="content-documents-call">
+									<div class="call-content-inner">
+										<h3 class="title-course-main bold-header h-hollow-bottom">Documentos de la convocatoria</h3>
+										<ul class="list-content-tabs">
+											<% _.each(documentos, function(documento) { %>
+												<li>
+													<div class="item-content-tabs">
+														<a href="<%- documento.direccion_adjunto %>" title="<%- documento.nombre_adjunto %>" target="_blank">
+															<%- documento.nombre_adjunto %>
+														</a>
+													</div>
+												</li>
+											<% }); %>
+										</ul>
+									</div>
+								</div>
+							<% } %>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 
-		<br />
 		{{-- <div class="row">
 			@if (Auth::check())
 				<div class="small-12 columns text-center">
@@ -156,206 +360,7 @@
 			@endif
 		</div> --}}
 
-		<div class="row">
-			<div class="small-12 columns">
-				<div id="call-submenu-filter">
-					<ul class="tabs-sub-nav tabs tabs-route" data-tab >
-						<li class="tab-title<%- requirements.success !== false ? ' active' : '' %>">
-							<a href="#content-description-call" title="Descripción" class="linkto- inst-color">Descripción</a>
-						</li>
-						<li class="tab-title">
-							<a href="#content-discussion-call" title="Discusiones" class="linkto- inst-color">Discusiones</a>
-						</li>
-						<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
-							<li class="tab-title">
-								<a href="#content-terms-call" title="Términos" class="linkto- inst-color">Términos</a>
-							</li>
-						<% } %>
-						<% if (!_.isUndefined(politicas_convocatoria) && !_.isNull(politicas_convocatoria)) { %>
-							<li class="tab-title">
-								<a href="#content-policies-call" title="Términos" class="linkto- inst-color">Políticas</a>
-							</li>
-						<% } %>
-						<li class="tab-title" >
-							<a href="#content-stages-call" title="Cronograma" class="linkto- inst-color">Cronograma</a>
-						</li>
-						@if (Auth::check())
-							<% if(registered){%>
-								<li class="tab-title @if (Auth::check()) <%- !requirements.success ? ' active' : '' %> @endif">
-									<a href="#content-requirements-call" title="Requisitos" class="linkto- inst-color">Requisitos</a>
-								</li>
-							<% } %>
-						@endif
 
-						<% if(documentos.length) { %>
-							<li class="tab-title">
-								<a href="#content-documents-call" title="Documentos" class="linkto- inst-color">Documentos</a>
-							</li>
-						<% } %>
-					</ul>
-				</div>
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-12 columns">
-				<div class="tabs-content">
-					<div class="content<%- requirements.success !== false ? ' active' : '' %>" id="content-description-call">
-						<div class="call-content-inner">
-							<h3 class="title-course-main bold-header h-hollow-bottom">Descripción de la convocatoria</h3>
-							<%= descripcion_convocatoria %>
-						</div>
-					</div>
-					</br></br>
-					<div class="content" id="content-discussion-call">
-						<div class="row">
-							<div class="small-6 columns">
-								<div class="panel-info with-title">
-									<div id="user-basic-container" class="editable-item clearfix">
-										<h5 class="title-panel text-left">
-											<i class="mdi mdi-help-circle mdi-36">
-											<span class="dark-text bold-text text-md">Preguntas Frecuentes (FAQs)</span>
-											</i>
-										</h5>
-									</div>
-									<div class="content" id="faq-programs">
-										@include('public.noresults', ['message' => 'No hay preguntas frecuentes'])
-										<ul id="program-faq-wrap" class="list-separator list-ordering light-text no-bullet">
-											{{-- Render Attachments template --}}
-										</ul>
-									</div>
-								</div>
-							</div>
-							<div class="small-6 columns">
-								<div class="product-img-main">
-									<section id="mentoring-wrapper">
-										<section id="mentoring-content" class="mentoring-content">
-											<div id="container-sections-mentoring">
-												<div class="content active" id="wrapper-posts-discussion">
-													{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-program') ) !!}
-														<div class="textarea-post-discussion clearfix">
-															<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
-															<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
-															<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-														</div>
-														<input type="hidden" name="codigo_convocatoria" value="<%= codigo_convocatoria %>" />
-													{!! Form::close() !!}
-													@include('public.noresults', ['message' => 'No hay discusiones'])
-													<section id="discussion-posts-wrap" class="">
-														{{-- Render Tasks template --}}
-													</section>
-												</div>
-											</div>
-										</<section>
-									</section>
-								</div>
-							</div>
-						</div>
-					</div>
-
-					<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
-						<div class="content" id="content-terms-call">
-							<div class="call-content-inner">
-								<h3 class="title-course-main bold-header h-hollow-bottom">Términos de la convocatoria</h3>
-								<%= terminos_convocatoria %>
-							</div>
-						</div>
-					<% }%>
-
-					<% if (!_.isUndefined(politicas_convocatoria) && !_.isNull(politicas_convocatoria)) { %>
-						<div class="content" id="content-policies-call">
-							<div class="call-content-inner">
-								<h3 class="title-course-main bold-header h-hollow-bottom">Políticas de la convocatoria</h3>
-								<%= politicas_convocatoria %>
-							</div>
-						</div>
-					<% }%>
-
-					<div class="content" id="content-stages-call">
-						<div class="call-content-inner">
-							<h3 class="title-course-main bold-header h-hollow-bottom">Fases de la convocatoria</h3>
-							<ul class="list-content-tabs">
-								<% _.each(fases, function(fase) { %>
-									<li>
-										<div class="item-content-tabs">
-											<label><%- fase.nombre_fase %> &middot; <span class="date-call"><%- fase.fecha_inicio_fase %> / <%- fase.fecha_fin_fase %></span></label>
-											<div class="content-item-call">
-												<p><%= fase.descripcion_fase %></p>
-											</div>
-										</div>
-									</li>
-								<% }); %>
-							</ul>
-						</div>
-					</div>
-
-					@if (Auth::check())
-						<% if(registered){%>
-							<div class="content @if (Auth::check()) <%- !requirements.success ? ' active' : '' %> @endif" id="content-requirements-call">
-								<div class="call-content-inner">
-									<h3 class="title-course-main bold-header h-hollow-bottom">Requisitos de la convocatoria</h3>
-									<ul class="list-requirements-call">
-										<% _.each(requirements.data, function(requirement) { %>
-											<li>
-												<% if( requirement.success ) { %>
-													<i class="fa fa-check-square check-succes"></i>
-												<% }else{ %>
-													<span class="fa-stack fa-lg check-error">
-														<i class="fa fa fa-square fa-stack-2x"></i>
-														<i class="fa fa-times fa-stack-1x fa-inverse"></i>
-													</span>
-												<% } %>
-
-												<a href="<%- requirement.redirect ? requirement.redirect : '#' %>" class="<%- requirement.success ? 'disabled' : '' %> <%- requirement.class ? requirement.class : '' %>" <% if(requirement.data){ %>data-project="<%- requirement.data %>"<% } %> target="_blank"><%- requirement.name %>
-													<% if( !requirement.success ){ %>
-														<span class="sub-text">(Completar)</span>
-													<% } %>
-												</a>
-
-												<% if( !requirement.success ){ %>
-													<ul class="sub-list-content">
-														<% if( _.isObject(requirement.msg) ){ %>
-															<% _.each(requirement.msg, function (field) { %>
-
-															<li><%- field[0] %></li>
-
-															<% }); %>
-														<% }else{ %>
-
-															<li><%- requirement.msg %></li>
-
-														<% } %>
-													</ul>
-												<% } %>
-											</li>
-										<% }); %>
-									</ul>
-								</div>
-							</div>
-						<% }%>
-					@endif
-
-					<% if(documentos.length) { %>
-						<div class="content" id="content-documents-call">
-							<div class="call-content-inner">
-								<h3 class="title-course-main bold-header h-hollow-bottom">Documentos de la convocatoria</h3>
-								<ul class="list-content-tabs">
-									<% _.each(documentos, function(documento) { %>
-										<li>
-											<div class="item-content-tabs">
-												<a href="<%- documento.direccion_adjunto %>" title="<%- documento.nombre_adjunto %>" target="_blank">
-													<%- documento.nombre_adjunto %>
-												</a>
-											</div>
-										</li>
-									<% }); %>
-								</ul>
-							</div>
-						</div>
-					<% } %>
-				</div>
-			</div>
-		</div>
 	</script>
 
 	{{-- template call list --}}

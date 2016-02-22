@@ -18,10 +18,10 @@ module.exports = function(grunt) {
 					drop_console: false
 				},
 				beautify: true,
-				mangle: false
-				// mangle: {
-				// 	except: ['jQuery, Foundation', 'Backbone', '_', 'Route', 'tagsInput']
-				// }
+				// mangle: false,
+				mangle: {
+					except: ['moment']
+				}
 			},
 			landing: {
 				files: {

@@ -323,6 +323,9 @@
 .bold-text {
 	font-weight: $font-weight-bold !important;
 }
+.heavy-text {
+	font-weight: 700 !important;
+}
 
 // styles text transform
 .upper-text {
@@ -379,6 +382,12 @@
 	font-size: rem-calc($text-large + 1) !important;
 	* {
 		font-size: rem-calc($text-large + 1);
+	}
+}
+.text-bg {
+	font-size: rem-calc($text-large + 2) !important;
+	* {
+		font-size: rem-calc($text-large + 2);
 	}
 }
 

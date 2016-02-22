@@ -10,7 +10,7 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.CallItemView = Backbone.View.extend({
-
+        
         tagName: 'li',
         template: _.template( ($('#item-call-list-tpl').html() || '') ),
         events: {
@@ -23,14 +23,12 @@ app || (app = {});
         */
         initialize: function(){
 
-
             //Init Attributes
             this.$modalBase = $('#modal-base-tp');
             this.$modalBaseMaterial = $('#modal-base-material');
             this.$modalBase.find('.content-modal').addClass('reset-content');
 
             this.likeList = new app.LikeList();
-
 
             // Events Listener
             this.listenTo( this.model, "change", this.render );
@@ -42,9 +40,12 @@ app || (app = {});
         render: function(){
 
             var attributes = this.model.toJSON();
-            // attributes.viewShow = this.attributes.viewShow;
             
             this.$el.html( this.template(attributes) );
+
+            // reference to elements
+            this.$countLikes = this.$('.data-count-likes');
+            this.$likeLink = this.$('.data-post-share.TPlikelink');
 
             if( _.has($.fn, 'foundation') )
                 $(document).foundation('dropdown', 'reflow');
@@ -53,6 +54,20 @@ app || (app = {});
 
             if( typeof window.initComponent.configScrollbar == 'function' )
                 window.initComponent.configScrollbar();
+
+            // likes
+            if( window.Misc.checkSession(false) ) {
+                //to render like link for post
+                this.likeLinkView = new window.app.LikeView({
+                    el: this.$likeLink,
+                    collection: this.likeList,
+                    attributes: {
+                        'data-srcparams': this.model.get('srcparams')
+                    }
+                });
+
+                this.likeLinkView.$countLikes = this.$countLikes;
+            }
 
             return this;
         },
@@ -111,8 +126,6 @@ app || (app = {});
         */
         onShowUserLikes: function (e) {
 
-
-            console.log( 'entro' );
             e.preventDefault();
 
             // to render view user likes

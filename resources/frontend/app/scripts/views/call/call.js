@@ -33,8 +33,8 @@ app || (app = {});
 
 
             this.$modalBase = $('#modal-base-tp');
-            this.$modalBaseMaterial = $('#modal-base-material');
             this.$modalBase.find('.content-modal').addClass('reset-content');
+            this.$modalBaseMaterial = $('#modal-base-material');
             this.projectEditView = app.AppRouter.projectEditView;
             this.configAlert = {
                 'wrapper': this.$el,
@@ -119,6 +119,8 @@ app || (app = {});
                     'data-srcparams': this.model.get('srcparams')
                 }
             });
+
+            this.$modalBase.find('.inner-title-modal').html( 'Personas a las que les gusta esto' );
             this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
             this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
 
@@ -136,12 +138,13 @@ app || (app = {});
                 typeApply = this.model.get('codigo_orientacion_convocatoria'),
                 stuffToDo = {
                     1 : function() {
-                        // to render view participants
+                        // to render view participants project
                         _this.participantsProgramProjectListView = new window.app.ParticipantsProgramProjectListView({
                             parameters: {
                                 'program': _this.model.get('url_convocatoria')
                             }
                         });
+                        _this.$modalBaseMaterial.addClass('small');
                         _this.$modalBaseMaterial.find('.inner-title-modal').html( 'Participantes en esta Convocatoria' );
                         _this.$modalBaseMaterial.find('.content-modal').html( _this.participantsProgramProjectListView.render().el );
                         _this.$modalBaseMaterial.find('.content-modal').append( _this.participantsProgramProjectListView.$wrapViewMore );
@@ -150,7 +153,18 @@ app || (app = {});
                     },
 
                     2 : function() {
-                        // 
+                        // to render view participants user
+                        _this.participantsProgramUserListView = new window.app.ParticipantsProgramUserListView({
+                            parameters: {
+                                'program': _this.model.get('url_convocatoria')
+                            }
+                        });
+                        _this.$modalBaseMaterial.addClass('small');
+                        _this.$modalBaseMaterial.find('.inner-title-modal').html( 'Participantes en esta Convocatoria' );
+                        _this.$modalBaseMaterial.find('.content-modal').html( _this.participantsProgramUserListView.render().el );
+                        _this.$modalBaseMaterial.find('.content-modal').append( _this.participantsProgramUserListView.$wrapViewMore );
+
+                        _this.$modalBaseMaterial.foundation('reveal','open');
                     },
 
                     'default' : function() {
@@ -178,7 +192,9 @@ app || (app = {});
                         var applyToProject = new app.ApplyToProjectView( {model:_this.stageProjectModel} );
                         applyToProject.codigo_convocatoria = _this.model.get('codigo_convocatoria');
 
-                        _this.$modalBase.addClass('xmedium');
+                        _this.$modalBase.addClass('small');
+                        _this.$modalBase.find('.inner-title-modal').html( 'Participa en esta convocatoria' );
+
                         _this.$modalBase.find('.content-modal').html( applyToProject.render().el );
                         applyToProject.ready();
 
@@ -187,6 +203,8 @@ app || (app = {});
 
                     2 : function() {
                         var applyToUser = new app.ApplyToUserView( {model:_this.stageUserModel} );
+                        _this.$modalBase.addClass('small');
+                        _this.$modalBase.find('.inner-title-modal').html( 'Participa en esta convocatoria' );
 
                         _this.$modalBase.find('.content-modal').html( applyToUser.render().el );
                         applyToUser.ready()

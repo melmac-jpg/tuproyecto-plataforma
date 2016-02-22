@@ -1227,10 +1227,11 @@ ul.stages-friendship-user {
 ul.format-countdown {
 	> li {
 		margin: 0 !important;
+		vertical-align: top;
 
 		> span {
-			display: inline-block;
-			width: 100%;
+			display: block;
+			width: auto;
 			text-align: center;
 		}
 	}

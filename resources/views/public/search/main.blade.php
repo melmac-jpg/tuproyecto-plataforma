@@ -9,7 +9,7 @@
 		</a>
 		{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-filters-search'])  !!}
 			<ul class="side-nav-slide">
-				<li class="divider"></li>
+				<li class="divider"></li> 
 				<li>
 					<input type="radio" name="type" id="type-all" value="" class="check-filter filter-radio" <%- type == '' ? 'checked' : '' %> onChange="this.form.submit()">
 					<label for="type-all">{{ Lang::choice('app.all', 0) }}</label>

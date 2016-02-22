@@ -145,6 +145,7 @@ app || (app = {});
                 },
                 'convocatoria': function () {
                     var attributes = {
+                        type: ''
                     };
 
                     _.extend(attributes, _this.parameters.dataFilter);
