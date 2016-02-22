@@ -36,7 +36,7 @@ app || (app = {});
             this.listenTo( this.collection, 'sync', this.responseServer );
             this.on('getdata', this.getFirstData);
 
-            this.collection.state.pageSize = 8;
+            this.collection.state.pageSize = 15;
         },
 
         /*
