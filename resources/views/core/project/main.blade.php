@@ -2,80 +2,162 @@
 
 @section('project.content')
 	{{-- ------------------ Project Templates JS -------------------- --}}
+	<script type="text/template" id="project-sidemenu-filter-tpl">
+		<a href="#" class="hide-fx-left-btn on">
+			<span class="title-side-nav text-sm">Filtrar Por...</span>
+			<i class="side-nav-arrow"></i>
+		</a>
+		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-project'))  !!}
+			<ul class="side-nav-slide">
+				<li class="divider"></li>
+				<li>
+					<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
+					<label for="type-owner">
+						Mis proyectos
+					</label>
+				</li>
+				<li><span class="title-side-nav text-sm">Filtrar por Categoria</span></li>
+				<li>
+					<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
+					<label for="category-all">Todos</label>
+				</li>
+				@foreach( App\CategoriaProyecto::getCategories() as $key => $value)
+					<li>
+						<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- category == '{{ $key }}' ? 'checked' : '' %> >
+						<label for="category-{{ $key }}">{{ $value }}</label>
+					</li>
+				@endforeach
+			</ul>
+		{!! Form::close() !!}
+	</script>
+
+
 	{{-- Section Projects --}}
 	<script type="text/template" id="project-list-tpl">
-		<div id="project-submenu-filter" class="title-section text-left">
-			<dl class="top-sub-nav text-left inner-title-section">
-				<dd class="<%= viewShow.toLowerCase() =='todos' ? 'active':'' %>">
-					<a href="<%= Route.route('proyecto.index')%>-todos" title="Todos">Todos</a>
-				</dd>
-				@if(Auth::check())
-					<dd class="<%= viewShow.toLowerCase() =='misproyectos' ? 'active':'' %>">
-						<a href="<%= Route.route('proyecto.index')%>-misproyectos" title="Mis Emprendimientos">Mis Emprendimientos</a>
-					</dd>
-				@endif
-			</dl>
-		</div>
-		<div class="row collapse">
-			<div class="small-12 columns wrap-pagination">
-				<!-- Render Pagination-->
+
+		{{-- Project trending --}}
+		<div id="content-trending-project">
+			<div class="row">
+				<div class="small-12 columns">
+					<div id="content-project-trending-list" class="content-data-list content-project-trending-list h-hollow-top">
+						</br>
+						<h6 class="title-block-market bold-header sky-blue"><i class="mdi mdi-star mdi-21 vbottom"></i> Destacados</h6>
+						@include('public.noresults')
+
+						<ul id='project-trending-list' class="tablet-block-grid-3 medium-block-grid-4 browse-list-mask slick-browse-project">
+							<!-- Render projects Trending list -->
+						</ul>
+					</div>
+				</div>
 			</div>
 		</div>
-		<div class="content-project-list">
-			@include('public.noresults')
-			<ul class="small-block-grid-2 medium-block-grid-3 browse-list-projects">
-				<!-- Render project list -->
-			</ul>
+
+		{{-- Project last --}}
+		<div id="content-last-project">
+			<div class="row">
+				<div class="small-12 columns">
+					<div id="content-project-last-list" class="content-data-list content-project-last-list h-hollow-top">
+						</br>
+						<h6 class="title-block-market bold-header sky-blue"><i class="mdi mdi-clock mdi-21 vbottom"></i> Recientes </h6>
+						@include('public.noresults')
+
+						<ul id='project-last-list' class="tablet-block-grid-3 medium-block-grid-4 browse-list-mask slick-browse-project">
+							<!-- Render projects Last list -->
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div id="project-content-main">
+			<div class="row">
+				<div class="small-12 columns">
+					<section>
+						<div id="content-project-list" class="content-browse-list content-data-list h-hollow-top">
+							</br>
+							<h6 class="title-block-market bold-header sky-blue"><i class="mdi mdi-apps mdi-21 vbottom"></i> Todos</h6>
+							@include('public.noresults')
+							<ul class="tablet-block-grid-3 medium-block-grid-4 browse-list-mask browse-list-projects">
+								<!-- Render projects list -->
+							</ul>
+						</div>
+					</section>
+				</div>
+			</div>
 		</div>
 	</script>
 
 	{{-- item Project list --}}
 	<script type="text/template" id="project-item-list-tpl">
-		<div class="item-project-list">
-			<div class="top-item-project">
-				<h4 class="left title-item-project">
-					<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_proyecto }))%>"><%- nombre_proyecto %></a>
-				</h4>
-				<div class="right">
-					<p><%- nombre_clase_emprendimiento %></p>	
-				</div>
-			</div>
-			<div class="img-item-project">
-				<a href="/proyecto<%= viewShow ? '-'+viewShow : '' %>/<%= url_proyecto %>" title="<%- nombre_proyecto %>" title="<%= nombre_proyecto %>">
-					<img src="<%- imagen_proyecto ? imagen_proyecto : 'http://static.tuproyecto.com/images/svg/no-image.svg' %>" alt="<%- nombre_proyecto %>"  title="<%- nombre_proyecto %>" />
+		<div class="item-wrap-list">
+			<div class="top-item-mask no-border">
+				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb">
+					<img src="<%= imagen_proyecto %>" alt="<%= nombre_proyecto %>">
 				</a>
 			</div>
-			<div class="bottom-item-project clearfix">
-				<div class="row collapse">
-					<div class="small-8 columns">
-						<ul class="left text-center post-icons-share">
-							<li>
-								<span class="text-left">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-							</li>
-						</ul>
-					</div>
-					<div class="small-4 columns">
+			<div class="content-item-mask text-left">
+				<h5 class="title-item-list">
+					<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>">
+						<%- nombre_proyecto %>
+					</a>
+				</h5>
+			</div>
+			<div class="bottom-item-list">
+				<ul class="inline-list-grid align-center">
+					<li>
+						<span class="text-xmd light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</script>
 
-						<ul class="small-block-grid-2 list-icons-project right">
-							<% if(owner){ %>
-							<li>
-								<a href="#" title="Eliminar proyecto" class="on-remove-project">
-									<span class="icon-circle "><i class="fa fa-trash"></i></span>
-								</a>
-							</li>
-							<li>
-								<a href="#" title="Editar" class="link-edit-project"><span class="icon-circle"><i class="fa fa-pencil"></i></span></a>
-							</li>
-							
-							<% } %>
-							{{-- <li>
-								<a href="#" title="Etapa de proyecto ">
-									<span class="icon-circle-o"><i class="icon icon-seed"></i></span>
-								</a>
-							</li> --}}
-						</ul>
-					</div>
-				</div>
+	{{-- item Project Trending list --}}
+	<script type="text/template" id="trending-project-item-list-tpl">
+		<div class="item-wrap-list">
+			<div class="top-item-mask no-border">
+				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb">
+					<img src="<%= imagen_proyecto %>" alt="<%= nombre_proyecto %>">
+				</a>
+			</div>
+			<div class="content-item-mask text-left">
+				<h5 class="title-item-list">
+					<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>">
+						<%- nombre_proyecto %>
+					</a>
+				</h5>
+			</div>
+			<div class="bottom-item-list">
+				<ul class="inline-list-grid align-center">
+					<li>
+						<span class="text-xmd light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</script>
+
+	{{-- item Project Last list --}}
+	<script type="text/template" id="last-project-item-list-tpl">
+		<div class="item-wrap-list">
+			<div class="top-item-mask no-border">
+				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb">
+					<img src="<%= imagen_proyecto %>" alt="<%= nombre_proyecto %>">
+				</a>
+			</div>
+			<div class="content-item-mask text-left">
+				<h5 class="title-item-list">
+					<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>">
+						<%- nombre_proyecto %>
+					</a>
+				</h5>
+			</div>
+			<div class="bottom-item-list">
+				<ul class="inline-list-grid align-center">
+					<li>
+						<span class="text-xmd light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+					</li>
+				</ul>
 			</div>
 		</div>
 	</script>

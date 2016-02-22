@@ -125,25 +125,33 @@ class Proyecto extends BaseModel {
 		$query->join('core.clase_emprendimiento', 'proyecto.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
 
 		// Filters
-		$type = Input::has('type') ? Input::get('type') : 'todos';
-		if ($type) {
-			switch ($type) {
-			    case 'misproyectos':
-         			$query->where('proyecto.codigo_usuario', '=', Auth::user()->codigo_usuario);
-			        break;
+		switch (Input::get('type')) {
+		    case 'trending':
+     			$query->where('proyecto.codigo_estado', '=', Estado::getState('active'));
+	            $query->where('proyecto.contador_like', '>', 0);
+		   		$query->orderBy('proyecto.contador_like','desc');
+	        break;
 
-			    case 'user':
-         			// Decrypt src-params
-			        list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
-			        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-			            App::abort(403);
-			        }
-			  
-			        $query->where('proyecto.codigo_usuario', '=', $codigo_usuario);
-			        break;    
-			    
-			    case 'todos';
-			    	$query->whereNotIn('proyecto.imagen_proyecto', [
+	        case 'last':
+     			$query->where('proyecto.codigo_estado', '=', Estado::getState('active'));
+		   		$query->orderBy('proyecto.codigo_proyecto','desc');
+	        break;
+
+		    case 'owner':
+     			$query->where('proyecto.codigo_usuario', '=', Auth::user()->codigo_usuario);
+	        break;
+
+		    case 'user':
+ 				// Decrypt src-params
+		        list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
+		        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+		            App::abort(403);
+		        }
+		  
+		        $query->where('proyecto.codigo_usuario', '=', $codigo_usuario);
+    		break;
+		    default:
+	    		$query->whereNotIn('proyecto.imagen_proyecto', [
 						'https://lh5.googleusercontent.com/-NzhKr_iafRU/VG5tNVnWJbI/AAAAAAAAKPk/I4uuQCQPJT4/w770-h343-no/proyecto_desarrollo.png',
 						'https://lh5.googleusercontent.com/-smTUYpMTfv4/UjH44X0eqvI/AAAAAAAABLs/tC3E7y7UbZ0/s444/noimagen.jpg',
 						'http://tuproyecto.com/img/no-project.png',
@@ -151,8 +159,11 @@ class Proyecto extends BaseModel {
 						]);
 			    	$query->whereNotNull('proyecto.imagen_proyecto');
 			    	$query->where('proyecto_institucion.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
-			    	break;
-			}
+			break;
+		}
+
+		if(Input::has('category')){
+			$query->where('proyecto.codigo_categoria_proyecto', Input::get('category'));
 		}
 		
    		$query->orderByRaw('important desc');
