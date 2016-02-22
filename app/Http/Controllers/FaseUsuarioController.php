@@ -15,6 +15,14 @@ use App\RegistroFaseUsuario, App\Estado, App\Fase, App\Convocatoria;
 
 class FaseUsuarioController extends Controller {
 
+    /**
+     * Instantiate a new FaseUsuarioController instance.
+     */
+    public function __construct()
+    {
+        $this->middleware('auth', ['except' => ['index']]);
+    }
+    
 	/**
 	 * Display a listing of the resource.
 	 *

@@ -28,6 +28,7 @@ app || (app = {});
             //Init Attributes
             this.model = new window.app.LikeModel();
             this.$countLikes || (this.$countLikes = null);
+            this.$modalLogin = $('#modal-login');
 
             // Events Listener
             this.listenTo( this.model, 'change', this.render );
@@ -120,25 +121,29 @@ app || (app = {});
             e.preventDefault();
             // e.stopPropagation();
 
-            var data = {},
-                _this = this;
+            if( window.Misc.checkSession(false) ) {
+                var data = {},
+                    _this = this;
 
-            data.srcparams = this.$el.data('srcparams');
-            data._token = this.$el.data('csrf-token');
+                data.srcparams = this.$el.data('srcparams');
+                data._token = this.$el.data('csrf-token');
 
-            if( !this.$el.hasClass('disabled') ){
+                if( !this.$el.hasClass('disabled') ){
 
-                if( this.model.id !== undefined ){
-                    this.collection.remove( this.model );
-                }else{
-                    this.collection.create( data, {
-                        patch: true,
-                        wait: true,
-                        'success': function (collection) {
-                           _this.fetchLikes();
-                        }
-                    });
+                    if( this.model.id !== undefined ){
+                        this.collection.remove( this.model );
+                    }else{
+                        this.collection.create( data, {
+                            patch: true,
+                            wait: true,
+                            'success': function (collection) {
+                               _this.fetchLikes();
+                            }
+                        });
+                    }
                 }
+            }else{
+                this.$modalLogin.foundation('reveal','open');
             }
         },
 

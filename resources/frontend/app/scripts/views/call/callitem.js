@@ -57,7 +57,7 @@ app || (app = {});
                 window.initComponent.configScrollbar();
 
             // likes
-            if( window.Misc.checkSession(false) ) {
+            if( this.model.get('tipo_convocatoria') === window._tp.typeProgram.internal) {
                 //to render like link for post
                 this.likeLinkView = new window.app.LikeView({
                     el: this.$likeLink,

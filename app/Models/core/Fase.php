@@ -49,9 +49,14 @@ class Fase extends Model {
     {
         $participants = [];
         $query = Fase::query();
-        $query->select( 'registro.codigo_fase', 'nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', DB::raw('COALESCE(invitation.codigo_usuario, answer.seg_codigo_usuario) as codigo_usuario'), 
-            DB::raw('COALESCE(invitation.seg_codigo_usuario, answer.codigo_usuario) as seg_codigo_usuario'),
-            (Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship')));
+        
+        // Dynamic query select
+        $select = ['registro.codigo_fase', 'usuario.codigo_usuario', 'nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'imagen_usuario', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'profesion_usuario', 'nombre_ciudad', 'nombre_pais'];
+
+        if(Auth::check()) {
+            $select = array_collapse([ $select, [DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship'))] ]);
+        }
+        $query->select($select);
 
         switch ($program->codigo_orientacion_convocatoria) {
             case OrientacionConvocatoria::getOrientation('project'):
@@ -61,11 +66,10 @@ class Fase extends Model {
                 $query->join('core.registro_fase_usuario as registro', 'fase.codigo_fase', '=', 'registro.codigo_fase');
             break;
         }
-        
-        $query->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 
         // User Program
         $query->join('seguridad.usuario', 'registro.codigo_usuario', '=', 'usuario.codigo_usuario');
+        $query->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 
         // City / Country
         $query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
@@ -77,24 +81,25 @@ class Fase extends Model {
                 ->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
         });
 
-        // State friendship
-        $query->leftjoin('core.red_usuario as invitation', function($join) {
-            $join->on('usuario.codigo_usuario', '=', 'invitation.seg_codigo_usuario')
-                ->where('invitation.codigo_usuario', '=', Auth::user()->codigo_usuario)
-                ->where('invitation.codigo_institucion', '=', RegistroSesion::getInstitution());
-        });
+        if(Auth::check()) {
+            // State friendship
+            $query->leftjoin('core.red_usuario as invitation', function($join) {
+                $join->on('usuario.codigo_usuario', '=', 'invitation.seg_codigo_usuario')
+                    ->where('invitation.codigo_usuario', '=', Auth::user()->codigo_usuario)
+                    ->where('invitation.codigo_institucion', '=', RegistroSesion::getInstitution());
+            });
 
-        $query->leftjoin('core.red_usuario as answer', function($join) {
-            $join->on('usuario.codigo_usuario', '=', 'answer.codigo_usuario')
-                ->where('answer.seg_codigo_usuario', '=', Auth::user()->codigo_usuario)
-                ->where('answer.codigo_institucion', '=', RegistroSesion::getInstitution());
-        });
+            $query->leftjoin('core.red_usuario as answer', function($join) {
+                $join->on('usuario.codigo_usuario', '=', 'answer.codigo_usuario')
+                    ->where('answer.seg_codigo_usuario', '=', Auth::user()->codigo_usuario)
+                    ->where('answer.codigo_institucion', '=', RegistroSesion::getInstitution());
+            });
+    
+            $query-> where('registro.codigo_usuario', '!=', Auth::user()->codigo_usuario);
+        }
         
-
         $query-> where('convocatoria.codigo_convocatoria', $program->codigo_convocatoria);
-        $query-> where('registro.codigo_usuario', '!=', Auth::user()->codigo_usuario);
         $query-> where('convocatoria.codigo_estado', Estado::getState('active'));
-
         $query->orderBy('usuario.codigo_usuario','asc');
 
         // Get total posts
@@ -133,7 +138,6 @@ class Fase extends Model {
         $object->nombre_pais = $partcipant->nombre_pais;
         $object->state_friendship = $partcipant->state_friendship;
         $object->srcparams = TuProyecto::encryptSrcParams([$partcipant->codigo_usuario]);
-        $object->seg_codigo_usuario = TuProyecto::encryptSrcParams([$partcipant->seg_codigo_usuario]);
 
         return $object;
     }
