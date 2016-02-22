@@ -15,6 +15,9 @@ app || (app = {});
         events: {
             // 'change .choice-filter-events': 'onFilter'
         },
+        parameters: {
+            dataFilter: {}
+        },
 
         /**
         * Constructor Method
@@ -22,8 +25,10 @@ app || (app = {});
         initialize: function (opts) {
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onLoadMore');
 
-            // Initialize attributes
-            this.dataFilter = {};
+            // extends parameters
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $.extend({},this.parameters, opts.parameters);
+
             this.configAlert = {
                 'wrapper': this.$el,
                 'closeTime': 7000,
@@ -42,17 +47,23 @@ app || (app = {});
                 _this.trigger('afterRender');
 
                 return _this; 
-            }); 
+            });
+
+             //Init Attributes
+            this.pageOld = this.collection.state.currentPage;
+            this.$spinnerEvents = $('<div>').attr('id','spinner-load-posts'); 
 
             // Events Listener
             this.listenTo(this.collection, 'add', this.addOne);
             this.listenTo(this.collection, 'reset', this.addAll);
             this.listenTo(this.collection, 'request', this.loadSpinner);
             this.listenTo(this.collection, 'sync', this.responseServer);
-            this.on( 'getData', this.getFirstData );
+            this.on( 'getdata', this.getFirstData );
+
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
 
+            $( window ).off("scroll");
             $( window ).on("scroll", this.onLoadMore);
         },
 
@@ -69,18 +80,30 @@ app || (app = {});
             }
             this.$el.html( this.template(attributes) );
 
-            // Reset filters
-            this.dataFilter = {};
-
             // Initialize attributes
             this.$noResults = this.$('.content-project-list .no-results-filter');
             this.$wrapperData = this.$('.browse-list-projects');
-            // this.$formFilters = this.$('#form-events-filter');
-            this.$spinnerEvents = $('<div>').attr('id','spinner-load-posts');
 
-            // hide no results message 
-            if( this.collection.length )
-                this.$noResults.css('display', 'none');
+            this.$blockFiltersMenu = $('.wrapper-side-nav');
+
+            // set block filter
+            this.$blockFiltersMenu.each(function(index, el) {
+                var blockFilterMenu = new app.FilterData({
+                    el: el,
+                    collection: _this.collection,
+                    parameters: {
+                        'nameForm': '#form-filters-project',
+                        'callBackFilter': function (newDataFilter) {
+                            app.AppRouter.navigate( Route.route('proyecto.index', newDataFilter), {trigger: false, replace: true} );
+                            _this.trigger('getdata', newDataFilter, true);
+                        },
+                        'dataFilter': _.extend({
+
+                        }, _this.parameters.dataFilter)
+                    }
+                });
+            });
+
         },
 
         /**
@@ -99,11 +122,18 @@ app || (app = {});
         /**
         * get reset data
         */
-        getFirstData: function (dataFilter) {
+        getFirstData: function (dataFilter, replace) {
 
-            _.extend(this.dataFilter, dataFilter);
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
 
-            this.collection.getFirstPage( {reset:true, data:this.dataFilter} );
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+
+            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
         },
 
@@ -114,7 +144,7 @@ app || (app = {});
         addOne: function (projectModel) {
             var view = new app.ProjectItemView({
                 model: projectModel, 
-                attributes: (_.isObject(this.attributes) && this.attributes.viewShow !== undefined) ? {viewShow: this.attributes.viewShow} : {}
+                attributes: this.dataFilter
             });
             this.$wrapperData.append( view.render().el );
         },
@@ -165,9 +195,6 @@ app || (app = {});
         * fires libraries js and functions
         */
         ready: function () {
-            // trigger libraries
-            // if( _.has($.fn, 'foundation') ){
-            // }
 
             // trigger functions
             if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
@@ -175,17 +202,6 @@ app || (app = {});
 
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
-        },
-
-        /**
-        * on filter events
-        */
-        onFilter: function (e) {
-            e.preventDefault();
-
-            var dataFilter = window.Misc.formToJson(this.$formFilters);
-
-            this.getFirstData( {reset:true, data:this.dataFilter} );
         },
 
         /**
@@ -205,7 +221,7 @@ app || (app = {});
                 if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
                 
                     this.collection.getNextPage({
-                        data: this.dataFilter,
+                        data: _.clone(this.parameters.dataFilter),
                         wait: true,
                         success: function (collection) {
                             _this.pageOld = collection.state.currentPage;

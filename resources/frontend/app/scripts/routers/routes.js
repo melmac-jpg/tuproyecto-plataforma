@@ -22,7 +22,7 @@ app || (app = {});
             'mentoria/:rol/sesiones/calificacion/create(?*queryString)': 'getMentoringCalificationTask',
             'mentoria/:rol/sesiones/evaluacion/create(?*queryString)': 'toMentoringEvalSession',
             'proyecto(-:type)/:proyecto': 'getProject',
-            'proyecto(-:type)': 'getProjectMain',
+            'proyecto(/)(?*queryString)': 'getProjectMain',
             'convocatoria(/)(?*queryString)': 'getCallMain',
             'convocatoria/:convocatoria': 'getCall',
             'convocatoria/aplicar/:nickname/:program/:stage/:project': 'getMiddlewarePrograms',
@@ -117,8 +117,6 @@ app || (app = {});
 
             /*Project Resources*/
             this.projectModel = new app.ProjectModel();
-            this.projectList = new app.ProjectList();
-            this.projectListView = new app.ProjectListView( {collection: this.projectList, attributes:{viewShow: 'todos'}} );
             this.projectEditView = new app.ProjectEditView( {model:new app.ProjectModel()} );
             this.ideaEditView = new app.IdeaEditView( {model:new app.ProjectModel()} );
             this.groupEditView = new app.GroupEditView( {model:new app.ProjectModel()} );
@@ -127,6 +125,8 @@ app || (app = {});
             this.companyCreateView = new app.CompanyCreateView( {model:new app.ProjectModel()} );
             this.groupCreateView = new app.GroupCreateView( {model:new app.ProjectModel()} );
             this.ideaCreateView = new app.IdeaCreateView( {model:new app.ProjectModel()} );
+            this.baseProjectView = new app.BaseProjectView();
+
 
             /*Call Resources*/
             this.callList = new app.CallList();
@@ -156,7 +156,7 @@ app || (app = {});
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
-            this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory route:getCourse route:getBlogMain route:getArticle route:getSearchMain route:getCallMain', this.filterMenu);
+            this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory route:getCourse route:getBlogMain route:getArticle route:getSearchMain route:getCallMain route:getProjectMain', this.filterMenu);
         },
 
         isOpenedMenu: false,
@@ -513,20 +513,19 @@ app || (app = {});
         },
 
         /**
-        * Init Main Mentoring
+        * Init Main Project
         */
-        getProjectMain: function (type) {
-            var data = {};
-            !type || (this.projectListView.attributes.viewShow = type);
+        getProjectMain: function (queryString) {
 
-            data.type = type;
-            this.projectListView.attributes.data = data;
+            var queries = this.parseQueryString(queryString);
 
-            // Render view
-            this.projectListView.render();
+            var parameters = {
+                dataFilter: queries
+            };
 
-            // Fetch data
-            this.projectListView.trigger('getData',data);
+            // Render view project base
+            this.baseProjectView.parameters = parameters;
+            this.baseProjectView.render();
         },
 
         /**

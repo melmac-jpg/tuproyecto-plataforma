@@ -205,8 +205,6 @@ Route::resource('foro', 'ForoController', ['only' => ['index', 'store']]);
 /*
 | Prefix Project
 */
-Route::get('proyecto-{filter}/{url}', array('uses' => 'ProyectoController@showFilterUrl'))->where('filter', 'todos|misproyectos');
-Route::get('proyecto-{filter}', array('uses' => 'ProyectoController@index'))->where('filter', 'todos|misproyectos');
 Route::group(['prefix' => 'proyecto'], function()
 {
 	Route::resource('comentario', 'ComentarioProyectoController', ['only' => ['index','show','store']]);
