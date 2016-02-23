@@ -719,7 +719,7 @@ ul.list-info-data {
 	  background-size : contain;
 
 		i[class*=star] {
-			@extend .mdi;
+			@extend %font-mdi;
 			&:before {
 				content: mdi('star-outline');
 			}
@@ -957,7 +957,7 @@ ul.social-box-icons {
 			}
 
 			i {
-				@extend .#{$mdi-css-prefix};
+				@extend %font-mdi;
 				&:before {
 					content: mdi('thumb-up-outline');
 				}

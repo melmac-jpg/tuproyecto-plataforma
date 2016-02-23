@@ -127,10 +127,12 @@
 						<div id="content-stages-call" class="program-schedule panel-content">
                             <ul class="list-program-stages inline-list-grid">
                                 <% _.each(fases, function(fase, index) { %>
-                                    <li>
+                                    <li style="width: <%- 100 / fases.length %>%">
 										<div id="drop-stage-<%- index %>" data-dropdown-content class="md-dropdown radius content" aria-hidden="true">
-											<h5 class="dark-text"><%- fase.nombre_fase %></h5>
-											<div class="text-sm"><%= fase.descripcion_fase %></div>
+											<div class="scroll-general-v">
+												<h5 class="dark-text"><%- fase.nombre_fase %></h5>
+												<div class="text-sm description-stage"><%= fase.descripcion_fase %></div>
+											</div>
 										</div>
 										<% var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment()) %>
                                         <div class="item-program-stage <%- (diffStage < 0) ? 'finalized' : '' %>" data-dropdown="drop-stage-<%- index %>" aria-controls="drop-stage-<%- index %>" aria-expanded="false" data-options="is_hover:true;align:top">

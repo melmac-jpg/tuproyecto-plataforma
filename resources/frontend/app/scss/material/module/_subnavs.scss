@@ -3,9 +3,9 @@
 // Styles for sub navegation
 // --------------------------------
 
-// 
+//
 // variables
-// 
+//
 
 // mixins
 @mixin btn-sub-nav-default($btn-font-size:rem-calc(14), $btn-color: $white, $active-bg: $white, $active-color:$base, $style-items:true) {
@@ -16,7 +16,7 @@
 		$active-bg: $active-bg,
 		$active-bg-hover: $active-bg
 	);
-	
+
 	@if $style-items {
 
 		> li, > dd {
@@ -53,7 +53,7 @@
 				}
 				background-color: $sky-blue;
 				@include box-shadow($box-shadow-button);
-				@extend .sky-blue;
+				color: $sky-blue;
 
 				&.xtiny  { @extend .xtiny !optional; }
 				&.tiny   { @extend .tiny !optional; }
@@ -86,7 +86,7 @@
 	      }
 	    }
 		}
-	} 
+	}
 }
 
 // sub nav with buttons

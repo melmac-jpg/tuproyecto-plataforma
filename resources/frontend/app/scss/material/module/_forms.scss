@@ -185,7 +185,7 @@ form {
 				&:before {
 					content: '';
 					vertical-align: top;
-					@extend .#{$mdi-css-prefix};
+					@extend %font-mdi;
 					margin-right: rem-calc(5);
 					font-size: rem-calc(18);
 				}
