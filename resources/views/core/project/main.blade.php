@@ -164,216 +164,293 @@
 
 	{{-- Section Detail Project --}}
 	<script type="text/template" id="project-detail-tpl">
-		<div class="row">
-			<div class="medium-12 columns">
-				<h2 class="title-project-main inst-color-invert"><%- nombre_proyecto %></h2>
-			</div>
-		</div>
-		<div class="row">
-			<div class="medium-3 columns social-accounts inst-color-invert">
-				<label class="inline">Comparte este proyecto:</label>
-			</div>
-			<div class="medium-5 columns social-accounts inst-color-invert">
-				<ul class="list-social-icons-account">
-					<li>
-						<script type="IN/Share" data-url="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'project': url_proyecto }) ) %>"><%= "<"+"/script>" %>
-					</li>
-					<li>
-						<a href="https://twitter.com/share" class="twitter-share-button" data-count="none" data-text="<%= resumen_proyecto %>" data-via="redbavaria">
-						</a>
-					</li>
-					<li>
-						<div class="fb-share-button" data-href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'project': url_proyecto }) ) %>" data-layout="button">
-						</div>
-					</li>
-				</ul>
-			</div>
-			<div class="medium-4 columns social-accounts inst-color-invert text-right">
-				@if (Auth::check())
-					<ul class="project-icons-list post-icons-share inst-color-invert">
-						<li>
-							<a href="#comment-project-form" class="anchor-to">
-								<i class="fa fa-comment"></i>
-								<span class="data-count data-count-comments"><%= contador_comentario %></span>
-							</a>
-						</li>
-						<li>
-							<a href="#" class="show-user-likes">
-								<i class="fa fa-lightbulb-o"></i>
-								<span class="data-count data-count-likes"><%= contador_like %></span>
-							</a>
-						</li>
-					</ul>
-				@endif
-				<ul class="project-icons-list post-icons-follow inst-color-invert">
-					@if (Auth::check())
-						<li>
-							<a href="#" class="data-post-share TPlikelink inst-color-invert" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}">
-								{{  Lang::get('like.like') }}
-							</a>
-						</li>
-					@endif
-				</ul>
-				{{-- <a class="like-project" href=""><i class="fa fa-lightbulb-o"></i>Me gusta este proyecto</a> --}}
-			</div>
-		</div>
-		<div class="row project-image">
-			<div class="medium-12 columns">
-				<img src="<%= imagen_proyecto ? imagen_proyecto : 'http://static.tuproyecto.com/images/svg/no-image.svg' %>" alt="<%= nombre_proyecto %>"  title="<%= nombre_proyecto %>" />
-			</div>
-		</div>
-
-		<div class="row project-data">
-			<div class="medium-4 columns">
-				<div class="row">
-					<div class="medium-12 columns">
-						<span>Proyecto creado por</span>
-					</div>
-				</div>
-				<div class="row collapse">
-					<div class="medium-3 columns">
-						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>">
-							<img class="img-avatar-user" src="<%= imagen_usuario %>" alt="<%= nombre_usuario %>" />
-						</a>
-					</div>
-					<div class="medium-9 columns data-user">
-						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="inst-color-invert nickname-user-project"><%= window.Misc.strToNickname(nickname_usuario) %></a>
-						<ul class="author-project">
-							<li><i class="icon icon-<%= slug_institucion %>" style="color: <%= background_body %>"></i></li>
-							<li><i class="tp-icon tp-icon-cup"></i><span><%=contador_gamification %></span></li>
-							<li><i class="tp-icon tp-icon-crown"></i><span><%=posicion_gamification %></span></li>
-						{{--	@if (Auth::check())
-								<% if(owner){ %>
-									<li><a href="#" title="" class="btn-edit-profile detail-edit-project">Editar</a>
-									</li>
-								<% } %>
-							@endif		--}}
-						</ul>
-					</div>
-				</div>
-			</div>
-			<div class="medium-4 columns ultimos-logros">
-
-			 	{{-- <div class="row">
-					<div class="medium-12 columns">
-						<span>Últimos logros</span>
-					</div>
-				</div>
-				<div class="row logros">
-					<div class="medium-12 columns">
-						<ul class="author-project">
-							<li><img src="http://placehold.it/47x47&text=1" alt=""></li>
-							<li><img src="http://placehold.it/47x47&text=2" alt=""></li>
-							<li><img src="http://placehold.it/47x47&text=3" alt=""></li>
-							<li><img src="http://placehold.it/47x47&text=4" alt=""></li>
-						</ul>
-					</div>
-				</div> --}}
-			</div>
-			<div class="medium-4 columns">
-				<div class="row">
-					<div class="medium-12 columns">
-						<span>Conoce el proyecto en</span>
-					</div>
-				</div>
-				<div class="row">
-					<div class="medium-12 columns">
-							
-						<ul class="author-project">
-							<li>
-								<a class="<%= !facebook_proyecto ? 'disabled' : 'inst-color-invert' %>" href="<%- facebook_proyecto %>" target="_blank" title="Facebook" >
-									<i class="icon icon-facebook-logo"></i>
-								</a>
-							</li>
-							<li>
-								<a class="<%= !twitter_proyecto ? 'disabled' : 'inst-color-invert' %>" href="<%= twitter_proyecto %>" target="_blank" title="Twitter" >
-									<i class="icon icon-twitter-logo"></i>
-								</a>
-							</li>
-							<li>
-								<a class="<%= !linkedin_proyecto ? 'disabled' : 'inst-color-invert' %>" href="<%= linkedin_proyecto %>" target="_blank" title="Linkedin">
-									<i class="icon icon-linkedin-logo-pos"></i>
-								</a>
-							</li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
-		@if (Auth::check())
-		<div id="business-submenu-filter" class="title-section text-left">
-			<ul class="top-sub-nav tabs text-left inner-title-section tabs-submenu business-submenu" data-tab >
-				<li class="tab-title active">
-					<a href="#content-bases-project" title="Bases" class="inst-color">Bases</a>
-				</li>
-				<li class="tab-title">
-					<a href="#content-business-project" title="Modelo de negocio" class="linkto-businessmodel inst-color">Modelo de negocio</a>
-				</li>
-				<li class="tab-title">
-					<a href="#content-overview-project" title="Overview" class="inst-color">Overview</a>
-				</li>
-			</ul>
-		</div>
-		@endif
-		<div class="row menu-andcontent">
-			<div class="small-12 columns">
-				<div class="tabs-content">
-					<div class="content active" id="content-bases-project">
-						<div class="project-content-inner">
-							<div class="content">
-								<h3>Resumen</h3>
-						    	<p><%- resumen_proyecto %></p>
-							</div>
-						</div>
-					</div>
-					@if (Auth::check())
-					<div class="content" id="content-business-project">
-						<div class="row">
-							<div class="medium-12 columns">
-								<span class="inst-color-invert">Seleccione modelo de negocio</span>
-								{!! Form::select(" codigo_modelo_negocio ", App\ModeloNegocio::getBusinessModels(), null, ['class'=>'form-control','id'=>'codigo_modelo_negocio']) !!}
-							</div>
-						</div>
-						<!-- Render template bussines model tabs js-->
-					</div>
-					<div class="content" id="content-overview-project">
-						<div class="project-content-inner">
-							<div class="content">
-								<h3>Descripción</h3>
-						    	<p><%= descripcion_proyecto %></p>
-							</div>
-						</div>
-					</div>
-					@endif
-				</div>
-			</div>
-			@if (Auth::check())
+		
+	{{-- header project --}}
+	<div class="panel-info with-title">		
+		<div id="profile-header-content" class="<%- owner ? 'editable' : '' %>">
+			<div class="row">
 				<div class="small-12 columns">
-					<div id="comment-project-form">
-						{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-project') ) !!}
-							<fieldset>
-								<div class="textarea-post wysiwyg-project-comment clearfix">
-									<textarea placeholder="Deja tu comentario" required="required" name="texto_comentario" cols="50" rows="3" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
-									<small class="error">El campo esta vacío o tiene muy pocos caracteres</small>
-									<button class="right button tiny" type="submit">Comentar</button>
+					<div class="profile-basic-info">
+						<div class="row">
+							<div class="tablet-4 columns">
+								<div id="profile-picture-avatar">
+									<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb">
 								</div>
-								<input type="hidden" name="codigo_proyecto" value="<%= codigo_proyecto %>" />
-							</fieldset>
-						{!! Form::close() !!}
+							</div>
+
+							<div class="tablet-8 columns">
+								<div class="profile-info-detail">
+									<div class="row col-equal-height">
+										<div class="mobile-12 columns">
+											<div id="project-name-container" class="editable-item edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name-project">
+												{{-- Render info basic --}}
+											</div>
+											<!--<div id="project-location-container" class="editable-item clearfix">
+												<span class="location-user-profile edit-field left" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
+													<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
+														<i class="mdi mdi-map-marker-radius"></i>
+														<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
+													<% } %>
+													<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+												</span>
+											</div>-->
+
+											<div id="project-location-container" class="editable-item edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
+												{{-- Render info location --}}
+											</div>
+											<div id="project-tag-container" class="editable-item">
+												<div class="content-description-profile field-for-edit edit-field clearfix" data-edit-template="tags">
+													<ul class="tags-list-post no-bullet">
+														<%- tags %>
+													</ul>
+													<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+												</div>
+												<div class="field-editing">
+													{{-- Render template edit form--}}
+												</div>
+											</div>
+											<div id="project-tag-container">	
+												<ul class="left social-box-icons">
+													<li>
+														<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+															<li>
+																<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+															</li>
+														</ul>
+														<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
+															<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
+															<span class="data-count-likes text-md"><%- contador_like %></span>
+														</a>
+													</li>
+												</ul>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
 					</div>
 				</div>
-			@else
-				@include('public.unauth', array('message' => Lang::get('project.unauth.comment')))
-			@endif
+			</div>
 		</div>
-		{{-- Comment Section --}}
+	</div>
+
+	{{-- submenu tabs profile--}}
+	<div class="row">
+		<div class="small-12 columns">
+			<div id="profile-submenu-nav">
+				<div class="row">
+					<div class="small-2 columns">
+						<ul id="buttons-connect-user" class="stages-friendship-user left">
+							{{-- Render buttoms follows --}}
+						</ul>
+					</div>
+					<div class="small-10 columns">
+						<div id="user-submenu-filter">
+							<ul id="user-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
+								@if (Auth::check())
+									<li class="tab-title  <%- tab=='productos' ? 'active' : '' %>">
+										<a href="#project-product" title="Productos" class="get-product-project" aria-controls="project-product">Productos</a>
+									</li>
+									<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
+										<a href="#project-program" title="Convocatorias" class="get-program-project" aria-controls="project-program">Convocatorias</a>
+									</li>
+				
+								@endif
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	{{-- content profile --}}
+	<div id="project-profile-content">
 		<div class="row">
-			<div class="small-12 columns">
-				<section id="container-project-detail" class="wrapper-comments-list">
-				</section>
+			<div class="small-3 columns">
+				<aside class="data-aside data-aside-left">
+					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? 'editable' : '' %>">
+						<ul class="list-separator no-bullet">
+							<li class="clearfix">
+								<div id="project-socials-container" class="left text-left" >
+									<ul class="socials-project-profile">
+										<li>
+											<a href="<%- twitter_proyecto %>" title="Twitter" class="<%- twitter_proyecto ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter mdi-18 <%- twitter_proyecto ? 'twitter' : '' %>"></i></a>
+										</li>
+										<li>
+											<a href="<%- facebook_proyecto %>" title="Facebook" class="<%- facebook_proyecto ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-18 <%- facebook_proyecto ? 'facebook' : '' %>"></i></a>
+										</li>
+										<li>
+											<a href="<%- linkedin_proyecto %>" title="Linkedin" class="<%- linkedin_proyecto ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-18 <%- linkedin_proyecto ? 'linkedin' : '' %>" ></i></a>
+										</li>
+									</ul>
+									<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
+								</div>
+							</li>
+						</ul>
+					</div>
+				</aside>
+			</div>
+			<div class="small-9 columns">
+				<div class="tabs-content">
+					{{-- Content project product --}}
+					<div class="content <%- tab=='productos' ? 'active' : '' %>" id="project-product">
+						<div class="row">
+							<div class="small-12 columns">
+								<div id="content-product-list" class="content-browse-list content-data-list h-hollow-top">
+									@include('public.noresults')
+									<ul id='project-product-list' class="tablet-block-grid-3 medium-block-grid-3 browse-list-mask browse-list-products">
+										<!-- Render products list -->
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					{{-- Content project program --}}
+					<div class="content <%- tab=='convocatorias' ? 'active' : '' %>" id="project-program">
+						<div class="row">
+							<div class="small-12 columns">
+								<div id="content-program-list" class="content-browse-list content-data-list h-hollow-top">
+									@include('public.noresults')
+									<ul id='project-program-list' class="tablet-block-grid-1 medium-block-grid-1 browse-list-mask">
+										<!-- Render programs list -->
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<% if(owner){ %>
+		{{-- dropdown edit form --}}
+		<div id="drop-edit-form" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
+			{{-- Render profile edit form --}}
+		</div>
+		<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
+			{{-- Render profile edit form --}}
+		</div>
+	<% } %>	
+	</script>
+
+
+	{{-- Info Basic Project template --}}
+	<script type="text/template" id="info-basic-project-tpl">
+		<h3 class="title-detail-product-main lighter-text sky-blue">
+			<span class="field-text"><%- nombre_proyecto %></span>
+			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+		</h3>
+		<p class="dark-text"><%- window.Misc.maxLen(resumen_proyecto, 200, '') %></p>
+	</script>
+
+	{{-- Info Location Project template --}}
+	<script type="text/template" id="info-location-project-tpl">
+		<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
+			<i class="mdi mdi-map-marker-radius"></i>
+			<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
+		<% } %>
+		<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+	</script>
+
+
+	{{-- item Product list --}}
+	<script type="text/template" id="project-product-item-list-tpl">
+		<div class="item-wrap-list">
+			<div class="top-item-mask no-border">
+				<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>" class="item-thumb">
+					<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>">
+				</a>
+			</div>
+			<div class="content-item-mask text-left">
+				<h5 class="title-item-list">
+					<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
+						<%- nombre_producto %>
+					</a>
+				</h5>
+			</div>
+			<div class="bottom-item-mask">
+				<ul class="inline-list-grid align-center">
+					<li class="text-left">
+						<span class="dark-text bold-text">$<%- precio_producto %> </span>
+					</li>
+				</ul>
 			</div>
 		</div>
 	</script>
+
+
+	{{-- template item program list --}}
+	<script type="text/template" id="item-program-list-tpl">
+		<div class="item-wrap-list">
+			<div class="row collapse col-equal-height">
+				<div class="mobile-3 columns">
+					<div class="top-item-list no-border">
+						<% if(tipo_convocatoria === 2) { %>
+							<a href="<%- url_externa_convocatoria %>" title="<%- nombre_convocatoria %>" target="_blank" class="item-thumb">
+								<img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
+							</a>
+						<% }else{ %>
+							<a href="<%= Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="item-thumb">
+								<img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
+							</a>
+						<% } %>
+					</div>
+				</div>
+				<div class="mobile-9 columns">
+					<div class="content-item-list">
+						<h5 class="dark-text bold-header is-hovered">
+							<a href="<%= Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered"><%- nombre_convocatoria %></a>
+						</h5>
+						<p class="description-program-item text-md light-text"><%- resumen_convocatoria %></p>
+						<span class="text-xmd light-text thin-text">Abierto hasta el
+							<span class="dark-text thin-text"><%- window.moment([fecha_cierre_convocatoria].join(' '), "DD-MM-AAAA").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %>
+							</span>
+						</span>
+
+						<div class="bottom-item-list">
+							<ul class="inline-list-grid align-center">
+								<li>
+									<ul class="social-box-icons">
+										<li>
+											<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+												<i class="mdi mdi-thumb-up-outline sky-blue mdi-18 icon-btn"></i>
+											</a>
+										</li>
+										<li><span class="text-xmd gray-light-text">&bull;</span></li>
+										<li>
+											<span class="text-xmd light-text">A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+										</li>
+										<li><span class="text-xmd gray-light-text">&bull;</span></li>
+										<li>
+											<span class="text-sm">
+												<span class="gray-light-text bold-text is-hovered">
+													<a href="#" class="show-participants-program-list" title="Participantes">
+														<i class="mdi mdi-account-multiple mdi-24 vtop secondary is-hovered"></i>
+														<span class="gray-light-text bold-text is-hovered"><%- contador_inscritos %> participantes </span>
+													</a>
+												</span>
+											</span>
+										</li>
+
+									</ul>
+								</li>
+								<li class="text-right">
+									{{-- botones de participar en convocatoria --}}
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</script>
+
 	{{-- Section Comment Project --}}
 	<script type="text/template" id="project-comment-tpl">
 		<div class="large-3 columns profile-datas-post">

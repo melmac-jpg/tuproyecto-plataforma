@@ -13,33 +13,67 @@ app || (app = {});
 
         el: '#project-content',
         template: _.template( ($('#project-detail-tpl').html() || '') ),
+        templateTopDetail: _.template( ($('#info-basic-project-tpl').html() || '') ),
+        templateLocation: _.template( ($('#info-location-project-tpl').html() || '') ),
         events: {
-            'submit #form-comment-project': 'onStore',
-            'click .project-icons-list .show-user-likes': 'onShowUserLikes',
-            'click #business-submenu-filter a.linkto-businessmodel': 'onChangeBusiness',
-            'change select#codigo_modelo_negocio': 'onChangeBusiness',
-            'click .detail-edit-project': 'onShowEditProject'
+            // 'submit #form-comment-project': 'onStore',
+            'click .program-shared-list .show-user-likes': 'onShowUserLikes',
+            // 'click #business-submenu-filter a.linkto-businessmodel': 'onChangeBusiness',
+            // 'change select#codigo_modelo_negocio': 'onChangeBusiness',
+            // 'click .detail-edit-project': 'onShowEditProject',
+            'click .get-product-project': 'onGetProduct',
+            'click .get-program-project': 'onGetProgram'
+        },
+        parameters: {
+            tab: 'producto'
         },
 
         /**
         * Constructor Method
         */
-        initialize : function() {
+        initialize : function(opts) {
+
+            // extends parameters
+            if( opts.parameters !== undefined && _.isObject(opts.parameters) )
+                _.extend(this.parameters, opts.parameters);
+
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+
+            var _this = this;
+
+            this.render = _.wrap(this.render, function(render) {
+
+                _this.trigger('beforeRender');
+
+                render();
+
+                _this.trigger('afterRender');
+
+                return _this;
+            });
+
             //Init Attribute
             this.businessResModel = new window.app.ProjectBusinessResModel();
             this.businessModelView = new window.app.ProjectBusinessModelView({model:this.businessResModel});
             this.commentsList = new app.ProjectCommentList();
             this.likeList = new window.app.LikeList();
+            this.marketPlaceList = new app.MarketPlaceList();
+            this.callList = new app.CallList();
+
             this.$modalBase = $('#modal-base-tp');
             this.projectEditView = app.AppRouter.projectEditView;
 
             // Events Listener
-            this.listenTo( this.model, 'change', this.render );
-            // this.listenTo( this.model, 'destroy', this.remove );
+            this.listenTo( this.model, 'change:id', this.render );
+            this.listenTo( this.model, 'change:nombre_proyecto change:resumen_proyecto', this.renderInfoBasic );
+            this.listenTo( this.model, 'change:codigo_ciudad', this.renderInfoLocation );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
+
+            // Events Listener custome
+            this.on( 'beforeRender', this.beforeRender );
+            this.on( 'afterRender', this.afterRender );
             
-            this.model.fetch();
         },
 
         /*
@@ -48,7 +82,10 @@ app || (app = {});
         render: function() {
 
             var attributes = this.model.toJSON();
+
+            attributes.tab = this.parameters.tab;
             this.$el.html( this.template(attributes) );
+    
             this.$wysiwygComment = this.$('.wysiwyg-single');
 
             //Initialize Reference to elements
@@ -56,26 +93,14 @@ app || (app = {});
             this.$likeLink = this.$('.data-post-share.TPlikelink');
             this.$countLikes = this.$('.data-count-likes');
             this.$selectBusiness = this.$('select#codigo_modelo_negocio');
+            this.$wrapperProduct = this.$('#project-product');
 
-            // overwrite attribute id of the model
-            if( this.model.changed.codigo_proyecto ){
-                this.model.idAttribute = 'codigo_proyecto';
-                this.model.set({'codigo_proyecto':this.model.get('codigo_proyecto')}, {'silent':true});
-            }
-            
-            if(window.Misc.checkSession(false)) {
-                //get comments of project
-                this.getComments(); 
+             // overwrite model id attribute
+            if( this.model.changed.id !== undefined ) {
 
-                //to render like link for post
-                this.likeLinkView = new window.app.LikeView({
-                    el: this.$likeLink,
-                    collection: this.likeList,
-                    attributes: {
-                        'data-srcparams': this.model.get('srcparams')
-                    }
-                });
-                this.likeLinkView.$countLikes = this.$countLikes;
+                // Overwrite id attribute of the model
+                this.model.idAttribute = 'url_proyecto';
+                this.model.set( {'url_proyecto': this.model.get('url_proyecto')}, {'silent':true} );
             }
 
             // Render view business model response
@@ -84,10 +109,42 @@ app || (app = {});
             //set wysiwyg
             this.wysiwygTrigger();
 
+            // reference to views
+                this.referenceViews();
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        beforeRender: function () {
+            //
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        afterRender: function () {
+
+            this.ready();
+        },
+
+        /**
+        * fires libraries js
+        */
+        ready: function () {
+
+            var _this = this;
+
+            // trigger libraries
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
                 $(document).foundation('tab', 'reflow');
-            }
+            } 
+
+            // reload plugins
+            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
+                window.initComponent.spinnerTrigger();
+            }       
         },
 
         /**
@@ -127,6 +184,121 @@ app || (app = {});
 
             this.$modalBase.foundation('reveal','open');
         },
+
+        referenceViews: function(){
+
+            var _this = this;
+
+            if(window.Misc.checkSession(false)) {
+                if( this.model.hasChanged('id') ){
+
+                    // Instance edit profile view
+                    this.editProject = new app.EditProject({
+                        el: this.$el,
+                        model: this.model,
+                        parameters: {
+                            // 
+                        }
+                    });
+                }
+
+                if( this.editProject )
+                    this.editProject.render();
+
+                //get comments of project
+                this.getComments(); 
+
+                //to render like link for post
+                this.likeLinkView = new window.app.LikeView({
+                    el: this.$likeLink,
+                    collection: this.likeList,
+                    attributes: {
+                        'data-srcparams': this.model.get('srcparams')
+                    }
+                });
+                this.likeLinkView.$countLikes = this.$countLikes;
+
+                this.projectProductListView = new app.ProjectProductListView( {
+                    el: this.$wrapperProduct,
+                    collection: this.marketPlaceList,
+                    parameters: {
+                        dataFilter: {type: 'owner'}
+                   } 
+                } );
+
+                this.projectProgramListView = new app.ProjectProgramListView( {
+                    collection: this.callList,
+                    parameters: {
+                        dataFilter: {}
+                   }
+
+                } );
+
+                // to check profile tabs
+                if( this.parameters.tab.length ){
+                    this.stuffTab( this.parameters.tab );
+                }
+            }
+        },
+
+        stuffTab: function ( tab ) {
+            var _this = this,
+                stuffTab = {
+                    'productos' : function() {
+                        _this.onGetProduct();
+                    },
+                    'convocatorias' : function() {
+                        _this.onGetProgram();
+                    },
+                    'default': function () {
+                        _this.onGetProduct();
+                    }
+                };
+
+            if (stuffTab[tab]) {
+                stuffTab[tab]();
+                this.isDefault = false;
+
+            } else {
+                stuffTab['default']();
+                this.isDefault = true;
+            }
+        },
+
+        onGetProduct: function (e) {
+
+            console.log( 'entro product' );
+
+            // Render product list view
+            this.projectProductListView.render();
+            this.projectProductListView.trigger('getdata');
+
+            // set route
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_proyecto'), tab: 'productos'}), {trigger: false} );
+            }
+
+            this.parameters.tab = 'productos';
+        },
+
+        onGetProgram: function (e) {
+
+            console.log( 'entro program' );
+
+            // Render list program
+            this.projectProgramListView.render();
+            this.projectProgramListView.trigger('getdata');
+
+            // set route
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_proyecto'), tab: 'convocatorias'}), {trigger: false} );
+            }
+
+            this.parameters.tab = 'convocatorias';
+            
+        },
+
+
         
         /**
         * Load spinner on the request
@@ -139,6 +311,8 @@ app || (app = {});
         * response of the server
         */
         responseServer: function ( model, resp, opts ) {
+
+            console.log( 'entro al reponser' );
             window.Misc.removeSpinner({
                 'wrap': this.$el,
                 'direct': true
@@ -388,6 +562,22 @@ app || (app = {});
 
             this.projectEditView.model.set(this.model.toJSON(), {silent:true});
             this.projectEditView.render();
+        },
+
+        /**
+        * render info basic
+        */
+        renderInfoBasic: function (model, value, opts) {
+            this.$('#project-name-container').html( this.templateTopDetail(this.model.toJSON()) );
+            this.ready();
+        },
+
+        /**
+        * render info Location
+        */
+        renderInfoLocation: function (model, value, opts) {
+            this.$('#project-location-container').html( this.templateLocation(this.model.toJSON()) );
+            this.ready();
         }
    });
 

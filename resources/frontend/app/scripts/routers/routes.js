@@ -21,7 +21,7 @@ app || (app = {});
             'mentoria(/:rol)(/:tab)(?*queryString)': 'getMentoringMain',
             'mentoria/:rol/sesiones/calificacion/create(?*queryString)': 'getMentoringCalificationTask',
             'mentoria/:rol/sesiones/evaluacion/create(?*queryString)': 'toMentoringEvalSession',
-            'proyecto(-:type)/:proyecto': 'getProject',
+            'proyecto/:proyecto(/:tab)': 'getProject',
             'proyecto(/)(?*queryString)': 'getProjectMain',
             'convocatoria(/)(?*queryString)': 'getCallMain',
             'convocatoria/:convocatoria': 'getCall',
@@ -533,7 +533,11 @@ app || (app = {});
         * @param String theme
         * @param String show
         */
-        getProject: function (type, project) {
+        getProject: function (project, tab) {
+
+
+            tab || (tab = 'productos');
+
             this.projectModel.idAttribute = 'url_proyecto';
             this.projectModel.set({'url_proyecto': project},{'silent':true});
 
@@ -542,7 +546,11 @@ app || (app = {});
                 this.projectView.undelegateEvents();
             }
 
-            this.projectView = new app.ProjectView({ model: this.projectModel });
+            this.projectView = new app.ProjectView({ 
+                model: this.projectModel, 
+                parameters: { tab: tab }
+            });
+            this.projectModel.fetch();
         },
 
         /**
