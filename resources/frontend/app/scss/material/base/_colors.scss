@@ -49,6 +49,10 @@
 	@extend %color-purple-blue;
 }
 
+.success-text {
+	@extend %color-success;
+}
+
 .gray-base-text{
 	@extend %color-gray-base;
 }

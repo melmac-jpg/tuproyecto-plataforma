@@ -121,6 +121,13 @@
 	background-color: #{$gray-dark} !important;
 }
 
+%color-success {
+	color: #{$success-color} !important;
+	* {
+		color: #{$success-color};
+	}
+}
+
 // c. Fonts variable selectors
 // ---------------------------
 %font-mdi {

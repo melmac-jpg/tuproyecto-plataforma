@@ -126,10 +126,6 @@ class Convocatoria extends Model {
 		    case Convocatoria::getCallType('external'):
      				$query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('external'));
     		break;
-
-		    default:
-				 // 
-			break;
 		}
 
 		// Get total posts
