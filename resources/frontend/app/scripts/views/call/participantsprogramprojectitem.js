@@ -12,7 +12,7 @@ app || (app = {});
     app.ParticipantsProgramProjectItemView = Backbone.View.extend({
 
         tagName: 'li',
-        template: _.template( ($('#participant-program-item-tpl').html() || '') ),
+        template: _.template( ($('#participant-projects-program-item-tpl').html() || '') ),
         events: {
            'click .contacts-user-hide': 'onHide'
         },

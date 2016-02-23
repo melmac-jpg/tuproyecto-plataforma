@@ -4,7 +4,7 @@ namespace App\Http\Middleware;
 
 use Illuminate\Contracts\Auth\Guard;
 
-use Closure;
+use Closure, URL;
 
 class Intended
 {
@@ -35,8 +35,8 @@ class Intended
      */
     public function handle($request, Closure $next)
     {
-        if (!$this->auth->check() && !$request->ajax()) {
-            session()->put('url.intended', $request->fullUrl());
+        if (!$this->auth->check()) {
+            session()->put( 'url.intended', ($request->ajax() ? URL::previous() : $request->url()) );
         }
         return $next($request);
     }

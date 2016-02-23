@@ -963,6 +963,10 @@ ul.social-box-icons {
 				}
 			}
 
+			.icon-btn {
+				margin-right: rem-calc(2);
+			}
+
 			&.ilike {
 				i {
 					&:before {
@@ -1215,6 +1219,20 @@ ul.stages-friendship-user {
 					@include icon-circle( $color: $white, $bgcolor: $facebook-color );
 				}
 			}
+		}
+	}
+}
+
+// Styles for countdown
+ul.format-countdown {
+	> li {
+		margin: 0 !important;
+		vertical-align: top;
+
+		> span {
+			display: block;
+			width: auto;
+			text-align: center;
 		}
 	}
 }

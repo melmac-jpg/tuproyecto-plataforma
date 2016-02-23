@@ -271,7 +271,7 @@ form {
 		background-color: transparent;
 		display: block;
     height: $topbar-height;
-		width: rem-calc(150);
+		width: rem-calc(30);
 
 		input[type="text"] {
 			position: relative;
@@ -300,8 +300,12 @@ form {
 			}
 
 			&:focus {
-				width: 410px;
-				margin-right: rem-calc(30);
+				width: 400px;
+				margin-right: rem-calc(40);
+				padding: {
+					left: rem-calc(15);
+					right: rem-calc(15);
+				}
 			}
 		}
 
@@ -316,33 +320,36 @@ form {
 			white-space: nowrap;
 			display: inline-block;
 			vertical-align: middle;
-			background-color: $white;
+			background-color: $color-main-wrap-alt;
 			border: none;
 			border-color: transparent;
-			border-bottom: 1px solid $sky-blue;
 			outline: none;
 			border-bottom: none;
 			color: $base;
-			padding: 0;
+			padding: 0px;
 			font-size: rem-calc(30);
 			@include box-shadow( none );
 			z-index: 99;
 
 			.icon-search {
 				position: absolute;
-				right: 0px;
+				right: rem-calc(10);
 				top: 50%;
-				margin-top: rem-calc(-15);
+				margin-top: rem-calc(-14);
 			}
 
 			&:focus, &:hover {
-				background-color: $white;
+				background-color: $color-main-wrap-alt;
 			}
 
 			&:focus {
 				& ~ input[type="text"], input[type="text"] {
-					width: 410px;
-					margin-right: rem-calc(30);
+					width: 400px;
+					margin-right: rem-calc(40);
+					padding: {
+						left: rem-calc(15);
+						right: rem-calc(15);
+					}
 				}
 			}
 		}

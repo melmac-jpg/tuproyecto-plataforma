@@ -273,9 +273,8 @@ app || (app = {});
                 }
             });
 
-            // likes
-            if( window.Misc.checkSession(false) ) {
-                //to render like link for post
+            if( this.model.get('tipo_convocatoria') === window._tp.typeProgram.internal) {
+                // likes
                 this.likeLinkView = new window.app.LikeView({
                     el: this.$likeLink,
                     collection: this.likeList,

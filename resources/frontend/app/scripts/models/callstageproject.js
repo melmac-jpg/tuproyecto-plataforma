@@ -14,20 +14,13 @@ app || (app = {});
         urlRoot: function () {
             return window.Misc.urlFull( Route.route('convocatoria.proyecto.index') );
         },
-        idAttribute: 'codigo_fase',
+        idAttribute: 'codigo_proyecto',
         defaults: {
-            'codigo_usuario': 0,
-            'nombre_usuario': '',
-            'primer_apellido_usuario': '',
-            'segundo_apellido_usuario': '',
-            'imagen_usuario': '',
-            'nickname_usuario': '',
-            'profesion_usuario': '',
-            'nombre_ciudad': '',
-            'nombre_pais': '',
-            'contador_inscritos': 0,
-            'srcparams': '',
-            'state_friendship': ''        
+            'imagen_proyecto': '',        
+            'nombre_proyecto': '',        
+            'url_proyecto': '',  
+            'nombre_clase_emprendimiento': '',      
+            'nickname_usuario': ''        
         },
 
         /**

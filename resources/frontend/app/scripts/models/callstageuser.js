@@ -14,9 +14,8 @@ app || (app = {});
         urlRoot: function () {
             return window.Misc.urlFull( Route.route('convocatoria.usuario.index') );
         },
-        idAttribute: 'codigo_fase',
+        idAttribute: 'codigo_usuario',
         defaults: {
-            'codigo_usuario': 0,
             'nombre_usuario': '',
             'primer_apellido_usuario': '',
             'segundo_apellido_usuario': '',

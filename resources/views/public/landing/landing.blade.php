@@ -2,7 +2,7 @@
 
 @section('content')
 
-	<div id="wrapper-land">
+	<div id="wrapper-land" class="login-alert-display">
 		{{-- Alerts --}}
 		<div data-alert class="alert-box-tp">
 			<i class="icon-alert"></i>
@@ -37,7 +37,7 @@
 							{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
 							@if($item instanceof App\MenuInstitucion)
 								<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
-							@endif							
+							@endif
 
 							{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
 							@if($item instanceof App\MenuInstitucion)
@@ -138,7 +138,7 @@
 							{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
 							@if($item instanceof App\MenuInstitucion)
 								<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
-							@endif							
+							@endif
 
 							{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
 							@if($item instanceof App\MenuInstitucion)
@@ -154,6 +154,8 @@
 							@if($item instanceof App\MenuInstitucion)
 								<li>{!! link_to_route('calendario.index', $item->nombre_item_menu) !!}</li>
 							@endif
+							<li>{!! link_to_route('terminos', 'Términos de uso') !!}</li>
+							<li>{!! link_to_route('privacidad', 'Políticas de privacidad') !!}</li>
 						</ul>
 					</nav>
 				</div>
