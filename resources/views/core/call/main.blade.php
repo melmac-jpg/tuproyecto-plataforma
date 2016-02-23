@@ -626,7 +626,7 @@
 				<ul class="inline-list-grid align-top no-bullet">
 					<li class="has-image">
 						<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) ) %>" title="<%- nombre_proyecto %>">
-							<img src="<%- imagen_proyecto ? imagen_proyecto : window._tp.thumbs.avatar() %>" alt="<%- nombre_proyecto %>" class="size45">
+							<img src="<%- imagen_proyecto ? imagen_proyecto : window._tp.thumbs.global() %>" alt="<%- nombre_proyecto %>" class="size45">
 						</a>
 					</li>
 					<li>

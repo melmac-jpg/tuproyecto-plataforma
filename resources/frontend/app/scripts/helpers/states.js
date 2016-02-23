@@ -28,6 +28,9 @@ window._tp = {
     thumbs: {
         'avatar': function () {
             return 'http://static.tuproyecto.com/images/svg/no-user-image.svg';
+        },
+        'global': function () {
+            return 'http://static.tuproyecto.com/images/svg/no-image.svg';
         }
     },
 

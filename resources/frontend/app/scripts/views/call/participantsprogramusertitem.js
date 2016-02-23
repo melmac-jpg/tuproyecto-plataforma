@@ -55,23 +55,19 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) )
-
-            this.$containerMore = this.$('.container-more');
-            this.buttonsConnect = this.$('#buttons-connect-friendship');
             
-            this.userNetworkModel.set({'seg_codigo_usuario': this.model.get('srcparams'), 'nickname_usuario': this.model.get('nickname_usuario'), 'state_friendship' : this.model.get('state_friendship'), 'owner': true });
-
-            this.buttonsFriendly = new app.UserButtonsFriendlyView({
-                el: this.buttonsConnect,
-                model: this.userNetworkModel,
-                parameters: {
-                    'type_action': '',
-                    'userprofile': this.model.get('seg_codigo_usuario')
-                }
-            });
-            
-            // link show more
-            window.Misc.showMore({'container': this.$containerMore, 'maxlen': 300});
+            if( window.Misc.checkSession(false)) {
+                this.buttonsConnect = this.$('#buttons-connect-friendship');
+    
+                this.userNetworkModel.set({'seg_codigo_usuario': this.model.get('srcparams'), 'nickname_usuario': this.model.get('nickname_usuario'), 'state_friendship' : this.model.get('state_friendship'), 'owner': true });
+                this.buttonsFriendly = new app.UserButtonsFriendlyView({
+                    el: this.buttonsConnect,
+                    model: this.userNetworkModel,
+                    parameters: {
+                        'type_action': ''
+                    }
+                });
+            }
 
             return this;
         },
