@@ -5,7 +5,7 @@
 {{-- ------------------ MarketPlace Templates JS -------------------- --}}
 	<script type="text/template" id="marketplace-sidemenu-filter-tpl">
 		<a href="#" class="hide-fx-left-btn on">
-			<span class="title-side-nav text-sm">Filtrar Por...</span>
+			<span class="title-side-nav text-sm">Filtrar productos</span>
 			<i class="side-nav-arrow"></i>
 		</a>
 		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}

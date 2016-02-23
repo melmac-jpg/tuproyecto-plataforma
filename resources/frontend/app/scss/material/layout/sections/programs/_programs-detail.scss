@@ -2,4 +2,164 @@
 // --------------------------
 %programs-detail {
 
+	#content-program-detail {
+
+		// top program detail
+		.top-program-detail {
+			background-color: $color-main-wrap-alt;
+
+			#content-img-call {
+				margin: {
+					bottom: rem-calc(20);
+				}
+
+				.program-main-image {
+					position: relative;
+					width: 100%;
+					height: rem-calc(480);
+					margin: 0px;
+					overflow: hidden;
+
+					&:before {
+						content: '';
+						position: absolute;
+						width: 100%;
+						height: 100%;
+						z-index: 1;
+					}
+
+					img {
+						width: 100%;
+						height: auto;
+						min-height: 100%;
+					}
+				}
+			}
+
+			.program-schedule {
+				margin: {
+					top: rem-calc(20);
+				}
+			}
+		}
+
+		// program shedule
+		.program-schedule {
+			padding: rem-calc(0 30);
+
+			ul.list-program-stages {
+				margin: 0;
+				padding: 0;
+
+				> li {
+					padding: 0;
+
+					.item-program-stage {
+						position: relative;
+						width: 100;
+						height: 100%;
+						padding: rem-calc(25 0);
+						text-align: center;
+
+						&:hover {
+							background-color: $color-main-wrap-alt;
+						}
+
+						.progress-stage {
+							position: relative;
+							padding: 0;
+							width: 100%;
+							height: 1px;
+							background-color: $oil;
+							margin: rem-calc(15 0);
+							border: none;
+
+							&:before {
+								content: '';
+								position: absolute;
+								top: 50%;
+								left: 50%;
+								margin: {
+									top: rem-calc(-4);
+									left: rem-calc(-4);
+								}
+								@include icon-circle(
+									$font-size: rem-calc(0),
+									$padding: rem-calc(4),
+									$color: $white,
+									$bgcolor: $base,
+									$colors-custom: false,
+									$sizes-custom: false,
+									$has-transition: true
+								);
+								@extend %font-mdi;
+							}
+
+							.meter-progress-stage {
+								width: 0px;
+								background-color: $sky-blue;
+							}
+						}
+
+						> label {
+							color: $base;
+							font: {
+								size: rem-calc(17);
+								weight: $font-weight-bold;
+							}
+						}
+
+						.date-program {
+							font: {
+								size: rem-calc(13);
+							}
+							color: $base;
+						}
+
+						&.finalized {
+
+							> label {
+								color: $sky-blue;
+							}
+
+							.progress-stage {
+
+								&:before {
+									content: mdi('check');
+									margin: {
+										top: rem-calc(-7);
+										left: rem-calc(-7);
+									}
+									@include icon-circle(
+										$font-size: rem-calc(10),
+										$padding: rem-calc(2),
+										$color: $white,
+										$bgcolor: $sky-blue,
+										$has-transition: true
+									);
+								}
+
+								.meter-progress-stage {
+									width: 100%;
+								}
+							}
+
+							.date-program {
+								color: $steel;
+							}
+						}
+					}
+
+					.description-stage {
+						height: 100%;
+						max-height: rem-calc(300);
+					}
+				}
+			}
+		}
+
+		// content main of program
+		.main-program-detail {
+		}
+	}
 }

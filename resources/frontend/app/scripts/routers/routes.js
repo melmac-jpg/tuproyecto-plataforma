@@ -535,9 +535,6 @@ app || (app = {});
         */
         getProject: function (project, tab) {
 
-
-            tab || (tab = 'productos');
-
             this.projectModel.idAttribute = 'url_proyecto';
             this.projectModel.set({'url_proyecto': project},{'silent':true});
 
@@ -546,6 +543,7 @@ app || (app = {});
                 this.projectView.undelegateEvents();
             }
 
+            tab || (tab = 'productos');
             this.projectView = new app.ProjectView({ 
                 model: this.projectModel, 
                 parameters: { tab: tab }

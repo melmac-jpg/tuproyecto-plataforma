@@ -16,17 +16,18 @@ app || (app = {});
         templateTopDetail: _.template( ($('#info-basic-project-tpl').html() || '') ),
         templateLocation: _.template( ($('#info-location-project-tpl').html() || '') ),
         events: {
-            // 'submit #form-comment-project': 'onStore',
             'click .program-shared-list .show-user-likes': 'onShowUserLikes',
+            'click .get-product-project': 'onGetProduct',
+            'click .get-program-project': 'onGetProgram'
+            // 'submit #form-comment-project': 'onStore',
             // 'click #business-submenu-filter a.linkto-businessmodel': 'onChangeBusiness',
             // 'change select#codigo_modelo_negocio': 'onChangeBusiness',
             // 'click .detail-edit-project': 'onShowEditProject',
-            'click .get-product-project': 'onGetProduct',
-            'click .get-program-project': 'onGetProgram'
         },
         parameters: {
-            tab: 'producto'
+            tab: 'productos'
         },
+        isDefault: true,
 
         /**
         * Constructor Method
@@ -81,6 +82,9 @@ app || (app = {});
         */
         render: function() {
 
+
+            console.log( this.$el );
+
             var attributes = this.model.toJSON();
 
             attributes.tab = this.parameters.tab;
@@ -110,7 +114,7 @@ app || (app = {});
             this.wysiwygTrigger();
 
             // reference to views
-                this.referenceViews();
+            this.referenceViews();
         },
 
         /**
@@ -293,7 +297,7 @@ app || (app = {});
             if(!this.isDefault){
                 app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_proyecto'), tab: 'convocatorias'}), {trigger: false} );
             }
-
+ 
             this.parameters.tab = 'convocatorias';
             
         },
@@ -311,8 +315,6 @@ app || (app = {});
         * response of the server
         */
         responseServer: function ( model, resp, opts ) {
-
-            console.log( 'entro al reponser' );
             window.Misc.removeSpinner({
                 'wrap': this.$el,
                 'direct': true

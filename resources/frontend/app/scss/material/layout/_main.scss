@@ -175,7 +175,6 @@
 */
 .wrapper-signin {
 	@extend %login-main !optional;
-
 	@extend %login-form !optional;
 	@extend %register-form !optional;
 	@extend %terms-form !optional;
@@ -185,8 +184,4 @@
 	@extend %remind-form !optional;
 	@extend %reset-form !optional;
 	@extend %deactivation-account-form !optional;
-}
-
-#content-img-call{
-	background-color: $white;
 }

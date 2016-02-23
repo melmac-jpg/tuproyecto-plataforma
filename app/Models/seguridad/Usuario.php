@@ -370,18 +370,6 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		}
 	}
 
-	public static function prepareAcl()
-	{
-		// if(!Cache::has('actions' . Auth::user()->id)) {
-  //           foreach (Auth::user()->perfil->acoes as $acao) {
-  //               $actions[] = $acao->metodo;
-  //           }
-  //           Cache::put('actions' . Auth::user()->id, $actions, 120);
-  //       }
-		// var_dump('Hola mundo');
-		// die();
-	}
-
 	/**
 	 * Build User.
 	*/

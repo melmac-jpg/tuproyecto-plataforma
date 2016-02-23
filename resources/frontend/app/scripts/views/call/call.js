@@ -80,7 +80,7 @@ app || (app = {});
                 $(document).foundation('dropdown', 'reflow');
             }
 
-            // Change modal title 
+            // Change modal title
             this.$modalBase.find('.inner-title-modal').html( this.$('#link-join-call').attr('area-title') );
             this.$modalBaseMaterial.find('.content-modal').addClass('scroll-user-likes');
 
@@ -89,7 +89,7 @@ app || (app = {});
 
             return this;
         },
-        
+
         /**
         * Load spinner on the request
         */
@@ -131,14 +131,14 @@ app || (app = {});
         * show participants Program
         */
         onShowParticipantsProgram: function (e) {
-           
+
             e.preventDefault();
 
             var _this = this,
                 typeApply = this.model.get('codigo_orientacion_convocatoria'),
                 stuffToDo = {
                     1 : function() {
-                        
+
                         if ( _this.participantsProgramProjectListView instanceof Backbone.View ){
                             _this.participantsProgramProjectListView.stopListening();
                             _this.participantsProgramProjectListView.undelegateEvents();
@@ -242,7 +242,7 @@ app || (app = {});
         */
         onShowEditProject: function (e) {
             e.preventDefault();
-            
+
             this.projectModel = new app.ProjectModel();
             this.projectModel.set({'url_proyecto': $(e.target).data('project')}, {'silent':true});
 
@@ -273,9 +273,8 @@ app || (app = {});
                 }
             });
 
-            // likes
-            if( window.Misc.checkSession(false) ) {
-                //to render like link for post
+            if( this.model.get('tipo_convocatoria') === window._tp.typeProgram.internal) {
+                // likes
                 this.likeLinkView = new window.app.LikeView({
                     el: this.$likeLink,
                     collection: this.likeList,

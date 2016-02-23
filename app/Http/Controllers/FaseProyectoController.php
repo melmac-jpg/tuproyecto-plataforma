@@ -19,7 +19,7 @@ class FaseProyectoController extends Controller {
      */
     public function __construct()
     {
-        $this->middleware('auth');
+        $this->middleware('auth', ['except' => ['index']]);
     }
 
 	/**
@@ -35,7 +35,7 @@ class FaseProyectoController extends Controller {
                 if(!$program instanceof Convocatoria) {
                     abort(404);
                 }
-                return Response::json(Fase::getParticipantsProgram($program));
+                return Response::json(RegistroFase::getParticipants($program));
             }
         }
         App::abort(404);

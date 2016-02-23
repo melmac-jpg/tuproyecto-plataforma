@@ -100,8 +100,8 @@ class Like extends Model {
 		$object->hora_like = $like->hora_like;
 
 		// Validate like session user
-		$object->auth_like = Auth::user()->codigo_usuario == $like->codigo_usuario ? true : false;
-		$object->value_txt = Auth::user()->codigo_usuario == $like->codigo_usuario ? Lang::get('like.unlike') : Lang::get('like.like');
+		$object->auth_like = Auth::check() ? (Auth::user()->codigo_usuario == $like->codigo_usuario ? true : false) : false;
+		$object->value_txt = Auth::check() ? (Auth::user()->codigo_usuario == $like->codigo_usuario ? Lang::get('like.unlike') : Lang::get('like.like')) : '';
 
 		// User like data
 		$object->nickname_usuario = $like->nickname_usuario;

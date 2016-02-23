@@ -5,7 +5,7 @@
 	{{-- template menu aside filter --}}
 	<script type="text/template" id="programs-sidemenu-filter-tpl">
 		<a href="#" class="hide-fx-left-btn on">
-			<span class="title-side-nav text-sm">Filtrar Por...</span>
+			<span class="title-side-nav text-sm">Filtrar convocatorias</span>
 			<i class="side-nav-arrow"></i>
 		</a>
 		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-programs'))  !!}
@@ -15,7 +15,6 @@
 					<input type="radio" name="type" id="type-all" value="" class="check-filter filter-radio"  <%- type == '' ? 'checked' : '' %>>
 					<label for="type-all">{{ Lang::choice('app.all', 0) }}</label>
 				</li>
-				<li><span class="title-side-nav text-sm">Filtrar por tipo de convocatoria</span></li>
 				<li>
 					<input type="radio" name="type" id="type-internal" value="1" class="check-filter filter-radio" <%- type == '1' ? 'checked' : '' %> >
 					<label for="type-internal">{{ Lang::choice('app.internal', 0) }}</label>
@@ -29,63 +28,316 @@
 	</script>
 	{{-- template detail view call --}}
 	<script type="text/template" id="call-detail-tpl">
-
 		<div id="content-program-detail">
 
 			<hr class="no-margin">
 			<div class="top-program-detail">
 				<div id="content-img-call">
-					<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
+					<div class="row">
+						<div class="small-12 columns">
+							<figure class="program-main-image">
+								<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
+							</figure>
+						</div>
+					</div>
 				</div>
 
 				<div class="row">
 					<div class="small-12 columns">
 						{{-- <h2 id="title-call-main" class="title-course-main bold-header h-hollow-bottom"><%- nombre_convocatoria %></h2> --}}
-
-						@if ( Auth::check() )
-							<div class="row">
-								<div class="tablet-4 columns">
-									<ul class="left social-box-icons">
-										<li>
-											<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
-												<li>
-													<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-												</li>
-											</ul>
-											<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
-												<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
-												<span class="data-count-likes text-md"><%- contador_like %></span>
-											</a>
-										</li>
-									</ul>
-								</div>
-								<div class="tablet-8 columns">
-									<ul class="right social-box-icons">
-										<li>
-											<a href="#" class="button xtiny radius btn-shadow btn-resetc show-participants-program" title="Participantes">
-												<i class="mdi mdi-account-multiple mdi-24 icon-btn"></i>
-												<span class="text-md"><%- contador_inscritos %></span>
-												<span class="text-md">Participantes Inscritos</span>
-											</a>
-										</li>
-									</ul>
+						<div class="row">
+							<div class="tablet-2 columns">
+								<ul class="left social-box-icons">
+									<li>
+										<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+											<li>
+												<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+											</li>
+										</ul>
+										<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
+											<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
+											<span class="data-count-likes text-md"><%- contador_like %></span>
+										</a>
+									</li>
+								</ul>
+							</div>
+							<div class="tablet-10 columns">
+								<div class="row">
+									<div class="tablet-6 columns">
+										<ul class="right inline-list-grid align-top">
+											<li class="has-image">
+												<i class="mdi mdi-bullhorn mdi-48"></i>
+											</li>
+											<li>
+												<span class="dark-text bold-text">Convocatoria abierta</span>
+												<br>
+												<span class="text-md gray-base-text">Esta convocatoria se cierra en:</span>
+											</li>
+											<li class="no-warp">
+												<ul class="format-countdown inline-list-items">
+													<li>
+														<span class="heavy-text text-bg">06</span>
+														<span class="text-sm light-text">días</span>
+													</li>
+													<li><span class="text-bg heavy-text light-text">:</span></li>
+													<li>
+														<span class="heavy-text text-bg">05</span>
+														<span class="text-sm light-text">hor</span>
+													</li>
+													<li><span class="text-bg heavy-text light-text">:</span></li>
+													<li>
+														<span class="heavy-text text-bg">23</span>
+														<span class="text-sm light-text">min</span>
+													</li>
+													<li><span class="text-bg heavy-text light-text">:</span></li>
+													<li>
+														<span class="heavy-text text-bg">56</span>
+														<span class="text-sm light-text">seg</span>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</div>
+									<div class="tablet-6 columns text-right">
+										<div class="row">
+											<div class="small-7 columns">
+												<a href="#" class="button white-skyblue xtiny expand radius btn-shadow btn-resetc show-participants-program" title="Participantes">
+													<i class="mdi mdi-account-multiple mdi-30 icon-btn"></i>
+													<span class="text-xlg bold-text gray-base-text"><%- contador_inscritos %></span>
+													<span class="text-xsm thin-text">Participantes Inscritos</span>
+												</a>
+											</div>
+											<div class="small-5 columns">
+												<a href="#" class="button sky-blue xmedium expand radius btn-shadow">Participar</a>
+											</div>
+										</div>
+									</div>
 								</div>
 							</div>
-						@endif
+						</div>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="small-12 columns">
+						<div id="content-stages-call" class="program-schedule panel-content">
+                            <ul class="list-program-stages inline-list-grid">
+                                <% _.each(fases, function(fase, index) { %>
+                                    <li style="width: <%- 100 / fases.length %>%">
+										<div id="drop-stage-<%- index %>" data-dropdown-content class="md-dropdown radius content" aria-hidden="true">
+											<div class="scroll-general-v">
+												<h5 class="dark-text"><%- fase.nombre_fase %></h5>
+												<div class="text-sm description-stage"><%= fase.descripcion_fase %></div>
+											</div>
+										</div>
+										<% var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment()) %>
+                                        <div class="item-program-stage <%- (diffStage < 0) ? 'finalized' : '' %>" data-dropdown="drop-stage-<%- index %>" aria-controls="drop-stage-<%- index %>" aria-expanded="false" data-options="is_hover:true;align:top">
+                                            <label class="label single text-lg"><%- fase.nombre_fase %></label>
+                                            <div class="progress progress-stage">
+                                            	<span class="meter meter-progress-stage"></span>
+                                            </div>
+                                            <span class="date-program">Cierra el <%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('D [de] MMMM') %><br><span><%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('YYYY') %></span></span>
+                                        </div>
+                                    </li>
+                                <% }); %>
+                            </ul>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="main-program-detail">
+				<div class="row">
+					<div class="small-12 columns">
+						<div id="call-submenu-filter">
+							<ul class="tabs-sub-nav tabs tabs-route" data-tab >
+								<li class="tab-title<%- requirements.success !== false ? ' active' : '' %>">
+									<a href="#content-description-call" title="Descripción" class="linkto- inst-color">Descripción</a>
+								</li>
+								<li class="tab-title">
+									<a href="#content-discussion-call" title="Discusiones" class="linkto- inst-color">Discusiones</a>
+								</li>
+								<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
+									<li class="tab-title">
+										<a href="#content-terms-call" title="Términos" class="linkto- inst-color">Términos</a>
+									</li>
+								<% } %>
+								<% if (!_.isUndefined(politicas_convocatoria) && !_.isNull(politicas_convocatoria)) { %>
+									<li class="tab-title">
+										<a href="#content-policies-call" title="Términos" class="linkto- inst-color">Políticas</a>
+									</li>
+								<% } %>
+
+								@if (Auth::check())
+									<% if(registered){%>
+										<li class="tab-title @if (Auth::check()) <%- !requirements.success ? ' active' : '' %> @endif">
+											<a href="#content-requirements-call" title="Requisitos" class="linkto- inst-color">Requisitos</a>
+										</li>
+									<% } %>
+								@endif
+
+								<% if(documentos.length) { %>
+									<li class="tab-title">
+										<a href="#content-documents-call" title="Documentos" class="linkto- inst-color">Documentos</a>
+									</li>
+								<% } %>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="small-12 columns">
+						<div class="tabs-content">
+							<div class="content<%- requirements.success !== false ? ' active' : '' %>" id="content-description-call">
+								<div class="call-content-inner">
+									<h3 class="title-course-main bold-header h-hollow-bottom">Descripción de la convocatoria</h3>
+									<%= descripcion_convocatoria %>
+								</div>
+							</div>
+							</br></br>
+							<div class="content" id="content-discussion-call">
+								<div class="row">
+									<div class="small-6 columns">
+										<div class="panel-info with-title">
+											<div id="user-basic-container" class="editable-item clearfix">
+												<h5 class="title-panel text-left">
+													<i class="mdi mdi-help-circle mdi-36">
+													<span class="dark-text bold-text text-md">Preguntas Frecuentes (FAQs)</span>
+													</i>
+												</h5>
+											</div>
+											<div class="content" id="faq-programs">
+												@include('public.noresults', ['message' => 'No hay preguntas frecuentes'])
+												<ul id="program-faq-wrap" class="list-separator list-ordering light-text no-bullet">
+													{{-- Render Attachments template --}}
+												</ul>
+											</div>
+										</div>
+									</div>
+									<div class="small-6 columns">
+										<div class="product-img-main">
+											<section id="mentoring-wrapper">
+												<section id="mentoring-content" class="mentoring-content">
+													<div id="container-sections-mentoring">
+														<div class="content active" id="wrapper-posts-discussion">
+															{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-program') ) !!}
+																<div class="textarea-post-discussion clearfix">
+																	<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
+																	<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+																	<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+																</div>
+																<input type="hidden" name="codigo_convocatoria" value="<%= codigo_convocatoria %>" />
+															{!! Form::close() !!}
+															@include('public.noresults', ['message' => 'No hay discusiones'])
+															<section id="discussion-posts-wrap" class="">
+																{{-- Render Tasks template --}}
+															</section>
+														</div>
+													</div>
+												</<section>
+											</section>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
+								<div class="content" id="content-terms-call">
+									<div class="call-content-inner">
+										<h3 class="title-course-main bold-header h-hollow-bottom">Términos de la convocatoria</h3>
+										<%= terminos_convocatoria %>
+									</div>
+								</div>
+							<% }%>
+
+							<% if (!_.isUndefined(politicas_convocatoria) && !_.isNull(politicas_convocatoria)) { %>
+								<div class="content" id="content-policies-call">
+									<div class="call-content-inner">
+										<h3 class="title-course-main bold-header h-hollow-bottom">Políticas de la convocatoria</h3>
+										<%= politicas_convocatoria %>
+									</div>
+								</div>
+							<% }%>
+
+							@if (Auth::check())
+								<% if(registered){%>
+									<div class="content @if (Auth::check()) <%- !requirements.success ? ' active' : '' %> @endif" id="content-requirements-call">
+										<div class="call-content-inner">
+											<h3 class="title-course-main bold-header h-hollow-bottom">Requisitos de la convocatoria</h3>
+											<ul class="list-requirements-call">
+												<% _.each(requirements.data, function(requirement) { %>
+													<li>
+														<% if( requirement.success ) { %>
+															<i class="fa fa-check-square check-succes"></i>
+														<% }else{ %>
+															<span class="fa-stack fa-lg check-error">
+																<i class="fa fa fa-square fa-stack-2x"></i>
+																<i class="fa fa-times fa-stack-1x fa-inverse"></i>
+															</span>
+														<% } %>
+
+														<a href="<%- requirement.redirect ? requirement.redirect : '#' %>" class="<%- requirement.success ? 'disabled' : '' %> <%- requirement.class ? requirement.class : '' %>" <% if(requirement.data){ %>data-project="<%- requirement.data %>"<% } %> target="_blank"><%- requirement.name %>
+															<% if( !requirement.success ){ %>
+																<span class="sub-text">(Completar)</span>
+															<% } %>
+														</a>
+
+														<% if( !requirement.success ){ %>
+															<ul class="sub-list-content">
+																<% if( _.isObject(requirement.msg) ){ %>
+																	<% _.each(requirement.msg, function (field) { %>
+
+																	<li><%- field[0] %></li>
+
+																	<% }); %>
+																<% }else{ %>
+
+																	<li><%- requirement.msg %></li>
+
+																<% } %>
+															</ul>
+														<% } %>
+													</li>
+												<% }); %>
+											</ul>
+										</div>
+									</div>
+								<% }%>
+							@endif
+
+							<% if(documentos.length) { %>
+								<div class="content" id="content-documents-call">
+									<div class="call-content-inner">
+										<h3 class="title-course-main bold-header h-hollow-bottom">Documentos de la convocatoria</h3>
+										<ul class="list-content-tabs">
+											<% _.each(documentos, function(documento) { %>
+												<li>
+													<div class="item-content-tabs">
+														<a href="<%- documento.direccion_adjunto %>" title="<%- documento.nombre_adjunto %>" target="_blank">
+															<%- documento.nombre_adjunto %>
+														</a>
+													</div>
+												</li>
+											<% }); %>
+										</ul>
+									</div>
+								</div>
+							<% } %>
+						</div>
 					</div>
 				</div>
 			</div>
 		</div>
 
-		<br />
-		<div class="row">
+		{{-- <div class="row">
 			@if (Auth::check())
 				<div class="small-12 columns text-center">
 					<% if( (!registered || codigo_orientacion_convocatoria != 2) && opened ){ %>
 						<a href="#" title="" id="link-join-call" class="button small" area-title="¡Participa en esta convocatoria!">Participar en esta convocatoria</a>
 					<% } %>
 
-					<% if(registered){%>
+					<% if(registered){ %>
 						<div data-alert class="notice-box-tp text-center <%- requirements.success ? 'success' : 'warning' %>">
 							<span>
 								<% if( requirements.success ) {%>
@@ -104,188 +356,9 @@
 					<% } %>
 				</div>
 			@endif
-		</div>
+		</div> --}}
 
-		<div class="row">
-			<div class="small-12 columns">
-				<div id="call-submenu-filter">
-					<ul class="tabs-sub-nav tabs tabs-route" data-tab >
-						<li class="tab-title<%- requirements.success !== false ? ' active' : '' %>">
-							<a href="#content-description-call" title="Descripción" class="linkto- inst-color">Descripción</a>
-						</li>
-						<li class="tab-title">
-							<a href="#content-discussion-call" title="Discusiones" class="linkto- inst-color">Discusiones</a>
-						</li>
-						<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
-							<li class="tab-title">
-								<a href="#content-terms-call" title="Términos" class="linkto- inst-color">Términos</a>
-							</li>
-						<% } %>
-						<% if (!_.isUndefined(politicas_convocatoria) && !_.isNull(politicas_convocatoria)) { %>
-							<li class="tab-title">
-								<a href="#content-policies-call" title="Términos" class="linkto- inst-color">Políticas</a>
-							</li>
-						<% } %>
 
-						@if (Auth::check())
-							<% if(registered){%>
-								<li class="tab-title @if (Auth::check()) <%- !requirements.success ? ' active' : '' %> @endif">
-									<a href="#content-requirements-call" title="Requisitos" class="linkto- inst-color">Requisitos</a>
-								</li>
-							<% } %>
-						@endif
-
-						<% if(documentos.length) { %>
-							<li class="tab-title">
-								<a href="#content-documents-call" title="Documentos" class="linkto- inst-color">Documentos</a>
-							</li>
-						<% } %>
-					</ul>
-				</div>
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-12 columns">
-				<div class="tabs-content">
-					<div class="content<%- requirements.success !== false ? ' active' : '' %>" id="content-description-call">
-						<div class="call-content-inner">
-							<h3 class="title-course-main bold-header h-hollow-bottom">Descripción de la convocatoria</h3>
-							<%= descripcion_convocatoria %>
-						</div>
-					</div>
-					</br></br>
-					<div class="content" id="content-discussion-call">
-						<div class="row">
-							<div class="small-6 columns">
-								<div class="panel-info with-title">
-									<div id="user-basic-container" class="editable-item clearfix">
-										<h5 class="title-panel text-left">
-											<i class="mdi mdi-help-circle mdi-36">
-											<span class="dark-text bold-text text-md">Preguntas Frecuentes (FAQs)</span>
-											</i>
-										</h5>
-									</div>
-									<div class="content" id="faq-programs">
-										@include('public.noresults', ['message' => 'No hay preguntas frecuentes'])
-										<ul id="program-faq-wrap" class="list-separator list-ordering light-text no-bullet">
-											{{-- Render Attachments template --}}
-										</ul>
-									</div>
-								</div>
-							</div>
-							<div class="small-6 columns">
-								<div class="product-img-main">
-									<section id="mentoring-wrapper">
-										<section id="mentoring-content" class="mentoring-content">
-											<div id="container-sections-mentoring">
-												<div class="content active" id="wrapper-posts-discussion">
-													{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-program') ) !!}
-														<div class="textarea-post-discussion clearfix">
-															<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
-															<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
-															<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-														</div>
-														<input type="hidden" name="codigo_convocatoria" value="<%= codigo_convocatoria %>" />
-													{!! Form::close() !!}
-													@include('public.noresults', ['message' => 'No hay discusiones'])
-													<section id="discussion-posts-wrap" class="">
-														{{-- Render Tasks template --}}
-													</section>
-												</div>
-											</div>
-										</<section>
-									</section>
-								</div>
-							</div>
-						</div>
-					</div>
-
-					<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
-						<div class="content" id="content-terms-call">
-							<div class="call-content-inner">
-								<h3 class="title-course-main bold-header h-hollow-bottom">Términos de la convocatoria</h3>
-								<%= terminos_convocatoria %>
-							</div>
-						</div>
-					<% }%>
-
-					<% if (!_.isUndefined(politicas_convocatoria) && !_.isNull(politicas_convocatoria)) { %>
-						<div class="content" id="content-policies-call">
-							<div class="call-content-inner">
-								<h3 class="title-course-main bold-header h-hollow-bottom">Políticas de la convocatoria</h3>
-								<%= politicas_convocatoria %>
-							</div>
-						</div>
-					<% }%>
-
-					@if (Auth::check())
-						<% if(registered){%>
-							<div class="content @if (Auth::check()) <%- !requirements.success ? ' active' : '' %> @endif" id="content-requirements-call">
-								<div class="call-content-inner">
-									<h3 class="title-course-main bold-header h-hollow-bottom">Requisitos de la convocatoria</h3>
-									<ul class="list-requirements-call">
-										<% _.each(requirements.data, function(requirement) { %>
-											<li>
-												<% if( requirement.success ) { %>
-													<i class="fa fa-check-square check-succes"></i>
-												<% }else{ %>
-													<span class="fa-stack fa-lg check-error">
-														<i class="fa fa fa-square fa-stack-2x"></i>
-														<i class="fa fa-times fa-stack-1x fa-inverse"></i>
-													</span>
-												<% } %>
-
-												<a href="<%- requirement.redirect ? requirement.redirect : '#' %>" class="<%- requirement.success ? 'disabled' : '' %> <%- requirement.class ? requirement.class : '' %>" <% if(requirement.data){ %>data-project="<%- requirement.data %>"<% } %> target="_blank"><%- requirement.name %>
-													<% if( !requirement.success ){ %>
-														<span class="sub-text">(Completar)</span>
-													<% } %>
-												</a>
-
-												<% if( !requirement.success ){ %>
-													<ul class="sub-list-content">
-														<% if( _.isObject(requirement.msg) ){ %>
-															<% _.each(requirement.msg, function (field) { %>
-
-															<li><%- field[0] %></li>
-
-															<% }); %>
-														<% }else{ %>
-
-															<li><%- requirement.msg %></li>
-
-														<% } %>
-													</ul>
-												<% } %>
-											</li>
-										<% }); %>
-									</ul>
-								</div>
-							</div>
-						<% }%>
-					@endif
-
-					<% if(documentos.length) { %>
-						<div class="content" id="content-documents-call">
-							<div class="call-content-inner">
-								<h3 class="title-course-main bold-header h-hollow-bottom">Documentos de la convocatoria</h3>
-								<ul class="list-content-tabs">
-									<% _.each(documentos, function(documento) { %>
-										<li>
-											<div class="item-content-tabs">
-												<a href="<%- documento.direccion_adjunto %>" title="<%- documento.nombre_adjunto %>" target="_blank">
-													<%- documento.nombre_adjunto %>
-												</a>
-											</div>
-										</li>
-									<% }); %>
-								</ul>
-							</div>
-						</div>
-					<% } %>
-				</div>
-			</div>
-		</div>
 	</script>
 
 	{{-- template call list --}}
@@ -303,13 +376,14 @@
 			</div>
 		</div>
 	</script>
+
 	{{-- template item call list --}}
 	<script type="text/template" id="item-call-list-tpl">
 		<div class="item-wrap-list">
 			<div class="row collapse col-equal-height">
 				<div class="mobile-3 columns">
 					<div class="top-item-list no-border">
-						<% if(tipo_convocatoria === 2) { %>
+						<% if(tipo_convocatoria === window._tp.typeProgram.external) { %>
 							<a href="<%- url_externa_convocatoria %>" title="<%- nombre_convocatoria %>" target="_blank" class="item-thumb">
 								<img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
 							</a>
@@ -331,117 +405,44 @@
 							</span>
 						</span>
 
-						<div class="bottom-item-list">
-							<ul class="inline-list-grid align-center">
-								<li>
-									<ul class="social-box-icons">
-										<li>
-											<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
-												<i class="mdi mdi-thumb-up-outline sky-blue mdi-18 icon-btn"></i>
-											</a>
-										</li>
-										<li><span class="text-xmd gray-light-text">&bull;</span></li>
-										<li>
-											<span class="text-xmd light-text">A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-										</li>
-										<li><span class="text-xmd gray-light-text">&bull;</span></li>
-										<li>
-											<span class="text-sm">
-												<span class="gray-light-text bold-text is-hovered">
-													<a href="#" class="show-participants-program-list" title="Participantes">
-														<i class="mdi mdi-account-multiple mdi-24 vtop secondary is-hovered"></i>
-														<span class="gray-light-text bold-text is-hovered"><%- contador_inscritos %> participantes </span>
-													</a>
+						<% if(tipo_convocatoria === window._tp.typeProgram.internal) { %>
+							<div class="bottom-item-list">
+								<ul class="inline-list-grid align-center">
+									<li>
+										<ul class="social-box-icons">
+											<li>
+												<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+													<i class="mdi mdi-thumb-up-outline sky-blue mdi-18 icon-btn"></i>
+												</a>
+											</li>
+											<li><span class="text-xmd gray-light-text">&bull;</span></li>
+											<li>
+												<span class="text-xmd light-text">A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+											</li>
+											<li><span class="text-xmd gray-light-text">&bull;</span></li>
+											<li>
+												<span class="text-sm">
+													<span class="gray-light-text bold-text is-hovered">
+														<a href="#" class="show-participants-program-list" title="Participantes">
+															<i class="mdi mdi-account-multiple mdi-24 vtop secondary is-hovered"></i>
+															<span class="gray-light-text bold-text is-hovered"><%- contador_inscritos %> participantes </span>
+														</a>
+													</span>
 												</span>
-											</span>
-										</li>
-
-									</ul>
-								</li>
-								<li class="text-right">
-									{{-- botones de participar en convocatoria --}}
-								</li>
-							</ul>
-						</div>
+											</li>
+										</ul>
+									</li>
+									<li class="text-right">
+										{{-- botones de participar en convocatoria --}}
+									</li>
+								</ul>
+							</div>
+						<% } %>
 					</div>
 				</div>
 			</div>
 		</div>
 	</script>
-
-	@if (Auth::check())
-		{{-- form apply to project --}}
-		<script type="text/template" id="call-apply-project-tpl">
-			{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) !!}
-				<div class="row">
-					<div class="small-12 medium-8 medium-centered columns">
-						{!! Form::select('codigo_proyecto', ['' => 'Selecciona un emprendimiento o una empresa'] + App\Proyecto::getProyectsUser(), '',
-							array(
-								'class' => 'chosen-select',
-								'required' => 'required',
-								'data-placeholder' => 'Selecciona un emprendimiento o una empresa.'
-							))
-						!!}
-					</div>
-				</div>
-
-				<div class="row">
-					<div class="small-12 medium-8 medium-centered columns">
-						{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
-					</div>
-				</div>
-
-				<br />
-				<div class="row">
-					<div class="small-12 columns text-center">
-						<span>Para participar en esta convocatoria debes elegir un emprendimiento o una empresa creados anteriormente. Si no has creado ninguno de los dos, puedes hacerlo aquí:</span>
-					</div>
-				</div>
-
-				<br />
-				<div class="row">
-					<div class="small-6 columns">
-						<a href="#" id="project" class="create-form">
-							<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
-								<i class="mdi mdi-clipboard-text"></i>
-							</span>
-							Crear emprendimiento
-						</a>
-					</div>
-					<div class="small-6 columns text-right">
-						<a href="#" id="company" class="create-form">
-							<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
-								<i class="mdi mdi-briefcase"></i>
-							</span>
-							Crear empresa
-						</a>
-					</div>
-				</div>
-			{!! Form::close() !!}
-		</script>
-
-		{{-- form apply to user --}}
-		<script type="text/template" id="call-apply-user-tpl">
-			{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-user')) !!}
-				<div class="row">
-					<div class="small-12 medium-10 medium-centered columns text-left terms-content">
-						<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
-						<label for="aceptacion_terminos" class="label-terms">
-							Acepto los términos y políticas para esta convocatoria
-						</label>
-						<small class="error">Para poder participar en esta convocatoria, debes aceptar los términos y políticas de la misma.</small>
-					</div>
-				</div>
-
-				<div class="row">
-					<div class="small-12 medium-8 medium-centered columns">
-						{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
-					</div>
-				</div>
-			{!! Form::close() !!}
-		</script>
-	@endif
-
 
 	{{-- post Discussion template --}}
 	<script type="text/template" id="discussion-program-item-tpl">
@@ -618,50 +619,151 @@
 		</br></br>
 	</script>
 
-	{{-- Template for Participants --}}
-	<script type="text/template" id="participant-program-item-tpl">
-		@if (Auth::check())
-			<div class="row collapse info-user-likes">
-				<div class="small-9 columns">
-					<ul class="inline-list-grid filter-result-user-card align-top no-bullet">
-						<li class="has-image">
-							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
-							</a>
-						</li>
-						<li>
-							<ul class="no-bullet">
-								<li>
-									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
-										<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
+		{{-- Template for projects participants --}}
+	<script type="text/template" id="participant-projects-program-item-tpl">
+		<div class="row collapse">
+			<div class="small-12 columns">
+				<ul class="inline-list-grid align-top no-bullet">
+					<li class="has-image">
+						<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) ) %>" title="<%- nombre_proyecto %>">
+							<img src="<%- imagen_proyecto ? imagen_proyecto : window._tp.thumbs.global() %>" alt="<%- nombre_proyecto %>" class="size45">
+						</a>
+					</li>
+					<li>
+						<ul class="no-bullet">
+							<li>
+								<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': url_proyecto }) ) %>" title="<%- nombre_proyecto %>" class="text-md">
+									<%- nombre_proyecto %>
+								</a>
+							</li>
+							<li>
+								<span class="light-text text-sm">
+									<%- nombre_clase_emprendimiento %>
+								</span>
+								<span class="light-text text-sm">
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
 									</a>
-								</li>
-								<li>
-									<span class="light-text text-sm">
-										<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-											<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
-										<% } %>
-										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-										</a>
-									</span>
-								</li>
-								<li>
-									<span class="text-xsm "><%- profesion_usuario %></span>
-								<li>
-							</ul>
-						</li>
-					</ul>
-				</div>
-				<div class="small-3 columns">
-					<ul id="buttons-connect-friendship" class="stages-friendship-user right">
-						{{-- Render buttoms follows --}}
-					</ul>
-				</div>
+								</span>
+							</li>
+						</ul>
+					</li>
+				</ul>
 			</div>
-		@endif
+		</div>
 	</script>
 
-	<script type="text/template" id="user-confirm-contact-tpl">
-	<p>{{ Lang::get('user.contact.remove.confirm') }}</p>
+	{{-- Template for Participants --}}
+	<script type="text/template" id="participant-program-item-tpl">
+		<div class="row collapse info-user-likes">
+			<div class="small-9 columns">
+				<ul class="inline-list-grid filter-result-user-card align-top no-bullet">
+					<li class="has-image">
+						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
+						</a>
+					</li>
+					<li>
+						<ul class="no-bullet">
+							<li>
+								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
+									<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
+								</a>
+							</li>
+							<li>
+								<span class="light-text text-sm">
+									<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+										<span><%- nombre_ciudad %>, <%- nombre_pais %></span>&nbsp;<span class="vertical-separator">&VerticalSeparator;</span>
+									<% } %>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+									</a>
+								</span>
+							</li>
+							<li>
+								<span class="text-xsm "><%- profesion_usuario %></span>
+							<li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+			<div class="small-3 columns">
+				<ul id="buttons-connect-friendship" class="stages-friendship-user right">
+					{{-- Render buttoms follows --}}
+				</ul>
+			</div>
+		</div>
 	</script>
+
+	@if (Auth::check())
+		{{-- form apply to project --}}
+		<script type="text/template" id="call-apply-project-tpl">
+			{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) !!}
+				<div class="row">
+					<div class="small-12 medium-8 medium-centered columns">
+						{!! Form::select('codigo_proyecto', ['' => 'Selecciona un emprendimiento o una empresa'] + App\Proyecto::getProyectsUser(), '',
+							array(
+								'class' => 'chosen-select',
+								'required' => 'required',
+								'data-placeholder' => 'Selecciona un emprendimiento o una empresa.'
+							))
+						!!}
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="small-12 medium-8 medium-centered columns">
+						{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
+					</div>
+				</div>
+
+				<br />
+				<div class="row">
+					<div class="small-12 columns text-center">
+						<span>Para participar en esta convocatoria debes elegir un emprendimiento o una empresa creados anteriormente. Si no has creado ninguno de los dos, puedes hacerlo aquí:</span>
+					</div>
+				</div>
+
+				<br />
+				<div class="row">
+					<div class="small-6 columns">
+						<a href="#" id="project" class="create-form">
+							<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
+								<i class="mdi mdi-clipboard-text"></i>
+							</span>
+							Crear emprendimiento
+						</a>
+					</div>
+					<div class="small-6 columns text-right">
+						<a href="#" id="company" class="create-form">
+							<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
+								<i class="mdi mdi-briefcase"></i>
+							</span>
+							Crear empresa
+						</a>
+					</div>
+				</div>
+			{!! Form::close() !!}
+		</script>
+
+		{{-- form apply to user --}}
+		<script type="text/template" id="call-apply-user-tpl">
+			{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-user')) !!}
+				<div class="row">
+					<div class="small-12 medium-10 medium-centered columns text-left terms-content">
+						<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
+						<label for="aceptacion_terminos" class="label-terms">
+							Acepto los términos y políticas para esta convocatoria
+						</label>
+						<small class="error">Para poder participar en esta convocatoria, debes aceptar los términos y políticas de la misma.</small>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="small-12 medium-8 medium-centered columns">
+						{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
+					</div>
+				</div>
+			{!! Form::close() !!}
+		</script>
+	@endif
+
 @stop

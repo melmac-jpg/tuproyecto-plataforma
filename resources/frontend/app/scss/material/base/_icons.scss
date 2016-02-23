@@ -40,44 +40,44 @@
 .#{$mdi-css-prefix},
 	.#{$icon-css-prefix} {
 
-		// vertical position for icons
-		&.vtop {
-			vertical-align: top !important;
-		}
-		&.vcenter {
-			vertical-align: middle !important;
-		}
-		&.vbottom {
-			vertical-align: bottom !important;
-		}
-
-		// customize color for icons
-		&.light-purple-blue {
-			color: $light-purple-blue;
-		}
-		&.purple-blue {
-			color: $purple-blue;
-		}
-    &.sky-blue {
-      color: $sky-blue;
-    }
-    &.secondary {
-      color: scale-color($secondary-color, $lightness: -20%);
-    }
-    &.gray-light {
-    	color: $gray-light;
-    }
-
-    &.facebook {
-			color: $facebook-color
-    }
-    &.twitter {
-			color: $twitter-color;
-    }
-    &.linkedin {
-			color: $linkedin-color;
-    }
+	// vertical position for icons
+	&.vtop {
+		vertical-align: top !important;
 	}
+	&.vcenter {
+		vertical-align: middle !important;
+	}
+	&.vbottom {
+		vertical-align: bottom !important;
+	}
+
+	// customize color for icons
+	&.light-purple-blue {
+		color: $light-purple-blue;
+	}
+	&.purple-blue {
+		color: $purple-blue;
+	}
+  &.sky-blue {
+    color: $sky-blue;
+  }
+  &.secondary {
+    color: scale-color($secondary-color, $lightness: -20%);
+  }
+  &.gray-light {
+  	color: $gray-light;
+  }
+
+  &.facebook {
+		color: $facebook-color
+  }
+  &.twitter {
+		color: $twitter-color;
+  }
+  &.linkedin {
+		color: $linkedin-color;
+  }
+}
 
 // Icons font TuProyecto
 [data-icon]:before {

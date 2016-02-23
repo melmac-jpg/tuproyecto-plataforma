@@ -20,7 +20,7 @@ module.exports = function(grunt) {
 				beautify: true,
 				mangle: false
 				// mangle: {
-				// 	except: ['jQuery, Foundation', 'Backbone', '_', 'Route', 'tagsInput']
+				// 	except: ['moment']
 				// }
 			},
 			landing: {
@@ -41,8 +41,8 @@ module.exports = function(grunt) {
 							'./app/scripts/views/login/sociallogin.js',
 							'./app/scripts/routers/routeslanding.js',
 							'./app/scripts/initlanding.js'
-						],
-				}
+						]
+					}
 			},
 			app: {
 				files: {
@@ -479,20 +479,20 @@ module.exports = function(grunt) {
 					'../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
-			},
-			landing: {
-				options: {
-					loadPath: [
-						'./app/libs/foundation/scss',
-						'./app/libs/fontawesome/scss',
-						'./app/libs/slick.js/slick',
-						'./app/libs/'
-					],
-				},
-				files: {
-					'../../public/css/landing.css': './app/scss/landing.scss'
-				}
 			}
+			// landing: {
+			// 	options: {
+			// 		loadPath: [
+			// 			'./app/libs/foundation/scss',
+			// 			'./app/libs/fontawesome/scss',
+			// 			'./app/libs/slick.js/slick',
+			// 			'./app/libs/'
+			// 		],
+			// 	},
+			// 	files: {
+			// 		'../../public/css/landing.css': './app/scss/landing.scss'
+			// 	}
+			// }
 		},
 
 		//Minify css files
@@ -602,7 +602,8 @@ module.exports = function(grunt) {
 					'!./app/scss/site/_landing.scss',
 					'!./app/scss/site/_settingsland.scss',
 					'!./app/scss/institution_landing.scss',
-					'!./app/scss/landing.scss'
+					'!./app/scss/landing.scss',
+					'./Gruntfile.js'
 				],
 				tasks: ['sass:app'],
 				options: { livereload: true }

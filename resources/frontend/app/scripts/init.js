@@ -53,6 +53,24 @@ var app = app || {};
             this.initLightBox();
 
             $(window).stellar();
+
+
+            // redefine moment locale
+            var monthsShortDot = 'Ene._Feb._Mar._Abr._May._Jun._Jul._Ago._Sep._Oct._Nov._Dic.'.split('_'),
+                monthsShort = 'Ene_Feb_Mar_Abr_May_Jun_Jul_Ago_Sep_Oct_Nov_Dic'.split('_');
+
+            if( moment !== undefined && moment !== null ){
+                moment.locale('es', {
+                    months : 'Enero_Febrero_Marzo_Abril_Mayo_Junio_Julio_Agosto_Septiembre_Octubre_Noviembre_Diciembre'.split('_'),
+                    monthsShort : function (m, format) {
+                        if (/-MMM-/.test(format)) {
+                            return monthsShort[m.month()];
+                        } else {
+                            return monthsShortDot[m.month()];
+                        }
+                    },
+                });
+            }
         },
 
         /**

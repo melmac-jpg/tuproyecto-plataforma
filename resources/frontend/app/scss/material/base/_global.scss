@@ -719,7 +719,7 @@ ul.list-info-data {
 	  background-size : contain;
 
 		i[class*=star] {
-			@extend .mdi;
+			@extend %font-mdi;
 			&:before {
 				content: mdi('star-outline');
 			}
@@ -957,10 +957,14 @@ ul.social-box-icons {
 			}
 
 			i {
-				@extend .#{$mdi-css-prefix};
+				@extend %font-mdi;
 				&:before {
 					content: mdi('thumb-up-outline');
 				}
+			}
+
+			.icon-btn {
+				margin-right: rem-calc(2);
 			}
 
 			&.ilike {
@@ -1215,6 +1219,20 @@ ul.stages-friendship-user {
 					@include icon-circle( $color: $white, $bgcolor: $facebook-color );
 				}
 			}
+		}
+	}
+}
+
+// Styles for countdown
+ul.format-countdown {
+	> li {
+		margin: 0 !important;
+		vertical-align: top;
+
+		> span {
+			display: block;
+			width: auto;
+			text-align: center;
 		}
 	}
 }
