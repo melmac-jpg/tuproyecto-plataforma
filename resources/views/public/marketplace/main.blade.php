@@ -251,7 +251,7 @@
 			</div>
 		<% } %>
 
-		<div id="wrapper-detail-product" class="wrapper-detail-product">
+		<div id="wrapper-detail-product" class=",-detail-product">
 
 			<div id="top-product-detail" class="top-product-detail">
 				<div class="row">
