@@ -132,11 +132,6 @@ Route::group(['middleware' => 'auth'], function()
 	Route::get('mentoria/{rol?}', ['as' => 'mentoria.index', 'uses' => 'MentoriaController@index'])->where('rol', 'emprendedor|mentor');
 
 	/*
-	| Prefix Like
-	*/
-	Route::resource('like', 'LikeController', ['only' => ['index','store','show','destroy']]);
-
-	/*
 	| Prefix File
 	*/
 	Route::group(array('prefix' => 'file'), function()
@@ -182,6 +177,11 @@ Route::group(['prefix' => 'usuario'], function()
 Route::resource('usuario', 'UsuarioController', ['only' => ['index', 'store', 'update', 'destroy']]);
 Route::get('deactivation', ['as' => 'usuario.deactivation', 'uses' => 'UsuarioController@deactivation']);
 
+/*
+| Prefix Like
+*/
+Route::resource('like', 'LikeController', ['only' => ['index','store','show','destroy']]);
+	
 /*
 | Prefix Tag
 */

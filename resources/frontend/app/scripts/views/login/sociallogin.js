@@ -24,7 +24,7 @@ app || (app = {});
         initialize : function() {
             //Init Attributes
             this.configAlert = {
-                'wrapper': '#wrapper-land',
+                'wrapper': '.login-alert-display',
                 'closeTime': 6000,
                 'speedOpen': 500,
                 'speedClose': 500
@@ -175,7 +175,7 @@ app || (app = {});
         /**
         * response of the server
         */
-        responseServer: function(model, resp, opts){
+        responseServer: function(model, resp, opts) {
             // response success or error
             var text = !resp.success ? resp.errors: '',
                 type = resp.success ? 'success' : 'alert';
@@ -205,11 +205,10 @@ app || (app = {});
                 'callback': (function (conf, re) {
                     return function () {
 
-                        if( !re.success )
+                        if( !re.success ) {
                             window.Misc.showAlertBox( conf );
-
-                        if( re.success ){
-                            window.location.href = window.Misc.urlFull( Route.route(re.redirect) );
+                        }else{
+                            window.location.href = re.redirect;
                         }
 
                     }

@@ -282,7 +282,7 @@ ul.inline-list-grid {
 
 				.is-hovered {
 					&:not(.button):not(button){
-						// color: $sky-blue !important;
+						color: $sky-blue !important;
 					}
 
 					&button, &.button {

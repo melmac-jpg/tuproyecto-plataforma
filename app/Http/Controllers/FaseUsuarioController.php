@@ -15,6 +15,14 @@ use App\RegistroFaseUsuario, App\Estado, App\Fase, App\Convocatoria;
 
 class FaseUsuarioController extends Controller {
 
+    /**
+     * Instantiate a new FaseUsuarioController instance.
+     */
+    public function __construct()
+    {
+        $this->middleware('auth', ['except' => ['index']]);
+    }
+    
 	/**
 	 * Display a listing of the resource.
 	 *
@@ -28,7 +36,7 @@ class FaseUsuarioController extends Controller {
                 if(!$program instanceof Convocatoria) {
                     abort(404);
                 }
-                return Response::json(Fase::getParticipantsProgram($program));
+                return Response::json(RegistroFaseUsuario::getParticipants($program));
             }
         }
         App::abort(404);

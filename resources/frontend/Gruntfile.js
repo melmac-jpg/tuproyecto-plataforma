@@ -41,8 +41,8 @@ module.exports = function(grunt) {
 							'./app/scripts/views/login/sociallogin.js',
 							'./app/scripts/routers/routeslanding.js',
 							'./app/scripts/initlanding.js'
-						],
-				}
+						]
+					}
 			},
 			app: {
 				files: {

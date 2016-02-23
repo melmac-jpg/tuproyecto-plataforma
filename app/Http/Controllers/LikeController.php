@@ -13,6 +13,14 @@ use App\Like, App\Estado, App\PuntoUsuario;
 class LikeController extends Controller {
 
 	/**
+     * Instantiate a new LikeController instance.
+     */
+    public function __construct()
+    {
+        $this->middleware('auth', ['except' => ['index']]);
+    }
+
+	/**
 	 * Display a listing of the resource.
 	 *
 	 * @return Response

@@ -2,7 +2,7 @@
 
 @section('content')
 
-	<div id="wrapper-land">
+	<div id="wrapper-land" class="login-alert-display">
 		{{-- Alerts --}}
 		<div data-alert class="alert-box-tp">
 			<i class="icon-alert"></i>

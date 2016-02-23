@@ -5,7 +5,7 @@
 	{{-- template menu aside filter --}}
 	<script type="text/template" id="programs-sidemenu-filter-tpl">
 		<a href="#" class="hide-fx-left-btn on">
-			<span class="title-side-nav text-sm">Filtrar Por...</span>
+			<span class="title-side-nav text-sm">Filtrar convocatorias</span>
 			<i class="side-nav-arrow"></i>
 		</a>
 		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-programs'))  !!}
@@ -15,7 +15,6 @@
 					<input type="radio" name="type" id="type-all" value="" class="check-filter filter-radio"  <%- type == '' ? 'checked' : '' %>>
 					<label for="type-all">{{ Lang::choice('app.all', 0) }}</label>
 				</li>
-				<li><span class="title-side-nav text-sm">Filtrar por tipo de convocatoria</span></li>
 				<li>
 					<input type="radio" name="type" id="type-internal" value="1" class="check-filter filter-radio" <%- type == '1' ? 'checked' : '' %> >
 					<label for="type-internal">{{ Lang::choice('app.internal', 0) }}</label>
@@ -46,79 +45,76 @@
 				<div class="row">
 					<div class="small-12 columns">
 						{{-- <h2 id="title-call-main" class="title-course-main bold-header h-hollow-bottom"><%- nombre_convocatoria %></h2> --}}
-
-						@if ( Auth::check() )
-							<div class="row">
-								<div class="tablet-2 columns">
-									<ul class="left social-box-icons">
-										<li>
-											<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
-												<li>
-													<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-												</li>
-											</ul>
-											<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
-												<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
-												<span class="data-count-likes text-md"><%- contador_like %></span>
-											</a>
-										</li>
-									</ul>
-								</div>
-								<div class="tablet-10 columns">
-									<div class="row">
-										<div class="tablet-6 columns">
-											<ul class="right inline-list-grid align-top">
-												<li class="has-image">
-													<i class="mdi mdi-bullhorn mdi-48"></i>
-												</li>
-												<li>
-													<span class="dark-text bold-text">Convocatoria abierta</span>
-													<br>
-													<span class="text-md gray-base-text">Esta convocatoria se cierra en:</span>
-												</li>
-												<li class="no-warp">
-													<ul class="format-countdown inline-list-items">
-														<li>
-															<span class="heavy-text text-bg">06</span>
-															<span class="text-sm light-text">días</span>
-														</li>
-														<li><span class="text-bg heavy-text light-text">:</span></li>
-														<li>
-															<span class="heavy-text text-bg">05</span>
-															<span class="text-sm light-text">hor</span>
-														</li>
-														<li><span class="text-bg heavy-text light-text">:</span></li>
-														<li>
-															<span class="heavy-text text-bg">23</span>
-															<span class="text-sm light-text">min</span>
-														</li>
-														<li><span class="text-bg heavy-text light-text">:</span></li>
-														<li>
-															<span class="heavy-text text-bg">56</span>
-															<span class="text-sm light-text">seg</span>
-														</li>
-													</ul>
-												</li>
-											</ul>
-										</div>
-										<div class="tablet-6 columns text-right">
-											<div class="row">
-												<div class="small-7 columns">
-													<a href="#" class="button white-skyblue xtiny expand radius btn-shadow btn-resetc show-participants-program" title="Participantes">
-														<i class="mdi mdi-account-multiple mdi-30 icon-btn"></i>
-														<span class="text-xlg bold-text gray-base-text"><%- contador_inscritos %></span>
-														<span class="text-xsm thin-text">Participantes Inscritos</span>
-													</a>
-												</div>
-												<div class="small-5 columns">
-													<a href="#" class="button sky-blue xmedium expand radius btn-shadow">Participar</a>
-												</div>
+						<div class="row">
+							<div class="tablet-2 columns">
+								<ul class="left social-box-icons">
+									<li>
+										<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+											<li>
+												<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+											</li>
+										</ul>
+										<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
+											<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
+											<span class="data-count-likes text-md"><%- contador_like %></span>
+										</a>
+									</li>
+								</ul>
+							</div>
+							<div class="tablet-10 columns">
+								<div class="row">
+									<div class="tablet-6 columns">
+										<ul class="right inline-list-grid align-top">
+											<li class="has-image">
+												<i class="mdi mdi-bullhorn mdi-48"></i>
+											</li>
+											<li>
+												<span class="dark-text bold-text">Convocatoria abierta</span>
+												<br>
+												<span class="text-md gray-base-text">Esta convocatoria se cierra en:</span>
+											</li>
+											<li class="no-warp">
+												<ul class="format-countdown inline-list-items">
+													<li>
+														<span class="heavy-text text-bg">06</span>
+														<span class="text-sm light-text">días</span>
+													</li>
+													<li><span class="text-bg heavy-text light-text">:</span></li>
+													<li>
+														<span class="heavy-text text-bg">05</span>
+														<span class="text-sm light-text">hor</span>
+													</li>
+													<li><span class="text-bg heavy-text light-text">:</span></li>
+													<li>
+														<span class="heavy-text text-bg">23</span>
+														<span class="text-sm light-text">min</span>
+													</li>
+													<li><span class="text-bg heavy-text light-text">:</span></li>
+													<li>
+														<span class="heavy-text text-bg">56</span>
+														<span class="text-sm light-text">seg</span>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</div>
+									<div class="tablet-6 columns text-right">
+										<div class="row">
+											<div class="small-7 columns">
+												<a href="#" class="button white-skyblue xtiny expand radius btn-shadow btn-resetc show-participants-program" title="Participantes">
+													<i class="mdi mdi-account-multiple mdi-30 icon-btn"></i>
+													<span class="text-xlg bold-text gray-base-text"><%- contador_inscritos %></span>
+													<span class="text-xsm thin-text">Participantes Inscritos</span>
+												</a>
+											</div>
+											<div class="small-5 columns">
+												<a href="#" class="button sky-blue xmedium expand radius btn-shadow">Participar</a>
 											</div>
 										</div>
 									</div>
 								</div>
 							</div>
-						@endif
+						</div>
 					</div>
 				</div>
 
@@ -380,13 +376,14 @@
 			</div>
 		</div>
 	</script>
+
 	{{-- template item call list --}}
 	<script type="text/template" id="item-call-list-tpl">
 		<div class="item-wrap-list">
 			<div class="row collapse col-equal-height">
 				<div class="mobile-3 columns">
 					<div class="top-item-list no-border">
-						<% if(tipo_convocatoria === 2) { %>
+						<% if(tipo_convocatoria === window._tp.typeProgram.external) { %>
 							<a href="<%- url_externa_convocatoria %>" title="<%- nombre_convocatoria %>" target="_blank" class="item-thumb">
 								<img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
 							</a>
@@ -408,117 +405,44 @@
 							</span>
 						</span>
 
-						<div class="bottom-item-list">
-							<ul class="inline-list-grid align-center">
-								<li>
-									<ul class="social-box-icons">
-										<li>
-											<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
-												<i class="mdi mdi-thumb-up-outline sky-blue mdi-18 icon-btn"></i>
-											</a>
-										</li>
-										<li><span class="text-xmd gray-light-text">&bull;</span></li>
-										<li>
-											<span class="text-xmd light-text">A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-										</li>
-										<li><span class="text-xmd gray-light-text">&bull;</span></li>
-										<li>
-											<span class="text-sm">
-												<span class="gray-light-text bold-text is-hovered">
-													<a href="#" class="show-participants-program-list" title="Participantes">
-														<i class="mdi mdi-account-multiple mdi-24 vtop secondary is-hovered"></i>
-														<span class="gray-light-text bold-text is-hovered"><%- contador_inscritos %> participantes </span>
-													</a>
+						<% if(tipo_convocatoria === window._tp.typeProgram.internal) { %>
+							<div class="bottom-item-list">
+								<ul class="inline-list-grid align-center">
+									<li>
+										<ul class="social-box-icons">
+											<li>
+												<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+													<i class="mdi mdi-thumb-up-outline sky-blue mdi-18 icon-btn"></i>
+												</a>
+											</li>
+											<li><span class="text-xmd gray-light-text">&bull;</span></li>
+											<li>
+												<span class="text-xmd light-text">A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+											</li>
+											<li><span class="text-xmd gray-light-text">&bull;</span></li>
+											<li>
+												<span class="text-sm">
+													<span class="gray-light-text bold-text is-hovered">
+														<a href="#" class="show-participants-program-list" title="Participantes">
+															<i class="mdi mdi-account-multiple mdi-24 vtop secondary is-hovered"></i>
+															<span class="gray-light-text bold-text is-hovered"><%- contador_inscritos %> participantes </span>
+														</a>
+													</span>
 												</span>
-											</span>
-										</li>
-
-									</ul>
-								</li>
-								<li class="text-right">
-									{{-- botones de participar en convocatoria --}}
-								</li>
-							</ul>
-						</div>
+											</li>
+										</ul>
+									</li>
+									<li class="text-right">
+										{{-- botones de participar en convocatoria --}}
+									</li>
+								</ul>
+							</div>
+						<% } %>
 					</div>
 				</div>
 			</div>
 		</div>
 	</script>
-
-	@if (Auth::check())
-		{{-- form apply to project --}}
-		<script type="text/template" id="call-apply-project-tpl">
-			{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) !!}
-				<div class="row">
-					<div class="small-12 medium-8 medium-centered columns">
-						{!! Form::select('codigo_proyecto', ['' => 'Selecciona un emprendimiento o una empresa'] + App\Proyecto::getProyectsUser(), '',
-							array(
-								'class' => 'chosen-select',
-								'required' => 'required',
-								'data-placeholder' => 'Selecciona un emprendimiento o una empresa.'
-							))
-						!!}
-					</div>
-				</div>
-
-				<div class="row">
-					<div class="small-12 medium-8 medium-centered columns">
-						{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
-					</div>
-				</div>
-
-				<br />
-				<div class="row">
-					<div class="small-12 columns text-center">
-						<span>Para participar en esta convocatoria debes elegir un emprendimiento o una empresa creados anteriormente. Si no has creado ninguno de los dos, puedes hacerlo aquí:</span>
-					</div>
-				</div>
-
-				<br />
-				<div class="row">
-					<div class="small-6 columns">
-						<a href="#" id="project" class="create-form">
-							<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
-								<i class="mdi mdi-clipboard-text"></i>
-							</span>
-							Crear emprendimiento
-						</a>
-					</div>
-					<div class="small-6 columns text-right">
-						<a href="#" id="company" class="create-form">
-							<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
-								<i class="mdi mdi-briefcase"></i>
-							</span>
-							Crear empresa
-						</a>
-					</div>
-				</div>
-			{!! Form::close() !!}
-		</script>
-
-		{{-- form apply to user --}}
-		<script type="text/template" id="call-apply-user-tpl">
-			{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-user')) !!}
-				<div class="row">
-					<div class="small-12 medium-10 medium-centered columns text-left terms-content">
-						<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
-						<label for="aceptacion_terminos" class="label-terms">
-							Acepto los términos y políticas para esta convocatoria
-						</label>
-						<small class="error">Para poder participar en esta convocatoria, debes aceptar los términos y políticas de la misma.</small>
-					</div>
-				</div>
-
-				<div class="row">
-					<div class="small-12 medium-8 medium-centered columns">
-						{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
-					</div>
-				</div>
-			{!! Form::close() !!}
-		</script>
-	@endif
-
 
 	{{-- post Discussion template --}}
 	<script type="text/template" id="discussion-program-item-tpl">
@@ -695,50 +619,151 @@
 		</br></br>
 	</script>
 
-	{{-- Template for Participants --}}
-	<script type="text/template" id="participant-program-item-tpl">
-		@if (Auth::check())
-			<div class="row collapse info-user-likes">
-				<div class="small-9 columns">
-					<ul class="inline-list-grid filter-result-user-card align-top no-bullet">
-						<li class="has-image">
-							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
-							</a>
-						</li>
-						<li>
-							<ul class="no-bullet">
-								<li>
-									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
-										<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
+		{{-- Template for projects participants --}}
+	<script type="text/template" id="participant-projects-program-item-tpl">
+		<div class="row collapse">
+			<div class="small-12 columns">
+				<ul class="inline-list-grid align-top no-bullet">
+					<li class="has-image">
+						<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) ) %>" title="<%- nombre_proyecto %>">
+							<img src="<%- imagen_proyecto ? imagen_proyecto : window._tp.thumbs.avatar() %>" alt="<%- nombre_proyecto %>" class="size45">
+						</a>
+					</li>
+					<li>
+						<ul class="no-bullet">
+							<li>
+								<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': url_proyecto }) ) %>" title="<%- nombre_proyecto %>" class="text-md">
+									<%- nombre_proyecto %>
+								</a>
+							</li>
+							<li>
+								<span class="light-text text-sm">
+									<%- nombre_clase_emprendimiento %>
+								</span>
+								<span class="light-text text-sm">
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
 									</a>
-								</li>
-								<li>
-									<span class="light-text text-sm">
-										<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-											<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
-										<% } %>
-										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-										</a>
-									</span>
-								</li>
-								<li>
-									<span class="text-xsm "><%- profesion_usuario %></span>
-								<li>
-							</ul>
-						</li>
-					</ul>
-				</div>
-				<div class="small-3 columns">
-					<ul id="buttons-connect-friendship" class="stages-friendship-user right">
-						{{-- Render buttoms follows --}}
-					</ul>
-				</div>
+								</span>
+							</li>
+						</ul>
+					</li>
+				</ul>
 			</div>
-		@endif
+		</div>
 	</script>
 
-	<script type="text/template" id="user-confirm-contact-tpl">
-	<p>{{ Lang::get('user.contact.remove.confirm') }}</p>
+	{{-- Template for Participants --}}
+	<script type="text/template" id="participant-program-item-tpl">
+		<div class="row collapse info-user-likes">
+			<div class="small-9 columns">
+				<ul class="inline-list-grid filter-result-user-card align-top no-bullet">
+					<li class="has-image">
+						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
+						</a>
+					</li>
+					<li>
+						<ul class="no-bullet">
+							<li>
+								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
+									<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
+								</a>
+							</li>
+							<li>
+								<span class="light-text text-sm">
+									<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+										<span><%- nombre_ciudad %>, <%- nombre_pais %></span>&nbsp;<span class="vertical-separator">&VerticalSeparator;</span>
+									<% } %>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+									</a>
+								</span>
+							</li>
+							<li>
+								<span class="text-xsm "><%- profesion_usuario %></span>
+							<li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+			<div class="small-3 columns">
+				<ul id="buttons-connect-friendship" class="stages-friendship-user right">
+					{{-- Render buttoms follows --}}
+				</ul>
+			</div>
+		</div>
 	</script>
+
+	@if (Auth::check())
+		{{-- form apply to project --}}
+		<script type="text/template" id="call-apply-project-tpl">
+			{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) !!}
+				<div class="row">
+					<div class="small-12 medium-8 medium-centered columns">
+						{!! Form::select('codigo_proyecto', ['' => 'Selecciona un emprendimiento o una empresa'] + App\Proyecto::getProyectsUser(), '',
+							array(
+								'class' => 'chosen-select',
+								'required' => 'required',
+								'data-placeholder' => 'Selecciona un emprendimiento o una empresa.'
+							))
+						!!}
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="small-12 medium-8 medium-centered columns">
+						{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
+					</div>
+				</div>
+
+				<br />
+				<div class="row">
+					<div class="small-12 columns text-center">
+						<span>Para participar en esta convocatoria debes elegir un emprendimiento o una empresa creados anteriormente. Si no has creado ninguno de los dos, puedes hacerlo aquí:</span>
+					</div>
+				</div>
+
+				<br />
+				<div class="row">
+					<div class="small-6 columns">
+						<a href="#" id="project" class="create-form">
+							<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
+								<i class="mdi mdi-clipboard-text"></i>
+							</span>
+							Crear emprendimiento
+						</a>
+					</div>
+					<div class="small-6 columns text-right">
+						<a href="#" id="company" class="create-form">
+							<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
+								<i class="mdi mdi-briefcase"></i>
+							</span>
+							Crear empresa
+						</a>
+					</div>
+				</div>
+			{!! Form::close() !!}
+		</script>
+
+		{{-- form apply to user --}}
+		<script type="text/template" id="call-apply-user-tpl">
+			{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-user')) !!}
+				<div class="row">
+					<div class="small-12 medium-10 medium-centered columns text-left terms-content">
+						<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
+						<label for="aceptacion_terminos" class="label-terms">
+							Acepto los términos y políticas para esta convocatoria
+						</label>
+						<small class="error">Para poder participar en esta convocatoria, debes aceptar los términos y políticas de la misma.</small>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="small-12 medium-8 medium-centered columns">
+						{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
+					</div>
+				</div>
+			{!! Form::close() !!}
+		</script>
+	@endif
+
 @stop

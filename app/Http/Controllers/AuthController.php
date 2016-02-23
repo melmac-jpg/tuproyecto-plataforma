@@ -127,7 +127,7 @@ class AuthController extends Controller {
 		        
 		        	$user = $this->socialAuth($data);
 		        	if(isset($user['success']) && $user['success'] == true) {
-		   		    	return redirect()->intended($user['redirect']);
+		   		    	return redirect()->intended('home');
 	        		}
 	        		Log::error($user);
 	   		    	return redirect()->route('login')->with(['login_error' => $user['errors']]);
@@ -194,7 +194,7 @@ class AuthController extends Controller {
 		if($userInstitution instanceof UsuarioInstitucion) {
 			if( !in_array($userInstitution->codigo_estado, [Estado::getState('locked'), Estado::getState('inactive')]) ) {
   				Auth::loginUsingId($userInstitution->codigo_usuario);
-				return ['success' => true, 'codigo_credencial' => $credential->codigo_credencial, 'redirect' => 'home'];
+				return ['success' => true, 'codigo_credencial' => $credential->codigo_credencial, 'redirect' => session('url.intended', Redirect::route('home'))];
 			}
   			return ['success' => false, 'errors' => Lang::get('app.error.user.locked')];
 		}
