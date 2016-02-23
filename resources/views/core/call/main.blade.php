@@ -130,7 +130,7 @@
 												<div class="text-sm description-stage"><%= fase.descripcion_fase %></div>
 											</div>
 										</div>
-										<% var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment()) %>
+										<% var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment(), 'days') %>
                                         <div class="item-program-stage <%- (diffStage < 0) ? 'finalized' : '' %>" data-dropdown="drop-stage-<%- index %>" aria-controls="drop-stage-<%- index %>" aria-expanded="false" data-options="is_hover:true;align:top">
                                             <label class="label single text-lg"><%- fase.nombre_fase %></label>
                                             <div class="progress progress-stage">
@@ -400,9 +400,14 @@
 							<a href="<%= Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered"><%- nombre_convocatoria %></a>
 						</h5>
 						<p class="description-program-item text-md light-text"><%- resumen_convocatoria %></p>
-						<span class="text-xmd light-text thin-text">Abierto hasta el
-							<span class="dark-text thin-text"><%- window.moment([fecha_cierre_convocatoria].join(' '), "DD-MM-AAAA").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %>
-							</span>
+						<span class="text-xmd light-text thin-text">
+							<% var diffClosing = window.moment(fecha_cierre_convocatoria).diff(window.moment(), 'days') %>
+							<% if ( diffClosing > 0) { %>
+								<span class="success-text bold-text"><i class="mdi mdi-bullhorn mdi-24 vcenter"></i> Abierta</span> hasta el
+								<span class="dark-text thin-text"><%- window.moment([fecha_cierre_convocatoria].join(' '), "DD-MM-AAAA").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %></span>
+							<% }else { %>
+								<span class="thin-text"><i class="mdi mdi-block-helper mdi-14 vcenter"></i> Convocatoria cerrada</span>
+							<% } %>
 						</span>
 
 						<% if(tipo_convocatoria === window._tp.typeProgram.internal) { %>
