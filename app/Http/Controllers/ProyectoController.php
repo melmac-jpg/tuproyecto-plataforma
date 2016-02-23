@@ -344,7 +344,7 @@ class ProyectoController extends Controller {
 	* @param  String  $project
 	* @return Response
 	*/
-	public function showUrl($project)
+	public function showUrl($project, $tab = null)
 	{
 		$project = Proyecto::getProjectUrl($project);
 		if(!$project instanceof Proyecto) {

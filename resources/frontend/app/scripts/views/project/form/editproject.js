@@ -36,7 +36,8 @@ app || (app = {});
                 'name-project': {'nameView': 'projectEditName', 'nameClassView': 'ProjectEditName', 'renderTo': '#drop-edit-form'},
                 'location-project': {'nameView': 'projectEditLocation', 'nameClassView': 'ProjectEditLocation', 'renderTo': '#drop-edit-form'},
                 'tags': {'nameView': 'projectEditTag', 'nameClassView': 'ProjectEditTag', 'renderTo': '#project-tag-container .field-editing'},
-                'video-project': {'nameView': 'projectEditVideo', 'nameClassView': 'ProjectEditVideo', 'renderTo': '#drop-edit-form-alt'}
+                'video-project': {'nameView': 'projectEditVideo', 'nameClassView': 'ProjectEditVideo', 'renderTo': '#drop-edit-form-alt'},
+                'socials': {'nameView': 'projectEditSocials', 'nameClassView': 'ProjectEditSocials', 'renderTo': '#drop-edit-form'}
             };
 
             var _this = this; 
@@ -130,6 +131,10 @@ app || (app = {});
 
                 'video-project' : function() {
                     _this.renderViewToEdit('video-project');
+                },
+
+                'socials' : function() {
+                    _this.renderViewToEdit('socials');
                 },
 
                 'default' : function() {
