@@ -162,9 +162,7 @@ app || (app = {});
             });
 
             if( resp.success ){
-                window.location = 'http://red.redemprendedoresbavaria.net/redirectintegrate?codigo_usuario='+ resp.usuario_redirect +'&action_integrate=editarperfil';
-                // window.location = 'http://red.redemprendedoresbavaria.net/redirectintegrate?codigo_usuario='+ resp.usuario_redirect +'&action_integrate=10/'+ resp.usuario_redirect +'/0/0/showSurvey';
-                // window.location.reload();    
+                window.location.reload();    
             }
         }
     });

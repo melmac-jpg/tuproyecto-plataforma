@@ -125,12 +125,10 @@ app || (app = {});
             var data = window.Misc.formToJson( e.target );
             _.extend(data, { 'codigo_convocatoria': this.codigo_convocatoria })
 
-            // overwrite model id attribute
-            // this.model.set({'codigo_proyecto': data.codigo_proyecto},{'silent':true});
-
-            console.log(data);
-            
+            // overwrite model value id attribute and save
+            this.model.set({'codigo_proyecto': data.codigo_proyecto},{'silent':true});
             this.model.save( data, {patch: true, wait:true} );
+
             this.$formCreate.find(':submit').addClass('disabled');
         },
 

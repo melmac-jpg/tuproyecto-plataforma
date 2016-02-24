@@ -720,7 +720,7 @@
 
 				<div class="row">
 					<div class="small-12 medium-8 medium-centered columns">
-						{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
+						{!! Form::submit('Participar', ['class' => 'button tiny expand']) !!}
 					</div>
 				</div>
 
@@ -750,6 +750,17 @@
 						</a>
 					</div>
 				</div>
+
+				<div class="row">
+					<div class="small-12 medium-10 medium-centered columns text-left terms-content">
+						<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
+						<label for="aceptacion_terminos" class="label-terms">
+							Acepto los términos y políticas para esta convocatoria
+						</label>
+						<small class="error">Para poder participar en esta convocatoria, debes aceptar los términos y políticas de la misma.</small>
+					</div>
+				</div>
+				
 			{!! Form::close() !!}
 		</script>
 
