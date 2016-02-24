@@ -88,16 +88,34 @@ app || (app = {});
             if( typeof window.initComponent.configScrollbar == 'function' )
                 window.initComponent.configScrollbar();
 
-            var diff = window.moment('2016-02-25 23:58:59').diff(window.moment()),
-                duration = window.moment.duration( diff );
-
-                console.log( moment().utcOffset() );
+            var diff = window.moment([this.model.get('fecha_cierre_registro'), '23:59:59'].join(' ')).unix() - window.moment().unix();
+            
+            // var eventTime = ;
+            // var currentTime = ;
+            // var diffTime = eventTime - currentTime;
+            var duration = moment.duration(diff*1000, 'milliseconds');
+            var interval = 1000;
 
             setInterval(function(){
-                duration = window.moment.duration(duration.asSeconds() - 1, 'seconds');
-                var countdown = window.moment.tz( duration.asMilliseconds(), "America/Bogota" );
-                this.$('.countdown-program-closing').html( this.templateCountdown({countdown:countdown}) );
-            }.bind(this), 1000);
+                duration = moment.duration(duration - interval, 'milliseconds');                
+                console.log( window.moment().unix() + duration.asMilliseconds() )
+
+                // var countdown = window.moment( duration.milliseconds() );
+                // this.$('.countdown-program-closing').html( this.templateCountdown({countdown:countdown}) );
+
+                console.log(duration.months() + " " + duration.days() + " " + duration.hours() + ":" + duration.minutes() + ":" + duration.seconds())
+            }.bind(this), interval);
+
+            // var diff = window.moment('2016-02-25 23:58:59').diff(window.moment()),
+                // duration = window.moment.duration( diff );
+
+                // console.log( moment().utcOffset() );
+
+            // setInterval(function(){
+            //     duration = window.moment.duration(duration.asSeconds() - 1, 'seconds');
+            //     var countdown = window.moment( duration.asMilliseconds() );
+            //     this.$('.countdown-program-closing').html( this.templateCountdown({countdown:countdown}) );
+            // }.bind(this), 1000);
 
             return this;
         },
