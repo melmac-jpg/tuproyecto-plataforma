@@ -78,6 +78,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/jcrop/js/jquery.Jcrop.js',
 						 	'./app/libs/moment/moment.js',
 						 	'./app/libs/moment/locale/es.js',
+						 	'./app/libs/moment-timezone/builds/moment-timezone-with-data.js',
 						 	'./app/libs/fullcalendar/dist/fullcalendar.js',
 						 	'./app/libs/fullcalendar/dist/lang/es.js',
 						 	'./app/libs/datetimepicker/jquery.datetimepicker.js',

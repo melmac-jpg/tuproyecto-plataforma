@@ -13,6 +13,7 @@ app || (app = {});
 
         el: '#calls-content',
         template: _.template( ($('#call-detail-tpl').html() || '') ),
+        templateCountdown: _.template( ($('#countdown-program-detail-tpl').html() || '') ),
         events: {
             'click #link-join-call': 'onToJoin',
             'click .call-edit-project': 'onShowEditProject',
@@ -86,6 +87,17 @@ app || (app = {});
 
             if( typeof window.initComponent.configScrollbar == 'function' )
                 window.initComponent.configScrollbar();
+
+            var diff = window.moment('2016-02-25 23:58:59').diff(window.moment()),
+                duration = window.moment.duration( diff );
+
+                console.log( moment().utcOffset() );
+
+            setInterval(function(){
+                duration = window.moment.duration(duration.asSeconds() - 1, 'seconds');
+                var countdown = window.moment.tz( duration.asMilliseconds(), "America/Bogota" );
+                this.$('.countdown-program-closing').html( this.templateCountdown({countdown:countdown}) );
+            }.bind(this), 1000);
 
             return this;
         },

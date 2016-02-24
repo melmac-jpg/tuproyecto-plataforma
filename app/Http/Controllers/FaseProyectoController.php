@@ -60,6 +60,42 @@ class FaseProyectoController extends Controller {
 	 */
 	public function store()
 	{
+		// 
+	}
+
+
+	/**
+	 * Display the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function show($id)
+	{
+		//
+	}
+
+
+	/**
+	 * Show the form for editing the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function edit($id)
+	{
+		// 
+	}
+
+
+	/**
+	 * Update the specified resource in storage.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function update($id)
+	{
 		if (Request::ajax()) {
 			$valid = RegistroFase::isValid(Input::all());
 			if($valid->success) {
@@ -85,7 +121,7 @@ class FaseProyectoController extends Controller {
 					->whereRaw('CURRENT_DATE between fecha_inicio_fase and fecha_fin_fase')            
 					->first();
 				if(!$fase instanceof Fase) {
-					App::abort(403);
+					return Response::json(['success' => false, 'errors' => Lang::get('call.closed')]);
 				}
 				
 				if(Auth::user()->codigo_usuario === $project->codigo_usuario) {
@@ -143,8 +179,11 @@ class FaseProyectoController extends Controller {
 				        $response->success = true;
 
 						// Commit Transaction
-						DB::commit();
-						return Response::json($response);
+						// DB::commit();
+						// return Response::json($response);
+
+					    DB::rollback();
+						return Response::json(['success' => false, 'errors' => 'TODO OK DROPECAMARGO']);
 
 					}catch(\Exception $e){
 					    DB::rollback();
@@ -154,45 +193,9 @@ class FaseProyectoController extends Controller {
 				}
 				App::abort(403);
 			}
-			return Response::json(array('success' => false, 'errors' => $valid->errors));
+			return Response::json(['success' => false, 'errors' => $valid->errors]);
 		}
 		App::abort(404);
-	}
-
-
-	/**
-	 * Display the specified resource.
-	 *
-	 * @param  int  $id
-	 * @return Response
-	 */
-	public function show($id)
-	{
-		//
-	}
-
-
-	/**
-	 * Show the form for editing the specified resource.
-	 *
-	 * @param  int  $id
-	 * @return Response
-	 */
-	public function edit($id)
-	{
-		// 
-	}
-
-
-	/**
-	 * Update the specified resource in storage.
-	 *
-	 * @param  int  $id
-	 * @return Response
-	 */
-	public function update($id)
-	{
-		//
 	}
 
 

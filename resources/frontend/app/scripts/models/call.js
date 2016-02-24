@@ -28,6 +28,8 @@ app || (app = {});
             'terminos_convocatoria' : '',
             'politicas_convocatoria' : '',
             'codigo_orientacion_convocatoria': 0,
+            'fecha_cierre_registro': '',
+            'fecha_cierre_convocatoria': '',
             'fases' : [],
             'documentos' : [],
             'requirements' : [],
@@ -35,8 +37,7 @@ app || (app = {});
             'opened': false,
             'codigo_estado': 0,
             'contador_like': 0,
-            'srcparams': '',
-            'fecha_cierre_convocatoria': ''
+            'srcparams': ''
         },
 
         /**

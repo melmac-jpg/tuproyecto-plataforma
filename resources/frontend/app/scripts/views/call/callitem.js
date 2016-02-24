@@ -10,7 +10,7 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.CallItemView = Backbone.View.extend({
-        
+
         tagName: 'li',
         template: _.template( ($('#item-call-list-tpl').html() || '') ),
         events: {
@@ -41,7 +41,7 @@ app || (app = {});
 
 
             var attributes = this.model.toJSON();
-            
+
             this.$el.html( this.template(attributes) );
 
             // reference to elements
@@ -67,9 +67,9 @@ app || (app = {});
                     }
                 });
 
-                this.likeLinkView.$countLikes = this.$countLikes; 
+                this.likeLinkView.$countLikes = this.$countLikes;
             }
-            
+
             return this;
         },
 
@@ -77,7 +77,7 @@ app || (app = {});
         * show participants Program
         */
         onShowParticipantsProgram: function (e) {
-           
+
             e.preventDefault();
 
             var _this = this,
@@ -111,7 +111,7 @@ app || (app = {});
                             _this.participantsProgramUserListView.undelegateEvents();
 
                         }
-                        
+
                         _this.participantsProgramUserListView = new window.app.ParticipantsProgramUserListView({
                             parameters: {
                                 'program': _this.model.get('url_convocatoria')

@@ -80,29 +80,10 @@ class FaseUsuarioController extends Controller {
       			   		->update(['codigo_estado' => Estado::getState('active'), 'fecha_registro_fase_usuario' => date('Y-m-d'), 'hora_registro_fase_usuario' => date('H:i:s')]);
 	      		}
 
-	  			// Survey
-                // $survey = UsuarioEncuesta::where('codigo_usuario', Auth::user()->codigo_usuario)
-                	// ->where('codigo_encuesta', 10)->where('codigo_estado', Estado::getState('active'))
-					// ->first();
-
-				// if(!$survey instanceof UsuarioEncuesta){
-	      			// $survey = new UsuarioEncuesta;
-	      			// $survey->codigo_encuesta = 10;
-		            // $survey->codigo_usuario = Auth::user()->codigo_usuario;
-		  			// $survey->fecha_usuario_encuesta = date('Y-m-d');
-		            // $survey->hora_usuario_encuesta = date('H:i:s');
-		  			// $survey->codigo_estado = Estado::getState('active');
-		  			// $survey->save();
-		  		// }else{
-      			    // UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)
-      			   		// ->update(['codigo_estado' => Estado::getState('active'), 'fecha_usuario_encuesta' => date('Y-m-d'), 'hora_usuario_encuesta' => date('H:i:s')]);
-	      		// }
-
 		  		// Prepare response
-  		    	$response = new stdClass();
+  		    	$response = new \stdClass();
 		        $response->success = true;
-		        $response->usuario_redirect = Auth::user()->codigo_usuario_mysql;
-
+		        
 				// Commit Transaction
 				DB::commit();
 				return Response::json($response);

@@ -35,7 +35,8 @@
     "wysiwyg.js": "wysiwygjs/wysiwyg.js",
     "globalize": "~1.1.0",
     "imagelightbox": "imagelightbox2#^0.3.4",
-    "HTML5-Desktop-Notifications": "html5-desktop-notifications#*"
+    "HTML5-Desktop-Notifications": "html5-desktop-notifications#*",
+    "moment-timezone": "^0.5.0"
   },
   "devDependencies": {}
 }
