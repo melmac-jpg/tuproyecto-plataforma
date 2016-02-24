@@ -27,6 +27,29 @@
 		{!! Form::close() !!}
 	</script>
 	{{-- template detail view call --}}
+	<script type="text/template" id="countdown-program-detail-tpl">
+		<ul class="format-countdown inline-list-items">
+			<li>
+				<span class="heavy-text text-bg"><%- countdown.format('DD') %></span>
+				<span class="text-sm light-text">días</span>
+			</li>
+			<li><span class="text-bg heavy-text light-text">:</span></li>
+			<li>
+				<span class="heavy-text text-bg"><%- countdown.format('HH') %></span>
+				<span class="text-sm light-text">hor</span>
+			</li>
+			<li><span class="text-bg heavy-text light-text">:</span></li>
+			<li>
+				<span class="heavy-text text-bg"><%- countdown.format('mm') %></span>
+				<span class="text-sm light-text">min</span>
+			</li>
+			<li><span class="text-bg heavy-text light-text">:</span></li>
+			<li>
+				<span class="heavy-text text-bg"><%- countdown.format('ss') %></span>
+				<span class="text-sm light-text">seg</span>
+			</li>
+		</ul>
+	</script>
 	<script type="text/template" id="call-detail-tpl">
 		<div id="content-program-detail">
 
@@ -74,27 +97,9 @@
 												<span class="text-md gray-base-text">Esta convocatoria se cierra en:</span>
 											</li>
 											<li class="no-warp">
-												<ul class="format-countdown inline-list-items">
-													<li>
-														<span class="heavy-text text-bg">06</span>
-														<span class="text-sm light-text">días</span>
-													</li>
-													<li><span class="text-bg heavy-text light-text">:</span></li>
-													<li>
-														<span class="heavy-text text-bg">05</span>
-														<span class="text-sm light-text">hor</span>
-													</li>
-													<li><span class="text-bg heavy-text light-text">:</span></li>
-													<li>
-														<span class="heavy-text text-bg">23</span>
-														<span class="text-sm light-text">min</span>
-													</li>
-													<li><span class="text-bg heavy-text light-text">:</span></li>
-													<li>
-														<span class="heavy-text text-bg">56</span>
-														<span class="text-sm light-text">seg</span>
-													</li>
-												</ul>
+												<div class="countdown-program-closing">
+													{{-- Render coundown --}}
+												</div>
 											</li>
 										</ul>
 									</div>
