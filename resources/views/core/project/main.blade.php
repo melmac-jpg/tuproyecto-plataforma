@@ -164,7 +164,7 @@
 
 	{{-- Section Detail Project --}}
 	<script type="text/template" id="project-detail-tpl">
-		
+
 	{{-- header project --}}
 	<div class="panel-info with-title">		
 		<div id="profile-header-content" class="<%- owner ? 'editable' : '' %>">
@@ -177,7 +177,6 @@
 									<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb">
 								</div>
 							</div>
-
 							<div class="tablet-8 columns">
 								<div class="profile-info-detail">
 									<div class="row col-equal-height">
@@ -185,31 +184,13 @@
 											<div id="project-name-container" class="editable-item edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name-project">
 												{{-- Render info basic --}}
 											</div>
-											<!--<div id="project-location-container" class="editable-item clearfix">
-												<span class="location-user-profile edit-field left" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
-													<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
-														<i class="mdi mdi-map-marker-radius"></i>
-														<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
-													<% } %>
-													<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-												</span>
-											</div>-->
-
 											<div id="project-location-container" class="editable-item edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
 												{{-- Render info location --}}
 											</div>
 											<div id="project-tag-container" class="editable-item">
-												<div class="content-description-profile field-for-edit edit-field clearfix" data-edit-template="tags">
-													<ul class="tags-list-post no-bullet">
-														<%- tags %>
-													</ul>
-													<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-												</div>
-												<div class="field-editing">
-													{{-- Render template edit form--}}
-												</div>
+												{{-- Render info tags --}}
 											</div>
-											<div id="project-tag-container">	
+											<div id="project-like-container">	
 												<ul class="left social-box-icons">
 													<li>
 														<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
@@ -252,9 +233,9 @@
 									<li class="tab-title  <%- tab=='productos' ? 'active' : '' %>">
 										<a href="#project-product" title="Productos" class="get-product-project" aria-controls="project-product">Productos</a>
 									</li>
-									<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
+									<!--<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
 										<a href="#project-program" title="Convocatorias" class="get-program-project" aria-controls="project-program">Convocatorias</a>
-									</li>
+									</li>-->
 				
 								@endif
 							</ul>
@@ -265,14 +246,21 @@
 		</div>
 	</div>
 
-
 	{{-- content profile --}}
 	<div id="project-profile-content">
 		<div class="row">
-			<div class="small-3 columns">
+			<div class="small-3 columns">	
+				<aside class="data-aside data-aside-left">
+					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? 'editable' : '' %>">
+						<div id="project-video-container" class="editable-item clearfix">
+							{{-- Render info video --}}
+						</div>
+					</div>
+				</aside>
 				<aside class="data-aside data-aside-left">
 					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? 'editable' : '' %>">
 						<ul class="list-separator no-bullet">
+
 							<li class="clearfix">
 								<div id="project-socials-container" class="left text-left" >
 									<ul class="socials-project-profile">
@@ -322,7 +310,6 @@
 							</div>
 						</div>
 					</div>
-
 				</div>
 			</div>
 		</div>
@@ -358,20 +345,55 @@
 		<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 	</script>
 
+	{{-- Info Tags Project template--}}
+	<script type="text/template" id="info-tag-project-tpl">
+		<div class="edit-field clearfix" data-edit-template="tags">
+			<ul class="tags-list-post no-bullet">
+				<%- tags %>
+			</ul>
+			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+		</div>
+		<div class="field-editing">
+			{{-- Render template edit form--}}
+		</div>
+	</script>
+
+	{{-- Info Video Project template--}}
+	<script type="text/template" id="info-video-project-tpl">
+		<h5 class="title-panel text-left">
+			<span class="field-text">Video</span>
+			<button class="edit-field-button edit-field right" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" aria-expanded="false" data-options="align:left;" data-edit-template="video-project"><i class="mdi mdi-pencil"></i></button>
+		</h5>
+
+		</br></br>
+		<div class="row">
+			<div class="small-12 columns">
+				<div class="row">
+					<div class="small-12 columns">
+						<div class="video-content-preview flex-video widescreen vimeo">
+							<i class="icon icon-cam-video icon-placeholder"></i>
+							<!--<i class="mdi mdi-file-video"></i>-->
+							<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_proyecto,'embed') %>" scrolling="no" frameborder="0"></iframe>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div
+	</script>	
 
 	{{-- item Product list --}}
 	<script type="text/template" id="project-product-item-list-tpl">
 		<div class="item-wrap-list">
 			<div class="top-item-mask no-border">
-				<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" title="<%- nombre_producto %>" class="item-thumb">
+				<a href="<%= window.Misc.urlFull(Route.route('marketplace.show', {'marketplace': url_producto}))%>" title="<%- nombre_producto %>" class="item-thumb">
 					<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>">
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
 				<h5 class="title-item-list">
-					<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
-						<%- nombre_producto %>
-					</a>
+					<a href="<%= window.Misc.urlFull(Route.route('marketplace.show', {'marketplace': url_producto}))%>" title="<%- nombre_producto %>" class="item-thumb">
+					<%- nombre_producto %>
+				</a>
 				</h5>
 			</div>
 			<div class="bottom-item-mask">
@@ -451,91 +473,6 @@
 		</div>
 	</script>
 
-	{{-- Section Comment Project --}}
-	<script type="text/template" id="project-comment-tpl">
-		<div class="large-3 columns profile-datas-post">
-			<div class="avatar-post" style="border-bottom-color: <%= background_body %>">
-				<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>">
-					<img src="<%= imagen_usuario %>" alt="<%= nickname_usuario %>" />
-				</a>
-				<h6 class="name-user-post"><%- nombre_usuario %></h6>
-			</div>
-			<div class="profile-post">
-				<ul>
-					<li class="institution-post">
-						<strong><%- nombre_institucion %></strong>
-					</li>
-					<li><a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>"><%= window.Misc.strToNickname(nickname_usuario) %></a>
-					</li>
-				</ul>
-			</div>
-		</div>
-		<div class="large-9 columns answer-post">
-			<div class="inner-comment-detail inner-post-detail">
-				<div class="description-wysiwyg post-answer-text"><%= texto_comentario %></div>
-				<div class="row collapse share-icons">
-					<div class="large-5 columns">
-						<span class="date-post-published inst-color-invert"><%= time_ago %></span>
-					</div>
-					<div class="large-7 columns text-right">
-						<ul class="comment-icons-list post-icons-follow inst-color-invert">
-							@if (Auth::check())
-								<li>
-									<a href="#" class="data-post-share TPlikelink inst-color-invert" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}">
-										{{  Lang::get('like.like') }}
-									</a>
-								</li>
-							@endif
-						</ul>
-						<ul class="comment-icons-list post-icons-share inst-color-invert">
-							<!-- <li>
-								<a href="#"><i class="fa fa-share"></i></a>
-							</li> -->
-							@if (Auth::check())
-								<li>
-									<a href="#" class="show-user-likes">
-										<i class="fa fa-lightbulb-o"></i>
-										<span class="data-count data-count-likes"><%- contador_like %></span>
-									</a>
-								</li>
-							@endif
-							<!-- <li><a href="">Reportar como inapropiado</a></li> -->
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
-	</script>
-
-	{{-- Business model response --}}
-	<script type="text/template" id="project-businessmodel-tpl">
-		<% var flag = true; %>
-		<div class="medium-3 columns">
-			<ul class="tabs vertical project-menu" data-tab>
-				<% _.each(items, function(item) { %>
-					<li class="tab-title<%= flag ? ' active': ''%>">
-						<a href="#panel-<%- item.codigo_pregunta_modelo_negocio %>">
-							<%= item.pregunta_modelo_negocio %>
-						</a>
-					</li>
-					<% flag = false; %>
-				<% }); %>
-			</ul>
-		</div>
-		<div class="medium-9 columns">
-			<div class="tabs-content project-content-inner">
-				<% flag = true; %>
-			  	<% _.each(items, function(item) { %>
-					<div class="content<%= flag ? ' active': ''%>" id="panel-<%- item.codigo_pregunta_modelo_negocio %>">
-				  		<h3><%= item.pregunta_modelo_negocio %></h3>
-				    	<p><%- item.texto_respuesta_modelo_negocio %></p>
-				  	</div>
-					<% flag = false; %>
-				<% }); %>
-			</div>
-		</div>
-	</script>
-	
 	{{-- section Confirm Remove Project --}}
 	<script type="text/template" id="project-confirm-remove-tpl">
 		<p>{{ Lang::get('project.close.confirm') }}</p>
