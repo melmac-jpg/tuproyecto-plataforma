@@ -88,13 +88,14 @@ app || (app = {});
             if( typeof window.initComponent.configScrollbar == 'function' )
                 window.initComponent.configScrollbar();
 
-
-            var diff = window.moment('2016-03-01').diff(window.moment()),
+            var diff = window.moment('2016-02-25 23:58:59').diff(window.moment()),
                 duration = window.moment.duration( diff );
+
+                console.log( moment().utcOffset() );
 
             setInterval(function(){
                 duration = window.moment.duration(duration.asSeconds() - 1, 'seconds');
-                var countdown = window.moment( duration.asMilliseconds() );
+                var countdown = window.moment.tz( duration.asMilliseconds(), "America/Bogota" );
                 this.$('.countdown-program-closing').html( this.templateCountdown({countdown:countdown}) );
             }.bind(this), 1000);
 
