@@ -13,7 +13,7 @@ app || (app = {});
 
         el: '#project-content',
         events: {
-            //
+            'click .edit-field': 'onOpenEditForm'
         },
         parameters: {
             'viewProfile': null
@@ -64,12 +64,13 @@ app || (app = {});
         */
         render: function() {
 
-            // delegate events
-            $(this.el).off();
-            this.delegateEvents({
-                'click .edit-field': 'onOpenEditForm'
-            });
-
+            // delegate events of programs
+            if( $(this.el).attr('id') != 'project-content' ){
+                $(this.el).off();
+                this.delegateEvents({
+                    'click .edit-field': 'onOpenEditForm'
+                });
+            }    
             return this;
         },
 
@@ -118,11 +119,21 @@ app || (app = {});
 
             var toRenderView = {
                 'name-project' : function() {
-                    _this.renderViewToEdit('name-project');
+
+                    _this.renderViewToEdit('name-project', {
+                        parameters: {
+                            'dropdown': _this.editForms['name-project'].renderTo
+                        }
+                    });
                 },
 
                 'location-project' : function() {
-                    _this.renderViewToEdit('location-project');
+
+                    _this.renderViewToEdit('location-project', {
+                        parameters: {
+                            'dropdown': _this.editForms['location-project'].renderTo
+                        }
+                    });
                 },
 
                 'tags' : function() {
@@ -130,11 +141,21 @@ app || (app = {});
                 },
 
                 'video-project' : function() {
-                    _this.renderViewToEdit('video-project');
+
+                    _this.renderViewToEdit('video-project', {
+                        parameters: {
+                            'dropdown': _this.editForms['video-project'].renderTo
+                        }
+                    });
                 },
 
                 'socials' : function() {
-                    _this.renderViewToEdit('socials');
+
+                    _this.renderViewToEdit('socials', {
+                        parameters: {
+                            'dropdown': _this.editForms['socials'].renderTo
+                        }
+                    });
                 },
 
                 'default' : function() {

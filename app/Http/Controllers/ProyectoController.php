@@ -199,7 +199,19 @@ class ProyectoController extends Controller {
 	public function update($id)
 	{
 		if(Request::ajax()) {
-			$project = Proyecto::getProjectUrl($id);
+
+			// Decrypt src-params
+            list($codigo_proyecto) = TuProyecto::decryptSrcParams($id);
+            if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
+                App::abort(403);
+            }
+
+            $dataproject = Proyecto::find($codigo_proyecto);
+			if(!$dataproject instanceof Proyecto) {
+	            App::abort(404);
+			}
+
+			$project = Proyecto::getProjectUrl($dataproject->url_proyecto);
 			if(!$project instanceof Proyecto) {
 	            App::abort(404);
 			}

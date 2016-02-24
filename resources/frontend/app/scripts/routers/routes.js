@@ -125,9 +125,7 @@ app || (app = {});
             this.companyCreateView = new app.CompanyCreateView( {model:new app.ProjectModel()} );
             this.groupCreateView = new app.GroupCreateView( {model:new app.ProjectModel()} );
             this.ideaCreateView = new app.IdeaCreateView( {model:new app.ProjectModel()} );
-            this.baseProjectView = new app.BaseProjectView();
-
-
+            
             /*Call Resources*/
             this.callList = new app.CallList();
 
@@ -523,9 +521,17 @@ app || (app = {});
                 dataFilter: queries
             };
 
+            if ( this.projectView instanceof Backbone.View ){
+                this.projectView.stopListening();
+                this.projectView.undelegateEvents();
+            }
+
+            this.baseProjectView = new app.BaseProjectView();
+
             // Render view project base
             this.baseProjectView.parameters = parameters;
             this.baseProjectView.render();
+
         },
 
         /**
@@ -537,11 +543,6 @@ app || (app = {});
 
             this.projectModel.idAttribute = 'url_proyecto';
             this.projectModel.set({'url_proyecto': project},{'silent':true});
-
-            if ( this.projectView instanceof Backbone.View ){
-                this.projectView.stopListening();
-                this.projectView.undelegateEvents();
-            }
 
             tab || (tab = 'productos');
             this.projectView = new app.ProjectView({ 

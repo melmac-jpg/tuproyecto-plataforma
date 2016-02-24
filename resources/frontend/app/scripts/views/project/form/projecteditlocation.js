@@ -14,9 +14,12 @@ app || (app = {});
         tagName: 'div',
         id: 'container-form-location',
         className: 'edit-form',
-        template: _.template( ($('#edit-project-location-form-tpl').html() || '') ),
+        template: _.template( ($('#edit-project-location-form-tpl').html() || '') ),  
         events: {
             'submit #form-edit-project-location': 'onEditForm'
+        },
+        parameters: {
+            'dropdown': false
         },
 
         /**
@@ -24,10 +27,14 @@ app || (app = {});
         */
         initialize : function(opts) {
 
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $.extend({}, this.parameters, opts.parameters);
+
             // Init Attributes
 
             // Events Listener
             this.listenTo( this.model, 'request', this.loadSpinner );
+            this.listenTo( this.model, 'sync', this.responseServer ); 
         },
 
         /*
@@ -39,6 +46,7 @@ app || (app = {});
             this.$el.html( this.template(attributes) );
 
              // Initialize references
+
             return this;
         },
 
@@ -54,7 +62,21 @@ app || (app = {});
         * Load spinner on the request
         */
         loadSpinner: function ( target, xhr, opts ) {
-            window.Misc.setSpinner( this.$el );
+            window.Misc.setSpinner( this.$el ); 
+        },
+
+        /**
+        * response of the server
+        */
+        responseServer: function ( model, resp, opts ) {
+            
+            window.Misc.removeSpinner({
+                'wrap': this.$el,
+                'direct': true
+            }); 
+
+            if( this.parameters['dropdown'] !== false )           
+                $(document).foundation( 'dropdown', 'close', $(this.parameters['dropdown']) );
         }
 
     });
