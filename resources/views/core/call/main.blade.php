@@ -113,7 +113,7 @@
 												</a>
 											</div>
 											<div class="small-5 columns">
-												<a href="#" class="button sky-blue xmedium expand radius btn-shadow">Participar</a>
+												<a href="#" id="link-join-call" class="button sky-blue xmedium expand radius btn-shadow">Participar</a>
 											</div>
 										</div>
 									</div>
@@ -709,12 +709,11 @@
 			{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) !!}
 				<div class="row">
 					<div class="small-12 medium-8 medium-centered columns">
-						{!! Form::select('codigo_proyecto', ['' => 'Selecciona un emprendimiento o una empresa'] + App\Proyecto::getProyectsUser(), '',
-							array(
+						{!! Form::select('codigo_proyecto', ['' => 'Selecciona un emprendimiento o una empresa'] + App\Proyecto::getProyectsUser(), '', [
 								'class' => 'chosen-select',
 								'required' => 'required',
 								'data-placeholder' => 'Selecciona un emprendimiento o una empresa.'
-							))
+							])
 						!!}
 					</div>
 				</div>

@@ -71,9 +71,7 @@ class RegistroFaseUsuario extends Model {
                 $join->on('usuario.codigo_usuario', '=', 'answer.codigo_usuario')
                     ->where('answer.seg_codigo_usuario', '=', Auth::user()->codigo_usuario)
                     ->where('answer.codigo_institucion', '=', RegistroSesion::getInstitution());
-            });
-    
-            $query-> where('registro.codigo_usuario', '!=', Auth::user()->codigo_usuario);
+            });    
         }
         
         $query-> where('convocatoria.codigo_convocatoria', $program->codigo_convocatoria);

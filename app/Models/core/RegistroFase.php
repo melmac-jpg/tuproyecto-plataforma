@@ -72,10 +72,6 @@ class RegistroFase extends Model {
                 ->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
                 ->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
         });
-
-        if(Auth::check()) {    
-            $query-> where('registro_fase.codigo_usuario', '!=', Auth::user()->codigo_usuario);
-        }
         
         $query-> where('convocatoria.codigo_convocatoria', $program->codigo_convocatoria);
         $query-> where('convocatoria.codigo_estado', Estado::getState('active'));
