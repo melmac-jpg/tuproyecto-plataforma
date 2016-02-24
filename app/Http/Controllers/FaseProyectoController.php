@@ -60,6 +60,8 @@ class FaseProyectoController extends Controller {
 	 */
 	public function store()
 	{
+		return Response::json(array('success' => false, 'errors' => 'OK dropecamargo'));
+
 		if (Request::ajax()) {
 			$valid = RegistroFase::isValid(Input::all());
 			if($valid->success) {
@@ -154,7 +156,7 @@ class FaseProyectoController extends Controller {
 				}
 				App::abort(403);
 			}
-			return Response::json(array('success' => false, 'errors' => $valid->errors));
+			return Response::json(['success' => false, 'errors' => $valid->errors]);
 		}
 		App::abort(404);
 	}

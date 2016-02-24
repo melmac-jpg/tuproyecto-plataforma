@@ -19,7 +19,8 @@ app || (app = {});
             'imagen_proyecto': '',        
             'nombre_proyecto': '',        
             'url_proyecto': '',  
-            'nombre_clase_emprendimiento': '',      
+            'nombre_clase_emprendimiento': '',
+            'codigo_convocatoria': '',      
             'nickname_usuario': ''        
         },
 
