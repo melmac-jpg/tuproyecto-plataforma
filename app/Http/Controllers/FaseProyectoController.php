@@ -49,7 +49,7 @@ class FaseProyectoController extends Controller {
 	 */
 	public function create()
 	{
-		// 
+		//
 	}
 
 
@@ -60,7 +60,7 @@ class FaseProyectoController extends Controller {
 	 */
 	public function store()
 	{
-		// 
+		//
 	}
 
 
@@ -84,7 +84,7 @@ class FaseProyectoController extends Controller {
 	 */
 	public function edit($id)
 	{
-		// 
+		//
 	}
 
 
@@ -118,12 +118,12 @@ class FaseProyectoController extends Controller {
 				// Fase register
 				$fase = Fase::where('codigo_convocatoria', $call->codigo_convocatoria)
 					->where('codigo_estado', Estado::getState('active'))->where('fase_registro', true)
-					->whereRaw('CURRENT_DATE between fecha_inicio_fase and fecha_fin_fase')            
+					->whereRaw('CURRENT_DATE between fecha_inicio_fase and fecha_fin_fase')
 					->first();
 				if(!$fase instanceof Fase) {
 					return Response::json(['success' => false, 'errors' => Lang::get('call.closed')]);
 				}
-				
+
 				if(Auth::user()->codigo_usuario === $project->codigo_usuario) {
 					DB::beginTransaction();
 		        	try {
@@ -132,7 +132,7 @@ class FaseProyectoController extends Controller {
 						if($registro_fase instanceof RegistroFase) {
 			      			if($registro_fase->codigo_estado == Estado::getState('inactive')) {
 			      				DB::rollback();
-								return Response::json(['success' => false, 'errors' => Lang::get('call.error.locked')]);	
+								return Response::json(['success' => false, 'errors' => Lang::get('call.error.locked')]);
 			      			}
 		      			    RegistroFase::where('codigo_proyecto', $registro_fase->codigo_proyecto)->where('codigo_fase', $registro_fase->codigo_fase)->update(['codigo_estado' => Estado::getState('active'), 'fecha_registro_fase' => date('Y-m-d'), 'hora_registro_fase' => date('H:i:s')]);
 			      		}else{
@@ -149,7 +149,7 @@ class FaseProyectoController extends Controller {
 			      		// Register requirements
 						$requirements = RequisitoFase::where('codigo_fase', $fase->codigo_fase)->get();
 						foreach ($requirements as $requirement) {
-		                    switch ($requirement->codigo_modulo) { 
+		                    switch ($requirement->codigo_modulo) {
 		                    	// Survey
                         		case Modulo::getModule('surveys'):
 		                            $survey = Encuesta::find($requirement->codigo_registro_modulo);
@@ -173,17 +173,14 @@ class FaseProyectoController extends Controller {
 							}
 
 						}
-						
+
 		      			// Prepare response
 		  		    	$response = new \stdClass();
 				        $response->success = true;
 
 						// Commit Transaction
-						// DB::commit();
-						// return Response::json($response);
-
-					    DB::rollback();
-						return Response::json(['success' => false, 'errors' => 'TODO OK DROPECAMARGO']);
+						DB::commit();
+						return Response::json($response);
 
 					}catch(\Exception $e){
 					    DB::rollback();
