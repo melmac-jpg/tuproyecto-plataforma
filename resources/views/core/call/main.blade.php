@@ -35,17 +35,17 @@
 			</li>
 			<li><span class="text-bg heavy-text light-text">:</span></li>
 			<li>
-				<span class="heavy-text text-bg"><%- countdown.format('HH') %></span>
+				<span class="heavy-text text-bg"><%- window.moment.duration(countdown.hours(), 'hours').format('hh') %></span>
 				<span class="text-sm light-text">hor</span>
 			</li>
 			<li><span class="text-bg heavy-text light-text">:</span></li>
 			<li>
-				<span class="heavy-text text-bg"><%- countdown.format('mm') %></span>
+				<span class="heavy-text text-bg"><%- window.moment.duration(countdown.minutes(), 'minutes').format('mm') %></span>
 				<span class="text-sm light-text">min</span>
 			</li>
 			<li><span class="text-bg heavy-text light-text">:</span></li>
 			<li>
-				<span class="heavy-text text-bg"><%- countdown.format('ss') %></span>
+				<span class="heavy-text text-bg"><%- window.moment.duration(countdown.seconds(), 'seconds').format('ss') %></span>
 				<span class="text-sm light-text">seg</span>
 			</li>
 		</ul>
