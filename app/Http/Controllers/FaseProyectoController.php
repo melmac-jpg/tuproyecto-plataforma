@@ -178,13 +178,10 @@ class FaseProyectoController extends Controller {
 		  		    	$response = new \stdClass();
 				        $response->success = true;
 
-						// Commit Transaction
-						// DB::commit();
-						// return Response::json($response);
-
-					    DB::rollback();
-						return Response::json(['success' => false, 'errors' => 'TODO OK DROPECAMARGO']);
-
+						Commit Transaction
+						DB::commit();
+						return Response::json($response);
+						
 					}catch(\Exception $e){
 					    DB::rollback();
 						Log::error($e->getMessage());
