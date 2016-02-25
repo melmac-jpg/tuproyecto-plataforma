@@ -174,11 +174,12 @@
 
 			</div>
 
-			<div class="main-program-detail">
+			{{-- submenu navigation program --}}
+			<div id="call-submenu-nav">
 				<div class="row">
 					<div class="small-12 columns">
-						<div id="call-submenu-filter">
-							<ul class="tabs-sub-nav tabs tabs-route" data-tab >
+						<div id="call-submenu-tabs" class="clearfix">
+							<ul id="call-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
 								<li class="tab-title<%- requirements.success !== false ? ' active' : '' %>">
 									<a href="#content-description-call" title="Descripción" class="linkto- inst-color">Descripción</a>
 								</li>
@@ -213,57 +214,55 @@
 						</div>
 					</div>
 				</div>
+			</div>
 
+			<div class="main-program-detail">
 				<div class="row">
 					<div class="small-12 columns">
 						<div class="tabs-content">
+
 							<div class="content<%- requirements.success !== false ? ' active' : '' %>" id="content-description-call">
-								<div class="call-content-inner">
-									<h3 class="title-course-main bold-header h-hollow-bottom">Descripción de la convocatoria</h3>
-									<%= descripcion_convocatoria %>
+								<div class="panel-content with-title">
+									<h6 class="title-panel">
+										<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-book"></i></span>
+										Descripción de la convocatoria
+									</h6>
+									<div class="call-content-inner"><%= descripcion_convocatoria %></div>
 								</div>
 							</div>
-							</br></br>
+
 							<div class="content" id="content-discussion-call">
 								<div class="row">
 									<div class="small-6 columns">
-										<div class="panel-info with-title">
+										<div class="panel-content with-title">
 											<div id="user-basic-container" class="editable-item clearfix">
-												<h5 class="title-panel text-left">
-													<i class="mdi mdi-help-circle mdi-36">
-													<span class="dark-text bold-text text-md">Preguntas Frecuentes (FAQs)</span>
-													</i>
-												</h5>
-											</div>
-											<div class="content" id="faq-programs">
-												@include('public.noresults', ['message' => 'No hay preguntas frecuentes'])
-												<ul id="program-faq-wrap" class="list-separator list-ordering light-text no-bullet">
-													{{-- Render Attachments template --}}
-												</ul>
+												<h6 class="title-panel text-left">
+													<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-help"></i></span>
+													Preguntas frecuentes (FAQs)
+												</h6>
+
+												<div id="faq-programs">
+													@include('public.noresults', ['message' => 'No hay preguntas frecuentes'])
+													<ul id="program-faq-wrap" class="list-separator list-ordering light-text no-bullet">
+														{{-- Render Attachments template --}}
+													</ul>
+												</div>
 											</div>
 										</div>
 									</div>
 									<div class="small-6 columns">
-										<div class="product-img-main">
-											<section id="mentoring-wrapper">
-												<section id="mentoring-content" class="mentoring-content">
-													<div id="container-sections-mentoring">
-														<div class="content active" id="wrapper-posts-discussion">
-															{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-program') ) !!}
-																<div class="textarea-post-discussion clearfix">
-																	<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
-																	<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
-																	<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-																</div>
-																<input type="hidden" name="codigo_convocatoria" value="<%= codigo_convocatoria %>" />
-															{!! Form::close() !!}
-															@include('public.noresults', ['message' => 'No hay discusiones'])
-															<section id="discussion-posts-wrap" class="">
-																{{-- Render Tasks template --}}
-															</section>
-														</div>
-													</div>
-												</<section>
+										<div id="wrapper-program-discussion">
+											{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-program') ) !!}
+												<div class="textarea-post-discussion clearfix">
+													<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
+													<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+													<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+												</div>
+												<input type="hidden" name="codigo_convocatoria" value="<%= codigo_convocatoria %>" />
+											{!! Form::close() !!}
+											@include('public.noresults', ['message' => 'No hay discusiones'])
+											<section id="discussion-posts-wrap" class="">
+												{{-- Render Tasks template --}}
 											</section>
 										</div>
 									</div>
@@ -272,18 +271,24 @@
 
 							<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
 								<div class="content" id="content-terms-call">
-									<div class="call-content-inner">
-										<h3 class="title-course-main bold-header h-hollow-bottom">Términos de la convocatoria</h3>
-										<%= terminos_convocatoria %>
+									<div class="panel-content with-title">
+										<h6 class="title-panel">
+											<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-book"></i></span>
+											Términos de la convocatoria
+										</h6>
+										<div class="call-content-inner"><%= terminos_convocatoria %></div>
 									</div>
 								</div>
 							<% }%>
 
 							<% if (!_.isUndefined(politicas_convocatoria) && !_.isNull(politicas_convocatoria)) { %>
 								<div class="content" id="content-policies-call">
-									<div class="call-content-inner">
-										<h3 class="title-course-main bold-header h-hollow-bottom">Políticas de la convocatoria</h3>
-										<%= politicas_convocatoria %>
+									<div class="panel-content with-title">
+										<h6 class="title-panel">
+											<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-book"></i></span>
+											Políticas de la convocatoria
+										</h6>
+										<div class="call-content-inner"><%= politicas_convocatoria %></div>
 									</div>
 								</div>
 							<% }%>
@@ -358,35 +363,6 @@
 			</div>
 		</div>
 
-		{{-- <div class="row">
-			@if (Auth::check())
-				<div class="small-12 columns text-center">
-					<% if( (!registered || codigo_orientacion_convocatoria != 2) && opened ){ %>
-						<a href="#" title="" id="link-join-call" class="button small" area-title="¡Participa en esta convocatoria!">Participar en esta convocatoria</a>
-					<% } %>
-
-					<% if(registered){ %>
-						<div data-alert class="notice-box-tp text-center <%- requirements.success ? 'success' : 'warning' %>">
-							<span>
-								<% if( requirements.success ) {%>
-									!Ya estás participando en esta convocatoria!
-								<% }else{ %>
-									Tienes requisitos pendientes.
-								<% }%>
-							</span>
-							<i class="icon-alert"></i>
-						</div>
-					<% }else if(!opened){ %>
-						<div data-alert class="notice-box-tp text-center secondary">
-							<span>Esta convocatoria está cerrada</span>
-							<i class="icon-alert"></i>
-						</div>
-					<% } %>
-				</div>
-			@endif
-		</div> --}}
-
-
 	</script>
 
 	{{-- template call list --}}
@@ -428,7 +404,7 @@
 							<a href="<%= Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered"><%- nombre_convocatoria %></a>
 						</h5>
 						<p class="description-program-item text-md light-text"><%- resumen_convocatoria %></p>
-						
+
 						<span class="text-xmd light-text thin-text">
 							<% if(tipo_convocatoria === window._tp.typeProgram.internal) { %>
 									<% if ( opened ) { %>
@@ -439,8 +415,8 @@
 									<% } %>
 							<% }else{ %>
 								<span class="success-text bold-text"><i class="mdi mdi-bullhorn mdi-24 vcenter"></i> Abierta</span> hasta el
-								<span class="dark-text thin-text"><%- window.moment([fecha_cierre_convocatoria].join(' '), "DD-MM-AAAA").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %></span>	
-							<% } %>	
+								<span class="dark-text thin-text"><%- window.moment([fecha_cierre_convocatoria].join(' '), "DD-MM-AAAA").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %></span>
+							<% } %>
 						</span>
 
 						<% if(tipo_convocatoria === window._tp.typeProgram.internal) { %>
