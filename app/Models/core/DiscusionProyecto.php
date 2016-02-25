@@ -24,7 +24,7 @@ class DiscusionProyecto extends Model
    	{
    		$discussions = [];
 		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_proyecto.fecha_discucion_proyecto','discucion.contador_comentarios_discucion','discucion.contador_like');
+		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_proyecto.fecha_discusion','discucion.contador_comentarios_discucion','discucion.contador_like');
 
 		$query->join('core.discucion_proyecto', 'discucion.codigo_discucion', '=', 'discucion_proyecto.codigo_discucion');
 		$query->join('core.proyecto', 'discucion_proyecto.codigo_proyecto', '=', 'proyecto.codigo_proyecto');
@@ -65,7 +65,7 @@ class DiscusionProyecto extends Model
    	public static function getDataDiscussion($discussion)
    	{
    		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_proyecto.codigo_proyecto', 'discucion_proyecto.fecha_discucion_proyecto','discucion.contador_comentarios_discucion','discucion.contador_like');
+		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_proyecto.codigo_proyecto', 'discucion_proyecto.fecha_discusion','discucion.contador_comentarios_discucion','discucion.contador_like');
 		$query->join('core.discucion_proyecto', 'discucion.codigo_discucion', '=', 'discucion_proyecto.codigo_discucion');
 		// User Discussion
 		$query->join('seguridad.usuario', 'discucion.codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -96,7 +96,7 @@ class DiscusionProyecto extends Model
 		$object->nombre_usuario = $post->nombre_usuario;
 		$object->imagen_usuario = $post->imagen_usuario;
 		$object->nickname_usuario = $post->nickname_usuario;
-		$object->fecha_discucion_proyecto = $post->fecha_discucion_proyecto;
+		$object->fecha_discusion = $post->fecha_discusion;
 
 		$object->contador_comentarios_discucion = $post->contador_comentarios_discucion;
 		$object->contador_like = $post->contador_like;

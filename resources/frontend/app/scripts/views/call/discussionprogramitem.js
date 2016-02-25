@@ -54,6 +54,7 @@ app || (app = {});
             this.listenTo( this.model, 'destroy', this.remove );
             this.listenTo( this.model, 'sync', this.responseServer );
             this.listenTo( this.collectionComments, 'add', this.countNewComment );
+
         },
 
         /*
@@ -65,7 +66,6 @@ app || (app = {});
                 return this;
 
             var attributes = this.model.toJSON();
-
             this.$el.html( this.template(attributes) )
 
             this.$formComment = this.$('.form-comment-discussion');

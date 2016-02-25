@@ -845,7 +845,7 @@
 										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 									</span>
 									<span class="text-xsm light-text">&bull;</span>
-									<span class="light-text"><%- window.moment([fecha_discucion_proyecto].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
+									<span class="light-text"><%- window.moment([fecha_discusion].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
 								</li>
 								<li>
 									{{-- post content box --}}

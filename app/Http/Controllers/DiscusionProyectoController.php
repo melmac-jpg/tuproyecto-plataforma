@@ -83,7 +83,7 @@ class DiscusionProyectoController extends Controller
                     $projectDiscussion->codigo_discucion = $discussion->codigo_discucion;
                     $projectDiscussion->codigo_proyecto = $codigo_proyecto;
                     $projectDiscussion->codigo_estado = Estado::getState('active');
-                    $projectDiscussion->fecha_discucion_proyecto = date('Y-m-d H:m:s');
+                    $projectDiscussion->fecha_discusion = date('Y-m-d H:m:s');
                     $projectDiscussion->save();
 
                     $discussionInstitution = new DiscusionInstitucion();

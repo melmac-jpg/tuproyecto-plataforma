@@ -24,7 +24,7 @@ app || (app = {});
             'nickname_usuario': '',
             'imagen_usuario': '',
             'nombre_usuario': '',
-            'fecha_discucion_proyecto': '',
+            'fecha_discusion': '',
             'srcparams': ''
         }
     });
