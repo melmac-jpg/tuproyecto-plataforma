@@ -107,8 +107,8 @@
 										<div class="row">
 											<div class="small-7 columns">
 												<a href="#" class="button white-skyblue xtiny expand radius btn-shadow btn-resetc show-participants-program" title="Participantes">
-													<i class="mdi mdi-account-multiple mdi-30 icon-btn"></i>
-													<span class="text-xlg bold-text gray-base-text"><%- contador_inscritos %></span>
+													<i class="mdi mdi-account-multiple mdi-30 icon-btn vcenter"></i>
+													<span class="text-bg bold-text gray-light-text"><%- '3528' /*contador_inscritos*/ %></span>
 													<span class="text-xsm thin-text">Participantes Inscritos</span>
 												</a>
 											</div>
@@ -136,7 +136,7 @@
 											</div>
 										</div>
 										<% var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment(), 'days') %>
-                                        <div class="item-program-stage <%- (diffStage < 0) ? 'finalized' : '' %>" data-dropdown="drop-stage-<%- index %>" aria-controls="drop-stage-<%- index %>" aria-expanded="false" data-options="is_hover:true;align:top">
+                                        <div class="item-program-stage <%- (diffStage < 0) ? 'finalized' : '' %>" data-dropdown="drop-stage-<%- index %>" aria-controls="drop-stage-<%- index %>" aria-expanded="false" data-options="is_hover:false;align:top">
                                             <label class="label single text-lg"><%- fase.nombre_fase %></label>
                                             <div class="progress progress-stage">
                                             	<span class="meter meter-progress-stage"></span>
@@ -760,7 +760,7 @@
 						<small class="error">Para poder participar en esta convocatoria, debes aceptar los términos y políticas de la misma.</small>
 					</div>
 				</div>
-				
+
 			{!! Form::close() !!}
 		</script>
 
