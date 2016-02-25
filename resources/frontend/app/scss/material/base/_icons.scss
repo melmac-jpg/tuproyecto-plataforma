@@ -52,6 +52,21 @@
 	}
 
 	// customize color for icons
+	&.success{
+    color: $success-color;
+  }
+  &.alert{
+    color: $alert-color;
+  }
+  &.warning{
+    color: $warning-color;
+  }
+  &.info{
+    color: $info-color;
+  }
+  &.secondary {
+    color: scale-color($secondary-color, $lightness: -20%);
+  }
 	&.light-purple-blue {
 		color: $light-purple-blue;
 	}
@@ -61,11 +76,14 @@
   &.sky-blue {
     color: $sky-blue;
   }
-  &.secondary {
-    color: scale-color($secondary-color, $lightness: -20%);
+  &.gray-base {
+    color: $gray-base;
   }
   &.gray-light {
-  	color: $gray-light;
+    color: $gray-light;
+  }
+  &.gray-dark {
+    color: $gray-dark;
   }
 
   &.facebook {

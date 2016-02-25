@@ -79,16 +79,30 @@
 							<figure class="program-main-image">
 								<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
 							</figure>
+							<div class="row">
+								<div class="small-8 columns">
+									<div class="mask-program-header">
+										<ul class="inline-list-grid align-top">
+											<li class="has-image">
+												<i class="icon-program mdi mdi-bullhorn vtop gray-light"></i>
+											</li>
+											<li>
+												<h3 class="program-title dark-text"><%- nombre_convocatoria %></h3>
+												<span class="dark-text text-xlg"><%- resumen_convocatoria %></span>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>
 
 				<div class="row">
 					<div class="small-12 columns">
-						{{-- <h2 id="title-call-main" class="title-course-main bold-header h-hollow-bottom"><%- nombre_convocatoria %></h2> --}}
 						<div class="row">
-							<div class="tablet-2 columns">
-								<ul class="left social-box-icons">
+							<div class="tablet-3 columns">
+								<ul class="left program-icons-shared social-box-icons">
 									<li>
 										<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
 											<li>
@@ -102,7 +116,7 @@
 									</li>
 								</ul>
 							</div>
-							<div class="tablet-10 columns">
+							<div class="tablet-9 columns">
 								<div class="row">
 									<div class="tablet-7 columns">
 										<ul class="right inline-list-grid align-center state-program-info">
@@ -146,7 +160,7 @@
 											<div class="small-5 columns">
 												{{-- Other messages --}}
 												<% if( registered ) { %>
-													Eres participante en esta convocatoria 
+													Eres participante en esta convocatoria
 												<% }else if(!opened) { %>
 													No puedes participar en esta convocatoria
 												<% } %>

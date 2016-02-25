@@ -34,6 +34,32 @@
 						min-height: 100%;
 					}
 				}
+
+				.mask-program-header {
+					position: absolute;
+					width: 100%;
+					height: rem-calc(180);
+					left: 0px;
+					bottom: 0px;
+					z-index: 1;
+					padding: rem-calc(15 20);
+					margin: rem-calc(40);
+					background-color: $white;
+					@include opacity(.9);
+					@include border-radius($global-radius);
+					@include box-shadow(3px 3px 10px $iron);
+
+					.icon-program {
+						font-size: rem-calc(70);
+					}
+
+					.program-title {
+						margin : {
+							top: rem-calc(10);
+							bottom: rem-calc(20);
+						}
+					}
+				}
 			}
 
 			.program-schedule {
@@ -50,6 +76,11 @@
     		padding: {
     			right: rem-calc(20);
     		}
+			}
+
+			.program-icons-shared {
+				width: 100%;
+				border-right: 1px solid $black;
 			}
 
 			.btn-participants-program {
