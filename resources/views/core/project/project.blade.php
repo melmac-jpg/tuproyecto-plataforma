@@ -1,17 +1,4 @@
 @extends('layout.core.layout')
-
-@section('meta_type'){{ 'product' }}@stop
-@if(isset($project))
-	@section('meta_url'){{ URL::route('proyecto.proyecto', ['proyecto' => $project->url_proyecto]) }}@stop
-	@section('meta_title'){{{ $project->metatitle() }}}@stop
-	@section('meta_description'){{{ $project->resumen_proyecto ? TuProyecto::cutFormatString($project->resumen_proyecto, 140) : $project->nombre_proyecto }}}@stop
-	@section('meta_image'){{{ $project->imagen_proyecto ? $project->imagen_proyecto : Config::get('tuproyecto.image_project') }}}@stop
-@else
-	@section('meta_url'){{ Request::url() }}@stop
-	@section('meta_title'){{{ Lang::choice('project.project',0) }}}@stop
-	@section('meta_image'){{{ Config::get('tuproyecto.image_project') }}}@stop
-@endif
-
 @section('content')
 	<section id="project-wrapper">
 

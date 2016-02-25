@@ -18,16 +18,23 @@ app || (app = {});
         events: {
             'submit #form-edit-project-name': 'onEditForm'
         },
+        parameters: {
+            'dropdown': false
+        },
 
         /**
         * Constructor Method
         */
         initialize : function(opts) {
 
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $.extend({}, this.parameters, opts.parameters);
+
             // Init Attributes
 
             // Events Listener
             this.listenTo( this.model, 'request', this.loadSpinner);
+            this.listenTo( this.model, 'sync', this.responseServer );
 
         },
 
@@ -56,7 +63,21 @@ app || (app = {});
         */
         loadSpinner: function ( target, xhr, opts ) {
             window.Misc.setSpinner( this.$el );
-        }
+        },
+
+        /**
+        * response of the server
+        */
+        responseServer: function ( model, resp, opts ) {
+
+            window.Misc.removeSpinner({
+                'wrap': this.$el,
+                'direct': true
+            }); 
+
+            if( this.parameters['dropdown'] !== false )           
+                $(document).foundation( 'dropdown', 'close', $(this.parameters['dropdown']) );
+        } 
 
     });
 

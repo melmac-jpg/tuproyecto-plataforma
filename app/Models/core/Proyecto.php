@@ -250,8 +250,8 @@ class Proyecto extends BaseModel {
    	public static function buildProject($project)
    	{
 		$object = new \stdClass();
-		$object->id = $project->codigo_proyecto;
-		$object->codigo_proyecto = $project->codigo_proyecto;
+		$object->id_proyecto = $project->codigo_proyecto;
+		$object->codigo_proyecto = TuProyecto::encryptSrcParams([$project->codigo_proyecto]);
 		$object->imagen_proyecto = $project->imagen_proyecto;
 		$object->video_proyecto = $project->video_proyecto;
 		$object->identificacion_proyecto = $project->identificacion_proyecto;
