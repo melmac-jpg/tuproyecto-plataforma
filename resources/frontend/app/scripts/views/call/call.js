@@ -88,21 +88,13 @@ app || (app = {});
             if( typeof window.initComponent.configScrollbar == 'function' )
                 window.initComponent.configScrollbar();
 
-            var diff = window.moment([this.model.get('fecha_cierre_registro'), '23:59:59'].join(' ')).unix() - window.moment().unix();
-            
-            // var eventTime = ;
-            // var currentTime = ;
-            // var diffTime = eventTime - currentTime;
-            var duration = moment.duration(diff*1000, 'milliseconds');
+            var diff = window.moment([this.model.get('fecha_cierre_registro'), '23:59:59'].join(' '), "YYYY-MM-DD HH:mm:ss").unix() - window.moment().unix();
+            var duration = moment.duration(diff * 1000, 'milliseconds');
             var interval = 1000;
-
-            setInterval(function(){
+            
+            setInterval(function() {
                 duration = moment.duration(duration - interval, 'milliseconds');                
-                console.log( window.moment().unix() + duration.asMilliseconds() )
-
-                // var countdown = window.moment( duration.milliseconds() );
                 // this.$('.countdown-program-closing').html( this.templateCountdown({countdown:countdown}) );
-
                 console.log(duration.months() + " " + duration.days() + " " + duration.hours() + ":" + duration.minutes() + ":" + duration.seconds())
             }.bind(this), interval);
 
