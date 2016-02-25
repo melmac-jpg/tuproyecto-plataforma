@@ -30,22 +30,22 @@
 	<script type="text/template" id="countdown-program-detail-tpl">
 		<ul class="format-countdown inline-list-items">
 			<li>
-				<span class="heavy-text text-bg"><%- countdown.format('DD') %></span>
+				<span class="heavy-text digit-date"><%- countdown.format('DD') %></span>
 				<span class="text-sm light-text">días</span>
 			</li>
-			<li><span class="text-bg heavy-text light-text">:</span></li>
+			<li><span class="heavy-text light-text">:</span></li>
 			<li>
-				<span class="heavy-text text-bg"><%- window.moment.duration(countdown.hours(), 'hours').format('hh') %></span>
+				<span class="heavy-text digit-date"><%- window.moment.duration(countdown.hours(), 'hours').format('hh') %></span>
 				<span class="text-sm light-text">hor</span>
 			</li>
-			<li><span class="text-bg heavy-text light-text">:</span></li>
+			<li><span class="heavy-text light-text">:</span></li>
 			<li>
-				<span class="heavy-text text-bg"><%- window.moment.duration(countdown.minutes(), 'minutes').format('mm') %></span>
+				<span class="heavy-text digit-date"><%- window.moment.duration(countdown.minutes(), 'minutes').format('mm') %></span>
 				<span class="text-sm light-text">min</span>
 			</li>
-			<li><span class="text-bg heavy-text light-text">:</span></li>
+			<li><span class="heavy-text light-text">:</span></li>
 			<li>
-				<span class="heavy-text text-bg"><%- window.moment.duration(countdown.seconds(), 'seconds').format('ss') %></span>
+				<span class="heavy-text digit-date"><%- window.moment.duration(countdown.seconds(), 'seconds').format('ss') %></span>
 				<span class="text-sm light-text">seg</span>
 			</li>
 		</ul>
@@ -77,7 +77,7 @@
 												<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 											</li>
 										</ul>
-										<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
+										<a href="#" class="button tiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
 											<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
 											<span class="data-count-likes text-md"><%- contador_like %></span>
 										</a>
@@ -87,11 +87,11 @@
 							<div class="tablet-10 columns">
 								<div class="row">
 									<div class="tablet-7 columns">
-										<ul class="right inline-list-grid align-top">
+										<ul class="right inline-list-grid align-center state-program-info">
 											<li class="has-image">
 												<i class="mdi mdi-bullhorn mdi-48"></i>
 											</li>
-											<li>
+											<li class="no-warp">
 												<span class="dark-text bold-text">Convocatoria abierta</span>
 												<br>
 												<span class="text-md gray-base-text">Esta convocatoria se cierra en:</span>
@@ -127,12 +127,12 @@
 					</div>
 				</div>
 
-				<div class="row">
-					<div class="small-12 columns">
-						<div id="content-stages-call" class="program-schedule panel-content">
-                            <ul class="list-program-stages inline-list-grid">
-                                <% _.each(fases, function(fase, index) { %>
-                                    <li style="width: <%- 100 / fases.length %>%">
+				<div id="content-stages-call" class="program-schedule panel-content">
+					<div class="row">
+						<div class="small-12 columns">
+		                    <ul class="list-program-stages inline-list-grid">
+		                        <% _.each(fases, function(fase, index) { %>
+		                            <li style="width: <%- 100 / fases.length %>%">
 										<div id="drop-stage-<%- index %>" data-dropdown-content class="md-dropdown radius content" aria-hidden="true">
 											<div class="scroll-general-v">
 												<h5 class="dark-text"><%- fase.nombre_fase %></h5>
@@ -140,19 +140,20 @@
 											</div>
 										</div>
 										<% var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment(), 'days') %>
-                                        <div class="item-program-stage <%- (diffStage < 0) ? 'finalized' : '' %>" data-dropdown="drop-stage-<%- index %>" aria-controls="drop-stage-<%- index %>" aria-expanded="false" data-options="is_hover:false;align:top">
-                                            <label class="label single text-lg"><%- fase.nombre_fase %></label>
-                                            <div class="progress progress-stage">
-                                            	<span class="meter meter-progress-stage"></span>
-                                            </div>
-                                            <span class="date-program">Cierra el <%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('D [de] MMMM') %><br><span><%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('YYYY') %></span></span>
-                                        </div>
-                                    </li>
-                                <% }); %>
-                            </ul>
+		                                <div class="item-program-stage <%- (diffStage < 0) ? 'finalized' : '' %>" data-dropdown="drop-stage-<%- index %>" aria-controls="drop-stage-<%- index %>" aria-expanded="false" data-options="is_hover:false;align:top">
+		                                    <label class="label single text-lg"><%- fase.nombre_fase %></label>
+		                                    <div class="progress progress-stage">
+		                                    	<span class="meter meter-progress-stage"></span>
+		                                    </div>
+		                                    <span class="date-program">Cierra el <%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('D [de] MMMM') %><br><span><%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('YYYY') %></span></span>
+		                                </div>
+		                            </li>
+		                        <% }); %>
+		                    </ul>
 						</div>
 					</div>
 				</div>
+
 			</div>
 
 			<div class="main-program-detail">

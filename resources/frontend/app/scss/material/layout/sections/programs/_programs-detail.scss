@@ -42,6 +42,14 @@
 				}
 			}
 
+			.state-program-info {
+				width: 75%;
+				border-right: 1px solid $black;
+    		padding: {
+    			right: rem-calc(20);
+    		}
+			}
+
 			.btn-participants-program {
 				padding: {
 					left: rem-calc(5);
