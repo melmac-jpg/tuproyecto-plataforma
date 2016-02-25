@@ -20,6 +20,7 @@ app || (app = {});
         events: {
             'click .program-shared-list .show-user-likes': 'onShowUserLikes',
             'click .get-product-project': 'onGetProduct',
+            'click .get-discussion-project': 'onGetDiscussion',
             'click .get-program-project': 'onGetProgram'
         },
         parameters: {
@@ -42,6 +43,7 @@ app || (app = {});
             this.likeList = new app.LikeList();
             this.marketPlaceList = new app.MarketPlaceList();
             this.callList = new app.CallList();
+            this.discussionProjectList = new app.DiscussionProjectList();
             this.$modalBase = $('#modal-base-tp');
 
             var _this = this;
@@ -85,7 +87,7 @@ app || (app = {});
             this.$likeLink = this.$('.data-post-share.TPlikelink');
             this.$countLikes = this.$('.data-count-likes');
             this.$wrapperProduct = this.$('#project-product');
-
+            this.$buttonsActions = this.$('#buttons-project-privacy-action');
 
             // overwrite model id attribute
             if( this.model.changed.id_proyecto !== undefined ) {
@@ -157,15 +159,33 @@ app || (app = {});
                 }
             });
 
+            // Instance of Buttons Actions Project
+            this.buttonsPrivacyProject = new app.ProjectPrivacyActionsView({
+                el: this.$buttonsActions,
+                model: this.model,
+                parameters: {
+                    'type_action': ''
+                }
+            });
+
             this.projectProductListView = new app.ProjectProductListView( {
                     el: this.$wrapperProduct,
                     collection: this.marketPlaceList,
                     parameters: {
                         dataFilter: {
                             type: 'project',
-                            'project': this.model.get('id_proyecto')
+                            'project': this.model.get('id_proyecto'),
+                            'srcparams-user': this.model.get('codigo_usuario')
                         }
                    } 
+            } );
+
+            this.discussionProjectListView = new app.DiscussionProjectListView( {
+                    collection: this.discussionProjectList,
+                    parameters: {
+                        'project': this.model.get('url_proyecto')
+                    }
+
             } );
 
             // this.projectProgramListView = new app.ProjectProgramListView( {
@@ -203,6 +223,9 @@ app || (app = {});
                     'productos' : function() {
                         _this.onGetProduct();
                     },
+                    'discusiones' : function() {
+                        _this.onGetDiscussion();
+                    },
                     'convocatorias' : function() {
                         _this.onGetProgram();
                     },
@@ -233,6 +256,20 @@ app || (app = {});
             }
 
             this.parameters.tab = 'productos';
+        },
+
+        onGetDiscussion: function (e) {
+
+            // Render product list view
+            this.discussionProjectListView.render();
+            this.discussionProjectListView.trigger('getdata');
+
+            // set route
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_proyecto'), tab: 'discusiones'}), {trigger: false} );
+            }
+
+            this.parameters.tab = 'discusiones';
         },
 
         onGetProgram: function (e) {

@@ -233,6 +233,9 @@
 									<li class="tab-title  <%- tab=='productos' ? 'active' : '' %>">
 										<a href="#project-product" title="Productos" class="get-product-project" aria-controls="project-product">Productos</a>
 									</li>
+									<li class="tab-title  <%- tab=='discusiones' ? 'active' : '' %> ">
+										<a href="#project-discussion" title="Conversaciones" class="get-discussion-project">Conversaciones</a>
+									</li>
 									<!--<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
 										<a href="#project-program" title="Convocatorias" class="get-program-project" aria-controls="project-program">Convocatorias</a>
 									</li>-->
@@ -278,6 +281,18 @@
 								</div>
 							</li>
 						</ul>
+						</br>
+						<div class="bottom-item-mask">
+							<ul class="inline-list-grid align-center">
+								<% if(owner){ %>
+									<li >
+										<ul id="buttons-project-privacy-action" class="no-bullet left states-product-browse">
+											{{-- Render buttoms follows --}}
+										</ul>
+									</li>
+								<% } %>
+							</ul>
+						</div>
 					</div>
 				</aside>
 			</div>
@@ -306,6 +321,36 @@
 									<ul id='project-program-list' class="tablet-block-grid-1 medium-block-grid-1 browse-list-mask">
 										<!-- Render programs list -->
 									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+					</br>
+					{{-- Content project discussion --}}
+					<div class="content <%- tab=='discusiones' ? 'active' : '' %>" id="project-discussion">
+						<div class="row">
+							<div class="small-12 columns">
+								<div class="product-img-main">
+									<section id="mentoring-wrapper">
+										<section id="mentoring-content" class="mentoring-content">
+											<div id="container-sections-mentoring">
+												<div class="content active" id="wrapper-posts-discussion">
+													{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-project') ) !!}
+														<div class="textarea-post-discussion clearfix">
+															<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
+															<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+															<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+														</div>
+														<input type="hidden" name="codigo_proyecto" value="<%= codigo_proyecto %>" />
+													{!! Form::close() !!}
+													@include('public.noresults', ['message' => 'No hay discusiones'])
+													<section id="discussion-posts-wrap" class="">
+														{{-- Render Tasks template --}}
+													</section>
+												</div>
+											</div>
+										</<section>
+									</section>
 								</div>
 							</div>
 						</div>
@@ -405,7 +450,6 @@
 			</div>
 		</div>
 	</script>
-
 
 	{{-- template item program list --}}
 	<script type="text/template" id="item-program-list-tpl">
