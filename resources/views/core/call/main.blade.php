@@ -27,6 +27,24 @@
 		{!! Form::close() !!}
 	</script>
 	{{-- template detail view call --}}
+	<script type="text/template" id="closed-program-detail-tpl">
+		<ul class="format-countdown inline-list-items">
+			<li>
+				<span class="heavy-text text-bg">2014</span>
+				<span class="text-sm light-text">año</span>
+			</li>
+			<li><span class="text-bg heavy-text light-text">&frasl;</span></li>
+			<li>
+				<span class="heavy-text text-bg">10</span>
+				<span class="text-sm light-text">mes</span>
+			</li>
+			<li><span class="text-bg heavy-text light-text">&frasl;</span></li>
+			<li>
+				<span class="heavy-text text-bg">11</span>
+				<span class="text-sm light-text">día</span>
+			</li>
+		</ul>
+	</script>
 	<script type="text/template" id="countdown-program-detail-tpl">
 		<ul class="format-countdown inline-list-items">
 			<li>
@@ -405,14 +423,19 @@
 							<a href="<%= Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered"><%- nombre_convocatoria %></a>
 						</h5>
 						<p class="description-program-item text-md light-text"><%- resumen_convocatoria %></p>
+						
 						<span class="text-xmd light-text thin-text">
-							<% var diffClosing = window.moment(fecha_cierre_convocatoria).diff(window.moment(), 'days') %>
-							<% if ( diffClosing > 0) { %>
+							<% if(tipo_convocatoria === window._tp.typeProgram.internal) { %>
+									<% if ( opened ) { %>
+										<span class="success-text bold-text"><i class="mdi mdi-bullhorn mdi-24 vcenter"></i> Abierta</span> hasta el
+										<span class="dark-text thin-text"><%- window.moment([fecha_cierre_registro].join(' '), "DD-MM-AAAA").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %></span>
+									<% }else { %>
+										<span class="thin-text"><i class="mdi mdi-block-helper mdi-14 vcenter"></i> Convocatoria cerrada</span>
+									<% } %>
+							<% }else{ %>
 								<span class="success-text bold-text"><i class="mdi mdi-bullhorn mdi-24 vcenter"></i> Abierta</span> hasta el
-								<span class="dark-text thin-text"><%- window.moment([fecha_cierre_convocatoria].join(' '), "DD-MM-AAAA").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %></span>
-							<% }else { %>
-								<span class="thin-text"><i class="mdi mdi-block-helper mdi-14 vcenter"></i> Convocatoria cerrada</span>
-							<% } %>
+								<span class="dark-text thin-text"><%- window.moment([fecha_cierre_convocatoria].join(' '), "DD-MM-AAAA").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %></span>	
+							<% } %>	
 						</span>
 
 						<% if(tipo_convocatoria === window._tp.typeProgram.internal) { %>
