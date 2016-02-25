@@ -106,14 +106,23 @@
 								<div class="row">
 									<div class="tablet-7 columns">
 										<ul class="right inline-list-grid align-center state-program-info">
-											<li class="has-image">
-												<i class="mdi mdi-bullhorn mdi-48"></i>
-											</li>
-											<li class="no-warp">
-												<span class="dark-text bold-text">Convocatoria abierta</span>
-												<br>
-												<span class="text-md gray-base-text">Esta convocatoria se cierra en:</span>
-											</li>
+											<% if( opened ) { %>
+												<li class="has-image">
+													<i class="mdi mdi-bullhorn mdi-48 success-text"></i>
+												</li>
+												<li class="no-warp">
+													<span class="dark-text bold-text">Convocatoria <span class="success-text">abierta</span></span><br>
+													<span class="text-md gray-base-text">Esta convocatoria se cierra en:</span>
+												</li>
+											<% }else{ %>
+												<li class="has-image">
+													<i class="mdi mdi-block-helper mdi-30"></i>
+												</li>
+												<li class="no-warp">
+													<span class="dark-text bold-text">Convocatoria cerrada</span><br>
+													<span class="text-md gray-base-text">Esta convocatoria cerro el:</span>
+												</li>
+											<% } %>
 											<li class="no-warp">
 												<div class="countdown-program-closing">
 													{{-- Render coundown --}}
@@ -128,14 +137,24 @@
 													<ul class="inline-list-grid align-center">
 														<li><i class="mdi mdi-account-multiple mdi-30 vcenter"></i></li>
 														<li>
-															<span class="bold-text gray-light-text count-participants"><%- '3528' /*contador_inscritos*/ %></span>
+															<span class="bold-text gray-light-text count-participants"><%- contador_inscritos %></span>
 														</li>
 														<li class="text-left"><span class="text-xsm thin-text">Participantes Inscritos</span></li>
 													</ul>
 												</a>
 											</div>
 											<div class="small-5 columns">
-												<a href="#" id="link-join-call" class="button sky-blue medium expand radius btn-shadow">Participar</a>
+												{{-- Other messages --}}
+												<% if( registered ) { %>
+													Eres participante en esta convocatoria 
+												<% }else if(!opened) { %>
+													No puedes participar en esta convocatoria
+												<% } %>
+
+												{{-- Button apply --}}
+												<% if( opened ) { %>
+													<a href="#" id="link-join-call" class="button sky-blue medium expand radius btn-shadow">Participar</a>
+												<% } %>
 											</div>
 										</div>
 									</div>
@@ -407,7 +426,7 @@
 
 						<span class="text-xmd light-text thin-text">
 							<% if(tipo_convocatoria === window._tp.typeProgram.internal) { %>
-									<% if ( opened ) { %>
+									<% if( opened ) { %>
 										<span class="success-text bold-text"><i class="mdi mdi-bullhorn mdi-24 vcenter"></i> Abierta</span> hasta el
 										<span class="dark-text thin-text"><%- window.moment([fecha_cierre_registro].join(' '), "DD-MM-AAAA").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %></span>
 									<% }else { %>
