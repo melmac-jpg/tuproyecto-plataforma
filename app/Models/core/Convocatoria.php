@@ -46,6 +46,7 @@ class Convocatoria extends Model {
 	public static function getCall($call)
 	{
 		return Convocatoria::join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria')
+			->whereRaw('convocatoria_institucion.codigo_institucion = convocatoria.codigo_institucion')
 			->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 			->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'))
 			->where('convocatoria.codigo_estado', '=', Estado::getState('active'))
