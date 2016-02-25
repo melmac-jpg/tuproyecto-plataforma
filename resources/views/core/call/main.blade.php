@@ -86,7 +86,7 @@
 							</div>
 							<div class="tablet-10 columns">
 								<div class="row">
-									<div class="tablet-6 columns">
+									<div class="tablet-7 columns">
 										<ul class="right inline-list-grid align-top">
 											<li class="has-image">
 												<i class="mdi mdi-bullhorn mdi-48"></i>
@@ -103,17 +103,21 @@
 											</li>
 										</ul>
 									</div>
-									<div class="tablet-6 columns text-right">
+									<div class="tablet-5 columns text-right">
 										<div class="row">
 											<div class="small-7 columns">
-												<a href="#" class="button white-skyblue xtiny expand radius btn-shadow btn-resetc show-participants-program" title="Participantes">
-													<i class="mdi mdi-account-multiple mdi-30 icon-btn vcenter"></i>
-													<span class="text-bg bold-text gray-light-text"><%- '3528' /*contador_inscritos*/ %></span>
-													<span class="text-xsm thin-text">Participantes Inscritos</span>
+												<a href="#" class="button white-skyblue xtiny expand radius btn-shadow btn-resetc show-participants-program btn-participants-program" title="Participantes">
+													<ul class="inline-list-grid align-center">
+														<li><i class="mdi mdi-account-multiple mdi-30 vcenter"></i></li>
+														<li>
+															<span class="bold-text gray-light-text count-participants"><%- '3528' /*contador_inscritos*/ %></span>
+														</li>
+														<li class="text-left"><span class="text-xsm thin-text">Participantes Inscritos</span></li>
+													</ul>
 												</a>
 											</div>
 											<div class="small-5 columns">
-												<a href="#" id="link-join-call" class="button sky-blue xmedium expand radius btn-shadow">Participar</a>
+												<a href="#" id="link-join-call" class="button sky-blue medium expand radius btn-shadow">Participar</a>
 											</div>
 										</div>
 									</div>

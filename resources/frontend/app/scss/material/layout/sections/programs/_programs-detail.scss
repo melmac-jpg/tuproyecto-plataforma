@@ -41,6 +41,23 @@
 					top: rem-calc(20);
 				}
 			}
+
+			.btn-participants-program {
+				padding: {
+					left: rem-calc(5);
+					right: rem-calc(5);
+				}
+
+				> ul {
+					width: 80%;
+					margin: 0 auto;
+					line-height: 1;
+				}
+
+				.count-participants {
+					font-size: rem-calc(26);
+				}
+			}
 		}
 
 		// program shedule
