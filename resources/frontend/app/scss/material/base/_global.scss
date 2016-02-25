@@ -1232,7 +1232,12 @@ ul.format-countdown {
 		> span {
 			display: block;
 			width: auto;
+			line-height: 1;
 			text-align: center;
+
+			&.digit-date, &:only-child {
+				font-size: rem-calc(22);
+			}
 		}
 	}
 }

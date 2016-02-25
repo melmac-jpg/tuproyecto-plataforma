@@ -14,6 +14,7 @@ app || (app = {});
         el: '#calls-content',
         template: _.template( ($('#call-detail-tpl').html() || '') ),
         templateCountdown: _.template( ($('#countdown-program-detail-tpl').html() || '') ),
+        templateClosed: _.template( ($('#closed-program-detail-tpl').html() || '') ),
         events: {
             'click #link-join-call': 'onToJoin',
             'click .call-edit-project': 'onShowEditProject',
@@ -88,16 +89,22 @@ app || (app = {});
             if( typeof window.initComponent.configScrollbar == 'function' )
                 window.initComponent.configScrollbar();
 
-            var diff = window.moment('2016-02-25 23:58:59').diff(window.moment()),
+            // Set countdown closed program
+            if(this.model.get('opened')) {
+                // Countdown close program
+                var diff = window.moment([this.model.get('fecha_cierre_registro'), '23:59:59'].join(' '), "YYYY-MM-DD HH:mm:ss").diff(window.moment()),
                 duration = window.moment.duration( diff );
+                var interval = 1000;
 
-                console.log( moment().utcOffset() );
+                this.$('.countdown-program-closing').html( this.templateCountdown({countdown:duration}) );
+                setInterval(function() {
+                    duration = moment.duration(duration - interval, 'milliseconds');
+                    this.$('.countdown-program-closing').html( this.templateCountdown({countdown:duration}) );
+                }.bind(this), interval);
 
-            setInterval(function(){
-                duration = window.moment.duration(duration.asSeconds() - 1, 'seconds');
-                var countdown = window.moment.tz( duration.asMilliseconds(), "America/Bogota" );
-                this.$('.countdown-program-closing').html( this.templateCountdown({countdown:countdown}) );
-            }.bind(this), 1000);
+            }else{
+                this.$('.countdown-program-closing').html( this.templateClosed({closed:window.moment(this.model.get('fecha_cierre_registro'), "YYYY-MM-DD HH:mm:ss")}) );
+            }
 
             return this;
         },
