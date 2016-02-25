@@ -14,6 +14,7 @@ app || (app = {});
         el: '#calls-content',
         template: _.template( ($('#call-detail-tpl').html() || '') ),
         templateCountdown: _.template( ($('#countdown-program-detail-tpl').html() || '') ),
+        templateClosed: _.template( ($('#closed-program-detail-tpl').html() || '') ),  
         events: {
             'click #link-join-call': 'onToJoin',
             'click .call-edit-project': 'onShowEditProject',
@@ -88,15 +89,21 @@ app || (app = {});
             if( typeof window.initComponent.configScrollbar == 'function' )
                 window.initComponent.configScrollbar();
 
-            // Countdown close program
-            var diff = window.moment([this.model.get('fecha_cierre_registro'), '23:59:59'].join(' '), "YYYY-MM-DD HH:mm:ss").diff(window.moment()),
-            duration = window.moment.duration( diff );
-            var interval = 1000;
-            
-            setInterval(function() {
-                duration = moment.duration(duration - interval, 'milliseconds');                
+            // Set countdown closed program
+            if(this.model.get('opened')) {
+                // Countdown close program
+                var diff = window.moment([this.model.get('fecha_cierre_registro'), '23:59:59'].join(' '), "YYYY-MM-DD HH:mm:ss").diff(window.moment()),
+                duration = window.moment.duration( diff );
+                var interval = 1000;
+                
                 this.$('.countdown-program-closing').html( this.templateCountdown({countdown:duration}) );
-            }.bind(this), interval);
+                setInterval(function() {
+                    duration = moment.duration(duration - interval, 'milliseconds');                
+                    this.$('.countdown-program-closing').html( this.templateCountdown({countdown:duration}) );
+                }.bind(this), interval);
+            }else{
+                this.$('.countdown-program-closing').html( this.templateClosed({closed:window.moment(this.model.get('fecha_cierre_registro'), "YYYY-MM-DD HH:mm:ss")}) );
+            }
 
             return this;
         },
