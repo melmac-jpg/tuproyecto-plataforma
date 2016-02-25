@@ -101,6 +101,7 @@ app || (app = {});
                     duration = moment.duration(duration - interval, 'milliseconds');                
                     this.$('.countdown-program-closing').html( this.templateCountdown({countdown:duration}) );
                 }.bind(this), interval);
+
             }else{
                 this.$('.countdown-program-closing').html( this.templateClosed({closed:window.moment(this.model.get('fecha_cierre_registro'), "YYYY-MM-DD HH:mm:ss")}) );
             }
