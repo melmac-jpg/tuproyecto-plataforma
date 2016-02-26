@@ -101,7 +101,7 @@
 				<div class="row">
 					<div class="small-12 columns">
 						<div class="row">
-							<div class="tablet-3 columns">
+							<div class="tablet-3 medium-2 columns">
 								<ul class="left program-icons-shared social-box-icons">
 									<li>
 										<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
@@ -116,9 +116,9 @@
 									</li>
 								</ul>
 							</div>
-							<div class="tablet-9 columns">
+							<div class="tablet-9 medium-10 columns">
 								<div class="row">
-									<div class="tablet-7 columns">
+									<div class="tablet-5 columns">
 										<ul class="right inline-list-grid align-center state-program-info">
 											<% if( opened ) { %>
 												<li class="has-image">
@@ -144,9 +144,9 @@
 											</li>
 										</ul>
 									</div>
-									<div class="tablet-5 columns text-right">
+									<div class="tablet-7 columns text-right">
 										<div class="row">
-											<div class="small-7 columns">
+											<div class="small-5 columns">
 												<a href="#" class="button white-skyblue xtiny expand radius btn-shadow btn-resetc show-participants-program btn-participants-program" title="Participantes">
 													<ul class="inline-list-grid align-center">
 														<li><i class="mdi mdi-account-multiple mdi-30 vcenter"></i></li>
@@ -157,19 +157,32 @@
 													</ul>
 												</a>
 											</div>
-											<div class="small-5 columns">
-												{{-- Other messages --}}
-												<% if( registered ) { %>
-													Eres participante en esta convocatoria
-												<% }else if(!opened) { %>
-													No puedes participar en esta convocatoria
-												<% } %>
+											{{-- Other messages --}}
+											<% if( registered ) { %>
+												<div class="small-4 columns">
+													<div class="notice-outline-tp success radius">
+														<ul class="inline-list-grid align-center">
+															<li class="has-image">
+																<i class="mdi mdi-account-check mdi-36 vcenter"></i>
+															</li>
+															<li class="text-left">
+																<span class="text-sm gray-light-text">Eres participante en esta convocatoria</span>
+															</li>
+														</ul>
+													</div>
+												</div>
+											<% } %>
 
-												{{-- Button apply --}}
-												<% if( opened ) { %>
+											{{-- Button apply --}}
+											<% if( opened ) { %>
+												<div class="small-3 columns">
 													<a href="#" id="link-join-call" class="button sky-blue medium expand radius btn-shadow">Participar</a>
-												<% } %>
-											</div>
+												</div>
+											<% }else { %>
+												<div class="small-3 columns">
+													No puedes participar en esta convocatoria
+												</div>
+											<% } %>
 										</div>
 									</div>
 								</div>

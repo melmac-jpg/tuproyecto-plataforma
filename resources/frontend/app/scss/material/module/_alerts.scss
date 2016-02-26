@@ -231,3 +231,46 @@ $bgcolor-icon-alert: $white !default;
 	}
 	&.alert-close { opacity: 0}
 }
+
+// alert notice outline
+.notice-outline-tp {
+
+	@include alert($bg: transparent);
+
+	.close      { @include alert-close; }
+
+	&.radius    { @include radius($alert-radius); }
+	&.round     { @include radius($global-rounded); }
+
+	background-color: $white;
+	border-color: $bgcolor-alert-primary;
+	color: $bgcolor-alert-primary;
+	padding: rem-calc(3 10);
+
+	> * {
+		line-height: 1;
+	}
+
+	&.success   {
+		border-color: $success-color;
+		color: $success-color;
+	}
+	&.alert     {
+		border-color: $alert-color;
+		color: $alert-color;
+	}
+	&.secondary {
+		border-color: $secondary-color;
+		color: $secondary-color;
+	}
+	&.warning {
+		border-color: $warning-color;
+		color: $warning-color;
+	}
+	&.info {
+		border-color: $info-color;
+		color: $info-color;
+	}
+
+	&.alert-close { opacity: 0}
+}

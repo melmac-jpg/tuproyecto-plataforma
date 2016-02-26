@@ -370,8 +370,8 @@ $alert-function-factor: -10%;
 
 // We use these to control border styles.
 // $alert-border-style: solid;
-$alert-border-width: 0px;
-// $alert-border-color: scale-color($primary-color, $lightness: $alert-function-factor);
+$alert-border-width: 1px;
+$alert-border-color: scale-color($bgcolor-alert-primary, $lightness: $alert-function-factor);
 $alert-bottom-margin: rem-calc(5);
 
 // We use these to style the close buttons

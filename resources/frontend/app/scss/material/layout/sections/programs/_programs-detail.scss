@@ -81,6 +81,9 @@
 			.program-icons-shared {
 				width: 100%;
 				border-right: 1px solid $black;
+				padding: {
+    			right: rem-calc(20);
+    		}
 			}
 
 			.btn-participants-program {
