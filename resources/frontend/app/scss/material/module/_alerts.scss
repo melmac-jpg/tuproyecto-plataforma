@@ -271,6 +271,18 @@ $bgcolor-icon-alert: $white !default;
 		border-color: $info-color;
 		color: $info-color;
 	}
+	&.gray-base {
+		border-color: $gray-base;
+    color: $gray-base;
+  }
+  &.gray-light {
+  	border-color: $gray-light;
+    color: $gray-light;
+  }
+  &.gray-dark {
+  	border-color: $gray-dark;
+    color: $gray-dark;
+  }
 
 	&.alert-close { opacity: 0}
 }

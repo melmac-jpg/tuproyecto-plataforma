@@ -22,6 +22,7 @@
 	&.collapse { @include reveal-modal-style($padding:0); }
 	&.xtiny  { @include reveal-modal-base(false, 25%); }
 	&.tiny  { @include reveal-modal-base(false, 30%); }
+	&.xsmall { @include reveal-modal-base(false, 35%); }
 	&.small { @include reveal-modal-base(false, 40%); }
 	&.xmedium  { @include reveal-modal-base(false, 50%); }
 	&.medium  { @include reveal-modal-base(false, 60%); }
@@ -37,7 +38,7 @@
 		max-width: none !important;
 		margin-left: 0 !important;
 	}
-	
+
 	// modal close button
 	.#{$close-reveal-modal-class} {
 		@include reveal-close(
@@ -89,7 +90,7 @@
 		position: absolute;
 		top: 0px;
 	}
-	
+
 	&#modal-base-tp, &#modal-base-material {
 		position: fixed;
 		top: 15% !important;
@@ -109,7 +110,7 @@
 }
 
 // Reveal modals overlay forms
-.reveal-modal-bgform { 
+.reveal-modal-bgform {
 	@include reveal-bg;
 	background: rgba($white, .9) !important;
 	top: $topbar-height;
@@ -134,6 +135,7 @@
 	&.collapse { @include reveal-modal-style($padding:0); }
 	&.xtiny  { @include reveal-modal-base(false, 25%); }
 	&.tiny  { @include reveal-modal-base(false, 30%); }
+	&.xsmall { @include reveal-modal-base(false, 35%); }
 	&.small { @include reveal-modal-base(false, 40%); }
 	&.xmedium  { @include reveal-modal-base(false, 50%); }
 	&.medium  { @include reveal-modal-base(false, 60%); }
@@ -155,7 +157,7 @@
 			$color: $base
 		);
 		top: rem-calc(3);
-		
+
 		&:hover, &:focus {
 			text-decoration: none;
 		}

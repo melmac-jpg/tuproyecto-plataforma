@@ -84,8 +84,7 @@ class DiscusionController extends Controller
                     $courseDiscussion->codigo_discucion = $discussion->codigo_discucion;
                     $courseDiscussion->codigo_curso = $codigo_curso;
                     $courseDiscussion->codigo_estado = Estado::getState('active');
-                    $courseDiscussion->fecha_discucion_curso = date('Y-m-d');
-                    $courseDiscussion->hora_discucion_curso = date('H:i:s');
+                    $courseDiscussion->fecha_discusion = date('Y-m-d H:m:s');
                     $courseDiscussion->save();
 
                     $discussionInstitution = new DiscusionInstitucion();

@@ -209,6 +209,8 @@ Route::group(['prefix' => 'proyecto'], function()
 {
 	Route::resource('comentario', 'ComentarioProyectoController', ['only' => ['index','show','store']]);
 	Route::resource('adjunto', 'AdjuntoProyectoController', ['only' => ['index', 'store', 'destroy']]);
+	Route::resource('discusion', 'DiscusionProyectoController', ['only' => ['index','store','destroy']]);
+	Route::resource('intereses', 'SectorInteresProyectoController', ['only' => ['index', 'update', 'destroy']]);
 
 	/*
 	| Prefix Mentor Emprendimiento
@@ -227,7 +229,7 @@ Route::group(['prefix' => 'proyecto'], function()
 		Route::get('confirmar', ['as' => 'proyecto.equipo.confirmar', 'uses' => 'GrupoProyectoController@confirmar']);
 	});
 	Route::resource('equipo', 'GrupoProyectoController', ['only' => ['index','store','destroy']]);
-
+ 
 	/*
 	| Prefix AnswersBusinessModel
 	*/
@@ -236,7 +238,7 @@ Route::group(['prefix' => 'proyecto'], function()
 		Route::resource('respuesta', 'RespuestaModeloNegocioController', ['only' => ['index','store']]);
 	});
 	Route::get('{proyecto}', ['as' => 'proyecto.proyecto', 'uses' => 'ProyectoController@showUrl']);
-	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'productos|convocatorias');
+	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|productos|convocatorias|discusiones');
 	
 });
 Route::resource('proyecto', 'ProyectoController', ['only' => ['index','store','update', 'destroy']]);

@@ -146,7 +146,7 @@
 									</div>
 									<div class="tablet-7 columns text-right">
 										<div class="row">
-											<div class="small-5 columns">
+											<div class="small-6 columns">
 												<a href="#" class="button white-skyblue xtiny expand radius btn-shadow btn-resetc show-participants-program btn-participants-program" title="Participantes">
 													<ul class="inline-list-grid align-center">
 														<li><i class="mdi mdi-account-multiple mdi-30 vcenter"></i></li>
@@ -179,8 +179,17 @@
 													<a href="#" id="link-join-call" class="button sky-blue medium expand radius btn-shadow">Participar</a>
 												</div>
 											<% }else { %>
-												<div class="small-3 columns">
-													No puedes participar en esta convocatoria
+												<div class="small-6 columns">
+													<div class="notice-outline-tp gray-light radius">
+														<ul class="inline-list-grid align-center">
+															<li class="has-image">
+																<i class="mdi mdi-account-remove mdi-30 vcenter"></i>
+															</li>
+															<li class="text-left">
+																<span class="text-sm thin-text gray-light-text">No puedes participar en esta convocatoria</span>
+															</li>
+														</ul>
+													</div>
 												</div>
 											<% } %>
 										</div>
@@ -504,168 +513,6 @@
 		</div>
 	</script>
 
-	{{-- post Discussion template --}}
-	<script type="text/template" id="discussion-program-item-tpl">
-		<% if(owner){ %>
-			<a href="#" class="close content-close discussion-post-hide" title="Remover Discusión">×</a>
-		<% } %>
-		<div class="post-user-data-box">
-			<div class="row">
-				<div class="small-12 columns">
-					<ul class="post-user-card">
-						<li>
-							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
-							</a>
-						</li>
-						<li>
-							<ul class="post-user-data">
-								<li>
-									<span>
-										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
-									</span>
-									<span class="text-xsm light-text">&bull;</span>
-									<span class="light-text"><%- window.moment([fecha_discusion_convocatoria].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
-								</li>
-								<li>
-									{{-- post content box --}}
-									<div class="post-content-box">
-										<div class="row collapse">
-											<div class="small-12 columns">
-												<div class="text-description-post container-more"><%= texto_discucion %></div>
-											</div>
-										</div>
-									</div>
-								</li>
-								<li>
-									{{-- footer box --}}
-									<div class="post-footer-box">
-										<div>
-											<div class="row">
-												<div class="small-9 columns">
-													<ul class="post-social-shared comment-shared-list">
-														<li>
-															<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-														</li>
-													</ul>
-												</div>
-												<div class="small-3 columns">
-													<ul class="right footer-box-icons post-icons-list">
-														<li>
-															<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
-																<i class="icon icon-like"></i>
-																<span class="data-count-likes"><%- contador_like %></span>
-															</a>
-														</li>
-														<li>
-															<a href="#" class="show-comment-field" title="Haz un comentario">
-																<i class="icon icon-comment"></i>
-																<span class="data-count-comments"><%= contador_comentarios_discucion %></span>
-															</a>
-														</li>
-													</ul>
-												</div>
-											</div>
-										</div>
-									</div>
-								</li>
-								<li>
-									{{-- Discussion comments box--}}
-									<div class="post-comments-box discussion-comments-box hidesoft">
-										@if( Auth::check() )
-											<div class="user-comment discussion-user-comment">
-												<div class="row">
-													<div class="small-12 columns">
-														<ul class="post-user-card">
-															<li>
-																<a href="{{ URL::route('usuario.nickname', Auth::user()->nickname_usuario) }}" class="picture-comment-post" title="{{ Auth::user()->getName() }}">
-																	<img src="{{{ Auth::user()->imagen_usuario ? Auth::user()->imagen_usuario :  Config::get('tuproyecto.avatar_image') }}}" alt="{{{ Auth::user()->nickname_usuario }}}" class="rounded-img size35" />
-																</a>
-															</li>
-															<li>
-																<div class="comment-post-field textarea-post-discussion ">
-																	{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-discussion') ) !!}
-																		<div class="row collapse">
-																			<div class="small-10 columns">
-																				<textarea name="texto_comentario_discucion" placeholder="Escribe un comentario" rows="1" class="comment-discussion" required="required" autofocus></textarea>
-																			</div>
-																			<div class="small-2 columns">
-																				<button class="right button expand tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-																			</div>
-																		</div>
-																		<input type="hidden" name="codigo_discucion" value="<%- codigo_discucion %>">
-																	{!! Form::close() !!}
-																</div>
-															</li>
-														</ul>
-													</div>
-												</div>
-											</div>
-										@endif
-
-										<section class="comments-discussion-list hidesoft">
-											{{-- Render user commnet--}}
-										</section>
-									</div>
-								</li>
-							</ul>
-						</li>
-					</ul>
-				</div>
-			</div>
-		</div>
-	</script>
-
-	{{-- comment Discussion template --}}
-	<script type="text/template" id="comment-discussion-program-tpl">
-		<div class="row">
-			<div class="small-12 columns">
-				<ul class="post-user-card">
-					<li>
-						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="" class="picture-comment-post">
-							<img src="<%- imagen_usuario ? imagen_usuario : window.Misc.dv().avatar %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size35">
-						</a>
-					</li>
-					<li>
-						<ul class="post-user-data">
-							<li>
-								<span>
-									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="nickname-comment-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
-								<span>
-								<span class="text-xsm light-text">&bull;</span>
-								<span class="light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
-							</li>
-							<li>
-								<div class="comment-content-post">
-									<div class="text-description-comment container-more">
-										<%= texto_comentario %>
-									</div>
-								</div>
-							</li>
-							<li>
-								<ul class="comment-icons-list">
-									<li>
-										<a href="#" class="TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
-											<i class="icon icon-like"></i>
-											<span class="data-count-likes"><%- contador_like %></span>
-										</a>
-									</li>
-									<li><span class="text-xsm light-text">&bull;</span></li>
-									<li>
-										<span><a href="#" class="show-user-likes">A quién le gusta esto.</a></span>
-									</li>
-								</ul>
-							</li>
-						</ul>
-					</li>
-				</ul>
-			</div>
-		</div>
-	</script>
-
-	<script type="text/template" id="discussion-confirm-hide-tpl">
-		<p>{{ Lang::get('marketplace.remove.entry.confirm') }}</p>
-	</script>
 
 	{{-- Item Faq program list --}}
 	<script type="text/template" id="program-faq-list-tpl">
@@ -756,62 +603,75 @@
 	@if (Auth::check())
 		{{-- form apply to project --}}
 		<script type="text/template" id="call-apply-project-tpl">
-			{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) !!}
-				<div class="row">
-					<div class="small-12 medium-8 medium-centered columns">
-						{!! Form::select('codigo_proyecto', ['' => 'Selecciona un emprendimiento o una empresa'] + App\Proyecto::getProyectsUser(), '', [
-								'class' => 'chosen-select',
-								'required' => 'required',
-								'data-placeholder' => 'Selecciona un emprendimiento o una empresa.'
-							])
-						!!}
-					</div>
-				</div>
+			<div class="program-participation">
 
 				<div class="row">
-					<div class="small-12 medium-8 medium-centered columns">
-						{!! Form::submit('Participar', ['class' => 'button tiny expand']) !!}
-					</div>
-				</div>
-
-				<br />
-				<div class="row">
-					<div class="small-12 columns text-center">
-						<span>Para participar en esta convocatoria debes elegir un emprendimiento o una empresa creados anteriormente. Si no has creado ninguno de los dos, puedes hacerlo aquí:</span>
-					</div>
-				</div>
-
-				<br />
-				<div class="row">
-					<div class="small-6 columns">
-						<a href="#" id="project" class="create-form">
-							<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
-								<i class="mdi mdi-clipboard-text"></i>
+					<div class="small-12 columns">
+						<div class="wrap-icon-program text-center">
+							<span class="program-circle circle-reflex-bottom">
+								<i class="mdi mdi-bullhorn"></i>
 							</span>
-							Crear emprendimiento
-						</a>
-					</div>
-					<div class="small-6 columns text-right">
-						<a href="#" id="company" class="create-form">
-							<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
-								<i class="mdi mdi-briefcase"></i>
-							</span>
-							Crear empresa
-						</a>
+						</div>
 					</div>
 				</div>
 
-				<div class="row">
-					<div class="small-12 medium-10 medium-centered columns text-left terms-content">
-						<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
-						<label for="aceptacion_terminos" class="label-terms">
-							Acepto los términos y políticas para esta convocatoria
-						</label>
-						<small class="error">Para poder participar en esta convocatoria, debes aceptar los términos y políticas de la misma.</small>
+				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) !!}
+					<div class="row">
+						<div class="small-12 columns">
+							{!! Form::select('codigo_proyecto', ['' => 'Selecciona un emprendimiento o una empresa'] + App\Proyecto::getProyectsUser(), '', [
+									'class' => 'chosen-select',
+									'required' => 'required',
+									'data-placeholder' => 'Selecciona un emprendimiento o una empresa.',
+									'placeholder' => 'Selecciona un emprendimiento o una empresa.'
+								])
+							!!}
+						</div>
 					</div>
-				</div>
 
-			{!! Form::close() !!}
+					<div class="row">
+						<div class="small-12 columns text-center">
+							<dl class="definition-info-participation">
+								<dd>
+									<p class="thin-text text-center">Para participar en esta convocatoria debes elegir un emprendimiento o una empresa creados anteriormente. Si no has creado ninguno de los dos, puedes hacerlo aquí:</p>
+								</dd>
+								<dd>
+									<div class="row">
+										<div class="tablet-6 columns text-center">
+											<a href="#" id="project" class="create-form text-md sky-blue-text">
+												<i class="mdi mdi-file-document mdi-18 vcenter"></i>
+												<span>Crear emprendimiento</span>
+											</a>
+										</div>
+										<div class="tablet-6 columns text-center">
+											<a href="#" id="company" class="create-form text-md sky-blue-text">
+												<i class="mdi mdi-briefcase mdi-18 vcenter"></i>
+												<span>Crear empresa</span>
+											</a>
+										</div>
+									</div>
+								</dd>
+								<dd>
+									<div class="terms-content">
+										<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
+										<label for="aceptacion_terminos" class="label-terms dark-text text-md">
+											Acepto los <span class="sky-blue-text bold-text">términos y políticas para esta convocatoria</span>
+										</label>
+										<span class="error"></span>
+									</div>
+								</dd>
+								<dd>
+									<div class="row">
+										<div class="small-12 columns">
+											{!! Form::submit('Participar', ['class' => 'button medium expand sky-blue btn-shadow radius']) !!}
+										</div>
+									</div>
+								</dd>
+							</dl>
+						</div>
+					</div>
+				{!! Form::close() !!}
+
+			</div>
 		</script>
 
 		{{-- form apply to user --}}

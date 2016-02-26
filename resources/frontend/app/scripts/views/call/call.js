@@ -61,7 +61,7 @@ app || (app = {});
             this.$el.html( this.template(attributes) );
 
             // Initialize attributes
-            this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+            this.$wrapperDiscussion = this.$('#wrapper-program-discussion');
             this.$wrapperFaq = this.$('#faq-programs');
 
             this.$likeLink = this.$('.data-post-share.TPlikelink');
@@ -225,8 +225,8 @@ app || (app = {});
                         var applyToProject = new app.ApplyToProjectView( {model:_this.stageProjectModel} );
                         applyToProject.codigo_convocatoria = _this.model.get('codigo_convocatoria');
 
-                        _this.$modalBase.addClass('small');
-                        _this.$modalBase.find('.inner-title-modal').html( 'Participa en esta convocatoria' );
+                        _this.$modalBase.addClass('xsmall');
+                        _this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
 
                         _this.$modalBase.find('.content-modal').html( applyToProject.render().el );
                         applyToProject.ready();
@@ -236,8 +236,8 @@ app || (app = {});
 
                     2 : function() {
                         var applyToUser = new app.ApplyToUserView( {model:_this.stageUserModel} );
-                        _this.$modalBase.addClass('small');
-                        _this.$modalBase.find('.inner-title-modal').html( 'Participa en esta convocatoria' );
+                        _this.$modalBase.addClass('xsmall');
+                        _this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
 
                         _this.$modalBase.find('.content-modal').html( applyToUser.render().el );
                         applyToUser.ready()

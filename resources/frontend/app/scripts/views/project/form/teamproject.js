@@ -88,7 +88,7 @@ app || (app = {});
             });
             this.teamProjectListView.render();
 
-            this.projectTeamList.fetch( {data: {project: this.model.get('codigo_proyecto')}, reset:true} );
+            this.projectTeamList.fetch( {data: {project: this.model.get('id_proyecto')}, reset:true} );
             return this;
         },
 
@@ -146,7 +146,7 @@ app || (app = {});
         onInviteUser: function (e) {
             e.preventDefault();
 
-            this.teamProjectListView.trigger('onCreate', e.target, { codigo_proyecto: this.model.get('codigo_proyecto')});
+            this.teamProjectListView.trigger('onCreate', e.target, { codigo_proyecto: this.model.get('id_proyecto')});
         }
     });
     

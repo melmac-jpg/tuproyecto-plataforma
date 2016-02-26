@@ -70,14 +70,21 @@ class Proyecto extends BaseModel {
 	public static function getProjectUrl($project)
 	{
 		$query = Proyecto::query();
-		$query->select('proyecto.*', 'proyecto.codigo_usuario as owner', 'nombre_ciudad', 'nombre_pais');
+		$query->select('proyecto.*', 'proyecto.codigo_usuario as owner', 'nombre_ciudad', 'nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido');
 
 		// City / Country
 		$query->leftjoin('core.ciudad', 'proyecto.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
 
-		$query->whereRaw(("trim(lower(url_proyecto)) = trim(lower('$project'))"));
+		$query->join('core.proyecto_institucion', function($join) {
+       		$join->on('proyecto.codigo_proyecto', '=', 'proyecto_institucion.codigo_proyecto')
+				->where('proyecto_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('proyecto_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
 
+		$query->leftjoin('core.privacidad_contenido', 'proyecto_institucion.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
+
+		$query->whereRaw(("trim(lower(url_proyecto)) = trim(lower('$project'))"));
 		return $query->first();
 	}
 
@@ -256,6 +263,8 @@ class Proyecto extends BaseModel {
 		$object->video_proyecto = $project->video_proyecto;
 		$object->identificacion_proyecto = $project->identificacion_proyecto;
 		$object->codigo_categoria_clase_espacio = $project->codigo_categoria_clase_espacio;
+		$object->nombre_privacidad_contenido = $project->nombre_privacidad_contenido;
+		$object->icono_privacidad_contenido = $project->icono_privacidad_contenido;
 
 		// Get data ClassEntrepreneurship
 		$projectclass = $project->claseEmprendimiento;
@@ -291,6 +300,7 @@ class Proyecto extends BaseModel {
 
 		// Get data User
 		$user = $project->usuario;
+		$object->codigo_usuario = TuProyecto::encryptSrcParams([$user->codigo_usuario]);
 		$object->nombre_usuario = $user->getName();
 		$object->imagen_usuario = $user->imagen_usuario;
 		$object->nickname_usuario = $user->nickname_usuario;
