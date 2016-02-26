@@ -32,4 +32,6 @@
 			Render course classes templates
 		</div> --}}
 	</section>
+	{{-- Templates edit forms --}}
+	@include('core.project.form.templates')	
 @stop

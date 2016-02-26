@@ -39,4 +39,18 @@ class PrivacidadContenido extends Model {
             return $query->lists('nombre_privacidad_contenido', 'codigo_privacidad_contenido')->toArray();  
         });
     }
+
+    public static function getPrivacyContent()
+    {
+        $cache = sprintf('_%s', 'privacy_content');
+        if (Cache::has($cache)) {
+            return Cache::get($cache);    
+        }
+
+        return Cache::rememberForever($cache, function() {
+            $query = PrivacidadContenido::query();
+            $query->orderby('codigo_privacidad_contenido','asc');
+            return $query->get(); 
+        });
+    }   
 }

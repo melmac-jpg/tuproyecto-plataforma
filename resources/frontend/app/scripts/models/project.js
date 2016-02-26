@@ -52,7 +52,10 @@ app || (app = {});
             'nombre_clase_emprendimiento': '', 
             'identificacion_proyecto': '', 
             'codigo_categoria_clase_espacio': 0, 
-            'owner': false
+            'owner': false,
+            'codigo_usuario': 0,
+            'nombre_privacidad_contenido': '',
+            'icono_privacidad_contenido':''
         },
 
         /**

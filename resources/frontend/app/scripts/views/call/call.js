@@ -60,7 +60,7 @@ app || (app = {});
             this.$el.html( this.template(attributes) );
 
             // Initialize attributes
-            this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+            this.$wrapperDiscussion = this.$('#wrapper-program-discussion');
             this.$wrapperFaq = this.$('#faq-programs');
 
             this.$likeLink = this.$('.data-post-share.TPlikelink');

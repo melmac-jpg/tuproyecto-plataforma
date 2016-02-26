@@ -98,7 +98,7 @@ app || (app = {});
                 session: {
                     endpoint: document.url + Route.route('proyecto.adjunto.index'),
                     params: {
-                        'codigo_proyecto': _this.model.get('codigo_proyecto')
+                        'codigo_proyecto': _this.model.get('id_proyecto')
                     },
                     refreshOnRequest: false
                 },
@@ -111,7 +111,7 @@ app || (app = {});
                     },
                     params: {
                         '_token': $('meta[name="csrf-token"]').attr('content'),
-                        'codigo_proyecto': _this.model.get('codigo_proyecto')
+                        'codigo_proyecto': _this.model.get('id_proyecto')
                     }
                 },
                 deleteFile: {
@@ -123,7 +123,7 @@ app || (app = {});
                     },
                     params: {
                         '_token': $('meta[name="csrf-token"]').attr('content'),
-                        'codigo_proyecto': _this.model.get('codigo_proyecto')
+                        'codigo_proyecto': _this.model.get('id_proyecto')
                     },
                     forceConfirm: true
                 },

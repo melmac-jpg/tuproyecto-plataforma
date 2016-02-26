@@ -39,7 +39,7 @@ class Discusion extends Model
    	{
    		$discussions = [];
 		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_curso.fecha_discucion_curso', 'discucion_curso.hora_discucion_curso','discucion.contador_comentarios_discucion','discucion.contador_like');
+		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_curso.fecha_discusion','discucion.contador_comentarios_discucion','discucion.contador_like');
 
 		$query->join('aprende.discucion_curso', 'discucion.codigo_discucion', '=', 'discucion_curso.codigo_discucion');
 		$query->join('aprende.curso', 'discucion_curso.codigo_curso', '=', 'curso.codigo_curso');
@@ -57,8 +57,7 @@ class Discusion extends Model
 		$query-> where('discucion_curso.codigo_curso', $course);
 		$query-> where('discucion_institucion.codigo_estado', Estado::getState('active'));
 
-   		$query->orderBy('discucion_curso.fecha_discucion_curso','asc');
-   		$query->orderBy('discucion_curso.hora_discucion_curso','asc');
+   		$query->orderBy('discucion_curso.fecha_discusion','asc');
 
 		// Get total posts
 		$total_entries = $query->get()->count();
@@ -81,7 +80,7 @@ class Discusion extends Model
    	public static function getDataDiscussion($discussion)
    	{
    		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_curso.codigo_curso', 'discucion_curso.fecha_discucion_curso', 'discucion_curso.hora_discucion_curso','discucion.contador_comentarios_discucion','discucion.contador_like');
+		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_curso.codigo_curso', 'discucion_curso.fecha_discusion','discucion.contador_comentarios_discucion','discucion.contador_like');
 		$query->join('aprende.discucion_curso', 'discucion.codigo_discucion', '=', 'discucion_curso.codigo_discucion');
 		// User Discussion
 		$query->join('seguridad.usuario', 'discucion.codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -92,8 +91,7 @@ class Discusion extends Model
       	});
 		$query->where('discucion.codigo_discucion', '=', $discussion);
 		$query->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
-		$query->orderBy('discucion_curso.fecha_discucion_curso','asc');
-   		$query->orderBy('discucion_curso.hora_discucion_curso','asc');
+		$query->orderBy('discucion_curso.fecha_discusion','asc');
 		return $query->first();
    	}
 
@@ -110,8 +108,7 @@ class Discusion extends Model
 		$object->nombre_usuario = $post->nombre_usuario;
 		$object->imagen_usuario = $post->imagen_usuario;
 		$object->nickname_usuario = $post->nickname_usuario;
-		$object->fecha_discucion_curso = $post->fecha_discucion_curso;
-		$object->hora_discucion_curso = $post->hora_discucion_curso;
+		$object->fecha_discusion = $post->fecha_discusion;
 
 		$object->contador_comentarios_discucion = $post->contador_comentarios_discucion;
 		$object->contador_like = $post->contador_like;
