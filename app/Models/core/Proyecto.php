@@ -393,4 +393,9 @@ class Proyecto extends BaseModel {
     {
         return $this->hasOne('App\ClaseEmprendimiento','codigo_clase_emprendimiento','codigo_clase_emprendimiento');
     }
+
+    public function intereses()
+    {
+        return $this->hasMany('App\SectorInteresProyecto','codigo_proyecto','codigo_proyecto');
+    }
 }

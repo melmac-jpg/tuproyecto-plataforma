@@ -297,12 +297,25 @@
 			</div>
 			<div class="small-9 columns">
 				<div class="tabs-content">
-					
+					</br>
 					{{-- Content project basic --}}
 					<div class="content <%- tab=='basico' ? 'active' : '' %>" id="project-basic">
 						<div class="row">
 							<div class="small-12 columns">
-								<p>Hola</p>
+								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+									<div id="project-interests-container" class="editable-item">
+										<h5 class="title-panel text-left">
+											<span class="field-text">Sectores de interés</span>
+											<button class="edit-field-button right edit-field" data-edit-template="interests"><i class="mdi mdi-pencil"></i></button>
+										</h5>
+										<div class="field-editing content-form-editing">
+											{{-- Render template edit form--}}
+										</div>
+										<ul class="list-info-project list-interests-project disc text-md">
+											{{-- Render views item of reason --}}
+										</ul>
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>
@@ -530,4 +543,5 @@
 	<script type="text/template" id="project-confirm-remove-tpl">
 		<p>{{ Lang::get('project.close.confirm') }}</p>
 	</script>
+
 @stop

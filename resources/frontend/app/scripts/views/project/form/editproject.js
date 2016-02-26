@@ -37,8 +37,8 @@ app || (app = {});
                 'location-project': {'nameView': 'projectEditLocation', 'nameClassView': 'ProjectEditLocation', 'renderTo': '#drop-edit-form'},
                 'tags': {'nameView': 'projectEditTag', 'nameClassView': 'ProjectEditTag', 'renderTo': '#project-tag-container .field-editing'},
                 'video-project': {'nameView': 'projectEditVideo', 'nameClassView': 'ProjectEditVideo', 'renderTo': '#drop-edit-form-alt'},
-                'socials': {'nameView': 'projectEditSocials', 'nameClassView': 'ProjectEditSocials', 'renderTo': '#drop-edit-form'}
-                // 'interests': {'nameView': 'userEditInterests', 'nameClassView': 'UserEditInterests', 'renderTo': false}
+                'socials': {'nameView': 'projectEditSocials', 'nameClassView': 'ProjectEditSocials', 'renderTo': '#drop-edit-form'},
+                'interests': {'nameView': 'projectEditInterests', 'nameClassView': 'ProjectEditInterests', 'renderTo': false}
             };
 
             var _this = this; 
@@ -57,7 +57,6 @@ app || (app = {});
             // Events Listener
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
-
         },
 
         /*
@@ -90,6 +89,7 @@ app || (app = {});
                 $(document).foundation('tab', 'reflow');
                 $(document).foundation('dropdown', 'reflow');
             }
+            this.swicthEditForm('interests');
         },
 
         /**
@@ -157,6 +157,17 @@ app || (app = {});
                             'dropdown': _this.editForms['socials'].renderTo
                         }
                     });
+                },
+                'interests': function () {
+                    var params = {
+                        el: '#project-interests-container',
+                        collection: _this.parameters['interests'],
+                        parameters: {
+                            'codigo_proyecto': _this.parameters['project']
+                        }
+                    };
+
+                    _this.renderViewToEdit('interests', params);
                 },
 
                 'default' : function() {

@@ -21,10 +21,11 @@ app || (app = {});
             'click .program-shared-list .show-user-likes': 'onShowUserLikes',
             'click .get-product-project': 'onGetProduct',
             'click .get-discussion-project': 'onGetDiscussion',
-            'click .get-program-project': 'onGetProgram'
+            'click .get-program-project': 'onGetProgram',
+            'click .get-basic-project': 'onGetBasic'
         },
         parameters: {
-            tab: 'productos'
+            tab: 'basico'
         },
         isDefault: true,
 
@@ -48,8 +49,6 @@ app || (app = {});
 
             this.$modalBase = $('#modal-base-tp');
 
-            
-
             var _this = this;
 
             this.render = _.wrap(this.render, function(render) {
@@ -71,7 +70,6 @@ app || (app = {});
             this.listenTo( this.model, 'change:video_proyecto', this.renderInfovideo );
             // this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
-
 
             // Events Listener custome
             this.on( 'beforeRender', this.beforeRender );
@@ -101,12 +99,12 @@ app || (app = {});
                 this.model.set( {'codigo_proyecto': this.model.get('codigo_proyecto')}, {'silent':true} );
                 
                 // reference to views
-                this.referenceViews();
                 this.renderInfoBasic();
                 this.renderInfoLocation();
                 this.renderInfoTag();
                 this.renderInfovideo();
             }
+        this.referenceViews();
         },
 
         /**
@@ -159,9 +157,13 @@ app || (app = {});
                 el: this.$el,
                 model: this.model,
                 parameters: {
-                    'interestsList': this.interestsList
+                    'interests': this.interestsList,
+                    'project': this.model.get('id_proyecto')
                 }
             });
+
+            if( this.editProject )
+                this.editProject.render();
 
             // Instance of Buttons Actions Project
             this.buttonsPrivacyProject = new app.ProjectPrivacyActionsView({
@@ -192,6 +194,12 @@ app || (app = {});
 
             } );
 
+            // Interests
+            this.interestsList.fetch({
+                data: {codigo_proyecto: this.model.get('codigo_proyecto')},
+                reset: true
+            });
+
             // this.projectProgramListView = new app.ProjectProgramListView( {
             //         collection: this.callList,
             //         parameters: {
@@ -220,16 +228,14 @@ app || (app = {});
                 this.likeLinkView.$countLikes = this.$countLikes;
             }
 
-            // Interests
-            this.interestsList.fetch({
-                data: {codigo_proyecto: this.model.get('codigo_proyecto')},
-                reset: true
-            });
         },
 
         stuffTab: function ( tab ) {
             var _this = this,
                 stuffTab = {
+                    'basico' : function() {
+                        _this.onGetBasic();
+                    },
                     'productos' : function() {
                         _this.onGetProduct();
                     },
@@ -240,7 +246,7 @@ app || (app = {});
                         _this.onGetProgram();
                     },
                     'default': function () {
-                        _this.onGetProduct();
+                        _this.onGetBasic();
                     }
                 };
 
@@ -252,6 +258,16 @@ app || (app = {});
                 stuffTab['default']();
                 this.isDefault = true;
             }
+        },
+
+        onGetBasic: function (e) {
+
+            // set route
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_proyecto'), tab: 'basico'}), {trigger: false} );
+            }
+
+            this.parameters.tab = 'basico';
         },
 
         onGetProduct: function (e) {

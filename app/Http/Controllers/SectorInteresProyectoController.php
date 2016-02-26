@@ -27,12 +27,12 @@ class SectorInteresProyectoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        if(Request::ajax()){
-            return Response::json(SectorInteresProyecto::getInterests());
+        if($request->ajax()) {
+            return response()->json(SectorInteresProyecto::getInterests());
         }
-        App::abort(404);
+        abort(404);
     }
 
     /**
@@ -87,10 +87,10 @@ class SectorInteresProyectoController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if (Request::ajax()) {
+        if($request->ajax()) {
             $sector = SectorInteres::find($id);
             if(!$sector instanceof SectorInteres) {
-                App::abort(404);
+                abort(404);
             }
 
             DB::beginTransaction();
@@ -110,15 +110,15 @@ class SectorInteresProyectoController extends Controller
 
                 // Commit Transaction
                 DB::commit();
-                return Response::json(['success' => true, 'codigo_sector_interes' => $sector->codigo_sector_interes, 'nombre_sector_interes' => $sector->nombre_sector_interes]);
+               return response()->json(['success' => true, 'codigo_sector_interes' => $sector->codigo_sector_interes, 'nombre_sector_interes' => $sector->nombre_sector_interes]);
 
             }catch(\Exception $e){
                 DB::rollback();
                 Log::error($e->getMessage());
-                return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
             }
         }
-        App::abort(404);
+        abort(404);
     }
 
     /**
@@ -127,22 +127,23 @@ class SectorInteresProyectoController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
-        if (Request::ajax()) {
+        if($request->ajax()) {
             DB::beginTransaction();
             try {
                 // Set removed state
-                SectorInteresUsuario::where('codigo_sector_interes', '=', $id)->where('codigo_proyecto', '=', $request->codigo_proyecto)->update(['codigo_estado' => Estado::getState('removed')]);
+                SectorInteresProyecto::where('codigo_sector_interes', '=', $id)->where('codigo_proyecto', '=', $request->codigo_proyecto)->update(['codigo_estado' => Estado::getState('removed')]);
 
                 DB::commit();
-                return Response::json(array('success' => true));
+                return response()->json(['success' => true]);
+
             }catch(\Exception $e){
                 DB::rollback();
                 Log::error($e->getMessage());
-                return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
             }
         }
-        App::abort(404);
+        abort(404);
     }
 }

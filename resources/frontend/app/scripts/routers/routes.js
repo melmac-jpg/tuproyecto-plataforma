@@ -544,7 +544,7 @@ app || (app = {});
             this.projectModel.idAttribute = 'url_proyecto';
             this.projectModel.set({'url_proyecto': project},{'silent':true});
 
-            tab || (tab = 'productos');
+            tab || (tab = 'basico');
             this.projectView = new app.ProjectView({ 
                 model: this.projectModel, 
                 parameters: { tab: tab }
