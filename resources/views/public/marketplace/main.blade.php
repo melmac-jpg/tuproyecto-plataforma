@@ -11,13 +11,15 @@
 		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}
 			<ul class="side-nav-slide">
 				<li class="divider"></li>
-				<li>
-					<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
-					<label for="type-owner">
-						Mis productos
-						<i class="right mdi mdi-shopping mdi-18"></i>
-					</label>
-				</li>
+				@if(Auth::check())
+					<li>
+						<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
+						<label for="type-owner">
+							Mis productos
+							<i class="right mdi mdi-shopping mdi-18"></i>
+						</label>
+					</li>
+				@endif
 				<li><span class="title-side-nav text-sm">Filtrar por categoría</span></li>
 				<li>
 					<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >

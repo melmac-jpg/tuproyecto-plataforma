@@ -50,7 +50,6 @@ app || (app = {});
             this.$modalBase = $('#modal-base-tp');
 
             var _this = this;
-
             this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
@@ -215,18 +214,15 @@ app || (app = {});
 
 
             // likes
-            if( window.Misc.checkSession(false) ) {
-                //to render like link for post
-                this.likeLinkView = new window.app.LikeView({
-                    el: this.$likeLink,
-                    collection: this.likeList,
-                    attributes: {
-                        'data-srcparams': this.model.get('srcparams')
-                    }
-                });
+            this.likeLinkView = new window.app.LikeView({
+                el: this.$likeLink,
+                collection: this.likeList,
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
 
-                this.likeLinkView.$countLikes = this.$countLikes;
-            }
+            this.likeLinkView.$countLikes = this.$countLikes;
 
         },
 

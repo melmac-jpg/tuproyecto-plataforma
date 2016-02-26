@@ -13,8 +13,7 @@ app || (app = {});
 
         el: '#calls-content',
         template: _.template( ($('#call-detail-tpl').html() || '') ),
-        templateCountdown: _.template( ($('#countdown-program-detail-tpl').html() || '') ),
-        templateClosed: _.template( ($('#closed-program-detail-tpl').html() || '') ),
+        templateCountdown: _.template( ($('#countdown-program-detail-tpl').html() || '') ),        
         events: {
             'click #link-join-call': 'onToJoin',
             'click .call-edit-project': 'onShowEditProject',
@@ -102,8 +101,6 @@ app || (app = {});
                     this.$('.countdown-program-closing').html( this.templateCountdown({countdown:duration}) );
                 }.bind(this), interval);
 
-            }else{
-                this.$('.countdown-program-closing').html( this.templateClosed({closed:window.moment(this.model.get('fecha_cierre_registro'), "YYYY-MM-DD HH:mm:ss")}) );
             }
 
             return this;

@@ -69,7 +69,7 @@
 			<ul class="info-basic-user">
 				<li>
 					<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="avatar-user">
-						<img src="<%= imagen_usuario %>" alt="<%- nombre_usuario %>" />
+						<img src="<%= imagen_usuario %>" alt="<%- nombre_usuario %>" onerror="if (this.src != '{{ config('tuproyecto.avatar_image') }}') this.src = '{{ config('tuproyecto.avatar_image') }}';"/>
 					</a>
 				</li>
 				<li>
@@ -82,11 +82,6 @@
 				</li>
 			</ul>
 		</div>
-		{{-- <div class="small-4 columns">
-			<a href="#" class="button tiny btn-add-friend">
-				Agragar a amigos
-			</a>
-		</div> --}}
 	</div>
 </script>
 
