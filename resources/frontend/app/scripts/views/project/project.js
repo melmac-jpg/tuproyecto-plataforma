@@ -17,6 +17,7 @@ app || (app = {});
         templateLocation: _.template( ($('#info-location-project-tpl').html() || '') ),
         templateTag: _.template( ($('#info-tag-project-tpl').html() || '') ),
         templateVideo: _.template( ($('#info-video-project-tpl').html() || '') ),
+        templateDescription: _.template( ($('#info-description-project-tpl').html() || '') ),
         events: {
             'click .program-shared-list .show-user-likes': 'onShowUserLikes',
             'click .get-product-project': 'onGetProduct',
@@ -28,6 +29,7 @@ app || (app = {});
             tab: 'basico'
         },
         isDefault: true,
+        isTemplate: true,
 
         /**
         * Constructor Method
@@ -62,17 +64,19 @@ app || (app = {});
             });
 
             // Events Listener
-            this.listenTo( this.model, 'change:id_proyecto', this.render );
+            this.listenTo( this.model, 'change:id_proyecto' , this.render );
             this.listenTo( this.model, 'change:nombre_proyecto change:resumen_proyecto', this.renderInfoBasic );
             this.listenTo( this.model, 'change:codigo_ciudad', this.renderInfoLocation );
             this.listenTo( this.model, 'change:tags', this.renderInfoTag );
             this.listenTo( this.model, 'change:video_proyecto', this.renderInfovideo );
+            this.listenTo( this.model, 'change:descripcion_proyecto', this.renderInfoDescription );
             // this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
             // Events Listener custome
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
+            this.isTemplate = false;
         },
 
         /*
@@ -98,12 +102,17 @@ app || (app = {});
                 this.model.set( {'codigo_proyecto': this.model.get('codigo_proyecto')}, {'silent':true} );
                 
                 // reference to views
-                this.renderInfoBasic();
-                this.renderInfoLocation();
-                this.renderInfoTag();
-                this.renderInfovideo();
+                this.referenceViews();
+
+                this.isTemplate = true;
+                if(!this.isTemplate){
+                    this.renderInfoBasic();
+                    this.renderInfoLocation();
+                    this.renderInfoTag();
+                    this.renderInfovideo();
+                    this.renderInfoDescription();
+                }    
             }
-        this.referenceViews();
         },
 
         /**
@@ -378,6 +387,15 @@ app || (app = {});
         renderInfovideo: function (model, value, opts) {
             
             this.$('#project-video-container').html( this.templateVideo(this.model.toJSON()) );
+            this.ready();
+        },
+
+        /**
+        * render info description
+        */
+        renderInfoDescription: function (model, value, opts) {
+
+            this.$('#project-description-container').html( this.templateDescription(this.model.toJSON()) );
             this.ready();
         }
    });

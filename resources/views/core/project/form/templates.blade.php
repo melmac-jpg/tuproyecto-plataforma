@@ -1041,6 +1041,22 @@
 
 </script>
 
+
+<script type="text/template" id="edit-project-description-form-tpl">
+
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-description') ) !!}
+		<div class="row col-equal-height">
+			<div class="small-11 columns">
+				<textarea name="descripcion_proyecto" rows="3" class="edit-field-text wysiwyg-single" required data-abide-validator="maxLength" data-maxlen="235" ><%- descripcion_proyecto %></textarea>
+			</div>
+			<div class="small-1 columns">
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			</div>
+		</div>
+	{!! Form::close() !!}
+
+</script>
+
 <script type="text/template" id="interest-item-project-tpl">
 	<em><%- nombre_sector_interes %></em>
 	<a href="#" title="Borrar" class="close remove-interest">&#215;</a>
