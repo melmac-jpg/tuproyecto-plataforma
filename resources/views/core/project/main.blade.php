@@ -11,9 +11,23 @@
 			<ul class="side-nav-slide">
 				<li class="divider"></li>
 				<li>
-					<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
-					<label for="type-owner">
-						Mis proyectos
+					<input type="radio" name="type" id="type-all" value="" class="check-filter filter-radio" <%- type == '' ? 'checked' : '' %> >
+					<label for="type-all">Todos</label>
+				</li>
+				@if(Auth::check())
+					<li>
+						<input type="radio" name="type" id="type-owner" value="owner" class="check-filter filter-radio" <%- type == 'owner' ? 'checked' : '' %> >
+						<label for="type-owner">
+							Mis emprendimientos
+							<i class="right mdi mdi-clipboard-text mdi-18"></i>
+						</label>
+					</li>
+				@endif
+				<li>
+					<input type="radio" name="type" id="type-trending" value="trending" class="check-filter filter-radio" <%- type == 'trending' ? 'checked' : '' %> >
+					<label for="type-trending">
+						Destacados
+						<i class="right mdi mdi-star mdi-18"></i>
 					</label>
 				</li>
 				<li><span class="title-side-nav text-sm">Filtrar por Categoria</span></li>
@@ -34,41 +48,6 @@
 
 	{{-- Section Projects --}}
 	<script type="text/template" id="project-list-tpl">
-
-		{{-- Project trending --}}
-		<div id="content-trending-project">
-			<div class="row">
-				<div class="small-12 columns">
-					<div id="content-project-trending-list" class="content-data-list content-project-trending-list h-hollow-top">
-						</br>
-						<h6 class="title-block-market bold-header sky-blue"><i class="mdi mdi-star mdi-21 vbottom"></i> Destacados</h6>
-						@include('public.noresults')
-
-						<ul id='project-trending-list' class="tablet-block-grid-3 medium-block-grid-4 browse-list-mask slick-browse-project">
-							<!-- Render projects Trending list -->
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		{{-- Project last --}}
-		<div id="content-last-project">
-			<div class="row">
-				<div class="small-12 columns">
-					<div id="content-project-last-list" class="content-data-list content-project-last-list h-hollow-top">
-						</br>
-						<h6 class="title-block-market bold-header sky-blue"><i class="mdi mdi-clock mdi-21 vbottom"></i> Recientes </h6>
-						@include('public.noresults')
-
-						<ul id='project-last-list' class="tablet-block-grid-3 medium-block-grid-4 browse-list-mask slick-browse-project">
-							<!-- Render projects Last list -->
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
-
 		<div id="project-content-main">
 			<div class="row">
 				<div class="small-12 columns">
@@ -92,57 +71,7 @@
 		<div class="item-wrap-list">
 			<div class="top-item-mask no-border">
 				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb">
-					<img src="<%= imagen_proyecto %>" alt="<%= nombre_proyecto %>">
-				</a>
-			</div>
-			<div class="content-item-mask text-left">
-				<h5 class="title-item-list">
-					<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>">
-						<%- nombre_proyecto %>
-					</a>
-				</h5>
-			</div>
-			<div class="bottom-item-list">
-				<ul class="inline-list-grid align-center">
-					<li>
-						<span class="text-xmd light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-					</li>
-				</ul>
-			</div>
-		</div>
-	</script>
-
-	{{-- item Project Trending list --}}
-	<script type="text/template" id="trending-project-item-list-tpl">
-		<div class="item-wrap-list">
-			<div class="top-item-mask no-border">
-				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb">
-					<img src="<%= imagen_proyecto %>" alt="<%= nombre_proyecto %>">
-				</a>
-			</div>
-			<div class="content-item-mask text-left">
-				<h5 class="title-item-list">
-					<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>">
-						<%- nombre_proyecto %>
-					</a>
-				</h5>
-			</div>
-			<div class="bottom-item-list">
-				<ul class="inline-list-grid align-center">
-					<li>
-						<span class="text-xmd light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-					</li>
-				</ul>
-			</div>
-		</div>
-	</script>
-
-	{{-- item Project Last list --}}
-	<script type="text/template" id="last-project-item-list-tpl">
-		<div class="item-wrap-list">
-			<div class="top-item-mask no-border">
-				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb">
-					<img src="<%= imagen_proyecto %>" alt="<%= nombre_proyecto %>">
+					<img src="<%= imagen_proyecto %>" alt="<%= nombre_proyecto %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 				</a>
 			</div>
 			<div class="content-item-mask text-left">

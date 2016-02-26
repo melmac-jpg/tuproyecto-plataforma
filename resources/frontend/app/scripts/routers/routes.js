@@ -116,7 +116,7 @@ app || (app = {});
             this.mentoringCalificationTaskModel = new app.MentoringCalificationTaskModel();
 
             /*Project Resources*/
-            this.projectModel = new app.ProjectModel();
+            this.projectList = new app.ProjectList();
             this.projectEditView = new app.ProjectEditView( {model:new app.ProjectModel()} );
             this.ideaEditView = new app.IdeaEditView( {model:new app.ProjectModel()} );
             this.groupEditView = new app.GroupEditView( {model:new app.ProjectModel()} );
@@ -521,17 +521,15 @@ app || (app = {});
                 dataFilter: queries
             };
 
-            if ( this.projectView instanceof Backbone.View ){
-                this.projectView.stopListening();
-                this.projectView.undelegateEvents();
+            if ( this.projectListView instanceof Backbone.View ){
+                this.projectListView.stopListening();
+                this.projectListView.undelegateEvents();
             }
 
-            this.baseProjectView = new app.BaseProjectView();
+            this.projectListView = new app.ProjectListView({ collection: this.projectList, parameters: parameters });
 
-            // Render view project base
-            this.baseProjectView.parameters = parameters;
-            this.baseProjectView.render();
-
+            this.projectListView.render();
+            this.projectListView.trigger('getdata');
         },
 
         /**
@@ -541,14 +539,18 @@ app || (app = {});
         */
         getProject: function (project, tab) {
 
+            tab || (tab = 'productos');
+            
+            this.projectModel = new app.ProjectModel();
             this.projectModel.idAttribute = 'url_proyecto';
             this.projectModel.set({'url_proyecto': project},{'silent':true});
 
-            tab || (tab = 'productos');
-            this.projectView = new app.ProjectView({ 
-                model: this.projectModel, 
-                parameters: { tab: tab }
-            });
+            if ( this.projectModel instanceof Backbone.View ){
+                this.projectModel.stopListening();
+                this.projectModel.undelegateEvents();
+            }
+            
+            this.projectView = new app.ProjectView({ model: this.projectModel, parameters: { tab: tab } });
             this.projectModel.fetch();
         },
 

@@ -48,10 +48,7 @@ app || (app = {});
 
             this.$modalBase = $('#modal-base-tp');
 
-            
-
             var _this = this;
-
             this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
@@ -71,7 +68,6 @@ app || (app = {});
             this.listenTo( this.model, 'change:video_proyecto', this.renderInfovideo );
             // this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
-
 
             // Events Listener custome
             this.on( 'beforeRender', this.beforeRender );
@@ -207,18 +203,15 @@ app || (app = {});
 
 
             // likes
-            if( window.Misc.checkSession(false) ) {
-                //to render like link for post
-                this.likeLinkView = new window.app.LikeView({
-                    el: this.$likeLink,
-                    collection: this.likeList,
-                    attributes: {
-                        'data-srcparams': this.model.get('srcparams')
-                    }
-                });
+            this.likeLinkView = new window.app.LikeView({
+                el: this.$likeLink,
+                collection: this.likeList,
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
 
-                this.likeLinkView.$countLikes = this.$countLikes;
-            }
+            this.likeLinkView.$countLikes = this.$countLikes;
 
             // Interests
             this.interestsList.fetch({
