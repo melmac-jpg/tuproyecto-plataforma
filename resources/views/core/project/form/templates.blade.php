@@ -1013,3 +1013,36 @@
 	{!! Form::close() !!}
 </script>
 
+<script type="text/template" id="edit-project-interests-form-tpl">
+
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-interests') ) !!}
+		<div class="row">
+			<div class="tablet-12 tablet-centered columns">
+				{!! Form::select('codigo_sector_interes', ['' => ''] + App\SectorInteres::getInterests(), null, [
+					'class'=> 'chosen-select',
+					'data-placeholder' => 'Seleccione sector de interés',
+					'required' => 'required'])
+				!!}
+			</div>
+		</div>
+		<div class="row">
+			<div class="tablet-12 tablet-centered columns">
+				<div class="row">
+					<div class="tablet-3 tablet-offset-6 columns">
+						<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
+					</div>
+					<div class="tablet-3 columns">
+						{!! Form::submit('Agregar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+					</div>
+				</div>
+			</div>
+		</div>
+	{!! Form::close() !!}
+
+</script>
+
+<script type="text/template" id="interest-item-project-tpl">
+	<em><%- nombre_sector_interes %></em>
+	<a href="#" title="Borrar" class="close remove-interest">&#215;</a>
+</script>
+

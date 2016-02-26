@@ -44,7 +44,11 @@ app || (app = {});
             this.marketPlaceList = new app.MarketPlaceList();
             this.callList = new app.CallList();
             this.discussionProjectList = new app.DiscussionProjectList();
+            this.interestsList = new app.ProjectInterestsList();
+
             this.$modalBase = $('#modal-base-tp');
+
+            
 
             var _this = this;
 
@@ -155,7 +159,7 @@ app || (app = {});
                 el: this.$el,
                 model: this.model,
                 parameters: {
-                    // 
+                    'interestsList': this.interestsList
                 }
             });
 
@@ -215,6 +219,12 @@ app || (app = {});
 
                 this.likeLinkView.$countLikes = this.$countLikes;
             }
+
+            // Interests
+            this.interestsList.fetch({
+                data: {codigo_proyecto: this.model.get('codigo_proyecto')},
+                reset: true
+            });
         },
 
         stuffTab: function ( tab ) {

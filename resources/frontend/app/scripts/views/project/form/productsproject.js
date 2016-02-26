@@ -76,8 +76,8 @@ app || (app = {});
             this.productListView.productProjectView = this;
             this.productListView.render();
             // Fetch data
-            this.projectProductsList.getFirstPage( {reset: true, data: { 'project': this.model.get('codigo_proyecto'),
-                                'type': 'project' } } );
+            this.projectProductsList.getFirstPage( {reset: true, data: { 'project': this.model.get('id_proyecto'),
+                                'type': 'project', 'srcparams-user': this.model.get('codigo_usuario') } } );
         
             return this;
         },

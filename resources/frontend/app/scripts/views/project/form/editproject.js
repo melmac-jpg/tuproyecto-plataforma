@@ -38,6 +38,7 @@ app || (app = {});
                 'tags': {'nameView': 'projectEditTag', 'nameClassView': 'ProjectEditTag', 'renderTo': '#project-tag-container .field-editing'},
                 'video-project': {'nameView': 'projectEditVideo', 'nameClassView': 'ProjectEditVideo', 'renderTo': '#drop-edit-form-alt'},
                 'socials': {'nameView': 'projectEditSocials', 'nameClassView': 'ProjectEditSocials', 'renderTo': '#drop-edit-form'}
+                // 'interests': {'nameView': 'userEditInterests', 'nameClassView': 'UserEditInterests', 'renderTo': false}
             };
 
             var _this = this; 

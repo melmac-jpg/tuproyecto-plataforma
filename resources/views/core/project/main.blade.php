@@ -216,20 +216,19 @@
 		</div>
 	</div>
 
-	{{-- submenu tabs profile--}}
+	{{-- submenu tabs project--}}
 	<div class="row">
 		<div class="small-12 columns">
 			<div id="profile-submenu-nav">
 				<div class="row">
-					<div class="small-2 columns">
-						<ul id="buttons-connect-user" class="stages-friendship-user left">
-							{{-- Render buttoms follows --}}
-						</ul>
-					</div>
-					<div class="small-10 columns">
+					<div class="small-12 columns">
 						<div id="user-submenu-filter">
 							<ul id="user-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
 								@if (Auth::check())
+									
+									<li class="tab-title  <%- tab=='basico' ? 'active' : '' %>">
+										<a href="#project-basic" title="Vista general" class="get-basic-project" aria-controls="project-basic">Vista general</a>
+									</li>
 									<li class="tab-title  <%- tab=='productos' ? 'active' : '' %>">
 										<a href="#project-product" title="Productos" class="get-product-project" aria-controls="project-product">Productos</a>
 									</li>
@@ -298,6 +297,16 @@
 			</div>
 			<div class="small-9 columns">
 				<div class="tabs-content">
+					
+					{{-- Content project basic --}}
+					<div class="content <%- tab=='basico' ? 'active' : '' %>" id="project-basic">
+						<div class="row">
+							<div class="small-12 columns">
+								<p>Hola</p>
+							</div>
+						</div>
+					</div>
+
 					{{-- Content project product --}}
 					<div class="content <%- tab=='productos' ? 'active' : '' %>" id="project-product">
 						<div class="row">

@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use Validator, Input, Auth, DB, Lang;
+use Validator, Input, Auth, DB, Lang, App;
 
 use TuProyecto;
 
