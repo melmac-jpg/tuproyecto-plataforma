@@ -160,7 +160,7 @@ app || (app = {});
                         attributes:{
                             viewShow: 'user',
                             'srcparams-user': this.model.get('srcparams')
-                        }
+                        } 
                     });
 
                     // teams list

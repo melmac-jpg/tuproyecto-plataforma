@@ -63,7 +63,7 @@ app || (app = {});
             this.model.destroy({
                 'processData': true,
                 wait: true,
-                data: { '_token': $('meta[name="csrf-token"]').attr('content') }
+                data: { '_token': $('meta[name="csrf-token"]').attr('content'), codigo_proyecto: this.model.get('codigo_proyecto') }
             });
         },
 

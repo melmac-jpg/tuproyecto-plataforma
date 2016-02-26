@@ -17,16 +17,24 @@ app || (app = {});
         events: {
             'submit #form-edit-project-interests': 'onEditForm'
         },
+        parameters: {
+            codigo_proyecto: ''
+        },
 
         /**
         * Constructor Method
         */
         initialize : function(opts) {
 
+        	 // Extend options parameters
+            if( _.isObject(opts.parameters) ){
+                _.extend(this.parameters, opts.parameters);
+            }
+
             // Init Attributes
             this.$fieldEditing = this.$('.field-editing');
-            this.$wrapperData = this.$('.list-interests-profile');
-
+            this.$wrapperData = this.$('.list-interests-project');
+ 
             // Events Listener
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
@@ -53,8 +61,8 @@ app || (app = {});
         */
         onEditForm: function (e) {
             e.preventDefault();
-
             var data = window.Misc.formToJson( this.$formEdit );
+            data.codigo_proyecto = this.parameters['codigo_proyecto'];
 
             if( _.isUndefined(this.collection.findWhere( {'codigo_sector_interes': parseInt(data['codigo_sector_interes']) } )) ){
 
@@ -71,9 +79,9 @@ app || (app = {});
         * Render view theme by model
         * @param Object themeModel Model instance
         */
-        addOne: function (specialityModel) {
+        addOne: function (interestModel) {
 
-            var view = new app.ProjectInterestItemView( {model: specialityModel} );
+            var view = new app.ProjectInterestItemView( {model: interestModel} );
             this.$wrapperData.append( view.render().el );
         },
 

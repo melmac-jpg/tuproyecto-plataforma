@@ -26,25 +26,6 @@
 			</ul>
 		{!! Form::close() !!}
 	</script>
-	{{-- template detail view call --}}
-	<script type="text/template" id="closed-program-detail-tpl">
-		<ul class="format-countdown inline-list-items">
-			<li>
-				<span class="heavy-text text-bg">2014</span>
-				<span class="text-sm light-text">año</span>
-			</li>
-			<li><span class="text-bg heavy-text light-text">&frasl;</span></li>
-			<li>
-				<span class="heavy-text text-bg">10</span>
-				<span class="text-sm light-text">mes</span>
-			</li>
-			<li><span class="text-bg heavy-text light-text">&frasl;</span></li>
-			<li>
-				<span class="heavy-text text-bg">11</span>
-				<span class="text-sm light-text">día</span>
-			</li>
-		</ul>
-	</script>
 	<script type="text/template" id="countdown-program-detail-tpl">
 		<ul class="format-countdown inline-list-items">
 			<li>
@@ -134,7 +115,7 @@
 												</li>
 												<li class="no-warp">
 													<span class="dark-text bold-text">Convocatoria cerrada</span><br>
-													<span class="text-md gray-base-text">Esta convocatoria cerro el:</span>
+													<span class="text-md gray-base-text">Esta convocatoria se encuentra cerrada.</span>
 												</li>
 											<% } %>
 											<li class="no-warp">
@@ -307,14 +288,16 @@
 									</div>
 									<div class="small-6 columns">
 										<div id="wrapper-program-discussion">
-											{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-program') ) !!}
-												<div class="textarea-post-discussion clearfix">
-													<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
-													<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
-													<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-												</div>
-												<input type="hidden" name="codigo_convocatoria" value="<%= codigo_convocatoria %>" />
-											{!! Form::close() !!}
+											@if(Auth::check())
+												{!! Form::open(['action' => null, 'data-abide' => '', 'id' => 'form-discussion-program']) !!}
+													<div class="textarea-post-discussion clearfix">
+														<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
+														<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+														<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+													</div>
+													<input type="hidden" name="codigo_convocatoria" value="<%= codigo_convocatoria %>" />
+												{!! Form::close() !!}
+											@endif
 											@include('public.noresults', ['message' => 'No hay discusiones'])
 											<section id="discussion-posts-wrap" class="">
 												{{-- Render Tasks template --}}
@@ -462,15 +445,15 @@
 
 						<span class="text-xmd light-text thin-text">
 							<% if(tipo_convocatoria === window._tp.typeProgram.internal) { %>
-									<% if( opened ) { %>
-										<span class="success-text bold-text"><i class="mdi mdi-bullhorn mdi-24 vcenter"></i> Abierta</span> hasta el
-										<span class="dark-text thin-text"><%- window.moment([fecha_cierre_registro].join(' '), "DD-MM-AAAA").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %></span>
-									<% }else { %>
-										<span class="thin-text"><i class="mdi mdi-block-helper mdi-14 vcenter"></i> Convocatoria cerrada</span>
-									<% } %>
+								<% if( opened ) { %>
+									<span class="success-text bold-text"><i class="mdi mdi-bullhorn mdi-24 vcenter"></i> Abierta</span> hasta el
+									<span class="dark-text thin-text"><%- window.moment([fecha_cierre_registro].join(' '), "YYYY-MM-DD").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %></span>
+								<% }else{ %>
+									<span class="thin-text"><i class="mdi mdi-block-helper mdi-14 vcenter"></i> Convocatoria cerrada</span>
+								<% } %>
 							<% }else{ %>
 								<span class="success-text bold-text"><i class="mdi mdi-bullhorn mdi-24 vcenter"></i> Abierta</span> hasta el
-								<span class="dark-text thin-text"><%- window.moment([fecha_cierre_convocatoria].join(' '), "DD-MM-AAAA").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %></span>
+								<span class="dark-text thin-text"><%- window.moment([fecha_cierre_convocatoria].join(' '), "YYYY-MM-DD").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %></span>
 							<% } %>
 						</span>
 

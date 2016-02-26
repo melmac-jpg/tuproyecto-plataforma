@@ -4,6 +4,10 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
+use TuProyecto;
+
+use Input, App;
+
 class SectorInteresProyecto extends Model
 {
     /**

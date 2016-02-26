@@ -17,7 +17,8 @@ class ProyectoController extends Controller {
      */
     public function __construct()
     {
-        $this->middleware('auth', ['except' => ['index','showUrl','showFilterUrl']]);
+        $this->middleware('auth', ['except' => ['index','showUrl']]);
+        $this->middleware('intended', ['only' => ['index', 'showUrl']]);
     }
 
 	/**
@@ -369,10 +370,5 @@ class ProyectoController extends Controller {
 		$data = [];
 		$data['project'] = $project;
 		return View::make('core/project/main', $data);	
-	}
-
-	public function showFilterUrl($filter, $url)
-	{
-		return $this->showUrl($url);
 	}
 }

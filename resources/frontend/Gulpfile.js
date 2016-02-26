@@ -32,7 +32,3 @@ gulp.task('watch', function () {
 
 	gulp.watch(['./main.js', './server/server.js'], ['build']);
 });
-
-// Register default task
-gulp.task('default', ['build', 'watch']);
-

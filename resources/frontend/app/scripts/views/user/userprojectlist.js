@@ -13,7 +13,7 @@ app || (app = {});
         el: '#user-projects',
         events: {
             // 'change .choice-filter-events': 'onFilter'
-        },
+        }, 
 
         /**
         * Constructor Method
@@ -24,7 +24,7 @@ app || (app = {});
             // Initialize attributes
             this.dataFilter = {};
             this.configAlert = {
-                'wrapper': this.$el,
+                'wrapper': this.$el, 
                 'closeTime': 7000,
                 'speedOpen': 500,
                 'speedClose': 500
@@ -65,7 +65,7 @@ app || (app = {});
 
             if( _.isObject(this.attributes) && this.attributes.viewShow !== undefined ){
                 attributes.viewShow = this.attributes.viewShow;
-            }
+            }  
 
             // Reset filters
             this.dataFilter = {};
@@ -190,7 +190,7 @@ app || (app = {});
         */
         onLoadMore: function (e) {
 
-            e.preventDefault();
+            e.preventDefault(); 
 
             var _this = this;
             var scrollHeight = $(document).height();
