@@ -161,7 +161,6 @@ app || (app = {});
         * Load spinner on the request
         */
         loadSpinner: function ( target, xhr, opts ) {
-
             this.$noResults.css('display', 'none');
 
             if( target instanceof Backbone.Collection ){

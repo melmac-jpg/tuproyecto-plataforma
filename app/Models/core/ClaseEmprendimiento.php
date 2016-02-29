@@ -4,6 +4,8 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
+use Cache;
+
 use App\Models;
 
 class ClaseEmprendimiento extends Model {
@@ -26,15 +28,13 @@ class ClaseEmprendimiento extends Model {
 
     public static function getClasses()
     {
-        $cache = sprintf('_%s_%s', 'classes_project', RegistroSesion::getInstitution());
+        $cache = sprintf('_%s', 'classes_project');
         if (Cache::has($cache)) {
             return Cache::get($cache);    
         }
 
         return Cache::rememberForever($cache, function() {
             $query = ClaseEmprendimiento::query();
-            $query->select('codigo_clase_emprendimiento as key', 'nombre_clase_emprendimiento as value');
-            $query->where('codigo_institucion', RegistroSesion::getInstitution());
             $query->orderby('nombre_clase_emprendimiento','asc');
         	return $query->get();
         });

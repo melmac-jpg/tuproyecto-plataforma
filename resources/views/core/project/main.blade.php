@@ -30,6 +30,7 @@
 						<i class="right mdi mdi-star mdi-18"></i>
 					</label>
 				</li>
+
 				<li><span class="title-side-nav text-sm">Filtrar por Categoria</span></li>
 				<li>
 					<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
@@ -39,6 +40,18 @@
 					<li>
 						<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- category == '{{ $key }}' ? 'checked' : '' %> >
 						<label for="category-{{ $key }}">{{ $value }}</label>
+					</li>
+				@endforeach
+
+				<li><span class="title-side-nav text-sm">Filtrar por tipo</span></li>
+				<li>
+					<input type="radio" name="grade" id="grade-all" value="" class="check-filter filter-radio" <%- grade == '' ? 'checked' : '' %> >
+					<label for="grade-all">Todas</label>
+				</li>
+				@foreach( App\ClaseEmprendimiento::getClasses() as $value)
+					<li>
+						<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->codigo_clase_emprendimiento }}" class="check-filter filter-radio" <%- grade == '{{ $value->codigo_clase_emprendimiento }}' ? 'checked' : '' %> >
+						<label for="grade-{{ $value->codigo_clase_emprendimiento }}">{{ $value->nombre_clase_emprendimiento }}</label>
 					</li>
 				@endforeach
 			</ul>
