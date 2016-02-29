@@ -187,7 +187,7 @@
 		                    <ul class="list-program-stages inline-list-grid tabs" data-tab>
 		                        <% _.each(fases, function(fase, index) { %>
 		                            <li class="tab-title" style="width: <%- 100 / fases.length %>%">
-		                            	<a href="#tab-stage-<%- index %>">
+		                            	<a href="#tab-stage-<%- index %>" aria-controls="tab-stage-<%- index %>">
 											<% var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment(), 'days') %>
 			                                <div class="item-program-stage <%- (diffStage < 0) ? 'finalized' : '' %>">
 			                                    <label class="label single text-lg"><%- fase.nombre_fase %></label>
@@ -208,9 +208,15 @@
 							<div class="tabs-content">
 								<% _.each(fases, function(fase, index) { %>
 									<div class="content" id="tab-stage-<%- index %>">
-										<div class="scroll-general-v">
-											<h5 class="dark-text"><%- fase.nombre_fase %></h5>
-											<div class="text-sm description-stage"><%= fase.descripcion_fase %></div>
+										<div class="panel-detail with-title">
+											<h5 class="thin-header title-panel">
+												<span class="icon-title icon-circle xtiny icon-21 sky-blue"><i class="mdi mdi-check"></i></span>
+												<span class="sky-blue-text"><%- fase.nombre_fase %></span>
+												<a href="#" class="close content-close">&times;</a>
+											</h5>
+											<div class="scroll-general-v">
+												<div class="text-md description-stage"><%= fase.descripcion_fase %></div>
+											</div>
 										</div>
 									</div>
 								<% }); %>

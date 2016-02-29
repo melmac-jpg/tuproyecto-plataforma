@@ -25,6 +25,9 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function() {
+
+            this.setElement( this.el );
+
             // Init Attributes
             this.stageUserModel = new app.CallStageUserModel();
             this.likeList = new app.LikeList();
@@ -57,7 +60,6 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-
 
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
@@ -102,31 +104,34 @@ app || (app = {});
         * set closing countdown
         */
         setCountdown: function () {
-
             // Set countdown closed program
-            if(this.model.get('opened')) {
-                // Countdown close program
-                var diff = window.moment([this.model.get('fecha_cierre_registro'), '23:59:59'].join(' '), "YYYY-MM-DD HH:mm:ss").diff( window.moment() ),
-                // var diff = window.moment().diff( window.moment() ),
-                duration = window.moment.duration( diff );
-                var interval = 1000;
+
+            // Countdown close program
+            var closingDate = window.moment([this.model.get('fecha_cierre_registro'), '23:59:59'].join(' '), "YYYY-MM-DD HH:mm:ss"),
+                currentDate = window.moment(),
+                diff = closingDate.diff( currentDate ),
+                duration = window.moment.duration( diff ),
+                interval = 1000;
+
+            if( !closingDate.isValid() || !this.model.get('opened') ){
+                this.$('.countdown-program-closing').html('');
+                duration = false;
+            }else {
+                this.$('.countdown-program-closing').html( this.templateCountdown({countdown:duration}) );
+            }
+
+            this.intervalCount = setInterval(function() {
+
+                if( !moment.isDuration(duration) || duration.asMilliseconds() <= 0 ){
+                    this.stopCountdown(this.intervalCount);
+                    return;
+                }
+
+                duration = window.moment.duration(duration - interval, 'milliseconds');
 
                 this.$('.countdown-program-closing').html( this.templateCountdown({countdown:duration}) );
 
-                var intervalCount = setInterval(function() {
-
-
-                    duration = moment.duration(duration - interval, 'milliseconds');
-
-                    if( duration.asMilliseconds() <= 0 ){
-                        this.stopCountdown(intervalCount);
-                        return;
-                    }
-
-                    this.$('.countdown-program-closing').html( this.templateCountdown({countdown:duration}) );
-
-                }.bind(this), interval);
-            }
+            }.bind(this), interval);
         },
 
         /**
