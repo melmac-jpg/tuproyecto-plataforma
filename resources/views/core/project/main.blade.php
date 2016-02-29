@@ -30,6 +30,7 @@
 						<i class="right mdi mdi-star mdi-18"></i>
 					</label>
 				</li>
+
 				<li><span class="title-side-nav text-sm">Filtrar por Categoria</span></li>
 				<li>
 					<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
@@ -39,6 +40,18 @@
 					<li>
 						<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- category == '{{ $key }}' ? 'checked' : '' %> >
 						<label for="category-{{ $key }}">{{ $value }}</label>
+					</li>
+				@endforeach
+
+				<li><span class="title-side-nav text-sm">Filtrar por tipo</span></li>
+				<li>
+					<input type="radio" name="grade" id="grade-all" value="" class="check-filter filter-radio" <%- grade == '' ? 'checked' : '' %> >
+					<label for="grade-all">Todas</label>
+				</li>
+				@foreach( App\ClaseEmprendimiento::getClasses() as $value)
+					<li>
+						<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->codigo_clase_emprendimiento }}" class="check-filter filter-radio" <%- grade == '{{ $value->codigo_clase_emprendimiento }}' ? 'checked' : '' %> >
+						<label for="grade-{{ $value->codigo_clase_emprendimiento }}">{{ $value->nombre_clase_emprendimiento }}</label>
 					</li>
 				@endforeach
 			</ul>
@@ -226,11 +239,22 @@
 			</div>
 			<div class="small-9 columns">
 				<div class="tabs-content">
+
 					</br>
 					{{-- Content project basic --}}
 					<div class="content <%- tab=='basico' ? 'active' : '' %>" id="project-basic">
 						<div class="row">
 							<div class="small-12 columns">
+
+								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+									<h5 class="title-panel text-left">
+										<span class="field-text">Descripción General</span>
+									</h5>
+									<div id="project-description-container" class="editable-item">
+										{{-- Render info description--}}
+									</div>
+								</div>
+
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="project-interests-container" class="editable-item">
 										<h5 class="title-panel text-left">
@@ -375,6 +399,20 @@
 				</div>
 			</div>
 		</div
+	</script>
+
+	<script type="text/template" id="info-description-project-tpl">
+		<div class="content-description-project edit-field clearfix" data-edit-template="description">
+			<p class="block-text-xmedium">
+				<% if(!_.isUndefined(descripcion_proyecto) && !_.isNull(descripcion_proyecto)) { %>
+					<%= window.Misc.maxLen(descripcion_proyecto, 235) %>
+				<% }%>
+			</p>
+			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+		</div>
+		<div class="field-editing">
+		{{-- Render template edit form--}}
+		</div>
 	</script>	
 
 	{{-- item Product list --}}

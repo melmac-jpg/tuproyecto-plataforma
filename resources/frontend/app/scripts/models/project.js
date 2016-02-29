@@ -36,7 +36,6 @@ app || (app = {});
             'nombre_usuario': '',
             'nombre_institucion': '',
             'slug_institucion': '',
-            'time_ago': null,
             'background_body': null,
             'tags': '',
             'imagen_proyecto': null,
@@ -55,7 +54,8 @@ app || (app = {});
             'owner': false,
             'codigo_usuario': 0,
             'nombre_privacidad_contenido': '',
-            'icono_privacidad_contenido':''
+            'icono_privacidad_contenido':'',
+            'descripcion_proyecto': ''
         },
 
         /**

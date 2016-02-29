@@ -86,6 +86,12 @@ app || (app = {});
 
             this.$blockFiltersMenu = $('.wrapper-side-nav');
 
+            // Instance view Block Filter Menu for project
+            if ( this.blockFilterMenu instanceof Backbone.View ){
+                this.blockFilterMenu.stopListening();
+                this.blockFilterMenu.undelegateEvents();
+            }
+
             // set block filter
             this.$blockFiltersMenu.each(function(index, el) {
                 var blockFilterMenu = new app.FilterData({
@@ -161,7 +167,6 @@ app || (app = {});
         * Load spinner on the request
         */
         loadSpinner: function ( target, xhr, opts ) {
-
             this.$noResults.css('display', 'none');
 
             if( target instanceof Backbone.Collection ){

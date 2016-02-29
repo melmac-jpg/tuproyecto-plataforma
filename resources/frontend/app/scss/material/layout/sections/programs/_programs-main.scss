@@ -1,6 +1,7 @@
 // Styles for programs main
 // ------------------------
 %programs-main {
+
 	.content-programs-list {
 		padding: {
 			top: rem-calc(15);
@@ -26,6 +27,33 @@
 				bottom: 0px;
 				width: 99%;
 				border-top: none;
+			}
+		}
+	}
+}
+
+// icon circle program
+.wrap-icon-program {
+	margin: {
+		bottom: rem-calc(45);
+	}
+
+	.program-circle {
+		@include icon-circle(
+			$font-size: rem-calc(60),
+			$padding: rem-calc(20),
+			$color: $white,
+			$bgcolor: $base
+		);
+	}
+}
+
+.program-participation {
+
+	.definition-info-participation {
+		> dd, > li {
+			margin: {
+				top: rem-calc(50);
 			}
 		}
 	}

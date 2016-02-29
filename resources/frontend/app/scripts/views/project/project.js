@@ -17,6 +17,7 @@ app || (app = {});
         templateLocation: _.template( ($('#info-location-project-tpl').html() || '') ),
         templateTag: _.template( ($('#info-tag-project-tpl').html() || '') ),
         templateVideo: _.template( ($('#info-video-project-tpl').html() || '') ),
+        templateDescription: _.template( ($('#info-description-project-tpl').html() || '') ),
         events: {
             'click .program-shared-list .show-user-likes': 'onShowUserLikes',
             'click .get-product-project': 'onGetProduct',
@@ -62,11 +63,12 @@ app || (app = {});
             });
 
             // Events Listener
-            this.listenTo( this.model, 'change:id_proyecto', this.render );
+            this.listenTo( this.model, 'change:id_proyecto' , this.render );
             this.listenTo( this.model, 'change:nombre_proyecto change:resumen_proyecto', this.renderInfoBasic );
             this.listenTo( this.model, 'change:codigo_ciudad', this.renderInfoLocation );
             this.listenTo( this.model, 'change:tags', this.renderInfoTag );
             this.listenTo( this.model, 'change:video_proyecto', this.renderInfovideo );
+            this.listenTo( this.model, 'change:descripcion_proyecto', this.renderInfoDescription );
             // this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
@@ -98,12 +100,10 @@ app || (app = {});
                 this.model.set( {'codigo_proyecto': this.model.get('codigo_proyecto')}, {'silent':true} );
                 
                 // reference to views
+                this.referenceViews();
                 this.renderInfoBasic();
-                this.renderInfoLocation();
-                this.renderInfoTag();
-                this.renderInfovideo();
-            }
-        this.referenceViews();
+                this.renderInfovideo();  
+            } 
         },
 
         /**
@@ -143,7 +143,8 @@ app || (app = {});
             // reload plugins
             if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
                 window.initComponent.spinnerTrigger();
-            }   
+            }
+
         },
 
         /**
@@ -282,7 +283,7 @@ app || (app = {});
 
         onGetDiscussion: function (e) {
 
-            // Render product list view
+            // Render discussion product list view
             this.discussionProjectListView.render();
             this.discussionProjectListView.trigger('getdata');
 
@@ -378,6 +379,15 @@ app || (app = {});
         renderInfovideo: function (model, value, opts) {
             
             this.$('#project-video-container').html( this.templateVideo(this.model.toJSON()) );
+            this.ready();
+        },
+
+        /**
+        * render info description
+        */
+        renderInfoDescription: function (model, value, opts) {
+
+            this.$('#project-description-container').html( this.templateDescription(this.model.toJSON()) );
             this.ready();
         }
    });

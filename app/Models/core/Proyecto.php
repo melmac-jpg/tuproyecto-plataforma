@@ -5,6 +5,8 @@ use DB, Auth, Input, App, Lang, Validator, URL;
 
 use TuProyecto;
 
+use App\Models;
+
 class Proyecto extends BaseModel {
 
 	/**
@@ -146,7 +148,9 @@ class Proyecto extends BaseModel {
 	        break;
 
 		    case 'owner':
-     			$query->where('proyecto.codigo_usuario', '=', Auth::user()->codigo_usuario);
+		    	if(Auth::check()){
+     				$query->where('proyecto.codigo_usuario', '=', Auth::user()->codigo_usuario);
+	        	}
 	        break;
 
 		    case 'user':
@@ -177,6 +181,7 @@ class Proyecto extends BaseModel {
 			$query->where('proyecto.codigo_categoria_proyecto', Input::get('category'));
 		}
 		
+		$query->whereIn('proyecto.codigo_clase_emprendimiento', [ClaseEmprendimiento::getClass('entrepreneurship'), ClaseEmprendimiento::getClass('company')]);
    		$query->orderByRaw('important desc');
    		$query->orderBy('proyecto.contador_like','desc');
    		$query->orderBy('proyecto.contador_comentario','desc');
@@ -285,13 +290,11 @@ class Proyecto extends BaseModel {
 		$object->nombre_pais = $project->nombre_pais;
 		
 		$object->nombre_proyecto = ucfirst(strtolower($project->nombre_proyecto));
-		$object->nombre_corto_proyecto =  ucfirst(TuProyecto::cutStrictFormatString($project->nombre_proyecto, 70));
 		$object->resumen_proyecto = ucfirst(strtolower($project->resumen_proyecto));
 		$object->descripcion_proyecto =  $project->descripcion_proyecto;
 
 		$object->url_proyecto = $project->url_proyecto;
 		$object->url_edit_proyecto = $project->url_proyecto;
-		$object->time_ago = TuProyecto::timeAgo($project->fecha_creacion_proyecto, $project->hora_creacion_proyecto);
 
 		$object->contador_comentario = $project->contador_comentario;
 		$object->contador_like = $project->contador_like;
