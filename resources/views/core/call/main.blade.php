@@ -184,26 +184,37 @@
 				<div id="content-stages-call" class="program-schedule panel-content">
 					<div class="row">
 						<div class="small-12 columns">
-		                    <ul class="list-program-stages inline-list-grid">
+		                    <ul class="list-program-stages inline-list-grid tabs" data-tab>
 		                        <% _.each(fases, function(fase, index) { %>
-		                            <li style="width: <%- 100 / fases.length %>%">
-										<div id="drop-stage-<%- index %>" data-dropdown-content class="md-dropdown radius content" aria-hidden="true">
-											<div class="scroll-general-v">
-												<h5 class="dark-text"><%- fase.nombre_fase %></h5>
-												<div class="text-sm description-stage"><%= fase.descripcion_fase %></div>
-											</div>
-										</div>
-										<% var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment(), 'days') %>
-		                                <div class="item-program-stage <%- (diffStage < 0) ? 'finalized' : '' %>" data-dropdown="drop-stage-<%- index %>" aria-controls="drop-stage-<%- index %>" aria-expanded="false" data-options="is_hover:false;align:top">
-		                                    <label class="label single text-lg"><%- fase.nombre_fase %></label>
-		                                    <div class="progress progress-stage">
-		                                    	<span class="meter meter-progress-stage"></span>
-		                                    </div>
-		                                    <span class="date-program">Cierra el <%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('D [de] MMMM') %><br><span><%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('YYYY') %></span></span>
-		                                </div>
+		                            <li class="tab-title" style="width: <%- 100 / fases.length %>%">
+		                            	<a href="#tab-stage-<%- index %>">
+											<% var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment(), 'days') %>
+			                                <div class="item-program-stage <%- (diffStage < 0) ? 'finalized' : '' %>">
+			                                    <label class="label single text-lg"><%- fase.nombre_fase %></label>
+			                                    <div class="progress progress-stage">
+			                                    	<span class="meter meter-progress-stage"></span>
+			                                    </div>
+			                                    <span class="date-program">Cierra el <%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('D [de] MMMM') %><br><span><%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('YYYY') %></span></span>
+			                                </div>
+		                            	</a>
 		                            </li>
 		                        <% }); %>
 		                    </ul>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="small-12 columns">
+							<div class="tabs-content">
+								<% _.each(fases, function(fase, index) { %>
+									<div class="content" id="tab-stage-<%- index %>">
+										<div class="scroll-general-v">
+											<h5 class="dark-text"><%- fase.nombre_fase %></h5>
+											<div class="text-sm description-stage"><%= fase.descripcion_fase %></div>
+										</div>
+									</div>
+								<% }); %>
+							</div>
 						</div>
 					</div>
 				</div>
