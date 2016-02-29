@@ -13,7 +13,7 @@ app || (app = {});
 
         el: '#calls-content',
         template: _.template( ($('#call-detail-tpl').html() || '') ),
-        templateCountdown: _.template( ($('#countdown-program-detail-tpl').html() || '') ),        
+        templateCountdown: _.template( ($('#countdown-program-detail-tpl').html() || '') ),
         events: {
             'click #link-join-call': 'onToJoin',
             'click .call-edit-project': 'onShowEditProject',
@@ -34,7 +34,10 @@ app || (app = {});
 
 
             this.$modalBase = $('#modal-base-tp');
-            this.$modalBase.find('.content-modal').addClass('reset-content');
+            this.$modalBase.addClass('not-fixed')
+                           .find('.content-modal')
+                                .addClass('reset-content');
+
             this.$modalBaseMaterial = $('#modal-base-material');
             this.projectEditView = app.AppRouter.projectEditView;
             this.configAlert = {
@@ -222,8 +225,8 @@ app || (app = {});
                         var applyToProject = new app.ApplyToProjectView( {model:_this.stageProjectModel} );
                         applyToProject.codigo_convocatoria = _this.model.get('codigo_convocatoria');
 
-                        _this.$modalBase.addClass('small');
-                        _this.$modalBase.find('.inner-title-modal').html( 'Participa en esta convocatoria' );
+                        _this.$modalBase.addClass('xsmall');
+                        _this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
 
                         _this.$modalBase.find('.content-modal').html( applyToProject.render().el );
                         applyToProject.ready();
@@ -233,8 +236,8 @@ app || (app = {});
 
                     2 : function() {
                         var applyToUser = new app.ApplyToUserView( {model:_this.stageUserModel} );
-                        _this.$modalBase.addClass('small');
-                        _this.$modalBase.find('.inner-title-modal').html( 'Participa en esta convocatoria' );
+                        _this.$modalBase.addClass('xsmall');
+                        _this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
 
                         _this.$modalBase.find('.content-modal').html( applyToUser.render().el );
                         applyToUser.ready()

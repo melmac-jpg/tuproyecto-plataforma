@@ -81,8 +81,8 @@
 
 				<div class="row">
 					<div class="small-12 columns">
-						<div class="row">
-							<div class="tablet-3 columns">
+						<div class="row collapse">
+							<div class="tablet-2 medium-1 columns">
 								<ul class="left program-icons-shared social-box-icons">
 									<li>
 										<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
@@ -90,16 +90,16 @@
 												<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 											</li>
 										</ul>
-										<a href="#" class="button tiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
+										<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
 											<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
 											<span class="data-count-likes text-md"><%- contador_like %></span>
 										</a>
 									</li>
 								</ul>
 							</div>
-							<div class="tablet-9 columns">
-								<div class="row">
-									<div class="tablet-7 columns">
+							<div class="tablet-10 medium-11 columns">
+								<div class="row collapse">
+									<div class="medium-5 columns">
 										<ul class="right inline-list-grid align-center state-program-info">
 											<% if( opened ) { %>
 												<li class="has-image">
@@ -125,9 +125,9 @@
 											</li>
 										</ul>
 									</div>
-									<div class="tablet-5 columns text-right">
+									<div class="medium-7 columns text-right">
 										<div class="row">
-											<div class="small-7 columns">
+											<div class="<%- opened ? 'tablet-4': 'tablet-6' %> columns">
 												<a href="#" class="button white-skyblue xtiny expand radius btn-shadow btn-resetc show-participants-program btn-participants-program" title="Participantes">
 													<ul class="inline-list-grid align-center">
 														<li><i class="mdi mdi-account-multiple mdi-30 vcenter"></i></li>
@@ -138,19 +138,41 @@
 													</ul>
 												</a>
 											</div>
-											<div class="small-5 columns">
-												{{-- Other messages --}}
-												<% if( registered ) { %>
-													Eres participante en esta convocatoria
-												<% }else if(!opened) { %>
-													No puedes participar en esta convocatoria
-												<% } %>
+											{{-- Other messages --}}
+											<% if( registered ) { %>
+												<div class="tablet-4 columns">
+													<div class="notice-outline-tp success radius">
+														<ul class="inline-list-grid align-center">
+															<li class="has-image">
+																<i class="mdi mdi-account-check mdi-36 vcenter"></i>
+															</li>
+															<li class="text-left">
+																<span class="text-sm gray-light-text">Eres participante en esta convocatoria</span>
+															</li>
+														</ul>
+													</div>
+												</div>
+											<% } %>
 
-												{{-- Button apply --}}
-												<% if( opened ) { %>
+											{{-- Button apply --}}
+											<% if( opened ) { %>
+												<div class="tablet-4 columns">
 													<a href="#" id="link-join-call" class="button sky-blue medium expand radius btn-shadow">Participar</a>
-												<% } %>
-											</div>
+												</div>
+											<% }else { %>
+												<div class="tablet-6 columns">
+													<div class="notice-outline-tp gray-light radius">
+														<ul class="inline-list-grid align-center">
+															<li class="has-image">
+																<i class="mdi mdi-account-remove mdi-36 vcenter"></i>
+															</li>
+															<li class="text-left">
+																<span class="text-sm thin-text gray-light-text">No puedes participar en esta convocatoria</span>
+															</li>
+														</ul>
+													</div>
+												</div>
+											<% } %>
 										</div>
 									</div>
 								</div>
@@ -474,7 +496,7 @@
 		</div>
 	</script>
 
-	
+
 	{{-- Item Faq program list --}}
 	<script type="text/template" id="program-faq-list-tpl">
 		<span class="dark-text bold-text text-md">
@@ -564,62 +586,75 @@
 	@if (Auth::check())
 		{{-- form apply to project --}}
 		<script type="text/template" id="call-apply-project-tpl">
-			{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) !!}
-				<div class="row">
-					<div class="small-12 medium-8 medium-centered columns">
-						{!! Form::select('codigo_proyecto', ['' => 'Selecciona un emprendimiento o una empresa'] + App\Proyecto::getProyectsUser(), '', [
-								'class' => 'chosen-select',
-								'required' => 'required',
-								'data-placeholder' => 'Selecciona un emprendimiento o una empresa.'
-							])
-						!!}
-					</div>
-				</div>
+			<div class="program-participation">
 
 				<div class="row">
-					<div class="small-12 medium-8 medium-centered columns">
-						{!! Form::submit('Participar', ['class' => 'button tiny expand']) !!}
-					</div>
-				</div>
-
-				<br />
-				<div class="row">
-					<div class="small-12 columns text-center">
-						<span>Para participar en esta convocatoria debes elegir un emprendimiento o una empresa creados anteriormente. Si no has creado ninguno de los dos, puedes hacerlo aquí:</span>
-					</div>
-				</div>
-
-				<br />
-				<div class="row">
-					<div class="small-6 columns">
-						<a href="#" id="project" class="create-form">
-							<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
-								<i class="mdi mdi-clipboard-text"></i>
+					<div class="small-12 columns">
+						<div class="wrap-icon-program text-center">
+							<span class="program-circle circle-reflex-bottom">
+								<i class="mdi mdi-bullhorn"></i>
 							</span>
-							Crear emprendimiento
-						</a>
-					</div>
-					<div class="small-6 columns text-right">
-						<a href="#" id="company" class="create-form">
-							<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert">
-								<i class="mdi mdi-briefcase"></i>
-							</span>
-							Crear empresa
-						</a>
+						</div>
 					</div>
 				</div>
 
-				<div class="row">
-					<div class="small-12 medium-10 medium-centered columns text-left terms-content">
-						<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
-						<label for="aceptacion_terminos" class="label-terms">
-							Acepto los términos y políticas para esta convocatoria
-						</label>
-						<small class="error">Para poder participar en esta convocatoria, debes aceptar los términos y políticas de la misma.</small>
+				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) !!}
+					<div class="row">
+						<div class="small-12 columns">
+							{!! Form::select('codigo_proyecto', ['' => 'Selecciona un emprendimiento o una empresa'] + App\Proyecto::getProyectsUser(), '', [
+									'class' => 'chosen-select',
+									'required' => 'required',
+									'data-placeholder' => 'Selecciona un emprendimiento o una empresa.',
+									'placeholder' => 'Selecciona un emprendimiento o una empresa.'
+								])
+							!!}
+						</div>
 					</div>
-				</div>
 
-			{!! Form::close() !!}
+					<div class="row">
+						<div class="small-12 columns text-center">
+							<dl class="definition-info-participation">
+								<dd>
+									<p class="thin-text text-center">Para participar en esta convocatoria debes elegir un emprendimiento o una empresa creados anteriormente. Si no has creado ninguno de los dos, puedes hacerlo aquí:</p>
+								</dd>
+								<dd>
+									<div class="row">
+										<div class="tablet-6 columns text-center">
+											<a href="#" id="project" class="create-form text-md sky-blue-text">
+												<i class="mdi mdi-file-document mdi-18 vcenter"></i>
+												<span>Crear emprendimiento</span>
+											</a>
+										</div>
+										<div class="tablet-6 columns text-center">
+											<a href="#" id="company" class="create-form text-md sky-blue-text">
+												<i class="mdi mdi-briefcase mdi-18 vcenter"></i>
+												<span>Crear empresa</span>
+											</a>
+										</div>
+									</div>
+								</dd>
+								<dd>
+									<div class="terms-content">
+										<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
+										<label for="aceptacion_terminos" class="label-terms dark-text text-md">
+											Acepto los <span class="sky-blue-text bold-text">términos y políticas para esta convocatoria</span>
+										</label>
+										<small class="error">Para poder participar en esta convocatoria, debes aceptar los términos y políticas de la misma.</small>
+									</div>
+								</dd>
+								<dd>
+									<div class="row">
+										<div class="small-12 columns">
+											{!! Form::submit('Participar', ['class' => 'button medium expand sky-blue btn-shadow radius']) !!}
+										</div>
+									</div>
+								</dd>
+							</dl>
+						</div>
+					</div>
+				{!! Form::close() !!}
+
+			</div>
 		</script>
 
 		{{-- form apply to user --}}
