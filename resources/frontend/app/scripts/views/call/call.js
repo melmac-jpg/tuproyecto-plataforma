@@ -95,12 +95,13 @@ app || (app = {});
             // Set countdown closed program
             if(this.model.get('opened')) {
                 // Countdown close program
-                var diff = window.moment([this.model.get('fecha_cierre_registro'), '23:59:59'].join(' '), "YYYY-MM-DD HH:mm:ss").diff(window.moment()),
+                var diff = window.moment([this.model.get('fecha_cierre_registro'), '23:59:59'].join(' '), "YYYY-MM-DD HH:mm:ss").diff( window.moment() ),
                 duration = window.moment.duration( diff );
                 var interval = 1000;
 
                 this.$('.countdown-program-closing').html( this.templateCountdown({countdown:duration}) );
-                setInterval(function() {
+
+                var intervalCount = setInterval(function() {
                     duration = moment.duration(duration - interval, 'milliseconds');
                     this.$('.countdown-program-closing').html( this.templateCountdown({countdown:duration}) );
                 }.bind(this), interval);
