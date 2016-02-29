@@ -509,30 +509,30 @@ a{
 	* footer Container
 	* -----------------
 	*/
-	#footer-land{
-		.menu-bottom-land{
-			@include set-color-and-bgcolor($color-sitemap, $background-sitemap);
-			.menu-nav-bottom{
-				ul.list-menu-bottom{
-					> li{
-						a{
-							@include set-color-and-bgcolor($color-sitemap, false);
-						}
-						&:after{
-							@if lightness($secondary-color) <= 75% {
-								color: $secondary-color;
-							}
-							@else{
-								color: $primary-color;
-							}
-						}
-					}
-				}
-			}
-		}
+	// #footer-land{
+	// 	.menu-bottom-land{
+	// 		@include set-color-and-bgcolor($color-sitemap, $background-sitemap);
+	// 		.menu-nav-bottom{
+	// 			ul.list-menu-bottom{
+	// 				> li{
+	// 					a{
+	// 						@include set-color-and-bgcolor($color-sitemap, false);
+	// 					}
+	// 					&:after{
+	// 						@if lightness($secondary-color) <= 75% {
+	// 							color: $secondary-color;
+	// 						}
+	// 						@else{
+	// 							color: $primary-color;
+	// 						}
+	// 					}
+	// 				}
+	// 			}
+	// 		}
+	// 	}
 
-		.more-info-institution{
-			@include set-color-and-bgcolor($color-footer, $background-footer);
-		}
-	}
+	// 	.more-info-institution{
+	// 		@include set-color-and-bgcolor($color-footer, $background-footer);
+	// 	}
+	// }
 }

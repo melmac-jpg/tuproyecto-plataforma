@@ -319,7 +319,7 @@ $mobile-only:	"#{$screen} and (min-width:#{lower-bound($mobile-range)}) and (max
 */
 //
 .md-wrapper{
-	max-width: rem-calc(1024);
+	max-width: rem-calc(1200);
 	margin: 0 auto;
 }
 .disabled{
