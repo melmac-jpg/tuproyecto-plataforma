@@ -283,6 +283,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/project/discussionprojectcommentitem.js', 
 							'./app/scripts/views/project/projectprivacyactions.js',
 							'./app/scripts/views/project/projectinterestitem.js',
+							'./app/scripts/views/project/projectitemroster.js',
 							'./app/scripts/views/project/form/projectcreate.js',
 							'./app/scripts/views/project/form/projectedit.js',
 							'./app/scripts/views/project/form/ideaedit.js',

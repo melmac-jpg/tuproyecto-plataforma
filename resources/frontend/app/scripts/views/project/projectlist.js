@@ -51,7 +51,7 @@ app || (app = {});
 
              //Init Attributes
             this.pageOld = this.collection.state.currentPage;
-            this.$spinnerEvents = $('<div>').attr('id','spinner-load-posts'); 
+            this.$spinnerProduct = $('<div>').attr('id','spinner-load-posts'); 
 
             // Events Listener
             this.listenTo(this.collection, 'add', this.addOne);
@@ -63,7 +63,7 @@ app || (app = {});
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
 
-            $( window ).off("scroll");
+            // $( window ).off("scroll");
             $( window ).on("scroll", this.onLoadMore);
         },
 
@@ -75,9 +75,7 @@ app || (app = {});
             var attributes = {}, 
                 _this = this;
 
-            if( _.isObject(this.attributes) && this.attributes.viewShow !== undefined ){
-                attributes.viewShow = this.attributes.viewShow;
-            }
+            attributes.dataFilter = this.parameters['dataFilter'];
             this.$el.html( this.template(attributes) );
 
             // Initialize attributes
@@ -148,9 +146,19 @@ app || (app = {});
         * @param Object projectModel Model instance
         */
         addOne: function (projectModel) {
-            var view = new app.ProjectItemView({
-                model: projectModel, 
-                attributes: this.dataFilter
+
+            var nameViewClass = 'ProjectItemView';
+
+            if( this.parameters.dataFilter.v !== undefined ){
+
+                if( this.parameters.dataFilter.v == 'list'){
+                    nameViewClass = 'ProjectItemRosterView';
+                }
+            }
+
+            var view = new app[nameViewClass]({
+                model: projectModel,
+                parameters: this.dataFilter
             });
             this.$wrapperData.append( view.render().el );
         },
@@ -167,26 +175,21 @@ app || (app = {});
         * Load spinner on the request
         */
         loadSpinner: function ( target, xhr, opts ) {
+
             this.$noResults.css('display', 'none');
 
-            if( target instanceof Backbone.Collection ){
-                this.$spinnerEvents.appendTo( this.$('.content-project-list') );
+            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
+                this.$spinnerProduct.appendTo( this.$el );
             }else{
-                this.$spinnerEvents.prependTo( this.$('.content-project-list') );
+                this.$spinnerProduct.prependTo( this.$el );
             }
-            window.Misc.setSpinner( this.$spinnerEvents );
+            window.Misc.setSpinner( this.$spinnerProduct );
         },
 
         /**
         * response of the server
         */
-        responseServer: function ( target, resp, opts ) {
-
-            if( target instanceof Backbone.Collection && !target.length ){
-                this.$noResults.fadeIn('fast');
-            }else {
-                this.$noResults.css('display', 'none');
-            }
+        responseServer: function ( target, resp, opts ) { 
 
             window.Misc.removeSpinner({
                 'wrap': this.$el,
@@ -195,7 +198,7 @@ app || (app = {});
                     return function () {
                         $elSpinner.remove();
                     };
-                })(this.$spinnerEvents)
+                })(this.$spinnerProduct)
             });
         },
 

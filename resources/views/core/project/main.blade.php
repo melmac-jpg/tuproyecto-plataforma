@@ -10,6 +10,20 @@
 		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-project'))  !!}
 			<ul class="side-nav-slide">
 				<li class="divider"></li>
+				<ul class="views-sub-nav">
+					<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
+						<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'list'}) ) %>" title="Ver en lista" class="button xtiny radius btn-bold">
+							<i class="mdi mdi-view-list"></i>
+							Lista
+						</a>
+					</li>
+					<li class="<%- dataFilter.v == 'grid' ? 'active' : '' %>">
+						<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'grid'}) ) %>" title="Ver en grilla" class="button xtiny radius btn-bold">
+							<i class="mdi mdi-view-grid"></i>
+							Grilla
+						</a>
+					</li>
+				</ul>
 				@if(Auth::check())
 					<li>
 						<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
@@ -63,14 +77,22 @@
 			<div class="row">
 				<div class="small-12 columns">
 					<section>
-						<div id="content-project-list" class="content-browse-list content-data-list h-hollow-top">
-							</br>
-							<h6 class="title-block-market bold-header sky-blue"><i class="mdi mdi-apps mdi-21 vbottom"></i> Todos</h6>
-							@include('public.noresults')
-							<ul class="tablet-block-grid-3 medium-block-grid-4 browse-list-mask browse-list-projects">
-								<!-- Render projects list -->
-							</ul>
-						</div>
+						</br>
+						<% if(dataFilter.v !== undefined && dataFilter.v == 'list') { %>
+							<div id="content-project-list" class="content-browse-list content-data-list h-hollow-top">
+								@include('public.noresults')
+								<ul id='project-program-list' class="tablet-block-grid-1 medium-block-grid-1 browse-list-mask browse-list-projects">
+									<!-- Render programs list -->
+								</ul>
+							</div>
+						<% } else if(dataFilter.v !== undefined && dataFilter.v == 'grid') { %>
+							<div id="content-project-list" class="content-browse-list content-data-list h-hollow-top">
+								@include('public.noresults')
+								<ul class="tablet-block-grid-3 medium-block-grid-4 browse-list-mask browse-list-projects">
+									
+								</ul>
+							</div>
+						<% } %>
 					</section>
 				</div>
 			</div>
@@ -98,6 +120,37 @@
 						<span class="text-xmd light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 					</li>
 				</ul>
+			</div>
+		</div>
+	</script>
+
+	{{-- view project on list --}}
+	<script type="text/template" id="project-roster-list-tpl">
+		<div class="item-wrap-list">
+			<div class="row collapse col-equal-height">
+				<div class="mobile-3 columns">
+					<div class="top-item-list no-border">
+						<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" class="item-thumb">
+							<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" />
+						</a>
+					</div>
+				</div>
+				<div class="mobile-9 columns">
+					<div class="content-item-list">
+						<h5 class="dark-text bold-header is-hovered">
+							<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" class="dark-text is-hovered"><%- nombre_proyecto %></a>
+						</h5>
+						<p class="description-project-item text-md light-text"><%- resumen_proyecto %></p>
+
+						<div class="bottom-item-list">
+							<ul class="inline-list-grid align-center">
+								<li>
+									<span class="text-xmd light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</script>

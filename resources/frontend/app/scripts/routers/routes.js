@@ -515,19 +515,20 @@ app || (app = {});
         */
         getProjectMain: function (queryString) {
 
-            // var queries = this.parseQueryString(queryString);
+            var queries = this.parseQueryString(queryString);
+            queries.v || (queries.v = 'list');
 
-            // var parameters = {
-            //     dataFilter: queries
-            // };
 
             if ( this.projectListView instanceof Backbone.View ){
                 this.projectListView.stopListening();
                 this.projectListView.undelegateEvents();
             }
 
-            // this.projectListView = new app.ProjectListView({ collection: this.projectList, parameters: parameters });
-            this.projectListView = new app.ProjectListView({ collection: this.projectList });
+            var parameters = {
+                dataFilter: queries
+            };
+
+            this.projectListView = new app.ProjectListView({ collection: this.projectList, parameters: parameters });
 
             this.projectListView.render();
             this.projectListView.trigger('getdata');
