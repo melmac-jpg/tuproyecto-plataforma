@@ -207,6 +207,9 @@ $material-transition-icon-delay: 0s !default;
 
   // sizes custom circle
   @if $sizes-custom == true {
+  	&.xtiny {
+      padding: rem-calc(2);
+    }
     &.tiny {
       padding: rem-calc(4);
     }

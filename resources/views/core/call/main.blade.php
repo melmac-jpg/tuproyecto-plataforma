@@ -208,9 +208,15 @@
 							<div class="tabs-content">
 								<% _.each(fases, function(fase, index) { %>
 									<div class="content" id="tab-stage-<%- index %>">
-										<div class="scroll-general-v">
-											<h5 class="dark-text"><%- fase.nombre_fase %></h5>
-											<div class="text-sm description-stage"><%= fase.descripcion_fase %></div>
+										<div class="panel-detail with-title">
+											<h5 class="thin-header title-panel">
+												<span class="icon-title icon-circle xtiny icon-21 sky-blue"><i class="mdi mdi-check"></i></span>
+												<span class="sky-blue-text"><%- fase.nombre_fase %></span>
+												<a href="#" class="close">&times;</a>
+											</h5>
+											<div class="scroll-general-v">
+												<div class="text-md description-stage"><%= fase.descripcion_fase %></div>
+											</div>
 										</div>
 									</div>
 								<% }); %>

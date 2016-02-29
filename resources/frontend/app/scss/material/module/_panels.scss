@@ -71,3 +71,33 @@
 		}
 	}
 }
+
+.panel-detail {
+	@include panel( $bg: $bgcolor-main-wrap, $padding: rem-calc(20) );
+	border: 0px;
+	position: relative;
+
+	&.with-title {
+		padding: {
+			top: rem-calc(90);
+		}
+	}
+
+	.title-panel {
+		position: absolute;
+		top: 0px;
+		left: 0px;
+		width: 100%;
+		line-height: rem-calc(70);
+		padding-left: rem-calc(20);
+		color: $tuatara;
+		background-color: $color-main-wrap-alt;
+		margin: {
+			top: 0px;
+		}
+
+		.icon-title {
+			margin-right: rem-calc(10);
+		}
+	}
+}
