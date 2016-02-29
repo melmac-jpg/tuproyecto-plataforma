@@ -1047,7 +1047,7 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-description') ) !!}
 		<div class="row col-equal-height">
 			<div class="small-11 columns">
-				<textarea name="descripcion_proyecto" rows="3" class="edit-field-text wysiwyg-single" required data-abide-validator="maxLength" data-maxlen="235" ><%- descripcion_proyecto %></textarea>
+				<textarea name="descripcion_proyecto" rows="3" class="edit-field-text wysiwyg-single" required data-abide-validator="maxLength" data-maxlen="235" ><%= descripcion_proyecto %></textarea>
 			</div>
 			<div class="small-1 columns">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}

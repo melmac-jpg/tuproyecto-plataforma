@@ -13,7 +13,7 @@ app || (app = {});
 
         el: '#project-content',
         events: {
-            'click .edit-field': 'onOpenEditForm'
+            'click .edit-field': 'onOpenEditForm' 
         },
         parameters: {
             'viewProfile': null
@@ -65,13 +65,11 @@ app || (app = {});
         */
         render: function() {
 
-            // delegate events of programs
-            if( $(this.el).attr('id') != 'project-content' ){
-                $(this.el).off();
-                this.delegateEvents({
-                    'click .edit-field': 'onOpenEditForm'
-                });
-            }    
+            $(this.el).off('click', '.edit-field');
+            this.delegateEvents({
+                'click .edit-field': 'onOpenEditForm'
+            });
+
             return this;
         },
 

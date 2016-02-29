@@ -81,7 +81,10 @@ app || (app = {});
         */
         addOne: function (interestModel) {
 
-            var view = new app.ProjectInterestItemView( {model: interestModel} );
+            var view = new app.ProjectInterestItemView( {
+                model: interestModel,
+                parameters: { codigo_proyecto: this.parameters['codigo_proyecto'] }
+            } );
             this.$wrapperData.append( view.render().el );
         },
 

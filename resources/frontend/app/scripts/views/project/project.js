@@ -29,7 +29,6 @@ app || (app = {});
             tab: 'basico'
         },
         isDefault: true,
-        isTemplate: true,
 
         /**
         * Constructor Method
@@ -76,7 +75,6 @@ app || (app = {});
             // Events Listener custome
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
-            this.isTemplate = false;
         },
 
         /*
@@ -103,16 +101,9 @@ app || (app = {});
                 
                 // reference to views
                 this.referenceViews();
-
-                this.isTemplate = true;
-                if(!this.isTemplate){
-                    this.renderInfoBasic();
-                    this.renderInfoLocation();
-                    this.renderInfoTag();
-                    this.renderInfovideo();
-                    this.renderInfoDescription();
-                }    
-            }
+                this.renderInfoBasic();
+                this.renderInfovideo();  
+            } 
         },
 
         /**
@@ -152,7 +143,8 @@ app || (app = {});
             // reload plugins
             if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
                 window.initComponent.spinnerTrigger();
-            }   
+            }
+
         },
 
         /**
@@ -291,7 +283,7 @@ app || (app = {});
 
         onGetDiscussion: function (e) {
 
-            // Render product list view
+            // Render discussion product list view
             this.discussionProjectListView.render();
             this.discussionProjectListView.trigger('getdata');
 
