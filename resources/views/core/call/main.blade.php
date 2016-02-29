@@ -159,7 +159,7 @@
 												<div class="tablet-4 columns">
 													<a href="#" id="link-join-call" class="button sky-blue medium expand radius btn-shadow">Participar</a>
 												</div>
-											<% }else { %>
+											<% }else if(!registered) { %>
 												<div class="tablet-6 columns">
 													<div class="notice-outline-tp gray-light radius">
 														<ul class="inline-list-grid align-center">

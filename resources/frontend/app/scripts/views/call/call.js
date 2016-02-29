@@ -65,6 +65,7 @@ app || (app = {});
             // Initialize attributes
             this.$wrapperDiscussion = this.$('#wrapper-program-discussion');
             this.$wrapperFaq = this.$('#faq-programs');
+            this.$modalLogin = $('#modal-login');
 
             this.$likeLink = this.$('.data-post-share.TPlikelink');
             this.$countLikes = this.$('.data-count-likes');
@@ -218,42 +219,47 @@ app || (app = {});
 
             e.preventDefault();
 
-            var _this = this,
-                typeApply = this.model.get('codigo_orientacion_convocatoria'),
-                stuffToDo = {
-                    1 : function() {
-                        var applyToProject = new app.ApplyToProjectView( {model:_this.stageProjectModel} );
-                        applyToProject.codigo_convocatoria = _this.model.get('codigo_convocatoria');
+            if( window.Misc.checkSession(false) ) {
+                var _this = this,
+                    typeApply = this.model.get('codigo_orientacion_convocatoria'),
+                    stuffToDo = {
+                        1 : function() {
+                            var applyToProject = new app.ApplyToProjectView( {model:_this.stageProjectModel} );
+                            applyToProject.codigo_convocatoria = _this.model.get('codigo_convocatoria');
 
-                        _this.$modalBase.addClass('xsmall');
-                        _this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
+                            _this.$modalBase.addClass('xsmall');
+                            _this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
 
-                        _this.$modalBase.find('.content-modal').html( applyToProject.render().el );
-                        applyToProject.ready();
+                            _this.$modalBase.find('.content-modal').html( applyToProject.render().el );
+                            applyToProject.ready();
 
-                        _this.$modalBase.foundation('reveal', 'open');
-                    },
+                            _this.$modalBase.foundation('reveal', 'open');
+                        },
 
-                    2 : function() {
-                        var applyToUser = new app.ApplyToUserView( {model:_this.stageUserModel} );
-                        _this.$modalBase.addClass('xsmall');
-                        _this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
+                        2 : function() {
+                            var applyToUser = new app.ApplyToUserView( {model:_this.stageUserModel} );
+                            _this.$modalBase.addClass('xsmall');
+                            _this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
 
-                        _this.$modalBase.find('.content-modal').html( applyToUser.render().el );
-                        applyToUser.ready()
+                            _this.$modalBase.find('.content-modal').html( applyToUser.render().el );
+                            applyToUser.ready()
 
-                        _this.$modalBase.foundation('reveal', 'open');
-                    },
+                            _this.$modalBase.foundation('reveal', 'open');
+                        },
 
-                    'default' : function() {
-                    }
-                };
+                        'default' : function() {
+                        }
+                    };
 
-            if (stuffToDo[typeApply]) {
-                stuffToDo[typeApply]();
-            } else {
-                stuffToDo['default']();
+                if (stuffToDo[typeApply]) {
+                    stuffToDo[typeApply]();
+                } else {
+                    stuffToDo['default']();
+                }
+            }else{
+                this.$modalLogin.foundation('reveal','open');
             }
+
         },
 
         /**
