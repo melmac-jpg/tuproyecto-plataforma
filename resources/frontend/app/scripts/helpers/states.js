@@ -66,6 +66,11 @@ window._tp = {
         'external': 2
     },
 
+    orientationProgram: {
+        'project': 1,
+        'user': 2
+    },
+
     inDocs: [
         'pdf',
         'doc',
