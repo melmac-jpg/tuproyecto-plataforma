@@ -516,6 +516,7 @@ app || (app = {});
         getProjectMain: function (queryString) {
 
             var queries = this.parseQueryString(queryString);
+            queries.v || (queries.v = 'list');
 
             var parameters = {
                 dataFilter: queries
