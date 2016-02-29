@@ -127,7 +127,7 @@
 									</div>
 									<div class="medium-7 columns text-right">
 										<div class="row">
-											<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.project && !registered && opened)) ? 'tablet-6': 'tablet-4' %> columns">
+											<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.project && !registered) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.project && !opened)) ? 'tablet-6': 'tablet-4' %> columns">
 												<a href="#" class="button white-skyblue xtiny expand radius btn-shadow btn-resetc show-participants-program btn-participants-program" title="Participantes">
 													<ul class="inline-list-grid align-center">
 														<li><i class="mdi mdi-account-multiple mdi-30 vcenter"></i></li>
