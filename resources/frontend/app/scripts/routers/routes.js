@@ -518,14 +518,15 @@ app || (app = {});
             var queries = this.parseQueryString(queryString);
             queries.v || (queries.v = 'list');
 
-            var parameters = {
-                dataFilter: queries
-            };
 
             if ( this.projectListView instanceof Backbone.View ){
                 this.projectListView.stopListening();
                 this.projectListView.undelegateEvents();
             }
+
+            var parameters = {
+                dataFilter: queries
+            };
 
             this.projectListView = new app.ProjectListView({ collection: this.projectList, parameters: parameters });
 

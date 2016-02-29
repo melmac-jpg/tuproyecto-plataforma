@@ -10,26 +10,36 @@
 		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-project'))  !!}
 			<ul class="side-nav-slide">
 				<li class="divider"></li>
-				<li>
-					<input type="radio" name="type" id="type-all" value="" class="check-filter filter-radio" <%- type == '' ? 'checked' : '' %> >
-					<label for="type-all">Todos</label>
-				</li>
+				<ul class="views-sub-nav">
+					<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
+						<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'list'}) ) %>" title="Ver en lista" class="button xtiny radius btn-bold">
+							<i class="mdi mdi-view-list"></i>
+							Lista
+						</a>
+					</li>
+					<li class="<%- dataFilter.v == 'grid' ? 'active' : '' %>">
+						<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'grid'}) ) %>" title="Ver en grilla" class="button xtiny radius btn-bold">
+							<i class="mdi mdi-view-grid"></i>
+							Grilla
+						</a>
+					</li>
+				</ul>
 				@if(Auth::check())
 					<li>
-						<input type="radio" name="type" id="type-owner" value="owner" class="check-filter filter-radio" <%- type == 'owner' ? 'checked' : '' %> >
+						<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
 						<label for="type-owner">
 							Mis emprendimientos
 							<i class="right mdi mdi-clipboard-text mdi-18"></i>
 						</label>
 					</li>
 				@endif
-				<li>
-					<input type="radio" name="type" id="type-trending" value="trending" class="check-filter filter-radio" <%- type == 'trending' ? 'checked' : '' %> >
+				{{-- <li>
+					<input type="checkbox" name="type" id="type-trending" value="trending" class="check-filter filter-check" <%- type == 'trending' ? 'checked' : '' %> >
 					<label for="type-trending">
 						Destacados
 						<i class="right mdi mdi-star mdi-18"></i>
 					</label>
-				</li>
+				</li> --}}
 
 				<li><span class="title-side-nav text-sm">Filtrar por Categoria</span></li>
 				<li>
@@ -49,10 +59,12 @@
 					<label for="grade-all">Todas</label>
 				</li>
 				@foreach( App\ClaseEmprendimiento::getClasses() as $value)
-					<li>
-						<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->codigo_clase_emprendimiento }}" class="check-filter filter-radio" <%- grade == '{{ $value->codigo_clase_emprendimiento }}' ? 'checked' : '' %> >
-						<label for="grade-{{ $value->codigo_clase_emprendimiento }}">{{ $value->nombre_clase_emprendimiento }}</label>
-					</li>
+					@if (in_array($value->codigo_clase_emprendimiento, [App\ClaseEmprendimiento::getClass('entrepreneurship'), App\ClaseEmprendimiento::getClass('company')]))
+						<li>
+							<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->url_clase_emprendimiento }}" class="check-filter filter-radio" <%- grade == '{{ $value->url_clase_emprendimiento }}' ? 'checked' : '' %> >
+							<label for="grade-{{ $value->codigo_clase_emprendimiento }}">{{ $value->nombre_clase_emprendimiento }}</label>
+						</li>
+					@endif
 				@endforeach
 			</ul>
 		{!! Form::close() !!}
@@ -65,6 +77,7 @@
 			<div class="row">
 				<div class="small-12 columns">
 					<section>
+						</br>
 						<% if(dataFilter.v !== undefined && dataFilter.v == 'list') { %>
 							<div id="content-project-list" class="content-browse-list content-data-list h-hollow-top">
 								@include('public.noresults')
@@ -74,8 +87,6 @@
 							</div>
 						<% } else if(dataFilter.v !== undefined && dataFilter.v == 'grid') { %>
 							<div id="content-project-list" class="content-browse-list content-data-list h-hollow-top">
-								</br>
-								<h6 class="title-block-market bold-header sky-blue"><i class="mdi mdi-apps mdi-21 vbottom"></i> Todos</h6>
 								@include('public.noresults')
 								<ul class="tablet-block-grid-3 medium-block-grid-4 browse-list-mask browse-list-projects">
 									

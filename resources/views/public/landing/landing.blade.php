@@ -130,64 +130,97 @@
 			@endif
 
 		</div>
+
+		{{-- Footer --}}
 		<footer class="footer" id="footer-land">
-			<div class="menu-bottom-land hide-for-mobile-only show-for-tablet">
-				<div class="md-wrapper">
-					<nav class="menu-nav-bottom">
-						<ul class="list-menu-bottom text-center">
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
-							@endif
+			
+			{{-- sitemap footer --}}
 
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('blog.index', $item->nombre_item_menu) !!}</li>
-							@endif
+			<div class="footer-sitemap-legal hide-for-mobile-only show-for-tablet">
 
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('foro.index', $item->nombre_item_menu) !!}</li>
-							@endif
+				<nav class="footer-site-map">
+					<div class="row">
+						<div class="mobile-12 tablet-6 medium-3 columns">
+							<ul>
+								<li>Ecosistema</li>
+								<li><a href="">Eventos</a></li>
+								<li><a href="">Convocatorias</a></li>
+							</ul>
+						</div>
 
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('calendario.index', $item->nombre_item_menu) !!}</li>
-							@endif
-							<li>{!! link_to_route('terminos', 'Términos de uso') !!}</li>
-							<li>{!! link_to_route('privacidad', 'Políticas de privacidad') !!}</li>
-						</ul>
-					</nav>
+
+						<div class="mobile-12 tablet-6 medium-3 columns">
+							<ul>
+								<li>Comunidad</li>
+								<li><a href="">Emprendimientos</a></li>
+								<li><a href="">Foros</a></li>
+							</ul>
+						</div>
+
+						<div class="mobile-12 tablet-6 medium-3 columns">
+							<ul>
+								<li>Conocimiento</li>
+								<li><a href="">Aprende</a></li>
+								<li><a href="">Artículos</a></li>
+							</ul>
+						</div>
+
+						<div class="mobile-12 tablet-6 medium-3 columns">
+							<ul>
+								<li>Contacto</li>
+								<li>Bavaria <br> Sede administrativa <br> Bogotá Cra 53A # 127 – 35 <br> Tel: 638 9000</li>
+							</ul>
+						</div>
+					</div>
+				</nav>
+
+				<div class="row">
+					<div class="columns small-12">
+						<div class="footer-legal">
+							<ul>
+								<li><a href="">Política de Protección de Datos Personales</a></li>
+								<li><a href="">Convocatorias</a></li>
+								<li><a href="">Contacto</a></li>
+								<li><a href="">Términos y condiciones</a></li>
+								<li><a href="">Accesibilidad</a></li>
+								<li><a href="">Aviso de privacidad</a></li>
+								<li><a href="">Política de Cookies</a></li>
+							</ul>
+						</div>
+					</div>
+					
 				</div>
 			</div>
 
-			<div class="more-info-institution landing-bgcolor-primary">
-				<div class="md-wrapper row">
-					<div class="tablet-5 medium-6 columns mobile-text-center tablet-text-left">
-						{!! HTML::image((isset($parameters['imagen_footer']) ? $parameters['imagen_footer'] : Config::get('tuproyecto.logo')), 'Logo', array('id' => 'logo-bottom-inst')) !!}
+			{{-- social and copyright footer --}}
+
+			<div class="copyright-social-footer">			
+				<div class="row">
+					<div class="small-12 tablet-6 medium-5 columns mobile-text-center tablet-text-left">
+						<!--{!! HTML::image((isset($parameters['imagen_footer']) ? $parameters['imagen_footer'] : Config::get('tuproyecto.logo')), 'Logo', array('id' => 'logo-bottom-inst')) !!}-->
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/reb-logo-footer.png" alt="">
+						<span class="inst-copyright">Todo el contenido © Bavaria 2016</span>
 					</div>
-					<div class="tablet-7 medium-6 columns text-center">
-						<div class="row collapse">
-							<div class="medium-4 columns hide-for-mobile">
-								<span class="text-about-us">Síguenos en:</span>
-							</div>
-							<div class="mobile-12 medium-8 columns">
+					<div class="small-12 tablet-6 medium-7 columns text-center">
+						<div class="row">
+
+							<div class="mobile-6 mobile-centered small-5 tablet-uncentered medium-4 medium-offset-8 tablet-7 tablet-offset-5 columns">
 								<ul class="mobile-block-grid-3 list-social-footer mobile-text-center tablet-text-right">
 									<li>
-										<a href="{{{ Cookie::get('_inst_facebook', Config::get('tuproyecto.social_facebook')) }}}" target="_blank">
-											<i class="fa fa-facebook-official"></i>
+										<a href="{{{ Cookie::get('_inst_facebook', Config::get('tuproyecto.social_facebook')) }}}" target="_blank" class="icon-circle medium icon-24 gray-dark">
+											<i class="mdi mdi-facebook"></i>
 											{{-- <i class="social social-facebook-lt"></i> --}}
 										</a>
 									</li>
 									<li>
-										<a href="{{{ Cookie::get('_inst_twitter', Config::get('tuproyecto.social_twitter')) }}}" target="_blank">
-											<i class="fa fa-twitter"></i>
+										<a href="{{{ Cookie::get('_inst_twitter', Config::get('tuproyecto.social_twitter')) }}}" target="_blank" class="icon-circle medium icon-24 gray-dark">
+											<i class="mdi mdi-twitter"></i>
 											{{-- <i class="social social-twitter-icon"></i> --}}
 										</a>
 									</li>
 									<li>
-										<a href="{{{ Cookie::get('_inst_youtube', Config::get('tuproyecto.social_youtube')) }}}" target="_blank">
-											<i class="fa fa-youtube"></i>
+										<a href="{{{ Cookie::get('_inst_youtube', Config::get('tuproyecto.social_youtube')) }}}" target="_blank" class="icon-circle medium icon-24 gray-dark">
+											<i class="mdi mdi-youtube-play"></i>
 											{{-- <i class="social social-youtube-icon"></i> --}}
 										</a>
 									</li>
@@ -203,8 +236,6 @@
 				</div>
 			</div>
 
-			{{-- Footer TuProyecto --}}
-			{{-- @include('public.footer') --}}
 		</footer>
 
 	</div>

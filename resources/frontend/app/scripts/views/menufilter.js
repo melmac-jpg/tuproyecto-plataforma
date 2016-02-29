@@ -160,7 +160,8 @@ app || (app = {});
                     var attributes = {
                         type : '',
                         category: '',
-                        grade: ''
+                        grade: '',
+                        dataFilter: ''
                     };
 
                     _.extend(attributes, _this.parameters.dataFilter);
