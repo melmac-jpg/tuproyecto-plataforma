@@ -13,10 +13,7 @@ app || (app = {});
 
         className: 'block-filters-choice',
         events: {
-            // 'change select.change-choice': 'onChoice',
-            // 'change .check-filter': 'onChecked',
-            // 'keyup .keyup-search': 'onSearchName',
-            // 'click .clean-filters': 'onCleanFilters'
+            // 
         },
         parameters: {
             nameForm: '',
