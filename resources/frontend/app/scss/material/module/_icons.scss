@@ -356,6 +356,18 @@ $material-transition-icon-delay: 0s !default;
   	color: $jumbo;
   	border-color: $jumbo;
   }
+  &.gray-base {
+    color: $gray-base;
+    border-color: $gray-base;
+  }
+  &.gray-light {
+    color: $gray-light;
+    border-color: $gray-light;
+  }
+  &.gray-dark {
+    color: $gray-dark;
+    border-color: $gray-dark;
+  }
 }
 
 .circle-entrepreneurship {

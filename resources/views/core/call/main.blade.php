@@ -277,7 +277,7 @@
 													Preguntas frecuentes (FAQs)
 												</h6>
 
-												<div id="faq-programs">
+												<div id="faq-programs" class="call-content-inner">
 													@include('public.noresults', ['message' => 'No hay preguntas frecuentes'])
 													<ul id="program-faq-wrap" class="list-separator list-ordering light-text no-bullet">
 														{{-- Render Attachments template --}}
@@ -287,7 +287,7 @@
 										</div>
 									</div>
 									<div class="small-6 columns">
-										<div id="wrapper-program-discussion">
+										<div id="wrapper-program-discussion" class="panel-content">
 											@if(Auth::check())
 												{!! Form::open(['action' => null, 'data-abide' => '', 'id' => 'form-discussion-program']) !!}
 													<div class="textarea-post-discussion clearfix">
@@ -334,44 +334,50 @@
 							@if (Auth::check())
 								<% if(registered){%>
 									<div class="content @if (Auth::check()) <%- !requirements.success ? ' active' : '' %> @endif" id="content-requirements-call">
-										<div class="call-content-inner">
-											<h3 class="title-course-main bold-header h-hollow-bottom">Requisitos de la convocatoria</h3>
-											<ul class="list-requirements-call">
-												<% _.each(requirements.data, function(requirement) { %>
-													<li>
-														<% if( requirement.success ) { %>
-															<i class="fa fa-check-square check-succes"></i>
-														<% }else{ %>
-															<span class="fa-stack fa-lg check-error">
-																<i class="fa fa fa-square fa-stack-2x"></i>
-																<i class="fa fa-times fa-stack-1x fa-inverse"></i>
-															</span>
-														<% } %>
+										<div class="panel-content with-title">
+											<h6 class="title-panel">
+												<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-book"></i></span>
+												Requisitos de la convocatoria
+											</h6>
 
-														<a href="<%- requirement.redirect ? requirement.redirect : '#' %>" class="<%- requirement.success ? 'disabled' : '' %> <%- requirement.class ? requirement.class : '' %>" <% if(requirement.data){ %>data-project="<%- requirement.data %>"<% } %> target="_blank"><%- requirement.name %>
-															<% if( !requirement.success ){ %>
-																<span class="sub-text">(Completar)</span>
+											<div class="call-content-inner">
+												<ul class="list-requirements-call">
+													<% _.each(requirements.data, function(requirement) { %>
+														<li>
+															<% if( requirement.success ) { %>
+																<i class="fa fa-check-square check-succes"></i>
+															<% }else{ %>
+																<span class="fa-stack fa-lg check-error">
+																	<i class="fa fa fa-square fa-stack-2x"></i>
+																	<i class="fa fa-times fa-stack-1x fa-inverse"></i>
+																</span>
 															<% } %>
-														</a>
 
-														<% if( !requirement.success ){ %>
-															<ul class="sub-list-content">
-																<% if( _.isObject(requirement.msg) ){ %>
-																	<% _.each(requirement.msg, function (field) { %>
-
-																	<li><%- field[0] %></li>
-
-																	<% }); %>
-																<% }else{ %>
-
-																	<li><%- requirement.msg %></li>
-
+															<a href="<%- requirement.redirect ? requirement.redirect : '#' %>" class="<%- requirement.success ? 'disabled' : '' %> <%- requirement.class ? requirement.class : '' %>" <% if(requirement.data){ %>data-project="<%- requirement.data %>"<% } %> target="_blank"><%- requirement.name %>
+																<% if( !requirement.success ){ %>
+																	<span class="sub-text">(Completar)</span>
 																<% } %>
-															</ul>
-														<% } %>
-													</li>
-												<% }); %>
-											</ul>
+															</a>
+
+															<% if( !requirement.success ){ %>
+																<ul class="sub-list-content">
+																	<% if( _.isObject(requirement.msg) ){ %>
+																		<% _.each(requirement.msg, function (field) { %>
+
+																		<li><%- field[0] %></li>
+
+																		<% }); %>
+																	<% }else{ %>
+
+																		<li><%- requirement.msg %></li>
+
+																	<% } %>
+																</ul>
+															<% } %>
+														</li>
+													<% }); %>
+												</ul>
+											</div>
 										</div>
 									</div>
 								<% }%>

@@ -4,7 +4,7 @@
 // ---------------------
 
 .panel-info {
-	@include panel( $padding: rem-calc(18) );
+	@include panel( $padding: rem-calc(20) );
 	border: 0px;
 	@include box-shadow(1px 1px 2px $iron);
 	position: relative;
@@ -25,7 +25,7 @@
 		left: 0px;
 		width: 100%;
 		line-height: rem-calc(40);
-		padding-left: rem-calc(18);
+		padding-left: rem-calc(20);
 		color: $base;
 		background-color: $color-main-wrap-alt;
 		margin: {
@@ -42,7 +42,7 @@
 }
 
 .panel-content {
-	@include panel( $padding: rem-calc(18) );
+	@include panel( $padding: rem-calc(20) );
 	border: 0px;
 	@include box-shadow(2px 2px 3px $iron);
 	position: relative;
@@ -59,7 +59,7 @@
 		left: 0px;
 		width: 100%;
 		line-height: rem-calc(70);
-		padding-left: rem-calc(18);
+		padding-left: rem-calc(20);
 		color: $tuatara;
 		background-color: $color-main-wrap-alt;
 		margin: {
