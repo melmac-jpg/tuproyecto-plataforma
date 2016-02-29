@@ -13,10 +13,10 @@ app || (app = {});
 
         className: 'block-filters-choice',
         events: {
-            'change select.change-choice': 'onChoice',
-            'change .check-filter': 'onChecked',
-            'keyup .keyup-search': 'onSearchName',
-            'click .clean-filters': 'onCleanFilters'
+            // 'change select.change-choice': 'onChoice',
+            // 'change .check-filter': 'onChecked',
+            // 'keyup .keyup-search': 'onSearchName',
+            // 'click .clean-filters': 'onCleanFilters'
         },
         parameters: {
             nameForm: '',
@@ -46,6 +46,14 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
+
+            $(this.el).off();
+            this.delegateEvents({
+                'change select.change-choice': 'onChoice',
+                'change .check-filter': 'onChecked',
+                'keyup .keyup-search': 'onSearchName',
+                'click .clean-filters': 'onCleanFilters'
+            });
 
             return this;
         },

@@ -390,7 +390,11 @@
 
 	<script type="text/template" id="info-description-project-tpl">
 		<div class="content-description-project edit-field clearfix" data-edit-template="description">
-			<p class="block-text-xmedium"><%= window.Misc.maxLen(descripcion_proyecto, 235) %></p>
+			<p class="block-text-xmedium">
+				<% if(!_.isUndefined(descripcion_proyecto) && !_.isNull(descripcion_proyecto)) { %>
+					<%= window.Misc.maxLen(descripcion_proyecto, 235) %>
+				<% }%>
+			</p>
 			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 		</div>
 		<div class="field-editing">

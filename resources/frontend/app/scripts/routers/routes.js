@@ -545,9 +545,9 @@ app || (app = {});
             this.projectModel.idAttribute = 'url_proyecto';
             this.projectModel.set({'url_proyecto': project},{'silent':true});
 
-            if ( this.projectModel instanceof Backbone.View ){
-                this.projectModel.stopListening();
-                this.projectModel.undelegateEvents();
+            if ( this.projectView instanceof Backbone.View ){
+                this.projectView.stopListening();
+                this.projectView.undelegateEvents();
             }
             
             this.projectView = new app.ProjectView({ model: this.projectModel, parameters: { tab: tab } });
