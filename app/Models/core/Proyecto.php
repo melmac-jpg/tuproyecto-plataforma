@@ -134,6 +134,28 @@ class Proyecto extends BaseModel {
 		$query->join('core.clase_emprendimiento', 'proyecto.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
 
 		// Filters
+		// foreach (Input::get('type') as $type) {
+		// 	switch ($type) {
+		// 		case 'owner':
+		// 			if(Auth::check()) {
+  //    					$query->where('proyecto.codigo_usuario', '=', Auth::user()->codigo_usuario);
+	 //        		}
+		// 		break;
+
+ 	// 			case 'trending':
+		// 			$query->whereNotIn('proyecto.imagen_proyecto', [
+		// 				'https://lh5.googleusercontent.com/-NzhKr_iafRU/VG5tNVnWJbI/AAAAAAAAKPk/I4uuQCQPJT4/w770-h343-no/proyecto_desarrollo.png',
+		// 				'https://lh5.googleusercontent.com/-smTUYpMTfv4/UjH44X0eqvI/AAAAAAAABLs/tC3E7y7UbZ0/s444/noimagen.jpg',
+		// 				'http://tuproyecto.com/img/no-project.png',
+		// 				'http://static.tuproyecto.com/images/svg/no-image.svg'
+		// 			]);
+		// 	    	$query->whereNotNull('proyecto.imagen_proyecto');
+		// 	    	$query->where('proyecto_institucion.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
+		// 	   		$query->orderByRaw('important desc');
+		//         break;
+		// 	}
+		// }
+
 		switch (Input::get('type')) {
 		    case 'trending':
 				$query->whereNotIn('proyecto.imagen_proyecto', [
@@ -148,7 +170,7 @@ class Proyecto extends BaseModel {
 	        break;
 
 		    case 'owner':
-		    	if(Auth::check()){
+		    	if(Auth::check()) {
      				$query->where('proyecto.codigo_usuario', '=', Auth::user()->codigo_usuario);
 	        	}
 	        break;
@@ -181,7 +203,13 @@ class Proyecto extends BaseModel {
 			$query->where('proyecto.codigo_categoria_proyecto', Input::get('category'));
 		}
 		
-		$query->whereIn('proyecto.codigo_clase_emprendimiento', [ClaseEmprendimiento::getClass('entrepreneurship'), ClaseEmprendimiento::getClass('company')]);
+		if(Input::has('grade')) {
+			$query->where('clase_emprendimiento.url_clase_emprendimiento', '=', Input::get('grade'));
+		}else{
+			$query->whereIn('proyecto.codigo_clase_emprendimiento', [ClaseEmprendimiento::getClass('entrepreneurship'), ClaseEmprendimiento::getClass('company')]);
+		}
+
+
    		$query->orderByRaw('important desc');
    		$query->orderBy('proyecto.contador_like','desc');
    		$query->orderBy('proyecto.contador_comentario','desc');
