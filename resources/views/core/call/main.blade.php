@@ -81,8 +81,8 @@
 
 				<div class="row">
 					<div class="small-12 columns">
-						<div class="row">
-							<div class="tablet-3 medium-2 columns">
+						<div class="row collapse">
+							<div class="tablet-2 medium-1 columns">
 								<ul class="left program-icons-shared social-box-icons">
 									<li>
 										<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
@@ -90,16 +90,16 @@
 												<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 											</li>
 										</ul>
-										<a href="#" class="button tiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
+										<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
 											<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
 											<span class="data-count-likes text-md"><%- contador_like %></span>
 										</a>
 									</li>
 								</ul>
 							</div>
-							<div class="tablet-9 medium-10 columns">
-								<div class="row">
-									<div class="tablet-5 columns">
+							<div class="tablet-10 medium-11 columns">
+								<div class="row collapse">
+									<div class="medium-5 columns">
 										<ul class="right inline-list-grid align-center state-program-info">
 											<% if( opened ) { %>
 												<li class="has-image">
@@ -125,9 +125,9 @@
 											</li>
 										</ul>
 									</div>
-									<div class="tablet-7 columns text-right">
+									<div class="medium-7 columns text-right">
 										<div class="row">
-											<div class="small-6 columns">
+											<div class="<%- opened ? 'tablet-4': 'tablet-6' %> columns">
 												<a href="#" class="button white-skyblue xtiny expand radius btn-shadow btn-resetc show-participants-program btn-participants-program" title="Participantes">
 													<ul class="inline-list-grid align-center">
 														<li><i class="mdi mdi-account-multiple mdi-30 vcenter"></i></li>
@@ -140,7 +140,7 @@
 											</div>
 											{{-- Other messages --}}
 											<% if( registered ) { %>
-												<div class="small-4 columns">
+												<div class="tablet-4 columns">
 													<div class="notice-outline-tp success radius">
 														<ul class="inline-list-grid align-center">
 															<li class="has-image">
@@ -156,15 +156,15 @@
 
 											{{-- Button apply --}}
 											<% if( opened ) { %>
-												<div class="small-3 columns">
+												<div class="tablet-4 columns">
 													<a href="#" id="link-join-call" class="button sky-blue medium expand radius btn-shadow">Participar</a>
 												</div>
 											<% }else { %>
-												<div class="small-6 columns">
+												<div class="tablet-6 columns">
 													<div class="notice-outline-tp gray-light radius">
 														<ul class="inline-list-grid align-center">
 															<li class="has-image">
-																<i class="mdi mdi-account-remove mdi-30 vcenter"></i>
+																<i class="mdi mdi-account-remove mdi-36 vcenter"></i>
 															</li>
 															<li class="text-left">
 																<span class="text-sm thin-text gray-light-text">No puedes participar en esta convocatoria</span>
@@ -639,7 +639,7 @@
 										<label for="aceptacion_terminos" class="label-terms dark-text text-md">
 											Acepto los <span class="sky-blue-text bold-text">términos y políticas para esta convocatoria</span>
 										</label>
-										<span class="error"></span>
+										<small class="error">Para poder participar en esta convocatoria, debes aceptar los términos y políticas de la misma.</small>
 									</div>
 								</dd>
 								<dd>

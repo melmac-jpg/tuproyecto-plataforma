@@ -92,8 +92,11 @@
 	}
 
 	&#modal-base-tp, &#modal-base-material {
-		position: fixed;
-		top: 15% !important;
+
+		&:not(.not-fixed) {
+			position: fixed;
+			top: 15% !important;
+		}
 		height: auto;
 		overflow: visible;
 

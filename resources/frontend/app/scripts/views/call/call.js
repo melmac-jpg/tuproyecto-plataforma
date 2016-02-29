@@ -13,7 +13,7 @@ app || (app = {});
 
         el: '#calls-content',
         template: _.template( ($('#call-detail-tpl').html() || '') ),
-        templateCountdown: _.template( ($('#countdown-program-detail-tpl').html() || '') ),        
+        templateCountdown: _.template( ($('#countdown-program-detail-tpl').html() || '') ),
         events: {
             'click #link-join-call': 'onToJoin',
             'click .call-edit-project': 'onShowEditProject',
@@ -34,7 +34,10 @@ app || (app = {});
 
 
             this.$modalBase = $('#modal-base-tp');
-            this.$modalBase.find('.content-modal').addClass('reset-content');
+            this.$modalBase.addClass('not-fixed')
+                           .find('.content-modal')
+                                .addClass('reset-content');
+
             this.$modalBaseMaterial = $('#modal-base-material');
             this.projectEditView = app.AppRouter.projectEditView;
             this.configAlert = {
