@@ -38,6 +38,7 @@ app || (app = {});
                 'tags': {'nameView': 'projectEditTag', 'nameClassView': 'ProjectEditTag', 'renderTo': '#project-tag-container .field-editing'},
                 'video-project': {'nameView': 'projectEditVideo', 'nameClassView': 'ProjectEditVideo', 'renderTo': '#drop-edit-form-alt'},
                 'socials': {'nameView': 'projectEditSocials', 'nameClassView': 'ProjectEditSocials', 'renderTo': '#drop-edit-form'},
+                'description': {'nameView': 'projectEditDescription', 'nameClassView': 'ProjectEditDescription', 'renderTo': '#project-description-container .field-editing'},
                 'interests': {'nameView': 'projectEditInterests', 'nameClassView': 'ProjectEditInterests', 'renderTo': false}
             };
 
@@ -158,6 +159,11 @@ app || (app = {});
                         }
                     });
                 },
+
+                'description' : function() {
+                    _this.renderViewToEdit('description');
+                },
+                
                 'interests': function () {
                     var params = {
                         el: '#project-interests-container',

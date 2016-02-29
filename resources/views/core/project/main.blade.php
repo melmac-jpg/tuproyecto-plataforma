@@ -226,11 +226,22 @@
 			</div>
 			<div class="small-9 columns">
 				<div class="tabs-content">
+
 					</br>
 					{{-- Content project basic --}}
 					<div class="content <%- tab=='basico' ? 'active' : '' %>" id="project-basic">
 						<div class="row">
 							<div class="small-12 columns">
+
+								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+									<h5 class="title-panel text-left">
+										<span class="field-text">Descripción General</span>
+									</h5>
+									<div id="project-description-container" class="editable-item">
+										{{-- Render info description--}}
+									</div>
+								</div>
+
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="project-interests-container" class="editable-item">
 										<h5 class="title-panel text-left">
@@ -375,6 +386,16 @@
 				</div>
 			</div>
 		</div
+	</script>
+
+	<script type="text/template" id="info-description-project-tpl">
+		<div class="content-description-project edit-field clearfix" data-edit-template="description">
+			<p class="block-text-xmedium"><%= window.Misc.maxLen(descripcion_proyecto, 235) %></p>
+			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+		</div>
+		<div class="field-editing">
+		{{-- Render template edit form--}}
+		</div>
 	</script>	
 
 	{{-- item Product list --}}
