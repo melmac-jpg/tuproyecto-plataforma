@@ -16,11 +16,19 @@ app || (app = {});
         events: {
             'click .remove-interest': 'onRemove'
         },
+        parameters: {
+            codigo_proyecto: ''
+        },
 
         /**
         * Constructor Method
         */
-        initialize: function(){
+        initialize: function(opts){
+
+            // Extend options parameters
+            if( _.isObject(opts.parameters) ){
+                _.extend(this.parameters, opts.parameters);
+            }
 
             //Init Attributes
 
@@ -63,7 +71,7 @@ app || (app = {});
             this.model.destroy({
                 'processData': true,
                 wait: true,
-                data: { '_token': $('meta[name="csrf-token"]').attr('content'), codigo_proyecto: this.model.get('codigo_proyecto') }
+                data: { '_token': $('meta[name="csrf-token"]').attr('content'), codigo_proyecto: this.parameters['codigo_proyecto'] }
             });
         },
 

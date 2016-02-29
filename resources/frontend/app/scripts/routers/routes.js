@@ -515,18 +515,19 @@ app || (app = {});
         */
         getProjectMain: function (queryString) {
 
-            var queries = this.parseQueryString(queryString);
+            // var queries = this.parseQueryString(queryString);
 
-            var parameters = {
-                dataFilter: queries
-            };
+            // var parameters = {
+            //     dataFilter: queries
+            // };
 
             if ( this.projectListView instanceof Backbone.View ){
                 this.projectListView.stopListening();
                 this.projectListView.undelegateEvents();
             }
 
-            this.projectListView = new app.ProjectListView({ collection: this.projectList, parameters: parameters });
+            // this.projectListView = new app.ProjectListView({ collection: this.projectList, parameters: parameters });
+            this.projectListView = new app.ProjectListView({ collection: this.projectList });
 
             this.projectListView.render();
             this.projectListView.trigger('getdata');
@@ -545,9 +546,9 @@ app || (app = {});
             this.projectModel.idAttribute = 'url_proyecto';
             this.projectModel.set({'url_proyecto': project},{'silent':true});
 
-            if ( this.projectModel instanceof Backbone.View ){
-                this.projectModel.stopListening();
-                this.projectModel.undelegateEvents();
+            if ( this.projectView instanceof Backbone.View ){
+                this.projectView.stopListening();
+                this.projectView.undelegateEvents();
             }
             
             this.projectView = new app.ProjectView({ model: this.projectModel, parameters: { tab: tab } });

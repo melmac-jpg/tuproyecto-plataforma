@@ -10,26 +10,22 @@
 		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-project'))  !!}
 			<ul class="side-nav-slide">
 				<li class="divider"></li>
-				<li>
-					<input type="radio" name="type" id="type-all" value="" class="check-filter filter-radio" <%- type == '' ? 'checked' : '' %> >
-					<label for="type-all">Todos</label>
-				</li>
 				@if(Auth::check())
 					<li>
-						<input type="radio" name="type" id="type-owner" value="owner" class="check-filter filter-radio" <%- type == 'owner' ? 'checked' : '' %> >
+						<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
 						<label for="type-owner">
 							Mis emprendimientos
 							<i class="right mdi mdi-clipboard-text mdi-18"></i>
 						</label>
 					</li>
 				@endif
-				<li>
-					<input type="radio" name="type" id="type-trending" value="trending" class="check-filter filter-radio" <%- type == 'trending' ? 'checked' : '' %> >
+				{{-- <li>
+					<input type="checkbox" name="type" id="type-trending" value="trending" class="check-filter filter-check" <%- type == 'trending' ? 'checked' : '' %> >
 					<label for="type-trending">
 						Destacados
 						<i class="right mdi mdi-star mdi-18"></i>
 					</label>
-				</li>
+				</li> --}}
 
 				<li><span class="title-side-nav text-sm">Filtrar por Categoria</span></li>
 				<li>
@@ -49,10 +45,12 @@
 					<label for="grade-all">Todas</label>
 				</li>
 				@foreach( App\ClaseEmprendimiento::getClasses() as $value)
-					<li>
-						<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->codigo_clase_emprendimiento }}" class="check-filter filter-radio" <%- grade == '{{ $value->codigo_clase_emprendimiento }}' ? 'checked' : '' %> >
-						<label for="grade-{{ $value->codigo_clase_emprendimiento }}">{{ $value->nombre_clase_emprendimiento }}</label>
-					</li>
+					@if (in_array($value->codigo_clase_emprendimiento, [App\ClaseEmprendimiento::getClass('entrepreneurship'), App\ClaseEmprendimiento::getClass('company')]))
+						<li>
+							<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->url_clase_emprendimiento }}" class="check-filter filter-radio" <%- grade == '{{ $value->url_clase_emprendimiento }}' ? 'checked' : '' %> >
+							<label for="grade-{{ $value->codigo_clase_emprendimiento }}">{{ $value->nombre_clase_emprendimiento }}</label>
+						</li>
+					@endif
 				@endforeach
 			</ul>
 		{!! Form::close() !!}
@@ -403,7 +401,11 @@
 
 	<script type="text/template" id="info-description-project-tpl">
 		<div class="content-description-project edit-field clearfix" data-edit-template="description">
-			<p class="block-text-xmedium"><%= window.Misc.maxLen(descripcion_proyecto, 235) %></p>
+			<p class="block-text-xmedium">
+				<% if(!_.isUndefined(descripcion_proyecto) && !_.isNull(descripcion_proyecto)) { %>
+					<%= window.Misc.maxLen(descripcion_proyecto, 235) %>
+				<% }%>
+			</p>
 			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 		</div>
 		<div class="field-editing">

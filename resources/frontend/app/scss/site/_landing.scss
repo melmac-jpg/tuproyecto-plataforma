@@ -706,38 +706,56 @@ form {
 		z-index: 98;
 		background: $white;
 
-		.menu-bottom-land{
-			padding: rem-calc(15 0);
-
-			.menu-nav-bottom{
-				ul.list-menu-bottom{
-
-					> li{
-						display: inline-block;
-						vertical-align: middle;
-
-						a{
-							font: {
-								weight: 200;
-								size: rem-calc(13);
-							}
-							text-transform: uppercase;
-							color: $body-font-color;
-							@include hover-link;
+		.footer-sitemap-legal {
+			padding-top: rem-calc(60);
+			background-color: $charcoal;
+			.footer-site-map {
+				padding-bottom: rem-calc(30);
+				ul {
+					li {
+						list-style: none;
+						font-size: rem-calc(14);
+						color: $aluminum;
+						font-weight: 100;
+						padding-bottom: rem-calc(10);
+						padding-top: 0;
+						&:first-child{
+							color: $smoke;
+							font-weight: 300;
+							padding-bottom: rem-calc(8);
+							border-bottom: 1px solid $monsoon;
+							margin-bottom: rem-calc(10);
 						}
-						&:after{
-							content: '\2013';
-							padding: rem-calc(0 30);
-							color: $secondary-color;
-							font:{
-								size: rem-calc(18);
-								weight: 200;
+						a {
+							font-weight: 100;
+							color: $aluminum;
+							&:hover {
+								color: $white;
 							}
 						}
-						&:last-child{
-							&:after{
-								content: '';
-								padding: 0px;
+					}
+				}
+			}
+			
+			.footer-legal {
+				padding: rem-calc(30 0 35);
+				border-top: 1px solid $monsoon;
+				ul {
+					li {
+						font-size: rem-calc(11);
+						font-weight: 200;
+						display: inline;
+						&:after {
+							color: $jumbo;
+							content:" • ";
+						}
+						&:last-child:after {
+								content:none;
+							}
+						a {
+							color: $jumbo;
+							&:hover {
+							 color:$smoke;
 							}
 						}
 					}
@@ -745,13 +763,12 @@ form {
 			}
 		}
 
-		.more-info-institution{
+		.copyright-social-footer{
+			background-color: $oil;
 			padding: rem-calc(25 0);
-
 			*{
 				color: $white;
 			}
-
 			img#logo-bottom-inst{
 				width: auto;
 				height: auto;
@@ -761,38 +778,38 @@ form {
 					top: rem-calc(10);
 				}
 			}
+			.inst-copyright {
+				font-size: rem-calc(14);
+				font-weight: 200;
+				color: $aluminum;
 
-			.text-about-us{
-				display: inline-block;
-				padding: {
-					top: rem-calc(34);
+				@media #{$small-only} {
+					display: block;
+					width: 100%;
+					text-align: center;
+					margin: {
+						top: rem-calc(25);
+					}
 				}
-				font: {
-					size: rem-calc(16);
-					weight: normal;
-				}
-				text-transform: uppercase;
 			}
-
 			ul.list-social-footer{
-				padding: {
-					top: rem-calc(20);
-				}
-				@include redefine-padding-gb( rem-calc(0 15 5), rem-calc(5), false );
+				@include redefine-padding-gb( rem-calc(0 8 5));
 				> li{
 					a{
 						@include opacity(.4);
-						font: {
-							size: rem-calc(42);
-						}
 						&:hover{
 							@include opacity(1);
 						}
 					}
 				}
+
+				@media #{$small-only} {
+					margin: {
+						top: rem-calc(25);
+					}
+				}
 			}
 		}
-
 		.footer-info{
 			@extend %footer-info;
 		}

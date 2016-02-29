@@ -127,7 +127,7 @@
 									</div>
 									<div class="medium-7 columns text-right">
 										<div class="row">
-											<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.project && !registered && opened)) ? 'tablet-6': 'tablet-4' %> columns">
+											<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.project && !registered) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.project && !opened)) ? 'tablet-6': 'tablet-4' %> columns">
 												<a href="#" class="button white-skyblue xtiny expand radius btn-shadow btn-resetc show-participants-program btn-participants-program" title="Participantes">
 													<ul class="inline-list-grid align-center">
 														<li><i class="mdi mdi-account-multiple mdi-30 vcenter"></i></li>
@@ -187,7 +187,7 @@
 		                    <ul class="list-program-stages inline-list-grid tabs" data-tab>
 		                        <% _.each(fases, function(fase, index) { %>
 		                            <li class="tab-title" style="width: <%- 100 / fases.length %>%">
-		                            	<a href="#tab-stage-<%- index %>">
+		                            	<a href="#tab-stage-<%- index %>" aria-controls="tab-stage-<%- index %>">
 											<% var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment(), 'days') %>
 			                                <div class="item-program-stage <%- (diffStage < 0) ? 'finalized' : '' %>">
 			                                    <label class="label single text-lg"><%- fase.nombre_fase %></label>
@@ -212,7 +212,7 @@
 											<h5 class="thin-header title-panel">
 												<span class="icon-title icon-circle xtiny icon-21 sky-blue"><i class="mdi mdi-check"></i></span>
 												<span class="sky-blue-text"><%- fase.nombre_fase %></span>
-												<a href="#" class="close">&times;</a>
+												<a href="#" class="close content-close">&times;</a>
 											</h5>
 											<div class="scroll-general-v">
 												<div class="text-md description-stage"><%= fase.descripcion_fase %></div>
