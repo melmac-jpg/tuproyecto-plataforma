@@ -962,6 +962,16 @@ var app = app || {};
                 $('#'+refTab).addClass('active,')
                              .siblings('.content').removeClass('active');
             });
+
+            $(document).on('click', '.tabs-content .close', function (event) {
+                event.preventDefault();
+
+                var idContent = $(event.currentTarget).parents('.content')
+                                                        .removeClass('active').attr('id');
+
+                $('[aria-controls="'+ idContent +'"]').attr('aria-selected', false)
+                                                         .parent().removeClass('active');
+            });
         },
 
         /**
