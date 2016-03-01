@@ -47,9 +47,8 @@ class RegistroSesion extends Model {
 			
 			// Institutions colors
 			Cookie::queue(Cookie::forever('_inst_colors', Institucion::getColors()));
-
 		}	
-		// Auth user
+		// Auth user only used commetchat
 		if(Auth::check()) {
 			Cookie::queue(Cookie::forever('_user_id', Auth::user()->codigo_usuario));
 		}

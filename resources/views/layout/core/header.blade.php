@@ -14,7 +14,7 @@
 						<h1 class="institution-name bold-header">{{{ Cookie::get('_inst_name') }}}</h1>
 					</li>
 					{{-- Form search --}}
-					<li class="has-form">
+					{{-- <li class="has-form">
 						{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
 							<div class="row collapse">
 								<div class="mobile-12 columns">
@@ -27,7 +27,7 @@
 								</div>
 							</div>
 						{!! Form::close() !!}
-					</li>
+					</li> --}}
 				</ul>
 
 				{{-- Right Nav Section --}}
