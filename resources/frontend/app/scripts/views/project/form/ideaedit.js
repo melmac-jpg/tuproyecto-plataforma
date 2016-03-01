@@ -56,9 +56,9 @@ app || (app = {});
             }
 
             // overwrite attribute id of the model and fetch data
-            this.model.idAttribute = 'url_proyecto';
-            this.model.set({'url_proyecto': this.model.get('url_proyecto')},{'silent':true});
-            this.model.fetch( {wait:true} );
+            // this.model.idAttribute = 'url_proyecto';
+            // this.model.set({'url_proyecto': this.model.get('url_proyecto')},{'silent':true});
+            // this.model.fetch( {wait:true} );
 
             return this;
         },

@@ -23,6 +23,7 @@ app || (app = {});
             'click .get-product-project': 'onGetProduct',
             'click .get-discussion-project': 'onGetDiscussion',
             'click .get-program-project': 'onGetProgram',
+            'click .link-edit-project': 'onShowEditProject',
             'click .get-basic-project': 'onGetBasic'
         },
         parameters: {
@@ -308,6 +309,45 @@ app || (app = {});
  
             this.parameters.tab = 'convocatorias';
             
+        },
+
+        /**
+        * show form edit project
+        */
+        onShowEditProject: function (e) {
+            e.preventDefault();
+
+            var clase = this.model.get('codigo_clase_emprendimiento');
+           
+             switch (clase) {
+                case window._tp.getClassEntrepreneurship['idea']:
+                    //Init Attributes Idea
+                    this.ideaEditView = app.AppRouter.ideaEditView;
+
+                    this.ideaEditView.model.set(this.model.toJSON(), {silent:true});
+                    this.ideaEditView.render();
+                break;
+                case window._tp.getClassEntrepreneurship['entrepreneurship']:
+                     //Init Attributes Entrepreneurship
+                    this.projectEditView = app.AppRouter.projectEditView;          
+
+                    this.projectEditView.model.set(this.model.toJSON(), {silent:true});
+                    this.projectEditView.render();
+                break;
+                case window._tp.getClassEntrepreneurship['group']:
+                     //Init Attributes Group;
+                    this.groupEditView = app.AppRouter.groupEditView;          
+
+                    this.groupEditView.model.set(this.model.toJSON(), {silent:true});
+                    this.groupEditView.render();
+                break;
+                case window._tp.getClassEntrepreneurship['company']:
+                     //Init Attributes Company
+                    this.companyEditView = app.AppRouter.companyEditView;
+                    this.companyEditView.model.set(this.model.toJSON(), {silent:true});
+                    this.companyEditView.render();
+                break;
+            }
         },
 
         /**
