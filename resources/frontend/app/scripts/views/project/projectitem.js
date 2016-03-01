@@ -18,11 +18,18 @@ app || (app = {});
             'click .link-edit-project': 'onShowEditProject',
             'click .on-remove-project': 'onRemove'
         },
+        parameters: {
+            dataFilter: {}
+        },
 
         /**
         * Constructor Method
         */
-        initialize: function(){
+        initialize: function(opts){
+
+            // extends parameters
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $.extend({},this.parameters, opts.parameters);
 
              _.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
@@ -70,9 +77,9 @@ app || (app = {});
         render: function(){
 
             var attributes = this.model.toJSON();
-            if( _.isObject(this.attributes) && this.attributes.viewShow !== undefined ){
-                attributes.viewShow = this.attributes.viewShow;
-            }
+
+            attributes.dataFilter = this.parameters['dataFilter'];
+            
             this.$el.html( this.template(attributes) );
 
             if( _.has($.fn, 'foundation') )

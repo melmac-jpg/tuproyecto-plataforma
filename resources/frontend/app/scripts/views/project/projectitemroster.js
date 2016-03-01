@@ -7,48 +7,12 @@
 //Global App Backbone
 app || (app = {});
 
-(function ($, window, document, undefined) {
+(function  ($, window, document, undefined) {
 
-    app.ProjectItemRosterView = Backbone.View.extend({
+    app.ProjectItemRosterView = window.app.ProjectItemView.extend({
 
-        tagName: 'li',
-        template: _.template( ($('#project-roster-list-tpl').html() || '') ),
-        events: {
-
-        },
-        parameters: {
-            // 
-        },
-
-        /**
-        * Constructor Method
-        */
-        initialize: function(opts){
-
-            //Init Attributes
-            if( opts !== undefined && _.isObject(opts.parameters) ){
-                _.extend(this.parameters, opts.parameters);
-            }
-
-            // Events Listener
-            this.listenTo( this.model, "change", this.render );
-        },
-
-        /*
-        * Render View Element
-        */
-        render: function(){
-
-            var attributes = this.model.toJSON();
-            
-            this.$el.html( this.template(attributes) );
-
-            if( _.has($.fn, 'foundation') )
-                $(document).foundation('dropdown', 'reflow');
-
-            return this; 
-        }
+        template: _.template( ($('#project-roster-list-tpl').html() || '')) 
 
     });
-
+    
 })(jQuery, this, this.document);

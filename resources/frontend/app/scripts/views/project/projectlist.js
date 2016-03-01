@@ -13,7 +13,7 @@ app || (app = {});
         el: '#project-content',
         template: _.template( ($('#project-list-tpl').html() || '') ),
         events: {
-            // 'change .choice-filter-events': 'onFilter'
+            // 
         },
         parameters: {
             dataFilter: {}
@@ -63,8 +63,9 @@ app || (app = {});
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
 
-            // $( window ).off("scroll");
+            $( window ).off("scroll");
             $( window ).on("scroll", this.onLoadMore);
+
         },
 
         /**
@@ -84,12 +85,6 @@ app || (app = {});
 
             this.$blockFiltersMenu = $('.wrapper-side-nav');
 
-            // Instance view Block Filter Menu for project
-            if ( this.blockFilterMenu instanceof Backbone.View ){
-                this.blockFilterMenu.stopListening();
-                this.blockFilterMenu.undelegateEvents();
-            }
-
             // set block filter
             this.$blockFiltersMenu.each(function(index, el) {
                 var blockFilterMenu = new app.FilterData({
@@ -98,7 +93,7 @@ app || (app = {});
                     parameters: {
                         'nameForm': '#form-filters-project',
                         'callBackFilter': function (newDataFilter) {
-                            app.AppRouter.navigate( Route.route('proyecto.index', newDataFilter), {trigger: false, replace: true} );
+                            app.AppRouter.navigate( Route.route('proyecto.index', newDataFilter), {trigger: true, replace: true} );
                             _this.trigger('getdata', newDataFilter, true);
                         },
                         'dataFilter': _.extend({
@@ -158,7 +153,7 @@ app || (app = {});
 
             var view = new app[nameViewClass]({
                 model: projectModel,
-                parameters: this.dataFilter
+                parameters: { dataFilter: this.parameters.dataFilter }
             });
             this.$wrapperData.append( view.render().el );
         },

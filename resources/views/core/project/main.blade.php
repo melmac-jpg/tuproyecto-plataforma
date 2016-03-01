@@ -10,20 +10,6 @@
 		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-project'))  !!}
 			<ul class="side-nav-slide">
 				<li class="divider"></li>
-				<ul class="views-sub-nav">
-					<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
-						<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'list'}) ) %>" title="Ver en lista" class="button xtiny radius btn-bold">
-							<i class="mdi mdi-view-list"></i>
-							Lista
-						</a>
-					</li>
-					<li class="<%- dataFilter.v == 'grid' ? 'active' : '' %>">
-						<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'grid'}) ) %>" title="Ver en grilla" class="button xtiny radius btn-bold">
-							<i class="mdi mdi-view-grid"></i>
-							Grilla
-						</a>
-					</li>
-				</ul>
 				@if(Auth::check())
 					<li>
 						<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
@@ -76,20 +62,27 @@
 		<div id="project-content-main">
 			<div class="row">
 				<div class="small-12 columns">
+					<ul class="views-sub-nav">
+						<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
+							<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'list'}) ) %>" title="Ver en lista" class="button xtiny radius btn-bold">
+								<i class="mdi mdi-view-list"></i>
+								Lista
+							</a>
+						</li>
+						<li class="<%- dataFilter.v == 'grid' ? 'active' : '' %>">
+							<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'grid'}) ) %>" title="Ver en grilla" class="button xtiny radius btn-bold">
+								<i class="mdi mdi-view-grid"></i>
+								Grilla
+							</a>
+						</li>
+					</ul>
 					<section>
 						</br>
-						<% if(dataFilter.v !== undefined && dataFilter.v == 'list') { %>
+						<% if(dataFilter.v !== undefined) { %>
 							<div id="content-project-list" class="content-browse-list content-data-list h-hollow-top">
 								@include('public.noresults')
-								<ul id='project-program-list' class="tablet-block-grid-1 medium-block-grid-1 browse-list-mask browse-list-projects">
+								<ul class="tablet-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-projects">
 									<!-- Render programs list -->
-								</ul>
-							</div>
-						<% } else if(dataFilter.v !== undefined && dataFilter.v == 'grid') { %>
-							<div id="content-project-list" class="content-browse-list content-data-list h-hollow-top">
-								@include('public.noresults')
-								<ul class="tablet-block-grid-3 medium-block-grid-4 browse-list-mask browse-list-projects">
-									
 								</ul>
 							</div>
 						<% } %>
@@ -131,7 +124,7 @@
 				<div class="mobile-3 columns">
 					<div class="top-item-list no-border">
 						<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" class="item-thumb">
-							<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" />
+							<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';"/>
 						</a>
 					</div>
 				</div>
