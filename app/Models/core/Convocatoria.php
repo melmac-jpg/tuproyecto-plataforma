@@ -192,7 +192,7 @@ class Convocatoria extends Model {
 			$object->opened = false;
 
 			// Phases
-			$data = $call->fases()->orderBy('fecha_inicio_fase','asc')->get();
+			$data = $call->fases()->orderBy('fecha_fin_fase','asc')->get();
 			$phases = [];
 			if(count($data) > 0) {
 				foreach ($data as $phase) {
@@ -203,10 +203,10 @@ class Convocatoria extends Model {
 					$item->fecha_fin_fase = $phase->fecha_fin_fase;
 					$phases[] = $item;
 				}
-				
+
 				// Open program
 				if(in_array($call->codigo_estado, [Estado::getState('active')])) {
-					$phaseRegister = $call->fase_registro();            
+					$phaseRegister = $call->fase_registro();
 					if($phaseRegister instanceof Fase) {
 						$object->fecha_cierre_registro = $phaseRegister->fecha_fin_fase;
 						$object->opened = true;
@@ -214,7 +214,7 @@ class Convocatoria extends Model {
 				}
 			}
 			$object->fases = $phases;
-			
+
 			// Check register
 			$object->registered = false;
 			$object->requirements = [];
@@ -394,10 +394,10 @@ class Convocatoria extends Model {
 		return sprintf($meta_title, Lang::choice('call.call',1), $this->attributes['nombre_convocatoria']);
 	}
 
-	public function fase_registro() 
+	public function fase_registro()
 	{
 		return $this->fases()->where('fase.codigo_estado', Estado::getState('active'))
-			->whereRaw('CURRENT_DATE between fase.fecha_inicio_fase and fase.fecha_fin_fase')            
+			->whereRaw('CURRENT_DATE between fase.fecha_inicio_fase and fase.fecha_fin_fase')
 			->where('fase.fase_registro', true)->first();
 	}
 

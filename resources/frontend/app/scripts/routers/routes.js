@@ -125,7 +125,7 @@ app || (app = {});
             this.companyCreateView = new app.CompanyCreateView( {model:new app.ProjectModel()} );
             this.groupCreateView = new app.GroupCreateView( {model:new app.ProjectModel()} );
             this.ideaCreateView = new app.IdeaCreateView( {model:new app.ProjectModel()} );
-            
+
             /*Call Resources*/
             this.callList = new app.CallList();
 
@@ -538,7 +538,7 @@ app || (app = {});
         getProject: function (project, tab) {
 
             tab || (tab = 'basico');
-            
+
             this.projectModel = new app.ProjectModel();
             this.projectModel.idAttribute = 'url_proyecto';
             this.projectModel.set({'url_proyecto': project},{'silent':true});
@@ -547,7 +547,7 @@ app || (app = {});
                 this.projectView.stopListening();
                 this.projectView.undelegateEvents();
             }
-            
+
             this.projectView = new app.ProjectView({ model: this.projectModel, parameters: { tab: tab } });
             this.projectModel.fetch();
         },
@@ -556,7 +556,7 @@ app || (app = {});
         * Init Main Calls
         */
         getCallMain: function (queryString) {
-            
+
             var queries = this.parseQueryString(queryString);
 
             var parameters = {
@@ -591,7 +591,7 @@ app || (app = {});
                 this.callView.undelegateEvents();
             }
 
-            this.callView = new app.CallView({ model: this.callModel });
+            this.callView = new app.CallView({ model: this.callModel, parameters: {oldView: this.callView} });
             this.callModel.fetch();
 
         },

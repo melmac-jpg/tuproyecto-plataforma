@@ -205,7 +205,7 @@
 							color: $base;
 						}
 
-						&.finalized {
+						&.finalized, &.current {
 
 							> label {
 								color: $sky-blue;
@@ -227,14 +227,22 @@
 										$has-transition: true
 									);
 								}
-
-								.meter-progress-stage {
-									width: 100%;
-								}
 							}
 
 							.date-program {
 								color: $steel;
+							}
+						}
+
+						&.finalized {
+							.meter-progress-stage {
+								width: 100%;
+							}
+						}
+
+						&.current {
+							.meter-progress-stage {
+								width: 50%;
 							}
 						}
 					}
