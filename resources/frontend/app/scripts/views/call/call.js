@@ -20,13 +20,20 @@ app || (app = {});
             'click .program-shared-list .show-user-likes': 'onShowUserLikes',
             'click .show-participants-program': 'onShowParticipantsProgram'
         },
+        parameters: {
+            oldView: null
+        },
 
         /**
         * Constructor Method
         */
-        initialize : function() {
+        initialize : function(opts) {
 
-            this.setElement( this.el );
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $.extend({}, this.parameters, opts.parameters);
+
+            if( this.parameters.oldView instanceof Backbone.View )
+                this.stopCountdown( this.parameters.oldView.intervalCount );
 
             // Init Attributes
             this.stageUserModel = new app.CallStageUserModel();
@@ -122,7 +129,7 @@ app || (app = {});
 
             this.intervalCount = setInterval(function() {
 
-                if( !moment.isDuration(duration) || duration.asMilliseconds() <= 0 ){
+                if( !window.moment.isDuration(duration) || duration.asMilliseconds() <= 0 ){
                     this.stopCountdown(this.intervalCount);
                     return;
                 }
@@ -258,7 +265,7 @@ app || (app = {});
                             var applyToProject = new app.ApplyToProjectView( {model:_this.stageProjectModel} );
                             applyToProject.codigo_convocatoria = _this.model.get('codigo_convocatoria');
 
-                            _this.$modalBase.addClass('xsmall');
+                            _this.$modalBase.addClass('small');
                             _this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
 
                             _this.$modalBase.find('.content-modal').html( applyToProject.render().el );
@@ -269,7 +276,7 @@ app || (app = {});
 
                         2 : function() {
                             var applyToUser = new app.ApplyToUserView( {model:_this.stageUserModel} );
-                            _this.$modalBase.addClass('xsmall');
+                            _this.$modalBase.addClass('small');
                             _this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
 
                             _this.$modalBase.find('.content-modal').html( applyToUser.render().el );

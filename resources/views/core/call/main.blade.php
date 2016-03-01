@@ -188,8 +188,12 @@
 		                        <% _.each(fases, function(fase, index) { %>
 		                            <li class="tab-title" style="width: <%- 100 / fases.length %>%">
 		                            	<a href="#tab-stage-<%- index %>" aria-controls="tab-stage-<%- index %>">
-											<% var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment(), 'days') %>
-			                                <div class="item-program-stage <%- (diffStage < 0) ? 'finalized' : '' %>">
+											<%
+											var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment(), 'days'),
+												diffStagePrev = window.moment( (fases[index-1] ? fases[index-1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days'),
+												diffStageNext = window.moment( (fases[index+1] ? fases[index+1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days');
+											%>
+			                                <div class="item-program-stage <%- ( diffStagePrev < 0 && diffStageNext >= 0 && diffStage >= 0) ? 'current' : (diffStage <= 0 ? 'finalized' : '') %>">
 			                                    <label class="label single text-lg"><%- fase.nombre_fase %></label>
 			                                    <div class="progress progress-stage">
 			                                    	<span class="meter meter-progress-stage"></span>
@@ -207,11 +211,21 @@
 						<div class="small-12 columns">
 							<div class="tabs-content">
 								<% _.each(fases, function(fase, index) { %>
+									<%
+									var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment(), 'days'),
+										diffStagePrev = window.moment( (fases[index-1] ? fases[index-1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days'),
+										diffStageNext = window.moment( (fases[index+1] ? fases[index+1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days');
+									%>
 									<div class="content" id="tab-stage-<%- index %>">
 										<div class="panel-detail with-title">
 											<h5 class="thin-header title-panel">
 												<span class="icon-title icon-circle xtiny icon-21 sky-blue"><i class="mdi mdi-check"></i></span>
 												<span class="sky-blue-text"><%- fase.nombre_fase %></span>
+												<% if( diffStagePrev < 0 && diffStageNext >= 0 && diffStage >= 0 ) { %>
+													<span class="gray-base-text">(etapa actual)</span>
+												<% } %>
+													<span class="dark-text">&minus;</span>
+													<span class="gray-light-text"><%- window.moment(fase.fecha_inicio_fase, 'YYYY-MM-DD').format('LL') %> a <%- window.moment(fase.fecha_fin_fase, 'YYYY-MM-DD').format('LL') %></span>
 												<a href="#" class="close content-close">&times;</a>
 											</h5>
 											<div class="scroll-general-v">
