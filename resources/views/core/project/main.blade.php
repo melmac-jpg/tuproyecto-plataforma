@@ -328,7 +328,7 @@
 									</div>
 								</div>
 
-								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+								<div class="panel-info with-title <%- owner ? '' : '' %>">
 									<div id="project-interests-container" class="editable-item">
 										<h5 class="title-panel text-left">
 											<span class="field-text">Sectores de interés</span>
