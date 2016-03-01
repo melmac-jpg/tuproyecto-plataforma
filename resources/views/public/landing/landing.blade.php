@@ -143,8 +143,20 @@
 						<div class="mobile-12 tablet-6 medium-3 columns">
 							<ul>
 								<li>Ecosistema</li>
-								<li><a href="">Eventos</a></li>
-								<li><a href="">Convocatorias</a></li>
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('calendario.index', $item->nombre_item_menu) !!}</li>
+								@endif
+
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('calls'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('convocatoria.index', $item->nombre_item_menu) !!}</li>
+								@endif
+
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('marketplace'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('marketplace.index', $item->nombre_item_menu) !!}</li>
+								@endif
 							</ul>
 						</div>
 
@@ -152,23 +164,37 @@
 						<div class="mobile-12 tablet-6 medium-3 columns">
 							<ul>
 								<li>Comunidad</li>
-								<li><a href="">Emprendimientos</a></li>
-								<li><a href="">Foros</a></li>
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('projects'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('proyecto.index', $item->nombre_item_menu) !!}</li>
+								@endif
+
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('foro.index', $item->nombre_item_menu) !!}</li>
+								@endif
 							</ul>
 						</div>
 
 						<div class="mobile-12 tablet-6 medium-3 columns">
 							<ul>
 								<li>Conocimiento</li>
-								<li><a href="">Aprende</a></li>
-								<li><a href="">Artículos</a></li>
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
+								@endif
+								
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('blog.index', $item->nombre_item_menu) !!}</li>
+								@endif
 							</ul>
 						</div>
 
 						<div class="mobile-12 tablet-6 medium-3 columns">
 							<ul>
 								<li>Contacto</li>
-								<li>Bavaria <br> Sede administrativa <br> Bogotá Cra 53A # 127 – 35 <br> Tel: 638 9000</li>
+								{!! $institution->contacto_institucion !!}
 							</ul>
 						</div>
 					</div>
@@ -197,9 +223,8 @@
 			<div class="copyright-social-footer">			
 				<div class="row">
 					<div class="small-12 tablet-6 medium-5 columns mobile-text-center tablet-text-left">
-						<!--{!! HTML::image((isset($parameters['imagen_footer']) ? $parameters['imagen_footer'] : Config::get('tuproyecto.logo')), 'Logo', array('id' => 'logo-bottom-inst')) !!}-->
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/reb-logo-footer.png" alt="">
-						<span class="inst-copyright">Todo el contenido © Bavaria 2016</span>
+						{!! HTML::image((isset($parameters['imagen_footer']) ? $parameters['imagen_footer'] : Config::get('tuproyecto.logo')), 'Logo', array('id' => 'logo-bottom-inst')) !!}
+						<span class="inst-copyright">Todo el contenido © Bavaria 2015</span>
 					</div>
 					<div class="small-12 tablet-6 medium-7 columns text-center">
 						<div class="row">
@@ -209,26 +234,18 @@
 									<li>
 										<a href="{{{ Cookie::get('_inst_facebook', Config::get('tuproyecto.social_facebook')) }}}" target="_blank" class="icon-circle medium icon-24 gray-dark">
 											<i class="mdi mdi-facebook"></i>
-											{{-- <i class="social social-facebook-lt"></i> --}}
 										</a>
 									</li>
 									<li>
 										<a href="{{{ Cookie::get('_inst_twitter', Config::get('tuproyecto.social_twitter')) }}}" target="_blank" class="icon-circle medium icon-24 gray-dark">
 											<i class="mdi mdi-twitter"></i>
-											{{-- <i class="social social-twitter-icon"></i> --}}
 										</a>
 									</li>
 									<li>
 										<a href="{{{ Cookie::get('_inst_youtube', Config::get('tuproyecto.social_youtube')) }}}" target="_blank" class="icon-circle medium icon-24 gray-dark">
 											<i class="mdi mdi-youtube-play"></i>
-											{{-- <i class="social social-youtube-icon"></i> --}}
 										</a>
 									</li>
-									{{-- <li>
-										<a href="{{{ Config::get('tuproyecto.social_youtube') }}}" target="_blank">
-											<i class="fa fa-instagram"></i>
-										</a>
-									</li> --}}
 								</ul>
 							</div>
 						</div>
