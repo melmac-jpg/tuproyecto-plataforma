@@ -135,7 +135,6 @@
 		<footer class="footer" id="footer-land">
 			
 			{{-- sitemap footer --}}
-
 			<div class="footer-sitemap-legal hide-for-mobile-only show-for-tablet">
 
 				<nav class="footer-site-map">
@@ -204,13 +203,8 @@
 					<div class="columns small-12">
 						<div class="footer-legal">
 							<ul>
-								<li><a href="">Política de Protección de Datos Personales</a></li>
-								<li><a href="">Convocatorias</a></li>
-								<li><a href="">Contacto</a></li>
-								<li><a href="">Términos y condiciones</a></li>
-								<li><a href="">Accesibilidad</a></li>
-								<li><a href="">Aviso de privacidad</a></li>
-								<li><a href="">Política de Cookies</a></li>
+								<li>{!! link_to_route('terminos', 'Términos de Uso') !!}</li>
+								<li>{!! link_to_route('privacidad', 'Políticas de Privacidad') !!}</li>
 							</ul>
 						</div>
 					</div>
@@ -219,12 +213,11 @@
 			</div>
 
 			{{-- social and copyright footer --}}
-
 			<div class="copyright-social-footer">			
 				<div class="row">
 					<div class="small-12 tablet-6 medium-5 columns mobile-text-center tablet-text-left">
 						{!! HTML::image((isset($parameters['imagen_footer']) ? $parameters['imagen_footer'] : Config::get('tuproyecto.logo')), 'Logo', array('id' => 'logo-bottom-inst')) !!}
-						<span class="inst-copyright">Todo el contenido © Bavaria 2015</span>
+						<span class="inst-copyright">Todo el contenido &copy; {{ $institution->nombre_institucion }} {{ date('Y') }}</span>
 					</div>
 					<div class="small-12 tablet-6 medium-7 columns text-center">
 						<div class="row">
