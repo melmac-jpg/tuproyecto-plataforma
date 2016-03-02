@@ -302,6 +302,7 @@ form {
 				left: 0px;
 				top: 50%;
 				margin-top: rem-calc(-14);
+				@include transition(all 200ms linear);
 			}
 
 			&:focus, &:hover {

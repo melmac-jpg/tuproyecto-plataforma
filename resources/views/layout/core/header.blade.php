@@ -18,7 +18,7 @@
 						<li class="has-form item-field-search">
 							{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
 								<div class="field-search text-left">
-									<button type="button" class="btn-search" data-focuses="search-txt">
+									<button type="button" class="btn-search text-left" data-focuses="search-txt">
 										<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red." >
 										<i class="mdi mdi-magnify icon-search"></i>
 									</button>

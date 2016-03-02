@@ -97,14 +97,14 @@
 	@import "material/base/fonts";
 	@import "material/base/functions";
 	@import "material/base/vselectors";
+  @import "material/base/utilities";
   @import "site/mixins";
   @import "site/base";
   @import "site/icons";
   @import "site/sprite";
 	// structure
   @import "site/structure";
-  // migration application header
-  @import "material/base/utilities";
+	// migration modules
   @import "material/module/grid";
   @import "material/module/icons";
   @import "material/module/dropdowns";
@@ -112,12 +112,13 @@
   @import "material/module/posts";
   @import "material/module/buttons";
   @import "material/module/editors";
+	@import "material/module/listitems";
+  @import "material/module/forms";
+  // migration application header
   @import "material/layout/header";
   @import "material/layout/footer";
   @import "material/state/animated";
   @import "material/base/global";
-	// migration modules
-	@import "material/module/listitems";
 
   @import "site/medias";
   @import "material/state/visibility";
