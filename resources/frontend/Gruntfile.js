@@ -20,7 +20,7 @@ module.exports = function(grunt) {
 				beautify: false,
 				mangle: true
 				// mangle: {
-				// 	except: ['jQuery, Foundation', 'Backbone', '_', 'Route', 'tagsInput']
+				// 	except: ['moment']
 				// }
 			},
 			landing: {
@@ -41,8 +41,8 @@ module.exports = function(grunt) {
 							'./app/scripts/views/login/sociallogin.js',
 							'./app/scripts/routers/routeslanding.js',
 							'./app/scripts/initlanding.js'
-						],
-				}
+						]
+					}
 			},
 			app: {
 				files: {
@@ -78,6 +78,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/jcrop/js/jquery.Jcrop.js',
 						 	'./app/libs/moment/moment.js',
 						 	'./app/libs/moment/locale/es.js',
+						 	'./app/libs/moment-duration-format/lib/moment-duration-format.js',
 						 	'./app/libs/fullcalendar/dist/fullcalendar.js',
 						 	'./app/libs/fullcalendar/dist/lang/es.js',
 						 	'./app/libs/datetimepicker/jquery.datetimepicker.js',
@@ -158,6 +159,8 @@ module.exports = function(grunt) {
 							'./app/scripts/models/evaluationpurchase.js',
 							'./app/scripts/models/discussionprogram.js',
 							'./app/scripts/models/faq.js',
+							'./app/scripts/models/discussionproject.js',
+							'./app/scripts/models/projectinterest.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',
@@ -207,6 +210,10 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/saledetails.js',
 							'./app/scripts/collections/discussionprograms.js',
 							'./app/scripts/collections/faqprograms.js',
+							'./app/scripts/collections/participantsprogramprojects.js',
+							'./app/scripts/collections/participantsprogramuser.js',
+							'./app/scripts/collections/discussionprojects.js',
+							'./app/scripts/collections/projectinterests.js',
 							'./app/scripts/views/breadcrumb.js',
 							'./app/scripts/views/menufilter.js',
 							'./app/scripts/views/paginator.js',
@@ -265,6 +272,18 @@ module.exports = function(grunt) {
 							'./app/scripts/views/project/projectcommentlist.js',
 							'./app/scripts/views/project/projectbusinessmodel.js',
 							'./app/scripts/views/project/confirmremoveproject.js',
+							'./app/scripts/views/project/projectproductlist.js',
+							'./app/scripts/views/project/projectproductitem.js',
+							'./app/scripts/views/project/projectprogramlist.js',
+							'./app/scripts/views/project/projectprogramitem.js',
+							'./app/scripts/views/project/discussionprojectlist.js',
+							'./app/scripts/views/project/discussionprojectitem.js',
+							'./app/scripts/views/project/discussionprojecthide.js',
+							'./app/scripts/views/project/discussionprojectcommentlist.js',
+							'./app/scripts/views/project/discussionprojectcommentitem.js', 
+							'./app/scripts/views/project/projectprivacyactions.js',
+							'./app/scripts/views/project/projectinterestitem.js',
+							'./app/scripts/views/project/projectitemroster.js',
 							'./app/scripts/views/project/form/projectcreate.js',
 							'./app/scripts/views/project/form/projectedit.js',
 							'./app/scripts/views/project/form/ideaedit.js',
@@ -294,6 +313,9 @@ module.exports = function(grunt) {
 							'./app/scripts/views/project/form/projecteditlocation.js',
 							'./app/scripts/views/project/form/projectedittag.js',
 							'./app/scripts/views/project/form/projecteditvideo.js',
+							'./app/scripts/views/project/form/projecteditsocials.js',
+							'./app/scripts/views/project/form/projecteditinterests.js',
+							'./app/scripts/views/project/form/projecteditdescription.js',
 							'./app/scripts/views/call/call.js',
 							'./app/scripts/views/call/calllist.js',
 							'./app/scripts/views/call/callitem.js',
@@ -306,8 +328,12 @@ module.exports = function(grunt) {
 							'./app/scripts/views/call/discussionprogramhide.js',
 							'./app/scripts/views/call/faqprogramlist.js',
 							'./app/scripts/views/call/faqprogramitem.js',
+							'./app/scripts/views/call/participantsprogramprojectitem.js',
+							'./app/scripts/views/call/participantsprogramprojectlist.js',
+							'./app/scripts/views/call/participantsprogramuserlist.js',
+							'./app/scripts/views/call/participantsprogramusertitem.js',
 							'./app/scripts/views/user/profile.js',
-							'./app/scripts/views/user/userprojectlist.js',
+							'./app/scripts/views/user/userprojectlist.js', 
 							'./app/scripts/views/user/userteamitem.js',
 							'./app/scripts/views/user/userteamlist.js',
 							'./app/scripts/views/user/usersurveyitem.js',
@@ -586,7 +612,8 @@ module.exports = function(grunt) {
 					'!./app/scss/site/_landing.scss',
 					'!./app/scss/site/_settingsland.scss',
 					'!./app/scss/institution_landing.scss',
-					'!./app/scss/landing.scss'
+					'!./app/scss/landing.scss',
+					'./Gruntfile.js'
 				],
 				tasks: ['sass:app'],
 				options: { livereload: true }
@@ -594,6 +621,7 @@ module.exports = function(grunt) {
 
 			cssLanding: {
 				files: [
+					'./app/scss/site/_base.scss',
 					'./app/scss/site/_landing.scss',
 					'./app/scss/site/_settingsland.scss',
 					'./app/scss/institution_landing.scss',

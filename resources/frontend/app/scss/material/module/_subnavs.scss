@@ -3,9 +3,9 @@
 // Styles for sub navegation
 // --------------------------------
 
-// 
+//
 // variables
-// 
+//
 
 // mixins
 @mixin btn-sub-nav-default($btn-font-size:rem-calc(14), $btn-color: $white, $active-bg: $white, $active-color:$base, $style-items:true) {
@@ -16,7 +16,7 @@
 		$active-bg: $active-bg,
 		$active-bg-hover: $active-bg
 	);
-	
+
 	@if $style-items {
 
 		> li, > dd {
@@ -25,9 +25,9 @@
 				left: 0px;
 			}
 
-	    &:before {
-	      display: inline-block;
-	    }
+		    &:before {
+		      display: inline-block;
+		    }
 
 			> a {
 				font: {
@@ -53,7 +53,7 @@
 				}
 				background-color: $sky-blue;
 				@include box-shadow($box-shadow-button);
-				@extend .sky-blue;
+				color: $white;
 
 				&.xtiny  { @extend .xtiny !optional; }
 				&.tiny   { @extend .tiny !optional; }
@@ -63,30 +63,30 @@
 			}
 
 			&.active {
-	      > a {
-	      	color: $sky-blue;
-		      &:hover, &:focus {
-		      	color: $active-color;
-		      }
-	      }
+				> a {
+					color: $sky-blue;
+					&:hover, &:focus {
+						color: $active-color;
+					}
+				}
 
-	      button, .button {
-	      	color: $active-color;
-	      	@include box-shadow($box-shadow-button-active);
+				button, .button {
+					color: $active-color;
+					@include box-shadow($box-shadow-button-active);
 
-	      	&.xtiny  { @extend .xtiny !optional; }
-					&.tiny   { @extend .tiny !optional; }
-					&.small  { @extend .small !optional; }
-					&.medium { @extend .medium !optional; }
-					&.large  { @extend .large !optional; }
+					&.xtiny  { @extend .xtiny !optional; }
+						&.tiny   { @extend .tiny !optional; }
+						&.small  { @extend .small !optional; }
+						&.medium { @extend .medium !optional; }
+						&.large  { @extend .large !optional; }
 
-	      	&:hover, &:focus {
-	      		background-color: $active-bg;
-	      	}
-	      }
-	    }
+					&:hover, &:focus {
+						background-color: $active-bg;
+					}
+				}
+		    }
 		}
-	} 
+	}
 }
 
 // sub nav with buttons

@@ -24,6 +24,8 @@ app || (app = {});
             //Init Attributes
             this.stageProjectModel = new app.CallStageProjectModel();
             this.$formCreate = this.$('#form-create-company');
+            this.$modalCreateCompany = $('#modal-create-company');
+
             this.configAlert = {
                 'wrapper': this.$formCreate,
                 'closeTime': 8000,
@@ -90,12 +92,19 @@ app || (app = {});
 
                 text = listError;
             }
-             
-            var config = {
+            
+            // close modal
+            this.$modalCreateCompany.foundation('reveal', 'close');
+
+            // config alert program apply
+            var configAlert = {
+                'wrap': '#main-wrap',
+                'closeTime': 8000,
+                'speedOpen': 500,
+                'speedClose': 500,                
                 'text': text,
                 'type': type
             };
-            _.extend( this.configAlert, config );
 
             //complete proccess
             window.Misc.removeSpinner({
@@ -110,7 +119,7 @@ app || (app = {});
                             window.Misc.showAlertBox( conf );
                         }
                     }
-                })(this.configAlert, resp, this)
+                })(configAlert, resp, this)
             });
         },
 
@@ -158,10 +167,14 @@ app || (app = {});
                                 $formReset[0].reset();
                                 $formReset.find('.chosen-select')
                                           .trigger("chosen:updated");
-
+                                
                                 if($formReset.data('type')){
                                     var data = { 'codigo_convocatoria': $formReset.data('call'), 'codigo_proyecto': re.codigo_proyecto }
+
+                                    // overwrite model value id attribute and save
+                                    _this.stageProjectModel.set({'codigo_proyecto': re.codigo_proyecto},{'silent':true});
                                     _this.stageProjectModel.save( data, {patch: true, wait:true} );
+
                                     // window.location.reload();
                                 }else{
                                     _this.companyEditView.model.set(_this.model.toJSON(), {silent:true});

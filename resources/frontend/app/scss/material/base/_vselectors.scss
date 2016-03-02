@@ -1,6 +1,7 @@
 // Content variable selectors
 // a. Institutions variable selectors
 // b. List variable selectors
+// c. Fonts variable selectors
 
 // a. Institutions variable selectors
 // -------------------------------
@@ -118,4 +119,17 @@
 }
 %bgcolor-gray-dark {
 	background-color: #{$gray-dark} !important;
+}
+
+%color-success {
+	color: #{$success-color} !important;
+	* {
+		color: #{$success-color};
+	}
+}
+
+// c. Fonts variable selectors
+// ---------------------------
+%font-mdi {
+	@extend .#{$mdi-css-prefix};
 }

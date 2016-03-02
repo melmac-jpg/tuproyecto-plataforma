@@ -19,10 +19,6 @@ window._tp = {
         'closed': 16
     },
 
-    getOrientation: {
-
-    },
-
 	typeEvent: {
         'mentoring': 1,
         'call': 2,
@@ -32,6 +28,9 @@ window._tp = {
     thumbs: {
         'avatar': function () {
             return 'http://static.tuproyecto.com/images/svg/no-user-image.svg';
+        },
+        'global': function () {
+            return 'http://static.tuproyecto.com/images/svg/no-image.svg';
         }
     },
 
@@ -60,6 +59,16 @@ window._tp = {
     typePart: {
         'seller': 1,
         'purchaser': 2
+    },
+
+    typeProgram: {
+        'internal': 1,
+        'external': 2
+    },
+
+    orientationProgram: {
+        'project': 1,
+        'user': 2
     },
 
     inDocs: [

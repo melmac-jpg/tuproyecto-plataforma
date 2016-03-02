@@ -13,10 +13,7 @@ app || (app = {});
 
         className: 'block-filters-choice',
         events: {
-            'change select.change-choice': 'onChoice',
-            'change .check-filter': 'onChecked',
-            'keyup .keyup-search': 'onSearchName',
-            'click .clean-filters': 'onCleanFilters'
+            // 
         },
         parameters: {
             nameForm: '',
@@ -47,6 +44,14 @@ app || (app = {});
         */
         render: function () {
 
+            $(this.el).off();
+            this.delegateEvents({
+                'change select.change-choice': 'onChoice',
+                'change .check-filter': 'onChecked',
+                'keyup .keyup-search': 'onSearchName',
+                'click .clean-filters': 'onCleanFilters'
+            });
+
             return this;
         },
 
@@ -74,8 +79,6 @@ app || (app = {});
             var $formFilter = $(e.currentTarget).parents('form'),
                 $check = $(e.target);
                 replaces = {};
-
-            console.log( 'form::', $formFilter );    
 
             replaces[ $check.attr('name') ] = $check.prop('checked');
 

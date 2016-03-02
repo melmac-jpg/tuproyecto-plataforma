@@ -84,7 +84,7 @@ class DiscusionConvocatoriaController extends Controller
                     $programDiscussion->codigo_discucion = $discussion->codigo_discucion;
                     $programDiscussion->codigo_convocatoria = $codigo_convocatoria;
                     $programDiscussion->codigo_estado = Estado::getState('active');
-                    $programDiscussion->fecha_discusion_convocatoria = date('Y-m-d H:m:s');
+                    $programDiscussion->fecha_discusion = date('Y-m-d H:m:s');
                     $programDiscussion->save();
 
                     $discussionInstitution = new DiscusionInstitucion();

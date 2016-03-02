@@ -969,3 +969,96 @@
 	</div>
 </script>
 
+<script type="text/template" id="edit-project-socials-form-tpl">
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-socials') ) !!}
+
+		<div class="row">
+			<div class="small-2 columns">
+				<span class="prefix prefix-icon">
+					<i class="mdi mdi-twitter mdi-24"></i>
+				</span>
+			</div>
+			<div class="small-10 columns">
+				<input type="text" name="twitter_proyecto" value="<%- twitter_proyecto %>" placeholder="https://twitter.com" pattern="url">
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="small-2 columns">
+				<span class="prefix prefix-icon">
+					<i class="mdi mdi-facebook mdi-24"></i>
+				</span>
+			</div>
+			<div class="small-10 columns">
+				<input type="text" name="facebook_proyecto" value="<%- facebook_proyecto %>" placeholder="https://www.facebook.com" pattern="url">
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="small-2 columns">
+				<span class="prefix prefix-icon">
+					<i class="mdi mdi-linkedin mdi-24"></i>
+				</span>
+			</div>
+			<div class="small-10 columns">
+				<input type="text" name="linkedin_proyecto" value="<%- linkedin_proyecto %>" placeholder="https://linkedin.com" pattern="url">
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="columns tablet-3 tablet-offset-9">
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			</div>
+		</div>
+	{!! Form::close() !!}
+</script>
+
+<script type="text/template" id="edit-project-interests-form-tpl">
+
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-interests') ) !!}
+		<div class="row">
+			<div class="tablet-12 tablet-centered columns">
+				{!! Form::select('codigo_sector_interes', ['' => ''] + App\SectorInteres::getInterests(), null, [
+					'class'=> 'chosen-select',
+					'data-placeholder' => 'Seleccione sector de interés',
+					'required' => 'required'])
+				!!}
+			</div>
+		</div>
+		<div class="row">
+			<div class="tablet-12 tablet-centered columns">
+				<div class="row">
+					<div class="tablet-3 tablet-offset-6 columns">
+						<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
+					</div>
+					<div class="tablet-3 columns">
+						{!! Form::submit('Agregar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+					</div>
+				</div>
+			</div>
+		</div>
+	{!! Form::close() !!}
+
+</script>
+
+
+<script type="text/template" id="edit-project-description-form-tpl">
+
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-description') ) !!}
+		<div class="row col-equal-height">
+			<div class="small-11 columns">
+				<textarea name="descripcion_proyecto" rows="3" class="edit-field-text wysiwyg-single" required data-abide-validator="maxLength" data-maxlen="235" ><%= descripcion_proyecto %></textarea>
+			</div>
+			<div class="small-1 columns">
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			</div>
+		</div>
+	{!! Form::close() !!}
+
+</script>
+
+<script type="text/template" id="interest-item-project-tpl">
+	<em><%- nombre_sector_interes %></em>
+	<a href="#" title="Borrar" class="close remove-interest">&#215;</a>
+</script>
+

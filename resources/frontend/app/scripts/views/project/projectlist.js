@@ -13,7 +13,10 @@ app || (app = {});
         el: '#project-content',
         template: _.template( ($('#project-list-tpl').html() || '') ),
         events: {
-            // 'change .choice-filter-events': 'onFilter'
+            // 
+        },
+        parameters: {
+            dataFilter: {}
         },
 
         /**
@@ -22,8 +25,10 @@ app || (app = {});
         initialize: function (opts) {
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onLoadMore');
 
-            // Initialize attributes
-            this.dataFilter = {};
+            // extends parameters
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $.extend({},this.parameters, opts.parameters);
+
             this.configAlert = {
                 'wrapper': this.$el,
                 'closeTime': 7000,
@@ -42,18 +47,24 @@ app || (app = {});
                 _this.trigger('afterRender');
 
                 return _this; 
-            }); 
+            });
+
+             //Init Attributes
+            this.$spinnerProduct = $('<div>').attr('id','spinner-load-posts'); 
 
             // Events Listener
             this.listenTo(this.collection, 'add', this.addOne);
             this.listenTo(this.collection, 'reset', this.addAll);
             this.listenTo(this.collection, 'request', this.loadSpinner);
             this.listenTo(this.collection, 'sync', this.responseServer);
-            this.on( 'getData', this.getFirstData );
+            this.on( 'getdata', this.getFirstData );
+
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
 
+            $( window ).off("scroll");
             $( window ).on("scroll", this.onLoadMore);
+
         },
 
         /**
@@ -64,23 +75,34 @@ app || (app = {});
             var attributes = {}, 
                 _this = this;
 
-            if( _.isObject(this.attributes) && this.attributes.viewShow !== undefined ){
-                attributes.viewShow = this.attributes.viewShow;
-            }
+            attributes.dataFilter = this.parameters['dataFilter'];
             this.$el.html( this.template(attributes) );
-
-            // Reset filters
-            this.dataFilter = {};
 
             // Initialize attributes
             this.$noResults = this.$('.content-project-list .no-results-filter');
             this.$wrapperData = this.$('.browse-list-projects');
-            // this.$formFilters = this.$('#form-events-filter');
-            this.$spinnerEvents = $('<div>').attr('id','spinner-load-posts');
 
-            // hide no results message 
-            if( this.collection.length )
-                this.$noResults.css('display', 'none');
+            this.pageOld = this.collection.state.currentPage;
+            this.$blockFiltersMenu = $('.wrapper-side-nav');
+
+            // set block filter
+            this.$blockFiltersMenu.each(function(index, el) {
+                var blockFilterMenu = new app.FilterData({
+                    el: el,
+                    collection: _this.collection,
+                    parameters: {
+                        'nameForm': '#form-filters-project',
+                        'callBackFilter': function (newDataFilter) {
+                            app.AppRouter.navigate( Route.route('proyecto.index', newDataFilter), {trigger: true, replace: true} );
+                            // _this.trigger('getdata', newDataFilter, true);
+                        },
+                        'dataFilter': _.extend({
+
+                        }, _this.parameters.dataFilter)
+                    }
+                });
+            });
+
         },
 
         /**
@@ -99,11 +121,18 @@ app || (app = {});
         /**
         * get reset data
         */
-        getFirstData: function (dataFilter) {
+        getFirstData: function (dataFilter, replace) {
 
-            _.extend(this.dataFilter, dataFilter);
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
 
-            this.collection.getFirstPage( {reset:true, data:this.dataFilter} );
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+
+            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
         },
 
@@ -112,9 +141,19 @@ app || (app = {});
         * @param Object projectModel Model instance
         */
         addOne: function (projectModel) {
-            var view = new app.ProjectItemView({
-                model: projectModel, 
-                attributes: (_.isObject(this.attributes) && this.attributes.viewShow !== undefined) ? {viewShow: this.attributes.viewShow} : {}
+
+            var nameViewClass = 'ProjectItemView';
+
+            if( this.parameters.dataFilter.v !== undefined ){
+
+                if( this.parameters.dataFilter.v == 'list'){
+                    nameViewClass = 'ProjectItemRosterView';
+                }
+            }
+
+            var view = new app[nameViewClass]({
+                model: projectModel,
+                parameters: { dataFilter: this.parameters.dataFilter }
             });
             this.$wrapperData.append( view.render().el );
         },
@@ -134,21 +173,18 @@ app || (app = {});
 
             this.$noResults.css('display', 'none');
 
-            if( target instanceof Backbone.Collection ){
-                this.$spinnerEvents.appendTo( this.$('.content-project-list') );
+            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
+                this.$spinnerProduct.appendTo( this.$el );
             }else{
-                this.$spinnerEvents.prependTo( this.$('.content-project-list') );
+                this.$spinnerProduct.prependTo( this.$el );
             }
-            window.Misc.setSpinner( this.$spinnerEvents );
+            window.Misc.setSpinner( this.$spinnerProduct );
         },
 
         /**
         * response of the server
         */
-        responseServer: function ( target, resp, opts ) {
-
-            if( !target.length )
-                this.$noResults.fadeIn('fast');
+        responseServer: function ( target, resp, opts ) { 
 
             window.Misc.removeSpinner({
                 'wrap': this.$el,
@@ -157,7 +193,7 @@ app || (app = {});
                     return function () {
                         $elSpinner.remove();
                     };
-                })(this.$spinnerEvents)
+                })(this.$spinnerProduct)
             });
         },
 
@@ -165,9 +201,6 @@ app || (app = {});
         * fires libraries js and functions
         */
         ready: function () {
-            // trigger libraries
-            // if( _.has($.fn, 'foundation') ){
-            // }
 
             // trigger functions
             if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
@@ -175,17 +208,6 @@ app || (app = {});
 
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
-        },
-
-        /**
-        * on filter events
-        */
-        onFilter: function (e) {
-            e.preventDefault();
-
-            var dataFilter = window.Misc.formToJson(this.$formFilters);
-
-            this.getFirstData( {reset:true, data:this.dataFilter} );
         },
 
         /**
@@ -205,7 +227,7 @@ app || (app = {});
                 if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
                 
                     this.collection.getNextPage({
-                        data: this.dataFilter,
+                        data: _.clone(this.parameters.dataFilter),
                         wait: true,
                         success: function (collection) {
                             _this.pageOld = collection.state.currentPage;

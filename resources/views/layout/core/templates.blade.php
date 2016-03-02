@@ -69,7 +69,7 @@
 			<ul class="info-basic-user">
 				<li>
 					<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="avatar-user">
-						<img src="<%= imagen_usuario %>" alt="<%- nombre_usuario %>" />
+						<img src="<%= imagen_usuario %>" alt="<%- nombre_usuario %>" onerror="if (this.src != '{{ config('tuproyecto.avatar_image') }}') this.src = '{{ config('tuproyecto.avatar_image') }}';"/>
 					</a>
 				</li>
 				<li>
@@ -82,65 +82,21 @@
 				</li>
 			</ul>
 		</div>
-		{{-- <div class="small-4 columns">
-			<a href="#" class="button tiny btn-add-friend">
-				Agragar a amigos
-			</a>
-		</div> --}}
 	</div>
 </script>
 
-{{-- Templates for project section --}}
-
-{{-- Templates for wall section --}}
-{{-- preview post wall --}}
-<script type="text/template" id="preview-post">
-	<a href="#" class="close content-close">×</a>
-	<div class="row collapse wall-description-site">
-		<% if( image && window.Misc.isUrl(window.Misc.trim(image)) ){ %>
-			<div class="large-5 columns">
-				<a href="<%- url %>" target="_blank" class="picture-site-post" title="<%- title %>">
-					<img src="<%- image %>" alt="<%- title %>">
-				</a>
-			</div>
-			<div class="large-7 columns">
-				<a href="<%- url %>" target="_blank" title="<%- title %>">
-					<h6 class="wall-namesite-post"><%- title %></h6>
-				</a>
-				<p><%- description %></p>
-				<a href="http://<%- author %>" class="domain-site-post" target="blank">
-					<%- author %>
-				</a>
-			</div>
-		<% }else{ %>
-			<div class="large-12 columns">
-				<a href="<%- url %>" target="_blank" title="">
-					<h6 class="wall-namesite-post"><%- title %></h6>
-				</a>
-				<p><%- description %></p>
-				<a href="http://<%- author %>" class="domain-site-post" target="blank">
-					<%- author %>
-				</a>
-			</div>
-		<% } %>
-	</div>
-</script>
-
-{{-- post wall template --}}
-<script type="text/template" id="wall-post-tpl">
-	@if (Auth::check())
+{{-- post Discussion template --}}
+<script type="text/template" id="discussion-item-tpl">
 	<% if(owner){ %>
-		<a href="#" class="close content-close wall-post-hide" title="Remover entrada">×</a>
+		<a href="#" class="close content-close discussion-post-hide" title="Remover Discusión">×</a>
 	<% } %>
-
-	{{-- wall main post box--}}
 	<div class="post-user-data-box">
 		<div class="row">
 			<div class="small-12 columns">
 				<ul class="post-user-card">
 					<li>
 						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>">
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
 						</a>
 					</li>
 					<li>
@@ -149,171 +105,133 @@
 								<span>
 									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 								</span>
-								<% if( _.isString(nickname_reference) && nickname_reference.length ){ %>
-									<span class="nickname-user-ref-post">
-										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_reference}) ) %>" title="<%- nombre_reference %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_reference) %></a>
-									</span>
-								<% } %>
+								<span class="text-xsm light-text">&bull;</span>
+								<span class="light-text"><%- window.moment([fecha_discusion].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
 							</li>
 							<li>
-								<span class="light-text"> <%- time_ago %></span>
-								{{-- <a href=""><i class="icon icon-add-friend"></i></a> --}}
+								{{-- post content box --}}
+								<div class="post-content-box">
+									<div class="row collapse">
+										<div class="small-12 columns">
+											<div class="text-description-post container-more"><%= texto_discucion %></div>
+										</div>
+									</div>
+								</div>
+							</li>
+							<li>
+								{{-- footer box --}}
+								<div class="post-footer-box">
+									<div>
+										<div class="row">
+											<div class="small-9 columns">
+												<ul class="post-social-shared comment-shared-list">
+													<li>
+														<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+													</li>
+												</ul>
+											</div>
+											<div class="small-3 columns">
+												<ul class="right footer-box-icons post-icons-list">
+													<li>
+														<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+															<i class="icon icon-like"></i>
+															<span class="data-count-likes"><%- contador_like %></span>
+														</a>
+													</li>
+													<li>
+														<a href="#" class="show-comment-field" title="Haz un comentario">
+															<i class="icon icon-comment"></i>
+															<span class="data-count-comments"><%= contador_comentarios_discucion %></span>
+														</a>
+													</li>
+												</ul>
+											</div>
+										</div>
+									</div>
+								</div>
+							</li>
+							<li>
+								{{-- Discussion comments box--}}
+								<div class="post-comments-box discussion-comments-box hidesoft">
+									@if( Auth::check() )
+										<div class="user-comment discussion-user-comment">
+											<div class="row">
+												<div class="small-12 columns">
+													<ul class="post-user-card">
+														<li>
+															<a href="{{ URL::route('usuario.nickname', Auth::user()->nickname_usuario) }}" class="picture-comment-post" title="{{ Auth::user()->getName() }}">
+																<img src="{{{ Auth::user()->imagen_usuario ? Auth::user()->imagen_usuario :  Config::get('tuproyecto.avatar_image') }}}" alt="{{{ Auth::user()->nickname_usuario }}}" class="rounded-img size35" />
+															</a>
+														</li>
+														<li>
+															<div class="comment-post-field textarea-post-discussion">
+																{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-discussion') ) !!}
+																	<div class="row collapse">
+																		<div class="small-10 columns">
+																			<textarea name="texto_comentario_discucion" placeholder="Escribe un comentario" rows="1" class="comment-discussion" required="required" autofocus></textarea>
+																		</div>
+																		<div class="small-2 columns">
+																			<button class="right button expand tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+																		</div>
+																	</div>
+																	<input type="hidden" name="codigo_discucion" value="<%- codigo_discucion %>">
+																{!! Form::close() !!}
+															</div>
+														</li>
+													</ul>
+												</div>
+											</div>
+										</div>
+									@endif
+
+									<section class="comments-discussion-list hidesoft">
+										{{-- Render user commnet--}}
+									</section>
+								</div>
 							</li>
 						</ul>
 					</li>
 				</ul>
 			</div>
 		</div>
-
 	</div>
-
-	{{-- post content box --}}
-	<div class="post-content-box">
-		<div class="row">
-			<div class="medium-12 columns">
-				<div class="text-description-post container-more"><%= texto_muro %></div>
-			</div>
-		</div>
-		<% if( metadatos_muro.success ){ %>
-			<div class="wall-description-site">
-				<div class="row">
-					<% if( metadatos_muro.image && window.Misc.isUrl(window.Misc.trim(metadatos_muro.image)) ){ %>
-						<div class="large-5 columns">
-							<a href="<%- metadatos_muro.url %>" target="_blank" class="picture-site-post" title="<%- metadatos_muro.title %>">
-								<img src="<%- metadatos_muro.image %>" alt="<%- metadatos_muro.title %>" >
-							</a>
-						</div>
-						<div class="large-7 columns">
-							<a href="<%= metadatos_muro.url %>" target="_blank" title="<%- metadatos_muro.title %>">
-								<h6 class="wall-namesite-post"><%- metadatos_muro.title %></h6>
-							</a>
-							<p><%- metadatos_muro.description %></p>
-							<a href="http://<%- metadatos_muro.author %>" class="domain-site-post" target="blank">
-								<%- metadatos_muro.author %>
-							</a>
-						</div>
-					<% }else{ %>
-						<div class="large-12 columns">
-							<a href="<%- metadatos_muro.url %>" target="_blank" title="">
-								<h6 class="wall-namesite-post"><%- metadatos_muro.title %></h6>
-							</a>
-							<p><%- metadatos_muro.description %></p>
-							<a href="http://<%- metadatos_muro.author %>" class="domain-site-post" target="blank">
-								<%- metadatos_muro.author %>
-							</a>
-						</div>
-					<% } %>
-				</div>
-			</div>
-		<% } %>
-	</div>
-
-	{{-- footer box --}}
-	<div class="post-footer-box">
-		<div>
-			<div class="row">
-				<div class="medium-9 columns">
-					<ul class="post-social-shared comment-shared-list">
-						<li>
-							<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-						</li>
-					</ul>
-				</div>
-				<div class="medium-3 columns">
-					<ul class="right footer-box-icons post-icons-list">
-						<li>
-							<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
-								<i class="icon icon-like"></i>
-								<span class="data-count-likes"><%- contador_like %></span>
-							</a>
-						</li>
-						<li>
-							<a href="#" class="show-comment-field" title="Haz un comentario">
-								<i class="icon icon-comment"></i>
-								<span class="data-count-comments"><%= contador_comentario %></span>
-							</a>
-						</li>
-					</ul>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	{{-- wall comments box--}}
-	<div class="post-comments-box hidesoft">
-
-		<div class="user-comment wall-user-comment">
-			<div class="row">
-				<div class="small-12 columns">
-
-					<ul class="post-user-card">
-						<li>
-							<a href="{{ URL::route('usuario.nickname', Auth::user()->nickname_usuario) }}" class="picture-comment-post" title="{{ Auth::user()->getName() }}">
-								<img src="{{{ Auth::user()->imagen_usuario ? Auth::user()->imagen_usuario :  Config::get('tuproyecto.avatar_image') }}}" alt="{{{ Auth::user()->nickname_usuario }}}" />
-							</a>
-						</li>
-						<li>
-							<div class="wrap-field-comment comment-post-field">
-								{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-post') ) !!}
-									<div class="row collapse">
-										<div class="large-10 columns">
-											<textarea name="texto_comentario" placeholder="Escribe un comentario" rows="1" class="wysiwyg-commentpost" required="required" autofocus></textarea>
-										</div>
-										<div class="large-2 columns">
-											<button class="right button-user-comment" type="submit">Comentar</button>
-										</div>
-									</div>
-									<input type="hidden" name="codigo_muro" value="<%- codigo_muro %>">
-								{!! Form::close() !!}
-							</div>
-						</li>
-					</ul>
-
-				</div>
-			</div>
-		</div>
-
-		<section class="comments-post-list hidesoft">
-
-			{{-- Render user commnet--}}
-
-		</section>
-
-	</div>
-	@endif
 </script>
 
-{{-- comment wall template --}}
-<script type="text/template" id="comment-post-tpl">
+{{-- comment Discussion template --}}
+<script type="text/template" id="comment-discussion-tpl">
 	<div class="row">
 		<div class="small-12 columns">
 			<ul class="post-user-card">
 				<li>
 					<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="" class="picture-comment-post">
-						<img src="<%- imagen_usuario ? imagen_usuario : window.Misc.dv().avatar %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>">
+						<img src="<%- imagen_usuario ? imagen_usuario : window.Misc.dv().avatar %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size35">
 					</a>
 				</li>
 				<li>
 					<ul class="post-user-data">
 						<li>
-							<span class="comment-content-post">
-								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="nickname-comment-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
-								<span>&middot; </span><%= texto_comentario %>
 							<span>
+								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="nickname-comment-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+							<span>
+							<span class="text-xsm light-text">&bull;</span>
+							<span class="light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
 						</li>
 						<li>
-							<ul class="social-box-icons comment-icons-list">
-								<li>
-									<span class="light-text"><%- time_ago %></span>
-								</li>
-								<li><span>&middot;</span></li>
+							<div class="comment-content-post">
+								<div class="text-description-comment container-more">
+									<%= texto_comentario %>
+								</div>
+							</div>
+						</li>
+						<li>
+							<ul class="comment-icons-list">
 								<li>
 									<a href="#" class="TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 										<i class="icon icon-like"></i>
 										<span class="data-count-likes"><%- contador_like %></span>
 									</a>
 								</li>
-								<li><span>&middot;</span></li>
+								<li><span class="text-xsm light-text">&bull;</span></li>
 								<li>
 									<span><a href="#" class="show-user-likes">A quién le gusta esto.</a></span>
 								</li>
@@ -326,197 +244,431 @@
 	</div>
 </script>
 
-<script type="text/template" id="wall-post-confirm-hide-tpl">
-	<p>{{ Lang::get('wall.hide.confirm') }}</p>
-</script>
-
-{{-- form request mentoring --}}
-<script type="text/template" id="request-mentoring-tpl">
-	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-request-mentoring')) !!}
-		<div class="row">
-			<p>{{ Lang::get('mentoring.request.view') }}
-				<% if( !_.isUndefined(type) && !_.isNull(type) ){ %>
-					<strong><%= nombre_proyecto %> </strong>
-				<% } %>
-			</p>
-			<% if( _.isUndefined(type) || _.isNull(type) ){ %>
-				<div class="small-12 medium-8 medium-centered columns">
-					<select name="codigo_proyecto" class="chosen-select" data-chosenopts="{'url':'{{ URL::route('mentoria.proyectos.proyecto') }}','type':'setitems','data':{'codigo_usuario':'<%- codigo_usuario %>'} }" data-placeholder="Proyectos" required>
-						<option value=""></option>
-					</select>
+@if (Auth::check())
+	{{-- Templates for wall section --}}
+	{{-- preview post wall --}}
+	<script type="text/template" id="preview-post">
+		<a href="#" class="close content-close">×</a>
+		<div class="row collapse wall-description-site">
+			<% if( image && window.Misc.isUrl(window.Misc.trim(image)) ){ %>
+				<div class="large-5 columns">
+					<a href="<%- url %>" target="_blank" class="picture-site-post" title="<%- title %>">
+						<img src="<%- image %>" alt="<%- title %>">
+					</a>
+				</div>
+				<div class="large-7 columns">
+					<a href="<%- url %>" target="_blank" title="<%- title %>">
+						<h6 class="wall-namesite-post"><%- title %></h6>
+					</a>
+					<p><%- description %></p>
+					<a href="http://<%- author %>" class="domain-site-post" target="blank">
+						<%- author %>
+					</a>
+				</div>
+			<% }else{ %>
+				<div class="large-12 columns">
+					<a href="<%- url %>" target="_blank" title="">
+						<h6 class="wall-namesite-post"><%- title %></h6>
+					</a>
+					<p><%- description %></p>
+					<a href="http://<%- author %>" class="domain-site-post" target="blank">
+						<%- author %>
+					</a>
 				</div>
 			<% } %>
 		</div>
-		<div class="row ">
-			<p>{{ Lang::get('mentoring.request.view.body') }}</p>
-			<div class="small-12 medium-8 medium-centered columns">
-				<textarea name="descripcion_solicitud_mentoria" rows="3" required></textarea>
-			</div>
-		</div>
-		<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
-		<% if( !_.isUndefined(type) && !_.isNull(type) ){ %>
-			<input type="hidden" name="codigo_proyecto" value="<%= codigo_proyecto %>" />
+	</script>
+
+	{{-- post wall template --}}
+	<script type="text/template" id="wall-post-tpl">
+		@if (Auth::check())
+		<% if(owner){ %>
+			<a href="#" class="close content-close wall-post-hide" title="Remover entrada">×</a>
 		<% } %>
-		<div class="row">
-			<div class="small-12 medium-8 medium-centered columns">
-				{!! Form::submit('Invitar', array('class' => 'button tiny sky-blue btn-shadow radius expand')) !!}
-			</div>
-		</div>
-	{!! Form::close() !!}
-</script>
 
-{{-- form event create --}}
-<script type="text/template" id="create-calendar-event-tpl">
-	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-calendar-event') ) !!}
-		<div class="row">
-			<div class="small-12 columns">
-				<label>Tipo</label>
-				<select name="codigo_tipo_evento" class="chosen-select-deselect choice-filter-events type-event-calendar" required data-placeholder="Tipo evento">
-					<option value=""></option>
-					@foreach( App\TipoEvento::getTypes('user') as $key => $value)
-						<option value="{{ $key }}" <%- codigo_tipo_evento == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
-					@endforeach
-				</select>
+		{{-- wall main post box--}}
+		<div class="post-user-data-box">
+			<div class="row">
+				<div class="small-12 columns">
+					<ul class="post-user-card">
+						<li>
+							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>">
+							</a>
+						</li>
+						<li>
+							<ul class="post-user-data">
+								<li>
+									<span>
+										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+									</span>
+									<% if( _.isString(nickname_reference) && nickname_reference.length ){ %>
+										<span class="nickname-user-ref-post">
+											<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_reference}) ) %>" title="<%- nombre_reference %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_reference) %></a>
+										</span>
+									<% } %>
+								</li>
+								<li>
+									<span class="light-text"> <%- time_ago %></span>
+									{{-- <a href=""><i class="icon icon-add-friend"></i></a> --}}
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</div>
 			</div>
-		</div>
-		<div class="row">
-			<div class="small-6 columns">
-				<label for="start-event">Fecha Inicio</label>
-				<input type="text" name="fecha_inicio" id="start-event" value="<%- start %>" class="datetimepk" required>
-			</div>
-			<div class="small-6 columns">
-				<label for="end-event">Fecha Fin</label>
-				<input type="text" name="fecha_fin" id="end-event" value="<%- end %>" class="datetimepk" required>
-			</div>
-		</div>
-		<div class="row">
-			<div class="small-6 columns">
-				<label>Ciudad</label>
-				<select name="codigo_ciudad" class="chosen-select-deselect" required data-placeholder="Seleccione una ciudad">
-					<option value=""></option>
-					@foreach( App\Ciudad::getCitiesList() as $key => $value)
-						<option value="{{ $key }}" <%- codigo_ciudad == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
-					@endforeach
-				</select>
-			</div>
-			<div class="small-6 columns">
-				<label>Lugar</label>
-				<input type="text" name="lugar_evento" value="<%- lugar_evento %>" placeholder="">
-			</div>
-		</div>
-		<div class="row can-readonly-field">
-			<div class="small-12 columns">
-				<label>Titulo del evento</label>
-				<input type="text" name="nombre_evento" area-default="{{ Lang::get('event.mentoring.name.event') }}" value="<%- nombre_evento %>" placeholder="" autofocus required <%- window._tp.typeEvent['mentoring'] == codigo_tipo_evento ? 'readonly':''%> data-abide-validator="maxLength" data-maxlen="80">
-			</div>
-		</div>
-		<div class="row can-readonly-field">
-			<div class="small-12 columns">
-				<label>Descripción</label>
-				<textarea name="descripcion_evento" area-default="{{ Lang::get('event.mentoring.description.event') }}" rows="2" required <%- window._tp.typeEvent['mentoring'] == codigo_tipo_evento ? 'readonly':''%> data-abide-validator="maxWords" data-maxlen="80"><%- descripcion_evento %></textarea>
-			</div>
-		</div>
-		<div class="row">
-			<div class="small-12 medium-3 medium-offset-6 columns">
-				<% if(!_.isUndefined(typeof(codigo_evento)) && !_.isNull(codigo_evento)) { %>
-					<input class="button tiny expand inst-bgcolor inst-color on-remove-event" value="Eliminar">
-				<% }%>
-			</div>
-			<div class="small-12 medium-3 columns">
-				<input class="button tiny expand inst-bgcolor inst-color" value="<%- (_.isUndefined(typeof(codigo_evento)) || _.isNull(codigo_evento)) ? 'Crear': 'Editar' %>" type="submit">
-			</div>
-		</div>
-	{!! Form::close() !!}
-</script>
 
-{{-- modal confirm event mentoring --}}
-<script type="text/template" id="confirm-mentoring-schedule-tpl">
-	<div class="content-confirm-mentoring">
-		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-confirm-mentoring') ) !!}
-				<div class="row">
-					<div class="small-12 columns">
-						<ul class="no-bullet">
-							<li><%- start +' - '+ end %></li>
-							<li><h6 class="inst-color-invert"><%- nombre_evento %></h6></li>
-						</ul>
-					</div>
+		</div>
+
+		{{-- post content box --}}
+		<div class="post-content-box">
+			<div class="row">
+				<div class="medium-12 columns">
+					<div class="text-description-post container-more"><%= texto_muro %></div>
 				</div>
-				<div class="row">
-					<div class="small-12 columns">
-						<p><%- descripcion_mentoria %></p>
-					</div>
-				</div>
-				<div class="row">
-					<div class="small-12 columns">
-						<p><%- lugar_evento %></p>
-					</div>
-				</div>
-				<div class="row">
-					<div class="small-12 columns">
-						<label for="">Objetivos</label>
-						<ul class="targets-schedule-mentoring list-data-aside">
-							<% _.each(objetivos_mentoria, function (target) { %>
-							<li><%- target.texto_tag %></li>
-							<% }); %>
-						</ul>
-					</div>
-				</div>
-				<% if( owner ) { %>
-				<div class="row">
-					<div class="small-12 columns">
-						<label for="">Lugar de la mentoría</label>
-						<input type="text" required name="lugar_evento" placeholder="Lugar..." value="<%- lugar_evento %>" >
-					</div>
-				</div>
-				<% } %>
-				<div class="row">
-					<% if(stateEvent == 'confirm'){ %>
-						<% if( owner ) { %>
-							<div class="row">
-								<div class="small-12 medium-3 medium-offset-6 columns">
-									<a href="#" id="cancel-mentoring" class="button tiny expand inst-bgcolor inst-color">Cancelar</a>
-								</div>
-								<div class="small-12 medium-3 columns">
-									{!! Form::submit('Confirmar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
-								</div>
+			</div>
+			<% if( metadatos_muro.success ){ %>
+				<div class="wall-description-site">
+					<div class="row">
+						<% if( metadatos_muro.image && window.Misc.isUrl(window.Misc.trim(metadatos_muro.image)) ){ %>
+							<div class="large-5 columns">
+								<a href="<%- metadatos_muro.url %>" target="_blank" class="picture-site-post" title="<%- metadatos_muro.title %>">
+									<img src="<%- metadatos_muro.image %>" alt="<%- metadatos_muro.title %>" >
+								</a>
+							</div>
+							<div class="large-7 columns">
+								<a href="<%= metadatos_muro.url %>" target="_blank" title="<%- metadatos_muro.title %>">
+									<h6 class="wall-namesite-post"><%- metadatos_muro.title %></h6>
+								</a>
+								<p><%- metadatos_muro.description %></p>
+								<a href="http://<%- metadatos_muro.author %>" class="domain-site-post" target="blank">
+									<%- metadatos_muro.author %>
+								</a>
 							</div>
 						<% }else{ %>
+							<div class="large-12 columns">
+								<a href="<%- metadatos_muro.url %>" target="_blank" title="">
+									<h6 class="wall-namesite-post"><%- metadatos_muro.title %></h6>
+								</a>
+								<p><%- metadatos_muro.description %></p>
+								<a href="http://<%- metadatos_muro.author %>" class="domain-site-post" target="blank">
+									<%- metadatos_muro.author %>
+								</a>
+							</div>
+						<% } %>
+					</div>
+				</div>
+			<% } %>
+		</div>
+
+		{{-- footer box --}}
+		<div class="post-footer-box">
+			<div>
+				<div class="row">
+					<div class="medium-9 columns">
+						<ul class="post-social-shared comment-shared-list">
+							<li>
+								<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+							</li>
+						</ul>
+					</div>
+					<div class="medium-3 columns">
+						<ul class="right footer-box-icons post-icons-list">
+							<li>
+								<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+									<i class="icon icon-like"></i>
+									<span class="data-count-likes"><%- contador_like %></span>
+								</a>
+							</li>
+							<li>
+								<a href="#" class="show-comment-field" title="Haz un comentario">
+									<i class="icon icon-comment"></i>
+									<span class="data-count-comments"><%= contador_comentario %></span>
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		{{-- wall comments box--}}
+		<div class="post-comments-box hidesoft">
+
+			<div class="user-comment wall-user-comment">
+				<div class="row">
+					<div class="small-12 columns">
+
+						<ul class="post-user-card">
+							<li>
+								<a href="{{ URL::route('usuario.nickname', Auth::user()->nickname_usuario) }}" class="picture-comment-post" title="{{ Auth::user()->getName() }}">
+									<img src="{{{ Auth::user()->imagen_usuario ? Auth::user()->imagen_usuario :  Config::get('tuproyecto.avatar_image') }}}" alt="{{{ Auth::user()->nickname_usuario }}}" />
+								</a>
+							</li>
+							<li>
+								<div class="wrap-field-comment comment-post-field">
+									{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-post') ) !!}
+										<div class="row collapse">
+											<div class="large-10 columns">
+												<textarea name="texto_comentario" placeholder="Escribe un comentario" rows="1" class="wysiwyg-commentpost" required="required" autofocus></textarea>
+											</div>
+											<div class="large-2 columns">
+												<button class="right button-user-comment" type="submit">Comentar</button>
+											</div>
+										</div>
+										<input type="hidden" name="codigo_muro" value="<%- codigo_muro %>">
+									{!! Form::close() !!}
+								</div>
+							</li>
+						</ul>
+
+					</div>
+				</div>
+			</div>
+
+			<section class="comments-post-list hidesoft">
+
+				{{-- Render user commnet--}}
+
+			</section>
+
+		</div>
+		@endif
+	</script>
+
+	{{-- comment wall template --}}
+	<script type="text/template" id="comment-post-tpl">
+		<div class="row">
+			<div class="small-12 columns">
+				<ul class="post-user-card">
+					<li>
+						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="" class="picture-comment-post">
+							<img src="<%- imagen_usuario ? imagen_usuario : window.Misc.dv().avatar %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>">
+						</a>
+					</li>
+					<li>
+						<ul class="post-user-data">
+							<li>
+								<span class="comment-content-post">
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="nickname-comment-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+									<span>&middot; </span><%= texto_comentario %>
+								<span>
+							</li>
+							<li>
+								<ul class="social-box-icons comment-icons-list">
+									<li>
+										<span class="light-text"><%- time_ago %></span>
+									</li>
+									<li><span>&middot;</span></li>
+									<li>
+										<a href="#" class="TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+											<i class="icon icon-like"></i>
+											<span class="data-count-likes"><%- contador_like %></span>
+										</a>
+									</li>
+									<li><span>&middot;</span></li>
+									<li>
+										<span><a href="#" class="show-user-likes">A quién le gusta esto.</a></span>
+									</li>
+								</ul>
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</script>
+
+	<script type="text/template" id="wall-post-confirm-hide-tpl">
+		<p>{{ Lang::get('wall.hide.confirm') }}</p>
+	</script>
+
+	{{-- form request mentoring --}}
+	<script type="text/template" id="request-mentoring-tpl">
+		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-request-mentoring')) !!}
+			<div class="row">
+				<p>{{ Lang::get('mentoring.request.view') }}
+					<% if( !_.isUndefined(type) && !_.isNull(type) ){ %>
+						<strong><%= nombre_proyecto %> </strong>
+					<% } %>
+				</p>
+				<% if( _.isUndefined(type) || _.isNull(type) ){ %>
+					<div class="small-12 medium-8 medium-centered columns">
+						<select name="codigo_proyecto" class="chosen-select" data-chosenopts="{'url':'{{ URL::route('mentoria.proyectos.proyecto') }}','type':'setitems','data':{'codigo_usuario':'<%- codigo_usuario %>'} }" data-placeholder="Proyectos" required>
+							<option value=""></option>
+						</select>
+					</div>
+				<% } %>
+			</div>
+			<div class="row ">
+				<p>{{ Lang::get('mentoring.request.view.body') }}</p>
+				<div class="small-12 medium-8 medium-centered columns">
+					<textarea name="descripcion_solicitud_mentoria" rows="3" required></textarea>
+				</div>
+			</div>
+			<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
+			<% if( !_.isUndefined(type) && !_.isNull(type) ){ %>
+				<input type="hidden" name="codigo_proyecto" value="<%= codigo_proyecto %>" />
+			<% } %>
+			<div class="row">
+				<div class="small-12 medium-8 medium-centered columns">
+					{!! Form::submit('Invitar', array('class' => 'button tiny sky-blue btn-shadow radius expand')) !!}
+				</div>
+			</div>
+		{!! Form::close() !!}
+	</script>
+
+	{{-- form event create --}}
+	<script type="text/template" id="create-calendar-event-tpl">
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-calendar-event') ) !!}
+			<div class="row">
+				<div class="small-12 columns">
+					<label>Tipo</label>
+					<select name="codigo_tipo_evento" class="chosen-select-deselect choice-filter-events type-event-calendar" required data-placeholder="Tipo evento">
+						<option value=""></option>
+						@foreach( App\TipoEvento::getTypes('user') as $key => $value)
+							<option value="{{ $key }}" <%- codigo_tipo_evento == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+						@endforeach
+					</select>
+				</div>
+			</div>
+			<div class="row">
+				<div class="small-6 columns">
+					<label for="start-event">Fecha Inicio</label>
+					<input type="text" name="fecha_inicio" id="start-event" value="<%- start %>" class="datetimepk" required>
+				</div>
+				<div class="small-6 columns">
+					<label for="end-event">Fecha Fin</label>
+					<input type="text" name="fecha_fin" id="end-event" value="<%- end %>" class="datetimepk" required>
+				</div>
+			</div>
+			<div class="row">
+				<div class="small-6 columns">
+					<label>Ciudad</label>
+					<select name="codigo_ciudad" class="chosen-select-deselect" required data-placeholder="Seleccione una ciudad">
+						<option value=""></option>
+						@foreach( App\Ciudad::getCitiesList() as $key => $value)
+							<option value="{{ $key }}" <%- codigo_ciudad == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+						@endforeach
+					</select>
+				</div>
+				<div class="small-6 columns">
+					<label>Lugar</label>
+					<input type="text" name="lugar_evento" value="<%- lugar_evento %>" placeholder="">
+				</div>
+			</div>
+			<div class="row can-readonly-field">
+				<div class="small-12 columns">
+					<label>Titulo del evento</label>
+					<input type="text" name="nombre_evento" area-default="{{ Lang::get('event.mentoring.name.event') }}" value="<%- nombre_evento %>" placeholder="" autofocus required <%- window._tp.typeEvent['mentoring'] == codigo_tipo_evento ? 'readonly':''%> data-abide-validator="maxLength" data-maxlen="80">
+				</div>
+			</div>
+			<div class="row can-readonly-field">
+				<div class="small-12 columns">
+					<label>Descripción</label>
+					<textarea name="descripcion_evento" area-default="{{ Lang::get('event.mentoring.description.event') }}" rows="2" required <%- window._tp.typeEvent['mentoring'] == codigo_tipo_evento ? 'readonly':''%> data-abide-validator="maxWords" data-maxlen="80"><%- descripcion_evento %></textarea>
+				</div>
+			</div>
+			<div class="row">
+				<div class="small-12 medium-3 medium-offset-6 columns">
+					<% if(!_.isUndefined(typeof(codigo_evento)) && !_.isNull(codigo_evento)) { %>
+						<input class="button tiny expand inst-bgcolor inst-color on-remove-event" value="Eliminar">
+					<% }%>
+				</div>
+				<div class="small-12 medium-3 columns">
+					<input class="button tiny expand inst-bgcolor inst-color" value="<%- (_.isUndefined(typeof(codigo_evento)) || _.isNull(codigo_evento)) ? 'Crear': 'Editar' %>" type="submit">
+				</div>
+			</div>
+		{!! Form::close() !!}
+	</script>
+
+	{{-- modal confirm event mentoring --}}
+	<script type="text/template" id="confirm-mentoring-schedule-tpl">
+		<div class="content-confirm-mentoring">
+			{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-confirm-mentoring') ) !!}
+					<div class="row">
+						<div class="small-12 columns">
+							<ul class="no-bullet">
+								<li><%- start +' - '+ end %></li>
+								<li><h6 class="inst-color-invert"><%- nombre_evento %></h6></li>
+							</ul>
+						</div>
+					</div>
+					<div class="row">
+						<div class="small-12 columns">
+							<p><%- descripcion_mentoria %></p>
+						</div>
+					</div>
+					<div class="row">
+						<div class="small-12 columns">
+							<p><%- lugar_evento %></p>
+						</div>
+					</div>
+					<div class="row">
+						<div class="small-12 columns">
+							<label for="">Objetivos</label>
+							<ul class="targets-schedule-mentoring list-data-aside">
+								<% _.each(objetivos_mentoria, function (target) { %>
+								<li><%- target.texto_tag %></li>
+								<% }); %>
+							</ul>
+						</div>
+					</div>
+					<% if( owner ) { %>
+					<div class="row">
+						<div class="small-12 columns">
+							<label for="">Lugar de la mentoría</label>
+							<input type="text" required name="lugar_evento" placeholder="Lugar..." value="<%- lugar_evento %>" >
+						</div>
+					</div>
+					<% } %>
+					<div class="row">
+						<% if(stateEvent == 'confirm'){ %>
+							<% if( owner ) { %>
+								<div class="row">
+									<div class="small-12 medium-3 medium-offset-6 columns">
+										<a href="#" id="cancel-mentoring" class="button tiny expand inst-bgcolor inst-color">Cancelar</a>
+									</div>
+									<div class="small-12 medium-3 columns">
+										{!! Form::submit('Confirmar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
+									</div>
+								</div>
+							<% }else{ %>
+								<div class="small-12 columns">
+									<div data-alert class="notice-box-tp text-center warning">
+										<span>
+											!Pendiente por confirmar mentoría!
+										</span>
+										<i class="icon-alert"></i>
+									</div>
+								</div>
+							<% } %>
+						<% }else if(stateEvent== 'available'){%>
 							<div class="small-12 columns">
-								<div data-alert class="notice-box-tp text-center warning">
+								<div data-alert class="notice-box-tp text-center secondary">
 									<span>
-										!Pendiente por confirmar mentoría!
+										!Pendiente para solicitud de mentoría!
+									</span>
+									<i class="icon-alert"></i>
+								</div>
+							</div>
+						<% }else if(stateEvent == 'confirmed'){%>
+							<div class="small-12 columns">
+								<div data-alert class="notice-box-tp text-center success">
+									<span>
+										!La mentoría ya fue confirmada!
 									</span>
 									<i class="icon-alert"></i>
 								</div>
 							</div>
 						<% } %>
-					<% }else if(stateEvent== 'available'){%>
-						<div class="small-12 columns">
-							<div data-alert class="notice-box-tp text-center secondary">
-								<span>
-									!Pendiente para solicitud de mentoría!
-								</span>
-								<i class="icon-alert"></i>
-							</div>
-						</div>
-					<% }else if(stateEvent == 'confirmed'){%>
-						<div class="small-12 columns">
-							<div data-alert class="notice-box-tp text-center success">
-								<span>
-									!La mentoría ya fue confirmada!
-								</span>
-								<i class="icon-alert"></i>
-							</div>
-						</div>
-					<% } %>
-				</div>
-		{!! Form::close() !!}
-	</div>
-</script>
+					</div>
+			{!! Form::close() !!}
+		</div>
+	</script>
 
-{{-- section Buttons Friendship --}}
-<script type="text/template" id="buttons-friendly-user-tpl">
-	@if (Auth::check())
+	{{-- section Buttons Friendship --}}
+	<script type="text/template" id="buttons-friendly-user-tpl">
 		<% if( owner ){ %>
 			<% if( !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
 				<% if(state_friendship == 'friend'){ %>
@@ -594,12 +746,30 @@
 				<% }%>
 			<% } %>
 		<% } %>
-	@endif
-</script>
+	</script>
 
-{{-- section Buttons Marketplace --}}
-<script type="text/template" id="buttons-marketplace-product-tpl">
-	@if (Auth::check())
+	{{-- form message contact --}}
+	<script type="text/template" id="user-message-contact-tpl">
+		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-message-contact')) !!}
+			<div class="row">
+				<div class="columns small-2">
+					<p>Mensaje</p>
+				</div>
+				<div class="columns small-10">
+					<textarea name="texto_discucion" id="texto_discucion" rows="3" required></textarea>
+				</div>
+			</div>
+			<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
+			<div class="row">
+				<div class="columns tablet-5  tablet-centered">
+					{!! Form::submit('Enviar', array('class' => 'button tiny sky-blue btn-shadow radius expand')) !!}
+				</div>
+			</div>
+		{!! Form::close() !!}
+	</script>
+
+	{{-- section Buttons Marketplace --}}
+	<script type="text/template" id="buttons-marketplace-product-tpl">
 		<% if( owner ){ %>
 			<% if( !_.isUndefined(state_product) && !_.isNull(state_product) ){ %>
 				<% if(state_product == 'review'){ %>
@@ -723,91 +893,106 @@
 				<% }%>
 			<% } %>
 		<% } %>
-	@endif
-</script>
+	</script>
 
 
-{{-- section Buttons Marketplace Purchases --}}
-<script type="text/template" id="buttons-purchases-tpl">
-	<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
-		<% if(state_purchase == 'pending'){ %>
-			<li>
-				<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">
-					 Completar compra
-				</a>
-				<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
-					<li>
-						<a href="<%- window.Misc.urlFull(Route.route('marketplace.compras.shipping.edit', {'shipping': codigo_compra})) %>">Completar compra</a>
+	{{-- section Buttons Marketplace Purchases --}}
+	<script type="text/template" id="buttons-purchases-tpl">
+		<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
+			<% if(state_purchase == 'pending'){ %>
+				<li>
+					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">
+						 Completar compra
+					</a>
+					<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+						<li>
+							<a href="<%- window.Misc.urlFull(Route.route('marketplace.compras.shipping.edit', {'shipping': codigo_compra})) %>">Completar compra</a>
+						</li>
+						<li> <a href="#" class="cancel-purchase">Cancelar compra</a></li>
+					</ul>
+				</li>
+			<% }else if(state_purchase == 'confirm'){ %>
+				<li>
+					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">
+						 Confirmar compra
+					</a>
+					<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+						<li><a href="#" class="confirm-purchase">Compra realizada</a></li>
+						<li> <a href="#" class="cancel-purchase">Cancelar compra</a></li>
+					</ul>
+				</li>
+			<% }else if(!evaluation_purchase) { %>
+				<li>
+					<a href="#" class="button xsmall sky-blue radius btn-shadow btn-lowerc evaluation-purchase">Calificar</a>
+				</li>
+			<% }%>
+		<% } %>
+	</script>
+
+	{{-- section Buttons Marketplace Sales --}}
+	<script type="text/template" id="buttons-sales-tpl">
+		<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
+			<% if(state_purchase == 'confirm'){ %>
+				<li>
+					<a class="button small sky-blue radius btn-bold btn-shadow btn-lowerc" data-dropdown="drop-opts-sale-<%- id %>" aria-controls="drop-opts-sale-<%- id %>" data-options="is_hover:true;">
+						 Confirmar Venta
+					</a>
+					<ul id="drop-opts-sale-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+
+						<li><a href="#" class="confirm-sale">Ya entregue el producto</a></li>
+						<li> <a href="#" class="cancel-sale">Cancelar Venta</a></li>
+					</ul>
+				</li>
+			<% }else if(!evaluation_purchase) { %>
+				<li>
+					<a href="#" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc evaluation-sales">Calificar</a>
+				</li>
+			<% }%>
+		<% } %>
+	</script>
+
+	{{-- section Buttons Privacy --}}
+	<script type="text/template" id="buttons-privacy-project-tpl">
+		<li>
+			<a class="action-state-drop text-mdi lighter-text" data-dropdown="drop-opts-privacy-<%- url_proyecto %>" aria-controls="drop-opts-privacy-<%- url_proyecto %>">
+				<i class="<%- icono_privacidad_contenido %> mdi-21 icon-drop icon-left"></i>
+				<span><%- nombre_privacidad_contenido %></span>
+				<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
+			</a>
+			<ul id="drop-opts-privacy-<%- url_proyecto %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+				@foreach( App\PrivacidadContenido::getPrivacyContent() as $privacy)
+					<li class="<%- codigo_privacidad_contenido == '{{ $privacy->codigo_privacidad_contenido }}' ? 'active' : '' %>" >
+						<li>
+							<a href="#" class="edit-privacy" id="{{ $privacy->codigo_privacidad_contenido}}" title="{{ $privacy->nombre_privacidad_contenido }}">{{ $privacy->nombre_privacidad_contenido }}
+								<ul>
+									<li><i class="{{ $privacy->icono_privacidad_contenido }} mdi-21 icon-drop icon-right"></i></li>
+									<li>{{ $privacy->descripcion_privacidad_contenido }} </li>
+								</ul>
+							</a>
+						</li>
 					</li>
-					<li> <a href="#" class="cancel-purchase">Cancelar compra</a></li>
-				</ul>
-			</li>
-		<% }else if(state_purchase == 'confirm'){ %>
-			<li>
-				<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">
-					 Confirmar compra
-				</a>
-				<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
-					<li><a href="#" class="confirm-purchase">Compra realizada</a></li>
-					<li> <a href="#" class="cancel-purchase">Cancelar compra</a></li>
-				</ul>
-			</li>
-		<% }else if(!evaluation_purchase) { %>
-			<li>
-				<a href="#" class="button xsmall sky-blue radius btn-shadow btn-lowerc evaluation-purchase">Calificar</a>
-			</li>
-		<% }%>
-	<% } %>
-</script>
+				@endforeach
+			</ul>
+		</li>
+	</script>
 
-{{-- section Buttons Marketplace Sales --}}
-<script type="text/template" id="buttons-sales-tpl">
-	<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
-		<% if(state_purchase == 'confirm'){ %>
-			<li>
-				<a class="button small sky-blue radius btn-bold btn-shadow btn-lowerc" data-dropdown="drop-opts-sale-<%- id %>" aria-controls="drop-opts-sale-<%- id %>" data-options="is_hover:true;">
-					 Confirmar Venta
-				</a>
-				<ul id="drop-opts-sale-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+	<script type="text/template" id="discussion-confirm-hide-tpl">
+		<p>{{ Lang::get('marketplace.remove.entry.confirm') }}</p>
+	</script>
 
-					<li><a href="#" class="confirm-sale">Ya entregue el producto</a></li>
-					<li> <a href="#" class="cancel-sale">Cancelar Venta</a></li>
-				</ul>
-			</li>
-		<% }else if(!evaluation_purchase) { %>
-			<li>
-				<a href="#" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc evaluation-sales">Calificar</a>
-			</li>
-		<% }%>
-	<% } %>
-</script>
 
-{{-- form message contact --}}
-<script type="text/template" id="user-message-contact-tpl">
-	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-message-contact')) !!}
-		<div class="row">
-			<div class="columns small-2">
-				<p>Mensaje</p>
-			</div>
-			<div class="columns small-10">
-				<textarea name="texto_discucion" id="texto_discucion" rows="3" required></textarea>
-			</div>
-		</div>
-		<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
-		<div class="row">
-			<div class="columns tablet-5  tablet-centered">
-				{!! Form::submit('Enviar', array('class' => 'button tiny sky-blue btn-shadow radius expand')) !!}
-			</div>
-		</div>
-	{!! Form::close() !!}
-</script>
+	{{-- section Confirm Remove Event --}}
+	<script type="text/template" id="event-confirm-remove-tpl">
+		<p>{{ Lang::get('event.remove.event.confirm') }}</p>
+	</script>
 
-{{-- section Confirm Remove Event --}}
-<script type="text/template" id="event-confirm-remove-tpl">
-	<p>{{ Lang::get('event.remove.event.confirm') }}</p>
-</script>
+	{{-- section Confirm Remove Mentoring --}}
+	<script type="text/template" id="mentoring-confirm-remove-tpl">
+		<p>{{ Lang::get('mentoring.remove.mentoring.confirm') }}</p>
+	</script>
 
-{{-- section Confirm Remove Mentoring --}}
-<script type="text/template" id="mentoring-confirm-remove-tpl">
-	<p>{{ Lang::get('mentoring.remove.mentoring.confirm') }}</p>
-</script>
+	{{-- Confirm remove user contact --}}
+	<script type="text/template" id="user-confirm-contact-tpl">
+		<p>{{ Lang::get('user.contact.remove.confirm') }}</p>
+	</script>
+@endif

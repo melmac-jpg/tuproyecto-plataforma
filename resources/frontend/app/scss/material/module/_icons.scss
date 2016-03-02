@@ -156,7 +156,7 @@ $material-transition-icon-delay: 0s !default;
   > i {
     vertical-align: top;
   }
-  
+
   // colors custom
   @if $colors-custom == true {
     &.success{
@@ -191,10 +191,25 @@ $material-transition-icon-delay: 0s !default;
       color: $white;
       background-color: $base;
     }
+    &.gray-base {
+      color: $white;
+      background-color: $gray-base;
+    }
+    &.gray-light {
+      color: $white;
+      background-color: $gray-light;
+    }
+    &.gray-dark {
+      color: $white;
+      background-color: $gray-dark;
+    }
   }
-  
+
   // sizes custom circle
   @if $sizes-custom == true {
+  	&.xtiny {
+      padding: rem-calc(2);
+    }
     &.tiny {
       padding: rem-calc(4);
     }
@@ -213,7 +228,7 @@ $material-transition-icon-delay: 0s !default;
     &.xlarge {
       padding: rem-calc(15);
     }
-    
+
     &.icon-12 { font-size: rem-calc(12); }
     &.icon-14 { font-size: rem-calc(14); }
     &.icon-18 { font-size: rem-calc(18); }
@@ -227,7 +242,7 @@ $material-transition-icon-delay: 0s !default;
 
   // vertical position for icons
   &.vtop {
-    vertical-align: top; 
+    vertical-align: top;
   }
   &.vcenter {
     vertical-align: middle;
@@ -271,7 +286,7 @@ $material-transition-icon-delay: 0s !default;
 		$font-size: rem-calc(20),
 		$padding: rem-calc(6)
 	);
-  
+
   margin: 0;
 }
 
@@ -343,6 +358,18 @@ $material-transition-icon-delay: 0s !default;
   &.gray {
   	color: $jumbo;
   	border-color: $jumbo;
+  }
+  &.gray-base {
+    color: $gray-base;
+    border-color: $gray-base;
+  }
+  &.gray-light {
+    color: $gray-light;
+    border-color: $gray-light;
+  }
+  &.gray-dark {
+    color: $gray-dark;
+    border-color: $gray-dark;
   }
 }
 

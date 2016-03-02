@@ -13,7 +13,7 @@ app || (app = {});
 
         el: '#project-content',
         events: {
-            //
+            'click .edit-field': 'onOpenEditForm' 
         },
         parameters: {
             'viewProfile': null
@@ -36,7 +36,10 @@ app || (app = {});
                 'name-project': {'nameView': 'projectEditName', 'nameClassView': 'ProjectEditName', 'renderTo': '#drop-edit-form'},
                 'location-project': {'nameView': 'projectEditLocation', 'nameClassView': 'ProjectEditLocation', 'renderTo': '#drop-edit-form'},
                 'tags': {'nameView': 'projectEditTag', 'nameClassView': 'ProjectEditTag', 'renderTo': '#project-tag-container .field-editing'},
-                'video-project': {'nameView': 'projectEditVideo', 'nameClassView': 'ProjectEditVideo', 'renderTo': '#drop-edit-form-alt'}
+                'video-project': {'nameView': 'projectEditVideo', 'nameClassView': 'ProjectEditVideo', 'renderTo': '#drop-edit-form-alt'},
+                'socials': {'nameView': 'projectEditSocials', 'nameClassView': 'ProjectEditSocials', 'renderTo': '#drop-edit-form'},
+                'description': {'nameView': 'projectEditDescription', 'nameClassView': 'ProjectEditDescription', 'renderTo': '#project-description-container .field-editing'},
+                'interests': {'nameView': 'projectEditInterests', 'nameClassView': 'ProjectEditInterests', 'renderTo': false}
             };
 
             var _this = this; 
@@ -55,7 +58,6 @@ app || (app = {});
             // Events Listener
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
-
         },
 
         /*
@@ -63,8 +65,7 @@ app || (app = {});
         */
         render: function() {
 
-            // delegate events
-            $(this.el).off();
+            $(this.el).off('click', '.edit-field');
             this.delegateEvents({
                 'click .edit-field': 'onOpenEditForm'
             });
@@ -87,6 +88,7 @@ app || (app = {});
                 $(document).foundation('tab', 'reflow');
                 $(document).foundation('dropdown', 'reflow');
             }
+            this.swicthEditForm('interests');
         },
 
         /**
@@ -117,11 +119,21 @@ app || (app = {});
 
             var toRenderView = {
                 'name-project' : function() {
-                    _this.renderViewToEdit('name-project');
+
+                    _this.renderViewToEdit('name-project', {
+                        parameters: {
+                            'dropdown': _this.editForms['name-project'].renderTo
+                        }
+                    });
                 },
 
                 'location-project' : function() {
-                    _this.renderViewToEdit('location-project');
+
+                    _this.renderViewToEdit('location-project', {
+                        parameters: {
+                            'dropdown': _this.editForms['location-project'].renderTo
+                        }
+                    });
                 },
 
                 'tags' : function() {
@@ -129,7 +141,37 @@ app || (app = {});
                 },
 
                 'video-project' : function() {
-                    _this.renderViewToEdit('video-project');
+
+                    _this.renderViewToEdit('video-project', {
+                        parameters: {
+                            'dropdown': _this.editForms['video-project'].renderTo
+                        }
+                    });
+                },
+
+                'socials' : function() {
+
+                    _this.renderViewToEdit('socials', {
+                        parameters: {
+                            'dropdown': _this.editForms['socials'].renderTo
+                        }
+                    });
+                },
+
+                'description' : function() {
+                    _this.renderViewToEdit('description');
+                },
+                
+                'interests': function () {
+                    var params = {
+                        el: '#project-interests-container',
+                        collection: _this.parameters['interests'],
+                        parameters: {
+                            'codigo_proyecto': _this.parameters['project']
+                        }
+                    };
+
+                    _this.renderViewToEdit('interests', params);
                 },
 
                 'default' : function() {

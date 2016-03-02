@@ -17,7 +17,7 @@
 		margin: rem-calc(0 0 5);
 
 		&:before{
-			@extend .#{$mdi-css-prefix};
+			@extend %font-mdi;
 			color: $charcoal;
 		}
 	}
@@ -121,7 +121,7 @@
 		margin: rem-calc(-10 0 5);
 
 		&:before{
-			@extend .#{$mdi-css-prefix};
+			@extend %font-mdi;
 			color: $jumbo;
 		}
 	}

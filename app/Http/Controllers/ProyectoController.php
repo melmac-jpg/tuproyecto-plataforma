@@ -17,7 +17,8 @@ class ProyectoController extends Controller {
      */
     public function __construct()
     {
-        $this->middleware('auth', ['except' => ['index','showUrl','showFilterUrl']]);
+        $this->middleware('auth', ['except' => ['index','showUrl']]);
+        $this->middleware('intended', ['only' => ['index', 'showUrl']]);
     }
 
 	/**
@@ -199,7 +200,19 @@ class ProyectoController extends Controller {
 	public function update($id)
 	{
 		if(Request::ajax()) {
-			$project = Proyecto::getProjectUrl($id);
+
+			// Decrypt src-params
+            list($codigo_proyecto) = TuProyecto::decryptSrcParams($id);
+            if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
+                App::abort(403);
+            }
+
+            $dataproject = Proyecto::find($codigo_proyecto);
+			if(!$dataproject instanceof Proyecto) {
+	            App::abort(404);
+			}
+
+			$project = Proyecto::getProjectUrl($dataproject->url_proyecto);
 			if(!$project instanceof Proyecto) {
 	            App::abort(404);
 			}
@@ -344,7 +357,7 @@ class ProyectoController extends Controller {
 	* @param  String  $project
 	* @return Response
 	*/
-	public function showUrl($project)
+	public function showUrl($project, $tab = null)
 	{
 		$project = Proyecto::getProjectUrl($project);
 		if(!$project instanceof Proyecto) {
@@ -357,10 +370,5 @@ class ProyectoController extends Controller {
 		$data = [];
 		$data['project'] = $project;
 		return View::make('core/project/main', $data);	
-	}
-
-	public function showFilterUrl($filter, $url)
-	{
-		return $this->showUrl($url);
 	}
 }

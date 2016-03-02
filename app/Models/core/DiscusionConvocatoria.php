@@ -26,7 +26,7 @@ class DiscusionConvocatoria extends Model
    	{
    		$discussions = [];
 		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discusion_convocatoria.fecha_discusion_convocatoria','discucion.contador_comentarios_discucion','discucion.contador_like');
+		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discusion_convocatoria.fecha_discusion','discucion.contador_comentarios_discucion','discucion.contador_like');
 
 		$query->join('core.discusion_convocatoria', 'discucion.codigo_discucion', '=', 'discusion_convocatoria.codigo_discucion');
 		$query->join('core.convocatoria', 'discusion_convocatoria.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
@@ -68,7 +68,7 @@ class DiscusionConvocatoria extends Model
 	public static function getDataDiscussion($discussion)
    	{
    		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discusion_convocatoria.codigo_convocatoria', 'discusion_convocatoria.fecha_discusion_convocatoria','discucion.contador_comentarios_discucion','discucion.contador_like');
+		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discusion_convocatoria.codigo_convocatoria', 'discusion_convocatoria.fecha_discusion','discucion.contador_comentarios_discucion','discucion.contador_like');
 		$query->join('core.discusion_convocatoria', 'discucion.codigo_discucion', '=', 'discusion_convocatoria.codigo_discucion');
 		// User Discussion
 		$query->join('seguridad.usuario', 'discucion.codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -99,11 +99,11 @@ class DiscusionConvocatoria extends Model
 		$object->nombre_usuario = $post->nombre_usuario;
 		$object->imagen_usuario = $post->imagen_usuario;
 		$object->nickname_usuario = $post->nickname_usuario;
-		$object->fecha_discusion_convocatoria = $post->fecha_discusion_convocatoria;
+		$object->fecha_discusion = $post->fecha_discusion;
 
 		$object->contador_comentarios_discucion = $post->contador_comentarios_discucion;
 		$object->contador_like = $post->contador_like;
-		$object->owner = Auth::user()->codigo_usuario == $post->codigo_usuario ? true : false;
+		$object->owner = Auth::check() ? (Auth::user()->codigo_usuario == $post->codigo_usuario ? true : false) : false;
 
 		$object->srcparams = TuProyecto::encryptSrcParams([$post->codigo_discucion, Recurso::getResource('discusion.gestion')]);
 		return $object;

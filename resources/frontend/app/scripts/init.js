@@ -53,6 +53,24 @@ var app = app || {};
             this.initLightBox();
 
             $(window).stellar();
+
+
+            // redefine moment locale
+            var monthsShortDot = 'Ene._Feb._Mar._Abr._May._Jun._Jul._Ago._Sep._Oct._Nov._Dic.'.split('_'),
+                monthsShort = 'Ene_Feb_Mar_Abr_May_Jun_Jul_Ago_Sep_Oct_Nov_Dic'.split('_');
+
+            if( moment !== undefined && moment !== null ){
+                moment.locale('es', {
+                    months : 'Enero_Febrero_Marzo_Abril_Mayo_Junio_Julio_Agosto_Septiembre_Octubre_Noviembre_Diciembre'.split('_'),
+                    monthsShort : function (m, format) {
+                        if (/-MMM-/.test(format)) {
+                            return monthsShort[m.month()];
+                        } else {
+                            return monthsShortDot[m.month()];
+                        }
+                    },
+                });
+            }
         },
 
         /**
@@ -418,6 +436,24 @@ var app = app || {};
                 '.slick-browse': {
                     dots: true,
                     slidesToShow: 1,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    autoplay: false,
+                    autoplaySpeed: 6000,
+                    infinite: false,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '0px',
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>'
+                    // pauseOnDotsHover: true
+                },
+                '.slick-browse-project': {
+                    dots: true,
+                    slidesToShow: 4,
                     slidesToScroll: 1,
                     centerMode: false,
                     autoplay: false,
@@ -925,6 +961,16 @@ var app = app || {};
 
                 $('#'+refTab).addClass('active,')
                              .siblings('.content').removeClass('active');
+            });
+
+            $(document).on('click', '.tabs-content .content > .close', function (event) {
+                event.preventDefault();
+
+                var idContent = $(event.currentTarget).parents('.content')
+                                                        .removeClass('active').attr('id');
+
+                $('[aria-controls="'+ idContent +'"]').attr('aria-selected', false)
+                                                         .parent().removeClass('active');
             });
         },
 

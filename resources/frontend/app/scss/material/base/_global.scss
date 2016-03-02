@@ -24,6 +24,10 @@
 	color: $white;
 }
 
+.no-results-filter {
+	text-align: center;
+}
+
 // =================================
 // 01. Styles for images without url
 // =================================
@@ -719,7 +723,7 @@ ul.list-info-data {
 	  background-size : contain;
 
 		i[class*=star] {
-			@extend .mdi;
+			@extend %font-mdi;
 			&:before {
 				content: mdi('star-outline');
 			}
@@ -885,7 +889,7 @@ ul.social-box-icons {
 		display: inline-block;
 
 		&:not(:first-child) {
-			margin-left: rem-calc(10);
+			margin-left: rem-calc(5);
 		}
 
 		a {
@@ -957,10 +961,14 @@ ul.social-box-icons {
 			}
 
 			i {
-				@extend .#{$mdi-css-prefix};
+				@extend %font-mdi;
 				&:before {
 					content: mdi('thumb-up-outline');
 				}
+			}
+
+			.icon-btn {
+				margin-right: rem-calc(2);
 			}
 
 			&.ilike {
@@ -1214,6 +1222,25 @@ ul.stages-friendship-user {
 				&.facebook {
 					@include icon-circle( $color: $white, $bgcolor: $facebook-color );
 				}
+			}
+		}
+	}
+}
+
+// Styles for countdown
+ul.format-countdown {
+	> li {
+		margin: 0 !important;
+		vertical-align: top;
+
+		> span {
+			display: block;
+			width: auto;
+			line-height: 1;
+			text-align: center;
+
+			&.digit-date, &:only-child {
+				font-size: rem-calc(22);
 			}
 		}
 	}

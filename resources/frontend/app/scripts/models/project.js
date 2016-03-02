@@ -16,7 +16,7 @@ app || (app = {});
         },
         idAttribute: 'codigo_proyecto',
         defaults: {
-            'id': 0,
+            'id_proyecto': 0,
             'url_proyecto': '',
             'url_edit_proyecto': '',
             'nombre_proyecto': '',
@@ -36,7 +36,6 @@ app || (app = {});
             'nombre_usuario': '',
             'nombre_institucion': '',
             'slug_institucion': '',
-            'time_ago': null,
             'background_body': null,
             'tags': '',
             'imagen_proyecto': null,
@@ -52,7 +51,11 @@ app || (app = {});
             'nombre_clase_emprendimiento': '', 
             'identificacion_proyecto': '', 
             'codigo_categoria_clase_espacio': 0, 
-            'owner': false
+            'owner': false,
+            'codigo_usuario': 0,
+            'nombre_privacidad_contenido': '',
+            'icono_privacidad_contenido':'',
+            'descripcion_proyecto': ''
         },
 
         /**

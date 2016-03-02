@@ -82,7 +82,7 @@ class ComentarioDiscusion extends Model
 		$object->fecha_comentario = $comment->fecha_comentario;
 		$object->hora_comentario = $comment->hora_comentario;
 
-		$object->owner = Auth::user()->codigo_usuario == $comment->codigo_usuario ? true : false;
+		$object->owner = Auth::check() ? (Auth::user()->codigo_usuario == $comment->codigo_usuario ? true : false) : false;
 
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$comment->codigo_comentario, Recurso::getResource('discusion.comentario')]);

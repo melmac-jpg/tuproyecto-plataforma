@@ -137,24 +137,24 @@
 	@import "material/base/global";
 // layouts
 // ------------------------------
-	//learn
+	// learn
 	@import "material/layout/sections/learn/learn-main";
 	@import "material/layout/sections/learn/courses-list";
 	@import "material/layout/sections/learn/course-detail";
 	@import "material/layout/sections/learn/course-dashboard";
 	@import "material/layout/sections/learn/course-lecture";
-	//blog
+	// blog
 	@import "material/layout/sections/blog/blog-main";
 	@import "material/layout/sections/blog/blog-browse";
 	@import "material/layout/sections/blog/blog-article";
-	//marketplace
+	// marketplace
 	@import "material/layout/sections/marketplace/marketplace-main";
 	@import "material/layout/sections/marketplace/marketplace-browse";
 	@import "material/layout/sections/marketplace/marketplace-detail";
 	@import "material/layout/sections/marketplace/marketplace-purchase";
 	@import "material/layout/sections/marketplace/marketplace-mypurchases";
 	@import "material/layout/sections/marketplace/marketplace-createproduct";
-	//calendar
+	// calendar
 	@import "material/layout/sections/calendar/event-main";
 	@import "material/layout/sections/calendar/event-browse";
 	@import "material/layout/sections/calendar/event-detail";
@@ -178,6 +178,9 @@
 	@import "material/layout/sections/login/deactivation";
 	// search
 	@import "material/layout/sections/search/search-main";
+	// programs
+	@import "material/layout/sections/programs/programs-main";
+	@import "material/layout/sections/programs/programs-detail";
 
 	@import "material/layout/header";
 	@import "material/layout/main";

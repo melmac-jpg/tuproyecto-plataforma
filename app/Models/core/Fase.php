@@ -8,6 +8,10 @@ use App\Models;
 
 use Cache;
 
+use TuProyecto;
+
+use Request, View, Response, App, Lang, Log, DB, Input, Auth;
+
 class Fase extends Model {
 
 	/**

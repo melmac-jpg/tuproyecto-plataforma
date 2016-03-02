@@ -6,10 +6,23 @@ use App\Http\Requests;
 
 use App\Http\Controllers\Controller;
 
+use TuProyecto;
+
 use Request, View, Response, App, Lang, Log, DB, Input, Auth;
+
+use App\RegistroFaseUsuario, App\Estado, App\Fase, App\Convocatoria;
+
 
 class FaseUsuarioController extends Controller {
 
+    /**
+     * Instantiate a new FaseUsuarioController instance.
+     */
+    public function __construct()
+    {
+        $this->middleware('auth', ['except' => ['index']]);
+    }
+    
 	/**
 	 * Display a listing of the resource.
 	 *
@@ -17,7 +30,16 @@ class FaseUsuarioController extends Controller {
 	 */
 	public function index()
 	{
-		App::abort(404);
+		if (Request::ajax()) {
+            if(Input::has('program')) {
+                $program = Convocatoria::getCall(Input::get('program'));
+                if(!$program instanceof Convocatoria) {
+                    abort(404);
+                }
+                return Response::json(RegistroFaseUsuario::getParticipants($program));
+            }
+        }
+        App::abort(404);
 	}
 
 
@@ -58,29 +80,10 @@ class FaseUsuarioController extends Controller {
       			   		->update(['codigo_estado' => Estado::getState('active'), 'fecha_registro_fase_usuario' => date('Y-m-d'), 'hora_registro_fase_usuario' => date('H:i:s')]);
 	      		}
 
-	  			// Survey
-                // $survey = UsuarioEncuesta::where('codigo_usuario', Auth::user()->codigo_usuario)
-                	// ->where('codigo_encuesta', 10)->where('codigo_estado', Estado::getState('active'))
-					// ->first();
-
-				// if(!$survey instanceof UsuarioEncuesta){
-	      			// $survey = new UsuarioEncuesta;
-	      			// $survey->codigo_encuesta = 10;
-		            // $survey->codigo_usuario = Auth::user()->codigo_usuario;
-		  			// $survey->fecha_usuario_encuesta = date('Y-m-d');
-		            // $survey->hora_usuario_encuesta = date('H:i:s');
-		  			// $survey->codigo_estado = Estado::getState('active');
-		  			// $survey->save();
-		  		// }else{
-      			    // UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)
-      			   		// ->update(['codigo_estado' => Estado::getState('active'), 'fecha_usuario_encuesta' => date('Y-m-d'), 'hora_usuario_encuesta' => date('H:i:s')]);
-	      		// }
-
 		  		// Prepare response
-  		    	$response = new stdClass();
+  		    	$response = new \stdClass();
 		        $response->success = true;
-		        $response->usuario_redirect = Auth::user()->codigo_usuario_mysql;
-
+		        
 				// Commit Transaction
 				DB::commit();
 				return Response::json($response);

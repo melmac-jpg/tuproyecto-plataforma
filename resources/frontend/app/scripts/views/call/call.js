@@ -13,16 +13,28 @@ app || (app = {});
 
         el: '#calls-content',
         template: _.template( ($('#call-detail-tpl').html() || '') ),
+        templateCountdown: _.template( ($('#countdown-program-detail-tpl').html() || '') ),
         events: {
             'click #link-join-call': 'onToJoin',
             'click .call-edit-project': 'onShowEditProject',
-            'click .program-shared-list .show-user-likes': 'onShowUserLikes'
+            'click .program-shared-list .show-user-likes': 'onShowUserLikes',
+            'click .show-participants-program': 'onShowParticipantsProgram'
+        },
+        parameters: {
+            oldView: null
         },
 
         /**
         * Constructor Method
         */
-        initialize : function() {
+        initialize : function(opts) {
+
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $.extend({}, this.parameters, opts.parameters);
+
+            if( this.parameters.oldView instanceof Backbone.View )
+                this.stopCountdown( this.parameters.oldView.intervalCount );
+
             // Init Attributes
             this.stageUserModel = new app.CallStageUserModel();
             this.likeList = new app.LikeList();
@@ -30,8 +42,13 @@ app || (app = {});
             this.discussionProgramList = new app.DiscussionProgramList();
             this.faqProgramList = new app.FaqProgramList();
 
+
             this.$modalBase = $('#modal-base-tp');
-            this.$modalBase.find('.content-modal').addClass('reset-content');
+            this.$modalBase.addClass('not-fixed')
+                           .find('.content-modal')
+                                .addClass('reset-content');
+
+            this.$modalBaseMaterial = $('#modal-base-material');
             this.projectEditView = app.AppRouter.projectEditView;
             this.configAlert = {
                 'wrapper': this.$el,
@@ -55,8 +72,9 @@ app || (app = {});
             this.$el.html( this.template(attributes) );
 
             // Initialize attributes
-            this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+            this.$wrapperDiscussion = this.$('#wrapper-program-discussion');
             this.$wrapperFaq = this.$('#faq-programs');
+            this.$modalLogin = $('#modal-login');
 
             this.$likeLink = this.$('.data-post-share.TPlikelink');
             this.$countLikes = this.$('.data-count-likes');
@@ -70,18 +88,66 @@ app || (app = {});
                 this.referenceViews();
             }
 
-         	if( _.has($.fn, 'foundation') ){
-        	    this.$el.foundation('abide');
-        	    $(document).foundation('tab', 'reflow');
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+                $(document).foundation('tab', 'reflow');
                 $(document).foundation('dropdown', 'reflow');
             }
 
             // Change modal title
             this.$modalBase.find('.inner-title-modal').html( this.$('#link-join-call').attr('area-title') );
+            this.$modalBaseMaterial.find('.content-modal').addClass('scroll-user-likes');
+
+            if( typeof window.initComponent.configScrollbar == 'function' )
+                window.initComponent.configScrollbar();
+
+            // set countdown
+            this.setCountdown();
 
             return this;
         },
-        
+
+        /**
+        * set closing countdown
+        */
+        setCountdown: function () {
+            // Set countdown closed program
+
+            // Countdown close program
+            var closingDate = window.moment([this.model.get('fecha_cierre_registro'), '23:59:59'].join(' '), "YYYY-MM-DD HH:mm:ss"),
+                currentDate = window.moment(),
+                diff = closingDate.diff( currentDate ),
+                duration = window.moment.duration( diff ),
+                interval = 1000;
+
+            if( !closingDate.isValid() || !this.model.get('opened') ){
+                this.$('.countdown-program-closing').html('');
+                duration = false;
+            }else {
+                this.$('.countdown-program-closing').html( this.templateCountdown({countdown:duration}) );
+            }
+
+            this.intervalCount = setInterval(function() {
+
+                if( !window.moment.isDuration(duration) || duration.asMilliseconds() <= 0 ){
+                    this.stopCountdown(this.intervalCount);
+                    return;
+                }
+
+                duration = window.moment.duration(duration - interval, 'milliseconds');
+
+                this.$('.countdown-program-closing').html( this.templateCountdown({countdown:duration}) );
+
+            }.bind(this), interval);
+        },
+
+        /**
+        * stop closing countdown
+        */
+        stopCountdown: function (countdown) {
+            clearInterval(countdown);
+        },
+
         /**
         * Load spinner on the request
         */
@@ -111,6 +177,8 @@ app || (app = {});
                     'data-srcparams': this.model.get('srcparams')
                 }
             });
+
+            this.$modalBase.find('.inner-title-modal').html( 'Personas a las que les gusta esto' );
             this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
             this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
 
@@ -118,9 +186,9 @@ app || (app = {});
         },
 
         /**
-        * Event join to call
+        * show participants Program
         */
-        onToJoin: function (e) {
+        onShowParticipantsProgram: function (e) {
 
             e.preventDefault();
 
@@ -128,23 +196,47 @@ app || (app = {});
                 typeApply = this.model.get('codigo_orientacion_convocatoria'),
                 stuffToDo = {
                     1 : function() {
-                        var applyToProject = new app.ApplyToProjectView( {model:_this.stageProjectModel} );
-                        applyToProject.codigo_convocatoria = _this.model.get('codigo_convocatoria');
 
-                        _this.$modalBase.addClass('xmedium');
-                        _this.$modalBase.find('.content-modal').html( applyToProject.render().el );
-                        applyToProject.ready();
+                        if ( _this.participantsProgramProjectListView instanceof Backbone.View ){
+                            _this.participantsProgramProjectListView.stopListening();
+                            _this.participantsProgramProjectListView.undelegateEvents();
 
-                        _this.$modalBase.foundation('reveal', 'open');
+                        }
+                        // to render view participants project
+                        _this.participantsProgramProjectListView = new window.app.ParticipantsProgramProjectListView({
+                            parameters: {
+                                'program': _this.model.get('url_convocatoria')
+                            }
+                        });
+
+                        _this.$modalBaseMaterial.addClass('small');
+                        _this.$modalBaseMaterial.find('.inner-title-modal').html( 'Participantes en esta Convocatoria' );
+                        _this.$modalBaseMaterial.find('.content-modal').html( _this.participantsProgramProjectListView.render().el );
+                        _this.$modalBaseMaterial.find('.content-modal').append( _this.participantsProgramProjectListView.$wrapViewMore );
+
+                        _this.$modalBaseMaterial.foundation('reveal','open');
                     },
 
                     2 : function() {
-                        var applyToUser = new app.ApplyToUserView( {model:_this.stageUserModel} );
 
-                        _this.$modalBase.find('.content-modal').html( applyToUser.render().el );
-                        applyToUser.ready()
+                        if ( _this.participantsProgramUserListView instanceof Backbone.View ){
+                            _this.participantsProgramUserListView.stopListening();
+                            _this.participantsProgramUserListView.undelegateEvents();
 
-                        _this.$modalBase.foundation('reveal', 'open');
+                        }
+                        // to render view participants user
+                        _this.participantsProgramUserListView = new window.app.ParticipantsProgramUserListView({
+                            parameters: {
+                                'program': _this.model.get('url_convocatoria')
+                            }
+                        });
+
+                        _this.$modalBaseMaterial.addClass('small');
+                        _this.$modalBaseMaterial.find('.inner-title-modal').html( 'Participantes en esta Convocatoria' );
+                        _this.$modalBaseMaterial.find('.content-modal').html( _this.participantsProgramUserListView.render().el );
+                        _this.$modalBaseMaterial.find('.content-modal').append( _this.participantsProgramUserListView.$wrapViewMore );
+
+                        _this.$modalBaseMaterial.foundation('reveal','open');
                     },
 
                     'default' : function() {
@@ -159,11 +251,61 @@ app || (app = {});
         },
 
         /**
+        * Event join to call
+        */
+        onToJoin: function (e) {
+
+            e.preventDefault();
+
+            if( window.Misc.checkSession(false) ) {
+                var _this = this,
+                    typeApply = this.model.get('codigo_orientacion_convocatoria'),
+                    stuffToDo = {
+                        1 : function() {
+                            var applyToProject = new app.ApplyToProjectView( {model:_this.stageProjectModel} );
+                            applyToProject.codigo_convocatoria = _this.model.get('codigo_convocatoria');
+
+                            _this.$modalBase.addClass('small');
+                            _this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
+
+                            _this.$modalBase.find('.content-modal').html( applyToProject.render().el );
+                            applyToProject.ready();
+
+                            _this.$modalBase.foundation('reveal', 'open');
+                        },
+
+                        2 : function() {
+                            var applyToUser = new app.ApplyToUserView( {model:_this.stageUserModel} );
+                            _this.$modalBase.addClass('small');
+                            _this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
+
+                            _this.$modalBase.find('.content-modal').html( applyToUser.render().el );
+                            applyToUser.ready()
+
+                            _this.$modalBase.foundation('reveal', 'open');
+                        },
+
+                        'default' : function() {
+                        }
+                    };
+
+                if (stuffToDo[typeApply]) {
+                    stuffToDo[typeApply]();
+                } else {
+                    stuffToDo['default']();
+                }
+            }else{
+                this.$modalLogin.foundation('reveal','open');
+            }
+
+        },
+
+        /**
         * show form edit project
         */
         onShowEditProject: function (e) {
             e.preventDefault();
-            
+
             this.projectModel = new app.ProjectModel();
             this.projectModel.set({'url_proyecto': $(e.target).data('project')}, {'silent':true});
 
@@ -185,7 +327,7 @@ app || (app = {});
                 }
             });
 
-            // intance of attached view
+            // intance of faqProgram view
             this.faqProgramListView = new app.FaqProgramListView({
                 el: this.$wrapperFaq,
                 collection: this.faqProgramList,
@@ -194,9 +336,8 @@ app || (app = {});
                 }
             });
 
-            // likes
-            if( window.Misc.checkSession(false) ) {
-                //to render like link for post
+            if( this.model.get('tipo_convocatoria') === window._tp.typeProgram.internal) {
+                // likes
                 this.likeLinkView = new window.app.LikeView({
                     el: this.$likeLink,
                     collection: this.likeList,

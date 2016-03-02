@@ -59,26 +59,27 @@ app || (app = {});
             // initialize reference
             this.$postsWrap = this.$('#browse-list-call');
             this.$noResults = this.$('.no-results-filter');
-            // this.$blockFiltersMenu = $('.wrapper-side-nav');
 
-            // // set block filter
-            // this.$blockFiltersMenu.each(function(index, el) {
-            //     var blockFilterMenu = new app.FilterData({
-            //         el: el,
-            //         collection: _this.collection,
-            //         parameters: {
-            //             'nameForm': '#form-filters-marketplace',
-            //             'callBackFilter': function (newDataFilter) {
+            this.$blockFiltersMenu = $('.wrapper-side-nav');
 
-            //                 app.AppRouter.navigate( Route.route('marketplace.index', newDataFilter), {trigger: false, replace: true} );
-            //                 _this.trigger('getdata', newDataFilter, true);
-            //             },
-            //             'dataFilter': _.extend({
+            // set block filter
+            this.$blockFiltersMenu.each(function(index, el) {
+                var blockFilterMenu = new app.FilterData({
+                    el: el,
+                    collection: _this.collection,
+                    parameters: {
+                        'nameForm': '#form-filters-programs',
+                        'callBackFilter': function (newDataFilter) {
 
-            //             }, _this.parameters.dataFilter)
-            //         }
-            //     });
-            // });
+                            app.AppRouter.navigate( Route.route('convocatoria.index', newDataFilter), {trigger: false, replace: true} );
+                            _this.trigger('getdata', newDataFilter, true);
+                        },
+                        'dataFilter': _.extend({
+
+                        }, _this.parameters.dataFilter)
+                    }
+                });
+            });
         },
 
         /**
@@ -86,7 +87,7 @@ app || (app = {});
         * @param dataFilter Object
         * @param replace Boolean
         */
-        getFirstData: function  (dataFilter, replace) { 
+        getFirstData: function  (dataFilter, replace) {
 
             dataFilter || (dataFilter = {});
             replace || (replace = false);

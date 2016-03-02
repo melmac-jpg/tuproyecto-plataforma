@@ -8,7 +8,7 @@
 
 	{!! HTML::style('css/jquery.ui.min.css') !!}
 	{!! HTML::style('css/vendor.min.css') !!}
-	@if( !in_array(Request::segment(1), ['muro', 'proyecto', 'foro']) )
+	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
 		{!! HTML::style('css/application.css') !!}
 	@else
 		{!! HTML::style('css/app.css') !!}
@@ -83,7 +83,7 @@
 		<div id="wrapper-inner-all" class="inner-wrap">
 
 			{{-- Main Content Site --}}
-			<section id="main-wrap" class="main-section" style="position:relative;">
+			<section id="main-wrap" class="main-section login-alert-display" style="position:relative;">
 				{{-- Alerts --}}
 				<div data-alert class="alert-box-tp">
 					<i class="icon-alert"></i>

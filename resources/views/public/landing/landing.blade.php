@@ -2,7 +2,7 @@
 
 @section('content')
 
-	<div id="wrapper-land">
+	<div id="wrapper-land" class="login-alert-display">
 		{{-- Alerts --}}
 		<div data-alert class="alert-box-tp">
 			<i class="icon-alert"></i>
@@ -37,7 +37,7 @@
 							{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
 							@if($item instanceof App\MenuInstitucion)
 								<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
-							@endif							
+							@endif
 
 							{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
 							@if($item instanceof App\MenuInstitucion)
@@ -130,70 +130,115 @@
 			@endif
 
 		</div>
+
+		{{-- Footer --}}
 		<footer class="footer" id="footer-land">
-			<div class="menu-bottom-land hide-for-mobile-only show-for-tablet">
-				<div class="md-wrapper">
-					<nav class="menu-nav-bottom">
-						<ul class="list-menu-bottom text-center">
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
-							@endif							
+			
+			{{-- sitemap footer --}}
+			<div class="footer-sitemap-legal hide-for-mobile-only show-for-tablet">
 
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('blog.index', $item->nombre_item_menu) !!}</li>
-							@endif
+				<nav class="footer-site-map">
+					<div class="row">
+						<div class="mobile-12 tablet-6 medium-3 columns">
+							<ul>
+								<li>Ecosistema</li>
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('calendario.index', $item->nombre_item_menu) !!}</li>
+								@endif
 
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('foro.index', $item->nombre_item_menu) !!}</li>
-							@endif
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('calls'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('convocatoria.index', $item->nombre_item_menu) !!}</li>
+								@endif
 
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('calendario.index', $item->nombre_item_menu) !!}</li>
-							@endif
-						</ul>
-					</nav>
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('marketplace'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('marketplace.index', $item->nombre_item_menu) !!}</li>
+								@endif
+							</ul>
+						</div>
+
+
+						<div class="mobile-12 tablet-6 medium-3 columns">
+							<ul>
+								<li>Comunidad</li>
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('projects'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('proyecto.index', $item->nombre_item_menu) !!}</li>
+								@endif
+
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('foro.index', $item->nombre_item_menu) !!}</li>
+								@endif
+							</ul>
+						</div>
+
+						<div class="mobile-12 tablet-6 medium-3 columns">
+							<ul>
+								<li>Conocimiento</li>
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
+								@endif
+								
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('blog.index', $item->nombre_item_menu) !!}</li>
+								@endif
+							</ul>
+						</div>
+
+						<div class="mobile-12 tablet-6 medium-3 columns">
+							<ul>
+								<li>Contacto</li>
+								{!! $institution->contacto_institucion !!}
+							</ul>
+						</div>
+					</div>
+				</nav>
+
+				<div class="row">
+					<div class="columns small-12">
+						<div class="footer-legal">
+							<ul>
+								<li>{!! link_to_route('terminos', 'Términos de Uso') !!}</li>
+								<li>{!! link_to_route('privacidad', 'Políticas de Privacidad') !!}</li>
+							</ul>
+						</div>
+					</div>
+					
 				</div>
 			</div>
 
-			<div class="more-info-institution landing-bgcolor-primary">
-				<div class="md-wrapper row">
-					<div class="tablet-5 medium-6 columns mobile-text-center tablet-text-left">
+			{{-- social and copyright footer --}}
+			<div class="copyright-social-footer">			
+				<div class="row">
+					<div class="small-12 tablet-6 medium-5 columns mobile-text-center tablet-text-left">
 						{!! HTML::image((isset($parameters['imagen_footer']) ? $parameters['imagen_footer'] : Config::get('tuproyecto.logo')), 'Logo', array('id' => 'logo-bottom-inst')) !!}
+						<span class="inst-copyright">Todo el contenido &copy; {{ $institution->nombre_institucion }} {{ date('Y') }}</span>
 					</div>
-					<div class="tablet-7 medium-6 columns text-center">
-						<div class="row collapse">
-							<div class="medium-4 columns hide-for-mobile">
-								<span class="text-about-us">Síguenos en:</span>
-							</div>
-							<div class="mobile-12 medium-8 columns">
+					<div class="small-12 tablet-6 medium-7 columns text-center">
+						<div class="row">
+
+							<div class="mobile-6 mobile-centered small-5 tablet-uncentered medium-4 medium-offset-8 tablet-7 tablet-offset-5 columns">
 								<ul class="mobile-block-grid-3 list-social-footer mobile-text-center tablet-text-right">
 									<li>
-										<a href="{{{ Cookie::get('_inst_facebook', Config::get('tuproyecto.social_facebook')) }}}" target="_blank">
-											<i class="fa fa-facebook-official"></i>
-											{{-- <i class="social social-facebook-lt"></i> --}}
+										<a href="{{{ Cookie::get('_inst_facebook', Config::get('tuproyecto.social_facebook')) }}}" target="_blank" class="icon-circle medium icon-24 gray-dark">
+											<i class="mdi mdi-facebook"></i>
 										</a>
 									</li>
 									<li>
-										<a href="{{{ Cookie::get('_inst_twitter', Config::get('tuproyecto.social_twitter')) }}}" target="_blank">
-											<i class="fa fa-twitter"></i>
-											{{-- <i class="social social-twitter-icon"></i> --}}
+										<a href="{{{ Cookie::get('_inst_twitter', Config::get('tuproyecto.social_twitter')) }}}" target="_blank" class="icon-circle medium icon-24 gray-dark">
+											<i class="mdi mdi-twitter"></i>
 										</a>
 									</li>
 									<li>
-										<a href="{{{ Cookie::get('_inst_youtube', Config::get('tuproyecto.social_youtube')) }}}" target="_blank">
-											<i class="fa fa-youtube"></i>
-											{{-- <i class="social social-youtube-icon"></i> --}}
+										<a href="{{{ Cookie::get('_inst_youtube', Config::get('tuproyecto.social_youtube')) }}}" target="_blank" class="icon-circle medium icon-24 gray-dark">
+											<i class="mdi mdi-youtube-play"></i>
 										</a>
 									</li>
-									{{-- <li>
-										<a href="{{{ Config::get('tuproyecto.social_youtube') }}}" target="_blank">
-											<i class="fa fa-instagram"></i>
-										</a>
-									</li> --}}
 								</ul>
 							</div>
 						</div>
@@ -201,8 +246,6 @@
 				</div>
 			</div>
 
-			{{-- Footer TuProyecto --}}
-			{{-- @include('public.footer') --}}
 		</footer>
 
 	</div>

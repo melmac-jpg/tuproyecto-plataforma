@@ -1,5 +1,5 @@
 /**
-* Class MarketplaceDiscussionCommentItemView of Backbone View
+* Class DiscussionProgramCommentItemView of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
 */
@@ -13,7 +13,7 @@ app || (app = {});
 
         tagName: 'article',
         className: 'user-comment',
-        template: _.template( ($('#comment-discussion-program-tpl').html() || '') ),
+        template: _.template( ($('#comment-discussion-tpl').html() || '') ),
         events: {
             'click .comment-icons-list .show-user-likes': 'onShowUserLikes'
         },

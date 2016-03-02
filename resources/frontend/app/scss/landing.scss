@@ -74,12 +74,19 @@
 	@import "icons";
   @import "animated";
 
-/** 
+/**
 * Chosen library
 */
   // @import "chosen";
 
-/** 
+/* MaterialDesignIcons.com */
+  @import "mdi/scss/variables";
+  @import "mdi/scss/path";
+  @import "mdi/scss/core";
+  @import "mdi/scss/icons";
+  @import "mdi/scss/extras";
+
+/**
 * Slick library
 */
   @import "slick";
@@ -89,8 +96,9 @@
 	// bases
   @import "site/mixins";
   @import "site/base";
-  @import "material/base/icons";
   @import "material/base/fonts";
+  @import "material/base/icons";
+  @import "material/base/vselectors";
   @import "site/sprite";
   @import "site/icons";
   @import "material/base/utilities";

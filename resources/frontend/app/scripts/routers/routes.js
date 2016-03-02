@@ -21,9 +21,9 @@ app || (app = {});
             'mentoria(/:rol)(/:tab)(?*queryString)': 'getMentoringMain',
             'mentoria/:rol/sesiones/calificacion/create(?*queryString)': 'getMentoringCalificationTask',
             'mentoria/:rol/sesiones/evaluacion/create(?*queryString)': 'toMentoringEvalSession',
-            'proyecto(-:type)/:proyecto': 'getProject',
-            'proyecto(-:type)': 'getProjectMain',
-            'convocatoria(/)': 'getCallMain',
+            'proyecto/:proyecto(/:tab)': 'getProject',
+            'proyecto(/)(?*queryString)': 'getProjectMain',
+            'convocatoria(/)(?*queryString)': 'getCallMain',
             'convocatoria/:convocatoria': 'getCall',
             'convocatoria/aplicar/:nickname/:program/:stage/:project': 'getMiddlewarePrograms',
             'usuario(/)(?*queryString)': 'getUserMain',
@@ -116,9 +116,7 @@ app || (app = {});
             this.mentoringCalificationTaskModel = new app.MentoringCalificationTaskModel();
 
             /*Project Resources*/
-            this.projectModel = new app.ProjectModel();
             this.projectList = new app.ProjectList();
-            this.projectListView = new app.ProjectListView( {collection: this.projectList, attributes:{viewShow: 'todos'}} );
             this.projectEditView = new app.ProjectEditView( {model:new app.ProjectModel()} );
             this.ideaEditView = new app.IdeaEditView( {model:new app.ProjectModel()} );
             this.groupEditView = new app.GroupEditView( {model:new app.ProjectModel()} );
@@ -130,7 +128,6 @@ app || (app = {});
 
             /*Call Resources*/
             this.callList = new app.CallList();
-            this.callListView = new app.CallListView( {collection:this.callList} );
 
             /*Course Resources*/
             this.courseList = new app.CourseList();
@@ -157,7 +154,7 @@ app || (app = {});
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
-            this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory route:getCourse route:getBlogMain route:getArticle route:getSearchMain', this.filterMenu);
+            this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory route:getCourse route:getBlogMain route:getArticle route:getSearchMain route:getCallMain route:getProjectMain', this.filterMenu);
         },
 
         isOpenedMenu: false,
@@ -514,20 +511,23 @@ app || (app = {});
         },
 
         /**
-        * Init Main Mentoring
+        * Init Main Project
         */
-        getProjectMain: function (type) {
-            var data = {};
-            !type || (this.projectListView.attributes.viewShow = type);
+        getProjectMain: function (queryString) {
 
-            data.type = type;
-            this.projectListView.attributes.data = data;
+            var queries = this.parseQueryString(queryString);
+            queries.v || (queries.v = 'list');
 
-            // Render view
+            var parameters = { dataFilter: queries };
+
+            if ( this.projectListView instanceof Backbone.View ){
+                this.projectListView.stopListening();
+                this.projectListView.undelegateEvents();
+            }
+
+            this.projectListView = new app.ProjectListView({ collection: this.projectList, parameters: parameters });
             this.projectListView.render();
-
-            // Fetch data
-            this.projectListView.trigger('getData',data);
+            this.projectListView.trigger('getdata');
         },
 
         /**
@@ -535,7 +535,11 @@ app || (app = {});
         * @param String theme
         * @param String show
         */
-        getProject: function (type, project) {
+        getProject: function (project, tab) {
+
+            tab || (tab = 'basico');
+
+            this.projectModel = new app.ProjectModel();
             this.projectModel.idAttribute = 'url_proyecto';
             this.projectModel.set({'url_proyecto': project},{'silent':true});
 
@@ -544,14 +548,30 @@ app || (app = {});
                 this.projectView.undelegateEvents();
             }
 
-            this.projectView = new app.ProjectView({ model: this.projectModel });
+            this.projectView = new app.ProjectView({ model: this.projectModel, parameters: { tab: tab } });
+            this.projectModel.fetch();
         },
 
         /**
         * Init Main Calls
         */
-        getCallMain: function () {
-            //Render view
+        getCallMain: function (queryString) {
+
+            var queries = this.parseQueryString(queryString);
+
+            var parameters = {
+                dataFilter: queries
+            };
+
+            if ( this.callListView instanceof Backbone.View ){
+                this.callListView.stopListening();
+                this.callListView.undelegateEvents();
+            }
+
+            this.callListView = new app.CallListView( {collection:this.callList} );
+
+            // Render list program
+            this.callListView.parameters = parameters;
             this.callListView.render();
             this.callListView.trigger('getdata');
         },
@@ -571,9 +591,9 @@ app || (app = {});
                 this.callView.undelegateEvents();
             }
 
-            this.callView = new app.CallView({ model: this.callModel });
+            this.callView = new app.CallView({ model: this.callModel, parameters: {oldView: this.callView} });
             this.callModel.fetch();
-            
+
         },
 
         /**
@@ -591,7 +611,7 @@ app || (app = {});
                 project: project
             };
 
-            // remove events if the view exist 
+            // remove events if the view exist
             if ( this.applyProgramsView instanceof Backbone.View ){
                 this.applyProgramsView.stopListening();
                 this.applyProgramsView.undelegateEvents();

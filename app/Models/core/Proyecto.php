@@ -5,6 +5,8 @@ use DB, Auth, Input, App, Lang, Validator, URL;
 
 use TuProyecto;
 
+use App\Models;
+
 class Proyecto extends BaseModel {
 
 	/**
@@ -70,14 +72,21 @@ class Proyecto extends BaseModel {
 	public static function getProjectUrl($project)
 	{
 		$query = Proyecto::query();
-		$query->select('proyecto.*', 'proyecto.codigo_usuario as owner', 'nombre_ciudad', 'nombre_pais');
+		$query->select('proyecto.*', 'proyecto.codigo_usuario as owner', 'nombre_ciudad', 'nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido');
 
 		// City / Country
 		$query->leftjoin('core.ciudad', 'proyecto.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
 
-		$query->whereRaw(("trim(lower(url_proyecto)) = trim(lower('$project'))"));
+		$query->join('core.proyecto_institucion', function($join) {
+       		$join->on('proyecto.codigo_proyecto', '=', 'proyecto_institucion.codigo_proyecto')
+				->where('proyecto_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('proyecto_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
 
+		$query->leftjoin('core.privacidad_contenido', 'proyecto_institucion.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
+
+		$query->whereRaw(("trim(lower(url_proyecto)) = trim(lower('$project'))"));
 		return $query->first();
 	}
 
@@ -111,7 +120,7 @@ class Proyecto extends BaseModel {
 
    	public static function getProjects()
    	{
-   		$projects = array();
+   		$projects = [];
 		$query = Proyecto::query();
 		$query->select('proyecto.codigo_proyecto','proyecto.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_proyecto', 'imagen_proyecto', 'resumen_proyecto', 'url_proyecto', 'contador_comentario', 'contador_like',
 			DB::raw('(COALESCE(proyecto.contador_like, 0) + ( COALESCE(proyecto.contador_comentario,0)/5 )) as important'), 'proyecto.codigo_usuario as owner');
@@ -125,47 +134,94 @@ class Proyecto extends BaseModel {
 		$query->join('core.clase_emprendimiento', 'proyecto.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
 
 		// Filters
-		$type = Input::has('type') ? Input::get('type') : 'todos';
-		if ($type) {
-			switch ($type) {
-			    case 'misproyectos':
-         			$query->where('proyecto.codigo_usuario', '=', Auth::user()->codigo_usuario);
-			        break;
+		// foreach (Input::get('type') as $type) {
+		// 	switch ($type) {
+		// 		case 'owner':
+		// 			if(Auth::check()) {
+  //    					$query->where('proyecto.codigo_usuario', '=', Auth::user()->codigo_usuario);
+	 //        		}
+		// 		break;
 
-			    case 'user':
-         			// Decrypt src-params
-			        list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
-			        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-			            App::abort(403);
-			        }
-			  
-			        $query->where('proyecto.codigo_usuario', '=', $codigo_usuario);
-			        break;    
-			    
-			    case 'todos';
-			    	$query->whereNotIn('proyecto.imagen_proyecto', [
-						'https://lh5.googleusercontent.com/-NzhKr_iafRU/VG5tNVnWJbI/AAAAAAAAKPk/I4uuQCQPJT4/w770-h343-no/proyecto_desarrollo.png',
-						'https://lh5.googleusercontent.com/-smTUYpMTfv4/UjH44X0eqvI/AAAAAAAABLs/tC3E7y7UbZ0/s444/noimagen.jpg',
-						'http://tuproyecto.com/img/no-project.png',
-						'http://static.tuproyecto.com/images/svg/no-image.svg'
-						]);
-			    	$query->whereNotNull('proyecto.imagen_proyecto');
-			    	$query->where('proyecto_institucion.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
-			    	break;
-			}
+ 	// 			case 'trending':
+		// 			$query->whereNotIn('proyecto.imagen_proyecto', [
+		// 				'https://lh5.googleusercontent.com/-NzhKr_iafRU/VG5tNVnWJbI/AAAAAAAAKPk/I4uuQCQPJT4/w770-h343-no/proyecto_desarrollo.png',
+		// 				'https://lh5.googleusercontent.com/-smTUYpMTfv4/UjH44X0eqvI/AAAAAAAABLs/tC3E7y7UbZ0/s444/noimagen.jpg',
+		// 				'http://tuproyecto.com/img/no-project.png',
+		// 				'http://static.tuproyecto.com/images/svg/no-image.svg'
+		// 			]);
+		// 	    	$query->whereNotNull('proyecto.imagen_proyecto');
+		// 	    	$query->where('proyecto_institucion.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
+		// 	   		$query->orderByRaw('important desc');
+		//         break;
+		// 	}
+		// }
+
+		switch (Input::get('type')) {
+		    case 'trending':
+				$query->whereNotIn('proyecto.imagen_proyecto', [
+					'https://lh5.googleusercontent.com/-NzhKr_iafRU/VG5tNVnWJbI/AAAAAAAAKPk/I4uuQCQPJT4/w770-h343-no/proyecto_desarrollo.png',
+					'https://lh5.googleusercontent.com/-smTUYpMTfv4/UjH44X0eqvI/AAAAAAAABLs/tC3E7y7UbZ0/s444/noimagen.jpg',
+					'http://tuproyecto.com/img/no-project.png',
+					'http://static.tuproyecto.com/images/svg/no-image.svg'
+				]);
+		    	$query->whereNotNull('proyecto.imagen_proyecto');
+		    	$query->where('proyecto_institucion.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
+		   		$query->orderByRaw('important desc');
+	        break;
+
+		    case 'owner':
+		    	if(Auth::check()) {
+     				$query->where('proyecto.codigo_usuario', '=', Auth::user()->codigo_usuario);
+	        	}
+	        break;
+
+		    case 'user':
+ 				// Decrypt src-params
+		        list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
+		        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+		            App::abort(403);
+		        }
+		  
+		        $query->where('proyecto.codigo_usuario', '=', $codigo_usuario);
+		    	$query->where('proyecto_institucion.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
+    		break;
+    		
+    		default:
+				$query->whereNotIn('proyecto.imagen_proyecto', [
+					'https://lh5.googleusercontent.com/-NzhKr_iafRU/VG5tNVnWJbI/AAAAAAAAKPk/I4uuQCQPJT4/w770-h343-no/proyecto_desarrollo.png',
+					'https://lh5.googleusercontent.com/-smTUYpMTfv4/UjH44X0eqvI/AAAAAAAABLs/tC3E7y7UbZ0/s444/noimagen.jpg',
+					'http://tuproyecto.com/img/no-project.png',
+					'http://static.tuproyecto.com/images/svg/no-image.svg'
+				]);
+		    	$query->whereNotNull('proyecto.imagen_proyecto');
+		    	$query->where('proyecto_institucion.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
+		   		$query->orderBy('proyecto.codigo_proyecto','desc');
+    		break;
+		}
+
+		if(Input::has('category')){
+			$query->where('proyecto_institucion.codigo_categoria_proyecto', Input::get('category'));
 		}
 		
+		if(Input::has('grade')) {
+			$query->where('clase_emprendimiento.url_clase_emprendimiento', '=', Input::get('grade'));
+		}else{
+			$query->whereIn('proyecto.codigo_clase_emprendimiento', [ClaseEmprendimiento::getClass('entrepreneurship'), ClaseEmprendimiento::getClass('company')]);
+		}
+
+
    		$query->orderByRaw('important desc');
    		$query->orderBy('proyecto.contador_like','desc');
    		$query->orderBy('proyecto.contador_comentario','desc');
    		$query->orderBy('proyecto.codigo_proyecto','desc');
 
-   		
 		// Get total posts
 		$total_entries = $query->get()->count();
 
-		// Get posts
-		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+    	$query->skip(Input::get('offset'))->take(Input::get('limit'));
+
+        // Get posts
+		$data = $query->get();
 		if(count($data) > 0) {
 			foreach ($data as $project) {
 				$proyecto = new \stdClass();
@@ -176,6 +232,7 @@ class Proyecto extends BaseModel {
 				$proyecto->codigo_clase_emprendimiento = $project->codigo_clase_emprendimiento;
 				$proyecto->nombre_clase_emprendimiento = $project->nombre_clase_emprendimiento;
 				$proyecto->identificacion_proyecto = $project->identificacion_proyecto;
+				$proyecto->resumen_proyecto = $project->resumen_proyecto;
 				
 				$proyecto->contador_comentario = $project->contador_comentario;
 				$proyecto->contador_like = $project->contador_like;
@@ -184,6 +241,7 @@ class Proyecto extends BaseModel {
 				// Secure srcparams
 				$proyecto->srcparams = TuProyecto::encryptSrcParams([$project->codigo_proyecto, Recurso::getResource('proyectos.gestion')]);
 				$projects[] = $proyecto;
+				// $projects[] = Proyecto::buildProject($project);
 			}
 		}
 
@@ -239,12 +297,14 @@ class Proyecto extends BaseModel {
    	public static function buildProject($project)
    	{
 		$object = new \stdClass();
-		$object->id = $project->codigo_proyecto;
-		$object->codigo_proyecto = $project->codigo_proyecto;
+		$object->id_proyecto = $project->codigo_proyecto;
+		$object->codigo_proyecto = TuProyecto::encryptSrcParams([$project->codigo_proyecto]);
 		$object->imagen_proyecto = $project->imagen_proyecto;
 		$object->video_proyecto = $project->video_proyecto;
 		$object->identificacion_proyecto = $project->identificacion_proyecto;
 		$object->codigo_categoria_clase_espacio = $project->codigo_categoria_clase_espacio;
+		$object->nombre_privacidad_contenido = $project->nombre_privacidad_contenido;
+		$object->icono_privacidad_contenido = $project->icono_privacidad_contenido;
 
 		// Get data ClassEntrepreneurship
 		$projectclass = $project->claseEmprendimiento;
@@ -262,13 +322,11 @@ class Proyecto extends BaseModel {
 		$object->nombre_pais = $project->nombre_pais;
 		
 		$object->nombre_proyecto = ucfirst(strtolower($project->nombre_proyecto));
-		$object->nombre_corto_proyecto =  ucfirst(TuProyecto::cutStrictFormatString($project->nombre_proyecto, 70));
 		$object->resumen_proyecto = ucfirst(strtolower($project->resumen_proyecto));
 		$object->descripcion_proyecto =  $project->descripcion_proyecto;
 
 		$object->url_proyecto = $project->url_proyecto;
 		$object->url_edit_proyecto = $project->url_proyecto;
-		$object->time_ago = TuProyecto::timeAgo($project->fecha_creacion_proyecto, $project->hora_creacion_proyecto);
 
 		$object->contador_comentario = $project->contador_comentario;
 		$object->contador_like = $project->contador_like;
@@ -280,6 +338,7 @@ class Proyecto extends BaseModel {
 
 		// Get data User
 		$user = $project->usuario;
+		$object->codigo_usuario = TuProyecto::encryptSrcParams([$user->codigo_usuario]);
 		$object->nombre_usuario = $user->getName();
 		$object->imagen_usuario = $user->imagen_usuario;
 		$object->nickname_usuario = $user->nickname_usuario;
@@ -371,5 +430,10 @@ class Proyecto extends BaseModel {
     public function claseEmprendimiento()
     {
         return $this->hasOne('App\ClaseEmprendimiento','codigo_clase_emprendimiento','codigo_clase_emprendimiento');
+    }
+
+    public function intereses()
+    {
+        return $this->hasMany('App\SectorInteresProyecto','codigo_proyecto','codigo_proyecto');
     }
 }

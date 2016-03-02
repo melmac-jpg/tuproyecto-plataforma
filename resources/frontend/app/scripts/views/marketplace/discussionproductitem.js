@@ -13,7 +13,7 @@ app || (app = {});
 
         tagName: 'article',
         className: 'discussion-post-box',
-        template: _.template( ($('#discussion-product-item-tpl').html() || '') ),
+        template: _.template( ($('#discussion-item-tpl').html() || '') ),
         events: {
             'submit .form-comment-discussion': 'onStoreComment',
             'click .discussion-post-hide': 'onHide',

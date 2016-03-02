@@ -3,9 +3,9 @@
 // Alert Box Styles
 // -----------------
 
-// 
+//
 // variables
-// 
+//
 $opacity-alert: 0 !default;
 $lightcolor-alert: -65% !default;
 $bgcolor-alert-primary: #eac300 !default;
@@ -23,7 +23,7 @@ $bgcolor-icon-alert: $white !default;
 		font: {
 			weight: 100;
 		}
-		&:hover, &:focus {text-decoration: none;} 
+		&:hover, &:focus {text-decoration: none;}
 	}
 
 	&.radius { @include radius($alert-radius); }
@@ -82,13 +82,13 @@ $bgcolor-icon-alert: $white !default;
 	}
 
 	> i , i.icon-alert{
-		@extend .mdi;
 		display: table-cell;
 		vertical-align: top;
 		width: auto;
 		font-size: rem-calc($fontsize-icon-alert);
 		text-align: left;
 		color: $color-icon-alert;
+		@extend %font-mdi;
 		&:before {
 			@include icon-circle($padding: rem-calc(6), $bgcolor:$bgcolor-icon-alert, $has-transition: true);
 			color: $color-icon-alert;
@@ -153,7 +153,7 @@ $bgcolor-icon-alert: $white !default;
 
 	&.radius    { @include radius($alert-radius); }
 	&.round     { @include radius($global-rounded); }
-	
+
 	.icon-alert{
 		margin: $margin-icon;
 		font: {
@@ -165,9 +165,9 @@ $bgcolor-icon-alert: $white !default;
 	}
 	&.success   {
 		@include alert-style($success-color);
-		@include background-image( 
-			linear-gradient(scale-color($success-color, $lightness: $lightness-per), 
-				$success-color) 
+		@include background-image(
+			linear-gradient(scale-color($success-color, $lightness: $lightness-per),
+				$success-color)
 		);
 		.icon-alert{
 			&:before{
@@ -178,23 +178,23 @@ $bgcolor-icon-alert: $white !default;
 	}
 	&.alert     {
 		@include alert-style($alert-color);
-		@include background-image( 
-			linear-gradient(scale-color($alert-color, $lightness: $lightness-per), 
-				$alert-color) 
+		@include background-image(
+			linear-gradient(scale-color($alert-color, $lightness: $lightness-per),
+				$alert-color)
 		);
-		// @include 
+		// @include
 		.icon-alert{
 			&:before{
 				content: $fa-var-times-circle;
 				// color: $warning-color;
 			}
-		} 
+		}
 	}
-	&.secondary { 
+	&.secondary {
 		@include alert-style($secondary-color);
-		@include background-image( 
-			linear-gradient(scale-color($secondary-color, $lightness: $lightness-per), 
-				$secondary-color) 
+		@include background-image(
+			linear-gradient(scale-color($secondary-color, $lightness: $lightness-per),
+				$secondary-color)
 		);
 		.icon-alert{
 			&:before{
@@ -203,11 +203,11 @@ $bgcolor-icon-alert: $white !default;
 			}
 		}
 	}
-	&.warning { 
+	&.warning {
 		@include alert-style($warning-color);
-		@include background-image( 
-			linear-gradient(scale-color($warning-color, $lightness: $lightness-per), 
-				$warning-color) 
+		@include background-image(
+			linear-gradient(scale-color($warning-color, $lightness: $lightness-per),
+				$warning-color)
 		);
 		.icon-alert{
 			&:before{
@@ -216,11 +216,11 @@ $bgcolor-icon-alert: $white !default;
 			}
 		}
 	}
-	&.info { 
+	&.info {
 		@include alert-style($info-color);
-		@include background-image( 
-			linear-gradient(scale-color($info-color, $lightness: $lightness-per), 
-				$info-color) 
+		@include background-image(
+			linear-gradient(scale-color($info-color, $lightness: $lightness-per),
+				$info-color)
 		);
 		.icon-alert{
 			&:before{
@@ -229,5 +229,60 @@ $bgcolor-icon-alert: $white !default;
 			}
 		}
 	}
+	&.alert-close { opacity: 0}
+}
+
+// alert notice outline
+.notice-outline-tp {
+
+	@include alert($bg: transparent);
+
+	.close      { @include alert-close; }
+
+	&.radius    { @include radius($alert-radius); }
+	&.round     { @include radius($global-rounded); }
+
+	background-color: $white;
+	border-color: $bgcolor-alert-primary;
+	color: $bgcolor-alert-primary;
+	padding: rem-calc(3 10);
+
+	> * {
+		line-height: 1;
+	}
+
+	&.success   {
+		border-color: $success-color;
+		color: $success-color;
+	}
+	&.alert     {
+		border-color: $alert-color;
+		color: $alert-color;
+	}
+	&.secondary {
+		border-color: $secondary-color;
+		color: $secondary-color;
+	}
+	&.warning {
+		border-color: $warning-color;
+		color: $warning-color;
+	}
+	&.info {
+		border-color: $info-color;
+		color: $info-color;
+	}
+	&.gray-base {
+		border-color: $gray-base;
+    color: $gray-base;
+  }
+  &.gray-light {
+  	border-color: $gray-light;
+    color: $gray-light;
+  }
+  &.gray-dark {
+  	border-color: $gray-dark;
+    color: $gray-dark;
+  }
+
 	&.alert-close { opacity: 0}
 }

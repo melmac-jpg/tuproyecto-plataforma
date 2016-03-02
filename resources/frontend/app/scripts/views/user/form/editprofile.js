@@ -67,8 +67,8 @@ app || (app = {});
         /*
         * Render View Element
         */
-        render: function() {;
-            
+        render: function() {
+
             // delegate events of programs
             if( $(this.el).attr('id') != 'user-content' ){
                 $(this.el).off();
@@ -107,6 +107,7 @@ app || (app = {});
         * open edit form
         */
         onOpenEditForm: function (e) {
+
             e.preventDefault();
 
             var nameFormTmpl = '',
