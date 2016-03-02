@@ -10,20 +10,6 @@
 		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-project'))  !!}
 			<ul class="side-nav-slide">
 				<li class="divider"></li>
-				<ul class="views-sub-nav">
-					<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
-						<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'list'}) ) %>" title="Ver en lista" class="button xtiny radius btn-bold">
-							<i class="mdi mdi-view-list"></i>
-							Lista
-						</a>
-					</li>
-					<li class="<%- dataFilter.v == 'grid' ? 'active' : '' %>">
-						<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'grid'}) ) %>" title="Ver en grilla" class="button xtiny radius btn-bold">
-							<i class="mdi mdi-view-grid"></i>
-							Grilla
-						</a>
-					</li>
-				</ul>
 				@if(Auth::check())
 					<li>
 						<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
@@ -76,20 +62,27 @@
 		<div id="project-content-main">
 			<div class="row">
 				<div class="small-12 columns">
+					<ul class="views-sub-nav">
+						<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
+							<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'list'}) ) %>" title="Ver en lista" class="button xtiny radius btn-bold">
+								<i class="mdi mdi-view-list"></i>
+								Lista
+							</a>
+						</li>
+						<li class="<%- dataFilter.v == 'grid' ? 'active' : '' %>">
+							<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'grid'}) ) %>" title="Ver en grilla" class="button xtiny radius btn-bold">
+								<i class="mdi mdi-view-grid"></i>
+								Grilla
+							</a>
+						</li>
+					</ul>
 					<section>
 						</br>
-						<% if(dataFilter.v !== undefined && dataFilter.v == 'list') { %>
+						<% if(dataFilter.v !== undefined) { %>
 							<div id="content-project-list" class="content-browse-list content-data-list h-hollow-top">
 								@include('public.noresults')
-								<ul id='project-program-list' class="tablet-block-grid-1 medium-block-grid-1 browse-list-mask browse-list-projects">
+								<ul class="tablet-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-projects">
 									<!-- Render programs list -->
-								</ul>
-							</div>
-						<% } else if(dataFilter.v !== undefined && dataFilter.v == 'grid') { %>
-							<div id="content-project-list" class="content-browse-list content-data-list h-hollow-top">
-								@include('public.noresults')
-								<ul class="tablet-block-grid-3 medium-block-grid-4 browse-list-mask browse-list-projects">
-									
 								</ul>
 							</div>
 						<% } %>
@@ -117,21 +110,28 @@
 			<div class="bottom-item-list">
 				<ul class="inline-list-grid align-center">
 					<li>
-						<span class="text-xmd light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+						<ul class="social-box-icons">
+							<li>
+								<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+									<i class="mdi mdi-thumb-up-outline sky-blue mdi-18 icon-btn"></i>
+								</a>
+								<span class="text-xmd light-text">A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+							</li>
+						</ul>
 					</li>
 				</ul>
 			</div>
 		</div>
 	</script>
 
-	{{-- view project on list --}}
+	{{-- view project roster on list --}}
 	<script type="text/template" id="project-roster-list-tpl">
 		<div class="item-wrap-list">
 			<div class="row collapse col-equal-height">
 				<div class="mobile-3 columns">
 					<div class="top-item-list no-border">
 						<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" class="item-thumb">
-							<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" />
+							<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';"/>
 						</a>
 					</div>
 				</div>
@@ -140,12 +140,21 @@
 						<h5 class="dark-text bold-header is-hovered">
 							<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" class="dark-text is-hovered"><%- nombre_proyecto %></a>
 						</h5>
-						<p class="description-project-item text-md light-text"><%- resumen_proyecto %></p>
-
-						<div class="bottom-item-list">
+						<p class="description-project-item text-md light-text"><%- window.Misc.maxLen(resumen_proyecto, 450) %></p>
+						<div class="">
 							<ul class="inline-list-grid align-center">
 								<li>
-									<span class="text-xmd light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+									<ul class="social-box-icons">
+										<li>
+											<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+												<i class="mdi mdi-thumb-up-outline sky-blue mdi-18 icon-btn"></i>
+											</a>
+										</li>
+										<li><span class="text-xmd gray-light-text">&bull;</span></li>
+										<li>
+											<span class="text-xmd light-text">A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+										</li>
+									</ul>
 								</li>
 							</ul>
 						</div>
@@ -160,14 +169,14 @@
 
 	{{-- header project --}}
 	<div class="panel-info with-title">		
-		<div id="profile-header-content" class="<%- owner ? 'editable' : '' %>">
+		<div id="profile-header-content" class="<%- owner ? '' : '' %>">
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="profile-basic-info">
 						<div class="row">
 							<div class="tablet-4 columns">
 								<div id="profile-picture-avatar">
-									<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb">
+									<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 								</div>
 							</div>
 							<div class="tablet-8 columns">
@@ -177,12 +186,16 @@
 											<div id="project-name-container" class="editable-item edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name-project">
 												{{-- Render info basic --}}
 											</div>
+											</br>
 											<div id="project-location-container" class="editable-item edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
 												{{-- Render info location --}}
 											</div>
+											</br>
+											</br>
 											<div id="project-tag-container" class="editable-item">
 												{{-- Render info tags --}}
 											</div>
+											</br>
 											<div id="project-like-container">	
 												<ul class="left social-box-icons">
 													<li>
@@ -198,6 +211,14 @@
 													</li>
 												</ul>
 											</div>
+											<ul class="right no-bullet">
+						 						<% if(owner){ %>
+							 						<li>
+														<a href="#" title="Editar" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc link-edit-project ">Editar
+														</a>
+													</li>
+												<% } %>
+											</ul>	
 										</div>
 									</div>
 								</div>
@@ -246,14 +267,14 @@
 		<div class="row">
 			<div class="small-3 columns">	
 				<aside class="data-aside data-aside-left">
-					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? 'editable' : '' %>">
+					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? '' : '' %>">
 						<div id="project-video-container" class="editable-item clearfix">
 							{{-- Render info video --}}
 						</div>
 					</div>
 				</aside>
 				<aside class="data-aside data-aside-left">
-					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? 'editable' : '' %>">
+					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? '' : '' %>">
 						<ul class="list-separator no-bullet">
 
 							<li class="clearfix">
@@ -290,14 +311,12 @@
 			</div>
 			<div class="small-9 columns">
 				<div class="tabs-content">
-
 					</br>
 					{{-- Content project basic --}}
 					<div class="content <%- tab=='basico' ? 'active' : '' %>" id="project-basic">
 						<div class="row">
 							<div class="small-12 columns">
-
-								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+								<div class="panel-info with-title <%- owner ? '' : '' %>">
 									<h5 class="title-panel text-left">
 										<span class="field-text">Descripción General</span>
 									</h5>
@@ -305,7 +324,6 @@
 										{{-- Render info description--}}
 									</div>
 								</div>
-
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="project-interests-container" class="editable-item">
 										<h5 class="title-panel text-left">
@@ -316,7 +334,7 @@
 											{{-- Render template edit form--}}
 										</div>
 										<ul class="list-info-project list-interests-project disc text-md">
-											{{-- Render views item of reason --}}
+											{{-- Render views item of interests --}}
 										</ul>
 									</div>
 								</div>
@@ -386,7 +404,7 @@
 		</div>
 	</div>
 
-	<% if(owner){ %>
+	<!--<% if(owner){ %>
 		{{-- dropdown edit form --}}
 		<div id="drop-edit-form" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
 			{{-- Render profile edit form --}}
@@ -394,7 +412,7 @@
 		<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
 			{{-- Render profile edit form --}}
 		</div>
-	<% } %>	
+	<% } %>-->	
 	</script>
 
 

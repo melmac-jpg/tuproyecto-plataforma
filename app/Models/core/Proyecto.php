@@ -120,7 +120,7 @@ class Proyecto extends BaseModel {
 
    	public static function getProjects()
    	{
-   		$projects = array();
+   		$projects = [];
 		$query = Proyecto::query();
 		$query->select('proyecto.codigo_proyecto','proyecto.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_proyecto', 'imagen_proyecto', 'resumen_proyecto', 'url_proyecto', 'contador_comentario', 'contador_like',
 			DB::raw('(COALESCE(proyecto.contador_like, 0) + ( COALESCE(proyecto.contador_comentario,0)/5 )) as important'), 'proyecto.codigo_usuario as owner');
@@ -200,7 +200,7 @@ class Proyecto extends BaseModel {
 		}
 
 		if(Input::has('category')){
-			$query->where('proyecto.codigo_categoria_proyecto', Input::get('category'));
+			$query->where('proyecto_institucion.codigo_categoria_proyecto', Input::get('category'));
 		}
 		
 		if(Input::has('grade')) {
@@ -218,8 +218,10 @@ class Proyecto extends BaseModel {
 		// Get total posts
 		$total_entries = $query->get()->count();
 
-		// Get posts
-		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+    	$query->skip(Input::get('offset'))->take(Input::get('limit'));
+
+        // Get posts
+		$data = $query->get();
 		if(count($data) > 0) {
 			foreach ($data as $project) {
 				$proyecto = new \stdClass();
@@ -230,6 +232,7 @@ class Proyecto extends BaseModel {
 				$proyecto->codigo_clase_emprendimiento = $project->codigo_clase_emprendimiento;
 				$proyecto->nombre_clase_emprendimiento = $project->nombre_clase_emprendimiento;
 				$proyecto->identificacion_proyecto = $project->identificacion_proyecto;
+				$proyecto->resumen_proyecto = $project->resumen_proyecto;
 				
 				$proyecto->contador_comentario = $project->contador_comentario;
 				$proyecto->contador_like = $project->contador_like;
@@ -238,6 +241,7 @@ class Proyecto extends BaseModel {
 				// Secure srcparams
 				$proyecto->srcparams = TuProyecto::encryptSrcParams([$project->codigo_proyecto, Recurso::getResource('proyectos.gestion')]);
 				$projects[] = $proyecto;
+				// $projects[] = Proyecto::buildProject($project);
 			}
 		}
 

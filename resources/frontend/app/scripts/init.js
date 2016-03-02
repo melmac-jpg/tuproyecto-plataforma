@@ -963,7 +963,7 @@ var app = app || {};
                              .siblings('.content').removeClass('active');
             });
 
-            $(document).on('click', '.tabs-content .close', function (event) {
+            $(document).on('click', '.tabs-content .content > .close', function (event) {
                 event.preventDefault();
 
                 var idContent = $(event.currentTarget).parents('.content')

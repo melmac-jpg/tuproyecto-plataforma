@@ -165,7 +165,6 @@ app || (app = {});
                     };
 
                     _.extend(attributes, _this.parameters.dataFilter);
-                    
                     _this.$el.html( _this.templateProjects(attributes) );
                 },
                 'default' : function() {
