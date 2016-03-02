@@ -312,13 +312,11 @@
 			</div>
 			<div class="small-9 columns">
 				<div class="tabs-content">
-
 					</br>
 					{{-- Content project basic --}}
 					<div class="content <%- tab=='basico' ? 'active' : '' %>" id="project-basic">
 						<div class="row">
 							<div class="small-12 columns">
-
 								<div class="panel-info with-title <%- owner ? '' : '' %>">
 									<h5 class="title-panel text-left">
 										<span class="field-text">Descripción General</span>
@@ -327,8 +325,7 @@
 										{{-- Render info description--}}
 									</div>
 								</div>
-
-								<div class="panel-info with-title <%- owner ? '' : '' %>">
+								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="project-interests-container" class="editable-item">
 										<h5 class="title-panel text-left">
 											<span class="field-text">Sectores de interés</span>
@@ -338,7 +335,7 @@
 											{{-- Render template edit form--}}
 										</div>
 										<ul class="list-info-project list-interests-project disc text-md">
-											{{-- Render views item of reason --}}
+											{{-- Render views item of interests --}}
 										</ul>
 									</div>
 								</div>

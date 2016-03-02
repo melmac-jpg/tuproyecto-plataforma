@@ -50,7 +50,6 @@ app || (app = {});
             });
 
              //Init Attributes
-            this.pageOld = this.collection.state.currentPage;
             this.$spinnerProduct = $('<div>').attr('id','spinner-load-posts'); 
 
             // Events Listener
@@ -83,6 +82,7 @@ app || (app = {});
             this.$noResults = this.$('.content-project-list .no-results-filter');
             this.$wrapperData = this.$('.browse-list-projects');
 
+            this.pageOld = this.collection.state.currentPage;
             this.$blockFiltersMenu = $('.wrapper-side-nav');
 
             // set block filter
@@ -94,7 +94,7 @@ app || (app = {});
                         'nameForm': '#form-filters-project',
                         'callBackFilter': function (newDataFilter) {
                             app.AppRouter.navigate( Route.route('proyecto.index', newDataFilter), {trigger: true, replace: true} );
-                            _this.trigger('getdata', newDataFilter, true);
+                            // _this.trigger('getdata', newDataFilter, true);
                         },
                         'dataFilter': _.extend({
 
