@@ -56,7 +56,6 @@ app || (app = {});
         remove: function(){
 
             var _this = this;
-
             this.$el.fadeOut('slow', function (){
                 $(this).remove();
             });

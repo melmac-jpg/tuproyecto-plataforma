@@ -170,14 +170,14 @@
 
 	{{-- header project --}}
 	<div class="panel-info with-title">		
-		<div id="profile-header-content" class="">
+		<div id="profile-header-content" class="<%- owner ? '' : '' %>">
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="profile-basic-info">
 						<div class="row">
 							<div class="tablet-4 columns">
 								<div id="profile-picture-avatar">
-									<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb">
+									<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 								</div>
 							</div>
 							<div class="tablet-8 columns">
@@ -268,14 +268,14 @@
 		<div class="row">
 			<div class="small-3 columns">	
 				<aside class="data-aside data-aside-left">
-					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title">
+					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? '' : '' %>">
 						<div id="project-video-container" class="editable-item clearfix">
 							{{-- Render info video --}}
 						</div>
 					</div>
 				</aside>
 				<aside class="data-aside data-aside-left">
-					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title">
+					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? '' : '' %>">
 						<ul class="list-separator no-bullet">
 
 							<li class="clearfix">
@@ -319,7 +319,7 @@
 						<div class="row">
 							<div class="small-12 columns">
 
-								<div class="panel-info with-title">
+								<div class="panel-info with-title <%- owner ? '' : '' %>">
 									<h5 class="title-panel text-left">
 										<span class="field-text">Descripción General</span>
 									</h5>
@@ -328,7 +328,7 @@
 									</div>
 								</div>
 
-								<div class="panel-info with-title">
+								<div class="panel-info with-title <%- owner ? '' : '' %>">
 									<div id="project-interests-container" class="editable-item">
 										<h5 class="title-panel text-left">
 											<span class="field-text">Sectores de interés</span>
