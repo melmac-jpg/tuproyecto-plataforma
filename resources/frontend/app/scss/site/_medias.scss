@@ -109,7 +109,7 @@
 				left: 0;
 				right: 0;
 			};
-			
+
 			.institution-name {
 				margin: {
 					left: 0;
@@ -203,12 +203,12 @@
 	* ----------------
 	*/
 	#{$header-wrap}{
-	
+
 		// top menu
 		#nav-header {
 
 			.right-top-menu {
-				margin: {
+				padding: {
 					right: rem-calc(60);
 				}
 			}
@@ -275,7 +275,7 @@
 	.row {
 		@include grid-row();
 	}
-	
+
 	@include grid-greater-than-other($sizeUp:mobile) {
 		// columns grid
 		@include grid-html-classes($size:mobile);

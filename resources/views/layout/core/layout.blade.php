@@ -18,7 +18,7 @@
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Comet Chat Css --}}
-		<link type="text/css" rel="stylesheet" media="all" href="/chat/cometchatcss.php" /> 
+		<link type="text/css" rel="stylesheet" media="all" href="/chat/cometchatcss.php" />
 		{{-- Woopra --}}
 		@include('public.woopra')
 	@endif
@@ -35,45 +35,43 @@
 	<header id="header-wrap" class="fixed">
 		@include('layout.core.header')
 		@if (Auth::check())
-			<div class="row">
-				<div class="small-12 columns">
-					<div class="drop-plus-create">
-						<a data-dropdown="drop-opt-create" data-options="is_hover:false" aria-controls="drop-opt-create" aria-expanded="false" class="btn-plus-create md-animated-icon md-plus__icon bubbleback md-circle circle-shadow inst-bgcolor right" tabindex="-1">
-							<span class="md-plus__layer"></span>
-						</a>
-						<ul id="drop-opt-create" class="drop-opt-create" data-dropdown-content aria-hidden="true">
-							<li>
-								<a href="#" class="create-project" data-reveal-id="modal-create-idea">
-									<label class="label radius">{{Lang::get('project.new.idea')}}</label>
-									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-lightbulb"></i></span>
-								</a>
-							</li>
-							<li>
-								<a href="#" class="create-project" data-reveal-id="modal-create-project">
-									<label class="label radius">{{Lang::get('project.new.project')}}</label>
-									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-clipboard-text"></i></span>
-								</a>
-							</li>
-							<li>
-								<a href="#" class="" data-reveal-id="modal-create-group">
-									<label class="label radius">{{Lang::get('project.new.group')}}</label>
-									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-account-multiple"></i></span>
-								</a>
-							</li>
-							<li>
-								<a href="#" class="" data-reveal-id="modal-create-company">
-									<label class="label radius">{{Lang::get('project.new.company')}}</label>
-									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-briefcase"></i></span>
-								</a>
-							</li>
-							<li>
-								<a href="{{ URL::route('mentoria.{rol?}.preguntas.create', ['rol' => 'emprendedor']) }}">
-									<label class="label radius">{{Lang::get('mentoring.new.question.mentoring')}}</label>
-									<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-help-circle"></i></span>
-								</a>
-							</li>
-						</ul>
-					</div>
+			<div class="full-width content-btn-create">
+				<div class="drop-plus-create">
+					<a data-dropdown="drop-opt-create" data-options="is_hover:false" aria-controls="drop-opt-create" aria-expanded="false" class="btn-plus-create md-animated-icon md-plus__icon bubbleback md-circle circle-shadow inst-bgcolor right" tabindex="-1">
+						<span class="md-plus__layer"></span>
+					</a>
+					<ul id="drop-opt-create" class="drop-opt-create" data-dropdown-content aria-hidden="true">
+						<li>
+							<a href="#" class="create-project" data-reveal-id="modal-create-idea">
+								<label class="label radius">{{Lang::get('project.new.idea')}}</label>
+								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-lightbulb"></i></span>
+							</a>
+						</li>
+						<li>
+							<a href="#" class="create-project" data-reveal-id="modal-create-project">
+								<label class="label radius">{{Lang::get('project.new.project')}}</label>
+								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-clipboard-text"></i></span>
+							</a>
+						</li>
+						<li>
+							<a href="#" class="" data-reveal-id="modal-create-group">
+								<label class="label radius">{{Lang::get('project.new.group')}}</label>
+								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-account-multiple"></i></span>
+							</a>
+						</li>
+						<li>
+							<a href="#" class="" data-reveal-id="modal-create-company">
+								<label class="label radius">{{Lang::get('project.new.company')}}</label>
+								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-briefcase"></i></span>
+							</a>
+						</li>
+						<li>
+							<a href="{{ URL::route('mentoria.{rol?}.preguntas.create', ['rol' => 'emprendedor']) }}">
+								<label class="label radius">{{Lang::get('mentoring.new.question.mentoring')}}</label>
+								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-help-circle"></i></span>
+							</a>
+						</li>
+					</ul>
 				</div>
 			</div>
 		@endif
