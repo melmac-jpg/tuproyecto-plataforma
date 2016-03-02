@@ -280,7 +280,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/project/discussionprojectitem.js',
 							'./app/scripts/views/project/discussionprojecthide.js',
 							'./app/scripts/views/project/discussionprojectcommentlist.js',
-							'./app/scripts/views/project/discussionprojectcommentitem.js', 
+							'./app/scripts/views/project/discussionprojectcommentitem.js',
 							'./app/scripts/views/project/projectprivacyactions.js',
 							'./app/scripts/views/project/projectinterestitem.js',
 							'./app/scripts/views/project/projectitemroster.js',
@@ -333,7 +333,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/call/participantsprogramuserlist.js',
 							'./app/scripts/views/call/participantsprogramusertitem.js',
 							'./app/scripts/views/user/profile.js',
-							'./app/scripts/views/user/userprojectlist.js', 
+							'./app/scripts/views/user/userprojectlist.js',
 							'./app/scripts/views/user/userteamitem.js',
 							'./app/scripts/views/user/userteamlist.js',
 							'./app/scripts/views/user/usersurveyitem.js',
@@ -471,10 +471,10 @@ module.exports = function(grunt) {
 		// sass - scss compile
 		sass: {
 			options: {
-				style: 'compressed',
+				style: 'expanded', //'compressed',
 				sourcemap: 'none',
 				compass: true,
-				update: true
+				update: false
 			},
 			app: {
 				options: {
@@ -489,20 +489,20 @@ module.exports = function(grunt) {
 					'../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
-			},
-			landing: {
-				options: {
-					loadPath: [
-						'./app/libs/foundation/scss',
-						'./app/libs/fontawesome/scss',
-						'./app/libs/slick.js/slick',
-						'./app/libs/'
-					],
-				},
-				files: {
-					'../../public/css/landing.css': './app/scss/landing.scss'
-				}
 			}
+			// landing: {
+			// 	options: {
+			// 		loadPath: [
+			// 			'./app/libs/foundation/scss',
+			// 			'./app/libs/fontawesome/scss',
+			// 			'./app/libs/slick.js/slick',
+			// 			'./app/libs/'
+			// 		],
+			// 	},
+			// 	files: {
+			// 		'../../public/css/landing.css': './app/scss/landing.scss'
+			// 	}
+			// }
 		},
 
 		//Minify css files

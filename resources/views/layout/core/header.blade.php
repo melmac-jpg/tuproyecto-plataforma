@@ -1,136 +1,128 @@
 <!-- Tablet-up top-bar -->
 <nav id="nav-header" class="top-bar show-for-medium-up" data-topbar role="navigation" data-options="is_hover:true">
 	<section class="top-bar-section">
-		{{-- Left Nav Section --}}
-		<div class="row">
-			<div class="small-12 columns clearfix">
-				<ul class="left left-top-menu">
-					<li class="show-for-large-up">
+		<div class="full-width">
+			<ul class="inline-list-grid">
+				<li style="width:100%;">
+					{{-- Left Nav Section --}}
+					<div class="left show-for-large-up wrap-inst-logo">
 						<a href="{{ URL::route('home') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
 							{!! HTML::image(Cookie::get('_inst_img'), 'Logo') !!}
 						</a>
-					</li>
-					<li>
-						<h1 class="institution-name bold-header">{{{ Cookie::get('_inst_name') }}}</h1>
-					</li>
-					{{-- Form search --}}
-					<li class="has-form">
-						{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
-							<div class="row collapse">
-								<div class="mobile-12 columns">
-									<div class="field-search text-right">
-										<button type="button" class="btn-search" data-focuses="search-txt">
-											<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red." >
-											<i class="mdi mdi-magnify icon-search"></i>
-										</button>
-									</div>
+					</div>
+					<ul class="left-top-menu inline-list-grid">
+						<li class="no-warp has-image">
+							<h1 class="left institution-name bold-header">{{{ Cookie::get('_inst_name') }}}</h1>
+						</li>
+						{{-- Form search --}}
+						<li class="has-form item-field-search">
+							{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
+								<div class="field-search text-left">
+									<button type="button" class="btn-search" data-focuses="search-txt">
+										<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red." >
+										<i class="mdi mdi-magnify icon-search"></i>
+									</button>
 								</div>
-							</div>
-						{!! Form::close() !!}
-					</li>
-				</ul>
+							{!! Form::close() !!}
+						</li>
+					</ul>
+				</li>
+				<li class="has-image">
+					{{-- Right Nav Section --}}
+					<ul class="right right-top-menu inline-list-grid">
 
-				{{-- Right Nav Section --}}
-				<ul class="right right-top-menu">
-
-					<li class="has-dropdown">
-						<a href="#">Ecosistema</a>
-						<ul class="dropdown right">
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('calendario.index', $item->nombre_item_menu, [], ['data-section' => 'calendario']) !!}</li>
-							@endif
-
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('calls'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('convocatoria.index', $item->nombre_item_menu, [], ['data-section' => 'convocatoria']) !!}</li>
-							@endif
-
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('marketplace'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('marketplace.index', $item->nombre_item_menu, [], ['data-section' => 'marketplace']) !!}</li>
-							@endif
-						</ul>
-					</li>
-					<li class="has-dropdown">
-						<a href="#">Comunidad</a>
-						<ul class="dropdown right">
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('projects'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('proyecto.index', $item->nombre_item_menu, [], ['data-section' => 'proyecto']) !!}</li>
-							@endif
-
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('foro.index', $item->nombre_item_menu, [], ['data-section' => 'foro']) !!}</li>
-							@endif
-
-							@if (Auth::check())
-								{{--*/ $item = App\Menu::has(App\Modulo::getModule('wall'), App\TipoMenu::getType('platform')); /*--}}
+						<li class="has-dropdown">
+							<a href="#">Ecosistema</a>
+							<ul class="dropdown right">
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')); /*--}}
 								@if($item instanceof App\MenuInstitucion)
-				    				<li><a href="{{ URL::route('muro.index') }}" title="{{ Lang::get('wall.wall') }}" data-section="muro">{{ $item->nombre_item_menu }}</a></li>
+									<li>{!! link_to_route('calendario.index', $item->nombre_item_menu, [], ['data-section' => 'calendario']) !!}</li>
 								@endif
-					    	@endif
-						</ul>
-					</li>
-					<li class="has-dropdown">
-						<a href="#">Conocimiento</a>
-						<ul class="dropdown right">
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('aprende.index', $item->nombre_item_menu, [], ['data-section' => 'aprende']) !!}</li>
-							@endif
 
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('blog.index', $item->nombre_item_menu, [], ['data-section' => 'blog']) !!}</li>
-							@endif
-
-							@if (Auth::check())
-								{{--*/ $item = App\Menu::has(App\Modulo::getModule('mentoring'), App\TipoMenu::getType('platform')); /*--}}
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('calls'), App\TipoMenu::getType('platform')); /*--}}
 								@if($item instanceof App\MenuInstitucion)
-									<li>{!! link_to_route('mentoria.index', $item->nombre_item_menu, [], ['data-section' => 'mentoria']) !!}</li>
+									<li>{!! link_to_route('convocatoria.index', $item->nombre_item_menu, [], ['data-section' => 'convocatoria']) !!}</li>
 								@endif
-							@endif
-						</ul>
-					</li>
-					@if (Auth::check())
-				    	<li class="has-dropdown">
-				    		<a class="avatar" data-options="align:right;is_hover:true;hover_timeout:0" data-dropdown="user-opt-menu">
-				    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
-							</a>
-							<ul id="user-opt-menu" class="notification-layer-dropdown tiny text-right" data-dropdown-content aria-autoclose="false" aria-hidden="true">
-								<li>
-									<a href="{{ URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario]) }}" title="{{ Lang::get('app.profile') }}">
-										{{ Lang::get('app.profile') }}
-										<i class="mdi mdi-account mdi-18 vtop"></i>
-									</a>
-								</li>
-								<li>
-									<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
-										{{ Lang::get('user.search') }}
-										<i class="mdi mdi-account-search mdi-18 vtop"></i>
-									</a>
-								</li>
-								<li>
-									<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
-										{{ Lang::get('app.logout') }}
-										<i class="mdi mdi-logout mdi-18 vtop"></i>
-									</a>
-								</li>
+
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('marketplace'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('marketplace.index', $item->nombre_item_menu, [], ['data-section' => 'marketplace']) !!}</li>
+								@endif
 							</ul>
-				    	</li>
-			    	@endif
-				</ul>
-			</div>
-		</div>
-		{{-- <div class="row collapse">
-			<div class="medium-4 columns">
-			</div>
+						</li>
+						<li class="has-dropdown">
+							<a href="#">Comunidad</a>
+							<ul class="dropdown right">
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('projects'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('proyecto.index', $item->nombre_item_menu, [], ['data-section' => 'proyecto']) !!}</li>
+								@endif
 
-			<div class="medium-8 columns">
-			</div>
-		</div> --}}
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('foro.index', $item->nombre_item_menu, [], ['data-section' => 'foro']) !!}</li>
+								@endif
+
+								@if (Auth::check())
+									{{--*/ $item = App\Menu::has(App\Modulo::getModule('wall'), App\TipoMenu::getType('platform')); /*--}}
+									@if($item instanceof App\MenuInstitucion)
+					    				<li><a href="{{ URL::route('muro.index') }}" title="{{ Lang::get('wall.wall') }}" data-section="muro">{{ $item->nombre_item_menu }}</a></li>
+									@endif
+						    	@endif
+							</ul>
+						</li>
+						<li class="has-dropdown">
+							<a href="#">Conocimiento</a>
+							<ul class="dropdown right">
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('aprende.index', $item->nombre_item_menu, [], ['data-section' => 'aprende']) !!}</li>
+								@endif
+
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('blog.index', $item->nombre_item_menu, [], ['data-section' => 'blog']) !!}</li>
+								@endif
+
+								@if (Auth::check())
+									{{--*/ $item = App\Menu::has(App\Modulo::getModule('mentoring'), App\TipoMenu::getType('platform')); /*--}}
+									@if($item instanceof App\MenuInstitucion)
+										<li>{!! link_to_route('mentoria.index', $item->nombre_item_menu, [], ['data-section' => 'mentoria']) !!}</li>
+									@endif
+								@endif
+							</ul>
+						</li>
+						@if (Auth::check())
+					    	<li class="has-dropdown">
+					    		<a class="avatar" data-options="align:right;is_hover:true;hover_timeout:0" data-dropdown="user-opt-menu">
+					    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
+								</a>
+								<ul id="user-opt-menu" class="notification-layer-dropdown tiny text-right" data-dropdown-content aria-autoclose="false" aria-hidden="true">
+									<li>
+										<a href="{{ URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario]) }}" title="{{ Lang::get('app.profile') }}">
+											{{ Lang::get('app.profile') }}
+											<i class="mdi mdi-account mdi-18 vtop"></i>
+										</a>
+									</li>
+									<li>
+										<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
+											{{ Lang::get('user.search') }}
+											<i class="mdi mdi-account-search mdi-18 vtop"></i>
+										</a>
+									</li>
+									<li>
+										<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
+											{{ Lang::get('app.logout') }}
+											<i class="mdi mdi-logout mdi-18 vtop"></i>
+										</a>
+									</li>
+								</ul>
+					    	</li>
+				    	@endif
+					</ul>
+				</li>
+			</ul>
+		</div>
 	</section>
 </nav>
 
