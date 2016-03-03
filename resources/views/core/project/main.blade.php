@@ -347,6 +347,26 @@
 
 					{{-- Content project members --}}
 					<div class="content <%- tab=='integrantes' ? 'active' : '' %>" id="project-members">
+						
+						<div class="row">
+							<div class="small-12 columns">
+								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+									<div id="project-sponsor-container" class="editable-item">
+										<h5 class="title-panel text-left">
+											<i class="mdi mdi-auto-fix"></i> <span class="field-text">Patrocinadores</span>
+											<button class="edit-field-button right edit-field" data-edit-template="sponsors"><i class="mdi mdi-pencil"></i></button>
+										</h5>
+										<div class="field-editing content-form-editing">
+											{{-- Render template edit form--}}
+										</div>
+										<ul class="list-sponsor-project tablet-block-grid-4">
+											{{-- Render views item of sponsor --}}
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+
 						<div class="row">
 							<div class="small-12 columns">
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">

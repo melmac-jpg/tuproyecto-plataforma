@@ -46,10 +46,11 @@ class GrupoProyecto extends Model {
    		$users = [];
    		if(Input::has('codigo_proyecto')) {
 			$query = GrupoProyecto::query();
-			$query->select('nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario','grupo_proyecto.codigo_usuario', 'nombre_ciudad', 'nombre_pais', 'nickname_usuario', 'profesion_usuario',
+			$query->select('nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario','grupo_proyecto.codigo_usuario', 'nombre_ciudad', 'nombre_pais', 'nickname_usuario', 'nombre_rol_proyecto',
 				'grupo_proyecto.codigo_proyecto','proyecto.nombre_proyecto','usuario.imagen_usuario');
 			$query->join('core.proyecto', 'grupo_proyecto.codigo_proyecto', '=', 'proyecto.codigo_proyecto');	
 			$query->join('seguridad.usuario', 'grupo_proyecto.codigo_usuario', '=', 'usuario.codigo_usuario');
+			$query->join('core.rol_proyecto', 'grupo_proyecto.codigo_rol_proyecto', '=', 'rol_proyecto.codigo_rol_proyecto');
 
 			// City / Country
 			$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
@@ -95,7 +96,7 @@ class GrupoProyecto extends Model {
 		$object->segundo_apellido_usuario = $userTeam->segundo_apellido_usuario;
 		$object->imagen_usuario = $userTeam->imagen_usuario;
 		$object->nickname_usuario = $userTeam->nickname_usuario;
-		$object->profesion_usuario = $userTeam->profesion_usuario;
+		$object->nombre_rol_proyecto = $userTeam->nombre_rol_proyecto;
 		$object->nombre_ciudad = $userTeam->nombre_ciudad;
 		$object->nombre_pais = $userTeam->nombre_pais;
 		

@@ -216,6 +216,7 @@ Route::group(['prefix' => 'proyecto'], function()
 	Route::resource('adjunto', 'AdjuntoProyectoController', ['only' => ['index', 'store', 'destroy']]);
 	Route::resource('discusion', 'DiscusionProyectoController', ['only' => ['index','store','destroy']]);
 	Route::resource('intereses', 'SectorInteresProyectoController', ['only' => ['index', 'update', 'destroy']]);
+	Route::resource('patrocinador', 'PatrocinadorProyectoController', ['only' => ['index', 'update', 'destroy']]);
 
 	/*
 	| Prefix Mentor Emprendimiento

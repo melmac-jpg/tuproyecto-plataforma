@@ -40,7 +40,8 @@ app || (app = {});
                 'socials': {'nameView': 'projectEditSocials', 'nameClassView': 'ProjectEditSocials', 'renderTo': '#drop-edit-form'},
                 'description': {'nameView': 'projectEditDescription', 'nameClassView': 'ProjectEditDescription', 'renderTo': '#project-description-container .field-editing'},
                 'interests': {'nameView': 'projectEditInterests', 'nameClassView': 'ProjectEditInterests', 'renderTo': false},
-                'members': {'nameView': 'projectEditMembers', 'nameClassView': 'ProjectEditMembers', 'renderTo': false}
+                'members': {'nameView': 'projectEditMembers', 'nameClassView': 'ProjectEditMembers', 'renderTo': false},
+                'sponsors': {'nameView': 'projectEditSponsors', 'nameClassView': 'ProjectEditSponsors', 'renderTo': false}
             };
 
             var _this = this; 
@@ -91,6 +92,7 @@ app || (app = {});
             }
             this.swicthEditForm('interests');
             this.swicthEditForm('members');
+            this.swicthEditForm('sponsors');
         },
 
         /**
@@ -186,6 +188,18 @@ app || (app = {});
                     };
 
                     _this.renderViewToEdit('members', params);
+                },
+
+                'sponsors': function () {
+                    var params = {
+                        el: '#project-sponsor-container',
+                        collection: _this.parameters['sponsors'],
+                        parameters: {
+                            'codigo_proyecto': _this.parameters['project']
+                        }
+                    };
+
+                    _this.renderViewToEdit('sponsors', params);
                 },
 
                 'default' : function() {

@@ -20,7 +20,7 @@ app || (app = {});
             'nickname_usuario': '',
             'imagen_usuario': '',
             'nombre_usuario': '',
-            'profesion_usuario': '',
+            'nombre_rol_proyecto': '',
             'nombre_ciudad': '',
             'nombre_pais': '',
             'owner': false     

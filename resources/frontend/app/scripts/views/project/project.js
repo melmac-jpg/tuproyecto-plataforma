@@ -50,6 +50,7 @@ app || (app = {});
             this.discussionProjectList = new app.DiscussionProjectList();
             this.interestsList = new app.ProjectInterestsList();
             this.projectTeamList = new app.ProjectTeamList();
+            this.projectSponsorList = new app.ProjectSponsorList();
 
             this.$modalBase = $('#modal-base-tp');
 
@@ -162,6 +163,7 @@ app || (app = {});
                 parameters: {
                     'interests': this.interestsList,
                     'members': this.projectTeamList,
+                    'sponsors': this.projectSponsorList,
                     'project': this.model.get('id_proyecto')
                 }
             });
@@ -206,6 +208,12 @@ app || (app = {});
 
             // Members
             this.projectTeamList.fetch({
+                data: {codigo_proyecto: this.model.get('codigo_proyecto')},
+                reset: true
+            });
+
+            // Sponsors
+            this.projectSponsorList.fetch({
                 data: {codigo_proyecto: this.model.get('codigo_proyecto')},
                 reset: true
             });

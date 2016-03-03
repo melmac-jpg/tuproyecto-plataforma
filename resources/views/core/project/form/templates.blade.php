@@ -1142,7 +1142,7 @@
 							</span>
 						</li>
 						<li>
-							<span class="text-xsm "><%- profesion_usuario %></span>
+							<span class="text-xsm "><%- nombre_rol_proyecto %></span>
 							<a href="#" title="Borrar" class="close remove-member">&#215;</a>
 						</li>
 					</ul>
@@ -1152,4 +1152,46 @@
 		</div>
 	</div>
 </script>
+
+<script type="text/template" id="edit-project-sponsor-form-tpl">
+
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-sponsors') ) !!}
+		<div class="row">
+			<div class="tablet-12 tablet-centered columns">
+				{!! Form::select('codigo_patrocinador', ['' => ''] + App\Patrocinador::getSponsors(), null, [
+					'class'=> 'chosen-select',
+					'data-placeholder' => 'Seleccione un patrocinador',
+					'required' => 'required'])
+				!!}
+			</div>
+		</div>
+		<div class="row">
+			<div class="tablet-12 tablet-centered columns">
+				<div class="row">
+					<div class="tablet-3 tablet-offset-6 columns">
+						<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
+					</div>
+					<div class="tablet-3 columns">
+						{!! Form::submit('Agregar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+					</div>
+				</div>
+			</div>
+		</div>
+	{!! Form::close() !!}
+
+</script>
+
+<script type="text/template" id="sponsor-item-project-tpl">
+
+	<% if (!_.isUndefined(url_patrocinador) && !_.isNull(url_patrocinador) && url_patrocinador.length) { %>
+		<a href="<%- url_patrocinador %>" title="<%- nombre_patrocinador %>" target="_blank">
+			<img src="<%- imagen_patrocinador %>" alt="<%- nombre_patrocinador %>">
+		</a>
+		<% }else{ %>
+		<img src="<%- imagen_patrocinador %>" alt="<%- nombre_patrocinador %>" title="<%- nombre_patrocinador %>">
+	<% } %>	
+	
+	<a href="#" title="Borrar" class="close remove-sponsor">&#215;</a>
+</script>
+
 

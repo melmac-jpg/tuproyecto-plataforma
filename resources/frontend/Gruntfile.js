@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -161,6 +161,7 @@ module.exports = function(grunt) {
 							'./app/scripts/models/faq.js',
 							'./app/scripts/models/discussionproject.js',
 							'./app/scripts/models/projectinterest.js',
+							'./app/scripts/models/projectsponsor.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',
@@ -214,6 +215,7 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/participantsprogramuser.js',
 							'./app/scripts/collections/discussionprojects.js',
 							'./app/scripts/collections/projectinterests.js',
+							'./app/scripts/collections/projectsponsors.js',
 							'./app/scripts/views/breadcrumb.js',
 							'./app/scripts/views/menufilter.js',
 							'./app/scripts/views/paginator.js',
@@ -285,6 +287,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/project/projectinterestitem.js',
 							'./app/scripts/views/project/projectitemroster.js',
 							'./app/scripts/views/project/projectmembersitem.js',
+							'./app/scripts/views/project/projectsponsoritem.js',
 							'./app/scripts/views/project/form/projectcreate.js',
 							'./app/scripts/views/project/form/projectedit.js',
 							'./app/scripts/views/project/form/ideaedit.js',
@@ -318,6 +321,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/project/form/projecteditinterests.js',
 							'./app/scripts/views/project/form/projecteditdescription.js',
 							'./app/scripts/views/project/form/projecteditmembers.js',
+							'./app/scripts/views/project/form/projecteditsponsors.js',
 							'./app/scripts/views/call/call.js',
 							'./app/scripts/views/call/calllist.js',
 							'./app/scripts/views/call/callitem.js',
