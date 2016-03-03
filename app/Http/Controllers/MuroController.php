@@ -28,11 +28,13 @@ class MuroController extends Controller {
 	 */
 	public function index()
 	{
-		if (Request::ajax()) {
-			return Response::json(Muro::search());
-		}
-		$data = Muro::getGlobalData();
-		return View::make('core/wall/wall', $data);
+		return View::make('emails/project/create', ['url_proyecto' => 'TuProyecto', '_inst_url' => 'asa', '_inst_color' => '#ee3124', '_inst_name' => 'Red Emprendedores Bavaria', '_inst_img' => 'https://gallery.mailchimp.com/8f6560ac7b90e76036e868855/images/60bc113b-b761-4bf4-b901-e08bae76a8be.png', '_to_name' => 'Davintxi Arias', '_inst_facebook' => '', '_inst_twitter' => '', '_inst_youtube' => '']);
+
+		// if (Request::ajax()) {
+		// 	return Response::json(Muro::search());
+		// }
+		// $data = Muro::getGlobalData();
+		// return View::make('core/wall/wall', $data);
 	}
 
 
