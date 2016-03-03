@@ -172,7 +172,7 @@
 	top: rem-calc(-25);
 	width: auto;
 	margin: {
-		right: $column-gutter / 2;
+		right: rem-calc(15); //$column-gutter / 2;
 	};
 
 	// plus create button

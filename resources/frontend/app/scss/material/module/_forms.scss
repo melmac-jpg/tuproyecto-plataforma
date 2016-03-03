@@ -271,56 +271,21 @@ form {
 		background-color: transparent;
 		display: block;
     height: $topbar-height;
-		width: rem-calc(30);
-
-		input[type="text"] {
-			position: relative;
-			top: 0px;
-			left: 0px;
-			display: inline-block;
-			vertical-align: middle;
-			background: transparent;
-			border: none;
-			border-color: transparent;
-			margin: 0px;
-			padding: rem-calc(10 0);
-	    width: 0px;
-	    height: auto;
-			@include box-shadow( none );
-			@include transition(all 200ms linear);
-
-			&[aria-invalid*="true"]{
-	      margin: {
-	        bottom: 0;
-	      }
-	    }
-
-	    &:focus, &:hover {
-				background-color: inherit;
-			}
-
-			&:focus {
-				width: 400px;
-				margin-right: rem-calc(40);
-				padding: {
-					left: rem-calc(15);
-					right: rem-calc(15);
-				}
-			}
-		}
+		width: 100%;
 
 		.btn-search {
-			position: absolute;
-			top: 50%;
-			left: auto;
-			right: 0px;
-			width: auto;
-			height: auto;
-			margin: rem-calc(-20 0 0);
+			position: relative;
+			top: 0px;//50%;
+			left: 0px;
+			right: auto;
+			// width: auto;
+			width: 100%;
+			height: 70%;
+			margin: rem-calc(10 0 0);
 			white-space: nowrap;
 			display: inline-block;
 			vertical-align: middle;
-			background-color: $color-main-wrap-alt;
+			background-color: transparent; //$bgcolor-main-wrap;
 			border: none;
 			border-color: transparent;
 			outline: none;
@@ -329,27 +294,77 @@ form {
 			padding: 0px;
 			font-size: rem-calc(30);
 			@include box-shadow( none );
+			@include radius($global-radius);
 			z-index: 99;
 
 			.icon-search {
 				position: absolute;
-				right: rem-calc(10);
+				left: 0px;
 				top: 50%;
 				margin-top: rem-calc(-14);
+				@include transition(all 200ms linear);
 			}
 
 			&:focus, &:hover {
-				background-color: $color-main-wrap-alt;
+				// background-color: $bgcolor-main-wrap;
 			}
 
 			&:focus {
+				width: 100%;
+
 				& ~ input[type="text"], input[type="text"] {
-					width: 400px;
-					margin-right: rem-calc(40);
+					width: 100%; //890px;
 					padding: {
 						left: rem-calc(15);
-						right: rem-calc(15);
+						right: rem-calc(50);
 					}
+				}
+
+				.icon-search {
+					left: auto;
+					right: rem-calc(10);
+				}
+			}
+		}
+
+		input[type="text"] {
+			position: relative;
+			top: 0px;
+			left: 0px;
+			display: inline-block;
+			vertical-align: middle;
+			background: transparent;
+			background-color: $bgcolor-main-wrap;
+			border: none;
+			border-color: transparent;
+			margin: 0px;
+			padding: rem-calc(18 0);
+	    width: 0px;
+	    height: 100%;
+			@include box-shadow( none );
+			@include transition(all 200ms linear);
+			@include radius($global-radius);
+
+			&[aria-invalid*="true"]{
+	      margin: {
+	        bottom: 0;
+	      }
+	    }
+
+	    &:focus, &:hover {
+				// background-color: inherit;
+			}
+
+			&:focus {
+				width: 100%; //890px;
+				padding: {
+					left: rem-calc(15);
+					right: rem-calc(50);
+				}
+
+				& ~ .icon-search {
+					left: auto;
+					right: rem-calc(10);
 				}
 			}
 		}

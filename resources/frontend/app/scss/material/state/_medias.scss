@@ -73,7 +73,7 @@
 				left: 0;
 				right: 0;
 			};
-			
+
 			.institution-name {
 				margin: {
 					left: 0;
@@ -101,7 +101,7 @@
 	.row {
 		@include grid-row();
 	}
-	
+
 	@include grid-greater-than-other($sizeUp:tablet) {
 		// columns grid
 		@include grid-html-classes($size:tablet);
@@ -114,12 +114,12 @@
 	* ----------------
 	*/
 	#{$header-wrap}{
-	
+
 		// top menu
 		#nav-header {
 
 			.right-top-menu {
-				margin: {
+				padding: {
 					right: rem-calc(60);
 				}
 			}
@@ -143,7 +143,7 @@
 
 // Screen less to 480px resolution
 @media #{$mobile-up} {
-	
+
 	// grid
 	.row {
 		@include grid-row();
@@ -158,6 +158,6 @@
 
 }
 @media #{$mobile-only} {
-	
+
 	@include block-grid-html-classes($size:mobile-only,$include-spacing:false);
 }

@@ -140,8 +140,7 @@
 						<h5 class="dark-text bold-header is-hovered">
 							<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" class="dark-text is-hovered"><%- nombre_proyecto %></a>
 						</h5>
-						<p class="description-project-item text-md light-text"><%- resumen_proyecto %></p>
-						</br></br>		
+						<p class="description-project-item text-md light-text"><%- window.Misc.maxLen(resumen_proyecto, 450) %></p>
 						<div class="">
 							<ul class="inline-list-grid align-center">
 								<li>
@@ -170,14 +169,14 @@
 
 	{{-- header project --}}
 	<div class="panel-info with-title">		
-		<div id="profile-header-content" class="">
+		<div id="profile-header-content" class="<%- owner ? '' : '' %>">
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="profile-basic-info">
 						<div class="row">
 							<div class="tablet-4 columns">
 								<div id="profile-picture-avatar">
-									<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb">
+									<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 								</div>
 							</div>
 							<div class="tablet-8 columns">
@@ -244,6 +243,9 @@
 									<li class="tab-title  <%- tab=='basico' ? 'active' : '' %>">
 										<a href="#project-basic" title="Vista general" class="get-basic-project" aria-controls="project-basic">Vista general</a>
 									</li>
+									<li class="tab-title  <%- tab=='integrantes' ? 'active' : '' %>">
+										<a href="#project-members" title="Integrantes" class="get-members-project" aria-controls="project-members">Integrantes</a>
+									</li>
 									<li class="tab-title  <%- tab=='productos' ? 'active' : '' %>">
 										<a href="#project-product" title="Productos" class="get-product-project" aria-controls="project-product">Productos</a>
 									</li>
@@ -268,14 +270,14 @@
 		<div class="row">
 			<div class="small-3 columns">	
 				<aside class="data-aside data-aside-left">
-					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title">
+					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? '' : '' %>">
 						<div id="project-video-container" class="editable-item clearfix">
 							{{-- Render info video --}}
 						</div>
 					</div>
 				</aside>
 				<aside class="data-aside data-aside-left">
-					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title">
+					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? '' : '' %>">
 						<ul class="list-separator no-bullet">
 
 							<li class="clearfix">
@@ -312,14 +314,12 @@
 			</div>
 			<div class="small-9 columns">
 				<div class="tabs-content">
-
 					</br>
 					{{-- Content project basic --}}
 					<div class="content <%- tab=='basico' ? 'active' : '' %>" id="project-basic">
 						<div class="row">
 							<div class="small-12 columns">
-
-								<div class="panel-info with-title">
+								<div class="panel-info with-title <%- owner ? '' : '' %>">
 									<h5 class="title-panel text-left">
 										<span class="field-text">Descripción General</span>
 									</h5>
@@ -327,8 +327,7 @@
 										{{-- Render info description--}}
 									</div>
 								</div>
-
-								<div class="panel-info with-title">
+								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="project-interests-container" class="editable-item">
 										<h5 class="title-panel text-left">
 											<span class="field-text">Sectores de interés</span>
@@ -338,7 +337,29 @@
 											{{-- Render template edit form--}}
 										</div>
 										<ul class="list-info-project list-interests-project disc text-md">
-											{{-- Render views item of reason --}}
+											{{-- Render views item of interests --}}
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					{{-- Content project members --}}
+					<div class="content <%- tab=='integrantes' ? 'active' : '' %>" id="project-members">
+						<div class="row">
+							<div class="small-12 columns">
+								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+									<div id="project-members-container" class="editable-item">
+										<h5 class="title-panel text-left">
+											<i class="mdi mdi-lightbulb"></i> <span class="field-text">Miembros</span>
+											<button class="edit-field-button right edit-field" data-edit-template="members"><i class="mdi mdi-pencil"></i></button>
+										</h5>
+										<div class="field-editing content-form-editing">
+											{{-- Render template edit form--}}
+										</div>
+										<ul class="list-members-project tablet-block-grid-2">
+											{{-- Render views item of members --}}
 										</ul>
 									</div>
 								</div>

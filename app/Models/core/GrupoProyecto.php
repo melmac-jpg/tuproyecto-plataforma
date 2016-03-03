@@ -7,7 +7,7 @@ use App\Models;
 
 use TuProyecto;
 
-use Validator, DB, Input;
+use Validator, DB, Input, Auth;
 
 use App\Estado;
 
@@ -23,42 +23,13 @@ class GrupoProyecto extends Model {
 	public $timestamps = false;
 
 	public $incrementing = false;
-
-	public static function getUsersTeamProject()
-   	{
-   		$users = [];
-   		if(Input::has('project')) {
-			$query = GrupoProyecto::query();
-			$query->select(DB::raw("(COALESCE(nombre_usuario, '') || ' ' || COALESCE(primer_apellido_usuario, '')) as nombre_usuario"),'grupo_proyecto.codigo_usuario',
-				'grupo_proyecto.codigo_proyecto','proyecto.nombre_proyecto','usuario.imagen_usuario');
-			$query->join('core.proyecto', 'grupo_proyecto.codigo_proyecto', '=', 'proyecto.codigo_proyecto');	
-			$query->join('seguridad.usuario', 'grupo_proyecto.codigo_usuario', '=', 'usuario.codigo_usuario');
-
-			$query->where('grupo_proyecto.codigo_proyecto', Input::get('project'));
-			$query->where('grupo_proyecto.codigo_estado', Estado::getState('active'));
-			$data = $query->get();
-
-			if(count($data) > 0) {
-				foreach ($data as $item) {
-					$user = new \stdClass();
-					$user->codigo_usuario = $item->codigo_usuario;
-					$user->codigo_proyecto = TuProyecto::encryptSrcParams([$item->codigo_proyecto]);
-					$user->nombre_usuario = $item->nombre_usuario;
-					$user->nombre_proyecto = $item->nombre_proyecto;
-					$user->imagen_usuario = $item->imagen_usuario;	
-					$users[] = $user;				
-				}
-			}	
-		}
-		return $users;
-   	}
-
+ 
    	public function isValid($data)
 	{
 		$rules = array(
 			'nombre_usuario' => 'required|max:250',
-			'apellido_usuario' => 'required|max:250',
-			'correo_electronico' => 'required|email',
+			'primer_apellido_usuario' => 'required|max:250',
+			'email' => 'required|email',
 			'codigo_proyecto' => 'required'
 		);
 
@@ -69,6 +40,74 @@ class GrupoProyecto extends Model {
 		$this->errors = $validator->errors();
 		return false;
 	}
+
+	public static function getUsersTeamProject()
+   	{
+   		$users = [];
+   		if(Input::has('codigo_proyecto')) {
+			$query = GrupoProyecto::query();
+			$query->select('nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario','grupo_proyecto.codigo_usuario', 'nombre_ciudad', 'nombre_pais', 'nickname_usuario', 'profesion_usuario',
+				'grupo_proyecto.codigo_proyecto','proyecto.nombre_proyecto','usuario.imagen_usuario');
+			$query->join('core.proyecto', 'grupo_proyecto.codigo_proyecto', '=', 'proyecto.codigo_proyecto');	
+			$query->join('seguridad.usuario', 'grupo_proyecto.codigo_usuario', '=', 'usuario.codigo_usuario');
+
+			// City / Country
+			$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
+			$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+
+			// Decrypt src-params
+			list($codigo_proyecto) = TuProyecto::decryptSrcParams(Input::get('codigo_proyecto'));
+			if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
+				App::abort(403);
+			}
+
+			$query->where('grupo_proyecto.codigo_proyecto', $codigo_proyecto);
+			$query->where('grupo_proyecto.codigo_estado', Estado::getState('active'));
+
+			// Get count posts 
+			$total_entries = $query->count();
+
+			// Get posts
+			$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+
+			if(count($data) > 0) {
+				foreach ($data as $usersTeams) {
+					$users[] = GrupoProyecto::buildUserTeam($usersTeams);
+				}
+			}
+
+			$response = new \stdClass();
+			$response->total_entries = $total_entries;
+			$response->items = $users;
+	   		return $response;
+		}
+		return $users;
+   	}
+
+	/**
+	 * Build UserTeam.
+	 */
+   	public static function buildUserTeam($userTeam)
+   	{
+		$object = new \stdClass();
+		$object->nombre_usuario = $userTeam->nombre_usuario;
+		$object->primer_apellido_usuario = $userTeam->primer_apellido_usuario;
+		$object->segundo_apellido_usuario = $userTeam->segundo_apellido_usuario;
+		$object->imagen_usuario = $userTeam->imagen_usuario;
+		$object->nickname_usuario = $userTeam->nickname_usuario;
+		$object->profesion_usuario = $userTeam->profesion_usuario;
+		$object->nombre_ciudad = $userTeam->nombre_ciudad;
+		$object->nombre_pais = $userTeam->nombre_pais;
+		
+		$object->codigo_proyecto = TuProyecto::encryptSrcParams([$userTeam->codigo_proyecto]);
+		$object->codigo_usuario = $userTeam->codigo_usuario;
+		$object->nombre_proyecto = $userTeam->nombre_proyecto;
+
+
+		$object->owner = in_array(Auth::user()->codigo_usuario, [$userTeam->codigo_usuario]) ? true : false;
+		return $object;
+   	}
+
 
 	public static function removeUserGroup($user, $project){
 

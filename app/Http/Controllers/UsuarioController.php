@@ -20,6 +20,7 @@ class UsuarioController extends Controller {
     public function __construct()
     {
         $this->middleware('auth', ['except' => ['deactivation', 'store', 'showUrl', 'confirmAccount']]);
+        $this->middleware('intended', ['only' => ['showUrl']]);
     }
 
 	/**
@@ -82,6 +83,32 @@ class UsuarioController extends Controller {
 		return Redirect::to('register')->with('register_open', 'data-openauto')->withErrors($user->errors)->withInput();
 	}
 
+	/**
+	 * Verify Email
+	 *
+	 * @return Response
+	 */
+	public function verifyEmail()
+	{
+		if (Request::ajax()) {
+
+			try {
+				if(Input::has('email'))
+				{
+					$user = Usuario::getUserMail(Input::get('email'));
+					if($user instanceof Usuario) {
+						return Response::json(['success' => true, 'labelname' => $user->nombre_usuario, 'labellastname' => $user->primer_apellido_usuario ]);
+					}
+					return Response::json(['success' => false]);
+				}
+				return Response::json(['success' => false, 'errors' => 'email no valido']);
+			}catch(\Exception $e){
+				Log::error($e->getMessage());
+				return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+			}
+		}
+    	App::abort(404);
+	}
 
 	/**
 	 * Display the specified resource.

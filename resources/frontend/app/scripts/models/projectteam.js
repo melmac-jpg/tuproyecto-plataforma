@@ -17,8 +17,13 @@ app || (app = {});
         idAttribute: 'codigo_usuario',
         defaults: {
             'codigo_proyecto': 0,
+            'nickname_usuario': '',
+            'imagen_usuario': '',
             'nombre_usuario': '',
-            'imagen_usuario': ''
+            'profesion_usuario': '',
+            'nombre_ciudad': '',
+            'nombre_pais': '',
+            'owner': false     
         },
 
         /**
