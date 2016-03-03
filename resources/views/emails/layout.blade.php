@@ -22,9 +22,7 @@
 
 			$color_inst_alt_dark = "#f23d3d";
 			$box_shadow_cta_inst = "border-right:2px solid $color_inst_alt_dark;border-bottom:2px solid $color_inst_alt_dark;";
-
 			$border_radius = "border-radius: 3px;";
-
 			$text_center = "text-align:center;";
 
 			$gray_1 = "#f7f7f7";
@@ -36,18 +34,14 @@
 			$text_color_1 = "color:$gray_4;";
 			$text_color_2 = "color:$gray_3";
 
-
 			$bg_gray_1 = "background-color:$gray_1;";
 			$header_border_top = "border-top:7px solid $bgcolor_inst;";
 			$borders = "border-left:1px solid $gray_2;border-right:1px solid $gray_2;";
 			$border_bottom = "border-bottom:1px solid $gray_2;";
 
 			$padding_20 = "padding:20px;";
-			
 			$box_shadow = "border-right:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5;";
 			
-
-
 			$table_wrap_width = '100%';
 			$table_wrap_height = '100%';
 			$table_wrap_border = 0;
@@ -62,13 +56,9 @@
 			$table_inner_align = 'center';
 
 			$table_inner_width_content = 520;
-
 			$table_msg_style = "$font_family font-size: 9px; padding: 9px 7px;";
-
 			$table_content_style = "background-color:$color_white; $font_color_white $font-family $font_size_text $font_weight_light padding:54px 38px 63px;";
-
 			$table_footer_style_inst = "background-color:$bgcolor_inst; $font_color_white $font_family font-size:11px; font-weight:normal";
-
 		/*--}}
 
 		<table border="{{ $table_wrap_border  }}" cellspacing="{{ $table_wrap_cellspacing }}" cellpadding="{{ $table_wrap_cellpadding }}" height="{{ $table_wrap_height }}" width="{{ $table_wrap_width }}" id="backgroundTable">
@@ -76,7 +66,7 @@
 	        	<td align="{{ $table_inner_align }}" valign="top">
 
 	                {{-- header --}}
-	                <table border="{{ $table_wrap_border  }}" cellpadding="10" cellspacing="0" width="{{ $table_inner_width }}"; id="templatePreheader">
+	                <table border="{{ $table_wrap_border  }}" cellpadding="10" cellspacing="0" width="{{ $table_inner_width }}">
 	                	{{-- header logo --}}
 	                    <tr>
 	                        <td align="{{ $table_inner_align }}" valign="top" class="header-logo" style="{{ $header_border_top }}{{ $borders }}">
@@ -95,11 +85,12 @@
 	                            </table>
 	                        </td>
 	                    </tr>
+	                    
 	                    {{-- header name institution --}}
 	                    <tr>
 	                    	<td align="{{ $table_inner_align }}" valign="top" style="{{ $bg_gray_1 }} {{ $borders }}">
 	                            <!-- // Begin Intro \\ -->
-	                        	<table border="{{ $table_wrap_border  }}" cellpadding="10" cellspacing="0" width="{{ $table_inner_width_content }}"; id="templateContent">
+	                        	<table border="{{ $table_wrap_border  }}" cellpadding="10" cellspacing="0" width="{{ $table_inner_width_content }}">
 	                            	<tr>
 	                                    <td valign="top">
 	                                        <table border="{{ $table_wrap_border  }}" cellspacing="{{ $table_wrap_cellspacing }}" cellpadding="{{ $table_wrap_cellpadding }}" width="100%">
@@ -107,7 +98,7 @@
 	                                                <td valign="top">
 	                                                    <div>
 	                                                    	<div style="{{ $text_center }}">
-	                                                    		<span style="{{ $font_family }}; color:{{ $bgcolor_inst }}; ">RED EMPRENDEDORES BAVARIA</span>
+	                                                    		<span style="{{ $font_family }}; color:{{ $bgcolor_inst }}; ">{{{ $_inst_name }}}</span>
 	                                                    	</div>
 	                                                    </div>
 													</td>
@@ -126,12 +117,9 @@
 	            		{{-- div lines 1 --}}
 	                	<tr>
 	                    	<td align="{{ $table_inner_align }}" valign="top" style="{{ $bg_gray_1 }} {{ $borders }}">
-	                            
-	                        	<table border="{{ $table_wrap_border  }}" cellpadding="10" cellspacing="0" width="{{ $table_inner_width_content }}"; id="templateContent">
+	                        	<table border="{{ $table_wrap_border  }}" cellpadding="10" cellspacing="0" width="{{ $table_inner_width_content }}">
 	                            	<tr>
 	                                    <td valign="top">
-	                        
-	                                    
 	                                        <table border="{{ $table_wrap_border  }}" cellspacing="{{ $table_wrap_cellspacing }}" cellpadding="{{ $table_wrap_cellpadding }}" width="100%">
 	                                            <tr>
 	                                                <td valign="top">
@@ -143,21 +131,17 @@
 													</td>
 	                                        	</tr>
 	                                    	</table>
-	                                    	
 	                                	</td>
 	                            	</tr>
 	                        	</table>
-	                        	
 	                    	</td>
 	                	</tr>
-	                	{{-- content text 1 --}}
+	                	
 	            		<tr>
 	                    	<td align="{{ $table_inner_align }}" valign="top" style="{{ $bg_gray_1 }} {{ $borders }}">
-	                        	<table border="{{ $table_wrap_border  }}" cellpadding="10" cellspacing="0" width="{{ $table_inner_width_content }}"; id="templateContent">
+	                        	<table border="{{ $table_wrap_border  }}" cellpadding="10" cellspacing="0" width="{{ $table_inner_width_content }}">
 	                            	<tr>
 	                                    <td valign="top">
-	                        
-	                                    
 	                                        <table border="{{ $table_wrap_border  }}" cellpadding="15" cellspacing="0" width="100%">
 	                                            <tr>
 	                                                <td valign="top">
@@ -171,16 +155,15 @@
 													</td>
 	                                        	</tr>
 	                                    	</table>
-	                                    	
-
 	                                	</td>
 	                            	</tr>
 	                        	</table>
-
 	                    	</td>
 	                	</tr>
-	                	{{-- content block notificación --}}
-	                	<tr>
+	                	
+	                	@yield('content')
+
+	                	{{-- <tr>
 	                    	<td align="{{ $table_inner_align }}" valign="top" style="{{ $bg_gray_1 }} {{ $borders }}">
 	                        	<table border="{{ $table_wrap_border  }}" cellspacing="{{ $table_wrap_cellspacing }}" cellpadding="{{ $table_wrap_cellpadding }}" width="440">
 	                                <tr>
@@ -212,8 +195,6 @@
 	                        </td>
 	                    </tr>
 
-	                    {{-- Call to action block --}}
-
 	                    <tr>
 	                    	<td align="{{ $table_inner_align }}" valign="top" style="{{ $bg_gray_1 }} {{ $borders }}">
 	                            <table align="{{ $table_inner_align }}" border="{{ $table_wrap_border  }}" cellpadding="0" cellspacing="0" width="{{ $table_inner_width_content }}"; class="templateContainer">
@@ -238,7 +219,7 @@
 									</tr>
 								</table>
 							</td>
-						</tr>
+						</tr>--}} 
 
 						{{-- end block --}}
 						<tr>
@@ -246,11 +227,9 @@
 								<table>
 									<tr>
 				                    	<td align="{{ $table_inner_align }}" valign="top" style="{{ $bg_gray_1 }}">
-				                        	<table border="{{ $table_wrap_border  }}" cellpadding="10" cellspacing="0" width="{{ $table_inner_width_content }}"; id="templateContent">
+				                        	<table border="{{ $table_wrap_border  }}" cellpadding="10" cellspacing="0" width="{{ $table_inner_width_content }}">
 				                            	<tr>
 				                                    <td valign="top">
-	                        
-	                                    
 				                                        <table border="{{ $table_wrap_border  }}" cellpadding="15" cellspacing="0" width="100%">
 				                                            <tr>
 				                                                <td valign="top">
@@ -263,17 +242,12 @@
 																</td>
 				                                        	</tr>
 				                                    	</table>
-
 				                                	</td>
 				                            	</tr>
 				                        	</table>
-
 				                    	</td>
 				                	</tr>
 								</table>
-
-
-
 	                        </td>
 	                    </tr>
 	            	</table>
