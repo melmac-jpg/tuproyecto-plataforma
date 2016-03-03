@@ -243,6 +243,9 @@
 									<li class="tab-title  <%- tab=='basico' ? 'active' : '' %>">
 										<a href="#project-basic" title="Vista general" class="get-basic-project" aria-controls="project-basic">Vista general</a>
 									</li>
+									<li class="tab-title  <%- tab=='integrantes' ? 'active' : '' %>">
+										<a href="#project-members" title="Integrantes" class="get-members-project" aria-controls="project-members">Integrantes</a>
+									</li>
 									<li class="tab-title  <%- tab=='productos' ? 'active' : '' %>">
 										<a href="#project-product" title="Productos" class="get-product-project" aria-controls="project-product">Productos</a>
 									</li>
@@ -335,6 +338,48 @@
 										</div>
 										<ul class="list-info-project list-interests-project disc text-md">
 											{{-- Render views item of interests --}}
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					{{-- Content project members --}}
+					<div class="content <%- tab=='integrantes' ? 'active' : '' %>" id="project-members">
+						
+						<div class="row">
+							<div class="small-12 columns">
+								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+									<div id="project-sponsor-container" class="editable-item">
+										<h5 class="title-panel text-left">
+											<i class="mdi mdi-auto-fix"></i> <span class="field-text">Patrocinadores</span>
+											<button class="edit-field-button right edit-field" data-edit-template="sponsors"><i class="mdi mdi-pencil"></i></button>
+										</h5>
+										<div class="field-editing content-form-editing">
+											{{-- Render template edit form--}}
+										</div>
+										<ul class="list-sponsor-project tablet-block-grid-4">
+											{{-- Render views item of sponsor --}}
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="small-12 columns">
+								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+									<div id="project-members-container" class="editable-item">
+										<h5 class="title-panel text-left">
+											<i class="mdi mdi-lightbulb"></i> <span class="field-text">Miembros</span>
+											<button class="edit-field-button right edit-field" data-edit-template="members"><i class="mdi mdi-pencil"></i></button>
+										</h5>
+										<div class="field-editing content-form-editing">
+											{{-- Render template edit form--}}
+										</div>
+										<ul class="list-members-project tablet-block-grid-2">
+											{{-- Render views item of members --}}
 										</ul>
 									</div>
 								</div>

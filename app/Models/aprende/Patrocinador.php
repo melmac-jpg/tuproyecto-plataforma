@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
 
+use Cache;
+
 class Patrocinador extends Model {
 
 	/**
@@ -16,5 +18,19 @@ class Patrocinador extends Model {
     protected $table = 'aprende.patrocinador';
 
    	protected $primaryKey = 'codigo_patrocinador';
+
+   	public static function getSponsors()
+    {
+        if (Cache::has('_get_sponsor')) {
+            return Cache::get('_get_sponsor');    
+        }
+
+        return Cache::rememberForever('_get_sponsor', function() {
+            $query = Patrocinador::query();
+            $query->select('codigo_patrocinador', 'nombre_patrocinador');
+            $query->orderby('nombre_patrocinador', 'asc');
+            return $query->lists('nombre_patrocinador', 'codigo_patrocinador')->toArray();  
+        });
+    }
 
 }

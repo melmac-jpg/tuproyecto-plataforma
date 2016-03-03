@@ -21,6 +21,7 @@ app || (app = {});
         events: {
             'click .program-shared-list .show-user-likes': 'onShowUserLikes',
             'click .get-product-project': 'onGetProduct',
+            'click .get-members-project': 'onGetMembers',
             'click .get-discussion-project': 'onGetDiscussion',
             'click .get-program-project': 'onGetProgram',
             'click .link-edit-project': 'onShowEditProject',
@@ -48,6 +49,8 @@ app || (app = {});
             this.callList = new app.CallList();
             this.discussionProjectList = new app.DiscussionProjectList();
             this.interestsList = new app.ProjectInterestsList();
+            this.projectTeamList = new app.ProjectTeamList();
+            this.projectSponsorList = new app.ProjectSponsorList();
 
             this.$modalBase = $('#modal-base-tp');
 
@@ -159,6 +162,8 @@ app || (app = {});
                 model: this.model,
                 parameters: {
                     'interests': this.interestsList,
+                    'members': this.projectTeamList,
+                    'sponsors': this.projectSponsorList,
                     'project': this.model.get('id_proyecto')
                 }
             });
@@ -201,6 +206,18 @@ app || (app = {});
                 reset: true
             });
 
+            // Members
+            this.projectTeamList.fetch({
+                data: {codigo_proyecto: this.model.get('codigo_proyecto')},
+                reset: true
+            });
+
+            // Sponsors
+            this.projectSponsorList.fetch({
+                data: {codigo_proyecto: this.model.get('codigo_proyecto')},
+                reset: true
+            });
+
             // this.projectProgramListView = new app.ProjectProgramListView( {
             //         collection: this.callList,
             //         parameters: {
@@ -234,6 +251,9 @@ app || (app = {});
                     'basico' : function() {
                         _this.onGetBasic();
                     },
+                    'integrantes' : function() {
+                        _this.onGetMembers();
+                    },
                     'productos' : function() {
                         _this.onGetProduct();
                     },
@@ -266,6 +286,16 @@ app || (app = {});
             }
 
             this.parameters.tab = 'basico';
+        },
+
+        onGetMembers: function (e) {
+
+            // set route
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_proyecto'), tab: 'integrantes'}), {trigger: false} );
+            }
+
+            this.parameters.tab = 'integrantes';
         },
 
         onGetProduct: function (e) {

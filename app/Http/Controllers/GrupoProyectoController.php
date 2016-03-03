@@ -8,7 +8,7 @@ use Request, Response, Redirect, Auth, Input, App, DB, Log, Lang, URL;
 
 use TuProyecto, SendEmail;
 
-use App\GrupoProyecto, App\Proyecto, App\Usuario, App\Estado;
+use App\GrupoProyecto, App\Proyecto, App\Usuario, App\Estado, App\RolProyecto;
 
 class GrupoProyectoController extends Controller {
 
@@ -63,6 +63,12 @@ class GrupoProyectoController extends Controller {
 			$grupoproyecto = new GrupoProyecto;
 			if ($grupoproyecto->isValid($data)) {
 	        	try {
+
+	        		$rol = RolProyecto::find(Input::get('codigo_rol_proyecto'));
+					if(!$rol instanceof RolProyecto) {
+						App::abort(403);
+					}
+
 	        		// Mail notification
 				    $data = [];
 				    $data['_subject'] = Lang::get('project.mail.group.project.subject', ['user' => Auth::user()->getName(), 'project' => $project->nombre_proyecto]);
@@ -77,15 +83,17 @@ class GrupoProyectoController extends Controller {
 				    $data['_url_user_action'] = URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario], false);
 				    $data['_name_user_action'] = Auth::user()->nombre_usuario;
 
-				    $data['_to'] = Input::get('correo_electronico');
+				    $data['_to'] = Input::get('email');
 				    $data['_institution'] = $project->usuario->codigo_institucion;
 
-					$user = Usuario::where('correo_electronico', '=', Input::get('correo_electronico'))->first();
+				    $data['rol'] = $rol->nombre_rol_proyecto;
+
+					$user = Usuario::where('correo_electronico', '=', Input::get('email'))->first();
 			        if(!$user instanceof Usuario) {
-			        	$data['_url_confirm'] = URL::route('proyecto.equipo.confirmar',['m' => TuProyecto::encryptSrcParams([Input::get('correo_electronico')]),'p' => TuProyecto::encryptSrcParams([$project->codigo_proyecto]),'n' => Input::get('nombre_usuario'),'a' => Input::get('apellido_usuario')], false);
-			        	$data['_to_name'] = Input::get('nombre_usuario').' '.Input::get('apellido_usuario') ;
+			        	$data['_url_confirm'] = URL::route('proyecto.equipo.confirmar',['m' => TuProyecto::encryptSrcParams([Input::get('email')]),'p' => TuProyecto::encryptSrcParams([$project->codigo_proyecto]),'n' => Input::get('nombre_usuario'),'a' => Input::get('primer_apellido_usuario'), 'r' => Input::get('codigo_rol_proyecto')], false);
+			        	$data['_to_name'] = Input::get('nombre_usuario').' '.Input::get('primer_apellido_usuario') ;
 			        }else{
-			        	$data['_url_confirm'] = URL::route('proyecto.equipo.confirmar',['m' => TuProyecto::encryptSrcParams([Input::get('correo_electronico')]),'p' => TuProyecto::encryptSrcParams([$project->codigo_proyecto])], false);
+			        	$data['_url_confirm'] = URL::route('proyecto.equipo.confirmar',['m' => TuProyecto::encryptSrcParams([Input::get('email')]),'p' => TuProyecto::encryptSrcParams([$project->codigo_proyecto]), 'r' => Input::get('codigo_rol_proyecto')], false);
 			        	$data['_to_name'] = $user->getName();
 			        }
 
@@ -191,6 +199,7 @@ class GrupoProyectoController extends Controller {
 	public function confirmar()
 	{
 		try{
+
   			// Decrypt src-params
 			list($correo_electronico) = TuProyecto::decryptSrcParams(Input::get('m'));
 			if(!$correo_electronico || !is_string($correo_electronico)) {
@@ -204,6 +213,11 @@ class GrupoProyectoController extends Controller {
 
 			$project = Proyecto::find($codigo_proyecto);
 	        if(!$project instanceof Proyecto) {
+				App::abort(403);
+			}
+
+			$rol = RolProyecto::find(Input::get('r'));
+			if(!$rol instanceof RolProyecto) {
 				App::abort(403);
 			}
 
@@ -231,6 +245,7 @@ class GrupoProyectoController extends Controller {
 				$member->codigo_usuario = $user->codigo_usuario;
 				$member->codigo_proyecto = $project->codigo_proyecto;
 				$member->codigo_estado = Estado::getState('active');
+				$member->codigo_rol_proyecto = $rol->codigo_rol_proyecto;
 				$member->save();
 			}
 
