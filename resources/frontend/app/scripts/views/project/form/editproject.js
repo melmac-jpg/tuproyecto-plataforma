@@ -39,7 +39,8 @@ app || (app = {});
                 'video-project': {'nameView': 'projectEditVideo', 'nameClassView': 'ProjectEditVideo', 'renderTo': '#drop-edit-form-alt'},
                 'socials': {'nameView': 'projectEditSocials', 'nameClassView': 'ProjectEditSocials', 'renderTo': '#drop-edit-form'},
                 'description': {'nameView': 'projectEditDescription', 'nameClassView': 'ProjectEditDescription', 'renderTo': '#project-description-container .field-editing'},
-                'interests': {'nameView': 'projectEditInterests', 'nameClassView': 'ProjectEditInterests', 'renderTo': false}
+                'interests': {'nameView': 'projectEditInterests', 'nameClassView': 'ProjectEditInterests', 'renderTo': false},
+                'members': {'nameView': 'projectEditMembers', 'nameClassView': 'ProjectEditMembers', 'renderTo': false}
             };
 
             var _this = this; 
@@ -89,6 +90,7 @@ app || (app = {});
                 $(document).foundation('dropdown', 'reflow');
             }
             this.swicthEditForm('interests');
+            this.swicthEditForm('members');
         },
 
         /**
@@ -172,6 +174,18 @@ app || (app = {});
                     };
 
                     _this.renderViewToEdit('interests', params);
+                },
+
+                'members': function () {
+                    var params = {
+                        el: '#project-members-container',
+                        collection: _this.parameters['members'],
+                        parameters: {
+                            'codigo_proyecto': _this.parameters['project']
+                        }
+                    };
+
+                    _this.renderViewToEdit('members', params);
                 },
 
                 'default' : function() {

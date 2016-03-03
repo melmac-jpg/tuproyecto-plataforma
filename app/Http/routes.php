@@ -28,7 +28,7 @@ Route::group(['prefix' => 'password'], function() {
 */
 Route::group(['prefix' => 'auth'], function()
 {
-	Route::get('exist', ['as' => 'auth.valid.exist', 'uses' => 'AuthController@validateEmail']);
+	// Route::get('exist', ['as' => 'auth.valid.exist', 'uses' => 'AuthController@validateEmail']);
 	/*
 	| Used to start session with email and password
 	*/
@@ -139,6 +139,7 @@ Route::group(['middleware' => 'auth'], function()
 		Route::post('temp', array('as' => 'file.temp', 'uses' => 'FileController@temp'));
 		Route::post('crop', array('as' => 'file.crop', 'uses' => 'FileController@crop'));
 	});
+
 });
 
 /*
@@ -158,7 +159,11 @@ Route::group(['prefix' => 'usuario'], function()
 
 	Route::get('grupos', array('as' => 'usuario.grupos', 'uses' => 'UsuarioController@teams'));
 	Route::get('confirmdeactivation', ['as' => 'usuario.confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
-	// Route::get('encuestas', array('as' => 'usuario.encuestas', 'uses' => 'UsuarioController@surveys'));
+
+	/*
+	| Prefix Verify email user
+	*/
+	Route::get('valid', ['as' => 'usuario.valid.email', 'uses' => 'UsuarioController@verifyEmail']);
 
 	/*
 	| Prefix Confirmar Email
@@ -238,7 +243,7 @@ Route::group(['prefix' => 'proyecto'], function()
 		Route::resource('respuesta', 'RespuestaModeloNegocioController', ['only' => ['index','store']]);
 	});
 	Route::get('{proyecto}', ['as' => 'proyecto.proyecto', 'uses' => 'ProyectoController@showUrl']);
-	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|productos|convocatorias|discusiones');
+	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|integrantes|productos|convocatorias|discusiones');
 	
 });
 Route::resource('proyecto', 'ProyectoController', ['only' => ['index','store','update', 'destroy']]);
