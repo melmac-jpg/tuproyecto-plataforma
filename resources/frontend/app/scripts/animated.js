@@ -140,9 +140,9 @@
         * focus to
         */
         focusTo: function () {
-            $(document).on('focus', '[data-focuses]', function (e) {
+            $(document).on('click', '[data-focuses]', function (event) {
 
-                var $el = $(e.currentTarget);
+                var $el = $(event.currentTarget);
 
                 if( $el.data('focuses') ) {
 

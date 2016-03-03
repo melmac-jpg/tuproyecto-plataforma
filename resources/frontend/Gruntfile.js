@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: false
+					drop_console: true
 				},
-				beautify: true,
-				mangle: false
+				beautify: false,
+				mangle: true
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -280,7 +280,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/project/discussionprojectitem.js',
 							'./app/scripts/views/project/discussionprojecthide.js',
 							'./app/scripts/views/project/discussionprojectcommentlist.js',
-							'./app/scripts/views/project/discussionprojectcommentitem.js', 
+							'./app/scripts/views/project/discussionprojectcommentitem.js',
 							'./app/scripts/views/project/projectprivacyactions.js',
 							'./app/scripts/views/project/projectinterestitem.js',
 							'./app/scripts/views/project/projectitemroster.js',
@@ -335,7 +335,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/call/participantsprogramuserlist.js',
 							'./app/scripts/views/call/participantsprogramusertitem.js',
 							'./app/scripts/views/user/profile.js',
-							'./app/scripts/views/user/userprojectlist.js', 
+							'./app/scripts/views/user/userprojectlist.js',
 							'./app/scripts/views/user/userteamitem.js',
 							'./app/scripts/views/user/userteamlist.js',
 							'./app/scripts/views/user/usersurveyitem.js',
@@ -476,7 +476,7 @@ module.exports = function(grunt) {
 				style: 'compressed',
 				sourcemap: 'none',
 				compass: true,
-				update: true
+				update: false
 			},
 			app: {
 				options: {
