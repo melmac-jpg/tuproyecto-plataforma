@@ -729,7 +729,7 @@
 </script>
 {{-- Attachments --}}
 <script type="text/template" id="attachments-formproject-tpl">
-	{!! Form::open(array('route' => 'proyecto.adjunto.index', 'data-abide' => '', 'id' => 'form-project-attachments')) !!}
+	{!! Form::open(array('route' => 'adjunto.proyecto.index', 'data-abide' => '', 'id' => 'form-project-attachments')) !!}
 		<div class="row">
 			<div class="small-4 medium-6 columns">
 				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios</small>
@@ -1211,6 +1211,44 @@
 		</div>
 	{!! Form::close() !!}
 
+</script>
+
+<script type="text/template" id="edit-project-documents-form-tpl">
+
+	{!! Form::open(array('route' => 'adjunto.proyecto.index', 'data-abide' => '', 'id' => 'form-edit-project-documents')) !!}
+		<div class="row">
+			<div class="small-12 medium-9 medium-centered columns">
+				<p class="text-center">Archivos adjuntos</p>
+				<small class="description-field-form text-center">En esta sección podrás cargar documentos adjuntos que sean requeridos para una convocatoria o para el proceso de aplicación a una red de inversión ángel.</small>
+				<small class="description-field-form text-center">También puedes subir archivos que complementen la información de tu proyecto.</small>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="small-12 columns">
+				<div id="fnuploader-attach-file" class="uploader-attachments"></div>
+			</div>
+		</div>
+
+		<div class="row save-section">
+			<div class="small-6 medium-6 medium-offset-3 columns">
+				{!! Form::submit('Cargar archivos', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			</div>
+		</div>
+	{!! Form::close() !!}
+
+</script>
+
+<script type="text/template" id="documents-item-project-tpl">
+	<ul class="attached-list-theme">
+		<li>
+			<span class="left link-attached-theme link-to-theme-video">
+				<span class="thumb-icon"></span>
+				<span><%= label_documento %></span>
+			</span>
+			<a href="#" title="Borrar" class="close remove-document">&#215;</a>
+		</li>
+	</ul>
 </script>
 
 

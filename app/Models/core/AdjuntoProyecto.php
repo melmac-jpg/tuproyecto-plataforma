@@ -52,7 +52,13 @@ class AdjuntoProyecto extends Model {
     	$query->join('core.privacidad_contenido', 'adjunto_proyecto.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
 		$query->where('adjunto_proyecto.codigo_estado', '=', Estado::getState('active'));
 		if(Input::has('codigo_proyecto')) {
-	 		$query->where('adjunto_proyecto.codigo_proyecto', '=', Input::get('codigo_proyecto'));
+
+			// Decrypt src-params
+			// list($codigo_proyecto) = TuProyecto::decryptSrcParams(Input::get('codigo_proyecto'));
+			// if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
+			// 	App::abort(403);
+			// }
+	 		$query->where('adjunto_proyecto.codigo_proyecto', '=',Input::get('codigo_proyecto'));
  		}
 		$query->orderBy('adjunto_proyecto.codigo_proyecto','desc');
 
