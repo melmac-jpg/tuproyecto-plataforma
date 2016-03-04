@@ -49,7 +49,6 @@ class Requirements
     {
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
             $requirements = RegistroSesion::entrySteps();
-            dd($requirements);
             if($requirements->count()) {
                 foreach ($requirements as $requirement) {
                     switch ($requirement->codigo_modulo) {

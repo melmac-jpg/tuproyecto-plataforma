@@ -317,14 +317,13 @@
 					<div class="content <%- tab=='basico' ? 'active' : '' %>" id="project-basic">
 						<div class="row">
 							<div class="small-12 columns">
-								<div class="panel-info with-title <%- owner ? '' : '' %>">
-									<h5 class="title-panel text-left">
-										<span class="field-text">Descripción General</span>
-									</h5>
-									<div id="project-description-container" class="editable-item">
-										{{-- Render info description--}}
+								
+								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+									<div id="project-summary-container" class="editable-item" >
+										{{-- Render info summary--}}
 									</div>
 								</div>
+									
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="project-interests-container" class="editable-item">
 										<h5 class="title-panel text-left">
@@ -339,6 +338,12 @@
 										</ul>
 									</div>
 								</div>
+
+								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+									<div id="project-description-container" class="editable-item">
+										{{-- Render info description--}}
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>
@@ -351,7 +356,7 @@
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="project-sponsor-container" class="editable-item">
 										<h5 class="title-panel text-left">
-											<i class="mdi mdi-auto-fix"></i> <span class="field-text">Patrocinadores</span>
+											<i class="mdi mdi-auto-fix"></i> <span class="field-text">Aliados</span>
 											<button class="edit-field-button right edit-field" data-edit-template="sponsors"><i class="mdi mdi-pencil"></i></button>
 										</h5>
 										<div class="field-editing content-form-editing">
@@ -455,7 +460,7 @@
 		<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
 			{{-- Render profile edit form --}}
 		</div>
-	<% } %>-->	
+	<% } %>-->
 	</script>
 
 
@@ -465,11 +470,11 @@
 			<span class="field-text"><%- nombre_proyecto %></span>
 			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 		</h3>
-		<p class="dark-text"><%- window.Misc.maxLen(resumen_proyecto, 200, '') %></p>
 	</script>
 
 	{{-- Info Location Project template --}}
 	<script type="text/template" id="info-location-project-tpl">
+		<p class="dark-text"><%- nombre_categoria_proyecto %></p>
 		<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
 			<i class="mdi mdi-map-marker-radius"></i>
 			<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
@@ -514,18 +519,35 @@
 	</script>
 
 	<script type="text/template" id="info-description-project-tpl">
+		
 		<div class="content-description-project edit-field clearfix" data-edit-template="description">
+			<h5 class="title-panel text-left">
+				<span class="field-text">Descripción General</span>
+				<button class="right edit-field-button"><i class="mdi mdi-pencil"></i></button>
+			</h5>
 			<p class="block-text-xmedium">
 				<% if(!_.isUndefined(descripcion_proyecto) && !_.isNull(descripcion_proyecto)) { %>
-					<%= window.Misc.maxLen(descripcion_proyecto, 235) %>
+					<%= descripcion_proyecto %>
 				<% }%>
 			</p>
-			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 		</div>
 		<div class="field-editing">
 		{{-- Render template edit form--}}
 		</div>
-	</script>	
+	</script>
+
+	<script type="text/template" id="info-summary-project-tpl">
+		<h5 class="title-panel text-left">
+			<span class="field-text">Resumen</span>
+			<button class="edit-field-button right edit-field" data-edit-template="summary"><i class="mdi mdi-pencil"></i></button>
+		</h5>
+		<div class="content-summary-project  edit-field clearfix" data-edit-template="summary">
+			<p class="text-md"><%- resumen_proyecto %></p>
+		</div>
+		<div class="field-editing">
+			{{-- Render template edit form--}}
+		</div>
+	</script>		
 
 	{{-- item Product list --}}
 	<script type="text/template" id="project-product-item-list-tpl">

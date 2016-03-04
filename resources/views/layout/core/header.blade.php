@@ -18,8 +18,8 @@
 						<li class="has-form item-field-search">
 							{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
 								<div class="field-search text-left">
+									<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red." >
 									<button type="button" class="btn-search text-left" data-focuses="search-txt">
-										<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red." >
 										<i class="mdi mdi-magnify icon-search"></i>
 									</button>
 								</div>
@@ -139,8 +139,8 @@
 		<div class="item-field-search">
 			{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
 				<div class="field-search text-left">
+					<input type="text" name="search" id="small-search-txt" value="" placeholder="Buscar en la red." >
 					<button type="button" class="btn-search text-left" data-focuses="small-search-txt">
-						<input type="text" name="search" id="small-search-txt" value="" placeholder="Buscar en la red." >
 						<i class="mdi mdi-magnify icon-search"></i>
 					</button>
 				</div>
@@ -235,7 +235,7 @@
 		@endif
 
 		@if (Auth::guest())
-			<li>{!! link_to_route('home', Lang::get('app.login')) !!}</li>
+			<li>{!! link_to_route('login', Lang::get('app.login')) !!}</li>
 		@endif
 	</ul>
 </aside>

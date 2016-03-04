@@ -71,12 +71,12 @@ class RegistroSesion extends Model {
 
 	public static function entrySteps()
 	{
-		// $cache = sprintf('_%s_%s_%s', 'requirements_middleware', RegistroSesion::getInstitution(), Auth::user()->codigo_usuario);
-  //       if (Cache::has($cache)) {
-  //           return Cache::get($cache);    
-  //       }
+		$cache = sprintf('_%s_%s_%s', 'requirements_middleware', RegistroSesion::getInstitution(), Auth::user()->codigo_usuario);
+        if (Cache::has($cache)) {
+            return Cache::get($cache);    
+        }
 
-  //       return Cache::rememberForever($cache, function() {
+        return Cache::rememberForever($cache, function() {
 
 	        $query = PasoIngresoInstitucion::query();
 	        $query->select("paso_ingreso_institucion.*");
@@ -101,9 +101,8 @@ class RegistroSesion extends Model {
 	        $query->whereNull('paso_usuario.fecha_paso_usuario');
 
 			$query->whereRaw("rol_to_array(usuario_institucion.rol_usuario_institucion)::integer[] @> ARRAY[paso_ingreso_institucion.codigo_rol]::integer[] = true");
-			return $query->toSql();
 			return $query->get();
-        // });
+        });
 	}
 
 	public static function getInstitution() {

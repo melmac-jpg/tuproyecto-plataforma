@@ -159,7 +159,9 @@
 		}
 
 		.inst-logo {
+			position: relative;
 			text-align: center;
+			z-index: 1;
 
 			img{
 				width: auto;
@@ -216,21 +218,13 @@
 
 				.btn-search {
 					top: 0;
-					width: 100%;
+					width: auto;
 					height: 100%;
-					margin: {
-						top: 0;
-					}
+				}
 
-					input[type="text"] {
-						height: auto;
-					}
-					.icon-search {
-						top: rem-calc(15);
-						margin: {
-							top: 0;
-						}
-					}
+				input[type="text"] {
+					top: 0;
+					height: auto;
 				}
 			}
 		}
