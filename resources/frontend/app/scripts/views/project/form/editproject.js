@@ -41,7 +41,8 @@ app || (app = {});
                 'description': {'nameView': 'projectEditDescription', 'nameClassView': 'ProjectEditDescription', 'renderTo': '#project-description-container .field-editing'},
                 'interests': {'nameView': 'projectEditInterests', 'nameClassView': 'ProjectEditInterests', 'renderTo': false},
                 'members': {'nameView': 'projectEditMembers', 'nameClassView': 'ProjectEditMembers', 'renderTo': false},
-                'sponsors': {'nameView': 'projectEditSponsors', 'nameClassView': 'ProjectEditSponsors', 'renderTo': false}
+                'sponsors': {'nameView': 'projectEditSponsors', 'nameClassView': 'ProjectEditSponsors', 'renderTo': false},
+                'summary': {'nameView': 'projectEditSummary', 'nameClassView': 'ProjectEditSummary', 'renderTo': '#project-summary-container .field-editing'}
             };
 
             var _this = this; 
@@ -164,6 +165,10 @@ app || (app = {});
 
                 'description' : function() {
                     _this.renderViewToEdit('description');
+                },
+
+                'summary' : function() {
+                    _this.renderViewToEdit('summary');
                 },
                 
                 'interests': function () {
