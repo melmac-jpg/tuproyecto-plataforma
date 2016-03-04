@@ -39,7 +39,12 @@ app || (app = {});
                 'video-project': {'nameView': 'projectEditVideo', 'nameClassView': 'ProjectEditVideo', 'renderTo': '#drop-edit-form-alt'},
                 'socials': {'nameView': 'projectEditSocials', 'nameClassView': 'ProjectEditSocials', 'renderTo': '#drop-edit-form'},
                 'description': {'nameView': 'projectEditDescription', 'nameClassView': 'ProjectEditDescription', 'renderTo': '#project-description-container .field-editing'},
-                'interests': {'nameView': 'projectEditInterests', 'nameClassView': 'ProjectEditInterests', 'renderTo': false}
+                'interests': {'nameView': 'projectEditInterests', 'nameClassView': 'ProjectEditInterests', 'renderTo': false},
+                'members': {'nameView': 'projectEditMembers', 'nameClassView': 'ProjectEditMembers', 'renderTo': false},
+                'sponsors': {'nameView': 'projectEditSponsors', 'nameClassView': 'ProjectEditSponsors', 'renderTo': false},
+                'summary': {'nameView': 'projectEditSummary', 'nameClassView': 'ProjectEditSummary', 'renderTo': '#project-summary-container .field-editing'},
+                'documents': {'nameView': 'projectEditDocuments', 'nameClassView': 'ProjectEditDocuments', 'renderTo': false}
+
             };
 
             var _this = this; 
@@ -89,6 +94,9 @@ app || (app = {});
                 $(document).foundation('dropdown', 'reflow');
             }
             this.swicthEditForm('interests');
+            this.swicthEditForm('members');
+            this.swicthEditForm('sponsors');
+            // this.swicthEditForm('documents');
         },
 
         /**
@@ -161,6 +169,10 @@ app || (app = {});
                 'description' : function() {
                     _this.renderViewToEdit('description');
                 },
+
+                'summary' : function() {
+                    _this.renderViewToEdit('summary');
+                },
                 
                 'interests': function () {
                     var params = {
@@ -172,6 +184,42 @@ app || (app = {});
                     };
 
                     _this.renderViewToEdit('interests', params);
+                },
+
+                'members': function () {
+                    var params = {
+                        el: '#project-members-container',
+                        collection: _this.parameters['members'],
+                        parameters: {
+                            'codigo_proyecto': _this.parameters['project']
+                        }
+                    };
+
+                    _this.renderViewToEdit('members', params);
+                },
+
+                'sponsors': function () {
+                    var params = {
+                        el: '#project-sponsor-container',
+                        collection: _this.parameters['sponsors'],
+                        parameters: {
+                            'codigo_proyecto': _this.parameters['project']
+                        }
+                    };
+
+                    _this.renderViewToEdit('sponsors', params);
+                },
+
+                'documents': function () {
+                    var params = {
+                        // el: '#project-documents-container',
+                        // collection: _this.parameters['documents'],
+                        // parameters: { 
+                        //     'codigo_proyecto': _this.parameters['project']
+                        // }
+                    };
+
+                    _this.renderViewToEdit('documents', params);
                 },
 
                 'default' : function() {

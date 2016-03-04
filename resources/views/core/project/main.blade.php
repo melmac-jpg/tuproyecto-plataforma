@@ -45,12 +45,10 @@
 					<label for="grade-all">Todas</label>
 				</li>
 				@foreach( App\ClaseEmprendimiento::getClasses() as $value)
-					@if (in_array($value->codigo_clase_emprendimiento, [App\ClaseEmprendimiento::getClass('entrepreneurship'), App\ClaseEmprendimiento::getClass('company')]))
-						<li>
-							<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->url_clase_emprendimiento }}" class="check-filter filter-radio" <%- grade == '{{ $value->url_clase_emprendimiento }}' ? 'checked' : '' %> >
-							<label for="grade-{{ $value->codigo_clase_emprendimiento }}">{{ $value->nombre_clase_emprendimiento }}</label>
-						</li>
-					@endif
+					<li>
+						<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->url_clase_emprendimiento }}" class="check-filter filter-radio" <%- grade == '{{ $value->url_clase_emprendimiento }}' ? 'checked' : '' %> >
+						<label for="grade-{{ $value->codigo_clase_emprendimiento }}">{{ $value->nombre_clase_emprendimiento }}</label>
+					</li>
 				@endforeach
 			</ul>
 		{!! Form::close() !!}
@@ -237,22 +235,26 @@
 				<div class="row">
 					<div class="small-12 columns">
 						<div id="user-submenu-filter">
-							<ul id="user-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
+							<ul id="user-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>	
+								<li class="tab-title  <%- tab=='basico' ? 'active' : '' %>">
+									<a href="#project-basic" title="Vista general" class="get-basic-project" aria-controls="project-basic">Vista general</a>
+								</li>
+								<li class="tab-title  <%- tab=='integrantes' ? 'active' : '' %>">
+									<a href="#project-members" title="Integrantes" class="get-members-project" aria-controls="project-members">Integrantes</a>
+								</li>
+								<li class="tab-title  <%- tab=='productos' ? 'active' : '' %>">
+									<a href="#project-product" title="Productos" class="get-product-project" aria-controls="project-product">Productos</a>
+								</li>
+								<li class="tab-title  <%- tab=='discusiones' ? 'active' : '' %> ">
+									<a href="#project-discussion" title="Conversaciones" class="get-discussion-project">Conversaciones</a>
+								</li>
+								<!--<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
+									<a href="#project-program" title="Convocatorias" class="get-program-project" aria-controls="project-program">Convocatorias</a>
+								</li>-->
 								@if (Auth::check())
-									
-									<li class="tab-title  <%- tab=='basico' ? 'active' : '' %>">
-										<a href="#project-basic" title="Vista general" class="get-basic-project" aria-controls="project-basic">Vista general</a>
-									</li>
-									<li class="tab-title  <%- tab=='productos' ? 'active' : '' %>">
-										<a href="#project-product" title="Productos" class="get-product-project" aria-controls="project-product">Productos</a>
-									</li>
-									<li class="tab-title  <%- tab=='discusiones' ? 'active' : '' %> ">
-										<a href="#project-discussion" title="Conversaciones" class="get-discussion-project">Conversaciones</a>
-									</li>
-									<!--<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
-										<a href="#project-program" title="Convocatorias" class="get-program-project" aria-controls="project-program">Convocatorias</a>
+									<!--<li class="tab-title  <%- tab=='documentos' ? 'active' : '' %> ">
+										<a href="#project-document" title="	Documentos" class="get-documents-project">Documentos</a>
 									</li>-->
-				
 								@endif
 							</ul>
 						</div>
@@ -316,14 +318,13 @@
 					<div class="content <%- tab=='basico' ? 'active' : '' %>" id="project-basic">
 						<div class="row">
 							<div class="small-12 columns">
-								<div class="panel-info with-title <%- owner ? '' : '' %>">
-									<h5 class="title-panel text-left">
-										<span class="field-text">Descripción General</span>
-									</h5>
-									<div id="project-description-container" class="editable-item">
-										{{-- Render info description--}}
+								
+								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+									<div id="project-summary-container" class="editable-item" >
+										{{-- Render info summary--}}
 									</div>
 								</div>
+									
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="project-interests-container" class="editable-item">
 										<h5 class="title-panel text-left">
@@ -335,6 +336,54 @@
 										</div>
 										<ul class="list-info-project list-interests-project disc text-md">
 											{{-- Render views item of interests --}}
+										</ul>
+									</div>
+								</div>
+
+								<!-- <div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+									<div id="project-description-container" class="editable-item">
+										{{-- Render info description--}}
+									</div> 
+								</div> -->
+							</div>
+						</div>
+					</div>
+
+					{{-- Content project members --}}
+					<div class="content <%- tab=='integrantes' ? 'active' : '' %>" id="project-members">
+						
+						<div class="row">
+							<div class="small-12 columns">
+								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+									<div id="project-sponsor-container" class="editable-item">
+										<h5 class="title-panel text-left">
+											<i class="mdi mdi-auto-fix"></i> <span class="field-text">Aliados</span>
+											<button class="edit-field-button right edit-field" data-edit-template="sponsors"><i class="mdi mdi-pencil"></i></button>
+										</h5>
+										<div class="field-editing content-form-editing">
+											{{-- Render template edit form--}}
+										</div>
+										<ul class="list-sponsor-project tablet-block-grid-4">
+											{{-- Render views item of sponsor --}}
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="small-12 columns">
+								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+									<div id="project-members-container" class="editable-item">
+										<h5 class="title-panel text-left">
+											<i class="mdi mdi-lightbulb"></i> <span class="field-text">Miembros</span>
+											<button class="edit-field-button right edit-field" data-edit-template="members"><i class="mdi mdi-pencil"></i></button>
+										</h5>
+										<div class="field-editing content-form-editing">
+											{{-- Render template edit form--}}
+										</div>
+										<ul class="list-members-project tablet-block-grid-2">
+											{{-- Render views item of members --}}
 										</ul>
 									</div>
 								</div>
@@ -369,7 +418,7 @@
 							</div>
 						</div>
 					</div>
-					</br>
+	
 					{{-- Content project discussion --}}
 					<div class="content <%- tab=='discusiones' ? 'active' : '' %>" id="project-discussion">
 						<div class="row">
@@ -399,6 +448,28 @@
 							</div>
 						</div>
 					</div>
+
+					{{-- Content project program --}}
+					<div class="content <%- tab=='documentos' ? 'active' : '' %>" id="project-document">
+						<div class="row">
+							<div class="small-12 columns">
+								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+									<div id="project-documents-container" class="editable-item">
+										<h5 class="title-panel text-left">
+											<i class="mdi mdi-paperclip"></i> <span class="field-text">Documentos</span>
+											<button class="edit-field-button right edit-field" data-edit-template="documents"><i class="mdi mdi-pencil"></i></button>
+										</h5>
+										<div class="field-editing content-form-editing">
+											{{-- Render template edit form--}}
+										</div>
+										<ul class="list-document-project tablet-block-grid-2">
+											{{-- Render views item of documents --}}
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -412,7 +483,7 @@
 		<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
 			{{-- Render profile edit form --}}
 		</div>
-	<% } %>-->	
+	<% } %>-->
 	</script>
 
 
@@ -422,11 +493,11 @@
 			<span class="field-text"><%- nombre_proyecto %></span>
 			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 		</h3>
-		<p class="dark-text"><%- window.Misc.maxLen(resumen_proyecto, 200, '') %></p>
 	</script>
 
 	{{-- Info Location Project template --}}
 	<script type="text/template" id="info-location-project-tpl">
+		<p class="dark-text"><%- nombre_categoria_proyecto %></p>
 		<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
 			<i class="mdi mdi-map-marker-radius"></i>
 			<span class="text-location light-text field-text"><%- nombre_ciudad %>, <%- nombre_pais %></span>
@@ -471,18 +542,35 @@
 	</script>
 
 	<script type="text/template" id="info-description-project-tpl">
+		
 		<div class="content-description-project edit-field clearfix" data-edit-template="description">
+			<h5 class="title-panel text-left">
+				<span class="field-text">Descripción General</span>
+				<button class="right edit-field-button"><i class="mdi mdi-pencil"></i></button>
+			</h5>
 			<p class="block-text-xmedium">
 				<% if(!_.isUndefined(descripcion_proyecto) && !_.isNull(descripcion_proyecto)) { %>
-					<%= window.Misc.maxLen(descripcion_proyecto, 235) %>
+					<%= descripcion_proyecto %>
 				<% }%>
 			</p>
-			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 		</div>
 		<div class="field-editing">
 		{{-- Render template edit form--}}
 		</div>
-	</script>	
+	</script>
+
+	<script type="text/template" id="info-summary-project-tpl">
+		<h5 class="title-panel text-left">
+			<span class="field-text">Resumen</span>
+			<button class="edit-field-button right edit-field" data-edit-template="summary"><i class="mdi mdi-pencil"></i></button>
+		</h5>
+		<div class="content-summary-project  edit-field clearfix" data-edit-template="summary">
+			<p class="text-md"><%- resumen_proyecto %></p>
+		</div>
+		<div class="field-editing">
+			{{-- Render template edit form--}}
+		</div>
+	</script>		
 
 	{{-- item Product list --}}
 	<script type="text/template" id="project-product-item-list-tpl">

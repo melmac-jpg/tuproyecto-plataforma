@@ -141,12 +141,14 @@
         */
         focusTo: function () {
             $(document).on('click', '[data-focuses]', function (event) {
+                event.preventDefault();
 
-                var $el = $(event.currentTarget);
+                var $el = $(this);
+
+                console.log( $('#'+$el.data('focuses')) );
 
                 if( $el.data('focuses') ) {
-
-                    $('#'+ $el.data('focuses')).focus();
+                    $('#'+$el.data('focuses')).focus();
                 }
             })
         }

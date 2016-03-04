@@ -88,7 +88,7 @@ app || (app = {});
             });
             this.teamProjectListView.render();
 
-            this.projectTeamList.fetch( {data: {project: this.model.get('id_proyecto')}, reset:true} );
+            this.projectTeamList.fetch( {data: {codigo_proyecto: this.model.get('codigo_proyecto')}, reset:true} );
             return this;
         },
 

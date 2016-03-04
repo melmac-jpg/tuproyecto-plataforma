@@ -18,13 +18,16 @@ app || (app = {});
         templateTag: _.template( ($('#info-tag-project-tpl').html() || '') ),
         templateVideo: _.template( ($('#info-video-project-tpl').html() || '') ),
         templateDescription: _.template( ($('#info-description-project-tpl').html() || '') ),
+        templateSummary: _.template( ($('#info-summary-project-tpl').html() || '') ),
         events: {
             'click .program-shared-list .show-user-likes': 'onShowUserLikes',
             'click .get-product-project': 'onGetProduct',
+            'click .get-members-project': 'onGetMembers',
             'click .get-discussion-project': 'onGetDiscussion',
             'click .get-program-project': 'onGetProgram',
             'click .link-edit-project': 'onShowEditProject',
-            'click .get-basic-project': 'onGetBasic'
+            'click .get-basic-project': 'onGetBasic',
+            'click .get-documents-project': 'onGetDocument'
         },
         parameters: {
             tab: 'basico'
@@ -48,6 +51,9 @@ app || (app = {});
             this.callList = new app.CallList();
             this.discussionProjectList = new app.DiscussionProjectList();
             this.interestsList = new app.ProjectInterestsList();
+            this.projectTeamList = new app.ProjectTeamList();
+            this.projectSponsorList = new app.ProjectSponsorList();
+            this.projectAttachmentList = new app.ProjectAttachmentList();
 
             this.$modalBase = $('#modal-base-tp');
 
@@ -65,11 +71,12 @@ app || (app = {});
 
             // Events Listener
             this.listenTo( this.model, 'change:id_proyecto' , this.render );
-            this.listenTo( this.model, 'change:nombre_proyecto change:resumen_proyecto', this.renderInfoBasic );
-            this.listenTo( this.model, 'change:codigo_ciudad', this.renderInfoLocation );
+            this.listenTo( this.model, 'change:nombre_proyecto', this.renderInfoBasic );
+            this.listenTo( this.model, 'change:codigo_ciudad change:codigo_categoria_proyecto', this.renderInfoLocation );
             this.listenTo( this.model, 'change:tags', this.renderInfoTag );
             this.listenTo( this.model, 'change:video_proyecto', this.renderInfovideo );
             this.listenTo( this.model, 'change:descripcion_proyecto', this.renderInfoDescription );
+            this.listenTo( this.model, 'change:resumen_proyecto', this.renderInfoSummary );
             // this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
@@ -103,7 +110,7 @@ app || (app = {});
                 // reference to views
                 this.referenceViews();
                 this.renderInfoBasic();
-                this.renderInfovideo();  
+                this.renderInfovideo();
             } 
         },
 
@@ -159,6 +166,9 @@ app || (app = {});
                 model: this.model,
                 parameters: {
                     'interests': this.interestsList,
+                    'members': this.projectTeamList,
+                    'sponsors': this.projectSponsorList,
+                    // 'documents': this.projectAttachmentList,
                     'project': this.model.get('id_proyecto')
                 }
             });
@@ -201,6 +211,24 @@ app || (app = {});
                 reset: true
             });
 
+            // Members
+            this.projectTeamList.fetch({
+                data: {codigo_proyecto: this.model.get('codigo_proyecto')},
+                reset: true
+            });
+
+            // Sponsors
+            this.projectSponsorList.fetch({
+                data: {codigo_proyecto: this.model.get('codigo_proyecto')},
+                reset: true
+            });
+
+            // Documents
+            // this.projectAttachmentList.fetch({
+            //     data: {codigo_proyecto: this.model.get('id_proyecto')},
+            //     reset: true
+            // });
+
             // this.projectProgramListView = new app.ProjectProgramListView( {
             //         collection: this.callList,
             //         parameters: {
@@ -234,6 +262,9 @@ app || (app = {});
                     'basico' : function() {
                         _this.onGetBasic();
                     },
+                    'integrantes' : function() {
+                        _this.onGetMembers();
+                    },
                     'productos' : function() {
                         _this.onGetProduct();
                     },
@@ -242,6 +273,9 @@ app || (app = {});
                     },
                     'convocatorias' : function() {
                         _this.onGetProgram();
+                    },
+                    'documentos' : function() {
+                        _this.onGetDocument();
                     },
                     'default': function () {
                         _this.onGetBasic();
@@ -266,6 +300,16 @@ app || (app = {});
             }
 
             this.parameters.tab = 'basico';
+        },
+
+        onGetMembers: function (e) {
+
+            // set route
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_proyecto'), tab: 'integrantes'}), {trigger: false} );
+            }
+
+            this.parameters.tab = 'integrantes';
         },
 
         onGetProduct: function (e) {
@@ -309,6 +353,16 @@ app || (app = {});
  
             this.parameters.tab = 'convocatorias';
             
+        },
+
+        onGetDocument: function (e) {
+
+            // set route
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_proyecto'), tab: 'documentos'}), {trigger: false} );
+            }
+
+            this.parameters.tab = 'documentos';
         },
 
         /**
@@ -428,6 +482,15 @@ app || (app = {});
         renderInfoDescription: function (model, value, opts) {
 
             this.$('#project-description-container').html( this.templateDescription(this.model.toJSON()) );
+            this.ready();
+        },
+
+        /**
+        * render info summary
+        */
+        renderInfoSummary: function (model, value, opts) {
+
+            this.$('#project-summary-container').html( this.templateSummary(this.model.toJSON()) );
             this.ready();
         }
    });

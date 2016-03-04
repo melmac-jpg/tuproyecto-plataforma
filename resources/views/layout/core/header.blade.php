@@ -2,8 +2,8 @@
 <nav id="nav-header" class="top-bar show-for-medium-up" data-topbar role="navigation" data-options="is_hover:true">
 	<section class="top-bar-section">
 		<div class="full-width">
-			<ul class="inline-list-grid">
-				<li style="width:100%;">
+			<ul id="nav-menus-grid" class="inline-list-grid">
+				<li class="left-nav-top-bar">
 					{{-- Left Nav Section --}}
 					<div class="left show-for-large-up wrap-inst-logo">
 						<a href="{{ URL::route('home') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
@@ -18,8 +18,8 @@
 						<li class="has-form item-field-search">
 							{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
 								<div class="field-search text-left">
+									<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red." >
 									<button type="button" class="btn-search text-left" data-focuses="search-txt">
-										<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red." >
 										<i class="mdi mdi-magnify icon-search"></i>
 									</button>
 								</div>
@@ -27,7 +27,7 @@
 						</li>
 					</ul>
 				</li>
-				<li class="has-image">
+				<li class="right-nav-top-bar">
 					{{-- Right Nav Section --}}
 					<ul class="right right-top-menu inline-list-grid">
 
@@ -136,6 +136,16 @@
 	</div>
 	<div class="middle tab-bar-section">
 		{{-- Middle Tittle --}}
+		<div class="item-field-search">
+			{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
+				<div class="field-search text-left">
+					<input type="text" name="search" id="small-search-txt" value="" placeholder="Buscar en la red." >
+					<button type="button" class="btn-search text-left" data-focuses="small-search-txt">
+						<i class="mdi mdi-magnify icon-search"></i>
+					</button>
+				</div>
+			{!! Form::close() !!}
+		</div>
 		<h1 class="title institution-name hide-for-mobile-only">{{{ Cookie::get('_inst_name') }}}</h1>
 		<a href="{{ URL::route('home') }}" class="inst-logo show-for-mobile-only">
 			{!! HTML::image(Cookie::get('_inst_img'), 'Logo') !!}
@@ -225,7 +235,7 @@
 		@endif
 
 		@if (Auth::guest())
-			<li>{!! link_to_route('home', Lang::get('app.login')) !!}</li>
+			<li>{!! link_to_route('login', Lang::get('app.login')) !!}</li>
 		@endif
 	</ul>
 </aside>

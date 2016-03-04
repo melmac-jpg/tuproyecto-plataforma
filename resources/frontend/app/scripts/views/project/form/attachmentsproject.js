@@ -96,34 +96,34 @@ app || (app = {});
                 debug: false,
                 template: 'qq-attachments-template',
                 session: {
-                    endpoint: document.url + Route.route('proyecto.adjunto.index'),
+                    endpoint: document.url + Route.route('adjunto.proyecto.index'),
                     params: {
-                        'codigo_proyecto': _this.model.get('id_proyecto')
+                        'codigo_proyecto': _this.model.get('codigo_proyecto')
                     },
                     refreshOnRequest: false
                 },
                 request: {
                     inputName: 'file',
-                    endpoint: document.url + Route.route('proyecto.adjunto.index'),
+                    endpoint: document.url + Route.route('adjunto.proyecto.index'),
                     customHeaders: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                         'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
                     },
                     params: {
                         '_token': $('meta[name="csrf-token"]').attr('content'),
-                        'codigo_proyecto': _this.model.get('id_proyecto')
+                        'codigo_proyecto': _this.model.get('codigo_proyecto')
                     }
                 },
                 deleteFile: {
                     enabled: true,
-                    endpoint: document.url + Route.route('proyecto.adjunto.index'),
+                    endpoint: document.url + Route.route('adjunto.proyecto.index'),
                     customHeaders: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                         'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
                     },
                     params: {
                         '_token': $('meta[name="csrf-token"]').attr('content'),
-                        'codigo_proyecto': _this.model.get('id_proyecto')
+                        'codigo_proyecto': _this.model.get('codigo_proyecto')
                     },
                     forceConfirm: true
                 },

@@ -55,7 +55,8 @@ app || (app = {});
             'codigo_usuario': 0,
             'nombre_privacidad_contenido': '',
             'icono_privacidad_contenido':'',
-            'descripcion_proyecto': ''
+            'descripcion_proyecto': '',
+            'nombre_categoria_proyecto': ''
         },
 
         /**
