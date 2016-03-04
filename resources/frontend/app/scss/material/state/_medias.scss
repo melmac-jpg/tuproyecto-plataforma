@@ -3,6 +3,33 @@
 * ------------------------------
 */
 
+// Screen less to 480px resolution
+@media #{$mobile-up} {
+
+	// grid
+	.row {
+		@include grid-row();
+	}
+
+	@include grid-greater-than-other($sizeUp:mobile) {
+		// columns grid
+		@include grid-html-classes($size:mobile);
+		// block-grid
+		@include block-grid-html-classes($size:mobile,$include-spacing:false);
+	}
+
+	/*
+	* Header - topbar
+	* ----------------
+	*/
+	#{$header-wrap}{
+	}
+}
+@media #{$mobile-only} {
+
+	@include block-grid-html-classes($size:mobile-only,$include-spacing:false);
+}
+
 // Small Resolution Mobile-only
 @media #{$small-only} {
 
@@ -59,41 +86,6 @@
 	}
 }
 
-// Medium Resolution Tablet-only
-@media #{$medium-only} {
-
-	/*
-	* Header - topbar
-	* ----------------
-	*/
-	#{$header-wrap}{
-
-		#nav-header {
-			padding: {
-				left: 0;
-				right: 0;
-			};
-
-			.institution-name {
-				margin: {
-					left: 0;
-				}
-			}
-		}
-	}
-}
-
-// Desktop Resolution Screen-only
-@media #{$large-up} {
-
-	/*
-	* Header - topbar
-	* ----------------
-	*/
-	#{$header-wrap}{
-	}
-}
-
 // Tablet Specific Resolution
 // 641px, 980px
 @media #{$tablet-up} {
@@ -117,6 +109,36 @@
 
 		// top menu
 		#nav-header {
+			// name institution
+			.institution-name {
+				margin: {
+					left: 0;
+				}
+			}
+
+			.top-bar-section {
+
+				// menus grid
+				#nav-menus-grid {
+					table-layout: fixed;
+				}
+
+				// left and right menus
+				.left-nav-top-bar {
+
+					.field-search {
+						padding: {
+							right: rem-calc(90);
+						}
+					}
+				}
+
+				.right-nav-top-bar {
+					float: right;
+					display: block;
+					width: auto;
+				}
+			}
 
 			.right-top-menu {
 				padding: {
@@ -141,23 +163,60 @@
 	@include block-grid-html-classes($size:tablet-only,$include-spacing:false);
 }
 
-// Screen less to 480px resolution
-@media #{$mobile-up} {
+// Medium Resolution Tablet-only
+@media #{$medium-only} {
 
-	// grid
-	.row {
-		@include grid-row();
+	/*
+	* Header - topbar
+	* ----------------
+	*/
+	#{$header-wrap}{
 	}
-
-	@include grid-greater-than-other($sizeUp:mobile) {
-		// columns grid
-		@include grid-html-classes($size:mobile);
-		// block-grid
-		@include block-grid-html-classes($size:mobile,$include-spacing:false);
-	}
-
 }
-@media #{$mobile-only} {
 
-	@include block-grid-html-classes($size:mobile-only,$include-spacing:false);
+// Desktop resolution
+@media #{$large-up} {
+
+	/*
+	* Header - topbar
+	* ----------------
+	*/
+	#{$header-wrap}{
+	}
+}
+
+// Large desktop resolition
+@media #{$xlarge-up} {
+	/*
+	* Header - topbar
+	* ----------------
+	*/
+	#{$header-wrap}{
+
+		// styles for top menu
+		#nav-header {
+
+			.top-bar-section {
+
+				// menus grid
+				#nav-menus-grid {
+					table-layout: auto;
+				}
+
+				// left and right menus
+				.left-nav-top-bar {
+					.field-search {
+						padding: {
+							right: 0;
+						}
+					}
+				}
+				.right-nav-top-bar {
+					width: 1%;
+					display: table-cell;
+					float: none;
+				}
+			}
+		}
+	}
 }
