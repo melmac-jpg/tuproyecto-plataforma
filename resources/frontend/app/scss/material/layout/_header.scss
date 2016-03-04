@@ -54,6 +54,7 @@
 			max-width: $row-width;
 		}
 
+		// logo institution
 		.inst-logo {
 			padding: rem-calc(10 0) !important;
 			@include clearfix;
@@ -65,6 +66,7 @@
 			}
 		}
 
+		// name institution
 		.institution-name {
 			font: {
 				size: rem-calc(18);
@@ -133,6 +135,10 @@
 				}
 			}
 
+			.left-nav-top-bar {
+				width: 100%;
+			}
+
 			ul.left-top-menu {
 				display: block;
 
@@ -190,6 +196,42 @@
 			text-align: center;
 			font: {
 				size: rem-calc(28);
+			}
+		}
+
+		// search
+		.item-field-search {
+			position: absolute;
+			top: 0px;
+			left: 0px;
+			height: 100%;
+			width: 100%;
+
+			.field-search {
+				position: absolute;
+				width: 100%;
+				height: 100%;
+				top: 0px;
+				left: 0px;
+
+				.btn-search {
+					top: 0;
+					width: 100%;
+					height: 100%;
+					margin: {
+						top: 0;
+					}
+
+					input[type="text"] {
+						height: auto;
+					}
+					.icon-search {
+						top: rem-calc(15);
+						margin: {
+							top: 0;
+						}
+					}
+				}
 			}
 		}
 	}

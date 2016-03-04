@@ -481,7 +481,7 @@ module.exports = function(grunt) {
 				style: 'compressed',
 				sourcemap: 'none',
 				compass: true,
-				update: false
+				update: true
 			},
 			app: {
 				options: {
