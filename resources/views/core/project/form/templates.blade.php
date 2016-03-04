@@ -882,12 +882,6 @@
 			</div>
 		</div>
 
-		<div class="row">
-			<div class="columns small-12">
-				<input type="text" name="resumen_proyecto" value="<%- resumen_proyecto %>" placeholder="Resumen" required>
-			</div>
-		</div>
-
 		<input type="hidden" id="tags_proyecto" name="tags_proyecto" class="edit-field-text" value="" placeholder="Nombre">
 
 		<div class="row">
@@ -900,6 +894,16 @@
 
 <script type="text/template" id="edit-project-location-form-tpl">
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-location') ) !!}
+		<div class="row">
+			<div class="columns small-12">
+				<select name="codigo_categoria_proyecto" class="chosen-select-deselect" required data-placeholder="Seleccione una categoria">
+					<option value=""></option>
+					@foreach( App\CategoriaProyecto::getCategoriesList() as $category)
+						<option value="{{ $category->key }}" <%- codigo_categoria_proyecto == '{{ $category->key }}' ? 'selected': ''%> >{{ $category->value }}</option>
+					@endforeach
+				</select>
+			</div>
+		</div>
 		<div class="row">
 			<div class="columns small-12">
 				<select name="codigo_ciudad" class="chosen-select-deselect" required data-placeholder="Seleccione una ubicación">
@@ -1101,7 +1105,7 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-description') ) !!}
 		<div class="row col-equal-height">
 			<div class="small-11 columns">
-				<textarea name="descripcion_proyecto" rows="3" class="edit-field-text wysiwyg-single" required data-abide-validator="maxLength" data-maxlen="235" ><%= descripcion_proyecto %></textarea>
+				<textarea name="descripcion_proyecto" rows="3" class="edit-field-text wysiwyg-single" required><%= descripcion_proyecto %></textarea>
 			</div>
 			<div class="small-1 columns">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
@@ -1190,8 +1194,23 @@
 		<% }else{ %>
 		<img src="<%- imagen_patrocinador %>" alt="<%- nombre_patrocinador %>" title="<%- nombre_patrocinador %>">
 	<% } %>	
-	
+
 	<a href="#" title="Borrar" class="close remove-sponsor">&#215;</a>
+</script>
+
+<script type="text/template" id="edit-project-summary-form-tpl">
+
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-summary') ) !!}
+		<div class="row col-equal-height">
+			<div class="small-11 columns">
+				<textarea name="resumen_proyecto" rows="3" placeholder="resumen" class="edit-field-text" required data-abide-validator="maxWords" data-maxlen="200"><%- resumen_proyecto %></textarea>
+			</div>
+			<div class="small-1 columns">
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			</div>
+		</div>
+	{!! Form::close() !!}
+
 </script>
 
 

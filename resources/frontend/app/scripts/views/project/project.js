@@ -18,6 +18,7 @@ app || (app = {});
         templateTag: _.template( ($('#info-tag-project-tpl').html() || '') ),
         templateVideo: _.template( ($('#info-video-project-tpl').html() || '') ),
         templateDescription: _.template( ($('#info-description-project-tpl').html() || '') ),
+        templateSummary: _.template( ($('#info-summary-project-tpl').html() || '') ),
         events: {
             'click .program-shared-list .show-user-likes': 'onShowUserLikes',
             'click .get-product-project': 'onGetProduct',
@@ -68,11 +69,12 @@ app || (app = {});
 
             // Events Listener
             this.listenTo( this.model, 'change:id_proyecto' , this.render );
-            this.listenTo( this.model, 'change:nombre_proyecto change:resumen_proyecto', this.renderInfoBasic );
-            this.listenTo( this.model, 'change:codigo_ciudad', this.renderInfoLocation );
+            this.listenTo( this.model, 'change:nombre_proyecto', this.renderInfoBasic );
+            this.listenTo( this.model, 'change:codigo_ciudad change:codigo_categoria_proyecto', this.renderInfoLocation );
             this.listenTo( this.model, 'change:tags', this.renderInfoTag );
             this.listenTo( this.model, 'change:video_proyecto', this.renderInfovideo );
             this.listenTo( this.model, 'change:descripcion_proyecto', this.renderInfoDescription );
+            this.listenTo( this.model, 'change:resumen_proyecto', this.renderInfoSummary );
             // this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
@@ -106,7 +108,7 @@ app || (app = {});
                 // reference to views
                 this.referenceViews();
                 this.renderInfoBasic();
-                this.renderInfovideo();  
+                this.renderInfovideo();
             } 
         },
 
@@ -458,6 +460,15 @@ app || (app = {});
         renderInfoDescription: function (model, value, opts) {
 
             this.$('#project-description-container').html( this.templateDescription(this.model.toJSON()) );
+            this.ready();
+        },
+
+        /**
+        * render info summary
+        */
+        renderInfoSummary: function (model, value, opts) {
+
+            this.$('#project-summary-container').html( this.templateSummary(this.model.toJSON()) );
             this.ready();
         }
    });

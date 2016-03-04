@@ -322,6 +322,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/project/form/projecteditdescription.js',
 							'./app/scripts/views/project/form/projecteditmembers.js',
 							'./app/scripts/views/project/form/projecteditsponsors.js',
+							'./app/scripts/views/project/form/projecteditsummary.js',
 							'./app/scripts/views/call/call.js',
 							'./app/scripts/views/call/calllist.js',
 							'./app/scripts/views/call/callitem.js',

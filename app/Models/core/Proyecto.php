@@ -72,7 +72,8 @@ class Proyecto extends BaseModel {
 	public static function getProjectUrl($project)
 	{
 		$query = Proyecto::query();
-		$query->select('proyecto.*', 'proyecto.codigo_usuario as owner', 'nombre_ciudad', 'nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido');
+		$query->select('proyecto.*', 'proyecto.codigo_usuario as owner', 'nombre_ciudad', 'nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'nombre_categoria_proyecto');
+
 
 		// City / Country
 		$query->leftjoin('core.ciudad', 'proyecto.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
@@ -83,6 +84,8 @@ class Proyecto extends BaseModel {
 				->where('proyecto_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('proyecto_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
+
+		$query->join('core.categoria_proyecto', 'proyecto_institucion.codigo_categoria_proyecto', '=', 'categoria_proyecto.codigo_categoria_proyecto');
 
 		$query->leftjoin('core.privacidad_contenido', 'proyecto_institucion.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
 
@@ -305,6 +308,7 @@ class Proyecto extends BaseModel {
 		$object->codigo_categoria_clase_espacio = $project->codigo_categoria_clase_espacio;
 		$object->nombre_privacidad_contenido = $project->nombre_privacidad_contenido;
 		$object->icono_privacidad_contenido = $project->icono_privacidad_contenido;
+		$object->nombre_categoria_proyecto = $project->nombre_categoria_proyecto;
 
 		// Get data ClassEntrepreneurship
 		$projectclass = $project->claseEmprendimiento;
