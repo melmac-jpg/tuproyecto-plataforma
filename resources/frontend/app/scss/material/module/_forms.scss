@@ -277,34 +277,32 @@ form {
 		width: 100%;
 
 		.btn-search {
-			position: relative;
+			position: absolute;
 			display: block;
-			top: rem-calc(10);
+			top: 0px;
 			left: 0px;
 			right: auto;
-			width: 100%;
-			height: 70%;
+			width: auto;
+			height: 100%;
 			margin: 0;
 			white-space: nowrap;
 			vertical-align: middle;
-			background-color: transparent; //$bgcolor-main-wrap;
+			background-color: transparent;
 			border: none;
 			border-color: transparent;
 			outline: none;
 			color: $base;
 			padding: 0px;
 			font-size: rem-calc(30);
+			text-align: center;
+			z-index: 100;
 			@include box-shadow( none );
 			@include radius($global-radius);
-			z-index: 99;
+			@include transition(all 200ms linear);
+			line-height: 2;
 
 			.icon-search {
-				position: absolute;
-				left: 0px;
-				top: 50%;
-				margin-top: rem-calc(-14);
-				z-index: 101;
-				@include transition(all 200ms linear);
+
 			}
 
 			&:focus, &:hover {
@@ -312,7 +310,6 @@ form {
 			}
 
 			&:focus {
-				width: 100%;
 
 				& ~ input[type="text"], input[type="text"] {
 					width: 100%;
@@ -321,17 +318,12 @@ form {
 						right: rem-calc(50);
 					}
 				}
-
-				.icon-search {
-					left: auto;
-					right: rem-calc(10);
-				}
 			}
 		}
 
 		input[type="text"] {
 			position: absolute;
-			top: 0px;
+			top: rem-calc(10);
 			left: 0px;
 			display: inline-block;
 			vertical-align: middle;
@@ -342,9 +334,9 @@ form {
 			margin: 0px;
 			padding: rem-calc(18 0);
 	    width: 1px;
-	    height: 100%;
+	    height: 70%;
 	    clip: rect(0px, 0px, auto, 0px);
-			z-index: 100;
+			z-index: 99;
 			@include box-shadow( none );
 			@include transition(all 200ms linear);
 			@include radius($global-radius);
@@ -367,7 +359,7 @@ form {
 					right: rem-calc(50);
 				}
 
-				& ~ .icon-search {
+				& ~ .btn-search {
 					left: auto;
 					right: rem-calc(10);
 				}

@@ -145,6 +145,8 @@
 
                 var $el = $(this);
 
+                console.log( $('#'+$el.data('focuses')) );
+
                 if( $el.data('focuses') ) {
                     $('#'+$el.data('focuses')).focus();
                 }
