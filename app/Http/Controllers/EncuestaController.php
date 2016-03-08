@@ -142,9 +142,9 @@ class EncuestaController extends Controller
                 }
 
                 // Remove cache Requirements Middleware
-                Cache::forget( sprintf('_%s_%s_s', 'requirements_middleware', $response->codigo_institucion, $response->codigo_usuario) );
+                Cache::forget( sprintf('_%s_%s_%s', 'requirements_middleware', $response->codigo_institucion, $response->codigo_usuario) );
             }
-            
+
             // Get project resource
             if ($request->has('project')) {
                 $project = Proyecto::find($request->get('project'));
