@@ -10,33 +10,33 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.ProjectEditDocuments = Backbone.View.extend({
-
         tagName: 'div',
         className: 'edit-form',
         template: _.template( ($('#edit-project-documents-form-tpl').html() || '') ),
+        template_attachments: _.template( ($('#qq-attachments-template').html() || '') ),
         events: {
-            'submit #form-edit-project-documents': 'onEditForm'
+           // 
         },
         parameters: {
-            codigo_proyecto: ''
+            // 
         },
-
+        
         /**
         * Constructor Method
         */
         initialize : function(opts) {
+ 
+            if ( opts !== undefined && _.isObject(opts.parameters) ) {
+                this.parameters = $.extend({},this.parameters, opts.parameters);
+            };
 
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onReadyFile', 'onCompleteLoadFile'
                 , 'onCompleteFetchFiles');
 
-             // Extend options parameters
-            if( _.isObject(opts.parameters) ){
-                _.extend(this.parameters, opts.parameters);
-            }
-
+            // Init Attributes
             this.configAlert = {
                 'wrapper': '#main-wrap',
-                'closeTime': 15000,
+                'closeTime': 6000,
                 'speedOpen': 500,
                 'speedClose': 500
             };
@@ -53,20 +53,13 @@ app || (app = {});
                 return _this; 
             });
 
-            // Init Attributes
-            this.$fieldEditing = this.$('.field-editing');
-            this.$wrapperData = this.$('.list-document-project');
-            this.$fldEmail = this.$('#email:not([data-reveal] input)');
-
             // Events Listener
-            this.listenTo( this.collection, 'add', this.addOne );
-            this.listenTo( this.collection, 'reset', this.addAll );
-            this.listenTo( this.collection, 'request', this.loadSpinner );
-            this.listenTo( this.collection, 'sync', this.responseServer );
+            this.listenTo( this.model, 'change', this.render );
+            this.listenTo( this.model, 'request', this.loadSpinner );
+            this.listenTo( this.model, 'sync', this.responseServer );
 
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
-
         },
 
         /*
@@ -74,10 +67,8 @@ app || (app = {});
         */
         render: function() {
 
-            // var attributes = this.model.toJSON();
-            var attributes = {},
-                _this = this;
-            this.$fieldEditing.html( this.template(attributes) ); 
+            var attributes = this.model.toJSON();
+            this.$el.html( this.template(attributes) );
 
             // Initialize references
             this.$formEdit = this.$('#form-edit-project-documents');
@@ -106,116 +97,67 @@ app || (app = {});
 
             //trigger functions
             this.renderUploaderFile();
+            if(!this.model.get('owner')){
+               this.$el.find("#button-upload").css('display', 'none');
+               this.$el.find("#bar-progress").css('display', 'none');
+            }
         },
 
-        /**
-        * update project fields
+        /*
+        * Remove View Element
         */
-        onEditForm: function (e) {
-            e.preventDefault();
+        remove: function(){
 
-            var data = window.Misc.formToJson( this.$formEdit );
-            data.codigo_proyecto = this.parameters['codigo_proyecto'];
-
-            this.collection.create(data, {patch:true, wait:true});
-            this.$formEdit.find(':submit').addClass('disabled');
-
-            return;
-
-            this.clearForm( this.$formEdit );
-        },
-
-        /**
-        * Render view theme by model
-        * @param Object AttachmentModel Model instance
-        */
-        addOne: function (AttachmentModel) {
-
-            var view = new app.ProjectDocumentsItemView( {
-                model: AttachmentModel,
-                parameters: { codigo_proyecto: this.parameters['codigo_proyecto'] }
-            } );
-
-            this.$wrapperData.append( view.render().el );
-
-        },
-
-        /**
-        * Render all view theme of the collection
-        */
-        addAll: function () {
-
-            this.$wrapperData.html('');
-            this.collection.forEach( this.addOne, this );
+            var _this = this;
+            this.$el.fadeOut('normal', function (){
+                _this.$el.remove();
+            });
         },
 
         /**
         * Load spinner on the request
         */
         loadSpinner: function ( target, xhr, opts ) {
-            
-            if( target instanceof Backbone.Collection )
-                window.Misc.setSpinner( this.$wrapperData );
+            window.Misc.setSpinner( this.$el );
         },
 
         /**
-        * response of server
+        * response of the server
         */
-        responseServer: function ( target, resp, opts ) {
-            
+        responseServer: function ( model, resp, opts ) {
+            // response success or error
+            var text = resp.success ? '' : resp.errors,
+            type = resp.success ? 'success' : 'alert';
+
+            if( _.isObject( resp.errors ) ){
+                var listError = '<ul>';
+                $.each(resp.errors, function(field, item) {
+                     listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+                text = listError;
+            }
+
+            var config = {
+                'text': text,
+                'type': type
+            };
+            _.extend( this.configAlert, config );
+
+            //complete proccess
             window.Misc.removeSpinner({
                 'wrap': this.$el,
-                'direct': false
-            });
-
-            if(resp.requestPost) {
-                // response success or error
-                var type = resp.success ? 'success' : 'alert',
-                    text = resp.success ? 
-                        (resp.message !== undefined ? resp.message : '...')
-                        : resp.errors;
-
-
-                if( _.isObject( resp.errors ) ){
-
-                    var listError = '<ul>';
-
-                    $.each(resp.errors, function(field, item) {
-                         listError += '<li>'+ item[0] +'</li>';
-                    });
-                    listError += '</ul>';
-
-                    text = listError;
-                }
-                 
-                var config = {
-                    'text': text,
-                    'type': type
-                };
-                _.extend( this.configAlert, config );
-
-                //complete proccess
-                if( resp.success !== undefined ){
-                    if( resp.success ){
-                        this.clearForm( this.$formEdit );
+                'direct': false,
+                'callback': (function (conf, re) {
+                    return function () {
+                        if(!_.isUndefined(re.success)) {
+                            if( !re.success ){
+                                window.Misc.showAlertBox( conf );
+                            }
+                        }
                     }
-                }
-
-                this.$formEdit.find(':submit').removeClass('disabled');
-                window.Misc.showAlertBox( this.configAlert );
-            }  
-        },
-
-        /**
-        * clean form
-        * @param Object | jQuery $formReset
-        */
-        clearForm: function ($formReset) {
-            
-            $formReset[0].reset();
-            $formReset.find('[class*=chosen-select]')
-                      .trigger("chosen:updated");
-
+                })(this.configAlert, resp)
+            });
         },
 
         /**
@@ -229,7 +171,7 @@ app || (app = {});
                 session: {
                     endpoint: document.url + Route.route('adjunto.proyecto.index'),
                     params: {
-                        'codigo_proyecto': _this.parameters['codigo_proyecto']
+                        'codigo_proyecto': _this.model.get('codigo_proyecto')
                     },
                     refreshOnRequest: false
                 },
@@ -242,7 +184,7 @@ app || (app = {});
                     },
                     params: {
                         '_token': $('meta[name="csrf-token"]').attr('content'),
-                        'codigo_proyecto': _this.parameters['codigo_proyecto']
+                        'codigo_proyecto': _this.model.get('codigo_proyecto')
                     }
                 },
                 deleteFile: {
@@ -254,7 +196,7 @@ app || (app = {});
                     },
                     params: {
                         '_token': $('meta[name="csrf-token"]').attr('content'),
-                        'codigo_proyecto': _this.parameters['codigo_proyecto']
+                        'codigo_proyecto': _this.model.get('codigo_proyecto')
                     },
                     forceConfirm: true
                 },
@@ -335,6 +277,7 @@ app || (app = {});
             var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', id);
             this.$uploaderFile.fineUploader('setUuid', id, resp.uuid);
             this.itemWasLoaded($itemFile, resp);
+          
         },
 
         /**
@@ -365,33 +308,33 @@ app || (app = {});
         *
         */
         itemWasLoaded: function ($itemFile, fileObj) {
-
+        
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
-            $itemFile.find('select').addClass('qq-hide')
-                                    .filter('[class*=chosen-select]')
-                                    .next('.chosen-container').addClass('qq-hide');
 
+             if(!this.model.get('owner')){
+                $itemFile.find(".qq-upload-delete").css('display', 'none');
+            } 
+
+            $itemFile.find('select').addClass('qq-hide')
+                .filter('[class*=chosen-select]')
+                .next('.chosen-container').addClass('qq-hide');
+            
             if( fileObj['codigo_documento'] !== undefined ){
-                $itemFile.find('#codigo_documento option[value='+ fileObj['codigo_documento'] +']')
+                $itemFile.find('#codigo_documento option[value='+ fileObj.codigo_documento +']')
                          .attr('selected', true);
 
-                $('.label-codigo-documento').text( fileObj['label_documento'] ).removeClass('qq-hide');
+                $itemFile.find('.label-codigo-documento').text(fileObj.label_documento).removeClass('qq-hide');
             }
 
             if ( fileObj['codigo_privacidad_contenido'] !== undefined ){
                 $itemFile.find('#codigo_privacidad_contenido option[value='+ fileObj['codigo_privacidad_contenido'] +']')
                          .attr('selected', true);
 
-                $('.label-codigo_privacidad').text( fileObj['label_privacidad_contenido'] ).removeClass('qq-hide');
+                $itemFile.find('.label-codigo_privacidad').text(fileObj.label_privacidad_contenido).removeClass('qq-hide');
             }
-        },
 
-        /**
-        * Event for create project
-        */
-        onStore: function (e) {
-            // e.preventDefault();
         }
+
     });
 
 })(jQuery, this, this.document);

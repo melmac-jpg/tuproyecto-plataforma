@@ -359,7 +359,7 @@ Route::resource('marketplace', 'ProductoController', ['only' => ['index','create
 Route::group(['prefix' => 'adjunto'], function()
 {
 	Route::resource('producto', 'AdjuntoProductoController', ['only' => ['index','update', 'destroy']]);
-	Route::resource('proyecto', 'AdjuntoProyectoController', ['only' => ['index', 'store', 'destroy']]);
+	Route::resource('proyecto', 'AdjuntoProyectoController', ['only' => ['index', 'store', 'update', 'destroy']]);
 });
 Route::resource('adjunto', 'AdjuntoController', ['only' => ['index']]);
 

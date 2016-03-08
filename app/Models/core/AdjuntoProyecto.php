@@ -8,9 +8,9 @@ use App\Models;
 
 use Input, Validator;
 
-use TuProyecto;
+use TuProyecto, Auth;
 
-use App\Estado;
+use App\Estado, App\Proyecto;
 
 class AdjuntoProyecto extends Model {
 
@@ -46,22 +46,30 @@ class AdjuntoProyecto extends Model {
    	{
    		$attachedProject = [];
 		$query = AdjuntoProyecto::query();
-		$query->select('adjunto_proyecto.codigo_adjunto','codigo_tipo_adjunto','direccion_adjunto','nombre_adjunto','codigo_proyecto', 'privacidad_contenido.codigo_privacidad_contenido', 'privacidad_contenido.nombre_privacidad_contenido', 'documento.codigo_documento', 'documento.nombre_documento');
+		$query->select('adjunto_proyecto.codigo_adjunto','codigo_tipo_adjunto','direccion_adjunto','nombre_adjunto','adjunto_proyecto.codigo_proyecto', 'privacidad_contenido.codigo_privacidad_contenido', 'privacidad_contenido.nombre_privacidad_contenido', 'documento.codigo_documento', 'documento.nombre_documento', 'proyecto.codigo_usuario');
     	$query->join('core.adjunto', 'adjunto_proyecto.codigo_adjunto', '=', 'adjunto.codigo_adjunto');
     	$query->join('param.documento', 'adjunto_proyecto.codigo_documento', '=', 'documento.codigo_documento');
     	$query->join('core.privacidad_contenido', 'adjunto_proyecto.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
+    	$query->join('core.proyecto', 'adjunto_proyecto.codigo_proyecto', '=', 'proyecto.codigo_proyecto');
 		$query->where('adjunto_proyecto.codigo_estado', '=', Estado::getState('active'));
-		if(Input::has('codigo_proyecto')) {
+		
 
-			// Decrypt src-params
-			// list($codigo_proyecto) = TuProyecto::decryptSrcParams(Input::get('codigo_proyecto'));
-			// if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
-			// 	App::abort(403);
-			// }
-	 		$query->where('adjunto_proyecto.codigo_proyecto', '=',Input::get('codigo_proyecto'));
+		// Decrypt src-params
+		list($codigo_proyecto) = TuProyecto::decryptSrcParams(Input::get('codigo_proyecto'));
+		if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
+			App::abort(403);
+		}
+		$project = Proyecto::find($codigo_proyecto);
+		if(!$project instanceof Proyecto) {
+            App::abort(404);
+		}
+
+ 		$query->where('adjunto_proyecto.codigo_proyecto', '=',$project->codigo_proyecto);
+		if( !Auth::check() || ( Auth::check() && !in_array(Auth::user()->codigo_usuario, $project->getAllowedUsers()))) {
+ 			$query->where('adjunto_proyecto.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
  		}
-		$query->orderBy('adjunto_proyecto.codigo_proyecto','desc');
 
+		$query->orderBy('adjunto_proyecto.codigo_proyecto','desc');
         // Get posts
 		$data = $query->get();
 
@@ -87,6 +95,9 @@ class AdjuntoProyecto extends Model {
 		$object->label_documento = $attached->nombre_documento;
 		$object->direccion_adjunto = $attached->direccion_adjunto;
 		$object->name = $attached->nombre_adjunto;
+
+		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $attached->codigo_usuario) ? true : false;
+
 		return $object;
    	}
 

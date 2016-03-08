@@ -54,8 +54,12 @@ class AdjuntoProyectoController extends Controller {
 	{
 		if (Request::ajax()) {
 		 	$data = Input::all();
-			$project = Proyecto::find(Input::get('codigo_proyecto'));
-
+		 	// Decrypt src-params
+			list($codigo_proyecto) = TuProyecto::decryptSrcParams(Input::get('codigo_proyecto'));
+			if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
+				App::abort(403);
+			}
+			$project = Proyecto::find($codigo_proyecto);
 			if(!$project instanceof Proyecto) {
 	            App::abort(404);
 			}
@@ -79,6 +83,7 @@ class AdjuntoProyectoController extends Controller {
 							// Adjunto Proyecto
 							$attachedProject->fill($data);
 							$attachedProject->codigo_adjunto = $attached->codigo_adjunto;
+							$attachedProject->codigo_proyecto = $project->codigo_proyecto;
 							$attachedProject->codigo_institucion = RegistroSesion::getInstitution();
 							$attachedProject->codigo_estado = Estado::getState('active');
 							$attachedProject->codigo_privacidad_contenido = Input::get('codigo_privacidad_contenido');
@@ -139,7 +144,7 @@ class AdjuntoProyectoController extends Controller {
 	 */
 	public function update($id)
 	{
-		//
+		// 
 	}
 
 
@@ -154,7 +159,13 @@ class AdjuntoProyectoController extends Controller {
 		if (Request::ajax()) {
 			DB::beginTransaction();
 			try {
-				$project = Proyecto::find(Input::get('codigo_proyecto'));
+				// Decrypt src-params
+				list($codigo_proyecto) = TuProyecto::decryptSrcParams(Input::get('codigo_proyecto'));
+				if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
+					App::abort(403);
+				}
+
+				$project = Proyecto::find($codigo_proyecto);
 				if(!$project instanceof Proyecto) {
 		            App::abort(404);
 				}
