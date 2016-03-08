@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'spanish' => 'Español',
     'english' => 'Ingles',
     'login' => 'Iniciar sesión',
@@ -11,9 +11,10 @@ return array(
     'all' => 'Todo|Todos',
     'internal' => 'Interna|Internas',
     'external' => 'Externa|Externas',
-
-    'of' => 'de',
     
+    'of' => 'de',
+    'hello' => 'Hola',
+
    	'exception' => 'Ha ocurrido un error inesperado por favor recarga tu navegador.',
    	'exception.srcparams' => 'Se ha producido un error inesperado validando src-params [:field].',
 
@@ -70,9 +71,5 @@ return array(
 
     'terms' => 'Términos',
     'terms.title' => 'Términos de Uso y Políticas de Privacidad',
-    'terms.description' => 'Estos Términos y Condiciones han sido diseñados para facilitar al usuario la comprensión de la forma debida en que puede hacer uso del Portal.',
-
-    'mail.hello' => 'Hola, :name:',
-    'mail.footer' => 'Este e-mail fue enviado por TuProyecto.com Carrera 5 #33-35 Bogot&aacute;, Colombia. Para asegurarte de recibir los mensajes agrega '.Config::get('tuproyecto.noreply').' a tu libreta de direcciones o contactos.',
-    'mail.team' => 'Gracias, <br/> El equipo de :name.'
-);
+    'terms.description' => 'Estos Términos y Condiciones han sido diseñados para facilitar al usuario la comprensión de la forma debida en que puede hacer uso del Portal.'
+];

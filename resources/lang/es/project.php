@@ -12,11 +12,6 @@ return array(
         Recuerda que la información siempre estará disponible y podrás editarla en “Tu Cuenta”,
         haciendo click en la pestaña “Emprendimientos”.
         <br/><br/>
-        <a href=":url_proyecto">Ver Emprendimiento</a>
-        <br/><br/>
-        Una vez hayas completado todos los campos, puedes ir a la sección <a href=":url_mentoring">Mentorías</a> para solicitar
-        acompañamiento de los mentores en la red.
-        <br/><br/>
         También puedes compartir tu emprendimiento en el muro de la comunidad y en otras redes.
         <br/><br/>
         Si con este emprendimiento quieres participar en algún programa, visita la sección
@@ -31,9 +26,6 @@ return array(
         haciendo click en la pestaña “Emprendimientos”.
         <br/><br/>
         <a href=":url_proyecto">Ver Idea</a>
-        <br/><br/>
-        Una vez hayas completado todos los campos, puedes ir a la sección <a href=":url_mentoring">Mentorías</a> para solicitar
-        acompañamiento de los mentores en la red.
         <br/><br/>
         También puedes compartir tu idea en el muro de la comunidad y en otras redes.
         <br/><br/>
@@ -57,8 +49,6 @@ return array(
         Recuerda que la información siempre estará disponible y podrás editarla en “Tu Cuenta”, haciendo click en la pestaña “Emprendimientos”.
         <br/><br/>
         <a href=":url_proyecto">Ver Empresa</a>
-        <br/><br/>
-        Una vez hayas completado todos los campos, puedes ir a la sección <a href=":url_mentoring">Mentorías</a> para solicitar acompañamiento de los mentores en la red.
         <br/><br/>
         También puedes compartir tu empresa en el muro de la comunidad y en otras redes.
         <br/><br/>
