@@ -166,7 +166,7 @@
 	<script type="text/template" id="project-detail-tpl">
 
 	{{-- header project --}}
-	<div class="panel-info with-title">		
+	<div class="panel-info with-title">
 		<div id="profile-header-content" class="<%- owner ? '' : '' %>">
 			<div class="row">
 				<div class="small-12 columns">
@@ -194,7 +194,7 @@
 												{{-- Render info tags --}}
 											</div>
 											</br>
-											<div id="project-like-container">	
+											<div id="project-like-container">
 												<ul class="left social-box-icons">
 													<li>
 														<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
@@ -216,7 +216,7 @@
 														</a>
 													</li>
 												<% } %>
-											</ul>	
+											</ul>
 										</div>
 									</div>
 								</div>
@@ -235,7 +235,7 @@
 				<div class="row">
 					<div class="small-12 columns">
 						<div id="user-submenu-filter">
-							<ul id="user-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>	
+							<ul id="user-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
 								<li class="tab-title  <%- tab=='basico' ? 'active' : '' %>">
 									<a href="#project-basic" title="Vista general" class="get-basic-project" aria-controls="project-basic">Vista general</a>
 								</li>
@@ -267,7 +267,7 @@
 	{{-- content profile --}}
 	<div id="project-profile-content">
 		<div class="row">
-			<div class="small-3 columns">	
+			<div class="small-3 columns">
 				<aside class="data-aside data-aside-left">
 					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? '' : '' %>">
 						<div id="project-video-container" class="editable-item clearfix">
@@ -318,13 +318,13 @@
 					<div class="content <%- tab=='basico' ? 'active' : '' %>" id="project-basic">
 						<div class="row">
 							<div class="small-12 columns">
-								
+
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="project-summary-container" class="editable-item" >
 										{{-- Render info summary--}}
 									</div>
 								</div>
-									
+
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="project-interests-container" class="editable-item">
 										<h5 class="title-panel text-left">
@@ -351,7 +351,7 @@
 
 					{{-- Content project members --}}
 					<div class="content <%- tab=='integrantes' ? 'active' : '' %>" id="project-members">
-						
+
 						<div class="row">
 							<div class="small-12 columns">
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
@@ -418,7 +418,7 @@
 							</div>
 						</div>
 					</div>
-	
+
 					{{-- Content project discussion --}}
 					<div class="content <%- tab=='discusiones' ? 'active' : '' %>" id="project-discussion">
 						<div class="row">
@@ -538,7 +538,7 @@
 	</script>
 
 	<script type="text/template" id="info-description-project-tpl">
-		
+
 		<div class="content-description-project edit-field clearfix" data-edit-template="description">
 			<h5 class="title-panel text-left">
 				<span class="field-text">Descripción General</span>
@@ -566,7 +566,7 @@
 		<div class="field-editing">
 			{{-- Render template edit form--}}
 		</div>
-	</script>		
+	</script>
 
 	{{-- item Product list --}}
 	<script type="text/template" id="project-product-item-list-tpl">

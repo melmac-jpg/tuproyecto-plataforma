@@ -13,7 +13,7 @@
                                     	<div style="text-align:center;">
                                     		<div style="text-align: right;">
                                     			<a href="{{{ $_inst_url.$_url_user_action }}}" style="text-decoration:none;" title="{{ $_name_user_action }}" target="_blank">
-                                    				<img align="none" border="0" height="72" src="{{ $_image_user_action }}" style="padding: 0px 15px 0px 0px; width: 72px; height: 72px; margin: 0px;" width="72">
+                                    				<img align="none" border="0" height="72" src="{{ $_image_user_action }}" style="border-radius: 50%;padding: 0px 15px 0px 0px; width: 72px; height: 72px; margin: 0px;" width="72">
                                     			</a>
                                     		</div>
                                     	</div>

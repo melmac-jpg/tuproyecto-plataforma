@@ -173,9 +173,9 @@ class RedUsuario extends Model {
 	    $data['confirm'] = Lang::get('user.mail.network.user.confirm');
 	    
 	    $data['_url_user_action'] = URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario], false);
-	    $data['_name_user_action'] = Auth::user()->nombre_usuario;
+	    $data['_name_user_action'] = Auth::user()->getName();
 	    $data['_image_user_action'] = Auth::user()->imagen_usuario;
-	    $data['_nickname_user_action'] = Auth::user()->nickname_usuario;
+	    $data['_nickname_user_action'] = Auth::user()->nickname();
 	    $data['_profession_user_action'] = Auth::user()->profesion_usuario;
 
 	    $data['_to'] = $user->correo_electronico;
