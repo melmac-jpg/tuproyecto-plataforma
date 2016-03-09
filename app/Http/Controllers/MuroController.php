@@ -28,14 +28,11 @@ class MuroController extends Controller {
 	 */
 	public function index()
 	{
-		$data = ['_template' => 'emails.user.confirmusernetwork', '_institution' => RegistroSesion::getInstitution(), '_subject' => 'Asunto', '_to' => '_to', '_to_name' => Auth::user()->getName() ,'_image_user_action' => Auth::user()->imagen_usuario, '_url_user_action' => '_url_user_action', '_name_user_action' => 'Paola Andrea Garzón Rodríguez', '_url_confirm' => '_url_confirm', '_nickname_user_action' => '_url_confirm', '_profession_user_action' => 'Ingeniero de sistemass'];
-		$html = SendEmail::notification($data);
-		echo $html;
-		// if (Request::ajax()) {
-		// 	return Response::json(Muro::search());
-		// }
-		// $data = Muro::getGlobalData();
-		// return View::make('core/wall/wall', $data);
+		if (Request::ajax()) {
+			return Response::json(Muro::search());
+		}
+		$data = Muro::getGlobalData();
+		return View::make('core/wall/wall', $data);
 	}
 
 

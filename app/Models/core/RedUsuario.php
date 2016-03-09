@@ -150,12 +150,11 @@ class RedUsuario extends Model {
    	public static function invitationFriendship($user)
    	{
 		// Verify User Network
-		$dataUserNetwork = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->first();
-		if ($dataUserNetwork instanceof RedUsuario ) {
-			RedUsuario::where('seg_codigo_usuario', $dataUserNetwork->seg_codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())
+		$userNetwork = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->first();
+		if ($userNetwork instanceof RedUsuario ) {
+			RedUsuario::where('seg_codigo_usuario', $userNetwork->seg_codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())
 			->update(['codigo_estado' => Estado::getState('active')]);
 		}else{
-
 			$userNetwork = new RedUsuario;
 			$userNetwork->seg_codigo_usuario = $user->codigo_usuario;
 			$userNetwork->codigo_usuario = Auth::user()->codigo_usuario;
@@ -179,7 +178,7 @@ class RedUsuario extends Model {
 	    $data['_profession_user_action'] = Auth::user()->profesion_usuario;
 
 	    $data['_to'] = $user->correo_electronico;
-	    $data['_institution'] = $user->codigo_institucion;
+	    $data['_institution'] = $userNetwork->codigo_institucion;
 
     	$data['_url_confirm'] = URL::route('usuario.confirmacion.confirmar',['seg' => TuProyecto::encryptSrcParams([$user->codigo_usuario]),'u' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])], false);
     	$data['_to_name'] = $user->getName();

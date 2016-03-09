@@ -45,13 +45,11 @@ class SendEmail {
 			$meta_tags = Institucion::getMetaTags($institution->codigo_institucion);
 			$data['_inst_url'] = $institution->url_institucion ? $institution->url_institucion : config('tuproyecto.url');
 
-			return View::make($data['_template'], $data)->render();
-
-			// Mail::send($data['_template'], $data, function($message) use($data) {
-	 	// 		$message->from(config('tuproyecto.noreply'), $data['_inst_name']);
-	 	// 		$message->subject($data['_subject']);
-	  //       	$message->to($data['_to'], $data['_to_name']);
-			// });
+			Mail::send($data['_template'], $data, function($message) use($data) {
+	 			$message->from(config('tuproyecto.noreply'), $data['_inst_name']);
+	 			$message->subject($data['_subject']);
+	        	$message->to($data['_to'], $data['_to_name']);
+			});
 		}catch(\Exception $e){
 			Log::error($e->getMessage());
 		}
