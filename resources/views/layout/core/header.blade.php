@@ -5,15 +5,16 @@
 			<ul id="nav-menus-grid" class="inline-list-grid">
 				<li class="left-nav-top-bar">
 					{{-- Left Nav Section --}}
-					<div class="left show-for-large-up wrap-inst-logo">
+					<div class="left {{-- show-for-large-up --}} wrap-inst-logo">
 						<a href="{{ URL::route('home') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
 							{!! HTML::image(Cookie::get('_inst_img'), 'Logo') !!}
 						</a>
 					</div>
 					<ul class="left-top-menu inline-list-grid">
-						<li class="no-warp has-image">
+						<li>&nbsp;</li>
+						{{-- <li class="no-warp has-image">
 							<h1 class="left institution-name bold-header">{{{ Cookie::get('_inst_name') }}}</h1>
-						</li>
+						</li> --}}
 						{{-- Form search --}}
 						<li class="has-form item-field-search">
 							{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
@@ -146,8 +147,8 @@
 				</div>
 			{!! Form::close() !!}
 		</div>
-		<h1 class="title institution-name hide-for-mobile-only">{{{ Cookie::get('_inst_name') }}}</h1>
-		<a href="{{ URL::route('home') }}" class="inst-logo show-for-mobile-only">
+		{{-- <h1 class="title institution-name hide-for-mobile-only">{{{ Cookie::get('_inst_name') }}}</h1> --}}
+		<a href="{{ URL::route('home') }}" class="inst-logo {{-- show-for-mobile-only --}}">
 			{!! HTML::image(Cookie::get('_inst_img'), 'Logo') !!}
 		</a>
 	</div>

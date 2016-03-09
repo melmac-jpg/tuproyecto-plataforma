@@ -130,6 +130,20 @@
 						padding: {
 							right: rem-calc(90);
 						}
+
+						input[type="text"] {
+							width: 100%;
+							clip: rect(0px, auto, auto, 0px);
+							padding: {
+								left: rem-calc(15);
+								right: rem-calc(50);
+							}
+
+							& ~ .btn-search {
+								left: auto;
+								right: rem-calc(10);
+							}
+						}
 					}
 				}
 
@@ -137,6 +151,12 @@
 					float: right;
 					display: block;
 					width: auto;
+				}
+
+				ul.left-top-menu {
+					padding: {
+						right: rem-calc(100);
+					}
 				}
 			}
 
@@ -196,6 +216,13 @@
 		// styles for top menu
 		#nav-header {
 
+			// name institution
+			.institution-name {
+				margin: {
+					left: rem-calc(20);
+				}
+			}
+
 			.top-bar-section {
 
 				// menus grid
@@ -215,6 +242,12 @@
 					width: 1%;
 					display: table-cell;
 					float: none;
+				}
+
+				ul.left-top-menu {
+					padding: {
+						right: 0;
+					}
 				}
 			}
 		}

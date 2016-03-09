@@ -208,11 +208,9 @@ class Proyecto extends BaseModel {
 		
 		if(Input::has('grade')) {
 			$query->where('clase_emprendimiento.url_clase_emprendimiento', '=', Input::get('grade'));
-		}else{
-			$query->whereIn('proyecto.codigo_clase_emprendimiento', [ClaseEmprendimiento::getClass('entrepreneurship'), ClaseEmprendimiento::getClass('company')]);
 		}
-
-
+		// $query->whereIn('proyecto.codigo_clase_emprendimiento', [ClaseEmprendimiento::getClass('entrepreneurship'), ClaseEmprendimiento::getClass('company')]);
+		
    		$query->orderByRaw('important desc');
    		$query->orderBy('proyecto.contador_like','desc');
    		$query->orderBy('proyecto.contador_comentario','desc');

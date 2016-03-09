@@ -90,6 +90,6 @@ class AdjuntoController extends Controller
      */
     public function destroy($id)
     {
-        //
+       // 
     }
 }

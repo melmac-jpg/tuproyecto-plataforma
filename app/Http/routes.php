@@ -28,7 +28,7 @@ Route::group(['prefix' => 'password'], function() {
 */
 Route::group(['prefix' => 'auth'], function()
 {
-	// Route::get('exist', ['as' => 'auth.valid.exist', 'uses' => 'AuthController@validateEmail']);
+	Route::get('exist', ['as' => 'auth.valid.exist', 'uses' => 'AuthController@validateEmail']);
 	/*
 	| Used to start session with email and password
 	*/
@@ -213,7 +213,6 @@ Route::resource('foro', 'ForoController', ['only' => ['index', 'store']]);
 Route::group(['prefix' => 'proyecto'], function()
 {
 	Route::resource('comentario', 'ComentarioProyectoController', ['only' => ['index','show','store']]);
-	Route::resource('adjunto', 'AdjuntoProyectoController', ['only' => ['index', 'store', 'destroy']]);
 	Route::resource('discusion', 'DiscusionProyectoController', ['only' => ['index','store','destroy']]);
 	Route::resource('intereses', 'SectorInteresProyectoController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('patrocinador', 'PatrocinadorProyectoController', ['only' => ['index', 'update', 'destroy']]);
@@ -244,7 +243,7 @@ Route::group(['prefix' => 'proyecto'], function()
 		Route::resource('respuesta', 'RespuestaModeloNegocioController', ['only' => ['index','store']]);
 	});
 	Route::get('{proyecto}', ['as' => 'proyecto.proyecto', 'uses' => 'ProyectoController@showUrl']);
-	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|integrantes|productos|convocatorias|discusiones');
+	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|integrantes|productos|convocatorias|discusiones|documentos');
 	
 });
 Route::resource('proyecto', 'ProyectoController', ['only' => ['index','store','update', 'destroy']]);
@@ -360,6 +359,7 @@ Route::resource('marketplace', 'ProductoController', ['only' => ['index','create
 Route::group(['prefix' => 'adjunto'], function()
 {
 	Route::resource('producto', 'AdjuntoProductoController', ['only' => ['index','update', 'destroy']]);
+	Route::resource('proyecto', 'AdjuntoProyectoController', ['only' => ['index', 'store', 'destroy']]);
 });
 Route::resource('adjunto', 'AdjuntoController', ['only' => ['index']]);
 
