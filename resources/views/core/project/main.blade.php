@@ -252,9 +252,9 @@
 									<a href="#project-program" title="Convocatorias" class="get-program-project" aria-controls="project-program">Convocatorias</a>
 								</li>-->
 								@if (Auth::check())
-									<!--<li class="tab-title  <%- tab=='documentos' ? 'active' : '' %> ">
+									<li class="tab-title  <%- tab=='documentos' ? 'active' : '' %> ">
 										<a href="#project-document" title="	Documentos" class="get-documents-project">Documentos</a>
-									</li>-->
+									</li>
 								@endif
 							</ul>
 						</div>
@@ -453,18 +453,14 @@
 					<div class="content <%- tab=='documentos' ? 'active' : '' %>" id="project-document">
 						<div class="row">
 							<div class="small-12 columns">
-								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+								<div class="panel-info with-title <%- owner ? 'editable' : 'editable' %>">
 									<div id="project-documents-container" class="editable-item">
 										<h5 class="title-panel text-left">
 											<i class="mdi mdi-paperclip"></i> <span class="field-text">Documentos</span>
-											<button class="edit-field-button right edit-field" data-edit-template="documents"><i class="mdi mdi-pencil"></i></button>
 										</h5>
-										<div class="field-editing content-form-editing">
-											{{-- Render template edit form--}}
-										</div>
-										<ul class="list-document-project tablet-block-grid-2">
-											{{-- Render views item of documents --}}
-										</ul>
+										<section id="wrap-documents" class="">
+											{{-- Render Tasks documents --}}
+										</section>
 									</div>
 								</div>
 							</div>

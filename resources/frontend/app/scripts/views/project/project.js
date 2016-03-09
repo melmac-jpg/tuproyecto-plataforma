@@ -53,7 +53,6 @@ app || (app = {});
             this.interestsList = new app.ProjectInterestsList();
             this.projectTeamList = new app.ProjectTeamList();
             this.projectSponsorList = new app.ProjectSponsorList();
-            this.projectAttachmentList = new app.ProjectAttachmentList();
 
             this.$modalBase = $('#modal-base-tp');
 
@@ -99,6 +98,7 @@ app || (app = {});
             this.$countLikes = this.$('.data-count-likes');
             this.$wrapperProduct = this.$('#project-product');
             this.$buttonsActions = this.$('#buttons-project-privacy-action');
+            this.$wrapperDocuments = this.$('#wrap-documents');
 
             // overwrite model id attribute
             if( this.model.changed.id_proyecto !== undefined ) {
@@ -168,7 +168,6 @@ app || (app = {});
                     'interests': this.interestsList,
                     'members': this.projectTeamList,
                     'sponsors': this.projectSponsorList,
-                    // 'documents': this.projectAttachmentList,
                     'project': this.model.get('id_proyecto')
                 }
             });
@@ -182,6 +181,15 @@ app || (app = {});
                 model: this.model,
                 parameters: {
                     'type_action': ''
+                }
+            });
+
+            // Instance of Documents of Project
+            this.projectEditDocuments = new app.ProjectEditDocuments({
+                el: this.$wrapperDocuments,
+                model: this.model,
+                parameters: {
+                    // 
                 }
             });
 
@@ -222,12 +230,6 @@ app || (app = {});
                 data: {codigo_proyecto: this.model.get('codigo_proyecto')},
                 reset: true
             });
-
-            // Documents
-            // this.projectAttachmentList.fetch({
-            //     data: {codigo_proyecto: this.model.get('id_proyecto')},
-            //     reset: true
-            // });
 
             // this.projectProgramListView = new app.ProjectProgramListView( {
             //         collection: this.callList,
