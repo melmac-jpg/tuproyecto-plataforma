@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -162,6 +162,7 @@ module.exports = function(grunt) {
 							'./app/scripts/models/discussionproject.js',
 							'./app/scripts/models/projectinterest.js',
 							'./app/scripts/models/projectsponsor.js',
+							'./app/scripts/models/group.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',
@@ -217,6 +218,7 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/projectinterests.js',
 							'./app/scripts/collections/projectsponsors.js',
 							'./app/scripts/collections/projectattachments.js',
+							'./app/scripts/collections/groups.js',
 							'./app/scripts/views/breadcrumb.js',
 							'./app/scripts/views/menufilter.js',
 							'./app/scripts/views/paginator.js',
@@ -461,6 +463,11 @@ module.exports = function(grunt) {
 							'./app/scripts/views/middleware/programs/requirementuserprofile.js',
 							'./app/scripts/views/middleware/programs/requirementproject.js',
 							'./app/scripts/views/filterdata.js',
+							'./app/scripts/views/group/groupitem.js',
+							'./app/scripts/views/group/groupitemroster.js',
+							'./app/scripts/views/group/grouplist.js',
+							'./app/scripts/views/group/group.js',
+							'./app/scripts/views/group/form/editgroup.js',
 							'./app/scripts/routers/routes.js',
 							'./app/scripts/init.js',
 							'./app/scripts/animated.js'

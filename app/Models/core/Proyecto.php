@@ -85,7 +85,7 @@ class Proyecto extends BaseModel {
 				->where('proyecto_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 
-		$query->join('core.categoria_proyecto', 'proyecto_institucion.codigo_categoria_proyecto', '=', 'categoria_proyecto.codigo_categoria_proyecto');
+		$query->leftjoin('core.categoria_proyecto', 'proyecto_institucion.codigo_categoria_proyecto', '=', 'categoria_proyecto.codigo_categoria_proyecto');
 
 		$query->leftjoin('core.privacidad_contenido', 'proyecto_institucion.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
 
@@ -209,7 +209,7 @@ class Proyecto extends BaseModel {
 		if(Input::has('grade')) {
 			$query->where('clase_emprendimiento.url_clase_emprendimiento', '=', Input::get('grade'));
 		}
-		// $query->whereIn('proyecto.codigo_clase_emprendimiento', [ClaseEmprendimiento::getClass('entrepreneurship'), ClaseEmprendimiento::getClass('company')]);
+		$query->whereIn('proyecto.codigo_clase_emprendimiento', [ClaseEmprendimiento::getClass('entrepreneurship'), ClaseEmprendimiento::getClass('company'), ClaseEmprendimiento::getClass('idea')]);
 		
    		$query->orderByRaw('important desc');
    		$query->orderBy('proyecto.contador_like','desc');

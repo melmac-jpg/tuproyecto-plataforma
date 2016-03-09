@@ -58,6 +58,12 @@
 									<li>{!! link_to_route('proyecto.index', $item->nombre_item_menu, [], ['data-section' => 'proyecto']) !!}</li>
 								@endif
 
+								{{--*/ $item = App\Menu::has(App\Modulo::getModule('teams'), App\TipoMenu::getType('platform'));  
+								 /*--}}
+								@if($item instanceof App\MenuInstitucion)
+									<li>{!! link_to_route('grupo.index', $item->nombre_item_menu, [], ['data-section' => 'grupo']) !!}</li>
+								@endif
+
 								{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
 								@if($item instanceof App\MenuInstitucion)
 									<li>{!! link_to_route('foro.index', $item->nombre_item_menu, [], ['data-section' => 'foro']) !!}</li>
