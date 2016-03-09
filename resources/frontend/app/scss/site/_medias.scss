@@ -1,3 +1,53 @@
+/**
+* Customized Media Queries Base
+* ------------------------------
+*/
+
+// Screen less to 480px resolution
+@media #{$mobile-up} {
+
+	// grid
+	.row {
+		@include grid-row();
+	}
+
+	@include grid-greater-than-other($sizeUp:mobile) {
+		// columns grid
+		@include grid-html-classes($size:mobile);
+		// block-grid
+		@include block-grid-html-classes($size:mobile,$include-spacing:false);
+	}
+
+	/*
+	* Header - topbar
+	* ----------------
+	*/
+	#{$header-wrap}{
+	}
+}
+@media #{$mobile-only} {
+
+	@include block-grid-html-classes($size:mobile-only,$include-spacing:false);
+
+	//Styles landing
+	#{$wrapper-land}{
+
+		/*
+		* Main Content
+		* -------------
+		*/
+		#{$main-land}{
+
+			.work-info-land{
+
+				ul.list-work-info{
+					@include redefine-padding-gb( rem-calc(0 0 20) );
+				}
+			}
+		}
+	}
+}
+
 // Small Resolution Mobile-only
 @media #{$small-only} {
 
@@ -8,19 +58,19 @@
 		* ----------------
 		*/
 		#{$header-wrap}{
-			h1{
-				font: {
-					size: rem-calc(13pt);
-				}
-			}
+			// h1{
+			// 	font: {
+			// 		size: rem-calc(13pt);
+			// 	}
+			// }
 
-			a{
-				font: {
-					size: rem-calc(12pt);
-				}
-			}
+			// a{
+			// 	font: {
+			// 		size: rem-calc(12pt);
+			// 	}
+			// }
 
-			margin-bottom: rem-calc(25px);
+			// margin-bottom: rem-calc(25px);
 		}
 
 		/*
@@ -89,6 +139,128 @@
 			.work-info-land{
 				ul.list-work-info{
 					@include redefine-padding-gb( rem-calc(0 25 20), rem-calc(5), rem-calc(5));
+				}
+			}
+		}
+	}
+}
+
+// Tablet Specific Resolution
+// 641px, 980px
+@media #{$tablet-up} {
+
+	// grid
+	.row {
+		@include grid-row();
+	}
+
+	@include grid-greater-than-other($sizeUp:tablet) {
+		// columns grid
+		@include grid-html-classes($size:tablet);
+		// block-grid
+		@include block-grid-html-classes($size:tablet, $include-spacing:false);
+	}
+
+	/*
+	* Header - topbar
+	* ----------------
+	*/
+	#{$header-wrap}{
+
+		// top menu
+		#nav-header {
+			// name institution
+			.institution-name {
+				margin: {
+					left: 0;
+				}
+			}
+
+			.top-bar-section {
+
+				// menus grid
+				#nav-menus-grid {
+					table-layout: fixed;
+				}
+
+				// left and right menus
+				.left-nav-top-bar {
+
+					.field-search {
+						padding: {
+							right: rem-calc(90);
+						}
+					}
+				}
+
+				.right-nav-top-bar {
+					float: right;
+					display: block;
+					width: auto;
+				}
+
+				ul.left-top-menu {
+					padding: {
+						right: rem-calc(100);
+					}
+				}
+			}
+
+			.right-top-menu {
+				padding: {
+					right: rem-calc(60);
+				}
+			}
+		}
+
+		// mobile menu
+		// #nav-header-side {
+
+		// 	ul.menu-nav-user {
+		// 		margin: {
+		// 			right: rem-calc(70);
+		// 		}
+		// 	}
+		// }
+	}
+}
+@media #{$tablet-only} {
+
+	@include block-grid-html-classes($size:tablet-only,$include-spacing:false);
+
+	//Styles platform
+	#{$wrapper-all}{
+		/*
+		* Header - topbar
+		* ----------------
+		*/
+		#{$header-wrap}{
+			h1{
+				font: {
+					size: rem-calc(15pt);
+				}
+			}
+
+			a{
+				font: {
+					size: rem-calc(10pt);
+				}
+			}
+		}
+	}
+
+	//Styles landing
+	#{$wrapper-land}{
+
+		/*
+		* Main Content
+		* -------------
+		*/
+		#{$main-land}{
+
+			.work-info-land{
+				ul.list-work-info{
+					@include redefine-padding-gb( rem-calc(0 40 20), rem-calc(5), rem-calc(5));
 				}
 			}
 		}
@@ -182,124 +354,63 @@
 	}
 }
 
-// Tablet Specific Resolution
-// 641px, 980px
-@media #{$tablet-up} {
-
-	// grid
-	.row {
-		@include grid-row();
-	}
-
-	@include grid-greater-than-other($sizeUp:tablet) {
-		// columns grid
-		@include grid-html-classes($size:tablet);
-		// block-grid
-		@include block-grid-html-classes($size:tablet, $include-spacing:false);
-	}
-
+// Large desktop resolition
+@media #{$xlarge-up} {
 	/*
 	* Header - topbar
 	* ----------------
 	*/
 	#{$header-wrap}{
 
-		// top menu
+		// styles for top menu
 		#nav-header {
 
-			.right-top-menu {
-				padding: {
-					right: rem-calc(60);
-				}
-			}
-		}
-
-		// mobile menu
-		#nav-header-side {
-
-			ul.menu-nav-user {
+			// name institution
+			.institution-name {
 				margin: {
-					right: rem-calc(70);
-				}
-			}
-		}
-	}
-}
-@media #{$tablet-only} {
-
-	@include block-grid-html-classes($size:tablet-only,$include-spacing:false);
-
-	//Styles platform
-	#{$wrapper-all}{
-		/*
-		* Header - topbar
-		* ----------------
-		*/
-		#{$header-wrap}{
-			h1{
-				font: {
-					size: rem-calc(15pt);
+					left: rem-calc(20);
 				}
 			}
 
-			a{
-				font: {
-					size: rem-calc(10pt);
+			.top-bar-section {
+
+				// menus grid
+				#nav-menus-grid {
+					table-layout: auto;
 				}
-			}
-		}
-	}
 
-	//Styles landing
-	#{$wrapper-land}{
+				// left and right menus
+				.left-nav-top-bar {
+					.field-search {
+						padding: {
+							right: 0;
+						}
 
-		/*
-		* Main Content
-		* -------------
-		*/
-		#{$main-land}{
+						input[type="text"] {
+							width: 100%;
+							clip: rect(0px, auto, auto, 0px);
+							padding: {
+								left: rem-calc(15);
+								right: rem-calc(50);
+							}
 
-			.work-info-land{
-				ul.list-work-info{
-					@include redefine-padding-gb( rem-calc(0 40 20), rem-calc(5), rem-calc(5));
+							& ~ .btn-search {
+								left: auto;
+								right: rem-calc(10);
+							}
+						}
+					}
 				}
-			}
-		}
-	}
-}
+				.right-nav-top-bar {
+					width: 1%;
+					display: table-cell;
+					float: none;
+				}
 
-// Screen less to 480px resolution
-@media #{$mobile-up} {
-
-	// grid
-	.row {
-		@include grid-row();
-	}
-
-	@include grid-greater-than-other($sizeUp:mobile) {
-		// columns grid
-		@include grid-html-classes($size:mobile);
-		// block-grid
-		@include block-grid-html-classes($size:mobile,$include-spacing:false);
-	}
-}
-@media #{$mobile-only} {
-
-	@include block-grid-html-classes($size:mobile-only,$include-spacing:false);
-
-	//Styles landing
-	#{$wrapper-land}{
-
-		/*
-		* Main Content
-		* -------------
-		*/
-		#{$main-land}{
-
-			.work-info-land{
-
-				ul.list-work-info{
-					@include redefine-padding-gb( rem-calc(0 0 20) );
+				ul.left-top-menu {
+					padding: {
+						right: 0;
+					}
 				}
 			}
 		}

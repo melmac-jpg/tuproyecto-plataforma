@@ -150,12 +150,11 @@ class RedUsuario extends Model {
    	public static function invitationFriendship($user)
    	{
 		// Verify User Network
-		$dataUserNetwork = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->first();
-		if ($dataUserNetwork instanceof RedUsuario ) {
-			RedUsuario::where('seg_codigo_usuario', $dataUserNetwork->seg_codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())
+		$userNetwork = RedUsuario::where('seg_codigo_usuario', $user->codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->first();
+		if ($userNetwork instanceof RedUsuario ) {
+			RedUsuario::where('seg_codigo_usuario', $userNetwork->seg_codigo_usuario)->where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())
 			->update(['codigo_estado' => Estado::getState('active')]);
 		}else{
-
 			$userNetwork = new RedUsuario;
 			$userNetwork->seg_codigo_usuario = $user->codigo_usuario;
 			$userNetwork->codigo_usuario = Auth::user()->codigo_usuario;
@@ -171,12 +170,15 @@ class RedUsuario extends Model {
 	    $data['_subject'] = Lang::get('user.mail.network.user.subject', ['user' => Auth::user()->getName()]);
 	    $data['_template'] = 'emails.user.confirmusernetwork';
 	    $data['confirm'] = Lang::get('user.mail.network.user.confirm');
+	    
 	    $data['_url_user_action'] = URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario], false);
-	    $data['_name_user_action'] = Auth::user()->nombre_usuario;
-	    $data['_image_user'] = Auth::user()->imagen_usuario;
+	    $data['_name_user_action'] = Auth::user()->getName();
+	    $data['_image_user_action'] = Auth::user()->imagen_usuario;
+	    $data['_nickname_user_action'] = Auth::user()->nickname();
+	    $data['_profession_user_action'] = Auth::user()->profesion_usuario;
 
 	    $data['_to'] = $user->correo_electronico;
-	    $data['_institution'] = $user->codigo_institucion;
+	    $data['_institution'] = $userNetwork->codigo_institucion;
 
     	$data['_url_confirm'] = URL::route('usuario.confirmacion.confirmar',['seg' => TuProyecto::encryptSrcParams([$user->codigo_usuario]),'u' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])], false);
     	$data['_to_name'] = $user->getName();

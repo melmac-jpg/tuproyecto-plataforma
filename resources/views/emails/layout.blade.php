@@ -6,145 +6,175 @@
 	<body>
 		{{--*/
 			$bgcolor_inst = $_inst_color;
-			$color_inst = '#ffffff';
-			$bgcolor_tuproyecto = '#000000';
-			$color_tuproyecto = '#ffffff';
-			$font_family_tuproyecto = "Arial, 'Helvetica Neue', Helvetica, Roboto, sans-serif";
+			$color_white = '#ffffff';
 			$font_color = '#000000';
-			$font_wigth = 'normal';
-			$font_family_text = "Arial, 'Helvetica Neue', Helvetica, Roboto, sans-serif";
-			$font_size_text = '13.5px';
-			$font_wigth_text = 'lighter';
+			$font_weigth = 'normal';
+			$font = "'Lucida Sans Unicode', 'Lucida Grande', sans-serif";
+			$font_family = "font-family:$font;";
+			$font_size_text = "font-size:13.5px;";
+			$font_size_text_2 = "font-size:18px;";
+			$font_weight_light = "font-weight:lighter;";
+			$font_color_white = "color:$color_white;";
 
-			$table_wrap = '100%';
-			$table_wrap_border = 0;
-			$table_wrap_cellspacing = 0;
-			$table_wrap_cellpadding = 0;
+			$color_inst_alt = $bgcolor_inst; // #ff5656
+			$bgcolor_inst_alt = "background-color:$color_inst_alt;";
+			$font_color_inst_alt = "color:$color_inst_alt;";
+			$color_inst_alt_dark = $bgcolor_inst; // #f23d3d
+
+			$gray_1 = "#f7f7f7";
+			$gray_2 = "#ededed";
+			$gray_3 = "#727272";
+			$gray_4 = "#3a3a3a";
+
+			$text_color_1 = "color:$gray_4;";
+			$text_color_2 = "color:$gray_3";
+
+			$bg_gray_1 = "background-color:$gray_1;";
+			$header_border_top = "border-top:7px solid $bgcolor_inst;";
+			$borders = "border-left:1px solid $gray_2;border-right:1px solid $gray_2;";
+			$border_bottom = "border-bottom:1px solid $gray_2;";
+
+			$padding_10 = "padding:10px;";
+						
+			$table_wrap_width = '100%';
+			$table_wrap_height = '100%';
 			$table_wrap_style = "background-color:#ffffff";
 
-			$table_inner_width = 570;
+			$table_inner_width = 600;
 			$table_inner_border = 0;
 			$table_inner_cellspacing = 0;
 			$table_inner_cellpadding = 0;
 			$table_inner_align = 'center';
 
-			$table_msg_style = "font-family: $font_family_text; font-size: 9px; padding: 9px 7px;";
-
-			$table_header_style = "background-color:$bgcolor_inst; color:$color_inst; font-family:$font_family_tuproyecto; font-size:15px; font-weight:lighter; text-transform:uppercase; letter-spacing:.8px; padding: 1px 0px;";
-
-			$table_content_style = "background-color:#ffffff; color:#000000; font-family:$font_family_text; font-size:$font_size_text; font-wigth:$font_wigth_text; padding:54px 38px 63px;";
-
-			$table_footer_style_inst = "background-color:$bgcolor_inst; color:$color_inst; font-family: $font_family_text; font-size:11px; font-weight:normal";
-
-			$table_footer_style = "background-color:$bgcolor_tuproyecto; color:$color_tuproyecto; font-family:$font_family_tuproyecto; font-size:9.8px; font-weight:bold; text-transform:uppercase; padding:5px 0px;";
+			$table_inner_width_content = 520;
+			$table_msg_style = "$font_family font-size: 9px; padding: 9px 7px;";
+			$table_content_style = "background-color:$color_white; $font_color_white $font-family $font_size_text $font_weight_light padding:54px 38px 63px;";
+			$table_footer_style_inst = "background-color:$bgcolor_inst; $font_color_white $font_family font-size:11px; font-weight:normal";
 		/*--}}
-		<table width="{{ $table_wrap }}" border="{{ $table_wrap_border  }}" cellspacing="{{ $table_wrap_cellspacing }}" cellpadding="{{ $table_wrap_cellpadding }}" style="{{ $table_wrap_style }}"  align="{{ $table_inner_align }}">
-			{{--
-				<tr>
-					<td>
-						<table width="{{ $table_inner_width }}" border="{{ $table_inner_border }}" cellspacing="{{ $table_inner_cellspacing }}" cellpadding="{{ $table_inner_cellpadding }}" align="{{ $table_inner_align }}" style="{{ $table_msg_style }}">
-							<tr>
-								<td align="center">
-									¿No puedes leer correctamente este mensaje? <a href="#"><span>version online</span></a>
-								</td>
-							</tr>
-						</table>
-					</td>
-				</tr>
-			--}}
-			<tr>
-				<td>
-					<table width="{{ $table_inner_width }}" border="{{ $table_inner_border }}" cellspacing="{{ $table_inner_cellspacing }}" cellpadding="{{ $table_inner_cellpadding }}" align="{{ $table_inner_align }}" style="{{ $table_header_style }}">
+
+		<table border="0" cellspacing="0" cellpadding="0" height="{{ $table_wrap_height }}" width="{{ $table_wrap_width }}">
+	        <tr>
+	        	<td align="{{ $table_inner_align }}" valign="top">
+
+	                {{-- header --}}
+	                <table border="0" cellpadding="10" cellspacing="0" width="{{ $table_inner_width }}"; id="templatePreheader">
+	                	{{-- header logo --}}
+	                    <tr>
+	                        <td align="{{ $table_inner_align }}" valign="top" class="header-logo" style="{{ $header_border_top }}{{ $borders }}">
+	                            <table border="0" cellspacing="0" cellpadding="0" width="{{ $table_inner_width_content }}";>
+	                            	<tr>
+	                            		<td valign="top">
+	                                    	<div>
+	                                    		<div style="text-align:center; padding: 10px 0;">
+	                                    			<span>
+        												<a href="{{{ $_inst_url }}}" title="{{ $_inst_name }}">
+	                                    					<img align="{{ $table_inner_align }}" id="logo-reb-header" src="{{ $_inst_img }}" style="max-width: 600px; width: 75px; height: auto;"> 
+        												</a>
+	                                    			</span>
+	                                    		</div>
+											</div>
+	                                	</td>
+	                                </tr>
+	                            </table>
+	                        </td>
+	                    </tr>
+
+	                    {{-- header name institution --}}
+	                    <tr>
+	                    	<td align="{{ $table_inner_align }}" valign="top" style="{{ $bg_gray_1 }} {{ $borders }}">
+	                            <!-- // Begin Intro \\ -->
+	                        	<table border="0" cellpadding="10" cellspacing="0" width="{{ $table_inner_width_content }}">
+	                            	<tr>
+	                                    <td valign="top">
+	                                        <table border="0" cellspacing="0" cellpadding="0" width="100%">
+	                                            <tr>
+	                                                <td valign="top">
+	                                                    <div>
+	                                                    	<div style="text-align:center;">
+	                                                    		<span style="{{ $font_family }}; color:{{ $bgcolor_inst }}; ">{{{ strtoupper($_inst_name) }}}</span>
+	                                                    	</div>
+	                                                    </div>
+													</td>
+	                                        	</tr>
+	                                    	</table>
+	                                	</td>
+	                            	</tr>
+	                        	</table>
+	                    	</td>
+	                	</tr>
+	                </table>
+	                {{-- header end --}}
+
+	                {{-- content --}}
+	            	<table border="0" cellspacing="0" cellpadding="0" width="{{ $table_inner_width }}";>
+	            		<tr>
+	                    	<td align="{{ $table_inner_align }}" valign="top" style="{{ $bg_gray_1 }} {{ $borders }}">
+	                        	<table border="0" cellpadding="0" cellspacing="0" width="{{ $table_inner_width_content }}">
+	                            	<tr>
+	                                    <td valign="top">
+	                                        <table border="0" cellspacing="0" width="100%">
+	                                            <tr>
+	                                                <td valign="top">
+	                                                    <div>
+	                                                    	<div style="text-align:center;">
+	                                                    		<span style="{{ $font_family }} {{ $font_size_text }} {{ $text_color_2 }}">{{ Lang::get('app.hello') }}</span>
+	                                                    		<span style="{{ $font_family }} {{ $font_size_text }} {{ $text_color_1 }}">{{ $_to_name }}:</span><br><br>
+	                                                    	</div>
+	                                                    </div>
+													</td>
+	                                        	</tr>
+	                                    	</table>
+	                                	</td>
+	                            	</tr>
+	                        	</table>
+	                    	</td>
+	                	</tr>
+
+	                	<tr>
+	                    	<td align="{{ $table_inner_align }}" valign="top" style="{{ $bg_gray_1 }} {{ $borders }}">
+	                        	<table border="0" cellspacing="0" cellpadding="0" width="440" style="{{ $font_family }} {{ $font_size_text }} {{ $text_color_2 }}">
+	                                <tr>
+	                                	<td>
+	                                		@yield('content')
+	                                	</td>
+	                                </tr>
+	                            </table>
+	                        </td>
+	                    </tr>	                	
+
+	                	{{-- end block --}}
 						<tr>
-							<td width="90%" align="center">
-								<h3 style="margin:0">{{{ $_inst_name }}}</h3>
-							</td>
-							<td width="10%" align="left" valign="middle">
-								<a href="{{{ $_inst_url }}}">{!! HTML::image($_inst_img, 'Logo', array('style' => 'width:30px;height:30px;')) !!}</a>
-							</td>
-						</tr>
-					</table>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<table width="{{ $table_inner_width }}" border="{{ $table_inner_border }}" cellspacing="{{ $table_inner_cellspacing }}" cellpadding="{{ $table_inner_cellpadding }}" align="{{ $table_inner_align }}" style="{{ $table_content_style }}">
-						<tr>
-							<td align="left">
-								<p>{{ Lang::get('app.mail.hello', array('name' => $_to_name)) }}</p>
-								@yield('content')
-								<br /><br />
-						  		<p>{!! Lang::get('app.mail.team', array('name' => $_inst_name)) !!}</p>
-							</td>
-						</tr>
-					</table>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<table width="{{ $table_inner_width }}" border="{{ $table_inner_border }}" cellspacing="{{ $table_inner_cellspacing }}" cellpadding="{{ $table_inner_cellpadding }}" align="{{ $table_inner_align }}" style="{{ $table_footer_style_inst }}">
-						<tr>
-							<td>
-								<table width="95%" border="0" cellspacing="20" cellpadding="0" align="center">
+	                    	<td align="{{ $table_inner_align }}" valign="top" style="{{ $bg_gray_1 }} {{ $borders }} {{ $border_bottom }}">
+								<table>
 									<tr>
-										<td colspan="3" align="center" style="text-transform:uppercase; font-weight:bold; color:{{ $color_inst }}">{{{ Lang::get('app.followus') }}}</td>
-									</tr>
-									<tr>
-										<td align="center" width="35%">
-											<a href="{{{ $_inst_facebook }}}" target="_blank">
-												{!! HTML::image(Config::get('tuproyecto.logo_facebook'), 'Facebook') !!}
-											</a>
-										</td>
-										<td align="center" width="30%">
-											<a href="{{{ $_inst_twitter }}}" target="_blank">
-												{!! HTML::image(Config::get('tuproyecto.logo_twitter'), 'Twitter') !!}
-											</a>
-										</td>
-										<td align="center" width="35%">
-											<a href="{{{ $_inst_youtube }}}" target="_blank">
-												{!! HTML::image(Config::get('tuproyecto.logo_youtube'), 'Youtube') !!}
-											</a>
-										</td>
-									</tr>
+				                    	<td align="{{ $table_inner_align }}" valign="top" style="{{ $bg_gray_1 }}">
+				                        	<table border="0" cellpadding="0" cellspacing="0" width="{{ $table_inner_width_content }}">
+				                            	<tr>
+				                                    <td valign="top">
+				                                        <table border="0" cellpadding="15" cellspacing="0" width="100%">
+				                                            <tr>
+				                                                <td valign="top">
+				                                                    <div>
+				                                                    	<div style="text-align:center;">
+				                                                    		<span style="{{ $font_family }} {{ $font_size_text }} {{ $text_color_2 }}">Gracias,</span>
+				                                                    		<span style="{{ $font_family }} {{ $font_size_text }} {{ $text_color_1 }}">{{{ $_inst_name }}}.</span>
+				                                                    	</div>
+				                                                    </div>
+																</td>
+				                                        	</tr>
+				                                    	</table>
+				                                	</td>
+				                            	</tr>
+				                        	</table>
+				                    	</td>
+				                	</tr>
 								</table>
-							</td>
-						</tr>
-						<tr>
-							<td>
-								<table width="95%" border="0" cellspacing="0" cellpadding="0" align="center">
-									<tr>
-										<td align="center">
-											<p style="color:{{ $color_inst }}">{{ Lang::get('app.mail.footer') }}</p>
-										</td>
-									</tr>
-								</table>
-							</td>
-						</tr>
-					</table>
-				</td>
-			</tr>
-			<tr>
-				<td height="5"></td>
-			</tr>
-			<tr>
-				<td>
-					<table width="{{ $table_inner_width }}" border="{{ $table_inner_border }}" cellspacing="{{ $table_inner_cellspacing }}" cellpadding="{{ $table_inner_cellpadding }}" align="{{ $table_inner_align }}" style="{{ $table_footer_style }}">
-						<tr>
-							<td>
-								<table width="92%" border="0" cellspacing="0" cellpadding="0" align="center">
-									<tr>
-										<td width="30%" align="left" style="color:{{ $color_inst }}">Desarrollador por</td>
-										<td width="30%" align="left" style="color:{{ $color_inst }}">
-											<a href="{{ Config::get('tuproyecto.url') }}" target="_black">{!! HTML::image(Config::get('tuproyecto.logo'), Config::get('tuproyecto.title')) !!}</a>
-										</td>
-										<td width="40%" align="left" style="color:{{ $color_inst }}">La plataforma del emprendimiento</td>
-									</tr>
-								</table>
-							</td>
-						</tr>
-					</table>
-				</td>
-			</tr>
+	                        </td>
+	                    </tr>
+	            	</table>
+	            </td>
+	        </tr>
 		</table>
+
 	</body>
 </html>

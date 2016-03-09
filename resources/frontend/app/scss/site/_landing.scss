@@ -134,7 +134,7 @@ form {
 				  }
 				}
 			}
-		} 
+		}
 
 		.sign-in-links {
 			list-style: outside none none;
@@ -341,7 +341,7 @@ form {
 						@media #{$mobile-only}, #{$small-only} {
                font: {
                 size: rem-calc(75);
-              } 
+              }
 						}
 					}
 
@@ -736,7 +736,7 @@ form {
 					}
 				}
 			}
-			
+
 			.footer-legal {
 				padding: rem-calc(30 0 35);
 				border-top: 1px solid $monsoon;
@@ -774,8 +774,9 @@ form {
 				height: auto;
 				max-width: rem-calc(240);
 				max-height: rem-calc(100);
-				padding: {
+				margin: {
 					top: rem-calc(10);
+					right: rem-calc(15);
 				}
 			}
 			.inst-copyright {

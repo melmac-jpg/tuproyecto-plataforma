@@ -5,15 +5,16 @@
 			<ul id="nav-menus-grid" class="inline-list-grid">
 				<li class="left-nav-top-bar">
 					{{-- Left Nav Section --}}
-					<div class="left show-for-large-up wrap-inst-logo">
+					<div class="left {{-- show-for-large-up --}} wrap-inst-logo">
 						<a href="{{ URL::route('home') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
 							{!! HTML::image(Cookie::get('_inst_img'), 'Logo') !!}
 						</a>
 					</div>
 					<ul class="left-top-menu inline-list-grid">
-						<li class="no-warp has-image">
+						<li>&nbsp;</li>
+						{{-- <li class="no-warp has-image">
 							<h1 class="left institution-name bold-header">{{{ Cookie::get('_inst_name') }}}</h1>
-						</li>
+						</li> --}}
 						{{-- Form search --}}
 						<li class="has-form item-field-search">
 							{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
@@ -58,11 +59,11 @@
 									<li>{!! link_to_route('proyecto.index', $item->nombre_item_menu, [], ['data-section' => 'proyecto']) !!}</li>
 								@endif
 
-								{{--*/ $item = App\Menu::has(App\Modulo::getModule('teams'), App\TipoMenu::getType('platform'));  
-								 /*--}}
-								@if($item instanceof App\MenuInstitucion)
+								<!-- {{--*/ $item = App\Menu::has(App\Modulo::getModule('teams'), App\TipoMenu::getType('platform'));  
+								 /*--}} -->
+								<!-- @if($item instanceof App\MenuInstitucion)
 									<li>{!! link_to_route('grupo.index', $item->nombre_item_menu, [], ['data-section' => 'grupo']) !!}</li>
-								@endif
+								@endif -->
 
 								{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
 								@if($item instanceof App\MenuInstitucion)
@@ -152,8 +153,8 @@
 				</div>
 			{!! Form::close() !!}
 		</div>
-		<h1 class="title institution-name hide-for-mobile-only">{{{ Cookie::get('_inst_name') }}}</h1>
-		<a href="{{ URL::route('home') }}" class="inst-logo show-for-mobile-only">
+		{{-- <h1 class="title institution-name hide-for-mobile-only">{{{ Cookie::get('_inst_name') }}}</h1> --}}
+		<a href="{{ URL::route('home') }}" class="inst-logo {{-- show-for-mobile-only --}}">
 			{!! HTML::image(Cookie::get('_inst_img'), 'Logo') !!}
 		</a>
 	</div>

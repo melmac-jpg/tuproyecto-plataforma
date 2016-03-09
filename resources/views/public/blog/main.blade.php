@@ -236,7 +236,7 @@
 
 			<div class="article-content">
 				<div class="row">
-					<div class="small-1 columns">
+					<div class="small-12 tablet-1 show-for-tablet-up columns">
 						<ul class="no-bullet v-share-buttons sticky-social-btns">
 							<li class="text-center">
 								<div class="fb-share-button" data-href="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-layout="box_count"></div>
@@ -249,7 +249,7 @@
 							</li>
 						</ul>
 					</div>
-					<div class="small-10 columns end">
+					<div class="small-12 tablet-10 columns end">
 						<%= texto_contenido %>
 					</div>
 				</div>
