@@ -5,6 +5,7 @@ return array(
     'unauth.comment' => '¿Quieres saber más sobre este emprendimiento?',
 
     'error.title' => 'Ya existe un emprendimiento con este titulo asociado, <a href=":url">Ver</a>.',
+    
     //send mail Entrepreneurship
     'mail.create.subject' => 'Haz creado un emprendimiento',
     'mail.create.body' => '¡Felicitaciones! Haz creado tu emprendimiento.
@@ -13,9 +14,6 @@ return array(
         haciendo click en la pestaña “Emprendimientos”.
         <br/><br/>
         <a href=":url_proyecto">Ver Emprendimiento</a>
-        <br/><br/>
-        Una vez hayas completado todos los campos, puedes ir a la sección <a href=":url_mentoring">Mentorías</a> para solicitar
-        acompañamiento de los mentores en la red.
         <br/><br/>
         También puedes compartir tu emprendimiento en el muro de la comunidad y en otras redes.
         <br/><br/>
@@ -32,13 +30,11 @@ return array(
         <br/><br/>
         <a href=":url_proyecto">Ver Idea</a>
         <br/><br/>
-        Una vez hayas completado todos los campos, puedes ir a la sección <a href=":url_mentoring">Mentorías</a> para solicitar
-        acompañamiento de los mentores en la red.
-        <br/><br/>
         También puedes compartir tu idea en el muro de la comunidad y en otras redes.
         <br/><br/>
         Si con esta idea quieres participar en algún programa, visita la sección <a href=":url_call">Programas</a>.',
-     //send mail Group   
+    
+    //send mail Group   
     'mail.create.group.subject' => 'Haz creado un grupo',
     'mail.create.group.body' => '¡Felicitaciones! Haz creado un grupo.
         <br/><br/>
@@ -57,8 +53,6 @@ return array(
         Recuerda que la información siempre estará disponible y podrás editarla en “Tu Cuenta”, haciendo click en la pestaña “Emprendimientos”.
         <br/><br/>
         <a href=":url_proyecto">Ver Empresa</a>
-        <br/><br/>
-        Una vez hayas completado todos los campos, puedes ir a la sección <a href=":url_mentoring">Mentorías</a> para solicitar acompañamiento de los mentores en la red.
         <br/><br/>
         También puedes compartir tu empresa en el muro de la comunidad y en otras redes.
         <br/><br/>

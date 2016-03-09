@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 
 use Request, Response, View, Auth, Input, Validator, DB, App, Queue, Log, Lang, Entrust;
 
-use TuProyecto, MetaData;
+use TuProyecto, MetaData, SendEmail;
 
 use App\Muro, App\Estado, App\Modulo, App\MuroInstitucion, App\RegistroSesion;
 
@@ -28,13 +28,14 @@ class MuroController extends Controller {
 	 */
 	public function index()
 	{
-		// return View::make('emails/project/create', ['url_proyecto' => 'TuProyecto', '_inst_url' => 'asa', '_inst_color' => '#ee3124', '_inst_name' => 'Red Emprendedores Bavaria', '_inst_img' => 'https://gallery.mailchimp.com/8f6560ac7b90e76036e868855/images/60bc113b-b761-4bf4-b901-e08bae76a8be.png', '_to_name' => 'Davintxi Arias', '_inst_facebook' => '', '_inst_twitter' => '', '_inst_youtube' => '']);
-
-		if (Request::ajax()) {
-			return Response::json(Muro::search());
-		}
-		$data = Muro::getGlobalData();
-		return View::make('core/wall/wall', $data);
+		$data = ['_template' => 'emails.user.confirmusernetwork', '_institution' => RegistroSesion::getInstitution(), '_subject' => 'Asunto', '_to' => '_to', '_to_name' => Auth::user()->getName() ,'_image_user_action' => Auth::user()->imagen_usuario, '_url_user_action' => '_url_user_action', '_name_user_action' => 'Paola Andrea Garzón Rodríguez', '_url_confirm' => '_url_confirm', '_nickname_user_action' => '_url_confirm', '_profession_user_action' => 'Ingeniero de sistemass'];
+		$html = SendEmail::notification($data);
+		echo $html;
+		// if (Request::ajax()) {
+		// 	return Response::json(Muro::search());
+		// }
+		// $data = Muro::getGlobalData();
+		// return View::make('core/wall/wall', $data);
 	}
 
 

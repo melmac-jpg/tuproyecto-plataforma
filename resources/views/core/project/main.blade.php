@@ -340,11 +340,11 @@
 									</div>
 								</div>
 
-								<!-- <div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="project-description-container" class="editable-item">
 										{{-- Render info description--}}
-									</div>
-								</div> -->
+									</div> 
+								</div>
 							</div>
 						</div>
 					</div>
