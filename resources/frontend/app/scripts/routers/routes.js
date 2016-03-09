@@ -45,7 +45,9 @@ app || (app = {});
             'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
             'calendario/evento/:event': 'getEvent',
             'calendario(/evento)': 'getCalendarMain',
-            'search(/)(?*queryString)': 'getSearchMain'
+            'search(/)(?*queryString)': 'getSearchMain',
+            'grupo/:grupo(/:tab)': 'getGroup',
+            'grupo(/)(?*queryString)': 'getGroupMain'
         },
 
         /**
@@ -117,6 +119,7 @@ app || (app = {});
 
             /*Project Resources*/
             this.projectList = new app.ProjectList();
+            this.groupList = new app.GroupList();
             this.projectEditView = new app.ProjectEditView( {model:new app.ProjectModel()} );
             this.ideaEditView = new app.IdeaEditView( {model:new app.ProjectModel()} );
             this.groupEditView = new app.GroupEditView( {model:new app.ProjectModel()} );
@@ -150,11 +153,11 @@ app || (app = {});
 
             //Events handlers
             this.on('route', this.checkSection );
-            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain', this.buildBreadcrumb );
+            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup', this.buildBreadcrumb );
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
-            this.on('route:getForumMain route:getProject route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
-            this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory route:getCourse route:getBlogMain route:getArticle route:getSearchMain route:getCallMain route:getProjectMain', this.filterMenu);
+            this.on('route:getForumMain route:getProject route:getGroup route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
+            this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory route:getCourse route:getBlogMain route:getArticle route:getSearchMain route:getCallMain route:getProjectMain route:getGroupMain', this.filterMenu);
         },
 
         isOpenedMenu: false,
@@ -1017,6 +1020,48 @@ app || (app = {});
         */
         getSearchMain: function (queryString) {
             //
+        },
+
+        /**
+        * Init Main Group
+        */
+        getGroupMain: function (queryString) {
+
+            var queries = this.parseQueryString(queryString);
+            queries.v || (queries.v = 'list');
+
+            var parameters = { dataFilter: queries };
+
+            if ( this.groupListView instanceof Backbone.View ){
+                this.groupListView.stopListening();
+                this.groupListView.undelegateEvents();
+            }
+
+            this.groupListView = new app.GroupListView({ collection: this.groupList, parameters: parameters });
+            this.groupListView.render();
+            this.groupListView.trigger('getdata');
+        },
+
+        /**
+        * show view in group
+        * @param String theme
+        * @param String show
+        */
+        getGroup: function (group, tab) {
+
+            tab || (tab = 'basico');
+
+            this.groupModel = new app.GroupModel();
+            this.groupModel.idAttribute = 'url_proyecto';
+            this.groupModel.set({'url_proyecto': group},{'silent':true});
+
+            if ( this.groupView instanceof Backbone.View ){
+                this.groupView.stopListening();
+                this.groupView.undelegateEvents();
+            }
+
+            this.groupView = new app.GroupView({ model: this.groupModel, parameters: { tab: tab } });
+            this.groupModel.fetch();
         }
 
     }) );

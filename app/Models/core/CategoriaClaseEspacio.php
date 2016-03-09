@@ -29,11 +29,11 @@ class CategoriaClaseEspacio extends Model {
 
         return Cache::rememberForever($cache, function() use ($category) {
             $query = CategoriaClaseEspacio::query();
-            $query->select('codigo_categoria_clase_espacio', 'nombre_categoria_clase_espacio');
             $query->where('codigo_clase_emprendimiento', $category);
             $query->orderby('nombre_categoria_clase_espacio', 'asc');
-            return $query->lists('nombre_categoria_clase_espacio', 'codigo_categoria_clase_espacio')->toArray();  
+            return $query->get();
         });
     }
+
 
 }

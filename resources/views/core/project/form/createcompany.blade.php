@@ -60,11 +60,12 @@
 						<div class="small-6 columns">
 							<label for="nombre_proyecto" class="text-center">Tipo Empresa</label>
 							<small class="description-field-form text-center">Selecciona un tipo de empresa.</small>
-							{!! Form::select('codigo_categoria_clase_espacio', ['' => ''] + App\CategoriaClaseEspacio::getCategoryClassSpace(App\ClaseEmprendimiento::getClass('company')), null, [
-								'class'=> 'chosen-select',
-								'data-placeholder' => 'Seleccione tipo',
-								'required' => 'required'])
-							!!}
+							<select name="codigo_categoria_clase_espacio" class="chosen-select" data-placeholder="Seleccione tipo" required>
+								<option value=""></option>
+								@foreach( App\CategoriaClaseEspacio::getCategoryClassSpace(App\ClaseEmprendimiento::getClass('company')) as $key => $value)
+									<option value="{{ $value->codigo_categoria_clase_espacio }}">{{ $value->nombre_categoria_clase_espacio }}</option>
+								@endforeach
+							</select>
 						</div>
 						<div class="small-6 columns text-center">
 							<label for="entidad_apoyo_emprendimiento" class="text-center">Entidad de apoyo</label>

@@ -19,6 +19,7 @@ app || (app = {});
         templateVideo: _.template( ($('#info-video-project-tpl').html() || '') ),
         templateDescription: _.template( ($('#info-description-project-tpl').html() || '') ),
         templateSummary: _.template( ($('#info-summary-project-tpl').html() || '') ),
+        templateSocials: _.template( ($('#info-socials-project-tpl').html() || '') ),
         events: {
             'click .program-shared-list .show-user-likes': 'onShowUserLikes',
             'click .get-product-project': 'onGetProduct',
@@ -76,6 +77,8 @@ app || (app = {});
             this.listenTo( this.model, 'change:video_proyecto', this.renderInfovideo );
             this.listenTo( this.model, 'change:descripcion_proyecto', this.renderInfoDescription );
             this.listenTo( this.model, 'change:resumen_proyecto', this.renderInfoSummary );
+            this.listenTo( this.model, 'change:facebook_proyecto change:twitter_proyecto change:linkedin_proyecto', this.renderInfoSocials );
+
             // this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
@@ -111,6 +114,7 @@ app || (app = {});
                 this.referenceViews();
                 this.renderInfoBasic();
                 this.renderInfovideo();
+                this.renderInfoSocials();
             } 
         },
 
@@ -493,6 +497,15 @@ app || (app = {});
         renderInfoSummary: function (model, value, opts) {
 
             this.$('#project-summary-container').html( this.templateSummary(this.model.toJSON()) );
+            this.ready();
+        },
+
+        /**
+        * render info socials
+        */
+        renderInfoSocials: function (model, value, opts) {
+
+            this.$('#project-socials-container').html( this.templateSocials(this.model.toJSON()) );
             this.ready();
         }
    });
