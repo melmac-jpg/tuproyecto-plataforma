@@ -50,8 +50,8 @@
                 onCropError: function (jqXHR, error) {},
                 onLoadImg: function ($uploaderImg) {},
                 onCompleteLoad: function ($uploaderImg, id, name, res) {}
-            },
-            onChangeImg: function () {}
+            }
+            // onChangeImg: function () {}
         };
 
      /**
@@ -159,7 +159,7 @@
 
                 });
             }
-        }
+        },
 
         /**
         * Render FineUploader plugin for user product image
@@ -314,7 +314,6 @@
             if( $.isFunction(this.settings.callbacks['onCropping']) )
                 this.settings.callbacks['onCropping'].call(this, this.jcrop_img);
 
-            // window.Misc.setSpinner( $(e.target).find('.content-modal') );
             this.settings.formCrop.find(':submit').addClass('disabled');
 
             $.post(this.settings.cropping.endpoint, data, helpers.onSuccessCrop.bind(this))
@@ -453,8 +452,7 @@
 
             // call crop complete
             if( $.isFunction(this.settings.callbacks['onCropComplete']) )
-                this.settings.callbacks['onCropComplete'].call(this, resp, jqXHR);
-
+                this.settings.callbacks['onCropComplete'].call(this, this.jcrop_img, resp, jqXHR);
         },
 
         /**
@@ -469,8 +467,7 @@
 
             // call crop error
             if( $.isFunction(this.settings.callbacks['onCropError']) )
-                this.settings.callbacks['onCropError'].call(this, jqXHR, error);
-
+                this.settings.callbacks['onCropError'].call(this, this.jcrop_img, jqXHR, error);
         }
     }
 
