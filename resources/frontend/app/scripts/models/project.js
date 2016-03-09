@@ -37,7 +37,7 @@ app || (app = {});
             'nombre_institucion': '',
             'slug_institucion': '',
             'background_body': null,
-            'tags': '',
+            'tags': null,
             'imagen_proyecto': null,
             'video_proyecto': null,
             'facebook_proyecto': null,
@@ -55,7 +55,6 @@ app || (app = {});
             'codigo_usuario': 0,
             'nombre_privacidad_contenido': '',
             'icono_privacidad_contenido':'',
-            'descripcion_proyecto': '',
             'nombre_categoria_proyecto': ''
         },
 

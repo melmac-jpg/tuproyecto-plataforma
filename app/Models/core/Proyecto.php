@@ -85,7 +85,7 @@ class Proyecto extends BaseModel {
 				->where('proyecto_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 
-		$query->join('core.categoria_proyecto', 'proyecto_institucion.codigo_categoria_proyecto', '=', 'categoria_proyecto.codigo_categoria_proyecto');
+		$query->leftjoin('core.categoria_proyecto', 'proyecto_institucion.codigo_categoria_proyecto', '=', 'categoria_proyecto.codigo_categoria_proyecto');
 
 		$query->leftjoin('core.privacidad_contenido', 'proyecto_institucion.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
 
@@ -135,29 +135,6 @@ class Proyecto extends BaseModel {
       	});
 
 		$query->join('core.clase_emprendimiento', 'proyecto.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
-
-		// Filters
-		// foreach (Input::get('type') as $type) {
-		// 	switch ($type) {
-		// 		case 'owner':
-		// 			if(Auth::check()) {
-  //    					$query->where('proyecto.codigo_usuario', '=', Auth::user()->codigo_usuario);
-	 //        		}
-		// 		break;
-
- 	// 			case 'trending':
-		// 			$query->whereNotIn('proyecto.imagen_proyecto', [
-		// 				'https://lh5.googleusercontent.com/-NzhKr_iafRU/VG5tNVnWJbI/AAAAAAAAKPk/I4uuQCQPJT4/w770-h343-no/proyecto_desarrollo.png',
-		// 				'https://lh5.googleusercontent.com/-smTUYpMTfv4/UjH44X0eqvI/AAAAAAAABLs/tC3E7y7UbZ0/s444/noimagen.jpg',
-		// 				'http://tuproyecto.com/img/no-project.png',
-		// 				'http://static.tuproyecto.com/images/svg/no-image.svg'
-		// 			]);
-		// 	    	$query->whereNotNull('proyecto.imagen_proyecto');
-		// 	    	$query->where('proyecto_institucion.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
-		// 	   		$query->orderByRaw('important desc');
-		//         break;
-		// 	}
-		// }
 
 		switch (Input::get('type')) {
 		    case 'trending':
@@ -209,7 +186,7 @@ class Proyecto extends BaseModel {
 		if(Input::has('grade')) {
 			$query->where('clase_emprendimiento.url_clase_emprendimiento', '=', Input::get('grade'));
 		}
-		// $query->whereIn('proyecto.codigo_clase_emprendimiento', [ClaseEmprendimiento::getClass('entrepreneurship'), ClaseEmprendimiento::getClass('company')]);
+		// $query->whereIn('proyecto.codigo_clase_emprendimiento', [ClaseEmprendimiento::getClass('entrepreneurship'), ClaseEmprendimiento::getClass('company'), ClaseEmprendimiento::getClass('idea')]);
 		
    		$query->orderByRaw('important desc');
    		$query->orderBy('proyecto.contador_like','desc');
@@ -242,7 +219,6 @@ class Proyecto extends BaseModel {
 				// Secure srcparams
 				$proyecto->srcparams = TuProyecto::encryptSrcParams([$project->codigo_proyecto, Recurso::getResource('proyectos.gestion')]);
 				$projects[] = $proyecto;
-				// $projects[] = Proyecto::buildProject($project);
 			}
 		}
 

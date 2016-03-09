@@ -45,10 +45,12 @@
 					<label for="grade-all">Todas</label>
 				</li>
 				@foreach( App\ClaseEmprendimiento::getClasses() as $value)
-					<li>
-						<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->url_clase_emprendimiento }}" class="check-filter filter-radio" <%- grade == '{{ $value->url_clase_emprendimiento }}' ? 'checked' : '' %> >
-						<label for="grade-{{ $value->codigo_clase_emprendimiento }}">{{ $value->nombre_clase_emprendimiento }}</label>
-					</li>
+					{{-- @if(in_array($value->codigo_clase_emprendimiento, [App\ClaseEmprendimiento::getClass('entrepreneurship'), App\ClaseEmprendimiento::getClass('company'), App\ClaseEmprendimiento::getClass('idea')])) --}}
+						<li>
+							<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->url_clase_emprendimiento }}" class="check-filter filter-radio" <%- grade == '{{ $value->url_clase_emprendimiento }}' ? 'checked' : '' %> >
+							<label for="grade-{{ $value->codigo_clase_emprendimiento }}">{{ $value->nombre_clase_emprendimiento }}</label>
+						</li>
+					{{-- @endif	--}}
 				@endforeach
 			</ul>
 		{!! Form::close() !!}
@@ -194,7 +196,7 @@
 												{{-- Render info tags --}}
 											</div>
 											</br>
-											<div id="project-like-container">	
+											<div id="project-like-container">
 												<ul class="left social-box-icons">
 													<li>
 														<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
@@ -216,7 +218,7 @@
 														</a>
 													</li>
 												<% } %>
-											</ul>	
+											</ul>
 										</div>
 									</div>
 								</div>
@@ -235,7 +237,7 @@
 				<div class="row">
 					<div class="small-12 columns">
 						<div id="user-submenu-filter">
-							<ul id="user-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>	
+							<ul id="user-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
 								<li class="tab-title  <%- tab=='basico' ? 'active' : '' %>">
 									<a href="#project-basic" title="Vista general" class="get-basic-project" aria-controls="project-basic">Vista general</a>
 								</li>
@@ -252,9 +254,9 @@
 									<a href="#project-program" title="Convocatorias" class="get-program-project" aria-controls="project-program">Convocatorias</a>
 								</li>-->
 								@if (Auth::check())
-									<!--<li class="tab-title  <%- tab=='documentos' ? 'active' : '' %> ">
+									<li class="tab-title  <%- tab=='documentos' ? 'active' : '' %> ">
 										<a href="#project-document" title="	Documentos" class="get-documents-project">Documentos</a>
-									</li>-->
+									</li>
 								@endif
 							</ul>
 						</div>
@@ -267,7 +269,7 @@
 	{{-- content profile --}}
 	<div id="project-profile-content">
 		<div class="row">
-			<div class="small-3 columns">	
+			<div class="small-3 columns">
 				<aside class="data-aside data-aside-left">
 					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? '' : '' %>">
 						<div id="project-video-container" class="editable-item clearfix">
@@ -278,21 +280,9 @@
 				<aside class="data-aside data-aside-left">
 					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? '' : '' %>">
 						<ul class="list-separator no-bullet">
-
 							<li class="clearfix">
 								<div id="project-socials-container" class="left text-left" >
-									<ul class="socials-project-profile">
-										<li>
-											<a href="<%- twitter_proyecto %>" title="Twitter" class="<%- twitter_proyecto ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter mdi-18 <%- twitter_proyecto ? 'twitter' : '' %>"></i></a>
-										</li>
-										<li>
-											<a href="<%- facebook_proyecto %>" title="Facebook" class="<%- facebook_proyecto ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-18 <%- facebook_proyecto ? 'facebook' : '' %>"></i></a>
-										</li>
-										<li>
-											<a href="<%- linkedin_proyecto %>" title="Linkedin" class="<%- linkedin_proyecto ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-18 <%- linkedin_proyecto ? 'linkedin' : '' %>" ></i></a>
-										</li>
-									</ul>
-									<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
+									{{-- Render Socials Group --}}
 								</div>
 							</li>
 						</ul>
@@ -318,13 +308,13 @@
 					<div class="content <%- tab=='basico' ? 'active' : '' %>" id="project-basic">
 						<div class="row">
 							<div class="small-12 columns">
-								
+
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="project-summary-container" class="editable-item" >
 										{{-- Render info summary--}}
 									</div>
 								</div>
-									
+
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="project-interests-container" class="editable-item">
 										<h5 class="title-panel text-left">
@@ -340,18 +330,18 @@
 									</div>
 								</div>
 
-								<!-- <div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="project-description-container" class="editable-item">
 										{{-- Render info description--}}
 									</div> 
-								</div> -->
+								</div>
 							</div>
 						</div>
 					</div>
 
 					{{-- Content project members --}}
 					<div class="content <%- tab=='integrantes' ? 'active' : '' %>" id="project-members">
-						
+
 						<div class="row">
 							<div class="small-12 columns">
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
@@ -418,7 +408,7 @@
 							</div>
 						</div>
 					</div>
-	
+
 					{{-- Content project discussion --}}
 					<div class="content <%- tab=='discusiones' ? 'active' : '' %>" id="project-discussion">
 						<div class="row">
@@ -453,18 +443,14 @@
 					<div class="content <%- tab=='documentos' ? 'active' : '' %>" id="project-document">
 						<div class="row">
 							<div class="small-12 columns">
-								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+								<div class="panel-info with-title <%- owner ? '' : '' %>">
 									<div id="project-documents-container" class="editable-item">
 										<h5 class="title-panel text-left">
 											<i class="mdi mdi-paperclip"></i> <span class="field-text">Documentos</span>
-											<button class="edit-field-button right edit-field" data-edit-template="documents"><i class="mdi mdi-pencil"></i></button>
 										</h5>
-										<div class="field-editing content-form-editing">
-											{{-- Render template edit form--}}
-										</div>
-										<ul class="list-document-project tablet-block-grid-2">
-											{{-- Render views item of documents --}}
-										</ul>
+										<section id="wrap-documents" class="">
+											{{-- Render Tasks documents --}}
+										</section>
 									</div>
 								</div>
 							</div>
@@ -541,8 +527,23 @@
 		</div
 	</script>
 
+	{{-- Info Socials Project template--}}
+	<script type="text/template" id="info-socials-project-tpl">
+		<ul class="socials-project-profile">
+			<li>
+				<a href="<%- twitter_proyecto %>" title="Twitter" class="<%- twitter_proyecto ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter mdi-18 <%- twitter_proyecto ? 'twitter' : '' %>"></i></a>
+
+				<a href="<%- facebook_proyecto %>" title="Facebook" class="<%- facebook_proyecto ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-18 <%- facebook_proyecto ? 'facebook' : '' %>"></i></a>
+
+				<a href="<%- linkedin_proyecto %>" title="Linkedin" class="<%- linkedin_proyecto ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-18 <%- linkedin_proyecto ? 'linkedin' : '' %>" ></i></a>
+				
+				<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
+			</li>
+		</ul>
+	</script>
+
 	<script type="text/template" id="info-description-project-tpl">
-		
+
 		<div class="content-description-project edit-field clearfix" data-edit-template="description">
 			<h5 class="title-panel text-left">
 				<span class="field-text">Descripción General</span>
@@ -570,7 +571,7 @@
 		<div class="field-editing">
 			{{-- Render template edit form--}}
 		</div>
-	</script>		
+	</script>
 
 	{{-- item Product list --}}
 	<script type="text/template" id="project-product-item-list-tpl">

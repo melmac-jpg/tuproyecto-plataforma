@@ -383,14 +383,6 @@ class UsuarioController extends Controller {
 		return View::make('core/user/main');
 	}
 
-	public function teams()
-	{
-		if (Request::ajax()) {
-			return Response::json(Usuario::getTeams());
-		}
-        App::abort(404);
-	}
-
 	public function surveys()
 	{
 		if (Request::ajax()) {

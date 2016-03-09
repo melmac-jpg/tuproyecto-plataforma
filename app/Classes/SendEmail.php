@@ -41,10 +41,6 @@ class SendEmail {
 			$data['_inst_name'] = $institution->nombre_institucion;
 			$data['_inst_img'] = Institucion::getLogo($institution->codigo_institucion);
 
-			$social_links = Institucion::getSocialLinks($data['_institution']);
-			$data['_inst_facebook'] = $social_links->facebook ? $social_links->facebook : config('tuproyecto.social_facebook');
-			$data['_inst_twitter'] = $social_links->twitter ? $social_links->twitter : config('tuproyecto.social_twitter');
-			$data['_inst_youtube'] = $social_links->youtube ? $social_links->youtube : config('tuproyecto.social_youtube');
 			// Meta tags
 			$meta_tags = Institucion::getMetaTags($institution->codigo_institucion);
 			$data['_inst_url'] = $institution->url_institucion ? $institution->url_institucion : config('tuproyecto.url');

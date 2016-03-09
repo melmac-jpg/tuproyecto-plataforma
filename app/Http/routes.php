@@ -156,8 +156,7 @@ Route::group(['prefix' => 'usuario'], function()
 	Route::resource('intereses', 'SectorInteresUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('educaciones', 'NivelEducacionUsuarioController', ['only' => ['index', 'store', 'destroy']]);
 	Route::resource('redusuario', 'RedUsuarioController', ['only' => ['index','store', 'show', 'update']]);
-
-	Route::get('grupos', array('as' => 'usuario.grupos', 'uses' => 'UsuarioController@teams'));
+	
 	Route::get('confirmdeactivation', ['as' => 'usuario.confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
 
 	/*
@@ -247,6 +246,16 @@ Route::group(['prefix' => 'proyecto'], function()
 	
 });
 Route::resource('proyecto', 'ProyectoController', ['only' => ['index','store','update', 'destroy']]);
+
+/*
+| Prefix Group
+*/
+Route::group(['prefix' => 'grupo'], function()
+{
+	Route::get('{grupo}', ['as' => 'grupo.grupo', 'uses' => 'GrupoController@showUrl']);
+	Route::get('{grupo}/{tab?}', ['as' => 'grupo.grupo.tab', 'uses' => 'GrupoController@showUrl'])->where('tab', 'basico|integrantes|discusiones');
+});
+Route::resource('grupo', 'GrupoController', ['only' => ['index', 'update']]);
 
 /*
 | Prefix Calls
@@ -359,7 +368,7 @@ Route::resource('marketplace', 'ProductoController', ['only' => ['index','create
 Route::group(['prefix' => 'adjunto'], function()
 {
 	Route::resource('producto', 'AdjuntoProductoController', ['only' => ['index','update', 'destroy']]);
-	Route::resource('proyecto', 'AdjuntoProyectoController', ['only' => ['index', 'store', 'destroy']]);
+	Route::resource('proyecto', 'AdjuntoProyectoController', ['only' => ['index', 'store', 'update', 'destroy']]);
 });
 Route::resource('adjunto', 'AdjuntoController', ['only' => ['index']]);
 

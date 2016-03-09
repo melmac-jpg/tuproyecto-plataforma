@@ -286,7 +286,9 @@ ul.inline-list-grid {
 					}
 
 					&button, &.button {
-						color: $sky-blue;
+						// color: $sky-blue;
+						color: $white;
+						background-color: $sky-blue;
 					}
 				}
 			}

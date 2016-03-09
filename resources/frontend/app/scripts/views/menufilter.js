@@ -18,6 +18,7 @@ app || (app = {});
         templateSearch: _.template( ($('#search-sidemenu-filter-tpl').html() || '') ),
         templatePrograms: _.template( ($('#programs-sidemenu-filter-tpl').html() || '') ),
         templateProjects: _.template( ($('#project-sidemenu-filter-tpl').html() || '') ),
+        templateGroups: _.template( ($('#group-sidemenu-filter-tpl').html() || '') ),
         events: {
            //
         },
@@ -80,6 +81,9 @@ app || (app = {});
                 },
                 'proyecto': function () {
                     _this.switchAction('proyecto');
+                },
+                'grupo': function () {
+                    _this.switchAction('grupo');
                 },
         		'default' : function() {
                     //
@@ -166,6 +170,17 @@ app || (app = {});
 
                     _.extend(attributes, _this.parameters.dataFilter);
                     _this.$el.html( _this.templateProjects(attributes) );
+                },
+                'grupo' : function() {
+                    var attributes = {
+                        type : '',
+                        category: '',
+                        grade: '',
+                        dataFilter: ''
+                    };
+
+                    _.extend(attributes, _this.parameters.dataFilter);
+                    _this.$el.html( _this.templateGroups(attributes) );
                 },
                 'default' : function() {
                     //

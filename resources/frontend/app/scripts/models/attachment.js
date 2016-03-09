@@ -17,7 +17,8 @@ app || (app = {});
         idAttribute: 'codigo_adjunto',
         defaults: {
             'codigo_adjunto': null,
-            'direccion_adjunto': ''
+            'direccion_adjunto': '',
+            'owner': false
         },
 
         /**
