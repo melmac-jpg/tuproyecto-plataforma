@@ -42,8 +42,8 @@ app || (app = {});
                 'interests': {'nameView': 'projectEditInterests', 'nameClassView': 'ProjectEditInterests', 'renderTo': false},
                 'members': {'nameView': 'projectEditMembers', 'nameClassView': 'ProjectEditMembers', 'renderTo': false},
                 'sponsors': {'nameView': 'projectEditSponsors', 'nameClassView': 'ProjectEditSponsors', 'renderTo': false},
-                'summary': {'nameView': 'projectEditSummary', 'nameClassView': 'ProjectEditSummary', 'renderTo': '#project-summary-container .field-editing'},
-                'documents': {'nameView': 'projectEditDocuments', 'nameClassView': 'ProjectEditDocuments', 'renderTo': false}
+                'summary': {'nameView': 'projectEditSummary', 'nameClassView': 'ProjectEditSummary', 'renderTo': '#project-summary-container .field-editing'}
+                // 'documents': {'nameView': 'projectEditDocuments', 'nameClassView': 'ProjectEditDocuments', 'renderTo': false}
 
             };
 
@@ -210,17 +210,17 @@ app || (app = {});
                     _this.renderViewToEdit('sponsors', params);
                 },
 
-                'documents': function () {
-                    var params = {
-                        // el: '#project-documents-container',
-                        // collection: _this.parameters['documents'],
-                        // parameters: { 
-                        //     'codigo_proyecto': _this.parameters['project']
-                        // }
-                    };
+                // 'documents': function () {
+                //     var params = {
+                //         el: '#project-documents-container',
+                //         collection: _this.parameters['documents'],
+                //         parameters: { 
+                //             'codigo_proyecto': _this.parameters['project']
+                //         }
+                //     };
 
-                    _this.renderViewToEdit('documents', params);
-                },
+                //     _this.renderViewToEdit('documents', params);
+                // },
 
                 'default' : function() {
                     // 
