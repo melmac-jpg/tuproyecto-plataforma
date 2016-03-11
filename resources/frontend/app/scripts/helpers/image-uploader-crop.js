@@ -23,42 +23,49 @@
     var splice = Array.prototype.splice; // save ref to original slice()
 
     var defaults = {
-            formCrop: null,
-            imgCrop: null,
-            previewImg: null,
-            uploaderImg: null,
-            templateImgUploader: '',
-            configImg: {
-                maxWidthImg : 0, // 646 * 2
-                maxHeightImg : 0, // 374 * 2
-                minWidthImg : 0,
-                minHeightImg : 0
-            },
-            uploadding: {
-                inputName: 'file',
-                endpoint: ''
-            },
-            cropping: {
-                endpoint: '',
-                params: {}
-            },
-            extraDropzones: [$('.image-area-drop'), $('#image-crop-product')],
-            // Events handlers
-            callbacks: {
-                onCropping: function (jcrop_img) {},
-                onCropComplete: function (resp, jqXHR) {},
-                onCropError: function (jqXHR, error) {},
-                onLoadImg: function ($uploaderImg) {},
-                onCompleteLoad: function ($uploaderImg, id, name, res) {}
-            }
-            // onChangeImg: function () {}
-        };
+        formCrop: null,
+        imgCrop: null,
+        previewImg: null,
+        uploaderImg: null,
+        templateImgUploader: '',
+        configImg: {
+            maxWidthImg : 0, // 646 * 2
+            maxHeightImg : 0, // 374 * 2
+            minWidthImg : 0,
+            minHeightImg : 0,
+            allowedExtensions: ['jpeg', 'jpg', 'png'],
+            sizeLimit: 0, // 50 kB = 50 * 1024 bytes,
+            sendOriginal: true, //send images original in true
+            defaultQuality: 100 //quality of the image, range( 1 - 100 )
+        },
+        uploadding: {
+            inputName: 'file',
+            endpoint: '',
+            params: {}
+        },
+        cropping: {
+            endpoint: '',
+            params: {}
+        },
+        extraDropzones: [$('#wrapper-image-crop')],
+        // Events handlers
+        callbacks: {
+            onCropping: function (jcrop_img) {},
+            onCropComplete: function (jcrop_img, resp, jqXHR) {},
+            onCropError: function (jcrop_img, jqXHR, error) {},
+            onLoadImg: function ($uploaderImg, id, name) {},
+            onCompleteLoad: function ($uploaderImg, id, name, res) {}
+        }
+    };
 
-     /**
-     *  Serialize form into json format
-     *  @param { string } name class or id of the html element to embed the loader
-     *  @return { object } form into json
-     */
+    // ==============
+    // helpers method
+    // ==============
+    /**
+    *  Serialize form into json format
+    *  @param { string } name class or id of the html element to embed the loader
+    *  @return { object } form into json
+    */
     function formToJson ( selector ){
 
         var o = {}, a = [];
@@ -86,79 +93,116 @@
     }
 
     /**
+    * Set select on image crop
+    * @param Number imgWidth
+    * @param Number imgHeight
+    */
+    function setSquare (imgWidth, imgHeight) {
+        var minDim = Math.min(imgWidth, imgHeight);
+
+        if( imgWidth == imgHeight ){
+            return [imgWidth, imgHeight];
+        }
+
+        return [minDim, minDim];
+    }
+
+    // check out if exits jQuery plugin fineuploader
+    function exitsUploaderPlugin () {
+
+        if( ({}).hasOwnProperty.call($.fn, 'fineUploader') ){
+            return true;
+        }else {
+            return false;
+        }
+    }
+
+    // check out if exits jQuery plugin jcrop
+    function exitsCropPlugin () {
+
+        if( ({}).hasOwnProperty.call($.fn, 'Jcrop') ){
+            return true;
+        }else {
+            return false;
+        }
+    }
+
+    /**
     * privates methods
     */
-    var helpers = {
+    var methods = {
         reassignActions: function() {
-            this.settings.uploaderImg.on('complete', this.onCompleteLoadImg.bind(this));
+            this.settings.uploaderImg.off('complete');
+            this.settings.uploaderImg.on('complete', methods.onCompleteLoadImg.bind(this));
             this.settings.formCrop.off('submit');
-            this.settings.formCrop.on('submit', this.submitCropImage.bind(this));
-        },
-
-        /**
-        * Set select on image crop
-        * @param Number imgWidth
-        * @param Number imgHeight
-        */
-        setSquare: function (imgWidth, imgHeight) {
-            var minDim = Math.min(imgWidth, imgHeight);
-
-            if( imgWidth == imgHeight ){
-                return [imgWidth, imgHeight];
-            }
-
-            return [minDim, minDim];
-        },
-
-        // check out if exits jQuery plugin fineuploader
-        exitsUploaderPlugin: function () {
-
-            if( ({}).hasOwnProperty.call($.fn, 'fineUploader') ){
-                return true;
-            }else {
-                return false;
-            }
-        },
-
-        // check out if exits jQuery plugin jcrop
-        exitsCropPlugin: function () {
-
-            if( ({}).hasOwnProperty.call($.fn, 'Jcrop') ){
-                return true;
-            }else {
-                return false;
-            }
+            this.settings.formCrop.on('submit', methods.submitCropImage.bind(this));
         },
 
         /**
         * set image
         * @param urlImage
         */
-        setImage: function (urlImage) {
+        setImage: function (urlImage, callback) {
+            urlImage || (urlImage = '');
 
             var _this = this;
 
             if( this.settings.imgCrop.data('Jcrop') !== undefined ){
-                // settings image crop
-                this.jcrop_img.setImage(urlImage, function () {
-
-                    var dimImg = this.getBounds();
-
-                    helpers.changeOptsCrop.call(_this, {
-                        imgSet: urlImage,
-                        minWidth: _this.settings.configImg.minWidthImg,
-                        minHeight: _this.settings.configImg.minHeightImg,
-                        imgWidth: dimImg[0],
-                        imgHeight: dimImg[1]
-                    });
-
-                    // Add values to the crop form
-                    _this.settings.formCrop.find('input#crop_type').val( 'url' );
-                    _this.settings.formCrop.find('input#file_name').val( urlImage );
-                    _this.settings.formCrop.find('input#file_type').val( urlImage.split('.').slice(-1) );
-
+                // resize crop element
+                this.jcrop_img = this.settings.imgCrop.data('Jcrop');
+                this.jcrop_img.setOptions({
+                    onSelect: methods.setCoords.bind(this),
+                    onChange: methods.setCoords.bind(this),
+                    boxWidth: $(this.settings.imgCrop.parent()[0]).width(), //$('#image-crop-product').width()
+                    boxHeight: 0
                 });
+
+                // settings image crop
+                // this.jcrop_img.setImage(urlImage, function () {
+
+                //     var dimImg = this.getBounds();
+
+                //     methods.changeOptsCrop.call(_this, {
+                //         imgSet: urlImage,
+                //         minWidth: _this.settings.configImg.minWidthImg,
+                //         minHeight: _this.settings.configImg.minHeightImg,
+                //         imgWidth: dimImg[0],
+                //         imgHeight: dimImg[1]
+                //     });
+
+                //     // Add values to the crop form
+                //     _this.settings.formCrop.find('input#crop_type').val( 'url' );
+                //     _this.settings.formCrop.find('input#file_name').val( urlImage );
+                //     _this.settings.formCrop.find('input#file_type').val( urlImage.split('.').slice(-1) );
+                // });
+
+            }else {
+                // create crop if does not exist
+                methods.renderImageCrop.call(this, this.settings.imgCrop, function () {
+                    // settings image crop
+                    this.jcrop_img.setImage(urlImage, function () {
+
+                        var dimImg = this.getBounds();
+
+                        methods.changeOptsCrop.call(_this, {
+                            imgSet: urlImage,
+                            minWidth: _this.settings.configImg.minWidthImg,
+                            minHeight: _this.settings.configImg.minHeightImg,
+                            imgWidth: dimImg[0],
+                            imgHeight: dimImg[1]
+                        });
+
+                        // Add values to the crop form
+                        _this.settings.formCrop.find('input#crop_type').val( 'url' );
+                        _this.settings.formCrop.find('input#file_name').val( urlImage );
+                        _this.settings.formCrop.find('input#file_type').val( urlImage.split('.').slice(-1) );
+                    });
+                }.bind(this));
             }
+
+            // call callback
+            if( $.isFunction(callback) )
+                callback.call();
         },
 
         /**
@@ -166,7 +210,7 @@
         */
         renderUploaderImg: function ($uploaderImg) {
 
-            if( !helpers.exitsUploaderPlugin() )
+            if( !exitsUploaderPlugin() )
                 return false;
 
             var _this = this;
@@ -190,24 +234,24 @@
                 autoUpload: true,
                 multiple: false,
                 validation: {
-                    // image: {
-                    //     // minWidth: _this.configImgProduct.minWidthImg,
-                    //     // minHeight: _this.configImgProduct.minHeightImg,
-                    //     maxWidth: _this.configImgProduct.maxWidthImg,
-                    //     maxHeight: _this.configImgProduct.maxHeightImg
-                    // },
-                    allowedExtensions: ['jpeg', 'jpg', 'png'],
+                    image: {
+                        minWidth: this.settings.configImg.minWidthImg || defaults.configImg.minWidthImg,
+                        minHeight: this.settings.configImg.minHeightImg || defaults.configImg.minHeightImg,
+                        maxWidth: this.settings.configImg.maxWidthImg || defaults.configImg.maxWidthImg,
+                        maxHeight: this.settings.configImg.maxHeightImg || defaults.configImg.maxHeightImg
+                    },
+                    allowedExtensions: this.settings.configImg.allowedExtensions || defaults.configImg.allowedExtensions,
+                    sizeLimit: this.settings.configImg.sizeLimit || defaults.configImg.sizeLimit,
                     itemLimit: 0
-                    // sizeLimit: 51200 // 50 kB = 50 * 1024 bytes
                 },
                 scaling: {
-                    sendOriginal: true, //send images original in true
-                    defaultQuality: 100 //quality of the image, range( 1 - 100 )
+                    sendOriginal: this.settings.configImg.sendOriginal || defaults.configImg.sendOriginal,
+                    defaultQuality: this.settings.configImg.defaultQuality || defaults.configImg.defaultQuality
                 },
                 // Events handlers
                 callbacks: {
-                    onUpload: helpers.onLoadImg.bind(this)
-                    // onComplete: _this.onCompleteLoadImg
+                    onUpload: methods.onLoadImg.bind(this)
+                    // onComplete: methods.onCompleteLoadImg.bind(this)
                 },
                 dragAndDrop: {
                     extraDropzones: this.settings.extraDropzones
@@ -220,15 +264,15 @@
         */
         renderImageCrop: function ($imgCrop, callback) {
 
-            if( !helpers.exitsCropPlugin() )
+            if( !exitsCropPlugin() )
                 return false;
 
             //images crop
             var _this = this;
 
             $imgCrop.Jcrop({
-                onSelect: helpers.setCoords.bind(this),
-                onChange: helpers.setCoords.bind(this),
+                onSelect: methods.setCoords.bind(this),
+                onChange: methods.setCoords.bind(this),
                 onRelease: function () {
                 },
                 // minSize: [this.settings.configImg.minWidthImg, this.settings.configImg.minHeightImg],
@@ -237,7 +281,7 @@
                 bgOpacity: .4,
                 setSelect: [ 0, 0, this.settings.configImg.minWidthImg, this.settings.configImg.minHeightImg ],
                 aspectRatio:  this.settings.configImg.minWidthImg / this.settings.configImg.minHeightImg,
-                boxWidth: $('#image-crop-product').width(),
+                boxWidth: $(this.settings.imgCrop.parent()[0]).width(), //$('#image-crop-product').width(),
                 boxHeight: 0,
                 allowSelect: false,
                 allowResize: true
@@ -247,7 +291,7 @@
 
                 var dimDefault = _this.jcrop_img.getBounds();
 
-                helpers.changeOptsCrop.call(_this, {
+                methods.changeOptsCrop.call(_this, {
                     imgSet: _this.settings.imgCrop.attr('src'),
                     minWidth: _this.settings.configImg.minWidthImg,
                     minHeight: _this.settings.configImg.minHeightImg,
@@ -255,7 +299,7 @@
                     imgHeight: dimDefault[1]
                 });
 
-                if (typeof(callback) === 'function')
+                if (typeof callback == 'function')
                     callback.call();
             });
         },
@@ -266,6 +310,7 @@
         * @param Number imgHeight
         */
         changeOptsCrop: function (options, callback) {
+
             var settings = {
                 imgSet: '',
                 minWidth: 0,
@@ -280,7 +325,7 @@
             $.extend(settings, options);
 
             // set properties
-            settings.dimSelect = helpers.setSquare.call(null, settings.imgWidth, settings.imgHeight);
+            settings.dimSelect = setSquare(settings.imgWidth, settings.imgHeight);
             settings.ix = (settings.imgWidth - settings.dimSelect[0])/2;
 
             // refresh options crop
@@ -311,13 +356,14 @@
 
             $.extend(data, this.settings.cropping.params);
 
+            // emit callback
             if( $.isFunction(this.settings.callbacks['onCropping']) )
                 this.settings.callbacks['onCropping'].call(this, this.jcrop_img);
 
             this.settings.formCrop.find(':submit').addClass('disabled');
 
-            $.post(this.settings.cropping.endpoint, data, helpers.onSuccessCrop.bind(this))
-             .fail(helpers.onErrorCrop.bind(this));
+            $.post(this.settings.cropping.endpoint, data, methods.onSuccessCrop.bind(this))
+             .fail(methods.onErrorCrop.bind(this));
         },
 
         // --------------
@@ -331,12 +377,11 @@
 
             var ratioLesser = this.settings.configImg.minHeightImg / this.settings.configImg.minWidthImg;
             var dimImg = this.jcrop_img !== null ? this.jcrop_img.getBounds() : false,
-                rx = $('#preview-img-product').width() / coords.w,
-                ry = (ratioLesser * $('#preview-img-product').width()) / coords.h;
-
+                rx = $(this.settings.previewImg.parent()[0]).width() / coords.w, //$('#preview-img-product').width() / coords.w,
+                ry = (ratioLesser * $(this.settings.previewImg.parent()[0]).width()) / coords.h; //(ratioLesser * $('#preview-img-product').width()) / coords.h;
 
             // set content height of content preview
-            $('#preview-img-product').height( ratioLesser * $('#preview-img-product').width() );
+            $(this.settings.previewImg.parent()[0]).height( ratioLesser * $(this.settings.previewImg.parent()[0]).width() );
 
             this.settings.formCrop.find('input.crop-x').val( coords.x );
             this.settings.formCrop.find('input.crop-y').val( coords.y );
@@ -362,19 +407,19 @@
         * @param String name
         */
         onLoadImg: function (id, name) {
+
             var $areaDrop = this.settings.uploaderImg.fineUploader('getDropTarget', id);
 
             if( $areaDrop !== undefined && $areaDrop.length ){
                 if( $areaDrop.hasClass('image-area-drop') ){
 
-                    helpers.reassignActions.call(this);
-                    // this.$('.change-image-gallery:eq(0)').trigger('click');
-                    // this.$modalImageCrop.foundation('reveal', 'open');
+                    methods.reassignActions.call(this);
+                    methods.setImage.call(this);
                 }
             }
 
             if( $.isFunction(this.settings.callbacks['onLoadImg']) )
-                this.settings.callbacks['onLoadImg'].call(this, this.settings.uploaderImg);
+                this.settings.callbacks['onLoadImg'].call(this, this.settings.uploaderImg, id, name);
         },
 
         /**
@@ -388,6 +433,9 @@
 
             var _this = this;
 
+            if( !res.success )
+                return;
+
             // settings image crop
             if( this.settings.imgCrop.data('Jcrop') !== undefined ) {
 
@@ -395,39 +443,39 @@
 
                     var dimImg = [res.file_width, res.file_height];
 
-                    helpers.changeOptsCrop.call(this, {
+                    methods.changeOptsCrop.call(this, {
                         imgSet: res.file_path,
-                        minWidth: this.configImgProduct.minWidthImg,
-                        minHeight: this.configImgProduct.minHeightImg,
+                        minWidth: this.settings.configImg.minWidthImg,
+                        minHeight: this.settings.configImg.minHeightImg,
                         imgWidth: res.file_width,
                         imgHeight: res.file_height
 
                     }, function () {
-                        // window.Misc.removeSpinner({
-                        //     'wrap': this.$modalImageCrop,
-                        //     'direct': false
-                        // });
-                    });
+                        // emit callback
+                        if( $.isFunction(this.settings.callbacks['onCompleteLoad']) )
+                            this.settings.callbacks['onCompleteLoad'].call(this, this.settings.uploaderImg, id, name, res);
+                    }.bind(this));
+
                 }.bind(this));
 
             }else {
 
                 this.settings.imgCrop.attr('src', res.file_path);
 
-                helpers.renderImageCrop.call(this, this.settings.imgCrop, function () {
+                methods.renderImageCrop.call(this, this.settings.imgCrop, function () {
 
-                    helpers.changeOptsCrop.call(this, {
+                    methods.changeOptsCrop.call(this, {
                         imgSet: res.file_path,
-                        minWidth: this.configImgProduct.minWidthImg,
-                        minHeight: this.configImgProduct.minHeightImg,
+                        minWidth: this.settings.configImg.minWidthImg,
+                        minHeight: this.settings.configImg.minHeightImg,
                         imgWidth: res.file_width,
                         imgHeight: res.file_height
-                    });
+                    }, function () {
+                        // emit callback
+                        if( $.isFunction(this.settings.callbacks['onCompleteLoad']) )
+                            this.settings.callbacks['onCompleteLoad'].call(this, this.settings.uploaderImg, id, name, res);
+                    }.bind(this));
 
-                    // window.Misc.removeSpinner({
-                    //     'wrap': this.$modalImageCrop,
-                    //     'direct': false
-                    // });
                 }.bind(this));
             }
 
@@ -435,9 +483,6 @@
             this.settings.formCrop.find('input#crop_type').val( 'name' );
             this.settings.formCrop.find('input#file_name').val( res.file_name );
             this.settings.formCrop.find('input#file_type').val( res.file_type );
-
-            if( $.isFunction(this.settings.callbacks['onCompleteLoad']) )
-                this.settings.callbacks['onCompleteLoad'].call(this, this.settings.uploaderImg, id, name, res);
         },
 
         /**
@@ -485,9 +530,8 @@
         this.element = element;
         this.$element = $(element);
 
-
         // initialize plugin
-        if( ({}).hasOwnProperty.call(this, 'init') )
+        if( $.isFunction(plugin.init) )
             plugin.init(element, options);
     }
 
@@ -507,8 +551,12 @@
             // check out if already was assigned the jcrop library
             if( this.settings.imgCrop && this.settings.imgCrop.data('Jcrop') !== undefined ){
                 this.jcrop_img = this.settings.imgCrop.data('Jcrop');
-                // this.jcrop_img.destroy();
+                this.jcrop_img.destroy();
             }
+
+            // Init image uploader and actions
+            methods.reassignActions.call(this);
+            methods.renderUploaderImg.call(this, this.settings.uploaderImg);
         },
 
         /**
@@ -516,26 +564,62 @@
         * Api methods
         * -----------
         */
-        changeImg : function(urlImage) {
 
+        /**
+        * change Image
+        * @param String urlImage
+        * @param Function callback
+        */
+        changeImage : function(urlImage, callback) {
 
-            if( $.isFunction(this.settings.onChangeImg) ) this.settings.onChangeImg.call();
+            methods.reassignActions.call(this);
+            methods.setImage.call(this, urlImage, callback);
+        },
+
+        /**
+        * get image crop element
+        */
+        getImgCrop: function () {
+            return this.settings.imgCrop;
+        },
+
+        /**
+        * get form crop element
+        */
+        getFormCrop: function () {
+            return this.settings.formCrop;
+        },
+
+        /**
+        * get uploader image element
+        */
+        getUploaderImg: function () {
+            return this.settings.uploaderImg;
+        },
+
+        /**
+        * get image preview element
+        */
+        getPreviewImg: function () {
+            return this.settings.previewImg
         }
     };
 
     $.fn.imageUploaderCrop = function(optsOrCmd) {
         var self = this, selfArgs = arguments, retVals = [];
 
-        if ( $(this).data('imageUploaderCrop') !== undefined && ({}).hasOwnProperty.call($(this).data('imageUploaderCrop'), optsOrCmd)  ) {
+        if ( $(this).data('imageUploaderCrop') !== undefined && $.isFunction($(this).data('imageUploaderCrop')[optsOrCmd]) ) {
 
-            return $(this).data('imageUploaderCrop')[optsOrCmd]( slice.call(selfArgs, 1) );
+            var plug = $(this).data('imageUploaderCrop');
+            return plug[optsOrCmd].apply(plug, slice.call(selfArgs, 1));
 
         } else if (typeof optsOrCmd === 'object' || !optsOrCmd) {
 
-            return this.each(function() {
+            return this.each(function(index, el) {
                 if (undefined == $(this).data('imageUploaderCrop')) {
 
                     var plugin = new $.imageUploaderCrop(this, optsOrCmd);
+
                     $(this).data('imageUploaderCrop', plugin);
                 }
             });

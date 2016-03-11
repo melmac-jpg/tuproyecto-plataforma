@@ -13,6 +13,7 @@ app || (app = {});
 
         el: '#project-content',
         template: _.template( ($('#project-detail-tpl').html() || '') ),
+        templateMainImg: _.template( ($('#main-image-project-tpl').html() || '') ),
         templateTopDetail: _.template( ($('#info-basic-project-tpl').html() || '') ),
         templateLocation: _.template( ($('#info-location-project-tpl').html() || '') ),
         templateTag: _.template( ($('#info-tag-project-tpl').html() || '') ),
@@ -27,7 +28,8 @@ app || (app = {});
             'click .get-program-project': 'onGetProgram',
             'click .link-edit-project': 'onShowEditProject',
             'click .get-basic-project': 'onGetBasic',
-            'click .get-documents-project': 'onGetDocument'
+            'click .get-documents-project': 'onGetDocument',
+            'click #change-image-project': 'onChangeImage'
         },
         parameters: {
             tab: 'basico'
@@ -38,14 +40,14 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
+
             // extends parameters
             if( opts.parameters !== undefined && _.isObject(opts.parameters) )
                 _.extend(this.parameters, opts.parameters);
 
-
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
-
             //Init Attribute
+            this.$modalImageCrop = $('#modal-image-project');
             this.likeList = new app.LikeList();
             this.marketPlaceList = new app.MarketPlaceList();
             this.callList = new app.CallList();
@@ -53,6 +55,12 @@ app || (app = {});
             this.interestsList = new app.ProjectInterestsList();
             this.projectTeamList = new app.ProjectTeamList();
             this.projectSponsorList = new app.ProjectSponsorList();
+            this.configAlert = {
+                'wrapper': '#main-wrap',
+                'closeTime': 6000,
+                'speedOpen': 500,
+                'speedClose': 500
+            };
 
             this.$modalBase = $('#modal-base-tp');
 
@@ -70,6 +78,7 @@ app || (app = {});
 
             // Events Listener
             this.listenTo( this.model, 'change:id_proyecto' , this.render );
+            this.listenTo( this.model, 'change:imagen_proyecto' , this.renderMainImage );
             this.listenTo( this.model, 'change:nombre_proyecto', this.renderInfoBasic );
             this.listenTo( this.model, 'change:codigo_ciudad change:codigo_categoria_proyecto', this.renderInfoLocation );
             this.listenTo( this.model, 'change:tags', this.renderInfoTag );
@@ -106,12 +115,12 @@ app || (app = {});
                 // Overwrite id attribute of the model
                 this.model.idAttribute = 'codigo_proyecto';
                 this.model.set( {'codigo_proyecto': this.model.get('codigo_proyecto')}, {'silent':true} );
-                
+
                 // reference to views
                 this.referenceViews();
                 this.renderInfoBasic();
                 this.renderInfovideo();
-            } 
+            }
         },
 
         /**
@@ -125,6 +134,9 @@ app || (app = {});
         * Fires before of run render function
         */
         afterRender: function () {
+
+            // call image uploader crop
+            this.setImgUploaderCrop();
 
             this.ready();
         },
@@ -146,13 +158,12 @@ app || (app = {});
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
                 $(document).foundation('tab', 'reflow');
-            } 
+            }
 
             // reload plugins
             if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
                 window.initComponent.spinnerTrigger();
             }
-
         },
 
         /**
@@ -189,7 +200,7 @@ app || (app = {});
                 el: this.$wrapperDocuments,
                 model: this.model,
                 parameters: {
-                    // 
+                    //
                 }
             });
 
@@ -202,7 +213,7 @@ app || (app = {});
                             'project': this.model.get('id_proyecto'),
                             'srcparams-user': this.model.get('codigo_usuario')
                         }
-                   } 
+                   }
             } );
 
             this.discussionProjectListView = new app.DiscussionProjectListView( {
@@ -258,6 +269,184 @@ app || (app = {});
 
         },
 
+        /**
+        * set image uploader crop
+        */
+        setImgUploaderCrop: function () {
+
+            var _this = this;
+
+            this.$el.imageUploaderCrop({
+                formCrop: $('#form-project-crop'),
+                imgCrop: $('#image-project-tocrop'),
+                previewImg: $('#project-preview-tocrop'),
+                uploaderImg: $('#uploader-image-project'),
+                templateImgUploader: 'qq-img-project-template',
+                configImg: {
+                    maxWidthImg : 770 * 4,
+                    maxHeightImg : 460 * 4,
+                    minWidthImg : 770,
+                    minHeightImg : 460
+                },
+                uploadding: {
+                    inputName: 'file',
+                    endpoint: document.url + Route.route('file.temp'),
+                    customHeaders: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
+                    },
+                    params: {
+                        '_token': $('meta[name="csrf-token"]').attr('content')
+                    }
+                },
+                cropping: {
+                    endpoint: document.url + Route.route('file.crop'),
+                    params: {}
+                },
+                extraDropzones: [this.$('#project-main-image'), $('#image-crop-project')],
+                // Events handlers
+                callbacks: {
+                    onLoadImg: function ($uploaderImg, id, name) {
+
+                        var $areaDrop = $uploaderImg.fineUploader('getDropTarget', id);
+
+                        if( $areaDrop !== undefined && $areaDrop.length ){
+                            if( $areaDrop.hasClass('image-area-drop') ){
+
+                                _this.$modalImageCrop.foundation('reveal', 'open');
+                            }
+                        }
+
+                        window.Misc.setSpinner( _this.$modalImageCrop.find('.content-modal') );
+                    },
+                    onCompleteLoad: function ($uploaderImg, id, name, res) {
+                        $uploaderImg.find('.qq-uploader').css( {'border': 'none'} );
+
+                        window.Misc.removeSpinner({
+                            'wrap': _this.$modalImageCrop,
+                            'direct': false
+                        });
+                    },
+                    onCropping: function (jcrop_img) {
+                        window.Misc.setSpinner( _this.$modalImageCrop.find('.content-modal') );
+                    },
+                    onCropComplete: function (jcrop_img, resp, jqXHR) {
+                        // response success or error
+                        var confCrop = {},
+                            type = resp.success ? 'success' : 'alert',
+                            text = resp.success ?
+                                (resp.message !== undefined ? resp.message : '')
+                                : resp.errors;
+
+                        if( _.isObject( resp.errors ) ){
+
+                            var listError = '<ul>';
+
+                            $.each(resp.errors, function(field, item) {
+                                 listError += '<li>'+ item[0] +'</li>';
+                            });
+                            listError += '</ul>';
+
+                            text = listError;
+                        }
+
+                        var conf = {
+                            wrapper: _this.$modalImageCrop.find('.content-modal'),
+                            text: text,
+                            type: type
+                        };
+                        confCrop = $.extend({}, _this.configAlert, conf);
+
+                        if( resp.success !== undefined ) {
+                            if( resp.success ){
+
+                                _this.model.save({'imagen_proyecto': resp.file_path}, {
+                                    patch: true,
+                                    wait: true,
+                                    success: function (model, resp, opts) {
+                                        // body...
+                                    }
+                                });
+
+                                _this.$modalImageCrop.foundation('reveal', 'close');
+                            }else{
+                                window.Misc.showAlertBox( confCrop );
+                            }
+                        }
+
+                        window.Misc.removeSpinner({
+                            'wrap': _this.$modalImageCrop,
+                            'direct': false
+                        });
+                    },
+                    onCropError: function (jcrop_img, jqXHR, error) {
+                        var confCrop = {},
+                            conf = {
+                                wrapper: _this.$modalImageCrop.find('.content-modal'),
+                                text: 'La imagen no puede ser ajustada.',
+                                type: 'alert',
+                                close: true
+                            };
+
+                        confCrop = $.extend({}, _this.configAlert, conf);
+
+                        window.Misc.removeSpinner({
+                            'wrap': _this.$modalImageCrop,
+                            'direct': false
+                        });
+                        window.Misc.showAlertBox( confCrop );
+                    }
+                }
+            });
+        },
+
+        /**
+        * change project image main
+        */
+        onChangeImage: function (e) {
+            e.preventDefault();
+
+            this.$modalImageCrop.on('opened', this.openModalImg);
+            $(document).on('closed.fndtn.reveal', this.$modalImageCrop, this.closeModalImg);
+
+            this.$modalImageCrop.foundation('reveal', 'open');
+        },
+
+        /**
+        * handler event with avatar modal is opened
+        */
+        openModalImg: function (e) {
+
+            var _this = this;
+
+            if( this.$el.data('imageUploaderCrop') !== undefined )
+                this.$el.imageUploaderCrop('changeImage', this.model.get('imagen_proyecto'));
+        },
+
+        /**
+        * handler event on crop modal is closed
+        */
+        closeModalImg: function (e) {
+
+            if(e.namespace != 'fndtn.reveal') return;
+
+            var $imgCrop = this.$el.imageUploaderCrop('getImgCrop');
+
+            // check out if already was assigned the jcrop library
+            if( $imgCrop.data('Jcrop') !== undefined ){
+                var jcrop_img = $imgCrop.data('Jcrop');
+                jcrop_img.destroy();
+            }
+
+            // detach events
+            this.$modalImageCrop.off('opened');
+            $(document).off('closed.fndtn.reveal');
+        },
+
+        /**
+        * switch tab section
+        * @param String tab
+        */
         stuffTab: function ( tab ) {
             var _this = this,
                 stuffTab = {
@@ -352,9 +541,9 @@ app || (app = {});
             if(!this.isDefault){
                 app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_proyecto'), tab: 'convocatorias'}), {trigger: false} );
             }
- 
+
             this.parameters.tab = 'convocatorias';
-            
+
         },
 
         onGetDocument: function (e) {
@@ -374,7 +563,7 @@ app || (app = {});
             e.preventDefault();
 
             var clase = this.model.get('codigo_clase_emprendimiento');
-           
+
              switch (clase) {
                 case window._tp.getClassEntrepreneurship['idea']:
                     //Init Attributes Idea
@@ -385,14 +574,14 @@ app || (app = {});
                 break;
                 case window._tp.getClassEntrepreneurship['entrepreneurship']:
                      //Init Attributes Entrepreneurship
-                    this.projectEditView = app.AppRouter.projectEditView;          
+                    this.projectEditView = app.AppRouter.projectEditView;
 
                     this.projectEditView.model.set(this.model.toJSON(), {silent:true});
                     this.projectEditView.render();
                 break;
                 case window._tp.getClassEntrepreneurship['group']:
                      //Init Attributes Group;
-                    this.groupEditView = app.AppRouter.groupEditView;          
+                    this.groupEditView = app.AppRouter.groupEditView;
 
                     this.groupEditView.model.set(this.model.toJSON(), {silent:true});
                     this.groupEditView.render();
@@ -421,7 +610,7 @@ app || (app = {});
             window.Misc.removeSpinner({
                 'wrap': this.$el,
                 'direct': true
-            }); 
+            });
         },
 
         /**
@@ -440,6 +629,15 @@ app || (app = {});
             this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
 
             this.$modalBase.foundation('reveal','open');
+        },
+
+        /**
+        * render main image
+        */
+        renderMainImage: function (model, value, opts) {
+
+            this.$('#project-main-image').html( this.templateMainImg(this.model.toJSON()) );
+            this.ready();
         },
 
         /**
@@ -473,7 +671,7 @@ app || (app = {});
         * render info video
         */
         renderInfovideo: function (model, value, opts) {
-            
+
             this.$('#project-video-container').html( this.templateVideo(this.model.toJSON()) );
             this.ready();
         },

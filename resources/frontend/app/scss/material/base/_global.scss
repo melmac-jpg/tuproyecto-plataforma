@@ -1043,21 +1043,42 @@ ul.list-user-likes {
 }
 
 // Styles for crop preview product
-.crop-preview-img-product {
+.crop-preview-img-product, .crop-preview-img {
 	position: relative;
 	width: 100%;
 	height: auto;
 	min-height: 150px;
 	overflow: hidden;
 	margin: {
-		top: rem-calc(15);
 		left: auto;
 		right: auto;
+	}
+}
+.crop-preview-img-product {
+	margin: {
+		top: rem-calc(15);
 	}
 }
 
 // Styles for profile photo edit
 // ----------------------------
+.wrapper-image-edit {
+  overflow: hidden;
+  position: relative;
+
+  &:hover, &:focus, &.qq-upload-drop-area-active {
+    .edit-photo, .change-photo {
+      display: block;
+      visibility: visible;
+    }
+  }
+
+  > img {
+    width: 100%;
+    height: auto;
+  }
+}
+
 .edit-photo, .change-photo{
 	text-transform: none;
 
