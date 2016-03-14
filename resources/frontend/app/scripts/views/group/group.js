@@ -45,11 +45,10 @@ app || (app = {});
 
             //Init Attribute
             this.likeList = new app.LikeList();
-            // this.callList = new app.CallList();
+
             this.discussionProjectList = new app.DiscussionProjectList();
             this.interestsList = new app.ProjectInterestsList();
-            // this.projectTeamList = new app.ProjectTeamList();
-            // this.projectSponsorList = new app.ProjectSponsorList();
+            this.projectTeamList = new app.ProjectTeamList();
 
             this.$modalBase = $('#modal-base-tp');
 
@@ -80,6 +79,7 @@ app || (app = {});
             // Events Listener custome
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
+            $( window ).off("scroll");
         },
 
         /*
@@ -95,6 +95,9 @@ app || (app = {});
             this.$likeLink = this.$('.data-post-share.TPlikelink');
             this.$countLikes = this.$('.data-count-likes');
             this.$buttonsActions = this.$('#buttons-project-privacy-action');
+            this.$buttonsJoinActions = this.$('#buttons-group-join-action');
+            this.$wrapperTeamGroup = this.$('#group-members');
+
 
             // overwrite model id attribute
             if( this.model.changed.id_proyecto !== undefined ) {
@@ -108,7 +111,7 @@ app || (app = {});
                 this.renderInfoBasic();
                 this.renderInfovideo();
                 this.renderInfoSocials();
-                
+
             } 
         },
 
@@ -158,13 +161,50 @@ app || (app = {});
         */
         referenceViews: function () {
 
+            var _this = this,
+                typeApply = this.model.get('orientacion_clase_espacio'),
+                stuffToDo = {
+                    '1' : function() { 
+                        
+                        _this.groupProjectModel = new app.GroupProjectModel();
+
+                        _this.groupProjectModel.set({'codigo_proyecto': _this.model.get('codigo_proyecto'), 'statejoin' : _this.model.get('statejoin') }); 
+
+                        // Instance of Buttons Actions Join Group
+                        _this.buttonsJoinGroup = new app.GroupButtonActionsView({
+                            el: _this.$buttonsJoinActions,
+                            model: _this.groupProjectModel,
+                            parameters: {
+                                'codigo_proyecto': _this.model.get('codigo_proyecto'),
+                                'statejoin': _this.model.get('statejoin'),
+                                'url_proyecto': _this.model.get('url_proyecto'),
+                                'orientacion_clase_espacio': _this.model.get('orientacion_clase_espacio'),
+                                'nombre_categoria_clase_espacio':  _this.model.get('nombre_categoria_clase_espacio'),
+                                'wrapperTeamGroup': _this.$wrapperTeamGroup,
+                                'projectTeamList': _this.projectTeamList
+                            }
+                        });
+                    },
+                    '2' : function() {
+                       // 
+                    },
+
+                    'default' : function() {
+                    }
+                };
+
+            if (stuffToDo[typeApply]) {
+                stuffToDo[typeApply]();
+            } else {
+                stuffToDo['default'](); 
+            }
+
             // Instance edit project view
             this.editGroup = new app.EditGroup({
                 el: this.$el,
                 model: this.model,
                 parameters: {
                     'interests': this.interestsList,
-                    // 'members': this.projectTeamList,
                     'project': this.model.get('id_proyecto')
                 }
             });
@@ -172,15 +212,14 @@ app || (app = {});
             if( this.editGroup )
                 this.editGroup.render();
 
-            // Instance of Buttons Actions Project
+            // Instance of Buttons Actions Group
             this.buttonsPrivacyProject = new app.ProjectPrivacyActionsView({
                 el: this.$buttonsActions,
                 model: this.model,
                 parameters: {
-                    'type_action': ''
+                    'model': ''
                 }
             });
-
 
             this.discussionProjectListView = new app.DiscussionProjectListView( {
                     collection: this.discussionProjectList,
@@ -196,11 +235,17 @@ app || (app = {});
                 reset: true
             });
 
-            // // Members
-            // this.projectTeamList.fetch({
-            //     data: {codigo_proyecto: this.model.get('codigo_proyecto')},
-            //     reset: true
-            // });
+            
+            this.groupTeamListView = new app.GroupTeamListView( {
+                    el: this.$wrapperTeamGroup,
+                    collection: this.projectTeamList,
+                    parameters: {
+                        dataFilter: {
+                            type: 'project',
+                            'codigo_proyecto': this.model.get('codigo_proyecto')
+                        }
+                   } 
+            } );
 
             // to check project tabs
             if( this.parameters.tab.length ){
@@ -259,6 +304,10 @@ app || (app = {});
         },
 
         onGetMembers: function (e) {
+
+            // Render team group list view
+            this.groupTeamListView.render();
+            this.groupTeamListView.trigger('getdata');
 
             // set route
             if(!this.isDefault){
