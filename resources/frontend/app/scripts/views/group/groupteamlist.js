@@ -25,6 +25,9 @@ app || (app = {});
         initialize : function(opts){
             _.bindAll(this, 'onLoadMore');
 
+
+            this.setElement( this.el );
+
             // extends parameters
             if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = $.extend({},this.parameters, opts.parameters);
@@ -38,11 +41,10 @@ app || (app = {});
             this.listenTo( this.collection, 'reset', this.addAll );
             this.listenTo( this.collection, 'request', this.loadSpinner);
             this.listenTo( this.collection, 'sync', this.responseServer);
-            this.on('getdata', this.getFirstData);
+            this.listenTo( this.collection, 'getdata', this.getFirstData);
 
             $( window ).off("scroll");
             $( window ).on("scroll", this.onLoadMore);
-
         },
 
         /*
@@ -103,8 +105,8 @@ app || (app = {});
         */
         loadSpinner: function ( target, xhr, opts ) {
 
-            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
-                this.$spinnerPosts.appendTo( this.$el );
+            if( target instanceof Backbone.Collection ){
+                this.$spinnerPosts.appendTo( this.$postsWrap );
                 window.Misc.setSpinner( this.$spinnerPosts );
             }
         },

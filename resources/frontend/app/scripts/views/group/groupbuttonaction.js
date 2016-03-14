@@ -23,7 +23,7 @@ app || (app = {});
             'wrapperTeamGroup': '',
             'projectTeamList': ''
         },
-        
+
         /**
         * Constructor Method
         */
@@ -40,7 +40,7 @@ app || (app = {});
                 'speedOpen': 500,
                 'speedClose': 500
             };
-       
+
             this.$modalBase = $('#modal-base-tp');
 
             // Events Listener
@@ -62,7 +62,7 @@ app || (app = {});
             attributes.nombre_categoria_clase_espacio = this.parameters['nombre_categoria_clase_espacio'];
 
             this.$el.html( this.template(attributes) );
-            
+
             if( _.has($.fn, 'foundation') ) {
                 $(document).foundation('dropdown', 'reflow');
             }
@@ -125,18 +125,8 @@ app || (app = {});
                             }
                         }
                         if(re.success){
-                            _this.groupTeamListView = new app.GroupTeamListView( {
-                                    el: _this.parameters['wrapperTeamGroup'],
-                                    collection: _this.parameters['projectTeamList'],
-                                    parameters: {
-                                        dataFilter: {
-                                            type: 'project',
-                                            'codigo_proyecto': _this.parameters['codigo_proyecto']
-                                        }
-                                   } 
-                            } );
-                            _this.groupTeamListView.render();
-                            _this.groupTeamListView.trigger('getdata');
+                            if( _this.parameters['projectTeamList'] instanceof Backbone.Collection )
+                                _this.parameters['projectTeamList'].trigger('getdata');
                         }
                     }
                 })(this.configAlert, resp, this)
@@ -155,10 +145,10 @@ app || (app = {});
                     typeApply = _this.parameters['orientacion_clase_espacio'],
                     stuffToDo = {
                         1 : function() {
-                            var data = { 
+                            var data = {
 				                'codigo_proyecto': _this.parameters['codigo_proyecto'],
 				                'statejoin': _this.model.get('statejoin'),
-				                '_token': $('meta[name="csrf-token"]').attr('content') 
+				                '_token': $('meta[name="csrf-token"]').attr('content')
 				            };
 				            _this.model.save( data, {patch: true, wait:true} );
                         },
@@ -199,16 +189,16 @@ app || (app = {});
 
             e.preventDefault();
 
-            var data = { 
+            var data = {
                 'codigo_proyecto': this.parameters['codigo_proyecto'],
-                'statejoin': this.model.get('statejoin'), 
-                'cancel_request': true, 
-                '_token': $('meta[name="csrf-token"]').attr('content') 
+                'statejoin': this.model.get('statejoin'),
+                'cancel_request': true,
+                '_token': $('meta[name="csrf-token"]').attr('content')
             };
 
             this.model.save( data, {patch: true, wait:true} );
         }
-        
+
     });
 
 })(jQuery, this, this.document);

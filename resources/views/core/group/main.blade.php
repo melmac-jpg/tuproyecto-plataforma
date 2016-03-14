@@ -157,15 +157,15 @@
 
 	{{-- Section Detail Group --}}
 	<script type="text/template" id="group-detail-tpl">
-	<div class="panel-info with-title">		
+	<div class="panel-info with-title">
 		<div id="profile-header-content" class="<%- owner ? 'editable' : '' %>">
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="profile-basic-info">
 						<div class="row">
 							<div class="tablet-4 columns">
-								<div id="profile-picture-avatar">
-									<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+								<div id="group-main-image" class="wrapper-image-edit image-area-drop">
+									{{-- Render image template--}}
 								</div>
 							</div>
 							<div class="tablet-8 columns">
@@ -185,7 +185,7 @@
 												{{-- Render info tags --}}
 											</div>
 											</br>
-											<div id="project-like-container">	
+											<div id="project-like-container">
 												<ul class="left social-box-icons">
 													<li>
 														<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
@@ -234,7 +234,7 @@
 				<div class="row">
 					<div class="small-12 columns">
 						<div id="user-submenu-filter">
-							<ul id="user-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>	
+							<ul id="user-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
 								<li class="tab-title  <%- tab=='basico' ? 'active' : '' %>">
 									<a href="#group-basic" title="Vista general" class="get-basic-group" aria-controls="group-basic">Vista general</a>
 								</li>
@@ -255,7 +255,7 @@
 	{{-- content profile --}}
 	<div id="project-profile-content">
 		<div class="row">
-			<div class="small-3 columns">	
+			<div class="small-3 columns">
 				<aside class="data-aside data-aside-left">
 					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? 'editable' : '' %>">
 						<div id="group-video-container" class="editable-item clearfix">
@@ -294,13 +294,13 @@
 					<div class="content <%- tab=='basico' ? 'active' : '' %>" id="group-basic">
 						<div class="row">
 							<div class="small-12 columns">
-								
+
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="group-summary-container" class="editable-item" >
 										{{-- Render info summary--}}
 									</div>
 								</div>
-									
+
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="group-interests-container" class="editable-item">
 										<h5 class="title-panel text-left">
@@ -319,8 +319,8 @@
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="group-description-container" class="editable-item">
 										{{-- Render info description--}}
-									</div> 
-								</div> 
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>
@@ -342,7 +342,7 @@
 							</div>
 						</div>
 					</div>
-	
+
 					{{-- Content group discussion --}}
 					<div class="content <%- tab=='discusiones' ? 'active' : '' %>" id="group-discussion">
 						<div class="row">
@@ -387,6 +387,20 @@
 			{{-- Render profile edit form --}}
 		</div>
 	<% } %>
+	</script>
+
+	{{-- Image main Project template --}}
+	<script type="text/template" id="main-image-group-tpl">
+		<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+		<% if(owner){ %>
+			<button id="change-image-group" class="edit-photo change-photo small">
+				<div class="edit-photo-content">
+					<i class="mdi mdi-camera mdi-24 vcenter"></i>
+					<span>Añadir una Imagen</span>
+					<span class="editing-photo-message">Cambiar Imagen</span>
+				</div>
+			</button>
+		<% } %>
 	</script>
 
 	{{-- Info Basic Group template --}}
@@ -455,11 +469,11 @@
 		<div class="field-editing">
 			{{-- Render template edit form--}}
 		</div>
-	</script>	
-	
+	</script>
+
 	{{-- Info Description Group template--}}
 	<script type="text/template" id="info-description-group-tpl">
-		
+
 		<div class="content-description-project edit-field clearfix" data-edit-template="description">
 			<h5 class="title-panel text-left">
 				<span class="field-text">Descripción General</span>
@@ -518,8 +532,8 @@
 							</li>
 							<li>
 								<% if(owner){ %>
-									<a href="#" title="Borrar" class="remove-member">&#215;</a> 
-								<% } %>	
+									<a href="#" title="Borrar" class="remove-member">&#215;</a>
+								<% } %>
 							</li>
 						</ul>
 					</li>
