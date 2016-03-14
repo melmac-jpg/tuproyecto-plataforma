@@ -200,14 +200,22 @@
 													</li>
 												</ul>
 											</div>
-											<ul class="right no-bullet">
-						 						<% if(owner){ %>
-							 						<li>
-														<a href="#" title="Editar" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc link-edit-project ">Editar
-														</a>
+											</br>
+											<div class="bottom-item-mask right no-bullet">
+												<ul class="right no-bullet">
+							 						<% if(owner){ %>
+								 						<li>
+															<a href="#" title="Editar" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc link-edit-project ">Editar
+															</a>
+														</li>
+													<% } %>
+													<li >
+														<ul id="buttons-group-join-action" class="no-bullet left states-product-browse">
+															{{-- Render buttoms follows --}}
+														</ul>
 													</li>
-												<% } %>
-											</ul>	
+												</ul>
+											</div>
 										</div>
 									</div>
 								</div>
@@ -321,16 +329,12 @@
 					<div class="content <%- tab=='integrantes' ? 'active' : '' %>" id="group-members">
 						<div class="row">
 							<div class="small-12 columns">
-								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+								<div class="panel-info with-title">
 									<div id="project-members-container" class="editable-item">
 										<h5 class="title-panel text-left">
 											<i class="mdi mdi-lightbulb"></i> <span class="field-text">Miembros</span>
-											<button class="edit-field-button right edit-field" data-edit-template="members"><i class="mdi mdi-pencil"></i></button>
 										</h5>
-										<div class="field-editing content-form-editing">
-											{{-- Render template edit form--}}
-										</div>
-										<ul class="list-members-project tablet-block-grid-2">
+										<ul class="list-members-group tablet-block-grid-2">
 											{{-- Render views item of members --}}
 										</ul>
 									</div>
@@ -487,5 +491,99 @@
 		</ul>
 	</script>
 
+	<script type="text/template" id="member-item-group-tpl">
+		<div class="row valign-middle">
+			<div class="small-9 columns">
+				<ul class="inline-list-grid pending-user-card align-top no-bullet">
+					<li class="has-image">
+						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
+						</a>
+					</li>
+					<li>
+						<ul class="no-bullet">
+							<li>
+								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
+									<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
+								</a>
+							</li>
+							<li>
+								<span class="light-text text-sm">
+									<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+										<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
+									<% } %>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+									</a>
+								</span>
+							</li>
+							<li>
+								<% if(owner){ %>
+									<a href="#" title="Borrar" class="remove-member">&#215;</a> 
+								<% } %>	
+							</li>
+						</ul>
+					</li>
 
+				</ul>
+			</div>
+		</div>
+	</script>
+
+	@if (Auth::check())
+		{{-- form apply to project --}}
+		<script type="text/template" id="group-join-company-tpl">
+			<div class="program-participation">
+				<div class="row">
+					<div class="small-12 columns">
+						<div class="wrap-icon-program text-center">
+							<span class="program-circle circle-reflex-bottom">
+								<i class="mdi mdi-bullhorn"></i>
+							</span>
+						</div>
+					</div>
+				</div>
+
+				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-group-join-company')) !!}
+					<div class="row">
+						<div class="small-12 columns">
+							{!! Form::select('codigo_proyecto', ['' => 'Selecciona un emprendimiento o una empresa'] + App\Proyecto::getProyectsUser(), '', [
+									'class' => 'chosen-select',
+									'required' => 'required',
+									'data-placeholder' => 'Selecciona un emprendimiento o una empresa.',
+									'placeholder' => 'Selecciona un emprendimiento o una empresa.'
+								])
+							!!}
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="small-12 columns text-center">
+							<dl class="definition-info-participation">
+								<dd>
+									<p class="thin-text text-center">Para unirte a este grupo debes elegir una empresa creados anteriormente. Si no has creado una empresa, puedes hacerlo aquí:</p>
+								</dd>
+								<dd>
+									<div class="row">
+										<div class="tablet-12 columns text-center">
+											<a href="#" id="company" class="create-form text-md sky-blue-text">
+												<i class="mdi mdi-briefcase mdi-18 vcenter"></i>
+												<span>Crear empresa</span>
+											</a>
+										</div>
+									</div>
+								</dd>
+								<dd>
+									<div class="row">
+										<div class="small-12 columns">
+											{!! Form::submit('Unirme', ['class' => 'button medium expand sky-blue btn-shadow radius']) !!}
+										</div>
+									</div>
+								</dd>
+							</dl>
+						</div>
+					</div>
+				{!! Form::close() !!}
+			</div>
+		</script>
+	@endif
 @stop

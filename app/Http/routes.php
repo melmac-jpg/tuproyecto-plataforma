@@ -254,6 +254,9 @@ Route::group(['prefix' => 'grupo'], function()
 {
 	Route::get('{grupo}', ['as' => 'grupo.grupo', 'uses' => 'GrupoController@showUrl']);
 	Route::get('{grupo}/{tab?}', ['as' => 'grupo.grupo.tab', 'uses' => 'GrupoController@showUrl'])->where('tab', 'basico|integrantes|discusiones');
+
+	Route::resource('equipo', 'GrupoEquipoController', ['only' => ['index', 'store', 'update']]);
+
 });
 Route::resource('grupo', 'GrupoController', ['only' => ['index', 'update']]);
 

@@ -976,6 +976,32 @@
 		</li>
 	</script>
 
+	{{-- section Buttons Group --}}
+	<script type="text/template" id="buttons-group-tpl">
+		<% if( !_.isUndefined(statejoin) && !_.isNull(statejoin) ){ %>
+			<% if(statejoin == 'join'){ %>
+
+				<li>
+					<div class="row">
+						<div class="small-12 columns">
+							<a class="button xmedium expand sky-blue radius btn-bold btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-review-<%- url_proyecto %>" aria-controls="drop-opts-review-<%- url_proyecto %>" data-options="is_hover:true;">Haces parte de este <%- nombre_categoria_clase_espacio %>
+							</a>
+						</div>
+					</div>
+					<ul id="drop-opts-review-<%- url_proyecto %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+						<li>
+							<a href="#" class="cancel-request-group">Abandonar <%- nombre_categoria_clase_espacio %></a>
+						</li>
+					</ul>
+				</li>
+			<% }else if(statejoin == 'desert'){ %>
+				<div class="tablet-6' columns">
+					<a href="#" id="link-join-group" class="button medium sky-blue radius btn-bold btn-shadow btn-lowerc">unirme</a>
+				</div>
+			<% } %>		
+		<% } %>		
+	</script>
+
 	<script type="text/template" id="discussion-confirm-hide-tpl">
 		<p>{{ Lang::get('marketplace.remove.entry.confirm') }}</p>
 	</script>

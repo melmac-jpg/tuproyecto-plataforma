@@ -41,16 +41,30 @@ class GrupoProyecto extends Model {
 		return false;
 	}
 
+	public function isValidTeam($data)
+	{
+		$rules = array(
+			'codigo_proyecto' => 'required'
+		);
+
+		$validator = Validator::make($data, $rules);
+		if ($validator->passes()) {
+			return true;
+		}
+		$this->errors = $validator->errors();
+		return false;
+	}
+
 	public static function getUsersTeamProject()
    	{
    		$users = [];
    		if(Input::has('codigo_proyecto')) {
 			$query = GrupoProyecto::query();
-			$query->select('nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario','grupo_proyecto.codigo_usuario', 'nombre_ciudad', 'nombre_pais', 'nickname_usuario', 'nombre_rol_proyecto',
+			$query->select('proyecto.codigo_usuario as owner','nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario','grupo_proyecto.codigo_usuario', 'nombre_ciudad', 'nombre_pais', 'nickname_usuario', 'nombre_rol_proyecto',
 				'grupo_proyecto.codigo_proyecto','proyecto.nombre_proyecto','usuario.imagen_usuario');
 			$query->join('core.proyecto', 'grupo_proyecto.codigo_proyecto', '=', 'proyecto.codigo_proyecto');	
 			$query->join('seguridad.usuario', 'grupo_proyecto.codigo_usuario', '=', 'usuario.codigo_usuario');
-			$query->join('core.rol_proyecto', 'grupo_proyecto.codigo_rol_proyecto', '=', 'rol_proyecto.codigo_rol_proyecto');
+			$query->leftjoin('core.rol_proyecto', 'grupo_proyecto.codigo_rol_proyecto', '=', 'rol_proyecto.codigo_rol_proyecto');
 
 			// City / Country
 			$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
@@ -105,7 +119,7 @@ class GrupoProyecto extends Model {
 		$object->nombre_proyecto = $userTeam->nombre_proyecto;
 
 
-		$object->owner = in_array(Auth::user()->codigo_usuario, [$userTeam->codigo_usuario]) ? true : false;
+		$object->owner = in_array(Auth::user()->codigo_usuario, [$userTeam->owner]) ? true : false;
 		return $object;
    	}
 
@@ -117,4 +131,26 @@ class GrupoProyecto extends Model {
             ->where('codigo_proyecto', '=', $project)
             ->first();
     }
+
+    public static function addJoinGroup($project)
+   	{
+		// Verify User Group
+		$userGroup = GrupoProyecto::where('codigo_proyecto', $project->codigo_proyecto)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
+		if ($userGroup instanceof GrupoProyecto ) {
+			GrupoProyecto::where('codigo_proyecto', $userGroup->codigo_proyecto)->where('codigo_usuario', Auth::user()->codigo_usuario)
+			->update(['codigo_estado' => Estado::getState('active')]);
+		}else{
+			$groupProject = new GrupoProyecto;
+			$groupProject->codigo_proyecto = $project->codigo_proyecto;
+            $groupProject->codigo_usuario = Auth::user()->codigo_usuario;
+            $groupProject->codigo_estado = Estado::getState('active');
+            $groupProject->save();
+		}
+   	}
+
+   	public static function cancelJoinGroup($project){
+   		// Set removed grupo proyecto
+		GrupoProyecto::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_proyecto', $project->codigo_proyecto)
+			->update(['codigo_estado' => Estado::getState('removed')]);
+   	}
 }
