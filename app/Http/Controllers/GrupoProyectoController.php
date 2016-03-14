@@ -17,7 +17,7 @@ class GrupoProyectoController extends Controller {
      */
     public function __construct()
     {
-        $this->middleware('auth', ['except' => ['confirmar']]);
+        $this->middleware('auth', ['except' => ['index', 'confirmar']]);
     }
 
 	/**

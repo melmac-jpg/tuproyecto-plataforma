@@ -253,11 +253,9 @@
 								<!--<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
 									<a href="#project-program" title="Convocatorias" class="get-program-project" aria-controls="project-program">Convocatorias</a>
 								</li>-->
-								@if (Auth::check())
-									<li class="tab-title  <%- tab=='documentos' ? 'active' : '' %> ">
-										<a href="#project-document" title="	Documentos" class="get-documents-project">Documentos</a>
-									</li>
-								@endif
+								<li class="tab-title  <%- tab=='documentos' ? 'active' : '' %> ">
+									<a href="#project-document" title="	Documentos" class="get-documents-project">Documentos</a>
+								</li>
 							</ul>
 						</div>
 					</div>
@@ -418,14 +416,16 @@
 										<section id="mentoring-content" class="mentoring-content">
 											<div id="container-sections-mentoring">
 												<div class="content active" id="wrapper-posts-discussion">
-													{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-project') ) !!}
-														<div class="textarea-post-discussion clearfix">
-															<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
-															<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
-															<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-														</div>
-														<input type="hidden" name="codigo_proyecto" value="<%= codigo_proyecto %>" />
-													{!! Form::close() !!}
+													@if(Auth::check())
+														{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-project') ) !!}
+															<div class="textarea-post-discussion clearfix">
+																<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
+																<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+																<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+															</div>
+															<input type="hidden" name="codigo_proyecto" value="<%= codigo_proyecto %>" />
+														{!! Form::close() !!}
+													@endif
 													@include('public.noresults', ['message' => 'No hay discusiones'])
 													<section id="discussion-posts-wrap" class="">
 														{{-- Render Tasks template --}}
