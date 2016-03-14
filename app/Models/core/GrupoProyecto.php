@@ -118,14 +118,12 @@ class GrupoProyecto extends Model {
 		$object->codigo_usuario = $userTeam->codigo_usuario;
 		$object->nombre_proyecto = $userTeam->nombre_proyecto;
 
-
-		$object->owner = in_array(Auth::user()->codigo_usuario, [$userTeam->owner]) ? true : false;
+		$object->owner = (Auth::check() && in_array(Auth::user()->codigo_usuario, [$userTeam->owner])) ? true : false;
 		return $object;
    	}
 
 
-	public static function removeUserGroup($user, $project){
-
+	public static function removeUserGroup($user, $project) {
         return GrupoProyecto::select('grupo_proyecto.*')
             ->where('codigo_usuario', '=', $user)
             ->where('codigo_proyecto', '=', $project)
