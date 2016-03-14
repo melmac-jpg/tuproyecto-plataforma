@@ -55,6 +55,32 @@
             onCropError: function (jcrop_img, jqXHR, error) {},
             onLoadImg: function ($uploaderImg, id, name) {},
             onCompleteLoad: function ($uploaderImg, id, name, res) {}
+        },
+        showMessage: function (message) {
+            return alertify.alert(message);
+        },
+        showConfirm: function (message) {
+            var promise = new qq.Promise();
+            alertify.confirm(message, function(result) {
+                if (result) {
+                    return promise.success(result);
+                } else {
+                    return promise.failure();
+                }
+            });
+            return promise;
+        },
+        showPrompt: function (message, defaultValue) {
+            var promise = new qq.Promise();
+
+            alertify.prompt(message, function(result, inStr) {
+                if (result) {
+                    return promise.success(inStr);
+                } else {
+                    return promise.failure(inStr);
+                }
+            }, defaultValue);
+            return promise;
         }
     };
 
@@ -261,7 +287,10 @@
                 },
                 dragAndDrop: {
                     extraDropzones: this.settings.extraDropzones
-                }
+                },
+                showMessage: this.settings.showMessage,
+                showConfirm: this.settings.showConfirm,
+                showPrompt: this.settings.showPrompt
             });
         },
 
