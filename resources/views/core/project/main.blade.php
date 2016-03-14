@@ -45,12 +45,12 @@
 					<label for="grade-all">Todas</label>
 				</li>
 				@foreach( App\ClaseEmprendimiento::getClasses() as $value)
-					@if(in_array($value->codigo_clase_emprendimiento, [App\ClaseEmprendimiento::getClass('entrepreneurship'), App\ClaseEmprendimiento::getClass('company'), App\ClaseEmprendimiento::getClass('idea')]))
+					{{-- @if(in_array($value->codigo_clase_emprendimiento, [App\ClaseEmprendimiento::getClass('entrepreneurship'), App\ClaseEmprendimiento::getClass('company'), App\ClaseEmprendimiento::getClass('idea')])) --}}
 						<li>
 							<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->url_clase_emprendimiento }}" class="check-filter filter-radio" <%- grade == '{{ $value->url_clase_emprendimiento }}' ? 'checked' : '' %> >
 							<label for="grade-{{ $value->codigo_clase_emprendimiento }}">{{ $value->nombre_clase_emprendimiento }}</label>
 						</li>
-					@endif	
+					{{-- @endif	--}}
 				@endforeach
 			</ul>
 		{!! Form::close() !!}
@@ -175,8 +175,8 @@
 					<div class="profile-basic-info">
 						<div class="row">
 							<div class="tablet-4 columns">
-								<div id="profile-picture-avatar">
-									<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+								<div id="project-main-image" class="wrapper-image-edit image-area-drop">
+									{{-- Render image template--}}
 								</div>
 							</div>
 							<div class="tablet-8 columns">
@@ -333,7 +333,7 @@
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="project-description-container" class="editable-item">
 										{{-- Render info description--}}
-									</div> 
+									</div>
 								</div>
 							</div>
 						</div>
@@ -472,6 +472,20 @@
 	<% } %>-->
 	</script>
 
+
+	{{-- Image main Project template --}}
+	<script type="text/template" id="main-image-project-tpl">
+		<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+		<% if(owner){ %>
+			<button id="change-image-project" class="edit-photo change-photo small">
+				<div class="edit-photo-content">
+					<i class="mdi mdi-camera mdi-24 vcenter"></i>
+					<span>Añadir una Imagen</span>
+					<span class="editing-photo-message">Cambiar Imagen</span>
+				</div>
+			</button>
+		<% } %>
+	</script>
 
 	{{-- Info Basic Project template --}}
 	<script type="text/template" id="info-basic-project-tpl">
