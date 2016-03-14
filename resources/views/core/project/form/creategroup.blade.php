@@ -12,11 +12,12 @@
 						<div class="small-12 columns">
 							<label for="nombre_proyecto" class="text-center">Tipo Grupo</label>
 							<small class="description-field-form text-center">Selecciona un tipo de grupo.</small>
-							{!! Form::select('codigo_categoria_clase_espacio', ['' => ''] + App\CategoriaClaseEspacio::getCategoryClassSpace(App\ClaseEmprendimiento::getClass('group')), null, [
-								'class'=> 'chosen-select',
-								'data-placeholder' => 'Seleccione tipo',
-								'required' => 'required'])
-							!!}
+							<select name="codigo_categoria_clase_espacio" class="chosen-select" data-placeholder="Seleccione tipo" required>
+								<option value=""></option>
+								@foreach( App\CategoriaClaseEspacio::getCategoryClassSpace(App\ClaseEmprendimiento::getClass('group')) as $key => $value)
+									<option value="{{ $value->codigo_categoria_clase_espacio }}">{{ $value->nombre_categoria_clase_espacio }}</option>
+								@endforeach
+							</select>
 						</div>
 					</div>
 					<div class="row">

@@ -37,7 +37,7 @@ app || (app = {});
             'nombre_institucion': '',
             'slug_institucion': '',
             'background_body': null,
-            'tags': '',
+            'tags': null,
             'imagen_proyecto': null,
             'video_proyecto': null,
             'facebook_proyecto': null,

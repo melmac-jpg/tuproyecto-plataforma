@@ -67,22 +67,6 @@ class Foro extends Model {
     		);
     }
 
-  	public function getAllowedUsers()
-  	{
-  		$users = [];
-  		if(Auth::check()) {
-			$query = UsuarioGrupo::query();
-			$query->select(DB::raw('DISTINCT(usuario_grupo.codigo_usuario)'));
-			$query->join('core.grupo_foro', function($join) {
-		        $join->on('usuario_grupo.codigo_grupo', '=', 'grupo_foro.codigo_grupo')
-				->where('grupo_foro.codigo_foro', '=', $this->attributes['codigo_foro']);	
-	      	});  	
-			$query->where('usuario_grupo.codigo_estado', Estado::getState('active'));
-			$users = $query->lists('codigo_usuario');
-  		}
-  		return $users;
-  	}
-
     /**
 	 * Forum Posts grouped by category.
 	 */

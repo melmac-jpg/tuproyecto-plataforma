@@ -20,6 +20,7 @@ app || (app = {});
         templateVideo: _.template( ($('#info-video-project-tpl').html() || '') ),
         templateDescription: _.template( ($('#info-description-project-tpl').html() || '') ),
         templateSummary: _.template( ($('#info-summary-project-tpl').html() || '') ),
+        templateSocials: _.template( ($('#info-socials-project-tpl').html() || '') ),
         events: {
             'click .program-shared-list .show-user-likes': 'onShowUserLikes',
             'click .get-product-project': 'onGetProduct',
@@ -85,6 +86,8 @@ app || (app = {});
             this.listenTo( this.model, 'change:video_proyecto', this.renderInfovideo );
             this.listenTo( this.model, 'change:descripcion_proyecto', this.renderInfoDescription );
             this.listenTo( this.model, 'change:resumen_proyecto', this.renderInfoSummary );
+            this.listenTo( this.model, 'change:facebook_proyecto change:twitter_proyecto change:linkedin_proyecto', this.renderInfoSocials );
+
             // this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
@@ -117,9 +120,11 @@ app || (app = {});
                 this.model.set( {'codigo_proyecto': this.model.get('codigo_proyecto')}, {'silent':true} );
 
                 // reference to views
+                this.renderMainImage();
                 this.referenceViews();
                 this.renderInfoBasic();
                 this.renderInfovideo();
+                this.renderInfoSocials();
             }
         },
 
@@ -281,7 +286,7 @@ app || (app = {});
                 imgCrop: $('#image-project-tocrop'),
                 previewImg: $('#project-preview-tocrop'),
                 uploaderImg: $('#uploader-image-project'),
-                templateImgUploader: 'qq-img-project-template',
+                templateImgUploader: 'qq-img-uploader-template',
                 configImg: {
                     maxWidthImg : 770 * 4,
                     maxHeightImg : 460 * 4,
@@ -303,7 +308,7 @@ app || (app = {});
                     endpoint: document.url + Route.route('file.crop'),
                     params: {}
                 },
-                extraDropzones: [this.$('#project-main-image'), $('#image-crop-project')],
+                extraDropzones: [/*this.$('#project-main-image'),*/ $('#image-crop-project')],
                 // Events handlers
                 callbacks: {
                     onLoadImg: function ($uploaderImg, id, name) {
@@ -313,6 +318,7 @@ app || (app = {});
                         if( $areaDrop !== undefined && $areaDrop.length ){
                             if( $areaDrop.hasClass('image-area-drop') ){
 
+                                $(document).on('closed.fndtn.reveal', _this.$modalImageCrop, _this.closeModalImg);
                                 _this.$modalImageCrop.foundation('reveal', 'open');
                             }
                         }
@@ -404,7 +410,9 @@ app || (app = {});
         * change project image main
         */
         onChangeImage: function (e) {
-            e.preventDefault();
+
+            if( e !== undefined )
+                e.preventDefault();
 
             this.$modalImageCrop.on('opened', this.openModalImg);
             $(document).on('closed.fndtn.reveal', this.$modalImageCrop, this.closeModalImg);
@@ -430,11 +438,12 @@ app || (app = {});
 
             if(e.namespace != 'fndtn.reveal') return;
 
-            var $imgCrop = this.$el.imageUploaderCrop('getImgCrop');
+            var $imgCrop = this.$el.imageUploaderCrop('getImgCrop'),
+                jcrop_img = null;
 
             // check out if already was assigned the jcrop library
             if( $imgCrop.data('Jcrop') !== undefined ){
-                var jcrop_img = $imgCrop.data('Jcrop');
+                jcrop_img = $imgCrop.data('Jcrop');
                 jcrop_img.destroy();
             }
 
@@ -691,6 +700,15 @@ app || (app = {});
         renderInfoSummary: function (model, value, opts) {
 
             this.$('#project-summary-container').html( this.templateSummary(this.model.toJSON()) );
+            this.ready();
+        },
+
+        /**
+        * render info socials
+        */
+        renderInfoSocials: function (model, value, opts) {
+
+            this.$('#project-socials-container').html( this.templateSocials(this.model.toJSON()) );
             this.ready();
         }
    });
