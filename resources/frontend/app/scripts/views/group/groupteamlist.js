@@ -104,9 +104,9 @@ app || (app = {});
         loadSpinner: function ( target, xhr, opts ) {
 
             if( Backbone.Collection.prototype.isPrototypeOf(target) ){
-                // console.log( 'spinner collection' );
-                // this.$spinnerPosts.appendTo( this.$el );
-                // window.Misc.setSpinner( this.$spinnerPosts );
+                console.log( 'spinner collection' );
+                this.$spinnerPosts.appendTo( this.$el );
+                window.Misc.setSpinner( this.$spinnerPosts );
             }
         },
 

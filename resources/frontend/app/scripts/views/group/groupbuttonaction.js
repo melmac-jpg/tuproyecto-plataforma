@@ -33,8 +33,6 @@ app || (app = {});
                 this.parameters = $.extend({},this.parameters, opts.parameters);
             };
 
-            // this.projectTeamList = new app.ProjectTeamList();
-
             // Init Attributes
             this.configAlert = {
                 'wrapper': '#main-wrap',
