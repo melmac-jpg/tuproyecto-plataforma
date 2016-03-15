@@ -43,9 +43,11 @@ app || (app = {});
         initialize : function(opts) {
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
 
+            this.setElement( this.el );
+
             // extends parameters
             if( opts.parameters !== undefined && _.isObject(opts.parameters) )
-                _.extend(this.parameters, opts.parameters);
+                this.parameters = $.extend({}, this.parameters, opts.parameters);
 
             //Init Attribute
             this.$modalImageCrop = $('#modal-image-project');
@@ -78,8 +80,8 @@ app || (app = {});
             });
 
             // Events Listener
-            this.listenTo( this.model, 'change:id_proyecto' , this.render );
-            this.listenTo( this.model, 'change:imagen_proyecto' , this.renderMainImage );
+            this.listenTo( this.model, 'change:id_proyecto', this.render );
+            this.listenTo( this.model, 'change:imagen_proyecto', this.renderMainImage );
             this.listenTo( this.model, 'change:nombre_proyecto', this.renderInfoBasic );
             this.listenTo( this.model, 'change:codigo_ciudad change:codigo_categoria_proyecto', this.renderInfoLocation );
             this.listenTo( this.model, 'change:tags', this.renderInfoTag );
@@ -157,11 +159,6 @@ app || (app = {});
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
                 $(document).foundation('dropdown', 'reflow');
-            }
-
-            // trigger libraries
-            if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
                 $(document).foundation('tab', 'reflow');
             }
 
@@ -274,6 +271,10 @@ app || (app = {});
 
         },
 
+        // ==============================================
+        //           start image uploader and crop
+        // ==============================================
+
         /**
         * set image uploader crop
         */
@@ -282,8 +283,8 @@ app || (app = {});
             var _this = this;
 
             this.$el.imageUploaderCrop({
-                formCrop: $('#form-project-crop'),
-                imgCrop: $('#image-project-tocrop'),
+                formCrop: $('#form-project-upload-crop'),
+                imgCrop: $('#img-project-tocrop'),
                 previewImg: $('#project-preview-tocrop'),
                 uploaderImg: $('#uploader-image-project'),
                 templateImgUploader: 'qq-img-uploader-template',
@@ -363,15 +364,13 @@ app || (app = {});
                         };
                         confCrop = $.extend({}, _this.configAlert, conf);
 
+
                         if( resp.success !== undefined ) {
                             if( resp.success ){
 
                                 _this.model.save({'imagen_proyecto': resp.file_path}, {
                                     patch: true,
-                                    wait: true,
-                                    success: function (model, resp, opts) {
-                                        // body...
-                                    }
+                                    wait: true
                                 });
 
                                 _this.$modalImageCrop.foundation('reveal', 'close');

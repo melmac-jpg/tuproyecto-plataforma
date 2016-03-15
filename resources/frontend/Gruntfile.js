@@ -474,6 +474,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/group/groupteamlist.js',
 							'./app/scripts/views/group/jointocompanygroup.js',
 							'./app/scripts/views/group/form/editgroup.js',
+							'./app/scripts/views/survey/survey.js',
 							'./app/scripts/routers/routes.js',
 							'./app/scripts/init.js',
 							'./app/scripts/animated.js'

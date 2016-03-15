@@ -31,7 +31,7 @@
 
 	<div id="modal-image-project" class="reveal-modal-main xmedium clearfix" data-reveal>
 		{{-- Title modal --}}
-		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-project-crop'))  !!}
+		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-project-upload-crop'))  !!}
 			<div class="title-modal-top">
 				<h3 class="inner-title-modal text-center">Editar imagen</h3>
 			</div>
@@ -49,7 +49,7 @@
 				<div class="row">
 					<div class="tablet-6 columns">
 						<div id="image-crop-project" class="crop-project-img">
-							<img id="image-project-tocrop" src="" class="image-to-crop" />
+							<img id="img-project-tocrop" src="" class="image-to-crop" />
 						</div>
 
 						<input type="hidden" id="crop_type" name="crop_type" />
