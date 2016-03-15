@@ -258,8 +258,9 @@
 			<div id="top-product-detail" class="top-product-detail">
 				<div class="row">
 					<div class="small-6 columns">
-						<div class="product-img-main">
-							<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>"  title="<%- nombre_producto %>" />
+						<div id="product-main-image" class="wrapper-image-edit image-area-drop">
+						lala
+							{{-- Render image template--}}
 						</div>
 
 						<ul id="product-gallery-marketplace" class="mobile-block-grid-3 tablet-block-grid-6 slick-gallery">
@@ -420,6 +421,20 @@
 				</div>
 			</div>
 		</div>
+	</script>
+
+	{{-- Image main Product template --}}
+	<script type="text/template" id="main-image-product-tpl">
+		<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+		<% if(owner){ %>
+			<button id="change-image-product" class="edit-photo change-photo small">
+				<div class="edit-photo-content">
+					<i class="mdi mdi-camera mdi-24 vcenter"></i>
+					<span>Añadir una Imagen</span>
+					<span class="editing-photo-message">Cambiar Imagen</span>
+				</div>
+			</button>
+		<% } %>
 	</script>
 
 	{{-- Info Basic Product template --}}

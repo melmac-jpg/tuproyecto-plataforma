@@ -190,6 +190,7 @@ class ProductoController extends Controller {
 	 */
 	public function update($id)
 	{
+
 		if (Request::ajax()) {
 
 			 // Decrypt src-params
@@ -257,6 +258,9 @@ class ProductoController extends Controller {
 					    	}
 			        	break;
 					}
+					// if (Input::has('imagen_producto')) {
+		   //          	$product->imagen_producto = Input::get('imagen_producto');
+		   //          }
 					$product->save();
 		            
 		            if (Input::has('codigo_proyecto')) {

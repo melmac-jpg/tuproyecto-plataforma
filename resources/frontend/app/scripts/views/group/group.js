@@ -522,7 +522,7 @@ app || (app = {});
                     endpoint: document.url + Route.route('file.crop'),
                     params: {}
                 },
-                extraDropzones: [/*this.$('#project-main-image'),*/ $('#image-crop-project')],
+                extraDropzones: [/*this.$('#project-main-image'),*/ $('#image-crop-group')],
                 // Events handlers
                 callbacks: {
                     onLoadImg: function ($uploaderImg, id, name) {
