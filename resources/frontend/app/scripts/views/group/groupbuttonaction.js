@@ -17,6 +17,7 @@ app || (app = {});
             'click .cancel-request-group': 'onToCancel'
         },
         parameters: {
+            'owner': '',
             'statejoin': '',
             'url_proyecto': '',
             'codigo_proyecto': '',
@@ -60,6 +61,7 @@ app || (app = {});
 
             attributes.url_proyecto = this.parameters['url_proyecto'];
             attributes.nombre_categoria_clase_espacio = this.parameters['nombre_categoria_clase_espacio'];
+            attributes.owner = this.parameters['owner'];
 
             this.$el.html( this.template(attributes) );
 

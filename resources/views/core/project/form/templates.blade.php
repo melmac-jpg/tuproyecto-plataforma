@@ -1217,32 +1217,6 @@
 				</li>
 			</ul>
 		</div>
-
-		{{-- <dialog class="qq-alert-dialog-selector">
-			<div class="qq-dialog-message-selector"></div>
-			<div class="qq-dialog-buttons">
-				<button class="qq-cancel-button-selector button tiny secondary close-reveal-modal">Cerrar</button>
-			</div>
-		</dialog>
-
-		<dialog class="qq-confirm-dialog-selector">
-			<div class="qq-dialog-message-selector"></div>
-			<div class="qq-dialog-buttons">
-				<button class="qq-cancel-button-selector">No</button>
-				<button class="qq-ok-button-selector">Si</button>
-			</div>
-		</dialog>
-
-		<dialog class="qq-prompt-dialog-selector">
-			<div class="qq-dialog-message-selector"></div>
-			<input type="text">
-			<div class="qq-dialog-buttons">
-				<button class="qq-cancel-button-selector">Cancelar</button>
-				<button class="qq-ok-button-selector">Continuar</button>
-			</div>
-		</dialog> --}}
-
-		{{-- <div class="backdrop"></div> --}}
 	</div>
 </script>
 

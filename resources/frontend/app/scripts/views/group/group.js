@@ -114,7 +114,10 @@ app || (app = {});
                 this.renderInfoBasic();
                 this.renderInfovideo();
                 this.renderInfoSocials();
-
+                this.renderInfoLocation();
+                this.renderInfoTag();
+                this.renderInfoDescription();
+                this.renderInfoSummary();
             }
         },
 
@@ -182,6 +185,7 @@ app || (app = {});
                             model: _this.groupProjectModel,
                             parameters: {
                                 'codigo_proyecto': _this.model.get('codigo_proyecto'),
+                                'owner': _this.model.get('owner'),
                                 'statejoin': _this.model.get('statejoin'),
                                 'url_proyecto': _this.model.get('url_proyecto'),
                                 'orientacion_clase_espacio': _this.model.get('orientacion_clase_espacio'),
@@ -425,7 +429,6 @@ app || (app = {});
         * render info basic
         */
         renderInfoBasic: function (model, value, opts) {
-
             this.$('#group-name-container').html( this.templateTopDetail(this.model.toJSON()) );
             this.ready();
         },
@@ -522,7 +525,7 @@ app || (app = {});
                     endpoint: document.url + Route.route('file.crop'),
                     params: {}
                 },
-                extraDropzones: [/*this.$('#project-main-image'),*/ $('#image-crop-project')],
+                extraDropzones: [/*this.$('#project-main-image'),*/ $('#image-crop-group')],
                 // Events handlers
                 callbacks: {
                     onLoadImg: function ($uploaderImg, id, name) {

@@ -83,7 +83,6 @@
 	</div>
 
 	{{-- Templates edit forms --}}
-	{{-- @include('core.group.form.templates') --}}
-	{{-- @include('core.project.form.templates') --}}
+	@include('core.project.form.templates')
 @stop
 
