@@ -70,7 +70,7 @@ class EncuestaController extends Controller
         $url_survey = sprintf('www.surveygizmo.com/s3/%s/%s?%s=%s', $survey->codigo_surveygizmo, $survey->name_surveygizmo, $survey->keyname_surveygizmo, Auth::user()->codigo_usuario);
 
         // return view('core.survey.survey', ['url_survey' => $url_survey]);
-        return view('core.survey.survey');
+        return view('core.survey.main');
     }
 
     /**

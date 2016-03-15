@@ -16,6 +16,7 @@ app || (app = {});
         },
         idAttribute: 'codigo_encuesta',
         defaults: {
+            'url_encuesta': '',
             'nombre_encuesta': '',
             'fecha_encuesta': '',
             'reference_encuesta': '',

@@ -10,8 +10,11 @@ app || (app = {});
 (function  ($, window, document, undefined) {
 
     app.SurveyView = Backbone.View.extend({
-        el: '',
-        template: _.template(''),
+        el: '#survey-content',
+        template: _.template( ($('#wrapper-main-survey-tpl').html() || '') ),
+        templateOpenQuestion: _.template( ($('#survey-open-question-tpl').html() || '') ),
+        templateSingleQuestion: _.template( ($('#survey-single-answer-tpl').html() || '') ),
+        templateMultipleQuestion: _.template( ($('#surver-multiple-answer-tpl').html() || '') ),
         events: {
 
         },
@@ -43,6 +46,8 @@ app || (app = {});
             });
 
             // Events Listeners
+            this.listenTo(this.model, 'change', this.render);
+
             this.on('beforeRender', this.beforeRender);
             this.on('afterRender', this.afterRender);
         },
@@ -51,7 +56,9 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
-            // body...
+            var attributes = this.model.toJSON();
+
+            this.$el.html( this.template(attributes) );
         },
 
         /**

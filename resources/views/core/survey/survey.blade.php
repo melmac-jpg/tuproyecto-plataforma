@@ -8,7 +8,6 @@
 			);
 		</script>
 	</section>	 --}}
-
 	<section id="survey-wrapper">
 		<section id="survey-content" class="survey-content">
 			@yield('survey.content')
