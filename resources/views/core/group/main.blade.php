@@ -532,7 +532,9 @@
 							</li>
 							<li>
 								<% if(owner){ %>
-									<a href="#" title="Borrar" class="remove-member">&#215;</a>
+									<% if(!ownerlist){ %>
+										<a href="#" title="Borrar" class="remove-member">&#215;</a>
+									<% } %>
 								<% } %>
 							</li>
 						</ul>

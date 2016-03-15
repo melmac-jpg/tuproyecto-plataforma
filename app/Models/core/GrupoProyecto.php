@@ -119,6 +119,7 @@ class GrupoProyecto extends Model {
 		$object->nombre_proyecto = $userTeam->nombre_proyecto;
 
 		$object->owner = (Auth::check() && in_array(Auth::user()->codigo_usuario, [$userTeam->owner])) ? true : false;
+		$object->ownerlist = (Auth::check() && in_array(Auth::user()->codigo_usuario, [$userTeam->codigo_usuario])) ? true : false;
 		return $object;
    	}
 

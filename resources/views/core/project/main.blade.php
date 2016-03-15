@@ -449,7 +449,7 @@
 											<i class="mdi mdi-paperclip"></i> <span class="field-text">Documentos</span>
 										</h5>
 										<section id="wrap-documents" class="">
-											{{-- Render Tasks documents --}}
+											{{-- Render  Documents --}}
 										</section>
 									</div>
 								</div>

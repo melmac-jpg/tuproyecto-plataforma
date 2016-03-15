@@ -125,6 +125,10 @@ app || (app = {});
                 this.renderInfoBasic();
                 this.renderInfovideo();
                 this.renderInfoSocials();
+                this.renderInfoLocation();
+                this.renderInfoTag();
+                this.renderInfoDescription();
+                this.renderInfoSummary();
             }
         },
 
@@ -139,9 +143,11 @@ app || (app = {});
         * Fires before of run render function
         */
         afterRender: function () {
-
-            // call image uploader crop
-            this.setImgUploaderCrop();
+            
+            if(window.Misc.checkSession(false)) {
+                // call image uploader crop
+                this.setImgUploaderCrop();
+            }    
 
             this.ready();
         },
