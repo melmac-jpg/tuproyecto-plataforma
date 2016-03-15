@@ -155,7 +155,7 @@ class Grupo extends Model {
 	      	});
 	    }  	
 		$query->join('core.clase_emprendimiento', 'proyecto.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
-		$query->join('core.categoria_clase_espacio', 'clase_emprendimiento.codigo_clase_emprendimiento', '=', 'categoria_clase_espacio.codigo_clase_emprendimiento');
+		$query->join('core.categoria_clase_espacio', 'proyecto.codigo_categoria_clase_espacio', '=', 'categoria_clase_espacio.codigo_categoria_clase_espacio');
 
 		// City / Country
 		$query->leftjoin('core.ciudad', 'proyecto.codigo_ciudad', '=', 'ciudad.codigo_ciudad');

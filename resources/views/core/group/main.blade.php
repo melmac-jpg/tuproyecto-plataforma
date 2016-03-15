@@ -339,6 +339,14 @@
 										</ul>
 									</div>
 								</div>
+
+								<!--<div id="content-cluster-list" class="content-browse-list content-data-list h-hollow-top">
+									@include('public.noresults')
+									<ul id='project-cluster-list' class="tablet-block-grid-3 medium-block-grid-3 browse-list-mask browse-list-clusters">
+										
+									</ul>
+								</div>-->
+
 							</div>
 						</div>
 					</div>
@@ -541,6 +549,24 @@
 					</li>
 
 				</ul>
+			</div>
+		</div>
+	</script>
+
+	{{-- item Project Cluster list --}}
+	<script type="text/template" id="project-cluster-item-list-tpl">
+		<div class="item-wrap-list">
+			<div class="top-item-mask no-border">
+				<a href="<%= window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto': url_proyecto}))%>" title="<%- nombre_producto %>" class="item-thumb">
+					<img src="<%= imagen_proyecto %>" alt="<%= nombre_proyecto %>">
+				</a>
+			</div>
+			<div class="content-item-mask text-left">
+				<h5 class="title-item-list">
+					<a href="<%= window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto': url_proyecto}))%>" title="<%- nombre_proyecto %>" class="item-thumb">
+					<%- nombre_proyecto %>
+				</a>
+				</h5>
 			</div>
 		</div>
 	</script>
