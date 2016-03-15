@@ -12,14 +12,12 @@ app || (app = {});
     app.SurveyModel = Backbone.Model.extend({
 
         urlRoot: function () {
-            return window.Misc.urlFull( Route.route('usuario.encuestas') );
+            return window.Misc.urlFull( Route.route('encuestas.index') );
         },
         idAttribute: 'codigo_encuesta',
         defaults: {
             'nombre_encuesta': '',
             'fecha_encuesta': '',
-            'nombre_estado': '',
-            'icono_orientacion_encuesta': '',
             'reference_encuesta': '',
             'redirect': ''
         },
@@ -40,6 +38,33 @@ app || (app = {});
         * @param Object attrs. modified attributes model
         */
         validate: function (attrs) {
+            // var err = new Error();
+            // err.message = "Complete los campos obligatorios";
+
+            // if( !attrs.nombre_encuesta.length || attrs.reference_encuesta < 1 ){
+            //     return err;
+            // }
+        },
+
+        /**
+        * JSON object to String
+        */
+        toStrJSON: function () {
+            return JSON.stringify( this );
+        },
+
+        /**
+        * reset attributes in default
+        */
+        resetAttrs: function (opts) {
+            opts || (opts = {});
+
+            var setAttrs = {};
+            setAttrs[this.idAttribute] = null;
+
+            this.clear({silent:true});
+            _.extend(setAttrs, this.defaults);
+            this.set( setAttrs, opts );
         }
 
     });

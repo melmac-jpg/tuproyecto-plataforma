@@ -47,7 +47,8 @@ app || (app = {});
             'calendario(/evento)': 'getCalendarMain',
             'search(/)(?*queryString)': 'getSearchMain',
             'grupo/:grupo(/:tab)': 'getGroup',
-            'grupo(/)(?*queryString)': 'getGroupMain'
+            'grupo(/)(?*queryString)': 'getGroupMain',
+            'step/encuesta/:survey': 'getSurvey'
         },
 
         /**
@@ -182,7 +183,7 @@ app || (app = {});
         start: function () {
             var config = { pushState: true };
 
-            if( document.domain.search("localhost") != '-1' || document.domain.search("192.168.1.16") != '-1' )
+            if( document.domain.search("localhost") != '-1' )
                 config.root = '/plataforma/public/';
 
             Backbone.history.start( config );
@@ -544,7 +545,7 @@ app || (app = {});
 
             this.projectModel = new app.ProjectModel();
             this.projectModel.idAttribute = 'url_proyecto';
-            this.projectModel.set({'url_proyecto': project},{'silent':true});
+            this.projectModel.set({'url_proyecto': project}, {'silent':true});
 
             if ( this.projectView instanceof Backbone.View ){
                 this.projectView.stopListening();
@@ -1062,6 +1063,14 @@ app || (app = {});
 
             this.groupView = new app.GroupView({ model: this.groupModel, parameters: { tab: tab } });
             this.groupModel.fetch();
+        },
+
+        /**
+        * get survey
+        * @param survey
+        */
+        getSurvey: function (survey) {
+            console.log( survey );
         }
 
     }) );

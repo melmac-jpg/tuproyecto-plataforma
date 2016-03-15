@@ -327,7 +327,7 @@
                 var dimDefault = _this.jcrop_img.getBounds();
 
                 methods.changeOptsCrop.call(_this, {
-                    imgSet: _this.settings.imgCrop.attr('src'),
+                    imgSet: $imgCrop.attr('src'),
                     minWidth: _this.settings.configImg.minWidthImg,
                     minHeight: _this.settings.configImg.minHeightImg,
                     imgWidth: dimDefault[0],
@@ -654,12 +654,10 @@
         } else if (typeof optsOrCmd === 'object' || !optsOrCmd) {
 
             return this.each(function(index, el) {
-                if (undefined == $(this).data('imageUploaderCrop')) {
 
-                    var plugin = new $.imageUploaderCrop(this, optsOrCmd);
+                var plugin = new $.imageUploaderCrop(this, optsOrCmd);
 
-                    $(this).data('imageUploaderCrop', plugin);
-                }
+                $(this).data('imageUploaderCrop', plugin);
             });
 
         } else {
