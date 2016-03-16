@@ -34,46 +34,10 @@
                         </li>
                         <li>
                             <a href="#3" class="icon-menu-form to-pos-carousel">
-                                <i class="icon icon-video"></i>
-                                <span class="title-step">Audiovisual</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#4" class="icon-menu-form to-pos-carousel">
-                                <i class="icon icon-group"></i>
-                                <span class="title-step">Equipo</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#5" class="icon-menu-form to-pos-carousel">
                                 <i class="icon icon-additional-info"></i>
                                 <span class="title-step">Adicional</span>
                             </a>
                         </li>
-                        <li>
-                            <a href="#6" class="icon-menu-form to-pos-carousel">
-                                <i class="mdi mdi-shopping icon-products-project"></i>
-                                <span class="title-step">Productos</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#7" class="icon-menu-form to-pos-carousel">
-                                <i class="icon icon-file"></i>
-                                <span class="title-step">Adjuntos</span>
-                            </a>
-                        </li>
-                        {{-- <li>
-                            <a href="#8" class="icon-menu-form to-pos-carousel">
-                                <i class="icon icon-money"></i>
-                                <span class="title-step">Financiación</span>
-                            </a>
-                        </li> --}}
-                        <!--<li>
-                            <a href="#9" class="icon-menu-form to-pos-carousel">
-                                <i class="icon icon-projection"></i>
-                                <span class="title-step">Proyecciones</span>
-                            </a>
-                        </li>-->
                     </ul>
                 </nav>
             </div>
@@ -94,19 +58,7 @@
                         {{-- To render template three step --}}
                     </div>
                     <div class="step-four">
-                        {{-- To render template four step --}}
-                    </div>
-                    <div class="step-five">
                         {{-- To render template five step --}}
-                    </div>
-                    <div class="step-six">
-                        {{-- To render template six step --}}
-                    </div>
-                    <div class="step-seven">
-                        {{-- To render template seven step --}}
-                    </div>
-                    <div class="step-eight">
-                        {{-- To render template eight step --}}
                     </div>
                 </div>
             </div>

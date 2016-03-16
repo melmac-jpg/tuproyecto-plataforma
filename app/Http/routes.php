@@ -211,7 +211,6 @@ Route::resource('foro', 'ForoController', ['only' => ['index', 'store']]);
 */
 Route::group(['prefix' => 'proyecto'], function()
 {
-	Route::resource('comentario', 'ComentarioProyectoController', ['only' => ['index','show','store']]);
 	Route::resource('discusion', 'DiscusionProyectoController', ['only' => ['index','store','destroy']]);
 	Route::resource('intereses', 'SectorInteresProyectoController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('patrocinador', 'PatrocinadorProyectoController', ['only' => ['index', 'update', 'destroy']]);
@@ -252,11 +251,11 @@ Route::resource('proyecto', 'ProyectoController', ['only' => ['index','store','u
 */
 Route::group(['prefix' => 'grupo'], function()
 {
-	Route::get('{grupo}', ['as' => 'grupo.grupo', 'uses' => 'GrupoController@showUrl']);
-	Route::get('{grupo}/{tab?}', ['as' => 'grupo.grupo.tab', 'uses' => 'GrupoController@showUrl'])->where('tab', 'basico|integrantes|discusiones');
-
 	Route::resource('equipo', 'GrupoEquipoController', ['only' => ['index', 'store', 'update']]);
 	Route::resource('cluster', 'AgrupacionProyectoController', ['only' => ['index']]);
+
+	Route::get('{grupo}', ['as' => 'grupo.grupo', 'uses' => 'GrupoController@showUrl']);
+	Route::get('{grupo}/{tab?}', ['as' => 'grupo.grupo.tab', 'uses' => 'GrupoController@showUrl'])->where('tab', 'basico|integrantes|discusiones');
 
 });
 Route::resource('grupo', 'GrupoController', ['only' => ['index', 'update']]);

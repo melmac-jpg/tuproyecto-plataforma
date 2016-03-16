@@ -258,8 +258,7 @@
 			<div id="top-product-detail" class="top-product-detail">
 				<div class="row">
 					<div class="small-6 columns">
-						<div id="product-main-image" class="wrapper-image-edit image-area-drop">
-						lala
+						<div id="product-main-image" class="wrapper-image-edit image-area-drop product-img-main">
 							{{-- Render image template--}}
 						</div>
 

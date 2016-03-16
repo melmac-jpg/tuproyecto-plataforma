@@ -226,6 +226,7 @@ class GrupoController extends Controller
     public function showUrl(Request $request, $group, $tab = null)
     {
         $group = Grupo::getGroupUrl($group);
+
         if(!$group instanceof Grupo) {
             abort(404);
         }

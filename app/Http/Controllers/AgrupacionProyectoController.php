@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
+use App\AgrupacionProyecto;
+
 class AgrupacionProyectoController extends Controller
 {
 
@@ -26,13 +28,7 @@ class AgrupacionProyectoController extends Controller
     public function index(Request $request)
     {
         if($request->ajax()) {
-            // if($request->has('project')) {
-            //     $project = Proyecto::getProjectUrl($request->project);
-            //     if(!$project instanceof Proyecto) {
-            //         abort(404);
-            //     }
-            //     return response()->json(DiscusionProyecto::getProjectDiscussions($project->codigo_proyecto));
-            // }
+            return response()->json(AgrupacionProyecto::getClustersProject());
         }
         abort(404);
     }
