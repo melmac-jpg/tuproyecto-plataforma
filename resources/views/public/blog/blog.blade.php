@@ -11,7 +11,6 @@
 	@section('meta_url'){{ Request::url() }}@stop
 @endif
 
-
 @section('content')
 
 	<section id="blog-wrapper">

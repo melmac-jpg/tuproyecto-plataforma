@@ -1082,8 +1082,8 @@ app || (app = {});
             }
 
             this.surveyView = new app.SurveyView( {model: this.surveyModel} );
-            this.surveyView.render();
-            // this.surveyModel.fetch();
+            // this.surveyView.render();
+            this.surveyModel.fetch();
         }
 
     }) );

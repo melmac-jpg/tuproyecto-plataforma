@@ -12,7 +12,7 @@ app || (app = {});
     app.SurveyModel = Backbone.Model.extend({
 
         urlRoot: function () {
-            return window.Misc.urlFull( Route.route('encuestas.index') );
+            return window.Misc.urlFull( Route.route('encuesta.index') );
         },
         idAttribute: 'codigo_encuesta',
         defaults: {

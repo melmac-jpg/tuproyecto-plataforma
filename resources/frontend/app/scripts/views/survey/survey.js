@@ -33,6 +33,8 @@ app || (app = {});
                 this.parameters = $.extend({}, this.parameters, opts.parameters);
 
             // Init Attributes
+            this.$contentQuestions = null;
+
             var _this = this;
             this.render = _.wrap(this.render, function(render) {
 
@@ -60,6 +62,13 @@ app || (app = {});
             var attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );
+
+            // overwrite model id attribute
+            if( this.model.changed.codigo_encuesta !== undefined ) {
+
+                this.model.idAttribute = 'codigo_encuesta';
+                this.model.set( {'codigo_encuesta': this.model.get('codigo_encuesta')}, {'silent':true} );
+            }
 
             // Initialize renference to elements
             this.$contentQuestions = this.$('#content-asked-questions');
@@ -101,10 +110,11 @@ app || (app = {});
         */
         addQuestion: function (question) {
 
+            console.log( question );
             var _this = this,
                 renderQuestion = '';
 
-            switch(question.tipo_pregunta_encuesta) {
+            switch(question['tipo_pregunta_encuesta']) {
                 case window._tp.typeQuestionSurvey['open']: renderQuestion = 'templateOpenQuestion'; break;
                 case window._tp.typeQuestionSurvey['single']: renderQuestion = 'templateSingleQuestion'; break;
                 case window._tp.typeQuestionSurvey['multiple']: renderQuestion = 'templateMultipleQuestion'; break;
@@ -132,13 +142,18 @@ app || (app = {});
         */
         renderQuestions: function (model, value) {
 
+            console.log( this.model.get('preguntas'), this.$contentQuestions );
+
+            if( _.isNull(this.$contentQuestions) || !this.$contentQuestions.length )
+                return;
+
             if( this.$contentQuestions.hasClass('slick-initialized') ) {
                 this.$contentQuestions.find('.slick-track').html('');
             }else {
                 this.$contentQuestions.html('');
             }
 
-            _.each(model.get('preguntas'), this.addQuestion, this);
+            _.each(this.model.get('preguntas'), this.addQuestion, this);
         }
     });
 
