@@ -27,6 +27,14 @@ class Encuesta extends Model {
 		endswitch;
     }
 
+	public static function getClass($class) {
+    	switch ($class) :
+		    case 'internal': return 1;
+		    case 'surveygizmo': return 2;
+			default: return 'Not class identified';
+		endswitch;
+    }
+
 	public static function getSurveyUrl($url) {
 		return Encuesta::whereRaw("trim(lower(url_encuesta)) = trim(lower('$url'))")
 			->whereRaw("trim(lower(url_encuesta)) != ''")
@@ -41,19 +49,53 @@ class Encuesta extends Model {
 		$object->nombre_encuesta = $survey->nombre_encuesta;
 		$object->descripcion_encuesta = $survey->descripcion_encuesta;
 
-		$datas = $survey->questions()->get();
-		$questions = [];
-		if(count($datas) > 0) {
-			foreach ($datas as $data) {
-				$question = new \stdClass();
-				$question->codigo_pregunta_encuesta = TuProyecto::encryptSrcParams([$data->codigo_pregunta_encuesta]);
-				$question->texto_pregunta_encuesta = $data->texto_pregunta_encuesta;
-				$question->tipo_pregunta_encuesta = $data->tipo_pregunta_encuesta;
-				$question->obligatoria_pregunta = $data->obligatoria_pregunta;
-				$questions[] = $question;
-			}
+		switch ($survey->clase_encuesta) {
+			case Encuesta::getClass('surveygizmo'):
+				// Surveygizmo
+				$object->codigo_surveygizmo = $survey->codigo_surveygizmo;
+				$object->name_surveygizmo = $survey->name_surveygizmo;
+				$object->keyname_surveygizmo = $survey->keyname_surveygizmo;
+			break;
+			
+			case Encuesta::getClass('internal'):
+				// Internal
+				$object->paginacion_encuesta = $survey->paginacion_encuesta;
+
+				$arQuestions = $survey->questions()->where('codigo_estado', Estado::getState('active'))->orderBy('numero_pregunta_encuesta', 'asc')->get();
+				if($arQuestions->count() > 0) {
+					$questions = [];		
+					foreach ($arQuestions as $question) {
+						$item = new \stdClass();
+						$item->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
+						$item->texto_pregunta_encuesta = $question->texto_pregunta_encuesta;
+						$item->tipo_pregunta_encuesta = $question->tipo_pregunta_encuesta;
+						$item->opcional_pregunta_encuesta = $question->opcional_pregunta_encuesta;
+						$item->clase_pregunta_encuesta = $question->clase_pregunta_encuesta;
+
+						// Options questions closed unique or mulplique answer
+						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple')])) {
+							// Choices closed questions
+							$arChoices = $question->choices()
+								// ->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria')
+								->where('codigo_estado', Estado::getState('active'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
+							if($arChoices->count() > 0) {				
+								$options = [];
+								foreach ($arChoices as $choice) {
+									$choiceItem = new \stdClass();
+									$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
+									$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
+
+									$options[] = $choiceItem;
+								}
+								$item->opciones = $options;
+							}
+						}
+						$questions[] = $item;
+					}
+					$object->preguntas = $questions;
+				}
+			break;
 		}
-		$object->preguntas = $questions;
 
 		return $object;
    	}

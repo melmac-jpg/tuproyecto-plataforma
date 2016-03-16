@@ -70,4 +70,27 @@ class AgrupacionProyecto extends Model
 		$object->owner = (Auth::check() && in_array(Auth::user()->codigo_usuario, [$clusterProject->owner])) ? true : false;
 		return $object;
    	}
+
+
+   	public static function addJoinGroup($project)
+   	{
+		// Verify User Group
+		$userGroup = AgrupacionProyecto::where('codigo_proyecto', $project->codigo_proyecto)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
+		if ($userGroup instanceof AgrupacionProyecto ) {
+			AgrupacionProyecto::where('codigo_proyecto', $userGroup->codigo_proyecto)->where('codigo_usuario', Auth::user()->codigo_usuario)
+			->update(['codigo_estado' => Estado::getState('active')]);
+		}else{
+			$groupProject = new AgrupacionProyecto;
+			$groupProject->codigo_proyecto = $project->codigo_proyecto;
+            $groupProject->codigo_usuario = Auth::user()->codigo_usuario;
+            $groupProject->codigo_estado = Estado::getState('active');
+            $groupProject->save();
+		}
+   	}
+
+   	public static function cancelJoinGroup($project){
+   		// Set removed grupo proyecto
+		AgrupacionProyecto::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_proyecto', $project->codigo_proyecto)
+			->update(['codigo_estado' => Estado::getState('removed')]);
+   	}
 }

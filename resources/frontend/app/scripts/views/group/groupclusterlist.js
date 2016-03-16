@@ -79,12 +79,12 @@ app || (app = {});
 
         /**
         * Render view comment by model
-        * @param Object projectClusterModel Model instance
+        * @param Object groupClusterModel Model instance
         */
-        addOne: function (projectClusterModel) {
+        addOne: function (groupClusterModel) {
 
            var view = new app.GroupClusterItemView({
-                model: projectClusterModel,
+                model: groupClusterModel,
                 attributes: this.dataFilter
             });
 

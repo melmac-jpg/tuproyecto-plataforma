@@ -22,7 +22,7 @@ app || (app = {});
             'url_proyecto': '',
             'codigo_proyecto': '',
             'wrapperTeamGroup': '',
-            'projectTeamList': ''
+            'collectiongroup': ''
         },
 
         /**
@@ -127,8 +127,8 @@ app || (app = {});
                             }
                         }
                         if(re.success){
-                            if( _this.parameters['projectTeamList'] instanceof Backbone.Collection )
-                                _this.parameters['projectTeamList'].trigger('getdata');
+                            if( _this.parameters['collectiongroup'] instanceof Backbone.Collection )
+                                _this.parameters['collectiongroup'].trigger('getdata');
                         }
                     }
                 })(this.configAlert, resp, this)
@@ -141,47 +141,27 @@ app || (app = {});
         onToJoin: function (e) {
 
             e.preventDefault();
-
-            if( window.Misc.checkSession(false) ) {
-                var _this = this,
-                    typeApply = _this.parameters['orientacion_clase_espacio'],
-                    stuffToDo = {
-                        1 : function() {
-                            var data = {
-				                'codigo_proyecto': _this.parameters['codigo_proyecto'],
-				                'statejoin': _this.model.get('statejoin'),
-				                '_token': $('meta[name="csrf-token"]').attr('content')
-				            };
-				            _this.model.save( data, {patch: true, wait:true} );
-                        },
-
-                        2 : function() {
-
-                            // var joinToCompany = new app.JoinToCompanyGroupView( {model:_this.model} );
-                            // joinToCompany.codigo_proyecto = _this.model.get('codigo_proyecto');
-
-                            // _this.$modalBase.addClass('small');
-                            // _this.$modalBase.find('.inner-title-modal').html( '¡Deseas unirte a este grupo!' );
-
-                            // _this.$modalBase.find('.content-modal').html( joinToCompany.render().el );
-                            // joinToCompany.ready();
-
-                            // _this.$modalBase.foundation('reveal', 'open');
-                        },
-
-                        'default' : function() {
-                        }
+            switch(this.parameters['orientacion_clase_espacio']) {
+                case window._tp.getOrientationSpace['user']:
+                   var data = {
+                        'codigo_proyecto': this.parameters['codigo_proyecto'],
+                        'statejoin': this.model.get('statejoin'),
+                        '_token': $('meta[name="csrf-token"]').attr('content')
                     };
+                    this.model.save( data, {patch: true, wait:true} );
 
-                if (stuffToDo[typeApply]) {
-                    stuffToDo[typeApply]();
-                } else {
-                    stuffToDo['default']();
-                }
-            }else{
-                this.$modalLogin.foundation('reveal','open');
+                    break;
+                case window._tp.getOrientationSpace['project']:
+                    var data = {
+                        'codigo_proyecto': this.parameters['codigo_proyecto'],
+                        'statejoin': this.model.get('statejoin'),
+                        '_token': $('meta[name="csrf-token"]').attr('content')
+                    };
+                    this.model.save( data, {patch: true, wait:true} );
+                    break;
+                default:
+                    // default 
             }
-
         },
 
         /**

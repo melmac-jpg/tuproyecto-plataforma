@@ -71,6 +71,11 @@ window._tp = {
         'user': 2
     },
 
+    getOrientationSpace: {
+        'user': 1,
+        'project': 2
+    },
+
     inDocs: [
         'pdf',
         'doc',

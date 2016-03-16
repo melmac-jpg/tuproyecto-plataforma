@@ -50,7 +50,7 @@ app || (app = {});
             this.discussionProjectList = new app.DiscussionProjectList();
             this.interestsList = new app.ProjectInterestsList();
             this.projectTeamList = new app.ProjectTeamList();
-            this.projectClusterList = new app.ProjectClusterList();
+            this.groupClusterList = new app.GroupClusterList();
 
             this.$modalBase = $('#modal-base-tp');
 
@@ -171,43 +171,51 @@ app || (app = {});
         */
         referenceViews: function () {
 
-            var _this = this,
-                typeApply = this.model.get('orientacion_clase_espacio'),
-                stuffToDo = {
-                    '1' : function() {
+            switch(this.model.get('orientacion_clase_espacio')) {
+                case window._tp.getOrientationSpace['user']:
 
-                        _this.groupProjectModel = new app.GroupProjectModel();
+                    this.groupProjectModel = new app.GroupProjectModel();
+                    this.groupProjectModel.set({'codigo_proyecto': this.model.get('codigo_proyecto'), 'statejoin' : this.model.get('statejoin') });
 
-                        _this.groupProjectModel.set({'codigo_proyecto': _this.model.get('codigo_proyecto'), 'statejoin' : _this.model.get('statejoin') });
+                    // Instance of Buttons Actions Join Group
+                    this.buttonsJoinGroup = new app.GroupButtonActionsView({
+                        el: this.$buttonsJoinActions,
+                        model: this.groupProjectModel,
+                        parameters: {
+                            'codigo_proyecto': this.model.get('codigo_proyecto'),
+                            'owner': this.model.get('owner'),
+                            'statejoin': this.model.get('statejoin'),
+                            'url_proyecto': this.model.get('url_proyecto'),
+                            'orientacion_clase_espacio': this.model.get('orientacion_clase_espacio'),
+                            'nombre_categoria_clase_espacio':  this.model.get('nombre_categoria_clase_espacio'),
+                            'wrapperTeamGroup': this.$wrapperTeamGroup,
+                            'collectiongroup': this.projectTeamList
+                        }
+                    });
+                    break;
+                case window._tp.getOrientationSpace['project']:
+                   
+                    this.groupClusterModel = new app.GroupClusterModel();
+                    this.groupClusterModel.set({'codigo_proyecto': this.model.get('codigo_proyecto'), 'statejoin' : this.model.get('statejoin') });
 
-                        // Instance of Buttons Actions Join Group
-                        _this.buttonsJoinGroup = new app.GroupButtonActionsView({
-                            el: _this.$buttonsJoinActions,
-                            model: _this.groupProjectModel,
-                            parameters: {
-                                'codigo_proyecto': _this.model.get('codigo_proyecto'),
-                                'owner': _this.model.get('owner'),
-                                'statejoin': _this.model.get('statejoin'),
-                                'url_proyecto': _this.model.get('url_proyecto'),
-                                'orientacion_clase_espacio': _this.model.get('orientacion_clase_espacio'),
-                                'nombre_categoria_clase_espacio':  _this.model.get('nombre_categoria_clase_espacio'),
-                                'wrapperTeamGroup': _this.$wrapperTeamGroup,
-                                'projectTeamList': _this.projectTeamList
-                            }
-                        });
-                    },
-                    '2' : function() {
-                       //
-                    },
-
-                    'default' : function() {
-                    }
-                };
-
-            if (stuffToDo[typeApply]) {
-                stuffToDo[typeApply]();
-            } else {
-                stuffToDo['default']();
+                    // Instance of Buttons Actions Join Group
+                    this.buttonsJoinGroup = new app.GroupButtonActionsView({
+                        el: this.$buttonsJoinActions,
+                        model: this.groupClusterModel,
+                        parameters: {
+                            'codigo_proyecto': this.model.get('codigo_proyecto'),
+                            'owner': this.model.get('owner'),
+                            'statejoin': this.model.get('statejoin'),
+                            'url_proyecto': this.model.get('url_proyecto'),
+                            'orientacion_clase_espacio': this.model.get('orientacion_clase_espacio'),
+                            'nombre_categoria_clase_espacio':  this.model.get('nombre_categoria_clase_espacio'),
+                            'wrapperTeamGroup': this.$wrapperTeamGroup,
+                            'collectiongroup': this.groupClusterList
+                        }
+                    });
+                    break;
+                default:
+                    // default 
             }
 
             // Instance edit project view
@@ -247,20 +255,20 @@ app || (app = {});
             });
 
 
-            // this.groupTeamListView = new app.GroupTeamListView( {
-            //         el: this.$wrapperTeamGroup,
-            //         collection: this.projectTeamList,
-            //         parameters: {
-            //             dataFilter: {
-            //                 type: 'project',
-            //                 'codigo_proyecto': this.model.get('codigo_proyecto')
-            //             }
-            //        }
-            // } );
+            this.groupTeamListView = new app.GroupTeamListView( {
+                    el: this.$wrapperTeamGroup,
+                    collection: this.projectTeamList,
+                    parameters: {
+                        dataFilter: {
+                            type: 'project',
+                            'codigo_proyecto': this.model.get('codigo_proyecto')
+                        }
+                   }
+            } );
 
             this.groupClusterListView = new app.GroupClusterListView( {
                     el: this.$wrapperTeamGroup,
-                    collection: this.projectClusterList,
+                    collection: this.groupClusterList,
                     parameters: {
                         dataFilter: {
                             'codigo_proyecto': this.model.get('codigo_proyecto')
@@ -327,12 +335,19 @@ app || (app = {});
 
         onGetMembers: function (e) {
 
-            this.groupClusterListView.render();
-            this.projectClusterList.trigger('getdata');
-
-            // Render team group list view
-            // this.groupTeamListView.render();
-            // this.projectTeamList.trigger('getdata');
+            // Render team group list view for orientation 
+            switch(this.model.get('orientacion_clase_espacio')) {
+                case window._tp.getOrientationSpace['user']:
+                    this.groupTeamListView.render();
+                    this.projectTeamList.trigger('getdata');
+                    break;
+                case window._tp.getOrientationSpace['project']:
+                    this.groupClusterListView.render();
+                    this.groupClusterList.trigger('getdata');
+                    break;
+                default:
+                    // default 
+            }
 
             // set route
             if(!this.isDefault){

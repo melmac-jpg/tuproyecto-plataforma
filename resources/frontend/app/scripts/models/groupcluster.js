@@ -1,5 +1,5 @@
 /**
-* Class ProjectClusterModel extends of Backbone Model
+* Class GroupClusterModel extends of Backbone Model
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
 */
@@ -9,7 +9,7 @@ app || (app = {});
 
 (function (window, document, undefined) {
 
-    app.ProjectClusterModel = Backbone.Model.extend({
+    app.GroupClusterModel = Backbone.Model.extend({
 
         urlRoot: function () {
             return window.Misc.urlFull( Route.route('grupo.cluster.index') );
@@ -17,7 +17,8 @@ app || (app = {});
         idAttribute: 'codigo_proyecto',
         defaults: {
             'cor_codigo_proyecto': 0,
-            'codigo_estado': 0
+            'codigo_estado': 0,
+            'statejoin': ''
         },
 
         /**
