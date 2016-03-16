@@ -76,9 +76,9 @@ class EncuestaController extends Controller
             abort(404);
         }
 
-        if ($request->ajax()) {
+        // if ($request->ajax()) {
             return response()->json(Encuesta::buildSurvey($survey));
-        }
+        // }
 
         return view('core.survey.main');
     }
