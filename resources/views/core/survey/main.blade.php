@@ -32,8 +32,8 @@
 		<div class="item-question-survey wrapper-single-answer">
 			<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
 			<ul class="list-checked-survey">
-				<% _.each([], function(item) { %>
-					<li><input type="radio" name="" id="" value="" placeholder=""><label for=""></label></li>
+				<% _.each(opciones, function(option) { %>
+					<li><input type="radio" name="<%%>" id="" value="<%- option.codigo_opcion_encuesta %>" placeholder=""><label for=""><%- option.texto_opcion_encuesta %></label></li>
 				<% }) %>
 			</ul>
 		</div>
@@ -43,8 +43,8 @@
 		<div class="item-question-survey wrapper-single-answer">
 			<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
 			<ul class="list-checked-survey">
-				<% _.each([], function(item) { %>
-					<li><input type="checkbox" name="<%- codigo_pregunta_encuesta %>" id="" value="" placeholder=""><label for=""></label></li>
+				<% _.each(opciones, function(option) { %>
+					<li><input type="checkbox" name="<%- '' %>" id="" value="" placeholder=""><label for=""></label></li>
 				<% }) %>
 			</ul>
 		</div>
