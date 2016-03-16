@@ -47,6 +47,7 @@ app || (app = {});
 
             // Events Listeners
             this.listenTo(this.model, 'change', this.render);
+            this.listenTo(this.model, 'change:preguntas', this.renderQuestions);
 
             this.on('beforeRender', this.beforeRender);
             this.on('afterRender', this.afterRender);
@@ -59,6 +60,9 @@ app || (app = {});
             var attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );
+
+            // Initialize renference to elements
+            this.$contentQuestions = this.$('#content-asked-questions');
         },
 
         /**
@@ -79,9 +83,31 @@ app || (app = {});
         * fires libraries js
         */
         ready: function () {
+
             // trigger libraries
             if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
                 // $(document).foundation('tab', 'reflow');
+            }
+        },
+
+        /**
+        * render survey's questions
+        */
+        renderQuestions: function (model, value) {
+
+            // if element content is a carrousel to do another thing
+            if( this.$el.hasClass('slick-initialized') ) {
+
+                this.$el.slick('slickAdd', view.render().el.outerHTML );
+
+                // refresh form slick
+                window.setTimeout(function () {
+                    _this.$el.slick('setPosition');
+                }, 100);
+
+            }else {
+                this.$el.append( view.render().el );
             }
         }
     });

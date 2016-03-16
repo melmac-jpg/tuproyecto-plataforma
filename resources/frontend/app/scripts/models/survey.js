@@ -20,7 +20,8 @@ app || (app = {});
             'nombre_encuesta': '',
             'fecha_encuesta': '',
             'reference_encuesta': '',
-            'redirect': ''
+            'redirect': '',
+            'preguntas': []
         },
 
         /**
