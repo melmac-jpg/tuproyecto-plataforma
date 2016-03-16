@@ -53,7 +53,7 @@ app || (app = {});
         render: function(){
 
             // initialize reference
-            this.$postsWrap = this.$('.list-members-group');
+            this.$postsWrap = this.$('#project-cluster-list');
             this.$noResults = this.$('.no-results-filter');
         },
 

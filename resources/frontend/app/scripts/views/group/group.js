@@ -50,6 +50,7 @@ app || (app = {});
             this.discussionProjectList = new app.DiscussionProjectList();
             this.interestsList = new app.ProjectInterestsList();
             this.projectTeamList = new app.ProjectTeamList();
+            this.projectClusterList = new app.ProjectClusterList();
 
             this.$modalBase = $('#modal-base-tp');
 
@@ -246,17 +247,28 @@ app || (app = {});
             });
 
 
-            this.groupTeamListView = new app.GroupTeamListView( {
+            // this.groupTeamListView = new app.GroupTeamListView( {
+            //         el: this.$wrapperTeamGroup,
+            //         collection: this.projectTeamList,
+            //         parameters: {
+            //             dataFilter: {
+            //                 type: 'project',
+            //                 'codigo_proyecto': this.model.get('codigo_proyecto')
+            //             }
+            //        }
+            // } );
+
+            this.groupClusterListView = new app.GroupClusterListView( {
                     el: this.$wrapperTeamGroup,
-                    collection: this.projectTeamList,
+                    collection: this.projectClusterList,
                     parameters: {
                         dataFilter: {
-                            type: 'project',
                             'codigo_proyecto': this.model.get('codigo_proyecto')
                         }
                    }
             } );
 
+        
             // to check project tabs
             if( this.parameters.tab.length ){
                 this.stuffTab( this.parameters.tab );
@@ -315,9 +327,12 @@ app || (app = {});
 
         onGetMembers: function (e) {
 
+            this.groupClusterListView.render();
+            this.projectClusterList.trigger('getdata');
+
             // Render team group list view
-            this.groupTeamListView.render();
-            this.projectTeamList.trigger('getdata');
+            // this.groupTeamListView.render();
+            // this.projectTeamList.trigger('getdata');
 
             // set route
             if(!this.isDefault){

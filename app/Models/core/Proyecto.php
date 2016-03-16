@@ -241,33 +241,7 @@ class Proyecto extends BaseModel {
     	$query->where('codigo_usuario', Auth::user()->codigo_usuario);
     	return $query->lists('nombre_proyecto', 'codigo_proyecto')->toArray();
    	}
-
-   	/**
-	* Project Comments.
-	*/
-
-   	public function getComments()
-   	{
-   		$comments = $this->comentarios()
-   			->select('core.comentario_proyecto.codigo_proyecto','core.comentario_proyecto.codigo_comentario','core.comentario.texto_comentario','core.comentario.fecha_comentario','core.comentario.hora_comentario','core.comentario.contador_like','seguridad.usuario.imagen_usuario','seguridad.usuario.nickname_usuario','param.institucion.nombre_institucion','seguridad.usuario.codigo_institucion',
-   				DB::raw("(COALESCE(nombre_usuario, '') || ' ' || COALESCE(primer_apellido_usuario, '')) as nombre_usuario"))
-
-   			->join('core.comentario', 'comentario_proyecto.codigo_comentario', '=', 'comentario.codigo_comentario')
-			->join('seguridad.usuario', 'comentario.codigo_usuario', '=', 'usuario.codigo_usuario')
-			->join('param.institucion', 'usuario.codigo_institucion', '=', 'institucion.codigo_institucion')
-   			->where('core.comentario_proyecto.codigo_estado', Estado::getState('active'))
-   			->orderBy('comentario.fecha_comentario','asc')
-   			->orderBy('comentario.hora_comentario','asc')
-   			->get();
-		$data = array();
-		if(count($comments) > 0) {
-			foreach ($comments as $comment) {
-				$data[] = ComentarioProyecto::buildComment($comment);
-			}
-		}
-		return $data;
-   	}
-
+   	
    	/**
 	 * Build Project.
 	*/

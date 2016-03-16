@@ -28,11 +28,7 @@ app || (app = {});
             this.configPosSteps = [
        
                 {'nameView': 'basesForm', 'nameClassView': 'BasesFormProjectView', 'renderTo': '.step-one'},
-                {'nameView': 'audiovisualForm', 'nameClassView': 'AudiovisualFormProjectView', 'renderTo': '.step-two'},
-                {'nameView': 'teamprojectForm', 'nameClassView': 'TeamFormProjectView', 'renderTo': '.step-three'},
-                {'nameView': 'additionalForm', 'nameClassView': 'AdditionalFormProjectView', 'renderTo': '.step-four'},
-                {'nameView': 'productsForm', 'nameClassView': 'ProductsFormProjectView', 'renderTo': '.step-five'},
-                {'nameView': 'attachmentsForm', 'nameClassView': 'AttachmentsFormProjectView', 'renderTo': '.step-six'}
+                {'nameView': 'additionalForm', 'nameClassView': 'AdditionalFormProjectView', 'renderTo': '.step-two'}
             ];
 
             //Events Listener
@@ -96,18 +92,6 @@ app || (app = {});
                     _this.renderStepView( _this.configPosSteps[pos], pos );
                 },
                 1 : function() {
-                    _this.renderStepView( _this.configPosSteps[pos], pos );
-                },
-                2 : function() {
-                    _this.renderStepView( _this.configPosSteps[pos], pos );
-                },
-                3 : function() {
-                    _this.renderStepView( _this.configPosSteps[pos], pos );
-                },
-                4 : function() {
-                    _this.renderStepView( _this.configPosSteps[pos], pos );
-                },
-                5 : function() {
                     _this.renderStepView( _this.configPosSteps[pos], pos );
                 },
                 'default' : function() {

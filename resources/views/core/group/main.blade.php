@@ -329,7 +329,7 @@
 					<div class="content <%- tab=='integrantes' ? 'active' : '' %>" id="group-members">
 						<div class="row">
 							<div class="small-12 columns">
-								<div class="panel-info with-title">
+								<!--<div class="panel-info with-title">
 									<div id="project-members-container" class="editable-item">
 										<h5 class="title-panel text-left">
 											<i class="mdi mdi-lightbulb"></i> <span class="field-text">Miembros</span>
@@ -338,14 +338,14 @@
 											{{-- Render views item of members --}}
 										</ul>
 									</div>
-								</div>
+								</div>-->
 
-								<!--<div id="content-cluster-list" class="content-browse-list content-data-list h-hollow-top">
+								<div id="content-cluster-list" class="content-browse-list content-data-list h-hollow-top">
 									@include('public.noresults')
 									<ul id='project-cluster-list' class="tablet-block-grid-3 medium-block-grid-3 browse-list-mask browse-list-clusters">
 										
 									</ul>
-								</div>-->
+								</div>
 
 							</div>
 						</div>
@@ -557,7 +557,7 @@
 	<script type="text/template" id="project-cluster-item-list-tpl">
 		<div class="item-wrap-list">
 			<div class="top-item-mask no-border">
-				<a href="<%= window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto': url_proyecto}))%>" title="<%- nombre_producto %>" class="item-thumb">
+				<a href="<%= window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto': url_proyecto}))%>" title="<%- nombre_proyecto %>" class="item-thumb">
 					<img src="<%= imagen_proyecto %>" alt="<%= nombre_proyecto %>">
 				</a>
 			</div>
