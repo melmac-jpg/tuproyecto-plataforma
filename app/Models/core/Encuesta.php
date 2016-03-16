@@ -84,7 +84,6 @@ class Encuesta extends Model {
 									$choiceItem = new \stdClass();
 									$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
 									$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
-									$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
 
 									$options[] = $choiceItem;
 								}
