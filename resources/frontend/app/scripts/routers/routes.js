@@ -1071,6 +1071,19 @@ app || (app = {});
         */
         getSurvey: function (survey) {
             console.log( survey );
+
+            this.surveyModel = new app.SurveyModel();
+            this.surveyModel.idAttribute = 'url_encuesta';
+            this.surveyModel.set({'url_encuesta': survey}, {'silent':true});
+
+            if( this.surveyView instanceof Backbone.View ) {
+                this.surveyView.stopListening();
+                this.surveyView.undelegateEvents();
+            }
+
+            this.surveyView = new app.SurveyView( {model: this.surveyModel} );
+            // this.surveyView.render();
+            this.surveyModel.fetch();
         }
 
     }) );

@@ -70,16 +70,16 @@ class EncuestaController extends Controller
         // $url_survey = sprintf('www.surveygizmo.com/s3/%s/%s?%s=%s', $survey->codigo_surveygizmo, $survey->name_surveygizmo, $survey->keyname_surveygizmo, Auth::user()->codigo_usuario);
 
         // return view('core.survey.survey', ['url_survey' => $url_survey]);
-        
+
         $survey = Encuesta::getSurveyUrl($id);
         if(!$survey instanceof Encuesta) {
             abort(404);
         }
-        
+
         if ($request->ajax()) {
-            return response()->json( [Encuesta::buildSurvey($survey)] );
+            return response()->json(Encuesta::buildSurvey($survey));
         }
-        
+
         return view('core.survey.main');
     }
 

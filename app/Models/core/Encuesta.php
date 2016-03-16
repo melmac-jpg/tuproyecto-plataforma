@@ -53,7 +53,7 @@ class Encuesta extends Model {
 				$questions[] = $question;
 			}
 		}
-		$object->questions = $questions;
+		$object->preguntas = $questions;
 
 		return $object;
    	}
