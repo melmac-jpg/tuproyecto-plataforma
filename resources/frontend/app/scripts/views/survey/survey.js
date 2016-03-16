@@ -117,7 +117,7 @@ app || (app = {});
             // if element content is a carrousel to do another thing
             if( this.$contentQuestions.hasClass('slick-initialized') ) {
 
-                this.$contentQuestions.slick('slickAdd', $( '<div class="panel-questions-survey"></div>' ).wrapInner(htmlStr) );
+                this.$contentQuestions.slick('slickAdd', $( '<div class="panel-questions-survey panel-content"></div>' ).wrapInner(htmlStr) );
 
                 // refresh form slick
                 window.setTimeout(function () {
@@ -125,7 +125,7 @@ app || (app = {});
                 }, 100);
 
             }else {
-                this.$contentQuestions.append( $( '<div class="panel-questions-survey"></div>' ).wrapInner(htmlStr) );
+                this.$contentQuestions.append( $( '<div class="panel-questions-survey panel-content"></div>' ).wrapInner(htmlStr) );
             }
 
             this.ready();

@@ -22,29 +22,29 @@
 
 	{{--  --}}
 	<script type="text/template" id="survey-open-question-tpl">
-		<div class="item-question-survey wrapper-open-question">
+		<div class="item-question-survey wrapper-open-question <%- clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden'] ? 'hidesoft' : '' %>">
 			<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
-			<input type="text" name="<%- codigo_pregunta_encuesta %>" value="" placeholder="Escribe tu respuesta..." <%- obligatoria_pregunta ? 'required' : '' %> >
+			<input type="text" name="<%- codigo_pregunta_encuesta %>" value="" placeholder="Escribe tu respuesta..." <%- opcional_pregunta_encuesta ? 'required' : '' %> >
 		</div>
 	</script>
 
 	<script type="text/template" id="survey-single-answer-tpl">
-		<div class="item-question-survey wrapper-single-answer">
+		<div class="item-question-survey wrapper-single-answer <%- clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden'] ? 'hidesoft' : '' %>">
 			<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
 			<ul class="list-checked-survey">
 				<% _.each(opciones, function(option) { %>
-					<li><input type="radio" name="<%%>" id="" value="<%- option.codigo_opcion_encuesta %>" placeholder=""><label for=""><%- option.texto_opcion_encuesta %></label></li>
+					<li><input type="radio" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" placeholder=""><label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>"><%- option.texto_opcion_encuesta %></label></li>
 				<% }) %>
 			</ul>
 		</div>
 	</script>
 
 	<script type="text/template" id="surver-multiple-answer-tpl">
-		<div class="item-question-survey wrapper-single-answer">
+		<div class="item-question-survey wrapper-multiple-answer <%- clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden'] ? 'hidesoft' : '' %>">
 			<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
 			<ul class="list-checked-survey">
 				<% _.each(opciones, function(option) { %>
-					<li><input type="checkbox" name="<%- '' %>" id="" value="" placeholder=""><label for=""></label></li>
+					<li><input type="checkbox" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="" placeholder=""><label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>"><%- option.texto_opcion_encuesta %></label></li>
 				<% }) %>
 			</ul>
 		</div>
