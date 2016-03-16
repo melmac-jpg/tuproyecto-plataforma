@@ -19,7 +19,7 @@ app || (app = {});
 
         },
         parameters: {
-
+            'pageSize': 5
         },
 
         /**
@@ -63,15 +63,17 @@ app || (app = {});
 
             this.$el.html( this.template(attributes) );
 
+            // Initialize renference to elements
+            this.$contentQuestions = this.$('#content-asked-questions');
+
             // overwrite model id attribute
             if( this.model.changed.codigo_encuesta !== undefined ) {
 
                 this.model.idAttribute = 'codigo_encuesta';
                 this.model.set( {'codigo_encuesta': this.model.get('codigo_encuesta')}, {'silent':true} );
-            }
 
-            // Initialize renference to elements
-            this.$contentQuestions = this.$('#content-asked-questions');
+                this.renderQuestions();
+            }
         },
 
         /**
@@ -105,25 +107,17 @@ app || (app = {});
         },
 
         /**
-        * add question
-        * @param Object question
+        * add questions
+        * @param String htmlStr
         */
-        addQuestion: function (question) {
+        addQuestion: function (htmlStr) {
 
-            console.log( question );
-            var _this = this,
-                renderQuestion = '';
-
-            switch(question['tipo_pregunta_encuesta']) {
-                case window._tp.typeQuestionSurvey['open']: renderQuestion = 'templateOpenQuestion'; break;
-                case window._tp.typeQuestionSurvey['single']: renderQuestion = 'templateSingleQuestion'; break;
-                case window._tp.typeQuestionSurvey['multiple']: renderQuestion = 'templateMultipleQuestion'; break;
-            }
+            var _this = this;
 
             // if element content is a carrousel to do another thing
             if( this.$contentQuestions.hasClass('slick-initialized') ) {
 
-                this.$contentQuestions.slick('slickAdd', this[renderQuestion](question) );
+                this.$contentQuestions.slick('slickAdd', $( '<div class="panel-questions-survey panel-content"></div>' ).wrapInner(htmlStr) );
 
                 // refresh form slick
                 window.setTimeout(function () {
@@ -131,8 +125,33 @@ app || (app = {});
                 }, 100);
 
             }else {
-                this.$contentQuestions.append( this[renderQuestion](question) );
+                this.$contentQuestions.append( $( '<div class="panel-questions-survey panel-content"></div>' ).wrapInner(htmlStr) );
             }
+
+            this.ready();
+        },
+
+        /**
+        * build html of questions
+        * @param String htmlStr
+        * @param Object question
+        */
+        buildQuestions: function (htmlStr, question) {
+
+            var renderQuestion = '';
+
+                // tipo_campo_pregunta
+
+            switch(question['tipo_pregunta_encuesta']) {
+                case window._tp.typeQuestionSurvey['open']: renderQuestion = 'templateOpenQuestion'; break;
+                case window._tp.typeQuestionSurvey['single']: renderQuestion = 'templateSingleQuestion'; break;
+                case window._tp.typeQuestionSurvey['multiple']: renderQuestion = 'templateMultipleQuestion'; break;
+                default: renderQuestion = 'templateOpenQuestion'; break;
+            }
+
+            htmlStr += this[renderQuestion](question);
+
+            return htmlStr;
         },
 
         /**
@@ -142,8 +161,10 @@ app || (app = {});
         */
         renderQuestions: function (model, value) {
 
-            console.log( this.model.get('preguntas'), this.$contentQuestions );
+            var _this = this,
+                partitionQuestions = [];
 
+            // reset questions content
             if( _.isNull(this.$contentQuestions) || !this.$contentQuestions.length )
                 return;
 
@@ -153,7 +174,21 @@ app || (app = {});
                 this.$contentQuestions.html('');
             }
 
-            _.each(this.model.get('preguntas'), this.addQuestion, this);
+            // partition in custome parts
+            partitionQuestions = _.chain(this.model.get('preguntas')).groupBy(function(question, index){
+
+                return Math.floor(index/_this.parameters.pageSize);
+
+            }).toArray().value();
+
+            // add partition questions
+            _.each(partitionQuestions, function (list) {
+
+                var htmlStr = _.reduce(list, this.buildQuestions, '', this);
+
+                this.addQuestion(htmlStr);
+
+            }, this);
         }
     });
 
