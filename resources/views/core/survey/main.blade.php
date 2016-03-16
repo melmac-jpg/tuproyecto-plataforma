@@ -23,14 +23,14 @@
 	{{--  --}}
 	<script type="text/template" id="survey-open-question-tpl">
 		<div class="item-question-survey wrapper-open-question">
-			<div class="title-question-survey"><%- texto_pregunta_encuesta %></div>
-			<input type="text" name="<%- codigo_pregunta_encuesta %>" value="" placeholder="" <%- obligatoria_pregunta ? 'required' : '' %> >
+			<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
+			<input type="text" name="<%- codigo_pregunta_encuesta %>" value="" placeholder="Escribe tu respuesta..." <%- obligatoria_pregunta ? 'required' : '' %> >
 		</div>
 	</script>
 
 	<script type="text/template" id="survey-single-answer-tpl">
 		<div class="item-question-survey wrapper-single-answer">
-			<div class="title-question-survey"><%- texto_pregunta_encuesta %></div>
+			<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
 			<ul class="list-checked-survey">
 				<% _.each([], function(item) { %>
 					<li><input type="radio" name="" id="" value="" placeholder=""><label for=""></label></li>
@@ -41,7 +41,7 @@
 
 	<script type="text/template" id="surver-multiple-answer-tpl">
 		<div class="item-question-survey wrapper-single-answer">
-			<div class="title-question-survey"><%- texto_pregunta_encuesta %></div>
+			<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
 			<ul class="list-checked-survey">
 				<% _.each([], function(item) { %>
 					<li><input type="checkbox" name="<%- codigo_pregunta_encuesta %>" id="" value="" placeholder=""><label for=""></label></li>
