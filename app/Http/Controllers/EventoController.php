@@ -162,7 +162,8 @@ class EventoController extends Controller {
 			return Response::json(Evento::buildEvent($event));
 		}
 
-		return View::make('public/calendar/main');
+		$data['event'] = $event;
+		return View::make('public/calendar/main', $data);
 	}
 
 	/**

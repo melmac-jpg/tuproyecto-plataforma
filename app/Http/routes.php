@@ -391,6 +391,7 @@ Route::group(['prefix' => 'encuesta'], function()
 {
 	Route::get('callback', ['as' => 'encuesta.callback', 'uses' => 'EncuestaController@callback']);	
 });
+Route::resource('encuesta', 'EncuestaController', ['only' => ['index', 'show']]);
 
 /*
 | Prefix Search
