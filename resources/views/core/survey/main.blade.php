@@ -4,10 +4,9 @@
 	{{-- template survey form base --}}
 	<script type="text/template" id="wrapper-main-survey-tpl">
 		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-survey-base')) !!}
-
 			<div class="row">
 				<div class="small-12 columns">
-					<div id="content-asked-questions">
+					<div id="content-asked-questions slick-form">
 						{{-- render question item --}}
 					</div>
 				</div>

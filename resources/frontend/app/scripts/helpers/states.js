@@ -92,5 +92,11 @@ window._tp = {
         'ogg',
         '3gp',
         'flv'
-    ]
+    ],
+
+    typeQuestionSurvey: {
+        'open': 1,
+        'single': 2,
+        'multiple': 3
+    }
 };

@@ -89,26 +89,56 @@ app || (app = {});
                 this.$el.foundation('abide');
                 // $(document).foundation('tab', 'reflow');
             }
+
+            // reassign plugins
+            if( typeof(window.initComponent.configSlick) == 'function' && _.has($.fn, 'slick') )
+                window.initComponent.configSlick();
+        },
+
+        /**
+        * add question
+        * @param Object question
+        */
+        addQuestion: function (question) {
+
+            var _this = this,
+                renderQuestion = '';
+
+            switch(question.tipo_pregunta_encuesta) {
+                case window._tp.typeQuestionSurvey['open']: renderQuestion = 'templateOpenQuestion'; break;
+                case window._tp.typeQuestionSurvey['single']: renderQuestion = 'templateSingleQuestion'; break;
+                case window._tp.typeQuestionSurvey['multiple']: renderQuestion = 'templateMultipleQuestion'; break;
+            }
+
+            // if element content is a carrousel to do another thing
+            if( this.$contentQuestions.hasClass('slick-initialized') ) {
+
+                this.$contentQuestions.slick('slickAdd', this[renderQuestion](question) );
+
+                // refresh form slick
+                window.setTimeout(function () {
+                    _this.$contentQuestions.slick('setPosition');
+                }, 100);
+
+            }else {
+                this.$contentQuestions.append( this[renderQuestion](question) );
+            }
         },
 
         /**
         * render survey's questions
+        * @param Object model
+        * @param Mixin value
         */
         renderQuestions: function (model, value) {
 
-            // if element content is a carrousel to do another thing
-            if( this.$el.hasClass('slick-initialized') ) {
-
-                this.$el.slick('slickAdd', view.render().el.outerHTML );
-
-                // refresh form slick
-                window.setTimeout(function () {
-                    _this.$el.slick('setPosition');
-                }, 100);
-
+            if( this.$contentQuestions.hasClass('slick-initialized') ) {
+                this.$contentQuestions.find('.slick-track').html('');
             }else {
-                this.$el.append( view.render().el );
+                this.$contentQuestions.html('');
             }
+
+            _.each(model.get('preguntas'), this.addQuestion, this);
         }
     });
 
