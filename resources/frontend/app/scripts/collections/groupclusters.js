@@ -1,5 +1,5 @@
 /**
-* Class ProjectClusterList extends of Backbone Collection
+* Class GroupClusterList extends of Backbone Collection
 * @author TuProyecto || Desarrollador : @xidnykatalina
 * @link http://TuProyecto.com
 */
@@ -9,13 +9,13 @@ app || (app = {});
 
 (function (window, document, undefined) {
 
-    app.ProjectClusterList = Backbone.PageableCollection.extend({
+    app.GroupClusterList = Backbone.PageableCollection.extend({
 
         mode: 'server',
         url: function (){
            return window.Misc.urlFull( Route.route('grupo.cluster.index') );
         },
-        model: app.ProjectClusterModel,
+        model: app.GroupClusterModel,
 
         state: {
             firstPage: 0,

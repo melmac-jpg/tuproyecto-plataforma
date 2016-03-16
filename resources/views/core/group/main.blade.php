@@ -211,7 +211,7 @@
 													<% } %>
 													<li >
 														<ul id="buttons-group-join-action" class="no-bullet left states-product-browse">
-															{{-- Render buttoms follows --}}
+															{{-- Render buttoms --}}
 														</ul>
 													</li>
 												</ul>
@@ -329,24 +329,25 @@
 					<div class="content <%- tab=='integrantes' ? 'active' : '' %>" id="group-members">
 						<div class="row">
 							<div class="small-12 columns">
-								<!--<div class="panel-info with-title">
-									<div id="project-members-container" class="editable-item">
-										<h5 class="title-panel text-left">
-											<i class="mdi mdi-lightbulb"></i> <span class="field-text">Miembros</span>
-										</h5>
-										<ul class="list-members-group tablet-block-grid-2">
-											{{-- Render views item of members --}}
+								<% if( orientacion_clase_espacio == window._tp.getOrientationSpace.user) { %>
+									<div class="panel-info with-title">
+										<div id="project-members-container" class="editable-item">
+											<h5 class="title-panel text-left">
+												<i class="mdi mdi-lightbulb"></i> <span class="field-text">Miembros</span>
+											</h5>
+											<ul class="list-members-group tablet-block-grid-2">
+												{{-- Render views item of members --}}
+											</ul>
+										</div>
+									</div>
+								<% } else if(orientacion_clase_espacio == window._tp.getOrientationSpace.project){ %>		
+									<div id="content-cluster-list" class="content-browse-list content-data-list h-hollow-top">
+										@include('public.noresults')
+										<ul id='project-cluster-list' class="tablet-block-grid-3 medium-block-grid-3 browse-list-mask browse-list-clusters">
+											
 										</ul>
 									</div>
-								</div>-->
-
-								<div id="content-cluster-list" class="content-browse-list content-data-list h-hollow-top">
-									@include('public.noresults')
-									<ul id='project-cluster-list' class="tablet-block-grid-3 medium-block-grid-3 browse-list-mask browse-list-clusters">
-										
-									</ul>
-								</div>
-
+								<% } %>	
 							</div>
 						</div>
 					</div>

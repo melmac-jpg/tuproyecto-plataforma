@@ -30,7 +30,7 @@ class AgrupacionProyectoController extends Controller
         if($request->ajax()) {
             return response()->json(AgrupacionProyecto::getClustersProject());
         }
-        abort(404);
+        return view('core/group/main');
     }
 
     /**
@@ -85,7 +85,44 @@ class AgrupacionProyectoController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        if($request->ajax()) {
+            // Decrypt src-params
+            list($codigo_proyecto) = TuProyecto::decryptSrcParams($request->codigo_proyecto);
+            if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
+                App::abort(403);
+            }
+
+            $groupteam = Grupo::find($codigo_proyecto);
+            if(!$groupteam instanceof Grupo) {
+                App::abort(404);
+            }
+
+            DB::beginTransaction();
+            try {
+               $state_join = null;
+                switch ($request->statejoin) {
+                    case 'desert':
+                        AgrupacionProyecto::addJoinGroup($groupteam);
+                        $state_join = 'join';
+                    break;
+                    case 'join':
+                        if ($request->has('cancel_request')) {
+                            AgrupacionProyecto::cancelJoinGroup($groupteam);
+                            $state_join = 'desert';
+                        }
+                    break;
+                }
+                // Commit Transaction
+                DB::commit();
+                return response()->json(['success' => true, 'statejoin' => $state_join]);
+
+            }catch(\Exception $e){
+                DB::rollback();
+                Log::error($e->getMessage());
+                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+            }
+        }
+        App::abort(404);
     }
 
     /**
