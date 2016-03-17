@@ -142,3 +142,29 @@
 		}
 	}
 }
+
+// Style for carousel survey's arrows
+.slick-survey {
+	.slick-prev, .slick-next{
+		top: auto;
+		bottom: rem-calc(10);
+		// margin-top: rem-calc(-50);
+		overflow: hidden;
+
+		&:before {
+			content: '';
+		}
+
+		&:disabled, &.disabled{
+			background: transparent;
+			color: transparent;
+		}
+	}
+	.slick-prev{
+		left: 0;
+	}
+
+	.slick-next{
+		right: 0;
+	}
+}
