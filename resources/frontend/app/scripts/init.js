@@ -490,7 +490,7 @@ var app = app || {};
                 },
                 '.slick-survey': {
                     dots: false,
-                    lazyLoad: 'progressive',
+                    lazyLoad: 'ondemand',
                     slidesToShow: 1,
                     slidesToScroll: 1,
                     centerMode: false,

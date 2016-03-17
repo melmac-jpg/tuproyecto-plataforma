@@ -16,7 +16,7 @@
 						</div>
 
 						<div class="row">
-							<div class="small-12 medium-5 medium-centered columns">
+							<div class="small-12 tablet-4 tablet-centered columns">
 								{!! Form::submit('Guardar', array('class' => 'button medium expand sky-blue btn-shadow radius')) !!}
 							</div>
 						</div>

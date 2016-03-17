@@ -146,10 +146,14 @@
 // Style for carousel survey's arrows
 .slick-survey {
 	.slick-prev, .slick-next{
-		top: auto;
-		bottom: rem-calc(10);
+		top: 100%;
+		width: auto;
+		height: auto;
+		bottom: auto;
 		// margin-top: rem-calc(-50);
 		overflow: hidden;
+		margin: rem-calc(25 0 5);
+		line-height: 1.5;
 
 		&:before {
 			content: '';
@@ -161,10 +165,12 @@
 		}
 	}
 	.slick-prev{
-		left: 0;
+		left: auto;
+		right: 12%;
 	}
 
 	.slick-next{
+		left: auto;
 		right: 0;
 	}
 }

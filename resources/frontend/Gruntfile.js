@@ -177,6 +177,7 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/calls.js',
 							'./app/scripts/collections/teams.js',
 							'./app/scripts/collections/surveys.js',
+							'./app/scripts/collections/surveyquestions.js',
 							'./app/scripts/collections/course.js',
 							'./app/scripts/collections/coursethemes.js',
 							'./app/scripts/collections/courseattachments.js',
