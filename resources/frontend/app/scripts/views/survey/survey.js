@@ -16,10 +16,13 @@ app || (app = {});
         templateSingleQuestion: _.template( ($('#survey-single-answer-tpl').html() || '') ),
         templateMultipleQuestion: _.template( ($('#surver-multiple-answer-tpl').html() || '') ),
         events: {
-
+            'click .page-prev-survey': 'onPrevPage',
+            // 'click .page-next-survey': 'onNextPage',
+            'submit #form-survey-base': 'onStore'
         },
         parameters: {
-            'pageSize': 5
+            'pageSize': 5,
+            'typeSurvey': 'pageable'
         },
 
         /**
@@ -34,7 +37,13 @@ app || (app = {});
 
             // Init Attributes
             this.$contentQuestions = null;
-            this.surveyQuestions = null;
+            this.surveyQuestions = new app.surveyQuestionsList();
+            this.configAlert = {
+                'wrapper': '#main-wrap',
+                'closeTime': 8000,
+                'speedOpen': 500,
+                'speedClose': 500
+            };
 
             var _this = this;
             this.render = _.wrap(this.render, function(render) {
@@ -49,9 +58,12 @@ app || (app = {});
             });
 
             // Events Listeners
-            this.listenTo(this.model, 'change', this.render);
+            this.listenTo(this.model, 'change:codigo_encuesta', this.render);
             this.listenTo(this.model, 'change:preguntas', this.renderQuestions);
-            // this.listenTo(this.surveyQuestions, 'reset', this.addAll);
+            this.listenTo( this.model, 'request', this.loadSpinner);
+            this.listenTo( this.model, 'sync', this.responseServer);
+            this.listenTo(this.surveyQuestions, 'add', this.addOne);
+            this.listenTo(this.surveyQuestions, 'reset', this.addAll);
 
             this.on('beforeRender', this.beforeRender);
             this.on('afterRender', this.afterRender);
@@ -67,6 +79,8 @@ app || (app = {});
 
             // Initialize renference to elements
             this.$contentQuestions = this.$('#content-asked-questions');
+            this.$btnsActions = this.$('.buttons-action-survey');
+            this.$formSurvey = this.$('#form-survey-base');
 
             // overwrite model id attribute
             if( this.model.changed.codigo_encuesta !== undefined ) {
@@ -109,44 +123,92 @@ app || (app = {});
         },
 
         /**
-        * Render view comment by model
-        * @param Object discussionModel Model instance
+        * Load spinner on the request
         */
-        addOne: function (question) {
-
-            var _this = this;
-
-            var view = new app[ this.parameters.viewItemImage ]({
-                model: galleryImageModel,
-                parameters: {
-                    cod_involved: this.parameters.codigo_producto
-                }
-            });
-
-            // if element content is a carrousel to do another thing
-            if( this.$el.hasClass('slick-initialized') ) {
-
-                this.$el.slick('slickAdd', view.render().el.outerHTML );
-
-                // refresh form slick
-                window.setTimeout(function () {
-                    _this.$el.slick('setPosition');
-                }, 100);
-
-            }else {
-                this.$el.append( view.render().el );
-            }
-
-            if( typeof(window.initComponent.initLightBox) == 'function' && _.has($.fn, 'imageLightbox') )
-                window.initComponent.initLightBox();
+        loadSpinner: function () {
+            window.Misc.setSpinner( this.$el );
         },
 
         /**
-        *
+        * response of the server
+        */
+        responseServer: function ( collection, resp, opts ) {
+
+            window.Misc.removeSpinner({
+                'wrap': this.$el,
+                'direct': false
+            });
+
+            // response success or error
+            var text = !resp.success ? resp.errors: '',
+                type = resp.success ? 'success' : 'alert';
+
+
+            if( _.isObject(resp.errors) ) {
+
+                var listError = '<ul>';
+
+                $.each(resp.errors, function(field, item) {
+                     listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+
+                text = listError;
+            }
+
+            var config = {
+                'text': text,
+                'type': type
+
+            }, conf = $.extend({}, this.configAlert, config );
+
+            // complete proccess
+            if( !resp.success )
+                window.Misc.showAlertBox( conf );
+
+
+            // remove spinner on submit button
+            window.Misc.removeSpinner({
+                'wrap': _this.$formSurvey.find(':submit'),
+                'direct': true
+            });
+            if( this.$formSurvey !== null )
+                this.$formSurvey.find(':submit').removeClass('disabled');
+        },
+
+        /**
+        * Render view question by model
+        * @param Object question Model instance
+        */
+        addOne: function (question) {
+            var renderQuestion = '',
+                question = question.toJSON();
+
+            switch(question['tipo_pregunta_encuesta']) {
+                case window._tp.typeQuestionSurvey['open']: renderQuestion = 'templateOpenQuestion'; break;
+                case window._tp.typeQuestionSurvey['single']: renderQuestion = 'templateSingleQuestion'; break;
+                case window._tp.typeQuestionSurvey['multiple']: renderQuestion = 'templateMultipleQuestion'; break;
+                default: renderQuestion = 'templateOpenQuestion'; break;
+            }
+
+            this.$contentQuestions.append( this[renderQuestion](question) );
+
+            this.ready();
+        },
+
+        /**
+        * Render all view question of the collection
         */
         addAll: function () {
 
-            this.collection.forEach( this.addOne, this );
+            if( this.surveyQuestions.length )
+                this.$btnsActions.removeClass('hidesoft');
+
+            // $( '<div class="panel-questions-survey"></div>' ).wrapInner();
+
+            this.$contentQuestions.html('');
+
+            this.surveyQuestions.forEach( this.addOne, this );
         },
 
         /**
@@ -204,6 +266,8 @@ app || (app = {});
         */
         renderQuestions: function (model, value) {
 
+            this.$btnsActions.addClass('hidesoft');
+
             var _this = this,
                 partitionQuestions = [];
 
@@ -211,13 +275,28 @@ app || (app = {});
             if( _.isNull(this.$contentQuestions) || !this.$contentQuestions.length )
                 return;
 
-            // if used slick plugin
-            if( this.$contentQuestions.hasClass('slick-initialized') ) {
-                this.$contentQuestions.find('.slick-track').html('');
+            // set per page size
+            if( !!Math.floor(this.model.get('paginacion_encuesta')) )
+                this.parameters['pageSize'] = Math.floor(this.model.get('paginacion_encuesta'));
 
-                // set per page size
-                if( !!Math.floor(this.model.get('paginacion_encuesta')) )
-                    this.parameters['pageSize'] = Math.floor(this.model.get('paginacion_encuesta'));
+            if( this.parameters.typeSurvey.toLowerCase() == 'pageable' ) {
+
+                var visibleQuestions = _.filter(this.model.get('preguntas'), function (item) {
+                    return !(item.clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden']);
+                });
+
+                this.surveyQuestions.switchMode('client', {fetch:false, resetState:true});
+                this.surveyQuestions.state.totalRecords = this.model.get('preguntas').length;
+                this.surveyQuestions.setPageSize(this.parameters['pageSize'], {first:true, fetch:false, silent:true});
+                this.surveyQuestions.reset(this.model.get('preguntas'));
+                this.surveyQuestions.getFirstPage();
+
+            }else {
+
+                // if used slick plugin
+                if( this.$contentQuestions.hasClass('slick-initialized') ) {
+                    this.$contentQuestions.find('.slick-track').html('');
+                }
 
                 // partition in custome parts
                 partitionQuestions = _.chain(this.model.get('preguntas')).groupBy(function(question, index){
@@ -234,15 +313,56 @@ app || (app = {});
                     this.addQuestion(htmlStr);
 
                 }, this);
-
-            }else {
-                this.$contentQuestions.html('');
-
-                this.surveyQuestions = new app.surveyQuestionsList( this.model.get('paginacion_encuesta') );
-
-                console.log( this.surveyQuestions );
             }
 
+        },
+
+        /**
+        * event to fetch the previous page
+        */
+        onPrevPage: function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            if( this.surveyQuestions.hasPreviousPage() ){
+                this.surveyQuestions.getPreviousPage();
+            }
+        },
+
+        /**
+        * event to fetch the next page
+        */
+        onNextPage: function (e) {
+
+            if(e !== undefined )
+                e.preventDefault();
+                e.stopPropagation();
+
+            if( this.surveyQuestions.hasNextPage() ){
+                this.surveyQuestions.getNextPage();
+            }
+        },
+
+        /**
+        * store survey questions
+        */
+        onStore: function (e) {
+            e.preventDefault();
+
+            console.log( e.target );
+
+            var _this = this;
+
+            var data = window.Misc.formToJson(e.target);
+
+            this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
+
+                if(resp.success)
+                    _this.onNextPage();
+            }});
+
+            this.$formSurvey.find(':submit').addClass('disabled');
+            window.Misc.setSpinner( this.$formSurvey.find(':submit') );
         }
     });
 

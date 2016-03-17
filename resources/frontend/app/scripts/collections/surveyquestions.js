@@ -12,19 +12,13 @@ app || (app = {});
     app.surveyQuestionsList = Backbone.PageableCollection.extend({
 
         mode: 'client',
-        url: null,
-
-        state: {
-            firstPage: 0,
-            pageSize: 15//number of records to show by page
+        url: function () {
+            return window.Misc.urlFull( Route.route('encuesta.index') );
         },
 
-        queryParams: {
-            totalPages: null,
-            totalRecords: null,
-            pageSize: "limit",
-            currentPage: null,
-            offset: function () { return this.state.currentPage * this.state.pageSize; }
+        state: {
+            firstPage: 1,
+            pageSize: 5 //number of records to show by page
         },
 
         /**
