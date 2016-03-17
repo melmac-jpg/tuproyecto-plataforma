@@ -61,9 +61,12 @@ class Encuesta extends Model {
 				// Internal
 				$object->paginacion_encuesta = $survey->paginacion_encuesta;
 
-				$arQuestions = $survey->questions()->select('pregunta_encuesta.*', 'subpregunta.cor_codigo_pregunta_encuesta as pregunta_padre')
-					->leftJoin('core.subpregunta_encuesta as subpregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'subpregunta.codigo_pregunta_encuesta')
-					->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc')->get();
+				$query = $survey->questions();
+				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');
+				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
+				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc');
+				
+				$arQuestions = $query->get();	
 				if($arQuestions->count() > 0) {
 					$questions = [];		
 					foreach ($arQuestions as $question) {
@@ -73,9 +76,10 @@ class Encuesta extends Model {
 						$item->tipo_pregunta_encuesta = $question->tipo_pregunta_encuesta;
 						$item->opcional_pregunta_encuesta = $question->opcional_pregunta_encuesta;
 						$item->clase_pregunta_encuesta = $question->clase_pregunta_encuesta;
-						
+						$item->subpregunta_pregunta = $question->subpregunta_pregunta;
+
 						$item->pregunta_padre = $question->pregunta_padre;
-						// if(p)
+						$item->codigo_opcion_encuesta = $question->codigo_opcion_encuesta;
 
 						// Options questions closed unique or mulplique answer
 						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple')])) {
