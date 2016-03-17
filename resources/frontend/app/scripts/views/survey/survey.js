@@ -132,7 +132,7 @@ app || (app = {});
         /**
         * response of the server
         */
-        responseServer: function ( collection, resp, opts ) {
+        responseServer: function ( target, resp, opts ) {
 
             window.Misc.removeSpinner({
                 'wrap': this.$el,
@@ -163,17 +163,18 @@ app || (app = {});
             }, conf = $.extend({}, this.configAlert, config );
 
             // complete proccess
-            if( !resp.success )
-                window.Misc.showAlertBox( conf );
-
+            if( resp.success != undefined ){
+                if( !resp.success )
+                    window.Misc.showAlertBox( conf );
+            }
 
             // remove spinner on submit button
             window.Misc.removeSpinner({
-                'wrap': _this.$formSurvey.find(':submit'),
+                'wrap': this.$formSurvey.find(':submit'),
                 'direct': true
             });
-            if( this.$formSurvey !== null )
-                this.$formSurvey.find(':submit').removeClass('disabled');
+
+            this.$formSurvey.find(':submit').removeClass('disabled');
         },
 
         /**
@@ -348,8 +349,6 @@ app || (app = {});
         */
         onStore: function (e) {
             e.preventDefault();
-
-            console.log( e.target );
 
             var _this = this;
 

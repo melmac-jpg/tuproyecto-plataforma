@@ -33,29 +33,33 @@
 
 	{{-- open question survey --}}
 	<script type="text/template" id="survey-open-question-tpl">
-		<div class="item-question-survey wrapper-open-question <%= clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden'] ? 'hidesoft' : '' %>">
+		<div class="item-question-survey wrapper-open-question wrapper-question-<%- codigo_pregunta_encuesta %> <%- clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden'] ? 'hidesoft' : '' %>">
 			<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
-			<input type="text" name="<%- codigo_pregunta_encuesta %>" value="" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> >
+			<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_0' : '' %> >
 		</div>
 	</script>
 	{{-- single answer survey --}}
 	<script type="text/template" id="survey-single-answer-tpl">
-		<div class="item-question-survey wrapper-single-answer <%= clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden'] ? 'hidesoft' : '' %>">
+		<div class="item-question-survey wrapper-single-answer wrapper-question-<%- codigo_pregunta_encuesta %> <%- clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden'] ? 'hidesoft' : '' %>">
 			<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
 			<ul class="list-checked-survey">
 				<% _.each(opciones, function(option) { %>
-					<li><input type="radio" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" <%- !opcional_pregunta_encuesta ? 'required' : '' %>><label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" class="label single"><%- option.texto_opcion_encuesta %></label></li>
+					<li>
+						<input type="radio" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" <%- !opcional_pregunta_encuesta ? 'required' : '' %> <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ option.codigo_opcion_encuesta : '' %>><label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" class="label single"><%- option.texto_opcion_encuesta %></label>
+					</li>
 				<% }) %>
 			</ul>
 		</div>
 	</script>
 	{{-- multiple answer survey --}}
 	<script type="text/template" id="surver-multiple-answer-tpl">
-		<div class="item-question-survey wrapper-multiple-answer <%= clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden'] ? 'hidesoft' : '' %>">
+		<div class="item-question-survey wrapper-multiple-answer wrapper-question-<%- codigo_pregunta_encuesta %> <%- clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden'] ? 'hidesoft' : '' %>">
 			<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
 			<ul class="list-checked-survey">
 				<% _.each(opciones, function(option) { %>
-					<li><input type="checkbox" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" <%- !opcional_pregunta_encuesta ? 'required' : '' %>><label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" class="label single"><%- option.texto_opcion_encuesta %></label></li>
+					<li>
+						<input type="checkbox" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" <%- !opcional_pregunta_encuesta ? 'data-abide-validator=onChecked data-relchecks=pregunta_'+ codigo_pregunta_encuesta +'_opcion' : '' %>><label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" class="label single"><%- option.texto_opcion_encuesta %></label>
+					</li>
 				<% }) %>
 			</ul>
 		</div>
