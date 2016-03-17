@@ -82,11 +82,11 @@ class Encuesta extends Model {
 						$item->codigo_opcion_encuesta = $question->codigo_opcion_encuesta;
 
 						// Options questions closed unique or mulplique answer
+						$options = [];
 						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple')])) {
 							// Choices closed questions
 							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
 							if($arChoices->count() > 0) {				
-								$options = [];
 								foreach ($arChoices as $choice) {
 									$choiceItem = new \stdClass();
 									$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
@@ -94,9 +94,9 @@ class Encuesta extends Model {
 
 									$options[] = $choiceItem;
 								}
-								$item->opciones = $options;
 							}
 						}
+						$item->opciones = $options;
 						$questions[] = $item;
 					}
 					$object->preguntas = $questions;
