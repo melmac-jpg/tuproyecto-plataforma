@@ -87,6 +87,7 @@ app || (app = {});
                     window.Misc.showAlertBox( respMessage );
 
                 }else {
+                    _this.$el.find('input#fecha_nacimiento_usuario').val([data.year, data.month, data.day].join('-'));
                     event.target.submit();
                 }
             });

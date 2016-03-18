@@ -178,6 +178,7 @@
 										{!! Form::submit('Registrarse', array('class' => 'button medium sky-blue expand btn-lowerc btn-shadow radius')) !!}
 									</div>
 								</div>
+								<input type="text" id="fecha_nacimiento_usuario" name="fecha_nacimiento_usuario" value="">
 							{!! Form::close() !!}
 						</div>
 					</div>
