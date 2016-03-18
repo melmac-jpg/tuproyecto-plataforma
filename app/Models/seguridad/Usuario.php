@@ -348,6 +348,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 
 			// User
 			$user->fill($data);
+
 			$user->codigo_institucion = RegistroSesion::getInstitution();
 			$user->codigo_estado = Estado::getState('confirm');
 			// Valid requiere validation confirm email

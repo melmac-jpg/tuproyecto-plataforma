@@ -43,7 +43,7 @@
 
 		<div class="row">
 			<div class="columns small-6">
-				<select name="codigo_ciudad" class="chosen-select-deselect" required data-placeholder="Seleccione una ubicación">
+				<select name="codigo_ciudad" class="chosen-single chosen-single-with-deselect" required data-placeholder="Seleccione una ubicación">
 					<option value=""></option>
 					@foreach( App\Ciudad::getCities() as $city)
 						<option value="{{ $city->key }}" <%- codigo_ciudad == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>

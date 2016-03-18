@@ -3,48 +3,63 @@
 @section('survey.content')
 	{{-- template survey form base --}}
 	<script type="text/template" id="wrapper-main-survey-tpl">
-		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-survey-base')) !!}
-			<div class="row">
-				<div class="small-12 columns">
-					<div id="content-asked-questions" class="slick-form">
-						{{-- render question item --}}
-					</div>
+		<div class="row">
+			<div class="small-12 columns">
+				<div id="content-form-survey" class="panel-content">
+					{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-survey-base')) !!}
+						<div class="row">
+							<div class="small-12 columns">
+								<div id="content-asked-questions" class="slick-survey">
+									{{-- render question item --}}
+								</div>
+								<div class="buttons-action-survey hidesoft">
+									<div class="row">
+										<div class="small-12 tablet-2 tablet-offset-8 columns text-right">
+											<button type="button" class="page-prev-survey button expand xmedium white-skyblue btn-shadow radius">Anterior</button>
+										</div>
+										<div class="small-12 tablet-2 columns text-right">
+											{{-- <button type="button" class="page-next-survey button expand xmedium sky-blue btn-shadow radius">Siguiente</button> --}}
+											{!! Form::submit('Siguiente', array('class' => 'page-next-survey button expand xmedium sky-blue btn-shadow radius')) !!}
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					{!! Form::close() !!}
 				</div>
 			</div>
-
-			<div class="row">
-				<div class="small-12 medium-5 medium-centered columns">
-					{!! Form::submit('Guardar', array('class' => 'button medium expand sky-blue btn-shadow radius')) !!}
-				</div>
-			</div>
-		{!! Form::close() !!}
-	</script>
-
-	{{--  --}}
-	<script type="text/template" id="survey-open-question-tpl">
-		<div class="item-question-survey wrapper-open-question <%- clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden'] ? 'hidesoft' : '' %>">
-			<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
-			<input type="text" name="<%- codigo_pregunta_encuesta %>" value="" placeholder="Escribe tu respuesta..." <%- opcional_pregunta_encuesta ? 'required' : '' %> >
 		</div>
 	</script>
 
+	{{-- open question survey --}}
+	<script type="text/template" id="survey-open-question-tpl">
+		<div class="item-question-survey wrapper-open-question wrapper-question-<%- codigo_pregunta_encuesta %> <%- clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden'] ? 'hidesoft' : '' %>">
+			<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
+			<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_0' : '' %> >
+		</div>
+	</script>
+	{{-- single answer survey --}}
 	<script type="text/template" id="survey-single-answer-tpl">
-		<div class="item-question-survey wrapper-single-answer <%- clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden'] ? 'hidesoft' : '' %>">
+		<div class="item-question-survey wrapper-single-answer wrapper-question-<%- codigo_pregunta_encuesta %> <%- clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden'] ? 'hidesoft' : '' %>">
 			<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
 			<ul class="list-checked-survey">
 				<% _.each(opciones, function(option) { %>
-					<li><input type="radio" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" placeholder=""><label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>"><%- option.texto_opcion_encuesta %></label></li>
+					<li>
+						<input type="radio" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" <%- !opcional_pregunta_encuesta ? 'required' : '' %> <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ option.codigo_opcion_encuesta : '' %>><label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" class="label single"><%- option.texto_opcion_encuesta %></label>
+					</li>
 				<% }) %>
 			</ul>
 		</div>
 	</script>
-
+	{{-- multiple answer survey --}}
 	<script type="text/template" id="surver-multiple-answer-tpl">
-		<div class="item-question-survey wrapper-multiple-answer <%- clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden'] ? 'hidesoft' : '' %>">
+		<div class="item-question-survey wrapper-multiple-answer wrapper-question-<%- codigo_pregunta_encuesta %> <%- clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden'] ? 'hidesoft' : '' %>">
 			<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
 			<ul class="list-checked-survey">
 				<% _.each(opciones, function(option) { %>
-					<li><input type="checkbox" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="" placeholder=""><label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>"><%- option.texto_opcion_encuesta %></label></li>
+					<li>
+						<input type="checkbox" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" <%- !opcional_pregunta_encuesta ? 'data-abide-validator=onChecked data-relchecks=pregunta_'+ codigo_pregunta_encuesta +'_opcion' : '' %>><label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" class="label single"><%- option.texto_opcion_encuesta %></label>
+					</li>
 				<% }) %>
 			</ul>
 		</div>

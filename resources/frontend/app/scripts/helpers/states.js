@@ -106,7 +106,7 @@ window._tp = {
     },
 
     classQuestionSurvey: {
-        'hidden': 1,
-        'visible': 2
+        'hidden': 2,
+        'visible': 1
     }
 };
