@@ -134,6 +134,7 @@
 									</div>
 
 									<div class="small-4 columns end">
+										<label class="label single">Género</label>
 										<ul class="list-circles-entrepreneurship">											
 											<li>
 												<input type="radio" name="genero_usuario" id="genero_male" value="1" class="check-filter filter-radio" required>
