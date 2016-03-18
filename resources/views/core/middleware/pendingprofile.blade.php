@@ -133,6 +133,16 @@
 											</div>
 										</div>
 									@endif
+									
+									<div class="row collapse">
+										<div class="small-1 columns">
+											<span class="prefix" title="Nickname" data-tooltip aria-haspopup="true"><i class="mdi mdi-at"></i></span>
+										</div>
+										<div class="small-11 columns">
+											<input type="text" name="nickname_usuario" value="<%- nickname_usuario %>" placeholder="Nickname" required>
+											
+										</div>
+									</div>
 
 									<div class="row collapse">
 										<div class="small-1 columns">
