@@ -4,7 +4,7 @@ namespace App\Listeners;
 
 use Session, Cookie;
 
-use App\RegistroSesion, App\UsuarioInstitucion, App\Estado, App\AceptacionTerminos, App\TerminosCondiciones;
+use App\RegistroSesion, App\UsuarioInstitucion, App\Institucion, App\Estado, App\AceptacionTerminos, App\TerminosCondiciones;
 
 class UserEventListener
 {
@@ -12,12 +12,14 @@ class UserEventListener
      * Handle user login events.
      */
     public function onUserLogin($user) {
-        // Set code user institution
-        $user->codigo_institucion = RegistroSesion::getInstitution();
-        $user->save();
+        
+        $institution = Institucion::findOrFail( RegistroSesion::getInstitution() );
 
-        // Session prepare
-        RegistroSesion::sessionPrepare($user);
+        // Compile style institution
+        Institucion::compileStyle($institution);
+
+        // Data prepare
+        RegistroSesion::dataPrepare($institution);
 
         // User status institution
         $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario, $user->codigo_institucion);
