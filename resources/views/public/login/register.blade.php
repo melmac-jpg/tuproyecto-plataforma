@@ -62,6 +62,14 @@
 							<div class="text-center">
 								<label class="label title text-center text-md lighter-text">O crea una cuenta completando los siguientes campos:</label>
 							</div>
+							
+							@if($institution->texto_registro_institucion)
+								<div class="notice-box-tp warning lower-text text-center reset-case-text text-md radius">
+									{!! $institution->texto_registro_institucion !!}
+								</div>
+								<br>
+							@endif
+							
 							{!! Form::open(array('route' => 'usuario.store', 'id' => 'form-new-account', 'data-abide' => '')) !!}
 								<div class="row">
 									<div class="small-4 columns">
@@ -178,7 +186,7 @@
 										{!! Form::submit('Registrarse', array('class' => 'button medium sky-blue expand btn-lowerc btn-shadow radius')) !!}
 									</div>
 								</div>
-								<input type="text" id="fecha_nacimiento_usuario" name="fecha_nacimiento_usuario" value="">
+								<input type="hidden" id="fecha_nacimiento_usuario" name="fecha_nacimiento_usuario" value="">
 							{!! Form::close() !!}
 						</div>
 					</div>
