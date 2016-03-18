@@ -41,7 +41,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 	 */
 	protected $hidden = ['password', 'remember_token'];
 
-	protected $fillable = ['correo_electronico', 'nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'codigo_institucion', 'password', 'biografia_usuario', 'imagen_usuario', 'fecha_nacimiento_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'genero_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'linkedin_usuario', 'identificacion_usuario'];
+	protected $fillable = ['correo_electronico', 'nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'codigo_institucion', 'password', 'biografia_usuario', 'imagen_usuario', 'fecha_nacimiento_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'genero_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'linkedin_usuario', 'identificacion_usuario','codigo_concepto_institucion'];
 
  	/**
 	 * Marital status
@@ -394,6 +394,8 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$object->nombre_pais = $user->nombre_pais;
 		$object->codigo_usuario_institucion = $user->codigo_usuario_institucion;
 		$object->rol_usuario_institucion = $user->rol_usuario_institucion;
+		$object->codigo_concepto_institucion = $user->codigo_concepto_institucion;
+
 
 		$object->twitter_usuario = $user->twitter_usuario;
 		$object->facebook_usuario = $user->facebook_usuario;

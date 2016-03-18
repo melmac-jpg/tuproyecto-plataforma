@@ -133,7 +133,7 @@
 											</div>
 										</div>
 									@endif
-									
+
 									<div class="row collapse">
 										<div class="small-1 columns">
 											<span class="prefix" title="Fecha de nacimiento" data-tooltip aria-haspopup="true"><i class="mdi mdi-cake"></i></span>
@@ -167,6 +167,17 @@
 												</div>
 											</div>
 												<small class="error">El formato de fecha es incorrecto (yyyy-mm-dd)</small>
+										</div>
+									</div>
+
+									<div class="row">
+										<div class="columns small-12">
+											<select name="codigo_concepto_institucion" class="chosen-select-deselect" required data-placeholder="Seleccione una institución">
+												<option value=""></option>
+												@foreach( App\Concepto::getConceptList(App\TipoConcepto::getTypeConcept('education')) as $concept)
+													<option value="{{ $concept->codigo_concepto_institucion }}" <%- codigo_concepto_institucion == '{{ $concept->codigo_concepto_institucion }}' ? 'selected': ''%> >{{ $concept->nombre_concepto }}</option>
+												@endforeach
+											</select>
 										</div>
 									</div>
 									<div class="row">

@@ -50,7 +50,8 @@ app || (app = {});
             'mentor': false,
             'owner': false,
             'state_friendship': '',
-            'srcparams': ''
+            'srcparams': '',
+            'codigo_concepto_institucion': 0
         },
 
         /**
