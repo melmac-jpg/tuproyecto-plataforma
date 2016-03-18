@@ -55,7 +55,7 @@ class Confirm
                 return redirect()->route('step.pendiente');
             }
             if (session('_user_status') == Estado::getState('pending')) {
-                return redirect()->route('step.perfil');
+                return redirect()->route('step.perfil', ['nickname' => $this->auth->user()->nickname_usuario]);
             }
         }
         return $next($request);

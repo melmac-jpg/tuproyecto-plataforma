@@ -48,7 +48,8 @@ app || (app = {});
             'search(/)(?*queryString)': 'getSearchMain',
             'grupo/:grupo(/:tab)': 'getGroup',
             'grupo(/)(?*queryString)': 'getGroupMain',
-            'step/encuesta/:survey': 'getSurvey'
+            'step/encuesta/:survey': 'getSurvey',
+            'step/perfil(?*queryString)': 'getStepProfile'
         },
 
         /**
@@ -81,7 +82,6 @@ app || (app = {});
             /*Middleware Resources*/
             this.userModel = new app.UserModel();
             this.verifyAccount = new app.VerifyAccountView( );
-            this.verifyProfile = new app.VerifyProfileView( {model: this.userModel} );
 
             this.eventModel = new app.EventModel();
             this.eventModal = new app.EventModalView( {model: this.eventModel} );
@@ -1084,6 +1084,28 @@ app || (app = {});
             this.surveyView = new app.SurveyView( {model: this.surveyModel} );
             // this.surveyView.render();
             this.surveyModel.fetch();
+        },
+
+        /**
+        * show step user profile view
+        * @param String nickname
+        */
+        getStepProfile: function (queryString) {
+
+            var queries = this.parseQueryString(queryString);
+
+            this.userProfileModel = new app.UserModel();
+            this.userProfileModel.idAttribute = 'nickname_usuario';
+            this.userProfileModel.set({'nickname_usuario': queries.nickname}, {'silent':true});
+
+            if ( this.stepProfileView instanceof Backbone.View ){
+                this.stepProfileView.stopListening();
+                this.stepProfileView.undelegateEvents();
+            }
+
+            this.stepProfileView = new app.StepProfileView( {model: this.userProfileModel } );
+
+            this.userProfileModel.fetch();
         }
 
     }) );
