@@ -103,6 +103,7 @@
 								
 								<div class="row">
 									<div class="small-4 columns">
+										<label class="label single">Fecha de nacimiento</label>
 										<div class="row">										
 											<div class="small-4 columns">
 												<select name="year" class="chosen-select" required data-placeholder="{{ Lang::choice('app.year', 1) }}">
@@ -132,15 +133,15 @@
 										<small class="error">El formato de fecha es incorrecto (yyyy-mm-dd)</small>
 									</div>
 
-									<div class="small-4 columns">
+									<div class="small-4 columns end">
 										<ul class="list-circles-entrepreneurship">											
 											<li>
-												<input type="radio" name="genero_usuario" id="hombre" value="1" class="check-filter filter-radio" checked>
-												<label for="genero_usuario">Hombre</label>
+												<input type="radio" name="genero_usuario" id="genero_male" value="1" class="check-filter filter-radio" required>
+												<label for="genero_male">Hombre</label>
 											</li>										
 											<li>
-												<input type="radio" name="genero_usuario" id="mujer" value="2" class="check-filter filter-radio">
-												<label for="genero_usuario">Mujer</label>
+												<input type="radio" name="genero_usuario" id="genero_female" value="2" class="check-filter filter-radio" required>
+												<label for="genero_female">Mujer</label>
 											</li>	
 										</ul>
 									</div>
