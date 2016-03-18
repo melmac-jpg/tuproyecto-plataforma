@@ -103,5 +103,10 @@ window._tp = {
         'open': 1,
         'single': 2,
         'multiple': 3
+    },
+
+    classQuestionSurvey: {
+        'hidden': 2,
+        'visible': 1
     }
 };

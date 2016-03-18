@@ -16,4 +16,22 @@ class PreguntaEncuesta extends Model
    	protected $primaryKey = 'codigo_pregunta_encuesta';
     
     public $timestamps = false;
+
+	public static function getType($type) {
+    	switch ($type) :
+		    case 'open': return 1;
+		    case 'single': return 2;
+		    case 'multiple': return 3;
+			default: return 'Not type identified';
+		endswitch;
+    }
+    
+   	/**
+	 * Defining Relations
+	*/
+
+    public function choices()
+    {
+        return $this->hasMany('App\OpcionPreguntaEncuesta', 'codigo_pregunta_encuesta', 'codigo_pregunta_encuesta');
+    }
 }

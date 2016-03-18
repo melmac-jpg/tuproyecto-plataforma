@@ -1070,7 +1070,6 @@ app || (app = {});
         * @param survey
         */
         getSurvey: function (survey) {
-            console.log( survey );
 
             this.surveyModel = new app.SurveyModel();
             this.surveyModel.idAttribute = 'url_encuesta';
