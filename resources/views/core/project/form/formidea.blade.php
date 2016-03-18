@@ -12,33 +12,9 @@
                             </a>
                         </li>
                         <li>
-                            <a href="#1" class="icon-menu-form to-pos-carousel">
-                                <i class="icon icon-video"></i>
-                                <span class="title-step">Audiovisual</span>
-                            </a>
-                        </li>
-                        <li>
                             <a href="#2" class="icon-menu-form to-pos-carousel">
-                                <i class="icon icon-group"></i>
-                                <span class="title-step">Equipo</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#3" class="icon-menu-form to-pos-carousel">
                                 <i class="icon icon-additional-info"></i>
                                 <span class="title-step">Adicional</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#4" class="icon-menu-form to-pos-carousel">
-                                <i class="mdi mdi-shopping icon-products-project"></i>
-                                <span class="title-step">Productos</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#5" class="icon-menu-form to-pos-carousel">
-                                <i class="icon icon-file"></i>
-                                <span class="title-step">Adjuntos</span>
                             </a>
                         </li>
                     </ul>
@@ -56,18 +32,6 @@
                     </div>
                     <div class="step-two">
                         {{-- To render template two step --}}
-                    </div>
-                    <div class="step-three">
-                        {{-- To render template three step --}}
-                    </div>
-                    <div class="step-four">
-                        {{-- To render template four step --}}
-                    </div>
-                    <div class="step-five">
-                        {{-- To render template five step --}}
-                    </div>
-                    <div class="step-six">
-                        {{-- To render template six step --}}
                     </div>
                 </div>
             </div>

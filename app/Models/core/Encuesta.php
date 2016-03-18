@@ -4,6 +4,8 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
+use TuProyecto;
+
 use App\Models;
 
 class Encuesta extends Model {
@@ -23,5 +25,94 @@ class Encuesta extends Model {
 		    case 'angels': return 2;
 			default: return 'Not survey identified';
 		endswitch;
+    }
+
+	public static function getClass($class) {
+    	switch ($class) :
+		    case 'internal': return 1;
+		    case 'surveygizmo': return 2;
+			default: return 'Not class identified';
+		endswitch;
+    }
+
+	public static function getSurveyUrl($url) {
+		return Encuesta::whereRaw("trim(lower(url_encuesta)) = trim(lower('$url'))")
+			->whereRaw("trim(lower(url_encuesta)) != ''")
+			->whereNotNull('url_encuesta')->first();
+   	}
+
+   	public static function buildSurvey(Encuesta $survey)
+   	{
+   		$object = new \stdClass();
+		$object->codigo_encuesta = TuProyecto::encryptSrcParams([$survey->codigo_encuesta]);
+		$object->url_encuesta = $survey->url_encuesta;
+		$object->nombre_encuesta = $survey->nombre_encuesta;
+		$object->descripcion_encuesta = $survey->descripcion_encuesta;
+
+		switch ($survey->clase_encuesta) {
+			case Encuesta::getClass('surveygizmo'):
+				// Surveygizmo
+				$object->codigo_surveygizmo = $survey->codigo_surveygizmo;
+				$object->name_surveygizmo = $survey->name_surveygizmo;
+				$object->keyname_surveygizmo = $survey->keyname_surveygizmo;
+			break;
+			
+			case Encuesta::getClass('internal'):
+				// Internal
+				$object->paginacion_encuesta = $survey->paginacion_encuesta;
+
+				$query = $survey->questions();
+				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');
+				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
+				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc');
+				
+				$arQuestions = $query->get();	
+				if($arQuestions->count() > 0) {
+					$questions = [];		
+					foreach ($arQuestions as $question) {
+						$item = new \stdClass();
+						$item->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
+						$item->texto_pregunta_encuesta = $question->texto_pregunta_encuesta;
+						$item->tipo_pregunta_encuesta = $question->tipo_pregunta_encuesta;
+						$item->opcional_pregunta_encuesta = $question->opcional_pregunta_encuesta;
+						$item->clase_pregunta_encuesta = $question->clase_pregunta_encuesta;
+						$item->subpregunta_pregunta = $question->subpregunta_pregunta;
+
+						$item->pregunta_padre = $question->pregunta_padre;
+						$item->codigo_opcion_encuesta = $question->codigo_opcion_encuesta;
+
+						// Options questions closed unique or mulplique answer
+						$options = [];
+						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple')])) {
+							// Choices closed questions
+							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
+							if($arChoices->count() > 0) {				
+								foreach ($arChoices as $choice) {
+									$choiceItem = new \stdClass();
+									$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
+									$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
+
+									$options[] = $choiceItem;
+								}
+							}
+						}
+						$item->opciones = $options;
+						$questions[] = $item;
+					}
+					$object->preguntas = $questions;
+				}
+			break;
+		}
+
+		return $object;
+   	}
+
+   	/**
+	 * Defining Relations
+	*/
+
+    public function questions()
+    {
+        return $this->hasMany('App\PreguntaEncuesta','codigo_encuesta','codigo_encuesta');
     }
 }

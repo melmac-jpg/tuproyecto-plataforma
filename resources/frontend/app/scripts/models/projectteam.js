@@ -23,7 +23,8 @@ app || (app = {});
             'nombre_rol_proyecto': '',
             'nombre_ciudad': '',
             'nombre_pais': '',
-            'owner': false     
+            'owner': false,
+            'ownerlist':false     
         },
 
         /**

@@ -398,7 +398,7 @@ app || (app = {});
 
             this.$uploaderProductImg.fineUploader({
                 debug: false,
-                template: 'qq-img-product-template',
+                template: 'qq-img-uploader-template',
                 // session: {
                 //     endpoint: document.url + Route.route('file.temp'),
                 //     params: {

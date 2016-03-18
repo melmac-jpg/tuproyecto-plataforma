@@ -487,6 +487,25 @@ var app = app || {};
                     prevArrow: '<button type="button" class="slick-prev">Previous</button>',
                     nextArrow: '<button type="button" class="slick-next">Next</button>'
                     // pauseOnDotsHover: true
+                },
+                '.slick-survey': {
+                    dots: false,
+                    lazyLoad: 'ondemand',
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    autoplay: false,
+                    autoplaySpeed: 6000,
+                    infinite: false,
+                    speed: 350,
+                    cssEase: 'linear',
+                    arrows: true,
+                    centerPadding: '0px',
+                    draggable: false,
+                    adaptiveHeight: true,
+                    accessibility: false,
+                    prevArrow: '<button type="button" class="slick-prev button xmedium white-skyblue btn-shadow radius">Anterior</button>',
+                    nextArrow: '<button type="button" class="slick-next button xmedium sky-blue btn-shadow radius">Siguiente</button>'
                 }
             };
 

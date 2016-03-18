@@ -55,7 +55,10 @@ app || (app = {});
             'codigo_usuario': 0,
             'nombre_privacidad_contenido': '',
             'icono_privacidad_contenido':'',
-            'nombre_categoria_proyecto': ''
+            'nombre_categoria_proyecto': '',
+            'orientacion_clase_espacio':0,
+            'statejoin': '',
+            'nombre_categoria_clase_espacio': ''
         },
 
         /**

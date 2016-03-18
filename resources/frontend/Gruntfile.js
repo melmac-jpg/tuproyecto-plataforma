@@ -122,7 +122,6 @@ module.exports = function(grunt) {
 							'./app/scripts/models/event.js',
 							'./app/scripts/models/like.js',
 							'./app/scripts/models/project.js',
-							'./app/scripts/models/projectcomment.js',
 							'./app/scripts/models/projectbusinessmodel.js',
 							'./app/scripts/models/call.js',
 							'./app/scripts/models/callstageproject.js',
@@ -164,6 +163,8 @@ module.exports = function(grunt) {
 							'./app/scripts/models/projectinterest.js',
 							'./app/scripts/models/projectsponsor.js',
 							'./app/scripts/models/group.js',
+							'./app/scripts/models/groupproject.js',
+							'./app/scripts/models/groupcluster.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',
@@ -173,10 +174,10 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/userlikes.js',
 							'./app/scripts/collections/projects.js',
 							'./app/scripts/collections/projectsuser.js',
-							'./app/scripts/collections/projectcomments.js',
 							'./app/scripts/collections/calls.js',
 							'./app/scripts/collections/teams.js',
 							'./app/scripts/collections/surveys.js',
+							'./app/scripts/collections/surveyquestions.js',
 							'./app/scripts/collections/course.js',
 							'./app/scripts/collections/coursethemes.js',
 							'./app/scripts/collections/courseattachments.js',
@@ -220,6 +221,7 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/projectsponsors.js',
 							'./app/scripts/collections/projectattachments.js',
 							'./app/scripts/collections/groups.js',
+							'./app/scripts/collections/groupclusters.js',
 							'./app/scripts/views/breadcrumb.js',
 							'./app/scripts/views/menufilter.js',
 							'./app/scripts/views/paginator.js',
@@ -274,8 +276,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/project/project.js',
 							'./app/scripts/views/project/projectlist.js',
 							'./app/scripts/views/project/projectitem.js',
-							'./app/scripts/views/project/projectcomment.js',
-							'./app/scripts/views/project/projectcommentlist.js',
 							'./app/scripts/views/project/projectbusinessmodel.js',
 							'./app/scripts/views/project/confirmremoveproject.js',
 							'./app/scripts/views/project/projectproductlist.js',
@@ -301,18 +301,9 @@ module.exports = function(grunt) {
 							'./app/scripts/views/project/form/basesproject.js',
 							'./app/scripts/views/project/form/additionalproject.js',
 							'./app/scripts/views/project/form/stagesproject.js',
-							'./app/scripts/views/project/form/financingproject.js',
 							'./app/scripts/views/project/form/businessproject.js',
 							'./app/scripts/views/project/form/businessmodel.js',
-							'./app/scripts/views/project/form/audiovisualproject.js',
 							'./app/scripts/views/project/form/projectionsproject.js',
-							'./app/scripts/views/project/form/attachmentsproject.js',
-							'./app/scripts/views/project/form/teamproject.js',
-							'./app/scripts/views/project/form/teamprojectitem.js',
-							'./app/scripts/views/project/form/teamprojectlist.js',
-							'./app/scripts/views/project/form/productsproject.js',
-							'./app/scripts/views/project/form/productprojectitem.js',
-							'./app/scripts/views/project/form/productprojectlist.js',
 							'./app/scripts/views/project/form/companycreate.js',
 							'./app/scripts/views/project/form/groupcreate.js',
 							'./app/scripts/views/project/form/ideacreate.js',
@@ -459,16 +450,23 @@ module.exports = function(grunt) {
 							'./app/scripts/views/calendar/eventlist.js',
 							'./app/scripts/views/calendar/event.js',
 							'./app/scripts/views/middleware/verifyaccount.js',
-							'./app/scripts/views/middleware/profile.js',
+							'./app/scripts/views/middleware/stepprofile.js',
 							'./app/scripts/views/middleware/programs/applyprograms.js',
 							'./app/scripts/views/middleware/programs/requirementuserprofile.js',
 							'./app/scripts/views/middleware/programs/requirementproject.js',
 							'./app/scripts/views/filterdata.js',
+							'./app/scripts/views/group/groupbuttonaction.js',
 							'./app/scripts/views/group/groupitem.js',
 							'./app/scripts/views/group/groupitemroster.js',
 							'./app/scripts/views/group/grouplist.js',
 							'./app/scripts/views/group/group.js',
+							'./app/scripts/views/group/groupteamitem.js',
+							'./app/scripts/views/group/groupteamlist.js',
+							'./app/scripts/views/group/jointocompanygroup.js',
+							'./app/scripts/views/group/groupclusteritem.js',
+							'./app/scripts/views/group/groupclusterlist.js',
 							'./app/scripts/views/group/form/editgroup.js',
+							'./app/scripts/views/survey/survey.js',
 							'./app/scripts/routers/routes.js',
 							'./app/scripts/init.js',
 							'./app/scripts/animated.js'
@@ -506,20 +504,20 @@ module.exports = function(grunt) {
 					'../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
-			},
-			landing: {
-				options: {
-					loadPath: [
-						'./app/libs/foundation/scss',
-						'./app/libs/fontawesome/scss',
-						'./app/libs/slick.js/slick',
-						'./app/libs/'
-					],
-				},
-				files: {
-					'../../public/css/landing.css': './app/scss/landing.scss'
-				}
 			}
+			// landing: {
+			// 	options: {
+			// 		loadPath: [
+			// 			'./app/libs/foundation/scss',
+			// 			'./app/libs/fontawesome/scss',
+			// 			'./app/libs/slick.js/slick',
+			// 			'./app/libs/'
+			// 		],
+			// 	},
+			// 	files: {
+			// 		'../../public/css/landing.css': './app/scss/landing.scss'
+			// 	}
+			// }
 		},
 
 		//Minify css files

@@ -13,7 +13,6 @@ app || (app = {});
         tagName: 'div',
         className: 'edit-form',
         template: _.template( ($('#edit-project-documents-form-tpl').html() || '') ),
-        template_attachments: _.template( ($('#qq-attachments-template').html() || '') ),
         events: {
            // 
         },
@@ -164,12 +163,13 @@ app || (app = {});
         * render files uploader
         */
         renderUploaderFile: function () {
+            
             var _this = this;
             this.$uploaderFile.fineUploader({
                 debug: false,
                 template: 'qq-attachments-template',
                 session: {
-                    endpoint: document.url + Route.route('adjunto.proyecto.index'),
+                    endpoint: window.Misc.urlFull(Route.route('adjunto.proyecto.index')),
                     params: {
                         'codigo_proyecto': _this.model.get('codigo_proyecto')
                     },
@@ -177,7 +177,7 @@ app || (app = {});
                 },
                 request: {
                     inputName: 'file',
-                    endpoint: document.url + Route.route('adjunto.proyecto.index'),
+                    endpoint: window.Misc.urlFull(Route.route('adjunto.proyecto.index')),
                     customHeaders: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                         'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
@@ -189,7 +189,7 @@ app || (app = {});
                 },
                 deleteFile: {
                     enabled: true,
-                    endpoint: document.url + Route.route('adjunto.proyecto.index'),
+                    endpoint: window.Misc.urlFull(Route.route('adjunto.proyecto.index')),
                     customHeaders: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                         'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')

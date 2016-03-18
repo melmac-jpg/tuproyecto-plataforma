@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use Auth, Cache;
 
-use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, 
+use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto,
     App\ProyectoEncuesta, App\UsuarioEncuesta;
 
 class EncuestaController extends Controller
@@ -29,7 +29,7 @@ class EncuestaController extends Controller
      */
     public function index()
     {
-        //
+        abort(404);
     }
 
     /**
@@ -59,17 +59,28 @@ class EncuestaController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Request $request, $id)
     {
         list($survey, $id) = explode('-', $id);
         $survey = Encuesta::find($id);
         if(!$survey instanceof Encuesta) {
             abort(404);
-        } 
+        }
 
         $url_survey = sprintf('www.surveygizmo.com/s3/%s/%s?%s=%s', $survey->codigo_surveygizmo, $survey->name_surveygizmo, $survey->keyname_surveygizmo, Auth::user()->codigo_usuario);
 
         return view('core.survey.survey', ['url_survey' => $url_survey]);
+
+        // $survey = Encuesta::getSurveyUrl($id);
+        // if(!$survey instanceof Encuesta) {
+        //     abort(404);
+        // }
+
+        // if ($request->ajax()) {
+        //     return response()->json(Encuesta::buildSurvey($survey));
+        // }
+
+        // return view('core.survey.main');
     }
 
     /**
@@ -157,7 +168,7 @@ class EncuestaController extends Controller
                 ->where('requisito_fase.codigo_modulo', Modulo::getModule('surveys'))
                 ->where('requisito_fase.codigo_registro_modulo', $survey->codigo_encuesta)
                 ->get();
-            if($phase->count() > 0) 
+            if($phase->count() > 0)
             {
                 foreach ($phase as $value) {
                     switch ($value->codigo_orientacion_convocatoria) {
@@ -179,13 +190,13 @@ class EncuestaController extends Controller
                                     $projectSurvey->save();
                                 }
                             }
-                        break;    
-                        
+                        break;
+
                         // Case 2 (User)
                         case OrientacionConvocatoria::getOrientation('user'):
                             // User survey
                             $userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $survey->codigo_encuesta)
-                                ->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario)->first(); 
+                                ->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
                             if($userSurvey instanceof UsuarioEncuesta) {
                                 // Update state
                                 UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
@@ -199,16 +210,16 @@ class EncuestaController extends Controller
                                 $userSurvey->save();
                             }
                         break;
-                    }  
+                    }
                 }
             }
             // Evaluate redirect
             if($request->has('redirect')){
-                return redirect($request->redirect);    
+                return redirect($request->redirect);
             }
             return redirect()->route('home');
         }
-        abort(403);        
+        abort(403);
     }
-    
+
 }

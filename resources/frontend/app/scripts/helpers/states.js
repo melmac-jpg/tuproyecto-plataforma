@@ -71,6 +71,11 @@ window._tp = {
         'user': 2
     },
 
+    getOrientationSpace: {
+        'user': 1,
+        'project': 2
+    },
+
     inDocs: [
         'pdf',
         'doc',
@@ -92,5 +97,16 @@ window._tp = {
         'ogg',
         '3gp',
         'flv'
-    ]
+    ],
+
+    typeQuestionSurvey: {
+        'open': 1,
+        'single': 2,
+        'multiple': 3
+    },
+
+    classQuestionSurvey: {
+        'hidden': 2,
+        'visible': 1
+    }
 };

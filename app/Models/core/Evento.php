@@ -54,7 +54,6 @@ class Evento extends Model {
 		$query = Evento::query();
 		$query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento');
 
-
 		$query->join('core.evento_institucion', function($join) {
        		$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
 				->where('evento_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())

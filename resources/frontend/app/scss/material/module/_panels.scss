@@ -44,7 +44,7 @@
 .panel-content {
 	@include panel( $padding: rem-calc(20) );
 	border: 0px;
-	@include box-shadow(2px 2px 3px $iron);
+	@include box-shadow(2px 2px 4px $iron);
 	position: relative;
 
 	&.with-title {

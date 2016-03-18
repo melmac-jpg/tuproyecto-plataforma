@@ -13,25 +13,28 @@ app || (app = {});
 
         el: '#marketplace-content',
         template: _.template( ($('#product-detail-tpl').html() || '') ),
+        templateMainImg: _.template( ($('#main-image-product-tpl').html() || '') ),
         templateTopDetail: _.template( ($('#info-basic-product-tpl').html() || '') ),
         templateClassification: _.template( ($('#info-classification-product-tpl').html() || '') ),
         templateDescription: _.template( ($('#info-description-product-tpl').html() || '') ),
         events: {
             'submit #form-buy-product': 'onBuyProduct',
-            'click .product-shared-list .show-user-likes': 'onShowUserLikes'
+            'click .product-shared-list .show-user-likes': 'onShowUserLikes',
+            'click #change-image-product': 'onChangeImage'
         },
 
         /**
         * Constructor Method
         */
         initialize : function() {
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
 
             //Init Attribute
             this.discussionProductList = new app.DiscussionProductList();
             this.likeList = new app.LikeList();
             this.gallery = new app.AttachmentList();
             this.$modalBase = $('#modal-base-tp');
+            this.$modalImageCrop = $('#modal-image-product');
 
             var _this = this;
 
@@ -49,6 +52,7 @@ app || (app = {});
             // Events Listener
             this.listenTo( this.model, 'change:id_producto', this.render );
             this.listenTo( this.model, 'change:state_product', this.toggleEditForm );
+            this.listenTo( this.model, 'change:imagen_producto', this.renderMainImage );
             this.listenTo( this.model, 'change:nombre_producto change:resumen_producto', this.renderInfoBasic );
             this.listenTo( this.model, 'change:codigo_proyecto change:codigo_categoria_producto change:codigo_clase_producto change:precio_producto change:cantidad_producto', this.renderInfoClassification );
             this.listenTo( this.model, 'change:descripcion_producto', this.renderInfoDescription );
@@ -85,6 +89,10 @@ app || (app = {});
 
                 // reference to views
                 this.referenceViews();
+                this.renderMainImage();
+                this.renderInfoBasic();
+                this.renderInfoClassification();
+                this.renderInfoDescription();
             }
         },
 
@@ -100,6 +108,8 @@ app || (app = {});
         */
         afterRender: function () {
 
+            // call image uploader crop
+            this.setImgUploaderCrop();
             this.ready();
         },
 
@@ -247,6 +257,14 @@ app || (app = {});
         },
 
         /**
+        * render main image
+        */
+        renderMainImage: function (model, value, opts) {
+            this.$('#product-main-image').html( this.templateMainImg( this.model.toJSON()) );
+            this.ready();
+        },
+
+        /**
         * render info toggleEditForm
         */
         toggleEditForm: function (model, value, opts) {
@@ -278,6 +296,187 @@ app || (app = {});
         renderInfoDescription: function (model, value, opts) {
             this.$('#product-infodescription-container').html( this.templateDescription(this.model.toJSON()) );
             this.ready();
+        },
+
+        // ===============================================================
+        //              begine of image uploader crop
+        // ===============================================================
+
+        /**
+        * set image uploader crop
+        */
+        setImgUploaderCrop: function () {
+
+            var _this = this;
+
+            this.$el.imageUploaderCrop({
+                formCrop: $('#form-product-crop'),
+                imgCrop: $('#image-product-tocrop'),
+                previewImg: $('#product-preview-tocrop'),
+                uploaderImg: $('#uploader-image-product'),
+                templateImgUploader: 'qq-img-uploader-template',
+                configImg: {
+                    maxWidthImg : 646 * 4,
+                    maxHeightImg : 374 * 4,
+                    minWidthImg : 646,
+                    minHeightImg : 374
+                },
+                uploadding: {
+                    inputName: 'file',
+                    endpoint: document.url + Route.route('file.temp'),
+                    customHeaders: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
+                    },
+                    params: {
+                        '_token': $('meta[name="csrf-token"]').attr('content')
+                    }
+                },
+                cropping: {
+                    endpoint: document.url + Route.route('file.crop'),
+                    params: {}
+                },
+                extraDropzones: [/*this.$('#project-main-image'),*/ $('#image-crop-product')],
+                // Events handlers
+                callbacks: {
+                    onLoadImg: function ($uploaderImg, id, name) {
+
+                        var $areaDrop = $uploaderImg.fineUploader('getDropTarget', id);
+
+                        if( $areaDrop !== undefined && $areaDrop.length ){
+                            if( $areaDrop.hasClass('image-area-drop') ){
+
+                                $(document).on('closed.fndtn.reveal', _this.$modalImageCrop, _this.closeModalImg);
+                                _this.$modalImageCrop.foundation('reveal', 'open');
+                            }
+                        }
+
+                        window.Misc.setSpinner( _this.$modalImageCrop.find('.content-modal') );
+                    },
+                    onCompleteLoad: function ($uploaderImg, id, name, res) {
+                        $uploaderImg.find('.qq-uploader').css( {'border': 'none'} );
+
+                        window.Misc.removeSpinner({
+                            'wrap': _this.$modalImageCrop,
+                            'direct': false
+                        });
+                    },
+                    onCropping: function (jcrop_img) {
+                        window.Misc.setSpinner( _this.$modalImageCrop.find('.content-modal') );
+                    },
+                    onCropComplete: function (jcrop_img, resp, jqXHR) {
+                        // response success or error
+                        var confCrop = {},
+                            type = resp.success ? 'success' : 'alert',
+                            text = resp.success ?
+                                (resp.message !== undefined ? resp.message : '')
+                                : resp.errors;
+
+                        if( _.isObject( resp.errors ) ){
+
+                            var listError = '<ul>';
+
+                            $.each(resp.errors, function(field, item) {
+                                 listError += '<li>'+ item[0] +'</li>';
+                            });
+                            listError += '</ul>';
+
+                            text = listError;
+                        }
+
+                        var conf = {
+                            wrapper: _this.$modalImageCrop.find('.content-modal'),
+                            text: text,
+                            type: type
+                        };
+                        confCrop = $.extend({}, _this.configAlert, conf);
+
+                        if( resp.success !== undefined ) {
+                            if( resp.success ){
+                                _this.model.save({'imagen_producto': resp.file_path}, {
+                                    patch: true,
+                                    wait: true,
+                                    success: function (model, resp, opts) {
+                                        // body...
+                                    }
+                                });
+
+                                _this.$modalImageCrop.foundation('reveal', 'close');
+                            }else{
+                                window.Misc.showAlertBox( confCrop );
+                            }
+                        }
+
+                        window.Misc.removeSpinner({
+                            'wrap': _this.$modalImageCrop,
+                            'direct': false
+                        });
+                    },
+                    onCropError: function (jcrop_img, jqXHR, error) {
+                        var confCrop = {},
+                            conf = {
+                                wrapper: _this.$modalImageCrop.find('.content-modal'),
+                                text: 'La imagen no puede ser ajustada.',
+                                type: 'alert',
+                                close: true
+                            };
+
+                        confCrop = $.extend({}, _this.configAlert, conf);
+
+                        window.Misc.removeSpinner({
+                            'wrap': _this.$modalImageCrop,
+                            'direct': false
+                        });
+                        window.Misc.showAlertBox( confCrop );
+                    }
+                }
+            });
+        },
+
+        /**
+        * change product image main
+        */
+        onChangeImage: function (e) {
+
+            if( e !== undefined )
+                e.preventDefault();
+
+            this.$modalImageCrop.on('opened', this.openModalImg);
+            $(document).on('closed.fndtn.reveal', this.$modalImageCrop, this.closeModalImg);
+
+            this.$modalImageCrop.foundation('reveal', 'open');
+        },
+
+        /**
+        * handler event with avatar modal is opened
+        */
+        openModalImg: function (e) {
+
+            var _this = this;
+
+            if( this.$el.data('imageUploaderCrop') !== undefined )
+                this.$el.imageUploaderCrop('changeImage', this.model.get('imagen_producto'));
+        },
+
+        /**
+        * handler event on crop modal is closed
+        */
+        closeModalImg: function (e) {
+
+            if(e.namespace != 'fndtn.reveal') return;
+
+            var $imgCrop = this.$el.imageUploaderCrop('getImgCrop'),
+                jcrop_img = null;
+
+            // check out if already was assigned the jcrop library
+            if( $imgCrop.data('Jcrop') !== undefined ){
+                jcrop_img = $imgCrop.data('Jcrop');
+                jcrop_img.destroy();
+            }
+
+            // detach events
+            this.$modalImageCrop.off('opened');
+            $(document).off('closed.fndtn.reveal');
         }
    });
 

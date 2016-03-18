@@ -47,7 +47,9 @@ app || (app = {});
             'calendario(/evento)': 'getCalendarMain',
             'search(/)(?*queryString)': 'getSearchMain',
             'grupo/:grupo(/:tab)': 'getGroup',
-            'grupo(/)(?*queryString)': 'getGroupMain'
+            'grupo(/)(?*queryString)': 'getGroupMain',
+            'step/encuesta/:survey': 'getSurvey',
+            'step/perfil(?*queryString)': 'getStepProfile'
         },
 
         /**
@@ -80,7 +82,6 @@ app || (app = {});
             /*Middleware Resources*/
             this.userModel = new app.UserModel();
             this.verifyAccount = new app.VerifyAccountView( );
-            this.verifyProfile = new app.VerifyProfileView( {model: this.userModel} );
 
             this.eventModel = new app.EventModel();
             this.eventModal = new app.EventModalView( {model: this.eventModel} );
@@ -182,7 +183,7 @@ app || (app = {});
         start: function () {
             var config = { pushState: true };
 
-            if( document.domain.search("localhost") != '-1' || document.domain.search("192.168.1.16") != '-1' )
+            if( document.domain.search("localhost") != '-1' )
                 config.root = '/plataforma/public/';
 
             Backbone.history.start( config );
@@ -544,7 +545,7 @@ app || (app = {});
 
             this.projectModel = new app.ProjectModel();
             this.projectModel.idAttribute = 'url_proyecto';
-            this.projectModel.set({'url_proyecto': project},{'silent':true});
+            this.projectModel.set({'url_proyecto': project}, {'silent':true});
 
             if ( this.projectView instanceof Backbone.View ){
                 this.projectView.stopListening();
@@ -1062,6 +1063,48 @@ app || (app = {});
 
             this.groupView = new app.GroupView({ model: this.groupModel, parameters: { tab: tab } });
             this.groupModel.fetch();
+        },
+
+        /**
+        * get survey
+        * @param survey
+        */
+        getSurvey: function (survey) {
+
+            this.surveyModel = new app.SurveyModel();
+            this.surveyModel.idAttribute = 'url_encuesta';
+            this.surveyModel.set({'url_encuesta': survey}, {'silent':true});
+
+            if( this.surveyView instanceof Backbone.View ) {
+                this.surveyView.stopListening();
+                this.surveyView.undelegateEvents();
+            }
+
+            this.surveyView = new app.SurveyView( {model: this.surveyModel} );
+            // this.surveyView.render();
+            this.surveyModel.fetch();
+        },
+
+        /**
+        * show step user profile view
+        * @param String nickname
+        */
+        getStepProfile: function (queryString) {
+
+            var queries = this.parseQueryString(queryString);
+
+            this.userProfileModel = new app.UserModel();
+            this.userProfileModel.idAttribute = 'nickname_usuario';
+            this.userProfileModel.set({'nickname_usuario': queries.nickname}, {'silent':true});
+
+            if ( this.stepProfileView instanceof Backbone.View ){
+                this.stepProfileView.stopListening();
+                this.stepProfileView.undelegateEvents();
+            }
+
+            this.stepProfileView = new app.StepProfileView( {model: this.userProfileModel } );
+
+            this.userProfileModel.fetch();
         }
 
     }) );

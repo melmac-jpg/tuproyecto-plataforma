@@ -13,6 +13,7 @@ app || (app = {});
 
         el: '#group-content',
         template: _.template( ($('#group-detail-tpl').html() || '') ),
+        templateMainImg: _.template( ($('#main-image-group-tpl').html() || '') ),
         templateTopDetail: _.template( ($('#info-basic-group-tpl').html() || '') ),
         templateLocation: _.template( ($('#info-location-group-tpl').html() || '') ),
         templateTag: _.template( ($('#info-tag-group-tpl').html() || '') ),
@@ -26,7 +27,8 @@ app || (app = {});
             'click .link-edit-project': 'onShowEditProject',
             'click .get-members-group': 'onGetMembers',
             'click .get-discussion-group': 'onGetDiscussion',
-        },    
+            'click #change-image-group': 'onChangeImage'
+        },
         parameters: {
             tab: 'basico'
         },
@@ -36,20 +38,19 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
+
             // extends parameters
             if( opts.parameters !== undefined && _.isObject(opts.parameters) )
                 _.extend(this.parameters, opts.parameters);
 
-
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
-
             //Init Attribute
+            this.$modalImageCrop = $('#modal-image-group');
             this.likeList = new app.LikeList();
-            // this.callList = new app.CallList();
             this.discussionProjectList = new app.DiscussionProjectList();
             this.interestsList = new app.ProjectInterestsList();
-            // this.projectTeamList = new app.ProjectTeamList();
-            // this.projectSponsorList = new app.ProjectSponsorList();
+            this.projectTeamList = new app.ProjectTeamList();
+            this.groupClusterList = new app.GroupClusterList();
 
             this.$modalBase = $('#modal-base-tp');
 
@@ -67,6 +68,7 @@ app || (app = {});
 
             // Events Listener
             this.listenTo( this.model, 'change:id_proyecto' , this.render );
+            this.listenTo( this.model, 'change:imagen_proyecto', this.renderMainImage );
             this.listenTo( this.model, 'change:nombre_proyecto', this.renderInfoBasic );
             this.listenTo( this.model, 'change:codigo_ciudad change:codigo_categoria_proyecto', this.renderInfoLocation );
             this.listenTo( this.model, 'change:tags', this.renderInfoTag );
@@ -80,6 +82,7 @@ app || (app = {});
             // Events Listener custome
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
+            $( window ).off("scroll");
         },
 
         /*
@@ -95,6 +98,9 @@ app || (app = {});
             this.$likeLink = this.$('.data-post-share.TPlikelink');
             this.$countLikes = this.$('.data-count-likes');
             this.$buttonsActions = this.$('#buttons-project-privacy-action');
+            this.$buttonsJoinActions = this.$('#buttons-group-join-action');
+            this.$wrapperTeamGroup = this.$('#group-members');
+
 
             // overwrite model id attribute
             if( this.model.changed.id_proyecto !== undefined ) {
@@ -102,14 +108,18 @@ app || (app = {});
                 // Overwrite id attribute of the model
                 this.model.idAttribute = 'codigo_proyecto';
                 this.model.set( {'codigo_proyecto': this.model.get('codigo_proyecto')}, {'silent':true} );
-                
+
                 // reference to views
+                this.renderMainImage();
                 this.referenceViews();
                 this.renderInfoBasic();
                 this.renderInfovideo();
                 this.renderInfoSocials();
-                
-            } 
+                this.renderInfoLocation();
+                this.renderInfoTag();
+                this.renderInfoDescription();
+                this.renderInfoSummary();
+            }
         },
 
         /**
@@ -123,6 +133,9 @@ app || (app = {});
         * Fires before of run render function
         */
         afterRender: function () {
+
+            // call image uploader crop
+            this.setImgUploaderCrop();
 
             this.ready();
         },
@@ -144,7 +157,7 @@ app || (app = {});
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
                 $(document).foundation('tab', 'reflow');
-            } 
+            }
 
             // reload plugins
             if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
@@ -158,13 +171,59 @@ app || (app = {});
         */
         referenceViews: function () {
 
+            switch(this.model.get('orientacion_clase_espacio')) {
+                case window._tp.getOrientationSpace['user']:
+
+                    this.groupProjectModel = new app.GroupProjectModel();
+                    this.groupProjectModel.set({'codigo_proyecto': this.model.get('codigo_proyecto'), 'statejoin' : this.model.get('statejoin') });
+
+                    // Instance of Buttons Actions Join Group
+                    this.buttonsJoinGroup = new app.GroupButtonActionsView({
+                        el: this.$buttonsJoinActions,
+                        model: this.groupProjectModel,
+                        parameters: {
+                            'codigo_proyecto': this.model.get('codigo_proyecto'),
+                            'owner': this.model.get('owner'),
+                            'statejoin': this.model.get('statejoin'),
+                            'url_proyecto': this.model.get('url_proyecto'),
+                            'orientacion_clase_espacio': this.model.get('orientacion_clase_espacio'),
+                            'nombre_categoria_clase_espacio':  this.model.get('nombre_categoria_clase_espacio'),
+                            'wrapperTeamGroup': this.$wrapperTeamGroup,
+                            'collectiongroup': this.projectTeamList
+                        }
+                    });
+                    break;
+                case window._tp.getOrientationSpace['project']:
+                   
+                    this.groupClusterModel = new app.GroupClusterModel();
+                    this.groupClusterModel.set({'codigo_proyecto': this.model.get('codigo_proyecto'), 'statejoin' : this.model.get('statejoin') });
+
+                    // Instance of Buttons Actions Join Group
+                    this.buttonsJoinGroup = new app.GroupButtonActionsView({
+                        el: this.$buttonsJoinActions,
+                        model: this.groupClusterModel,
+                        parameters: {
+                            'codigo_proyecto': this.model.get('codigo_proyecto'),
+                            'owner': this.model.get('owner'),
+                            'statejoin': this.model.get('statejoin'),
+                            'url_proyecto': this.model.get('url_proyecto'),
+                            'orientacion_clase_espacio': this.model.get('orientacion_clase_espacio'),
+                            'nombre_categoria_clase_espacio':  this.model.get('nombre_categoria_clase_espacio'),
+                            'wrapperTeamGroup': this.$wrapperTeamGroup,
+                            'collectiongroup': this.groupClusterList
+                        }
+                    });
+                    break;
+                default:
+                    // default 
+            }
+
             // Instance edit project view
             this.editGroup = new app.EditGroup({
                 el: this.$el,
                 model: this.model,
                 parameters: {
                     'interests': this.interestsList,
-                    // 'members': this.projectTeamList,
                     'project': this.model.get('id_proyecto')
                 }
             });
@@ -172,15 +231,14 @@ app || (app = {});
             if( this.editGroup )
                 this.editGroup.render();
 
-            // Instance of Buttons Actions Project
+            // Instance of Buttons Actions Group
             this.buttonsPrivacyProject = new app.ProjectPrivacyActionsView({
                 el: this.$buttonsActions,
                 model: this.model,
                 parameters: {
-                    'type_action': ''
+                    'model': ''
                 }
             });
-
 
             this.discussionProjectListView = new app.DiscussionProjectListView( {
                     collection: this.discussionProjectList,
@@ -196,12 +254,29 @@ app || (app = {});
                 reset: true
             });
 
-            // // Members
-            // this.projectTeamList.fetch({
-            //     data: {codigo_proyecto: this.model.get('codigo_proyecto')},
-            //     reset: true
-            // });
 
+            this.groupTeamListView = new app.GroupTeamListView( {
+                    el: this.$wrapperTeamGroup,
+                    collection: this.projectTeamList,
+                    parameters: {
+                        dataFilter: {
+                            type: 'project',
+                            'codigo_proyecto': this.model.get('codigo_proyecto')
+                        }
+                   }
+            } );
+
+            this.groupClusterListView = new app.GroupClusterListView( {
+                    el: this.$wrapperTeamGroup,
+                    collection: this.groupClusterList,
+                    parameters: {
+                        dataFilter: {
+                            'codigo_proyecto': this.model.get('codigo_proyecto')
+                        }
+                   }
+            } );
+
+        
             // to check project tabs
             if( this.parameters.tab.length ){
                 this.stuffTab( this.parameters.tab );
@@ -260,6 +335,20 @@ app || (app = {});
 
         onGetMembers: function (e) {
 
+            // Render team group list view for orientation 
+            switch(this.model.get('orientacion_clase_espacio')) {
+                case window._tp.getOrientationSpace['user']:
+                    this.groupTeamListView.render();
+                    this.projectTeamList.trigger('getdata');
+                    break;
+                case window._tp.getOrientationSpace['project']:
+                    this.groupClusterListView.render();
+                    this.groupClusterList.trigger('getdata');
+                    break;
+                default:
+                    // default 
+            }
+
             // set route
             if(!this.isDefault){
                 app.AppRouter.navigate( Route.route('grupo.grupo.tab', {grupo: this.model.get('url_proyecto'), tab: 'integrantes'}), {trigger: false} );
@@ -297,7 +386,7 @@ app || (app = {});
             window.Misc.removeSpinner({
                 'wrap': this.$el,
                 'direct': true
-            }); 
+            });
         },
 
         /**
@@ -307,7 +396,7 @@ app || (app = {});
             e.preventDefault();
 
             var clase = this.model.get('codigo_clase_emprendimiento');
-           
+
              switch (clase) {
                 case window._tp.getClassEntrepreneurship['idea']:
                     //Init Attributes Idea
@@ -318,14 +407,14 @@ app || (app = {});
                 break;
                 case window._tp.getClassEntrepreneurship['entrepreneurship']:
                      //Init Attributes Entrepreneurship
-                    this.projectEditView = app.AppRouter.projectEditView;          
+                    this.projectEditView = app.AppRouter.projectEditView;
 
                     this.projectEditView.model.set(this.model.toJSON(), {silent:true});
                     this.projectEditView.render();
                 break;
                 case window._tp.getClassEntrepreneurship['group']:
                      //Init Attributes Group;
-                    this.groupEditView = app.AppRouter.groupEditView;          
+                    this.groupEditView = app.AppRouter.groupEditView;
 
                     this.groupEditView.model.set(this.model.toJSON(), {silent:true});
                     this.groupEditView.render();
@@ -358,10 +447,18 @@ app || (app = {});
         },
 
         /**
+        * render main image
+        */
+        renderMainImage: function (model, value, opts) {
+
+            this.$('#group-main-image').html( this.templateMainImg( this.model.toJSON()) );
+            this.ready();
+        },
+
+        /**
         * render info basic
         */
         renderInfoBasic: function (model, value, opts) {
-
             this.$('#group-name-container').html( this.templateTopDetail(this.model.toJSON()) );
             this.ready();
         },
@@ -388,7 +485,7 @@ app || (app = {});
         * render info video
         */
         renderInfovideo: function (model, value, opts) {
-            
+
             this.$('#group-video-container').html( this.templateVideo(this.model.toJSON()) );
             this.ready();
         },
@@ -418,6 +515,188 @@ app || (app = {});
 
             this.$('#group-socials-container').html( this.templateSocials(this.model.toJSON()) );
             this.ready();
+        },
+
+        // ===============================================================
+        //              begine of image uploader crop
+        // ===============================================================
+
+        /**
+        * set image uploader crop
+        */
+        setImgUploaderCrop: function () {
+
+            var _this = this;
+
+            this.$el.imageUploaderCrop({
+                formCrop: $('#form-group-crop'),
+                imgCrop: $('#image-group-tocrop'),
+                previewImg: $('#group-preview-tocrop'),
+                uploaderImg: $('#uploader-image-group'),
+                templateImgUploader: 'qq-img-uploader-template',
+                configImg: {
+                    maxWidthImg : 770 * 4,
+                    maxHeightImg : 460 * 4,
+                    minWidthImg : 770,
+                    minHeightImg : 460
+                },
+                uploadding: {
+                    inputName: 'file',
+                    endpoint: document.url + Route.route('file.temp'),
+                    customHeaders: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
+                    },
+                    params: {
+                        '_token': $('meta[name="csrf-token"]').attr('content')
+                    }
+                },
+                cropping: {
+                    endpoint: document.url + Route.route('file.crop'),
+                    params: {}
+                },
+                extraDropzones: [/*this.$('#project-main-image'),*/ $('#image-crop-group')],
+                // Events handlers
+                callbacks: {
+                    onLoadImg: function ($uploaderImg, id, name) {
+
+                        var $areaDrop = $uploaderImg.fineUploader('getDropTarget', id);
+
+                        if( $areaDrop !== undefined && $areaDrop.length ){
+                            if( $areaDrop.hasClass('image-area-drop') ){
+
+                                $(document).on('closed.fndtn.reveal', _this.$modalImageCrop, _this.closeModalImg);
+                                _this.$modalImageCrop.foundation('reveal', 'open');
+                            }
+                        }
+
+                        window.Misc.setSpinner( _this.$modalImageCrop.find('.content-modal') );
+                    },
+                    onCompleteLoad: function ($uploaderImg, id, name, res) {
+                        $uploaderImg.find('.qq-uploader').css( {'border': 'none'} );
+
+                        window.Misc.removeSpinner({
+                            'wrap': _this.$modalImageCrop,
+                            'direct': false
+                        });
+                    },
+                    onCropping: function (jcrop_img) {
+                        window.Misc.setSpinner( _this.$modalImageCrop.find('.content-modal') );
+                    },
+                    onCropComplete: function (jcrop_img, resp, jqXHR) {
+                        // response success or error
+                        var confCrop = {},
+                            type = resp.success ? 'success' : 'alert',
+                            text = resp.success ?
+                                (resp.message !== undefined ? resp.message : '')
+                                : resp.errors;
+
+                        if( _.isObject( resp.errors ) ){
+
+                            var listError = '<ul>';
+
+                            $.each(resp.errors, function(field, item) {
+                                 listError += '<li>'+ item[0] +'</li>';
+                            });
+                            listError += '</ul>';
+
+                            text = listError;
+                        }
+
+                        var conf = {
+                            wrapper: _this.$modalImageCrop.find('.content-modal'),
+                            text: text,
+                            type: type
+                        };
+                        confCrop = $.extend({}, _this.configAlert, conf);
+
+                        if( resp.success !== undefined ) {
+                            if( resp.success ){
+
+                                _this.model.save({'imagen_proyecto': resp.file_path}, {
+                                    patch: true,
+                                    wait: true,
+                                    success: function (model, resp, opts) {
+                                        // body...
+                                    }
+                                });
+
+                                _this.$modalImageCrop.foundation('reveal', 'close');
+                            }else{
+                                window.Misc.showAlertBox( confCrop );
+                            }
+                        }
+
+                        window.Misc.removeSpinner({
+                            'wrap': _this.$modalImageCrop,
+                            'direct': false
+                        });
+                    },
+                    onCropError: function (jcrop_img, jqXHR, error) {
+                        var confCrop = {},
+                            conf = {
+                                wrapper: _this.$modalImageCrop.find('.content-modal'),
+                                text: 'La imagen no puede ser ajustada.',
+                                type: 'alert',
+                                close: true
+                            };
+
+                        confCrop = $.extend({}, _this.configAlert, conf);
+
+                        window.Misc.removeSpinner({
+                            'wrap': _this.$modalImageCrop,
+                            'direct': false
+                        });
+                        window.Misc.showAlertBox( confCrop );
+                    }
+                }
+            });
+        },
+
+        /**
+        * change project image main
+        */
+        onChangeImage: function (e) {
+
+            if( e !== undefined )
+                e.preventDefault();
+
+            this.$modalImageCrop.on('opened', this.openModalImg);
+            $(document).on('closed.fndtn.reveal', this.$modalImageCrop, this.closeModalImg);
+
+            this.$modalImageCrop.foundation('reveal', 'open');
+        },
+
+        /**
+        * handler event with avatar modal is opened
+        */
+        openModalImg: function (e) {
+
+            var _this = this;
+
+            if( this.$el.data('imageUploaderCrop') !== undefined )
+                this.$el.imageUploaderCrop('changeImage', this.model.get('imagen_proyecto'));
+        },
+
+        /**
+        * handler event on crop modal is closed
+        */
+        closeModalImg: function (e) {
+
+            if(e.namespace != 'fndtn.reveal') return;
+
+            var $imgCrop = this.$el.imageUploaderCrop('getImgCrop'),
+                jcrop_img = null;
+
+            // check out if already was assigned the jcrop library
+            if( $imgCrop.data('Jcrop') !== undefined ){
+                jcrop_img = $imgCrop.data('Jcrop');
+                jcrop_img.destroy();
+            }
+
+            // detach events
+            this.$modalImageCrop.off('opened');
+            $(document).off('closed.fndtn.reveal');
         }
    });
 

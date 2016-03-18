@@ -175,8 +175,8 @@
 					<div class="profile-basic-info">
 						<div class="row">
 							<div class="tablet-4 columns">
-								<div id="profile-picture-avatar">
-									<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+								<div id="project-main-image" class="wrapper-image-edit image-area-drop">
+									{{-- Render image template--}}
 								</div>
 							</div>
 							<div class="tablet-8 columns">
@@ -253,11 +253,9 @@
 								<!--<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
 									<a href="#project-program" title="Convocatorias" class="get-program-project" aria-controls="project-program">Convocatorias</a>
 								</li>-->
-								@if (Auth::check())
-									<li class="tab-title  <%- tab=='documentos' ? 'active' : '' %> ">
-										<a href="#project-document" title="	Documentos" class="get-documents-project">Documentos</a>
-									</li>
-								@endif
+								<li class="tab-title  <%- tab=='documentos' ? 'active' : '' %> ">
+									<a href="#project-document" title="	Documentos" class="get-documents-project">Documentos</a>
+								</li>
 							</ul>
 						</div>
 					</div>
@@ -333,7 +331,7 @@
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="project-description-container" class="editable-item">
 										{{-- Render info description--}}
-									</div> 
+									</div>
 								</div>
 							</div>
 						</div>
@@ -418,14 +416,16 @@
 										<section id="mentoring-content" class="mentoring-content">
 											<div id="container-sections-mentoring">
 												<div class="content active" id="wrapper-posts-discussion">
-													{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-project') ) !!}
-														<div class="textarea-post-discussion clearfix">
-															<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
-															<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
-															<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-														</div>
-														<input type="hidden" name="codigo_proyecto" value="<%= codigo_proyecto %>" />
-													{!! Form::close() !!}
+													@if(Auth::check())
+														{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-project') ) !!}
+															<div class="textarea-post-discussion clearfix">
+																<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
+																<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+																<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+															</div>
+															<input type="hidden" name="codigo_proyecto" value="<%= codigo_proyecto %>" />
+														{!! Form::close() !!}
+													@endif
 													@include('public.noresults', ['message' => 'No hay discusiones'])
 													<section id="discussion-posts-wrap" class="">
 														{{-- Render Tasks template --}}
@@ -449,7 +449,7 @@
 											<i class="mdi mdi-paperclip"></i> <span class="field-text">Documentos</span>
 										</h5>
 										<section id="wrap-documents" class="">
-											{{-- Render Tasks documents --}}
+											{{-- Render  Documents --}}
 										</section>
 									</div>
 								</div>
@@ -472,6 +472,20 @@
 	<% } %>-->
 	</script>
 
+
+	{{-- Image main Project template --}}
+	<script type="text/template" id="main-image-project-tpl">
+		<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+		<% if(owner){ %>
+			<button id="change-image-project" class="edit-photo change-photo small">
+				<div class="edit-photo-content">
+					<i class="mdi mdi-camera mdi-24 vcenter"></i>
+					<span>Añadir una Imagen</span>
+					<span class="editing-photo-message">Cambiar Imagen</span>
+				</div>
+			</button>
+		<% } %>
+	</script>
 
 	{{-- Info Basic Project template --}}
 	<script type="text/template" id="info-basic-project-tpl">

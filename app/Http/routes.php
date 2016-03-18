@@ -211,7 +211,6 @@ Route::resource('foro', 'ForoController', ['only' => ['index', 'store']]);
 */
 Route::group(['prefix' => 'proyecto'], function()
 {
-	Route::resource('comentario', 'ComentarioProyectoController', ['only' => ['index','show','store']]);
 	Route::resource('discusion', 'DiscusionProyectoController', ['only' => ['index','store','destroy']]);
 	Route::resource('intereses', 'SectorInteresProyectoController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('patrocinador', 'PatrocinadorProyectoController', ['only' => ['index', 'update', 'destroy']]);
@@ -252,8 +251,12 @@ Route::resource('proyecto', 'ProyectoController', ['only' => ['index','store','u
 */
 Route::group(['prefix' => 'grupo'], function()
 {
+	Route::resource('equipo', 'GrupoEquipoController', ['only' => ['index', 'store', 'update']]);
+	Route::resource('cluster', 'AgrupacionProyectoController', ['only' => ['index']]);
+
 	Route::get('{grupo}', ['as' => 'grupo.grupo', 'uses' => 'GrupoController@showUrl']);
 	Route::get('{grupo}/{tab?}', ['as' => 'grupo.grupo.tab', 'uses' => 'GrupoController@showUrl'])->where('tab', 'basico|integrantes|discusiones');
+
 });
 Route::resource('grupo', 'GrupoController', ['only' => ['index', 'update']]);
 
@@ -388,6 +391,7 @@ Route::group(['prefix' => 'encuesta'], function()
 {
 	Route::get('callback', ['as' => 'encuesta.callback', 'uses' => 'EncuestaController@callback']);	
 });
+Route::resource('encuesta', 'EncuestaController', ['only' => ['index', 'show']]);
 
 /*
 | Prefix Search
@@ -399,7 +403,7 @@ Route::resource('search', 'SearchController', ['only' => ['index']]);
 */
 Route::resource('live', 'LiveController', ['only' => ['index']]);
 Route::resource('enlaconversa', 'EnLaConversaController', ['only' => ['index']]);
-Route::get('laconversa', array('as' => 'laconversa', 'uses' => 'EnLaConversaController@index'));
+Route::get('laconversa', ['as' => 'laconversa', 'uses' => 'EnLaConversaController@index']);
 
 /*
 | HomeController
@@ -422,4 +426,4 @@ Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 /*
 | Auth Landing
 */
-Route::get('{slug}', 'AuthController@show');
+Route::get('{slug}', ['as' => 'landing', 'uses' => 'AuthController@show']);

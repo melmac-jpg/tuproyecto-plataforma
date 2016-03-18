@@ -157,15 +157,15 @@
 
 	{{-- Section Detail Group --}}
 	<script type="text/template" id="group-detail-tpl">
-	<div class="panel-info with-title">		
+	<div class="panel-info with-title">
 		<div id="profile-header-content" class="<%- owner ? 'editable' : '' %>">
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="profile-basic-info">
 						<div class="row">
 							<div class="tablet-4 columns">
-								<div id="profile-picture-avatar">
-									<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+								<div id="group-main-image" class="wrapper-image-edit image-area-drop">
+									{{-- Render image template--}}
 								</div>
 							</div>
 							<div class="tablet-8 columns">
@@ -185,7 +185,7 @@
 												{{-- Render info tags --}}
 											</div>
 											</br>
-											<div id="project-like-container">	
+											<div id="project-like-container">
 												<ul class="left social-box-icons">
 													<li>
 														<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
@@ -200,14 +200,22 @@
 													</li>
 												</ul>
 											</div>
-											<ul class="right no-bullet">
-						 						<% if(owner){ %>
-							 						<li>
-														<a href="#" title="Editar" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc link-edit-project ">Editar
-														</a>
+											</br>
+											<div class="bottom-item-mask right no-bullet">
+												<ul class="right no-bullet">
+							 						<% if(owner){ %>
+								 						<li>
+															<a href="#" title="Editar" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc link-edit-project ">Editar
+															</a>
+														</li>
+													<% } %>
+													<li >
+														<ul id="buttons-group-join-action" class="no-bullet left states-product-browse">
+															{{-- Render buttoms --}}
+														</ul>
 													</li>
-												<% } %>
-											</ul>	
+												</ul>
+											</div>
 										</div>
 									</div>
 								</div>
@@ -226,7 +234,7 @@
 				<div class="row">
 					<div class="small-12 columns">
 						<div id="user-submenu-filter">
-							<ul id="user-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>	
+							<ul id="user-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
 								<li class="tab-title  <%- tab=='basico' ? 'active' : '' %>">
 									<a href="#group-basic" title="Vista general" class="get-basic-group" aria-controls="group-basic">Vista general</a>
 								</li>
@@ -247,7 +255,7 @@
 	{{-- content profile --}}
 	<div id="project-profile-content">
 		<div class="row">
-			<div class="small-3 columns">	
+			<div class="small-3 columns">
 				<aside class="data-aside data-aside-left">
 					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? 'editable' : '' %>">
 						<div id="group-video-container" class="editable-item clearfix">
@@ -286,13 +294,13 @@
 					<div class="content <%- tab=='basico' ? 'active' : '' %>" id="group-basic">
 						<div class="row">
 							<div class="small-12 columns">
-								
+
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="group-summary-container" class="editable-item" >
 										{{-- Render info summary--}}
 									</div>
 								</div>
-									
+
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="group-interests-container" class="editable-item">
 										<h5 class="title-panel text-left">
@@ -311,8 +319,8 @@
 								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 									<div id="group-description-container" class="editable-item">
 										{{-- Render info description--}}
-									</div> 
-								</div> 
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>
@@ -321,24 +329,29 @@
 					<div class="content <%- tab=='integrantes' ? 'active' : '' %>" id="group-members">
 						<div class="row">
 							<div class="small-12 columns">
-								<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
-									<div id="project-members-container" class="editable-item">
-										<h5 class="title-panel text-left">
-											<i class="mdi mdi-lightbulb"></i> <span class="field-text">Miembros</span>
-											<button class="edit-field-button right edit-field" data-edit-template="members"><i class="mdi mdi-pencil"></i></button>
-										</h5>
-										<div class="field-editing content-form-editing">
-											{{-- Render template edit form--}}
+								<% if( orientacion_clase_espacio == window._tp.getOrientationSpace.user) { %>
+									<div class="panel-info with-title">
+										<div id="project-members-container" class="editable-item">
+											<h5 class="title-panel text-left">
+												<i class="mdi mdi-lightbulb"></i> <span class="field-text">Miembros</span>
+											</h5>
+											<ul class="list-members-group tablet-block-grid-2">
+												{{-- Render views item of members --}}
+											</ul>
 										</div>
-										<ul class="list-members-project tablet-block-grid-2">
-											{{-- Render views item of members --}}
+									</div>
+								<% } else if(orientacion_clase_espacio == window._tp.getOrientationSpace.project){ %>		
+									<div id="content-cluster-list" class="content-browse-list content-data-list h-hollow-top">
+										@include('public.noresults')
+										<ul id='project-cluster-list' class="tablet-block-grid-3 medium-block-grid-3 browse-list-mask browse-list-clusters">
+											
 										</ul>
 									</div>
-								</div>
+								<% } %>	
 							</div>
 						</div>
 					</div>
-	
+
 					{{-- Content group discussion --}}
 					<div class="content <%- tab=='discusiones' ? 'active' : '' %>" id="group-discussion">
 						<div class="row">
@@ -383,6 +396,20 @@
 			{{-- Render profile edit form --}}
 		</div>
 	<% } %>
+	</script>
+
+	{{-- Image main Project template --}}
+	<script type="text/template" id="main-image-group-tpl">
+		<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+		<% if(owner){ %>
+			<button id="change-image-group" class="edit-photo change-photo small">
+				<div class="edit-photo-content">
+					<i class="mdi mdi-camera mdi-24 vcenter"></i>
+					<span>Añadir una Imagen</span>
+					<span class="editing-photo-message">Cambiar Imagen</span>
+				</div>
+			</button>
+		<% } %>
 	</script>
 
 	{{-- Info Basic Group template --}}
@@ -451,11 +478,11 @@
 		<div class="field-editing">
 			{{-- Render template edit form--}}
 		</div>
-	</script>	
-	
+	</script>
+
 	{{-- Info Description Group template--}}
 	<script type="text/template" id="info-description-group-tpl">
-		
+
 		<div class="content-description-project edit-field clearfix" data-edit-template="description">
 			<h5 class="title-panel text-left">
 				<span class="field-text">Descripción General</span>
@@ -487,5 +514,119 @@
 		</ul>
 	</script>
 
+	<script type="text/template" id="member-item-group-tpl">
+		<div class="row valign-middle">
+			<div class="small-9 columns">
+				<ul class="inline-list-grid pending-user-card align-top no-bullet">
+					<li class="has-image">
+						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
+						</a>
+					</li>
+					<li>
+						<ul class="no-bullet">
+							<li>
+								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
+									<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
+								</a>
+							</li>
+							<li>
+								<span class="light-text text-sm">
+									<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+										<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
+									<% } %>
+									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+									</a>
+								</span>
+							</li>
+							<li>
+								<% if(owner){ %>
+									<% if(!ownerlist){ %>
+										<a href="#" title="Borrar" class="remove-member">&#215;</a>
+									<% } %>
+								<% } %>
+							</li>
+						</ul>
+					</li>
 
+				</ul>
+			</div>
+		</div>
+	</script>
+
+	{{-- item Project Cluster list --}}
+	<script type="text/template" id="project-cluster-item-list-tpl">
+		<div class="item-wrap-list">
+			<div class="top-item-mask no-border">
+				<a href="<%= window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto': url_proyecto}))%>" title="<%- nombre_proyecto %>" class="item-thumb">
+					<img src="<%= imagen_proyecto %>" alt="<%= nombre_proyecto %>">
+				</a>
+			</div>
+			<div class="content-item-mask text-left">
+				<h5 class="title-item-list">
+					<a href="<%= window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto': url_proyecto}))%>" title="<%- nombre_proyecto %>" class="item-thumb">
+					<%- nombre_proyecto %>
+				</a>
+				</h5>
+			</div>
+		</div>
+	</script>
+
+	@if (Auth::check())
+		{{-- form apply to project --}}
+		<script type="text/template" id="group-join-company-tpl">
+			<div class="program-participation">
+				<div class="row">
+					<div class="small-12 columns">
+						<div class="wrap-icon-program text-center">
+							<span class="program-circle circle-reflex-bottom">
+								<i class="mdi mdi-bullhorn"></i>
+							</span>
+						</div>
+					</div>
+				</div>
+
+				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-group-join-company')) !!}
+					<div class="row">
+						<div class="small-12 columns">
+							{!! Form::select('codigo_proyecto', ['' => 'Selecciona un emprendimiento o una empresa'] + App\Proyecto::getProyectsUser(), '', [
+									'class' => 'chosen-select',
+									'required' => 'required',
+									'data-placeholder' => 'Selecciona un emprendimiento o una empresa.',
+									'placeholder' => 'Selecciona un emprendimiento o una empresa.'
+								])
+							!!}
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="small-12 columns text-center">
+							<dl class="definition-info-participation">
+								<dd>
+									<p class="thin-text text-center">Para unirte a este grupo debes elegir una empresa creados anteriormente. Si no has creado una empresa, puedes hacerlo aquí:</p>
+								</dd>
+								<dd>
+									<div class="row">
+										<div class="tablet-12 columns text-center">
+											<a href="#" id="company" class="create-form text-md sky-blue-text">
+												<i class="mdi mdi-briefcase mdi-18 vcenter"></i>
+												<span>Crear empresa</span>
+											</a>
+										</div>
+									</div>
+								</dd>
+								<dd>
+									<div class="row">
+										<div class="small-12 columns">
+											{!! Form::submit('Unirme', ['class' => 'button medium expand sky-blue btn-shadow radius']) !!}
+										</div>
+									</div>
+								</dd>
+							</dl>
+						</div>
+					</div>
+				{!! Form::close() !!}
+			</div>
+		</script>
+	@endif
 @stop

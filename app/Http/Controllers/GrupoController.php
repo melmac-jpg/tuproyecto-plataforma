@@ -8,7 +8,7 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
 use TuProyecto;
-use Auth, Input, DB;
+use Auth, Input, DB, Log, Lang;
 use App\Grupo, App\Proyecto, App\ModeloNegocio, App\Estado, App\ProyectoInstitucion, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagProyecto;
 class GrupoController extends Controller
 {
@@ -95,13 +95,13 @@ class GrupoController extends Controller
                 abort(403);
             }
 
-            $dataproject = Proyecto::find($codigo_proyecto);
-            if(!$dataproject instanceof Proyecto) {
+            $dataproject = Grupo::find($codigo_proyecto);
+            if(!$dataproject instanceof Grupo) {
                 abort(404);
             }
 
-            $project = Proyecto::getProjectUrl($dataproject->url_proyecto);
-            if(!$project instanceof Proyecto) {
+            $project = Grupo::getGroupUrl($dataproject->url_proyecto);
+            if(!$project instanceof Grupo) {
                 abort(404);
             }
 
@@ -113,13 +113,25 @@ class GrupoController extends Controller
                 try{
                     $project->fill($data);
 
+                    switch (Input::get('state_join')) {
+                        case 'review':
+                            if(Input::has('cancel_request')){
+                                $product->codigo_estado = Estado::getState('pending');
+                            }
+                        case 'published':
+                            if(Input::has('finish_request')){
+                                $product->codigo_estado = Estado::getState('pending');
+                            }
+                        break;
+                    }
+
                     if(Input::has('url_edit_proyecto') && Input::get('url_edit_proyecto') != $project->url_proyecto){
                         // Validate unique url
-                        $objProject = Proyecto::getProjectUrl(Input::get('url_edit_proyecto'));
-                        if($objProject instanceof Proyecto) {
+                        $objProject = Grupo::getGroupUrl(Input::get('url_edit_proyecto'));
+                        if($objProject instanceof Grupo) {
                             $project_url = URL::route('proyecto.proyecto', array('project' => $objProject->url_proyecto));
                             DB::rollback();
-                            return Response::json(array('success' => false, 'errors' => Lang::get('project.error.title', array('url' => $project_url))));
+                             return response()->json(['success' => false, 'errors' => Lang::get('project.error.title', array('url' => $project_url))]);
                         }
                         $project->url_proyecto = Input::get('url_edit_proyecto');
                     }
@@ -175,7 +187,7 @@ class GrupoController extends Controller
                     }
 
                     // Prepare response
-                    $response = Proyecto::buildProject(Proyecto::getProjectUrl($project->url_proyecto));
+                    $response = Grupo::buildGroup(Grupo::getGroupUrl($project->url_proyecto));
                     $response->success = true;
 
                     DB::commit();
@@ -214,7 +226,8 @@ class GrupoController extends Controller
     public function showUrl(Request $request, $group, $tab = null)
     {
         $group = Grupo::getGroupUrl($group);
-        if(!$group instanceof Proyecto) {
+
+        if(!$group instanceof Grupo) {
             abort(404);
         }
 

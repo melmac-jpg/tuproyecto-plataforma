@@ -120,7 +120,7 @@ class ProyectoController extends Controller {
 							$projectInstitution->codigo_etapa_proyecto = Input::get('codigo_etapa_proyecto');
 							$data['_subject'] = Lang::get('project.mail.create.company.subject');
 							$data['_template'] = 'emails.project.createcompany';
-							
+
 					        break;
 					}
 
@@ -220,7 +220,7 @@ class ProyectoController extends Controller {
 			// Validate users update proyect
 			if(in_array(Auth::user()->codigo_usuario, $project->getAllowedUsers())) {
 				$data = Input::all();
-						
+
 				DB::beginTransaction();
 	        	try{
 	        		$project->fill($data);
@@ -255,12 +255,12 @@ class ProyectoController extends Controller {
 						}
 
 			         	// Set data
-			         	if(is_array($data) && count($data)) { 
+			         	if(is_array($data) && count($data)) {
 							ProyectoInstitucion::where('codigo_proyecto', '=', $project->codigo_proyecto)->where('codigo_estado', '=', Estado::getState('active'))
-							->update($data);				            
+							->update($data);
 						}
 					}
-					
+
 					$project->save();
 
 					// Tags project
@@ -275,7 +275,7 @@ class ProyectoController extends Controller {
 		   			}
 
 					if(Input::has('tags_proyecto') && is_array($inputTags) && count($inputTags) > 0) {
-				   		foreach($inputTags as $item) {							
+				   		foreach($inputTags as $item) {
 							if(!$tags->contains('texto_tag', $item)){
 		   			  			$tag = Tag::firstOrCreate(['texto_tag' => $item]);
 								if(!$tag instanceof Tag) {
@@ -336,7 +336,7 @@ class ProyectoController extends Controller {
 
 					ProyectoInstitucion::where('codigo_proyecto', '=', $projectInstitution->codigo_proyecto)->where('codigo_institucion', '=', $projectInstitution->codigo_institucion)
 						->update(array('codigo_estado' => Estado::getState('removed')));
-						
+
 					DB::commit();
 					return Response::json(array('success' => true));
 				}catch(\Exception $e){
@@ -369,6 +369,6 @@ class ProyectoController extends Controller {
 		}
 		$data = [];
 		$data['project'] = $project;
-		return View::make('core/project/main', $data);	
+		return View::make('core/project/main', $data);
 	}
 }

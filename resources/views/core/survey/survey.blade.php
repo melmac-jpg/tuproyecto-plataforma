@@ -1,5 +1,5 @@
 @extends('layout.core.layout')
-	
+
 @section('content')
 	<section id="survey-wrapper">
 		<script type="text/javascript" >
@@ -8,4 +8,9 @@
 			);
 		</script>
 	</section>	
+	{{-- <section id="survey-wrapper">
+		<section id="survey-content" class="survey-content">
+			@yield('survey.content')
+		</section>
+	</section> --}}
 @stop

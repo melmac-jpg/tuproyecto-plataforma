@@ -18,6 +18,15 @@ class Grupo extends Model {
 
    	protected $primaryKey = 'codigo_proyecto';
 
+   	protected $fillable = array('nombre_proyecto','resumen_proyecto','codigo_clase_emprendimiento', 'identificacion_proyecto','imagen_proyecto', 'video_proyecto','descripcion_proyecto','facebook_proyecto','twitter_proyecto','linkedin_proyecto','pagina_web_proyecto','codigo_ciudad','codigo_categoria_clase_espacio');
+	
+	protected $nullable = ['codigo_ciudad', 'codigo_categoria_clase_espacio'];
+
+	public static $raw_joingroup = '(CASE 
+		WHEN (COALESCE(grupo_proyecto.codigo_estado, 0) = 8 and COALESCE(grupo_proyecto.codigo_estado, 0) = 8) THEN \'join\'
+		WHEN ( (grupo_proyecto.codigo_estado is null or COALESCE(grupo_proyecto.codigo_estado, 0) = 13) ) THEN \'desert\' 
+		END)';
+
    	public static function getGroups()
    	{
    		$groups = [];
@@ -32,7 +41,6 @@ class Grupo extends Model {
       	});
 
 		$query->join('core.clase_emprendimiento', 'proyecto.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
-		$query->join('core.categoria_clase_espacio', 'clase_emprendimiento.codigo_clase_emprendimiento', '=', 'categoria_clase_espacio.codigo_clase_emprendimiento');
 
 		$query->where('proyecto.codigo_clase_emprendimiento', '=', ClaseEmprendimiento::getClass('group'));
  
@@ -84,7 +92,7 @@ class Grupo extends Model {
 		}
 		
 		if(Input::has('grade')) {
-			$query->where('categoria_clase_espacio.codigo_categoria_clase_espacio', '=', Input::get('grade'));
+			$query->where('proyecto.codigo_categoria_clase_espacio', '=', Input::get('grade'));
 		}
 
 
@@ -92,6 +100,7 @@ class Grupo extends Model {
    		$query->orderBy('proyecto.contador_like','desc');
    		$query->orderBy('proyecto.contador_comentario','desc');
    		$query->orderBy('proyecto.codigo_proyecto','desc');
+
 
 		// Get total posts
 		$total_entries = $query->get()->count();
@@ -128,13 +137,25 @@ class Grupo extends Model {
    		return $response;
    	}
 
+
    	/**
 	* Group data detail from url.
 	*/
 	public static function getGroupUrl($project)
 	{
-		$query = Proyecto::query();
-		$query->select('proyecto.*', 'proyecto.codigo_usuario as owner', 'nombre_ciudad', 'nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'nombre_categoria_proyecto');
+		$query = Grupo::query();
+		$query->select('proyecto.*', 'proyecto.codigo_usuario as owner', 'nombre_ciudad', 'nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'nombre_categoria_proyecto','orientacion_clase_espacio','nombre_categoria_clase_espacio',
+			(Auth::check() ? DB::raw(sprintf('%s %s', Grupo::$raw_joingroup, 'as statejoin')) : DB::raw('\'\' as statejoin'))
+		);
+
+		if(Auth::check()){
+			$query->leftjoin('core.grupo_proyecto', function($join) {
+	       		$join->on('proyecto.codigo_proyecto', '=', 'grupo_proyecto.codigo_proyecto')
+					->where('grupo_proyecto.codigo_usuario', '=', Auth::user()->codigo_usuario);
+	      	});
+	    }  	
+		$query->join('core.clase_emprendimiento', 'proyecto.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+		$query->join('core.categoria_clase_espacio', 'proyecto.codigo_categoria_clase_espacio', '=', 'categoria_clase_espacio.codigo_categoria_clase_espacio');
 
 		// City / Country
 		$query->leftjoin('core.ciudad', 'proyecto.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
@@ -170,6 +191,9 @@ class Grupo extends Model {
 		$object->nombre_privacidad_contenido = $project->nombre_privacidad_contenido;
 		$object->icono_privacidad_contenido = $project->icono_privacidad_contenido;
 		$object->nombre_categoria_proyecto = $project->nombre_categoria_proyecto;
+		$object->orientacion_clase_espacio = $project->orientacion_clase_espacio;
+		$object->statejoin = $project->statejoin;
+		$object->nombre_categoria_clase_espacio = $project->nombre_categoria_clase_espacio;
 
 		// Get data ClassEntrepreneurship
 		$projectclass = $project->claseEmprendimiento;
@@ -225,6 +249,11 @@ class Grupo extends Model {
 		$object->srcparams = TuProyecto::encryptSrcParams([$project->codigo_proyecto, Recurso::getResource('proyectos.gestion')]);
 		return $object;
    	}
+
+   	public function getAllowedUsers()
+  	{
+  		return [$this->attributes['codigo_usuario']];
+  	}
 
    	/**
 	 * Defining Relations

@@ -160,7 +160,7 @@ app || (app = {});
                         attributes:{
                             viewShow: 'user',
                             'srcparams-user': this.model.get('srcparams')
-                        } 
+                        }
                     });
 
                     // teams list
@@ -505,7 +505,7 @@ app || (app = {});
         * Event to show user projects
         */
         onGetProjects: function (e) {
-            
+
             // if( e !== undefined )
                 // e.preventDefault();
 
