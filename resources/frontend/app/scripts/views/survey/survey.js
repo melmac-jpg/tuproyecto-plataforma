@@ -12,13 +12,11 @@ app || (app = {});
     app.SurveyView = Backbone.View.extend({
         el: '#survey-content',
         template: _.template( ($('#wrapper-main-survey-tpl').html() || '') ),
-        templateOpenQuestion: _.template( ($('#survey-open-question-tpl').html() || '') ),
-        templateSingleQuestion: _.template( ($('#survey-single-answer-tpl').html() || '') ),
-        templateMultipleQuestion: _.template( ($('#surver-multiple-answer-tpl').html() || '') ),
         events: {
-            'click .page-prev-survey': 'onPrevPage',
             // 'click .page-next-survey': 'onNextPage',
-            'submit #form-survey-base': 'onStore'
+            'click .page-prev-survey': 'onPrevPage',
+            'submit #form-survey-base': 'onStore',
+            'change [area-has-subquestion]': 'onCheckSub'
         },
         parameters: {
             'pageSize': 5,
@@ -38,6 +36,7 @@ app || (app = {});
             // Init Attributes
             this.$contentQuestions = null;
             this.surveyQuestions = new app.surveyQuestionsList();
+            this.showHideQuestions = [];
             this.configAlert = {
                 'wrapper': '#main-wrap',
                 'closeTime': 8000,
@@ -60,8 +59,8 @@ app || (app = {});
             // Events Listeners
             this.listenTo(this.model, 'change:codigo_encuesta', this.render);
             this.listenTo(this.model, 'change:preguntas', this.renderQuestions);
-            this.listenTo( this.model, 'request', this.loadSpinner);
-            this.listenTo( this.model, 'sync', this.responseServer);
+            this.listenTo(this.model, 'request', this.loadSpinner);
+            this.listenTo(this.model, 'sync', this.responseServer);
             this.listenTo(this.surveyQuestions, 'add', this.addOne);
             this.listenTo(this.surveyQuestions, 'reset', this.addAll);
 
@@ -113,7 +112,7 @@ app || (app = {});
 
             // trigger libraries
             if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
+                this.$formSurvey.foundation('abide');
                 // $(document).foundation('tab', 'reflow');
             }
 
@@ -182,17 +181,24 @@ app || (app = {});
         * @param Object question Model instance
         */
         addOne: function (question) {
-            var renderQuestion = '',
-                question = question.toJSON();
+            var renderQuestion = '';
 
-            switch(question['tipo_pregunta_encuesta']) {
+            switch( question.get('tipo_pregunta_encuesta') ) {
                 case window._tp.typeQuestionSurvey['open']: renderQuestion = 'templateOpenQuestion'; break;
                 case window._tp.typeQuestionSurvey['single']: renderQuestion = 'templateSingleQuestion'; break;
                 case window._tp.typeQuestionSurvey['multiple']: renderQuestion = 'templateMultipleQuestion'; break;
                 default: renderQuestion = 'templateOpenQuestion'; break;
             }
 
-            this.$contentQuestions.append( this[renderQuestion](question) );
+            var view = new app.SurveyQuestionView({
+                model: question,
+                parameters: {
+                    renderTemplate: renderQuestion
+                }
+            });
+
+            // $( '<div class="panel-questions-survey"></div>' ).wrapInner(
+            this.$contentQuestions.append( view.render().el );
 
             this.ready();
         },
@@ -204,8 +210,6 @@ app || (app = {});
 
             if( this.surveyQuestions.length )
                 this.$btnsActions.removeClass('hidesoft');
-
-            // $( '<div class="panel-questions-survey"></div>' ).wrapInner();
 
             this.$contentQuestions.html('');
 
@@ -255,7 +259,14 @@ app || (app = {});
                 default: renderQuestion = 'templateOpenQuestion'; break;
             }
 
-            htmlStr += this[renderQuestion](question);
+            var view = new app.SurveyQuestionView({
+                model: question,
+                parameters: {
+                    renderTemplate: renderQuestion
+                }
+            });
+
+            htmlStr += view.render().el.outerHTML;
 
             return htmlStr;
         },
@@ -280,16 +291,17 @@ app || (app = {});
             if( !!Math.floor(this.model.get('paginacion_encuesta')) )
                 this.parameters['pageSize'] = Math.floor(this.model.get('paginacion_encuesta'));
 
+            // get shown and hidden questions split
+            this.showHideQuestions = _.groupBy(this.model.get('preguntas'), function (question) {
+                return question['clase_pregunta_encuesta'];
+            });
+
             if( this.parameters.typeSurvey.toLowerCase() == 'pageable' ) {
 
-                var visibleQuestions = _.filter(this.model.get('preguntas'), function (item) {
-                    return !(item.clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden']);
-                });
-
                 this.surveyQuestions.switchMode('client', {fetch:false, resetState:true});
-                this.surveyQuestions.state.totalRecords = this.model.get('preguntas').length;
+                this.surveyQuestions.state.totalRecords = this.showHideQuestions[window._tp.classQuestionSurvey['visible']].length;
                 this.surveyQuestions.setPageSize(this.parameters['pageSize'], {first:true, fetch:false, silent:true});
-                this.surveyQuestions.reset(this.model.get('preguntas'));
+                this.surveyQuestions.reset( this.showHideQuestions[window._tp.classQuestionSurvey['visible']] );
                 this.surveyQuestions.getFirstPage();
 
             }else {
@@ -362,6 +374,35 @@ app || (app = {});
 
             this.$formSurvey.find(':submit').addClass('disabled');
             window.Misc.setSpinner( this.$formSurvey.find(':submit') );
+        },
+
+        /**
+        * check out subquestions
+        */
+        onCheckSub: function (e) {
+            e.preventDefault();
+
+            var indx = $(e.currentTarget).prop('id');
+            // split question code and option code
+            var dataQuestion = _.chain(indx.split('_')).groupBy(function(question, index){
+
+                return Math.floor(index/2);
+
+            }).toArray().object().value();
+
+            // find relate questions
+            var toAddQuestions = _.where(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']], {'pregunta_padre': parseInt(dataQuestion['pregunta']), 'codigo_opcion_encuesta': parseInt(dataQuestion['opcion'])}),
+                toRemoveQuestions = _.filter(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']], function (question) {
+                    return question['pregunta_padre'] === parseInt(dataQuestion['pregunta']) && question['codigo_opcion_encuesta'] !== parseInt(dataQuestion['opcion']);
+                });
+
+            console.log( toAddQuestions, toRemoveQuestions );
+
+            // remove questions
+            // this.surveyQuestions.remove(toRemoveQuestions);
+
+            // add questions
+            this.surveyQuestions.add(toAddQuestions, {merge:false});
         }
     });
 

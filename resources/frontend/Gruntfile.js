@@ -468,6 +468,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/group/groupclusterlist.js',
 							'./app/scripts/views/group/form/editgroup.js',
 							'./app/scripts/views/survey/survey.js',
+							'./app/scripts/views/survey/surveyquestion.js',
 							'./app/scripts/routers/routes.js',
 							'./app/scripts/init.js',
 							'./app/scripts/animated.js'
@@ -683,5 +684,4 @@ module.exports = function(grunt) {
 
 	// Default task(s).
 	grunt.registerTask('default', ['cssmin', 'sass', 'uglify', 'copy', 'watch']);
-
 };

@@ -88,7 +88,8 @@ class AuthController extends Controller {
 	 */
 	public function register()
 	{
-		return View::make('public.login.register');
+        $institution = Institucion::findOrFail(RegistroSesion::getInstitution());
+		return View::make('public.login.register', ['institution' => $institution]);
 	}
 
 	/**
