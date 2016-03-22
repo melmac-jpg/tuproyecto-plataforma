@@ -68,6 +68,7 @@ app || (app = {});
                 model: new app.SocialLoginModel()
             });
             this.userSingUpView = new app.UserSingUpView({});
+            this.identifySwitch = new app.IdentitySwitchView();
 
             /*Global Resources*/
             this.sectionTitleView = new app.SectionTitleView();
