@@ -184,7 +184,7 @@ form {
 
 				&:before {
 					content: '';
-					vertical-align: top;
+					vertical-align: text-bottom;
 					@extend %font-mdi;
 					margin-right: rem-calc(5);
 					font-size: rem-calc(18);
@@ -228,7 +228,7 @@ form {
 
 	.error {
 		> input[type="radio"].role-check, input[type="checkbox"].role-check {
-			border-color:  $alert-color;
+			border-color: $alert-color;
 
 			+ label {
 				.circle-check {
@@ -239,6 +239,19 @@ form {
 
 				.icon-rol-check {
 					color: $alert-color;
+				}
+			}
+		}
+
+		> input[type="radio"], input[type="checkbox"] {
+
+			&.filter-check, &.filter-radio {
+				border-color: $alert-color;
+
+				+ label {
+					&:before {
+						color: $alert-color;
+					}
 				}
 			}
 		}
