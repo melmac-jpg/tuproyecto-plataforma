@@ -11,6 +11,16 @@ use App\Usuario, App\Institucion, App\UsuarioInstitucion, App\RegistroSesion, Ap
 
 class AuthController extends Controller {
 
+    /**
+     * Create a new authentication controller instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        $this->middleware('guest', ['except' => ['logOut', 'userPending', 'userProfile']]);
+    }
+
 	/*
 	|--------------------------------------------------------------------------
 	| Auth Controller
@@ -21,9 +31,6 @@ class AuthController extends Controller {
 	*/
 	public function show($slug)
 	{
-		if (Auth::check()) {
-			return Redirect::route('home');
-		}
 		$institution = Institucion::getInstitutionSlug($slug);
 		if($institution instanceof Institucion) {
 			// Compile style institution
@@ -43,9 +50,6 @@ class AuthController extends Controller {
 	 */
 	public function login()
 	{
-		if (Auth::check()) {
-			return Redirect::route('home');
-		}
 		if (Request::isMethod('post')) {
 		    $user = Usuario::getUserMail(Input::get('correo_electronico'));
 			if(!$user instanceof Usuario) {
@@ -84,10 +88,8 @@ class AuthController extends Controller {
 	 */
 	public function register()
 	{
-		if (Auth::check()) {
-			return Redirect::route('home');
-		}
-		return View::make('public.login.register');
+        $institution = Institucion::findOrFail(RegistroSesion::getInstitution());
+		return View::make('public.login.register', ['institution' => $institution]);
 	}
 
 	/**
@@ -234,7 +236,7 @@ class AuthController extends Controller {
 	public function logOut()
 	{
 		Auth::logout();
-		return Redirect::to(RegistroSesion::getInstitutionSlug());
+		return Redirect::route('home');
 	}
 
 	public function language($lang)

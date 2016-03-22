@@ -15,19 +15,7 @@ class RegistroSesion extends Model {
 	 * @var string
 	 */
 	protected $table = 'bita.session';
-
-	public static function sessionPrepare(Usuario $user)
-	{	
-		// Institution
-		$institution = $user->institucion;
-
-		// Compile style institution
-   		Institucion::compileStyle($institution);
-
-   		// Data prepare
-   		RegistroSesion::dataPrepare($institution);
-	}
-
+	
 	// Cookies prepare
 	public static function dataPrepare(Institucion $institution)
 	{

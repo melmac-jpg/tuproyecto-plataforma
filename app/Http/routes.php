@@ -403,7 +403,7 @@ Route::resource('search', 'SearchController', ['only' => ['index']]);
 */
 Route::resource('live', 'LiveController', ['only' => ['index']]);
 Route::resource('enlaconversa', 'EnLaConversaController', ['only' => ['index']]);
-Route::get('laconversa', array('as' => 'laconversa', 'uses' => 'EnLaConversaController@index'));
+Route::get('laconversa', ['as' => 'laconversa', 'uses' => 'EnLaConversaController@index']);
 
 /*
 | HomeController
@@ -426,4 +426,4 @@ Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 /*
 | Auth Landing
 */
-Route::get('{slug}', 'AuthController@show');
+Route::get('{slug}', ['as' => 'landing', 'uses' => 'AuthController@show']);

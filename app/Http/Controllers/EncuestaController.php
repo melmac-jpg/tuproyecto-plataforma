@@ -64,7 +64,7 @@ class EncuestaController extends Controller
         // list($survey, $id) = explode('-', $id);
         // $survey = Encuesta::find($id);
         // if(!$survey instanceof Encuesta) {
-            // abort(404);
+        //     abort(404);
         // }
 
         // $url_survey = sprintf('www.surveygizmo.com/s3/%s/%s?%s=%s', $survey->codigo_surveygizmo, $survey->name_surveygizmo, $survey->keyname_surveygizmo, Auth::user()->codigo_usuario);

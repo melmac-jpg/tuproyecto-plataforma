@@ -450,7 +450,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/calendar/eventlist.js',
 							'./app/scripts/views/calendar/event.js',
 							'./app/scripts/views/middleware/verifyaccount.js',
-							'./app/scripts/views/middleware/profile.js',
+							'./app/scripts/views/middleware/stepprofile.js',
 							'./app/scripts/views/middleware/programs/applyprograms.js',
 							'./app/scripts/views/middleware/programs/requirementuserprofile.js',
 							'./app/scripts/views/middleware/programs/requirementproject.js',
@@ -683,5 +683,4 @@ module.exports = function(grunt) {
 
 	// Default task(s).
 	grunt.registerTask('default', ['cssmin', 'sass', 'uglify', 'copy', 'watch']);
-
 };
