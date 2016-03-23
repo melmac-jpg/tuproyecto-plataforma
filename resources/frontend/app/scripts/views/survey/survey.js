@@ -263,8 +263,6 @@ app || (app = {});
 
             var renderQuestion = '';
 
-                // tipo_campo_pregunta
-
             switch(question['tipo_pregunta_encuesta']) {
                 case window._tp.typeQuestionSurvey['open']: renderQuestion = 'templateOpenQuestion'; break;
                 case window._tp.typeQuestionSurvey['single']: renderQuestion = 'templateSingleQuestion'; break;
