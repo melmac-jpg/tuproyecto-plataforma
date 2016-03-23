@@ -356,7 +356,7 @@ app || (app = {});
             e.preventDefault();
             e.stopPropagation();
 
-            if( this.surveyQuestions.hasPreviousPage() ){
+            if(this.surveyQuestions.hasPreviousPage()) {
                 this.surveyQuestions.getPreviousPage();
 
                 if( (this.surveyQuestions.state.currentPage-1) < this.surveyQuestions.state.firstPage ){
@@ -365,7 +365,6 @@ app || (app = {});
                     this.$('.page-prev-survey').removeClass('hidesoft');
                 }
             }
-
         },
 
         /**
@@ -378,8 +377,10 @@ app || (app = {});
                 e.stopPropagation();
             }
 
-            if( this.surveyQuestions.hasNextPage() ){
+            if(this.surveyQuestions.hasNextPage()) {
                 this.surveyQuestions.getNextPage();
+
+                this.$('.page-prev-survey').removeClass('hidesoft');
 
                 if( (this.surveyQuestions.state.currentPage+1) > this.surveyQuestions.state.lastPage ){
                     var oldText = this.$('.page-next-survey').val();
@@ -388,7 +389,6 @@ app || (app = {});
                                                .attr('area-text', oldText);
                 }
             }
-
         },
 
         /**

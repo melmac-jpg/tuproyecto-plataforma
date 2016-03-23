@@ -10,6 +10,7 @@ app || (app = {});
 (function  ($, window, document, undefined) {
 
     app.SurveyQuestionView = Backbone.View.extend({
+        className: 'item-question-survey wrapper-multiple-answer',
         templateOpenQuestion: _.template( ($('#survey-open-question-tpl').html() || '') ),
         templateSingleQuestion: _.template( ($('#survey-single-answer-tpl').html() || '') ),
         templateMultipleQuestion: _.template( ($('#surver-multiple-answer-tpl').html() || '') ),
