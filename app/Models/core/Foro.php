@@ -50,7 +50,13 @@ class Foro extends Model {
 
    	public static function getForum($forum)
    	{
-		return Foro::where('url_foro', '=', strtolower(trim($forum)))->first();
+
+   		$query = Foro::query();
+   		$query->select('foro.*', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"));
+		$query->join('seguridad.usuario', 'foro.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+		$query->where('url_foro', '=', strtolower(trim($forum)));
+		return $query->first();
    	}
 
     public static function getGlobalData()
@@ -289,7 +295,7 @@ class Foro extends Model {
 		$object->url_categoria_foro = $forum->categoria->url_categoria_foro;
 		$object->descripcion_foro = $forum->descripcion_foro;
 		$object->time_ago = TuProyecto::timeAgo($forum->fecha_apertura_foro, $forum->hora_apertura_foro);
-		$object->nombre_usuario = $forum->usuario->getName();
+		$object->nombre_usuario = $forum->nombre_usuario;
 		$object->imagen_usuario = $forum->usuario->imagen_usuario;
 		$object->ciudad_usuario = '';
 		if($forum->usuario->codigo_ciudad){
@@ -312,7 +318,10 @@ class Foro extends Model {
 
   	public function getComments()
    	{
-   		$answers = $this->respuestas()->where('core.respuesta_foro.codigo_estado', Estado::getState('active'))
+   		$answers =  $this->respuestas()->where('core.respuesta_foro.codigo_estado', Estado::getState('active'))
+   			->select('respuesta_foro.*', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"))
+   			->join('seguridad.usuario', 'respuesta_foro.codigo_usuario', '=', 'usuario.codigo_usuario')
+   			->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario')
    			->orderBy('respuesta_foro.fecha_respuesta_foro','asc')
    			->orderBy('respuesta_foro.hora_respuesta_foro','asc')
    			->get();

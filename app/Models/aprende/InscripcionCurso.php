@@ -40,12 +40,13 @@ class InscripcionCurso extends Model {
     {
         $registrations = [];
         $query = InscripcionCurso::query();
-        $query->select('inscripcion_curso.codigo_usuario','inscripcion_curso.codigo_curso','usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'ciudad.nombre_ciudad', 'pais.nombre_pais');
+        $query->select('inscripcion_curso.codigo_usuario','inscripcion_curso.codigo_curso','usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'ciudad.nombre_ciudad', 'pais.nombre_pais');
         
         $query->join('core.estado', 'inscripcion_curso.codigo_estado', '=', 'estado.codigo_estado');
 
         // User Registration
         $query->join('seguridad.usuario', 'inscripcion_curso.codigo_usuario', '=', 'usuario.codigo_usuario');
+        $query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
         $query->join('core.usuario_institucion', function($join) {
             $join->on('inscripcion_curso.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
