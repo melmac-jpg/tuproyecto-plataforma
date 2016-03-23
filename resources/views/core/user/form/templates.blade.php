@@ -10,10 +10,10 @@
 
 		<div class="row">
 			<div class="columns small-6">
-				<input type="text" name="primer_apellido_usuario" value="<%- primer_apellido_usuario %>" placeholder="Primer apellido" required>
+				<input type="text" name="primer_apellido_persona" value="<%- primer_apellido_persona %>" placeholder="Primer apellido" required>
 			</div>
 			<div class="columns small-6">
-				<input type="text" name="segundo_apellido_usuario" value="<%- segundo_apellido_usuario %>" placeholder="Segundo apellido">
+				<input type="text" name="segundo_apellido_persona" value="<%- segundo_apellido_persona %>" placeholder="Segundo apellido">
 			</div>
 		</div>
 
@@ -136,18 +136,18 @@
 
 		<div class="row">
 			<div class="columns small-6">
-				<select name="genero_usuario" class="chosen-select-nosearch" required data-placeholder="Seleccione genero">
+				<select name="genero_persona" class="chosen-select-nosearch" required data-placeholder="Seleccione genero">
 					<option value=""></option>
 					@foreach( App\Usuario::$gender as $key => $value)
-						<option value="{{ $key }}" <%- genero_usuario == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+						<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 					@endforeach
 				</select>
 			</div>
 			<div class="columns small-6">
-				<select name="estado_civil" class="chosen-select-nosearch" required data-placeholder="Seleccione estado civil">
+				<select name="estado_civil_persona" class="chosen-select-nosearch" required data-placeholder="Seleccione estado civil">
 					<option value=""></option>
 					@foreach( App\Usuario::$maritalStatus as $key => $value)
-						<option value="{{ $key }}" <%- estado_civil == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+						<option value="{{ $key }}" <%- estado_civil_persona == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 					@endforeach
 				</select>
 			</div>

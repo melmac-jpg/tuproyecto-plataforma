@@ -21,7 +21,7 @@ app || (app = {});
         /**
         * Constructor Method
         */
-        initialize : function(opts) {
+        initialize : function() {
 
             // Init Attributes
             this.$fieldEditing = this.$('.field-editing');
@@ -55,7 +55,7 @@ app || (app = {});
             e.preventDefault();
 
             var data = window.Misc.formToJson( this.$formEdit );
-            
+        
             this.collection.create(data, {patch:true, wait:true});
             this.$formEdit.find(':submit').addClass('disabled');
 
@@ -67,7 +67,9 @@ app || (app = {});
         * @param Object themeModel Model instance
         */
         addOne: function (reasonModel) {
-            var view = new app.UserEducationItemView( {model: reasonModel} );
+            var view = new app.UserEducationItemView({
+                    model: reasonModel
+                });
             this.$wrapperData.append( view.render().el );
         },
 
