@@ -55,7 +55,7 @@ class Like extends Model {
 
  		$query = Like::query();
  		$query->select('codigo_like', 'like.codigo_usuario', 'fecha_like', 'hora_like', 'nickname_usuario', 'imagen_usuario',
- 			DB::raw("(CASE usuario.tipo_usuario WHEN 1 THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario")
+ 			DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario")
  		);
 		$query->join('seguridad.usuario', 'like.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
