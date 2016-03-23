@@ -290,29 +290,6 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		return false;
    	}
 
-	public static function getLastUsers()
-	{
-		$codigo_institucion = Cookie::get('_inst_key',Config::get('tuproyecto.key'));
-		$privacidad_institucion = Cookie::get('_inst_privacy', Config::get('tuproyecto.privacy'));
-		$query = Usuario::query();
-		$query->select('usuario.codigo_usuario', 'nombre_usuario', 'imagen_usuario', 'nickname_usuario');
-
-		$query->join('core.usuario_institucion', function($join) use($codigo_institucion, $privacidad_institucion) {
-        $join->on('usuario.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
-			->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
-			if($privacidad_institucion) {
-    			$join->where('usuario_institucion.codigo_institucion', '=', $codigo_institucion);
-			}
-      	});
-		$query->join('param.institucion', 'usuario_institucion.codigo_institucion', '=', 'institucion.codigo_institucion');
-		$query->where('institucion.privacidad_institucion', '=', $privacidad_institucion);
-
-		$query->groupBy('usuario.codigo_usuario');
-		$query->orderBy('usuario.codigo_usuario','desc');
-
-		return $query->take(12)->get();
-	}
-
 	public function getReminderEmail()
 	{
 		return $this->correo_electronico;
