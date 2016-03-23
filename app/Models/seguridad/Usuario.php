@@ -84,13 +84,14 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
    	{
    		$dataUsers = [];
 		$query = Usuario::query();
-   		$query = Usuario::query();
-		$query->select('usuario.*', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'rol_usuario_institucion',  
+		$query->select('usuario.*', 'codigo_persona','primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'rol_usuario_institucion',  
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship'))	
 		);
 		// City / Country
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+
+		$query->join('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 		
 		// User institution
 		$query->join('core.usuario_institucion', function($join) {
@@ -127,7 +128,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			$query->whereRaw("rol_to_array(usuario_institucion.rol_usuario_institucion)::integer[] @> ARRAY['".Input::get('rol')."']::integer[] = true");
 	    } 
 	    if(Input::has('user')) {
-			$query->whereRaw("(COALESCE(trim(nombre_usuario), '') || ' ' || COALESCE(trim(primer_apellido_usuario), '') || ' ' || COALESCE(trim(segundo_apellido_usuario), '')) ilike '%".Input::get('user')."%'");
+			$query->whereRaw("(COALESCE(trim(nombre_usuario), '') || ' ' || COALESCE(trim(primer_apellido_persona), '') || ' ' || COALESCE(trim(segundo_apellido_persona), '')) ilike '%".Input::get('user')."%'");
  		}
  		if(Input::has('nickname')) {
 			$query->whereRaw("trim(lower(nickname_usuario)) ilike trim(lower('%".Input::get('nickname')."%'))");
@@ -138,8 +139,8 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		// Orders
 		$query->orderByRaw('COALESCE(answer.codigo_usuario, invitation.codigo_usuario, 0) desc');
 		$query->orderBy('usuario.nombre_usuario', 'asc');
-		$query->orderBy('usuario.primer_apellido_usuario', 'asc');
-		$query->orderBy('usuario.segundo_apellido_usuario', 'asc');
+		$query->orderBy('persona.primer_apellido_persona', 'asc');
+		$query->orderBy('persona.segundo_apellido_persona', 'asc');
 		// Get posts
 		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
 		if(count($data) > 0) {
@@ -237,7 +238,6 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
 
 		$query->join('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
-
 
 		// User institution
 		$query->join('core.usuario_institucion', function($join) {

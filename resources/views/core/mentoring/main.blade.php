@@ -431,14 +431,12 @@
 						<h5 class="title-post-question dark-text spacing-top-header">Tags</h5>
 						<% if(tags.length > 0) { %>
 							<ul class="list-icons-browse">
-								<% _.each(tags, function(tag) { %>
-									<li>
-										<span class="button xtiny secondary-skyblue radius btn-shadow btn-lowerc">
-											<i class="mdi mdi-tag-outline icon-btn"></i>
-											<%- tag.texto_tag %>
-										</span>
-									</li>
-								<% }); %>
+								<li>
+									<span class="button xtiny secondary-skyblue radius btn-shadow btn-lowerc">
+										<i class="mdi mdi-tag-outline icon-btn"></i>
+										<%= tags %>
+									</span>
+								</li>
 							</ul>
 						<% } %>
 					</div>
@@ -472,7 +470,7 @@
 						<div class="small-12 columns">
 							<ul class="inline-list-grid align-top">
 								<li class="has-image">
-									<a href="{{ URL::route('usuario.nickname', Auth::user()->nickname_usuario) }}" title="{{ Auth::user()->getName() }}">
+									<a href="{{ URL::route('usuario.nickname', Auth::user()->nickname_usuario) }}" title="{{ Auth::user()->nombre_usuario }}">
 										<img src="{{{ Auth::user()->imagen_usuario ? Auth::user()->imagen_usuario :  Config::get('tuproyecto.avatar_image') }}}" alt="{{{ Auth::user()->nickname_usuario }}}" class="size70 rounded-img" />
 									</a>
 								</li>

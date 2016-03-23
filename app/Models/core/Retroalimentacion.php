@@ -63,7 +63,7 @@ class Retroalimentacion extends Model {
         $object->user_comment = $user->codigo_usuario;
 		$object->imagen_usuario = $user->imagen_usuario;
 		$object->nickname_usuario = $user->nickname_usuario;
-		$object->nombre_usuario = $user->getName();
+		$object->nombre_usuario = $user->nombre_usuario;
 		$object->nombre_institucion = $user->institucion->nombre_institucion;
 		$object->background_body = Institucion::color($user->codigo_institucion);
         $object->contador_like = $comment->contador_like;
@@ -130,7 +130,7 @@ class Retroalimentacion extends Model {
             // Send Mail Owner Mentoring
             $data['owner'] = true;
             $data['_to'] = $mentoring->usuario->correo_electronico;
-            $data['_to_name'] = $mentoring->usuario->getName();
+            $data['_to_name'] = $mentoring->usuario->nombre_usuario;
             $data['_institution'] = $mentoring->usuario->codigo_institucion;
             SendEmail::notification($data);
         }

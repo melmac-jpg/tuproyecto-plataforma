@@ -179,13 +179,6 @@ class ForoController extends Controller {
             App::abort(404);
 		}
 
-		// Private forum group
-		if($forum->foro_grupo) {
-			if(!in_array(Auth::user()->codigo_usuario, $forum->getAllowedUsers())) {
-            	// App::abort(404);
-			}
-		}
-
 		if (Request::ajax()) {
 			return Response::json(Foro::buildForum($forum));
 		}
