@@ -118,7 +118,7 @@ class Convocatoria extends Model {
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
 		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
-		$query->whereRaw('convocatoria.fecha_cierre_convocatoria >= now()');
+		// $query->whereRaw('convocatoria.fecha_cierre_convocatoria >= now()');
 
 		switch (Input::get('type')) {
 		    case Convocatoria::getCallType('internal'):

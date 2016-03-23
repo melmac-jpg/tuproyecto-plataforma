@@ -87,10 +87,21 @@ class RespuestaForo extends Model {
    	public static function getTopCollaborators()
    	{
 		return Usuario::join('param.institucion', 'usuario.codigo_institucion', '=', 'institucion.codigo_institucion')
-			->select(DB::raw('ROW_NUMBER() OVER(ORDER BY contador_comentario_foro desc) as item'), 'codigo_usuario', 'imagen_usuario', 'contador_comentario_foro',
-				'nickname_usuario', 'nombre_usuario', 'primer_apellido_usuario', 'sigla_institucion')
+			->select(DB::raw('ROW_NUMBER() OVER(ORDER BY contador_comentario_foro desc) as item'), 'usuario.codigo_usuario', 'imagen_usuario', 'contador_comentario_foro',
+				'nickname_usuario',DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'sigla_institucion')		
+			->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario')
    			->orderBy('contador_comentario_foro','desc')
 			->take(5)->get();
+   	}
+
+   	public static function getCommentForum($forum)
+   	{
+   		$query = RespuestaForo::query();
+		$query->select( DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'respuesta_foro.*');
+		$query->join('seguridad.usuario', 'respuesta_foro.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+		$query->where('respuesta_foro.codigo_respuesta_foro', '=', $forum);
+		return $query->first();
    	}
 
    	/**
@@ -98,12 +109,13 @@ class RespuestaForo extends Model {
 	 */
    	public static function buildComment($comment)
    	{
+
    		$object = new \stdClass();
 		$object->codigo_foro = $comment->codigo_foro;
 		$object->codigo_respuesta_foro = $comment->codigo_respuesta_foro;
 		$object->texto_respuesta_foro = $comment->texto_respuesta_foro;
 		$object->fecha_respuesta_foro = TuProyecto::postsDateFormat($comment->fecha_respuesta_foro, $comment->hora_respuesta_foro);
-		$object->nombre_usuario = $comment->usuario->getName();
+		$object->nombre_usuario = $comment->nombre_usuario;
 		$object->imagen_usuario = $comment->usuario->imagen_usuario;
 		$object->ciudad_usuario = '';
 		if($comment->usuario->codigo_ciudad) {
@@ -166,7 +178,7 @@ class RespuestaForo extends Model {
 			// Send Mail Owner Forum
 			$data['owner'] = true;
 			$data['_to'] = $forum->usuario->correo_electronico;
-			$data['_to_name'] = $forum->usuario->getName();
+			$data['_to_name'] = $forum->usuario->nombre_usuario;
 			$data['_institution'] = $forum->usuario->codigo_institucion;
 			SendEmail::notification($data);
 		}
