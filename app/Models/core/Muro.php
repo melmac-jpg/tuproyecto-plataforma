@@ -151,12 +151,10 @@ class Muro extends Model {
 	 */
 	public static function getGlobalData()
     {    	
-		$lastUsers = Usuario::getLastUsers();
-		$lastArticles = Contenido::getLastArticlesWall();
-    	return array(
-    			'lastUsers' => $lastUsers,
-    			'lastArticles' => $lastArticles    			
-    		);
+		$lastArticles = Contenido::getLastArticles();
+    	return [
+			'lastArticles' => $lastArticles    			
+		];
     }
 
    	/**
