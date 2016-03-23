@@ -206,14 +206,6 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		return (object) $date; 
 	}
 
-	public function getName() {
-		return ucwords(strtolower("{$this->attributes['nombre_usuario']} {$this->attributes['primer_apellido_usuario']}"));
-	}
-
-	public function getFullName() {
-		return ucwords(strtolower("{$this->attributes['nombre_usuario']} {$this->attributes['primer_apellido_usuario']} {$this->attributes['segundo_apellido_usuario']}"));
-	}
-
 	public function nickname(){
 		return substr("@{$this->attributes['nickname_usuario']}", 0, 16);
 	}
