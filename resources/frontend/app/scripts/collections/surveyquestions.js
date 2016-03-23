@@ -30,12 +30,12 @@ app || (app = {});
         /**
         * order by
         */
-        comparator: function(question){
+        // comparator: function(question){
 
-            // ordenamos por el atributo position
-            if( question.get('posicion') )
-                return question.get('posicion');
-        }
+        //     // ordenamos por el atributo position
+        //     if( question.get('posicion') )
+        //         return question.get('posicion');
+        // }
    });
 
 })(this, this.document);

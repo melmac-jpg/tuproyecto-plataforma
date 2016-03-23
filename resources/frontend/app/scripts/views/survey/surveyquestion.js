@@ -38,6 +38,7 @@ app || (app = {});
             // Events Listeners
             this.listenTo(this.model, 'change', this.render);
             this.listenTo(this.model, 'remove', this.remove);
+            this.listenTo(this.model, 'addAfter', this.addAfter);
         },
 
         /**
@@ -49,7 +50,6 @@ app || (app = {});
             this.$el.html( this[this.parameters['renderTemplate']](attributes) ).fadeIn('fast');
 
             // Initialize renference to elements
-
 
             // overwrite model id attribute
             if( this.model.attributes.codigo_pregunta_encuesta ) {
@@ -64,14 +64,25 @@ app || (app = {});
         /*
         * Remove View Element
         */
-        remove: function(model){
+        remove: function(model, collection, opts){
 
             var _this = this;
 
-            console.log( this.model );
-            this.$el.fadeOut('normal', function (){
+            if( opts.onAdd )
+                return
+
+            this.$el.fadeOut('fast', function (){
                 _this.$el.remove();
             });
+        },
+
+        /**
+        * add element after
+        * @param Object|String addEl; Dom element or html strimg or element jQuery
+        */
+        addAfter: function (addEl) {
+
+            if( addEl ) this.$el.after(addEl);
         }
     });
 
