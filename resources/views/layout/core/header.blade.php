@@ -111,6 +111,20 @@
 											<i class="mdi mdi-account mdi-18 vtop"></i>
 										</a>
 									</li>
+									@if (App::environment('local'))
+										<li>
+											<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="45399">
+												Volver a mi cuenta
+												<i class="mdi mdi-account mdi-18 vtop"></i>
+											</a>
+										</li>
+										<li>
+											<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="403">
+												Mi cuenta dos
+												<i class="mdi mdi-account mdi-18 vtop"></i>
+											</a>
+										</li>
+									@endif	
 									<li>
 										<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
 											{{ Lang::get('user.search') }}

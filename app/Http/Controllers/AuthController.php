@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Redirect, View, Auth, Input, Lang, Response, App, Log, Socialize;
+use Request, Redirect, View, Auth, Input, Lang, Response, App, Log, Socialize, TuProyecto;
 
 use App\Usuario, App\Institucion, App\UsuarioInstitucion, App\RegistroSesion, App\Estado, App\Credencial, App\TipoCredencial;
 
@@ -18,7 +18,7 @@ class AuthController extends Controller {
      */
     public function __construct()
     {
-        $this->middleware('guest', ['except' => ['logOut', 'userPending', 'userProfile']]);
+        $this->middleware('guest', ['except' => ['logOut', 'userPending', 'userProfile', 'IdentitySwitch']]);
     }
 
 	/*
@@ -263,6 +263,33 @@ class AuthController extends Controller {
 	public function userProfile()
 	{
 		return View::make('core/middleware/pendingprofile');
+	}
+
+	/**
+	 * Validation Identity User
+	 *
+	 * @return Response
+	 */
+	public function IdentitySwitch()
+	{
+		if (Request::ajax()) {
+			try {
+				// Decrypt src-params
+                // list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams'));
+                // if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+                //     App::abort(403);
+                // }
+                
+				Auth::loginUsingId(Input::get('srcparams'));
+		         
+				return Response::json(['success' => true]);
+
+			}catch(\Exception $e){
+				Log::error($e->getMessage());
+				return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+			}
+		}
+    	App::abort(404);
 	}
 
 }

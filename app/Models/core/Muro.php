@@ -56,10 +56,8 @@ class Muro extends Model {
    	public static function search()
    	{
         $query = Muro::query(); 
-		$query->select('muro.*', 'institucion.*', 'usuario.*', 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference', 
-			DB::raw('(COALESCE(muro.contador_like, 0) + ( COALESCE(muro.contador_comentario,0)/5 )) as important'),	
-			DB::raw("(usuario.nombre_usuario || ' ' || usuario.primer_apellido_usuario) as nombre_usuario"), 
-        	DB::raw("(usuariom.nombre_usuario || ' ' || usuariom.primer_apellido_usuario) as nombre_reference")
+		$query->select('muro.*', 'institucion.*', 'usuario.*', 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference',		
+			DB::raw("usuario.nombre_usuario as nombre_usuario"), DB::raw("usuariom.nombre_usuario as nombre_reference")
 		);
 		$query->join('seguridad.usuario as usuario', 'muro.codigo_usuario', '=', 'usuario.codigo_usuario');
 
@@ -76,21 +74,6 @@ class Muro extends Model {
 			    case 'institution':
          			$query->where('usuario.codigo_institucion', '=', Auth::user()->codigo_institucion);
 			        break;
-			    case 'friends':
-		    		$query->join('core.red_usuario', function($join) {
-	            		$join->on('red_usuario.seg_codigo_usuario', '=', 'muro.codigo_usuario');
-	            		$join->where('red_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario);
-	            		$join->where('red_usuario.codigo_estado', '=', Estado::getState('active'));
-					});
-					break;
-				case 'important':
-					$query->where(function($query)
-		            {
-		                $query->where('muro.contador_like', '>', 0)
-		                      ->orWhere('muro.contador_comentario', '>', 0);
-		            });
-                    $query->whereRaw('(muro.contador_like + ( muro.contador_comentario/5 )) > 0');
-					break;
 				case 'user':
 					// Decrypt src-params
 					if(!Input::has('srcparams-user')){
@@ -125,17 +108,6 @@ class Muro extends Model {
 		// Get total posts
    		$total_entries = $query->count();
 
-   		// Dynamic Orders
-		if (Input::has('wall')) {
-			switch (Input::get('wall')) {
-			    case 'important':
-               		$query->orderByRaw('important desc');
-       		   		$query->orderBy('muro.contador_like','desc');
-       		   		$query->orderBy('muro.contador_comentario','desc');
-			        break;
-			}
-		}
-
    		$query->orderBy('muro.fecha_muro','desc');
    		$query->orderBy('muro.hora_muro','desc');
 
@@ -158,16 +130,18 @@ class Muro extends Model {
    	public static function getPosts($codigo_muro)
    	{
    		$query = Muro::query();
-        $query->select('muro.*','usuario.*','institucion.*', 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference',
-        	DB::raw("(usuario.nombre_usuario || ' ' || usuario.primer_apellido_usuario) as nombre_usuario"), 
-        	DB::raw("(usuariom.nombre_usuario || ' ' || usuariom.primer_apellido_usuario) as nombre_reference"));
+        $query->select('muro.*','usuario.*', 'institucion.*', 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference',
+			DB::raw("usuario.nombre_usuario as nombre_usuario"), DB::raw("usuariom.nombre_usuario as nombre_reference")
+        );
 		$query->join('seguridad.usuario', 'muro.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->join('param.institucion', 'usuario.codigo_institucion', '=', 'institucion.codigo_institucion');
+		
 		// User wall
 		$query->leftjoin('seguridad.usuario as usuariom', function($join) {
     		$join->on('muro.codigo_recurso_modulo', '=', 'usuariom.codigo_usuario');
     		$join->where('muro.codigo_modulo', '=', Modulo::getModule('users'));
 		});
+		
 		$query->where('muro.codigo_muro', $codigo_muro);
 		return $query->first();
    	}
@@ -177,12 +151,10 @@ class Muro extends Model {
 	 */
 	public static function getGlobalData()
     {    	
-		$lastUsers = Usuario::getLastUsers();
-		$lastArticles = Contenido::getLastArticlesWall();
-    	return array(
-    			'lastUsers' => $lastUsers,
-    			'lastArticles' => $lastArticles    			
-    		);
+		$lastArticles = Contenido::getLastArticles();
+    	return [
+			'lastArticles' => $lastArticles    			
+		];
     }
 
    	/**

@@ -28,6 +28,7 @@ Route::group(['prefix' => 'password'], function() {
 */
 Route::group(['prefix' => 'auth'], function()
 {
+
 	Route::get('exist', ['as' => 'auth.valid.exist', 'uses' => 'AuthController@validateEmail']);
 	/*
 	| Used to start session with email and password
@@ -41,6 +42,10 @@ Route::group(['prefix' => 'auth'], function()
 	| Used to start session with Linkedin and Facebook
 	*/
 	Route::post('social', ['as' => 'auth.social', 'uses' => 'AuthController@LoginSocial']);
+	/*
+	| Used to start session with identy user switch
+	*/
+	Route::post('identityswitch', ['as' => 'auth.identityswitch', 'uses' => 'AuthController@IdentitySwitch']);
 });
 Route::get('login', ['as' => 'login', 'uses' => 'AuthController@login']);
 Route::get('register', ['as' => 'register', 'uses' => 'AuthController@register']);
@@ -391,7 +396,7 @@ Route::group(['prefix' => 'encuesta'], function()
 {
 	Route::get('callback', ['as' => 'encuesta.callback', 'uses' => 'EncuestaController@callback']);	
 });
-Route::resource('encuesta', 'EncuestaController', ['only' => ['index', 'show']]);
+Route::resource('encuesta', 'EncuestaController', ['only' => ['index', 'show', 'update']]);
 
 /*
 | Prefix Search

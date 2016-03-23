@@ -41,7 +41,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 	 */
 	protected $hidden = ['password', 'remember_token'];
 
-	protected $fillable = ['correo_electronico', 'nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'codigo_institucion', 'password', 'biografia_usuario', 'imagen_usuario', 'fecha_nacimiento_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'genero_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'linkedin_usuario', 'identificacion_usuario','codigo_concepto_institucion'];
+	protected $fillable = ['correo_electronico', 'nombre_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'codigo_institucion', 'password', 'biografia_usuario', 'imagen_usuario', 'fecha_nacimiento_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'linkedin_usuario', 'identificacion_usuario','codigo_concepto_institucion'];
 
  	/**
 	 * Marital status
@@ -61,7 +61,6 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 	{
 		$rules = [
 			'nombre_usuario' => 'required|max:250',
-			'primer_apellido_usuario' => 'required|max:250',
 			'correo_electronico' => 'email|unique:pgsql.seguridad.usuario'
 		];
 
@@ -72,6 +71,14 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$this->errors = $validator->errors();
 		return false;
 	}
+
+	public static function typeUser($type) {
+    	switch ($type) :
+		    case 'person': return 1;
+		    case 'entity': return 2;
+			default: return 'Not type user identified';
+		endswitch;
+    }
 
 	public static function getDataUsers()
    	{
@@ -206,14 +213,6 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		return (object) $date; 
 	}
 
-	public function getName() {
-		return ucwords(strtolower("{$this->attributes['nombre_usuario']} {$this->attributes['primer_apellido_usuario']}"));
-	}
-
-	public function getFullName() {
-		return ucwords(strtolower("{$this->attributes['nombre_usuario']} {$this->attributes['primer_apellido_usuario']} {$this->attributes['segundo_apellido_usuario']}"));
-	}
-
 	public function nickname(){
 		return substr("@{$this->attributes['nickname_usuario']}", 0, 16);
 	}
@@ -228,7 +227,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
    	public static function getDataUser($nickname)
    	{
    		$query = Usuario::query();
-		$query->select('usuario.*', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'rol_usuario_institucion', DB::raw('(CASE WHEN mentor.role_id IS NOT NULL THEN true ELSE false END) AS mentor'),
+		$query->select('usuario.*', 'codigo_persona','primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'rol_usuario_institucion', DB::raw('(CASE WHEN mentor.role_id IS NOT NULL THEN true ELSE false END) AS mentor'),
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship')),
 			(Auth::check() ? DB::raw(sprintf('%s %s', Auth::user()->codigo_usuario, 'as friendship_codigo_usuario')) : DB::raw('\'\' as friendship_codigo_usuario'))	
 		);
@@ -236,6 +235,9 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		// City / Country
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+
+		$query->join('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+
 
 		// User institution
 		$query->join('core.usuario_institucion', function($join) {
@@ -288,49 +290,6 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		return false;
    	}
 
-	public static function getNickName($nombre_usuario, $primer_apellido_usuario)
-	{
-		if(isset($nombre_usuario) && !empty($nombre_usuario) && !empty($primer_apellido_usuario) && isset($primer_apellido_usuario))
-		{
-			$letters = 1;
-			$nickname = strtolower(substr($nombre_usuario, 0, $letters).$primer_apellido_usuario);
-			$existeusuario = Usuario::validateUserNickName($nickname);
-			$letters++;
-			while($existeusuario != true && $letters <= strlen(trim($nombre_usuario))) {
-				$nickname = strtolower(substr($nombre_usuario, 0, $letters).$primer_apellido_usuario);
-				$existeusuario = Usuario::validateUserNickName($nickname);
-				$letters++;
-			}
-			if($existeusuario) {
-				return $nickname;
-			}
-		}
-		return strtolower(substr(uniqid(), 0, 15));
-	}
-
-	public static function getLastUsers()
-	{
-		$codigo_institucion = Cookie::get('_inst_key',Config::get('tuproyecto.key'));
-		$privacidad_institucion = Cookie::get('_inst_privacy', Config::get('tuproyecto.privacy'));
-		$query = Usuario::query();
-		$query->select('usuario.codigo_usuario', 'nombre_usuario', 'imagen_usuario', 'nickname_usuario');
-
-		$query->join('core.usuario_institucion', function($join) use($codigo_institucion, $privacidad_institucion) {
-        $join->on('usuario.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
-			->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
-			if($privacidad_institucion) {
-    			$join->where('usuario_institucion.codigo_institucion', '=', $codigo_institucion);
-			}
-      	});
-		$query->join('param.institucion', 'usuario_institucion.codigo_institucion', '=', 'institucion.codigo_institucion');
-		$query->where('institucion.privacidad_institucion', '=', $privacidad_institucion);
-
-		$query->groupBy('usuario.codigo_usuario');
-		$query->orderBy('usuario.codigo_usuario','desc');
-
-		return $query->take(12)->get();
-	}
-
 	public function getReminderEmail()
 	{
 		return $this->correo_electronico;
@@ -340,6 +299,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 	{
 		DB::beginTransaction();
 		try {
+
 			$user = new Usuario;
 			// Basic data validate
 			if (!$user->isValid($data)) {
@@ -350,12 +310,24 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			$user->fill($data);
 			$user->codigo_institucion = RegistroSesion::getInstitution();
 			$user->codigo_estado = Estado::getState('confirm');
+			$user->tipo_usuario = Usuario::typeUser('person');
 			// Valid requiere validation confirm email
 			if(!RegistroSesion::getConfirmEmail()) {
 				$user->codigo_estado = Estado::getState('active');
 			}
-			$user->nickname_usuario = Usuario::getNickName($user->nombre_usuario, $user->primer_apellido_usuario);
+			$user->nickname_usuario = strtolower(substr(uniqid(), 0, 15));
 			$user->save();
+			
+			$person = new Persona;
+			// Basic data validate
+			if (!$person->isValid($data)) {
+				throw new \Exception($user->errors);
+			}
+			// Person
+			$person->fill($data);
+			$person->codigo_usuario = $user->codigo_usuario;
+			$person->save();
+
 
 			// User institution
 			UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
@@ -377,10 +349,11 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
    	{
 		$object = new \stdClass();
 		$object->id = $user->codigo_usuario;
+		$object->codigo_persona = TuProyecto::encryptSrcParams([$user->codigo_persona]);
 		$object->codigo_usuario = TuProyecto::encryptSrcParams([$user->codigo_usuario]);
 		$object->nombre_usuario = $user->nombre_usuario;
-		$object->primer_apellido_usuario = $user->primer_apellido_usuario;
-		$object->segundo_apellido_usuario = $user->segundo_apellido_usuario;
+		$object->primer_apellido_persona = $user->primer_apellido_persona;
+		$object->segundo_apellido_persona = $user->segundo_apellido_persona;
 		$object->nickname_usuario = $user->nickname_usuario;
 		$object->imagen_usuario = $user->imagen_usuario;
 		$object->biografia_usuario = $user->biografia_usuario;
@@ -414,10 +387,10 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 				$object->telefono_usuario = $user->telefono_usuario;
 				$object->movil_usuario = $user->movil_usuario;
 
-				$object->estado_civil = $user->estado_civil;
-				$object->nombre_estado_civil = Usuario::getMaritalStatus($user->estado_civil);
-				$object->genero_usuario = $user->genero_usuario;
-				$object->nombre_genero = Usuario::getGender($user->genero_usuario);
+				$object->estado_civil_persona = $user->estado_civil_persona;
+				$object->nombre_estado_civil = Usuario::getMaritalStatus($user->estado_civil_persona);
+				$object->genero_persona = $user->genero_persona;
+				$object->nombre_genero = Usuario::getGender($user->genero_persona);
 			}
 		}
 
@@ -457,9 +430,9 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$data = [];
 		$data['_template'] = 'emails.user.confirmmail';
 
-		$data['_subject'] = Lang::get('app.confirm.mail.subject', ['user' => $user->getName()]);
+		$data['_subject'] = Lang::get('app.confirm.mail.subject', ['user' => $user->nombre_usuario]);
 		$data['_to'] = $user->correo_electronico;
-		$data['_to_name'] = $user->getName();
+		$data['_to_name'] = $user->nombre_usuario;
 		$data['_institution'] = $user->codigo_institucion;
 		$data['_url_action'] = URL::route('usuario.confirmacion',['m' => $user->correo_electronico, 'i' => $userInstitution->codigo_usuario_institucion], false);
 

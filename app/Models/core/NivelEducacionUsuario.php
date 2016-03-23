@@ -31,13 +31,13 @@ class NivelEducacionUsuario extends Model {
 		$query->join('core.nivel_educacion', 'nivel_educacion_usuario.codigo_nivel_educacion', '=', 'nivel_educacion.codigo_nivel_educacion');
 		$query->where('nivel_educacion_usuario.codigo_estado', '=', Estado::getState('active'));
 
-		if(Input::has('codigo_usuario')) {
+		if(Input::has('codigo_persona')) {
 			// Decrypt src-params
-			list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
-			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+			list($codigo_persona) = TuProyecto::decryptSrcParams(Input::get('codigo_persona'));
+			if(!$codigo_persona || !is_numeric($codigo_persona)) {
 				App::abort(403);
 			}
-			$query->where('nivel_educacion_usuario.codigo_usuario', '=', $codigo_usuario);
+			$query->where('nivel_educacion_usuario.codigo_persona', '=', $codigo_persona);
 
 	    	$query->orderBy('nombre_nivel_educacion','asc');
 			$levels = $query->get();
