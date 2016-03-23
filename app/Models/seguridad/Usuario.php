@@ -227,7 +227,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
    	public static function getDataUser($nickname)
    	{
    		$query = Usuario::query();
-		$query->select('usuario.*', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'rol_usuario_institucion', DB::raw('(CASE WHEN mentor.role_id IS NOT NULL THEN true ELSE false END) AS mentor'),
+		$query->select('usuario.*', 'codigo_persona','primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'rol_usuario_institucion', DB::raw('(CASE WHEN mentor.role_id IS NOT NULL THEN true ELSE false END) AS mentor'),
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship')),
 			(Auth::check() ? DB::raw(sprintf('%s %s', Auth::user()->codigo_usuario, 'as friendship_codigo_usuario')) : DB::raw('\'\' as friendship_codigo_usuario'))	
 		);
@@ -235,6 +235,9 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		// City / Country
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+
+		$query->join('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+
 
 		// User institution
 		$query->join('core.usuario_institucion', function($join) {
@@ -369,10 +372,11 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
    	{
 		$object = new \stdClass();
 		$object->id = $user->codigo_usuario;
+		$object->codigo_persona = TuProyecto::encryptSrcParams([$user->codigo_persona]);
 		$object->codigo_usuario = TuProyecto::encryptSrcParams([$user->codigo_usuario]);
 		$object->nombre_usuario = $user->nombre_usuario;
-		$object->primer_apellido_usuario = $user->primer_apellido_usuario;
-		$object->segundo_apellido_usuario = $user->segundo_apellido_usuario;
+		$object->primer_apellido_persona = $user->primer_apellido_persona;
+		$object->segundo_apellido_persona = $user->segundo_apellido_persona;
 		$object->nickname_usuario = $user->nickname_usuario;
 		$object->imagen_usuario = $user->imagen_usuario;
 		$object->biografia_usuario = $user->biografia_usuario;
@@ -406,10 +410,10 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 				$object->telefono_usuario = $user->telefono_usuario;
 				$object->movil_usuario = $user->movil_usuario;
 
-				$object->estado_civil = $user->estado_civil;
-				$object->nombre_estado_civil = Usuario::getMaritalStatus($user->estado_civil);
-				$object->genero_usuario = $user->genero_usuario;
-				$object->nombre_genero = Usuario::getGender($user->genero_usuario);
+				$object->estado_civil_persona = $user->estado_civil_persona;
+				$object->nombre_estado_civil = Usuario::getMaritalStatus($user->estado_civil_persona);
+				$object->genero_persona = $user->genero_persona;
+				$object->nombre_genero = Usuario::getGender($user->genero_persona);
 			}
 		}
 

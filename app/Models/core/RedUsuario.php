@@ -36,7 +36,7 @@ class RedUsuario extends Model {
    	{
 		$networkUsers = [];
 		$query = Usuario::query();
-		$query->select('nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', DB::raw('COALESCE(invitation.codigo_usuario, answer.seg_codigo_usuario) as codigo_usuario'), 
+		$query->select( DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"),  'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', DB::raw('COALESCE(invitation.codigo_usuario, answer.seg_codigo_usuario) as codigo_usuario'), 
 			DB::raw('COALESCE(invitation.seg_codigo_usuario, answer.codigo_usuario) as seg_codigo_usuario'),
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship'))
 		);	
@@ -44,6 +44,8 @@ class RedUsuario extends Model {
 		// City / Country
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+
+		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
         // User institution
 		$query->join('core.usuario_institucion', function($join){
@@ -96,7 +98,7 @@ class RedUsuario extends Model {
 	    } 
 
 	    if(Input::has('username')) {
-			$query->whereRaw("(COALESCE(trim(nombre_usuario), '') || ' ' || COALESCE(trim(primer_apellido_usuario), '') || ' ' || COALESCE(trim(segundo_apellido_usuario), '')) ilike '%".Input::get('username')."%'");
+			$query->whereRaw("nombre_usuario ilike '%".Input::get('username')."%'");
  		}
 
 
@@ -106,8 +108,6 @@ class RedUsuario extends Model {
 		// Orders
 		$query->orderByRaw('COALESCE(answer.codigo_usuario, invitation.codigo_usuario, 0) desc');
 		$query->orderBy('usuario.nombre_usuario', 'asc');
-		$query->orderBy('usuario.primer_apellido_usuario', 'asc');
-		$query->orderBy('usuario.segundo_apellido_usuario', 'asc');
 
 		// Get posts
 		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
@@ -132,8 +132,6 @@ class RedUsuario extends Model {
 		$object = new \stdClass();
 		$object->seg_codigo_usuario = TuProyecto::encryptSrcParams([$userNetwork->seg_codigo_usuario]);
 		$object->nombre_usuario = $userNetwork->nombre_usuario;
-		$object->primer_apellido_usuario = $userNetwork->primer_apellido_usuario;
-		$object->segundo_apellido_usuario = $userNetwork->segundo_apellido_usuario;
 		$object->imagen_usuario = $userNetwork->imagen_usuario;
 		$object->nickname_usuario = $userNetwork->nickname_usuario;
 		$object->profesion_usuario = $userNetwork->profesion_usuario;
@@ -167,12 +165,12 @@ class RedUsuario extends Model {
 
 		// Mail notification
 	    $data = [];
-	    $data['_subject'] = Lang::get('user.mail.network.user.subject', ['user' => Auth::user()->getName()]);
+	    $data['_subject'] = Lang::get('user.mail.network.user.subject', ['user' => Auth::user()->nombre_usuario]);
 	    $data['_template'] = 'emails.user.confirmusernetwork';
 	    $data['confirm'] = Lang::get('user.mail.network.user.confirm');
 	    
 	    $data['_url_user_action'] = URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario], false);
-	    $data['_name_user_action'] = Auth::user()->getName();
+	    $data['_name_user_action'] = Auth::user()->nombre_usuario;
 	    $data['_image_user_action'] = Auth::user()->imagen_usuario;
 	    $data['_nickname_user_action'] = Auth::user()->nickname();
 	    $data['_profession_user_action'] = Auth::user()->profesion_usuario;
@@ -181,7 +179,7 @@ class RedUsuario extends Model {
 	    $data['_institution'] = $userNetwork->codigo_institucion;
 
     	$data['_url_confirm'] = URL::route('usuario.confirmacion.confirmar',['seg' => TuProyecto::encryptSrcParams([$user->codigo_usuario]),'u' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])], false);
-    	$data['_to_name'] = $user->getName();
+    	$data['_to_name'] = $user->nombre_usuario;
 
 	   	SendEmail::notification($data);
 

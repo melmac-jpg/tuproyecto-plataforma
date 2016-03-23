@@ -10,7 +10,7 @@ use TuProyecto;
 
 use Request, Redirect, View, Response, Auth, App, Input, DB, Lang, Session, Validator, Log, Cache;
 
-use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion;
+use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona;
 
 class UsuarioController extends Controller {
 
@@ -155,6 +155,11 @@ class UsuarioController extends Controller {
     			App::abort(404);
 			}
 
+			$person = Persona::where('codigo_usuario', $user->codigo_usuario)->first();
+			if(!$person instanceof Persona) {
+    			App::abort(404);
+			}
+
 			$data = Input::all();
 			if ($user->isValidUpdate($data)) {
 
@@ -191,6 +196,9 @@ class UsuarioController extends Controller {
 							} 
 						}
 			   			$user->save();
+
+						$person->fill($data);
+						$person->save();
 
 						// Prepare response
 						$response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));

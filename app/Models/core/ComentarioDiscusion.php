@@ -40,9 +40,11 @@ class ComentarioDiscusion extends Model
 	public static function getComment($codigo_discusion, $codigo_comentario)
    	{
    		$query = ComentarioDiscusion::query();
-   		$query->select('comentario_discucion.codigo_comentario', 'comentario_discucion.codigo_discucion', 'comentario.texto_comentario', 'comentario.fecha_comentario', 'comentario.hora_comentario', 'comentario.contador_like', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'usuario.codigo_usuario', 'usuario.imagen_usuario', 'usuario.nickname_usuario');
+   		$query->select('comentario_discucion.codigo_comentario', 'comentario_discucion.codigo_discucion', 'comentario.texto_comentario', 'comentario.fecha_comentario', 'comentario.hora_comentario', 'comentario.contador_like', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'usuario.codigo_usuario', 'usuario.imagen_usuario', 'usuario.nickname_usuario');
 		$query->join('core.comentario', 'comentario_discucion.codigo_comentario', '=', 'comentario.codigo_comentario');
    		$query->join('seguridad.usuario', 'comentario.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+
 		$query->where('comentario_discucion.codigo_estado', Estado::getState('active'));
 		$query->where('comentario_discucion.codigo_discucion', $codigo_discusion);
 		$query->where('comentario_discucion.codigo_comentario', $codigo_comentario);
@@ -76,8 +78,6 @@ class ComentarioDiscusion extends Model
 		$object->nickname_usuario = $comment->nickname_usuario;
 		$object->contador_like = $comment->contador_like;
 		$object->nombre_usuario = $comment->nombre_usuario;
-		$object->primer_apellido_usuario = $comment->primer_apellido_usuario;
-		$object->segundo_apellido_usuario = $comment->segundo_apellido_usuario;
 
 		$object->fecha_comentario = $comment->fecha_comentario;
 		$object->hora_comentario = $comment->hora_comentario;
@@ -97,10 +97,11 @@ class ComentarioDiscusion extends Model
    	{
    		$comments = [];
 		$query = ComentarioDiscusion::query();
-		$query->select('comentario.codigo_usuario','comentario_discucion.codigo_comentario', 'comentario_discucion.codigo_discucion', 'comentario.texto_comentario', 'comentario.fecha_comentario', 'comentario.hora_comentario', 'comentario.contador_like', 'usuario.imagen_usuario', 'usuario.nickname_usuario','usuario.nombre_usuario','usuario.primer_apellido_usuario','usuario.segundo_apellido_usuario');
+		$query->select('comentario.codigo_usuario','comentario_discucion.codigo_comentario', 'comentario_discucion.codigo_discucion', 'comentario.texto_comentario', 'comentario.fecha_comentario', 'comentario.hora_comentario', 'comentario.contador_like', 'usuario.imagen_usuario', 'usuario.nickname_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"));
 
 		$query->join('core.comentario', 'comentario_discucion.codigo_comentario', '=', 'comentario.codigo_comentario');
 		$query->join('seguridad.usuario', 'comentario.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
 		$query-> where('comentario_discucion.codigo_estado', Estado::getState('active'));
 		$query-> where('comentario_discucion.codigo_discucion', $discussion);
