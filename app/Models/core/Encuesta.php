@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 use TuProyecto;
 
+use Auth;
+
 use App\Models;
 
 class Encuesta extends Model {
@@ -65,10 +67,10 @@ class Encuesta extends Model {
 				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
 				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc');
-				
 				$arQuestions = $query->get();	
+				
 				if($arQuestions->count() > 0) {
-					$questions = [];		
+					$questions = [];	
 					foreach ($arQuestions as $question) {
 						$item = new \stdClass();
 						$item->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
@@ -100,6 +102,15 @@ class Encuesta extends Model {
 						$questions[] = $item;
 					}
 					$object->preguntas = $questions;
+
+					// Get answers
+					$query = RespuestaEncuesta::query();
+					$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'codigo_respuesta_encuesta', 'texto_respuesta_encuesta', 'codigo_opcion_encuesta');
+					$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+					$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
+					$query->where('respuesta_encuesta.codigo_usuario', Auth::user()->codigo_usuario);
+					$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+					$object->respuestas = $query->get();					
 				}
 			break;
 		}

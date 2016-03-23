@@ -203,13 +203,13 @@ class Contenido extends Model {
    	public function getComments()
    	{
    		$comments = $this->comentarios()
-   			->select('core.comentario_contenido.codigo_contenido','core.comentario_contenido.codigo_comentario','core.comentario.texto_comentario','core.comentario.fecha_comentario','core.comentario.hora_comentario','core.comentario.contador_like','seguridad.usuario.imagen_usuario','seguridad.usuario.nickname_usuario','param.institucion.nombre_institucion','seguridad.usuario.codigo_institucion',
-   				DB::raw("(COALESCE(nombre_usuario, '') || ' ' || COALESCE(primer_apellido_usuario, '')) as nombre_usuario"))
-
+   			->select('comentario_contenido.codigo_contenido','comentario_contenido.codigo_comentario','comentario.texto_comentario','comentario.fecha_comentario','comentario.hora_comentario','comentario.contador_like','usuario.imagen_usuario','usuario.nickname_usuario',
+				DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario")
+			)
    			->join('core.comentario', 'comentario_contenido.codigo_comentario', '=', 'comentario.codigo_comentario')
 			->join('seguridad.usuario', 'comentario.codigo_usuario', '=', 'usuario.codigo_usuario')
-			->join('param.institucion', 'usuario.codigo_institucion', '=', 'institucion.codigo_institucion')
-   			->where('core.comentario_contenido.codigo_estado', Estado::getState('active'))
+			->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario')
+   			->where('comentario_contenido.codigo_estado', Estado::getState('active'))
    			->orderBy('comentario.fecha_comentario','asc')
    			->orderBy('comentario.hora_comentario','asc')
    			->get();
