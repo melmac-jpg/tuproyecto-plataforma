@@ -64,6 +64,7 @@ class UsuarioController extends Controller {
 			$validator = Validator::make(Input::all(), array(
 				'password' => 'required|alpha_num|min:8|confirmed'
 			));
+
 			if($validator->fails()) {
         		return Redirect::to('register')->with('register_open', 'data-openauto')->withErrors($validator->errors())->withInput();
 			}
