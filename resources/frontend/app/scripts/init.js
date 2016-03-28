@@ -1184,7 +1184,8 @@ var app = app || {};
                 'alpha_dash': /^[a-zA-Z_-]+$/,
                 'alpha_num_dash': /^[a-zA-Z0-9_-]+$/,
                 'greater_than_zero': /^[1-9]\d*(\.?\d+)?$/,
-                'number_positive': /^[0-9]\d*(\.?\d+)?$/
+                'number_positive': /^[0-9]\d*(\.?\d+)?$/,
+                'full_year': /[1-9][0-9]{3}/
             },
             validators: {
                 maxLength: function(el, required, parent) {
