@@ -14,7 +14,7 @@ use Zizaco\Entrust\Traits\EntrustUserTrait;
 
 use TuProyecto, SendEmail;
 
-use Cookie, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL;
+use Cookie, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL,Log;
 
 use App\Models;
 
@@ -328,7 +328,6 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			$person->codigo_usuario = $user->codigo_usuario;
 			$person->save();
 
-
 			// User institution
 			UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 
@@ -338,6 +337,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			return $user;
 		}catch(\Exception $e){
 		    DB::rollback();
+		    Log::error($e->getMessage());
 			throw new \Exception($e->getMessage());
 		}
 	}
