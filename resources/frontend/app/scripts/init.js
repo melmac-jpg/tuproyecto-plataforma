@@ -51,6 +51,7 @@ var app = app || {};
             this.initTabs();
             this.spinnerTrigger();
             this.initLightBox();
+            this.select2Trigger();
 
             $(window).stellar();
 
@@ -1173,6 +1174,59 @@ var app = app || {};
                         // navigationOn(instance, selector);
                     }
                 }, config[selector]) );
+            }
+        },
+
+        /**
+        * init select2 plugin
+        */
+        select2Trigger: function () {
+            var _this = this,
+                config = {
+                  '.choice-select' : {language:"es", placeholder:'Seleccione una opción'},
+                  '.choice-select-nosearch': {language:"es", placeholder:'Seleccione una opción'},
+                  '.choice-select-deselect'  : {language:"es", placeholder:'Seleccione una opción', allowClear: true},
+                  '.choice-select-deselect-nosearch': {language:"es", placeholder:'Seleccione una opción', allowClear: true},
+                  '.choice-select-no-single' : {},
+                  '.choice-select-multiple': {},
+                  '.choice-select-autocomplete': {
+                    language: "es",
+                    placeholder:'Seleccione una opción',
+                    ajax: {
+                        delay: 250,
+                        data: function (params) {
+                            return {
+                                q: params.term,
+                                page: params.page
+                            };
+                        },
+                        processResults: function (data, params) {
+                            params.page = params.page || 1;
+
+                            return {
+                                results: data.items,
+                                pagination: {
+                                    more: (params.page * 30) < data.total_count
+                                }
+                            };
+                        },
+                        escapeMarkup: function (markup) { return markup; },
+                        cache: true,
+                        minimumInputLength: 1
+                    }
+                  }
+                };
+
+            // Instance selects to choice plugin
+            for (var selector in config){
+
+                $(selector).each(function(index, el) {
+                    var $el = $(el);
+
+                    if( $el.data('select2') === undefined ){
+                        $el.select2(config[selector]);
+                    }
+                });
             }
         }
     };

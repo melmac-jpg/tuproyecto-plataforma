@@ -55,7 +55,7 @@
 	<a class="close content-close close-reveal-modal">&#215;</a>
 </div>
 <section id="confirm-profile-section" class="wrapper-signin">
-	<script type="text/template" id="step-profile-tpl">	
+	<script type="text/template" id="step-profile-tpl">
 		<div class="row">
 			<div class="small-12 columns">
 				<div id="confirm-profile-content" class="inner-signin panel-info">
@@ -85,7 +85,7 @@
 										<div class="row">
 											<div class="small-6 columns">
 												<input type="text" name="primer_apellido_persona" value="<%- primer_apellido_persona %>" placeholder="Primer apellido" required pattern="[a-zA-Z]+">
-											</div>	
+											</div>
 											<div class="columns small-6">
 												<input type="text" name="segundo_apellido_persona" value="<%- segundo_apellido_persona %>" placeholder="Segundo apellido" required pattern="[a-zA-Z]+">
 											</div>
@@ -129,14 +129,14 @@
 											</div>
 										</div>
 									@endif
-									
+
 									<div class="row collapse">
 										<div class="small-1 columns">
 											<span class="prefix" title="Nickname" data-tooltip aria-haspopup="true"><i class="mdi mdi-at"></i></span>
 										</div>
 										<div class="small-11 columns">
 											<input type="text" name="nickname_usuario" value="<%- nickname_usuario %>" placeholder="Nickname" required>
-											
+
 										</div>
 									</div>
 
@@ -146,7 +146,7 @@
 										</div>
 										<div class="small-11 columns">
 											<div class="row collapse">
-										
+
 												<div class="small-4 columns">
 													<select name="year" class="chosen-select" required data-placeholder="{{ Lang::choice('app.year', 1) }}">
 														<option value=""></option>
@@ -178,7 +178,7 @@
 
 									<div class="row">
 										<div class="columns small-12">
-											<select name="codigo_concepto_institucion" class="chosen-select" required data-placeholder="Seleccione una institución" data-chosenopts="{'url':'{{ URL::route('usuario.conceptos.index', ['type' => $typeConcept]) }}','type':'autocomplete','setvalue':''}">
+											<select name="codigo_concepto_institucion" class="choice-select-autocomplete" required data-ajax--url="{{ URL::route('usuario.conceptos.index', ['type' => $typeConcept]) }}" >
 												<option value=""></option>
 											</select>
 										</div>
@@ -219,7 +219,7 @@
 				</div>
 			</div>
 		</div>
-	</script>	
+	</script>
 
 	{{-- Image Profile template --}}
 	<script type="text/template" id="main-image-profile-tpl">
@@ -235,5 +235,5 @@
 		<% } %>
 		<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>">
 	</script>
-</section>	
+</section>
 @stop
