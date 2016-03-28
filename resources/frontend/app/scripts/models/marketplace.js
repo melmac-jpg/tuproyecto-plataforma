@@ -32,8 +32,6 @@ app || (app = {});
             'nickname_usuario': '',
             'imagen_usuario': '',
             'nombre_usuario': '',
-            'primer_apellido_usuario': '',
-            'segundo_apellido_usuario': '',
             'nombre_ciudad': '',
             'rol_usuario_institucion': 0,
             'profesion_usuario': '',

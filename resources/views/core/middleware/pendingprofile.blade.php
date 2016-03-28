@@ -88,18 +88,18 @@
 										</div>
 										<div class="row">
 											<div class="small-6 columns">
-												<input type="text" name="primer_apellido_usuario" value="<%- primer_apellido_usuario %>" placeholder="Primer apellido" required pattern="[a-zA-Z]+">
+												<input type="text" name="primer_apellido_persona" value="<%- primer_apellido_persona %>" placeholder="Primer apellido" required pattern="[a-zA-Z]+">
 											</div>	
 											<div class="columns small-6">
-												<input type="text" name="segundo_apellido_usuario" value="<%- segundo_apellido_usuario %>" placeholder="Segundo apellido" required pattern="[a-zA-Z]+">
+												<input type="text" name="segundo_apellido_persona" value="<%- segundo_apellido_persona %>" placeholder="Segundo apellido" required pattern="[a-zA-Z]+">
 											</div>
 										</div>
 										<div class="row">
 											<div class="columns small-12">
-												<select name="genero_usuario" class="chosen-select-nosearch" required data-placeholder="Seleccione genero">
+												<select name="genero_persona" class="chosen-select-nosearch" required data-placeholder="Seleccione genero">
 													<option value=""></option>
 													@foreach( App\Usuario::$gender as $key => $value)
-														<option value="{{ $key }}" <%- genero_usuario == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+														<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 													@endforeach
 												</select>
 											</div>

@@ -71,7 +71,7 @@ class GrupoProyectoController extends Controller {
 
 	        		// Mail notification
 				    $data = [];
-				    $data['_subject'] = Lang::get('project.mail.group.project.subject', ['user' => Auth::user()->getName(), 'project' => $project->nombre_proyecto]);
+				    $data['_subject'] = Lang::get('project.mail.group.project.subject', ['user' => Auth::user()->nombre_usuario, 'project' => $project->nombre_proyecto]);
 				    $data['_template'] = 'emails.project.notificationgroup';
 
 				    // Data Template
@@ -90,11 +90,11 @@ class GrupoProyectoController extends Controller {
 
 					$user = Usuario::where('correo_electronico', '=', Input::get('email'))->first();
 			        if(!$user instanceof Usuario) {
-			        	$data['_url_confirm'] = URL::route('proyecto.equipo.confirmar',['m' => TuProyecto::encryptSrcParams([Input::get('email')]),'p' => TuProyecto::encryptSrcParams([$project->codigo_proyecto]),'n' => Input::get('nombre_usuario'),'a' => Input::get('primer_apellido_usuario'), 'r' => Input::get('codigo_rol_proyecto')], false);
-			        	$data['_to_name'] = Input::get('nombre_usuario').' '.Input::get('primer_apellido_usuario') ;
+			        	$data['_url_confirm'] = URL::route('proyecto.equipo.confirmar',['m' => TuProyecto::encryptSrcParams([Input::get('email')]),'p' => TuProyecto::encryptSrcParams([$project->codigo_proyecto]),'n' => Input::get('nombre_usuario'),'a' => Input::get('primer_apellido_persona'), 'r' => Input::get('codigo_rol_proyecto')], false);
+			        	$data['_to_name'] = Input::get('nombre_usuario').' '.Input::get('primer_apellido_persona') ;
 			        }else{
 			        	$data['_url_confirm'] = URL::route('proyecto.equipo.confirmar',['m' => TuProyecto::encryptSrcParams([Input::get('email')]),'p' => TuProyecto::encryptSrcParams([$project->codigo_proyecto]), 'r' => Input::get('codigo_rol_proyecto')], false);
-			        	$data['_to_name'] = $user->getName();
+			        	$data['_to_name'] = $user->nombre_usuario;
 			        }
 
 				   	SendEmail::notification($data);
@@ -199,7 +199,6 @@ class GrupoProyectoController extends Controller {
 	public function confirmar()
 	{
 		try{
-
   			// Decrypt src-params
 			list($correo_electronico) = TuProyecto::decryptSrcParams(Input::get('m'));
 			if(!$correo_electronico || !is_string($correo_electronico)) {
@@ -226,7 +225,7 @@ class GrupoProyectoController extends Controller {
             	// Add guest user
             	$data = [];
             	$data['nombre_usuario'] = Input::get('n');
-            	$data['primer_apellido_usuario'] = Input::get('a');
+            	$data['primer_apellido_persona'] = Input::get('a');
             	$data['correo_electronico'] = $correo_electronico;
             	$user = Usuario::store($data);
 
