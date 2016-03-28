@@ -418,14 +418,16 @@ Route::get('terminos', ['as' => 'terminos', 'uses' => 'HomeController@terminos']
 Route::get('privacidad', ['as' => 'privacidad', 'uses' => 'HomeController@privacidad']);
 Route::get('politica-ventas', ['as' => 'politica-ventas', 'uses' => 'HomeController@politicaventas']);
 
+/*
+| Middlewares
+*/
 Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 {	
 	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
 	Route::resource('encuesta', 'EncuestaController', ['only' => ['show']]);
-	Route::get('confirmar', array('as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm'));
-	Route::get('pendiente', array('as' => 'step.pendiente', 'uses' => 'AuthController@userPending'));
-	Route::get('perfil', array('as' => 'step.perfil', 'uses' => 'AuthController@userProfile'));
-
+	Route::get('confirmar', ['as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm']);
+	Route::get('pendiente', ['as' => 'step.pendiente', 'uses' => 'AuthController@userPending']);
+	Route::get('perfil', ['as' => 'step.perfil', 'uses' => 'AuthController@userProfile']);
 });
 
 /*

@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 
 use Request, Redirect, View, Auth, Input, Lang, Response, App, Log, Socialize, TuProyecto;
 
-use App\Usuario, App\Institucion, App\UsuarioInstitucion, App\RegistroSesion, App\Estado, App\Credencial, App\TipoCredencial;
+use App\Usuario, App\Institucion, App\UsuarioInstitucion, App\RegistroSesion, App\Estado, App\Credencial, App\TipoCredencial, App\Concepto, App\TipoConcepto;
 
 class AuthController extends Controller {
 
@@ -261,8 +261,15 @@ class AuthController extends Controller {
 	 * @return Response
 	 */
 	public function userProfile()
-	{
-		return View::make('core/middleware/pendingprofile');
+	{	
+		$concepts = [];
+		$concepts =	Concepto::getConceptList(TipoConcepto::getTypeConcept('education'));
+		// if($concepts)
+		// @foreach(  as $concept)
+		// 	<option value="{{ $concept->codigo_concepto_institucion }}" <%- codigo_concepto_institucion == '{{ $concept->codigo_concepto_institucion }}' ? 'selected': ''%> >{{ $concept->nombre_concepto }}</option>
+		// @endforeach
+
+		return View::make('core/middleware/pendingprofile', ['concepts' => $concepts]);
 	}
 
 	/**
