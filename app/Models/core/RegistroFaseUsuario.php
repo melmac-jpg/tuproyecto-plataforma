@@ -29,7 +29,7 @@ class RegistroFaseUsuario extends Model {
         $query = Fase::query();
         
         // Dynamic query select
-        $select = ['usuario.codigo_usuario', 'nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'imagen_usuario', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'profesion_usuario', 'nombre_ciudad', 'nombre_pais'];
+        $select = ['usuario.codigo_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'imagen_usuario', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'profesion_usuario', 'nombre_ciudad', 'nombre_pais'];
 
         if(Auth::check()) {
             $select = array_collapse([ $select, [DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship'))] ]);
@@ -47,6 +47,8 @@ class RegistroFaseUsuario extends Model {
 
         // User Program
         $query->join('seguridad.usuario', 'registro.codigo_usuario', '=', 'usuario.codigo_usuario');
+        $query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+        
         $query->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 
         // City / Country
@@ -104,8 +106,6 @@ class RegistroFaseUsuario extends Model {
         $object = new \stdClass();
         $object->codigo_usuario = TuProyecto::encryptSrcParams([$partcipant->codigo_usuario]);
         $object->nombre_usuario = $partcipant->nombre_usuario;
-        $object->primer_apellido_usuario = $partcipant->primer_apellido_usuario;
-        $object->segundo_apellido_usuario = $partcipant->segundo_apellido_usuario;
         $object->imagen_usuario = $partcipant->imagen_usuario;
         $object->nickname_usuario = $partcipant->nickname_usuario;
         $object->profesion_usuario = $partcipant->profesion_usuario;

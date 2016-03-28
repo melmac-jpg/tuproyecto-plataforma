@@ -176,7 +176,7 @@ class ConfirmarCompraController extends Controller
                 $data['_template'] = 'emails.purchase.notificationsale';
                 
                 // Data Template
-                $data['_name_user_action'] = sprintf('%s %s', $purchase->purchaser->nombre_usuario, $purchase->purchaser->primer_apellido_usuario);
+                $data['_name_user_action'] = $purchase->purchaser->nombre_usuario;
                 $data['_url_user_action'] = URL::route('usuario.nickname',['nickname' =>$purchase->purchaser->nickname_usuario], false);
                 $data['_to'] = $purchase->seller->correo_electronico;
                 $data['_to_name'] = $purchase->seller->nombre_usuario;

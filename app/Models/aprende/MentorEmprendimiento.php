@@ -49,8 +49,10 @@ class MentorEmprendimiento extends Model {
 	public static function getMentoringStartup($project)
     {
     	$query = MentorEmprendimiento::query();
-        $query->select('mentor_emprendimiento.codigo_usuario as key',DB::raw("(COALESCE(nombre_usuario, '') || ' ' || COALESCE(primer_apellido_usuario, '')) as value"));
+        $query->select('mentor_emprendimiento.codigo_usuario as key',DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as value"));
         $query->join('seguridad.usuario', 'mentor_emprendimiento.codigo_usuario', '=', 'usuario.codigo_usuario');
+        $query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+
         $query-> where('mentor_emprendimiento.codigo_proyecto',$project);
         $query-> where('mentor_emprendimiento.codigo_estado', '=', Estado::getState('active'));
         $query->orderby('value','asc');

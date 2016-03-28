@@ -45,16 +45,12 @@ class Mentoria extends Model {
 			'calificacion_mentoria','evento.codigo_evento', 'estado.nombre_estado', 'estado.codigo_estado','evento.fecha_evento','evento.fecha_fin_evento', 'evento.hora_inicio_evento','evento.hora_fin_evento','evaluacion_mentoria.codigo_evaluacion_mentoria', 'evaluacion_tarea.codigo_evaluacion_tarea',
 			// Entrepreneur data
 			DB::raw("emprendedor.codigo_usuario as emprendedor"),
-			// DB::raw("(COALESCE(emprendedor.nombre_usuario, '') || ' ' || COALESCE(emprendedor.primer_apellido_usuario, '')) as nombre_usuario_emprendedor"),
-
 			DB::raw("(CASE emprendedor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN emprendedor.nombre_usuario || ' ' || COALESCE(pemprendedor.primer_apellido_persona, '') || ' ' || COALESCE(pemprendedor.segundo_apellido_persona, '') ELSE emprendedor.nombre_usuario END) as nombre_usuario_emprendedor"),
 
 			DB::raw("COALESCE(emprendedor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_emprendedor"),
 			DB::raw("emprendedor.nickname_usuario as nickname_usuario_emprendedor"),
 			// Mentor data
 			DB::raw("mentor.codigo_usuario as mentor"),
-			// DB::raw("(COALESCE(mentor.nombre_usuario, '') || ' ' || COALESCE(mentor.primer_apellido_usuario, '')) as nombre_usuario_mentor"),
-
 			DB::raw("(CASE mentor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN mentor.nombre_usuario || ' ' || COALESCE(pmentor.primer_apellido_persona, '') || ' ' || COALESCE(pmentor.segundo_apellido_persona, '') ELSE mentor.nombre_usuario END) as nombre_usuario_mentor"),
 
 			DB::raw("COALESCE(mentor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_mentor"),
