@@ -415,7 +415,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 
 		$data['_subject'] = Lang::get('user.mail.acceptinvitation.subject');
 		$data['_to'] = $user->correo_electronico;
-		$data['_to_name'] = $user->getName();
+		$data['_to_name'] = $user->nombre_usuario;
 		$data['_institution'] = $user->codigo_institucion;
 
 		$data['change_password'] = Lang::get('user.mail.acceptinvitation.password', ['password' => $password]);

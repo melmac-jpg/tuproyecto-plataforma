@@ -58,7 +58,7 @@
 											<div class="mobile-12 columns">
 												<div id="user-name-container" class="editable-item">
 													<h4 class="name-user-profile purple-blue edit-field bold-header" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name">
-														<span class="field-text"><%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %></span>
+														<span class="field-text"><%- nombre_usuario %></span>
 														<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 													</h4>
 												</div>
