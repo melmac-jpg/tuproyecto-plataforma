@@ -131,6 +131,10 @@ class Encuesta extends Model {
 								}
 								$item->respuesta = $answers;
 							break;
+							
+							default:
+								$item->respuesta = [];
+							break;
 						}
 
 						// Add item
