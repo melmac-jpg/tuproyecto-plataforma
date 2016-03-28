@@ -80,19 +80,19 @@ class Institucion extends Model {
 			}
 		}
 
-		return array(
-    			'institution' => $institution,
-    			'chanels' => $chanels,
-    			'modules' => $modules,
-    			'parameters' => $parameters,
-    			'parameters_institution' => $parameters_institution,
-    			'stadistics' => isset($stadistics) ? $stadistics :[],
-    			'projects' => isset($projects) ? $projects :[],
-    			'articles' => isset($articles) ? $articles :[],
-    			'partners' => isset($partners) ? $partners :[],
-    			'advantage' => isset($advantage) ? $advantage :[],
-    			'events' => isset($events) ? $events :[]
-    		);
+		return [
+			'institution' => $institution,
+			'chanels' => $chanels,
+			'modules' => $modules,
+			'parameters' => $parameters,
+			'parameters_institution' => $parameters_institution,
+			'stadistics' => isset($stadistics) ? $stadistics :[],
+			'projects' => isset($projects) ? $projects :[],
+			'articles' => isset($articles) ? $articles :[],
+			'partners' => isset($partners) ? $partners :[],
+			'advantage' => isset($advantage) ? $advantage :[],
+			'events' => isset($events) ? $events :[]
+		];
 	}
 
 	public static function compileStyleLanding($institution)
