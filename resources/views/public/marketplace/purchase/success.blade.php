@@ -34,7 +34,7 @@
 							<li>
 								<div class="item-info text-center">
 									<div><i class="mdi mdi-account mdi-24 gray-light"></i></div>
-									<div><span class="dark-text text-md">{{ $seller->getName() }}</span></div>
+									<div><span class="dark-text text-md">{{ $seller->nombre_usuario }}</span></div>
 								</div>
 							</li>
 							<li>

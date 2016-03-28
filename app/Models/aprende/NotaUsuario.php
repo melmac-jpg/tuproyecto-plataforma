@@ -39,12 +39,13 @@ class NotaUsuario extends Model
    	{
    		$notesuser = [];
 		$query = NotaUsuario::query();
-		$query->select('nota_usuario.codigo_nota_usuario', 'nota_usuario.texto_nota_usuario', 'nota_usuario.codigo_usuario', 'nota_usuario.codigo_curso', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"));
+		$query->select('nota_usuario.codigo_nota_usuario', 'nota_usuario.texto_nota_usuario', 'nota_usuario.codigo_usuario', 'nota_usuario.codigo_curso', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"));
 
 		$query->join('core.estado', 'nota_usuario.codigo_estado', '=', 'estado.codigo_estado');
 
 		// User Note
 		$query->join('seguridad.usuario', 'nota_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
 		$query-> where('nota_usuario.codigo_curso', $course);
 		$query-> where('nota_usuario.codigo_usuario', Auth::user()->codigo_usuario);
@@ -92,10 +93,11 @@ class NotaUsuario extends Model
    	public static function getDataUserNotes($noteuser)
    	{
    		$query = NotaUsuario::query();
-		$query->select('nota_usuario.codigo_nota_usuario', 'nota_usuario.texto_nota_usuario', 'nota_usuario.codigo_usuario', 'nota_usuario.codigo_curso', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"));
+		$query->select('nota_usuario.codigo_nota_usuario', 'nota_usuario.texto_nota_usuario', 'nota_usuario.codigo_usuario', 'nota_usuario.codigo_curso', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"));
 
 		// User UserNote
 		$query->join('seguridad.usuario', 'nota_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
 		$query->where('nota_usuario.codigo_nota_usuario', '=', $noteuser);
 		$query->where('nota_usuario.codigo_estado', '=', Estado::getState('active'));

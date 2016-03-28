@@ -67,7 +67,7 @@ class RespuestaForoController extends Controller {
 	   			PuntoUsuario::gamification('foro.comentario.participar', Estado::getState('active'), Auth::user()->codigo_usuario, $respuestaForo->codigo_foro, $respuestaForo->codigo_respuesta_foro);
 
 	   			// Prepare response
-	   			$response = RespuestaForo::buildComment($respuestaForo);
+	   			$response = RespuestaForo::buildComment(RespuestaForo::getCommentForum($respuestaForo->codigo_respuesta_foro));
 				$response->success = true;
 
 	   			// Mail notification

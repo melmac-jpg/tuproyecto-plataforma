@@ -235,6 +235,7 @@ var app = app || {};
 
                     $searchField.on('keyup', function (e) {
                         var valorTxt = $searchField.val(),
+                            data = {},
                             dataTxt = {
                                 q: valorTxt,
                                 page: 0
@@ -282,12 +283,16 @@ var app = app || {};
                                 chosen.form_field = $chosenSel[0];
                                 chosen.results_data = arrayResults;
 
-                                chosen.form_field_jq.trigger('chosen:hiding_dropdown');
-                                chosen.form_field_jq.trigger('change');
-                                chosen.form_field_jq.trigger('chosen:showing_dropdown');
-                                // $chosenSel.trigger('chosen:close');
-                                chosen.form_field_jq.trigger('chosen:update');
-                                // $chosenSel.trigger('chosen:open');
+                                console.log( chosen );
+
+                                // chosen.form_field_jq.trigger('chosen:hiding_dropdown');
+                                // chosen.form_field_jq.trigger('chosen:showing_dropdown');
+                                // chosen.form_field_jq.trigger('chosen:close');
+                                // chosen.form_field_jq.trigger('chosen:open');
+                                chosen.form_field_jq.trigger('chosen:updated');
+                                chosen.search_field.val(valorTxt);
+                                // chosen.form_field_jq.trigger('chosen:activate');
+                                // chosen.form_field_jq.trigger('change');
                             }
                         };
 
@@ -1184,7 +1189,8 @@ var app = app || {};
                 'alpha_dash': /^[a-zA-Z_-]+$/,
                 'alpha_num_dash': /^[a-zA-Z0-9_-]+$/,
                 'greater_than_zero': /^[1-9]\d*(\.?\d+)?$/,
-                'number_positive': /^[0-9]\d*(\.?\d+)?$/
+                'number_positive': /^[0-9]\d*(\.?\d+)?$/,
+                'full_year': /[1-9][0-9]{3}/
             },
             validators: {
                 maxLength: function(el, required, parent) {

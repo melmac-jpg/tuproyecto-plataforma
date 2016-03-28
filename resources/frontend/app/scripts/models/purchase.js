@@ -23,8 +23,6 @@ app || (app = {});
         	'hora_compra' : '',
             'nickname_usuario': '',
             'nombre_usuario': '',
-            'primer_apellido': '',
-            'segundo_apellido': '',
             'imagen_usuario': '',
             'telefono_usuario': 0,
             'movil_usuario': 0,

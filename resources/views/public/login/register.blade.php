@@ -76,10 +76,10 @@
 										{!! Form::text('nombre_usuario', null, array('required' => 'required', 'placeholder' => 'Nombre')) !!}
 									</div>
 									<div class="small-4 columns">
-										{!! Form::text('primer_apellido_usuario', null, array('required' => 'required', 'placeholder' => 'Primer apellido')) !!}
+										{!! Form::text('primer_apellido_persona', null, array('required' => 'required', 'placeholder' => 'Primer apellido')) !!}
 									</div>
 									<div class="small-4 columns">
-										{!! Form::text('segundo_apellido_usuario', null, array('placeholder' => 'Segundo apellido')) !!}
+										{!! Form::text('segundo_apellido_persona', null, array('placeholder' => 'Segundo apellido')) !!}
 									</div>
 								</div>
 								<div class="row">
@@ -145,11 +145,11 @@
 										<label class="label single">Género</label>
 										<ul class="list-circles-entrepreneurship">											
 											<li>
-												<input type="radio" name="genero_usuario" id="genero_male" value="1" class="check-filter filter-radio" required>
+												<input type="radio" name="genero_persona" id="genero_male" value="1" class="check-filter filter-radio" required>
 												<label for="genero_male">Hombre</label>
 											</li>										
 											<li>
-												<input type="radio" name="genero_usuario" id="genero_female" value="2" class="check-filter filter-radio" required>
+												<input type="radio" name="genero_persona" id="genero_female" value="2" class="check-filter filter-radio" required>
 												<label for="genero_female">Mujer</label>
 											</li>	
 										</ul>

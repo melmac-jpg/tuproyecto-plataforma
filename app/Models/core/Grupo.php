@@ -228,7 +228,7 @@ class Grupo extends Model {
 		// Get data User
 		$user = $project->usuario;
 		$object->codigo_usuario = TuProyecto::encryptSrcParams([$user->codigo_usuario]);
-		$object->nombre_usuario = $user->getName();
+		$object->nombre_usuario = $user->nombre_usuario;
 		$object->imagen_usuario = $user->imagen_usuario;
 		$object->nickname_usuario = $user->nickname_usuario;
 		$object->contador_gamification = $user->contador_gamification;

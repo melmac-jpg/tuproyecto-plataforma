@@ -30,7 +30,7 @@
 									<div class="mobile-9 columns">
 										<div id="user-name-container" class="editable-item">
 											<h4 class="name-user-profile purple-blue edit-field bold-header" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name">
-												<span class="field-text"><%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %></span>
+												<span class="field-text"><%- [nombre_usuario, primer_apellido_persona, segundo_apellido_persona].join(' ') %></span>
 												<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 											</h4>
 										</div>
@@ -779,7 +779,7 @@
 							<ul class="no-bullet">
 								<li>
 									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
-										<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
+										<%- nombre_usuario %>
 									</a>
 								</li>
 								<li>
@@ -833,7 +833,7 @@
 						<ul class="no-bullet">
 							<li>
 								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
-									<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
+									<%- nombre_usuario%>
 								</a>
 							</li>
 							<li>
@@ -939,7 +939,7 @@
 						<ul class="no-bullet">
 							<li>
 								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
-									<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
+									<%- nombre_usuario %>
 								</a>
 							</li>
 							<li>
@@ -993,7 +993,7 @@
 						<ul class="no-bullet">
 							<li>
 								<span class="text-xmd dark-text">
-								<%- emisor ? [nombre_usuario_receptor, primer_apellido_receptor, segundo_apellido_receptor].join(' ') : [nombre_usuario_emisor, primer_apellido_emisor, segundo_apellido_emisor].join(' ')  %>
+								<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>
 								</span>
 							</li>
 							<li>
@@ -1021,8 +1021,8 @@
 					<li>
 						<ul class="no-bullet">
 							<li>
-								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" title="<%- emisor ? [nombre_usuario_receptor, primer_apellido_receptor].join(' ') : [nombre_usuario_emisor, primer_apellido_emisor].join(' ') %>" class="name-user text-md">
-									<%- emisor ? [nombre_usuario_receptor, primer_apellido_receptor, segundo_apellido_receptor].join(' ') : [nombre_usuario_emisor, primer_apellido_emisor, segundo_apellido_emisor].join(' ') %>
+								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" title="<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>" class="name-user text-md">
+									<%- emisor ? nombre_usuario_receptor : nombre_usuario_emisor %>
 								</a>
 							</li>
 							<li>

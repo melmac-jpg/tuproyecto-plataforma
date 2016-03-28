@@ -291,7 +291,7 @@ class Proyecto extends BaseModel {
 		// Get data User
 		$user = $project->usuario;
 		$object->codigo_usuario = TuProyecto::encryptSrcParams([$user->codigo_usuario]);
-		$object->nombre_usuario = $user->getName();
+		$object->nombre_usuario = $user->nombre_usuario;
 		$object->imagen_usuario = $user->imagen_usuario;
 		$object->nickname_usuario = $user->nickname_usuario;
 		$object->contador_gamification = $user->contador_gamification;
@@ -341,7 +341,7 @@ class Proyecto extends BaseModel {
 	    $data['_name_user_action'] = $project->usuario->nombre_usuario;
 
 	    $data['_to'] = $project->usuario->correo_electronico;
-	    $data['_to_name'] = $project->usuario->getName();
+	    $data['_to_name'] = $project->usuario->nombre_usuario;
 	    $data['_institution'] = $project->usuario->codigo_institucion;
 
 	    SendEmail::notification($data);

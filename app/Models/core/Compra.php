@@ -67,7 +67,7 @@ class Compra extends Model
    	{
    		$buys = [];
 		$query = Compra::query();
-		$query->select('compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','imagen_usuario', 'nickname_usuario', 'nombre_usuario','primer_apellido_usuario','segundo_apellido_usuario','telefono_usuario','movil_usuario','correo_electronico','nombre_ciudad','nombre_pais','url_proyecto', 'nombre_clase_emprendimiento', 'nombre_proyecto','imagen_proyecto', 'url_producto', 'imagen_producto','nombre_producto','valor_total_puntos','nombre_tipo_pago','nombre_tipo_envio','compra.unidad_producto','resumen_producto', DB::raw('(CASE WHEN codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase'),  
+		$query->select('compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','imagen_usuario', 'nickname_usuario',DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"),'telefono_usuario','movil_usuario','correo_electronico','nombre_ciudad','nombre_pais','url_proyecto', 'nombre_clase_emprendimiento', 'nombre_proyecto','imagen_proyecto', 'url_producto', 'imagen_producto','nombre_producto','valor_total_puntos','nombre_tipo_pago','nombre_tipo_envio','compra.unidad_producto','resumen_producto', DB::raw('(CASE WHEN codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase'),  
 			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')));
 
 		$query->join('core.estado', 'compra.codigo_estado', '=', 'estado.codigo_estado');
@@ -87,6 +87,8 @@ class Compra extends Model
 				});
 
      			$query->join('seguridad.usuario', 'compra.codigo_usuario', '=', 'usuario.codigo_usuario');
+				$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+
 				$query->where('compra.seg_codigo_usuario', Auth::user()->codigo_usuario);
 				$query->whereIn('compra.codigo_estado', [Estado::getState('confirm'), Estado::getState('confirmed'), Estado::getState('cancelled')]);
 	    	break;
@@ -98,6 +100,8 @@ class Compra extends Model
 				});
 
      			$query->join('seguridad.usuario', 'compra.seg_codigo_usuario', '=', 'usuario.codigo_usuario');
+				$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+     			
 			    $query->where('compra.codigo_usuario', Auth::user()->codigo_usuario);
 	    	break;
 		    
@@ -175,8 +179,6 @@ class Compra extends Model
 		
 		$object->nickname_usuario = $purchase->nickname_usuario;
 		$object->nombre_usuario = $purchase->nombre_usuario;
-		$object->primer_apellido = $purchase->primer_apellido_usuario;
-		$object->segundo_apellido = $purchase->segundo_apellido_usuario;
 		$object->imagen_usuario = $purchase->imagen_usuario;
 		$object->telefono_usuario = $purchase->telefono_usuario;
 		$object->movil_usuario = $purchase->movil_usuario;

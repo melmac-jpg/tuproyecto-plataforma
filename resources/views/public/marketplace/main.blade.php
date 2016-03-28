@@ -333,7 +333,7 @@
 													<ul class="no-bullet">
 														<li>
 															<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
-																<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
+																<%- nombre_usuario %>
 															</a>
 														</li>
 														<li>
@@ -532,7 +532,7 @@
 										<li>
 											<ul class="no-bullet">
 												<li>
-													<span class="sky-blue-text thin-text"><%- [nombre_usuario, primer_apellido, segundo_apellido].join(' ') %></span>
+													<span class="sky-blue-text thin-text"><%- nombre_usuario %></span>
 												</li>
 												<li>
 													<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
@@ -642,7 +642,7 @@
 										<li>
 											<ul class="no-bullet">
 												<li>
-													<span class="sky-blue-text thin-text"><%- [nombre_usuario, primer_apellido, segundo_apellido].join(' ') %></span>
+													<span class="sky-blue-text thin-text"><%- nombre_usuario %></span>
 												</li>
 												<li>
 													<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
@@ -780,7 +780,7 @@
 										</span>
 									</div>
 									<div class="description-content text-center">
-										<span class="dark-text bold-text text-lg">{{ Auth::user()->getName() }}, <span class="thin-text sky-blue-text">confírmanos tu compra</span></span>
+										<span class="dark-text bold-text text-lg">{{ Auth::user()->nombre_usuario }}, <span class="thin-text sky-blue-text">confírmanos tu compra</span></span>
 									</div>
 								</div>
 							</div>

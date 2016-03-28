@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 use TuProyecto;
 
+use Auth;
+
 use App\Models;
 
 class Encuesta extends Model {
@@ -65,15 +67,26 @@ class Encuesta extends Model {
 				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
 				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc');
-				
 				$arQuestions = $query->get();	
+
 				if($arQuestions->count() > 0) {
-					$questions = [];		
+
+					// Get answers
+					$query = RespuestaEncuesta::query();
+					$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'texto_respuesta_encuesta', 'codigo_opcion_encuesta');
+					$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+					$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
+					$query->where('respuesta_encuesta.codigo_usuario', Auth::user()->codigo_usuario);
+					$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+					$arAnswers = $query->get();	
+
+					$questions = [];	
 					foreach ($arQuestions as $question) {
 						$item = new \stdClass();
 						$item->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
 						$item->texto_pregunta_encuesta = $question->texto_pregunta_encuesta;
 						$item->tipo_pregunta_encuesta = $question->tipo_pregunta_encuesta;
+						$item->tipo_campo_pregunta = $question->tipo_campo_pregunta;
 						$item->opcional_pregunta_encuesta = $question->opcional_pregunta_encuesta;
 						$item->clase_pregunta_encuesta = $question->clase_pregunta_encuesta;
 						$item->subpregunta_pregunta = $question->subpregunta_pregunta;
@@ -97,9 +110,37 @@ class Encuesta extends Model {
 							}
 						}
 						$item->opciones = $options;
+
+						// Answers
+						switch ($question->tipo_pregunta_encuesta) {
+							case PreguntaEncuesta::getType('open'):
+								$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
+								$item->respuesta = $filter['texto_respuesta_encuesta'];
+							break;
+
+							case PreguntaEncuesta::getType('single'):
+								$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
+								$item->respuesta = $filter['codigo_opcion_encuesta'];	
+							break;
+
+							case PreguntaEncuesta::getType('multiple'):
+								$answers = [];
+								$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta);
+								foreach ($filter as $answer) {
+									$answers[] = $answer->codigo_opcion_encuesta;
+								}
+								$item->respuesta = $answers;
+							break;
+							
+							default:
+								$item->respuesta = [];
+							break;
+						}
+
+						// Add item
 						$questions[] = $item;
 					}
-					$object->preguntas = $questions;
+					$object->preguntas = $questions;				
 				}
 			break;
 		}

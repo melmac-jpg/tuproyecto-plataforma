@@ -278,7 +278,7 @@ app || (app = {});
 
                 // Education
                 this.educationList.fetch({
-                    data: {codigo_usuario: this.model.get('codigo_usuario')},
+                    data: {codigo_persona: this.model.get('codigo_persona')},
                     reset: true
                 });
 
