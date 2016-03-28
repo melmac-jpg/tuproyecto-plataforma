@@ -41,7 +41,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 	 */
 	protected $hidden = ['password', 'remember_token'];
 
-	protected $fillable = ['correo_electronico', 'nombre_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'codigo_institucion', 'password', 'biografia_usuario', 'imagen_usuario', 'fecha_nacimiento_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'linkedin_usuario', 'identificacion_usuario','codigo_concepto_institucion'];
+	protected $fillable = ['correo_electronico', 'nombre_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'codigo_institucion', 'password', 'biografia_usuario', 'imagen_usuario', 'fecha_nacimiento_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'linkedin_usuario', 'identificacion_usuario'];
 
  	/**
 	 * Marital status
