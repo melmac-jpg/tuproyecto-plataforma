@@ -2,7 +2,7 @@
 
 @section('content')
 
-	<div id="wrapper-land" class="login-alert-display">
+	<div id="wrapper-land" class="login-alert-display wrapper-terpel">
 		{{-- Alerts --}}
 		<div data-alert class="alert-box-tp">
 			<i class="icon-alert"></i>
@@ -128,20 +128,33 @@
 					@endif
 				@endforeach
 			@endif
+
+			<section id="institution-description" class="block-vpadding-both">
+
+				<div class="strip-title-white title-section-land text-center">
+					<h2 class="title-medium institution-description-title">Descripción de institución</h2>
+				</div>
+
+				<div class="row">
+					<div class="medium-12 columns">
+						<p class="text-paragraph-normal text-center">En la Fundación Terpel, como aliados del país, contribuimos al fortalecimiento de la calidad educativa en Colombia. Desde el 2004 realizamos una labor focalizada en mejorar la educación que reciben los niños y niñas en diferentes regiones de nuestro país, implementando programas de alto impacto encaminados a desarrollar competencias básicas en liderazgo, matemáticas y lenguaje para niños y jóvenes en condición de vulnerabilidad.</p>
+					</div>
+				</div>
+			</section>
 			
 
 			{{-- Registro institución --}}
 
-			<section class="" style="background-color:#f7f7f7;">
+			<section id="institution-register" class="block-vpadding-both">
 
 				<div class="row">
 					<div class="mobile-12 tablet-6 medium-4 columns">
-						<img src="http://placehold.it/380x220/ffffff">
+						<img class="reg-img" src="http://placehold.it/380x220/ffffff">
 					</div>
 					<div class="mobile-12 tablet-6 medium-8 columns">
-						<h3 class="">Maecenas placerat neque nibh</h3>
-						<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus id lorem odio. Nunc dapibus mauris nec nisi sagittis, in facilisis mauris porta. Donec ultrices blandit mollis.</p><p>In bibendum purus luctus rhoncus fermentum. Nulla turpis elit, faucibus ut vehicula eget, scelerisque vitae mi. Etiam aliquet ipsum vitae eros ornare tempor. Curabitur lacinia iaculis orci vitae interdum. Etiam eu ligula aliquet, fermentum nunc</p>
-						<a href="#" class="button">Registra tu institución</a>
+						<h3 class="title-medium reg-title">Maecenas placerat neque nibh</h3>
+						<p class="text-paragraph-normal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus id lorem odio. Nunc dapibus mauris nec nisi sagittis, in facilisis mauris porta. Donec ultrices blandit mollis.<br><br>In bibendum purus luctus rhoncus fermentum. Nulla turpis elit, faucibus ut vehicula eget, scelerisque vitae mi. Etiam aliquet ipsum vitae eros ornare tempor. Curabitur lacinia iaculis orci vitae interdum. Etiam eu ligula aliquet, fermentum nunc</p>
+						<a href="#" class="button large thin-text terpel-magenta radius btn-lowerc">Registra tu institución</a>
 					</div>
 				</div>
 			</section>
@@ -150,39 +163,46 @@
 
 			{{-- Etapas --}}
 
-			<section class="" style="background-color:#ffffff;">
-				<div class="row">
-					<div class="strip-title-white title-section-land text-center">
-						<h2>Etapas diseña el cambio</h2>
-					</div>
+			<section id="stages-design-for-change" class="block-vpadding-both">
+				
+				<div class="strip-title-white title-section-land text-center">
+					<h2 class="title-medium stages-design-for-change-title">Etapas diseña el cambio</h2>
 				</div>
-
+				
 				<div class="row">
-					
-					<div class="mobile-12 tablet-6 medium-3 columns text-center">
-						<img src="http://placehold.it/113x113/f7f7f7">
-						<h5>siente</h5>
-						<p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.</p>
-					</div>
+					<div class="small-12 columns">						
+						<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
+							<li>					
+								<div class="text-center">
+									<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-feel.png">
+									<h5 class="title-large feel-color">Siente</h5>
+									<p class="text-paragraph-medium paragraph-hpadding-both">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.</p>
+								</div>
+							</li>	
+							<li>
+								<div class="text-center">
+									<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-imagine.png">
+									<h5 class="title-large imagine-color">Imagina</h5>
+									<p class="text-paragraph-medium paragraph-hpadding-both">Nemo enim ipsam voluptatem quia voluptas sit aspernatur..</p>
+								</div>
+							</li>	
+							<li>
+								<div class="text-center">
+									<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-do.png">
+									<h5 class="title-large do-color">Haz</h5>
+									<p class="text-paragraph-medium paragraph-hpadding-both">Nunc imperdiet, orci et rutrum posuere, magna ex facilisis nulla, vel posuere.</p>
+								</div>
+							</li>	
+							<li>
+								<div class="text-center">
+									<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-share.png">
+									<h5 class="title-large share-color">Comparte</h5>
+									<p class="text-paragraph-medium paragraph-hpadding-both">Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.</p>
+								</div>
+							</li>	
 
-					<div class="mobile-12 tablet-6 medium-3 columns text-center">
-						<img src="http://placehold.it/113x113/f7f7f7">
-						<h5>Imagina</h5>
-						<p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.</p>
+						</ul>
 					</div>
-
-					<div class="mobile-12 tablet-6 medium-3 columns text-center">
-						<img src="http://placehold.it/113x113/f7f7f7">
-						<h5>Haz</h5>
-						<p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.</p>
-					</div>
-
-					<div class="mobile-12 tablet-6 medium-3 columns text-center">
-						<img src="http://placehold.it/113x113/f7f7f7">
-						<h5>Comparte</h5>
-						<p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.</p>
-					</div>
-
 				</div>
 
 			</section>
@@ -192,34 +212,44 @@
 
 			{{-- Proyectos destacados --}}
 
-			<section class="" style="background-color:#f7f7f7;">
+			<section id="entrepreneurship" class="block-vpadding-both">
 
-				<div class="row">
-					<div class="title-section-land text-center">
-						<h2>Proyectos destacados</h2>
-					</div>
+
+				<div class="title-section-land text-center">
+					<h2 class="title-medium entrepreneurship-title">Emprendimientos destacados</h2>
 				</div>
 
+
 				<div class="row">
+					<div class="small-12 columns">
 
-					<div class="mobile-12 tablet-4 medium-4 columns">
-						<img src="http://placehold.it/380x220/ffffff">
-						<h4>Maecenas placerat neque nibh.</h4>
-						<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus id lorem odio. Nunc dapibus mauris nec nisi sagittis, in facilisis mauris porta. Donec ultrices blandit mollis.</p>
-					</div>
+						<ul class="mobile-block-grid-1 tablet-block-grid-3 medium-block-grid-3">
+							<li>
+								<div class="text-left">
+									<img src="http://placehold.it/380x220/ffffff">
+									<h4 class="entrepreneurship-1-title title-small">Maecenas placerat neque nibh.</h4>
+									<p class="text-paragraph-medium">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus id lorem odio. Nunc dapibus mauris nec nisi sagittis, in facilisis mauris porta. Donec ultrices blandit mollis.</p>
+								</div>
+							</li>
 
-					<div class="mobile-12 tablet-4 medium-4 columns">
-						<img src="http://placehold.it/380x220/ffffff">
-						<h4>Sed sed ligula posuere, pulvinar velit vitae, vestibulum nibh.</h4>
-						<p>Integer tristique enim quam, at euismod velit dignissim et. Praesent semper justo enim, sit amet blandit mi interdum a. Integer condimentum quis urna eu molestie</p>
-					</div>
+							<li>
+								<div class="text-left">
+									<img src="http://placehold.it/380x220/ffffff">
+									<h4 class="entrepreneurship-2-title title-small">Sed sed ligula posuere, pulvinar.</h4>
+									<p class="text-paragraph-medium">Integer tristique enim quam, at euismod velit dignissim et. Praesent semper justo enim, sit amet blandit mi interdum a. Integer condimentum quis urna eu molestie</p>
+								</div>
+							</li>
 
-					<div class="mobile-12 tablet-4 medium-4 columns">
-						<img src="http://placehold.it/380x220/ffffff">
-						<h4>Proin vehicula mi in augue aliquam.</h4>
-						<p>Aenean ut diam vestibulum, dapibus augue tempus, molestie erat. Morbi ac convallis est, eu sollicitudin nisl. Fusce ipsum lectus, bibendum eget cursus at, viverra sed nulla. Aliquam bibendum tortor tincidunt, mattis lacus id, ultricies nisi.</p>
+							<li>
+								<div class="text-left">
+									<img src="http://placehold.it/380x220/ffffff">
+									<h4 class="entrepreneurship-3-title title-small">Proin vehicula mi in augue aliquam.</h4>
+									<p class="text-paragraph-medium">Aenean ut diam vestibulum, dapibus augue tempus, molestie erat. Morbi ac convallis est, eu sollicitudin nisl. Fusce ipsum lectus, bibendum eget cursus at, viverra sed nulla. Aliquam bibendum tortor tincidunt, mattis lacus id, ultricies nisi.</p>
+								</div>
+							</li>
+						</ul>
+
 					</div>
-					
 				</div>
 
 			</section>
@@ -229,34 +259,45 @@
 
 			{{-- Cifras --}}
 
-			<section class="" style="background-color:#ffffff;">
+			<section id="stats-numbers" class="block-vpadding-both" style="background-color:#ffffff;">
+
 
 				<div class="row">
-					
-					<div class="mobile-12 tablet-6 medium-3 columns text-center">
-						<h5>32</h5>
-						<p>Departamentos</p>
-						<img src="http://placehold.it/113x113/f7f7f7">
-					</div>
+					<div class="small-12 columns">
 
-					<div class="mobile-12 tablet-6 medium-3 columns text-center">
-						<h5>289</h5>
-						<p>Instituciones educativas</p>
-						<img src="http://placehold.it/113x113/f7f7f7">
-					</div>
+						<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
+						
+							<li>							
+								<div class="text-center">
+									<label class="numbers-departamentos">32</label>
+									<h5 class="title-small stats-numbers-title">Departamentos</h5>
+									<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-departamentos.png">
+								</div>
+							</li>
+							<li>
+								<div class="text-center">
+									<label class="numbers-instituciones-educativas">298</label>
+									<h5 class="title-small stats-numbers-title">Instituciones educativas</h5>
+									<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-instituciones-educativas.png">
+								</div>
+							</li>
+							<li>
+								<div class="text-center">
+									<label class="numbers-profesores">2548</label>
+									<h5 class="title-small stats-numbers-title">Profesores</h5>
+									<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-profesores.png">
+								</div>
+							</li>
+							<li>
+								<div class="text-center">
+									<label class="numbers-kids">60807</label>
+									<h5 class="title-small stats-numbers-title">Niños y niñas</h5>
+									<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-kids.png">
+								</div>
+							</li>
 
-					<div class="mobile-12 tablet-6 medium-3 columns text-center">
-						<h5>2548</h5>
-						<p>Profesores</p>
-						<img src="http://placehold.it/113x113/f7f7f7">
+						</ul>
 					</div>
-
-					<div class="mobile-12 tablet-6 medium-3 columns text-center">
-						<h5>60807</h5>
-						<p>Niños y niñas</p>
-						<img src="http://placehold.it/113x113/f7f7f7">
-					</div>
-
 				</div>
 
 			</section>
@@ -357,11 +398,11 @@
 			{{-- social and copyright footer --}}
 			<div class="copyright-social-footer">			
 				<div class="row">
-					<div class="small-12 tablet-6 medium-5 columns mobile-text-center tablet-text-left">
+					<div class="small-12 tablet-6 medium-6 columns mobile-text-center tablet-text-left">
 						{!! HTML::image((isset($parameters['imagen_footer']) ? $parameters['imagen_footer'] : Config::get('tuproyecto.logo')), 'Logo', array('id' => 'logo-bottom-inst')) !!}
 						<span class="inst-copyright">Todo el contenido &copy; {{ $institution->nombre_institucion }} {{ date('Y') }}</span>
 					</div>
-					<div class="small-12 tablet-6 medium-7 columns text-center">
+					<div class="small-12 tablet-6 medium-6 columns text-center">
 						<div class="row">
 
 							<div class="mobile-6 mobile-centered small-5 tablet-uncentered medium-4 medium-offset-8 tablet-7 tablet-offset-5 columns">

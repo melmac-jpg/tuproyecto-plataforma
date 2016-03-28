@@ -11,8 +11,8 @@
 
 // This includes all of the global elements that are needed to work with any of the other files.
 @import "material/base/variables";
-@import "site/variables";
-@import "site/settingsland"; //Settings for Foundation Framework
+@import "landing/base/variables";
+@import "landing/base/settings"; //Settings for Foundation Framework
 
 /* Foundation 5 */
 // @import "foundation"; // Foundation 5 by Zurb
@@ -93,7 +93,8 @@
   @import "slick-theme";
 
 /* App Components */
-	// bases
+// bases
+// -----------------------------
   @import "site/mixins";
   @import "site/base";
   @import "material/base/fonts";
@@ -102,7 +103,8 @@
   @import "site/sprite";
   @import "site/icons";
   @import "material/base/utilities";
-  // modules
+// modules
+// -----------------------------
   @import "material/module/icons";
   @import "material/module/grid";
   @import "material/module/type";
@@ -113,11 +115,40 @@
   @import "material/module/listitems";
   @import "material/module/alerts";
   @import "material/base/global";
-  // landing
-  @import "site/landing";
-  @import "site/medias";
-  @import "material/state/visibility";
+  @import "landing/module/alerts";
+  @import "landing/module/buttons";
+  @import "landing/module/modals";
+// layouts
+// ---------------------------------
+  // general
+  @import "landing/layout/sections/general";
+
+  @import "landing/layout/header";
+  @import "landing/layout/banner-top";
+  @import "landing/layout/main";
+  @import "landing/layout/footer";
+
+  // terpel
+  @import "landing/layout/sections/terpel/institution-register";
+  @import "landing/layout/sections/terpel/stages-design-for-change";
+  @import "landing/layout/sections/terpel/entrepreneurship";
+  @import "landing/layout/sections/terpel/stats-numbers";
+  @import "landing/layout/sections/terpel/institution-description";
+
+  // bavaria
 
   // login
   @import "material/layout/sections/login/login-main";
   @import "material/layout/sections/login/login";
+
+// states
+// -----------------------------
+  @import "site/medias";
+  // @import "landing/state/medias";
+  @import "material/state/visibility";
+
+// institution
+// ----------------------------
+  // terpel
+  @import "landing/themes/terpel/terpel-main";
+

@@ -1,0 +1,27 @@
+%stats-numbers {
+
+	#stats-numbers {
+		.numbers-departamentos {
+			color: $do-color;
+		}
+		.numbers-instituciones-educativas {
+			color: $feel-color;
+		}
+		.numbers-profesores {
+			color: $imagine-color;
+		}
+		.numbers-kids {
+			color: $share-color;
+		}
+		label {
+			font-size: rem-calc(60);
+			font-weight: bold;
+		}
+		.stats-numbers-title {
+			color: $base;
+			font-weight: 300;
+			padding-top: rem-calc(20);
+			padding-bottom: rem-calc(20);
+		}
+	}
+}
