@@ -90,6 +90,8 @@ module.exports = function(grunt) {
 						 	'./app/libs/mediaelement/build/mediaelement-and-player.js',
 						 	'./app/libs/imagelightbox/src/imagelightbox.js',
 						 	'./app/libs/HTML5-Desktop-Notifications/desktop-notify.js',
+						 	'./app/libs/select2/dist/js/select2.js',
+						 	'./app/libs/select2/dist/js/i18n/es.js',
 						 	// './app/libs/globalize/dist/globalize.js',
 						 	// './app/libs/globalize/dist/globalize/message.js',
 						 	// './app/libs/globalize/dist/globalize/number.js',
@@ -543,7 +545,8 @@ module.exports = function(grunt) {
 			    		'./app/libs/alertify.js/themes/alertify.core.css',
 			    		'./app/libs/alertify.js/themes/alertify.default.css',
 			    		'./app/libs/mediaelement/build/mediaelementplayer.css',
-			    		'./app/libs/imagelightbox/src/imagelightbox.css'
+			    		'./app/libs/imagelightbox/src/imagelightbox.css',
+			    		'./app/libs/select2/dist/css/select2.css',
 			    	],
 			    	'../../public/css/vendor-landing.min.css': [
 			    		'./app/libs/perfect-scrollbar/css/perfect-scrollbar.css'
