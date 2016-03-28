@@ -235,6 +235,7 @@ var app = app || {};
 
                     $searchField.on('keyup', function (e) {
                         var valorTxt = $searchField.val(),
+                            data = {},
                             dataTxt = {
                                 q: valorTxt,
                                 page: 0

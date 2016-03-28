@@ -9,7 +9,7 @@
 					{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-survey-base')) !!}
 						<div class="row">
 							<div class="small-12 columns">
-								<div id="content-asked-questions" class="slick-survey">
+								<div id="content-asked-questions" class="">
 									{{-- render question item --}}
 								</div>
 								<div class="buttons-action-survey hidesoft">
