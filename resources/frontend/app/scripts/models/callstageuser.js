@@ -17,8 +17,6 @@ app || (app = {});
         idAttribute: 'codigo_usuario',
         defaults: {
             'nombre_usuario': '',
-            'primer_apellido_usuario': '',
-            'segundo_apellido_usuario': '',
             'imagen_usuario': '',
             'nickname_usuario': '',
             'profesion_usuario': '',
