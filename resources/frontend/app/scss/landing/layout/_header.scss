@@ -1,0 +1,51 @@
+/*
+* Header - topbar
+* ----------------
+*/
+#{$header-land}{
+	.icon-bars-menu{
+		a{
+			color: $color-barsmenu-land;
+		}
+		left: 0px;
+		right: auto;
+	}
+	.color-register-land {
+		color: $color-title-header-land;
+		font: {
+			family: $topbar-link-font-family;
+			weight: 500;
+			size: $topbar-link-font-size;
+		}
+		text-transform: $topbar-link-text-transform;
+		&:hover{
+			background-color: transparent;
+		}
+		@include hover-link;
+	}
+
+	.top-bar-section {
+		ul {
+			li {
+			  > a.button {
+			  	top: rem-calc(25);
+			  	font: {
+			  		weight: 600;
+			  	}
+			  }
+			}
+		}
+	}
+
+	.sign-in-links {
+		list-style: outside none none;
+		margin: {
+			right: rem-calc(15);
+		}
+
+		> li {
+			display: inline-block;
+			vertical-align: middle;
+		}
+	}
+}
