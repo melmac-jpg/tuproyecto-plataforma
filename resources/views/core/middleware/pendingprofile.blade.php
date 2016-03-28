@@ -180,18 +180,15 @@
 										</div>
 									</div>
 
-									@if( App\Concepto::getConceptList(App\TipoConcepto::getTypeConcept('education'))->count() > 0)
+									{{-- @if( App\Concepto::getConceptList(App\TipoConcepto::getTypeConcept('education'))->count() > 0) --}}
 										<div class="row">
 											<div class="columns small-12">
 												<select name="codigo_concepto_institucion" class="chosen-select-deselect" required data-placeholder="Seleccione una institución">
 													<option value=""></option>
-													@foreach( App\Concepto::getConceptList(App\TipoConcepto::getTypeConcept('education')) as $concept)
-														<option value="{{ $concept->codigo_concepto_institucion }}" <%- codigo_concepto_institucion == '{{ $concept->codigo_concepto_institucion }}' ? 'selected': ''%> >{{ $concept->nombre_concepto }}</option>
-													@endforeach
 												</select>
 											</div>
 										</div>
-									@endif
+									{{-- @endif --}}
 
 									<div class="row">
 										<div class="small-12 columns">

@@ -18,12 +18,12 @@ class Concepto extends Model
 
     public static function getConceptList($typeConcept)
     {
-        $cache = sprintf('_%s_%s_%s', 'concept_list', $typeConcept, RegistroSesion::getInstitution());
-        if (Cache::has($cache)) {
-            return Cache::get($cache);    
-        }
+        // $cache = sprintf('_%s_%s_%s', 'concept_list', $typeConcept, RegistroSesion::getInstitution());
+        // if (Cache::has($cache)) {
+        //     return Cache::get($cache);    
+        // }
 
-        return Cache::rememberForever($cache, function() use ($typeConcept) {
+        // return Cache::rememberForever($cache, function() use ($typeConcept) {
             $query = Concepto::query();
             $query->select('codigo_concepto_institucion', 'nombre_concepto');
             $query->join('param.concepto_institucion', 'concepto.codigo_concepto', '=', 'concepto_institucion.codigo_concepto');
@@ -31,7 +31,8 @@ class Concepto extends Model
             $query->where('concepto_institucion.codigo_estado', Estado::getState('active'));
             $query->where('concepto_institucion.codigo_institucion', RegistroSesion::getInstitution());
             $query->orderby('nombre_concepto','asc');
+            $query->take(30);
             return $query->get();      
-        });
+        // });
     }
 }
