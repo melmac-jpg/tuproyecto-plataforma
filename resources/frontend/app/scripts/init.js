@@ -283,12 +283,16 @@ var app = app || {};
                                 chosen.form_field = $chosenSel[0];
                                 chosen.results_data = arrayResults;
 
-                                chosen.form_field_jq.trigger('chosen:hiding_dropdown');
-                                chosen.form_field_jq.trigger('change');
-                                chosen.form_field_jq.trigger('chosen:showing_dropdown');
-                                // $chosenSel.trigger('chosen:close');
-                                chosen.form_field_jq.trigger('chosen:update');
-                                // $chosenSel.trigger('chosen:open');
+                                console.log( chosen );
+
+                                // chosen.form_field_jq.trigger('chosen:hiding_dropdown');
+                                // chosen.form_field_jq.trigger('chosen:showing_dropdown');
+                                // chosen.form_field_jq.trigger('chosen:close');
+                                // chosen.form_field_jq.trigger('chosen:open');
+                                chosen.form_field_jq.trigger('chosen:updated');
+                                chosen.search_field.val(valorTxt);
+                                // chosen.form_field_jq.trigger('chosen:activate');
+                                // chosen.form_field_jq.trigger('change');
                             }
                         };
 

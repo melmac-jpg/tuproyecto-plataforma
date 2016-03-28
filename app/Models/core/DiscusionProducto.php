@@ -24,7 +24,7 @@ class DiscusionProducto extends Model
    	{
    		$discussions = [];
 		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_producto.fecha_discusion','discucion.contador_comentarios_discucion','discucion.contador_like');
+		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'discucion_producto.fecha_discusion','discucion.contador_comentarios_discucion','discucion.contador_like');
 
 		$query->join('core.discucion_producto', 'discucion.codigo_discucion', '=', 'discucion_producto.codigo_discucion');
 		$query->join('core.producto', 'discucion_producto.codigo_producto', '=', 'producto.codigo_producto');
@@ -32,6 +32,7 @@ class DiscusionProducto extends Model
 
 		// User Discussion
 		$query->join('seguridad.usuario', 'discucion.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
 		$query->join('param.discucion_institucion', function($join) {
        		$join->on('discucion.codigo_discucion', '=', 'discucion_institucion.codigo_discucion')
@@ -65,10 +66,12 @@ class DiscusionProducto extends Model
    	public static function getDataDiscussion($discussion)
    	{
    		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(usuario.primer_apellido_usuario, '')) as nombre_usuario"), 'discucion_producto.codigo_producto', 'discucion_producto.fecha_discusion','discucion.contador_comentarios_discucion','discucion.contador_like');
+		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'discucion_producto.codigo_producto', 'discucion_producto.fecha_discusion','discucion.contador_comentarios_discucion','discucion.contador_like');
 		$query->join('core.discucion_producto', 'discucion.codigo_discucion', '=', 'discucion_producto.codigo_discucion');
 		// User Discussion
 		$query->join('seguridad.usuario', 'discucion.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+		
 		$query->join('param.discucion_institucion', function($join) {
        		$join->on('discucion.codigo_discucion', '=', 'discucion_institucion.codigo_discucion')
 				->where('discucion_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())

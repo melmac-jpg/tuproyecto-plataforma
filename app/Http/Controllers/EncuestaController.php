@@ -174,7 +174,6 @@ class EncuestaController extends Controller
                                         $answer->save();
                                     } 
                                 }
-
                             break;
                         }
                     }

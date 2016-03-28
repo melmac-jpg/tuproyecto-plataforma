@@ -237,7 +237,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
 
-		$query->leftjoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+		$query->join('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
 		// User institution
 		$query->join('core.usuario_institucion', function($join) {
@@ -415,7 +415,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 
 		$data['_subject'] = Lang::get('user.mail.acceptinvitation.subject');
 		$data['_to'] = $user->correo_electronico;
-		$data['_to_name'] = $user->getName();
+		$data['_to_name'] = $user->nombre_usuario;
 		$data['_institution'] = $user->codigo_institucion;
 
 		$data['change_password'] = Lang::get('user.mail.acceptinvitation.password', ['password' => $password]);

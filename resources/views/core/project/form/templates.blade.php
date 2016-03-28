@@ -707,9 +707,9 @@
 							<input type="text" id="nombre_usuario" name="nombre_usuario" placeholder="Nombre" required maxlength="200" class="view-input">
 						</div>
 						<div class="small-12 medium-6 columns">
-							<input type="text" id="primer_apellido_usuario" name="primer_apellido_usuario" placeholder="Apellido" required maxlength="200" class="view-input">
+							<input type="text" id="primer_apellido_persona" name="primer_apellido_persona" placeholder="Apellido" required maxlength="200" class="view-input">
 						</div>
-						<input type="hidden" name="segundo_apellido_usuario" placeholder="Apellido">
+						<input type="hidden" name="segundo_apellido_persona" placeholder="Apellido">
 					</div>
 
 					<div class="row">
@@ -764,7 +764,7 @@
 					<ul class="no-bullet">
 						<li>
 							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
-								<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
+								<%- nombre_usuario %>
 							</a>
 						</li>
 						<li>

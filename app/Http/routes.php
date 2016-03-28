@@ -155,12 +155,12 @@ Route::group(['middleware' => 'auth'], function()
 */
 Route::group(['prefix' => 'usuario'], function()
 {
-	
 	Route::resource('razones', 'RazonRegistroUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('especialidades', 'EspecialidadUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('intereses', 'SectorInteresUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('educaciones', 'NivelEducacionUsuarioController', ['only' => ['index', 'store', 'destroy']]);
 	Route::resource('redusuario', 'RedUsuarioController', ['only' => ['index','store', 'show', 'update']]);
+	Route::resource('conceptos', 'ConceptoController', ['only' => ['index']]);	
 	
 	Route::get('confirmdeactivation', ['as' => 'usuario.confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
 
@@ -172,7 +172,7 @@ Route::group(['prefix' => 'usuario'], function()
 	/*
 	| Prefix Confirmar Email
 	*/
-	Route::group(array('prefix' => 'confirmacion'), function()
+	Route::group(['prefix' => 'confirmacion'], function()
 	{
 		Route::post('correo', array('as' => 'usuario.confirmacion.email', 'uses' => 'UsuarioController@sendMailConfirmation'));
 		Route::get('correo', array('as' => 'usuario.confirmacion', 'uses' => 'UsuarioController@confirmAccount'));
@@ -199,7 +199,7 @@ Route::resource('tag', 'TagController', ['only' => ['index']]);
 /*
 | Prefix Forum
 */
-Route::group(array('prefix' => 'foro'), function()
+Route::group(['prefix' => 'foro'], function()
 {
 	Route::resource('respuesta', 'RespuestaForoController', ['only' => ['index','show','store']]);
 	Route::resource('categoria', 'CategoriaForoController', ['only' => ['index','show']]);
@@ -268,7 +268,7 @@ Route::resource('grupo', 'GrupoController', ['only' => ['index', 'update']]);
 /*
 | Prefix Calls
 */
-Route::group(array('prefix' => 'convocatoria'), function()
+Route::group(['prefix' => 'convocatoria'], function()
 {
 	Route::resource('discusion', 'DiscusionConvocatoriaController', ['only' => ['index','store','destroy']]);
 
@@ -322,7 +322,7 @@ Route::group(['prefix' => 'discusion'], function()
 /*
 | Prefix Blog
 */
-Route::group(array('prefix' => 'blog'), function()
+Route::group(['prefix' => 'blog'], function()
 {
 	Route::resource('comentario', 'ComentarioContenidoController', ['only' => ['index','store']]);
 	Route::get('{category}', array('as' => 'blog.categoria', 'uses' => 'BlogController@filterCategory'));
