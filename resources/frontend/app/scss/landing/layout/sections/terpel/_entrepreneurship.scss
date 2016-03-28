@@ -1,0 +1,25 @@
+%entrepreneurship {
+
+	#entrepreneurship {
+		background-color: $white-smoke;
+		.entrepreneurship-title {
+			color: $terpel-purple-color;
+			margin-bottom: rem-calc(50);
+		}
+		.entrepreneurship-1-title {
+			color: $magenta-color;
+			margin-top: rem-calc(20);
+			margin-bottom: rem-calc(20);
+		}
+		.entrepreneurship-2-title {
+			color: $do-color;
+			margin-top: rem-calc(20);
+			margin-bottom: rem-calc(20);
+		}
+		.entrepreneurship-3-title {
+			color: $imagine-color;	
+			margin-top: rem-calc(20);
+			margin-bottom: rem-calc(20);		
+		}
+	}
+}
