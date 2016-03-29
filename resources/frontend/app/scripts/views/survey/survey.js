@@ -359,14 +359,17 @@ app || (app = {});
 
             if(this.surveyQuestions.hasPreviousPage()) {
                 this.surveyQuestions.getPreviousPage();
-                var oldText = this.$('.page-next-survey').val();
-                this.$('.page-next-survey').val( this.$('.page-next-survey').attr('area-text') )
-                                               .attr('area-text', oldText);
 
                 if( (this.surveyQuestions.state.currentPage-1) < this.surveyQuestions.state.firstPage ){
                     this.$('.page-prev-survey').addClass('hidesoft');
                 }else {
                     this.$('.page-prev-survey').removeClass('hidesoft');
+                }
+
+                if( this.surveyQuestions.state.currentPage == this.surveyQuestions.state.lastPage ){
+                    var oldText = this.$('.page-next-survey').val();
+                    this.$('.page-next-survey').val( this.$('.page-next-survey').attr('area-text') )
+                                                   .attr('area-text', oldText);
                 }
             }
         },
@@ -414,8 +417,8 @@ app || (app = {});
                     _this.onNextPage();
 
                 // to merge answer results
-                if( _.isArray(resp.respuestas) )
-                    _this.surveyQuestions.set(resp.respuestas, {remove:false, merge:true});
+                // if( _.isArray(resp.respuestas) )
+                //     _this.surveyQuestions.set(resp.respuestas, {merge:true, remove:false});
 
                 // redirect
                 if( _this.model.get('redirect_to').length && !_this.surveyQuestions.hasNextPage() ) {
