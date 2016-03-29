@@ -170,6 +170,8 @@ app || (app = {});
                     window.Misc.showAlertBox( conf );
             }
 
+            console.log( 'respuesta', this.$formSurvey.find(':submit') );
+
             // remove spinner on submit button
             window.Misc.removeSpinner({
                 'wrap': this.$formSurvey.find(':submit'),
@@ -402,6 +404,9 @@ app || (app = {});
             var _this = this;
 
             var data = window.Misc.formToJson(e.target);
+
+            // reach to the end
+            if( !this.surveyQuestions.hasNextPage() ) data.ended = true;
 
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
 

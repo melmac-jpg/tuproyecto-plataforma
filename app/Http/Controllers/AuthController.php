@@ -122,7 +122,7 @@ class AuthController extends Controller {
 					$data['tipo_credencial'] = 'twitter';
 			        $data['credencial'] = $user->id;
 		        	$data['nombre_usuario'] = $user->name;
-		        	$data['primer_apellido_usuario'] = '-';
+		        	$data['primer_apellido_persona'] = '-';
 		        	$data['nickname_usuario'] = $user->nickname ?: '';
 		        	$data['imagen_usuario'] = $user->user['profile_image_url'] ?: '';
 		        	$data['biografia_usuario'] = $user->user['description'] ?: '';
@@ -265,7 +265,11 @@ class AuthController extends Controller {
 		$data = [];
 		$data['userInstitution'] = UsuarioInstitucion::getUserInstitution(Auth::user()->codigo_usuario);
 		$data['birthdate'] = Auth::user()->getDateBirth();
-		$data['typeConcept'] = 'education';
+
+		// Pending global define concept
+		if(RegistroSesion::getInstitution() == 37) {
+			$data['typeConcept'] = 'education';
+		}
 
 		return View::make('core/middleware/pendingprofile', $data);
 	}

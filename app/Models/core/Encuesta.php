@@ -62,7 +62,8 @@ class Encuesta extends Model {
 			case Encuesta::getClass('internal'):
 				// Internal
 				$object->paginacion_encuesta = $survey->paginacion_encuesta;
-
+				$object->redirect_to = $survey->redirect_encuesta;
+				
 				$query = $survey->questions();
 				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');

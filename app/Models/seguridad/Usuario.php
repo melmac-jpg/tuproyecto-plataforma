@@ -14,7 +14,7 @@ use Zizaco\Entrust\Traits\EntrustUserTrait;
 
 use TuProyecto, SendEmail;
 
-use Cookie, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL;
+use Cookie, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL,Log;
 
 use App\Models;
 
@@ -41,7 +41,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 	 */
 	protected $hidden = ['password', 'remember_token'];
 
-	protected $fillable = ['correo_electronico', 'nombre_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'codigo_institucion', 'password', 'biografia_usuario', 'imagen_usuario', 'fecha_nacimiento_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'linkedin_usuario', 'identificacion_usuario','codigo_concepto_institucion'];
+	protected $fillable = ['correo_electronico', 'nombre_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'codigo_institucion', 'password', 'biografia_usuario', 'imagen_usuario', 'fecha_nacimiento_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'linkedin_usuario', 'identificacion_usuario'];
 
  	/**
 	 * Marital status
@@ -328,7 +328,6 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			$person->codigo_usuario = $user->codigo_usuario;
 			$person->save();
 
-
 			// User institution
 			UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 
@@ -338,6 +337,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			return $user;
 		}catch(\Exception $e){
 		    DB::rollback();
+		    Log::error($e->getMessage());
 			throw new \Exception($e->getMessage());
 		}
 	}

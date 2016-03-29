@@ -117,6 +117,7 @@ class EncuestaController extends Controller
                 abort(404);
             }
 
+            $answers = [];
             $questions = $survey->questions()->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->get();
             if($questions->count()) {
 
@@ -124,8 +125,11 @@ class EncuestaController extends Controller
                 try {
                     foreach ($questions as $question) 
                     {
+                        // Prepare answer response
+                        $answerResponse = new \stdClass();
+                        $answerResponse->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
+
                         switch ($question->tipo_pregunta_encuesta) {
-                            
                             // Case open questions
                             case PreguntaEncuesta::getType('open'):
                                 if($request->has("pregunta_$question->codigo_pregunta_encuesta")) {
@@ -141,12 +145,16 @@ class EncuestaController extends Controller
                                     $answer->fecha_respuesta_encuesta = date('Y-m-d');
                                     $answer->hora_respuesta_encuesta = date('H:i:s');
                                     $answer->save();
+
+                                    // Add answer response
+                                    $answerResponse->respuesta = $answer->texto_respuesta_encuesta;
+                                    $answers[] = $answerResponse;
                                 } 
+
                             break;
-                            
+                           
                             // Case single questions
                             case PreguntaEncuesta::getType('single'):
-                            
                                 if($request->has(sprintf("pregunta_%s_opcion", $question->codigo_pregunta_encuesta))){
 
                                     $answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', Auth::user()->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta )->first();
@@ -161,18 +169,22 @@ class EncuestaController extends Controller
                                     $answer->fecha_respuesta_encuesta = date('Y-m-d');
                                     $answer->hora_respuesta_encuesta = date('H:i:s');
                                     $answer->save();
-                                }   
-                                
-                            break;
 
+                                    // Add answer response
+                                    $answerResponse->respuesta = $answer->codigo_opcion_encuesta;
+                                    $answers[] = $answerResponse;
+                                }   
+                    
+                            break;
+                            
                             // Case multiple questions
                             case PreguntaEncuesta::getType('multiple'):
                                 $choices = $question->choices()->where('opcion_encuesta.codigo_estado', Estado::getState('active'))->get();         
                                 $flag = true;
+
+                                $answerChoices = [];
                                 foreach ($choices as $choice) {
-
-                                    if($request->has(sprintf("pregunta_%s_opcion_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta))){
-
+                                    if($request->has(sprintf("pregunta_%s_opcion_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta))) {
                                         if($flag){
                                             $answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', Auth::user()->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->delete();
                                             $flag = false;
@@ -186,7 +198,14 @@ class EncuestaController extends Controller
                                         $answer->hora_respuesta_encuesta = date('H:i:s');
                                         $answer->save();
 
+                                        $answerChoices[] = $answer->codigo_opcion_encuesta;
                                     }
+                                }
+
+                                // Add answer response
+                                if(count($answerChoices) > 0) {
+                                    $answerResponse->respuesta = $answerChoices;
+                                    $answers[] = $answerResponse;
                                 }
                             break;
                         }
@@ -194,7 +213,7 @@ class EncuestaController extends Controller
 
                     // Commit Transaction
                     DB::commit();
-                    return response()->json(['success' => true]);
+                    return response()->json(['success' => true, 'message' => '', 'respuestas' => $answers]);
 
                 }catch(\Exception $e){
                     DB::rollback();
