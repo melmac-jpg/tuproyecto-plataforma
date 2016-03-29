@@ -527,7 +527,7 @@
 						<ul class="no-bullet">
 							<li>
 								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
-									<%- [nombre_usuario, primer_apellido_usuario, segundo_apellido_usuario].join(' ') %>
+									<%- nombre_usuario %>
 								</a>
 							</li>
 							<li>

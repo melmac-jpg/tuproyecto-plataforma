@@ -6,9 +6,9 @@ use App\Http\Requests;
 
 use App\Http\Controllers\Controller;
 
-use Request, Response, Auth, App, Input, DB, Lang;
+use Request, Response, Auth, App, Input, DB, Lang, TuProyecto;
 
-use App\NivelEducacionUsuario, App\Estado, App\NivelEducacion;
+use App\NivelEducacionUsuario, App\Estado, App\NivelEducacion, App\Persona;
 
 class NivelEducacionUsuarioController extends Controller {
 
@@ -56,17 +56,24 @@ class NivelEducacionUsuarioController extends Controller {
 
 			DB::beginTransaction();
         	try {
-	      			$userEducationLevel = new NivelEducacionUsuario;
-		            $userEducationLevel->codigo_nivel_educacion = Input::get('codigo_nivel_educacion');
-		            $userEducationLevel->nombre_nivel_educacion = Input::get('nombre_nivel_educacion');
-		           	$userEducationLevel->codigo_usuario = Auth::user()->codigo_usuario;
-		  			$userEducationLevel->codigo_estado = Estado::getState('active');
-		  			$userEducationLevel->save();
+				
+				$person = Persona::where('codigo_usuario', Auth::user()->codigo_usuario )->first();
+				if(!$person instanceof Persona) {
+	    			App::abort(404);
+				}
 
-		  			$level = NivelEducacion::find($userEducationLevel->codigo_nivel_educacion);
-					if(!$level instanceof NivelEducacion) {
-						App::abort(404);
-					}
+      			$userEducationLevel = new NivelEducacionUsuario;
+	            $userEducationLevel->codigo_nivel_educacion = Input::get('codigo_nivel_educacion');
+	            $userEducationLevel->nombre_nivel_educacion = Input::get('nombre_nivel_educacion');
+	           	$userEducationLevel->codigo_usuario = $person->codigo_usuario;
+	           	$userEducationLevel->codigo_persona = $person->codigo_persona;
+	  			$userEducationLevel->codigo_estado = Estado::getState('active');
+	  			$userEducationLevel->save();
+
+	  			$level = NivelEducacion::find($userEducationLevel->codigo_nivel_educacion);
+				if(!$level instanceof NivelEducacion) {
+					App::abort(404);
+				}
 
 				// Commit Transaction
 				DB::commit();
@@ -129,8 +136,14 @@ class NivelEducacionUsuarioController extends Controller {
 		if (Request::ajax()) {
 			DB::beginTransaction();
 			try {
+
+				$person = Persona::where('codigo_usuario', Auth::user()->codigo_usuario )->first();
+				if(!$person instanceof Persona) {
+	    			App::abort(404);
+				}
+
 				// Set removed state
-				NivelEducacionUsuario::where('codigo_nivel_educacion_usuario', '=', $id)->where('codigo_usuario', '=', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('removed')]);
+				NivelEducacionUsuario::where('codigo_nivel_educacion_usuario', '=', $id)->where('codigo_persona', '=',$person->codigo_persona)->update(['codigo_estado' => Estado::getState('removed')]);
 
 				DB::commit();
 				return Response::json(array('success' => true));

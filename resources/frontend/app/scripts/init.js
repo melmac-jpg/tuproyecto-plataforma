@@ -51,6 +51,7 @@ var app = app || {};
             this.initTabs();
             this.spinnerTrigger();
             this.initLightBox();
+            this.select2Trigger();
 
             $(window).stellar();
 
@@ -235,6 +236,7 @@ var app = app || {};
 
                     $searchField.on('keyup', function (e) {
                         var valorTxt = $searchField.val(),
+                            data = {},
                             dataTxt = {
                                 q: valorTxt,
                                 page: 0
@@ -282,12 +284,16 @@ var app = app || {};
                                 chosen.form_field = $chosenSel[0];
                                 chosen.results_data = arrayResults;
 
-                                chosen.form_field_jq.trigger('chosen:hiding_dropdown');
-                                chosen.form_field_jq.trigger('change');
-                                chosen.form_field_jq.trigger('chosen:showing_dropdown');
-                                // $chosenSel.trigger('chosen:close');
-                                chosen.form_field_jq.trigger('chosen:update');
-                                // $chosenSel.trigger('chosen:open');
+                                console.log( chosen );
+
+                                // chosen.form_field_jq.trigger('chosen:hiding_dropdown');
+                                // chosen.form_field_jq.trigger('chosen:showing_dropdown');
+                                // chosen.form_field_jq.trigger('chosen:close');
+                                // chosen.form_field_jq.trigger('chosen:open');
+                                chosen.form_field_jq.trigger('chosen:updated');
+                                chosen.search_field.val(valorTxt);
+                                // chosen.form_field_jq.trigger('chosen:activate');
+                                // chosen.form_field_jq.trigger('change');
                             }
                         };
 
@@ -1169,6 +1175,59 @@ var app = app || {};
                     }
                 }, config[selector]) );
             }
+        },
+
+        /**
+        * init select2 plugin
+        */
+        select2Trigger: function () {
+            var _this = this,
+                config = {
+                  '.choice-select' : {language:"es", placeholder:'Seleccione una opción'},
+                  '.choice-select-nosearch': {language:"es", placeholder:'Seleccione una opción'},
+                  '.choice-select-deselect'  : {language:"es", placeholder:'Seleccione una opción', allowClear: true},
+                  '.choice-select-deselect-nosearch': {language:"es", placeholder:'Seleccione una opción', allowClear: true},
+                  '.choice-select-no-single' : {},
+                  '.choice-select-multiple': {},
+                  '.choice-select-autocomplete': {
+                    language: "es",
+                    placeholder:'Seleccione una opción',
+                    ajax: {
+                        delay: 250,
+                        data: function (params) {
+                            return {
+                                q: params.term,
+                                page: params.page
+                            };
+                        },
+                        processResults: function (data, params) {
+                            params.page = params.page || 1;
+
+                            return {
+                                results: data.items,
+                                pagination: {
+                                    more: (params.page * 30) < data.total_count
+                                }
+                            };
+                        },
+                        escapeMarkup: function (markup) { return markup; },
+                        cache: true,
+                        minimumInputLength: 1
+                    }
+                  }
+                };
+
+            // Instance selects to choice plugin
+            for (var selector in config){
+
+                $(selector).each(function(index, el) {
+                    var $el = $(el);
+
+                    if( $el.data('select2') === undefined ){
+                        $el.select2(config[selector]);
+                    }
+                });
+            }
         }
     };
 
@@ -1184,7 +1243,8 @@ var app = app || {};
                 'alpha_dash': /^[a-zA-Z_-]+$/,
                 'alpha_num_dash': /^[a-zA-Z0-9_-]+$/,
                 'greater_than_zero': /^[1-9]\d*(\.?\d+)?$/,
-                'number_positive': /^[0-9]\d*(\.?\d+)?$/
+                'number_positive': /^[0-9]\d*(\.?\d+)?$/,
+                'full_year': /[1-9][0-9]{3}/
             },
             validators: {
                 maxLength: function(el, required, parent) {

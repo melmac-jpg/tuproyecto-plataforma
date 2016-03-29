@@ -28,7 +28,7 @@ class GrupoProyecto extends Model {
 	{
 		$rules = array(
 			'nombre_usuario' => 'required|max:250',
-			'primer_apellido_usuario' => 'required|max:250',
+			'primer_apellido_persona' => 'required|max:250',
 			'email' => 'required|email',
 			'codigo_proyecto' => 'required'
 		);
@@ -60,10 +60,12 @@ class GrupoProyecto extends Model {
    		$users = [];
    		if(Input::has('codigo_proyecto')) {
 			$query = GrupoProyecto::query();
-			$query->select('proyecto.codigo_usuario as owner','nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario','grupo_proyecto.codigo_usuario', 'nombre_ciudad', 'nombre_pais', 'nickname_usuario', 'nombre_rol_proyecto',
-				'grupo_proyecto.codigo_proyecto','proyecto.nombre_proyecto','usuario.imagen_usuario');
+			$query->select('proyecto.codigo_usuario as owner','grupo_proyecto.codigo_usuario', 'nombre_ciudad', 'nombre_pais', 'nickname_usuario', 'nombre_rol_proyecto',
+				'grupo_proyecto.codigo_proyecto','proyecto.nombre_proyecto','usuario.imagen_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"));
+
 			$query->join('core.proyecto', 'grupo_proyecto.codigo_proyecto', '=', 'proyecto.codigo_proyecto');	
 			$query->join('seguridad.usuario', 'grupo_proyecto.codigo_usuario', '=', 'usuario.codigo_usuario');
+			$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 			$query->leftjoin('core.rol_proyecto', 'grupo_proyecto.codigo_rol_proyecto', '=', 'rol_proyecto.codigo_rol_proyecto');
 
 			// City / Country
@@ -106,8 +108,6 @@ class GrupoProyecto extends Model {
    	{
 		$object = new \stdClass();
 		$object->nombre_usuario = $userTeam->nombre_usuario;
-		$object->primer_apellido_usuario = $userTeam->primer_apellido_usuario;
-		$object->segundo_apellido_usuario = $userTeam->segundo_apellido_usuario;
 		$object->imagen_usuario = $userTeam->imagen_usuario;
 		$object->nickname_usuario = $userTeam->nickname_usuario;
 		$object->nombre_rol_proyecto = $userTeam->nombre_rol_proyecto;

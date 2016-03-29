@@ -20,7 +20,7 @@ app || (app = {});
             'correo_electronico': '',
             'tipo_credencial': '',
             'nombre_usuario': '',
-            'primer_apellido_usuario': '',
+            'primer_apellido_persona': '',
             'biografia_usuario': '',
             'imagen_usuario': ''
         },

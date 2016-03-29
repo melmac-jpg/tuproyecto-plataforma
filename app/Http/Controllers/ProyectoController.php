@@ -138,7 +138,7 @@ class ProyectoController extends Controller {
 				    $data['_name_user_action'] = $proyecto->usuario->nombre_usuario;
 
 				    $data['_to'] = $proyecto->usuario->correo_electronico;
-				    $data['_to_name'] = $proyecto->usuario->getName();
+				    $data['_to_name'] = $proyecto->usuario->nombre_usuario;
 				    $data['_institution'] = $proyecto->usuario->codigo_institucion;
 
 				    SendEmail::notification($data);

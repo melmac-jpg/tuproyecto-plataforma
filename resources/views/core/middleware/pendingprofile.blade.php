@@ -1,10 +1,6 @@
 @extends('layout.core.layout')
 
 @section('content')
-{{--*/
-	$date = Auth::user()->getDateBirth();
-	$userInstitution = App\UsuarioInstitucion::getUserInstitution(Auth::user()->codigo_usuario);
-/*--}}
 
 <div id="modal-image-step-profile" class="reveal-modal-main xmedium clearfix" data-reveal>
 	{{-- Title modal --}}
@@ -59,7 +55,7 @@
 	<a class="close content-close close-reveal-modal">&#215;</a>
 </div>
 <section id="confirm-profile-section" class="wrapper-signin">
-	<script type="text/template" id="step-profile-tpl">	
+	<script type="text/template" id="step-profile-tpl">
 		<div class="row">
 			<div class="small-12 columns">
 				<div id="confirm-profile-content" class="inner-signin panel-info">
@@ -88,18 +84,18 @@
 										</div>
 										<div class="row">
 											<div class="small-6 columns">
-												<input type="text" name="primer_apellido_usuario" value="<%- primer_apellido_usuario %>" placeholder="Primer apellido" required pattern="[a-zA-Z]+">
-											</div>	
+												<input type="text" name="primer_apellido_persona" value="<%- primer_apellido_persona %>" placeholder="Primer apellido" required pattern="[a-zA-Z]+">
+											</div>
 											<div class="columns small-6">
-												<input type="text" name="segundo_apellido_usuario" value="<%- segundo_apellido_usuario %>" placeholder="Segundo apellido" required pattern="[a-zA-Z]+">
+												<input type="text" name="segundo_apellido_persona" value="<%- segundo_apellido_persona %>" placeholder="Segundo apellido" required pattern="[a-zA-Z]+">
 											</div>
 										</div>
 										<div class="row">
 											<div class="columns small-12">
-												<select name="genero_usuario" class="chosen-select-nosearch" required data-placeholder="Seleccione genero">
+												<select name="genero_persona" class="chosen-select-nosearch" required data-placeholder="Seleccione genero">
 													<option value=""></option>
 													@foreach( App\Usuario::$gender as $key => $value)
-														<option value="{{ $key }}" <%- genero_usuario == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+														<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 													@endforeach
 												</select>
 											</div>
@@ -133,14 +129,14 @@
 											</div>
 										</div>
 									@endif
-									
+
 									<div class="row collapse">
 										<div class="small-1 columns">
 											<span class="prefix" title="Nickname" data-tooltip aria-haspopup="true"><i class="mdi mdi-at"></i></span>
 										</div>
 										<div class="small-11 columns">
 											<input type="text" name="nickname_usuario" value="<%- nickname_usuario %>" placeholder="Nickname" required>
-											
+
 										</div>
 									</div>
 
@@ -150,12 +146,12 @@
 										</div>
 										<div class="small-11 columns">
 											<div class="row collapse">
-										
+
 												<div class="small-4 columns">
 													<select name="year" class="chosen-select" required data-placeholder="{{ Lang::choice('app.year', 1) }}">
 														<option value=""></option>
 														@foreach( TuProyecto::getPastYears() as $key => $value)
-															<option value="{{ $key }}" {{ $date->year == $key ? 'selected': '' }}> {{ $value }}</option>
+															<option value="{{ $key }}" {{ $birthdate->year == $key ? 'selected': '' }}> {{ $value }}</option>
 														@endforeach
 													</select>
 												</div>
@@ -163,7 +159,7 @@
 													<select name="month" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.month', 1) }}">
 														<option value=""></option>
 														@foreach( TuProyecto::getMonths() as $key => $value)
-															<option value="{{ $key }}" {{ $date->month == $key ? 'selected': '' }}> {{ $value }}</option>
+															<option value="{{ $key }}" {{ $birthdate->month == $key ? 'selected': '' }}> {{ $value }}</option>
 														@endforeach
 													</select>
 												</div>
@@ -171,7 +167,7 @@
 													<select name="day" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.day', 1) }}">
 														<option value=""></option>
 														@for($i = 1; $i <= 31; $i++)
-															<option value="{{ $i  }}" {{ $date->day == $i ? 'selected': '' }}> {{ $i }}</option>
+															<option value="{{ $i  }}" {{ $birthdate->day == $i ? 'selected': '' }}> {{ $i }}</option>
 														@endfor
 													</select>
 												</div>
@@ -180,14 +176,11 @@
 										</div>
 									</div>
 
-									@if( App\Concepto::getConceptList(App\TipoConcepto::getTypeConcept('education'))->count() > 0)
+									@if(isset($typeConcept) && !empty($typeConcept))
 										<div class="row">
 											<div class="columns small-12">
-												<select name="codigo_concepto_institucion" class="chosen-select-deselect" required data-placeholder="Seleccione una institución">
+												<select name="codigo_concepto_institucion" class="choice-select-autocomplete" required data-ajax--url="{{ URL::route('usuario.conceptos.index', ['type' => $typeConcept]) }}" data-placeholder="Seleccione institución" placeholder="Seleccione institución" >
 													<option value=""></option>
-													@foreach( App\Concepto::getConceptList(App\TipoConcepto::getTypeConcept('education')) as $concept)
-														<option value="{{ $concept->codigo_concepto_institucion }}" <%- codigo_concepto_institucion == '{{ $concept->codigo_concepto_institucion }}' ? 'selected': ''%> >{{ $concept->nombre_concepto }}</option>
-													@endforeach
 												</select>
 											</div>
 										</div>
@@ -228,7 +221,7 @@
 				</div>
 			</div>
 		</div>
-	</script>	
+	</script>
 
 	{{-- Image Profile template --}}
 	<script type="text/template" id="main-image-profile-tpl">
@@ -244,5 +237,5 @@
 		<% } %>
 		<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>">
 	</script>
-</section>	
+</section>
 @stop

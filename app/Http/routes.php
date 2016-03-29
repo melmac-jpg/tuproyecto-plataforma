@@ -28,6 +28,7 @@ Route::group(['prefix' => 'password'], function() {
 */
 Route::group(['prefix' => 'auth'], function()
 {
+
 	Route::get('exist', ['as' => 'auth.valid.exist', 'uses' => 'AuthController@validateEmail']);
 	/*
 	| Used to start session with email and password
@@ -41,6 +42,10 @@ Route::group(['prefix' => 'auth'], function()
 	| Used to start session with Linkedin and Facebook
 	*/
 	Route::post('social', ['as' => 'auth.social', 'uses' => 'AuthController@LoginSocial']);
+	/*
+	| Used to start session with identy user switch
+	*/
+	Route::post('identityswitch', ['as' => 'auth.identityswitch', 'uses' => 'AuthController@IdentitySwitch']);
 });
 Route::get('login', ['as' => 'login', 'uses' => 'AuthController@login']);
 Route::get('register', ['as' => 'register', 'uses' => 'AuthController@register']);
@@ -150,12 +155,12 @@ Route::group(['middleware' => 'auth'], function()
 */
 Route::group(['prefix' => 'usuario'], function()
 {
-	
 	Route::resource('razones', 'RazonRegistroUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('especialidades', 'EspecialidadUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('intereses', 'SectorInteresUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('educaciones', 'NivelEducacionUsuarioController', ['only' => ['index', 'store', 'destroy']]);
 	Route::resource('redusuario', 'RedUsuarioController', ['only' => ['index','store', 'show', 'update']]);
+	Route::resource('conceptos', 'ConceptoController', ['only' => ['index']]);	
 	
 	Route::get('confirmdeactivation', ['as' => 'usuario.confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
 
@@ -167,7 +172,7 @@ Route::group(['prefix' => 'usuario'], function()
 	/*
 	| Prefix Confirmar Email
 	*/
-	Route::group(array('prefix' => 'confirmacion'), function()
+	Route::group(['prefix' => 'confirmacion'], function()
 	{
 		Route::post('correo', array('as' => 'usuario.confirmacion.email', 'uses' => 'UsuarioController@sendMailConfirmation'));
 		Route::get('correo', array('as' => 'usuario.confirmacion', 'uses' => 'UsuarioController@confirmAccount'));
@@ -194,7 +199,7 @@ Route::resource('tag', 'TagController', ['only' => ['index']]);
 /*
 | Prefix Forum
 */
-Route::group(array('prefix' => 'foro'), function()
+Route::group(['prefix' => 'foro'], function()
 {
 	Route::resource('respuesta', 'RespuestaForoController', ['only' => ['index','show','store']]);
 	Route::resource('categoria', 'CategoriaForoController', ['only' => ['index','show']]);
@@ -263,7 +268,7 @@ Route::resource('grupo', 'GrupoController', ['only' => ['index', 'update']]);
 /*
 | Prefix Calls
 */
-Route::group(array('prefix' => 'convocatoria'), function()
+Route::group(['prefix' => 'convocatoria'], function()
 {
 	Route::resource('discusion', 'DiscusionConvocatoriaController', ['only' => ['index','store','destroy']]);
 
@@ -317,7 +322,7 @@ Route::group(['prefix' => 'discusion'], function()
 /*
 | Prefix Blog
 */
-Route::group(array('prefix' => 'blog'), function()
+Route::group(['prefix' => 'blog'], function()
 {
 	Route::resource('comentario', 'ComentarioContenidoController', ['only' => ['index','store']]);
 	Route::get('{category}', array('as' => 'blog.categoria', 'uses' => 'BlogController@filterCategory'));
@@ -391,7 +396,7 @@ Route::group(['prefix' => 'encuesta'], function()
 {
 	Route::get('callback', ['as' => 'encuesta.callback', 'uses' => 'EncuestaController@callback']);	
 });
-Route::resource('encuesta', 'EncuestaController', ['only' => ['index', 'show']]);
+Route::resource('encuesta', 'EncuestaController', ['only' => ['index', 'show', 'update']]);
 
 /*
 | Prefix Search
@@ -413,14 +418,16 @@ Route::get('terminos', ['as' => 'terminos', 'uses' => 'HomeController@terminos']
 Route::get('privacidad', ['as' => 'privacidad', 'uses' => 'HomeController@privacidad']);
 Route::get('politica-ventas', ['as' => 'politica-ventas', 'uses' => 'HomeController@politicaventas']);
 
+/*
+| Middlewares
+*/
 Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 {	
 	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
 	Route::resource('encuesta', 'EncuestaController', ['only' => ['show']]);
-	Route::get('confirmar', array('as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm'));
-	Route::get('pendiente', array('as' => 'step.pendiente', 'uses' => 'AuthController@userPending'));
-	Route::get('perfil', array('as' => 'step.perfil', 'uses' => 'AuthController@userProfile'));
-
+	Route::get('confirmar', ['as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm']);
+	Route::get('pendiente', ['as' => 'step.pendiente', 'uses' => 'AuthController@userPending']);
+	Route::get('perfil', ['as' => 'step.perfil', 'uses' => 'AuthController@userProfile']);
 });
 
 /*

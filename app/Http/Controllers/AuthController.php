@@ -5,9 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Redirect, View, Auth, Input, Lang, Response, App, Log, Socialize;
+use Request, Redirect, View, Auth, Input, Lang, Response, App, Log, Socialize, TuProyecto;
 
-use App\Usuario, App\Institucion, App\UsuarioInstitucion, App\RegistroSesion, App\Estado, App\Credencial, App\TipoCredencial;
+use App\Usuario, App\Institucion, App\UsuarioInstitucion, App\RegistroSesion, App\Estado, App\Credencial, App\TipoCredencial, App\TipoConcepto;
 
 class AuthController extends Controller {
 
@@ -18,7 +18,7 @@ class AuthController extends Controller {
      */
     public function __construct()
     {
-        $this->middleware('guest', ['except' => ['logOut', 'userPending', 'userProfile']]);
+        $this->middleware('guest', ['except' => ['logOut', 'userPending', 'userProfile', 'IdentitySwitch']]);
     }
 
 	/*
@@ -122,7 +122,7 @@ class AuthController extends Controller {
 					$data['tipo_credencial'] = 'twitter';
 			        $data['credencial'] = $user->id;
 		        	$data['nombre_usuario'] = $user->name;
-		        	$data['primer_apellido_usuario'] = '-';
+		        	$data['primer_apellido_persona'] = '-';
 		        	$data['nickname_usuario'] = $user->nickname ?: '';
 		        	$data['imagen_usuario'] = $user->user['profile_image_url'] ?: '';
 		        	$data['biografia_usuario'] = $user->user['description'] ?: '';
@@ -261,8 +261,44 @@ class AuthController extends Controller {
 	 * @return Response
 	 */
 	public function userProfile()
+	{	
+		$data = [];
+		$data['userInstitution'] = UsuarioInstitucion::getUserInstitution(Auth::user()->codigo_usuario);
+		$data['birthdate'] = Auth::user()->getDateBirth();
+
+		// Pending global define concept
+		if(RegistroSesion::getInstitution() == 37) {
+			$data['typeConcept'] = 'education';
+		}
+
+		return View::make('core/middleware/pendingprofile', $data);
+	}
+
+	/**
+	 * Validation Identity User
+	 *
+	 * @return Response
+	 */
+	public function IdentitySwitch()
 	{
-		return View::make('core/middleware/pendingprofile');
+		if (Request::ajax()) {
+			try {
+				// Decrypt src-params
+                // list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams'));
+                // if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+                //     App::abort(403);
+                // }
+                
+				Auth::loginUsingId(Input::get('srcparams'));
+		         
+				return Response::json(['success' => true]);
+
+			}catch(\Exception $e){
+				Log::error($e->getMessage());
+				return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+			}
+		}
+    	App::abort(404);
 	}
 
 }

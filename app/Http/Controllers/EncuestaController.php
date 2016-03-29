@@ -7,10 +7,12 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Auth, Cache;
+use Auth, Cache, DB, Log, Lang;
+
+use TuProyecto;
 
 use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto,
-    App\ProyectoEncuesta, App\UsuarioEncuesta;
+    App\ProyectoEncuesta, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta;
 
 class EncuestaController extends Controller
 {
@@ -102,8 +104,106 @@ class EncuestaController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
-    {
-        //
+    {   
+        if ($request->ajax()) {
+            // Decrypt src-params
+            list($codigo_encuesta) = TuProyecto::decryptSrcParams($id);
+            if(!$codigo_encuesta || !is_numeric($codigo_encuesta)) {
+                abort(403);
+            }
+
+            $survey = Encuesta::find($codigo_encuesta);
+            if(!$survey instanceof Encuesta) {
+                abort(404);
+            }
+
+            $questions = $survey->questions()->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->get();
+            if($questions->count()) {
+
+                DB::beginTransaction();
+                try {
+                    foreach ($questions as $question) 
+                    {
+                        switch ($question->tipo_pregunta_encuesta) {
+                            
+                            // Case open questions
+                            case PreguntaEncuesta::getType('open'):
+                                if($request->has("pregunta_$question->codigo_pregunta_encuesta")) {
+                                    $answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', Auth::user()->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta )->first();
+
+                                    if(!$answer instanceof RespuestaEncuesta) {
+                                        $answer = new RespuestaEncuesta;
+                                        $answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta; 
+                                        $answer->codigo_usuario = Auth::user()->codigo_usuario; 
+                                    }
+                                    $answer->codigo_estado = Estado::getState('active'); 
+                                    $answer->texto_respuesta_encuesta = $request->input("pregunta_$question->codigo_pregunta_encuesta"); 
+                                    $answer->fecha_respuesta_encuesta = date('Y-m-d');
+                                    $answer->hora_respuesta_encuesta = date('H:i:s');
+                                    $answer->save();
+                                } 
+                            break;
+                            
+                            // Case single questions
+                            case PreguntaEncuesta::getType('single'):
+                            
+                                if($request->has(sprintf("pregunta_%s_opcion", $question->codigo_pregunta_encuesta))){
+
+                                    $answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', Auth::user()->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta )->first();
+
+                                    if(!$answer instanceof RespuestaEncuesta) {
+                                        $answer = new RespuestaEncuesta;
+                                        $answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta; 
+                                        $answer->codigo_usuario = Auth::user()->codigo_usuario; 
+                                    }
+                                    $answer->codigo_estado = Estado::getState('active');
+                                    $answer->codigo_opcion_encuesta = $request->input(sprintf("pregunta_%s_opcion", $question->codigo_pregunta_encuesta)); 
+                                    $answer->fecha_respuesta_encuesta = date('Y-m-d');
+                                    $answer->hora_respuesta_encuesta = date('H:i:s');
+                                    $answer->save();
+                                }   
+                                
+                            break;
+
+                            // Case multiple questions
+                            case PreguntaEncuesta::getType('multiple'):
+                                $choices = $question->choices()->where('opcion_encuesta.codigo_estado', Estado::getState('active'))->get();         
+                                $flag = true;
+                                foreach ($choices as $choice) {
+
+                                    if($request->has(sprintf("pregunta_%s_opcion_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta))){
+
+                                        if($flag){
+                                            $answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', Auth::user()->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->delete();
+                                            $flag = false;
+                                        }
+                                        $answer = new RespuestaEncuesta;
+                                        $answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta; 
+                                        $answer->codigo_usuario = Auth::user()->codigo_usuario; 
+                                        $answer->codigo_estado = Estado::getState('active'); 
+                                        $answer->codigo_opcion_encuesta = $request->input(sprintf("pregunta_%s_opcion_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta)); 
+                                        $answer->fecha_respuesta_encuesta = date('Y-m-d');
+                                        $answer->hora_respuesta_encuesta = date('H:i:s');
+                                        $answer->save();
+
+                                    }
+                                }
+                            break;
+                        }
+                    }
+
+                    // Commit Transaction
+                    DB::commit();
+                    return response()->json(['success' => true, 'respuestas' => '']);
+
+                }catch(\Exception $e){
+                    DB::rollback();
+                    Log::error($e->getMessage());
+                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                }
+            }
+        }
+        abort(404);
     }
 
     /**

@@ -9,7 +9,7 @@
 					{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-survey-base')) !!}
 						<div class="row">
 							<div class="small-12 columns">
-								<div id="content-asked-questions" class="slick-survey">
+								<div id="content-asked-questions" class="">
 									{{-- render question item --}}
 								</div>
 								<div class="buttons-action-survey hidesoft">
@@ -19,7 +19,7 @@
 										</div>
 										<div class="small-12 tablet-2 columns text-right">
 											{{-- <button type="button" class="page-next-survey button expand xmedium sky-blue btn-shadow radius">Siguiente</button> --}}
-											{!! Form::submit('Siguiente', array('class' => 'page-next-survey button expand xmedium sky-blue btn-shadow radius')) !!}
+											{!! Form::submit('Siguiente', array('class' => 'page-next-survey button expand xmedium sky-blue btn-shadow radius', 'area-text' => 'Finalizar')) !!}
 										</div>
 									</div>
 								</div>
@@ -33,35 +33,38 @@
 
 	{{-- open question survey --}}
 	<script type="text/template" id="survey-open-question-tpl">
-		<div class="item-question-survey wrapper-open-question wrapper-question-<%- codigo_pregunta_encuesta %> <%- clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden'] ? 'hidesoft' : '' %>">
-			<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
-			<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_0' : '' %> >
-		</div>
+		<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
+		<% if( !tipo_campo_pregunta || tipo_campo_pregunta != window._tp.typeQuestionField['longText'] ) { %>
+
+			<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %><%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? 'maxLength' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? 'data-maxlen=200' : '' %> pattern="<%- _.findKey(window._tp.typeQuestionField, function (validate) { return validate == tipo_campo_pregunta; }) ? _.findKey(window._tp.typeQuestionField, function (validate) { return validate == tipo_campo_pregunta; }) : '' %>" >
+
+		<% } else{ %>
+
+			<textarea name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="maxWords<%- pregunta_padre ? ' requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> data-maxlen="200"><%- respuesta %></textarea>
+		<% } %>
 	</script>
 	{{-- single answer survey --}}
 	<script type="text/template" id="survey-single-answer-tpl">
-		<div class="item-question-survey wrapper-single-answer wrapper-question-<%- codigo_pregunta_encuesta %> <%- clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden'] ? 'hidesoft' : '' %>">
-			<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
-			<ul class="list-checked-survey">
-				<% _.each(opciones, function(option) { %>
-					<li>
-						<input type="radio" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" <%- !opcional_pregunta_encuesta ? 'required' : '' %> <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ option.codigo_opcion_encuesta : '' %>><label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" class="label single"><%- option.texto_opcion_encuesta %></label>
-					</li>
-				<% }) %>
-			</ul>
-		</div>
+		<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
+		<ul class="list-checked-survey no-bullet">
+			<% _.each(opciones, function(option) { %>
+				<li>
+					<input type="radio" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- respuesta === option.codigo_opcion_encuesta ? 'checked' : '' %> class="filter-radio" >
+					<label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" class="label single"><%- option.texto_opcion_encuesta %></label>
+				</li>
+			<% }) %>
+		</ul>
 	</script>
 	{{-- multiple answer survey --}}
 	<script type="text/template" id="surver-multiple-answer-tpl">
-		<div class="item-question-survey wrapper-multiple-answer wrapper-question-<%- codigo_pregunta_encuesta %> <%- clase_pregunta_encuesta == window._tp.classQuestionSurvey['hidden'] ? 'hidesoft' : '' %>">
-			<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
-			<ul class="list-checked-survey">
-				<% _.each(opciones, function(option) { %>
-					<li>
-						<input type="checkbox" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" <%- !opcional_pregunta_encuesta ? 'data-abide-validator=onChecked data-relchecks=pregunta_'+ codigo_pregunta_encuesta +'_opcion' : '' %>><label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" class="label single"><%- option.texto_opcion_encuesta %></label>
-					</li>
-				<% }) %>
-			</ul>
-		</div>
+		<div class="title-question-survey"><%= texto_pregunta_encuesta %></div>
+		<ul class="list-checked-survey no-bullet">
+			<% _.each(opciones, function(option) { %>
+				<li>
+					<input type="checkbox" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" data-abide-validator="<%- !opcional_pregunta_encuesta ? 'onChecked' : '' %><%- pregunta_padre ? ' requiredOf' : '' %>" data-relchecks="pregunta_<%- codigo_pregunta_encuesta %>_opcion" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- _.isArray(respuesta) ? (_.contains(respuesta, option.codigo_opcion_encuesta) ? 'checked' : '') : (respuesta === option.codigo_opcion_encuesta ? 'checked' : '') %> class="filter-check" >
+					<label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" class="label single"><%- option.texto_opcion_encuesta %></label>
+				</li>
+			<% }) %>
+		</ul>
 	</script>
 @stop

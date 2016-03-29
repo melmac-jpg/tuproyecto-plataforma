@@ -1,0 +1,25 @@
+%stages-design-for-change {
+	#stages-design-for-change {
+		background-color: #ffffff;
+		.stages-design-for-change-title {
+			color: $base;
+			margin-bottom: rem-calc(50);
+		}
+		.feel-color {
+			color: $feel-color;
+			margin-top: rem-calc(40);
+		}
+		.imagine-color {
+			color: $imagine-color;
+			margin-top: rem-calc(40);
+		}
+		.do-color {
+			color: $do-color;
+			margin-top: rem-calc(40);
+		}
+		.share-color {
+			color: $share-color;
+			margin-top: rem-calc(40);
+		}
+	}
+}

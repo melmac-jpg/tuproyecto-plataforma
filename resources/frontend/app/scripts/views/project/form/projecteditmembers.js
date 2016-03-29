@@ -206,7 +206,7 @@ app || (app = {});
                 
                 if( respState ){
                     _this.$formEdit.find('#nombre_usuario').val(resp.labelname);
-                    _this.$formEdit.find('#primer_apellido_usuario').val(resp.labellastname);
+                    _this.$formEdit.find('#primer_apellido_persona').val(resp.labellastname);
 
                     _this.$formEdit.find('.view-input').attr('readonly', true);
 

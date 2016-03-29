@@ -72,7 +72,7 @@ class Asesoria extends Model {
 		$mentoring = array();
 		$query = Asesoria::query();
 		$query->select('asesoria.*', 'nombre_tipo_asesoria', 'url_tipo_asesoria', 'asesoria.codigo_estado', 'nombre_ciudad', 'nombre_pais',
-			DB::raw("(COALESCE(nombre_usuario, '') || ' ' || COALESCE(primer_apellido_usuario, '')) as nombre_usuario"), 'nickname_usuario',
+			DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'nickname_usuario',
 			DB::raw("COALESCE(imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario"),
 
 			DB::raw("COALESCE(pja.imagen_proyecto, pjmn.imagen_proyecto, '".Config::get('tuproyecto.no_image')."') as imagen_proyecto"),
@@ -82,6 +82,8 @@ class Asesoria extends Model {
 			DB::raw('COALESCE(pja.nombre_proyecto, pjmn.nombre_proyecto) AS nombre_proyecto'));
 		$query->join('core.tipo_asesoria', 'asesoria.codigo_tipo_asesoria', '=', 'tipo_asesoria.codigo_tipo_asesoria');
 		$query->join('seguridad.usuario', 'asesoria.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+
 		// City / Country
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
@@ -181,7 +183,6 @@ class Asesoria extends Model {
 				$mentoria->imagen_usuario = $post->imagen_usuario;
 				$mentoria->nickname_usuario = $post->nickname_usuario;
 				$mentoria->nombre_usuario = $post->nombre_usuario;
-				$mentoria->primer_apellido_usuario = $post->primer_apellido_usuario;
 				$mentoria->nombre_ciudad = $post->nombre_ciudad;
 				$mentoria->nombre_pais = $post->nombre_pais;
 
@@ -256,7 +257,7 @@ class Asesoria extends Model {
 		$object->contador_comentario = $question->contador_comentario;
 		$object->contador_like = $question->contador_like;
 
-		$object->nombre_usuario = $question->usuario->getName();
+		$object->nombre_usuario = $question->usuario->nombre_usuario;
 		$object->imagen_usuario = $question->usuario->imagen_usuario;
 		$object->nickname_usuario = $question->usuario->nickname_usuario;
 		$object->nombre_institucion = $question->usuario->institucion->nombre_institucion;
@@ -267,17 +268,7 @@ class Asesoria extends Model {
 		$object->url_proyecto = $question->url_proyecto;
 		$object->codigo_proyecto = TuProyecto::encryptSrcParams([$question->codigo_proyecto]);
 
-		$labels = $question->tags()->get();
-		$tags = array();
-		if(count($labels) > 0) {
-			foreach ($labels as $label) {
-				$tag = new \stdClass();
-				$tag->codigo_tag = $label->codigo_tag;
-				$tag->texto_tag = $label->tag->texto_tag;
-				$tags[] = $tag;
-			}
-		}
-		$object->tags = $tags;
+		$object->tags = $question->tags()->get()->implode('texto_tag', ',');
 
 		$object->is_open = $question->codigo_estado === Estado::getState('active') ? true : false;
 		$object->owner = $question->codigo_usuario === Auth::user()->codigo_usuario ? true : false;
@@ -304,7 +295,7 @@ class Asesoria extends Model {
 
     public function tags()
     {
-        return $this->hasMany('App\TagAsesoria','codigo_asesoria','codigo_asesoria');
+        return $this->belongsToMany('App\Tag', 'core.tag_asesoria', 'codigo_asesoria', 'codigo_tag');   
     }
 
     public function respuestas()

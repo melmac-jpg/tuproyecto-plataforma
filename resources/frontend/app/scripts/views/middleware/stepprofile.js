@@ -19,7 +19,7 @@ app || (app = {});
             'click #change-image-step-profile': 'onChangeImage'
         },
         parameters: {
-           // 
+           //
         },
 
         /**
@@ -125,6 +125,9 @@ app || (app = {});
             if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
                 window.initComponent.chosenTrigger();
 
+            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+                window.initComponent.select2Trigger();
+
         },
 
         /**
@@ -154,7 +157,7 @@ app || (app = {});
 
                 text = listError;
             }
-             
+
             var config = {
                 'text': text,
                 'type': type
@@ -185,7 +188,7 @@ app || (app = {});
         },
 
         // ===============================================================
-        //              begine of image uploader crop
+        //              start of image uploader crop
         // ===============================================================
 
         /**

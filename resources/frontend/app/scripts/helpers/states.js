@@ -106,7 +106,14 @@ window._tp = {
     },
 
     classQuestionSurvey: {
-        'hidden': 2,
-        'visible': 1
+        'visible': 1,
+        'hidden': 2
+    },
+
+    typeQuestionField: {
+        'singleText': 1,
+        'longText': 2,
+        'number': 3,
+        'full_year': 4
     }
 };

@@ -28,9 +28,10 @@ class DiscusionUsuario extends Model
 
 			DB::raw("emisor.codigo_usuario as emisor"),
 			DB::raw("COALESCE(emisor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_emisor"),
-			DB::raw("emisor.nombre_usuario as nombre_usuario_emisor"),
-			DB::raw("emisor.primer_apellido_usuario as primer_apellido_emisor"),
-			DB::raw("emisor.segundo_apellido_usuario as segundo_apellido_emisor"),
+			
+			DB::raw("(CASE emisor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN emisor.nombre_usuario || ' ' || COALESCE(pemisor.primer_apellido_persona, '') || ' ' || COALESCE(pemisor.segundo_apellido_persona, '') ELSE emisor.nombre_usuario END) as nombre_usuario_emisor"),
+
+
 			DB::raw("emisor.nickname_usuario as nickname_usuario_emisor"),
 			DB::raw("emisor.profesion_usuario as profesion_usuario_emisor"),
 			DB::raw("emisor_institucion.rol_usuario_institucion as rol_emisor"),
@@ -40,9 +41,9 @@ class DiscusionUsuario extends Model
 			// Receptor data
 			DB::raw("receptor.codigo_usuario as receptor"),
 			DB::raw("COALESCE(receptor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_receptor"),
-			DB::raw("receptor.nombre_usuario as nombre_usuario_receptor"),
-			DB::raw("receptor.primer_apellido_usuario as primer_apellido_receptor"),
-			DB::raw("receptor.segundo_apellido_usuario as segundo_apellido_receptor"),
+
+			DB::raw("(CASE receptor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN receptor.nombre_usuario || ' ' || COALESCE(preceptor.primer_apellido_persona, '') || ' ' || COALESCE(preceptor.segundo_apellido_persona, '') ELSE receptor.nombre_usuario END) as nombre_usuario_receptor"),
+
 			DB::raw("receptor.nickname_usuario as nickname_usuario_receptor"),
 			DB::raw("receptor.profesion_usuario as profesion_usuario_receptor"),
 			DB::raw("receptor_institucion.rol_usuario_institucion as rol_receptor"),
@@ -53,10 +54,14 @@ class DiscusionUsuario extends Model
 
 		$query->join('core.discusion_usuario', 'discucion.codigo_discucion', '=', 'discusion_usuario.codigo_discucion');
 		$query->join('core.estado', 'discusion_usuario.codigo_estado', '=', 'estado.codigo_estado');
+		
 
 		// User Discussion
 		$query->join('seguridad.usuario as emisor', 'discucion.codigo_usuario', '=', 'emisor.codigo_usuario');
+		$query->leftJoin('core.persona as pemisor', 'emisor.codigo_usuario', '=', 'pemisor.codigo_usuario');
+		
 		$query->join('seguridad.usuario as receptor', 'discusion_usuario.codigo_usuario', '=', 'receptor.codigo_usuario');
+		$query->leftJoin('core.persona as preceptor', 'receptor.codigo_usuario', '=', 'preceptor.codigo_usuario');
 
 		// City / Country
 		$query->leftjoin('core.ciudad as ciudad_emisor', 'emisor.codigo_ciudad', '=', 'ciudad_emisor.codigo_ciudad');
@@ -124,8 +129,6 @@ class DiscusionUsuario extends Model
 
 		$object->emisor = Auth::user()->codigo_usuario == $post->emisor ? true : false;
 		$object->nombre_usuario_emisor = $post->nombre_usuario_emisor;
-		$object->primer_apellido_emisor = $post->primer_apellido_emisor;
-		$object->segundo_apellido_emisor = $post->segundo_apellido_emisor;
 		$object->imagen_usuario_emisor = $post->imagen_usuario_emisor;
 		$object->nickname_usuario_emisor = $post->nickname_usuario_emisor;
 		$object->profesion_usuario_emisor = $post->profesion_usuario_emisor;
@@ -134,8 +137,6 @@ class DiscusionUsuario extends Model
 		$object->rol_emisor = $post->rol_emisor;
 
 		$object->nombre_usuario_receptor = $post->nombre_usuario_receptor;
-		$object->primer_apellido_receptor = $post->primer_apellido_receptor;
-		$object->segundo_apellido_receptor = $post->segundo_apellido_receptor;
 		$object->imagen_usuario_receptor = $post->imagen_usuario_receptor;
 		$object->nickname_usuario_receptor = $post->nickname_usuario_receptor;
 		$object->profesion_usuario_receptor = $post->profesion_usuario_receptor;

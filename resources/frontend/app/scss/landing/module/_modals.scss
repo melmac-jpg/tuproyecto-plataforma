@@ -1,0 +1,49 @@
+.modal-land{
+
+	position: fixed;
+	top: 15% !important;
+
+	// &#modal-login-email{
+	// 	display: block;
+	// 	top: 0px !important;
+	// 	visibility: visible;
+	// }
+	.content-modal{
+		position: relative;
+		padding: {
+			top: rem-calc(25);
+		}
+		.alert-box-tp{
+			position: relative;
+			display: block;
+			top: rem-calc(-10);
+			left: 0px;
+			margin: {
+				left: 0;
+			}
+			width: 100%;
+			> span{
+				width: 90%;
+			}
+		}
+	}
+}
+
+/**
+* Modal Login
+*/
+#modal-login-email{
+	ul.links-recoverpass{
+		display: inline-block;
+		> li{
+			&:first-child{
+				margin: {
+					left: 0;
+				}
+			}
+			a{
+				@include hover-link
+			}
+		}
+	}
+}

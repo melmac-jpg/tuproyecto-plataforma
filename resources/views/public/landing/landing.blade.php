@@ -2,7 +2,7 @@
 
 @section('content')
 
-	<div id="wrapper-land" class="login-alert-display">
+	<div id="wrapper-land" class="login-alert-display wrapper-{{ $institution->slug_institucion }}">
 		{{-- Alerts --}}
 		<div data-alert class="alert-box-tp">
 			<i class="icon-alert"></i>
@@ -106,7 +106,6 @@
 
 		<div id="scrolldown" class="cb"></div>
 		<div id="main-land" class="main-section">
-
 			@if(isset($modules))
 				@foreach ($modules as $module)
 					@if ($module->name == 'cifras')
@@ -128,12 +127,10 @@
 					@endif
 				@endforeach
 			@endif
-
 		</div>
 
 		{{-- Footer --}}
 		<footer class="footer" id="footer-land">
-			
 			{{-- sitemap footer --}}
 			<div class="footer-sitemap-legal hide-for-mobile-only show-for-tablet">
 
@@ -215,11 +212,11 @@
 			{{-- social and copyright footer --}}
 			<div class="copyright-social-footer">			
 				<div class="row">
-					<div class="small-12 tablet-6 medium-5 columns mobile-text-center tablet-text-left">
+					<div class="small-12 tablet-6 medium-6 columns mobile-text-center tablet-text-left">
 						{!! HTML::image((isset($parameters['imagen_footer']) ? $parameters['imagen_footer'] : Config::get('tuproyecto.logo')), 'Logo', array('id' => 'logo-bottom-inst')) !!}
 						<span class="inst-copyright">Todo el contenido &copy; {{ $institution->nombre_institucion }} {{ date('Y') }}</span>
 					</div>
-					<div class="small-12 tablet-6 medium-7 columns text-center">
+					<div class="small-12 tablet-6 medium-6 columns text-center">
 						<div class="row">
 
 							<div class="mobile-6 mobile-centered small-5 tablet-uncentered medium-4 medium-offset-8 tablet-7 tablet-offset-5 columns">
@@ -245,7 +242,6 @@
 					</div>
 				</div>
 			</div>
-
 		</footer>
 
 	</div>

@@ -8,7 +8,7 @@ use App\Models;
 
 use TuProyecto;
 
-use Validator, URL, Lang, SendEmail;
+use Validator, URL, Lang, SendEmail, DB;
 
 class ComentarioContenido extends Model {
 
@@ -42,10 +42,12 @@ class ComentarioContenido extends Model {
 	public static function getComment($codigo_contenido, $codigo_comentario)
    	{
    		$query = ComentarioContenido::query()
-   			->select('core.comentario_contenido.codigo_contenido','core.comentario_contenido.codigo_comentario','core.comentario.texto_comentario','core.comentario.fecha_comentario','core.comentario.hora_comentario','core.comentario.contador_like','seguridad.usuario.imagen_usuario','seguridad.usuario.nombre_usuario','seguridad.usuario.nickname_usuario','param.institucion.nombre_institucion','seguridad.usuario.codigo_institucion')
+   			->select('core.comentario_contenido.codigo_contenido','core.comentario_contenido.codigo_comentario','core.comentario.texto_comentario','core.comentario.fecha_comentario','core.comentario.hora_comentario','core.comentario.contador_like', 'usuario.imagen_usuario', 'usuario.nickname_usuario', 
+				DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario")
+   			)
    			->join('core.comentario', 'comentario_contenido.codigo_comentario', '=', 'comentario.codigo_comentario')
 			->join('seguridad.usuario', 'comentario.codigo_usuario', '=', 'usuario.codigo_usuario')
-			->join('param.institucion', 'usuario.codigo_institucion', '=', 'institucion.codigo_institucion')
+			->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario')
 			->where('core.comentario_contenido.codigo_estado', Estado::getState('active'))
 			->where('comentario_contenido.codigo_contenido', $codigo_contenido)
 			->where('comentario_contenido.codigo_comentario', $codigo_comentario);
@@ -69,8 +71,6 @@ class ComentarioContenido extends Model {
 		$object->nombre_usuario = $comment->nombre_usuario;
 		$object->nickname_usuario = $comment->nickname_usuario;
 		$object->contador_like = $comment->contador_like;
-		$object->nombre_institucion = $comment->nombre_institucion;
-		$object->background_body = Institucion::color($comment->codigo_institucion);
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$comment->codigo_comentario, Recurso::getResource('blog.comentario')]);
 		return $object;
@@ -81,7 +81,7 @@ class ComentarioContenido extends Model {
 	*/
 	public function usuario()
     {
-        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
+        return $this->hasOne('App\Usuario', 'codigo_usuario', 'codigo_usuario');
     }
 
     public function comentarios()
@@ -123,9 +123,9 @@ class ComentarioContenido extends Model {
 		$data['url_contenido'] = URL::route('blog.categoria.articulo', ['category'=>$category->url_tipo_contenido, 'article'=>$article->url_contenido], false);
 		$data['_name_user_action'] = $comment->usuario->nickname_usuario;
 
-		$data['_subject'] = Lang::get('blog.mail.comment.subject', array('user' => $comment->usuario->getName()));
+		$data['_subject'] = Lang::get('blog.mail.comment.subject', array('user' => $comment->usuario->nombre_usuario));
 		$data['_to'] = $article->usuario->correo_electronico;
-		$data['_to_name'] = $article->usuario->getName();
+		$data['_to_name'] = $article->usuario->nombre_usuario;
 		$data['_institution'] = $article->usuario->codigo_institucion;
 
 		SendEmail::notification($data);

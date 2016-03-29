@@ -25,8 +25,6 @@ app || (app = {});
             'hora_comentario': '',
             'srcparams': '',
             'nombre_usuario': '',
-            'primer_apellido_usuario': '',
-            'segundo_apellido_usuario': '',
             'owner': false,
             'id_comentario': 0
         },

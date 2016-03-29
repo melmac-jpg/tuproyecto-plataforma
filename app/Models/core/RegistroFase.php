@@ -59,7 +59,7 @@ class RegistroFase extends Model {
         $participants = [];
         $query = Fase::query();
         
-        $query->select('proyecto.codigo_proyecto', 'url_proyecto', 'nombre_proyecto', 'imagen_proyecto', 'nombre_usuario', 'primer_apellido_usuario', 'segundo_apellido_usuario', 'nombre_clase_emprendimiento', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'));
+        $query->select('proyecto.codigo_proyecto', 'url_proyecto', 'nombre_proyecto', 'imagen_proyecto', 'nombre_clase_emprendimiento', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'));
 
         $query->join('core.registro_fase', 'fase.codigo_fase', '=', 'registro_fase.codigo_fase');
         $query->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');

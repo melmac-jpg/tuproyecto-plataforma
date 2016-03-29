@@ -45,12 +45,14 @@ class Mentoria extends Model {
 			'calificacion_mentoria','evento.codigo_evento', 'estado.nombre_estado', 'estado.codigo_estado','evento.fecha_evento','evento.fecha_fin_evento', 'evento.hora_inicio_evento','evento.hora_fin_evento','evaluacion_mentoria.codigo_evaluacion_mentoria', 'evaluacion_tarea.codigo_evaluacion_tarea',
 			// Entrepreneur data
 			DB::raw("emprendedor.codigo_usuario as emprendedor"),
-			DB::raw("(COALESCE(emprendedor.nombre_usuario, '') || ' ' || COALESCE(emprendedor.primer_apellido_usuario, '')) as nombre_usuario_emprendedor"),
+			DB::raw("(CASE emprendedor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN emprendedor.nombre_usuario || ' ' || COALESCE(pemprendedor.primer_apellido_persona, '') || ' ' || COALESCE(pemprendedor.segundo_apellido_persona, '') ELSE emprendedor.nombre_usuario END) as nombre_usuario_emprendedor"),
+
 			DB::raw("COALESCE(emprendedor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_emprendedor"),
 			DB::raw("emprendedor.nickname_usuario as nickname_usuario_emprendedor"),
 			// Mentor data
 			DB::raw("mentor.codigo_usuario as mentor"),
-			DB::raw("(COALESCE(mentor.nombre_usuario, '') || ' ' || COALESCE(mentor.primer_apellido_usuario, '')) as nombre_usuario_mentor"),
+			DB::raw("(CASE mentor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN mentor.nombre_usuario || ' ' || COALESCE(pmentor.primer_apellido_persona, '') || ' ' || COALESCE(pmentor.segundo_apellido_persona, '') ELSE mentor.nombre_usuario END) as nombre_usuario_mentor"),
+
 			DB::raw("COALESCE(mentor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_mentor"),
 			DB::raw("mentor.nickname_usuario as nickname_usuario_mentor"));
 
@@ -59,7 +61,10 @@ class Mentoria extends Model {
 
 		// Users mentoring
 		$query->join('seguridad.usuario as mentor', 'mentoria.seg_codigo_usuario', '=', 'mentor.codigo_usuario');
+		$query->leftJoin('core.persona as pmentor', 'mentor.codigo_usuario', '=', 'pmentor.codigo_usuario');
+		
 		$query->join('seguridad.usuario as emprendedor', 'mentoria.codigo_usuario', '=', 'emprendedor.codigo_usuario');
+		$query->leftJoin('core.persona as pemprendedor', 'emprendedor.codigo_usuario', '=', 'pemprendedor.codigo_usuario');
 
 		// Evaluation
 		$query->leftJoin('aprende.evaluacion_mentoria', 'mentoria.codigo_mentoria', '=', 'evaluacion_mentoria.codigo_mentoria');
@@ -146,12 +151,13 @@ class Mentoria extends Model {
         $query->select('mentoria.codigo_mentoria', 'mentoria.seg_codigo_usuario', 'mentoria.codigo_usuario', 'descripcion_mentoria', 'fecha_mentoria', 'hora_mentoria', 'calificacion_mentoria','evento.codigo_evento', 'estado.codigo_estado', 'estado.nombre_estado', 'evento.fecha_evento', 'evento.fecha_fin_evento', 'evento.hora_inicio_evento', 'evento.hora_fin_evento', 'evaluacion_mentoria.codigo_evaluacion_mentoria', 'evaluacion_tarea.codigo_evaluacion_tarea',
         	// Entrepreneur data
 			DB::raw("emprendedor.codigo_usuario as emprendedor"),
-			DB::raw("(COALESCE(emprendedor.nombre_usuario, '') || ' ' || COALESCE(emprendedor.primer_apellido_usuario, '')) as nombre_usuario_emprendedor"),
+			DB::raw("(CASE emprendedor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN emprendedor.nombre_usuario || ' ' || COALESCE(pemprendedor.primer_apellido_persona, '') || ' ' || COALESCE(pemprendedor.segundo_apellido_persona, '') ELSE emprendedor.nombre_usuario END) as nombre_usuario_emprendedor"),
 			DB::raw("COALESCE(emprendedor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_emprendedor"),
 			DB::raw("emprendedor.nickname_usuario as nickname_usuario_emprendedor"),
 			// Mentor data
 			DB::raw("mentor.codigo_usuario as mentor"),
-			DB::raw("(COALESCE(mentor.nombre_usuario, '') || ' ' || COALESCE(mentor.primer_apellido_usuario, '')) as nombre_usuario_mentor"),
+			DB::raw("(CASE mentor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN mentor.nombre_usuario || ' ' || COALESCE(pmentor.primer_apellido_persona, '') || ' ' || COALESCE(pmentor.segundo_apellido_persona, '') ELSE mentor.nombre_usuario END) as nombre_usuario_mentor"),
+			
 			DB::raw("COALESCE(mentor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_mentor"),
 			DB::raw("mentor.nickname_usuario as nickname_usuario_mentor"));
 
@@ -160,7 +166,11 @@ class Mentoria extends Model {
 
 		// Users mentoring
 		$query->join('seguridad.usuario as mentor', 'mentoria.seg_codigo_usuario', '=', 'mentor.codigo_usuario');
+		$query->leftJoin('core.persona as pmentor', 'mentor.codigo_usuario', '=', 'pmentor.codigo_usuario');
+		
 		$query->join('seguridad.usuario as emprendedor', 'mentoria.codigo_usuario', '=', 'emprendedor.codigo_usuario');
+		$query->leftJoin('core.persona as pemprendedor', 'emprendedor.codigo_usuario', '=', 'pemprendedor.codigo_usuario');
+
 
 		// Evaluation
 		$query->leftJoin('aprende.evaluacion_mentoria', 'mentoria.codigo_mentoria', '=', 'evaluacion_mentoria.codigo_mentoria');
@@ -252,7 +262,7 @@ class Mentoria extends Model {
 	    $data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $mentoring ->usuario->nickname_usuario], false);
 	    $data['_name_user_action'] = $mentoring->usuario->nombre_usuario;
 	    $data['_to'] = $event->usuario->correo_electronico;
-	    $data['_to_name'] = $event->usuario->getName();
+	    $data['_to_name'] = $event->usuario->nombre_usuario;
 	    $data['_institution'] = $event->usuario->codigo_institucion;
 	    $data['_url_user_action_owner'] = URL::route('usuario.nickname.tab',['nickname' => $event ->usuario->nickname_usuario, 'tab' => 'calendario'], false);
 	    $data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_evento, $type="complete"), TuProyecto::timeFormat($event->hora_inicio_evento));
@@ -289,7 +299,7 @@ class Mentoria extends Model {
 	    $data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_evento, $type="complete"), TuProyecto::timeFormat($event->hora_inicio_evento));
 	    $data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($event->hora_fin_evento));
 	    $data['_to'] = $mentoring->usuario->correo_electronico;
-	    $data['_to_name'] = $mentoring->usuario->getName();
+	    $data['_to_name'] = $mentoring->usuario->nombre_usuario;
 	    $data['_institution'] = $mentoring->usuario->codigo_institucion;
 
 	    SendEmail::notification($data);
@@ -320,7 +330,7 @@ class Mentoria extends Model {
 	    $data['_name_user_action'] = $event->usuario->nombre_usuario;
 	    $data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $event ->usuario->nickname_usuario], false);
 	    $data['_to'] = $event->usuario->correo_electronico;
-	    $data['_to_name'] = $event->usuario->getName();
+	    $data['_to_name'] = $event->usuario->nombre_usuario;
 	    $data['_institution'] = $event->usuario->codigo_institucion;
 	    $data['_url_qualification'] = URL::route('mentoria.evaluacion.sesion.create',['m' => TuProyecto::encryptSrcParams([$mentoring->codigo_mentoria])], false);
 

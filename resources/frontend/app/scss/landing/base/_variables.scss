@@ -1,0 +1,138 @@
+// Table of Content
+// a. Override Foundation Variables
+// b. Override Fontawesome & Material design icons Variables
+// c. Custom Application Variables
+// 1. Colors
+// 2. Fonts
+// 3. Alert Boxes
+// 4. Images
+// 5. Forms
+// 6. box, panel & block
+// Institutions variables custom
+
+// =================================
+// a. Override Foundation Variables
+// =================================
+$white       : #FFFFFF;
+$ghost       : #FAFAFA;
+$snow        : #F9F9F9;
+$vapor       : #F6F6F6;
+$white-smoke : #F5F5F5;
+$silver      : #EFEFEF;
+$smoke       : #EEEEEE;
+$gainsboro   : #DDDDDD;
+$iron        : #CCCCCC;
+$base        : #AAAAAA;
+$aluminum    : #999999;
+$jumbo       : #888888;
+$monsoon     : #777777;
+$steel       : #666666;
+$charcoal    : #555555;
+$tuatara     : #444444;
+$oil         : #2E2E2E;
+$jet         : #222222;
+$black       : #000000;
+
+// We use these as default colors throughout
+// -----------------------------------------
+$primary-color: $black;
+$secondary-color: #E1E1E1;
+$alert-color: #EB3F3F;
+$success-color: #5EB741;
+$warning-color: #E2AC00;
+$info-color: #a0d3e8;
+
+// these to define default font weights
+// ------------------------------------
+$font-weight-bold: 600;
+$font-weight-normal: 400;
+$font-weight-lighter: 200;
+
+// =========================================================
+// b. Override Fontawesome & Material design icons Variables
+// =========================================================
+
+$fa-font-path:        "fonts";
+$mdi-css-prefix:      "mdi";
+$mdi-font-path:       "fonts";
+// End Fontawesome & Material design icons Variables
+
+// ===========
+// 1. Colors
+// ===========
+
+// Institutional colors
+// --------------------
+// Terpel colors 
+$magenta-color : #DD0065 !default;
+$feel-color : #db320a;
+$imagine-color : #ef941d;
+$do-color : #b2cd52;
+$share-color : #1f97d6;
+$terpel-purple-color :#733490;
+// social colors
+// -------------
+$facebook-color: #3b5998 !default;
+$twitter-color: #55acee !default;
+$linkedin-color: #0077b5 !default;
+$youtube-color: #CD201F !default;
+
+// ==========
+// 2. Fonts
+// ==========
+$font-family-sanfrancisco: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif !default;
+$font-family-frutiger: Frutiger, "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif !default;
+$font-family-frutiger-roman: 'Frutiger Roman' !default;
+$font-family-crimsontext: 'Crimson Text', serif;
+$icon-css-prefix: "icon" !default;
+$social-css-prefix: "social" !default;
+$icon-fontsize-base: 14px !default;
+$facebook-logotype: "f" !default;
+$twitter-logo: "M" !default;
+$youtube-logo: "w" !default;
+
+$text-small: 13px !default;
+$text-medium: 15px !default;
+$text-large: 17px !default;
+
+
+// Variables content landing selector
+// ----------------------------------
+$wrapper-land: '#wrapper-land' !default;
+$header-land: '#header-land' !default;
+$banner-land-top: '#banner-land-top' !default;
+$main-land: '#main-land' !default;
+$footer-land: '#footer-land' !default;
+
+// Instituciones
+// -------------
+$color-header:         $white !default;
+$background-header:    $black !default;
+$font-weight-header:   500 !default;
+$color-active-header:  #FFF500 !default;
+$letterspacing-header: .3px !default;
+$texttransform-header:  uppercase !default;
+$color-body:           $white !default;
+$background-body:      $black !default;
+
+// Landing
+// -------
+$primary-bg-color: $primary-color !default;
+$secondary-bg-color: $secondary-color !default;
+$color-header-land: $black !default;
+$background-header-land: $white !default;
+$color-hover-header-land: $color-header-land !default;
+$background-hover-header-land: scale-color($background-header-land, $lightness: -10%) !default;
+$fontweight-header-land: 200 !default;
+$color-active-header-land: $base !default;
+$color-barsmenu-land: #152D6D !default;
+$color-title-header-land: #FF2F16 !default;
+$color-gradient-banner-land: $primary-bg-color !default;
+$color-banner-land: $white !default;
+$fontsize-banner-land: 50px !default;
+$fontstyle-banner-land: normal !default;
+$fontweight-banner-land: bold !default;
+$fontfamily-banner-land: $font-family-frutiger-roman !default;
+$color-arrow-banner-land: $secondary-color !default;
+$color-body-land: #16275E !default;
+$background-body-land: #56D1E6 !default;

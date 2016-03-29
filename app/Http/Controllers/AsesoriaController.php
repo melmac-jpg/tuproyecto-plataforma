@@ -72,21 +72,20 @@ class AsesoriaController extends Controller {
 		   			$asesoria_proyecto->codigo_asesoria = $asesoria->codigo_asesoria;
 		   			$asesoria_proyecto->save();
 
-		   			// Tags
-		   			$tags_asesoria = Input::get('tags_asesoria');
-		   			if($tags_asesoria) {
-			   			Tag::setTags($tags_asesoria);
-				   		foreach(explode(',', $tags_asesoria) as $item) {
-				   			$tag = Tag::getTag($item);
-							if(!$tag instanceof Tag) {
-								throw new Exception('tag not found');
+					// Tags
+		   			$inputTags = explode(',', Input::get('tags_asesoria'));
+					$tags = $asesoria->tags()->get();
+
+					if(Input::has('tags_asesoria') && is_array($inputTags) && count($inputTags) > 0) {
+				   		foreach($inputTags as $item) {							
+							if(!$tags->contains('texto_tag', $item)){
+		   			  			$tag = Tag::firstOrCreate(['texto_tag' => $item]);
+								if(!$tag instanceof Tag) {
+									throw new Exception('tag not found');
+								}
+								$asesoria->tags()->attach($tag);
 							}
-							$tagasesoria = new TagAsesoria();
-							$tagasesoria->codigo_asesoria = $asesoria->codigo_asesoria;
-							$tagasesoria->codigo_tag = $tag->codigo_tag;
-							$tagasesoria->codigo_estado = Estado::getState('active');
-							$tagasesoria->save();
-						}
+					   	}
 					}
 
 		   			$questionInstitution = new AsesoriaInstitucion;

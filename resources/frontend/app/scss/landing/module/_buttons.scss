@@ -1,0 +1,19 @@
+
+//
+// Variables
+//
+$terpel-button-border-width : 3px;
+$terpel-button-function-factor : 15%;
+$terpel-magenta-button-bg : $magenta-color;
+$terpel-magenta-button-bg-hover : scale-color($terpel-magenta-button-bg, $lightness:$terpel-button-function-factor);
+$terpel-magenta-border-color : scale-color($terpel-magenta-button-bg, $lightness: -1 * $terpel-button-function-factor);
+
+button, .button {
+	&.terpel-magenta {
+		@include button-style($bg:$terpel-magenta-button-bg, $bg-hover:$terpel-magenta-button-bg-hover, $border-color:$terpel-magenta-border-color);
+		border-width: $terpel-button-border-width;
+		border-top: none;
+		border-left: none;
+		border-right: none;
+	}
+}
