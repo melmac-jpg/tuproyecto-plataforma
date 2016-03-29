@@ -170,8 +170,6 @@ app || (app = {});
                     window.Misc.showAlertBox( conf );
             }
 
-            console.log( 'respuesta', this.$formSurvey.find(':submit') );
-
             // remove spinner on submit button
             window.Misc.removeSpinner({
                 'wrap': this.$formSurvey.find(':submit'),
@@ -313,9 +311,13 @@ app || (app = {});
 
             if( this.parameters.typeSurvey.toLowerCase() == 'pageable' ) {
 
-                this.surveyQuestions.switchMode('client', {fetch:false, resetState:true});
+                this.surveyQuestions.fullCollection = null;
+                this.surveyQuestions.switchMode('client', {
+                    fetch : false,
+                    resetState : true,
+                    models : this.showHideQuestions[window._tp.classQuestionSurvey['visible']]
+                });
                 this.surveyQuestions.state.totalRecords = this.showHideQuestions[window._tp.classQuestionSurvey['visible']].length;
-                this.surveyQuestions.reset( this.showHideQuestions[window._tp.classQuestionSurvey['visible']] );
                 this.surveyQuestions.setPageSize(this.parameters['pageSize'], {first:true, fetch:false, silent:false});
 
                 if( !this.surveyQuestions.hasPreviousPage() ){
@@ -395,6 +397,13 @@ app || (app = {});
                     this.$('.page-next-survey').val( this.$('.page-next-survey').attr('area-text') )
                                                .attr('area-text', oldText);
                 }
+
+                // remove spinner on submit button
+                window.Misc.removeSpinner({
+                    'wrap': this.$formSurvey.find(':submit'),
+                    'direct': true
+                });
+                this.$formSurvey.find(':submit').removeClass('disabled');
             }
         },
 
@@ -413,14 +422,17 @@ app || (app = {});
 
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
 
-                if(resp.success)
-                    _this.onNextPage();
+                if( !resp.success )
+                    return;
 
+                _this.onNextPage();
+
+                // console.log( 'get', _this.surveyQuestions.fullCollection.get(resp.respuestas) );
                 // to merge answer results
-                // if( _.isArray(resp.respuestas) )
-                //     _this.surveyQuestions.set(resp.respuestas, {merge:true, remove:false});
+                if( _.isArray(resp.respuestas) )
+                    _this.surveyQuestions.fullCollection.set(resp.respuestas, {merge:true, add:false, remove:false});
 
-                // redirect
+                // redirect to
                 if( _this.model.get('redirect_to').length && !_this.surveyQuestions.hasNextPage() ) {
                     window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
                 }
@@ -462,7 +474,7 @@ app || (app = {});
             }
 
             // add questions
-            this.surveyQuestions.add(toAddQuestions, {at: addAt});
+            this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt});
         }
     });
 

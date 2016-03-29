@@ -121,7 +121,7 @@
 	}
 
 	.panel-item {
-		@include panel( $bg: $color-main-wrap-alt, $padding: rem-calc(20) );
+		@include panel( $bg: $white, $padding: rem-calc(20) );
 		border: 0;
 		border-top: 3px solid transparent;
 		position: relative;
