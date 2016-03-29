@@ -12,9 +12,9 @@
 	// Identify customer
 	woopra.identify({
 	    email: '{{ Auth::user()->correo_electronico }}',
-	    name: '{{ Auth::user()->getName() }}',
+	    name: '{{ Auth::user()->nombre_usuario() }}',
 	    avatar: '{{ Auth::user()->imagen_usuario }}',
-	    gender: '{{ Auth::user()->genero_usuario }}'
+	    // gender: '{{ Auth::user()->genero_usuario }}'
 	});
 
 	// track pageview
