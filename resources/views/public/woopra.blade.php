@@ -12,7 +12,7 @@
 	// Identify customer
 	woopra.identify({
 	    email: '{{ Auth::user()->correo_electronico }}',
-	    name: '{{ Auth::user()->nombre_usuario() }}',
+	    name: '{{ Auth::user()->nombre_usuario }}',
 	    avatar: '{{ Auth::user()->imagen_usuario }}',
 	    // gender: '{{ Auth::user()->genero_usuario }}'
 	});
