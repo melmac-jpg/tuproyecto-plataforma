@@ -126,7 +126,8 @@ app || (app = {});
         */
         loadSpinner: function ( target ) {
 
-            if( this.model.changed.codigo_encuesta )
+
+            if( this.model.changed.url_encuesta )
                 window.Misc.setSpinner( this.$el );
         },
 
@@ -141,7 +142,7 @@ app || (app = {});
             });
 
             // response success or error
-            var text = !resp.success ? resp.errors: '',
+            var text = !resp.success ? resp.errors: resp.message || '',
                 type = resp.success ? 'success' : 'alert';
 
 
@@ -168,6 +169,8 @@ app || (app = {});
                 if( !resp.success )
                     window.Misc.showAlertBox( conf );
             }
+
+            console.log( 'respuesta', this.$formSurvey.find(':submit') );
 
             // remove spinner on submit button
             window.Misc.removeSpinner({
@@ -198,7 +201,7 @@ app || (app = {});
 
             var view = new app.SurveyQuestionView({
                 model: questionModel,
-                className: 'item-question-survey wrapper-multiple-answer wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
+                className: 'panel-item item-question-survey wrapper-multiple-answer wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
                 parameters: {
                     renderTemplate: renderQuestion
                 }
@@ -272,7 +275,7 @@ app || (app = {});
 
             var view = new app.SurveyQuestionView({
                 model: question,
-                className: 'item-question-survey wrapper-multiple-answer wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
+                className: 'panel-item item-question-survey wrapper-multiple-answer wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
                 parameters: {
                     renderTemplate: renderQuestion
                 }
@@ -362,6 +365,12 @@ app || (app = {});
                 }else {
                     this.$('.page-prev-survey').removeClass('hidesoft');
                 }
+
+                if( this.surveyQuestions.state.currentPage == this.surveyQuestions.state.lastPage ){
+                    var oldText = this.$('.page-next-survey').val();
+                    this.$('.page-next-survey').val( this.$('.page-next-survey').attr('area-text') )
+                                                   .attr('area-text', oldText);
+                }
             }
         },
 
@@ -399,10 +408,23 @@ app || (app = {});
 
             var data = window.Misc.formToJson(e.target);
 
+            // reach to the end
+            if( !this.surveyQuestions.hasNextPage() ) data.ended = true;
+
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
 
                 if(resp.success)
                     _this.onNextPage();
+
+                // to merge answer results
+                // if( _.isArray(resp.respuestas) )
+                //     _this.surveyQuestions.set(resp.respuestas, {merge:true, remove:false});
+
+                // redirect
+                if( _this.model.get('redirect_to').length && !_this.surveyQuestions.hasNextPage() ) {
+                    window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
+                }
+
             }});
 
             this.$formSurvey.find(':submit').addClass('disabled');

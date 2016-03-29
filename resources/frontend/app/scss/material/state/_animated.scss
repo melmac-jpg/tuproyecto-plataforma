@@ -5,7 +5,10 @@
 
 // Table of Contents
 // 01. Animated icons
-// 02. Animated dropdowns
+// 02. Animated list items
+// 03. Animated dropdowns
+// 04. Animated panels
+//
 
 //
 // Variables
@@ -123,22 +126,6 @@ $material-transition-delay: 0s !default;
 	}
 }
 
-// Animated list items
-// -----------------
-.content-data-list {
-	ul[class*=browse-list-] {
-		> li {
-			> [class*=item-], .item-wrap-list {
-				@include transition(box-shadow 300ms ease-out);
-
-				&:hover {
-					@include box-shadow(1px 4px 8px scale-color($iron, $lightness: -15%));
-				}
-			}
-		}
-	}
-}
-
 // animated for plus icon
 // ----------------------
 .md-plus__icon {
@@ -177,8 +164,24 @@ $material-transition-delay: 0s !default;
 	}
 }
 
-// 02. Animated dropdowns
-// ---------------------
+// 02. Animated list items
+// -----------------------
+.content-data-list {
+	ul[class*=browse-list-] {
+		> li {
+			> [class*=item-], .item-wrap-list {
+				@include transition(box-shadow 300ms ease-out);
+
+				&:hover {
+					@include box-shadow(1px 4px 8px scale-color($iron, $lightness: -15%));
+				}
+			}
+		}
+	}
+}
+
+// 03. Animated dropdowns
+// ----------------------
 
 // animated for dropdown options create plus
 ul.drop-opt-create {
@@ -194,3 +197,18 @@ ul.drop-opt-create {
 		max-height: rem-calc(500);
 	}
 }
+
+// 04. Animated panels
+// -------------------
+.content-panels {
+	.panel-item {
+		@include transition(all 200ms ease-out);
+
+		&:hover {
+			@include box-shadow(1px 4px 10px scale-color($iron, $lightness: -15%));
+			border-top-color: $sky-blue;
+			background-color: $white;
+		}
+	}
+}
+

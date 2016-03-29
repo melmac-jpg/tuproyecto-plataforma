@@ -41,6 +41,10 @@
 
 
 // colors text custom
+.white-text {
+	@extend %color-white;
+}
+
 .sky-blue-text {
 	@extend %color-sky-blue;
 }

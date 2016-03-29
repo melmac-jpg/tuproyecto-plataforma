@@ -5,11 +5,18 @@
 	<script type="text/template" id="wrapper-main-survey-tpl">
 		<div class="row">
 			<div class="small-12 columns">
-				<div id="content-form-survey" class="panel-content">
+				<div id="content-form-survey" class="">
 					{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-survey-base')) !!}
 						<div class="row">
 							<div class="small-12 columns">
-								<div id="content-asked-questions" class="">
+								<div class="panel-content with-title content-detail-survey">
+									<h4 class="title-panel white-text thin-header">
+										<i class="mdi mdi-pencil-box-outline mdi-36 vcenter icon-title"></i>
+										<%- nombre_encuesta %>
+									</h4>
+									<p class="gray-base-text"><%- descripcion_encuesta %></p>
+								</div>
+								<div id="content-asked-questions" class="content-panels">
 									{{-- render question item --}}
 								</div>
 								<div class="buttons-action-survey hidesoft">

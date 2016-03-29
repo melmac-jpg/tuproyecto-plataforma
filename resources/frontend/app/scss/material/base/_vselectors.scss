@@ -71,6 +71,16 @@
 // b. List variable selectors
 // --------------------------
 
+// c. Fonts variable selectors
+// ---------------------------
+
+%color-white {
+	color: #{$white} !important;
+	* {
+		color: #{$white};
+	}
+}
+
 %color-sky-blue {
 	color: #{$sky-blue} !important;
 	* {
@@ -128,8 +138,6 @@
 	}
 }
 
-// c. Fonts variable selectors
-// ---------------------------
 %font-mdi {
 	@extend .#{$mdi-css-prefix};
 }
