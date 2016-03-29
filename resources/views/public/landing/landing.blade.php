@@ -121,9 +121,7 @@
 					@elseif ($module->name == 'calendario')
 						@include('public.landing.events')
 					@elseif ($module->bloque_texto_modulo == true)
-						@include('public.landing.textblock', ['bloque' => $module->name])
-					@elseif ($module->name == 'login')
-						@include('public.landing.login')
+						{!! (isset($parameters["text_{$module->name}"]) ? $parameters["text_{$module->name}"] : '') !!}
 					@endif
 				@endforeach
 			@endif
