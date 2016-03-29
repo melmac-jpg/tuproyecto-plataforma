@@ -126,7 +126,8 @@ app || (app = {});
         */
         loadSpinner: function ( target ) {
 
-            if( this.model.changed.codigo_encuesta )
+
+            if( this.model.changed.url_encuesta )
                 window.Misc.setSpinner( this.$el );
         },
 
@@ -141,7 +142,7 @@ app || (app = {});
             });
 
             // response success or error
-            var text = !resp.success ? resp.errors: '',
+            var text = !resp.success ? resp.errors: resp.message || '',
                 type = resp.success ? 'success' : 'alert';
 
 
@@ -198,7 +199,7 @@ app || (app = {});
 
             var view = new app.SurveyQuestionView({
                 model: questionModel,
-                className: 'item-question-survey wrapper-multiple-answer wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
+                className: 'panel-item item-question-survey wrapper-multiple-answer wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
                 parameters: {
                     renderTemplate: renderQuestion
                 }
@@ -272,7 +273,7 @@ app || (app = {});
 
             var view = new app.SurveyQuestionView({
                 model: question,
-                className: 'item-question-survey wrapper-multiple-answer wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
+                className: 'panel-item item-question-survey wrapper-multiple-answer wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
                 parameters: {
                     renderTemplate: renderQuestion
                 }
@@ -356,6 +357,9 @@ app || (app = {});
 
             if(this.surveyQuestions.hasPreviousPage()) {
                 this.surveyQuestions.getPreviousPage();
+                var oldText = this.$('.page-next-survey').val();
+                this.$('.page-next-survey').val( this.$('.page-next-survey').attr('area-text') )
+                                               .attr('area-text', oldText);
 
                 if( (this.surveyQuestions.state.currentPage-1) < this.surveyQuestions.state.firstPage ){
                     this.$('.page-prev-survey').addClass('hidesoft');
@@ -403,6 +407,16 @@ app || (app = {});
 
                 if(resp.success)
                     _this.onNextPage();
+
+                // to merge answer results
+                if( _.isArray(resp.respuestas) )
+                    _this.surveyQuestions.set(resp.respuestas, {remove:false, merge:true});
+
+                // redirect
+                if( _this.model.get('redirect_to').length && !_this.surveyQuestions.hasNextPage() ) {
+                    window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
+                }
+
             }});
 
             this.$formSurvey.find(':submit').addClass('disabled');

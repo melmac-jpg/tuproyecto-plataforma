@@ -3,6 +3,8 @@
 // Styles for panels
 // ---------------------
 
+// panel for info
+// --------------
 .panel-info {
 	@include panel( $padding: rem-calc(20) );
 	border: 0px;
@@ -31,6 +33,10 @@
 		margin: {
 			top: 0px;
 		}
+
+		.icon-title {
+			margin-right: rem-calc(10);
+		}
 	}
 
 	.edit-field-button {
@@ -41,6 +47,8 @@
 	}
 }
 
+// panel for content
+// -----------------
 .panel-content {
 	@include panel( $padding: rem-calc(20) );
 	border: 0px;
@@ -72,6 +80,8 @@
 	}
 }
 
+// panel for detail
+// ----------------
 .panel-detail {
 	@include panel( $bg: $bgcolor-main-wrap, $padding: rem-calc(20) );
 	border: 0px;
@@ -98,6 +108,30 @@
 
 		.icon-title {
 			margin-right: rem-calc(10);
+		}
+	}
+}
+
+// ===========
+// list panels
+// ===========
+.content-panels {
+	margin: {
+		bottom: rem-calc(10);
+	}
+
+	.panel-item {
+		@include panel( $bg: $color-main-wrap-alt, $padding: rem-calc(20) );
+		border: 0;
+		border-top: 3px solid transparent;
+		position: relative;
+		@include box-shadow(1px 1px 10px $base);
+		margin: 0;
+
+		&:not( :nth-last-of-type(1) ) {
+			margin: {
+				bottom: rem-calc(20);
+			}
 		}
 	}
 }

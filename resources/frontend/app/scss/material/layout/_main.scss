@@ -166,6 +166,19 @@
 			@extend %programs-detail !optional;
 		}
 	}
+
+	/**
+	* ==================
+	* Styles for surveys
+	* ==================
+	*/
+	#survey-wrapper {
+		@extend %survey-main !optional;
+
+		#survey-content {
+
+		}
+	}
 }
 
 /**
