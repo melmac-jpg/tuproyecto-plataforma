@@ -63,26 +63,26 @@ class EncuestaController extends Controller
      */
     public function show(Request $request, $id)
     {
-        // list($survey, $id) = explode('-', $id);
-        // $survey = Encuesta::find($id);
-        // if(!$survey instanceof Encuesta) {
-        //     abort(404);
-        // }
-
-        // $url_survey = sprintf('www.surveygizmo.com/s3/%s/%s?%s=%s', $survey->codigo_surveygizmo, $survey->name_surveygizmo, $survey->keyname_surveygizmo, Auth::user()->codigo_usuario);
-
-        // return view('core.survey.survey', ['url_survey' => $url_survey]);
-
-        $survey = Encuesta::getSurveyUrl($id);
+        list($survey, $id) = explode('-', $id);
+        $survey = Encuesta::find($id);
         if(!$survey instanceof Encuesta) {
             abort(404);
         }
 
-        if ($request->ajax()) {
-            return response()->json(Encuesta::buildSurvey($survey));
-        }
+        $url_survey = sprintf('www.surveygizmo.com/s3/%s/%s?%s=%s', $survey->codigo_surveygizmo, $survey->name_surveygizmo, $survey->keyname_surveygizmo, Auth::user()->codigo_usuario);
 
-        return view('core.survey.main');
+        return view('core.survey.survey', ['url_survey' => $url_survey]);
+
+        // $survey = Encuesta::getSurveyUrl($id);
+        // if(!$survey instanceof Encuesta) {
+        //     abort(404);
+        // }
+
+        // if ($request->ajax()) {
+        //     return response()->json(Encuesta::buildSurvey($survey));
+        // }
+
+        // return view('core.survey.main');
     }
 
     /**
@@ -194,7 +194,7 @@ class EncuestaController extends Controller
 
                     // Commit Transaction
                     DB::commit();
-                    return response()->json(['success' => true]);
+                    return response()->json(['success' => true, 'respuestas' => '']);
 
                 }catch(\Exception $e){
                     DB::rollback();
