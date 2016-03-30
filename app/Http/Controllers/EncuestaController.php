@@ -63,26 +63,26 @@ class EncuestaController extends Controller
      */
     public function show(Request $request, $id)
     {
-        list($survey, $id) = explode('-', $id);
-        $survey = Encuesta::find($id);
-        if(!$survey instanceof Encuesta) {
-            abort(404);
-        }
-
-        $url_survey = sprintf('www.surveygizmo.com/s3/%s/%s?%s=%s', $survey->codigo_surveygizmo, $survey->name_surveygizmo, $survey->keyname_surveygizmo, Auth::user()->codigo_usuario);
-
-        return view('core.survey.survey', ['url_survey' => $url_survey]);
-
-        // $survey = Encuesta::getSurveyUrl($id);
+        // list($survey, $id) = explode('-', $id);
+        // $survey = Encuesta::find($id);
         // if(!$survey instanceof Encuesta) {
         //     abort(404);
         // }
 
-        // if ($request->ajax()) {
-        //     return response()->json(Encuesta::buildSurvey($survey));
-        // }
+        // $url_survey = sprintf('www.surveygizmo.com/s3/%s/%s?%s=%s', $survey->codigo_surveygizmo, $survey->name_surveygizmo, $survey->keyname_surveygizmo, Auth::user()->codigo_usuario);
 
-        // return view('core.survey.main');
+        // return view('core.survey.survey', ['url_survey' => $url_survey]);
+
+        $survey = Encuesta::getSurveyUrl($id);
+        if(!$survey instanceof Encuesta) {
+            abort(404);
+        }
+
+        if ($request->ajax()) {
+            return response()->json(Encuesta::buildSurvey($survey));
+        }
+
+        return view('core.survey.main');
     }
 
     /**
@@ -210,6 +210,23 @@ class EncuestaController extends Controller
                             break;
                         }
                     }
+
+                    // Assign user response
+                    $userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $survey->codigo_encuesta)
+                        ->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
+                    if($userSurvey instanceof UsuarioEncuesta) {
+                        // Update state
+                    //     UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
+                    }else{
+                        $userSurvey = new UsuarioEncuesta;
+                    //     $userSurvey->codigo_encuesta = $survey->codigo_encuesta;
+                    //     $userSurvey->codigo_usuario = Auth::user()->codigo_usuario;
+                    //     $userSurvey->codigo_estado = Estado::getState('complete');
+                    //     $userSurvey->fecha_usuario_encuesta = date('Y-m-d');
+                    //     $userSurvey->hora_usuario_encuesta = date('H:i:s');
+                        $userSurvey->save();
+                    }
+                    
 
                     // Commit Transaction
                     DB::commit();
