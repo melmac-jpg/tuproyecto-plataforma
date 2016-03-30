@@ -56,15 +56,14 @@ class Encuesta extends Model {
 		$object->url_encuesta = $survey->url_encuesta;
 		$object->nombre_encuesta = $survey->nombre_encuesta;
 		$object->descripcion_encuesta = $survey->descripcion_encuesta;
+		$object->clase_encuesta = $survey->clase_encuesta;
 
 		switch ($survey->clase_encuesta) {
 			case Encuesta::getClass('surveygizmo'):
 				// Surveygizmo
-				$object->codigo_surveygizmo = $survey->codigo_surveygizmo;
-				$object->name_surveygizmo = $survey->name_surveygizmo;
-				$object->keyname_surveygizmo = $survey->keyname_surveygizmo;
+				$object->url_surveygizmo = sprintf('www.surveygizmo.com/s3/%s/%s?%s=%s', $survey->codigo_surveygizmo, $survey->name_surveygizmo, $survey->keyname_surveygizmo, Auth::user()->codigo_usuario);
 			break;
-			
+
 			case Encuesta::getClass('internal'):
 				// Internal
 				$object->paginacion_encuesta = $survey->paginacion_encuesta;
@@ -74,7 +73,7 @@ class Encuesta extends Model {
 				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
 				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc');
-				$arQuestions = $query->get();	
+				$arQuestions = $query->get();
 
 				if($arQuestions->count() > 0) {
 
@@ -85,9 +84,9 @@ class Encuesta extends Model {
 					$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
 					$query->where('respuesta_encuesta.codigo_usuario', Auth::user()->codigo_usuario);
 					$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
-					$arAnswers = $query->get();	
+					$arAnswers = $query->get();
 
-					$questions = [];	
+					$questions = [];
 					foreach ($arQuestions as $question) {
 						$item = new \stdClass();
 						$item->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
@@ -106,7 +105,7 @@ class Encuesta extends Model {
 						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple')])) {
 							// Choices closed questions
 							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
-							if($arChoices->count() > 0) {				
+							if($arChoices->count() > 0) {
 								foreach ($arChoices as $choice) {
 									$choiceItem = new \stdClass();
 									$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
@@ -127,7 +126,7 @@ class Encuesta extends Model {
 
 							case PreguntaEncuesta::getType('single'):
 								$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
-								$item->respuesta = $filter['codigo_opcion_encuesta'];	
+								$item->respuesta = $filter['codigo_opcion_encuesta'];
 							break;
 
 							case PreguntaEncuesta::getType('multiple'):
@@ -138,7 +137,7 @@ class Encuesta extends Model {
 								}
 								$item->respuesta = $answers;
 							break;
-							
+
 							default:
 								$item->respuesta = [];
 							break;
@@ -147,7 +146,7 @@ class Encuesta extends Model {
 						// Add item
 						$questions[] = $item;
 					}
-					$object->preguntas = $questions;				
+					$object->preguntas = $questions;
 				}
 			break;
 		}

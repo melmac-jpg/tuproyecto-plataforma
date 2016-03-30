@@ -225,6 +225,7 @@ app || (app = {});
             if( this.surveyQuestions.length )
                 this.$btnsActions.removeClass('hidesoft');
 
+            $(window).scrollTop(0);
             this.$contentQuestions.html('');
 
             this.surveyQuestions.forEach( this.addOne, this );
@@ -362,13 +363,13 @@ app || (app = {});
             if(this.surveyQuestions.hasPreviousPage()) {
                 this.surveyQuestions.getPreviousPage();
 
-                if( (this.surveyQuestions.state.currentPage-1) <= this.surveyQuestions.state.firstPage ){
+                if( this.surveyQuestions.state.currentPage <= this.surveyQuestions.state.firstPage ){
                     this.$('.page-prev-survey').addClass('hidesoft');
                 }else {
                     this.$('.page-prev-survey').removeClass('hidesoft');
                 }
 
-                if( this.surveyQuestions.state.currentPage == this.surveyQuestions.state.lastPage ){
+                if( this.surveyQuestions.state.currentPage+1 == this.surveyQuestions.state.lastPage ){
                     var oldText = this.$('.page-next-survey').val();
                     this.$('.page-next-survey').val( this.$('.page-next-survey').attr('area-text') )
                                                    .attr('area-text', oldText);
@@ -419,7 +420,7 @@ app || (app = {});
             var data = window.Misc.formToJson(e.target);
 
             // reach to the end
-            if( this.surveyQuestions.state.currentPage == this.surveyQuestions.state.lastPage  ) data.ended = true;
+            if( this.surveyQuestions.state.currentPage+1 == this.surveyQuestions.state.lastPage  ) data.ended = true;
 
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
 

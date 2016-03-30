@@ -5,7 +5,7 @@
 	<script type="text/template" id="wrapper-main-survey-tpl">
 		<div class="row">
 			<div class="small-12 columns">
-				<div id="content-form-survey" class="">
+				<div id="content-form-survey">
 					{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-survey-base')) !!}
 						<div class="row">
 							<div class="small-12 columns">
