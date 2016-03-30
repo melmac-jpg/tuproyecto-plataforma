@@ -312,12 +312,12 @@ app || (app = {});
             if( this.parameters.typeSurvey.toLowerCase() == 'pageable' ) {
 
                 this.surveyQuestions.fullCollection = null;
+                this.surveyQuestions.state.totalRecords = this.showHideQuestions[window._tp.classQuestionSurvey['visible']].length;
                 this.surveyQuestions.switchMode('client', {
                     fetch : false,
                     resetState : true,
                     models : this.showHideQuestions[window._tp.classQuestionSurvey['visible']]
                 });
-                this.surveyQuestions.state.totalRecords = this.showHideQuestions[window._tp.classQuestionSurvey['visible']].length;
                 this.surveyQuestions.setPageSize(this.parameters['pageSize'], {first:true, fetch:false, silent:false});
 
                 if( !this.surveyQuestions.hasPreviousPage() ){
@@ -362,7 +362,7 @@ app || (app = {});
             if(this.surveyQuestions.hasPreviousPage()) {
                 this.surveyQuestions.getPreviousPage();
 
-                if( (this.surveyQuestions.state.currentPage-1) < this.surveyQuestions.state.firstPage ){
+                if( (this.surveyQuestions.state.currentPage-1) <= this.surveyQuestions.state.firstPage ){
                     this.$('.page-prev-survey').addClass('hidesoft');
                 }else {
                     this.$('.page-prev-survey').removeClass('hidesoft');
@@ -387,11 +387,12 @@ app || (app = {});
             }
 
             if(this.surveyQuestions.hasNextPage()) {
+
                 this.surveyQuestions.getNextPage();
 
                 this.$('.page-prev-survey').removeClass('hidesoft');
 
-                if( (this.surveyQuestions.state.currentPage+1) > this.surveyQuestions.state.lastPage ){
+                if( (this.surveyQuestions.state.currentPage) >= this.surveyQuestions.state.lastPage ){
                     var oldText = this.$('.page-next-survey').val();
 
                     this.$('.page-next-survey').val( this.$('.page-next-survey').attr('area-text') )
@@ -418,16 +419,13 @@ app || (app = {});
             var data = window.Misc.formToJson(e.target);
 
             // reach to the end
-            if( !this.surveyQuestions.hasNextPage() ) data.ended = true;
+            if( this.surveyQuestions.state.currentPage == this.surveyQuestions.state.lastPage  ) data.ended = true;
 
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
 
                 if( !resp.success )
                     return;
 
-                _this.onNextPage();
-
-                // console.log( 'get', _this.surveyQuestions.fullCollection.get(resp.respuestas) );
                 // to merge answer results
                 if( _.isArray(resp.respuestas) )
                     _this.surveyQuestions.fullCollection.set(resp.respuestas, {merge:true, add:false, remove:false});
@@ -437,6 +435,8 @@ app || (app = {});
                     window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
                 }
 
+                // pass to next page
+                _this.onNextPage();
             }});
 
             this.$formSurvey.find(':submit').addClass('disabled');
@@ -474,7 +474,7 @@ app || (app = {});
             }
 
             // add questions
-            this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt});
+            this.surveyQuestions.add(toAddQuestions, {at: addAt});
         }
     });
 
