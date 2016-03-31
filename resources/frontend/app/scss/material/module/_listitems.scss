@@ -31,7 +31,7 @@ $box-shadow-browse-item: $box-shadow-item !default;
 // @param $bg
 // @param $box-shadow
 //
-@mixin browse-item-base( $bg: $bg-browse-item, $box-shadow: $box-shadow-browse-item ){
+@mixin browse-item-base( $bg: $bg-browse-item, $box-shadow: $box-shadow-browse-item ) {
 	float: left;
 	width: 100%;
 	background-color: $bg;
@@ -803,6 +803,7 @@ ul.inline-list-grid {
 
 // Styles for list
 // ---------------
+// chip list
 ul.list-chip-info {
 	margin: rem-calc(10 0 10);
 	list-style: outside none none;

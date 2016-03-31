@@ -186,10 +186,10 @@
 	* ==================
 	*/
 	#project-wrapper {
-		@extend %entity-main !optional;
+		@extend %entities-main !optional;
 
 		#project-content {
-
+			@extend %entities-browse !optional;
 		}
 	}
 }

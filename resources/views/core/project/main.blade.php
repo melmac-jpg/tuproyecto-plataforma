@@ -8,60 +8,62 @@
 			<span class="title-side-nav text-sm">Filtrar Por...</span>
 			<i class="side-nav-arrow"></i>
 		</a>
-		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-project'))  !!}
-			<ul class="side-nav-slide">
-				<li class="divider"></li>
-				@if(Auth::check())
-					<li>
-						<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
-						<label for="type-owner">
-							Mis emprendimientos
-							<i class="right mdi mdi-clipboard-text mdi-18"></i>
-						</label>
-					</li>
-				@endif
-				{{-- <li>
-					<input type="checkbox" name="type" id="type-trending" value="trending" class="check-filter filter-check" <%- type == 'trending' ? 'checked' : '' %> >
-					<label for="type-trending">
-						Destacados
-						<i class="right mdi mdi-star mdi-18"></i>
-					</label>
-				</li> --}}
-
-				<li><span class="title-side-nav text-sm">Filtrar por Categoria</span></li>
-				<li>
-					<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
-					<label for="category-all">Todos</label>
-				</li>
-				@foreach( App\CategoriaProyecto::getCategories() as $key => $value)
-					<li>
-						<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- category == '{{ $key }}' ? 'checked' : '' %> >
-						<label for="category-{{ $key }}">{{ $value }}</label>
-					</li>
-				@endforeach
-
-				<li><span class="title-side-nav text-sm">Filtrar por tipo</span></li>
-				<li>
-					<input type="radio" name="grade" id="grade-all" value="" class="check-filter filter-radio" <%- grade == '' ? 'checked' : '' %> >
-					<label for="grade-all">Todas</label>
-				</li>
-				@foreach( App\ClaseEmprendimiento::getClasses() as $value)
-					{{-- @if(in_array($value->codigo_clase_emprendimiento, [App\ClaseEmprendimiento::getClass('entrepreneurship'), App\ClaseEmprendimiento::getClass('company'), App\ClaseEmprendimiento::getClass('idea')])) --}}
+		<div class="content-filters-sidemenu scroll-general-v">
+			{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-project'))  !!}
+				<ul class="side-nav-slide">
+					<li class="divider"></li>
+					@if(Auth::check())
 						<li>
-							<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->url_clase_emprendimiento }}" class="check-filter filter-radio" <%- grade == '{{ $value->url_clase_emprendimiento }}' ? 'checked' : '' %> >
-							<label for="grade-{{ $value->codigo_clase_emprendimiento }}">{{ $value->nombre_clase_emprendimiento }}</label>
+							<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
+							<label for="type-owner">
+								Mis emprendimientos
+								<i class="right mdi mdi-clipboard-text mdi-18"></i>
+							</label>
 						</li>
-					{{-- @endif	--}}
-				@endforeach
-			</ul>
-		{!! Form::close() !!}
+					@endif
+					{{-- <li>
+						<input type="checkbox" name="type" id="type-trending" value="trending" class="check-filter filter-check" <%- type == 'trending' ? 'checked' : '' %> >
+						<label for="type-trending">
+							Destacados
+							<i class="right mdi mdi-star mdi-18"></i>
+						</label>
+					</li> --}}
+
+					<li><span class="title-side-nav text-sm">Filtrar por Categoria</span></li>
+					<li>
+						<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
+						<label for="category-all">Todos</label>
+					</li>
+					@foreach( App\CategoriaProyecto::getCategories() as $key => $value)
+						<li>
+							<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- category == '{{ $key }}' ? 'checked' : '' %> >
+							<label for="category-{{ $key }}">{{ $value }}</label>
+						</li>
+					@endforeach
+
+					<li><span class="title-side-nav text-sm">Filtrar por tipo</span></li>
+					<li>
+						<input type="radio" name="grade" id="grade-all" value="" class="check-filter filter-radio" <%- grade == '' ? 'checked' : '' %> >
+						<label for="grade-all">Todas</label>
+					</li>
+					@foreach( App\ClaseEmprendimiento::getClasses() as $value)
+						{{-- @if(in_array($value->codigo_clase_emprendimiento, [App\ClaseEmprendimiento::getClass('entrepreneurship'), App\ClaseEmprendimiento::getClass('company'), App\ClaseEmprendimiento::getClass('idea')])) --}}
+							<li>
+								<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->url_clase_emprendimiento }}" class="check-filter filter-radio" <%- grade == '{{ $value->url_clase_emprendimiento }}' ? 'checked' : '' %> >
+								<label for="grade-{{ $value->codigo_clase_emprendimiento }}">{{ $value->nombre_clase_emprendimiento }}</label>
+							</li>
+						{{-- @endif	--}}
+					@endforeach
+				</ul>
+			{!! Form::close() !!}
+		</div>
 	</script>
 
 	{{-- Section Projects --}}
 	<script type="text/template" id="project-list-tpl">
-		<div id="project-content-main">
-			<div class="row">
-				<div class="small-12 columns">
+		<div class="row">
+			<div class="small-12 columns">
+				<div id="project-content-main" class="h-hollow-top">
 					<ul class="views-sub-nav">
 						<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
 							<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'list'}) ) %>" title="Ver en lista" class="button xtiny radius btn-bold">
@@ -76,17 +78,14 @@
 							</a>
 						</li>
 					</ul>
-					<section>
-						</br>
-						<% if(dataFilter.v !== undefined) { %>
-							<div id="content-project-list" class="content-browse-list content-data-list h-hollow-top">
-								@include('public.noresults')
-								<ul class="tablet-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-projects">
-									<!-- Render programs list -->
-								</ul>
-							</div>
-						<% } %>
-					</section>
+					<% if(dataFilter.v !== undefined) { %>
+						<div id="content-project-list" class="content-browse-projects content-data-list">
+							@include('public.noresults')
+							<ul class="tablet-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-projects">
+								<!-- Render programs list -->
+							</ul>
+						</div>
+					<% } %>
 				</div>
 			</div>
 		</div>
@@ -94,10 +93,10 @@
 
 	{{-- item Project list --}}
 	<script type="text/template" id="project-item-list-tpl">
-		<div class="item-wrap-list">
+		<div class="item-mask-list">
 			<div class="top-item-mask no-border">
 				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb">
-					<img src="<%= imagen_proyecto %>" alt="<%= nombre_proyecto %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+					<img src="<%= imagen_proyecto %>" alt="<%= nombre_proyecto %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')">
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
@@ -107,7 +106,7 @@
 					</a>
 				</h5>
 			</div>
-			<div class="bottom-item-list">
+			<div class="bottom-item-mask">
 				<ul class="inline-list-grid align-center">
 					<li>
 						<ul class="social-box-icons">
@@ -131,7 +130,7 @@
 				<div class="mobile-3 columns">
 					<div class="top-item-list no-border">
 						<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" class="item-thumb">
-							<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';"/>
+							<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" />
 						</a>
 					</div>
 				</div>
@@ -141,13 +140,13 @@
 							<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" class="dark-text is-hovered"><%- nombre_proyecto %></a>
 						</h5>
 						<p class="description-project-item text-md light-text"><%- window.Misc.maxLen(resumen_proyecto, 450) %></p>
-						<div class="">
+						<div class="bottom-item-list">
 							<ul class="inline-list-grid align-center">
 								<li>
 									<ul class="social-box-icons">
 										<li>
 											<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
-												<i class="mdi mdi-thumb-up-outline sky-blue mdi-18 icon-btn"></i>
+												<i class="mdi mdi-thumb-up-outline sky-blue mdi-18"></i>
 											</a>
 										</li>
 										<li><span class="text-xmd gray-light-text">&bull;</span></li>

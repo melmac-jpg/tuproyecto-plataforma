@@ -8,14 +8,16 @@
 			<span class="title-side-nav text-sm">Categorías</span>
 			<i class="side-nav-arrow"></i>
 		</a>
-		<ul class="side-nav-slide">
-			<li class="divider"></li>
-			@foreach (App\TipoContenido::getTypes() as $category)
-				<li class="<%- category == '{{ $category->url_tipo_contenido }}' ? 'active' : '' %>">
-					<a href="<%= Route.route( 'blog.categoria', {'category': '{{ $category->url_tipo_contenido }}' }) %>">{{{ $category->nombre_tipo_contenido }}}</a>
-				</li>
-			@endforeach
-		</ul>
+		<div class="content-filters-sidemenu scroll-general-v">
+			<ul class="side-nav-slide">
+				<li class="divider"></li>
+				@foreach (App\TipoContenido::getTypes() as $category)
+					<li class="<%- category == '{{ $category->url_tipo_contenido }}' ? 'active' : '' %>">
+						<a href="<%= Route.route( 'blog.categoria', {'category': '{{ $category->url_tipo_contenido }}' }) %>">{{{ $category->nombre_tipo_contenido }}}</a>
+					</li>
+				@endforeach
+			</ul>
+		</div>
 	</script>
 	{{-- Section Blogs --}}
 	<script type="text/template" id="blog-list-tpl">
