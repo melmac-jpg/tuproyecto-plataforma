@@ -27,7 +27,6 @@ app || (app = {});
             'click .get-members-project': 'onGetMembers',
             'click .get-discussion-project': 'onGetDiscussion',
             'click .get-program-project': 'onGetProgram',
-            'click .link-edit-project': 'onShowEditProject',
             'click .get-basic-project': 'onGetBasic',
             'click .get-documents-project': 'onGetDocument',
             'click #change-image-project': 'onChangeImage'
@@ -54,8 +53,8 @@ app || (app = {});
             this.likeList = new app.LikeList();
             this.marketPlaceList = new app.MarketPlaceList();
             this.callList = new app.CallList();
-            this.discussionProjectList = new app.DiscussionProjectList();
-            this.interestsList = new app.ProjectInterestsList();
+            // this.discussionProjectList = new app.DiscussionProjectList();
+            this.interestsList = new app.UserInterestsList();
             this.projectTeamList = new app.ProjectTeamList();
             this.projectSponsorList = new app.ProjectSponsorList();
             this.configAlert = {
@@ -80,15 +79,15 @@ app || (app = {});
             });
 
             // Events Listener
-            this.listenTo( this.model, 'change:id_proyecto', this.render );
-            this.listenTo( this.model, 'change:imagen_proyecto', this.renderMainImage );
-            this.listenTo( this.model, 'change:nombre_proyecto', this.renderInfoBasic );
+            this.listenTo( this.model, 'change:id_entidad', this.render );
+            this.listenTo( this.model, 'change:imagen_usuario', this.renderMainImage );
+            this.listenTo( this.model, 'change:nombre_usuario', this.renderInfoBasic );
             this.listenTo( this.model, 'change:codigo_ciudad change:codigo_categoria_proyecto', this.renderInfoLocation );
             this.listenTo( this.model, 'change:tags', this.renderInfoTag );
-            this.listenTo( this.model, 'change:video_proyecto', this.renderInfovideo );
-            this.listenTo( this.model, 'change:descripcion_proyecto', this.renderInfoDescription );
-            this.listenTo( this.model, 'change:resumen_proyecto', this.renderInfoSummary );
-            this.listenTo( this.model, 'change:facebook_proyecto change:twitter_proyecto change:linkedin_proyecto', this.renderInfoSocials );
+            this.listenTo( this.model, 'change:video_entidad', this.renderInfovideo );
+            this.listenTo( this.model, 'change:descripcion_entidad', this.renderInfoDescription );
+            this.listenTo( this.model, 'change:biografia_usuario', this.renderInfoSummary );
+            this.listenTo( this.model, 'change:facebook_usuario change:twitter_usuario change:linkedin_usuario', this.renderInfoSocials );
 
             // this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
@@ -115,11 +114,11 @@ app || (app = {});
             this.$wrapperDocuments = this.$('#wrap-documents');
 
             // overwrite model id attribute
-            if( this.model.changed.id_proyecto !== undefined ) {
+            if( this.model.changed.id_entidad !== undefined ) {
 
                 // Overwrite id attribute of the model
-                this.model.idAttribute = 'codigo_proyecto';
-                this.model.set( {'codigo_proyecto': this.model.get('codigo_proyecto')}, {'silent':true} );
+                this.model.idAttribute = 'codigo_entidad';
+                this.model.set( {'codigo_entidad': this.model.get('codigo_entidad')}, {'silent':true} );
 
                 // reference to views
                 this.renderMainImage();
@@ -187,7 +186,8 @@ app || (app = {});
                     'interests': this.interestsList,
                     'members': this.projectTeamList,
                     'sponsors': this.projectSponsorList,
-                    'project': this.model.get('id_proyecto')
+                    'user': this.model.get('codigo_usuario'),
+                    'entity': this.model.get('codigo_entidad'),
                 }
             });
 
@@ -212,41 +212,41 @@ app || (app = {});
                 }
             });
 
-            this.projectProductListView = new app.ProjectProductListView( {
-                    el: this.$wrapperProduct,
-                    collection: this.marketPlaceList,
-                    parameters: {
-                        dataFilter: {
-                            type: 'project',
-                            'project': this.model.get('id_proyecto'),
-                            'srcparams-user': this.model.get('codigo_usuario')
-                        }
-                   }
-            } );
+            // this.projectProductListView = new app.ProjectProductListView( {
+            //         el: this.$wrapperProduct,
+            //         collection: this.marketPlaceList,
+            //         parameters: {
+            //             dataFilter: {
+            //                 type: 'project',
+            //                 'project': this.model.get('id_proyecto'),
+            //                 'srcparams-user': this.model.get('codigo_usuario')
+            //             }
+            //        }
+            // } );
 
-            this.discussionProjectListView = new app.DiscussionProjectListView( {
-                    collection: this.discussionProjectList,
-                    parameters: {
-                        'project': this.model.get('url_proyecto')
-                    }
+            // this.discussionProjectListView = new app.DiscussionProjectListView( {
+            //         collection: this.discussionProjectList,
+            //         parameters: {
+            //             'project': this.model.get('url_entidad')
+            //         }
 
-            } );
+            // } );
 
             // Interests
             this.interestsList.fetch({
-                data: {codigo_proyecto: this.model.get('codigo_proyecto')},
+                data: {codigo_usuario: this.model.get('codigo_usuario')},
                 reset: true
             });
 
             // Members
-            this.projectTeamList.fetch({
-                data: {codigo_proyecto: this.model.get('codigo_proyecto')},
-                reset: true
-            });
+            // this.projectTeamList.fetch({
+            //     data: {codigo_usuario: this.model.get('codigo_usuario')},
+            //     reset: true
+            // });
 
             // Sponsors
             this.projectSponsorList.fetch({
-                data: {codigo_proyecto: this.model.get('codigo_proyecto')},
+                data: {codigo_entidad: this.model.get('codigo_entidad')},
                 reset: true
             });
 
@@ -374,7 +374,7 @@ app || (app = {});
                         if( resp.success !== undefined ) {
                             if( resp.success ){
 
-                                _this.model.save({'imagen_proyecto': resp.file_path}, {
+                                _this.model.save({'imagen_usuario': resp.file_path}, {
                                     patch: true,
                                     wait: true
                                 });
@@ -433,7 +433,7 @@ app || (app = {});
             var _this = this;
 
             if( this.$el.data('imageUploaderCrop') !== undefined )
-                this.$el.imageUploaderCrop('changeImage', this.model.get('imagen_proyecto'));
+                this.$el.imageUploaderCrop('changeImage', this.model.get('imagen_usuario'));
         },
 
         /**
@@ -501,7 +501,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_proyecto'), tab: 'basico'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_entidad'), tab: 'basico'}), {trigger: false} );
             }
 
             this.parameters.tab = 'basico';
@@ -511,7 +511,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_proyecto'), tab: 'integrantes'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_entidad'), tab: 'integrantes'}), {trigger: false} );
             }
 
             this.parameters.tab = 'integrantes';
@@ -525,7 +525,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_proyecto'), tab: 'productos'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_entidad'), tab: 'productos'}), {trigger: false} );
             }
 
             this.parameters.tab = 'productos';
@@ -539,7 +539,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_proyecto'), tab: 'discusiones'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_entidad'), tab: 'discusiones'}), {trigger: false} );
             }
 
             this.parameters.tab = 'discusiones';
@@ -553,7 +553,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_proyecto'), tab: 'convocatorias'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_entidad'), tab: 'convocatorias'}), {trigger: false} );
             }
 
             this.parameters.tab = 'convocatorias';
@@ -564,49 +564,10 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_proyecto'), tab: 'documentos'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_entidad'), tab: 'documentos'}), {trigger: false} );
             }
 
             this.parameters.tab = 'documentos';
-        },
-
-        /**
-        * show form edit project
-        */
-        onShowEditProject: function (e) {
-            e.preventDefault();
-
-            var clase = this.model.get('codigo_clase_emprendimiento');
-
-             switch (clase) {
-                case window._tp.getClassEntrepreneurship['idea']:
-                    //Init Attributes Idea
-                    this.ideaEditView = app.AppRouter.ideaEditView;
-
-                    this.ideaEditView.model.set(this.model.toJSON(), {silent:true});
-                    this.ideaEditView.render();
-                break;
-                case window._tp.getClassEntrepreneurship['entrepreneurship']:
-                     //Init Attributes Entrepreneurship
-                    this.projectEditView = app.AppRouter.projectEditView;
-
-                    this.projectEditView.model.set(this.model.toJSON(), {silent:true});
-                    this.projectEditView.render();
-                break;
-                case window._tp.getClassEntrepreneurship['group']:
-                     //Init Attributes Group;
-                    this.groupEditView = app.AppRouter.groupEditView;
-
-                    this.groupEditView.model.set(this.model.toJSON(), {silent:true});
-                    this.groupEditView.render();
-                break;
-                case window._tp.getClassEntrepreneurship['company']:
-                     //Init Attributes Company
-                    this.companyEditView = app.AppRouter.companyEditView;
-                    this.companyEditView.model.set(this.model.toJSON(), {silent:true});
-                    this.companyEditView.render();
-                break;
-            }
         },
 
         /**

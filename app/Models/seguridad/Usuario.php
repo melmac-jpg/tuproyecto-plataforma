@@ -483,6 +483,11 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
         return $this->hasMany('App\PromedioCompra','codigo_usuario','codigo_usuario');
     }
 
+    public function tags()
+    {
+        return $this->belongsToMany('App\Tag', 'core.tag_usuario', 'codigo_usuario', 'codigo_tag');
+    }
+
     /**
      * Many-to-Many relations with Role.
      *
@@ -536,4 +541,9 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 
         RolUsuario::where('role_id', $role)->where('user_id', $this->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->delete();
     }
+    
+    public function getAllowedUsers()
+  	{
+  		return [$this->attributes['codigo_usuario']];
+  	}
 }

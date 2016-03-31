@@ -119,7 +119,7 @@
 											</a>
 										</li>
 										<li>
-											<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="403">
+											<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="64326">
 												Mi cuenta dos
 												<i class="mdi mdi-account mdi-18 vtop"></i>
 											</a>

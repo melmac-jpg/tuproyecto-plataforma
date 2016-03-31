@@ -8,12 +8,12 @@ use Request, Response, Auth, Input, App, DB, Log, Lang;
 
 use TuProyecto;
 
-use App\Adjunto, App\AdjuntoProyecto, App\TipoAdjunto, App\Proyecto, App\Estado, App\RegistroSesion;
+use App\Adjunto, App\AdjuntoUsuario, App\TipoAdjunto, App\Usuario, App\Estado, App\RegistroSesion;
 
-class AdjuntoProyectoController extends Controller {
+class AdjuntoUsuarioController extends Controller {
 
 	/**
-     * Instantiate a new AdjuntoProyectoController instance.
+     * Instantiate a new AdjuntoUsuarioController instance.
      */
     public function __construct()
     {
@@ -28,7 +28,7 @@ class AdjuntoProyectoController extends Controller {
 	public function index()
 	{
 		if (Request::ajax()) {
-			return Response::json(AdjuntoProyecto::getAttachedProject());
+			return Response::json(AdjuntoUsuario::getAttachedUser());
 		}
 		App::abort(404);
 	}
@@ -55,17 +55,17 @@ class AdjuntoProyectoController extends Controller {
 		if (Request::ajax()) {
 		 	$data = Input::all();
 		 	// Decrypt src-params
-			list($codigo_proyecto) = TuProyecto::decryptSrcParams(Input::get('codigo_proyecto'));
-			if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
+			list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
+			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 				App::abort(403);
 			}
-			$project = Proyecto::find($codigo_proyecto);
-			if(!$project instanceof Proyecto) {
+			$user = Usuario::find($codigo_usuario);
+			if(!$user instanceof Usuario) {
 	            App::abort(404);
 			}
 
-			$attachedProject = new AdjuntoProyecto;
-			if ($attachedProject->isValid($data)) {
+			$attachedUser = new AdjuntoUsuario;
+			if ($attachedUser->isValid($data)) {
 				DB::beginTransaction();
 	        	try {
 	        		if (Request::hasFile('file'))
@@ -80,17 +80,19 @@ class AdjuntoProyectoController extends Controller {
 							$attached->nombre_adjunto = $file->getClientOriginalName();
 				   			$attached->save();
 
-							// Adjunto Proyecto
-							$attachedProject->fill($data);
-							$attachedProject->codigo_adjunto = $attached->codigo_adjunto;
-							$attachedProject->codigo_proyecto = $project->codigo_proyecto;
-							$attachedProject->codigo_institucion = RegistroSesion::getInstitution();
-							$attachedProject->codigo_estado = Estado::getState('active');
-							$attachedProject->codigo_privacidad_contenido = Input::get('codigo_privacidad_contenido');
-				   			$attachedProject->save();
+							// Adjunto Usuario
+							$attachedUser->fill($data);
+							$attachedUser->codigo_adjunto = $attached->codigo_adjunto;
+							$attachedUser->codigo_usuario = $user->codigo_usuario;
+							$attachedUser->codigo_institucion = RegistroSesion::getInstitution();
+							$attachedUser->codigo_estado = Estado::getState('active');
+							$attachedUser->codigo_privacidad_contenido = Input::get('codigo_privacidad_contenido');
+							$attachedUser->fecha_adjunto_usuario = date('Y-m-d');
+		   					$attachedUser->hora_adjunto_usuario = date('H:i:s');
+				   			$attachedUser->save();
 
 				   			// Prepare response
-							$response = AdjuntoProyecto::buildAttached(AdjuntoProyecto::getDataAttached($attachedProject->codigo_adjunto, $attachedProject->codigo_proyecto));
+							$response = AdjuntoUsuario::buildAttached(AdjuntoUsuario::getDataAttached($attachedUser->codigo_adjunto, $attachedUser->codigo_usuario));
 							$response->success = true;
 		
 							// Commit Transaction
@@ -106,7 +108,7 @@ class AdjuntoProyectoController extends Controller {
 					return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 			}
-			return Response::json(array('success' => false, 'errors' => $attachedProject->errors));
+			return Response::json(array('success' => false, 'errors' => $attachedUser->errors));
 		}
     	App::abort(404);
 	}
@@ -160,31 +162,31 @@ class AdjuntoProyectoController extends Controller {
 			DB::beginTransaction();
 			try {
 				// Decrypt src-params
-				list($codigo_proyecto) = TuProyecto::decryptSrcParams(Input::get('codigo_proyecto'));
-				if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
+				list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
+				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 					App::abort(403);
 				}
 
-				$project = Proyecto::find($codigo_proyecto);
-				if(!$project instanceof Proyecto) {
+				$user = Usuario::find($codigo_usuario);
+				if(!$user instanceof Usuario) {
 		            App::abort(404);
 				}
 				
-				// Validate users update proyect
-				if(in_array(Auth::user()->codigo_usuario, $project->getAllowedUsers())) {
+				// Validate users update attach
+				if(in_array(Auth::user()->codigo_usuario, $user->getAllowedUsers())) {
 					// Decrypt src-params
 					list($codigo_adjunto) = TuProyecto::decryptSrcParams($id);
 					if(!$codigo_adjunto || !is_numeric($codigo_adjunto)) {
 						App::abort(403);
 					}
 
-					$attachedProject = AdjuntoProyecto::getDataAttached($codigo_adjunto, $project->codigo_proyecto);
-					if(!$attachedProject instanceof AdjuntoProyecto) {
+					$attachedUser = AdjuntoUsuario::getDataAttached($codigo_adjunto, $user->codigo_usuario);
+					if(!$attachedUser instanceof AdjuntoUsuario) {
 						App::abort(404);
 					}
 
 					// Set removed state
-					AdjuntoProyecto::where('codigo_adjunto', '=', $attachedProject->codigo_adjunto)->where('codigo_proyecto', '=', $attachedProject->codigo_proyecto)
+					AdjuntoUsuario::where('codigo_adjunto', '=', $attachedUser->codigo_adjunto)->where('codigo_usuario', '=', $attachedUser->codigo_usuario)
 						->update(['codigo_estado' => Estado::getState('removed')]);
 
 					DB::commit();

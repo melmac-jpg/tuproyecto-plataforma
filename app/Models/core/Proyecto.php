@@ -98,7 +98,7 @@ class Proyecto extends BaseModel {
 		$query = Proyecto::query();
 		$query->select('codigo_proyecto', 'nombre_proyecto', 'imagen_proyecto', 'resumen_proyecto', 'url_proyecto');
 
-		// Validate privacy projects institucion
+		// Validate privacy user institucion
 		$query->join('core.usuario_institucion', function($join) use($codigo_institucion, $privacidad_institucion) {
 	        $join->on('proyecto.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
 				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));

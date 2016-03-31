@@ -16,7 +16,7 @@ app || (app = {});
         },
         idAttribute: 'codigo_patrocinador',
         defaults: {
-            'codigo_proyecto': 0,
+            'codigo_entidad': 0,
             'nombre_patrocinador': '',
             'imagen_patrocinador': '',
             'url_patrocinador': '',

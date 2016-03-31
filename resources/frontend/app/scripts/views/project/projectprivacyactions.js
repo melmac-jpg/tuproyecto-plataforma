@@ -128,7 +128,7 @@ app || (app = {});
             var state = e.currentTarget.id;
 
             var data = { 
-                'codigo_proyecto': this.model.get('codigo_proyecto'),
+                'codigo_entidad': this.model.get('codigo_entidad'),
                 'codigo_privacidad_contenido': state,
                 '_token': $('meta[name="csrf-token"]').attr('content') 
             };

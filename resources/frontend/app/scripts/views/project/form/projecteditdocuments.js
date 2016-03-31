@@ -169,34 +169,34 @@ app || (app = {});
                 debug: false,
                 template: 'qq-attachments-template',
                 session: {
-                    endpoint: window.Misc.urlFull(Route.route('adjunto.proyecto.index')),
+                    endpoint: window.Misc.urlFull(Route.route('adjunto.usuario.index')),
                     params: {
-                        'codigo_proyecto': _this.model.get('codigo_proyecto')
+                        'codigo_usuario': _this.model.get('codigo_usuario')
                     },
                     refreshOnRequest: false
                 },
                 request: {
                     inputName: 'file',
-                    endpoint: window.Misc.urlFull(Route.route('adjunto.proyecto.index')),
+                    endpoint: window.Misc.urlFull(Route.route('adjunto.usuario.index')),
                     customHeaders: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                         'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
                     },
                     params: {
                         '_token': $('meta[name="csrf-token"]').attr('content'),
-                        'codigo_proyecto': _this.model.get('codigo_proyecto')
+                        'codigo_usuario': _this.model.get('codigo_usuario')
                     }
                 },
                 deleteFile: {
                     enabled: true,
-                    endpoint: window.Misc.urlFull(Route.route('adjunto.proyecto.index')),
+                    endpoint: window.Misc.urlFull(Route.route('adjunto.usuario.index')),
                     customHeaders: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                         'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
                     },
                     params: {
                         '_token': $('meta[name="csrf-token"]').attr('content'),
-                        'codigo_proyecto': _this.model.get('codigo_proyecto')
+                        'codigo_usuario': _this.model.get('codigo_usuario')
                     },
                     forceConfirm: true
                 },

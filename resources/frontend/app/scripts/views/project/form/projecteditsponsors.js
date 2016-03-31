@@ -18,7 +18,7 @@ app || (app = {});
             'submit #form-edit-project-sponsors': 'onEditForm'
         },
         parameters: {
-            codigo_proyecto: ''
+            codigo_entidad: ''
         },
 
         /**
@@ -64,7 +64,7 @@ app || (app = {});
         onEditForm: function (e) {
             e.preventDefault();
             var data = window.Misc.formToJson( this.$formEdit );
-            data.codigo_proyecto = this.parameters['codigo_proyecto'];
+            data.codigo_entidad = this.parameters['codigo_entidad'];
 
             if( _.isUndefined(this.collection.findWhere( {'codigo_patrocinador': parseInt(data['codigo_patrocinador']) } )) ){
 
@@ -85,7 +85,7 @@ app || (app = {});
 
             var view = new app.ProjectSponsorItemView( {
                 model: sponsorModel,
-                parameters: { codigo_proyecto: this.parameters['codigo_proyecto'] }
+                parameters: { codigo_entidad: this.parameters['codigo_entidad'] }
             } );
             this.$wrapperData.append( view.render().el );
         },

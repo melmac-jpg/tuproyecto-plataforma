@@ -49,7 +49,6 @@ app || (app = {});
                                 .addClass('reset-content');
 
             this.$modalBaseMaterial = $('#modal-base-material');
-            this.projectEditView = app.AppRouter.projectEditView;
             this.configAlert = {
                 'wrapper': this.$el,
                 'closeTime': 8000,
@@ -306,11 +305,6 @@ app || (app = {});
         onShowEditProject: function (e) {
             e.preventDefault();
 
-            this.projectModel = new app.ProjectModel();
-            this.projectModel.set({'url_proyecto': $(e.target).data('project')}, {'silent':true});
-
-            this.projectEditView.model.set(this.projectModel.toJSON(), {silent:true});
-            this.projectEditView.render();
         },
 
         /**

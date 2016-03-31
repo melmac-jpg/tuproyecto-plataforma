@@ -176,7 +176,7 @@ app || (app = {});
                         el: '#project-interests-container',
                         collection: _this.parameters['interests'],
                         parameters: {
-                            'codigo_proyecto': _this.parameters['project']
+                            'codigo_usuario': _this.parameters['user']
                         }
                     };
 
@@ -188,7 +188,7 @@ app || (app = {});
                         el: '#project-members-container',
                         collection: _this.parameters['members'],
                         parameters: {
-                            'codigo_proyecto': _this.parameters['project']
+                            'codigo_entidad': _this.parameters['entity']
                         }
                     };
 
@@ -200,7 +200,7 @@ app || (app = {});
                         el: '#project-sponsor-container',
                         collection: _this.parameters['sponsors'],
                         parameters: {
-                            'codigo_proyecto': _this.parameters['project']
+                            'codigo_entidad': _this.parameters['entity']
                         }
                     };
 

@@ -96,14 +96,14 @@
 	<script type="text/template" id="project-item-list-tpl">
 		<div class="item-wrap-list">
 			<div class="top-item-mask no-border">
-				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb">
-					<img src="<%= imagen_proyecto %>" alt="<%= nombre_proyecto %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_entidad}) %>" title="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb">
+					<img src="<%= imagen_usuario %>" alt="<%= nombre_usuario %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
 				<h5 class="title-item-list">
-					<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>">
-						<%- nombre_proyecto %>
+					<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_entidad}) %>" title="<%- nombre_usuario %>">
+						<%- nombre_usuario %>
 					</a>
 				</h5>
 			</div>
@@ -130,17 +130,17 @@
 			<div class="row collapse col-equal-height">
 				<div class="mobile-3 columns">
 					<div class="top-item-list no-border">
-						<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" class="item-thumb">
-							<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';"/>
+						<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_entidad}) %>" title="<%- nombre_usuario %>" class="item-thumb">
+							<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';"/>
 						</a>
 					</div>
 				</div>
 				<div class="mobile-9 columns">
 					<div class="content-item-list">
 						<h5 class="dark-text bold-header is-hovered">
-							<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" class="dark-text is-hovered"><%- nombre_proyecto %></a>
+							<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_entidad}) %>" title="<%- nombre_usuario %>" class="dark-text is-hovered"><%- nombre_usuario %></a>
 						</h5>
-						<p class="description-project-item text-md light-text"><%- window.Misc.maxLen(resumen_proyecto, 450) %></p>
+						<p class="description-project-item text-md light-text"><%- window.Misc.maxLen(biografia_usuario, 450) %></p>
 						<div class="">
 							<ul class="inline-list-grid align-center">
 								<li>
@@ -169,7 +169,7 @@
 
 	{{-- header project --}}
 	<div class="panel-info with-title">		
-		<div id="profile-header-content" class="<%- owner ? '' : '' %>">
+		<div id="profile-header-content" class="<%- owner ? 'editable' : '' %>">
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="profile-basic-info">
@@ -211,14 +211,6 @@
 													</li>
 												</ul>
 											</div>
-											<ul class="right no-bullet">
-						 						<% if(owner){ %>
-							 						<li>
-														<a href="#" title="Editar" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc link-edit-project ">Editar
-														</a>
-													</li>
-												<% } %>
-											</ul>
 										</div>
 									</div>
 								</div>
@@ -269,14 +261,14 @@
 		<div class="row">
 			<div class="small-3 columns">
 				<aside class="data-aside data-aside-left">
-					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? '' : '' %>">
+					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? 'editable' : '' %>">
 						<div id="project-video-container" class="editable-item clearfix">
 							{{-- Render info video --}}
 						</div>
 					</div>
 				</aside>
 				<aside class="data-aside data-aside-left">
-					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? '' : '' %>">
+					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? 'editable' : '' %>">
 						<ul class="list-separator no-bullet">
 							<li class="clearfix">
 								<div id="project-socials-container" class="left text-left" >
@@ -423,7 +415,7 @@
 																<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
 																<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
 															</div>
-															<input type="hidden" name="codigo_proyecto" value="<%= codigo_proyecto %>" />
+															<input type="hidden" name="codigo_entidad" value="<%= codigo_entidad %>" />
 														{!! Form::close() !!}
 													@endif
 													@include('public.noresults', ['message' => 'No hay discusiones'])
@@ -461,7 +453,7 @@
 		</div>
 	</div>
 
-	<!--<% if(owner){ %>
+	<% if(owner){ %>
 		{{-- dropdown edit form --}}
 		<div id="drop-edit-form" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
 			{{-- Render profile edit form --}}
@@ -469,13 +461,13 @@
 		<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
 			{{-- Render profile edit form --}}
 		</div>
-	<% } %>-->
+	<% } %>
 	</script>
 
 
 	{{-- Image main Project template --}}
 	<script type="text/template" id="main-image-project-tpl">
-		<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+		<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 		<% if(owner){ %>
 			<button id="change-image-project" class="edit-photo change-photo small">
 				<div class="edit-photo-content">
@@ -490,7 +482,7 @@
 	{{-- Info Basic Project template --}}
 	<script type="text/template" id="info-basic-project-tpl">
 		<h3 class="title-detail-product-main lighter-text sky-blue">
-			<span class="field-text"><%- nombre_proyecto %></span>
+			<span class="field-text"><%- nombre_usuario %></span>
 			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 		</h3>
 	</script>
@@ -533,7 +525,7 @@
 						<div class="video-content-preview flex-video widescreen vimeo">
 							<i class="icon icon-cam-video icon-placeholder"></i>
 							<!--<i class="mdi mdi-file-video"></i>-->
-							<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_proyecto,'embed') %>" scrolling="no" frameborder="0"></iframe>
+							<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0"></iframe>
 						</div>
 					</div>
 				</div>
@@ -545,11 +537,11 @@
 	<script type="text/template" id="info-socials-project-tpl">
 		<ul class="socials-project-profile">
 			<li>
-				<a href="<%- twitter_proyecto %>" title="Twitter" class="<%- twitter_proyecto ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter mdi-18 <%- twitter_proyecto ? 'twitter' : '' %>"></i></a>
+				<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter mdi-18 <%- twitter_usuario ? 'twitter' : '' %>"></i></a>
 
-				<a href="<%- facebook_proyecto %>" title="Facebook" class="<%- facebook_proyecto ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-18 <%- facebook_proyecto ? 'facebook' : '' %>"></i></a>
+				<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-18 <%- facebook_usuario ? 'facebook' : '' %>"></i></a>
 
-				<a href="<%- linkedin_proyecto %>" title="Linkedin" class="<%- linkedin_proyecto ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-18 <%- linkedin_proyecto ? 'linkedin' : '' %>" ></i></a>
+				<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-18 <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>
 				
 				<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
 			</li>
@@ -564,8 +556,8 @@
 				<button class="right edit-field-button"><i class="mdi mdi-pencil"></i></button>
 			</h5>
 			<p class="block-text-xmedium">
-				<% if(!_.isUndefined(descripcion_proyecto) && !_.isNull(descripcion_proyecto)) { %>
-					<%= descripcion_proyecto %>
+				<% if(!_.isUndefined(descripcion_entidad) && !_.isNull(descripcion_entidad)) { %>
+					<%= descripcion_entidad %>
 				<% }%>
 			</p>
 		</div>
@@ -580,7 +572,7 @@
 			<button class="edit-field-button right edit-field" data-edit-template="summary"><i class="mdi mdi-pencil"></i></button>
 		</h5>
 		<div class="content-summary-project  edit-field clearfix" data-edit-template="summary">
-			<p class="text-md"><%- resumen_proyecto %></p>
+			<p class="text-md"><%- biografia_usuario %></p>
 		</div>
 		<div class="field-editing">
 			{{-- Render template edit form--}}

@@ -489,7 +489,7 @@
 			<div class="row">
 				<p>{{ Lang::get('mentoring.request.view') }}
 					<% if( !_.isUndefined(type) && !_.isNull(type) ){ %>
-						<strong><%= nombre_proyecto %> </strong>
+						<strong><%= nombre_usuario %> </strong>
 					<% } %>
 				</p>
 				<% if( _.isUndefined(type) || _.isNull(type) ){ %>
@@ -954,12 +954,12 @@
 	{{-- section Buttons Privacy --}}
 	<script type="text/template" id="buttons-privacy-project-tpl">
 		<li>
-			<a class="action-state-drop text-mdi lighter-text" data-dropdown="drop-opts-privacy-<%- url_proyecto %>" aria-controls="drop-opts-privacy-<%- url_proyecto %>">
+			<a class="action-state-drop text-mdi lighter-text" data-dropdown="drop-opts-privacy-<%- url_entidad %>" aria-controls="drop-opts-privacy-<%- url_entidad %>">
 				<i class="<%- icono_privacidad_contenido %> mdi-21 icon-drop icon-left"></i>
 				<span><%- nombre_privacidad_contenido %></span>
 				<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
 			</a>
-			<ul id="drop-opts-privacy-<%- url_proyecto %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+			<ul id="drop-opts-privacy-<%- url_entidad %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 				@foreach( App\PrivacidadContenido::getPrivacyContent() as $privacy)
 					<li class="<%- codigo_privacidad_contenido == '{{ $privacy->codigo_privacidad_contenido }}' ? 'active' : '' %>" >
 						<li>
@@ -985,11 +985,11 @@
 				<li>
 					<div class="row">
 						<div class="small-12 columns">
-							<a class="button xmedium expand sky-blue radius btn-bold btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-review-<%- url_proyecto %>" aria-controls="drop-opts-review-<%- url_proyecto %>" data-options="is_hover:true;">Haces parte de este <%- nombre_categoria_clase_espacio %>
+							<a class="button xmedium expand sky-blue radius btn-bold btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-review-<%- url_entidad %>" aria-controls="drop-opts-review-<%- url_entidad %>" data-options="is_hover:true;">Haces parte de este <%- nombre_categoria_clase_espacio %>
 							</a>
 						</div>
 					</div>
-					<ul id="drop-opts-review-<%- url_proyecto %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+					<ul id="drop-opts-review-<%- url_entidad %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li>
 							<a href="#" class="cancel-request-group">Abandonar <%- nombre_categoria_clase_espacio %></a>
 						</li>

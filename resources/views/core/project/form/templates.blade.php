@@ -1,507 +1,6 @@
 {{-- Stages --}}
 {{--*/ $stages = App\EtapaProyecto::getStages(); /*--}}
 {{--*/ $privacy = App\PrivacidadContenido::getPrivaciesContent(); /*--}}
-<script type="text/template" id="stages-formproject-tpl">
-	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-stages')) !!}
-		<div class="row">
-			<div class="small-4 medium-6 columns">
-				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios</small>
-			</div>
-			<div class="small-4 medium-4 columns text-right">
-				<small class="text-info-form"Última actualización <span class="text-updated-at inst-color-invert"><%- updated_at || '' %></span></small>
-			</div>
-			<div class="small-4 medium-2 columns">
-				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-12 columns">
-				@if(isset($stages) && count($stages) > 0)
-					<label class="text-center">¿En qué etapa de desarrollo se encuentra?</label>
-					<ul class="small-block-grid-{{count($stages)}} list-stages-check text-center" data-equalizer="stages-equalizer">
-						@foreach ($stages as $stage)
-							<li>
-								<input type="radio" name="codigo_etapa_proyecto" id="stage-<%= codigo_clase_emprendimiento %>-{{$stage->codigo_etapa_proyecto}}" value="{{$stage->codigo_etapa_proyecto}}" <%= codigo_etapa_proyecto == {{$stage->codigo_etapa_proyecto}} ? 'checked' : '' %>>
-								<label for="stage-<%= codigo_clase_emprendimiento %>-{{$stage->codigo_etapa_proyecto}}" class="check-stage">
-									<div class="item-phase-project" data-equalizer-watch="stages-equalizer">
-										<div class="content-icon-phase">
-											<i class="icon {{{$stage->icono_etapa_proyecto}}}"></i>
-											<span class="title-phase">{{{ $stage->nombre_etapa_proyecto }}}</span>
-										</div>
-										<small class="description-phase">{{{ $stage->descripcionetapa_proyecto }}}</small>
-									</div>
-								</label>
-							</li>
-						@endforeach
-					</ul>
-				@endif
-			</div>
-		</div>
-
-		<div class="row save-section">
-			<div class="small-6 medium-7 columns">
-				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
-			</div>
-			<div class="small-6 medium-2 medium-offset-3 columns">
-				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
-			</div>
-		</div>
-	{!! Form::close() !!}
-</script>
-
-{{-- Bases --}}
-<script type="text/template" id="bases-formproject-tpl">
-	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-bases')) !!}
-		<div class="row">
-			<div class="small-4 medium-6 columns">
-				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
-			</div>
-			<div class="small-4 medium-4 columns text-right">
-				<small class="text-info-form">Última actualización <span class="text-updated-at inst-color-invert"><%- updated_at || '' %></span></small>
-			</div>
-			<div class="small-4 medium-2 columns">
-				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-6 columns">
-				<label for="nombre_proyecto">
-					<span class="required-star">*</span>
-					Nombre
-					<% if( _.isString(nombre_proyecto) && nombre_proyecto.length > 0 ){ %>
-						<i class="fa fa-check-square check-succes"></i>
-					<% }else{ %>
-						<span class="fa-stack fa-lg check-error"><i class="fa fa fa-square fa-stack-2x"></i><i class="fa fa-times fa-stack-1x fa-inverse"></i></span>
-					<% } %>
-				</label>
-				<small class="description-field-form">Usa un nombre llamativo, fácil de recordar.</small>
-				<input type="text" name="nombre_proyecto" value="<%- nombre_proyecto %>" placeholder="Nombre de tu proyecto" data-abide-validator="maxLength" data-maxlen="80" required>
-			</div>
-			<div class="small-6 columns">
-				<label for="codigo_categoria_proyecto">
-					<span class="required-star">*</span>
-					Categoría
-					<% if( codigo_categoria_proyecto > 0 ){ %>
-						<i class="fa fa-check-square check-succes"></i>
-					<% }else{ %>
-						<span class="fa-stack fa-lg check-error"><i class="fa fa fa-square fa-stack-2x"></i><i class="fa fa-times fa-stack-1x fa-inverse"></i></span>
-					<% } %>
-				</label>
-				<small class="description-field-form">Selecciona la categoría. Recuerda que más adelante podrás usar tags o palabras clave para clasificarlo.</small>
-				<select name="codigo_categoria_proyecto" class="chosen-select-nosearch" required data-placeholder="Seleccione una categoria">
-					<option value=""></option>
-					@foreach( App\CategoriaProyecto::getCategories() as $key => $value)
-						<option value="{{ $key }}" <%- codigo_categoria_proyecto == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
-					@endforeach
-				</select>
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-12 medium-6 columns">
-				<label for="resumen_proyecto">
-					<span class="required-star">*</span>
-					Resumen
-					<% if( _.isString(resumen_proyecto) && resumen_proyecto.length > 0 ){ %>
-						<i class="fa fa-check-square check-succes"></i>
-					<% }else{ %>
-						<span class="fa-stack fa-lg check-error"><i class="fa fa fa-square fa-stack-2x"></i><i class="fa fa-times fa-stack-1x fa-inverse"></i></span>
-					<% }%>
-				</label>
-				<small class="description-field-form">Este es una breve descripción de los aspectos más importantes.</small>
-				<textarea name="resumen_proyecto" rows="2" placeholder="Descripción" required data-abide-validator="maxWords" data-maxlen="200"><%- resumen_proyecto %></textarea>
-			</div>
-			<div class="small-12 medium-6 columns">
-				<label for="codigo_ciudad">
-					<span class="required-star">*</span>
-					Ciudad
-					<% if( codigo_ciudad > 0 ){ %>
-						<i class="fa fa-check-square check-succes"></i>
-					<% }else{ %>
-						<span class="fa-stack fa-lg check-error"><i class="fa fa fa-square fa-stack-2x"></i><i class="fa fa-times fa-stack-1x fa-inverse"></i></span>
-					<% } %>
-				</label>
-				<small class="description-field-form">Selecciona la ciudad.</small>
-				<select name="codigo_ciudad" class="chosen-select" required data-placeholder="Seleccione una ciudad">
-					<option value=""></option>
-					@foreach( App\Ciudad::getCitiesList() as $key => $value)
-						<option value="{{ $key }}" <%- codigo_ciudad == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
-					@endforeach
-				</select>
-
-			</div>
-		</div>
-		<% if(codigo_clase_emprendimiento == window._tp.getClassEntrepreneurship['company'] ) {%>
-			<div class="row">
-				<div class="small-6 columns">
-					<label for="nombre_proyecto">
-						<span class="required-star">*</span>
-						Nit
-						<% if( _.isString(identificacion_proyecto) && identificacion_proyecto.length > 0  ){ %>
-							<i class="fa fa-check-square check-succes"></i>
-						<% }else{ %>
-							<span class="fa-stack fa-lg check-error"><i class="fa fa fa-square fa-stack-2x"></i><i class="fa fa-times fa-stack-1x fa-inverse"></i></span>
-						<% } %>
-					</label>
-					<small class="description-field-form">Nit Empresa.</small>
-					<input type="text" name="identificacion_proyecto" value="<%- identificacion_proyecto %>" placeholder="Nit de tu empresa" required>
-				</div>
-			</div>
-		<% } %>
-		<div class="row save-section">
-			<div class="small-6 medium-7 columns">
-				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
-			</div>
-			<div class="small-6 medium-2 medium-offset-3 columns">
-				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
-			</div>
-		</div>
-	{!! Form::close() !!}
-</script>
-
-{{-- Additional --}}
-<script type="text/template" id="additional-formproject-tpl">
-	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-additional')) !!}
-		<div class="row">
-			<div class="small-4 medium-6 columns">
-				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
-			</div>
-			<div class="small-4 medium-4 columns text-right">
-				<small class="text-info-form">Última actualización <span class="text-updated-at inst-color-invert"><%- updated_at || '' %></span></small>
-			</div>
-			<div class="small-4 medium-2 columns">
-				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-12 medium-6 columns">
-				<label for="url_edit_proyecto">
-					Personaliza tu URL
-					<% if( _.isString(url_proyecto) && url_proyecto.length > 0 ){ %>
-						<i class="fa fa-check-square check-succes"></i>
-					<% }else{ %>
-						<span class="fa-stack fa-lg check-error"><i class="fa fa fa-square fa-stack-2x"></i><i class="fa fa-times fa-stack-1x fa-inverse"></i></span>
-					<% } %>
-				</label>
-				<small class="description-field-form">
-					La URL es la siguiente:
-					<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto', {'proyecto': url_proyecto})) %>" target="_blank" class="spacing-text">
-						<%- window.Misc.urlFull('proyecto/') %><span class="inst-color-invert"><%- url_proyecto %></span>
-					</a>
-					Puedes editarla para crear una que consideres de más fácil lectura o más acorde.
-				</small>
-				<div class="row">
-					<div class="small-7 columns">
-						<label class="info-description inline"><%- window.Misc.urlFull('proyecto/') %></label>
-					</div>
-					<div class="small-5 columns">
-						<input type="text" name="url_edit_proyecto" value="<%- url_proyecto %>" placeholder="Nueva URL" required pattern="alpha_num_dash">
-					</div>
-				</div>
-			</div>
-			<div class="small-12 medium-6 columns">
-				<label for="privacidad_proyecto">
-					<span class="required-star">*</span>
-					Privacidad
-					<% if( codigo_privacidad_contenido > 0 ){ %>
-						<i class="fa fa-check-square check-succes"></i>
-					<% }else{ %>
-						<span class="fa-stack fa-lg check-error"><i class="fa fa fa-square fa-stack-2x"></i><i class="fa fa-times fa-stack-1x fa-inverse"></i></span>
-					<% } %>
-				</label>
-				<small class="description-field-form">Puedes seleccionar la privacidad.</small>
-				<select name="codigo_privacidad_contenido" class="chosen-select-nosearch" required data-placeholder="Seleccione la privacidad.">
-					<option value=""></option>
-					@foreach( $privacy as $key => $value)
-						<option value="{{ $key }}" <%- codigo_privacidad_contenido == '{{ $key }}' ? 'selected' : ''%>>{{ $value }}</option>
-					@endforeach
-				</select>
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-6 medium-6 columns">
-				<label>
-					Redes sociales
-					<% if( (_.isString(facebook_proyecto) && facebook_proyecto.length > 0) && (_.isString(twitter_proyecto) && twitter_proyecto.length > 0) &&
-						(_.isString(linkedin_proyecto) && linkedin_proyecto.length > 0) ){ %>
-						<i class="fa fa-check-square check-succes"></i>
-					<% }else{ %>
-						<span class="fa-stack fa-lg check-error"><i class="fa fa fa-square fa-stack-2x"></i><i class="fa fa-times fa-stack-1x fa-inverse"></i></span>
-					<% } %>
-				</label>
-				<small class="description-field-form">Si usas redes sociales puedes introducirlas aquí.</small>
-				<div class="row">
-					<div class="small-1 columns">
-						<span class="prefix prefix-icon">
-							<i class="icon icon-fb-f-neg"></i>
-						</span>
-					</div>
-					<div class="small-11 columns">
-						<input type="text" name="facebook_proyecto" pattern="url" value="<%- facebook_proyecto %>" placeholder="Introduce una URL de Facebook">
-					</div>
-				</div>
-				<div class="row">
-					<div class="small-1 columns">
-						<span class="prefix prefix-icon">
-							<i class="icon icon-tw-bird-neg"></i>
-						</span>
-					</div>
-					<div class="small-11 columns">
-						<input type="text" name="twitter_proyecto" pattern="url" value="<%- twitter_proyecto %>" placeholder="Introduce una URL de Twitter">
-					</div>
-				</div>
-				<div class="row">
-					<div class="small-1 columns">
-						<span class="prefix prefix-icon">
-							<i class="icon icon-li-logo-neg"></i>
-						</span>
-					</div>
-					<div class="small-11 columns">
-						<input type="text" name="linkedin_proyecto" pattern="url" value="<%- linkedin_proyecto %>" placeholder="Introduce una URL de Linkendin">
-					</div>
-				</div>
-			</div>
-
-			<div class="small-6 medium-6 columns">
-				<label>
-					Sitio web
-					<% if( _.isString(pagina_web_proyecto) && pagina_web_proyecto.length > 0 ){ %>
-						<i class="fa fa-check-square check-succes"></i>
-					<% }else{ %>
-						<span class="fa-stack fa-lg check-error"><i class="fa fa fa-square fa-stack-2x"></i><i class="fa fa-times fa-stack-1x fa-inverse"></i></span>
-					<% } %>
-				</label>
-				<small class="description-field-form">Ingresa dirección web.
-					<br>
-					Ejemplo: http(s)://(www.)dominio.com.co
-				</small>
-				<div class="row">
-					<div class="small-11 columns">
-						<input type="text" name="pagina_web_proyecto" pattern="url" value="<%- pagina_web_proyecto %>" placeholder="Introduce una URL">
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<div class="row save-section">
-			<div class="small-6 medium-7 columns">
-				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
-			</div>
-			<div class="small-6 medium-2 medium-offset-3 columns">
-				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
-			</div>
-		</div>
-	{!! Form::close() !!}
-</script>
-
-{{-- Financing --}}
-<script type="text/template" id="financing-formproject-tpl">
-	<div class="coming-soon-box">
-		<span class="coming-soon-box">Próximamente</span>
-	</div>
-	{{--{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-financing')) !!}
-		<div class="row">
-			<div class="small-4 medium-6 columns">
-				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
-			</div>
-			<div class="small-4 medium-4 columns text-right">
-				<small class="text-info-form">Última actualización <span class="text-updated-at inst-color-invert"><%- updated_at || '' %></span></small>
-			</div>
-			<div class="small-4 medium-2 columns">
-				{{ Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) }}
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-12 columns">
-				<ul class="small-block-grid-2">
-					<li>
-						<div class="block-form-field text-center">
-							<input type="checkbox" class="checkfine" name="participa_convocatorias" id="participa_convocatorias" value="">
-							<label for="participa_convocatorias">¿Quieres participar en convocatorias?
-							</label>
-							<small class="description-field-form">Si es aprobado te enviaremos información sobre las convoca - torias a las que puedes aplicar.</small>
-						</div>
-					</li>
-					<li>
-						<div class="block-form-field text-center">
-							<input type="checkbox" class="checkfine" name="recibir_capital_inv" id="recibir_capital_inv" value="">
-							<label for="recibir_capital_inv">¿Te interesa recibir capital de inversionistas?
-							</label>
-							<small class="description-field-form">Te pediremos una información adicional y si tu proyecto es probado, lo compartiremos con inversionistas interesados.</small>
-						</div>
-					</li>
-				</ul>
-			</div>
-		</div>
-
-		<div class="row save-section">
-			<div class="small-6 medium-7 columns">
-				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
-			</div>
-			<div class="small-6 medium-2 medium-offset-3 columns">
-				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
-			</div>
-		</div>
-	{!! Form::close() !!}--}}
-</script>
-
-{{-- Business model --}}
-<script type="text/template" id="businessmodel-formproject-tpl">
-	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-project-businessmodel')) !!}
-		<div class="row">
-			<div class="small-4 medium-6 columns">
-				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
-			</div>
-			<div class="small-4 medium-4 columns text-right">
-				<small class="text-info-form">Última actualización <span class="text-updated-at inst-color-invert"><%- updated_at || '' %></span></small>
-			</div>
-			<div class="small-4 medium-2 columns">
-				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-6 columns">
-				<label for="codigo_modelo_negocio">
-					<span class="required-star">*</span>
-					Modelo de negocio
-					<span class="fa-stack fa-lg check-error">
-						<i class="fa fa fa-square fa-stack-2x"></i>
-						<i class="fa fa-times fa-stack-1x fa-inverse"></i>
-					</span>
-				</label>
-				<select name="codigo_modelo_negocio" id="chosen-business-model" class="chosen-select-nosearch" required data-placeholder="Seleccione un modelo de negocio">
-					<option value=""></option>
-					@foreach( App\ModeloNegocio::getBusinessModels() as $key => $value)
-						<option value="{{ $key }}">{{ $value }}</option>
-					@endforeach
-				</select>
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="small-12 columns">
-				<small class="description-field-form">En cada aspecto encontrarás una descripción. Recuerda que puedes incluir imágenes y vídeos para hacer esta descripción más llamativa.</small>
-				<div class="wrapper-tabs-form">
-					<!-- Render business model tabs -->
-
-				</div>
-			</div>
-		</div>
-
-		<div class="row save-section">
-			<div class="small-6 medium-7 columns">
-				<small class="text-info-form">Los campos marcados con &lowast; son obligatorios.</small>
-			</div>
-			<div class="small-6 medium-2 medium-offset-3 columns">
-				{!! Form::submit('Guardar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
-			</div>
-		</div>
-	{!! Form::close() !!}
-</script>
-
-<script type="text/template" id="businessmodel-form-tpl">
-	<% var flag = true, count = 1; %>
-	<div class="small-3 columns">
-		<ul class="tabs vertical tabs-form-tp" data-tab >
-
-			<% _.each(items, function (item) { %>
-				<li class="tab-title<%= flag ? ' active': ''%>">
-					<a href="#box-panel-<%- item.codigo_pregunta_modelo_negocio %>">
-						<i class="fa <%- _.isString(item.texto_respuesta_modelo_negocio) && item.texto_respuesta_modelo_negocio.length ? 'fa-check-square check-succes' : 'fa-square check-uncheck' %>"></i>
-						<%- count++ %>. <%- item.pregunta_modelo_negocio %>
-					</a>
-				</li>
-				<% flag = false; %>
-			<% })%>
-
-		</ul>
-	</div>
-
-	<div class="small-9 columns">
-		<div class="tabs-content tabs-content-form">
-
-			<% flag = true, count = 1; %>
-			<% _.each(items, function(item) { %>
-				<div class="content<%= flag ? ' active': ''%>" id="box-panel-<%- item.codigo_pregunta_modelo_negocio %>">
-					<div class="row">
-						<div class="small-12 columns">
-							<label for="respuesta_<%- item.codigo_pregunta_modelo_negocio %>"><%- item.pregunta_modelo_negocio %></label>
-							<small class="description-field-form"><%= item.descripcion_pregunta_modelo_negocio %></small>
-
-							<textarea name="respuesta_<%- item.codigo_pregunta_modelo_negocio %>" rows="4" data-abide-validator="maxWords" data-maxlen="200"><%- item.texto_respuesta_modelo_negocio %></textarea>
-						</div>
-					</div>
-				</div>
-				<% flag = false; %>
-			<% }); %>
-
-		</div>
-	</div>
-</script>
-
-<script type="text/template" id="qq-template-image">
-	<div class="qq-uploader-selector qq-uploader-project-img">
-
-		<!-- Section drop image -->
-	    <div class="qq-upload-drop-area-selector" qq-hide-dropzone>
-	        <span class="qq-upload-drop-area-text-selector"></span>
-	    </div>
-	    <small class="description-field-form text-left strip-bottom">Imagen (tamaño recomendado, ancho 770px largo 460px).</small>
-		<!-- Buttons -->
-	    <div class="row">
-	    	<div class="small-12 medium-6 columns buttons">
-		        <div class="qq-upload-button-selector button tiny expand inst-bgcolor inst-color">
-		            <div>Selecciona tu imagen</div>
-		        </div>
-	    	</div>
-	    </div>
-	    <!-- Progress bar -->
-	    <div class="qq-total-progress-bar-container-selector qq-total-progress-bar-container">
-	        <div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-total-progress-bar-selector qq-progress-bar qq-total-progress-bar"></div>
-	    </div>
-	    <ul class="qq-upload-list-selector" aria-live="polite" aria-relevant="additions removals">
-	    	<li></li>
-	    </ul>
-
-	    <dialog class="qq-alert-dialog-selector">
-	        <div class="qq-dialog-message-selector"></div>
-	        <div class="qq-dialog-buttons">
-	            <button class="qq-cancel-button-selector">Cerrar</button>
-	        </div>
-	    </dialog>
-
-	    <dialog class="qq-confirm-dialog-selector">
-	        <div class="qq-dialog-message-selector"></div>
-	        <div class="qq-dialog-buttons">
-	            <button class="qq-cancel-button-selector">No</button>
-	            <button class="qq-ok-button-selector">Si</button>
-	        </div>
-	    </dialog>
-
-	    <dialog class="qq-prompt-dialog-selector">
-	        <div class="qq-dialog-message-selector"></div>
-	        <input type="text">
-	        <div class="qq-dialog-buttons">
-	            <button class="qq-cancel-button-selector">Cancelar</button>
-	            <button class="qq-ok-button-selector">Continuar</button>
-	        </div>
-	    </dialog>
-	</div>
-</script>
-
-{{-- Projections --}}
-<script type="text/template" id="projections-formproject-tpl">
-	<div class="coming-soon-box">
-		<span class="coming-soon-box">Próximamente</span>
-	</div>
-</script>
-
 
 {{-- New Templates for project --}}
 
@@ -509,11 +8,11 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-name') ) !!}
 		<div class="row">
 			<div class="columns small-12">
-				<input type="text" name="nombre_proyecto" value="<%- nombre_proyecto %>" placeholder="Nombre" required>
+				<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" placeholder="Nombre" required>
 			</div>
 		</div>
 
-		<input type="hidden" id="tags_proyecto" name="tags_proyecto" class="edit-field-text" value="" placeholder="Nombre">
+		<input type="hidden" id="tags_usuario" name="tags_usuario" class="edit-field-text" value="" placeholder="Nombre">
 
 		<div class="row">
 			<div class="columns tablet-3 tablet-offset-9">
@@ -546,7 +45,7 @@
 			</div>
 		</div>
 
-		<input type="hidden" id="tags_proyecto" name="tags_proyecto" class="edit-field-text" value="" placeholder="Nombre">
+		<input type="hidden" id="tags_usuario" name="tags_usuario" class="edit-field-text" value="" placeholder="Nombre">
 
 		<div class="row">
 			<div class="columns tablet-3 tablet-offset-9">
@@ -560,7 +59,7 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-tags') ) !!}
 		<div class="row col-equal-height">
 			<div class="small-6 columns">
-				<input type="text" id="tags_proyecto" name="tags_proyecto" class="edit-field-text" value="" placeholder="Nombre">
+				<input type="text" id="tags_usuario" name="tags_usuario" class="edit-field-text" value="" placeholder="Nombre">
 			</div>
 		</div>
 
@@ -585,12 +84,12 @@
 						<div class="columns small-6">
 							<div class="video-content-preview flex-video widescreen vimeo">
 								<i class="icon icon-cam-video icon-placeholder"></i>
-								<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_proyecto,'embed') %>" scrolling="no" frameborder="0"></iframe>
+								<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0"></iframe>
 							</div>
 						</div>
 						<div class="columns small-6">
 							<small class="description-field-form text-left strip-bottom">Vídeo de Youtube</small>
-							<input type="text" name="video_proyecto" id="video-project-txt" placeholder="Introduce una URL de un vídeo en Youtube" value="<%- video_proyecto %>">
+							<input type="text" name="video_entidad" id="video-project-txt" placeholder="Introduce una URL de un vídeo en Youtube" value="<%- video_entidad %>">
 						</div>
 					</div>
 				</div>
@@ -614,7 +113,7 @@
 				</span>
 			</div>
 			<div class="small-10 columns">
-				<input type="text" name="twitter_proyecto" value="<%- twitter_proyecto %>" placeholder="https://twitter.com" pattern="url">
+				<input type="text" name="twitter_usuario" value="<%- twitter_usuario %>" placeholder="https://twitter.com" pattern="url">
 			</div>
 		</div>
 
@@ -625,7 +124,7 @@
 				</span>
 			</div>
 			<div class="small-10 columns">
-				<input type="text" name="facebook_proyecto" value="<%- facebook_proyecto %>" placeholder="https://www.facebook.com" pattern="url">
+				<input type="text" name="facebook_usuario" value="<%- facebook_usuario %>" placeholder="https://www.facebook.com" pattern="url">
 			</div>
 		</div>
 
@@ -636,7 +135,7 @@
 				</span>
 			</div>
 			<div class="small-10 columns">
-				<input type="text" name="linkedin_proyecto" value="<%- linkedin_proyecto %>" placeholder="https://linkedin.com" pattern="url">
+				<input type="text" name="linkedin_usuario" value="<%- linkedin_usuario %>" placeholder="https://linkedin.com" pattern="url">
 			</div>
 		</div>
 
@@ -736,7 +235,7 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-description') ) !!}
 		<div class="row col-equal-height">
 			<div class="small-11 columns">
-				<textarea name="descripcion_proyecto" rows="3" class="edit-field-text wysiwyg-single" required><%= descripcion_proyecto %></textarea>
+				<textarea name="descripcion_entidad" rows="3" class="edit-field-text wysiwyg-single" required><%= descripcion_entidad %></textarea>
 			</div>
 			<div class="small-1 columns">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
@@ -846,7 +345,7 @@
 
 <script type="text/template" id="edit-project-documents-form-tpl">
 
-	{!! Form::open(array('route' => 'adjunto.proyecto.index', 'data-abide' => '', 'id' => 'form-edit-project-documents')) !!}
+	{!! Form::open(array('route' => 'adjunto.usuario.index', 'data-abide' => '', 'id' => 'form-edit-project-documents')) !!}
 		<div class="row">
 			<div class="small-12 medium-9 medium-centered columns">
 				<p class="text-center">Archivos adjuntos</p>

@@ -41,12 +41,12 @@
 						<span class="md-plus__layer"></span>
 					</a>
 					<ul id="drop-opt-create" class="drop-opt-create" data-dropdown-content aria-hidden="true">
-						<li>
+						<!--<li>
 							<a href="#" class="create-project" data-reveal-id="modal-create-idea">
 								<label class="label radius">{{Lang::get('project.new.idea')}}</label>
 								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-lightbulb"></i></span>
 							</a>
-						</li>
+						</li>-->
 						<li>
 							<a href="#" class="create-project" data-reveal-id="modal-create-project">
 								<label class="label radius">{{Lang::get('project.new.project')}}</label>
@@ -115,10 +115,6 @@
 			@include('core.project.form.createcompany')
 			@include('core.project.form.creategroup')
 			@include('core.project.form.createidea')
-			@include('core.project.form.form')
-			@include('core.project.form.formidea')
-			@include('core.project.form.formgroup')
-			@include('core.project.form.formcompany')
 		@endif
 
 	</div>

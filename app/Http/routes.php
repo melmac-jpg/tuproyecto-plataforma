@@ -218,7 +218,7 @@ Route::group(['prefix' => 'proyecto'], function()
 {
 	Route::resource('discusion', 'DiscusionProyectoController', ['only' => ['index','store','destroy']]);
 	Route::resource('intereses', 'SectorInteresProyectoController', ['only' => ['index', 'update', 'destroy']]);
-	Route::resource('patrocinador', 'PatrocinadorProyectoController', ['only' => ['index', 'update', 'destroy']]);
+	Route::resource('patrocinador', 'PatrocinadorEntidadController', ['only' => ['index', 'update', 'destroy']]);
 
 	/*
 	| Prefix Mentor Emprendimiento
@@ -376,7 +376,7 @@ Route::resource('marketplace', 'ProductoController', ['only' => ['index','create
 Route::group(['prefix' => 'adjunto'], function()
 {
 	Route::resource('producto', 'AdjuntoProductoController', ['only' => ['index','update', 'destroy']]);
-	Route::resource('proyecto', 'AdjuntoProyectoController', ['only' => ['index', 'store', 'update', 'destroy']]);
+	Route::resource('usuario', 'AdjuntoUsuarioController', ['only' => ['index', 'store', 'update', 'destroy']]);
 });
 Route::resource('adjunto', 'AdjuntoController', ['only' => ['index']]);
 

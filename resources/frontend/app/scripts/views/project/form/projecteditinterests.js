@@ -18,7 +18,7 @@ app || (app = {});
             'submit #form-edit-project-interests': 'onEditForm'
         },
         parameters: {
-            codigo_proyecto: ''
+            codigo_usuario: ''
         },
 
         /**
@@ -62,7 +62,7 @@ app || (app = {});
         onEditForm: function (e) {
             e.preventDefault();
             var data = window.Misc.formToJson( this.$formEdit );
-            data.codigo_proyecto = this.parameters['codigo_proyecto'];
+            data.codigo_usuario = this.parameters['codigo_usuario'];
 
             if( _.isUndefined(this.collection.findWhere( {'codigo_sector_interes': parseInt(data['codigo_sector_interes']) } )) ){
 
@@ -83,7 +83,7 @@ app || (app = {});
 
             var view = new app.ProjectInterestItemView( {
                 model: interestModel,
-                parameters: { codigo_proyecto: this.parameters['codigo_proyecto'] }
+                parameters: { codigo_usuario: this.parameters['codigo_usuario'] }
             } );
             this.$wrapperData.append( view.render().el );
         },
