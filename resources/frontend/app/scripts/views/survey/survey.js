@@ -420,7 +420,7 @@ app || (app = {});
             var data = window.Misc.formToJson(e.target);
 
             // reach to the end
-            if( this.surveyQuestions.state.currentPage+1 == this.surveyQuestions.state.lastPage  ) data.ended = true;
+            if( this.surveyQuestions.state.currentPage == this.surveyQuestions.state.lastPage  ) data['ended'] = true;
 
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
 

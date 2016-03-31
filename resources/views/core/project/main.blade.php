@@ -2,6 +2,7 @@
 
 @section('project.content')
 	{{-- ------------------ Project Templates JS -------------------- --}}
+	{{-- projects filter menu  --}}
 	<script type="text/template" id="project-sidemenu-filter-tpl">
 		<a href="#" class="hide-fx-left-btn on">
 			<span class="title-side-nav text-sm">Filtrar Por...</span>
