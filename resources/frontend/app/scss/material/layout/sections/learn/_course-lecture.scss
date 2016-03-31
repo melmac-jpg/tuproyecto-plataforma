@@ -27,20 +27,28 @@
 
 			&.is-hide {
 				margin: {
-					right: rem-calc(-350);
+					right: rem-calc(-350) !important;
 				}
 			}
 
 			.hide-fx-right-btn {
 				position: absolute;
-				width: auto;
-				top: rem-calc(5);
+				width: rem-calc(40);
+				top: rem-calc(18);
+				left: auto;
 				right: 100%;
 				color: $white;
+				background-color: transparent;
+				text-align: center;
+				@include box-shadow(none);
 
 				.side-nav-arrow {
+					position: relative;
+					vertical-align: middle;
 					top: 0px;
 					font-size: rem-calc(30);
+					left: auto;
+					right: auto;
 				}
 			}
 
@@ -143,7 +151,7 @@
 				}
 			}
 		}
-		
+
 		// side discussions of course lecture
 		#wrapper-posts-discussion {
 			background-color: $white;

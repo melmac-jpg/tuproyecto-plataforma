@@ -122,9 +122,9 @@
 	}
 
 	/**
-	* ==========================
+	* ===========================
 	* Styles for calendar section
-	* ==========================
+	* ===========================
 	*/
 	#calendar-wrapper {
 
@@ -176,6 +176,19 @@
 		@extend %survey-main !optional;
 
 		#survey-content {
+
+		}
+	}
+
+	/**
+	* ==================
+	* Styles for entities
+	* ==================
+	*/
+	#project-wrapper {
+		@extend %entity-main !optional;
+
+		#project-content {
 
 		}
 	}

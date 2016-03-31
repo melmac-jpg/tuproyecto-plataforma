@@ -432,7 +432,7 @@ app || (app = {});
                     _this.surveyQuestions.fullCollection.set(resp.respuestas, {merge:true, add:false, remove:false});
 
                 // redirect to
-                if( _this.model.get('redirect_to').length && !_this.surveyQuestions.hasNextPage() ) {
+                if( _this.model.get('redirect_to') && !_this.surveyQuestions.hasNextPage() ) {
                     window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
                 }
 
