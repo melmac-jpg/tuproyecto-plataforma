@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use TuProyecto;
 
-use Auth;
+use Auth, URL;
 
 use App\Models;
 
@@ -67,7 +67,7 @@ class Encuesta extends Model {
 			case Encuesta::getClass('internal'):
 				// Internal
 				$object->paginacion_encuesta = $survey->paginacion_encuesta;
-				$object->redirect_to = $survey->redirect_encuesta;
+				$object->redirect_to = $survey->redirect_encuesta ?: URL::to('home');
 
 				$query = $survey->questions();
 				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');
@@ -95,12 +95,13 @@ class Encuesta extends Model {
 						$item->tipo_campo_pregunta = $question->tipo_campo_pregunta;
 						$item->opcional_pregunta_encuesta = $question->opcional_pregunta_encuesta;
 						$item->clase_pregunta_encuesta = $question->clase_pregunta_encuesta;
+						$item->codigo_grupo_pregunta_encuesta = $question->codigo_grupo_pregunta_encuesta;
+						
 						$item->subpregunta_pregunta = $question->subpregunta_pregunta;
-
 						$item->pregunta_padre = $question->pregunta_padre;
 						$item->codigo_opcion_encuesta = $question->codigo_opcion_encuesta;
 
-						// Options questions closed unique or mulplique answer
+						// Options questions closed, unique or mulplique answer
 						$options = [];
 						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple')])) {
 							// Choices closed questions
@@ -146,7 +147,11 @@ class Encuesta extends Model {
 						// Add item
 						$questions[] = $item;
 					}
+					// Add questions
 					$object->preguntas = $questions;
+
+					// Options questions closed unique or mulplique answer
+					$object->agrupaciones = $survey->groups()->select('codigo_grupo_pregunta_encuesta', 'nombre_grupo_pregunta_encuesta', 'desc_grupo_pregunta_encuesta')->get();
 				}
 			break;
 		}
@@ -154,12 +159,66 @@ class Encuesta extends Model {
 		return $object;
    	}
 
+	/**
+	 * Callback response resource to surveygizmo.
+	 */
+   	public function callback()
+   	{
+		// Check middleware requirements
+		$step = PasoIngresoInstitucion::query()
+			->where('codigo_institucion', RegistroSesion::getInstitution())
+			->where('codigo_estado', Estado::getState('active'))
+			->where('codigo_modulo', Modulo::getModule('surveys'))
+			->where('codigo_recurso_modulo', $this->codigo_encuesta)
+			->first();
+
+		// Check middleware requirements
+		if($step instanceof PasoIngresoInstitucion)
+		{
+			$response = PasoUsuario::query()
+				->where('codigo_institucion', $step->codigo_institucion)
+				->where('codigo_paso_ingreso', $step->codigo_paso_ingreso)
+				->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
+			if(!$response instanceof PasoUsuario) {
+
+				$response = new PasoUsuario();
+				$response->codigo_institucion = $step->codigo_institucion;
+				$response->codigo_paso_ingreso = $step->codigo_paso_ingreso;
+				$response->codigo_usuario = Auth::user()->codigo_usuario;
+				$response->fecha_paso_usuario = date('Y-m-d H:i:s');
+				$response->hora_paso_usuario = date('H:i:s');
+				$response->save();
+			}
+			// Remove cache Requirements Middleware
+			// Cache::forget( sprintf('_%s_%s_%s', 'requirements_middleware', $response->codigo_institucion, $response->codigo_usuario) );
+		}
+
+		// Set complete user survey
+		$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)
+			->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
+		if($userSurvey instanceof UsuarioEncuesta) {
+			UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
+		}else{
+			$userSurvey = new UsuarioEncuesta;
+			$userSurvey->codigo_encuesta = $this->codigo_encuesta;
+			$userSurvey->codigo_usuario = Auth::user()->codigo_usuario;
+			$userSurvey->codigo_estado = Estado::getState('complete');
+			$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
+			$userSurvey->hora_usuario_encuesta = date('H:i:s');
+			$userSurvey->save();
+		}
+   	}
+
    	/**
 	 * Defining Relations
 	*/
-
     public function questions()
     {
         return $this->hasMany('App\PreguntaEncuesta','codigo_encuesta','codigo_encuesta');
+    }
+
+    public function groups()
+    {
+        return $this->hasMany('App\GrupoPreguntaEncuesta','codigo_encuesta','codigo_encuesta');
     }
 }
