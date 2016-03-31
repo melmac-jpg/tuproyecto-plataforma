@@ -59,38 +59,30 @@ class RegistroSesion extends Model {
 
 	public static function entrySteps()
 	{
-		// $cache = sprintf('_%s_%s_%s', 'requirements_middleware', RegistroSesion::getInstitution(), Auth::user()->codigo_usuario);
-  //       if (Cache::has($cache)) {
-  //           return Cache::get($cache);    
-  //       }
+        $query = PasoIngresoInstitucion::query();
+        $query->select("paso_ingreso_institucion.*");
+        // Paso usuario
+        $query->leftJoin('core.paso_usuario', function($join) {
+            $join->on('paso_ingreso_institucion.codigo_paso_ingreso', '=', 'paso_usuario.codigo_paso_ingreso')
+                ->on('paso_ingreso_institucion.codigo_institucion', '=', 'paso_usuario.codigo_institucion')
+                ->where('paso_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario);
+        });
+        // Rol institucion
+        $query->join('core.rol_institucion', function($join) {
+            $join->on('paso_ingreso_institucion.codigo_institucion', '=', 'rol_institucion.codigo_institucion')
+                ->on('paso_ingreso_institucion.codigo_rol', '=', 'rol_institucion.codigo_rol');        
+     	});
+        // Usuario institucion
+        $query->join('core.usuario_institucion', function($join) {
+            $join->on('paso_ingreso_institucion.codigo_institucion', '=', 'usuario_institucion.codigo_institucion')
+                ->where('usuario_institucion.codigo_usuario', '=', Auth::user()->codigo_usuario);
+     	});
+        $query->where('paso_ingreso_institucion.codigo_institucion', RegistroSesion::getInstitution());
+        $query->where('paso_ingreso_institucion.codigo_estado', Estado::getState('active'));
+        $query->whereNull('paso_usuario.fecha_paso_usuario');
 
-  //       return Cache::rememberForever($cache, function() {
-
-	        $query = PasoIngresoInstitucion::query();
-	        $query->select("paso_ingreso_institucion.*");
-	        // Paso usuario
-	        $query->leftJoin('core.paso_usuario', function($join) {
-	            $join->on('paso_ingreso_institucion.codigo_paso_ingreso', '=', 'paso_usuario.codigo_paso_ingreso')
-	                ->on('paso_ingreso_institucion.codigo_institucion', '=', 'paso_usuario.codigo_institucion')
-	                ->where('paso_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario);
-	        });
-	        // Rol institucion
-	        $query->join('core.rol_institucion', function($join) {
-	            $join->on('paso_ingreso_institucion.codigo_institucion', '=', 'rol_institucion.codigo_institucion')
-	                ->on('paso_ingreso_institucion.codigo_rol', '=', 'rol_institucion.codigo_rol');        
-	     	});
-	        // Usuario institucion
-	        $query->join('core.usuario_institucion', function($join) {
-	            $join->on('paso_ingreso_institucion.codigo_institucion', '=', 'usuario_institucion.codigo_institucion')
-	                ->where('usuario_institucion.codigo_usuario', '=', Auth::user()->codigo_usuario);
-	     	});
-	        $query->where('paso_ingreso_institucion.codigo_institucion', RegistroSesion::getInstitution());
-	        $query->where('paso_ingreso_institucion.codigo_estado', Estado::getState('active'));
-	        $query->whereNull('paso_usuario.fecha_paso_usuario');
-
-			$query->whereRaw("rol_to_array(usuario_institucion.rol_usuario_institucion)::integer[] @> ARRAY[paso_ingreso_institucion.codigo_rol]::integer[] = true");
-			return $query->get();
-        // });
+		$query->whereRaw("rol_to_array(usuario_institucion.rol_usuario_institucion)::integer[] @> ARRAY[paso_ingreso_institucion.codigo_rol]::integer[] = true");
+		return $query->get();
 	}
 
 	public static function getInstitution() {
