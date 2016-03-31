@@ -5,7 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Contracts\Auth\Guard;
 
-use App\Modulo, App\RegistroSesion;
+use App\Modulo, App\RegistroSesion, App\Encuesta;
 
 class Requirements
 {
@@ -53,7 +53,8 @@ class Requirements
                 foreach ($requirements as $requirement) {
                     switch ($requirement->codigo_modulo) {
                         case Modulo::getModule('surveys'):
-                            return redirect()->route('step.encuesta.show', ['encuesta' => sprintf('survey-%s', $requirement->codigo_recurso_modulo)]);
+                            $surveys = Encuesta::findOrFail($requirement->codigo_recurso_modulo);
+                            return redirect()->route('step.encuesta.show', ['encuesta' => $surveys->url_encuesta]);
                         break;
                     }
                 }
