@@ -139,7 +139,7 @@
 						<h5 class="dark-text bold-header is-hovered">
 							<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" class="dark-text is-hovered"><%- nombre_proyecto %></a>
 						</h5>
-						<p class="description-project-item text-md light-text"><%- window.Misc.maxLen(resumen_proyecto, 450) %></p>
+						<p class="description-project-item text-md gray-base-text"><%- window.Misc.maxLen(resumen_proyecto, 450) %></p>
 						<div class="bottom-item-list">
 							<ul class="inline-list-grid align-center">
 								<li>

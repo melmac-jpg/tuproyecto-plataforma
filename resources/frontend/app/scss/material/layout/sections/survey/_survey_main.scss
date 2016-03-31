@@ -4,23 +4,24 @@
 
 	#content-form-survey {
 
+		// styles for detail questions
 		.content-detail-survey {
 
-			padding: {
-				left: rem-calc(25);
-				right: rem-calc(25);
-				bottom: rem-calc(25);
-			}
+			padding: 0;
 
 			.title-panel {
+				position: relative;
 				background-color: $gray-base;
+				margin: 0;
 			}
 
-			p {
+			.description-survey {
+				padding: rem-calc(25);
 				line-height: 1.7;
 			}
 		}
 
+		// styles for content questions
 		#content-asked-questions {
 
 			.item-question-survey {
@@ -29,16 +30,35 @@
 				}
 
 				.title-question-survey {
+					margin: {
+						bottom: rem-calc(10);
+					}
+					font: {
+						size: rem-calc(15);
+					}
+					color: $gray-dark;
+
 					p {
 						font: {
-							size: rem-calc(15);
+							size: inherit;
 						}
-						color: $gray-base;
+						color: inherit;
 					}
 				}
 
 				.list-checked-survey {
 
+				}
+			}
+
+			// Styles for form
+			input[type="radio"], input[type="checkbox"] {
+
+				&.filter-check, &.filter-radio {
+
+					& + label {
+						width: 100%;
+					}
 				}
 			}
 		}

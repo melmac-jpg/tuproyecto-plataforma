@@ -21,7 +21,8 @@ app || (app = {});
             'fecha_encuesta': '',
             'reference_encuesta': '',
             'redirect_to': '',
-            'preguntas': []
+            'preguntas': [],
+            'agrupaciones': []
         },
 
         /**
