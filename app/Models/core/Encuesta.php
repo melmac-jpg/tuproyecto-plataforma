@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use TuProyecto;
 
-use Auth;
+use Auth, URL;
 
 use App\Models;
 
@@ -67,7 +67,7 @@ class Encuesta extends Model {
 			case Encuesta::getClass('internal'):
 				// Internal
 				$object->paginacion_encuesta = $survey->paginacion_encuesta;
-				$object->redirect_to = $survey->redirect_encuesta;
+				$object->redirect_to = $survey->redirect_encuesta ?: URL::to('home');
 
 				$query = $survey->questions();
 				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');
@@ -95,12 +95,13 @@ class Encuesta extends Model {
 						$item->tipo_campo_pregunta = $question->tipo_campo_pregunta;
 						$item->opcional_pregunta_encuesta = $question->opcional_pregunta_encuesta;
 						$item->clase_pregunta_encuesta = $question->clase_pregunta_encuesta;
+						$item->codigo_grupo_pregunta_encuesta = $question->codigo_grupo_pregunta_encuesta;
+						
 						$item->subpregunta_pregunta = $question->subpregunta_pregunta;
-
 						$item->pregunta_padre = $question->pregunta_padre;
 						$item->codigo_opcion_encuesta = $question->codigo_opcion_encuesta;
 
-						// Options questions closed unique or mulplique answer
+						// Options questions closed, unique or mulplique answer
 						$options = [];
 						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple')])) {
 							// Choices closed questions
@@ -146,7 +147,11 @@ class Encuesta extends Model {
 						// Add item
 						$questions[] = $item;
 					}
+					// Add questions
 					$object->preguntas = $questions;
+
+					// Options questions closed unique or mulplique answer
+					$object->agrupaciones = $survey->groups()->select('codigo_grupo_pregunta_encuesta', 'nombre_grupo_pregunta_encuesta', 'desc_grupo_pregunta_encuesta')->get();
 				}
 			break;
 		}
@@ -210,5 +215,10 @@ class Encuesta extends Model {
     public function questions()
     {
         return $this->hasMany('App\PreguntaEncuesta','codigo_encuesta','codigo_encuesta');
+    }
+
+    public function groups()
+    {
+        return $this->hasMany('App\GrupoPreguntaEncuesta','codigo_encuesta','codigo_encuesta');
     }
 }
