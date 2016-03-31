@@ -2,6 +2,7 @@
 
 @section('project.content')
 	{{-- ------------------ Project Templates JS -------------------- --}}
+	{{-- projects filter menu  --}}
 	<script type="text/template" id="project-sidemenu-filter-tpl">
 		<a href="#" class="hide-fx-left-btn on">
 			<span class="title-side-nav text-sm">Filtrar Por...</span>
@@ -55,7 +56,6 @@
 			</ul>
 		{!! Form::close() !!}
 	</script>
-
 
 	{{-- Section Projects --}}
 	<script type="text/template" id="project-list-tpl">
@@ -168,7 +168,7 @@
 	<script type="text/template" id="project-detail-tpl">
 
 	{{-- header project --}}
-	<div class="panel-info with-title">		
+	<div class="panel-info with-title">
 		<div id="profile-header-content" class="<%- owner ? '' : '' %>">
 			<div class="row">
 				<div class="small-12 columns">
@@ -550,7 +550,7 @@
 				<a href="<%- facebook_proyecto %>" title="Facebook" class="<%- facebook_proyecto ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-18 <%- facebook_proyecto ? 'facebook' : '' %>"></i></a>
 
 				<a href="<%- linkedin_proyecto %>" title="Linkedin" class="<%- linkedin_proyecto ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-18 <%- linkedin_proyecto ? 'linkedin' : '' %>" ></i></a>
-				
+
 				<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
 			</li>
 		</ul>

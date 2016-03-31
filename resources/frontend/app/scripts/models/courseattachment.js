@@ -20,7 +20,25 @@ app || (app = {});
         	'codigo_curso': '',
             'codigo_estado': 0,
             'direccion_adjunto': '',
-            'nombre_adjunto': ''
+            'nombre_adjunto': '',
+            'srcparams': ''
+        },
+
+        /**
+        * Constructor Method
+        */
+        initialize: function(attrs, opts){
+
+        },
+
+        /**
+        * change state of review attached
+        */
+        changeStateReview: function () {
+            this.save({
+                '_token': $('meta[name="csrf-token"]').attr('content'),
+                'srcparams': this.get('srcparams')
+            }, {patch: true});
         }
     });
 

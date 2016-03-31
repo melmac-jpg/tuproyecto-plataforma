@@ -56,15 +56,14 @@ class Encuesta extends Model {
 		$object->url_encuesta = $survey->url_encuesta;
 		$object->nombre_encuesta = $survey->nombre_encuesta;
 		$object->descripcion_encuesta = $survey->descripcion_encuesta;
+		$object->clase_encuesta = $survey->clase_encuesta;
 
 		switch ($survey->clase_encuesta) {
 			case Encuesta::getClass('surveygizmo'):
 				// Surveygizmo
-				$object->codigo_surveygizmo = $survey->codigo_surveygizmo;
-				$object->name_surveygizmo = $survey->name_surveygizmo;
-				$object->keyname_surveygizmo = $survey->keyname_surveygizmo;
+				$object->url_surveygizmo = sprintf('www.surveygizmo.com/s3/%s/%s?%s=%s', $survey->codigo_surveygizmo, $survey->name_surveygizmo, $survey->keyname_surveygizmo, Auth::user()->codigo_usuario);
 			break;
-			
+
 			case Encuesta::getClass('internal'):
 				// Internal
 				$object->paginacion_encuesta = $survey->paginacion_encuesta;
@@ -74,7 +73,7 @@ class Encuesta extends Model {
 				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
 				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc');
-				$arQuestions = $query->get();	
+				$arQuestions = $query->get();
 
 				if($arQuestions->count() > 0) {
 
@@ -85,9 +84,9 @@ class Encuesta extends Model {
 					$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
 					$query->where('respuesta_encuesta.codigo_usuario', Auth::user()->codigo_usuario);
 					$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
-					$arAnswers = $query->get();	
+					$arAnswers = $query->get();
 
-					$questions = [];	
+					$questions = [];
 					foreach ($arQuestions as $question) {
 						$item = new \stdClass();
 						$item->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
@@ -106,7 +105,7 @@ class Encuesta extends Model {
 						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple')])) {
 							// Choices closed questions
 							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
-							if($arChoices->count() > 0) {				
+							if($arChoices->count() > 0) {
 								foreach ($arChoices as $choice) {
 									$choiceItem = new \stdClass();
 									$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
@@ -127,7 +126,7 @@ class Encuesta extends Model {
 
 							case PreguntaEncuesta::getType('single'):
 								$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
-								$item->respuesta = $filter['codigo_opcion_encuesta'];	
+								$item->respuesta = $filter['codigo_opcion_encuesta'];
 							break;
 
 							case PreguntaEncuesta::getType('multiple'):
@@ -138,7 +137,7 @@ class Encuesta extends Model {
 								}
 								$item->respuesta = $answers;
 							break;
-							
+
 							default:
 								$item->respuesta = [];
 							break;
@@ -147,7 +146,7 @@ class Encuesta extends Model {
 						// Add item
 						$questions[] = $item;
 					}
-					$object->preguntas = $questions;				
+					$object->preguntas = $questions;
 				}
 			break;
 		}
@@ -155,10 +154,59 @@ class Encuesta extends Model {
 		return $object;
    	}
 
+	/**
+	 * Callback response resource to surveygizmo.
+	 */
+   	public function callback()
+   	{
+		// Check middleware requirements
+		$step = PasoIngresoInstitucion::query()
+			->where('codigo_institucion', RegistroSesion::getInstitution())
+			->where('codigo_estado', Estado::getState('active'))
+			->where('codigo_modulo', Modulo::getModule('surveys'))
+			->where('codigo_recurso_modulo', $this->codigo_encuesta)
+			->first();
+
+		// Check middleware requirements
+		if($step instanceof PasoIngresoInstitucion)
+		{
+			$response = PasoUsuario::query()
+				->where('codigo_institucion', $step->codigo_institucion)
+				->where('codigo_paso_ingreso', $step->codigo_paso_ingreso)
+				->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
+			if(!$response instanceof PasoUsuario) {
+
+				$response = new PasoUsuario();
+				$response->codigo_institucion = $step->codigo_institucion;
+				$response->codigo_paso_ingreso = $step->codigo_paso_ingreso;
+				$response->codigo_usuario = Auth::user()->codigo_usuario;
+				$response->fecha_paso_usuario = date('Y-m-d H:i:s');
+				$response->hora_paso_usuario = date('H:i:s');
+				$response->save();
+			}
+			// Remove cache Requirements Middleware
+			// Cache::forget( sprintf('_%s_%s_%s', 'requirements_middleware', $response->codigo_institucion, $response->codigo_usuario) );
+		}
+
+		// Set complete user survey
+		$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)
+			->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
+		if($userSurvey instanceof UsuarioEncuesta) {
+			UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
+		}else{
+			$userSurvey = new UsuarioEncuesta;
+			$userSurvey->codigo_encuesta = $this->codigo_encuesta;
+			$userSurvey->codigo_usuario = Auth::user()->codigo_usuario;
+			$userSurvey->codigo_estado = Estado::getState('complete');
+			$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
+			$userSurvey->hora_usuario_encuesta = date('H:i:s');
+			$userSurvey->save();
+		}
+   	}
+
    	/**
 	 * Defining Relations
 	*/
-
     public function questions()
     {
         return $this->hasMany('App\PreguntaEncuesta','codigo_encuesta','codigo_encuesta');
