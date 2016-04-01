@@ -6,8 +6,10 @@
 .wrapper-side-nav {
 	position: relative;
 	width: rem-calc(240);
+	height: 100%;
 	min-height: rem-calc(335);
 	background-color: $white;
+	@include box-shadow($box-shadow-item);
 
 	.title-side-nav {
 		display: inline-block;
@@ -19,10 +21,24 @@
 		padding: rem-calc(14);
 		color: $base;
 	}
+
+	.hide-fx-left-btn {
+		@include border-radius( 0px $global-radius 0px 0px );
+	}
+	.hide-fx-right-btn {
+		@include border-radius( $global-radius 0px 0px 0px );
+	}
+}
+
+.content-filters-sidemenu {
+	position: relative;
+	height: 100%;
+	overflow-y: auto;
 }
 
 .side-nav-slide {
 	@include side-nav;
+	height: 100%;
 
 	> li {
 		&.active {

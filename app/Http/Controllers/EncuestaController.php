@@ -71,7 +71,7 @@ class EncuestaController extends Controller
 		if ($request->ajax()) {
 			return response()->json(Encuesta::buildSurvey($survey));
 		}
-
+		// Case surveygizmo
 		$url_survey = sprintf('www.surveygizmo.com/s3/%s/%s?%s=%s', $survey->codigo_surveygizmo, $survey->name_surveygizmo, $survey->keyname_surveygizmo, Auth::user()->codigo_usuario);
 
 		return view('core.survey.main', ['url_survey' => $url_survey, 'survey' => $survey]);
@@ -97,7 +97,7 @@ class EncuestaController extends Controller
 	 */
 	public function update(Request $request, $id)
 	{
-		// if ($request->ajax()) {
+		if ($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_encuesta) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_encuesta || !is_numeric($codigo_encuesta)) {
@@ -218,7 +218,7 @@ class EncuestaController extends Controller
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 			}
-		// }
+		}
 		abort(404);
 	}
 
@@ -263,7 +263,7 @@ class EncuestaController extends Controller
 				DB::rollback();
 				Log::error($e->getMessage());
 			}
-			
+
 			return redirect()->route('home');
 		}
 		abort(403);

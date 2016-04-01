@@ -184,7 +184,9 @@
 	// survey
 	@import "material/layout/sections/survey/survey_main";
 	// entities
-	@import "material/layout/sections/entity/entity-main";
+	@import "material/layout/sections/entities/entities-main";
+	@import "material/layout/sections/entities/entities-browse";
+	@import "material/layout/sections/entities/entities-detail";
 
 	@import "material/layout/header";
 	@import "material/layout/main";

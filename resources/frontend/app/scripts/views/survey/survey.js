@@ -12,6 +12,7 @@ app || (app = {});
     app.SurveyView = Backbone.View.extend({
         el: '#survey-content',
         template: _.template( ($('#wrapper-main-survey-tpl').html() || '') ),
+        templateGrouping: _.template( ($('#survey-wrapper-questions-tpl').html() || '') ),
         events: {
             // 'click .page-next-survey': 'onNextPage',
             'click .page-prev-survey': 'onPrevPage',
@@ -188,7 +189,9 @@ app || (app = {});
             if( opts.onRemove )
                 return
 
-            var renderQuestion = '';
+            var renderQuestion = '',
+                wrapperQuestion = {},
+                htmlWrap = '';
 
             switch( questionModel.get('tipo_pregunta_encuesta') ) {
                 case window._tp.typeQuestionSurvey['open']: renderQuestion = 'templateOpenQuestion'; break;
@@ -199,19 +202,36 @@ app || (app = {});
 
             var view = new app.SurveyQuestionView({
                 model: questionModel,
-                className: 'panel-item item-question-survey wrapper-multiple-answer wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
+                className: 'panel-item item-question-survey wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
                 parameters: {
                     renderTemplate: renderQuestion
                 }
             });
 
-            // $( '<div class="panel-questions-survey"></div>' ).wrapInner(
-
             if( _.isNumber(opts.index) && (this.surveyQuestions.at(opts.index - 1) instanceof Backbone.Model) ) {
 
                 this.surveyQuestions.at(opts.index - 1).trigger('addAfter', view.render().el);
             }else {
-                this.$contentQuestions.append( view.render().el );
+
+                wrapperQuestion = _.findWhere( this.model.get('agrupaciones') , {codigo_grupo_pregunta_encuesta: questionModel.get('codigo_grupo_pregunta_encuesta')} );
+
+                // add question on wrapper or not
+                if( wrapperQuestion ) {
+
+
+                    if( $('#grouping-survey-'+ wrapperQuestion['codigo_grupo_pregunta_encuesta']).length ) {
+
+                        htmlWrap = $('#grouping-survey-'+ wrapperQuestion['codigo_grupo_pregunta_encuesta']);
+                        htmlWrap.append( view.render().el );
+                    }else {
+
+                        htmlWrap = this.templateGrouping(wrapperQuestion);
+                        this.$contentQuestions.append( $(htmlWrap).append(view.render().el) );
+                    }
+
+                }else {
+                    this.$contentQuestions.append( view.render().el );
+                }
             }
 
             this.ready();
@@ -274,7 +294,7 @@ app || (app = {});
 
             var view = new app.SurveyQuestionView({
                 model: question,
-                className: 'panel-item item-question-survey wrapper-multiple-answer wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
+                className: 'panel-item item-question-survey wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
                 parameters: {
                     renderTemplate: renderQuestion
                 }

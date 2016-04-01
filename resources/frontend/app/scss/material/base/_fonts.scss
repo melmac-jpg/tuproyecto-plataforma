@@ -405,6 +405,12 @@
 		}
 	}
 
+	&.heavy-header {
+		font: {
+			weight: 800;
+		}
+	}
+
 	&.purple-blue {
 		color: $purple-blue;
 		> * {
