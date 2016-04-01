@@ -172,22 +172,25 @@ form {
 			@include opacity(0);
 
 			& + label {
-				display: inline-block;
+				display: table;
 				padding: rem-calc(5 20);
 				cursor: pointer;
 				margin: 0;
-				color: $gray-light;
+				color: $gray-base;
 				font: {
 					size: rem-calc(15);
-					weight: 500;
+					weight: 300;
 				}
 
 				&:before {
 					content: '';
-					vertical-align: text-bottom;
+					display: table-cell;
+					width: 1%;
+					vertical-align: top;
 					@extend %font-mdi;
-					margin-right: rem-calc(5);
+					padding-right: rem-calc(5);
 					font-size: rem-calc(18);
+					line-height: 1.3;
 				}
 			}
 
