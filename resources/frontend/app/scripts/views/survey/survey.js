@@ -202,7 +202,7 @@ app || (app = {});
 
             var view = new app.SurveyQuestionView({
                 model: questionModel,
-                className: 'panel-item item-question-survey wrapper-multiple-answer wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
+                className: 'panel-item item-question-survey wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
                 parameters: {
                     renderTemplate: renderQuestion
                 }
@@ -294,7 +294,7 @@ app || (app = {});
 
             var view = new app.SurveyQuestionView({
                 model: question,
-                className: 'panel-item item-question-survey wrapper-multiple-answer wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
+                className: 'panel-item item-question-survey wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
                 parameters: {
                     renderTemplate: renderQuestion
                 }

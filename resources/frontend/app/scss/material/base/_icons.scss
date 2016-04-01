@@ -10,6 +10,12 @@
 }
 
 // Rules for sizing the icon.
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-12,
+	.#{$icon-css-prefix}.#{$icon-css-prefix}-12 { font-size: rem-calc(12) !important; }
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-14,
+	.#{$icon-css-prefix}.#{$icon-css-prefix}-14 { font-size: rem-calc(14) !important; }
+.#{$mdi-css-prefix}.#{$mdi-css-prefix}-16,
+	.#{$icon-css-prefix}.#{$icon-css-prefix}-16 { font-size: rem-calc(16) !important; }
 .#{$mdi-css-prefix}.#{$mdi-css-prefix}-18,
 	.#{$icon-css-prefix}.#{$icon-css-prefix}-18 { font-size: rem-calc(18) !important; }
 .#{$mdi-css-prefix}.#{$mdi-css-prefix}-21,
