@@ -6,7 +6,6 @@
 
 		// styles for detail questions
 		.content-detail-survey {
-
 			padding: 0;
 
 			.title-panel {
@@ -16,6 +15,7 @@
 			}
 
 			.description-survey {
+				background-color: $color-main-wrap-alt;
 				padding: rem-calc(25);
 				line-height: 1.7;
 			}
@@ -24,17 +24,73 @@
 		// styles for content questions
 		#content-asked-questions {
 
+			.grouping-survey-questions {
+				background-color: $color-main-wrap-alt;
+				padding: 0;
+
+				.title-panel {
+					position: relative;
+					padding: rem-calc(25 25 30);
+					margin: 0;
+					border-bottom: 1px solid $hr-border-color;
+					line-height: $paragraph-line-height;
+
+					#{headers(all)} {
+						margin: {
+							top: 0;
+						}
+					}
+
+					p {
+						margin: 0;
+					}
+				}
+
+				.item-question-survey {
+					margin: 0px;
+					border: none;
+					padding: {
+						left: rem-calc(40);
+						right: rem-calc(40);
+					}
+					@include box-shadow(none);
+
+					&:hover {
+						border: none;
+						background-color: $white;
+						@include box-shadow(none);
+					}
+
+					.list-checked-survey {
+						> li {
+							.option-check-survey {
+								+ label {
+									padding: {
+										left: 0;
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+
 			.item-question-survey {
-				padding: {
-					top: rem-calc(25);
+				background-color: $color-main-wrap-alt;
+				padding: rem-calc(25 25 25 40);
+
+				&:hover {
+					background-color: $white;
 				}
 
 				.title-question-survey {
+					position: relative;
 					margin: {
 						bottom: rem-calc(10);
 					}
 					font: {
-						size: rem-calc(15);
+						size: rem-calc(16);
+						weight: $font-weight-normal;
 					}
 					color: $gray-dark;
 
@@ -44,10 +100,33 @@
 						}
 						color: inherit;
 					}
+
+					.pos-question-survey {
+						position: absolute;
+						top: 0px;
+						left: auto;
+						right: 100%;
+						margin: {
+							right: rem-calc(5);
+						}
+						font: {
+							size: inherit;
+							weight: $font-weight-bold;
+						}
+						color: $black;
+					}
 				}
 
 				.list-checked-survey {
-
+					> li {
+						.option-check-survey {
+							+ label {
+								padding: {
+									left: 0;
+								}
+							}
+						}
+					}
 				}
 			}
 
