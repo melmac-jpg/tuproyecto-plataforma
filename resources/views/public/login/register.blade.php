@@ -12,11 +12,11 @@
 
 			<div id="register-content" class="inner-signin panel-info">
 
-				{{-- @if($institution->privacidad_institucion) --}}
+				@if($institution->privacidad_institucion)
 					{{-- Private institution --}}
-					{{-- Hola muundo provado --}}
+					Hola muundo provado
 
-				{{-- @else --}}
+				@else
 					{{-- Public institution --}}
 					<div class="row">
 						<div class="mobile-12 tablet-11 tablet-centered columns">
@@ -197,7 +197,7 @@
 							</div>
 						</div>
 					</div>
-				{{-- @endif --}}
+				@endif
 			</div>
 		</div>
 	</div>
