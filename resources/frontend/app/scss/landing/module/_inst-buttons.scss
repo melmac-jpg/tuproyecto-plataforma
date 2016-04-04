@@ -1,0 +1,15 @@
+
+button, .button {
+
+	&.button-inst-primary {
+		background-color: $primary-bg-color;
+		color: $white;
+		&:hover {
+			background-color : scale-color($primary-bg-color, $lightness: 15% );
+		}
+	}
+	&.button-inst-secondary {
+		background-color: $secondary-bg-color;
+		color: $white;
+	}
+}

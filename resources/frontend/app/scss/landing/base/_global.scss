@@ -1,0 +1,22 @@
+	/**
+	* =========================
+	* General styles
+	* =========================
+	*/
+
+	// Paddings
+
+	.block-vpadding-top {
+		padding-top: rem-calc(60);
+	}
+	.block-vpadding-bottom {
+		padding-bottom: rem-calc(60);
+	}
+	.block-vpadding-both {
+		@extend .block-vpadding-top;
+		@extend .block-vpadding-bottom;
+	}
+
+
+
+
