@@ -18,7 +18,7 @@ class AuthController extends Controller {
      */
     public function __construct()
     {
-        $this->middleware('guest', ['except' => ['logOut', 'userPending', 'userProfile', 'IdentitySwitch']]);
+        $this->middleware('guest', ['except' => ['logOut', 'userProfile', 'IdentitySwitch']]);
     }
 
 	/*
@@ -244,16 +244,6 @@ class AuthController extends Controller {
    		$_lang = Cookie::forever('_lang', $lang);
 		return Redirect::route('home')->withCookie($_lang);
     }
-
-	/**
-	 * Return view .
-	 *
-	 * @return Response
-	 */
-	public function userPending()
-	{
-		return View::make('core/middleware/pendinginstitution');
-	}
 
 	/**
 	 * Return view .
