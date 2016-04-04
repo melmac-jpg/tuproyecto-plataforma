@@ -3,9 +3,14 @@
 // Styles forms custom
 // --------------------
 
-// ====================
-// forms general styles
-// ====================
+// Tablet of content
+// 01. Forms general styles
+// 02. Entity editable
+// 03. Styles for input styles
+
+// ========================
+// 01. Forms general styles
+// ========================
 form {
 
 	.ui-spinner.error {
@@ -385,9 +390,9 @@ form {
 	}
 }
 
-// ================
-// Entity editable
-// ================
+// ===================
+// 02. Entity editable
+// ===================
 
 // container item editable
 .editable-item {
@@ -399,11 +404,11 @@ form {
   }
 }
 
-// button editable
 .edit-field {
 	display: inline-block;
 }
 
+// button editable
 .edit-field-button {
 	display: none;
 	visibility: hidden;
@@ -445,14 +450,17 @@ form {
 
 	}
 
-	.col-equal-height {
-		[type="submit"] {
-			position: absolute;
-			bottom: 0px;
-			left: 0px;
-			margin: {
-				right: $column-gutter / 2;
-				bottom: 0px !important;
+	&:not(.content-form-editing) {
+
+		.col-equal-height {
+			[type="submit"] {
+				position: absolute;
+				bottom: 0px;
+				left: 0px;
+				margin: {
+					right: $column-gutter / 2;
+					bottom: 0px !important;
+				}
 			}
 		}
 	}
@@ -513,9 +521,9 @@ form {
 	}
 }
 
-// =======================
-// Styles for input styles
-// =======================
+// ===========================
+// 03. Styles for input styles
+// ===========================
 // input spinner
 .ui-spinner {
 	width: 100%;
