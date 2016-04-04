@@ -44,7 +44,7 @@ $breakpoint-grid-queries:
 			vertical-align: middle;
 		}
 
-		> .columns, [class*="column"] + [class*="column"]:last-child {
+		> .columns, > [class*="column"] + [class*="column"]:last-child {
 			float: none;
 		}
 
@@ -73,7 +73,7 @@ $breakpoint-grid-queries:
 			height: 100%;
 		}
 
-		> .columns, [class*="column"] + [class*="column"]:last-child {
+		> .columns, > [class*="column"] + [class*="column"]:last-child {
 			float: none;
 		}
 

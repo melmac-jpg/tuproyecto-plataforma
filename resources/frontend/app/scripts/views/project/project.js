@@ -145,11 +145,11 @@ app || (app = {});
         * Fires before of run render function
         */
         afterRender: function () {
-            
+
             if(window.Misc.checkSession(false)) {
                 // call image uploader crop
                 this.setImgUploaderCrop();
-            }    
+            }
 
             this.ready();
         },
@@ -169,9 +169,11 @@ app || (app = {});
             }
 
             // reload plugins
-            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
+            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
                 window.initComponent.spinnerTrigger();
-            }
+
+            // summary project for view more
+            window.Misc.showMore({'container': this.$('.content-summary-project'), 'maxlen': 150});
         },
 
         /**

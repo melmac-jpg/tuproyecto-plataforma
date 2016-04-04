@@ -29,4 +29,28 @@
 			}
 		}
 	}
+
+	.register-apply-inner {
+
+		.wrap-icon-confirm {
+			margin: {
+				bottom: rem-calc(50);
+			}
+		}
+
+		.confirm-circle {
+			@include icon-circle(
+				$font-size: rem-calc(65),
+				$padding: rem-calc(20),
+				$color: $white,
+				$bgcolor: $base
+			);
+		}
+
+		.actions-register-apply {
+			margin: {
+				top: rem-calc(80);
+			}
+		}
+	}
 }
