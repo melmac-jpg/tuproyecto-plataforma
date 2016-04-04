@@ -190,8 +190,6 @@ class Encuesta extends Model {
 				$response->hora_paso_usuario = date('H:i:s');
 				$response->save();
 			}
-			// Remove cache Requirements Middleware
-			// Cache::forget( sprintf('_%s_%s_%s', 'requirements_middleware', $response->codigo_institucion, $response->codigo_usuario) );
 		}
 
 		// Set complete user survey

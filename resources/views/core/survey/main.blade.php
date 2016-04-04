@@ -14,8 +14,8 @@
 										<i class="mdi mdi-pencil-box-outline mdi-36 vcenter icon-title"></i>
 										<%- nombre_encuesta %>
 									</h4>
-									<% if(true/*descripcion_encuesta*/) { %>
-										<p class="gray-dark-text description-survey"><%- 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. At delectus magni nostrum quos enim, impedit a voluptatibus quam. Cumque excepturi animi explicabo dignissimos quod a.' %></p>
+									<% if(descripcion_encuesta) { %>
+										<p class="gray-dark-text description-survey"><%- descripcion_encuesta %></p>
 									<% } %>
 								</div>
 								<div id="content-asked-questions" class="content-panels">

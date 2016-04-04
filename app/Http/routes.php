@@ -426,7 +426,6 @@ Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
 	Route::resource('encuesta', 'EncuestaController', ['only' => ['show']]);
 	Route::get('confirmar', ['as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm']);
-	Route::get('pendiente', ['as' => 'step.pendiente', 'uses' => 'AuthController@userPending']);
 	Route::get('perfil', ['as' => 'step.perfil', 'uses' => 'AuthController@userProfile']);
 });
 

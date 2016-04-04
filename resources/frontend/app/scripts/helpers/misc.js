@@ -1141,16 +1141,11 @@
                 $container = $( settings.container );
             }
 
-            $wrapperMore = $('<div class="wrapper-more">');
-            $container.wrapInner( $wrapperMore );
-            // $wrapperMore.wrap( $container );
-            console.log( $wrapperMore );
+            $container.wrapInner('<div class="wrapper-more"></div>');
+            $wrapperMore = $container.find('.wrapper-more');
 
-            var $moreLink = $('<a href="#" class="link-more">').text('Ver más');
-            var $lessLink = $('<a href="#" class="link-less">').text('Ver menos');
-
-            $container.append($moreLink);
-            $container.append($lessLink);
+            $container.append('<a href="#" class="link-more">Ver más</a>');
+            $container.append('<a href="#" class="link-less">Ver menos</a>');
 
             fullContent  = $wrapperMore.html();
 
@@ -1160,31 +1155,33 @@
                 $wrapperMore.text( trunk );
             }
 
-            $moreLink = $container.find('.link-more').click(function (event) {
+            var $more = $container.find('.link-more').click(function (event) {
                 event.stopPropagation();
                 event.preventDefault();
                 $wrapperMore.html( fullContent );
-                $moreLink.hide();
-                $lessLink.show();
+                $more.hide();
+                $less.show();
+
             });
 
-            $lessLink = $container.find('.link-less').click(function (event) {
+            var $less = $container.find('.link-less').click(function (event) {
                 event.stopPropagation();
                 event.preventDefault();
                 $wrapperMore.text( trunk );
-                $moreLink.show();
-                $lessLink.hide();
+                $more.show();
+                $less.hide();
+
             });
 
             if ( $wrapperMore.text().length < settings.maxlen ) {
 
-                $moreLink.hide();
-                $lessLink.hide();
+                $more.hide();
+                $less.hide();
                 return;
             }
 
-            $moreLink.show();
-            $lessLink.hide();
+            $more.show();
+            $less.hide();
         }
         /**
         * link show more

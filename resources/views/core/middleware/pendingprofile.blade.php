@@ -87,7 +87,7 @@
 												<input type="text" name="primer_apellido_persona" value="<%- primer_apellido_persona %>" placeholder="Primer apellido" required pattern="[a-zA-Z]+">
 											</div>
 											<div class="columns small-6">
-												<input type="text" name="segundo_apellido_persona" value="<%- segundo_apellido_persona %>" placeholder="Segundo apellido" required pattern="[a-zA-Z]+">
+												<input type="text" name="segundo_apellido_persona" value="<%- segundo_apellido_persona %>" placeholder="Segundo apellido" pattern="[a-zA-Z]+">
 											</div>
 										</div>
 										<div class="row">
