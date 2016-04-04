@@ -1,0 +1,25 @@
+//Landing Base color
+%landing-color-primary{
+	color: #{$primary-color} !important;
+	*{
+		color: #{$primary-color};
+	}
+}
+%landing-bgcolor-primary{
+	background-color: #{$primary-bg-color} !important;
+	// *{
+	// 	background-color: #{$background-body};
+	// }
+}
+%landing-color-secondary{
+	color: #{$secondary-color} !important;
+	*{
+		color: #{$secondary-color};
+	}
+}
+%landing-bgcolor-secondary{
+	background-color: #{$secondary-bg-color} !important;
+	// *{
+	// 	background-color: #{$background-body};
+	// }
+}
