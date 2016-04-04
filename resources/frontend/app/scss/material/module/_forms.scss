@@ -181,6 +181,7 @@ form {
 				padding: rem-calc(5 20);
 				cursor: pointer;
 				margin: 0;
+				width: auto;
 				color: $gray-base;
 				font: {
 					size: rem-calc(15);
@@ -190,7 +191,8 @@ form {
 				&:before {
 					content: '';
 					display: table-cell;
-					width: 1%;
+					width: auto;
+					max-width: 1%;
 					vertical-align: top;
 					@extend %font-mdi;
 					padding-right: rem-calc(5);
