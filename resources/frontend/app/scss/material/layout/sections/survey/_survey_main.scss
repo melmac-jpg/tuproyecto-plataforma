@@ -129,17 +129,6 @@
 					}
 				}
 			}
-
-			// Styles for form
-			input[type="radio"], input[type="checkbox"] {
-
-				&.filter-check, &.filter-radio {
-
-					& + label {
-						width: 100%;
-					}
-				}
-			}
 		}
 	}
 }

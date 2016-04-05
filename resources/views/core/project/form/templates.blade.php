@@ -559,19 +559,21 @@
 <script type="text/template" id="edit-project-tags-form-tpl">
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-tags') ) !!}
 		<div class="row col-equal-height">
-			<div class="small-6 columns">
+			<div class="tablet-7 columns">
 				<input type="text" id="tags_proyecto" name="tags_proyecto" class="edit-field-text" value="" placeholder="Nombre">
+			</div>
+			<div class="tablet-5 columns">
+				<div class="row">
+					<div class="tablet-6 columns">
+						<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
+					</div>
+					<div class="tablet-6 columns">
+						{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+					</div>
+				</div>
 			</div>
 		</div>
 
-		<div class="row col-equal-height">
-			<div class="tablet-3 tablet-offset-6 columns">
-				<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
-			</div>
-			<div class="tablet-3 columns">
-				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
-			</div>
-		</div>
 	{!! Form::close() !!}
 </script>
 
@@ -600,7 +602,7 @@
 					</div>
 				</div>
 			{!! Form::close() !!}
-		</div	
+		</div
 	</div>
 </script>
 
@@ -824,7 +826,7 @@
 		</a>
 		<% }else{ %>
 		<img src="<%- imagen_patrocinador %>" alt="<%- nombre_patrocinador %>" title="<%- nombre_patrocinador %>">
-	<% } %>	
+	<% } %>
 
 	<a href="#" title="Borrar" class="close remove-sponsor">&#215;</a>
 </script>
@@ -854,7 +856,7 @@
 					<small class="description-field-form text-center">En esta sección podrás cargar documentos adjuntos que sean requeridos para una convocatoria o para el proceso de aplicación a una red de inversión ángel.</small>
 					<small class="description-field-form text-center">También puedes subir archivos que complementen la información de tu proyecto.
 					</small>
-				<% } %>	
+				<% } %>
 			</div>
 		</div>
 
@@ -869,7 +871,7 @@
 					{!! Form::submit('Cargar archivos', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 				</div>
 			</div>
-		<% } %>	
+		<% } %>
 	{!! Form::close() !!}
 
 </script>

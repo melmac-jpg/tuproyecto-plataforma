@@ -11,12 +11,24 @@
 			</div>
 
 			<div id="register-content" class="inner-signin panel-info">
-
-				{{-- @if($institution->privacidad_institucion) --}}
+				@if($institution->privacidad_institucion)
 					{{-- Private institution --}}
-					{{-- Hola muundo provado --}}
+					<div class="register-apply-inner">
+						<div class="row">
+							<div class="mobile-12 medium-9 tablet-10 tablet-centered columns">
+								<div class="wrap-icon-confirm text-center">
+									<span class="confirm-circle circle-reflex-bottom">
+										<i class="mdi mdi-account-key"></i>
+									</span>
+								</div>
 
-				{{-- @else --}}
+								<p class="text-center lighter-text gray-base-text">Para ser parte de <span class="sky-blue-text bold-text">{{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}</span>, debes completar un registro y recibir confirmación.</p>
+
+								{!! $institution->contenido_registro_institucion !!}
+							</div>
+						</div>
+					</div>
+				@else
 					{{-- Public institution --}}
 					<div class="row">
 						<div class="mobile-12 tablet-11 tablet-centered columns">
@@ -46,7 +58,7 @@
 							</div>
 						</div>
 					</div>
-
+					
 					<div class="row">
 						<div class="small-12 tablet-11 tablet-centered columns">
 							{{-- Alerts --}}
@@ -68,57 +80,57 @@
 								<div class="text-center">
 									<label class="label title text-center text-md lighter-text">O crea una cuenta completando los siguientes campos:</label>
 								</div>
-								
+
 								@if($institution->texto_registro_institucion)
 									<div class="notice-box-tp warning lower-text text-center reset-case-text text-md radius">
 										{!! $institution->texto_registro_institucion !!}
 									</div>
 									<br>
 								@endif
-								
+
 								{!! Form::open(array('route' => 'usuario.store', 'id' => 'form-new-account', 'data-abide' => '')) !!}
 									<div class="row">
 										<div class="small-4 columns">
-											{!! Form::text('nombre_usuario', null, array('required' => 'required', 'placeholder' => 'Nombre')) !!}
+											{!! Form::text('nombre_usuario', null, ['required' => 'required', 'placeholder' => 'Nombre']) !!}
 										</div>
 										<div class="small-4 columns">
-											{!! Form::text('primer_apellido_persona', null, array('required' => 'required', 'placeholder' => 'Primer apellido')) !!}
+											{!! Form::text('primer_apellido_persona', null, ['required' => 'required', 'placeholder' => 'Primer apellido']) !!}
 										</div>
 										<div class="small-4 columns">
-											{!! Form::text('segundo_apellido_persona', null, array('placeholder' => 'Segundo apellido')) !!}
+											{!! Form::text('segundo_apellido_persona', null, ['placeholder' => 'Segundo apellido']) !!}
 										</div>
 									</div>
 									<div class="row">
 										<div class="small-4 columns">
-											{!! Form::text('correo_electronico', null, array(
+											{!! Form::text('correo_electronico', null, [
 												'id' => 'fld-email-register',
 												'required' => 'required',
 												'pattern' => 'email',
 												'placeholder' => 'E-mail'
-											)) !!}
+											]) !!}
 										</div>
 										<div class="small-4 columns">
-											{!! Form::password('password', array(
+											{!! Form::password('password', [
 												'id' => 'password',
 												'required' => 'required',
 												'pattern' => 'alpha_numeric',
 												'placeholder' => 'Contraseña'
-											)) !!}
+											]) !!}
 										</div>
 										<div class="small-4 columns">
-											{!! Form::password('password_confirmation', array(
+											{!! Form::password('password_confirmation', [
 												'required' => 'required',
 												'placeholder' => 'Confirmar contraseña',
 												'pattern' => 'alpha_numeric',
 												'data-equalto' => 'password'
-											)) !!}
+											]) !!}
 										</div>
 									</div>
-									
+
 									<div class="row">
 										<div class="small-4 columns">
 											<label class="label single">Fecha de nacimiento</label>
-											<div class="row">										
+											<div class="row">
 												<div class="small-4 columns">
 													<select name="year" class="chosen-select" required data-placeholder="{{ Lang::choice('app.year', 1) }}">
 														<option value=""></option>
@@ -149,26 +161,25 @@
 
 										<div class="small-4 columns end">
 											<label class="label single">Género</label>
-											<ul class="list-circles-entrepreneurship">											
+											<ul class="list-circles-entrepreneurship">
 												<li>
 													<input type="radio" name="genero_persona" id="genero_male" value="1" class="check-filter filter-radio" required>
 													<label for="genero_male">Hombre</label>
-												</li>										
+												</li>
 												<li>
 													<input type="radio" name="genero_persona" id="genero_female" value="2" class="check-filter filter-radio" required>
 													<label for="genero_female">Mujer</label>
-												</li>	
+												</li>
 											</ul>
 										</div>
-										
+
 										@if(isset($chanels) && count($chanels) > 0)
 											<div class="small-4 columns">
-												{!! Form::select('codigo_canal_registro', ['' => Lang::get('user.select.chanel.register')] + $chanels, '',
-													array(
+												{!! Form::select('codigo_canal_registro', ['' => Lang::get('user.select.chanel.register')] + $chanels, '', [
 														'class' => 'chosen-select',
 														'required' => 'required',
 														'data-placeholder' => 'Elige un canal de registro.'
-													))
+													])
 												!!}
 											</div>
 										@endif
@@ -189,7 +200,7 @@
 									</div>
 									<div class="row">
 										<div class="small-12 tablet-4 tablet-centered columns">
-											{!! Form::submit('Registrarse', array('class' => 'button medium sky-blue expand btn-lowerc btn-shadow radius')) !!}
+											{!! Form::submit('Registrarse', ['class' => 'button medium sky-blue expand btn-lowerc btn-shadow radius']) !!}
 										</div>
 									</div>
 									<input type="hidden" id="fecha_nacimiento_usuario" name="fecha_nacimiento_usuario" value="">
@@ -197,7 +208,7 @@
 							</div>
 						</div>
 					</div>
-				{{-- @endif --}}
+				@endif
 			</div>
 		</div>
 	</div>
