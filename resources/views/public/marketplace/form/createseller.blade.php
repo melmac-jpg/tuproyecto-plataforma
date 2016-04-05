@@ -65,8 +65,7 @@
 										array(
 											'required' => 'required',
 											'placeholder' => 'Correo electrónico',
-											'pattern' => 'email',
-											'readonly' => 'true'
+											'pattern' => 'email'
 									)) !!}
 									<small class="error">E-mail incorrecto.</small>
 								</div>

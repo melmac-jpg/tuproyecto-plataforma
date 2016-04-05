@@ -161,7 +161,6 @@ module.exports = function(grunt) {
 							'./app/scripts/models/evaluationpurchase.js',
 							'./app/scripts/models/discussionprogram.js',
 							'./app/scripts/models/faq.js',
-							'./app/scripts/models/discussionproject.js',
 							'./app/scripts/models/projectinterest.js',
 							'./app/scripts/models/projectsponsor.js',
 							'./app/scripts/models/group.js',
@@ -218,7 +217,6 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/faqprograms.js',
 							'./app/scripts/collections/participantsprogramprojects.js',
 							'./app/scripts/collections/participantsprogramuser.js',
-							'./app/scripts/collections/discussionprojects.js',
 							'./app/scripts/collections/projectinterests.js',
 							'./app/scripts/collections/projectsponsors.js',
 							'./app/scripts/collections/projectattachments.js',
@@ -284,8 +282,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/project/projectproductitem.js',
 							'./app/scripts/views/project/projectprogramlist.js',
 							'./app/scripts/views/project/projectprogramitem.js',
-							'./app/scripts/views/project/discussionprojectlist.js',
-							'./app/scripts/views/project/discussionprojectitem.js',
 							'./app/scripts/views/project/discussionprojecthide.js',
 							'./app/scripts/views/project/discussionprojectcommentlist.js',
 							'./app/scripts/views/project/discussionprojectcommentitem.js',
@@ -485,21 +481,7 @@ module.exports = function(grunt) {
 				compass: true,
 				update: false
 			},
-			// app: {
-			// 	options: {
-			// 		loadPath: [
-			// 			'./app/libs/foundation/scss',
-			// 			'./app/libs/fontawesome/scss',
-			// 			'./app/libs/slick.js/slick',
-			// 			'./app/libs/'
-			// 		],
-			// 	},
-			// 	files: {
-			// 		'../../public/css/app.css': './app/scss/app.scss',
-			// 		'../../public/css/application.css': './app/scss/application.scss'
-			// 	}
-			// },
-			landing: {
+			app: {
 				options: {
 					loadPath: [
 						'./app/libs/foundation/scss',
@@ -509,9 +491,23 @@ module.exports = function(grunt) {
 					],
 				},
 				files: {
-					'../../public/css/landing.css': './app/scss/landing.scss'
+					'../../public/css/app.css': './app/scss/app.scss',
+					'../../public/css/application.css': './app/scss/application.scss'
 				}
 			}
+			// landing: {
+			// 	options: {
+			// 		loadPath: [
+			// 			'./app/libs/foundation/scss',
+			// 			'./app/libs/fontawesome/scss',
+			// 			'./app/libs/slick.js/slick',
+			// 			'./app/libs/'
+			// 		],
+			// 	},
+			// 	files: {
+			// 		'../../public/css/landing.css': './app/scss/landing.scss'
+			// 	}
+			// }
 		},
 
 		//Minify css files

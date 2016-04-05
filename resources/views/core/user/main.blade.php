@@ -139,9 +139,9 @@
 							</li>
 						@endif
 						<% if(owner){ %>
-							<li class="tab-title  <%- tab=='mensajes' ? 'active' : '' %>">
+							<!-- <li class="tab-title  <%- tab=='mensajes' ? 'active' : '' %>">
 								<a href="#user-messages" title="Mensajes" class="get-messages-user" aria-controls="user-messages">Mensajes</a>
-							</li>
+							</li>-->
 							<!-- <li class="tab-title <%- tab=='grupos' ? 'active' : '' %>">
 								<a href="#user-teams" title="Grupos" class="get-teams-user" aria-controls="user-teams">Grupos</a>
 							</li> -->
@@ -669,8 +669,8 @@
 		<div class="row collapse col-equal-height">
 			<div class="mobile-3 columns">
 				<div class="picture-item-piece">
-					<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_proyecto }))%>" title="<%= nombre_proyecto %>">
-						<img src="<%- imagen_proyecto ? imagen_proyecto : 'http://static.tuproyecto.com/images/svg/no-image.svg' %>" alt="<%- nombre_proyecto %>"  title="<%- nombre_proyecto %>" />
+					<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_entidad }))%>" title="<%= nombre_usuario %>">
+						<img src="<%- imagen_usuario ? imagen_usuario : 'http://static.tuproyecto.com/images/svg/no-image.svg' %>" alt="<%- nombre_usuario %>"  title="<%- nombre_usuario %>" />
 					</a>
 				</div>
 			</div>
@@ -678,10 +678,10 @@
 			<div class="mobile-9 columns">
 				<div class="content-item-piece">
 					<h5 class="title-item-piece thin-header">
-						<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_proyecto }))%>"><%- nombre_proyecto %></a>
+						<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_entidad }))%>"><%- nombre_usuario %></a>
 					</h5>
 					<div class="description-piece-content">
-						<p class="block-text-xmedium"><%- window.Misc.maxLen(resumen_proyecto, 285) %></p>
+						<p class="block-text-xmedium"><%- window.Misc.maxLen(biografia_usuario, 285) %></p>
 					</div>
 					<div class="footer-piece-content">
 						<ul class="left text-center post-social-shared">

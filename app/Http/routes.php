@@ -161,6 +161,7 @@ Route::group(['prefix' => 'usuario'], function()
 	Route::resource('educaciones', 'NivelEducacionUsuarioController', ['only' => ['index', 'store', 'destroy']]);
 	Route::resource('redusuario', 'RedUsuarioController', ['only' => ['index','store', 'show', 'update']]);
 	Route::resource('conceptos', 'ConceptoController', ['only' => ['index']]);	
+	Route::resource('discusion', 'DiscusionUsuarioController', ['only' => ['index','store','destroy']]);
 	
 	Route::get('confirmdeactivation', ['as' => 'usuario.confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
 
@@ -178,7 +179,15 @@ Route::group(['prefix' => 'usuario'], function()
 		Route::get('correo', array('as' => 'usuario.confirmacion', 'uses' => 'UsuarioController@confirmAccount'));
 		Route::get('confirmar', array('as' => 'usuario.confirmacion.confirmar', 'uses' => 'RedUsuarioController@confirm'));
 	});
-	Route::resource('discusion', 'DiscusionUsuarioController', ['only' => ['index','store','destroy']]);
+
+	/*
+	| Prefix team
+	*/
+	Route::group(['prefix' => 'equipo'], function()
+	{
+		Route::get('confirmar', ['as' => 'usuario.equipo.confirmar', 'uses' => 'GrupoUsuarioController@confirmar']);
+	});
+	Route::resource('equipo', 'GrupoUsuarioController', ['only' => ['index','store','destroy']]);
 
 	Route::get('{nickname}', ['as' => 'usuario.nickname', 'uses' => 'UsuarioController@showUrl']);
 	Route::get('{nickname}/{tab?}', ['as' => 'usuario.nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|muro|calendario|proyectos|preferencias|contactos|mensajes');
@@ -216,7 +225,6 @@ Route::resource('foro', 'ForoController', ['only' => ['index', 'store']]);
 */
 Route::group(['prefix' => 'proyecto'], function()
 {
-	Route::resource('discusion', 'DiscusionProyectoController', ['only' => ['index','store','destroy']]);
 	Route::resource('intereses', 'SectorInteresProyectoController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('patrocinador', 'PatrocinadorEntidadController', ['only' => ['index', 'update', 'destroy']]);
 
@@ -228,15 +236,6 @@ Route::group(['prefix' => 'proyecto'], function()
 		Route::get('confirmar', ['as' => 'proyecto.mentoremprendimiento.confirmar', 'uses' => 'MentorEmprendimientoController@confirm']);
 	});
 	Route::resource('mentoremprendimiento', 'MentorEmprendimientoController', ['only' => ['index','store']]);
-
-	/*
-	| Prefix team
-	*/
-	Route::group(['prefix' => 'equipo'], function()
-	{
-		Route::get('confirmar', ['as' => 'proyecto.equipo.confirmar', 'uses' => 'GrupoProyectoController@confirmar']);
-	});
-	Route::resource('equipo', 'GrupoProyectoController', ['only' => ['index','store','destroy']]);
  
 	/*
 	| Prefix AnswersBusinessModel

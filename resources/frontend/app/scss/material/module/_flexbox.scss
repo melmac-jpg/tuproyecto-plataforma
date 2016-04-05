@@ -17,7 +17,7 @@
 	}
 
 	.fx-col-left {
-		@include transition(margin-left .3s);
+		@include transition(margin-left 250ms ease);
 
 		&.is-hide {
 			margin: {
@@ -27,7 +27,7 @@
 	}
 
 	.fx-col-right {
-		@include transition(margin-right .3s);
+		@include transition(margin-right 250ms ease);
 
 		&.is-hide {
 			margin: {
@@ -71,7 +71,7 @@
 	}
 
 	.hide-fx-left-btn {
-		@include transition(right .4s);
+		@include transition(right .3s ease);
 		&.on {
 			right: rem-calc(-40);
 			padding-right: rem-calc(35);
@@ -94,7 +94,7 @@
 	}
 
 	.hide-fx-right-btn {
-		@include transition(left .4s);
+		@include transition(left .3s ease);
 		&.on {
 			left: rem-calc(-40);
 			@include box-shadow($box-shadow-item);

@@ -53,7 +53,8 @@ app || (app = {});
             this.likeList = new app.LikeList();
             this.marketPlaceList = new app.MarketPlaceList();
             this.callList = new app.CallList();
-            // this.discussionProjectList = new app.DiscussionProjectList();
+            this.userDiscussionList = new app.UserDiscussionList();
+
             this.interestsList = new app.UserInterestsList();
             this.projectTeamList = new app.ProjectTeamList();
             this.projectSponsorList = new app.ProjectSponsorList();
@@ -212,25 +213,22 @@ app || (app = {});
                 }
             });
 
-            // this.projectProductListView = new app.ProjectProductListView( {
-            //         el: this.$wrapperProduct,
-            //         collection: this.marketPlaceList,
-            //         parameters: {
-            //             dataFilter: {
-            //                 type: 'project',
-            //                 'project': this.model.get('id_proyecto'),
-            //                 'srcparams-user': this.model.get('codigo_usuario')
-            //             }
-            //        }
-            // } );
+            this.projectProductListView = new app.ProjectProductListView( {
+                    el: this.$wrapperProduct,
+                    collection: this.marketPlaceList,
+                    parameters: {
+                        dataFilter: {
+                            'srcparams-user': this.model.get('codigo_usuario')
+                        }
+                   }
+            } );
 
-            // this.discussionProjectListView = new app.DiscussionProjectListView( {
-            //         collection: this.discussionProjectList,
-            //         parameters: {
-            //             'project': this.model.get('url_entidad')
-            //         }
-
-            // } );
+            this.userDiscussionListView = new app.UserDiscussionListView( {
+                collection: this.userDiscussionList,
+                    parameters: {
+                        'user': this.model.get('codigo_usuario')
+                    }
+             } );
 
             // Interests
             this.interestsList.fetch({
@@ -239,10 +237,10 @@ app || (app = {});
             });
 
             // Members
-            // this.projectTeamList.fetch({
-            //     data: {codigo_usuario: this.model.get('codigo_usuario')},
-            //     reset: true
-            // });
+            this.projectTeamList.fetch({
+                data: {codigo_usuario: this.model.get('codigo_usuario')},
+                reset: true
+            });
 
             // Sponsors
             this.projectSponsorList.fetch({
@@ -533,9 +531,9 @@ app || (app = {});
 
         onGetDiscussion: function (e) {
 
-            // Render discussion product list view
-            this.discussionProjectListView.render();
-            this.discussionProjectListView.trigger('getdata');
+            // Render discussion entity list view
+            this.userDiscussionListView.render();
+            this.userDiscussionListView.trigger('getdata');
 
             // set route
             if(!this.isDefault){

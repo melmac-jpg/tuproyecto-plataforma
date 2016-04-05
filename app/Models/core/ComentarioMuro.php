@@ -67,6 +67,7 @@ class ComentarioMuro extends Model {
 		$object->contador_like = $comment->contador_like;
 		$object->sigla_institucion = $comment->sigla_institucion;
 
+		$object->url_profile = $comment->usuario->getProfileUrl();
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$comment->codigo_comentario, Recurso::getResource('muro.comentario')]);
 		return $object;
@@ -129,4 +130,13 @@ class ComentarioMuro extends Model {
 		// Delete Job
 		$job->delete();
 	}
+
+	/**
+	 * Defining Relations
+	*/
+
+	public function usuario()
+    {
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
+    }
 }

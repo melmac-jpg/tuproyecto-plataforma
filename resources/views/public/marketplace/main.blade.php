@@ -2,48 +2,51 @@
 
 @section('marketplace.content')
 
-{{-- ------------------ MarketPlace Templates JS -------------------- --}}
+	{{-- ------------------ MarketPlace Templates JS -------------------- --}}
+	{{-- marketplace filter menu  --}}
 	<script type="text/template" id="marketplace-sidemenu-filter-tpl">
 		<a href="#" class="hide-fx-left-btn on">
 			<span class="title-side-nav text-sm">Filtrar productos</span>
 			<i class="side-nav-arrow"></i>
 		</a>
-		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}
-			<ul class="side-nav-slide">
-				<li class="divider"></li>
-				@if(Auth::check())
+		<div class="content-filters-sidemenu scroll-general-v">
+			{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}
+				<ul class="side-nav-slide">
+					<li class="divider"></li>
+					@if(Auth::check())
+						<li>
+							<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
+							<label for="type-owner">
+								Mis productos
+								<i class="right mdi mdi-shopping mdi-18"></i>
+							</label>
+						</li>
+					@endif
+					<li><span class="title-side-nav text-sm">Filtrar por categoría</span></li>
 					<li>
-						<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
-						<label for="type-owner">
-							Mis productos
-							<i class="right mdi mdi-shopping mdi-18"></i>
-						</label>
+						<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
+						<label for="category-all">Todos</label>
 					</li>
-				@endif
-				<li><span class="title-side-nav text-sm">Filtrar por categoría</span></li>
-				<li>
-					<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
-					<label for="category-all">Todos</label>
-				</li>
-				@foreach( App\CategoriaProducto::getCategories() as $key => $value)
+					@foreach( App\CategoriaProducto::getCategories() as $key => $value)
+						<li>
+							<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- category == '{{ $key }}' ? 'checked' : '' %> >
+							<label for="category-{{ $key }}">{{ $value }}</label>
+						</li>
+					@endforeach
+					<li><span class="title-side-nav text-sm">Filtrar por tipo de producto</span></li>
 					<li>
-						<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- category == '{{ $key }}' ? 'checked' : '' %> >
-						<label for="category-{{ $key }}">{{ $value }}</label>
+						<input type="radio" name="class_product" id="class_product_all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
+						<label for="class_product_all" class="gray-base-text">Todos</label>
 					</li>
-				@endforeach
-				<li><span class="title-side-nav text-sm">Filtrar por tipo de producto</span></li>
-				<li>
-					<input type="radio" name="class_product" id="class_product_all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
-					<label for="class_product_all" class="gray-base-text">Todos</label>
-				</li>
-				@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
-					<li>
-						<input type="radio" name="class_product" id="class_product_{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- class_product == '{{ $key }}' ? 'checked' : '' %>>
-						<label for="class_product_{{ $key }}" class="gray-base-text">{{ $value }}</label>
-					</li>
-				@endforeach
-			</ul>
-		{!! Form::close() !!}
+					@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
+						<li>
+							<input type="radio" name="class_product" id="class_product_{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- class_product == '{{ $key }}' ? 'checked' : '' %>>
+							<label for="class_product_{{ $key }}" class="gray-base-text">{{ $value }}</label>
+						</li>
+					@endforeach
+				</ul>
+			{!! Form::close() !!}
+		</div>
 	</script>
 
 	{{-- Section Products --}}
@@ -103,7 +106,7 @@
 				<div class="row">
 					<div class="small-12 columns">
 						<p class="text-md clean-bottom text-center">
-							Aún no eres un vendedor. <a href="<%- Route.route('marketplace.ventas.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Sé un vendedor</a> Crea productos para publicarlos y dar a conocer tu emprendimiento
+							Aún no eres un vendedor. <a href="<%- Route.route('marketplace.ventas.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Sé un vendedor</a> Crea productos para publicarlos.
 						</p>
 					</div>
 				</div>
@@ -325,7 +328,7 @@
 											</br></br>
 											<ul class="inline-list-grid filter-result-user-card align-top no-bullet">
 												<li class="has-image">
-													<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+													<a href="<%= window.Misc.urlFull( url_profile ) %>" class="post-avatar" title="<%- nombre_usuario %>">
 														<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
 													</a>
 												</li>
@@ -451,13 +454,6 @@
 			<button class="edit-field-button edit-field right" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infoclassification"><i class="mdi mdi-pencil"></i></button>
 			<ul class="product-detail-features">
 				<li>
-					<em class="text-md light-text">Emprendimiento:</em>
-					<div class="text-left">
-						<label class="label single text-xlg sky-blue label"><%- nombre_proyecto %></label>
-						<p class="thin-text dark-text"><%- window.Misc.maxLen(resumen_proyecto, 140, '') %></p>
-					</div>
-				</li>
-				<li>
 					<em class="text-md light-text">Categoría: </em>
 					<span class="dark-text"><%- nombre_categoria_producto %></span>
 				</li>
@@ -507,21 +503,12 @@
 					<table class="data-info-item align-top">
 						<thead>
 							<tr>
-								<th width="40%" class="text-left"><%- nombre_clase_emprendimiento %></th>
 								<th width="40%" class="text-left">Vendedor</th>
 								<th width="20%" class="text-right">Número de compra</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
-								<td>
-									<ul class="inline-list-grid info-project-purchase align-top">
-	 									<li class="has-image">
-	 										<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_proyecto }))%>" title="<%- nombre_proyecto %>"><img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" class="img-project-purchase" /></a>
-	 									</li>
-	 									<li><h6 class="clean-header sky-blue-text"><%- nombre_proyecto %></h6></li>
-									</ul>
-								</td>
 								<td class="text-center">
 									<ul class="inline-list-grid align-top info-seller-purchase text-left">
 										<li class="has-image">
@@ -617,25 +604,16 @@
 					<table class="data-info-item align-top">
 						<thead>
 							<tr>
-								<th width="40%" class="text-left"><%- nombre_clase_emprendimiento %></th>
 								<th width="40%" class="text-left">Comprador</th>
-								<th width="20%" class="text-right">Número de venta</th>
+								<th width="40%" class="text-right">Número de venta</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
-								<td>
-									<ul class="inline-list-grid info-project-purchase align-top">
-	 									<li class="has-image">
-	 										<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_proyecto }))%>" title="<%- nombre_proyecto %>"><img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" class="img-project-purchase" /></a>
-	 									</li>
-	 									<li><h6 class="clean-header sky-blue-text"><%- nombre_proyecto %></h6></li>
-									</ul>
-								</td>
 								<td class="text-center">
 									<ul class="inline-list-grid align-top info-seller-purchase text-left">
 										<li class="has-image">
-											<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>">
+											<a href="<%= window.Misc.urlFull( url_profile ) %>">
 												<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="rounded-img size45">
 											</a>
 										</li>

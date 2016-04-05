@@ -1,19 +1,7 @@
 @if (Auth::check())
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-create-product')) !!}
 		<div class="row">
-			<div class="tablet-6 columns">
-				<label for="codigo_proyecto">
-					<span class="required-star">*</span>
-					Emprendimiento
-				</label>
-				<select name="codigo_proyecto" id="codigo_proyecto" class="chosen-select" required data-placeholder="Elige un proyecto." placeholder="Elige un proyecto">
-					<option value=""></option>
-					@foreach( App\Proyecto::getProyectsUser() as $key => $value)
-						<option value="{{ $key }}">{{ $value }}</option>
-					@endforeach
-				</select>
-			</div>
-			<div class="tablet-6 columns">
+			<div class="tablet-12 columns">
 				<label for="nombre_producto">
 					<span class="required-star">*</span>
 					Nombre

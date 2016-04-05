@@ -8,7 +8,7 @@ use Request, Response, Redirect, View, Auth, Input, App, DB, Log, Lang, URL, std
 
 use TuProyecto;
 
-use App\Producto, App\Proyecto, App\Estado, App\ProductoEmprendimiento, App\ClaseProducto, App\ProductoInstitucion, App\RegistroSesion, App\Compra, App\Usuario, App\Adjunto, App\AdjuntoProducto, App\TipoAdjunto, App\PrivacidadContenido;
+use App\Producto, App\Estado, App\ClaseProducto, App\ProductoInstitucion, App\RegistroSesion, App\Compra, App\Usuario, App\Adjunto, App\AdjuntoProducto, App\TipoAdjunto, App\PrivacidadContenido;
 
 class ProductoController extends Controller {
 
@@ -60,18 +60,14 @@ class ProductoController extends Controller {
 		if (Request::ajax()) {
 		 	$data = Input::all();
 
-			$project = Proyecto::find(Input::get('codigo_proyecto'));
-			if(!$project instanceof Proyecto) {
-	            App::abort(404);
-			}
 			$product = new Producto;
 			if ($product->isValid($data)) {
 
 				// Validate unique url
 				$seo_url = TuProyecto::seoUrl(Input::get('nombre_producto'));
-				$objProject = Producto::getProductUrl($seo_url);
-				if($objProject instanceof Producto) {
-					// numero aleatorio
+				$objProduct = Producto::getProductUrl($seo_url);
+				if($objProduct instanceof Producto) {
+					// numero aleatorio para la url del producto
 					$seo_url=sprintf("%s-%s", $seo_url, TuProyecto::randomUrl());
 				}
 
@@ -83,13 +79,6 @@ class ProductoController extends Controller {
 					$product->codigo_usuario = Auth::user()->codigo_usuario;
 					$product->url_producto = $seo_url;
 		   			$product->save();
-
-		   			// Product Entrepeneur
-		   			$productEntrepreneur = new ProductoEmprendimiento();
-					$productEntrepreneur->codigo_producto = $product->codigo_producto;
-		   			$productEntrepreneur->codigo_proyecto = $project->codigo_proyecto;
-					$productEntrepreneur->codigo_estado = Estado::getState('active');
-		   			$productEntrepreneur->save();
 
 		   			// Product Institution
 		   			$productInstitution = new ProductoInstitucion;
@@ -209,21 +198,9 @@ class ProductoController extends Controller {
                 abort(404);
             }
 
-			$productEntrepreneur = ProductoEmprendimiento::getProject($product->codigo_producto);
-			if(!$productEntrepreneur instanceof ProductoEmprendimiento) {
-	            App::abort(404);
-			}
-			
-			if (Input::has('codigo_proyecto')) {
-				$project = Proyecto::find(Input::get('codigo_proyecto'));
-				if(!$project instanceof Proyecto) {
-		            App::abort(404);
-				}
-			}
-
 			// Get all data
 			$data = Input::all();
-			// Validate users update proyect
+			// Validate users update product
 			if(Auth::user()->codigo_usuario == $product->codigo_usuario) {
 
 				DB::beginTransaction();
@@ -263,11 +240,6 @@ class ProductoController extends Controller {
 		   //          }
 					$product->save();
 		            
-		            if (Input::has('codigo_proyecto')) {
-			            ProductoEmprendimiento::where('codigo_producto', '=', $product->codigo_producto)->where('codigo_estado', '=', Estado::getState('active'))
-						->update(['codigo_proyecto' => $project->codigo_proyecto]);
-					}	
-
 					// Prepare response
 		   			$response = Producto::buildProduct(Producto::getProductUrl($product->url_producto));
 					$response->success = true;
@@ -303,26 +275,12 @@ class ProductoController extends Controller {
 				App::abort(404);
 			}
 
-			$productEntrepreneur = ProductoEmprendimiento::getProject($product->codigo_producto);
-
-			if(!$productEntrepreneur instanceof ProductoEmprendimiento) {
-				App::abort(404);
-			}
-
-			$project = Proyecto::find($productEntrepreneur->codigo_proyecto);
-			if(!$project instanceof Proyecto) {
-	            App::abort(404);
-			}
-
 			// Validate users update proyect
-			if(in_array(Auth::user()->codigo_usuario, $project->getAllowedUsers())) {
+			if(in_array(Auth::user()->codigo_usuario, $user->getAllowedUsers())) {
 				DB::beginTransaction();
 				try {
 					// Set removed state
 					Producto::where('codigo_producto', '=', $product->codigo_producto)
-						->update(array('codigo_estado' => Estado::getState('removed')));
-
-					ProductoEmprendimiento::where('codigo_producto', '=', $product->codigo_producto)->where('codigo_proyecto', '=', $project->codigo_proyecto)
 						->update(array('codigo_estado' => Estado::getState('removed')));
 
 					DB::commit();

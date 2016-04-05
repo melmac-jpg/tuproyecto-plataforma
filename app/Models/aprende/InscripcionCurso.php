@@ -97,6 +97,8 @@ class InscripcionCurso extends Model {
 
         $object->nombre_ciudad = $post->nombre_ciudad;
         $object->nombre_pais = $post->nombre_pais;
+        
+        $object->url_profile = $post->usuario->getProfileUrl();
 
         return $object;
     }
@@ -108,5 +110,13 @@ class InscripcionCurso extends Model {
             ->where('codigo_usuario', '=', $user)
             ->where('codigo_estado', '=', Estado::getState('active'))
             ->first();
+    }
+
+    /**
+     * Defining Relations
+    */
+    public function usuario()
+    {
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
 }

@@ -5,11 +5,18 @@
 	<script type="text/template" id="wrapper-main-survey-tpl">
 		<div class="row">
 			<div class="small-12 columns">
-				<div id="content-form-survey" class="panel-content">
+				<div id="content-form-survey">
 					{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-survey-base')) !!}
 						<div class="row">
 							<div class="small-12 columns">
-								<div id="content-asked-questions" class="">
+								<div class="panel-content with-title content-detail-survey">
+									<h4 class="title-panel white-text thin-header">
+										<i class="mdi mdi-pencil-box-outline mdi-36 vcenter icon-title"></i>
+										<%- nombre_encuesta %>
+									</h4>
+									<p class="gray-base-text"><%- descripcion_encuesta %></p>
+								</div>
+								<div id="content-asked-questions" class="content-panels">
 									{{-- render question item --}}
 								</div>
 								<div class="buttons-action-survey hidesoft">
@@ -49,7 +56,7 @@
 		<ul class="list-checked-survey no-bullet">
 			<% _.each(opciones, function(option) { %>
 				<li>
-					<input type="radio" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- respuesta === option.codigo_opcion_encuesta ? 'checked' : '' %> class="filter-radio" >
+					<input type="radio" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- respuesta == option.codigo_opcion_encuesta ? 'checked' : '' %> class="filter-radio" >
 					<label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" class="label single"><%- option.texto_opcion_encuesta %></label>
 				</li>
 			<% }) %>
@@ -61,7 +68,7 @@
 		<ul class="list-checked-survey no-bullet">
 			<% _.each(opciones, function(option) { %>
 				<li>
-					<input type="checkbox" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" data-abide-validator="<%- !opcional_pregunta_encuesta ? 'onChecked' : '' %><%- pregunta_padre ? ' requiredOf' : '' %>" data-relchecks="pregunta_<%- codigo_pregunta_encuesta %>_opcion" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- _.isArray(respuesta) ? (_.contains(respuesta, option.codigo_opcion_encuesta) ? 'checked' : '') : (respuesta === option.codigo_opcion_encuesta ? 'checked' : '') %> class="filter-check" >
+					<input type="checkbox" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" data-abide-validator="<%- !opcional_pregunta_encuesta ? 'onChecked' : '' %><%- pregunta_padre ? ' requiredOf' : '' %>" data-relchecks="pregunta_<%- codigo_pregunta_encuesta %>_opcion" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- _.isArray(respuesta) ? (_.contains(respuesta, option.codigo_opcion_encuesta) ? 'checked' : '') : (respuesta == option.codigo_opcion_encuesta ? 'checked' : '') %> class="filter-check" >
 					<label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" class="label single"><%- option.texto_opcion_encuesta %></label>
 				</li>
 			<% }) %>

@@ -38,18 +38,16 @@ app || (app = {});
             'state_product': 0,
             'resumen_productof': '',
             'nombre_clase_producto': '',
-            'nombre_proyecto': '',
-            'resumen_proyecto': '',
             'puntos_producto': 0,
             'cantidad_producto': 0,
             'codigo_clase_producto': 0,
-            'codigo_proyecto': 0,
             'manejo_unidades': false,
             'owner': false,
             'averagepurchase': [],
             'srcparams': '',
             'contador_like': 0,
-            'nombre_pais': ''
+            'nombre_pais': '',
+            'url_profile': ''
         },
 
         /**

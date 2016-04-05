@@ -21,7 +21,8 @@ app || (app = {});
             'imagen_usuario': '',
             'nombre_usuario': '',
             'nombre_ciudad': '',
-            'nombre_pais': ''
+            'nombre_pais': '',
+            'url_profile': ''
         },
 
         /**

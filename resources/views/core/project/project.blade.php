@@ -21,7 +21,6 @@
 				<section id="project-content" class="project-content">
 					{{-- Project dinamic content  --}}
 					@yield('project.content')
-
 				</section>
 			</div>
 
@@ -44,6 +43,7 @@
 					</div>
 					<div class="tablet-6 columns">
 						<label class="label-terms">Vista previa</label>
+						<span class="text-xmd light-text">Tamaño real de la imagen (770px X 460px)</span>
 					</div>
 				</div>
 				<div class="row">

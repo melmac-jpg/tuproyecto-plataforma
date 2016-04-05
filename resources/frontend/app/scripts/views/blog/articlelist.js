@@ -22,10 +22,10 @@ app || (app = {});
 
         /**
         * Constructor Method
-        */  
+        */
         initialize: function(){
-            
-            var _this = this; 
+
+            var _this = this;
 
             _.bindAll(this, 'onLoadMore');
 
@@ -49,7 +49,7 @@ app || (app = {});
             this.$wrapperData = this.$('#article-list');
             this.$spinnerBlogs = $('<div>').attr('id','spinner-load-posts');
 
-            // hide no results message 
+            // hide no results message
             if( this.collection.length )
                 this.$noResults.css('display', 'none');
 
@@ -64,6 +64,8 @@ app || (app = {});
 
             this.collection.getFirstPage( {reset:true, data: this.dataFilter} );
             this.pageOld = this.collection.state.currentPage;
+
+            $(window).scrollTop(0);
         },
 
         /**
@@ -133,7 +135,7 @@ app || (app = {});
         * load more posts
         */
         onLoadMore: function (e) {
-            
+
             e.preventDefault();
 
             var _this = this;

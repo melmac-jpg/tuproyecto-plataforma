@@ -76,6 +76,8 @@ class ProyectoController extends Controller {
 	        		$user->codigo_estado = Estado::getState('active');
 	        		$user->nombre_usuario = Input::get('nombre_usuario');
 	        		$user->biografia_usuario = Input::get('biografia_usuario');
+	        		$user->tipo_usuario = Usuario::typeUser('entity');
+	        		$user->nickname_usuario = strtolower(substr(uniqid(), 0, 15));
 		   			$user->save();
 
 		   			//user Institution
@@ -236,7 +238,6 @@ class ProyectoController extends Controller {
 	        	try{
 	        		
 	        		$entity->fill($data);
-
 	        		$datauser->fill($data);
 
 					if (Input::has('nombre_usuario')) {

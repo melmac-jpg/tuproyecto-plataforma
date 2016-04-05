@@ -1,0 +1,46 @@
+// Styles for survays
+// ------------------
+%survey-main {
+
+	#content-form-survey {
+
+		.content-detail-survey {
+
+			padding: {
+				left: rem-calc(25);
+				right: rem-calc(25);
+				bottom: rem-calc(25);
+			}
+
+			.title-panel {
+				background-color: $gray-base;
+			}
+
+			p {
+				line-height: 1.7;
+			}
+		}
+
+		#content-asked-questions {
+
+			.item-question-survey {
+				padding: {
+					top: rem-calc(25);
+				}
+
+				.title-question-survey {
+					p {
+						font: {
+							size: rem-calc(15);
+						}
+						color: $gray-base;
+					}
+				}
+
+				.list-checked-survey {
+
+				}
+			}
+		}
+	}
+}

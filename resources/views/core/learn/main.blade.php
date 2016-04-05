@@ -8,17 +8,19 @@
 			<span class="title-side-nav text-sm">Categorías de cursos</span>
 			<i class="side-nav-arrow"></i>
 		</a>
-		<ul class="side-nav-slide">
-			<li class="divider"></li>
-			<li class="<%- category == '' ? 'active' : '' %>" >
-				<a href="<%= Route.route('aprende.tipo', {'type': type}) %>" title="Todas" class="mask-thumb">Todas</a>
-			</li>
-			@foreach( App\CategoriaCurso::getCategoriesCourse() as $category)
-				<li class="<%- category == '{{ $category->url_categoria_curso }}' ? 'active' : '' %>" >
-					<a href="<%= Route.route( 'aprende.categoria' , { 'type': type, 'category': '{{ $category->url_categoria_curso }}' }) %>" title="{{ $category->nombre_categoria_curso }}">{{ $category->nombre_categoria_curso }}</a>
+		<div class="content-filters-sidemenu scroll-general-v">
+			<ul class="side-nav-slide">
+				<li class="divider"></li>
+				<li class="<%- category == '' ? 'active' : '' %>" >
+					<a href="<%= Route.route('aprende.tipo', {'type': type}) %>" title="Todas" class="mask-thumb">Todas</a>
 				</li>
-			@endforeach
-		</ul>
+				@foreach( App\CategoriaCurso::getCategoriesCourse() as $category)
+					<li class="<%- category == '{{ $category->url_categoria_curso }}' ? 'active' : '' %>" >
+						<a href="<%= Route.route( 'aprende.categoria' , { 'type': type, 'category': '{{ $category->url_categoria_curso }}' }) %>" title="{{ $category->nombre_categoria_curso }}">{{ $category->nombre_categoria_curso }}</a>
+					</li>
+				@endforeach
+			</ul>
+		</div>
 	</script>
 	{{-- Section Courses --}}
 	<script type="text/template" id="course-list-tpl">
@@ -569,7 +571,7 @@
 			<div class="small-12 columns">
 				<ul class="post-user-card">
 					<li>
-						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+						<a href="<%= window.Misc.urlFull( url_profile ) %>" class="post-avatar" title="<%- nombre_usuario %>">
 							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size40">
 						</a>
 					</li>
@@ -577,7 +579,7 @@
 						<ul class="post-user-data">
 							<li>
 								<span>
-									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+									<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 								</span>
 								<span class="text-xsm light-text">&bull;</span>
 								<span class="light-text"><%- window.moment([fecha_discusion].join(' '), "YYYY-MM-DD HH:mm:ss").format("YYYY-MM-DD h:mm a") %></span>
@@ -681,7 +683,7 @@
 	<div class="small-12 columns">
 		<ul class="post-user-card">
 			<li>
-				<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="" class="picture-comment-post">
+				<a href="<%= window.Misc.urlFull( url_profile ) %>" title="" class="picture-comment-post">
 					<img src="<%- imagen_usuario ? imagen_usuario : window.Misc.dv().avatar %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size30">
 				</a>
 			</li>
@@ -689,7 +691,7 @@
 				<ul class="post-user-data">
 					<li>
 						<span>
-							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="nickname-comment-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+							<a href="<%= window.Misc.urlFull( url_profile ) %>" class="nickname-comment-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 						<span>
 						<span class="text-xsm light-text">&bull;</span>
 						<span class="light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("YYYY-MM-DD h:mm a") %></span>
@@ -748,19 +750,19 @@
 		<div class="item-student-course">
 			<ul class="inline-list-grid no-bullet">
 				<li class="has-image">
-					<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="" title="<%- nombre_usuario %>">
+					<a href="<%= window.Misc.urlFull( url_profile ) %>" class="" title="<%- nombre_usuario %>">
 						<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
 					</a>
 				</li>
 				<li>
 					<ul class="no-bullet">
 						<li>
-							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user dark-text">
+							<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="name-user dark-text">
 								<h6 class="carduser-name"><%- nombre_usuario %></h6>
 							</a>
 						</li>
 						<li>
-							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><span class="text-xmd dark-text"><%- window.Misc.strToNickname(nickname_usuario) %></span></a>
+							<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><span class="text-xmd dark-text"><%- window.Misc.strToNickname(nickname_usuario) %></span></a>
 						</li>
 						<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
 							<li><span class="light-text text-sm"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>

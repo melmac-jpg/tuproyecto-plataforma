@@ -50,7 +50,7 @@ class Contenido extends Model {
 	public static function getLastArticles($landing = false, $limit = 6)
 	{
 		$query = Contenido::query();
-		$query->select('contenido.codigo_contenido', 'nombre_contenido', 'imagen_contenido', 'resumen_contenido', 'url_contenido', 'tipo_contenido.nombre_tipo_contenido','url_tipo_contenido','fecha_contenido','texto_contenido','contador_like','contador_comentario');
+		$query->select('contenido.codigo_contenido', 'nombre_contenido', 'imagen_contenido', 'resumen_contenido', 'url_contenido', 'tipo_contenido.nombre_tipo_contenido','url_tipo_contenido','fecha_contenido','texto_contenido','contador_like','contador_comentario','contenido.codigo_usuario');
 		$query->join('core.tipo_contenido', 'contenido.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
 		$query->where('contenido.codigo_estado', Estado::getState('active'));
 
@@ -96,7 +96,7 @@ class Contenido extends Model {
    		$total_entries = 0;
 
 		$query = Contenido::query();
-		$query->select('contenido.codigo_contenido', 'contenido.codigo_tipo_contenido', 'nombre_contenido','resumen_contenido', 'texto_contenido', 'imagen_contenido',
+		$query->select('contenido.codigo_contenido', 'contenido.codigo_tipo_contenido', 'nombre_contenido','resumen_contenido', 'texto_contenido', 'imagen_contenido','contenido.codigo_usuario',
 			'url_contenido','url_tipo_contenido','fecha_contenido', 'contador_like', 'contador_comentario', 'imagen_usuario', 'nickname_usuario',
 			DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"),
 			DB::raw('(COALESCE(contenido.contador_like, 0) + ( COALESCE(contenido.contador_comentario,0)/5 )) as important')
@@ -178,6 +178,7 @@ class Contenido extends Model {
 				$contenido->nombre_usuario = $article->nombre_usuario;
 				$contenido->imagen_usuario = $article->imagen_usuario;
 				$contenido->nickname_usuario = $article->nickname_usuario;
+				$contenido->url_profile = $article->usuario->getProfileUrl();
 
 				// Secure srcparams
 				$contenido->srcparams = TuProyecto::encryptSrcParams([$article->codigo_contenido, Recurso::getResource('blog.gestion')]);
@@ -203,7 +204,7 @@ class Contenido extends Model {
    	public function getComments()
    	{
    		$comments = $this->comentarios()
-   			->select('comentario_contenido.codigo_contenido','comentario_contenido.codigo_comentario','comentario.texto_comentario','comentario.fecha_comentario','comentario.hora_comentario','comentario.contador_like','usuario.imagen_usuario','usuario.nickname_usuario',
+   			->select('comentario_contenido.codigo_contenido','comentario_contenido.codigo_comentario','comentario.texto_comentario','comentario.fecha_comentario','comentario.hora_comentario','comentario.contador_like','usuario.imagen_usuario','usuario.nickname_usuario','comentario.codigo_usuario',
 				DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario")
 			)
    			->join('core.comentario', 'comentario_contenido.codigo_comentario', '=', 'comentario.codigo_comentario')
@@ -250,7 +251,9 @@ class Contenido extends Model {
 		$object->nombre_usuario = $article->nombre_usuario;
 		$object->imagen_usuario = $article->imagen_usuario;
 		$object->nickname_usuario = $article->nickname_usuario;
-		
+
+		$object->url_profile = $article->usuario->getProfileUrl();
+
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$article->codigo_contenido, Recurso::getResource('blog.gestion')]);
 		return $object;

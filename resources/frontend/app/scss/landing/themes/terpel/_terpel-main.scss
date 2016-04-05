@@ -16,18 +16,18 @@
 	}
 	.block-vpadding-both {
 		@extend .block-vpadding-top;
-		@extend .block-vpadding-bottom;	
+		@extend .block-vpadding-bottom;
 	}
 
 	.paragraph-hpadding-right {
-		padding-right: rem-calc(20);	
+		padding-right: rem-calc(20);
 	}
 	.paragraph-hpadding-left {
-		padding-left: rem-calc(20);	
+		padding-left: rem-calc(20);
 	}
 	.paragraph-hpadding-both {
 		@extend .paragraph-hpadding-right;
-		@extend .paragraph-hpadding-left;	
+		@extend .paragraph-hpadding-left;
 	}
 
 	// Text
@@ -87,6 +87,5 @@
 	@extend %entrepreneurship !optional;
 	@extend %stats-numbers !optional;
 	@extend %institution-description !optional;
-
 
 }

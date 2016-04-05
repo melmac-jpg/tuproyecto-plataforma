@@ -52,6 +52,13 @@ app || (app = {});
 
             this.switchSection( section );
 
+            // fires plugins
+            if( _.has($.fn, 'sticky') && typeof window.initComponent.configSticky == 'function' )
+                window.initComponent.configSticky();
+
+            if( _.has($.fn, 'perfectScrollbar') && typeof window.initComponent.configScrollbar == 'function' )
+                window.initComponent.configScrollbar();
+
             return this;
         },
 

@@ -128,6 +128,8 @@ class RespuestaForo extends Model {
 		$object->background_body = Institucion::color($comment->usuario->codigo_institucion);
 		$object->contador_like = $comment->contador_like;
 
+		$object->url_profile = $comment->usuario->getProfileUrl();
+
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$comment->codigo_respuesta_foro, Recurso::getResource('foro.comentario')]);
 		return $object;

@@ -1335,6 +1335,14 @@ var app = app || {};
         }
     });
 
+    // default image
+    // ------------
+    window.imageDefault = function (imgEl, imgDefault) {
+        imgDefault || (imgDefault = '');
+
+        if ($(imgEl).attr('src') != imgDefault) $(imgEl).attr('src', imgDefault);
+    };
+
     //Init App Components
     //-----------------------
     $(function() {

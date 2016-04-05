@@ -54,8 +54,10 @@ app || (app = {});
             if( this.model.changed.codigo_contenido ){
                 this.model.idAttribute = 'codigo_contenido';
                 this.model.set({'codigo_contenido':this.model.get('codigo_contenido')}, {'silent':true});
+
+                $(window).scrollTop(0);
             }
-            
+
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
                 $(document).foundation('tab', 'reflow');
@@ -64,10 +66,10 @@ app || (app = {});
             this.wysiwygTrigger();
 
             //get comments of article
-            this.getComments(); 
+            this.getComments();
 
             if(window.Misc.checkSession(false)) {
-                
+
                 //to render like link for post
                 this.likeLinkView = new window.app.LikeView({
                     el: this.$likeLink,
@@ -144,7 +146,7 @@ app || (app = {});
 
             this.$modalBase.foundation('reveal','open');
         },
-        
+
         /**
         * Trigger wysiwyg
         */

@@ -309,6 +309,8 @@ class Foro extends Model {
 		$object->contador_comentario = $forum->contador_comentario;
 		$object->contador_like = $forum->contador_like;
 
+		$object->url_profile = $forum->usuario->getProfileUrl();
+
 		$object->tags = $forum->tags()->get()->implode('texto_tag', ',');
 
 		// Secure srcparams

@@ -118,12 +118,14 @@
 												<i class="mdi mdi-account mdi-18 vtop"></i>
 											</a>
 										</li>
-										<li>
-											<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="64326">
-												Mi cuenta dos
-												<i class="mdi mdi-account mdi-18 vtop"></i>
-											</a>
-										</li>
+										@foreach( App\Usuario::getEntitysUser() as $entity)
+											<li>
+												<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="{{$entity->codigo_usuario}}">
+													{{$entity->nombre_usuario}}
+													<i class="mdi mdi-account mdi-18 vtop"></i>
+												</a>
+											</li>
+										@endforeach
 									@endif	
 									<li>
 										<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">

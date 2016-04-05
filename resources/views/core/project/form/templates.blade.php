@@ -192,10 +192,10 @@
 							<input type="text" id="email" name="email" placeholder="E-mail" required pattern="email">
 						</div>
 						<div class="columns small-4">
-							<select name="codigo_rol_proyecto" class="chosen-select-deselect" required data-placeholder="Seleccione un rol">
+							<select name="codigo_rol_usuario_grupo_insti" class="chosen-select-deselect" required data-placeholder="Seleccione un rol">
 								<option value=""></option>
-								@foreach( App\RolProyecto::getProjectRol() as $roleproject)
-									<option value="{{ $roleproject->key }}">{{ $roleproject->value }}</option>
+								@foreach( App\RolUsuarioGrupo::getUserGroupRol() as $roleuser)
+									<option value="{{ $roleuser->key }}">{{ $roleuser->value }}</option>
 								@endforeach
 							</select>
 						</div>
@@ -255,14 +255,14 @@
 		<div class="small-9 columns">
 			<ul class="inline-list-grid pending-user-card align-top no-bullet">
 				<li class="has-image">
-					<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-						<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
+					<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': url_entidad}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+						<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" class="rounded-img size45">
 					</a>
 				</li>
 				<li>
 					<ul class="no-bullet">
 						<li>
-							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
+							<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': url_entidad }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
 								<%- nombre_usuario %>
 							</a>
 						</li>
@@ -271,12 +271,10 @@
 								<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
 									<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
 								<% } %>
-								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-								</a>
 							</span>
 						</li>
 						<li>
-							<span class="text-xsm "><%- nombre_rol_proyecto %></span>
+							<span class="text-xsm "><%- nombre_rol_usuario_grupo %></span>
 							<a href="#" title="Borrar" class="close remove-member">&#215;</a>
 						</li>
 					</ul>

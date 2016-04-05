@@ -449,9 +449,52 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
    			->orderby('nombre_item_evaluacion_compra','asc')->get()->toArray();
    	}
 
+    public function getAllowedUsers()
+  	{
+  		return [$this->attributes['codigo_usuario']];
+  	}
+
+  	public static function getEntitysUser()
+   	{   		
+		$query = Usuario::query();
+		$query->select('nombre_usuario','usuario.codigo_usuario');
+		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->leftjoin('core.grupo_usuario', 'entidad.codigo_usuario', '=', 'grupo_usuario.seg_codigo_usuario');
+
+		$query->join('core.usuario_institucion', function($join) {
+       		$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+
+		$query->where(function ($query){
+			$query->where('grupo_usuario.administracion_grupo_usuario',true);
+			$query->orWhere('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
+		});
+
+		$query->where('usuario.tipo_usuario',Usuario::typeUser('entity'));
+		return $query->get();
+		
+   	}
+
+   	public function getProfileUrl()
+   	{
+   		switch ($this->attributes['tipo_usuario']) {
+	    	case $this->typeUser('person'):
+				return URL::route('usuario.nickname', ['nickname' => $this->attributes['nickname_usuario']], false);
+			case $this->typeUser('entity'):
+	    		return URL::route('proyecto.proyecto', ['proyecto' => $this->entidad->url_entidad], false);
+	    }
+   	}
+
 	/**
 	 * Defining Relations
 	*/
+
+	public function entidad()
+    {
+        return $this->hasOne('App\Entidad', 'codigo_usuario', 'codigo_usuario');
+   	}
 
 	public function institucion()
     {
@@ -541,9 +584,4 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 
         RolUsuario::where('role_id', $role)->where('user_id', $this->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->delete();
     }
-    
-    public function getAllowedUsers()
-  	{
-  		return [$this->attributes['codigo_usuario']];
-  	}
 }

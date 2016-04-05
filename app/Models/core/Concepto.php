@@ -27,7 +27,6 @@ class Concepto extends Model
 		$query->where('concepto_institucion.codigo_institucion', RegistroSesion::getInstitution());
 		$query->whereRaw("trim(lower(nombre_concepto)) ilike trim(lower('%".Input::get('q')."%'))");
 
-
 		$response = new \stdClass();
 		$response->total_count = $query->count();
 

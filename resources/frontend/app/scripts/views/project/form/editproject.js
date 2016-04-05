@@ -188,7 +188,7 @@ app || (app = {});
                         el: '#project-members-container',
                         collection: _this.parameters['members'],
                         parameters: {
-                            'codigo_entidad': _this.parameters['entity']
+                            'codigo_usuario': _this.parameters['user']
                         }
                     };
 

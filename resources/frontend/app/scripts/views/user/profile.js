@@ -65,7 +65,7 @@ app || (app = {});
             this.userDiscussionModel = new app.UserDiscussionModel();
             this.userNetworkList = new app.UserNetworkList();
             this.pendingFriendshipList = new app.UserNetworkList();
-            this.userDiscussionList = new app.UserDiscussionList();
+            // this.userDiscussionList = new app.UserDiscussionList();
 
 
             this.configAvatar = {
@@ -226,14 +226,14 @@ app || (app = {});
                         });
 
                         // instance of user messages view
-                        this.userDiscussionListView = new app.UserDiscussionListView({
-                            el: this.$wrapperUserMessage,
-                            collection: this.userDiscussionList,
-                            model: this.model,
-                            parameters: {
-                                'userDiscussion': this.parameters.dataFilter['user']
-                            }
-                        });
+                        // this.userDiscussionListView = new app.UserDiscussionListView({
+                        //     el: this.$wrapperUserMessage,
+                        //     collection: this.userDiscussionList,
+                        //     model: this.model,
+                        //     parameters: {
+                        //         'userDiscussion': this.parameters.dataFilter['user']
+                        //     }
+                        // });
                     }
                 }
             }

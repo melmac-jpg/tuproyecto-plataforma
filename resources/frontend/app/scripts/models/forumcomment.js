@@ -28,7 +28,8 @@ app || (app = {});
             'imagen_usuario': '',
             'background_body': null,
             'contador_like': 0,
-            'srcparams': ''
+            'srcparams': '',
+            'url_profile': ''
         },
 
         /**

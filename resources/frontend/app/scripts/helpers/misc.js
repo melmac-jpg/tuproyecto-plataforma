@@ -970,7 +970,7 @@
         */
         ,   urlFull: function ( route ){
 
-            if( !this.isUrl(document.url) )
+            if( !this.isUrl(document.url) || this.isUrl(route)  )
                 return route;
 
             route || (route = '');

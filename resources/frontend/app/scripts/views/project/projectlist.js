@@ -13,7 +13,7 @@ app || (app = {});
         el: '#project-content',
         template: _.template( ($('#project-list-tpl').html() || '') ),
         events: {
-            // 
+            //
         },
         parameters: {
             dataFilter: {}
@@ -38,19 +38,19 @@ app || (app = {});
 
             var _this = this;
 
-            this.render = _.wrap(this.render, function(render) { 
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
+                return _this;
             });
 
              //Init Attributes
-            this.$spinnerProduct = $('<div>').attr('id','spinner-load-posts'); 
+            this.$spinnerProduct = $('<div>').attr('id','spinner-load-posts');
 
             // Events Listener
             this.listenTo(this.collection, 'add', this.addOne);
@@ -72,14 +72,14 @@ app || (app = {});
         */
         render: function () {
 
-            var attributes = {}, 
+            var attributes = {},
                 _this = this;
 
             attributes.dataFilter = this.parameters['dataFilter'];
             this.$el.html( this.template(attributes) );
 
             // Initialize attributes
-            this.$noResults = this.$('.content-project-list .no-results-filter');
+            this.$noResults = this.$('#content-project-list .no-results-filter');
             this.$wrapperData = this.$('.browse-list-projects');
 
             this.pageOld = this.collection.state.currentPage;
@@ -108,13 +108,13 @@ app || (app = {});
         /**
         * Fires before of run render function
         */
-        beforeRender: function() { 
-        }, 
+        beforeRender: function() {
+        },
 
         /**
         * Fires after of run render function
         */
-        afterRender: function() { 
+        afterRender: function() {
             this.ready();
         },
 
@@ -174,9 +174,9 @@ app || (app = {});
             this.$noResults.css('display', 'none');
 
             if( Backbone.Collection.prototype.isPrototypeOf(target) ){
-                this.$spinnerProduct.appendTo( this.$el );
+                this.$spinnerProduct.appendTo( this.$wrapperData.parent() );
             }else{
-                this.$spinnerProduct.prependTo( this.$el );
+                this.$spinnerProduct.prependTo( this.$wrapperData.parent() );
             }
             window.Misc.setSpinner( this.$spinnerProduct );
         },
@@ -184,7 +184,7 @@ app || (app = {});
         /**
         * response of the server
         */
-        responseServer: function ( target, resp, opts ) { 
+        responseServer: function ( target, resp, opts ) {
 
             window.Misc.removeSpinner({
                 'wrap': this.$el,
@@ -211,7 +211,7 @@ app || (app = {});
         },
 
         /**
-        * load more 
+        * load more
         */
         onLoadMore: function (e) {
 
@@ -225,7 +225,7 @@ app || (app = {});
 
                 // when scroll to bottom of the page
                 if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
-                
+
                     this.collection.getNextPage({
                         data: _.clone(this.parameters.dataFilter),
                         wait: true,
