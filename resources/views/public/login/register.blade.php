@@ -22,22 +22,9 @@
 									</span>
 								</div>
 
-								<p class="text-center lighter-text gray-base-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perferendis neque, veniam! Sunt quos fugiat ea id explicabo facere sapiente omnis facilis fugit ullam, culpa tempora consequatur quas asperiores quo minima!</p>
+								<p class="text-center lighter-text gray-base-text">Para ser parte de <span class="sky-blue-text bold-text">{{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}</span>, debes completar un registro y recibir confirmación.</p>
 
-								<ul class="actions-register-apply mobile-block-grid-1 tablet-block-grid-2">
-									<li>
-										<a href="" class="button large expand sky-blue radius btn-shadow btn-lowerc">
-											<i class="mdi mdi-lightbulb mdi-24 vtop btn-icon"></i>
-											Emprendedor
-										</a>
-									</li>
-									<li>
-										<a href="" class="button large expand sky-blue radius btn-shadow btn-lowerc">
-											<i class="mdi mdi-auto-fix mdi-24 vtop btn-icon"></i>
-											Inversionista
-										</a>
-									</li>
-								</ul>
+								{!! $institution->contenido_registro_institucion !!}
 							</div>
 						</div>
 					</div>
@@ -104,39 +91,39 @@
 								{!! Form::open(array('route' => 'usuario.store', 'id' => 'form-new-account', 'data-abide' => '')) !!}
 									<div class="row">
 										<div class="small-4 columns">
-											{!! Form::text('nombre_usuario', null, array('required' => 'required', 'placeholder' => 'Nombre')) !!}
+											{!! Form::text('nombre_usuario', null, ['required' => 'required', 'placeholder' => 'Nombre']) !!}
 										</div>
 										<div class="small-4 columns">
-											{!! Form::text('primer_apellido_persona', null, array('required' => 'required', 'placeholder' => 'Primer apellido')) !!}
+											{!! Form::text('primer_apellido_persona', null, ['required' => 'required', 'placeholder' => 'Primer apellido']) !!}
 										</div>
 										<div class="small-4 columns">
-											{!! Form::text('segundo_apellido_persona', null, array('placeholder' => 'Segundo apellido')) !!}
+											{!! Form::text('segundo_apellido_persona', null, ['placeholder' => 'Segundo apellido']) !!}
 										</div>
 									</div>
 									<div class="row">
 										<div class="small-4 columns">
-											{!! Form::text('correo_electronico', null, array(
+											{!! Form::text('correo_electronico', null, [
 												'id' => 'fld-email-register',
 												'required' => 'required',
 												'pattern' => 'email',
 												'placeholder' => 'E-mail'
-											)) !!}
+											]) !!}
 										</div>
 										<div class="small-4 columns">
-											{!! Form::password('password', array(
+											{!! Form::password('password', [
 												'id' => 'password',
 												'required' => 'required',
 												'pattern' => 'alpha_numeric',
 												'placeholder' => 'Contraseña'
-											)) !!}
+											]) !!}
 										</div>
 										<div class="small-4 columns">
-											{!! Form::password('password_confirmation', array(
+											{!! Form::password('password_confirmation', [
 												'required' => 'required',
 												'placeholder' => 'Confirmar contraseña',
 												'pattern' => 'alpha_numeric',
 												'data-equalto' => 'password'
-											)) !!}
+											]) !!}
 										</div>
 									</div>
 
@@ -188,12 +175,11 @@
 
 										@if(isset($chanels) && count($chanels) > 0)
 											<div class="small-4 columns">
-												{!! Form::select('codigo_canal_registro', ['' => Lang::get('user.select.chanel.register')] + $chanels, '',
-													array(
+												{!! Form::select('codigo_canal_registro', ['' => Lang::get('user.select.chanel.register')] + $chanels, '', [
 														'class' => 'chosen-select',
 														'required' => 'required',
 														'data-placeholder' => 'Elige un canal de registro.'
-													))
+													])
 												!!}
 											</div>
 										@endif
@@ -214,7 +200,7 @@
 									</div>
 									<div class="row">
 										<div class="small-12 tablet-4 tablet-centered columns">
-											{!! Form::submit('Registrarse', array('class' => 'button medium sky-blue expand btn-lowerc btn-shadow radius')) !!}
+											{!! Form::submit('Registrarse', ['class' => 'button medium sky-blue expand btn-lowerc btn-shadow radius']) !!}
 										</div>
 									</div>
 									<input type="hidden" id="fecha_nacimiento_usuario" name="fecha_nacimiento_usuario" value="">
