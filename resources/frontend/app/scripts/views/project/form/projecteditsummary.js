@@ -62,11 +62,12 @@ app || (app = {});
             // if the value was not modified
             if( window.Misc.trim(data['resumen_proyecto']) == window.Misc.trim(this.model.get('resumen_proyecto')) ){
                 this.close();
-                // this.$editFieldTxt.blur();
+                this.$editFieldTxt.blur();
 
                 return;
             }
 
+            this.close(); // call before, because in the server response already the element doesn't exist
             this.model.save(data, {patch:true, wait:true});
         },
 
@@ -81,11 +82,9 @@ app || (app = {});
         * response of server
         */
         responseServer: function ( target, resp, opts ) {
-            
-            if( resp.success !== undefined ) {
-                if ( resp.success ) {
-                    this.close();
-                }
+
+            if( resp.success ) {
+                this.close();
             }
         },
 
@@ -104,7 +103,7 @@ app || (app = {});
         *
         */
         close: function () {
-            
+
             this.$el.parents('.editable-item').removeClass('editing');
             this.$editFieldTxt.val( this.model.get('resumen_proyecto') );
         }

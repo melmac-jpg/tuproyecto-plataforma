@@ -173,7 +173,7 @@ app || (app = {});
                 window.initComponent.spinnerTrigger();
 
             // summary project for view more
-            window.Misc.showMore({'container': this.$('.content-summary-project'), 'maxlen': 150});
+            window.Misc.showMore({'container': this.$('.text-summary-project'), 'maxlen': 180});
         },
 
         /**
@@ -705,6 +705,8 @@ app || (app = {});
         * render info summary
         */
         renderInfoSummary: function (model, value, opts) {
+
+            console.log( value );
 
             this.$('#project-summary-container').html( this.templateSummary(this.model.toJSON()) );
             this.ready();
