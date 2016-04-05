@@ -1,7 +1,7 @@
 // Styles for profile main
 // -----------------------
 %profile-main {
-  
+
   // list info profile global
   ul.list-info-profile {
 
@@ -32,7 +32,7 @@
       }
     }
   }
-  
+
   // picture avatar
   #profile-picture-avatar {
     overflow: hidden;
@@ -76,7 +76,7 @@
       }
     }
   }
-  
+
   // browse project
   ul.browse-list-projects {
 
@@ -92,7 +92,7 @@
   ul.list-circles-entrepreneurship {
     display: inline-block;
   }
-  
+
   // list roles check edit
   ul.check-role-entrepreneurship {
 
@@ -108,8 +108,10 @@
       top: 0;
     }
   }
-  
+
   // containers edit form
+  #drop-edit-form, #drop-edit-form-alt { width: auto !important; }
+
   #container-form-location {
     width: rem-calc(500);
   }

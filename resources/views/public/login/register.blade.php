@@ -14,8 +14,34 @@
 
 				@if($institution->privacidad_institucion)
 					{{-- Private institution --}}
-					Hola muundo provado
+					<div class="register-apply-inner">
+						<div class="row">
+							<div class="mobile-12 medium-9 tablet-10 tablet-centered columns">
+								<div class="wrap-icon-confirm text-center">
+									<span class="confirm-circle circle-reflex-bottom">
+										<i class="mdi mdi-account-key"></i>
+									</span>
+								</div>
 
+								<p class="text-center lighter-text gray-base-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perferendis neque, veniam! Sunt quos fugiat ea id explicabo facere sapiente omnis facilis fugit ullam, culpa tempora consequatur quas asperiores quo minima!</p>
+
+								<ul class="actions-register-apply mobile-block-grid-1 tablet-block-grid-2">
+									<li>
+										<a href="" class="button large expand sky-blue radius btn-shadow btn-lowerc">
+											<i class="mdi mdi-lightbulb mdi-24 vtop btn-icon"></i>
+											Emprendedor
+										</a>
+									</li>
+									<li>
+										<a href="" class="button large expand sky-blue radius btn-shadow btn-lowerc">
+											<i class="mdi mdi-auto-fix mdi-24 vtop btn-icon"></i>
+											Inversionista
+										</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
 				@else
 					{{-- Public institution --}}
 					<div class="row">
@@ -68,14 +94,14 @@
 								<div class="text-center">
 									<label class="label title text-center text-md lighter-text">O crea una cuenta completando los siguientes campos:</label>
 								</div>
-								
+
 								@if($institution->texto_registro_institucion)
 									<div class="notice-box-tp warning lower-text text-center reset-case-text text-md radius">
 										{!! $institution->texto_registro_institucion !!}
 									</div>
 									<br>
 								@endif
-								
+
 								{!! Form::open(array('route' => 'usuario.store', 'id' => 'form-new-account', 'data-abide' => '')) !!}
 									<div class="row">
 										<div class="small-4 columns">
@@ -114,11 +140,11 @@
 											)) !!}
 										</div>
 									</div>
-									
+
 									<div class="row">
 										<div class="small-4 columns">
 											<label class="label single">Fecha de nacimiento</label>
-											<div class="row">										
+											<div class="row">
 												<div class="small-4 columns">
 													<select name="year" class="chosen-select" required data-placeholder="{{ Lang::choice('app.year', 1) }}">
 														<option value=""></option>
@@ -149,18 +175,18 @@
 
 										<div class="small-4 columns end">
 											<label class="label single">Género</label>
-											<ul class="list-circles-entrepreneurship">											
+											<ul class="list-circles-entrepreneurship">
 												<li>
 													<input type="radio" name="genero_persona" id="genero_male" value="1" class="check-filter filter-radio" required>
 													<label for="genero_male">Hombre</label>
-												</li>										
+												</li>
 												<li>
 													<input type="radio" name="genero_persona" id="genero_female" value="2" class="check-filter filter-radio" required>
 													<label for="genero_female">Mujer</label>
-												</li>	
+												</li>
 											</ul>
 										</div>
-										
+
 										@if(isset($chanels) && count($chanels) > 0)
 											<div class="small-4 columns">
 												{!! Form::select('codigo_canal_registro', ['' => Lang::get('user.select.chanel.register')] + $chanels, '',

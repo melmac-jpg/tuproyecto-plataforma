@@ -385,41 +385,6 @@
 										</div>
 									</div>
 								@endif
-
-								{{-- <div class="row">
-									<div class="small-12 columns">
-										<div class="panel-info with-title">
-											<h5 class="title-panel">Educación</h5>
-											<ul class="list-skill-profile text-md">
-												<li>
-													<div class="item-skill-profile">
-														<h6 class="title-skill-profile">Universidad de Bogotá Jorge Tadeo Lozano</h6>
-														<span class="dark-text">Nombre del programa académico</span>
-														<span class="light-text">2008-2012</span>
-													</div>
-												</li>
-											</ul>
-										</div>
-									</div>
-								</div>
-
-								<div class="row">
-									<div class="small-12 columns">
-										<div class="panel-info with-title">
-											<h5 class="title-panel">Experiencia</h5>
-											<ul class="list-skill-profile text-md">
-												<li>
-													<div class="item-skill-profile">
-														<h6 class="title-skill-profile">Universidad de Bogotá Jorge Tadeo Lozano</h6>
-														<span class="dark-text">Nombre del programa académico</span>
-														<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eum neque, exercitationem aperiam temporibus repellat libero nisi nihil</p>
-														<span class="light-text">2008-2012</span>
-													</div>
-												</li>
-											</ul>
-										</div>
-									</div>
-								</div> --}}
 							</div>
 						</div>
 					</div>
@@ -653,10 +618,10 @@
 
 	<% if(owner){ %>
 		{{-- dropdown edit form --}}
-		<div id="drop-edit-form" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
+		<div id="drop-edit-form" data-dropdown-content class="md-dropdown medium content medium" aria-hidden="true">
 			{{-- Render profile edit form --}}
 		</div>
-		<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
+		<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown medium content medium" aria-hidden="true">
 			{{-- Render profile edit form --}}
 		</div>
 	<% } %>
