@@ -1,8 +1,10 @@
 @if(isset($articles) && count($articles) > 0)
 <section class="news-land landing-bgcolor-secondary">
-	<div class="strip-title-white news-title text-center landing-color-primary">
-		<h2>{{{ isset($parameters['title_blog']) ? $parameters['title_blog'] : '' }}}</h2>
-	</div>
+	@if(isset($parameters['title_blog']) && $parameters['title_blog'])
+		<div class="strip-title-white news-title text-center landing-color-primary">
+			<h2>{{{ isset($parameters['title_blog']) ? $parameters['title_blog'] : '' }}}</h2>
+		</div>
+	@endif
 	<div class="md-wrapper">
 		<div class="row medium-uncollapse large-collapse">
 			<div class="mobile-12 columns">
