@@ -483,6 +483,10 @@ form {
 	  height: auto;
 	  vertical-align: middle;
 	  border: 1px solid transparent;
+
+	  &.vtop { vertical-align: top !important; }
+	  &.vcenter { vertical-align: middle !important; }
+	  &.vbottom { vertical-align: bottom !important; }
 	}
 
 	&:hover, &:focus {

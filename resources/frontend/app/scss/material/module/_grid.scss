@@ -36,58 +36,66 @@ $breakpoint-grid-queries:
 // Style for align columns vertical
 .row {
 	&.valign-middle {
-		width: 100% !important;
+		width: auto;
+		min-width: 100% !important;
 		display: table;
 
-		> .columns {
-			display: table-cell;
-			vertical-align: middle;
-		}
-
-		> .columns, > [class*="column"] + [class*="column"]:last-child {
-			float: none;
-		}
-
 		// loop for grid sizes
-		// @each $media-query in $breakpoint-grid-queries {
-		// 	@media #{$media-query} {
+		@each $media-query in $breakpoint-grid-queries {
+			@media #{$media-query} {
 
-		// 		$size: nth($breakpoint-grid-sizes, index($breakpoint-grid-queries, $media-query));
+				$size: nth($breakpoint-grid-sizes, index($breakpoint-grid-queries, $media-query));
 
-		// 		@for $i from 0 through $total-columns - 1 {
-						// Selectors here
-		// 	  }
-		// 	}
-		// }
+				> .columns:not( .#{$size}-#{$total-columns} ), > [class*="column"]:not( .#{$size}-#{$total-columns} ) {
+
+					&[class*="#{$size}"] {
+						display: table-cell;
+						vertical-align: middle;
+
+						&, & + [class*="column"]:last-child {
+							float: none;
+						}
+					}
+				}
+
+				// @for $i from 0 through $total-columns - 1 {
+				// 		// Selectors here
+			 //  }
+			}
+		}
 	}
 
 	&.col-equal-height {
 		display: table;
-		width: 100% !important;
+		width: auto;
+		min-width: 100% !important;
 		height: 100% !important;
 		min-height: 100% !important;
 
-		> [class*="column"] {
-			display: table-cell;
-			vertical-align: top;
-			height: 100%;
-		}
-
-		> .columns, > [class*="column"] + [class*="column"]:last-child {
-			float: none;
-		}
-
 		// loop for grid sizes
-		// @each $media-query in $breakpoint-grid-queries {
-		// 	@media #{$media-query} {
+		@each $media-query in $breakpoint-grid-queries {
+			@media #{$media-query} {
 
-		// 		$size: nth($breakpoint-grid-sizes, index($breakpoint-grid-queries, $media-query));
+				$size: nth($breakpoint-grid-sizes, index($breakpoint-grid-queries, $media-query));
 
-		// 		@for $i from 0 through $total-columns - 1 {
-						// Selectors here
-		// 	  }
-		// 	}
-		// }
+				> .columns:not( .#{$size}-#{$total-columns} ), > [class*="column"]:not( .#{$size}-#{$total-columns} ) {
+
+					&[class*="#{$size}"] {
+						display: table-cell;
+						vertical-align: top;
+						height: 100%;
+
+						&, & + [class*="column"]:last-child {
+							float: none;
+						}
+					}
+				}
+
+				// @for $i from 0 through $total-columns - 1 {
+				// 		// Selectors here
+			 //  }
+			}
+		}
 	}
 }
 

@@ -177,11 +177,11 @@
 
 		<div id="wrapper-detail-project">
 			{{-- header project --}}
-			<div id="project-header-content" class="<%- owner ? 'editable' : '' %>">
+			<div id="project-header-content" class="<%- owner ? '' : '' %>">
 				<div class="row">
 					<div class="small-12 columns">
 						<div class="project-basic-info">
-							<div class="row">
+							<div class="row col-equal-height">
 								<div class="tablet-4 columns">
 									<div id="project-main-image" class="wrapper-image-edit image-area-drop">
 										{{-- Render image template--}}
@@ -190,7 +190,7 @@
 								<div class="tablet-8 columns">
 									<div class="project-info-detail">
 
-										<div class="row col-equal-height">
+										<div class="row">
 											<div class="mobile-12 columns">
 												<div id="project-name-container" class="editable-item">
 													{{-- Render info basic --}}
@@ -209,7 +209,7 @@
 												</div>
 
 												<div id="project-like-container">
-													<ul class="left social-box-icons">
+													<ul class="left social-box-icons project-top-info-item">
 														<li>
 															<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
 																<li>
@@ -316,12 +316,6 @@
 						<div class="content <%- tab=='basico' ? 'active' : '' %>" id="project-basic">
 							<div class="row">
 								<div class="small-12 columns">
-
-									{{-- <div class="panel-info with-title <%- owner ? 'editable' : '' %>">
-										<div id="project-summary-container" class="editable-item" >
-											{{-- Render info summary--}}
-										</div>
-									</div> --}}
 
 									<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 										<div id="project-interests-container" class="editable-item">
@@ -494,32 +488,10 @@
 		</h3>
 	</script>
 
-	{{-- Info Location Project template --}}
-	<script type="text/template" id="info-location-project-tpl">
-		<div class="edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
-			<span class="gray-base-text"><%- nombre_categoria_proyecto %></span>
-			<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
-				<span class="text-location gray-light-text field-text" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
-					<i class="mdi mdi-map-marker-radius mdi-21 vcenter"></i>
-					<%- nombre_ciudad %>, <%- nombre_pais %>
-				</span>
-			<% } %>
-			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-		</div>
-	</script>
-
 	{{-- Info summary project template --}}
 	<script type="text/template" id="info-summary-project-tpl">
-		{{-- <h5 class="title-panel text-left">
-			<span class="field-text">Resumen</span>
-			<button class="edit-field-button right edit-field" data-edit-template="summary"><i class="mdi mdi-pencil"></i></button>
-		</h5>
-		<div class="content-summary-project edit-field clearfix" data-edit-template="summary">
-			<p class="text-md"><%- resumen_proyecto %></p>
-		</div> --}}
-
 		<div class="content-summary-project field-for-edit edit-field clearfix" data-edit-template="summary">
-			<p class="text-summary-project block-text-medium container-more"><%- resumen_proyecto %></p>
+			<p class="text-summary-project block-text-medium clean-bottom project-top-info-item"><%- resumen_proyecto %></p>
 			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 		</div>
 		<div class="field-editing">
@@ -527,17 +499,31 @@
 		</div>
 	</script>
 
+	{{-- Info Location Project template --}}
+	<script type="text/template" id="info-location-project-tpl">
+		<div class="edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
+			<div id="project-category-edit" class="gray-light-text project-top-info-item"><em><%- nombre_categoria_proyecto %></em></div>
+			<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
+				<span class="text-location gray-light-text field-text project-top-info-item" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
+					<i class="mdi mdi-map-marker-radius mdi-21 vcenter"></i>
+					<%- nombre_ciudad %>, <%- nombre_pais %>
+				</span>
+			<% } %>
+			<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
+		</div>
+	</script>
+
 	{{-- Info Tags Project template--}}
 	<script type="text/template" id="info-tag-project-tpl">
 		<div class="edit-field" data-edit-template="tags">
 			<% if(tags.length) { %>
-				<ul class="tags-icon-list field-text">
+				<ul class="tags-icon-list field-text project-top-info-item">
 					<% _.each(tags.split(','), function (tag) { %>
 						<li><span class="tag-item"><%- tag %></span></li>
 					<% }) %>
 				</ul>
 			<% } %>
-			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+			<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
 		</div>
 		<div class="field-editing content-form-editing">
 			{{-- Render template edit form--}}
