@@ -126,6 +126,87 @@
 				@endforeach
 			@endif
 		</div>
+
+
+			<section id="rnai-team" class="block-vpadding-both">
+				<div class="row">
+					<div class="small-12 columns">
+​
+						<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
+						
+							<li>							
+								<div class="text-center team-members">
+									<img src="http://static.tuproyecto.com/images/institutions/rnai/landing/team/rnai-team-juan-rodriguez.png">
+									<h5 class="members-name">Juan Pablo Rodríguez</h5>
+									<label class="profession-name">Director</label>
+									<a href="#" class="button small thin-text radius btn-lowerc profile-team-member-button rnai-gold-color">Ver perfil</a>
+								</div>
+							</li>
+							<li>							
+								<div class="text-center team-members">
+									<img src="http://static.tuproyecto.com/images/institutions/rnai/landing/team/rnai-team-sergio-zuniga.png">
+									<h5 class="members-name">Sergio Zúñiga</h5>
+									<label class="profession-name">Gerente General</label>
+									<a href="#" class="button small thin-text radius btn-lowerc profile-team-member-button rnai-gold-color">Ver perfil</a>
+								</div>
+							</li>
+							<li>							
+								<div class="text-center team-members">
+									<img src="http://static.tuproyecto.com/images/institutions/rnai/landing/team/rnai-team-lourdes-romero.png">
+									<h5 class="members-name">Lourdes Romero</h5>
+									<label class="profession-name">Coordinadora Regional</label>
+									<a href="#" class="button small thin-text radius btn-lowerc profile-team-member-button rnai-gold-color">Ver perfil</a>
+								</div>
+							</li>
+							<li>							
+								<div class="text-center team-members">
+									<img src="http://static.tuproyecto.com/images/institutions/rnai/landing/team/rnai-team-ana-maria-fierro.png">
+									<h5 class="members-name">Ana María Fierro</h5>
+									<label class="profession-name">Profesional de Comunicación</label>
+									<a href="#" class="button small thin-text radius btn-lowerc profile-team-member-button rnai-gold-color">Ver perfil</a>
+								</div>
+							</li>
+							<li>							
+								<div class="text-center team-members">
+									<img src="http://static.tuproyecto.com/images/institutions/rnai/landing/team/rnai-team-miguel-flores.png">
+									<h5 class="members-name">Miguel Ángel Flórez</h5>
+									<label class="profession-name">Profesional de Inversiones</label>
+									<a href="#" class="button small thin-text radius btn-lowerc profile-team-member-button rnai-gold-color">Ver perfil</a>
+								</div>
+							</li>
+							<li>							
+								<div class="text-center team-members">
+									<img src="http://static.tuproyecto.com/images/institutions/rnai/landing/team/rnai-team-monica-lozada.png">
+									<h5 class="members-name">Mónica Lozada</h5>
+									<label class="profession-name">Profesional Administrativo</label>
+									<a href="#" class="button small thin-text radius btn-lowerc profile-team-member-button rnai-gold-color">Ver perfil</a>
+								</div>
+							</li>
+							<li>							
+								<div class="text-center team-members">
+									<img src="http://static.tuproyecto.com/images/institutions/rnai/landing/team/rnai-team-blanca-ariza.png">
+									<h5 class="members-name">Blanca Ariza</h5>
+									<label class="profession-name">Gerente de Emprendimiento</label>
+									<a href="#" class="button small thin-text radius btn-lowerc profile-team-member-button rnai-gold-color">Ver perfil</a>
+								</div>
+							</li>
+							<li>							
+								<div class="text-center team-members">
+									<img src="http://static.tuproyecto.com/images/institutions/rnai/landing/team/rnai-team-maria-fonnoll.png">
+									<h5 class="members-name">María José Fonnoll</h5>
+									<label class="profession-name">Asuntos Corporativos</label>
+									<a href="#" class="button small thin-text radius btn-lowerc profile-team-member-button rnai-gold-color">Ver perfil</a>
+								</div>
+							</li>
+​
+						</ul>
+					</div>
+				</div>
+			</section>
+
+
+		
+
 		{{-- Footer --}}
 		<footer class="footer" id="footer-land">
 			{{-- sitemap footer --}}
