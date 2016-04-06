@@ -1,4 +1,4 @@
-// 
+//
 // Styles for forms modal
 // @author TuProyecto.co
 // @frontend @krobing
@@ -26,7 +26,7 @@
 						right: 0px;
 					}
 				}
-				
+
 				.title-step{
 					display: inline-block;
 					width: 100%;
@@ -77,51 +77,5 @@
 				}
 			}
 		}
-	}
-}
-
-// Style video placeholder
-.video-content-preview {
-	position: relative;
-	min-height: rem-calc(300);
-	background-color: scale-color($color-alt-form, $lightness: 65%);
-	.icon-placeholder{
-			position: absolute;
-			top: 50%;
-			left: 50%;
-			margin: {
-				top: rem-calc(-80);
-				left: rem-calc(-80);
-			}
-			font: {
-				size: rem-calc(160);
-			}
-			color: $white;
-		}
-}
-// Style image placeholder
-.image-thumbnail-preview {
-	background-color: scale-color($color-alt-form, $lightness: 65%);
-	min-height: rem-calc(293);
-
-	img{
-		position: relative;
-		width: 100%;
-		height: auto;
-		z-index: 2;
-	}
-
-	.icon-placeholder{
-		position: absolute;
-		top: 50%;
-		left: 50%;
-		margin: {
-			top: rem-calc(-80);
-			left: rem-calc(-80);
-		}
-		font: {
-			size: rem-calc(160);
-		}
-		color: $white;
 	}
 }

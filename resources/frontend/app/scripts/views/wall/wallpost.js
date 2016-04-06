@@ -85,7 +85,7 @@ app || (app = {});
                     'codigo_muro': this.model.id
                 }
             });
-            
+
             //to render like link for post
             this.likeLinkView = new window.app.LikeView({
                 el: this.$likeLink,
@@ -152,7 +152,7 @@ app || (app = {});
                 'callback': (function (conf, re, $wrap) {
                     return function () {
                         $wrap.find('#spinner-load-posts').remove();
-                        
+
                         if( !re.success )
                             window.Misc.showAlertBox( conf );
 

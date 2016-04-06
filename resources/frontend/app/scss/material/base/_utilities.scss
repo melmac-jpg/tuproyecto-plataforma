@@ -26,6 +26,14 @@ hr {
 		size: 0.8em;
 	}
 }
+.slah-separator {
+	display: inline-block;
+	vertical-align: middle;
+	margin: rem-calc(0 5);
+	font: {
+		size: inherit;
+	}
+}
 
 // Styles for hollow horizontal separator
 // ------------------------------------------

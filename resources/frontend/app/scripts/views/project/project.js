@@ -172,6 +172,9 @@ app || (app = {});
             if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
                 window.initComponent.spinnerTrigger();
 
+            if( typeof(window.initComponent.configSticky) == 'function' && _.has($.fn, 'sticky') )
+                window.initComponent.configSticky();
+
             // summary project for view more
             window.Misc.showMore({'container': this.$('.text-summary-project'), 'maxlen': 180});
         },

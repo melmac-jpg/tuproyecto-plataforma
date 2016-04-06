@@ -28,7 +28,7 @@ app || (app = {});
             this.listenTo( this.collection, 'store', this.storeOne );
             this.listenTo( this.collection, 'request', this.loadSpinner);
             this.listenTo( this.collection, 'sync', this.responseServer);
-            this.listenTo( this.collection, 'update', this.render);
+            // this.listenTo( this.collection, 'update', this.render);
         },
 
         /*
@@ -44,7 +44,7 @@ app || (app = {});
         * @param Object categoryModel Model instance
         */
         addOne: function (commentPostModel) {
-            
+
             var view = new app.UserWallCommentView( {model:commentPostModel} );
             this.$el.prepend( view.render().el );
         },
