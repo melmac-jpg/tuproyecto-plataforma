@@ -218,6 +218,7 @@ app || (app = {});
                     collection: this.marketPlaceList,
                     parameters: {
                         dataFilter: {
+                            type: 'entity',
                             'srcparams-user': this.model.get('codigo_usuario')
                         }
                    }

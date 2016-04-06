@@ -60,13 +60,9 @@
 								<div class="small-1 columns">
 									<span class="prefix" title="correo electrónico" data-tooltip aria-haspopup="true"><i class="fa fa-envelope"></i></span>
 								</div>
+	
 								<div class="small-11 columns">
-									{!! Form::text('correo_electronico', Auth::user()->correo_electronico,
-										array(
-											'required' => 'required',
-											'placeholder' => 'Correo electrónico',
-											'pattern' => 'email'
-									)) !!}
+									<input type="text" name="correo_electronico" id="correo_electronico" required="required" placeholder="Correo electrónico" pattern="email" {{Auth::user()->tipo_usuario == App\Usuario::typeUser('person') ? 'readonly' : '' }}>
 									<small class="error">E-mail incorrecto.</small>
 								</div>
 							</div>

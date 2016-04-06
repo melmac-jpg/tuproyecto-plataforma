@@ -1,0 +1,40 @@
+// Styles for entities detail
+//---------------------------
+%entities-detail {
+
+	#wrapper-detail-project {
+
+		#project-header-content {
+			background-color: $white;
+			padding: rem-calc(30 0);
+
+			#project-main-image {
+				@include box-shadow(1px 1px 3px $iron);
+			}
+
+			.project-top-info-item {
+				padding: {
+					bottom: rem-calc(10);
+				}
+			}
+		}
+
+		// editing content
+		#project-summary-container {
+
+			.text-summary-project {
+				.wrapper-more {
+					display: inline;
+					margin: {
+						right: rem-calc(10);
+					}
+				}
+			}
+		}
+
+		#marketplace-submenu-nav {
+			background-color: $color-main-wrap-alt;
+			@include box-shadow(0px 2px 2px $iron);
+		}
+	}
+}

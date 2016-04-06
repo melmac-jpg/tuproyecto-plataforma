@@ -96,7 +96,8 @@ class Encuesta extends Model {
 						$item->opcional_pregunta_encuesta = $question->opcional_pregunta_encuesta;
 						$item->clase_pregunta_encuesta = $question->clase_pregunta_encuesta;
 						$item->codigo_grupo_pregunta_encuesta = $question->codigo_grupo_pregunta_encuesta;
-						
+						$item->numero_pregunta_encuesta = $question->numero_pregunta_encuesta;
+
 						$item->subpregunta_pregunta = $question->subpregunta_pregunta;
 						$item->pregunta_padre = $question->pregunta_padre;
 						$item->codigo_opcion_encuesta = $question->codigo_opcion_encuesta;
@@ -189,8 +190,6 @@ class Encuesta extends Model {
 				$response->hora_paso_usuario = date('H:i:s');
 				$response->save();
 			}
-			// Remove cache Requirements Middleware
-			// Cache::forget( sprintf('_%s_%s_%s', 'requirements_middleware', $response->codigo_institucion, $response->codigo_usuario) );
 		}
 
 		// Set complete user survey

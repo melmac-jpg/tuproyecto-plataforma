@@ -1,0 +1,24 @@
+.wrapper-hilandoempresa {
+
+	/**
+	* =========================
+	* General styles
+	* =========================
+	*/
+
+	// Paddings
+
+
+
+	/**
+	* =========================
+	* Sections styles
+	* =========================
+	*/
+	@extend %hilandoempresa-institution-register !optional;
+	// @extend %hilandoempresa-stages-design-for-change !optional;
+	// @extend %hilandoempresa-entrepreneurship !optional;
+	// @extend %hilandoempresa-stats-numbers !optional;
+	@extend %hilandoempresa-institution-description !optional;
+
+}

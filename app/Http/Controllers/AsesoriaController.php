@@ -10,7 +10,7 @@ use TuProyecto;
 
 use Request, View, Response, Auth, Input, DB, Log, Lang, App;
 
-use App\Asesoria, App\Estado, App\AsesoriaProyecto, App\Tag, App\TagAsesoria, App\AsesoriaInstitucion, App\RegistroSesion;
+use App\Asesoria, App\Estado, App\Tag, App\TagAsesoria, App\AsesoriaInstitucion, App\RegistroSesion;
 
 class AsesoriaController extends Controller {
 
@@ -66,11 +66,6 @@ class AsesoriaController extends Controller {
 		   			$asesoria->fecha_asesoria = date('Y-m-d');
 		   			$asesoria->hora_asesoria = date('H:i:s');
 		   			$asesoria->save();
-
-		   			$asesoria_proyecto = new AsesoriaProyecto;
-		   			$asesoria_proyecto->codigo_proyecto = Input::get('codigo_proyecto');
-		   			$asesoria_proyecto->codigo_asesoria = $asesoria->codigo_asesoria;
-		   			$asesoria_proyecto->save();
 
 					// Tags
 		   			$inputTags = explode(',', Input::get('tags_asesoria'));

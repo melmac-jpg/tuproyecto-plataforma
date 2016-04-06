@@ -462,21 +462,15 @@
 			<div class="row collapse col-equal-height">
 				<div class="mobile-3 columns">
 					<div class="top-item-list no-border">
-						<% if(tipo_convocatoria === window._tp.typeProgram.external) { %>
-							<a href="<%- url_externa_convocatoria %>" title="<%- nombre_convocatoria %>" target="_blank" class="item-thumb">
-								<img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
-							</a>
-						<% }else{ %>
-							<a href="<%= Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="item-thumb">
-								<img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
-							</a>
-						<% } %>
+						<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>" class="item-thumb">
+							<img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
+						</a>
 					</div>
 				</div>
 				<div class="mobile-9 columns">
 					<div class="content-item-list">
 						<h5 class="dark-text bold-header is-hovered">
-							<a href="<%= Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered"><%- nombre_convocatoria %></a>
+							<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>"><%- nombre_convocatoria %></a>
 						</h5>
 						<p class="description-program-item text-md light-text"><%- resumen_convocatoria %></p>
 
@@ -546,38 +540,6 @@
 		</br></br>
 	</script>
 
-		{{-- Template for projects participants --}}
-	<script type="text/template" id="participant-projects-program-item-tpl">
-		<div class="row collapse">
-			<div class="small-12 columns">
-				<ul class="inline-list-grid align-top no-bullet">
-					<li class="has-image">
-						<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) ) %>" title="<%- nombre_proyecto %>">
-							<img src="<%- imagen_proyecto ? imagen_proyecto : window._tp.thumbs.global() %>" alt="<%- nombre_proyecto %>" class="size45">
-						</a>
-					</li>
-					<li>
-						<ul class="no-bullet">
-							<li>
-								<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': url_proyecto }) ) %>" title="<%- nombre_proyecto %>" class="text-md">
-									<%- nombre_proyecto %>
-								</a>
-							</li>
-							<li>
-								<span class="light-text text-sm">
-									<%- nombre_clase_emprendimiento %>
-								</span>
-								<span class="light-text text-sm">
-									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-									</a>
-								</span>
-							</li>
-						</ul>
-					</li>
-				</ul>
-			</div>
-		</div>
-	</script>
 
 	{{-- Template for Participants --}}
 	<script type="text/template" id="participant-program-item-tpl">
@@ -637,18 +599,6 @@
 
 				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) !!}
 					<div class="row">
-						<div class="small-12 columns">
-							{!! Form::select('codigo_proyecto', ['' => 'Selecciona un emprendimiento o una empresa'] + App\Proyecto::getProyectsUser(), '', [
-									'class' => 'chosen-select',
-									'required' => 'required',
-									'data-placeholder' => 'Selecciona un emprendimiento o una empresa.',
-									'placeholder' => 'Selecciona un emprendimiento o una empresa.'
-								])
-							!!}
-						</div>
-					</div>
-
-					<div class="row">
 						<div class="small-12 columns text-center">
 							<dl class="definition-info-participation">
 								<dd>
@@ -695,25 +645,41 @@
 		</script>
 
 		{{-- form apply to user --}}
-		<script type="text/template" id="call-apply-user-tpl">
-			{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-user')) !!}
+			<script type="text/template" id="call-apply-user-tpl">
+			<div class="program-participation">
 				<div class="row">
-					<div class="small-12 medium-10 medium-centered columns text-left terms-content">
-						<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
-						<label for="aceptacion_terminos" class="label-terms">
-							Acepto los términos y políticas para esta convocatoria
-						</label>
-						<small class="error">Para poder participar en esta convocatoria, debes aceptar los términos y políticas de la misma.</small>
+					<div class="small-12 columns">
+						<div class="wrap-icon-program text-center">
+							<span class="program-circle circle-reflex-bottom">
+								<i class="mdi mdi-bullhorn"></i>
+							</span>
+						</div>
 					</div>
 				</div>
-
-				<div class="row">
-					<div class="small-12 medium-8 medium-centered columns">
-						{!! Form::submit('Participar', array('class' => 'button tiny expand')) !!}
+				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-user')) !!}
+					<div class="row">
+						<div class="small-12 columns text-center">
+							<dl class="definition-info-participation">
+								<div class="terms-content">
+									<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
+									<label for="aceptacion_terminos" class="label-terms dark-text text-md">
+										Acepto los <span class="sky-blue-text bold-text">términos y políticas para esta convocatoria</span>
+									</label>
+									<small class="error">Para poder participar en esta convocatoria, debes aceptar los términos y políticas de la misma.</small>
+								</div>
+								<dd>
+									<div class="row">
+										<div class="small-12 columns">
+											{!! Form::submit('Participar', ['class' => 'button medium expand sky-blue btn-shadow radius']) !!}
+										</div>
+									</div>
+								</dd>
+							</dl>
+						</div>
 					</div>
-				</div>
-			{!! Form::close() !!}
+				{!! Form::close() !!}
+			</div>	
 		</script>
 	@endif
-
+	
 @stop

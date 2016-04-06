@@ -588,18 +588,6 @@
 
 				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-group-join-company')) !!}
 					<div class="row">
-						<div class="small-12 columns">
-							{!! Form::select('codigo_proyecto', ['' => 'Selecciona un emprendimiento o una empresa'] + App\Proyecto::getProyectsUser(), '', [
-									'class' => 'chosen-select',
-									'required' => 'required',
-									'data-placeholder' => 'Selecciona un emprendimiento o una empresa.',
-									'placeholder' => 'Selecciona un emprendimiento o una empresa.'
-								])
-							!!}
-						</div>
-					</div>
-
-					<div class="row">
 						<div class="small-12 columns text-center">
 							<dl class="definition-info-participation">
 								<dd>

@@ -125,23 +125,9 @@
 									</select>
 								</li>
 								<% if(rol == 'emprendedor') { %>
-									<li>
-										<select name="project" class="chosen-select-deselect change-choice" data-placeholder="Proyecto">
-											<option value=""></option>
-											@foreach( App\Proyecto::getProyectsUser() as $key => $value)
-												<option value="{{ $key }}" <%- dataFilter.project == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
-											@endforeach
-										</select>
-									</li>
+									
 								<% } else if(rol == 'mentor') { %>
-									<li>
-										<select name="stage" class="chosen-select-deselect change-choice" data-placeholder="Etapa">
-											<option value=""></option>
-											@foreach( App\EtapaProyecto::getStagesList() as $key => $value)
-												<option value="{{ $key }}" <%- dataFilter.stage == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
-											@endforeach
-										</select>
-									</li>
+									
 									<li>
 										<select name="city" class="chosen-select-deselect change-choice" data-placeholder="Ciudad">
 											<option value=""></option>
@@ -203,8 +189,7 @@
 					<table role="grid" class="table-content" id="mentoring-questions-data">
 						<thead>
 							<tr>
-								<th width="65%" colspan="2">Necesito ayuda en</th>
-								<th width="5%">Proyecto</th>
+								<th width="70%" colspan="2">Necesito ayuda en</th>
 								<th width="15%" class="text-center">Tema</th>
 								<th width="15%" class="text-center">Comentarios</th>
 							</tr>
@@ -227,36 +212,18 @@
 	    <td>
 	    	<ul class="inline-list-grid">
 	    		<li class="has-image">
-	    			<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>">
+	    			<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>">
 	    				<img src="<%= imagen_usuario %>" alt="<%- nombre_usuario %>" class="rounded-img size50">
 	    			</a>
 	    		</li>
 	    		<li>
 	    			<a href="<%- Route.route('mentoria.{rol?}.preguntas.show', { 'rol' : rol, 'preguntas': url_asesoria }) %>" title="<%- descripcion_asesoria %>" class="link-title"><%- window.Misc.maxLen(descripcion_asesoria, 100) %></a>
 			        <span class="thin-text text-sm">Creado por
-			        	<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>"><%= window.Misc.strToNickname(nickname_usuario) %></a>
+			        	<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>"><%= window.Misc.strToNickname(nickname_usuario) %></a>
 			        	<%- window.moment([fecha_asesoria, hora_asesoria].join(''), "YYYY MM DD HH mm ss").format("D MMMM YYYY, h:mm a") %>
 			        </spa>
 	    		</li>
 	    	</ul>
-	    </td>
-	    <td class="text-center">
-	    	<a href="#" data-dropdown="detail-project-question-<%= codigo_asesoria %>" aria-controls="detail-project-question-<%= codigo_asesoria %>" aria-expanded="false" data-options="align:top">
-	    		<img src="<%= imagen_proyecto %>" alt="<%- nombre_proyecto %>" class="img-project-question-mentoring">
-	    	</a>
-	    	<div id="detail-project-question-<%= codigo_asesoria %>" data-dropdown-content class="md-dropdown content drop-card" aria-hidden="true">
-	    		<ul class="inline-list-grid card-project-question align-top">
-	    			<li class="has-image">
-	    				<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': url_proyecto }) ) %>" title="<%- nombre_proyecto %>" data-dropdown="detail-project-question-<%= codigo_asesoria %>" aria-expanded="false" data-options="is_hover:true;align:top">
-				    		<img src="<%= imagen_proyecto %>" alt="<%- nombre_proyecto %>" class="img-project-card">
-				    	</a>
-	    			</li>
-	    			<li class="text-left">
-	    				<h6 class="sky-blue bold-header clean-top"><%- nombre_proyecto %></h6>
-	    				<p class="block-text-small clean-bottom text-justify"><%- window.Misc.maxLen(resumen_proyecto, 70) %></p>
-	    			</li>
-	    		</ul>
-			</div>
 	    </td>
 	    <td class="text-center">
 	    	<%- nombre_tipo_asesoria %>
@@ -271,17 +238,17 @@
 			<div class="top-item-carduser">
 				<ul class="carduser-info-basic">
 					<li>
-						<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>">
+						<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>">
 							<img src="<%= imagen_usuario %>" alt="<%- nombre_usuario %>" class="img-carduser">
 						</a>
 					</li>
 					<li>
 						<ul class="no-bullet">
 							<li>
-								<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>"><h6 class="bold-header carduser-name is-hovered"><%- nombre_usuario %></h6></a>
+								<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>"><h6 class="bold-header carduser-name is-hovered"><%- nombre_usuario %></h6></a>
 							</li>
 							<li>
-								<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>"><span class="text-sm dark-text"><%= window.Misc.strToNickname(nickname_usuario) %></span></a>
+								<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>"><span class="text-sm dark-text"><%= window.Misc.strToNickname(nickname_usuario) %></span></a>
 							</li>
 							<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad) && nombre_ciudad.length) { %>
 								<li><span class="light-text text-xsm"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
@@ -310,11 +277,7 @@
 					<dd>
 						<i class="mdi mdi-clipboard-text secondary mdi-18 icon-info-card"></i>
 						<div class="section-description-card section-footer">
-							<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': url_proyecto }) ) %>" title=""><h6 class="title-small is-hovered"><%- window.Misc.maxLen(nombre_proyecto, 80) %></h6></a>
-							<p class="block-text-small light-text"><%- window.Misc.maxLen(resumen_proyecto, 80) %></p>
-							{{-- <ul class="list-tags-inner">
-								<li>Tecnología</li>
-							</ul> --}}
+							
 						</div>
 					</dd>
 				</dl>
@@ -372,7 +335,7 @@
 								<div class="mobile-5 columns">
 									<ul class="left inline-list-grid card-user-asked">
 										<li class="has-image">
-											<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%= window.Misc.strToNickname(nickname_usuario) %>" class="wrap-avatar-circle-mentoring">
+											<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%= window.Misc.strToNickname(nickname_usuario) %>" class="wrap-avatar-circle-mentoring">
 												<img src="<%= imagen_usuario %>" alt="<%= nombre_usuario %>" class="rounded-img size50" />
 												<span class="circle-entrepreneurship entrepreneur xsmall">
 													<i class="mdi mdi-lightbulb"></i>
@@ -396,7 +359,7 @@
 							<em>Pregunta creada el
 							<span class="dark-text"><%- window.moment(fecha_asesoria, "YYYY-MM-DD").format("LL") %></span> a las
 							<span class="dark-text"><%- window.moment(hora_asesoria, "HH:mm:ss").format("h:mm a") %></span></em> por
-							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="bold-text"><%- nombre_usuario %></a>
+							<a href="<%= window.Misc.urlFull( url_profile ) %>" class="bold-text"><%- nombre_usuario %></a>
 						</p>
 					</div>
 				</div>
@@ -407,20 +370,8 @@
 			<div class="content-mentoring-question">
 
 				<div class="row">
-					<div class="mobile-8 columns">
-						<h5 class="title-post-question dark-text">Proyecto</h5>
-						<ul class="inline-list-grid align-top card-project-question">
-							<li class="has-image">
-								<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': url_proyecto }) ) %>" title="<%- nombre_proyecto %>">
-									<img src="<%= imagen_proyecto %>" alt="<%- nombre_proyecto %>" class="img-project-question">
-								</a>
-							</li>
-							<li>
-								<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': url_proyecto }) ) %>" title="<%- nombre_proyecto %>" class="bold-text text-xlg sky-blue-text"><%- nombre_proyecto %></a>
-							</li>
-						</ul>
-					</div>
-					<div class="mobile-4 columns">
+					
+					<div class="mobile-12 columns">
 						<h5 class="title-post-question dark-text">Tema</h5>
 						<p class="bold-text light-text block-text-xlarge">Mercadeo</p>
 					</div>
@@ -469,11 +420,6 @@
 					<div class="row">
 						<div class="small-12 columns">
 							<ul class="inline-list-grid align-top">
-								<li class="has-image">
-									<a href="{{ URL::route('usuario.nickname', Auth::user()->nickname_usuario) }}" title="{{ Auth::user()->nombre_usuario }}">
-										<img src="{{{ Auth::user()->imagen_usuario ? Auth::user()->imagen_usuario :  Config::get('tuproyecto.avatar_image') }}}" alt="{{{ Auth::user()->nickname_usuario }}}" class="size70 rounded-img" />
-									</a>
-								</li>
 								<li>
 									<div id="comment-mentoring-form">
 										{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-mentoring') ) !!}
@@ -504,14 +450,14 @@
 				<div class="small-12 columns">
 					<ul class="post-user-card">
 						<li>
-							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+							<a href="<%= window.Misc.urlFull( url_profile ) %>" class="post-avatar" title="<%- nombre_usuario %>">
 								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="size60 rounded-img">
 							</a>
 						</li>
 						<li>
 							<ul class="post-user-data">
 								<li>
-									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+									<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 								</li>
 								<li>
 									{{-- row post content box --}}

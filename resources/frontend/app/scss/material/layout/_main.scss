@@ -190,6 +190,7 @@
 
 		#project-content {
 			@extend %entities-browse !optional;
+			@extend %entities-detail !optional;
 		}
 	}
 }

@@ -190,7 +190,7 @@ Route::group(['prefix' => 'usuario'], function()
 	Route::resource('equipo', 'GrupoUsuarioController', ['only' => ['index','store','destroy']]);
 
 	Route::get('{nickname}', ['as' => 'usuario.nickname', 'uses' => 'UsuarioController@showUrl']);
-	Route::get('{nickname}/{tab?}', ['as' => 'usuario.nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|muro|calendario|proyectos|preferencias|contactos|mensajes');
+	Route::get('{nickname}/{tab?}', ['as' => 'usuario.nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|muro|calendario|proyectos|preferencias|contactos|mensajes|productos');
 });
 Route::resource('usuario', 'UsuarioController', ['only' => ['index', 'store', 'update', 'destroy']]);
 Route::get('deactivation', ['as' => 'usuario.deactivation', 'uses' => 'UsuarioController@deactivation']);
@@ -272,8 +272,7 @@ Route::group(['prefix' => 'convocatoria'], function()
 	Route::resource('discusion', 'DiscusionConvocatoriaController', ['only' => ['index','store','destroy']]);
 
 	Route::get('aplicar/{nickname}/{convocatoria}/{fase}/{proyecto}', ['as' => 'convocatoria.proyecto.aplicar', 'uses' => 'ConvocatoriaController@apply']);
-
-	Route::resource('proyecto', 'FaseProyectoController', ['only' => ['index','update']]);
+	
 	Route::resource('usuario', 'FaseUsuarioController', ['only' => ['index','store']]);
 
 	Route::get('{convocatoria}', ['as' => 'convocatoria.convocatoria', 'uses' => 'ConvocatoriaController@showUrl']);
@@ -425,7 +424,6 @@ Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
 	Route::resource('encuesta', 'EncuestaController', ['only' => ['show']]);
 	Route::get('confirmar', ['as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm']);
-	Route::get('pendiente', ['as' => 'step.pendiente', 'uses' => 'AuthController@userPending']);
 	Route::get('perfil', ['as' => 'step.perfil', 'uses' => 'AuthController@userProfile']);
 });
 

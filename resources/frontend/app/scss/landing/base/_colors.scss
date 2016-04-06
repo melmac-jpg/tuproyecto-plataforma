@@ -1,0 +1,14 @@
+// colors
+
+.landing-color-primary{
+	@extend %landing-color-primary;
+}
+.landing-bgcolor-primary{
+	@extend %landing-bgcolor-primary;
+}
+.landing-color-secondary{
+	@extend %landing-color-secondary;
+}
+.landing-bgcolor-secondary{
+	@extend %landing-bgcolor-secondary;
+}

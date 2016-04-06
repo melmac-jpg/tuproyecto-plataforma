@@ -74,7 +74,6 @@ class Proyecto extends BaseModel {
 		$query = Proyecto::query();
 		$query->select('proyecto.*', 'proyecto.codigo_usuario as owner', 'nombre_ciudad', 'nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'nombre_categoria_proyecto');
 
-
 		// City / Country
 		$query->leftjoin('core.ciudad', 'proyecto.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
@@ -226,20 +225,6 @@ class Proyecto extends BaseModel {
 		$response->total_entries = $total_entries;
 		$response->items = $projects;
    		return $response;
-   	}
-
-   	public static function getProyectsUser()
-   	{	
-   		$query = Proyecto::query();
-   		$query->select('proyecto.codigo_proyecto', DB::raw("(COALESCE(proyecto.nombre_proyecto, '') || ' - ' || COALESCE(clase_emprendimiento.nombre_clase_emprendimiento, '')) as nombre_proyecto") );
-		$query->join('core.clase_emprendimiento', 'proyecto.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
-    	$query->join('core.proyecto_institucion', function($join) {
-       		$join->on('proyecto.codigo_proyecto', '=', 'proyecto_institucion.codigo_proyecto')
-				->where('proyecto_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('proyecto_institucion.codigo_estado', '=', Estado::getState('active'));
-      	});
-    	$query->where('codigo_usuario', Auth::user()->codigo_usuario);
-    	return $query->lists('nombre_proyecto', 'codigo_proyecto')->toArray();
    	}
    	
    	/**

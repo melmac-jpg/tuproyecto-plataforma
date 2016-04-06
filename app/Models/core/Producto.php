@@ -120,9 +120,34 @@ class Producto extends BaseModel {
 		   		$query->orderBy('producto.contador_like','desc');
 	        break;
 
-		    case 'owner':
-     			$query->where('producto.codigo_usuario', Auth::user()->codigo_usuario);
+		    case 'user':
+		    	list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
+		        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+		            App::abort(403);
+		        }
+     			$query->where('producto.codigo_usuario', $codigo_usuario);
+	     		if(Auth::check()) {	
+	     			if(Auth::user()->codigo_usuario != $codigo_usuario){
+	     				$query->where('producto.codigo_estado', '=', Estado::getState('active'));
+	     			}
+	     		}
 	        break;
+	        case 'entity':
+		    	// Decrypt src-params
+		        list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
+		        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+		            App::abort(403);
+		        }
+	            
+	            $query->where('producto.codigo_usuario',$codigo_usuario);
+				if(Auth::check()) {
+					if(Auth::user()->codigo_usuario != $codigo_usuario){
+           				$query->where('producto.codigo_estado', '=', Estado::getState('active'));
+           			}
+				}else{
+           			$query->where('producto.codigo_estado', '=', Estado::getState('active'));
+				}
+    		break;
 		    default:
 	    		$query->where(function($query)
 	        	{

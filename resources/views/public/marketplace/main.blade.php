@@ -248,15 +248,15 @@
 	<script type="text/template" id="product-detail-tpl">
 		<% if(owner){ %>
 			{{-- dropdown edit form --}}
-			<div id="drop-edit-form" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
+			<div id="drop-edit-form" data-dropdown-content class="md-dropdown drop-editing content medium" aria-hidden="true">
 				{{-- Render profile edit form --}}
 			</div>
-			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
+			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown drop-editing content medium" aria-hidden="true">
 				{{-- Render profile edit form --}}
 			</div>
 		<% } %>
 
-		<div id="wrapper-detail-product" class=",-detail-product">
+		<div id="wrapper-detail-product" class="wrapper-detail-product">
 
 			<div id="top-product-detail" class="top-product-detail">
 				<div class="row">

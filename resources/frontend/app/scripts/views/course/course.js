@@ -30,29 +30,29 @@ app || (app = {});
 
             this.$modalConfirm = $('#modal-base-confirm-tp');
 
-            var _this = this; 
-            this.render = _.wrap(this.render, function(render) { 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
+                return _this;
             });
 
             // Init Attribute
             this.courseThemeList = new app.CourseThemeList();
-            this.courseThemeListView = new app.CourseThemeListView( { 
-                collection: this.courseThemeList, 
+            this.courseThemeListView = new app.CourseThemeListView( {
+                collection: this.courseThemeList,
                 attributes: {
-                    'type': this.attributes.type, 
+                    'type': this.attributes.type,
                     'viewTheme': 'CourseThemesView',
-                } 
+                }
             });
 
-            
+
             this.configAlert = {
                 'wrapper': this.$el,
                 'closeTime': 7000,
@@ -70,7 +70,7 @@ app || (app = {});
             this.listenTo( this.registrationcourseModel, 'change', this.render );
             this.listenTo( this.registrationcourseModel, 'sync', this.responseServerRegistration );
             this.listenTo( this.registrationcourseModel, 'destroy', this.removeRegistration );
-            
+
             this.model.fetch();
         },
 
@@ -96,14 +96,14 @@ app || (app = {});
                    'inscripcion' : this.model.get('inscripcion'),
                    'course' : this.model.get('url_curso')
                 }
-            }); 
+            });
 
             // overwrite attribute id of the model
             if( this.model.changed.codigo_curso ){
                 this.model.idAttribute = 'codigo_curso';
                 this.model.set({'codigo_curso':this.model.get('codigo_curso')}, {'silent':true});
             }
-            
+
             // link show more
             window.Misc.showMore({'container': this.$moreAboutCourse, 'maxlen': 300});
 
@@ -192,7 +192,7 @@ app || (app = {});
 
             // response success or error
             var type = resp.success ? 'success' : 'alert',
-                text = resp.success ? 
+                text = resp.success ?
                     (resp.message !== undefined ? resp.message : '...')
                     : resp.errors;
 
@@ -206,14 +206,14 @@ app || (app = {});
                 listError += '</ul>';
 
                 text = listError;
-            } 
-             
+            }
+
             var config = {
                 'text': text,
                 'type': type
             };
             _.extend( this.configAlert, config );
-            
+
             this.$buttonRegistration.removeClass('disabled');
             if( resp.success ){
                 if(resp.inscripcion){

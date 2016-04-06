@@ -134,6 +134,9 @@
 							<li class="tab-title <%- tab=='proyectos' ? 'active' : '' %>">
 								<a href="#user-projects" title="Emprendimientos" class="get-projects-user" aria-controls="user-projects">Emprendimientos</a>
 							</li>
+							<li class="tab-title <%- tab=='productos' ? 'active' : '' %>">
+								<a href="#user-product" title="Productos" class="get-product-user" aria-controls="user-product">Productos</a>
+							</li>
 							<li class="tab-title  <%- tab=='contactos' ? 'active' : '' %>">
 								<a href="#user-contacts" title="Contactos" class="get-contacts-user" aria-controls="user-contacts">Contactos</a>
 							</li>
@@ -385,41 +388,6 @@
 										</div>
 									</div>
 								@endif
-
-								{{-- <div class="row">
-									<div class="small-12 columns">
-										<div class="panel-info with-title">
-											<h5 class="title-panel">Educación</h5>
-											<ul class="list-skill-profile text-md">
-												<li>
-													<div class="item-skill-profile">
-														<h6 class="title-skill-profile">Universidad de Bogotá Jorge Tadeo Lozano</h6>
-														<span class="dark-text">Nombre del programa académico</span>
-														<span class="light-text">2008-2012</span>
-													</div>
-												</li>
-											</ul>
-										</div>
-									</div>
-								</div>
-
-								<div class="row">
-									<div class="small-12 columns">
-										<div class="panel-info with-title">
-											<h5 class="title-panel">Experiencia</h5>
-											<ul class="list-skill-profile text-md">
-												<li>
-													<div class="item-skill-profile">
-														<h6 class="title-skill-profile">Universidad de Bogotá Jorge Tadeo Lozano</h6>
-														<span class="dark-text">Nombre del programa académico</span>
-														<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eum neque, exercitationem aperiam temporibus repellat libero nisi nihil</p>
-														<span class="light-text">2008-2012</span>
-													</div>
-												</li>
-											</ul>
-										</div>
-									</div>
-								</div> --}}
 							</div>
 						</div>
 					</div>
@@ -595,6 +563,20 @@
 
 					</div>
 
+					{{-- Content user product --}}
+					<div class="content <%- tab=='productos' ? 'active' : '' %> " id="user-product">
+						<div class="row">
+							<div class="small-12 columns">
+								<div id="content-product-list" class="content-browse-list content-data-list h-hollow-top">
+									@include('public.noresults')
+									<ul id='user-product-list' class="tablet-block-grid-3 medium-block-grid-3 browse-list-mask browse-list-products">
+										<!-- Render products list -->
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+
 					{{-- Content user preferences --}}
 					<div class="content <%- tab=='preferencias' ? 'active' : '' %> " id="user-preferences">
 						<div class="small-12 columns">
@@ -653,10 +635,10 @@
 
 	<% if(owner){ %>
 		{{-- dropdown edit form --}}
-		<div id="drop-edit-form" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
+		<div id="drop-edit-form" data-dropdown-content class="md-dropdown medium content medium" aria-hidden="true">
 			{{-- Render profile edit form --}}
 		</div>
-		<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
+		<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown medium content medium" aria-hidden="true">
 			{{-- Render profile edit form --}}
 		</div>
 	<% } %>
@@ -1006,6 +988,32 @@
 		</div>
 	@endif
 </script>
+
+{{-- item Product list --}}
+<script type="text/template" id="user-product-item-list-tpl">
+	<div class="item-wrap-list">
+		<div class="top-item-mask no-border">
+			<a href="<%= window.Misc.urlFull(Route.route('marketplace.show', {'marketplace': url_producto}))%>" title="<%- nombre_producto %>" class="item-thumb">
+				<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>">
+			</a>
+		</div>
+		<div class="content-item-mask text-left">
+			<h5 class="title-item-list">
+				<a href="<%= window.Misc.urlFull(Route.route('marketplace.show', {'marketplace': url_producto}))%>" title="<%- nombre_producto %>" class="item-thumb">
+				<%- nombre_producto %>
+			</a>
+			</h5>
+		</div>
+		<div class="bottom-item-mask">
+			<ul class="inline-list-grid align-center">
+				<li class="text-left">
+					<span class="dark-text bold-text">$<%- precio_producto %> </span>
+				</li>
+			</ul>
+		</div>
+	</div>
+</script>
+
 
 {{-- post Discussion Message template --}}
 <script type="text/template" id="discussion-message-user-tpl">
