@@ -13,9 +13,15 @@
 			}
 
 			.project-top-info-item {
-				padding: {
-					bottom: rem-calc(10);
+				margin: {
+					bottom: rem-calc(15);
 				}
+			}
+		}
+
+		#project-detail-content {
+			padding: {
+				top: rem-calc(20);
 			}
 		}
 
@@ -28,6 +34,22 @@
 					margin: {
 						right: rem-calc(10);
 					}
+				}
+			}
+		}
+
+		#project-video-container {
+
+			.wrapper-video-edit {
+				.edit-video {
+					top: 0px;
+					bottom: auto;
+				}
+			}
+
+			.video-content-preview {
+				margin: {
+					bottom: rem-calc(20);
 				}
 			}
 		}
