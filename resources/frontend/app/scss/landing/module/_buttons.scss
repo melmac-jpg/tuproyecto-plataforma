@@ -17,3 +17,19 @@ button, .button {
 		border-right: none;
 	}
 }
+
+$rnai-button-border-width : 3px;
+$rnai-button-function-factor : 15%;
+$rnai-gold-button-bg : $gold-color;
+$rnai-gold-button-bg-hover : scale-color($rnai-gold-button-bg, $lightness:$rnai-button-function-factor);
+$rnai-gold-border-color : scale-color($rnai-gold-button-bg, $lightness: -1 * $rnai-button-function-factor);
+
+button, .button {
+	&.rnai-gold-color {
+		@include button-style($bg:$rnai-gold-button-bg, $bg-hover:$rnai-gold-button-bg-hover, $border-color:$rnai-gold-border-color);
+		border-width: $rnai-button-border-width;
+		border-top: none;
+		border-left: none;
+		border-right: none;
+	}
+}
