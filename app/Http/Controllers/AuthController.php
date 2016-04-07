@@ -252,6 +252,10 @@ class AuthController extends Controller {
 	 */
 	public function userProfile()
 	{	
+		if(!Input::has('nickname')) {
+			return Redirect::route('step.perfil', ['nickname' => Auth::user()->nickname_usuario]);
+		}
+
 		$data = [];
 		$data['userInstitution'] = UsuarioInstitucion::getUserInstitution(Auth::user()->codigo_usuario);
 		$data['birthdate'] = Auth::user()->getDateBirth();

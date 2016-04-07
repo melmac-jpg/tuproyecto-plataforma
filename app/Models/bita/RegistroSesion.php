@@ -25,16 +25,13 @@ class RegistroSesion extends Model {
 			Cookie::queue(Cookie::forever('_inst_privacy', $institution->privacidad_institucion));
 			Cookie::queue(Cookie::forever('_inst_slug', $institution->slug_institucion));
 			Cookie::queue(Cookie::forever('_inst_name', $institution->nombre_institucion));
-			Cookie::queue(Cookie::forever('_inst_img', Institucion::getLogo($institution->codigo_institucion)));
+			Cookie::queue(Cookie::forever('_inst_img', $institution->logo_institucion));
 
 			// Social Links
 			$social_links = Institucion::getSocialLinks($institution->codigo_institucion);
 			Cookie::queue(Cookie::forever('_inst_facebook', $social_links->facebook ? $social_links->facebook : Config::get('tuproyecto.social_facebook')));
 			Cookie::queue(Cookie::forever('_inst_twitter', $social_links->twitter ? $social_links->twitter : Config::get('tuproyecto.social_twitter')));
 			Cookie::queue(Cookie::forever('_inst_youtube', $social_links->youtube ? $social_links->youtube : Config::get('tuproyecto.social_youtube')));
-			
-			// Institutions colors
-			Cookie::queue(Cookie::forever('_inst_colors', Institucion::getColors()));
 		}	
 		// Auth user only used commetchat
 		if(Auth::check()) {
@@ -48,6 +45,7 @@ class RegistroSesion extends Model {
 		Session::put('_inst_init_state', $institution->codigo_estado_inicial);
 		Session::put('_inst_slug', $institution->slug_institucion);
 		Session::put('_inst_name', $institution->nombre_institucion);
+		Session::put('_inst_img', $institution->logo_institucion);
 
 		Session::put('_facebook_api_key', $institution->facebook_api_key);
 		Session::put('_linkedin_api_key', $institution->linkedin_api_key);
@@ -97,6 +95,10 @@ class RegistroSesion extends Model {
 		return Session::get( '_inst_slug', Cookie::get('_inst_slug') );
 	}
 
+	public static function getInstitutionImg() {
+		return Session::get( '_inst_img', Cookie::get('_inst_img') );
+	}
+
 	public static function getPrivacy() {
 		return Session::get( '_inst_privacy', Cookie::get('_inst_privacy') );
 	}
@@ -128,8 +130,4 @@ class RegistroSesion extends Model {
     public static function getTwitterSecretKey() {
     	return session('_twitter_secret_key', config('services.twitter.client_secret'));
     }
-
-    public static function getColors() {
-		return Cookie::get('_inst_colors');
-	}
 }
