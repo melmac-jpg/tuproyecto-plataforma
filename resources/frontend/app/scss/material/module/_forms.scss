@@ -417,12 +417,16 @@ form {
 	visibility: hidden;
 	height: 0;
 	margin: rem-calc(0 5 0 5);
+
+	&:focus {
+		outline: none;
+	}
 }
 
 .field-for-edit {
 	width: 100%;
 
-	> p {
+	> p , .prepared-to-edit {
 		float: left;
 		width: 94%;
 	}

@@ -567,7 +567,7 @@
 	<script type="text/template" id="info-description-project-tpl">
 		<h5 class="title-panel text-left">
 			<span class="field-text">Descripción General</span>
-			<button class="right edit-field-button edit-field"><i class="mdi mdi-pencil"></i></button>
+			<button class="right edit-field-button edit-field" data-edit-template="description"><i class="mdi mdi-pencil"></i></button>
 		</h5>
 		<div class="content-description-project field-for-edit edit-field clearfix" data-edit-template="description">
 			<% if(!_.isUndefined(descripcion_proyecto) && !_.isNull(descripcion_proyecto)) { %>
