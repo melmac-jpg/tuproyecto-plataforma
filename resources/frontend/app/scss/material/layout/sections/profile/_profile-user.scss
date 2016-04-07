@@ -226,7 +226,7 @@
 			}
 		}
 	}
-	
+
 	// panel aside profile settings
 	#profile-settings {
 		padding: {
@@ -251,7 +251,7 @@
 			}
 			#container-messages-profile {
 				border-top: 1px solid $hr-border-color;
-			
+
 				// user messages list
 				#content-users-message {
 					position: relative;
@@ -280,7 +280,7 @@
 						}
 					}
 				}
-				
+
 				// user discussion
 				#user-discussion-message-wrap {
 					border-left: 1px solid $hr-border-color;
@@ -316,7 +316,7 @@
 									top: rem-calc(20);
 								}
 							}
-							
+
 							.post-message-card {
 								@include clearfix;
 
@@ -375,7 +375,7 @@
 										top: rem-calc(3);
 									}
 
-									.has-image { 
+									.has-image {
 										visibility: hidden;
 									}
 
@@ -417,7 +417,7 @@
 										top: rem-calc(3);
 									}
 
-									.has-image { 
+									.has-image {
 										visibility: hidden;
 									}
 

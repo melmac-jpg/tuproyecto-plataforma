@@ -16,8 +16,8 @@ app || (app = {});
         template: _.template( ($('#edit-project-description-form-tpl').html() || '') ),
         events: {
             'submit #form-edit-project-description': 'onEditForm',
-            'keydown .edit-field-text': 'revertOnEscape',
-            'blur .edit-field-text': 'onEditForm'
+            'keydown .edit-field-text': 'revertOnEscape'
+            // 'blur .edit-field-text': 'onEditForm'
         },
 
         /**
@@ -71,6 +71,7 @@ app || (app = {});
                 return;
             }
 
+            this.close(); // call before, because in the server response already the element doesn't exist
             this.model.save(data, {patch:true, wait:true});
         },
 
@@ -85,7 +86,7 @@ app || (app = {});
         * response of server
         */
         responseServer: function ( target, resp, opts ) {
-            
+
             if( resp.success !== undefined ) {
                 if ( resp.success ) {
                     this.close();
@@ -101,7 +102,7 @@ app || (app = {});
             if( e.which === 27 ){
                 this.close();
                 this.$editFieldTxt.blur();
-            } 
+            }
         },
 
         /**
@@ -111,6 +112,11 @@ app || (app = {});
 
             this.$el.parents('.editable-item').removeClass('editing');
             this.$editFieldTxt.val( this.model.get('descripcion_proyecto') );
+
+            // if the edit field is wysiwyg
+            if( this.$editFieldTxt.data('wysiwyg') ) {
+                this.$editFieldTxt.data('wysiwyg').wysiwygeditor.setHTML( this.model.get('descripcion_proyecto') );
+            }
         },
 
         /**
@@ -118,7 +124,8 @@ app || (app = {});
         */
         wysiwygTrigger:  function () {
 
-            this.$wysiwygDescription.wysiwyg({
+            this.$wysiwygDescription.each(function(index, element) {
+                $(element).wysiwyg({
                     classes: 'some-more-classes',
                     toolbar: 'bottom-selection',
                     dropfileclick: 'Drop image or click',
@@ -318,9 +325,14 @@ app || (app = {});
                     // }
                 })
                 .change(function(e){
-                    var currentEditor = $(e.target).data('wysiwyg').wysiwygeditor.getElement();
+                    var wysiwygeditor = $(e.target).data('wysiwyg').wysiwygeditor;
+                    var currentEditor = wysiwygeditor.getElement();
                     var linksEditor = $( currentEditor ).find('a');
 
+                    // set font size
+                    // wysiwygeditor.fontSize('15px');
+
+                    // define external link
                     linksEditor.each(function(index, el) {
                         var hrefLink = $(el).attr('href');
 
@@ -333,6 +345,9 @@ app || (app = {});
                         });
                     });
                 });
+
+            });
+
         }
     });
 

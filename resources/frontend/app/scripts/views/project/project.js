@@ -709,8 +709,6 @@ app || (app = {});
         */
         renderInfoSummary: function (model, value, opts) {
 
-            console.log( value );
-
             this.$('#project-summary-container').html( this.templateSummary(this.model.toJSON()) );
             this.ready();
         },
