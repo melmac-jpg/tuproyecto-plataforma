@@ -298,14 +298,12 @@ class Foro extends Model {
 		$object->nombre_usuario = $forum->nombre_usuario;
 		$object->imagen_usuario = $forum->usuario->imagen_usuario;
 		$object->ciudad_usuario = '';
-		if($forum->usuario->codigo_ciudad){
+		if($forum->usuario->codigo_ciudad) {
 			$object->ciudad_usuario = $forum->usuario->ciudad->cityFormat();
 		}
 		$object->comentarios_usuario = $forum->usuario->contador_comentario_foro;
 		$object->nickname_usuario = $forum->usuario->nickname_usuario;
 		$object->nickname = $forum->usuario->nickname();
-		$object->nombre_institucion = $forum->usuario->institucion->nombre_institucion;
-		$object->background_body = Institucion::color($forum->usuario->codigo_institucion);
 		$object->contador_comentario = $forum->contador_comentario;
 		$object->contador_like = $forum->contador_like;
 

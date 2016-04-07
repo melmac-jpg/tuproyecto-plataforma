@@ -7,7 +7,7 @@
 					{{-- Left Nav Section --}}
 					<div class="left {{-- show-for-large-up --}} wrap-inst-logo">
 						<a href="{{ URL::route('home') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
-							{!! HTML::image(Cookie::get('_inst_img'), 'Logo') !!}
+							{!! HTML::image(App\RegistroSesion::getInstitutionImg(), App\RegistroSesion::getInstitutionName()) !!}
 						</a>
 					</div>
 					<ul class="left-top-menu inline-list-grid">
@@ -169,7 +169,7 @@
 		</div>
 		{{-- <h1 class="title institution-name hide-for-mobile-only">{{{ Cookie::get('_inst_name') }}}</h1> --}}
 		<a href="{{ URL::route('home') }}" class="inst-logo {{-- show-for-mobile-only --}}">
-			{!! HTML::image(Cookie::get('_inst_img'), 'Logo') !!}
+			{!! HTML::image(App\RegistroSesion::getInstitutionImg(), App\RegistroSesion::getInstitutionName()) !!}
 		</a>
 	</div>
 	<div class="right">
