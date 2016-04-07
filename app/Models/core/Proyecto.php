@@ -296,10 +296,6 @@ class Proyecto extends BaseModel {
 		$object->nickname_usuario = $user->nickname_usuario;
 		$object->contador_gamification = $user->contador_gamification;
 		$object->posicion_gamification = $user->posicion_gamification;
-		$institution = $user->institucion;
-		$object->nombre_institucion = $institution->nombre_institucion;
-		$object->slug_institucion = $institution->slug_institucion;
-		$object->background_body = Institucion::color($institution->codigo_institucion);
 
 		$object->tags = $project->tags()->get()->implode('texto_tag', ',');
 		$object->updated_at = $project->updated_at;

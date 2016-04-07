@@ -999,9 +999,9 @@
 				<div class="tablet-6' columns">
 					<a href="#" id="link-join-group" class="button medium sky-blue radius btn-bold btn-shadow btn-lowerc">unirme</a>
 				</div>
-			<% } %>		
-		<% } %>		
-	<% } %>		
+			<% } %>
+		<% } %>
+	<% } %>
 	</script>
 
 	<script type="text/template" id="discussion-confirm-hide-tpl">

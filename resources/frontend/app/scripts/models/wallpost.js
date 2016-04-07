@@ -24,8 +24,6 @@ app || (app = {});
             'ranking_usuario': 0,
             'imagen_usuario': '',
             'nickname_usuario': '',
-            'nombre_institucion': '',
-            'background_body': '',
             'contador_comentario': 0,
             'contador_like': 0,
             'nickname_reference': '',

@@ -176,19 +176,6 @@ class Institucion extends Model {
 		file_put_contents($file, $string_css);
 	}
 
-	public static function getLogo($codigo_institucion)
-	{
-		return DB::table('param.parametro')
-			->leftjoin('param.parametro_institucion', function($join) use($codigo_institucion) {
-	            $join->on('param.parametro.codigo_parametro', '=', 'param.parametro_institucion.codigo_parametro')
-	        		->where('param.parametro_institucion.codigo_institucion', '=', $codigo_institucion)
-					->where('param.parametro_institucion.codigo_estado', '=', Estado::getState('active'));
-	        })
-	        ->select(DB::raw("COALESCE(valor_parametro, '".Config::get('tuproyecto.header_logo')."') AS valor_parametro"))
-			->where('param.parametro.codigo_tipo_parametro', TipoParametro::getType('image_logo_header'))
-			->pluck('valor_parametro');
-	}
-
 	public static function getStateValidation($codigo_institucion)
 	{		
 		$query = ValidacionEstadoLogin::query();	
@@ -207,18 +194,6 @@ class Institucion extends Model {
 			->select(DB::raw("COALESCE(valor_parametro, '".Config::get('tuproyecto.color')."') AS color_institucion"))
 			->where('param.parametro_institucion.codigo_institucion', '=', $codigo_institucion)
 		   	->pluck('color_institucion');
-	}
-
-	public static function getColors()
-	{
-		return DB::table('param.institucion')
-			->leftjoin('param.parametro_institucion', function($join) {
-	            $join->on('param.institucion.codigo_institucion', '=', 'param.parametro_institucion.codigo_institucion')
-	        		->where('param.parametro_institucion.codigo_parametro', '=', Parametro::getParameter('background_body'))
-					->where('param.parametro_institucion.codigo_estado', '=', Estado::getState('active'));
-	        })
-			->select(DB::raw("COALESCE(valor_parametro, '".Config::get('tuproyecto.color')."') AS color_institucion"), 'institucion.codigo_institucion')
-		   	->lists('color_institucion', 'codigo_institucion');
 	}
 
 	public static function getMetaTags($codigo_institucion)
@@ -243,12 +218,6 @@ class Institucion extends Model {
 	     	->select('red_social_instituci.valor_red_social_institucion', 'red_social.nombre_red_social')
 	   		->lists('valor_red_social_institucion', 'nombre_red_social');
 	}
-
-	public static function color($codigo_institucion)
-    {
-    	$colors = RegistroSesion::getColors();
-    	return isset($colors[$codigo_institucion]) ? $colors[$codigo_institucion] : config('tuproyecto.color');
-    }
 
 	/**
 	 * Defining Relations

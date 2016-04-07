@@ -124,8 +124,6 @@ class RespuestaForo extends Model {
 		$object->comentarios_usuario = $comment->usuario->contador_comentario_foro;
 		$object->nickname_usuario = $comment->usuario->nickname_usuario;
 		$object->nickname = $comment->usuario->nickname();
-		$object->nombre_institucion = $comment->usuario->institucion->nombre_institucion;
-		$object->background_body = Institucion::color($comment->usuario->codigo_institucion);
 		$object->contador_like = $comment->contador_like;
 
 		// Secure srcparams

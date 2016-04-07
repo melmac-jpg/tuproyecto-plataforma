@@ -33,7 +33,7 @@ app || (app = {});
             if( opts !== undefined && _.isObject(opts.parameters) ){
                 this.parameters = _.extend({},this.parameters, opts.parameters);
             }
-            
+
             //Init Attributes
             this.$wrapViewMore = $( this.templateBtnMore() );
             this.$spinnerComments = $('<div>').attr('id','spinner-load-comments');
@@ -44,7 +44,7 @@ app || (app = {});
             this.listenTo( this.collection, 'store', this.storeOne );
             this.listenTo( this.collection, 'request', this.loadSpinner);
             this.listenTo( this.collection, 'sync', this.responseServer);
-            this.listenTo( this.collection, 'update', this.render);
+            // this.listenTo( this.collection, 'update', this.render);
 
             this.$wrapViewMore.on( 'click', '.btn-view-more', this.showMore);
 
@@ -67,11 +67,11 @@ app || (app = {});
         * @param Object commentDiscussionModel Model instance
         */
         addOne: function (commentDiscussionModel) {
-            
+
             var view = new app[this.parameters['viewDiscussionComment']]( {model: commentDiscussionModel} );
-            
+
             if( commentDiscussionModel.isNew() ) {
-                this.$el.prepend( view.render().el );    
+                this.$el.prepend( view.render().el );
             }else{
                 this.$el.append( view.render().el );
             }
@@ -131,7 +131,7 @@ app || (app = {});
                 this.$wrapViewMore.hide();
             }else{
                 this.$wrapViewMore.show();
-            } 
+            }
         },
 
         /**
@@ -155,7 +155,7 @@ app || (app = {});
             e.preventDefault();
 
             if( this.collection.hasNextPage() ){
-                this.collection.getNextPage( {wait:true, data: this.parameters.dataFilter} );   
+                this.collection.getNextPage( {wait:true, data: this.parameters.dataFilter} );
             }
         }
    });

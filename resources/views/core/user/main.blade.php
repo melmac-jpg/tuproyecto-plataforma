@@ -618,10 +618,10 @@
 
 	<% if(owner){ %>
 		{{-- dropdown edit form --}}
-		<div id="drop-edit-form" data-dropdown-content class="md-dropdown medium content medium" aria-hidden="true">
+		<div id="drop-edit-form" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
 			{{-- Render profile edit form --}}
 		</div>
-		<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown medium content medium" aria-hidden="true">
+		<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
 			{{-- Render profile edit form --}}
 		</div>
 	<% } %>

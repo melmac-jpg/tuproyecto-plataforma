@@ -7,8 +7,9 @@
 // 02. Styles for form
 // 03. Styles for pagination
 // 04. Styles for List info
-// 05. Styles for assessment stars
+// 05. Styles for starts rating
 // 08. Styles for user card
+// 09. Styles for share buttons
 
 // ==============
 // a. Styles Base
@@ -640,8 +641,9 @@ form {
 	}
 }
 
+// =========================
 // 03. Styles for pagination
-// -------------------------
+// =========================
 ul.pagination {
 	margin: rem-calc(15 0);
 	li{
@@ -677,9 +679,9 @@ ul.list-info-data {
 	}
 }
 
-// ================================
-// 05. Styles for assessment stars
-// ================================
+// ============================
+// 05. Styles for starts rating
+// ============================
 .assessment-stars {
 	padding: rem-calc(8 0);
 
@@ -815,9 +817,9 @@ ul.card-user-detail {
 	}
 }
 
-// ========================
-// Styles for share buttons
-// ========================
+// ============================
+// 09. Styles for share buttons
+// ============================
 .v-share-buttons {
 	display: inline-block;
 	list-style: outside none none;
@@ -1066,12 +1068,12 @@ ul.list-user-likes {
 
 // Styles for profile photo edit
 // ----------------------------
-.wrapper-image-edit {
+.wrapper-image-edit, .wrapper-video-edit {
   overflow: hidden;
   position: relative;
 
   &:hover, &:focus, &.qq-upload-drop-area-active {
-    .edit-photo, .change-photo {
+    .edit-photo, .change-photo, .edit-video, .change-video {
       display: block;
       visibility: visible;
     }
@@ -1083,28 +1085,29 @@ ul.list-user-likes {
   }
 }
 
-.edit-photo, .change-photo{
+.edit-photo, .change-photo, .edit-video, .change-video {
 	text-transform: none;
+	position: absolute;
+	bottom: 0px;
+	margin: 0px;
+	width: 100%;
+	background-color: transparentize($black, .5);
+	font: {
+		size: rem-calc(16);
+	}
+	display: none;
+	visibility: hidden;
+	@include transition-delay(0s);
+	@include transition-duration(0s);
 
-	&.change-photo{
-		position: absolute;
-		bottom: 0px;
-		margin: 0px;
-		width: 100%;
-		background-color: transparentize($black, .5);
-		font: {
-			size: rem-calc(16);
-		}
-		display: none;
-		visibility: hidden;
-		@include transition-delay(0s);
-		@include transition-duration(0s);
+	&.change-photo, &.change-video {
+
 		span {
 			margin: {
 				left: rem-calc(8);
 			}
 			display: none;
-			&.editing-photo-message{
+			&.editing-photo-message, &.editing-video-message {
 				display: inline-block;
 			}
 		}

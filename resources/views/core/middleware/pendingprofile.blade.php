@@ -186,29 +186,6 @@
 										</div>
 									@endif
 
-									<div class="row">
-										<div class="small-12 columns">
-											<ul class="check-role-entrepreneurship small-block-grid-3">
-												@foreach(App\RolInstitucion::getRoles() as $rol)
-													<li>
-														{!! Form::checkbox("rol_$rol->codigo_rol", $rol->codigo_rol, in_array($rol->codigo_rol, $userInstitution->rol_usuario_institucion ? json_decode($userInstitution->rol_usuario_institucion) : []) ? 'checked="checked"' : '', array(
-															'id' => "rol_$rol->codigo_rol",
-															'class' => "role-check rol-type-$rol->codigo_rol",
-															'data-abide-validator' => 'onChecked',
-															'data-relchecks' => 'role-check'
-														)) !!}
-														<label for="rol_{{ $rol->codigo_rol }}">
-															<span class="circle-role circle-reflex-bottom">
-																<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
-															</span>
-															<span class="rol-name text-lg">{{ $rol->title }}</span>
-															<i class="icon-rol-check mdi mdi-30"></i>
-														</label>
-													</li>
-												@endforeach
-											</ul>
-										</div>
-									</div>
 									<div class="row collapse">
 										<div class="small-12 tablet-6 tablet-centered columns">
 											{!! Form::submit('Continuar', ['class' => 'button xmedium sky-blue expand btn-shadow radius']) !!}
