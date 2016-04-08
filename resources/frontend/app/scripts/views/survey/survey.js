@@ -118,6 +118,9 @@ app || (app = {});
             }
 
             // reassign plugins
+            if( typeof(window.initComponent.initConfigForm) == 'function' )
+                window.initComponent.initConfigForm();
+
             if( typeof(window.initComponent.configSlick) == 'function' && _.has($.fn, 'slick') )
                 window.initComponent.configSlick();
         },

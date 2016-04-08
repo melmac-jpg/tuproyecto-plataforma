@@ -309,11 +309,18 @@
 	li {
 		@include dropdown-style;
 
+		&:hover, &.active {
+			a {
+				@extend %color-sky-blue;
+			}
+		}
+
 		a {
 			color: $jumbo;
 			padding: rem-calc(10 20);
+
 			&:hover, &:focus {
-				color: $sky-blue;
+				@extend %color-sky-blue;
 				text-decoration: none;
 			}
 			white-space: nowrap;
@@ -347,6 +354,7 @@
 // styles for action on dropdown
 .action-state-drop {
 	text-decoration: none;
+
 	&:hover {
 		text-decoration: none;
 
