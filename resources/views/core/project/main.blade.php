@@ -180,7 +180,7 @@
 
 		<div id="wrapper-detail-project">
 			{{-- header project --}}
-			<div id="project-header-content" class="<%- owner ? 'editable' : '' %>">
+			<div id="project-header-content" class="<%- owner ? '' : '' %>">
 				<div class="row">
 					<div class="small-12 columns">
 						<div class="project-basic-info">
