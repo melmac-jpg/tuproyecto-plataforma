@@ -287,7 +287,7 @@
 							</div>
 
 							<div id="project-share-container" class="panel <%- owner ? 'editable' : '' %>">
-								<ul class="list-share-project list-separator no-bullet">
+								<ul class="list-share-project list-separator">
 									<li class="clearfix">
 										<div id="project-socials-container" class="text-left" >
 											{{-- Render Socials Group --}}
@@ -295,7 +295,7 @@
 									</li>
 									<% if(owner){ %>
 										<li class="clearfix">
-											<ul id="buttons-project-privacy-action" class="no-bullet left states-product-browse">
+											<ul id="buttons-project-privacy-action" class="left no-bullet states-product-browse">
 												{{-- Render buttoms follows --}}
 											</ul>
 										</li>
@@ -539,7 +539,7 @@
 			<% if(owner){ %>
 				<button class="edit-video change-video small edit-field" data-dropdown="drop-edit-form-lg" aria-controls="drop-edit-form-lg" aria-expanded="false" data-options="align:right;" data-edit-template="video-project">
 					<div class="edit-video-content">
-						<i class="mdi mdi-cam-video mdi-24 vcenter"></i>
+						<i class="icon icon-cam-video icon-24 vcenter"></i>
 						<span>Añadir un vídeo</span>
 						<span class="editing-video-message">Cambiar vídeo</span>
 					</div>
@@ -566,7 +566,7 @@
 
 	<script type="text/template" id="info-description-project-tpl">
 		<h5 class="title-panel text-left">
-			<span class="field-text">Descripción General</span>
+			<span class="field-text">Descripción general</span>
 			<button class="right edit-field-button edit-field" data-edit-template="description"><i class="mdi mdi-pencil"></i></button>
 		</h5>
 		<div class="content-description-project field-for-edit edit-field clearfix" data-edit-template="description">

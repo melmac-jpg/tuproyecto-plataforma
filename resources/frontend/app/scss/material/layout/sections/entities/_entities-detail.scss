@@ -61,6 +61,8 @@
 			padding: 0;
 
 			ul.list-share-project {
+				list-style: none none outside;
+
 				> li {
 					padding: rem-calc(15);
 				}
