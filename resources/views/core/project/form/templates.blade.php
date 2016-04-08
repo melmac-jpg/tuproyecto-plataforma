@@ -535,6 +535,7 @@
 				</select>
 			</div>
 		</div>
+
 		<div class="row">
 			<div class="columns small-12">
 				<select name="codigo_ciudad" class="chosen-select-deselect" required data-placeholder="Seleccione una ubicación">
@@ -545,8 +546,6 @@
 				</select>
 			</div>
 		</div>
-
-		<input type="hidden" id="tags_proyecto" name="tags_proyecto" class="edit-field-text" value="" placeholder="Nombre">
 
 		<div class="row">
 			<div class="columns tablet-3 tablet-offset-9">
@@ -573,7 +572,6 @@
 				</div>
 			</div>
 		</div>
-
 	{!! Form::close() !!}
 </script>
 
@@ -584,7 +582,7 @@
 			<div class="small-6 columns">
 				<div class="video-content-preview flex-video widescreen vimeo">
 					<i class="icon icon-cam-video icon-placeholder"></i>
-					<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_proyecto,'embed') %>" scrolling="no" frameborder="0"></iframe>
+					<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_proyecto,'embed') %>" scrolling="no" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 				</div>
 			</div>
 			<div class="small-6 columns">
@@ -730,11 +728,12 @@
 <script type="text/template" id="edit-project-description-form-tpl">
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-description') ) !!}
-		<div class="row col-equal-height">
-			<div class="small-11 columns">
+		<div class="row">
+			<div class="small-9 tablet-10 columns">
 				<textarea name="descripcion_proyecto" rows="3" class="edit-field-text wysiwyg-single" required><%= descripcion_proyecto %></textarea>
 			</div>
-			<div class="small-1 columns">
+			<div class="small-3 tablet-2 columns">
+				<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>

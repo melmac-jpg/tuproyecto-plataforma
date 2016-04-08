@@ -267,8 +267,8 @@
                 multiple: false,
                 validation: {
                     image: {
-                        minWidth: this.settings.configImg.minWidthImg || defaults.configImg.minWidthImg,
-                        minHeight: this.settings.configImg.minHeightImg || defaults.configImg.minHeightImg,
+                        // minWidth: this.settings.configImg.minWidthImg || defaults.configImg.minWidthImg,
+                        // minHeight: this.settings.configImg.minHeightImg || defaults.configImg.minHeightImg,
                         maxWidth: this.settings.configImg.maxWidthImg || defaults.configImg.maxWidthImg,
                         maxHeight: this.settings.configImg.maxHeightImg || defaults.configImg.maxHeightImg
                     },

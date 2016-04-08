@@ -3,14 +3,14 @@
 // Styles for editors
 // ------------------
 
-// 
+//
 // variables
-// 
+//
 $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
 
-// 
+//
 // mixins
-// 
+//
 
 // mixin for editors
 // @param $padding list
@@ -126,7 +126,7 @@ $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
 		$separator: 0,
 		$bgcolor: $white-smoke
 	);
-	
+
 	textarea, input[type="text"] {
 		position: relative;
 		border-color: transparent;
@@ -171,7 +171,7 @@ $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
 
 	.wysiwyg-editor {
 		font: {
-			size: rem-calc(14);
+			size: rem-calc(15);
 		}
     min-height: 3.5em;
 

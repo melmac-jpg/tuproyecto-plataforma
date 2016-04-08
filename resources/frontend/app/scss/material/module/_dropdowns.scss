@@ -13,12 +13,10 @@
 
   &.drop-#{$opposite-direction} {
     @include dropdown-container(content, #{$default-float});
-    width: 100% !important;
   }
 
   &.drop-#{$default-float} {
     @include dropdown-container(content, #{$opposite-direction});
-    width: 100% !important;
   }
 
   &.drop-top {

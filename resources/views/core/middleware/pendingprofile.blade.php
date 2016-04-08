@@ -176,7 +176,7 @@
 										</div>
 									</div>
 
-									@if(isset($typeConcept) && !empty($typeConcept))
+									{{-- @if(isset($typeConcept) && !empty($typeConcept))
 										<div class="row">
 											<div class="columns small-12">
 												<select name="codigo_concepto_institucion" class="choice-select-autocomplete" required data-ajax--url="{{ URL::route('usuario.conceptos.index', ['type' => $typeConcept]) }}" data-placeholder="Seleccione institución" placeholder="Seleccione institución" >
@@ -184,7 +184,7 @@
 												</select>
 											</div>
 										</div>
-									@endif
+									@endif --}}
 
 									<div class="row collapse">
 										<div class="small-12 tablet-6 tablet-centered columns">
