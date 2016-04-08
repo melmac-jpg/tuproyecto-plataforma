@@ -196,7 +196,7 @@ class UsuarioController extends Controller {
 									
 									// Update roles
 									$userInstitution->rol_usuario_institucion = json_encode($roles);
-									$userInstitution->codigo_concepto_institucion = Input::get('codigo_concepto_institucion');
+									// $userInstitution->codigo_concepto_institucion = Input::get('codigo_concepto_institucion');
 									$userInstitution->save();
 								default:
 									break;
