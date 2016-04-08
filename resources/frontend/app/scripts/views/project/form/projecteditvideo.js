@@ -42,6 +42,8 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
+
+            console.log( 'vista video' );
             var attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );

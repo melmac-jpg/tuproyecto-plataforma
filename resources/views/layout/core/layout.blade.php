@@ -34,7 +34,7 @@
 	{{-- Header Site --}}
 	<header id="header-wrap" class="fixed">
 		@include('layout.core.header')
-		@if (Auth::check())
+		@if (Auth::check() && Auth::user()->tipo_usuario == App\Usuario::typeUser('person'))
 			<div class="full-width content-btn-create">
 				<div class="drop-plus-create">
 					<a data-dropdown="drop-opt-create" data-options="is_hover:false" aria-controls="drop-opt-create" aria-expanded="false" class="btn-plus-create md-animated-icon md-plus__icon bubbleback md-circle circle-shadow inst-bgcolor right" tabindex="-1">
@@ -71,7 +71,7 @@
 								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-help-circle"></i></span>
 							</a>
 						</li>
-					</ul>
+					</ul>	
 				</div>
 			</div>
 		@endif

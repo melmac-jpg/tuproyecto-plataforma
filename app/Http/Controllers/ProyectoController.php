@@ -8,7 +8,7 @@ use Request, Response, View, Auth, Input, App, DB, Log, Lang, URL;
 
 use TuProyecto, SendEmail;
 
-use App\Proyecto, App\ModeloNegocio, App\Estado, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagUsuario, App\Entidad, App\Usuario, App\UsuarioInstitucion, App\Rol, App\DatoEntidad;
+use App\Proyecto, App\ModeloNegocio, App\Estado, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagUsuario, App\Entidad, App\Usuario, App\UsuarioInstitucion, App\Rol, App\DatoEntidad, App\Grupo;
 
 class ProyectoController extends Controller {
 
@@ -297,7 +297,7 @@ class ProyectoController extends Controller {
 					}
 
 					// Prepare response
-					$response = Entidad::buildEntity(Entidad::getEntityUrl($entity->url_entidad));
+					$response = Grupo::buildGroup(Grupo::getGroupUrl($entity->url_entidad));
 					$response->success = true;
 
 					DB::commit();
@@ -325,37 +325,37 @@ class ProyectoController extends Controller {
 	public function destroy($id)
 	{
 		if (Request::ajax()) {
-			$project = Proyecto::find($id);
-			if(!$project instanceof Proyecto) {
+
+			// Decrypt src-params
+            list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
+            if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+                App::abort(403);
+            }
+			$user = Usuario::find($codigo_usuario);
+			if(!$user instanceof Usuario) {
 	            App::abort(404);
 			}
 
-			$projectInstitution = DatoEntidad::getProjectInstitution($project->codigo_proyecto, RegistroSesion::getInstitution());
+			$userInstitution = UsuarioInstitucion::where('codigo_usuario',$user->codigo_usuario)->where('codigo_institucion',RegistroSesion::getInstitution())->first();
 
-			if(!$projectInstitution instanceof DatoEntidad) {
+			if(!$userInstitution instanceof UsuarioInstitucion) {
 				App::abort(404);
 			}
 
-			// Validate users update proyect
-			if(in_array(Auth::user()->codigo_usuario, $project->getAllowedUsers())) {
-				DB::beginTransaction();
-				try {
-					// Set removed state
-					$project->codigo_estado = Estado::getState('removed');
-					$project->save();
+			DB::beginTransaction();
+			try {
+				
+				// Set removed state
+				UsuarioInstitucion::where('codigo_usuario', '=', $userInstitution->codigo_usuario)->where('codigo_institucion', '=', $userInstitution->codigo_institucion)
+					->update(array('codigo_estado' => Estado::getState('removed')));
 
-					DatoEntidad::where('codigo_proyecto', '=', $projectInstitution->codigo_proyecto)->where('codigo_institucion', '=', $projectInstitution->codigo_institucion)
-						->update(array('codigo_estado' => Estado::getState('removed')));
-
-					DB::commit();
-					return Response::json(array('success' => true));
-				}catch(\Exception $e){
-					DB::rollback();
-					Log::error($e->getMessage());
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
-				}
+				DB::commit();
+				return Response::json(array('success' => true));
+			}catch(\Exception $e){
+				DB::rollback();
+				Log::error($e->getMessage());
+				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 			}
-			App::abort(403);
 		}
     	App::abort(404);
 	}

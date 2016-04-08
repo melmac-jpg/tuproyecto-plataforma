@@ -78,31 +78,26 @@
 
 
 <script type="text/template" id="edit-project-video-form-tpl">
-	<div class="row">
-		<div class="small-12 columns">
-			{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-video-project') ) !!}
-				<div class="row">
-					<div class="small-12 columns">
-						<div class="columns small-6">
-							<div class="video-content-preview flex-video widescreen vimeo">
-								<i class="icon icon-cam-video icon-placeholder"></i>
-								<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0"></iframe>
-							</div>
-						</div>
-						<div class="columns small-6">
-							<small class="description-field-form text-left strip-bottom">Vídeo de Youtube</small>
-							<input type="text" name="video_entidad" id="video-project-txt" placeholder="Introduce una URL de un vídeo en Youtube" value="<%- video_entidad %>">
-						</div>
-					</div>
+
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-video-project') ) !!}
+		<div class="row">
+			<div class="small-6 columns">
+				<div class="video-content-preview flex-video widescreen vimeo">
+					<i class="icon icon-cam-video icon-placeholder"></i>
+					<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0"></iframe>
 				</div>
-				<div class="row">
-					<div class="columns tablet-3 tablet-offset-9">
-						{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
-					</div>
-				</div>
-			{!! Form::close() !!}
-		</div
-	</div>
+			</div>
+			<div class="small-6 columns">
+				<small class="description-field-form text-left strip-bottom">Vídeo de Youtube</small>
+				<input type="text" name="video_entidad" id="video-project-txt" placeholder="Introduce una URL de un vídeo en Youtube" value="<%- video_entidad %>">
+			</div>
+		</div>
+		<div class="row">
+			<div class="columns tablet-3 tablet-offset-9">
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			</div>
+		</div>
+	{!! Form::close() !!}
 </script>
 
 <script type="text/template" id="edit-project-socials-form-tpl">

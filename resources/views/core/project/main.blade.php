@@ -167,10 +167,10 @@
 	<script type="text/template" id="project-detail-tpl">
 		<% if(owner){ %>
 			{{-- dropdown edit form --}}
-			<div id="drop-edit-form" data-dropdown-content class="md-dropdown drop-editing content medium" aria-hidden="true">
+			<div id="drop-edit-form" data-dropdown-content class="md-dropdown drop-editing content large" aria-hidden="true">
 				{{-- Render profile edit form --}}
 			</div>
-			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown drop-editing content medium" aria-hidden="true">
+			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown drop-editing content large" aria-hidden="true">
 				{{-- Render profile edit form --}}
 			</div>
 		<% } %>
@@ -224,9 +224,9 @@
 													</ul>
 												</div>
 												<ul class="right no-bullet">
-							 						<% if(owner){ %>
+							 						<% if(creator){ %>
 								 						<li>
-															<a href="#" title="Editar" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc link-edit-project ">Editar
+															<a href="#" title="Eliminar" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc on-remove-project">Eliminar
 															</a>
 														</li>
 													<% } %>
@@ -272,189 +272,181 @@
 				</div>
 			</div>
 
-		</div>
-
-		{{-- content profile --}}
-		<div id="project-profile-content">
-			<div class="row">
-				<div class="small-3 columns">
-					<aside class="data-aside data-aside-left">
-						<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? '' : '' %>">
-							<div id="project-video-container" class="editable-item clearfix">
-								{{-- Render info video --}}
+			{{-- content project detail --}}
+			<div id="project-detail-content">
+				<div class="row">
+					<div class="small-3 columns">
+						<aside class="data-aside-left">
+							<div class="<%- owner ? 'editable' : '' %> /*sticky-aside-general*/">
+								<div id="project-video-container" class="editable-item clearfix ">
+									{{-- Render info video --}}
+								</div>
 							</div>
-						</div>
-					</aside>
-					<aside class="data-aside data-aside-left">
-						<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? '' : '' %>">
-							<ul class="list-separator no-bullet">
-								<li class="clearfix">
-									<div id="project-socials-container" class="left text-left" >
-										{{-- Render Socials Group --}}
-									</div>
-								</li>
-							</ul>
-							</br>
-							<div class="bottom-item-mask">
-								<ul class="inline-list-grid align-center">
-									<% if(owner){ %>
-										<li >
+
+							<div class="panel <%- owner ? 'editable' : '' %>">
+								<ul class="list-separator no-bullet">
+									<li class="clearfix">
+										<div id="project-socials-container" class="left text-left" >
+											{{-- Render Socials Group --}}
+										</div>
+									</li>
+									<li class="clearfix">
+										<% if(owner){ %>
 											<ul id="buttons-project-privacy-action" class="no-bullet left states-product-browse">
 												{{-- Render buttoms follows --}}
 											</ul>
-										</li>
-									<% } %>
+										<% } %>
+									</li>
 								</ul>
 							</div>
-						</div>
-					</aside>
-				</div>
-				<div class="small-9 columns">
-					<div class="tabs-content">
-						</br>
-						{{-- Content project basic --}}
-						<div class="content <%- tab=='basico' ? 'active' : '' %>" id="project-basic">
-							<div class="row">
-								<div class="small-12 columns">
+						</aside>
+					</div>
+					<div class="small-9 columns">
+						<div class="tabs-content">
+							{{-- Content project basic --}}
+							<div class="content <%- tab=='basico' ? 'active' : '' %>" id="project-basic">
+								<div class="row">
+									<div class="small-12 columns">
 
-									<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
-										<div id="project-interests-container" class="editable-item">
-											<h5 class="title-panel text-left">
-												<span class="field-text">Sectores de interés</span>
-												<button class="edit-field-button right edit-field" data-edit-template="interests"><i class="mdi mdi-pencil"></i></button>
-											</h5>
-											<div class="field-editing content-form-editing">
-												{{-- Render template edit form--}}
-											</div>
-											<ul class="list-info-project list-interests-project disc text-md">
-												{{-- Render views item of interests --}}
-											</ul>
-										</div>
-									</div>
-
-									<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
-										<div id="project-description-container" class="editable-item">
-											{{-- Render info description--}}
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-
-						{{-- Content project members --}}
-						<div class="content <%- tab=='integrantes' ? 'active' : '' %>" id="project-members">
-
-							<div class="row">
-								<div class="small-12 columns">
-									<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
-										<div id="project-sponsor-container" class="editable-item">
-											<h5 class="title-panel text-left">
-												<i class="mdi mdi-auto-fix"></i> <span class="field-text">Aliados</span>
-												<button class="edit-field-button right edit-field" data-edit-template="sponsors"><i class="mdi mdi-pencil"></i></button>
-											</h5>
-											<div class="field-editing content-form-editing">
-												{{-- Render template edit form--}}
-											</div>
-											<ul class="list-sponsor-project tablet-block-grid-4">
-												{{-- Render views item of sponsor --}}
-											</ul>
-										</div>
-									</div>
-								</div>
-							</div>
-
-							<div class="row">
-								<div class="small-12 columns">
-									<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
-										<div id="project-members-container" class="editable-item">
-											<h5 class="title-panel text-left">
-												<i class="mdi mdi-lightbulb"></i> <span class="field-text">Miembros</span>
-												<button class="edit-field-button right edit-field" data-edit-template="members"><i class="mdi mdi-pencil"></i></button>
-											</h5>
-											<div class="field-editing content-form-editing">
-												{{-- Render template edit form--}}
-											</div>
-											<ul class="list-members-project tablet-block-grid-2">
-												{{-- Render views item of members --}}
-											</ul>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-
-						{{-- Content project product --}}
-						<div class="content <%- tab=='productos' ? 'active' : '' %>" id="project-product">
-							<div class="row">
-								<div class="small-12 columns">
-									<div id="content-product-list" class="content-browse-list content-data-list h-hollow-top">
-										@include('public.noresults')
-										<ul id='project-product-list' class="tablet-block-grid-3 medium-block-grid-3 browse-list-mask browse-list-products">
-											<!-- Render products list -->
-										</ul>
-									</div>
-								</div>
-							</div>
-						</div>
-
-						{{-- Content project program --}}
-						<div class="content <%- tab=='convocatorias' ? 'active' : '' %>" id="project-program">
-							<div class="row">
-								<div class="small-12 columns">
-									<div id="content-program-list" class="content-browse-list content-data-list h-hollow-top">
-										@include('public.noresults')
-										<ul id='project-program-list' class="tablet-block-grid-1 medium-block-grid-1 browse-list-mask">
-											<!-- Render programs list -->
-										</ul>
-									</div>
-								</div>
-							</div>
-						</div>
-
-						{{-- Content project discussion --}}
-						<div class="content <%- tab=='discusiones' ? 'active' : '' %>" id="project-discussion">
-							<div class="row">
-								<div class="small-12 columns">
-									<div class="product-img-main">
-										<section id="mentoring-wrapper">
-											<section id="mentoring-content" class="mentoring-content">
-												<div id="container-sections-mentoring">
-													<div class="content active" id="wrapper-posts-discussion">
-														@if(Auth::check())
-															{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-project') ) !!}
-																<div class="textarea-post-discussion clearfix">
-																	<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
-																	<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
-																	<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-																</div>
-																<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
-															{!! Form::close() !!}
-														@endif
-														@include('public.noresults', ['message' => 'No hay discusiones'])
-														<section id="discussion-posts-wrap" class="">
-															{{-- Render Tasks template --}}
-														</section>
-													</div>
+										<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+											<div id="project-interests-container" class="editable-item">
+												<h5 class="title-panel text-left">
+													<span class="field-text">Sectores de interés</span>
+													<button class="edit-field-button right edit-field" data-edit-template="interests"><i class="mdi mdi-pencil"></i></button>
+												</h5>
+												<div class="field-editing content-form-editing">
+													{{-- Render template edit form--}}
 												</div>
-											</<section>
-										</section>
+												<ul class="list-info-project list-interests-project disc text-md">
+													{{-- Render views item of interests --}}
+												</ul>
+											</div>
+										</div>
+
+										<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+											<div id="project-description-container" class="editable-item">
+												{{-- Render info description--}}
+											</div>
+										</div>
 									</div>
 								</div>
 							</div>
-						</div>
 
-						{{-- Content project program --}}
-						<div class="content <%- tab=='documentos' ? 'active' : '' %>" id="project-document">
-							<div class="row">
-								<div class="small-12 columns">
-									<div class="panel-info with-title <%- owner ? '' : '' %>">
-										<div id="project-documents-container" class="editable-item">
-											<h5 class="title-panel text-left">
-												<i class="mdi mdi-paperclip"></i> <span class="field-text">Documentos</span>
-											</h5>
-											<section id="wrap-documents" class="">
-												{{-- Render  Documents --}}
+							{{-- Content project members --}}
+							<div class="content <%- tab=='integrantes' ? 'active' : '' %>" id="project-members">
+
+								<div class="row">
+									<div class="small-12 columns">
+										<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+											<div id="project-sponsor-container" class="editable-item">
+												<h5 class="title-panel text-left">
+													<i class="mdi mdi-auto-fix"></i> <span class="field-text">Aliados</span>
+													<button class="edit-field-button right edit-field" data-edit-template="sponsors"><i class="mdi mdi-pencil"></i></button>
+												</h5>
+												<div class="field-editing content-form-editing">
+													{{-- Render template edit form--}}
+												</div>
+												<ul class="list-sponsor-project tablet-block-grid-4">
+													{{-- Render views item of sponsor --}}
+												</ul>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="row">
+									<div class="small-12 columns">
+										<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+											<div id="project-members-container" class="editable-item">
+												<h5 class="title-panel text-left">
+													<i class="mdi mdi-lightbulb"></i> <span class="field-text">Miembros</span>
+													<button class="edit-field-button right edit-field" data-edit-template="members"><i class="mdi mdi-pencil"></i></button>
+												</h5>
+												<div class="field-editing content-form-editing">
+													{{-- Render template edit form--}}
+												</div>
+												<ul class="list-members-project tablet-block-grid-2">
+													{{-- Render views item of members --}}
+												</ul>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							{{-- Content project product --}}
+							<div class="content <%- tab=='productos' ? 'active' : '' %>" id="project-product">
+								<div class="row">
+									<div class="small-12 columns">
+										<div id="content-product-list" class="content-browse-list content-data-list h-hollow-top">
+											@include('public.noresults')
+											<ul id='project-product-list' class="tablet-block-grid-3 medium-block-grid-3 browse-list-mask browse-list-products">
+												<!-- Render products list -->
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							{{-- Content project program --}}
+							<div class="content <%- tab=='convocatorias' ? 'active' : '' %>" id="project-program">
+								<div class="row">
+									<div class="small-12 columns">
+										<div id="content-program-list" class="content-browse-list content-data-list h-hollow-top">
+											@include('public.noresults')
+											<ul id='project-program-list' class="tablet-block-grid-1 medium-block-grid-1 browse-list-mask">
+												<!-- Render programs list -->
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							{{-- Content project discussion --}}
+							<div class="content <%- tab=='discusiones' ? 'active' : '' %>" id="project-discussion">
+								<div class="row">
+									<div class="small-12 columns">
+										<div class="product-img-main">
+											<section id="mentoring-wrapper">
+												<section id="mentoring-content" class="mentoring-content">
+													<div id="container-sections-mentoring">
+														<div class="content active" id="wrapper-posts-discussion">
+															@if(Auth::check())
+																{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-project') ) !!}
+																	<div class="textarea-post-discussion clearfix">
+																		<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
+																		<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+																		<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+																	</div>
+																	<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
+																{!! Form::close() !!}
+															@endif
+															@include('public.noresults', ['message' => 'No hay discusiones'])
+															<section id="discussion-posts-wrap" class="">
+																{{-- Render Tasks template --}}
+															</section>
+														</div>
+													</div>
+												</<section>
 											</section>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							{{-- Content project program --}}
+							<div class="content <%- tab=='documentos' ? 'active' : '' %>" id="project-document">
+								<div class="row">
+									<div class="small-12 columns">
+										<div class="panel-info with-title <%- owner ? '' : '' %>">
+											<div id="project-documents-container" class="editable-item">
+												<h5 class="title-panel text-left">
+													<i class="mdi mdi-paperclip"></i> <span class="field-text">Documentos</span>
+												</h5>
+												<section id="wrap-documents" class="">
+													{{-- Render  Documents --}}
+												</section>
+											</div>
 										</div>
 									</div>
 								</div>
@@ -464,6 +456,7 @@
 				</div>
 			</div>
 		</div>
+
 	</script>
 
 	{{-- Image main Project template --}}
@@ -502,13 +495,16 @@
 	{{-- Info Location Project template --}}
 	<script type="text/template" id="info-location-project-tpl">
 		<div class="edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
-			<div id="project-category-edit" class="gray-light-text project-top-info-item"><em><%- nombre_categoria_proyecto %></em></div>
-			<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
-				<span class="text-location gray-light-text field-text project-top-info-item" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
-					<i class="mdi mdi-map-marker-radius mdi-21 vcenter"></i>
-					<%- nombre_ciudad %>, <%- nombre_pais %>
-				</span>
-			<% } %>
+			<span class="edit-field project-top-info-item text-lg">
+				<span id="project-category-edit" class="gray-light-text field-text"><em><%- nombre_categoria_proyecto %></em></span>
+				<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
+					<span class="slah-separator">&frasl;</span>
+					<span class="gray-light-text field-text">
+						<i class="mdi mdi-map-marker-radius mdi-21 vcenter"></i>
+						<%- nombre_ciudad %>, <%- nombre_pais %>
+					</span>
+				<% } %>
+			</span>
 			<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
 		</div>
 	</script>
@@ -532,25 +528,20 @@
 
 	{{-- Info Video Project template--}}
 	<script type="text/template" id="info-video-project-tpl">
-		<h5 class="title-panel text-left">
-			<span class="field-text">Video</span>
-			<button class="edit-field-button edit-field right" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" aria-expanded="false" data-options="align:left;" data-edit-template="video-project"><i class="mdi mdi-pencil"></i></button>
-		</h5>
+		<div class="video-content-preview wrapper-video-edit flex-video widescreen vimeo">
+			<i class="icon icon-cam-video icon-placeholder"></i>
+			<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 
-		</br></br>
-		<div class="row">
-			<div class="small-12 columns">
-				<div class="row">
-					<div class="small-12 columns">
-						<div class="video-content-preview flex-video widescreen vimeo">
-							<i class="icon icon-cam-video icon-placeholder"></i>
-							<!--<i class="mdi mdi-file-video"></i>-->
-							<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0"></iframe>
-						</div>
+			<% if(owner){ %>
+				<button class="edit-video change-video small edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" aria-expanded="false" data-options="align:right;" data-edit-template="video-project">
+					<div class="edit-video-content">
+						<i class="mdi mdi-camera mdi-24 vcenter"></i>
+						<span>Añadir un vídeo</span>
+						<span class="editing-video-message">Cambiar vídeo</span>
 					</div>
-				</div>
-			</div>
-		</div
+				</button>
+			<% } %>
+		</div>
 	</script>
 
 	{{-- Info Socials Project template--}}

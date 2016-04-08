@@ -29,7 +29,8 @@ app || (app = {});
             'click .get-program-project': 'onGetProgram',
             'click .get-basic-project': 'onGetBasic',
             'click .get-documents-project': 'onGetDocument',
-            'click #change-image-project': 'onChangeImage'
+            'click #change-image-project': 'onChangeImage',
+            'click .on-remove-project': 'onRemove'
         },
         parameters: {
             tab: 'basico'
@@ -64,6 +65,7 @@ app || (app = {});
                 'speedOpen': 500,
                 'speedClose': 500
             };
+
 
             this.$modalBase = $('#modal-base-tp');
 
@@ -169,9 +171,16 @@ app || (app = {});
             }
 
             // reload plugins
-            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
+            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
                 window.initComponent.spinnerTrigger();
-            }
+
+
+            if( typeof(window.initComponent.configSticky) == 'function' && _.has($.fn, 'sticky') )
+                window.initComponent.configSticky();
+
+            // summary project for view more
+            window.Misc.showMore({'container': this.$('.text-summary-project'), 'maxlen': 180});
+
         },
 
         /**
@@ -189,6 +198,14 @@ app || (app = {});
                     'sponsors': this.projectSponsorList,
                     'user': this.model.get('codigo_usuario'),
                     'entity': this.model.get('codigo_entidad'),
+                }
+            });
+
+            this.confirmRemove = new app.ConfirmRemoveProjectView({
+                model:this.model,
+                parameters: {
+                   'titleConfirm' : '¿Estás seguro que quieres eliminarlo?',
+                   'codigo_usuario': this.model.get('codigo_usuario')
                 }
             });
 
@@ -675,6 +692,15 @@ app || (app = {});
 
             this.$('#project-socials-container').html( this.templateSocials(this.model.toJSON()) );
             this.ready();
+        },
+
+        /**
+        * destroy project
+        */
+        onRemove: function (e) {
+
+            e.preventDefault();
+            this.confirmRemove.render();
         }
    });
 

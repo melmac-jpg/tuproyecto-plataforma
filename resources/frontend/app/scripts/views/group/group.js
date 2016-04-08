@@ -24,7 +24,6 @@ app || (app = {});
         events: {
             'click .program-shared-list .show-user-likes': 'onShowUserLikes',
             'click .get-basic-group': 'onGetBasic',
-            'click .link-edit-project': 'onShowEditProject',
             'click .get-members-group': 'onGetMembers',
             'click .get-discussion-group': 'onGetDiscussion',
             'click #change-image-group': 'onChangeImage'
@@ -47,8 +46,8 @@ app || (app = {});
             //Init Attribute
             this.$modalImageCrop = $('#modal-image-group');
             this.likeList = new app.LikeList();
-            this.discussionProjectList = new app.DiscussionProjectList();
-            this.interestsList = new app.ProjectInterestsList();
+            this.userDiscussionList = new app.UserDiscussionList();
+            this.interestsList = new app.UserInterestsList();
             this.projectTeamList = new app.ProjectTeamList();
             this.groupClusterList = new app.GroupClusterList();
 
@@ -67,15 +66,15 @@ app || (app = {});
             });
 
             // Events Listener
-            this.listenTo( this.model, 'change:id_proyecto' , this.render );
-            this.listenTo( this.model, 'change:imagen_proyecto', this.renderMainImage );
-            this.listenTo( this.model, 'change:nombre_proyecto', this.renderInfoBasic );
+            this.listenTo( this.model, 'change:id_entidad' , this.render );
+            this.listenTo( this.model, 'change:imagen_usuario', this.renderMainImage );
+            this.listenTo( this.model, 'change:nombre_usuario', this.renderInfoBasic );
             this.listenTo( this.model, 'change:codigo_ciudad change:codigo_categoria_proyecto', this.renderInfoLocation );
             this.listenTo( this.model, 'change:tags', this.renderInfoTag );
-            this.listenTo( this.model, 'change:video_proyecto', this.renderInfovideo );
-            this.listenTo( this.model, 'change:descripcion_proyecto', this.renderInfoDescription );
-            this.listenTo( this.model, 'change:resumen_proyecto', this.renderInfoSummary );
-            this.listenTo( this.model, 'change:facebook_proyecto change:twitter_proyecto change:linkedin_proyecto', this.renderInfoSocials );
+            this.listenTo( this.model, 'change:video_entidad', this.renderInfovideo );
+            this.listenTo( this.model, 'change:descripcion_entidad', this.renderInfoDescription );
+            this.listenTo( this.model, 'change:biografia_usuario', this.renderInfoSummary );
+            this.listenTo( this.model, 'change:facebook_usuario change:twitter_usuario change:linkedin_usuario', this.renderInfoSocials );
             // this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
@@ -97,17 +96,17 @@ app || (app = {});
             // Initialize attributes
             this.$likeLink = this.$('.data-post-share.TPlikelink');
             this.$countLikes = this.$('.data-count-likes');
-            this.$buttonsActions = this.$('#buttons-project-privacy-action');
+            this.$buttonsActions = this.$('#buttons-group-privacy-action');
             this.$buttonsJoinActions = this.$('#buttons-group-join-action');
             this.$wrapperTeamGroup = this.$('#group-members');
 
 
             // overwrite model id attribute
-            if( this.model.changed.id_proyecto !== undefined ) {
+            if( this.model.changed.id_entidad !== undefined ) {
 
                 // Overwrite id attribute of the model
-                this.model.idAttribute = 'codigo_proyecto';
-                this.model.set( {'codigo_proyecto': this.model.get('codigo_proyecto')}, {'silent':true} );
+                this.model.idAttribute = 'codigo_entidad';
+                this.model.set( {'codigo_entidad': this.model.get('codigo_entidad')}, {'silent':true} );
 
                 // reference to views
                 this.renderMainImage();
@@ -171,52 +170,24 @@ app || (app = {});
         */
         referenceViews: function () {
 
-            switch(this.model.get('orientacion_clase_espacio')) {
-                case window._tp.getOrientationSpace['user']:
 
-                    this.groupProjectModel = new app.GroupProjectModel();
-                    this.groupProjectModel.set({'codigo_proyecto': this.model.get('codigo_proyecto'), 'statejoin' : this.model.get('statejoin') });
+            this.projecTeamtModel = new app.ProjectTeamModel();
+            this.projecTeamtModel.set({'codigo_usuario': this.model.get('codigo_usuario'), 'statejoin' : this.model.get('statejoin') });
 
-                    // Instance of Buttons Actions Join Group
-                    this.buttonsJoinGroup = new app.GroupButtonActionsView({
-                        el: this.$buttonsJoinActions,
-                        model: this.groupProjectModel,
-                        parameters: {
-                            'codigo_proyecto': this.model.get('codigo_proyecto'),
-                            'owner': this.model.get('owner'),
-                            'statejoin': this.model.get('statejoin'),
-                            'url_proyecto': this.model.get('url_proyecto'),
-                            'orientacion_clase_espacio': this.model.get('orientacion_clase_espacio'),
-                            'nombre_categoria_clase_espacio':  this.model.get('nombre_categoria_clase_espacio'),
-                            'wrapperTeamGroup': this.$wrapperTeamGroup,
-                            'collectiongroup': this.projectTeamList
-                        }
-                    });
-                    break;
-                case window._tp.getOrientationSpace['project']:
-                   
-                    this.groupClusterModel = new app.GroupClusterModel();
-                    this.groupClusterModel.set({'codigo_proyecto': this.model.get('codigo_proyecto'), 'statejoin' : this.model.get('statejoin') });
-
-                    // Instance of Buttons Actions Join Group
-                    this.buttonsJoinGroup = new app.GroupButtonActionsView({
-                        el: this.$buttonsJoinActions,
-                        model: this.groupClusterModel,
-                        parameters: {
-                            'codigo_proyecto': this.model.get('codigo_proyecto'),
-                            'owner': this.model.get('owner'),
-                            'statejoin': this.model.get('statejoin'),
-                            'url_proyecto': this.model.get('url_proyecto'),
-                            'orientacion_clase_espacio': this.model.get('orientacion_clase_espacio'),
-                            'nombre_categoria_clase_espacio':  this.model.get('nombre_categoria_clase_espacio'),
-                            'wrapperTeamGroup': this.$wrapperTeamGroup,
-                            'collectiongroup': this.groupClusterList
-                        }
-                    });
-                    break;
-                default:
-                    // default 
-            }
+            // Instance of Buttons Actions Join Group
+            this.buttonsJoinGroup = new app.GroupButtonActionsView({
+                el: this.$buttonsJoinActions,
+                model: this.projecTeamtModel,
+                parameters: {
+                    'codigo_usuario': this.model.get('codigo_usuario'),
+                    'owner': this.model.get('owner'),
+                    'statejoin': this.model.get('statejoin'),
+                    'url_entidad': this.model.get('url_entidad'),
+                    'nombre_categoria_clase_espacio':  this.model.get('nombre_categoria_clase_espacio'),
+                    'wrapperTeamGroup': this.$wrapperTeamGroup,
+                    'collectiongroup': this.projectTeamList
+                }
+            });
 
             // Instance edit project view
             this.editGroup = new app.EditGroup({
@@ -224,7 +195,7 @@ app || (app = {});
                 model: this.model,
                 parameters: {
                     'interests': this.interestsList,
-                    'project': this.model.get('id_proyecto')
+                    'user': this.model.get('codigo_usuario')
                 }
             });
 
@@ -239,21 +210,19 @@ app || (app = {});
                     'model': ''
                 }
             });
-
-            this.discussionProjectListView = new app.DiscussionProjectListView( {
-                    collection: this.discussionProjectList,
+            
+            this.userDiscussionListView = new app.UserDiscussionListView( {
+                collection: this.userDiscussionList,
                     parameters: {
-                        'project': this.model.get('url_proyecto')
+                        'user': this.model.get('codigo_usuario')
                     }
-
-            } );
+             } );
 
             // Interests
             this.interestsList.fetch({
-                data: {codigo_proyecto: this.model.get('codigo_proyecto')},
+                data: {codigo_usuario: this.model.get('codigo_usuario')},
                 reset: true
             });
-
 
             this.groupTeamListView = new app.GroupTeamListView( {
                     el: this.$wrapperTeamGroup,
@@ -261,17 +230,7 @@ app || (app = {});
                     parameters: {
                         dataFilter: {
                             type: 'project',
-                            'codigo_proyecto': this.model.get('codigo_proyecto')
-                        }
-                   }
-            } );
-
-            this.groupClusterListView = new app.GroupClusterListView( {
-                    el: this.$wrapperTeamGroup,
-                    collection: this.groupClusterList,
-                    parameters: {
-                        dataFilter: {
-                            'codigo_proyecto': this.model.get('codigo_proyecto')
+                            'codigo_usuario': this.model.get('codigo_usuario')
                         }
                    }
             } );
@@ -327,7 +286,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('grupo.grupo.tab', {grupo: this.model.get('url_proyecto'), tab: 'basico'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('grupo.grupo.tab', {grupo: this.model.get('url_entidad'), tab: 'basico'}), {trigger: false} );
             }
 
             this.parameters.tab = 'basico';
@@ -335,23 +294,12 @@ app || (app = {});
 
         onGetMembers: function (e) {
 
-            // Render team group list view for orientation 
-            switch(this.model.get('orientacion_clase_espacio')) {
-                case window._tp.getOrientationSpace['user']:
-                    this.groupTeamListView.render();
-                    this.projectTeamList.trigger('getdata');
-                    break;
-                case window._tp.getOrientationSpace['project']:
-                    this.groupClusterListView.render();
-                    this.groupClusterList.trigger('getdata');
-                    break;
-                default:
-                    // default 
-            }
-
+            this.groupTeamListView.render();
+            this.projectTeamList.trigger('getdata');
+       
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('grupo.grupo.tab', {grupo: this.model.get('url_proyecto'), tab: 'integrantes'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('grupo.grupo.tab', {grupo: this.model.get('url_entidad'), tab: 'integrantes'}), {trigger: false} );
             }
 
             this.parameters.tab = 'integrantes';
@@ -360,12 +308,12 @@ app || (app = {});
         onGetDiscussion: function (e) {
 
             // Render discussion group list view
-            this.discussionProjectListView.render();
-            this.discussionProjectListView.trigger('getdata');
+            this.userDiscussionListView.render();
+            this.userDiscussionListView.trigger('getdata');
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('grupo.grupo.tab', {grupo: this.model.get('url_proyecto'), tab: 'discusiones'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('grupo.grupo.tab', {grupo: this.model.get('url_entidad'), tab: 'discusiones'}), {trigger: false} );
             }
 
             this.parameters.tab = 'discusiones';
@@ -387,33 +335,6 @@ app || (app = {});
                 'wrap': this.$el,
                 'direct': true
             });
-        },
-
-        /**
-        * show form edit project
-        */
-        onShowEditProject: function (e) {
-            e.preventDefault();
-
-            var clase = this.model.get('codigo_clase_emprendimiento');
-
-             switch (clase) {
-                case window._tp.getClassEntrepreneurship['idea']:
-                    //Init Attributes Idea
-                
-                break;
-                case window._tp.getClassEntrepreneurship['entrepreneurship']:
-                     //Init Attributes Entrepreneurship
-                    
-                break;
-                case window._tp.getClassEntrepreneurship['group']:
-                     //Init Attributes Group;
-           
-                break;
-                case window._tp.getClassEntrepreneurship['company']:
-                     //Init Attributes Company
-                break;
-            }
         },
 
         /**
@@ -601,7 +522,7 @@ app || (app = {});
                         if( resp.success !== undefined ) {
                             if( resp.success ){
 
-                                _this.model.save({'imagen_proyecto': resp.file_path}, {
+                                _this.model.save({'imagen_usuario': resp.file_path}, {
                                     patch: true,
                                     wait: true,
                                     success: function (model, resp, opts) {
@@ -663,7 +584,7 @@ app || (app = {});
             var _this = this;
 
             if( this.$el.data('imageUploaderCrop') !== undefined )
-                this.$el.imageUploaderCrop('changeImage', this.model.get('imagen_proyecto'));
+                this.$el.imageUploaderCrop('changeImage', this.model.get('imagen_usuario'));
         },
 
         /**

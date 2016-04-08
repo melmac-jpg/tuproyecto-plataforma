@@ -121,32 +121,33 @@ class GrupoUsuario extends Model {
    	}
 
 
-	public static function removeUserGroup($user, $userTeam) {
+	public static function removeUserUser($user, $userTeam) {
         return GrupoUsuario::select('grupo_usuario.*')
             ->where('codigo_usuario', '=', $user)
             ->where('seg_codigo_usuario', '=', $userTeam)
             ->first();
     }
 
-  //   public static function addJoinGroup($project)
-  //  	{
-		// // Verify User Group
-		// $userGroup = GrupoUsuario::where('codigo_proyecto', $project->codigo_proyecto)->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
-		// if ($userGroup instanceof GrupoUsuario ) {
-		// 	GrupoUsuario::where('codigo_proyecto', $userGroup->codigo_proyecto)->where('codigo_usuario', Auth::user()->codigo_usuario)
-		// 	->update(['codigo_estado' => Estado::getState('active')]);
-		// }else{
-		// 	$groupProject = new GrupoUsuario;
-		// 	$groupProject->codigo_proyecto = $project->codigo_proyecto;
-  //           $groupProject->codigo_usuario = Auth::user()->codigo_usuario;
-  //           $groupProject->codigo_estado = Estado::getState('active');
-  //           $groupProject->save();
-		// }
-  //  	}
+    public static function addJoinGroup($user)
+   	{
+		// Verify User Group
+		$userGroup = GrupoUsuario::where('seg_codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_usuario', $user->codigo_usuario)->first();
+		if ($userGroup instanceof GrupoUsuario ) {
+			GrupoUsuario::where('seg_codigo_usuario',Auth::user()->codigo_usuario)->where('codigo_usuario', $userGroup->codigo_usuario)
+			->update(['codigo_estado' => Estado::getState('active')]);
+		}else{
+			$groupUser = new GrupoUsuario;
+			$groupUser->seg_codigo_usuario = Auth::user()->codigo_usuario;
+            $groupUser->codigo_usuario = Auth::user()->codigo_usuario;
+            $groupUser->codigo_estado = Estado::getState('active');
+			$groupUser->fecha_hora_grupo_usuario = date('Y-m-d H:m:s');
+            $groupUser->save();
+		}
+   	}
 
-  //  	public static function cancelJoinGroup($project){
-  //  		// Set removed grupo proyecto
-		// GrupoUsuario::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_proyecto', $project->codigo_proyecto)
-		// 	->update(['codigo_estado' => Estado::getState('removed')]);
-  //  	}
+   	public static function cancelJoinGroup($user){
+   		// Set removed grupo user
+		GrupoUsuario::where('seg_codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_usuario', $user->codigo_usuario)
+			->update(['codigo_estado' => Estado::getState('removed')]);
+   	}
 }

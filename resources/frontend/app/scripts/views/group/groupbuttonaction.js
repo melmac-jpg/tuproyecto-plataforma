@@ -19,8 +19,8 @@ app || (app = {});
         parameters: {
             'owner': '',
             'statejoin': '',
-            'url_proyecto': '',
-            'codigo_proyecto': '',
+            'url_entidad': '',
+            'codigo_usuario': '',
             'wrapperTeamGroup': '',
             'collectiongroup': ''
         },
@@ -59,7 +59,7 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
 
-            attributes.url_proyecto = this.parameters['url_proyecto'];
+            attributes.url_entidad = this.parameters['url_entidad'];
             attributes.nombre_categoria_clase_espacio = this.parameters['nombre_categoria_clase_espacio'];
             attributes.owner = this.parameters['owner'];
 
@@ -144,7 +144,7 @@ app || (app = {});
             switch(this.parameters['orientacion_clase_espacio']) {
                 case window._tp.getOrientationSpace['user']:
                    var data = {
-                        'codigo_proyecto': this.parameters['codigo_proyecto'],
+                        'codigo_usuario': this.parameters['codigo_usuario'],
                         'statejoin': this.model.get('statejoin'),
                         '_token': $('meta[name="csrf-token"]').attr('content')
                     };
@@ -172,7 +172,7 @@ app || (app = {});
             e.preventDefault();
 
             var data = {
-                'codigo_proyecto': this.parameters['codigo_proyecto'],
+                'codigo_usuario': this.parameters['codigo_usuario'],
                 'statejoin': this.model.get('statejoin'),
                 'cancel_request': true,
                 '_token': $('meta[name="csrf-token"]').attr('content')

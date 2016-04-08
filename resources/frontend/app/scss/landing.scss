@@ -144,6 +144,13 @@
   @import "landing/layout/sections/hilandoempresa/hilandoempresa-institution-description";
   @import "landing/layout/sections/hilandoempresa/hilandoempresa-institution-register";
 
+  // rnai
+  @import "landing/layout/sections/rnai/_rnai-temporal-section";
+  @import "landing/layout/sections/rnai/rnai-institution-description";
+  @import "landing/layout/sections/rnai/rnai-video-presentation";
+  @import "landing/layout/sections/rnai/_rnai-temporal-section-2";
+  @import "landing/layout/sections/rnai/rnai-team";
+
   // login
   @import "material/layout/sections/login/login-main";
   @import "material/layout/sections/login/login";
@@ -164,4 +171,7 @@
 
   // hilandoempresa
   @import "landing/themes/hilandoempresa/hilandoempresa-main";
+
+  // rnai
+  @import "landing/themes/rnai/rnai-main";
 

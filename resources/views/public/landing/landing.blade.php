@@ -126,6 +126,7 @@
 				@endforeach
 			@endif
 		</div>
+
 		{{-- Footer --}}
 		<footer class="footer" id="footer-land">
 			{{-- sitemap footer --}}

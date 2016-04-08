@@ -13,7 +13,7 @@ app || (app = {});
 
         el: '#project-content',
         events: {
-            'click .edit-field': 'onOpenEditForm' 
+            'click .edit-field': 'onOpenEditForm'
         },
         parameters: {
             'viewProfile': null
@@ -36,7 +36,7 @@ app || (app = {});
                 'name-project': {'nameView': 'projectEditName', 'nameClassView': 'ProjectEditName', 'renderTo': '#drop-edit-form'},
                 'location-project': {'nameView': 'projectEditLocation', 'nameClassView': 'ProjectEditLocation', 'renderTo': '#drop-edit-form'},
                 'tags': {'nameView': 'projectEditTag', 'nameClassView': 'ProjectEditTag', 'renderTo': '#project-tag-container .field-editing'},
-                'video-project': {'nameView': 'projectEditVideo', 'nameClassView': 'ProjectEditVideo', 'renderTo': '#drop-edit-form-alt'},
+                'video-project': {'nameView': 'projectEditVideo', 'nameClassView': 'ProjectEditVideo', 'renderTo': '#drop-edit-form'},
                 'socials': {'nameView': 'projectEditSocials', 'nameClassView': 'ProjectEditSocials', 'renderTo': '#drop-edit-form'},
                 'description': {'nameView': 'projectEditDescription', 'nameClassView': 'ProjectEditDescription', 'renderTo': '#project-description-container .field-editing'},
                 'interests': {'nameView': 'projectEditInterests', 'nameClassView': 'ProjectEditInterests', 'renderTo': false},
@@ -45,17 +45,17 @@ app || (app = {});
                 'summary': {'nameView': 'projectEditSummary', 'nameClassView': 'ProjectEditSummary', 'renderTo': '#project-summary-container .field-editing'}
             };
 
-            var _this = this; 
+            var _this = this;
 
-            this.render = _.wrap(this.render, function(render) { 
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
+                return _this;
             });
 
             // Events Listener
@@ -80,7 +80,7 @@ app || (app = {});
         * Fires before of run render function
         */
         beforeRender: function () {
-            
+
         },
 
         /**
@@ -170,7 +170,7 @@ app || (app = {});
                 'summary' : function() {
                     _this.renderViewToEdit('summary');
                 },
-                
+
                 'interests': function () {
                     var params = {
                         el: '#project-interests-container',
@@ -208,7 +208,7 @@ app || (app = {});
                 },
 
                 'default' : function() {
-                    // 
+                    //
                 }
             };
 

@@ -36,7 +36,7 @@ app || (app = {});
                 'name-project': {'nameView': 'projectEditName', 'nameClassView': 'ProjectEditName', 'renderTo': '#drop-edit-form'},
                 'location-project': {'nameView': 'projectEditLocation', 'nameClassView': 'ProjectEditLocation', 'renderTo': '#drop-edit-form'},
                 'tags': {'nameView': 'projectEditTag', 'nameClassView': 'ProjectEditTag', 'renderTo': '#group-tag-container .field-editing'},
-                'video-project': {'nameView': 'projectEditVideo', 'nameClassView': 'ProjectEditVideo', 'renderTo': '#drop-edit-form-alt'},
+                'video-group': {'nameView': 'projectEditVideo', 'nameClassView': 'ProjectEditVideo', 'renderTo': '#drop-edit-form'},
                 'socials': {'nameView': 'projectEditSocials', 'nameClassView': 'ProjectEditSocials', 'renderTo': '#drop-edit-form'},
                 'description': {'nameView': 'projectEditDescription', 'nameClassView': 'ProjectEditDescription', 'renderTo': '#group-description-container .field-editing'},
                 'interests': {'nameView': 'projectEditInterests', 'nameClassView': 'ProjectEditInterests', 'renderTo': false},
@@ -91,8 +91,7 @@ app || (app = {});
                 $(document).foundation('dropdown', 'reflow');
             }
             this.swicthEditForm('interests');
-            // this.swicthEditForm('members');
-            // this.swicthEditForm('sponsors');
+            this.swicthEditForm('sponsors');
         },
 
         /**
@@ -144,11 +143,11 @@ app || (app = {});
                     _this.renderViewToEdit('tags');
                 },
 
-                'video-project' : function() {
+                'video-group' : function() {
 
-                    _this.renderViewToEdit('video-project', {
+                    _this.renderViewToEdit('video-group', {
                         parameters: {
-                            'dropdown': _this.editForms['video-project'].renderTo
+                            'dropdown': _this.editForms['video-group'].renderTo
                         }
                     });
                 },
@@ -175,7 +174,7 @@ app || (app = {});
                         el: '#group-interests-container',
                         collection: _this.parameters['interests'],
                         parameters: {
-                            'codigo_proyecto': _this.parameters['project']
+                            'codigo_usuario': _this.parameters['user']
                         }
                     };
 

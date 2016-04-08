@@ -47,7 +47,7 @@ class Entidad extends BaseModel {
    		$entitys = [];
 		$query = Entidad::query();
 		$query->select('entidad.codigo_entidad','entidad.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'url_entidad', 'contador_comentario', 'contador_like',
-			DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario as owner','identificacion_usuario','descripcion_entidad');
+			DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario as owner','identificacion_usuario','descripcion_entidad', 'entidad.codigo_usuario');
 
 		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
 		
@@ -76,7 +76,11 @@ class Entidad extends BaseModel {
 
 		    case 'owner':
 		    	if(Auth::check()) {
-     				$query->where('entidad.codigo_usuario', '=', Auth::user()->codigo_usuario);
+     				// $query->where('entidad.codigo_usuario', '=', Auth::user()->codigo_usuario);
+		     		$query->where(function ($query) {
+						$query->where('entidad.codigo_usuario', '=', Auth::user()->codigo_usuario)
+							->orWhere('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
+					});
 	        	}
 	        break;
 
@@ -139,12 +143,12 @@ class Entidad extends BaseModel {
 				$entidad->contador_comentario = $entity->contador_comentario;
 				$entidad->contador_like = $entity->contador_like;
 
-				$entidad->owner = (Auth::check() && Auth::user()->codigo_usuario == $entity->owner) ? true : false;
+				$entidad->owner = (Auth::check() && Auth::user()->codigo_usuario == $entity->owner || Auth::user()->seg_codigo_usuario == $entity->codigo_usuario) ? true : false;
 				// Secure srcparams
 				$entidad->srcparams = TuProyecto::encryptSrcParams([$entity->codigo_entidad, Recurso::getResource('proyectos.gestion')]);
 				$entitys[] = $entidad;
 			}
-		}
+		} 
 
 		$response = new \stdClass();
 		$response->total_entries = $total_entries;
@@ -158,7 +162,7 @@ class Entidad extends BaseModel {
 	public static function getEntityUrl($entity)
 	{
 		$query = Entidad::query();
-		$query->select('entidad.*', 'entidad.codigo_usuario as owner', 'nombre_ciudad', 'nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'nombre_categoria_proyecto', 'usuario.nombre_usuario', 'usuario.imagen_usuario','biografia_usuario','facebook_usuario','twitter_usuario','linkedin_usuario', 'pagina_web_usuario', 'identificacion_usuario','dato_entidad.codigo_etapa_proyecto','dato_entidad.codigo_categoria_proyecto','dato_entidad.codigo_privacidad_contenido','descripcion_entidad','usuario.codigo_ciudad','nombre_ciudad','nombre_clase_emprendimiento','entidad.codigo_clase_emprendimiento');
+		$query->select('entidad.*', 'nombre_ciudad', 'nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'nombre_categoria_proyecto', 'usuario.nombre_usuario', 'usuario.imagen_usuario','biografia_usuario','facebook_usuario','twitter_usuario','linkedin_usuario', 'pagina_web_usuario', 'identificacion_usuario','dato_entidad.codigo_etapa_proyecto','dato_entidad.codigo_categoria_proyecto','dato_entidad.codigo_privacidad_contenido','descripcion_entidad','usuario.codigo_ciudad','nombre_ciudad','nombre_clase_emprendimiento','entidad.codigo_clase_emprendimiento');
 
 		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
 		// City / Country
@@ -184,7 +188,14 @@ class Entidad extends BaseModel {
 
 	public function getAllowedUsers()
   	{
-  		return [$this->attributes['codigo_usuario']];
+  		// by default, the creator of the resource is allowed
+  		$allowed = [$this->attributes['seg_codigo_usuario']];
+
+  		// entity session
+  		if(Auth::check() && Auth::user()->codigo_usuario == $this->attributes['codigo_usuario'] ){
+  			$allowed[] = $this->attributes['codigo_usuario'];
+  		}
+  		return $allowed;
   	}
 
 	/**
@@ -231,11 +242,10 @@ class Entidad extends BaseModel {
 
 		$user = $entity->usuario;
 		$object->tags = $user->tags()->get()->implode('texto_tag', ',');
+		$object->creator =  Auth::check() && Auth::user()->codigo_usuario == $entity->seg_codigo_usuario ? true : false;
 
-		$object->owner = false;
-		if(Auth::check()){
-			$object->owner = Auth::user()->codigo_usuario == $entity->owner ? true : false;
-		}
+		$object->owner = Auth::check() && in_array(Auth::user()->codigo_usuario, $entity->getAllowedUsers() ) ? true : false;
+
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$entity->codigo_entidad, Recurso::getResource('proyectos.gestion')]);
 		return $object;
