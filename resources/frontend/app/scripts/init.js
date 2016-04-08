@@ -941,7 +941,7 @@ var app = app || {};
         */
         editingForm: function () {
 
-            $(document).on('dblclick', '.editable-item .field-for-edit > p', function (event) {
+            $(document).on('dblclick', '.editable-item .field-for-edit > p, .editable-item .field-for-edit > .prepared-to-edit', function (event) {
                 event.preventDefault();
 
                 var $fieldEditing = $(event.currentTarget);
@@ -1307,13 +1307,22 @@ var app = app || {};
         dropdown: {
             opened: function() {
                 // Reposition dropdown using jquery.ui position
-                var $dropdown = $(this),
-                    gutterTop = $dropdown.css('margin-top'),
-                    gutterLeft = $dropdown.css('margin-left'),
-                    offsetTop = $dropdown.css('top'),
-                    offsetLeft = $dropdown.css('left');
+                // var $dropdown = $(this),
+                //     gutterTop = $dropdown.css('margin-top'),
+                //     gutterLeft = $dropdown.css('margin-left'),
+                //     offsetTop = $dropdown.css('top'),
+                //     offsetLeft = $dropdown.css('left');
 
-                    // console.log(offsetTop, offsetLeft, $dropdown);
+                //     console.log(offsetTop, offsetLeft, gutterTop, gutterLeft, $dropdown);
+
+                //     // change arrow direction
+                //     if( parseFloat(offsetTop) < 0 ) {
+                //         $dropdown.removeClass('drop-left drop-right drop-bottom')
+                //                  .addClass('drop-top');
+                //     }else {
+                //         $dropdown.removeClass('drop-left drop-right drop-top')
+                //                  .addClass('drop-bottom');
+                //     }
 
                 // $dropdown.position({
                 //     of: $dropdown.parents().filter(function (indx, el) {
@@ -1321,7 +1330,7 @@ var app = app || {};
                 //             typePos = $parent.css('position');
 
                 //         return typePos == 'relative' || typePos == 'absolute';
-                //     })[0],
+                //     }),
                 //     my: 'left+'+ offsetLeft +' top+'+ offsetTop,
                 //     at: 'left bottom',
                 //     collision: 'flip'

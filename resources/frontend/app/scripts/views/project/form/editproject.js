@@ -36,7 +36,7 @@ app || (app = {});
                 'name-project': {'nameView': 'projectEditName', 'nameClassView': 'ProjectEditName', 'renderTo': '#drop-edit-form'},
                 'location-project': {'nameView': 'projectEditLocation', 'nameClassView': 'ProjectEditLocation', 'renderTo': '#drop-edit-form'},
                 'tags': {'nameView': 'projectEditTag', 'nameClassView': 'ProjectEditTag', 'renderTo': '#project-tag-container .field-editing'},
-                'video-project': {'nameView': 'projectEditVideo', 'nameClassView': 'ProjectEditVideo', 'renderTo': '#drop-edit-form'},
+                'video-project': {'nameView': 'projectEditVideo', 'nameClassView': 'ProjectEditVideo', 'renderTo': '#drop-edit-form-lg'},
                 'socials': {'nameView': 'projectEditSocials', 'nameClassView': 'ProjectEditSocials', 'renderTo': '#drop-edit-form'},
                 'description': {'nameView': 'projectEditDescription', 'nameClassView': 'ProjectEditDescription', 'renderTo': '#project-description-container .field-editing'},
                 'interests': {'nameView': 'projectEditInterests', 'nameClassView': 'ProjectEditInterests', 'renderTo': false},
@@ -265,7 +265,7 @@ app || (app = {});
                         window.initComponent.chosenTrigger();
                     }
 
-                    if( typeof window.initComponent.chosenTrigger == 'function' ) {
+                    if( typeof window.initComponent.initConfigForm == 'function' ) {
                         window.initComponent.initConfigForm();
                     }
                 }

@@ -39,7 +39,7 @@ class SendEmail {
 			$institution = Institucion::find($data['_institution']);
 			$data['_inst_color'] = Institucion::getColor($institution->codigo_institucion);
 			$data['_inst_name'] = $institution->nombre_institucion;
-			$data['_inst_img'] = Institucion::getLogo($institution->codigo_institucion);
+			$data['_inst_img'] = $institution->logo_institucion;
 
 			// Meta tags
 			$meta_tags = Institucion::getMetaTags($institution->codigo_institucion);

@@ -16,8 +16,8 @@ app || (app = {});
         template: _.template( ($('#edit-project-description-form-tpl').html() || '') ),
         events: {
             'submit #form-edit-project-description': 'onEditForm',
-            'keydown .edit-field-text': 'revertOnEscape',
-            'blur .edit-field-text': 'onEditForm'
+            'keydown .edit-field-text': 'revertOnEscape'
+            // 'blur .edit-field-text': 'onEditForm'
         },
 
         /**
@@ -71,6 +71,7 @@ app || (app = {});
                 return;
             }
 
+            this.close(); // call before, because in the server response already the element doesn't exist
             this.model.save(data, {patch:true, wait:true});
         },
 
@@ -85,7 +86,7 @@ app || (app = {});
         * response of server
         */
         responseServer: function ( target, resp, opts ) {
-            
+
             if( resp.success !== undefined ) {
                 if ( resp.success ) {
                     this.close();
@@ -101,7 +102,7 @@ app || (app = {});
             if( e.which === 27 ){
                 this.close();
                 this.$editFieldTxt.blur();
-            } 
+            }
         },
 
         /**
@@ -110,7 +111,14 @@ app || (app = {});
         close: function () {
 
             this.$el.parents('.editable-item').removeClass('editing');
+
             this.$editFieldTxt.val( this.model.get('descripcion_entidad') );
+
+            // if the edit field is wysiwyg
+            if( this.$editFieldTxt.data('wysiwyg') ) {
+                this.$editFieldTxt.data('wysiwyg').wysiwygeditor.setHTML( this.model.get('descripcion_proyecto') );
+            }
+
         },
 
         /**
@@ -118,13 +126,14 @@ app || (app = {});
         */
         wysiwygTrigger:  function () {
 
-            this.$wysiwygDescription.wysiwyg({
+            this.$wysiwygDescription.each(function(index, element) {
+                $(element).wysiwyg({
                     classes: 'some-more-classes',
                     toolbar: 'bottom-selection',
                     dropfileclick: 'Drop image or click',
                     placeholderUrl: 'www.example.com',
                     maxImageSize: [600,200],
-                     // Submit-Button
+                    // Submit-Button
                     submit: {
                         title: 'Submit',
                         image: '\uf00c' // <img src="path/to/image.png" width="16" height="16" alt="" />
@@ -215,30 +224,30 @@ app || (app = {});
                         //             $list.append( $link );
                         //         });
                         //         $popup.append( $list );
-                        //    }
-                        //     //showstatic: true,    // wanted on the toolbar
-                        //     //showselection: false    // wanted on selection
+                        //    },
+                        //     showstatic: true,    // wanted on the toolbar
+                        //     showselection: false    // wanted on selection
                         // },
-                        // bold: {
-                        //     title: 'Negrita (Ctrl+B)', //Bold
-                        //     image: '\uf032',
-                        //     hotkey: 'b'
-                        // },
-                        // italic: {
-                        //     title: 'Italica (Ctrl+I)', //Italic
-                        //     image: '\uf033',
-                        //     hotkey: 'i'
-                        // },
-                        // underline: {
-                        //     title: 'Subrayar (Ctrl+U)', //Underline
-                        //     image: '\uf0cd',
-                        //     hotkey: 'u'
-                        // },
-                        // strikethrough: {
-                        //     title: 'Tachado (Ctrl+S)', //Strikethrough
-                        //     image: '\uf0cc',
-                        //     hotkey: 's'
-                        // },
+                        bold: {
+                            title: 'Negrita (Ctrl+B)', //Bold
+                            image: '\uf032',
+                            hotkey: 'b'
+                        },
+                        italic: {
+                            title: 'Italica (Ctrl+I)', //Italic
+                            image: '\uf033',
+                            hotkey: 'i'
+                        },
+                        underline: {
+                            title: 'Subrayar (Ctrl+U)', //Underline
+                            image: '\uf0cd',
+                            hotkey: 'u'
+                        },
+                        strikethrough: {
+                            title: 'Tachado (Ctrl+S)', //Strikethrough
+                            image: '\uf0cc',
+                            hotkey: 's'
+                        },
                         // forecolor: {
                         //     title: 'Color de texto', //Text color
                         //     image: '\uf1fc'
@@ -247,30 +256,30 @@ app || (app = {});
                         //     title: 'Color de fondo', //Background color
                         //     image: '\uf043'
                         // },
-                        // alignleft: {
-                        //     title: 'Alinear a la izquierda', //Left
-                        //     image: '\uf036',
-                        //     //showstatic: true,    // wanted on the toolbar
-                        //     showselection: false    // wanted on selection
-                        // },
-                        // aligncenter: {
-                        //     title: 'Alinear al centro', //Center
-                        //     image: '\uf037',
-                        //     //showstatic: true,    // wanted on the toolbar
-                        //     showselection: false    // wanted on selection
-                        // },
-                        // alignright: {
-                        //     title: 'Alinear a la derecha', //Right
-                        //     image: '\uf038',
-                        //     //showstatic: true,    // wanted on the toolbar
-                        //     showselection: false    // wanted on selection
-                        // },
-                        // alignjustify: {
-                        //     title: 'Justificar', //Justify
-                        //     image: '\uf039',
-                        //     //showstatic: true,    // wanted on the toolbar
-                        //     showselection: false    // wanted on selection
-                        // },
+                        alignleft: {
+                            title: 'Alinear a la izquierda', //Left
+                            image: '\uf036',
+                            //showstatic: true,    // wanted on the toolbar
+                            showselection: false    // wanted on selection
+                        },
+                        aligncenter: {
+                            title: 'Alinear al centro', //Center
+                            image: '\uf037',
+                            //showstatic: true,    // wanted on the toolbar
+                            showselection: false    // wanted on selection
+                        },
+                        alignright: {
+                            title: 'Alinear a la derecha', //Right
+                            image: '\uf038',
+                            //showstatic: true,    // wanted on the toolbar
+                            showselection: false    // wanted on selection
+                        },
+                        alignjustify: {
+                            title: 'Justificar', //Justify
+                            image: '\uf039',
+                            //showstatic: true,    // wanted on the toolbar
+                            showselection: false    // wanted on selection
+                        },
                         // subscript: {
                         //     title: 'Subíndice', //Subscript
                         //     image: '\uf12c',
@@ -283,18 +292,18 @@ app || (app = {});
                         //     //showstatic: true,    // wanted on the toolbar
                         //     showselection: true    // wanted on selection
                         // },
-                        // indent: {
-                        //     title: 'Indentar', // Indent
-                        //     image: '\uf03c',
-                        //     //showstatic: true,    // wanted on the toolbar
-                        //     showselection: false    // wanted on selection
-                        // },
-                        // outdent: {
-                        //     title: 'Sin Indentar', //Outdent
-                        //     image: '\uf03b',
-                        //     //showstatic: true,    // wanted on the toolbar
-                        //     showselection: false    // wanted on selection
-                        // },
+                        indent: {
+                            title: 'Indentar', // Indent
+                            image: '\uf03c',
+                            //showstatic: true,    // wanted on the toolbar
+                            showselection: false    // wanted on selection
+                        },
+                        outdent: {
+                            title: 'Sin Indentar', //Outdent
+                            image: '\uf03b',
+                            //showstatic: true,    // wanted on the toolbar
+                            showselection: false    // wanted on selection
+                        },
                         orderedList: {
                             title: 'Lista Ordenada', //Ordered list
                             image: '\uf0cb',
@@ -318,9 +327,14 @@ app || (app = {});
                     // }
                 })
                 .change(function(e){
-                    var currentEditor = $(e.target).data('wysiwyg').wysiwygeditor.getElement();
+                    var wysiwygeditor = $(e.target).data('wysiwyg').wysiwygeditor;
+                    var currentEditor = wysiwygeditor.getElement();
                     var linksEditor = $( currentEditor ).find('a');
 
+                    // set font size
+                    // wysiwygeditor.fontSize('15px');
+
+                    // define external link
                     linksEditor.each(function(index, el) {
                         var hrefLink = $(el).attr('href');
 
@@ -333,6 +347,9 @@ app || (app = {});
                         });
                     });
                 });
+
+            });
+
         }
     });
 

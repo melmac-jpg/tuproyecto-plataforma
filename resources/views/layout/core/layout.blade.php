@@ -13,7 +13,7 @@
 	@else
 		{!! HTML::style('css/app.css') !!}
 	@endif
-	{!! HTML::style('css/institution/'.Cookie::get('_inst_slug').'.css') !!}
+	{!! HTML::style('css/institution/'.App\RegistroSesion::getInstitutionSlug().'.css') !!}
 
 
 	@if (Auth::check() && $app->environment('production'))

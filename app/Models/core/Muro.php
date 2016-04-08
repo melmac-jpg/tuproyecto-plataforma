@@ -56,7 +56,7 @@ class Muro extends Model {
    	public static function search()
    	{
         $query = Muro::query(); 
-		$query->select('muro.*', 'institucion.*', 'usuario.*', 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference',		
+		$query->select('muro.*', 'usuario.*', 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference',		
 			DB::raw("usuario.nombre_usuario as nombre_usuario"), DB::raw("usuariom.nombre_usuario as nombre_reference")
 		);
 		$query->join('seguridad.usuario as usuario', 'muro.codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -71,9 +71,6 @@ class Muro extends Model {
      	// Get posts wall (all, institution, friends, important, user). Default option 'all'
 		if (Input::has('wall')) {
 			switch (Input::get('wall')) {
-			    case 'institution':
-         			$query->where('usuario.codigo_institucion', '=', Auth::user()->codigo_institucion);
-			        break;
 				case 'user':
 					// Decrypt src-params
 					if(!Input::has('srcparams-user')){
@@ -103,7 +100,6 @@ class Muro extends Model {
     			->where('muro_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('muro_institucion.codigo_estado', '=', Estado::getState('active'));
       	});	
-		$query->join('param.institucion', 'muro_institucion.codigo_institucion', '=', 'institucion.codigo_institucion');
 		
 		// Get total posts
    		$total_entries = $query->count();
@@ -130,11 +126,10 @@ class Muro extends Model {
    	public static function getPosts($codigo_muro)
    	{
    		$query = Muro::query();
-        $query->select('muro.*','usuario.*', 'institucion.*', 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference',
+        $query->select('muro.*','usuario.*', 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference',
 			DB::raw("usuario.nombre_usuario as nombre_usuario"), DB::raw("usuariom.nombre_usuario as nombre_reference")
         );
 		$query->join('seguridad.usuario', 'muro.codigo_usuario', '=', 'usuario.codigo_usuario');
-		$query->join('param.institucion', 'usuario.codigo_institucion', '=', 'institucion.codigo_institucion');
 		
 		// User wall
 		$query->leftjoin('seguridad.usuario as usuariom', function($join) {
@@ -174,8 +169,6 @@ class Muro extends Model {
 		$object->imagen_usuario = $post->imagen_usuario;
 		$object->nombre_usuario = $post->nombre_usuario;
 		$object->nickname_usuario = $post->nickname_usuario;
-		$object->nombre_institucion = $post->sigla_institucion;
-		$object->background_body = Institucion::color($post->codigo_institucion);
 
 		$object->nombre_reference = $post->nombre_reference;
 		$object->nickname_reference = $post->nickname_reference;

@@ -24,9 +24,7 @@ app || (app = {});
             'nickname_usuario': '',
             'ciudad_usuario': '',
             'comentarios_usuario': 0,
-            'nombre_institucion': '',
             'imagen_usuario': '',
-            'background_body': null,
             'contador_like': 0,
             'srcparams': '',
             'url_profile': ''

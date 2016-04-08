@@ -148,7 +148,7 @@
 		<section id="container-forum-detail" class="wrapper-comments-list">
 			<article class="row collapse main-question-detail">
 				<div class="large-3 columns profile-datas-post">
-					<div class="avatar-post" style="border-bottom-color: <%= background_body %>">
+					<div class="avatar-post">
 						<a href="<%= window.Misc.urlFull( url_profile ) %>">
 							<img src="<%= imagen_usuario %>" alt="<%= nickname_usuario %>" />
 						</a>
@@ -171,9 +171,6 @@
 						</dd>
 						<dd class="clearfix">
 							<div class="row collapse">
-								<div class="large-4 columns inst-post-post">
-									<strong style="color: <%= background_body %>"><%= nombre_institucion %></strong>
-								</div>
 								<div class="large-7 off large-offset-1 columns tags-post-post">
 									<ul class="tags-list-post inst-color-invert">
 										<li><strong>Tags:</strong></li>
@@ -246,7 +243,7 @@
 
 	<script type="text/template" id="comment-forum">
 		<div class="large-3 columns profile-datas-post">
-			<div class="avatar-post" style="border-bottom-color: <%= background_body %>">
+			<div class="avatar-post">
 				<a href="<%= window.Misc.urlFull( url_profile ) %>">
 					<img src="<%= imagen_usuario %>" alt="<%= nickname_usuario %>" />
 				</a>

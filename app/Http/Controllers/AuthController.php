@@ -252,14 +252,18 @@ class AuthController extends Controller {
 	 */
 	public function userProfile()
 	{	
+		if(!Input::has('nickname')) {
+			return Redirect::route('step.perfil', ['nickname' => Auth::user()->nickname_usuario]);
+		}
+
 		$data = [];
 		$data['userInstitution'] = UsuarioInstitucion::getUserInstitution(Auth::user()->codigo_usuario);
 		$data['birthdate'] = Auth::user()->getDateBirth();
 
 		// Pending global define concept
-		if(RegistroSesion::getInstitution() == 37) {
-			$data['typeConcept'] = 'education';
-		}
+		// if(RegistroSesion::getInstitution() == 37) {
+		// 	$data['typeConcept'] = 'education';
+		// }
 
 		return View::make('core/middleware/pendingprofile', $data);
 	}

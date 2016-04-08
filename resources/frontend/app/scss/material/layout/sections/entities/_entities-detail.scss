@@ -26,6 +26,7 @@
 		}
 
 		// editing content
+		// project summary edit
 		#project-summary-container {
 
 			.text-summary-project {
@@ -38,6 +39,7 @@
 			}
 		}
 
+		// project video edit
 		#project-video-container {
 
 			.wrapper-video-edit {
@@ -54,9 +56,59 @@
 			}
 		}
 
+		// project share edit
+		#project-share-container {
+			padding: 0;
+
+			ul.list-share-project {
+				list-style: none none outside;
+
+				> li {
+					padding: rem-calc(15);
+				}
+			}
+		}
+
+		// project socials edit
+		#project-socials-container {
+
+			ul.socials-project-share {
+				list-style: outside none none;
+				margin: 0;
+				display: inline-block;
+				vertical-align: middle;
+
+				> li {
+				  display: inline-block;
+				  vertical-align: middle;
+
+				  &:not(:first-of-type) {
+				    margin: {
+				      left: rem-calc(10);
+				    }
+				  }
+
+				  a {
+				    color: $iron;
+				    font-size: rem-calc(26);
+				  }
+				}
+			}
+		}
+
+		// buttons changes privacy
+		.states-product-privacy {
+			position: relative;
+		}
+
 		#marketplace-submenu-nav {
 			background-color: $color-main-wrap-alt;
 			@include box-shadow(0px 2px 2px $iron);
 		}
+	}
+
+	// containers edit form
+	#container-form-videodata {
+		width: rem-calc(700);
 	}
 }

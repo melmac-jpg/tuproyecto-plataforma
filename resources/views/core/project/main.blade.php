@@ -127,14 +127,14 @@
 	<script type="text/template" id="project-roster-list-tpl">
 		<div class="item-wrap-list">
 			<div class="row collapse col-equal-height">
-				<div class="mobile-3 columns">
+				<div class="tablet-3 columns">
 					<div class="top-item-list no-border">
 						<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_entidad}) %>" title="<%- nombre_usuario %>" class="item-thumb">
 							<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" />
 						</a>
 					</div>
 				</div>
-				<div class="mobile-9 columns">
+				<div class="tablet-9 columns">
 					<div class="content-item-list">
 						<h5 class="dark-text bold-header is-hovered">
 							<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_entidad}) %>" title="<%- nombre_usuario %>" class="dark-text is-hovered"><%- nombre_usuario %></a>
@@ -167,10 +167,13 @@
 	<script type="text/template" id="project-detail-tpl">
 		<% if(owner){ %>
 			{{-- dropdown edit form --}}
-			<div id="drop-edit-form" data-dropdown-content class="md-dropdown drop-editing content large" aria-hidden="true">
+			<div id="drop-edit-form" data-dropdown-content class="md-dropdown drop-editing content medium" aria-hidden="true">
 				{{-- Render profile edit form --}}
 			</div>
-			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown drop-editing content large" aria-hidden="true">
+			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown drop-editing content medium" aria-hidden="true">
+				{{-- Render profile edit form --}}
+			</div>
+			<div id="drop-edit-form-lg" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
 				{{-- Render profile edit form --}}
 			</div>
 		<% } %>
@@ -283,20 +286,20 @@
 								</div>
 							</div>
 
-							<div class="panel <%- owner ? 'editable' : '' %>">
-								<ul class="list-separator no-bullet">
+							<div id="project-share-container" class="panel <%- owner ? 'editable' : '' %>">
+								<ul class="list-share-project list-separator">
 									<li class="clearfix">
-										<div id="project-socials-container" class="left text-left" >
+										<div id="project-socials-container" class="text-left" >
 											{{-- Render Socials Group --}}
 										</div>
 									</li>
-									<li class="clearfix">
-										<% if(owner){ %>
-											<ul id="buttons-project-privacy-action" class="no-bullet left states-product-browse">
+									<% if(owner){ %>
+										<li class="clearfix">
+											<ul id="buttons-project-privacy-action" class="left no-bullet states-product-privacy">
 												{{-- Render buttoms follows --}}
 											</ul>
-										<% } %>
-									</li>
+										</li>
+									<% } %>
 								</ul>
 							</div>
 						</aside>
@@ -309,6 +312,12 @@
 									<div class="small-12 columns">
 
 										<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+											<div id="project-description-container" class="editable-item">
+												{{-- Render info description--}}
+											</div>
+										</div>
+
+										<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 											<div id="project-interests-container" class="editable-item">
 												<h5 class="title-panel text-left">
 													<span class="field-text">Sectores de interés</span>
@@ -317,17 +326,12 @@
 												<div class="field-editing content-form-editing">
 													{{-- Render template edit form--}}
 												</div>
-												<ul class="list-info-project list-interests-project disc text-md">
+												<ul class="list-info-editing list-interests-project disc text-md">
 													{{-- Render views item of interests --}}
 												</ul>
 											</div>
 										</div>
 
-										<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
-											<div id="project-description-container" class="editable-item">
-												{{-- Render info description--}}
-											</div>
-										</div>
 									</div>
 								</div>
 							</div>
@@ -533,9 +537,9 @@
 			<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 
 			<% if(owner){ %>
-				<button class="edit-video change-video small edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" aria-expanded="false" data-options="align:right;" data-edit-template="video-project">
+				<button class="edit-video change-video small edit-field" data-dropdown="drop-edit-form-lg" aria-controls="drop-edit-form-lg" aria-expanded="false" data-options="align:right;" data-edit-template="video-project">
 					<div class="edit-video-content">
-						<i class="mdi mdi-camera mdi-24 vcenter"></i>
+						<i class="icon icon-cam-video icon-24 vcenter"></i>
 						<span>Añadir un vídeo</span>
 						<span class="editing-video-message">Cambiar vídeo</span>
 					</div>
@@ -546,34 +550,33 @@
 
 	{{-- Info Socials Project template--}}
 	<script type="text/template" id="info-socials-project-tpl">
-		<ul class="socials-project-profile">
+		<ul class="socials-project-share">
 			<li>
-				<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter mdi-18 <%- twitter_usuario ? 'twitter' : '' %>"></i></a>
-
-				<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-18 <%- facebook_usuario ? 'facebook' : '' %>"></i></a>
-
-				<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-18 <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>
-				
-				<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
+				<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter mdi-30 <%- twitter_usuario ? 'twitter' : '' %>"></i></a>
+			</li>
+			<li>
+				<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-30 <%- facebook_usuario ? 'facebook' : '' %>"></i></a>
+			</li>
+			<li>
+				<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-30 <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>
 			</li>
 		</ul>
+		<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
 	</script>
 
 	<script type="text/template" id="info-description-project-tpl">
 
-		<div class="content-description-project edit-field clearfix" data-edit-template="description">
-			<h5 class="title-panel text-left">
-				<span class="field-text">Descripción General</span>
-				<button class="right edit-field-button"><i class="mdi mdi-pencil"></i></button>
-			</h5>
-			<p class="block-text-xmedium">
-				<% if(!_.isUndefined(descripcion_entidad) && !_.isNull(descripcion_entidad)) { %>
-					<%= descripcion_entidad %>
-				<% }%>
-			</p>
+		<h5 class="title-panel text-left">
+			<span class="field-text">Descripción general</span>
+			<button class="right edit-field-button edit-field" data-edit-template="description"><i class="mdi mdi-pencil"></i></button>
+		</h5>
+		<div class="content-description-project field-for-edit edit-field clearfix" data-edit-template="description">
+			<% if(!_.isUndefined(descripcion_entidad) && !_.isNull(descripcion_entidad)) { %>
+				<div class="prepared-to-edit text-md"><%= descripcion_entidad %></div>
+			<% }%>
 		</div>
 		<div class="field-editing">
-		{{-- Render template edit form--}}
+			{{-- Render template edit form--}}
 		</div>
 	</script>
 

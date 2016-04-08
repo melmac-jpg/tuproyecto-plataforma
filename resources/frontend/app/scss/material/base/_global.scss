@@ -220,7 +220,8 @@ form {
 	.count-field-char{
 		position: absolute;
 		right: rem-calc(15);
-		top: 95%;
+		top: auto; //95%;
+		bottom: rem-calc(10);
 		font: {
 			family: $font-family-sanfrancisco;
 			size: rem-calc(12);
@@ -237,6 +238,10 @@ form {
 			}
 			color: $input-placeholder-color;
 			text-transform: $input-placeholder-text-transform;
+		}
+
+		&[data-abide-validator] {
+			margin-bottom: #{$form-spacing + rem-calc(10)}; //with character counter
 		}
 	}
 	textarea{
@@ -264,6 +269,10 @@ form {
 			input, textarea, select {
 				border-color: $alert-color;
 				margin-bottom: $form-spacing;
+
+				&[data-abide-validator] {
+					margin-bottom: #{$form-spacing + rem-calc(10)}; //with character counter
+				}
 			}
 
 			small.error, span.error {

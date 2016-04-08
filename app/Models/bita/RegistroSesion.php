@@ -25,16 +25,13 @@ class RegistroSesion extends Model {
 			Cookie::queue(Cookie::forever('_inst_privacy', $institution->privacidad_institucion));
 			Cookie::queue(Cookie::forever('_inst_slug', $institution->slug_institucion));
 			Cookie::queue(Cookie::forever('_inst_name', $institution->nombre_institucion));
-			Cookie::queue(Cookie::forever('_inst_img', Institucion::getLogo($institution->codigo_institucion)));
+			Cookie::queue(Cookie::forever('_inst_img', $institution->logo_institucion));
 
 			// Social Links
 			$social_links = Institucion::getSocialLinks($institution->codigo_institucion);
 			Cookie::queue(Cookie::forever('_inst_facebook', $social_links->facebook ? $social_links->facebook : Config::get('tuproyecto.social_facebook')));
 			Cookie::queue(Cookie::forever('_inst_twitter', $social_links->twitter ? $social_links->twitter : Config::get('tuproyecto.social_twitter')));
 			Cookie::queue(Cookie::forever('_inst_youtube', $social_links->youtube ? $social_links->youtube : Config::get('tuproyecto.social_youtube')));
-			
-			// Institutions colors
-			Cookie::queue(Cookie::forever('_inst_colors', Institucion::getColors()));
 		}	
 		// Auth user only used commetchat
 		if(Auth::check()) {
@@ -48,6 +45,7 @@ class RegistroSesion extends Model {
 		Session::put('_inst_init_state', $institution->codigo_estado_inicial);
 		Session::put('_inst_slug', $institution->slug_institucion);
 		Session::put('_inst_name', $institution->nombre_institucion);
+		Session::put('_inst_img', $institution->logo_institucion);
 
 		Session::put('_facebook_api_key', $institution->facebook_api_key);
 		Session::put('_linkedin_api_key', $institution->linkedin_api_key);
@@ -61,27 +59,24 @@ class RegistroSesion extends Model {
 	{
         $query = PasoIngresoInstitucion::query();
         $query->select("paso_ingreso_institucion.*");
+        
         // Paso usuario
         $query->leftJoin('core.paso_usuario', function($join) {
             $join->on('paso_ingreso_institucion.codigo_paso_ingreso', '=', 'paso_usuario.codigo_paso_ingreso')
                 ->on('paso_ingreso_institucion.codigo_institucion', '=', 'paso_usuario.codigo_institucion')
                 ->where('paso_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario);
         });
-        // Rol institucion
-        $query->join('core.rol_institucion', function($join) {
-            $join->on('paso_ingreso_institucion.codigo_institucion', '=', 'rol_institucion.codigo_institucion')
-                ->on('paso_ingreso_institucion.codigo_rol', '=', 'rol_institucion.codigo_rol');        
-     	});
+        
         // Usuario institucion
         $query->join('core.usuario_institucion', function($join) {
             $join->on('paso_ingreso_institucion.codigo_institucion', '=', 'usuario_institucion.codigo_institucion')
                 ->where('usuario_institucion.codigo_usuario', '=', Auth::user()->codigo_usuario);
      	});
+
         $query->where('paso_ingreso_institucion.codigo_institucion', RegistroSesion::getInstitution());
         $query->where('paso_ingreso_institucion.codigo_estado', Estado::getState('active'));
         $query->whereNull('paso_usuario.fecha_paso_usuario');
-
-		$query->whereRaw("rol_to_array(usuario_institucion.rol_usuario_institucion)::integer[] @> ARRAY[paso_ingreso_institucion.codigo_rol]::integer[] = true");
+        
 		return $query->get();
 	}
 
@@ -95,6 +90,10 @@ class RegistroSesion extends Model {
 
 	public static function getInstitutionSlug() {
 		return Session::get( '_inst_slug', Cookie::get('_inst_slug') );
+	}
+
+	public static function getInstitutionImg() {
+		return Session::get( '_inst_img', Cookie::get('_inst_img') );
 	}
 
 	public static function getPrivacy() {
@@ -128,8 +127,4 @@ class RegistroSesion extends Model {
     public static function getTwitterSecretKey() {
     	return session('_twitter_secret_key', config('services.twitter.client_secret'));
     }
-
-    public static function getColors() {
-		return Cookie::get('_inst_colors');
-	}
 }

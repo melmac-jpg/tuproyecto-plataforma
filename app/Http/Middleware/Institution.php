@@ -16,7 +16,7 @@ class Institution
      * @return mixed
      */
     public function handle($request, Closure $next)
-    {
+    {   
         if( !is_numeric(RegistroSesion::getInstitution()) ) {
             
             $institution = Institucion::getInstitutionSlug( Institucion::getInstitutionHost() );
@@ -26,10 +26,7 @@ class Institution
 
             // Data prepare
             RegistroSesion::dataPrepare($institution);
-
-            return redirect( $request->url() );
         }
-
         return $next($request);
     }
 }

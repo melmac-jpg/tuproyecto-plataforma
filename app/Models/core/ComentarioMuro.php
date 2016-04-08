@@ -63,7 +63,6 @@ class ComentarioMuro extends Model {
 
 		$object->imagen_usuario = $comment->imagen_usuario;
 		$object->nickname_usuario = $comment->nickname_usuario;
-		$object->background_body = Institucion::color($comment->codigo_institucion);
 		$object->contador_like = $comment->contador_like;
 		$object->sigla_institucion = $comment->sigla_institucion;
 
