@@ -79,7 +79,7 @@ class Encuesta extends Model {
 
 					// Get answers
 					$query = RespuestaEncuesta::query();
-					$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'pregunta_encuesta.texto_respuesta_encuesta', 'pregunta_encuesta.codigo_opcion_encuesta');
+					$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta');
 					$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 					$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
 					$query->where('respuesta_encuesta.codigo_usuario', Auth::user()->codigo_usuario);
