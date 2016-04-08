@@ -954,7 +954,7 @@
 	{{-- section Buttons Privacy --}}
 	<script type="text/template" id="buttons-privacy-project-tpl">
 		<li>
-			<a class="action-state-drop text-mdi lighter-text" data-dropdown="drop-opts-privacy-<%- url_proyecto %>" aria-controls="drop-opts-privacy-<%- url_proyecto %>">
+			<a class="action-state-drop text-mdi gray-light-text" data-dropdown="drop-opts-privacy-<%- url_proyecto %>" aria-controls="drop-opts-privacy-<%- url_proyecto %>">
 				<i class="<%- icono_privacidad_contenido %> mdi-21 icon-drop icon-left"></i>
 				<span><%- nombre_privacidad_contenido %></span>
 				<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
@@ -962,14 +962,17 @@
 			<ul id="drop-opts-privacy-<%- url_proyecto %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 				@foreach( App\PrivacidadContenido::getPrivacyContent() as $privacy)
 					<li class="<%- codigo_privacidad_contenido == '{{ $privacy->codigo_privacidad_contenido }}' ? 'active' : '' %>" >
-						<li>
-							<a href="#" class="edit-privacy" id="{{ $privacy->codigo_privacidad_contenido}}" title="{{ $privacy->nombre_privacidad_contenido }}">{{ $privacy->nombre_privacidad_contenido }}
-								<ul>
-									<li><i class="{{ $privacy->icono_privacidad_contenido }} mdi-21 icon-drop icon-right"></i></li>
-									<li>{{ $privacy->descripcion_privacidad_contenido }} </li>
-								</ul>
-							</a>
-						</li>
+						<a href="#" class="edit-privacy" id="{{ $privacy->codigo_privacidad_contenido}}" title="{{ $privacy->nombre_privacidad_contenido }}">
+							<ul class="inline-list-grid no-bullet">
+								<li>
+									<span class="text-md">{{ $privacy->nombre_privacidad_contenido }}</span>
+									<div class="text-xmd gray-base-text lighter-text">{{ $privacy->descripcion_privacidad_contenido }}</div>
+								</li>
+								<li class="has-image">
+									<i class="{{ $privacy->icono_privacidad_contenido }} mdi mdi-lock mdi-24 vtop secondary"></i>
+								</li>
+							</ul>
+						</a>
 					</li>
 				@endforeach
 			</ul>
