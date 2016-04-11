@@ -1588,19 +1588,19 @@ form{
 }
 
 //Style for align columns vertical
-.row.valign-middle {
-	width: 100% !important;
-	display: table;
+// .row.valign-middle {
+// 	width: 100% !important;
+// 	display: table;
 
-	> .columns {
-		display: table-cell;
-		vertical-align: middle;
-	}
+// 	> .columns {
+// 		display: table-cell;
+// 		vertical-align: middle;
+// 	}
 
-	> .columns, [class*="column"] + [class*="column"]:last-child{
-		float: none;
-	}
-}
+// 	> .columns, [class*="column"] + [class*="column"]:last-child{
+// 		float: none;
+// 	}
+// }
 
 // chosen select styles
 .chosen-container{

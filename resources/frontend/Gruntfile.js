@@ -495,21 +495,7 @@ module.exports = function(grunt) {
 				compass: true,
 				update: false
 			},
-			app: {
-				options: {
-					loadPath: [
-						'./app/libs/foundation/scss',
-						'./app/libs/fontawesome/scss',
-						'./app/libs/slick.js/slick',
-						'./app/libs/'
-					],
-				},
-				files: {
-					'../../public/css/app.css': './app/scss/app.scss',
-					'../../public/css/application.css': './app/scss/application.scss'
-				}
-			}
-			// landing: {
+			// app: {
 			// 	options: {
 			// 		loadPath: [
 			// 			'./app/libs/foundation/scss',
@@ -519,9 +505,23 @@ module.exports = function(grunt) {
 			// 		],
 			// 	},
 			// 	files: {
-			// 		'../../public/css/landing.css': './app/scss/landing.scss'
+			// 		'../../public/css/app.css': './app/scss/app.scss',
+			// 		'../../public/css/application.css': './app/scss/application.scss'
 			// 	}
-			// }
+			// },
+			landing: {
+				options: {
+					loadPath: [
+						'./app/libs/foundation/scss',
+						'./app/libs/fontawesome/scss',
+						'./app/libs/slick.js/slick',
+						'./app/libs/'
+					],
+				},
+				files: {
+					'../../public/css/landing.css': './app/scss/landing.scss'
+				}
+			}
 		},
 
 		//Minify css files
