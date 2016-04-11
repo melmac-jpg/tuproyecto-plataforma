@@ -42,7 +42,6 @@ app || (app = {});
         */
         render: function(){
             // Init Attributes
-            this.ideaEditView = app.AppRouter.ideaEditView;
 
             return this;
         },
@@ -122,8 +121,8 @@ app || (app = {});
             });
 
             if( resp.success ){
-                this.ideaEditView.model.set(this.model.toJSON(), {silent:true});
-                this.ideaEditView.render();
+                
+                window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_entidad'), tab: 'basico'}) );
             }
         }
     });

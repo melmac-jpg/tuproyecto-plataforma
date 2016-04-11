@@ -13,7 +13,7 @@ app || (app = {});
 
         mode: 'server',
         url: function (){
-           return window.Misc.urlFull( Route.route('proyecto.equipo.index') );
+           return window.Misc.urlFull( Route.route('usuario.equipo.index') );
         },
         model: app.ProjectTeamModel,
 

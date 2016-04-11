@@ -26,7 +26,8 @@ app || (app = {});
             'time_ago': null,
             'background_body': null,
             'contador_like': 0,
-            'srcparams': ''
+            'srcparams': '',
+            'url_profile': ''
         },
 
         /**

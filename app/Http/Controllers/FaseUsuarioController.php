@@ -64,7 +64,7 @@ class FaseUsuarioController extends Controller {
 		if (Request::ajax()) {
 			DB::beginTransaction();
         	try {
-				$fase = Fase::where('codigo_fase',30)->first();
+				$fase = Fase::where('codigo_fase',35)->first();
 				// Register
 				$registro_fase = RegistroFaseUsuario::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_fase', $fase->codigo_fase)->first();
 	      		if(!$registro_fase instanceof RegistroFaseUsuario){

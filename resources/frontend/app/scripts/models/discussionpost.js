@@ -25,7 +25,8 @@ app || (app = {});
             'imagen_usuario': '',
             'nombre_usuario': '',
             'fecha_discusion': '',
-            'srcparams': ''
+            'srcparams': '',
+            'url_profile': ''
         }
     });
 

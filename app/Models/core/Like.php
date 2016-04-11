@@ -110,6 +110,8 @@ class Like extends Model {
 		$object->nombre_usuario = $like->nombre_usuario;
 		$object->imagen_usuario = $like->imagen_usuario;
 
+		$object->url_profile = $like->usuario->getProfileUrl();
+
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$like->codigo_like]);
 		return $object;
@@ -239,4 +241,12 @@ class Like extends Model {
 		// Return
 		return $object;
 	}
+
+	/**
+	 * Defining Relations
+	*/
+	public function usuario()
+    {
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
+    }
 }

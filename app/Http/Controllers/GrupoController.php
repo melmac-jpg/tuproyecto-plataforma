@@ -9,7 +9,8 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 use Auth, Input, DB, Log, Lang;
-use App\Grupo, App\Proyecto, App\ModeloNegocio, App\Estado, App\ProyectoInstitucion, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagProyecto;
+use App\Grupo, App\Entidad, App\Estado, App\UsuarioInstitucion, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoUsuario, App\Tag, App\TagUsuario, App\Usuario, App\DatoEntidad;
+
 class GrupoController extends Controller
 {
 
@@ -90,104 +91,93 @@ class GrupoController extends Controller
         if($request->ajax()) {
 
             // Decrypt src-params
-            list($codigo_proyecto) = TuProyecto::decryptSrcParams($id);
-            if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
+            list($codigo_entidad) = TuProyecto::decryptSrcParams($id);
+            if(!$codigo_entidad || !is_numeric($codigo_entidad)) {
                 abort(403);
             }
-
-            $dataproject = Grupo::find($codigo_proyecto);
-            if(!$dataproject instanceof Grupo) {
+            $dataentity = Entidad::find($codigo_entidad);
+            if(!$dataentity instanceof Entidad) {
                 abort(404);
             }
 
-            $project = Grupo::getGroupUrl($dataproject->url_proyecto);
-            if(!$project instanceof Grupo) {
+            $datauser = Usuario::find($dataentity->codigo_usuario);
+            if(!$datauser instanceof Usuario) {
                 abort(404);
             }
 
-            // Validate users update proyect
-            if(in_array(Auth::user()->codigo_usuario, $project->getAllowedUsers())) {
-                $data = Input::all();
-                        
+            $entity = Entidad::getEntityUrl($dataentity->url_entidad);
+            if(!$entity instanceof Entidad) {
+                abort(404);
+            }
+
+            // Validate users update entity
+            if(in_array(Auth::user()->codigo_usuario, $entity->getAllowedUsers())) {
+                $data = $request->all();
+
                 DB::beginTransaction();
                 try{
-                    $project->fill($data);
+                    
+                    $entity->fill($data);
+                    $datauser->fill($data);
 
-                    switch (Input::get('state_join')) {
-                        case 'review':
-                            if(Input::has('cancel_request')){
-                                $product->codigo_estado = Estado::getState('pending');
-                            }
-                        case 'published':
-                            if(Input::has('finish_request')){
-                                $product->codigo_estado = Estado::getState('pending');
-                            }
-                        break;
+                    if ($request->has('nombre_usuario')) {
+                        $datauser->nombre_usuario = $request->input('nombre_usuario');
                     }
 
-                    if(Input::has('url_edit_proyecto') && Input::get('url_edit_proyecto') != $project->url_proyecto){
-                        // Validate unique url
-                        $objProject = Grupo::getGroupUrl(Input::get('url_edit_proyecto'));
-                        if($objProject instanceof Grupo) {
-                            $project_url = URL::route('proyecto.proyecto', array('project' => $objProject->url_proyecto));
-                            DB::rollback();
-                             return response()->json(['success' => false, 'errors' => Lang::get('project.error.title', array('url' => $project_url))]);
-                        }
-                        $project->url_proyecto = Input::get('url_edit_proyecto');
-                    }
-                    if (Input::has('nombre_proyecto')) {
-                        $project->nombre_proyecto = Input::get('nombre_proyecto');
-                    }
+                    // user Institution
+                    $userIntitution = UsuarioInstitucion::where('codigo_usuario',Auth::user()->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_estado', Estado::getState('active'))->first();
 
-                    //Project Institution
-                    $projectInstitution = ProyectoInstitucion::where('codigo_proyecto',$project ->codigo_proyecto)->where('codigo_estado', Estado::getState('active'))->first();
-                    if($projectInstitution instanceof ProyectoInstitucion) {
+                    //data Entity
+                    $dataEntity = DatoEntidad::where('codigo_usuario_institucion',$userIntitution->codigo_usuario_institucion)->where('codigo_estado', Estado::getState('active'))->first();
+
+                    if($dataEntity instanceof DatoEntidad) {
 
                         $data = [];
-                        if(Input::has('codigo_categoria_proyecto') && Input::get('codigo_categoria_proyecto')!=0){
-                            $data['codigo_categoria_proyecto'] = Input::get('codigo_categoria_proyecto');
+                        if($request->has('codigo_categoria_proyecto') && $request->has('codigo_categoria_proyecto')!=0){
+                            $data['codigo_categoria_proyecto'] = $request->input('codigo_categoria_proyecto');
                         }
-                        if(Input::has('codigo_privacidad_contenido') && Input::get('codigo_privacidad_contenido')!=0 ){
-                            $data['codigo_privacidad_contenido'] = Input::get('codigo_privacidad_contenido');
+                        if($request->has('codigo_privacidad_contenido') && $request->input('codigo_privacidad_contenido')!=0 ){
+                            $data['codigo_privacidad_contenido'] = $request->input('codigo_privacidad_contenido');
                         }
-                        if(Input::has('codigo_etapa_proyecto') && Input::get('codigo_etapa_proyecto')!=0){
-                            $data['codigo_etapa_proyecto'] = Input::get('codigo_etapa_proyecto');
+                        if($request->has('codigo_etapa_proyecto') && $request->input('codigo_etapa_proyecto')!=0){
+                            $data['codigo_etapa_proyecto'] = $request->input('codigo_etapa_proyecto');
                         }
 
                         // Set data
-                        if(is_array($data) && count($data)) { 
-                            ProyectoInstitucion::where('codigo_proyecto', '=', $project->codigo_proyecto)->where('codigo_estado', '=', Estado::getState('active'))
-                            ->update($data);                            
+                        if(is_array($data) && count($data)) {
+                            DatoEntidad::where('codigo_dato_entidad', '=', $dataEntity->codigo_dato_entidad)->where('codigo_estado', '=', Estado::getState('active'))
+                            ->update($data);
                         }
                     }
-                    
-                    $project->save();
 
-                    // Tags project
+                    $entity->save();
+                    $datauser->save();
+
+                    // Tags user
                     if(Input::get('update_tags')){
-                        $inputTags = explode(',', Input::get('tags_proyecto'));
-                        $tags = $project->tags()->get();
+                        $inputTags = explode(',', $request->input('tags_usuario'));
+                        $tags = $datauser->tags()->get();
                         foreach ($tags as $tag) {
                             if(!in_array($tag->texto_tag, $inputTags)) {
-                                $project->tags()->detach($tag);
+                                $datauser->tags()->detach($tag);
                             }
                         }
                     }
 
-                    if(Input::has('tags_proyecto') && is_array($inputTags) && count($inputTags) > 0) {
-                        foreach($inputTags as $item) {                          
+                    if(Input::has('tags_usuario') && is_array($inputTags) && count($inputTags) > 0) {
+                        foreach($inputTags as $item) {
                             if(!$tags->contains('texto_tag', $item)){
                                 $tag = Tag::firstOrCreate(['texto_tag' => $item]);
                                 if(!$tag instanceof Tag) {
                                     throw new Exception('tag not found');
                                 }
-                                $project->tags()->attach($tag);
+                                $datauser->tags()->attach($tag);
                             }
                         }
                     }
 
                     // Prepare response
-                    $response = Grupo::buildGroup(Grupo::getGroupUrl($project->url_proyecto));
+                    $response = Entidad::buildEntity(Entidad::getEntityUrl($entity->url_entidad));
                     $response->success = true;
 
                     DB::commit();
@@ -196,8 +186,7 @@ class GrupoController extends Controller
                 }catch(\Exception $e){
                     DB::rollback();
                     Log::error($e->getMessage());
-                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
-
+                    return response()->json(['success' => false, 'erros' => Lang::get('app.exception')]);
                 }
             }
             abort(403);

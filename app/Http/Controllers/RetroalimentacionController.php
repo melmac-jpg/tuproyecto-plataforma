@@ -36,22 +36,13 @@ class RetroalimentacionController extends Controller {
 				if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
 					App::abort(403);
 				}
-
-				list($codigo_proyecto) = TuProyecto::decryptSrcParams(Input::get('codigo_proyecto'));
-				if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
-					App::abort(403);
-				}
 				
 				$asesoria = Asesoria::find($codigo_asesoria);
 				if(!$asesoria instanceof Asesoria) {
 		            App::abort(403);
 				}
-
-				$project = Proyecto::find($codigo_proyecto);
-				if(!$project instanceof Proyecto) {
-		            App::abort(403);
-				}
-				return Response::json($asesoria->getComments($project));
+				
+				return Response::json($asesoria->getComments());
 			}
 		}
 		App::abort(404);

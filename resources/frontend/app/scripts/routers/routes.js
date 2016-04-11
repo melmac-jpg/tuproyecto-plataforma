@@ -122,10 +122,6 @@ app || (app = {});
             /*Project Resources*/
             this.projectList = new app.ProjectList();
             this.groupList = new app.GroupList();
-            this.projectEditView = new app.ProjectEditView( {model:new app.ProjectModel()} );
-            this.ideaEditView = new app.IdeaEditView( {model:new app.ProjectModel()} );
-            this.groupEditView = new app.GroupEditView( {model:new app.ProjectModel()} );
-            this.companyEditView = new app.CompanyEditView( {model:new app.ProjectModel()} );
             this.projectCreateView = new app.ProjectCreateView( {model:new app.ProjectModel()} );
             this.companyCreateView = new app.CompanyCreateView( {model:new app.ProjectModel()} );
             this.groupCreateView = new app.GroupCreateView( {model:new app.ProjectModel()} );
@@ -544,9 +540,9 @@ app || (app = {});
 
             tab || (tab = 'basico');
 
-            this.projectModel = new app.ProjectModel();
-            this.projectModel.idAttribute = 'url_proyecto';
-            this.projectModel.set({'url_proyecto': project}, {'silent':true});
+            this.projectModel = new app.ProjectModel(); 
+            this.projectModel.idAttribute = 'url_entidad';
+            this.projectModel.set({'url_entidad': project}, {'silent':true});
 
             if ( this.projectView instanceof Backbone.View ){
                 this.projectView.stopListening();

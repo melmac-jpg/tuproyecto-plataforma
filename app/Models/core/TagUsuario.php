@@ -5,14 +5,14 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-class TagProyecto extends Model {
+class TagUsuario extends Model {
 
 	/**
 	 * The database table used by the model.
 	 *
 	 * @var string
 	 */
-    protected $table = 'core.tag_proyecto';
+    protected $table = 'core.tag_usuario';
 
 	public $incrementing = false;
 

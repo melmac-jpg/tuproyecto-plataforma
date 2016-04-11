@@ -87,13 +87,13 @@ class AgrupacionProyectoController extends Controller
     {
         if($request->ajax()) {
             // Decrypt src-params
-            list($codigo_proyecto) = TuProyecto::decryptSrcParams($request->codigo_proyecto);
-            if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
+            list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
+            if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
                 App::abort(403);
             }
 
-            $groupteam = Grupo::find($codigo_proyecto);
-            if(!$groupteam instanceof Grupo) {
+            $groupUser = Usuario::find($codigo_usuario);
+            if(!$groupUser instanceof Usuario) {
                 App::abort(404);
             }
 
@@ -102,12 +102,12 @@ class AgrupacionProyectoController extends Controller
                $state_join = null;
                 switch ($request->statejoin) {
                     case 'desert':
-                        AgrupacionProyecto::addJoinGroup($groupteam);
+                        GrupoUsuario::addJoinGroup($groupUser);
                         $state_join = 'join';
                     break;
                     case 'join':
                         if ($request->has('cancel_request')) {
-                            AgrupacionProyecto::cancelJoinGroup($groupteam);
+                            GrupoUsuario::cancelJoinGroup($groupUser);
                             $state_join = 'desert';
                         }
                     break;

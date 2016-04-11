@@ -8,12 +8,12 @@ use Request, Response, Redirect, Auth, Input, App, DB, Log, Lang, URL;
 
 use TuProyecto, SendEmail;
 
-use App\GrupoProyecto, App\Proyecto, App\Usuario, App\Estado, App\RolProyecto;
+use App\GrupoUsuario, App\Usuario, App\Estado, App\RolUsuarioGrupo, App\Entidad;
 
-class GrupoProyectoController extends Controller {
+class GrupoUsuarioController extends Controller {
 
     /**
-     * Instantiate a new GrupoProyectoController instance.
+     * Instantiate a new GrupoUsuarioController instance.
      */
     public function __construct()
     {
@@ -28,7 +28,7 @@ class GrupoProyectoController extends Controller {
 	public function index()
 	{
 		if(Request::ajax()){
-			return Response::json(GrupoProyecto::getUsersTeamProject());
+			return Response::json(GrupoUsuario::getUsersTeamGroup());
 		}
 		App::abort(404);
 	}
@@ -44,7 +44,6 @@ class GrupoProyectoController extends Controller {
 		//
 	}
 
-
 	/**
 	 * Store a newly created resource in storage.
 	 *
@@ -53,47 +52,56 @@ class GrupoProyectoController extends Controller {
 	public function store()
 	{
 		if (Request::ajax()) {
-			// Valid project
-			$project = Proyecto::find(Input::get('codigo_proyecto'));
-			if(!$project instanceof Proyecto) {
+
+			// Decrypt src-params
+	        list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
+	        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+	            App::abort(403);
+	        }
+
+			// Valid user
+			$user = Usuario::find($codigo_usuario);
+			if(!$user instanceof Usuario) {
+				App::abort(403);
+			}
+
+			$entity = Entidad::where('codigo_usuario', '=', $user->codigo_usuario)->first();
+			if(!$entity instanceof Entidad) {
 				App::abort(403);
 			}
 
 			$data = Input::all();
-			$grupoproyecto = new GrupoProyecto;
-			if ($grupoproyecto->isValid($data)) {
+			$grupousuario = new GrupoUsuario;
+			if ($grupousuario->isValid($data)) {
 	        	try {
 
-	        		$rol = RolProyecto::find(Input::get('codigo_rol_proyecto'));
-					if(!$rol instanceof RolProyecto) {
+	        		$rol = RolUsuarioGrupo::getRolUserGroup(Input::get('codigo_rol_usuario_grupo_insti'));
+	        		if(!$rol instanceof RolUsuarioGrupo) {
 						App::abort(403);
 					}
-
 	        		// Mail notification
 				    $data = [];
-				    $data['_subject'] = Lang::get('project.mail.group.project.subject', ['user' => Auth::user()->nombre_usuario, 'project' => $project->nombre_proyecto]);
+				    $data['_subject'] = Lang::get('project.mail.group.project.subject', ['entity' => $user->nombre_usuario]);
 				    $data['_template'] = 'emails.project.notificationgroup';
 
 				    // Data Template
-				    $data['nombre_proyecto'] = $project->nombre_proyecto;
-				    $data['url_proyecto'] = URL::route('proyecto.proyecto', ['proyecto' => $project->url_proyecto], false);
+				    $data['nombre_usuario'] = $user->nombre_usuario;
+				    $data['url_entidad'] = URL::route('proyecto.proyecto', ['proyecto' => $entity->url_entidad], false);
 				    $data['confirm'] = Lang::get('project.mail.group.project.confirm');
 			        $data['invitation'] = Input::has('mensaje_invitacion') ? Input::get('mensaje_invitacion'): '';
 
-				    $data['_url_user_action'] = URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario], false);
-				    $data['_name_user_action'] = Auth::user()->nombre_usuario;
-
 				    $data['_to'] = Input::get('email');
-				    $data['_institution'] = $project->usuario->codigo_institucion;
+				    $data['_institution'] = $entity->usuario->codigo_institucion;
 
-				    $data['rol'] = $rol->nombre_rol_proyecto;
+				    $data['rol'] = $rol->nombre_rol_usuario_grupo;
 
-					$user = Usuario::where('correo_electronico', '=', Input::get('email'))->first();
-			        if(!$user instanceof Usuario) {
-			        	$data['_url_confirm'] = URL::route('proyecto.equipo.confirmar',['m' => TuProyecto::encryptSrcParams([Input::get('email')]),'p' => TuProyecto::encryptSrcParams([$project->codigo_proyecto]),'n' => Input::get('nombre_usuario'),'a' => Input::get('primer_apellido_persona'), 'r' => Input::get('codigo_rol_proyecto')], false);
+					$datauser = Usuario::where('correo_electronico', '=', Input::get('email'))->first();
+			        if(!$datauser instanceof Usuario) {
+			        	$data['_url_confirm'] = URL::route('usuario.equipo.confirmar',['m' => TuProyecto::encryptSrcParams([Input::get('email')]),'u' => TuProyecto::encryptSrcParams([$entity->codigo_usuario]),'n' => Input::get('nombre_usuario'),'a' => Input::get('primer_apellido_persona'), 'r' => Input::get('codigo_rol_usuario_grupo_insti')], false);
 			        	$data['_to_name'] = Input::get('nombre_usuario').' '.Input::get('primer_apellido_persona') ;
 			        }else{
-			        	$data['_url_confirm'] = URL::route('proyecto.equipo.confirmar',['m' => TuProyecto::encryptSrcParams([Input::get('email')]),'p' => TuProyecto::encryptSrcParams([$project->codigo_proyecto]), 'r' => Input::get('codigo_rol_proyecto')], false);
+
+			        	$data['_url_confirm'] = URL::route('usuario.equipo.confirmar',['m' => TuProyecto::encryptSrcParams([Input::get('email')]),'u' => TuProyecto::encryptSrcParams([$entity->codigo_usuario]), 'r' => Input::get('codigo_rol_usuario_grupo_insti')], false);
 			        	$data['_to_name'] = $user->nombre_usuario;
 			        }
 
@@ -105,7 +113,7 @@ class GrupoProyectoController extends Controller {
 					return Response::json(array('success' => false, 'requestPost' => true, 'errors' => Lang::get('app.exception')));
 				}
 			}
-			return Response::json(['success' => false, 'errors' => $grupoproyecto->errors]);
+			return Response::json(['success' => false, 'errors' => $grupousuario->errors]);
 		}
     	App::abort(404);
 	}
@@ -158,24 +166,24 @@ class GrupoProyectoController extends Controller {
 		if (Request::ajax()) {
 
 			// Decrypt src-params
-	        list($codigo_proyecto) = TuProyecto::decryptSrcParams(Input::get('codigo_proyecto'));
-	        if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
+	        list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
+	        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 	            App::abort(403);
 	        }
-			$groupProject = GrupoProyecto::removeUserGroup(Input::get('codigo_usuario'),$codigo_proyecto);
-			if(!$groupProject instanceof GrupoProyecto) {
+			$groupUser = GrupoUsuario::removeUserGroup($codigo_usuario,Input::get('seg_codigo_usuario'));
+			if(!$groupUser instanceof GrupoUsuario) {
 				App::abort(404);
 			}
-			$project = Proyecto::find($groupProject->codigo_proyecto);
-			if(!$project instanceof Proyecto) {
+			$user = Usuario::find($groupUser->codigo_usuario);
+			if(!$user instanceof Usuario) {
 				App::abort(404);
 			}
-			if(in_array(Auth::user()->codigo_usuario, $project->getAllowedUsers())) 
+			if(in_array(Auth::user()->codigo_usuario, $user->getAllowedUsers())) 
 			{
 				DB::beginTransaction();
 				try {
 					// Set removed state
-					GrupoProyecto::where('codigo_usuario', '=', $groupProject->codigo_usuario)->where('codigo_proyecto', '=', $groupProject->codigo_proyecto)
+					GrupoUsuario::where('codigo_usuario', '=', $groupUser->codigo_usuario)->where('seg_codigo_usuario', '=', $groupUser->seg_codigo_usuario)
 						->update(array('codigo_estado' => Estado::getState('removed')));
 
 					DB::commit();
@@ -205,51 +213,52 @@ class GrupoProyectoController extends Controller {
 				App::abort(403);
 			}
 
-			list($codigo_proyecto) = TuProyecto::decryptSrcParams(Input::get('p'));
-			if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
+			list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('u'));
+			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 				App::abort(403);
 			}
 
-			$project = Proyecto::find($codigo_proyecto);
-	        if(!$project instanceof Proyecto) {
-				App::abort(403);
-			}
-
-			$rol = RolProyecto::find(Input::get('r'));
-			if(!$rol instanceof RolProyecto) {
-				App::abort(403);
-			}
-
-			$user = Usuario::where('correo_electronico', '=', $correo_electronico)->first();
+			$user = Usuario::find($codigo_usuario);
 	        if(!$user instanceof Usuario) {
+				App::abort(403);
+			}
+
+			$entity = Entidad::where('codigo_usuario', '=', $user->codigo_usuario)->first();
+			if(!$entity instanceof Entidad) {
+				App::abort(403);
+			}
+
+			$userJoin = Usuario::where('correo_electronico', '=', $correo_electronico)->first();
+	        if(!$userJoin instanceof Usuario) {
             	// Add guest user
             	$data = [];
             	$data['nombre_usuario'] = Input::get('n');
             	$data['primer_apellido_persona'] = Input::get('a');
             	$data['correo_electronico'] = $correo_electronico;
-            	$user = Usuario::store($data);
+            	$userJoin = Usuario::store($data);
 
 	        	// Notification
-            	Usuario::newGuestUser($user);
+            	Usuario::newGuestUser($userJoin);
             }
 
-			$member = GrupoProyecto::where('codigo_usuario', $user->codigo_usuario)->where('codigo_proyecto', $project->codigo_proyecto)->first();
-			if($member instanceof GrupoProyecto) {
+			$member = GrupoUsuario::where('seg_codigo_usuario', $userJoin->codigo_usuario)->where('codigo_usuario', $user->codigo_usuario)->first();
+			if($member instanceof GrupoUsuario) {
 				if($member->codigo_estado != Estado::getState('active')) {
-					GrupoProyecto::where('codigo_usuario', $user->codigo_usuario)->where('codigo_proyecto', $project->codigo_proyecto)
+					GrupoUsuario::where('seg_codigo_usuario', $userJoin->codigo_usuario)->where('codigo_usuario', $user->codigo_usuario)
 						->update(['codigo_estado' => Estado::getState('active')]);
 				}
 			}else{
-				$member = new GrupoProyecto;
+				$member = new GrupoUsuario;
+				$member->seg_codigo_usuario = $userJoin->codigo_usuario;
 				$member->codigo_usuario = $user->codigo_usuario;
-				$member->codigo_proyecto = $project->codigo_proyecto;
 				$member->codigo_estado = Estado::getState('active');
-				$member->codigo_rol_proyecto = $rol->codigo_rol_proyecto;
+				$member->codigo_rol_usuario_grupo_insti = Input::get('r');
+				$member->fecha_hora_grupo_usuario = date('Y-m-d H:m:s');
 				$member->save();
 			}
 
-        	Auth::loginUsingId($member->codigo_usuario);
-			return Redirect::route('proyecto.proyecto', $project->url_proyecto);
+        	Auth::loginUsingId($member->seg_codigo_usuario);
+			return Redirect::route('proyecto.proyecto', $entity->url_entidad);
 
 		}catch(\Exception $e){
     		Log::error($e->getMessage());

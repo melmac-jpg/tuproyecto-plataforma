@@ -16,7 +16,6 @@ app || (app = {});
         templateCountdown: _.template( ($('#countdown-program-detail-tpl').html() || '') ),
         events: {
             'click #link-join-call': 'onToJoin',
-            'click .call-edit-project': 'onShowEditProject',
             'click .program-shared-list .show-user-likes': 'onShowUserLikes',
             'click .show-participants-program': 'onShowParticipantsProgram'
         },
@@ -38,7 +37,6 @@ app || (app = {});
             // Init Attributes
             this.stageUserModel = new app.CallStageUserModel();
             this.likeList = new app.LikeList();
-            this.stageProjectModel = new app.CallStageProjectModel();
             this.discussionProgramList = new app.DiscussionProgramList();
             this.faqProgramList = new app.FaqProgramList();
 
@@ -49,7 +47,6 @@ app || (app = {});
                                 .addClass('reset-content');
 
             this.$modalBaseMaterial = $('#modal-base-material');
-            this.projectEditView = app.AppRouter.projectEditView;
             this.configAlert = {
                 'wrapper': this.$el,
                 'closeTime': 8000,
@@ -192,62 +189,24 @@ app || (app = {});
 
             e.preventDefault();
 
-            var _this = this,
-                typeApply = this.model.get('codigo_orientacion_convocatoria'),
-                stuffToDo = {
-                    1 : function() {
+            if ( this.participantsProgramUserListView instanceof Backbone.View ){
+                 this.participantsProgramUserListView.stopListening();
+                 this.participantsProgramUserListView.undelegateEvents();
 
-                        if ( _this.participantsProgramProjectListView instanceof Backbone.View ){
-                            _this.participantsProgramProjectListView.stopListening();
-                            _this.participantsProgramProjectListView.undelegateEvents();
-
-                        }
-                        // to render view participants project
-                        _this.participantsProgramProjectListView = new window.app.ParticipantsProgramProjectListView({
-                            parameters: {
-                                'program': _this.model.get('url_convocatoria')
-                            }
-                        });
-
-                        _this.$modalBaseMaterial.addClass('small');
-                        _this.$modalBaseMaterial.find('.inner-title-modal').html( 'Participantes en esta Convocatoria' );
-                        _this.$modalBaseMaterial.find('.content-modal').html( _this.participantsProgramProjectListView.render().el );
-                        _this.$modalBaseMaterial.find('.content-modal').append( _this.participantsProgramProjectListView.$wrapViewMore );
-
-                        _this.$modalBaseMaterial.foundation('reveal','open');
-                    },
-
-                    2 : function() {
-
-                        if ( _this.participantsProgramUserListView instanceof Backbone.View ){
-                            _this.participantsProgramUserListView.stopListening();
-                            _this.participantsProgramUserListView.undelegateEvents();
-
-                        }
-                        // to render view participants user
-                        _this.participantsProgramUserListView = new window.app.ParticipantsProgramUserListView({
-                            parameters: {
-                                'program': _this.model.get('url_convocatoria')
-                            }
-                        });
-
-                        _this.$modalBaseMaterial.addClass('small');
-                        _this.$modalBaseMaterial.find('.inner-title-modal').html( 'Participantes en esta Convocatoria' );
-                        _this.$modalBaseMaterial.find('.content-modal').html( _this.participantsProgramUserListView.render().el );
-                        _this.$modalBaseMaterial.find('.content-modal').append( _this.participantsProgramUserListView.$wrapViewMore );
-
-                        _this.$modalBaseMaterial.foundation('reveal','open');
-                    },
-
-                    'default' : function() {
-                    }
-                };
-
-            if (stuffToDo[typeApply]) {
-                stuffToDo[typeApply]();
-            } else {
-                stuffToDo['default']();
             }
+            // to render view participants user
+            this.participantsProgramUserListView = new window.app.ParticipantsProgramUserListView({
+                parameters: {
+                    'program': this.model.get('url_convocatoria')
+                }
+            });
+
+            this.$modalBaseMaterial.addClass('small');
+            this.$modalBaseMaterial.find('.inner-title-modal').html( 'Participantes en esta Convocatoria' );
+            this.$modalBaseMaterial.find('.content-modal').html( this.participantsProgramUserListView.render().el );
+            this.$modalBaseMaterial.find('.content-modal').append( this.participantsProgramUserListView.$wrapViewMore );
+
+            this.$modalBaseMaterial.foundation('reveal','open');
         },
 
         /**
@@ -258,59 +217,18 @@ app || (app = {});
             e.preventDefault();
 
             if( window.Misc.checkSession(false) ) {
-                var _this = this,
-                    typeApply = this.model.get('codigo_orientacion_convocatoria'),
-                    stuffToDo = {
-                        1 : function() {
-                            var applyToProject = new app.ApplyToProjectView( {model:_this.stageProjectModel} );
-                            applyToProject.codigo_convocatoria = _this.model.get('codigo_convocatoria');
+                var applyToUser = new app.ApplyToUserView( {model:this.stageUserModel} );
+                this.$modalBase.addClass('small');
+                this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
 
-                            _this.$modalBase.addClass('small');
-                            _this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
+                this.$modalBase.find('.content-modal').html( applyToUser.render().el );
+                applyToUser.ready()
 
-                            _this.$modalBase.find('.content-modal').html( applyToProject.render().el );
-                            applyToProject.ready();
-
-                            _this.$modalBase.foundation('reveal', 'open');
-                        },
-
-                        2 : function() {
-                            var applyToUser = new app.ApplyToUserView( {model:_this.stageUserModel} );
-                            _this.$modalBase.addClass('small');
-                            _this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
-
-                            _this.$modalBase.find('.content-modal').html( applyToUser.render().el );
-                            applyToUser.ready()
-
-                            _this.$modalBase.foundation('reveal', 'open');
-                        },
-
-                        'default' : function() {
-                        }
-                    };
-
-                if (stuffToDo[typeApply]) {
-                    stuffToDo[typeApply]();
-                } else {
-                    stuffToDo['default']();
-                }
+                this.$modalBase.foundation('reveal', 'open');
             }else{
                 this.$modalLogin.foundation('reveal','open');
             }
 
-        },
-
-        /**
-        * show form edit project
-        */
-        onShowEditProject: function (e) {
-            e.preventDefault();
-
-            this.projectModel = new app.ProjectModel();
-            this.projectModel.set({'url_proyecto': $(e.target).data('project')}, {'silent':true});
-
-            this.projectEditView.model.set(this.projectModel.toJSON(), {silent:true});
-            this.projectEditView.render();
         },
 
         /**

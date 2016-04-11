@@ -4,15 +4,15 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use Validator, TuProyecto, DB, Input, Auth, Config;
+use Validator, TuProyecto, DB, Input, Auth;
 
 class DiscusionUsuario extends Model
 {
     /**
-	 * The database table used by the model.
-	 *
-	 * @var string
-	 */
+	* The database table used by the model.
+	*
+	* @var string
+	*/
 	protected $table = 'core.discusion_usuario';
 
 	public $incrementing = false;
@@ -20,67 +20,18 @@ class DiscusionUsuario extends Model
 	public $timestamps = false;
 
 
-	public static function getUserDiscussions()
+	public static function getUserDiscussions($user)
    	{
    		$discussions = [];
 		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'discusion_usuario.fecha_discusion_usuario', 'discusion_usuario.hora_discusion_usuario','discucion.contador_comentarios_discucion',
-
-			DB::raw("emisor.codigo_usuario as emisor"),
-			DB::raw("COALESCE(emisor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_emisor"),
-			
-			DB::raw("(CASE emisor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN emisor.nombre_usuario || ' ' || COALESCE(pemisor.primer_apellido_persona, '') || ' ' || COALESCE(pemisor.segundo_apellido_persona, '') ELSE emisor.nombre_usuario END) as nombre_usuario_emisor"),
-
-
-			DB::raw("emisor.nickname_usuario as nickname_usuario_emisor"),
-			DB::raw("emisor.profesion_usuario as profesion_usuario_emisor"),
-			DB::raw("emisor_institucion.rol_usuario_institucion as rol_emisor"),
-			DB::raw("ciudad_emisor.nombre_ciudad as nombre_ciudad_emisor"),
-			DB::raw("pais_emisor.nombre_pais as nombre_pais_emisor"),
-
-			// Receptor data
-			DB::raw("receptor.codigo_usuario as receptor"),
-			DB::raw("COALESCE(receptor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_receptor"),
-
-			DB::raw("(CASE receptor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN receptor.nombre_usuario || ' ' || COALESCE(preceptor.primer_apellido_persona, '') || ' ' || COALESCE(preceptor.segundo_apellido_persona, '') ELSE receptor.nombre_usuario END) as nombre_usuario_receptor"),
-
-			DB::raw("receptor.nickname_usuario as nickname_usuario_receptor"),
-			DB::raw("receptor.profesion_usuario as profesion_usuario_receptor"),
-			DB::raw("receptor_institucion.rol_usuario_institucion as rol_receptor"),
-			DB::raw("ciudad_receptor.nombre_ciudad as nombre_ciudad_receptor"),
-			DB::raw("pais_receptor.nombre_pais as nombre_pais_receptor")
-
-			);
+		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario',  DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'discusion_usuario.fecha_discusion','discucion.contador_comentarios_discucion','discucion.contador_like');
 
 		$query->join('core.discusion_usuario', 'discucion.codigo_discucion', '=', 'discusion_usuario.codigo_discucion');
 		$query->join('core.estado', 'discusion_usuario.codigo_estado', '=', 'estado.codigo_estado');
-		
 
 		// User Discussion
-		$query->join('seguridad.usuario as emisor', 'discucion.codigo_usuario', '=', 'emisor.codigo_usuario');
-		$query->leftJoin('core.persona as pemisor', 'emisor.codigo_usuario', '=', 'pemisor.codigo_usuario');
-		
-		$query->join('seguridad.usuario as receptor', 'discusion_usuario.codigo_usuario', '=', 'receptor.codigo_usuario');
-		$query->leftJoin('core.persona as preceptor', 'receptor.codigo_usuario', '=', 'preceptor.codigo_usuario');
-
-		// City / Country
-		$query->leftjoin('core.ciudad as ciudad_emisor', 'emisor.codigo_ciudad', '=', 'ciudad_emisor.codigo_ciudad');
-		$query->leftjoin('core.pais as pais_emisor', 'ciudad_emisor.codigo_pais', '=', 'pais_emisor.codigo_pais');
-
-		$query->leftjoin('core.ciudad as ciudad_receptor', 'receptor.codigo_ciudad', '=', 'ciudad_receptor.codigo_ciudad');
-		$query->leftjoin('core.pais as pais_receptor', 'ciudad_receptor.codigo_pais', '=', 'pais_receptor.codigo_pais');
-
-		// User institution
-
-        $query->join('core.usuario_institucion as emisor_institucion', function($join) {
-			$join->on('emisor_institucion.codigo_usuario', '=', 'emisor.codigo_usuario')
-				->where('emisor_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-        });
-
-		$query->join('core.usuario_institucion as receptor_institucion', function($join) {
-			$join->on('receptor_institucion.codigo_usuario', '=', 'receptor.codigo_usuario')
-				->where('receptor_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-        });
+		$query->join('seguridad.usuario', 'discucion.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
 		$query->join('param.discucion_institucion', function($join) {
        		$join->on('discucion.codigo_discucion', '=', 'discucion_institucion.codigo_discucion')
@@ -88,16 +39,11 @@ class DiscusionUsuario extends Model
 				->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 
-		$query->where(function ($query) {
-			$query->where('discusion_usuario.codigo_usuario', Auth::user()->codigo_usuario)
-    		->orwhere('discucion.codigo_usuario', Auth::user()->codigo_usuario);
-		 });
-
+		$query-> where('discusion_usuario.codigo_usuario', $user);
 		$query-> where('discucion_institucion.codigo_estado', Estado::getState('active'));
+		$query-> where('discucion.codigo_estado', Estado::getState('active'));
 
-   		$query->orderBy('discusion_usuario.fecha_discusion_usuario','asc');
-   		$query->orderBy('discusion_usuario.hora_discusion_usuario','asc');
-
+   		$query->orderBy('discucion.codigo_discucion','desc');
 		// Get total posts
 		$total_entries = $query->get()->count();
 
@@ -106,7 +52,7 @@ class DiscusionUsuario extends Model
 
 		if(count($data) > 0) {
 			foreach ($data as $discussion) {
-				$discussions[] = DiscusionUsuario::buildDiscussionUser($discussion);
+				$discussions[] = DiscusionUsuario::buildDiscussion($discussion);
 			}
 		}
 
@@ -116,42 +62,51 @@ class DiscusionUsuario extends Model
    		return $response;
    	}
 
-   	/**
-	* Build  User Discussion.
-	*/
-   	public static function buildDiscussionUser($post)
+   	public static function getDataDiscussion($discussion)
    	{
-		$object = new \stdClass();
-		$object->codigo_discucion = TuProyecto::encryptSrcParams([$post->codigo_discucion]);
-		$object->texto_discucion = $post->texto_discucion;
-		$object->fecha_discusion_usuario = $post->fecha_discusion_usuario;
-		$object->hora_discusion_usuario = $post->hora_discusion_usuario;
+   		$query = Discusion::query();
+		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario',  DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'discusion_usuario.codigo_usuario', 'discusion_usuario.fecha_discusion','discucion.contador_comentarios_discucion','discucion.contador_like');
+		$query->join('core.discusion_usuario', 'discucion.codigo_discucion', '=', 'discusion_usuario.codigo_discucion');
+		// User Discussion
+		$query->join('seguridad.usuario', 'discucion.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+		
+		$query->join('param.discucion_institucion', function($join) {
+       		$join->on('discucion.codigo_discucion', '=', 'discucion_institucion.codigo_discucion')
+				->where('discucion_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+		$query->where('discucion.codigo_discucion', '=', $discussion);
+		$query->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
+		$query->where('discucion.codigo_estado', Estado::getState('active'));
 
-		$object->emisor = Auth::user()->codigo_usuario == $post->emisor ? true : false;
-		$object->nombre_usuario_emisor = $post->nombre_usuario_emisor;
-		$object->imagen_usuario_emisor = $post->imagen_usuario_emisor;
-		$object->nickname_usuario_emisor = $post->nickname_usuario_emisor;
-		$object->profesion_usuario_emisor = $post->profesion_usuario_emisor;
-		$object->nombre_ciudad_emisor = $post->nombre_ciudad_emisor;
-		$object->nombre_pais_emisor = $post->nombre_pais_emisor;
-		$object->rol_emisor = $post->rol_emisor;
+		$query->orderBy('discucion.codigo_discucion','desc');
 
-		$object->nombre_usuario_receptor = $post->nombre_usuario_receptor;
-		$object->imagen_usuario_receptor = $post->imagen_usuario_receptor;
-		$object->nickname_usuario_receptor = $post->nickname_usuario_receptor;
-		$object->profesion_usuario_receptor = $post->profesion_usuario_receptor;
-		$object->nombre_ciudad_receptor = $post->nombre_ciudad_receptor;
-		$object->nombre_pais_receptor = $post->nombre_pais_receptor;
-		$object->rol_receptor = $post->rol_receptor;
-
-		$lastcomment = ComentarioDiscusion::getLastComment($post->codigo_discucion);
-		if($lastcomment instanceof ComentarioDiscusion){
-			$object->lastcomment = $lastcomment->texto_comentario;
-		}
-
-		$object->owner = Auth::user()->codigo_usuario == $post->codigo_usuario ? true : false;
-		return $object;
+		return $query->first();
    	}
 
-}
+   	/**
+	* Build Discussion.
+	*/
+   	public static function buildDiscussion(Discusion $discussion)
+   	{
+		$object = new \stdClass();
+		$object->codigo_discucion = TuProyecto::encryptSrcParams([$discussion->codigo_discucion]);
+		$object->codigo_usuario = $discussion->codigo_usuario;
+		$object->texto_discucion = $discussion->texto_discucion;
 
+		$object->nombre_usuario = $discussion->nombre_usuario;
+		$object->imagen_usuario = $discussion->imagen_usuario;
+		$object->nickname_usuario = $discussion->nickname_usuario;
+		$object->fecha_discusion = $discussion->fecha_discusion;
+
+		$object->contador_comentarios_discucion = $discussion->contador_comentarios_discucion;
+		$object->contador_like = $discussion->contador_like;
+		$object->owner = (Auth::check() && in_array(Auth::user()->codigo_usuario, [$discussion->codigo_usuario])) ? true : false;
+		
+		$object->url_profile = $discussion->usuario->getProfileUrl();
+		$object->srcparams = TuProyecto::encryptSrcParams([$discussion->codigo_discucion, Recurso::getResource('discusion.gestion')]);
+
+		return $object;
+   	}
+}

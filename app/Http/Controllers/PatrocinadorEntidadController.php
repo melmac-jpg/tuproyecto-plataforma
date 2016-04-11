@@ -7,11 +7,11 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Response, Auth, App, Input, DB, Lang;
+use Response, Auth, App, Input, DB, Lang, Log, TuProyecto;
 
-use App\PatrocinadorProyecto, App\Estado, App\Patrocinador;
+use App\PatrocinadorEntidad, App\Estado, App\Patrocinador;
 
-class PatrocinadorProyectoController extends Controller
+class PatrocinadorEntidadController extends Controller
 {
 
     /**
@@ -30,7 +30,7 @@ class PatrocinadorProyectoController extends Controller
     public function index(Request $request)
     {
         if($request->ajax()) {
-            return response()->json(PatrocinadorProyecto::getSponsorsProject());
+            return response()->json(PatrocinadorEntidad::getSponsorsEntity());
         }
         abort(404);
     }
@@ -93,33 +93,34 @@ class PatrocinadorProyectoController extends Controller
                 abort(404);
             }
 
+            // Decrypt src-params
+            list($codigo_entidad) = TuProyecto::decryptSrcParams($request->codigo_entidad);
+            if(!$codigo_entidad || !is_numeric($codigo_entidad)) {
+                App::abort(403);
+            }
+
             DB::beginTransaction();
             try {
-                $sponsorProject = PatrocinadorProyecto::where('codigo_patrocinador', '=', $sponsor->codigo_patrocinador)->where('codigo_proyecto','=', $request->codigo_proyecto)->first();
-                if($sponsorProject instanceof PatrocinadorProyecto) {
-                    if($sponsorProject->codigo_estado != Estado::getState('active')) {
-                        PatrocinadorProyecto::where('codigo_patrocinador', '=', $sponsorProject->codigo_patrocinador)->where('codigo_proyecto', '=', $sponsorProject->codigo_proyecto)->update(['codigo_estado' => Estado::getState('active')]);
+                $sponsorEntity = PatrocinadorEntidad::where('codigo_patrocinador', '=', $sponsor->codigo_patrocinador)->where('codigo_entidad','=', $codigo_entidad)->first();
+                if($sponsorEntity instanceof PatrocinadorEntidad) {
+                    if($sponsorEntity->codigo_estado != Estado::getState('active')) {
+                        PatrocinadorEntidad::where('codigo_patrocinador', '=', $sponsorEntity->codigo_patrocinador)->where('codigo_entidad', '=', $sponsorEntity->codigo_entidad)->update(['codigo_estado' => Estado::getState('active')]);
                     }
                 }else{
-                    $sponsorProject = new PatrocinadorProyecto;
-                    $sponsorProject->codigo_patrocinador = $sponsor->codigo_patrocinador;
-                    $sponsorProject->codigo_proyecto = $request->codigo_proyecto;
-                    $sponsorProject->codigo_estado = Estado::getState('active');
-                    $sponsorProject->save();
+                    $sponsorEntity = new PatrocinadorEntidad;
+                    $sponsorEntity->codigo_patrocinador = $sponsor->codigo_patrocinador;
+                    $sponsorEntity->codigo_entidad = $codigo_entidad;
+                    $sponsorEntity->codigo_estado = Estado::getState('active');
+                    $sponsorEntity->save();
                 }
 
-
                 // Prepare response
-                $response = PatrocinadorProyecto::buildProjectSponsor($sponsor);
+                $response = PatrocinadorEntidad::buildEntitySponsor($sponsor);
                 $response->success = true;
 
                 // Commit Transaction
                 DB::commit();
                 return Response::json($response);
-
-               //  // Commit Transaction
-               //  DB::commit();
-               // return response()->json(['success' => true, 'codigo_patrocinador' => $sponsor->codigo_patrocinador, 'nombre_patrocinador' => $sponsor->nombre_patrocinador]);
 
             }catch(\Exception $e){
                 DB::rollback();
@@ -141,8 +142,15 @@ class PatrocinadorProyectoController extends Controller
         if($request->ajax()) {
             DB::beginTransaction();
             try {
+
+                // Decrypt src-params
+                list($codigo_entidad) = TuProyecto::decryptSrcParams($request->codigo_entidad);
+                if(!$codigo_entidad || !is_numeric($codigo_entidad)) {
+                    App::abort(403);
+                }
+
                 // Set removed state
-                PatrocinadorProyecto::where('codigo_patrocinador', '=', $id)->where('codigo_proyecto', '=', $request->codigo_proyecto)->update(['codigo_estado' => Estado::getState('removed')]);
+                PatrocinadorEntidad::where('codigo_patrocinador', '=', $id)->where('codigo_entidad', '=', $codigo_entidad)->update(['codigo_estado' => Estado::getState('removed')]);
 
                 DB::commit();
                 return response()->json(['success' => true]);

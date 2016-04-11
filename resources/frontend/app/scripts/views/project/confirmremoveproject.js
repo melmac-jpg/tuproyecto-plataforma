@@ -24,6 +24,13 @@ app || (app = {});
         	// extends attributtes
         	_.extend( this.parameters, opts.parameters );
 
+            this.configAlert = {
+                'wrapper': '#main-wrap',
+                'closeTime': 6000,
+                'speedOpen': 500,
+                'speedClose': 500
+            };
+
         	// Init Attributes
         },
 
@@ -55,12 +62,43 @@ app || (app = {});
             e.preventDefault();
             this.$el.foundation('reveal', 'close');
             this.model.destroy({
-            	processData: true,
-            	wait: true,
-            	data: {
-            		'_token': $('meta[name="csrf-token"]').attr('content') 
-            	}
-           	});
+                processData: true,
+                wait: true,
+                data: { '_token': $('meta[name="csrf-token"]').attr('content'), 'codigo_usuario': this.parameters['codigo_usuario']},
+                success: function(model, resp) {
+
+                     // response success or error
+                    var type = resp.success ? 'success' : 'alert',
+                        text = resp.success ?
+                            (resp.message !== undefined ? resp.message : '...')
+                            : resp.errors;
+
+                    if( _.isObject( resp.errors ) ){
+
+                        var listError = '<ul>';
+
+                        $.each(resp.errors, function(field, item) {
+                             listError += '<li>'+ item[0] +'</li>';
+                        });
+                        listError += '</ul>';
+
+                        text = listError;
+                    }
+
+                    var config = {
+                        'text': text,
+                        'type': type
+                    };
+                    _.extend( this.configAlert, config );
+
+                    if( resp.success ){
+                        // Redirect to List Content Owner Entity
+                        window.location = window.Misc.urlFull( Route.route('proyecto.index')+'?v=list&type=owner');
+                    }else{
+                        window.Misc.showAlertBox( this.configAlert );
+                    }
+                }
+            });
         }
    });
 

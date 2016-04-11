@@ -16,19 +16,6 @@
 				</ul>
 			<a href="<%- Route.route('mentoria.index', {'rol':'emprendedor'}) %>" class="create-mentoring close content-close">&times;</a>
 			<div class="row">
-				<div class="large-12 columns">
-					<label for="codigo_proyecto">Proyecto
-					</label>
-					{!! Form::select('codigo_proyecto', ['' => Lang::get('app.default.select')] + App\Proyecto::getProyectsUser(), '',
-						array(
-							'class' => 'chosen-select',
-							'required' => 'required',
-							'data-placeholder' => 'Elige un proyecto.'
-						))
-					!!}
-				</div>
-			</div>
-			<div class="row">
 				<div class="large-4 columns">
 					<label for="codigo_tipo_asesoria">Tema</label>
 					{!! Form::select('codigo_tipo_asesoria', ['' => Lang::get('app.default.select')] + App\TemaMentoria::getThemes(), '',

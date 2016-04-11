@@ -220,19 +220,6 @@ class Convocatoria extends Model {
 			$object->requirements = [];
 			if(Auth::check()) {
 				switch ($object->codigo_orientacion_convocatoria) {
-					// Case 1 (Project)
-					case OrientacionConvocatoria::getOrientation('project'):
-						$fase = RegistroFase::join('core.fase', 'registro_fase.codigo_fase', '=', 'fase.codigo_fase')
-								->where('fase.codigo_convocatoria', $call->codigo_convocatoria)
-								->where('registro_fase.codigo_estado', Estado::getState('active'))
-								->where('registro_fase.codigo_usuario', Auth::user()->codigo_usuario)
-								->first();
-						if($fase instanceof RegistroFase){
-							$object->registered = true;
-							$object->requirements = Convocatoria::validateRequirements($object->codigo_orientacion_convocatoria, $fase->codigo_fase, $call->codigo_convocatoria);
-						}
-					break;
-
 					// Case 2 (User)
 					case OrientacionConvocatoria::getOrientation('user'):
 						$fase = RegistroFaseUsuario::join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase')
@@ -267,81 +254,7 @@ class Convocatoria extends Model {
 
 		$datas = [];
 		switch ($codigo_orientacion_convocatoria) {
-			// Case 1 (Project)
-			case OrientacionConvocatoria::getOrientation('project'):
-				$projects = RegistroFase::join('core.fase', 'registro_fase.codigo_fase', '=', 'fase.codigo_fase')
-					->join('core.proyecto', 'registro_fase.codigo_proyecto', '=', 'proyecto.codigo_proyecto')
-					->where('fase.codigo_convocatoria', $codigo_convocatoria)
-					->where('registro_fase.codigo_estado', Estado::getState('active'))
-					->where('registro_fase.codigo_usuario', Auth::user()->codigo_usuario)
-					->get();
-
-				foreach ($requirements as $requirement) {
-					switch ($requirement->codigo_modulo) {
-						// User
-						case Modulo::getModule('users'):
-							$data = new \stdClass();
-							$data->name = $requirement->nombre_requisito_convocatoria;
-							$data->success = true;
-
-							$user = ObligatorioUsuario::validate(Auth::user()->codigo_usuario, $codigo_fase);
-							if(!$user->success){
-								$data->redirect = URL::route('usuario.nickname.tab', ['nickname' => Auth::user()->nickname_usuario, 'tab' => 'basico']);
-								$data->msg = $user->errors;
-								$data->success = false;
-								// Global validation requirements
-								$response->success = false;
-							}
-							$datas[] = $data;
-						break;
-
-						// Project
-						case Modulo::getModule('projects'):
-							foreach ($projects as $project) {
-								$data = new \stdClass();
-								$data->success = true;
-
-								$result = ObligatorioProyecto::validate($project->codigo_proyecto, $codigo_fase);
-
-								$data->name = sprintf('%s (%s)', $requirement->nombre_requisito_convocatoria, $project->nombre_proyecto);
-								if(!$result->success) {
-									$data->class = 'call-edit-project';
-									$data->data = $project->url_proyecto;
-									$data->msg = $result->errors;
-									$data->success = false;
-									// Global validation requirements
-									$response->success = false;
-								}
-								$datas[] = $data;
-							}
-						break;
-
-						// Survey
-						case Modulo::getModule('surveys'):
-							$source = Encuesta::find($requirement->codigo_registro_modulo);
-							foreach ($projects as $project) {
-								$data = new \stdClass();
-								$data->success = true;
-
-								$survey = ProyectoEncuesta::where('codigo_proyecto', '=', $project->codigo_proyecto)
-									->where('codigo_encuesta','=', $requirement->codigo_registro_modulo)->where('codigo_estado', Estado::getState('complete'))
-									->first();
-
-								$data->name = sprintf('%s - %s (%s)', $requirement->nombre_requisito_convocatoria, $source->nombre_encuesta, $project->nombre_proyecto);
-								if(!$survey instanceof ProyectoEncuesta){
-									$data->msg = Lang::get('validation.survey');
-									$data->redirect = sprintf('http://www.surveygizmo.com/s3/%s/%s?%s=%s&redirect=%s', $source->codigo_surveygizmo, $source->name_surveygizmo, $source->keyname_surveygizmo, $project->codigo_proyecto, Request::url());
-									$data->success = false;
-									// Global validation requirements
-									$response->success = false;
-								}
-								$datas[] = $data;
-							}
-						break;
-					}
-				}
-			break;
-
+			
 			// Case 2 (User)
 			case OrientacionConvocatoria::getOrientation('user'):
 				foreach ($requirements as $requirement) {

@@ -149,7 +149,7 @@
 			<article class="row collapse main-question-detail">
 				<div class="large-3 columns profile-datas-post">
 					<div class="avatar-post">
-						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>">
+						<a href="<%= window.Misc.urlFull( url_profile ) %>">
 							<img src="<%= imagen_usuario %>" alt="<%= nickname_usuario %>" />
 						</a>
 						<h6 class="name-user-post">
@@ -158,7 +158,7 @@
 					</div>
 					<div class="profile-post">
 						<ul>
-							<li><a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>"><%= nickname %></a></li>
+							<li><a href="<%= window.Misc.urlFull( url_profile ) %>"><%= nickname %></a></li>
 							<li><%= ciudad_usuario %></li>
 							<li>Comentarios: <%= comentarios_usuario %></li>
 						</ul>
@@ -244,14 +244,17 @@
 	<script type="text/template" id="comment-forum">
 		<div class="large-3 columns profile-datas-post">
 			<div class="avatar-post">
-				<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>">
+				<a href="<%= window.Misc.urlFull( url_profile ) %>">
 					<img src="<%= imagen_usuario %>" alt="<%= nickname_usuario %>" />
 				</a>
 				<h6 class="name-user-post"><%- nombre_usuario %></h6>
 			</div>
 			<div class="profile-post">
 				<ul>
-					<li><a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>"><%= nickname %></a></li>
+					<li class="institution-post">
+						<strong><%= nombre_institucion %></strong>
+					</li>
+					<li><a href="<%= window.Misc.urlFull( url_profile ) %>"><%= nickname %></a></li>
 					<li><%= ciudad_usuario %></li>
 					<li>Comentarios: <%= comentarios_usuario %></li>
 				</ul>

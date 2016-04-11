@@ -42,7 +42,7 @@ class ComentarioContenido extends Model {
 	public static function getComment($codigo_contenido, $codigo_comentario)
    	{
    		$query = ComentarioContenido::query()
-   			->select('core.comentario_contenido.codigo_contenido','core.comentario_contenido.codigo_comentario','core.comentario.texto_comentario','core.comentario.fecha_comentario','core.comentario.hora_comentario','core.comentario.contador_like', 'usuario.imagen_usuario', 'usuario.nickname_usuario', 
+   			->select('core.comentario_contenido.codigo_contenido','core.comentario_contenido.codigo_comentario','core.comentario.texto_comentario','core.comentario.fecha_comentario','core.comentario.hora_comentario','core.comentario.contador_like', 'usuario.imagen_usuario', 'usuario.nickname_usuario', 'comentario.codigo_usuario',
 				DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario")
    			)
    			->join('core.comentario', 'comentario_contenido.codigo_comentario', '=', 'comentario.codigo_comentario')
@@ -59,7 +59,7 @@ class ComentarioContenido extends Model {
    * Article comments.
    */
 
-   	public static function buildComment($comment)
+   	public static function buildComment(ComentarioContenido $comment)
    	{
 		$object = new \stdClass();
 		$object->codigo_contenido = $comment->codigo_contenido;
@@ -71,6 +71,9 @@ class ComentarioContenido extends Model {
 		$object->nombre_usuario = $comment->nombre_usuario;
 		$object->nickname_usuario = $comment->nickname_usuario;
 		$object->contador_like = $comment->contador_like;
+
+		$object->url_profile = $comment->usuario->getProfileUrl();
+
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$comment->codigo_comentario, Recurso::getResource('blog.comentario')]);
 		return $object;

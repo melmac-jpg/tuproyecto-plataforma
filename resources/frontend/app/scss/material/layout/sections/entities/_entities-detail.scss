@@ -61,6 +61,8 @@
 			padding: 0;
 
 			ul.list-share-project {
+				list-style: none none outside;
+
 				> li {
 					padding: rem-calc(15);
 				}
@@ -92,6 +94,11 @@
 				  }
 				}
 			}
+		}
+
+		// buttons changes privacy
+		.states-product-privacy {
+			position: relative;
 		}
 
 		#marketplace-submenu-nav {

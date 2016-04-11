@@ -34,19 +34,19 @@
 	{{-- Header Site --}}
 	<header id="header-wrap" class="fixed">
 		@include('layout.core.header')
-		@if (Auth::check())
+		@if (Auth::check() && Auth::user()->tipo_usuario == App\Usuario::typeUser('person'))
 			<div class="full-width content-btn-create">
 				<div class="drop-plus-create">
 					<a data-dropdown="drop-opt-create" data-options="is_hover:false" aria-controls="drop-opt-create" aria-expanded="false" class="btn-plus-create md-animated-icon md-plus__icon bubbleback md-circle circle-shadow inst-bgcolor right" tabindex="-1">
 						<span class="md-plus__layer"></span>
 					</a>
 					<ul id="drop-opt-create" class="drop-opt-create" data-dropdown-content aria-hidden="true">
-						<li>
+						<!--<li>
 							<a href="#" class="create-project" data-reveal-id="modal-create-idea">
 								<label class="label radius">{{Lang::get('project.new.idea')}}</label>
 								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-lightbulb"></i></span>
 							</a>
-						</li>
+						</li>-->
 						<li>
 							<a href="#" class="create-project" data-reveal-id="modal-create-project">
 								<label class="label radius">{{Lang::get('project.new.project')}}</label>
@@ -71,7 +71,7 @@
 								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-help-circle"></i></span>
 							</a>
 						</li>
-					</ul>
+					</ul>	
 				</div>
 			</div>
 		@endif
@@ -115,10 +115,6 @@
 			@include('core.project.form.createcompany')
 			@include('core.project.form.creategroup')
 			@include('core.project.form.createidea')
-			@include('core.project.form.form')
-			@include('core.project.form.formidea')
-			@include('core.project.form.formgroup')
-			@include('core.project.form.formcompany')
 		@endif
 
 	</div>

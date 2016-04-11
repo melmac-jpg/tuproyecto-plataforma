@@ -17,7 +17,7 @@ app || (app = {});
             'click .remove-member': 'onRemove'
         },
         parameters: {
-            codigo_proyecto: ''
+            codigo_usuario: ''
         },
 
         /**
@@ -65,12 +65,12 @@ app || (app = {});
         * Remove element
         */
         onRemove: function (e) {
-            e.preventDefault();
 
+            e.preventDefault();
             this.model.destroy({
                 'processData': true,
                 wait: true,
-                data: { '_token': $('meta[name="csrf-token"]').attr('content'), 'codigo_usuario': this.model.get('codigo_usuario'), codigo_proyecto: this.model.get('codigo_proyecto') }
+                data: { '_token': $('meta[name="csrf-token"]').attr('content'), 'codigo_usuario': this.parameters['codigo_usuario'], seg_codigo_usuario: this.model.get('seg_codigo_usuario') }
             });
 
         },

@@ -8,19 +8,18 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
 use TuProyecto;
-use DB, Log, Auth, Lang;
+use DB, Log, Auth, Lang, App;
 
-use App\Discusion, App\DiscusionUsuario, App\Estado, App\DiscusionInstitucion, App\RegistroSesion, App\Comentario, App\ComentarioDiscusion;
+use App\Discusion, App\DiscusionUsuario, App\Estado, App\DiscusionInstitucion, App\RegistroSesion, App\Comentario, App\ComentarioDiscusion, App\Usuario;
 
 class DiscusionUsuarioController extends Controller
-{
-
+{   
     /**
      * Instantiate a new DiscusionUsuarioController instance.
-     */
+    */
     public function __construct()
     {
-        $this->middleware('auth');
+        $this->middleware('auth', ['except' => ['index']]);
     }
 
     /**
@@ -31,7 +30,20 @@ class DiscusionUsuarioController extends Controller
     public function index(Request $request)
     {
         if($request->ajax()) {
-            return response()->json(DiscusionUsuario::getUserDiscussions());
+
+            if($request->has('user')) {
+
+                // Decrypt src-params
+                list($codigo_usuario) = TuProyecto::decryptSrcParams($request->user);
+                if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+                    App::abort(403);
+                }
+                $user = Usuario::find($codigo_usuario);
+                if(!$user instanceof Usuario) {
+                    abort(404);
+                }
+                return response()->json(DiscusionUsuario::getUserDiscussions($user->codigo_usuario));
+            }
         }
         abort(404);
     }
@@ -61,56 +73,40 @@ class DiscusionUsuarioController extends Controller
 
                 // Decrypt src-params
                 list($codigo_usuario) = TuProyecto::decryptSrcParams($request->input('codigo_usuario'));
+
                 if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
                     App::abort(403);
                 }
 
                 DB::beginTransaction();
                 try {
-                    //validation exist Discussion
-                    $discussion = Discusion::getDiscussionUser($codigo_usuario);
-                    if (!$discussion instanceof Discusion) {
-                        // Discusion
-                        $discussion = new Discusion;
-                        $discussion->fill($data);
-                        $discussion->codigo_estado = Estado::getState('active');
-                        $discussion->codigo_usuario = Auth::user()->codigo_usuario;
-                        $discussion->save();
+                    // Discussion
+                    $discussion->fill($data);
+                    $discussion->codigo_estado = Estado::getState('active');
+                    $discussion->codigo_usuario = Auth::user()->codigo_usuario;
+                    $discussion->save();
 
-                        // Discusion Usuario
-                        $courseDiscussion = new DiscusionUsuario;
-                        $courseDiscussion->codigo_discucion = $discussion->codigo_discucion;
-                        $courseDiscussion->codigo_usuario = $codigo_usuario;
-                        $courseDiscussion->codigo_estado = Estado::getState('active');
-                        $courseDiscussion->fecha_discusion_usuario = date('Y-m-d');
-                        $courseDiscussion->hora_discusion_usuario = date('H:i:s');
-                        $courseDiscussion->save();
+                    // Discussion Product
+                    $projectDiscussion = new DiscusionUsuario();
+                    $projectDiscussion->codigo_discucion = $discussion->codigo_discucion;
+                    $projectDiscussion->codigo_usuario = $codigo_usuario;
+                    $projectDiscussion->codigo_estado = Estado::getState('active');
+                    $projectDiscussion->fecha_discusion = date('Y-m-d H:m:s');
+                    $projectDiscussion->save();
 
-                        $discussionInstitution = new DiscusionInstitucion;
-                        $discussionInstitution->codigo_discucion = $discussion->codigo_discucion;
-                        $discussionInstitution->codigo_institucion = RegistroSesion::getInstitution();
-                        $discussionInstitution->codigo_estado = Estado::getState('active');
-                        $discussionInstitution->save();
-                    }
+                    $discussionInstitution = new DiscusionInstitucion();
+                    $discussionInstitution->codigo_discucion = $discussion->codigo_discucion;
+                    $discussionInstitution->codigo_institucion = RegistroSesion::getInstitution();
+                    $discussionInstitution->codigo_estado = Estado::getState('active');
+                    $discussionInstitution->save();
 
-                    // Comment
-                    $comentario = new Comentario;
-                    $comentario->texto_comentario = $request->texto_discucion;
-                    $comentario->codigo_usuario = Auth::user()->codigo_usuario;
-                    $comentario->fecha_comentario = date('Y-m-d');
-                    $comentario->hora_comentario = date('H:i:s');
-                    $comentario->save();
-
-                    // Comment discusion
-                    $commentDiscussion = new ComentarioDiscusion;
-                    $commentDiscussion->codigo_discucion = $discussion->codigo_discucion;
-                    $commentDiscussion->codigo_comentario = $comentario->codigo_comentario;
-                    $commentDiscussion->codigo_estado = Estado::getState('active');
-                    $commentDiscussion->save();  
+                    // Prepare response
+                    $response = DiscusionUsuario::buildDiscussion(DiscusionUsuario::getDataDiscussion($discussion->codigo_discucion));
+                    $response->success = true;
 
                     // Commit Transaction
                     DB::commit();
-                    return response()->json(['success' => true]);
+                    return response()->json($response);
                 }catch(\Exception $e){
                     DB::rollback();
                     Log::error($e->getMessage());
@@ -162,8 +158,37 @@ class DiscusionUsuarioController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
-        //
+        if ($request->ajax()) {
+            // Decrypt src-params
+            list($codigo_discusion) = TuProyecto::decryptSrcParams($id);
+            if(!$codigo_discusion || !is_numeric($codigo_discusion)) {
+                abort(403);
+            }
+            $discussion = Discusion::find($codigo_discusion);
+            if(!$discussion instanceof Discusion) {
+                abort(404);
+            }
+            // Validate user update discussion
+            if(Auth::user()->codigo_usuario == $discussion->codigo_usuario) {
+                DB::beginTransaction();
+                try {
+                    // Set removed discussion
+                    Discusion::where('codigo_discucion', '=', $discussion->codigo_discucion)
+                        ->update(['codigo_estado' => Estado::getState('removed')]);
+
+                    DB::commit();
+                    return response()->json(['success' => true]);
+                }catch(\Exception $e){
+                    DB::rollback();
+                    Log::error($e->getMessage());
+                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                }
+            }
+            abort(403);
+        }
+        abort(404);
     }
 }
+
