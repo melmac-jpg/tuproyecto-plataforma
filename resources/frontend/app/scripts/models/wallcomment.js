@@ -21,7 +21,8 @@ app || (app = {});
             'background_body': '',
             'contador_like': 0,
             'sigla_institucion': '',
-            'srcparams': ''
+            'srcparams': '',
+            'url_profile': ''
         },
 
         /**

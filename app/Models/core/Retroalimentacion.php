@@ -67,7 +67,9 @@ class Retroalimentacion extends Model {
 		$object->nombre_institucion = $user->institucion->nombre_institucion;
 		$object->background_body = Institucion::color($user->codigo_institucion);
         $object->contador_like = $comment->contador_like;
-		
+
+        $object->url_profile = $comment->usuario->getProfileUrl();
+
         // Mentor rol
         $object->mentor = $comment->mentor;
 

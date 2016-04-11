@@ -41,7 +41,7 @@ app || (app = {});
             this.$el.html( this.template(attributes) );
 
             // Initialize references
-            this.$tags_proyecto = this.$('#tags_proyecto');
+            this.$tags_usuario = this.$('#tags_usuario');
             this.$editFieldTxt = this.$('.edit-field-text');
             this.$formEdit = this.$('#form-edit-project-tags');
 
@@ -63,7 +63,7 @@ app || (app = {});
             data.update_tags = 'true';
             
             // if the value was not modified
-            if( window.Misc.trim(data['tags_proyecto']) == window.Misc.trim(this.model.get('tags')) ){
+            if( window.Misc.trim(data['tags_usuario']) == window.Misc.trim(this.model.get('tags')) ){
                 this.close();
                 this.$editFieldTxt.blur();
 
@@ -115,7 +115,7 @@ app || (app = {});
         */
         renderTagsPost: function () {
 
-            this.$tags_proyecto.tagsInput({
+            this.$tags_usuario.tagsInput({
                 'autocomplete_url': document.url + Route.route('tag.index'),
                 'autocomplete': { selectFirst:true, width:'300px', autoFill:true },
                 'height': 'auto',
@@ -132,7 +132,7 @@ app || (app = {});
         * Init ImportTags Input
         */
         renderImportTags: function () {
-            this.$tags_proyecto.importTags(this.model.get('tags'));
+            this.$tags_usuario.importTags(this.model.get('tags'));
         }
     });
 

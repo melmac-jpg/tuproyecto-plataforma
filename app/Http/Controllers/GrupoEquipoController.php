@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 use Auth, Input, DB, Log, Lang;
-use App\GrupoProyecto, App\Estado, App\Grupo;
+use App\GrupoUsuario, App\Estado, App\Grupo;
 
 class GrupoEquipoController extends Controller
 {
@@ -53,13 +53,13 @@ class GrupoEquipoController extends Controller
     {
         if($request->ajax()) {
             // Decrypt src-params
-            list($codigo_proyecto) = TuProyecto::decryptSrcParams($request->codigo_proyecto);
-            if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
+            list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
+            if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
                 App::abort(403);
             }
 
-            $groupteam = Grupo::find($codigo_proyecto);
-            if(!$groupteam instanceof Grupo) {
+            $groupUser = Usuario::find($codigo_usuario);
+            if(!$groupUser instanceof Usuario) {
                 App::abort(404);
             }
 
@@ -68,12 +68,12 @@ class GrupoEquipoController extends Controller
                $state_join = null;
                 switch ($request->statejoin) {
                     case 'desert':
-                        GrupoProyecto::addJoinGroup($groupteam);
+                        GrupoUsuario::addJoinGroup($groupUser);
                         $state_join = 'join';
                     break;
                     case 'join':
                         if ($request->has('cancel_request')) {
-                            GrupoProyecto::cancelJoinGroup($groupteam);
+                            GrupoUsuario::cancelJoinGroup($groupUser);
                             $state_join = 'desert';
                         }
                     break;

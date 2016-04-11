@@ -30,7 +30,8 @@ app || (app = {});
             'estado_solicitud': 0,
             'user_comment': 0,
             'owner': false,
-            'mentor': false
+            'mentor': false,
+            'url_profile': ''
         },
 
         /**

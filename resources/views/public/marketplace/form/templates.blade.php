@@ -24,16 +24,6 @@
 <script type="text/template" id="edit-product-infoclassification-form-tpl">
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-infoclassification-product') ) !!}
-		<div class="row">
-			<div class="columns small-12">
-				<select name="codigo_proyecto" id="codigo_proyecto" class="chosen-select" required data-placeholder="Elige un proyecto." placeholder="Elige un proyecto">
-					<option value=""></option>
-					@foreach( App\Proyecto::getProyectsUser() as $key => $value)
-						<option value="{{ $key }}" <%- codigo_proyecto == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
-					@endforeach
-				</select>
-			</div>
-		</div>
 		<div class="row">		
 			<div class="columns small-12">
 				<select name="codigo_categoria_producto" class="chosen-select-deselect" required data-placeholder="Seleccione una categoria">

@@ -114,6 +114,9 @@ class RegistroFaseUsuario extends Model {
         $object->state_friendship = $partcipant->state_friendship;
         $object->srcparams = TuProyecto::encryptSrcParams([$partcipant->codigo_usuario]);
 
+        $object->url_profile = $partcipant->usuario->getProfileUrl();
+
         return $object;
     }
+
 }

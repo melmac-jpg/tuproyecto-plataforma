@@ -64,11 +64,11 @@ app || (app = {});
 
         /**
         * Render view comment by model
-        * @param Object CallStageProjectModel Model instance
+        * @param Object CallStageUserModel Model instance
         */
-        addOne: function (CallStageProjectModel) {
+        addOne: function (CallStageUserModel) {
             
-            var view = new app.ParticipantsProgramUserItemView( {model: CallStageProjectModel} );
+            var view = new app.ParticipantsProgramUserItemView( {model: CallStageUserModel} );
             this.$el.append( view.render().el );
         },
 

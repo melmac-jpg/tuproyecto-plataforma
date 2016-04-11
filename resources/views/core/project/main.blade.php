@@ -95,14 +95,14 @@
 	<script type="text/template" id="project-item-list-tpl">
 		<div class="item-mask-list">
 			<div class="top-item-mask no-border">
-				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb">
-					<img src="<%= imagen_proyecto %>" alt="<%= nombre_proyecto %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')">
+				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_entidad}) %>" title="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb">
+					<img src="<%= imagen_usuario %>" alt="<%= nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')">
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
 				<h5 class="title-item-list is-hovered">
-					<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>">
-						<%- nombre_proyecto %>
+					<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_entidad}) %>" title="<%- nombre_usuario %>">
+						<%- nombre_usuario %>
 					</a>
 				</h5>
 			</div>
@@ -129,17 +129,17 @@
 			<div class="row collapse col-equal-height">
 				<div class="tablet-3 columns">
 					<div class="top-item-list no-border">
-						<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" class="item-thumb">
-							<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" />
+						<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_entidad}) %>" title="<%- nombre_usuario %>" class="item-thumb">
+							<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" />
 						</a>
 					</div>
 				</div>
 				<div class="tablet-9 columns">
 					<div class="content-item-list">
 						<h5 class="dark-text bold-header is-hovered">
-							<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_proyecto}) %>" title="<%- nombre_proyecto %>" class="dark-text is-hovered"><%- nombre_proyecto %></a>
+							<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_entidad}) %>" title="<%- nombre_usuario %>" class="dark-text is-hovered"><%- nombre_usuario %></a>
 						</h5>
-						<p class="description-project-item text-md gray-base-text"><%- window.Misc.maxLen(resumen_proyecto, 450) %></p>
+						<p class="description-project-item text-md gray-base-text"><%- window.Misc.maxLen(biografia_usuario, 450) %></p>
 						<div class="bottom-item-list">
 							<ul class="inline-list-grid align-center">
 								<li>
@@ -227,9 +227,9 @@
 													</ul>
 												</div>
 												<ul class="right no-bullet">
-							 						<% if(owner){ %>
+							 						<% if(creator){ %>
 								 						<li>
-															<a href="#" title="Editar" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc link-edit-project ">Editar
+															<a href="#" title="Eliminar" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc on-remove-project">Eliminar
 															</a>
 														</li>
 													<% } %>
@@ -422,7 +422,7 @@
 																		<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
 																		<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
 																	</div>
-																	<input type="hidden" name="codigo_proyecto" value="<%= codigo_proyecto %>" />
+																	<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
 																{!! Form::close() !!}
 															@endif
 															@include('public.noresults', ['message' => 'No hay discusiones'])
@@ -465,7 +465,7 @@
 
 	{{-- Image main Project template --}}
 	<script type="text/template" id="main-image-project-tpl">
-		<img src="<%- imagen_proyecto %>" alt="<%- nombre_proyecto %>" title="<%- nombre_proyecto %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+		<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 		<% if(owner){ %>
 			<button id="change-image-project" class="edit-photo change-photo small">
 				<div class="edit-photo-content">
@@ -480,7 +480,7 @@
 	{{-- Info Basic Project template --}}
 	<script type="text/template" id="info-basic-project-tpl">
 		<h3 class="title-detail-product-main lighter-text dark-text clean-top edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name-project">
-			<span class="field-text"><%- nombre_proyecto %></span>
+			<span class="field-text"><%- nombre_usuario %></span>
 			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 		</h3>
 	</script>
@@ -488,7 +488,7 @@
 	{{-- Info summary project template --}}
 	<script type="text/template" id="info-summary-project-tpl">
 		<div class="content-summary-project field-for-edit edit-field clearfix" data-edit-template="summary">
-			<p class="text-summary-project block-text-medium clean-bottom project-top-info-item"><%- resumen_proyecto %></p>
+			<p class="text-summary-project block-text-medium clean-bottom project-top-info-item"><%- biografia_usuario %></p>
 			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 		</div>
 		<div class="field-editing">
@@ -534,7 +534,7 @@
 	<script type="text/template" id="info-video-project-tpl">
 		<div class="video-content-preview wrapper-video-edit flex-video widescreen vimeo">
 			<i class="icon icon-cam-video icon-placeholder"></i>
-			<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_proyecto,'embed') %>" scrolling="no" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+			<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 
 			<% if(owner){ %>
 				<button class="edit-video change-video small edit-field" data-dropdown="drop-edit-form-lg" aria-controls="drop-edit-form-lg" aria-expanded="false" data-options="align:right;" data-edit-template="video-project">
@@ -552,26 +552,27 @@
 	<script type="text/template" id="info-socials-project-tpl">
 		<ul class="socials-project-share">
 			<li>
-				<a href="<%- twitter_proyecto %>" title="Twitter" class="<%- twitter_proyecto ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter mdi-30 <%- twitter_proyecto ? 'twitter' : '' %>"></i></a>
+				<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter mdi-30 <%- twitter_usuario ? 'twitter' : '' %>"></i></a>
 			</li>
 			<li>
-				<a href="<%- facebook_proyecto %>" title="Facebook" class="<%- facebook_proyecto ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-30 <%- facebook_proyecto ? 'facebook' : '' %>"></i></a>
+				<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-30 <%- facebook_usuario ? 'facebook' : '' %>"></i></a>
 			</li>
 			<li>
-				<a href="<%- linkedin_proyecto %>" title="Linkedin" class="<%- linkedin_proyecto ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-30 <%- linkedin_proyecto ? 'linkedin' : '' %>" ></i></a>
+				<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-30 <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>
 			</li>
 		</ul>
 		<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
 	</script>
 
 	<script type="text/template" id="info-description-project-tpl">
+
 		<h5 class="title-panel text-left">
 			<span class="field-text">Descripción general</span>
 			<button class="right edit-field-button edit-field" data-edit-template="description"><i class="mdi mdi-pencil"></i></button>
 		</h5>
 		<div class="content-description-project field-for-edit edit-field clearfix" data-edit-template="description">
-			<% if(!_.isUndefined(descripcion_proyecto) && !_.isNull(descripcion_proyecto)) { %>
-				<div class="prepared-to-edit text-md"><%= descripcion_proyecto %></div>
+			<% if(!_.isUndefined(descripcion_entidad) && !_.isNull(descripcion_entidad)) { %>
+				<div class="prepared-to-edit text-md"><%= descripcion_entidad %></div>
 			<% }%>
 		</div>
 		<div class="field-editing">

@@ -37,17 +37,17 @@
 
 					<div class="row">
 						<div class="small-6 columns">
-							<label for="identificacion_proyecto" class="text-center">Nit de tu empresa</label>
+							<label for="identificacion_usuario" class="text-center">Nit de tu empresa</label>
 							<small class="description-field-form text-center">Nit empresa.</small>
-							{!! Form::text('identificacion_proyecto', null, array(
+							{!! Form::text('identificacion_usuario', null, array(
 								'placeholder' => 'Nit de tu empresa',
 								'required' => 'required'
 							)) !!}
 						</div>
 						<div class="small-6 columns">
-							<label for="nombre_proyecto" class="text-center">Nombre de tu empresa</label>
+							<label for="nombre_usuario" class="text-center">Nombre de tu empresa</label>
 							<small class="description-field-form text-center">Usa un nombre llamativo, fácil de recordar.</small>
-							{!! Form::text('nombre_proyecto', null, array(
+							{!! Form::text('nombre_usuario', null, array(
 								'placeholder' => 'Nombre de tu empresa',
 								'required' => 'required',
 								'data-abide-validator' => 'maxLength',
@@ -58,7 +58,7 @@
 
 					<div class="row">
 						<div class="small-6 columns">
-							<label for="nombre_proyecto" class="text-center">Tipo Empresa</label>
+							<label for="nombre_usuario" class="text-center">Tipo Empresa</label>
 							<small class="description-field-form text-center">Selecciona un tipo de empresa.</small>
 							<select name="codigo_categoria_clase_espacio" class="chosen-select" data-placeholder="Seleccione tipo" required>
 								<option value=""></option>
@@ -76,9 +76,9 @@
 
 					<div class="row">
 						<div class="small-12 columns">
-							<label for="resumen_proyecto" class="text-center">Resumen de tu empresa</label>
+							<label for="biografia_usuario" class="text-center">Resumen de tu empresa</label>
 							<small class="description-field-form text-center">Esta es una descripción corta que se usará en la vista previa de tu empresa y en redes sociales</small>
-							{!! Form::textarea('resumen_proyecto', null, array(
+							{!! Form::textarea('biografia_usuario', null, array(
 								'rows' => '3',
 								'placeholder' => 'Describe aquí tu empresa',
 								'required' => 'required',

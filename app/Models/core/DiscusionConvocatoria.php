@@ -26,7 +26,7 @@ class DiscusionConvocatoria extends Model
    	{
    		$discussions = [];
 		$query = Discusion::query();
-		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'discusion_convocatoria.fecha_discusion','discucion.contador_comentarios_discucion','discucion.contador_like');
+		$query->select('discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'discusion_convocatoria.fecha_discusion','discucion.contador_comentarios_discucion','discucion.contador_like','usuario.codigo_usuario');
 
 		$query->join('core.discusion_convocatoria', 'discucion.codigo_discucion', '=', 'discusion_convocatoria.codigo_discucion');
 		$query->join('core.convocatoria', 'discusion_convocatoria.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
@@ -107,6 +107,8 @@ class DiscusionConvocatoria extends Model
 		$object->contador_comentarios_discucion = $post->contador_comentarios_discucion;
 		$object->contador_like = $post->contador_like;
 		$object->owner = Auth::check() ? (Auth::user()->codigo_usuario == $post->codigo_usuario ? true : false) : false;
+
+		$object->url_profile = $post->usuario->getProfileUrl();		
 
 		$object->srcparams = TuProyecto::encryptSrcParams([$post->codigo_discucion, Recurso::getResource('discusion.gestion')]);
 		return $object;

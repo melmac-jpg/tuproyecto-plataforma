@@ -134,14 +134,17 @@
 							<li class="tab-title <%- tab=='proyectos' ? 'active' : '' %>">
 								<a href="#user-projects" title="Emprendimientos" class="get-projects-user" aria-controls="user-projects">Emprendimientos</a>
 							</li>
+							<li class="tab-title <%- tab=='productos' ? 'active' : '' %>">
+								<a href="#user-product" title="Productos" class="get-product-user" aria-controls="user-product">Productos</a>
+							</li>
 							<li class="tab-title  <%- tab=='contactos' ? 'active' : '' %>">
 								<a href="#user-contacts" title="Contactos" class="get-contacts-user" aria-controls="user-contacts">Contactos</a>
 							</li>
 						@endif
 						<% if(owner){ %>
-							<li class="tab-title  <%- tab=='mensajes' ? 'active' : '' %>">
+							<!-- <li class="tab-title  <%- tab=='mensajes' ? 'active' : '' %>">
 								<a href="#user-messages" title="Mensajes" class="get-messages-user" aria-controls="user-messages">Mensajes</a>
-							</li>
+							</li>-->
 							<!-- <li class="tab-title <%- tab=='grupos' ? 'active' : '' %>">
 								<a href="#user-teams" title="Grupos" class="get-teams-user" aria-controls="user-teams">Grupos</a>
 							</li> -->
@@ -560,6 +563,20 @@
 
 					</div>
 
+					{{-- Content user product --}}
+					<div class="content <%- tab=='productos' ? 'active' : '' %> " id="user-product">
+						<div class="row">
+							<div class="small-12 columns">
+								<div id="content-product-list" class="content-browse-list content-data-list h-hollow-top">
+									@include('public.noresults')
+									<ul id='user-product-list' class="tablet-block-grid-3 medium-block-grid-3 browse-list-mask browse-list-products">
+										<!-- Render products list -->
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+
 					{{-- Content user preferences --}}
 					<div class="content <%- tab=='preferencias' ? 'active' : '' %> " id="user-preferences">
 						<div class="small-12 columns">
@@ -634,8 +651,8 @@
 		<div class="row collapse col-equal-height">
 			<div class="mobile-3 columns">
 				<div class="picture-item-piece">
-					<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_proyecto }))%>" title="<%= nombre_proyecto %>">
-						<img src="<%- imagen_proyecto ? imagen_proyecto : 'http://static.tuproyecto.com/images/svg/no-image.svg' %>" alt="<%- nombre_proyecto %>"  title="<%- nombre_proyecto %>" />
+					<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_entidad }))%>" title="<%= nombre_usuario %>">
+						<img src="<%- imagen_usuario ? imagen_usuario : 'http://static.tuproyecto.com/images/svg/no-image.svg' %>" alt="<%- nombre_usuario %>"  title="<%- nombre_usuario %>" />
 					</a>
 				</div>
 			</div>
@@ -643,10 +660,10 @@
 			<div class="mobile-9 columns">
 				<div class="content-item-piece">
 					<h5 class="title-item-piece thin-header">
-						<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_proyecto }))%>"><%- nombre_proyecto %></a>
+						<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_entidad }))%>"><%- nombre_usuario %></a>
 					</h5>
 					<div class="description-piece-content">
-						<p class="block-text-xmedium"><%- window.Misc.maxLen(resumen_proyecto, 285) %></p>
+						<p class="block-text-xmedium"><%- window.Misc.maxLen(biografia_usuario, 285) %></p>
 					</div>
 					<div class="footer-piece-content">
 						<ul class="left text-center post-social-shared">
@@ -971,6 +988,32 @@
 		</div>
 	@endif
 </script>
+
+{{-- item Product list --}}
+<script type="text/template" id="user-product-item-list-tpl">
+	<div class="item-wrap-list">
+		<div class="top-item-mask no-border">
+			<a href="<%= window.Misc.urlFull(Route.route('marketplace.show', {'marketplace': url_producto}))%>" title="<%- nombre_producto %>" class="item-thumb">
+				<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>">
+			</a>
+		</div>
+		<div class="content-item-mask text-left">
+			<h5 class="title-item-list">
+				<a href="<%= window.Misc.urlFull(Route.route('marketplace.show', {'marketplace': url_producto}))%>" title="<%- nombre_producto %>" class="item-thumb">
+				<%- nombre_producto %>
+			</a>
+			</h5>
+		</div>
+		<div class="bottom-item-mask">
+			<ul class="inline-list-grid align-center">
+				<li class="text-left">
+					<span class="dark-text bold-text">$<%- precio_producto %> </span>
+				</li>
+			</ul>
+		</div>
+	</div>
+</script>
+
 
 {{-- post Discussion Message template --}}
 <script type="text/template" id="discussion-message-user-tpl">

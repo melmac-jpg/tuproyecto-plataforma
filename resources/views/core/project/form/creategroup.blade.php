@@ -10,7 +10,7 @@
 				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-create-group')) !!}
 					<div class="row">
 						<div class="small-12 columns">
-							<label for="nombre_proyecto" class="text-center">Tipo Grupo</label>
+							<label for="nombre_usuario" class="text-center">Tipo Grupo</label>
 							<small class="description-field-form text-center">Selecciona un tipo de grupo.</small>
 							<select name="codigo_categoria_clase_espacio" class="chosen-select" data-placeholder="Seleccione tipo" required>
 								<option value=""></option>
@@ -22,9 +22,9 @@
 					</div>
 					<div class="row">
 						<div class="small-12 columns">
-							<label for="nombre_proyecto" class="text-center">Nombre de tu grupo</label>
+							<label for="nombre_usuario" class="text-center">Nombre de tu grupo</label>
 							<small class="description-field-form text-center">Usa un nombre llamativo, fácil de recordar.</small>
-							{!! Form::text('nombre_proyecto', null, array(
+							{!! Form::text('nombre_usuario', null, array(
 								'placeholder' => 'Nombre de tu grupo',
 								'required' => 'required',
 								'data-abide-validator' => 'maxLength',
@@ -35,9 +35,9 @@
 
 					<div class="row">
 						<div class="small-12 columns">
-							<label for="resumen_proyecto" class="text-center">Resumen de tu grupo</label>
+							<label for="biografia_usuario" class="text-center">Resumen de tu grupo</label>
 							<small class="description-field-form text-center">Esta es una descripción corta que se usará en la vista previa de tu grupo y en redes sociales</small>
-							{!! Form::textarea('resumen_proyecto', null, array(
+							{!! Form::textarea('biografia_usuario', null, array(
 								'rows' => '3',
 								'placeholder' => 'Describe aquí tu grupo',
 								'required' => 'required',

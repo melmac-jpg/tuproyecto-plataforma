@@ -10,15 +10,18 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.UserDiscussionItemView = Backbone.View.extend({
-
-        tagName: 'li',
-        template: _.template( ($('#user-message-item-tpl').html() || '') ),
+ 
+        tagName: 'article',
+        className: 'discussion-post-box',
+        template: _.template( ($('#discussion-item-tpl').html() || '') ),
         events: {
-           'click .data-message': 'onGetMessages'
+            'submit .form-comment-discussion': 'onStoreComment',
+            'click .discussion-post-hide': 'onHide',
+            'click .show-comment-field': 'onShowField',
+            'click .post-footer-box .show-user-likes': 'onShowUserLikes'
         },
         parameters: {
-            usermodel: {},
-            'userDiscussion': ''
+            // 
         },
 
         /**
@@ -26,15 +29,18 @@ app || (app = {});
         */
         initialize : function(opts){
 
-        	// Extend options parameters
-            if( opts !== undefined && _.isObject(opts.parameters) ){
+            // Extend options parameters
+            if( _.isObject(opts.parameters) ){
                 _.extend(this.parameters, opts.parameters);
             }
 
             //Init Attributes
-            // verify if already exist the view
+            this.$wrapperPosts = $('#wrapper-posts-discussion');
+            this.collectionComments = new window.app.DiscussionCommentsList();
+            this.confirmHide = new app.DiscussionProjectHideView({ model:this.model });
+
+            this.likeList = new window.app.LikeList();
             this.$modalBase = $('#modal-base-tp');
-            this.modeluser = this.parameters['usermodel'];
 
             this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -44,8 +50,10 @@ app || (app = {});
             };
             // Events Listener
             this.listenTo( this.model, "change", this.render );
+            this.listenTo( this.model, "change:contador_comentarios_discucion", this.incrementComments );
             this.listenTo( this.model, 'destroy', this.remove );
             this.listenTo( this.model, 'sync', this.responseServer );
+            this.listenTo( this.collectionComments, 'add', this.countNewComment );
         },
 
         /*
@@ -53,19 +61,72 @@ app || (app = {});
         */
         render: function () {
 
+            if( this.model.id === undefined || this.model.changed.contador_comentarios_discucion !== undefined )
+                return this;
+
             var attributes = this.model.toJSON();
-            attributes.nickname_usuario = this.modeluser.get('nickname_usuario');
 
             this.$el.html( this.template(attributes) )
 
-            // user discussion
-            this.nicknameDiscussion = this.model.get('emisor') ? this.model.get('nickname_usuario_receptor') : this.model.get('nickname_usuario_emisor');
+            this.$formComment = this.$('.form-comment-discussion');
+            this.$commentsList = this.$('.comments-discussion-list');
 
-            if( this.nicknameDiscussion == this.parameters.userDiscussion ) {
-                this.renderMessages();
-            }
+            this.$dataCountComments = this.$('.data-count-comments');
+            this.$containerMore = this.$('.container-more');
+            this.$likeLink = this.$('.post-footer-box .TPlikelink');
+            this.$countLikes = this.$('.post-footer-box .data-count-likes');
+            
+            // link show more
+            window.Misc.showMore({'container': this.$containerMore, 'maxlen': 260});
+
+            // to render view of the comment list
+            this.viewComments = new window.app.DiscussionProjectCommentListView({
+                el: this.$commentsList,
+                collection: this.collectionComments,
+                parameters: {
+                    dataFilter: {
+                        'codigo_discucion': this.model.get('codigo_discucion')
+                    }
+                }
+            });
+
+            //to render like link for post
+            this.likeLinkView = new window.app.LikeView({
+                el: this.$likeLink,
+                collection: this.likeList,
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
+            this.likeLinkView.$countLikes = this.$countLikes;
 
             return this;
+        },
+
+        /**
+        * Show comment field
+        */
+        onShowField: function (e) {
+
+            e.preventDefault();
+
+            this.showField();
+            this.$formComment.find('.comment-discussion').focus();
+        },
+        /**
+        * Show comments
+        */
+        showField: function () {
+
+            this.$el.find('.discussion-comments-box').slideToggle(100);
+
+            if( !this.collectionComments.length ){
+                this.viewComments.render();
+                this.viewComments.trigger('getdata');
+                return;
+            }
+
+            this.viewComments.render();
         },
 
         /*
@@ -91,32 +152,107 @@ app || (app = {});
         * response of the server
         */
         responseServer: function (target, resp, opts) {
+
             // response success or error
+            var text = !resp.success ? resp.errors: '',
+                type = resp.success ? 'success' : 'alert';
+
+
+            if( _.isObject(resp.errors) ){
+
+                var listError = '<ul>';
+
+                $.each(resp.errors, function(field, item) {
+                     listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+
+                text = listError;
+            }
+
+            var config = {
+                'text': text,
+                'type': type
+            };
+            _.extend( this.configAlert, config );
+
+            //complete proccess
+            window.Misc.removeSpinner({
+                'wrap': this.$wrapperPosts,
+                'direct': false,
+                'callback': (function (conf, re, $wrap) {
+                    return function () {
+                        $wrap.find('#spinner-load-posts').remove();
+                        
+                        if( !re.success )
+                            window.Misc.showAlertBox( conf );
+
+                        if( re.success ){
+
+                        $wrap.find('#spinner-load-posts').remove();
+                        }
+                    }
+                })(this.configAlert, resp, this.$wrapperPosts)
+            });
         },
 
         /**
-        * view messages user
+        * hides discussion post
         */
-        onGetMessages: function (e) {
+        onHide: function (e) {
+            e.preventDefault();
+            this.confirmHide.render();
+        },
+
+        /**
+        * show user likes
+        */
+        onShowUserLikes: function (e) {
             e.preventDefault();
 
-            app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.modeluser.get('nickname_usuario'), tab: 'mensajes', 'user': this.model.get('emisor') ? this.model.get('nickname_usuario_receptor') : this.model.get('nickname_usuario_emisor') }), {trigger: false} );
+            // to render view user likes
+            this.viewUserLikes = new window.app.UserLikesListView({
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
+            this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
+            this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
 
-            this.renderMessages();
+            this.$modalBase.foundation('reveal','open');
         },
 
         /**
-        * render messages views
+        * Count the new commnet
         */
-        renderMessages: function () {
+        countNewComment: function () {
+            var count = parseInt( this.model.get('contador_comentarios_discucion') );
+            count++;
 
-            if ( this.userMessageView instanceof Backbone.View ) this.userMessageView.remove();
+            this.model.set( {'contador_comentarios_discucion': count} );
+        },
 
-            this.userMessageView = new app.UserMessageView({ model:this.model });
+        /**
+        *  increment comments value
+        */
+        incrementComments: function (model, value) {
+            this.$dataCountComments.html( value );
+        },
 
-            $('#user-discussion-message-wrap').html( this.userMessageView.render().el );
-            this.userMessageView.ready();
+        /**
+        * Event for store a comment
+        */
+        onStoreComment: function (e) {
+            e.preventDefault();
+
+            var data = window.Misc.formToJson( e.target );
+
+            data.texto_comentario_discucion = window.Misc.stripTags(data.texto_comentario_discucion, 'a');
+            data.texto_comentario_discucion = data.texto_comentario_discucion.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
+            data.texto_comentario_discucion = window.Misc.urlWrapLink(data.texto_comentario_discucion);
+            this.collectionComments.trigger('store', data, e.target);
         }
     });
 
 })(jQuery, this, this.document);
+

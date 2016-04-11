@@ -20,7 +20,6 @@ app || (app = {});
             'titulo_asesoria': '',
             'descripcion_asesoria': '',
             'propuesta_asesoria': '',
-            'codigo_proyecto': 0,
             'codigo_tipo_asesoria': 0,
             'nickname_usuario': '',
             'imagen_usuario': '',
@@ -30,17 +29,14 @@ app || (app = {});
             'fecha_asesoria': '',
             'hora_asesoria': '',
             'tags': [],
-            'imagen_proyecto': '',
             'nombre_tipo_asesoria': '',
-            'nombre_proyecto': '',
-            'resumen_proyecto': '',
-            'url_proyecto': '',
             'contador_comentario': 0,
             'contador_like': 0,
             'is_open': true,
             'owner': false,
             'srcparams': '',
-            'codigo_usuario': 0
+            'codigo_usuario': 0,
+            'url_profile': ''
         },
 
         /**

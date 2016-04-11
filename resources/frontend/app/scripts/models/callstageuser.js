@@ -24,7 +24,8 @@ app || (app = {});
             'nombre_pais': '',
             'contador_inscritos': 0,
             'srcparams': '',
-            'state_friendship': ''        
+            'state_friendship': '',
+            'url_profile': ''        
         },
 
         /**

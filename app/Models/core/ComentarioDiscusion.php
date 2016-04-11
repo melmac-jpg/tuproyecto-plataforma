@@ -81,7 +81,7 @@ class ComentarioDiscusion extends Model
 
 		$object->fecha_comentario = $comment->fecha_comentario;
 		$object->hora_comentario = $comment->hora_comentario;
-
+		$object->url_profile = $comment->usuario->getProfileUrl();
 		$object->owner = Auth::check() ? (Auth::user()->codigo_usuario == $comment->codigo_usuario ? true : false) : false;
 
 		// Secure srcparams
@@ -129,4 +129,12 @@ class ComentarioDiscusion extends Model
 		$response->items = $comments;
    		return $response;
    	}
+
+   	/**
+	 * Defining Relations
+	*/
+	public function usuario()
+    {
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
+    }
 }

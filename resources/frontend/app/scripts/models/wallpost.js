@@ -30,7 +30,8 @@ app || (app = {});
             'nombre_usuario': '',
             'nombre_reference': '',
             'srcparams': '',
-            'owner': false
+            'owner': false,
+            'url_profile': ''
         },
 
         /**

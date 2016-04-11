@@ -34,7 +34,8 @@ app || (app = {});
             'background_body': null,
             'contador_comentario': 0,
             'contador_like': 0,
-            'srcparams': ''
+            'srcparams': '',
+            'url_profile': ''
         },
 
         /**

@@ -66,6 +66,7 @@ class VendedorController extends Controller
                 // Set phone and cellphone 
                 $user->telefono_usuario = $request->telefono_usuario;
                 $user->movil_usuario = $request->movil_usuario;
+                $user->correo_electronico = $request->correo_electronico;
                 $user->save();
 
                 // Get user institution
