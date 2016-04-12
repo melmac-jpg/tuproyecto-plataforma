@@ -85,19 +85,19 @@ $box-shadow-browse-item: $box-shadow-item !default;
 		}
 	}
 
-	&.align-top {
+	&.align-top, &.valign-top {
 		> li {
 			vertical-align: top;
 		}
 	}
 
-	&.align-center {
+	&.align-center, &.valign-center {
 		> li {
 			vertical-align: middle;
 		}
 	}
 
-	&.align-bottom {
+	&.align-bottom, &.valign-bottom {
 		> li {
 			vertical-align: bottom;
 		}

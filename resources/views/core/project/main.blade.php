@@ -226,14 +226,6 @@
 														</li>
 													</ul>
 												</div>
-												<ul class="right no-bullet">
-							 						<% if(creator){ %>
-								 						<li>
-															<a href="#" title="Eliminar" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc on-remove-project">Eliminar
-															</a>
-														</li>
-													<% } %>
-												</ul>
 											</div>
 										</div>
 
@@ -299,6 +291,14 @@
 												<ul id="buttons-project-privacy-action" class="left no-bullet states-product-privacy">
 													{{-- Render buttoms follows --}}
 												</ul>
+											</li>
+										<% } %>
+										<% if(creator){ %>
+					 						<li>
+												<a href="#" title="Eliminar" class="text-md gray-light-text bold-text on-remove-project">
+					 								<i class="mdi mdi-delete mdi-24 gray-light vcenter"></i>
+													Eliminar
+												</a>
 											</li>
 										<% } %>
 									</ul>

@@ -369,6 +369,7 @@
 // styles for action on dropdown
 .action-state-drop {
 	text-decoration: none;
+	color: $charcoal;
 
 	&:hover {
 		text-decoration: none;
@@ -379,7 +380,7 @@
 	}
 
 	.icon-drop {
-		color: $charcoal;
+		color: inherit;
 		vertical-align: middle;
 
 		&.icon-left {
@@ -391,6 +392,6 @@
 	}
 
 	> span {
-		color: $charcoal;
+		color: inherit;
 	}
 }
