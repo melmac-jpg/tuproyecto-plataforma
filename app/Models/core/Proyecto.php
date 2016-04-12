@@ -323,7 +323,6 @@ class Proyecto extends BaseModel {
 
 	    $data['_to'] = $project->usuario->correo_electronico;
 	    $data['_to_name'] = $project->usuario->nombre_usuario;
-	    $data['_institution'] = $project->usuario->codigo_institucion;
 
 	    SendEmail::notification($data);
 

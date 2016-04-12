@@ -8,8 +8,6 @@ use Illuminate\Contracts\Auth\PasswordBroker as PasswordBrokerContract;
 
 use SendEmail;
 
-use  App\RegistroSesion;
-
 class PasswordBroker extends \Illuminate\Auth\Passwords\PasswordBroker
 {
     /**
@@ -43,7 +41,6 @@ class PasswordBroker extends \Illuminate\Auth\Passwords\PasswordBroker
 		$data['_subject'] = trans('passwords.mail.subject'); 
 		$data['_to'] = $user->correo_electronico;
 		$data['_to_name'] = $user->nombre_usuario;
-		$data['_institution'] = RegistroSesion::getInstitution();
 
 		$data['token'] = $token;
 		SendEmail::notification($data);

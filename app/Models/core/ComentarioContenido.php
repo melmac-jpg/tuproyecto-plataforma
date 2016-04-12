@@ -129,7 +129,6 @@ class ComentarioContenido extends Model {
 		$data['_subject'] = Lang::get('blog.mail.comment.subject', array('user' => $comment->usuario->nombre_usuario));
 		$data['_to'] = $article->usuario->correo_electronico;
 		$data['_to_name'] = $article->usuario->nombre_usuario;
-		$data['_institution'] = $article->usuario->codigo_institucion;
 
 		SendEmail::notification($data);
 		// Delete Job

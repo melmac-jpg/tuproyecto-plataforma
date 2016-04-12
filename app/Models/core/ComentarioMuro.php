@@ -112,7 +112,6 @@ class ComentarioMuro extends Model {
 			$data['_subject'] = Lang::get('wall.mail.subject', array('user' => $comment->usuario->nombre_usuario, 'owner' => $wall->usuario->nombre_usuario));
 			$data['_to'] = $partaker->correo_electronico;
 			$data['_to_name'] = $partaker->nombre_usuario;
-			$data['_institution'] = $partaker->codigo_institucion;
 			// Send Mail Notification
 			SendEmail::notification($data);
 		}
@@ -123,7 +122,6 @@ class ComentarioMuro extends Model {
 			$data['_subject'] = Lang::get('wall.mail.subject.owner', array('user' => $comment->usuario->nombre_usuario));
 			$data['_to'] = $wall->usuario->correo_electronico;
 			$data['_to_name'] = $wall->usuario->nombre_usuario;
-			$data['_institution'] = $wall->usuario->codigo_institucion;
 			SendEmail::notification($data);	
 		}
 		// Delete Job

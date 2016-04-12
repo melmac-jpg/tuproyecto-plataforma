@@ -249,9 +249,9 @@
 								<li class="tab-title  <%- tab=='integrantes' ? 'active' : '' %>">
 									<a href="#project-members" title="Integrantes" class="get-members-project" aria-controls="project-members">Integrantes</a>
 								</li>
-								<li class="tab-title  <%- tab=='productos' ? 'active' : '' %>">
+								<!--<li class="tab-title  <%- tab=='productos' ? 'active' : '' %>">
 									<a href="#project-product" title="Productos" class="get-product-project" aria-controls="project-product">Productos</a>
-								</li>
+								</li>-->
 								<li class="tab-title  <%- tab=='discusiones' ? 'active' : '' %> ">
 									<a href="#project-discussion" title="Conversaciones" class="get-discussion-project">Conversaciones</a>
 								</li>
