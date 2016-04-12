@@ -8,6 +8,8 @@ use App\Http\Controllers\Controller;
 
 use Request, Response, Auth, App, Input, DB, Lang;
 
+use TuProyecto;
+
 use App\SectorInteresUsuario, App\Estado, App\SectorInteres;
 
 class SectorInteresUsuarioController extends Controller {
@@ -94,9 +96,15 @@ class SectorInteresUsuarioController extends Controller {
 				App::abort(404);
 			}
 
+			// Decrypt src-params
+			list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
+			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+				App::abort(403);
+			}
+
 			DB::beginTransaction();
         	try {
-        		$sectorUser = SectorInteresUsuario::where('codigo_sector_interes', '=', $sector->codigo_sector_interes)->where('codigo_usuario','=',Auth::user()->codigo_usuario)->first();
+        		$sectorUser = SectorInteresUsuario::where('codigo_sector_interes', '=', $sector->codigo_sector_interes)->where('codigo_usuario','=',$codigo_usuario)->first();
 				if($sectorUser instanceof SectorInteresUsuario) {
 	      			if($sectorUser->codigo_estado != Estado::getState('active')) {
 	      				SectorInteresUsuario::where('codigo_sector_interes', '=', $sectorUser->codigo_sector_interes)->where('codigo_usuario', '=', $sectorUser->codigo_usuario)->update(['codigo_estado' => Estado::getState('active')]);
@@ -104,7 +112,7 @@ class SectorInteresUsuarioController extends Controller {
 	      		}else{
 	      			$sectorUser = new SectorInteresUsuario;
 	            	$sectorUser->codigo_sector_interes = $sector->codigo_sector_interes;
-		           	$sectorUser->codigo_usuario = Auth::user()->codigo_usuario;
+		           	$sectorUser->codigo_usuario = $codigo_usuario;
 		  			$sectorUser->codigo_estado = Estado::getState('active');
 		  			$sectorUser->save();
 	      		}
@@ -133,9 +141,16 @@ class SectorInteresUsuarioController extends Controller {
 	{
 		if (Request::ajax()) {
 			DB::beginTransaction();
+
+			// Decrypt src-params
+			list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
+			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+				App::abort(403);
+			}
+			
 			try {
 				// Set removed state
-				SectorInteresUsuario::where('codigo_sector_interes', '=', $id)->where('codigo_usuario', '=', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('removed')]);
+				SectorInteresUsuario::where('codigo_sector_interes', '=', $id)->where('codigo_usuario', '=', $codigo_usuario)->update(['codigo_estado' => Estado::getState('removed')]);
 
 				DB::commit();
 				return Response::json(array('success' => true));
