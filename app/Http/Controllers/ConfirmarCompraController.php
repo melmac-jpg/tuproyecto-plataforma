@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto, DB, Log, Auth, Lang, URL, SendEmail;
 
-use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago, App\Usuario, App\Estado;
+use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago, App\Usuario, App\Estado, App\RegistroSession;
 
 class ConfirmarCompraController extends Controller
 {
@@ -180,7 +180,6 @@ class ConfirmarCompraController extends Controller
                 $data['_url_user_action'] = URL::route('usuario.nickname',['nickname' =>$purchase->purchaser->nickname_usuario], false);
                 $data['_to'] = $purchase->seller->correo_electronico;
                 $data['_to_name'] = $purchase->seller->nombre_usuario;
-                $data['_institution'] = $purchase->seller->codigo_institucion;
                 $data['_url_product'] = URL::route('marketplace.show',['marketplace' =>$purchase->url_producto], false);
                 $data['_name_product'] = $product->nombre_producto;
                 $data['_image_product'] = $product->imagen_producto;

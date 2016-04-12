@@ -91,7 +91,6 @@ class GrupoUsuarioController extends Controller {
 			        $data['invitation'] = Input::has('mensaje_invitacion') ? Input::get('mensaje_invitacion'): '';
 
 				    $data['_to'] = Input::get('email');
-				    $data['_institution'] = RegistroSesion::getInstitution();
 
 				    $data['rol'] = $rol->nombre_rol_usuario_grupo;
 
@@ -102,7 +101,7 @@ class GrupoUsuarioController extends Controller {
 			        }else{
 
 			        	$data['_url_confirm'] = URL::route('usuario.equipo.confirmar',['m' => TuProyecto::encryptSrcParams([Input::get('email')]),'u' => TuProyecto::encryptSrcParams([$entity->codigo_usuario]), 'r' => Input::get('codigo_rol_usuario_grupo_insti')], false);
-			        	$data['_to_name'] = $user->nombre_usuario;
+			        	$data['_to_name'] = $datauser->nombre_usuario;
 			        }
 
 				   	SendEmail::notification($data);
