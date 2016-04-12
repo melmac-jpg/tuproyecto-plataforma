@@ -127,50 +127,6 @@
 			@endif
 		</div>
 
-		<section id="stats-numbers" class="block-vpadding-both" style="background-color:#ffffff;">
-				<div class="title-section-land text-center">
-					<h2 class="title-medium stats-numbers-title">Diseña el Cambio en Colombia</h2>
-				</div>
-				<div class="row">
-					<div class="small-12 columns">
-​
-						<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
-						
-							<li>							
-								<div class="text-center">
-									<label class="numbers-departamentos">32</label>
-									<h5 class="title-small stats-numbers-title">Departamentos</h5>
-									<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-departamentos.png">
-								</div>
-							</li>
-							<li>
-								<div class="text-center">
-									<label class="numbers-instituciones-educativas">298</label>
-									<h5 class="title-small stats-numbers-title">Instituciones educativas</h5>
-									<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-instituciones-educativas.png">
-								</div>
-							</li>
-							<li>
-								<div class="text-center">
-									<label class="numbers-profesores">2548</label>
-									<h5 class="title-small stats-numbers-title">Profesores</h5>
-									<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-profesores.png">
-								</div>
-							</li>
-							<li>
-								<div class="text-center">
-									<label class="numbers-kids">60807</label>
-									<h5 class="title-small stats-numbers-title">Niños y niñas</h5>
-									<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-kids.png">
-								</div>
-							</li>
-​
-						</ul>
-					</div>
-				</div>
-			</section>
-
-
 		{{-- Footer --}}
 		<footer class="footer" id="footer-land">
 			{{-- sitemap footer --}}

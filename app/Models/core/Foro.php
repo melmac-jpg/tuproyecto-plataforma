@@ -62,12 +62,12 @@ class Foro extends Model {
     public static function getGlobalData()
     {
     	$categories = CategoriaForo::getCategories();
-    	$topCollaborators = RespuestaForo::getTopCollaborators();
+    	// $topCollaborators = RespuestaForo::getTopCollaborators();
     	$mostCommented = Foro::getMostCommentedPost();
 		$recentComments = RespuestaForo::getRecentComments();		
     	return array(
     			'categories' => $categories,
-    			'topCollaborators' => $topCollaborators,
+    			// 'topCollaborators' => $topCollaborators,
 				'mostCommented' => $mostCommented,
 				'recentComments' => $recentComments				
     		);

@@ -35,6 +35,13 @@
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-location') ) !!}
 
+		
+		<div class="row">
+			<div class="columns small-12">
+				<input type="text" name="nickname_usuario" value="<%- nickname_usuario %>" placeholder="Nickname" required>
+			</div>
+		</div>
+
 		<div class="row">
 			<div class="columns small-12">
 				<input type="text" name="profesion_usuario" value="<%- profesion_usuario %>" placeholder="Titulo profesional" required>
