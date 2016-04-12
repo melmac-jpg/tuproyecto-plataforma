@@ -61,7 +61,7 @@ app || (app = {});
 
             var data = window.Misc.formToJson( this.$formEdit );
             data.update_tags = 'true';
-            
+
             // if the value was not modified
             if( window.Misc.trim(data['tags_usuario']) == window.Misc.trim(this.model.get('tags')) ){
                 this.close();
@@ -84,7 +84,7 @@ app || (app = {});
         * response of server
         */
         responseServer: function ( target, resp, opts ) {
-            
+
             if( resp.success !== undefined ) {
                 if ( resp.success ) {
                     this.close();
@@ -120,8 +120,8 @@ app || (app = {});
                 'autocomplete': { selectFirst:true, width:'300px', autoFill:true },
                 'height': 'auto',
                 'width': '100%',
-                'interactive': true, 
-                'defaultText': 'Agrege una etiqueta',
+                'interactive': true,
+                'defaultText': 'Agrega una etiqueta',
                 'removeWithBackspace' : true,
                 'minChars' : 1,
                 'placeholderColor' : '#666666'

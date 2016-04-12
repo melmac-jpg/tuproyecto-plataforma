@@ -226,14 +226,6 @@
 														</li>
 													</ul>
 												</div>
-												<ul class="right no-bullet">
-							 						<% if(creator){ %>
-								 						<li>
-															<a href="#" title="Eliminar" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc on-remove-project">Eliminar
-															</a>
-														</li>
-													<% } %>
-												</ul>
 											</div>
 										</div>
 
@@ -280,27 +272,37 @@
 				<div class="row">
 					<div class="small-3 columns">
 						<aside class="data-aside-left">
-							<div class="<%- owner ? 'editable' : '' %> /*sticky-aside-general*/">
-								<div id="project-video-container" class="editable-item clearfix ">
-									{{-- Render info video --}}
+							<div class="sticky-aside-general">
+								<div class="<%- owner ? 'editable' : '' %>">
+									<div id="project-video-container" class="editable-item clearfix ">
+										{{-- Render info video --}}
+									</div>
 								</div>
-							</div>
 
-							<div id="project-share-container" class="panel <%- owner ? 'editable' : '' %>">
-								<ul class="list-share-project list-separator">
-									<li class="clearfix">
-										<div id="project-socials-container" class="text-left" >
-											{{-- Render Socials Group --}}
-										</div>
-									</li>
-									<% if(owner){ %>
+								<div id="project-share-container" class="panel <%- owner ? 'editable' : '' %>">
+									<ul class="list-share-project list-separator">
 										<li class="clearfix">
-											<ul id="buttons-project-privacy-action" class="left no-bullet states-product-privacy">
-												{{-- Render buttoms follows --}}
-											</ul>
+											<div id="project-socials-container" class="text-left" >
+												{{-- Render Socials Group --}}
+											</div>
 										</li>
-									<% } %>
-								</ul>
+										<% if(owner){ %>
+											<li class="clearfix">
+												<ul id="buttons-project-privacy-action" class="left no-bullet states-product-privacy">
+													{{-- Render buttoms follows --}}
+												</ul>
+											</li>
+										<% } %>
+										<% if(creator){ %>
+					 						<li>
+												<a href="#" title="Eliminar" class="text-md gray-light-text bold-text on-remove-project">
+					 								<i class="mdi mdi-delete mdi-24 gray-light vcenter"></i>
+													Eliminar
+												</a>
+											</li>
+										<% } %>
+									</ul>
+								</div>
 							</div>
 						</aside>
 					</div>
@@ -552,13 +554,13 @@
 	<script type="text/template" id="info-socials-project-tpl">
 		<ul class="socials-project-share">
 			<li>
-				<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter mdi-30 <%- twitter_usuario ? 'twitter' : '' %>"></i></a>
+				<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter mdi-24 <%- twitter_usuario ? 'twitter' : '' %>"></i></a>
 			</li>
 			<li>
-				<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-30 <%- facebook_usuario ? 'facebook' : '' %>"></i></a>
+				<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-24 <%- facebook_usuario ? 'facebook' : '' %>"></i></a>
 			</li>
 			<li>
-				<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-30 <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>
+				<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-24 <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>
 			</li>
 		</ul>
 		<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>

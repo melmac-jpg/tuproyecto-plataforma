@@ -187,8 +187,6 @@ var app = app || {};
                 $selectedItem = chosen.selected_item,
                 dataChosen = $chosenSel.data('chosenopts');
 
-            // console.log('chosen:ready', chosen);
-
             if( ({}).toString.call(dataChosen).slice(8,-1) !== 'String' && !dataChosen.length )
                 return false;
 
@@ -203,7 +201,6 @@ var app = app || {};
                 };
 
             optsChosen.setvalue || (optsChosen.setvalue = '');
-            // console.log( optsChosen.data );
 
             var stuffToItem = {
                 'setitems': function () {
@@ -283,8 +280,6 @@ var app = app || {};
                                 $chosenSel.html( htmlOpts );
                                 chosen.form_field = $chosenSel[0];
                                 chosen.results_data = arrayResults;
-
-                                console.log( chosen );
 
                                 // chosen.form_field_jq.trigger('chosen:hiding_dropdown');
                                 // chosen.form_field_jq.trigger('chosen:showing_dropdown');
@@ -1307,34 +1302,50 @@ var app = app || {};
         dropdown: {
             opened: function() {
                 // Reposition dropdown using jquery.ui position
-                // var $dropdown = $(this),
-                //     gutterTop = $dropdown.css('margin-top'),
-                //     gutterLeft = $dropdown.css('margin-left'),
-                //     offsetTop = $dropdown.css('top'),
-                //     offsetLeft = $dropdown.css('left');
+                var $dropdown = $(this),
+                    gutterTop = $dropdown.css('margin-top'),
+                    gutterLeft = $dropdown.css('margin-left'),
+                    offsetTop = $dropdown.css('top'),
+                    offsetLeft = $dropdown.css('left'),
+                    targetEl = Foundation.libs.dropdown.S(this).data('target'),
+                    posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',
+                    posAtVertical = $dropdown.hasClass('drop-right') ? 'top' : 'bottom';
 
-                //     console.log(offsetTop, offsetLeft, gutterTop, gutterLeft, $dropdown);
 
-                //     // change arrow direction
-                //     if( parseFloat(offsetTop) < 0 ) {
-                //         $dropdown.removeClass('drop-left drop-right drop-bottom')
-                //                  .addClass('drop-top');
-                //     }else {
-                //         $dropdown.removeClass('drop-left drop-right drop-top')
-                //                  .addClass('drop-bottom');
-                //     }
+                // redefine dropdown arrow
+                if( !$dropdown.hasClass('drop-right') && !$dropdown.hasClass('drop-left') ){
 
-                // $dropdown.position({
-                //     of: $dropdown.parents().filter(function (indx, el) {
-                //         var $parent = $(this),
-                //             typePos = $parent.css('position');
+                    // change arrow direction
+                    if( parseFloat(offsetTop) < 0 ) {
+                        $dropdown.removeClass('drop-left drop-right drop-bottom')
+                                 .addClass('drop-top');
+                    }else {
+                        $dropdown.removeClass('drop-left drop-right drop-top')
+                                 .addClass('drop-bottom');
+                    }
+                }else {
+                    // change arrow direction
+                    if( parseFloat(offsetLeft) < 0 ) {
+                        $dropdown.removeClass('drop-top drop-right drop-bottom')
+                                 .addClass('drop-left');
+                    }else {
+                        $dropdown.removeClass('drop-left drop-right drop-top')
+                                 .addClass('drop-right');
+                    }
+                }
 
-                //         return typePos == 'relative' || typePos == 'absolute';
-                //     }),
-                //     my: 'left+'+ offsetLeft +' top+'+ offsetTop,
-                //     at: 'left bottom',
-                //     collision: 'flip'
-                // });
+                // set new position of the dropdown
+                $dropdown.position({
+                    of: targetEl || $dropdown.parents().filter(function (indx, el) {
+                        var $parent = $(this),
+                            typePos = $parent.css('position');
+
+                        return typePos == 'relative' || typePos == 'absolute';
+                    }),
+                    my: 'left+'+ gutterLeft +' top+'+ gutterTop,
+                    at: posAtHorizontal +' '+ posAtVertical,
+                    collision: 'flip'
+                });
             },
             closed: function  () {
                 var $dropdown = $(this);

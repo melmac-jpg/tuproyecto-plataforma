@@ -954,12 +954,12 @@
 	{{-- section Buttons Privacy --}}
 	<script type="text/template" id="buttons-privacy-project-tpl">
 		<li>
-			<a class="action-state-drop text-mdi gray-light-text" data-dropdown="drop-opts-privacy-<%- url_entidad %>" aria-controls="drop-opts-privacy-<%- url_entidad %>">
+			<a class="action-state-drop text-md gray-light-text" data-dropdown="drop-opts-privacy-<%- url_entidad %>" aria-controls="drop-opts-privacy-<%- url_entidad %>">
 				<i class="<%- icono_privacidad_contenido %> mdi-21 icon-drop icon-left"></i>
-				<span><%- nombre_privacidad_contenido %></span>
+				<span class="bold-text"><%- nombre_privacidad_contenido %></span>
 				<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
 			</a>
-			<ul id="drop-opts-privacy-<%- url_entidad %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+			<ul id="drop-opts-privacy-<%- url_entidad %>" data-dropdown-content class="friendship-dropdown items-wrap small radius" aria-hidden="true">
 				@foreach( App\PrivacidadContenido::getPrivacyContent() as $privacy)
 					<li class="<%- codigo_privacidad_contenido == '{{ $privacy->codigo_privacidad_contenido }}' ? 'active' : '' %>" >
 						<a href="#" class="edit-privacy" id="{{ $privacy->codigo_privacidad_contenido}}" title="{{ $privacy->nombre_privacidad_contenido }}">
