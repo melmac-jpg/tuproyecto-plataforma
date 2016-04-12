@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Mail;
 
-use App\Institucion, App\RegistroSession;
+use App\Institucion, App\RegistroSesion;
 
 class SendEmail {
 
@@ -32,7 +32,7 @@ class SendEmail {
 			}
 
 			// Prepare data institution
-			$institution = Institucion::find(RegistroSession::RegistroSesion());
+			$institution = Institucion::find(RegistroSesion::getInstitution());
 			$data['_inst_color'] = Institucion::getColor($institution->codigo_institucion);
 			$data['_inst_name'] = $institution->nombre_institucion;
 			$data['_inst_img'] = $institution->logo_institucion;
