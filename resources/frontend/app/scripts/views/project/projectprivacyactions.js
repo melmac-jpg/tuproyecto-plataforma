@@ -18,12 +18,12 @@ app || (app = {});
         parameters: {
             'type_action': ''
         },
-        
+
         /**
         * Constructor Method
         */
         initialize : function(opts) {
- 
+
             if ( opts !== undefined && _.isObject(opts.parameters) ) {
                 this.parameters = $.extend({},this.parameters, opts.parameters);
             };
@@ -53,7 +53,7 @@ app || (app = {});
             attributes.type_action = this.parameters['type_action'];
 
             this.$el.html( this.template(attributes) );
-            
+
             if( _.has($.fn, 'foundation') ) {
                 $(document).foundation('dropdown', 'reflow');
             }
@@ -127,10 +127,10 @@ app || (app = {});
 
             var state = e.currentTarget.id;
 
-            var data = { 
+            var data = {
                 'codigo_entidad': this.model.get('codigo_entidad'),
                 'codigo_privacidad_contenido': state,
-                '_token': $('meta[name="csrf-token"]').attr('content') 
+                '_token': $('meta[name="csrf-token"]').attr('content')
             };
 
             this.model.save( data, {patch: true, wait:true} );
