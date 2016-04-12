@@ -272,7 +272,7 @@
 				<div class="row">
 					<div class="small-3 columns">
 						<aside class="data-aside-left">
-							<div class="sticky-aside-general">
+							<div class="sticky-aside-left">
 								<div class="<%- owner ? 'editable' : '' %>">
 									<div id="project-video-container" class="editable-item clearfix ">
 										{{-- Render info video --}}
@@ -328,9 +328,12 @@
 												<div class="field-editing content-form-editing">
 													{{-- Render template edit form--}}
 												</div>
-												<ul class="list-info-editing list-interests-project disc text-md">
-													{{-- Render views item of interests --}}
-												</ul>
+												<div class="content-data-list content-interests-list">
+													<ul class="list-info-editing list-interests-project disc text-md">
+														{{-- Render views item of interests --}}
+													</ul>
+													@include('public.noresults', ['message' => '<span class="edit-no-result text-dmd">Agrega sectores de interés</span>'])
+												</div>
 											</div>
 										</div>
 
@@ -490,12 +493,7 @@
 	{{-- Info summary project template --}}
 	<script type="text/template" id="info-summary-project-tpl">
 		<div class="content-summary-project field-for-edit edit-field clearfix" data-edit-template="summary">
-			<p class="text-summary-project block-text-medium clean-bottom project-top-info-item">
-				<% if(biografia_usuario.length) { %>
-					<%- biografia_usuario %>
-				<% }else { %>
-					<span class="edit-no-result text-dmd">Ingresa un resumen</span>
-				<% } %>
+			<p class="text-summary-project block-text-medium clean-bottom project-top-info-item"><%- biografia_usuario %><%= !biografia_usuario.length ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %>
 			</p>
 			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 		</div>
@@ -508,14 +506,16 @@
 	<script type="text/template" id="info-location-project-tpl">
 		<div class="edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
 			<span class="edit-field project-top-info-item text-lg">
-				<span id="project-category-edit" class="gray-light-text field-text"><em><%- nombre_categoria_proyecto %></em></span>
-				<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
-					<span class="slah-separator">&frasl;</span>
-					<span class="gray-light-text field-text">
+				<span id="project-category-edit" class="gray-light-text field-text"><em><%- nombre_categoria_proyecto %></em><%= !nombre_categoria_proyecto.length ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
+				<span class="slah-separator">&frasl;</span>
+				<span class="gray-light-text field-text">
+					<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
 						<i class="mdi mdi-map-marker-radius mdi-21 vcenter"></i>
 						<%- nombre_ciudad %>, <%- nombre_pais %>
-					</span>
-				<% } %>
+					<% }else { %>
+						<span class="edit-no-result text-dmd">Ciudad, País</span>
+					<% } %>
+				</span>
 			</span>
 			<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
 		</div>
@@ -581,9 +581,7 @@
 			<button class="right edit-field-button edit-field" data-edit-template="description"><i class="mdi mdi-pencil"></i></button>
 		</h5>
 		<div class="content-description-project field-for-edit edit-field clearfix" data-edit-template="description">
-			<% if(!_.isUndefined(descripcion_entidad) && !_.isNull(descripcion_entidad)) { %>
-				<div class="prepared-to-edit text-md"><%= descripcion_entidad %></div>
-			<% }%>
+			<div class="prepared-to-edit text-md"><%= window.Misc.stripTags(descripcion_entidad) ? descripcion_entidad : '' %><%= !window.Misc.stripTags(descripcion_entidad) ? '<span class="edit-no-result text-dmd">Agrega una descripción...</span>' : '' %></div>
 		</div>
 		<div class="field-editing">
 			{{-- Render template edit form--}}

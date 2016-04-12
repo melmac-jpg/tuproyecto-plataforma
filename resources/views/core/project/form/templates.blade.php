@@ -26,7 +26,7 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-location') ) !!}
 		<div class="row">
 			<div class="columns small-12">
-				<select name="codigo_categoria_proyecto" class="chosen-select-deselect" required data-placeholder="Seleccione una categoria">
+				<select name="codigo_categoria_proyecto" class="chosen-select" required data-placeholder="Seleccione una categoria">
 					<option value=""></option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $category)
 						<option value="{{ $category->key }}" <%- codigo_categoria_proyecto == '{{ $category->key }}' ? 'selected': ''%> >{{ $category->value }}</option>
@@ -37,7 +37,7 @@
 
 		<div class="row">
 			<div class="columns small-12">
-				<select name="codigo_ciudad" class="chosen-select-deselect" required data-placeholder="Seleccione una ubicación">
+				<select name="codigo_ciudad" class="chosen-select" required data-placeholder="Seleccione una ubicación">
 					<option value=""></option>
 					@foreach( App\Ciudad::getCities() as $city)
 						<option value="{{ $city->key }}" <%- codigo_ciudad == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
