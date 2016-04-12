@@ -68,15 +68,15 @@
 		<div class="small-12 columns">
 			<ul class="info-basic-user">
 				<li>
-					<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="avatar-user">
+					<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="avatar-user">
 						<img src="<%= imagen_usuario %>" alt="<%- nombre_usuario %>" onerror="if (this.src != '{{ config('tuproyecto.avatar_image') }}') this.src = '{{ config('tuproyecto.avatar_image') }}';"/>
 					</a>
 				</li>
 				<li>
-					<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user dark-text">
+					<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="name-user dark-text">
 						<%- nombre_usuario %>
 					</a>
-					<em class="thin-text"><a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="nickname-user">
+					<em class="thin-text"><a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="nickname-user">
 						<%- window.Misc.strToNickname(nickname_usuario) %>
 					</a></em>
 				</li>
@@ -95,7 +95,7 @@
 			<div class="small-12 columns">
 				<ul class="post-user-card">
 					<li>
-						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+						<a href="<%= window.Misc.urlFull( url_profile ) %>" class="post-avatar" title="<%- nombre_usuario %>">
 							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
 						</a>
 					</li>
@@ -103,7 +103,7 @@
 						<ul class="post-user-data">
 							<li>
 								<span>
-									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+									<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 								</span>
 								<span class="text-xsm light-text">&bull;</span>
 								<span class="light-text"><%- window.moment([fecha_discusion].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
@@ -203,7 +203,7 @@
 		<div class="small-12 columns">
 			<ul class="post-user-card">
 				<li>
-					<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="" class="picture-comment-post">
+					<a href="<%= window.Misc.urlFull( url_profile ) %>" title="" class="picture-comment-post">
 						<img src="<%- imagen_usuario ? imagen_usuario : window.Misc.dv().avatar %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size35">
 					</a>
 				</li>
@@ -211,7 +211,7 @@
 					<ul class="post-user-data">
 						<li>
 							<span>
-								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="nickname-comment-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+								<a href="<%= window.Misc.urlFull( url_profile ) %>" class="nickname-comment-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 							<span>
 							<span class="text-xsm light-text">&bull;</span>
 							<span class="light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
@@ -292,7 +292,7 @@
 				<div class="small-12 columns">
 					<ul class="post-user-card">
 						<li>
-							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+							<a href="<%= window.Misc.urlFull( url_profile ) %>" class="post-avatar" title="<%- nombre_usuario %>">
 								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>">
 							</a>
 						</li>
@@ -300,11 +300,11 @@
 							<ul class="post-user-data">
 								<li>
 									<span>
-										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+										<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 									</span>
 									<% if( _.isString(nickname_reference) && nickname_reference.length ){ %>
 										<span class="nickname-user-ref-post">
-											<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_reference}) ) %>" title="<%- nombre_reference %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_reference) %></a>
+											<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_reference %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_reference) %></a>
 										</span>
 									<% } %>
 								</li>
@@ -442,7 +442,7 @@
 			<div class="small-12 columns">
 				<ul class="post-user-card">
 					<li>
-						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="" class="picture-comment-post">
+						<a href="<%= window.Misc.urlFull(url_profile) %>" title="" class="picture-comment-post">
 							<img src="<%- imagen_usuario ? imagen_usuario : window.Misc.dv().avatar %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>">
 						</a>
 					</li>
@@ -450,7 +450,7 @@
 						<ul class="post-user-data">
 							<li>
 								<span class="comment-content-post">
-									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="nickname-comment-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+									<a href="<%= window.Misc.urlFull( url_profile ) %>" class="nickname-comment-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 									<span>&middot; </span><%= texto_comentario %>
 								<span>
 							</li>
@@ -489,7 +489,7 @@
 			<div class="row">
 				<p>{{ Lang::get('mentoring.request.view') }}
 					<% if( !_.isUndefined(type) && !_.isNull(type) ){ %>
-						<strong><%= nombre_proyecto %> </strong>
+						<strong><%= nombre_usuario %> </strong>
 					<% } %>
 				</p>
 				<% if( _.isUndefined(type) || _.isNull(type) ){ %>
@@ -685,9 +685,9 @@
 							<li>
 								<a href="#" class="hide-friendship-user">Eliminar Contacto<i class="mdi mdi-account-remove mdi-24 vcenter"></i></a>
 							</li>
-							<li>
+							<!--<li>
 								<a href="#" class="message-friendship-user">Enviar un Mensaje<i class="mdi mdi-email mdi-24 vcenter"></i></a>
-							</li>
+							</li>-->
 						</ul>
 					</li>
 				<% }else if(state_friendship == 'waiting_answer'){ %>
@@ -954,12 +954,12 @@
 	{{-- section Buttons Privacy --}}
 	<script type="text/template" id="buttons-privacy-project-tpl">
 		<li>
-			<a class="action-state-drop text-mdi gray-light-text" data-dropdown="drop-opts-privacy-<%- url_proyecto %>" aria-controls="drop-opts-privacy-<%- url_proyecto %>">
+			<a class="action-state-drop text-md gray-light-text" data-dropdown="drop-opts-privacy-<%- url_entidad %>" aria-controls="drop-opts-privacy-<%- url_entidad %>">
 				<i class="<%- icono_privacidad_contenido %> mdi-21 icon-drop icon-left"></i>
-				<span><%- nombre_privacidad_contenido %></span>
+				<span class="bold-text"><%- nombre_privacidad_contenido %></span>
 				<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
 			</a>
-			<ul id="drop-opts-privacy-<%- url_proyecto %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+			<ul id="drop-opts-privacy-<%- url_entidad %>" data-dropdown-content class="friendship-dropdown items-wrap small radius" aria-hidden="true">
 				@foreach( App\PrivacidadContenido::getPrivacyContent() as $privacy)
 					<li class="<%- codigo_privacidad_contenido == '{{ $privacy->codigo_privacidad_contenido }}' ? 'active' : '' %>" >
 						<a href="#" class="edit-privacy" id="{{ $privacy->codigo_privacidad_contenido}}" title="{{ $privacy->nombre_privacidad_contenido }}">
@@ -988,11 +988,11 @@
 				<li>
 					<div class="row">
 						<div class="small-12 columns">
-							<a class="button xmedium expand sky-blue radius btn-bold btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-review-<%- url_proyecto %>" aria-controls="drop-opts-review-<%- url_proyecto %>" data-options="is_hover:true;">Haces parte de este <%- nombre_categoria_clase_espacio %>
+							<a class="button xmedium expand sky-blue radius btn-bold btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-review-<%- url_entidad %>" aria-controls="drop-opts-review-<%- url_entidad %>" data-options="is_hover:true;">Haces parte de este <%- nombre_categoria_clase_espacio %>
 							</a>
 						</div>
 					</div>
-					<ul id="drop-opts-review-<%- url_proyecto %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+					<ul id="drop-opts-review-<%- url_entidad %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li>
 							<a href="#" class="cancel-request-group">Abandonar <%- nombre_categoria_clase_espacio %></a>
 						</li>

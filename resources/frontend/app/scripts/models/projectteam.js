@@ -12,19 +12,23 @@ app || (app = {});
      app.ProjectTeamModel = Backbone.Model.extend({
 
         urlRoot: function () {
-            return window.Misc.urlFull( Route.route('proyecto.equipo.index') );
+            return window.Misc.urlFull( Route.route('usuario.equipo.index') );
         },
-        idAttribute: 'codigo_usuario',
+        idAttribute: 'seg_codigo_usuario',
         defaults: {
-            'codigo_proyecto': 0,
-            'nickname_usuario': '',
+            'codigo_usuario': 0,
+            'codigo_rol_usuario_grupo_insti': 0,
+            'administracion_grupo_usuario': false,
+            'fecha_hora_grupo_usuario': '',
             'imagen_usuario': '',
             'nombre_usuario': '',
-            'nombre_rol_proyecto': '',
+            'nombre_rol_usuario_grupo': '',
             'nombre_ciudad': '',
             'nombre_pais': '',
             'owner': false,
-            'ownerlist':false     
+            'ownerlist':false,
+            'url_entidad': '',
+            'statejoin': ''  
         },
 
         /**

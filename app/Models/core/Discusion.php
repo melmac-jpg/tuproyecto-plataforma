@@ -117,6 +117,8 @@ class Discusion extends Model
 		$object->contador_like = $post->contador_like;
 		$object->owner = Auth::user()->codigo_usuario == $post->codigo_usuario ? true : false;
 
+		$object->url_profile = $post->usuario->getProfileUrl();
+
 		$object->srcparams = TuProyecto::encryptSrcParams([$post->codigo_discucion, Recurso::getResource('discusion.gestion')]);
 		return $object;
    	}

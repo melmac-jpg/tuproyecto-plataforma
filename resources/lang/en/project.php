@@ -72,7 +72,7 @@ return array(
     'mail.create.group.view' => 'View Group',
     'mail.create.company.view' => 'View Company',
 
-    'mail.group.project.subject' => 'user: You have been invited :project',
+    'mail.group.project.subject' => 'You have been invited :entity',
     'mail.group.project.body' => 'You have been invited to be part of the project team',
     
     'group.success' => 'Invitation sent to :user (:mail) to be part of your venture. It officially be a member of your venture when you accept your invitation.',

@@ -86,7 +86,7 @@
 		<div class="mask-last-article">
 			<ul class="card-user-detail article-author-details">
 				<li>
-					<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>">
+					<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>">
 						<img class="author-image" src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>">
 					</a>
 				</li>
@@ -96,7 +96,7 @@
 							<strong class="text-lg dark-text"><%- nombre_usuario %></strong>
 						</li>
 						<li>
-							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nickname_usuario %>"><em><%- window.Misc.strToNickname(nickname_usuario) %></em></a>
+							<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nickname_usuario %>"><em><%- window.Misc.strToNickname(nickname_usuario) %></em></a>
 						</li>
 					</ul>
 				</li>
@@ -130,7 +130,7 @@
 			<div class="bottom-item-card">
 				<ul class="no-bullet">
 					<li>
-						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" ><em class="light-text"><%- nombre_usuario %></em></a>
+						<a href="<%= window.Misc.urlFull( url_profile ) %>" ><em class="light-text"><%- nombre_usuario %></em></a>
 					</li>
 				</ul>
 				<ul class="post-social-shared extend clearfix">
@@ -197,7 +197,7 @@
 					<div class="small-8 columns">
 						<ul class="card-user-detail article-author-details">
 							<li>
-								<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>">
+								<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>">
 									<img class="author-image" src="<%- imagen_usuario %>" alt="<%- nickname_usuario %>">
 								</a>
 							</li>
@@ -207,7 +207,7 @@
 										<strong class="text-lg dark-text"><%- nombre_usuario %></strong>
 									</li>
 									<li>
-										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- 'nickname_usuario' %>"><em><%= window.Misc.strToNickname(nickname_usuario) %></em></a>
+										<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- 'nickname_usuario' %>"><em><%= window.Misc.strToNickname(nickname_usuario) %></em></a>
 									</li>
 								</ul>
 							</li>
@@ -296,7 +296,7 @@
 				<div class="small-12 columns">
 					<ul class="post-user-card">
 						<li>
-							<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+							<a href="<%= window.Misc.urlFull( url_profile ) %>" class="post-avatar" title="<%- nombre_usuario %>">
 								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>">
 							</a>
 						</li>
@@ -304,7 +304,7 @@
 							<ul class="post-user-data">
 								<li>
 									<span>
-										<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+										<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 									</span>
 								</li>
 								<li>

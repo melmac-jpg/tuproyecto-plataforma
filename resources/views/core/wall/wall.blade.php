@@ -24,7 +24,7 @@
 
 				<div class="row">
 					<div class="large-7 columns">
-						{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-post-wall') ) !!}
+						{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-post-wall'] ) !!}
 
 
 							<div class="row collapse tool-sub-section">
@@ -177,14 +177,14 @@
 								</a>
 							</div> --}}
 
-							<div class="social-aside">
+							{{-- <div class="social-aside">
 								<div class="title-section">
 									<h6 class="inner-title-section">{{{ Auth::user()->institucion->twitter_institucion }}}</h6>
 								</div>
 								<div class="wrap-timeline-social">
 									<a class="twitter-timeline" href="{{{ Cookie::get('_inst_twitter', Config::get('tuproyecto.social_twitter')) }}}" data-widget-id="{{{ Auth::user()->institucion->widget_twitter }}}">{{{ Auth::user()->institucion->twitter_institucion }}}</a>
 								</div>
-							</div>
+							</div> --}}
 						</aside>
 					</div>
 				</div>

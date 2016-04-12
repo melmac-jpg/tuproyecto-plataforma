@@ -30,7 +30,8 @@ app || (app = {});
             'imagen_usuario': '',
             'nombre_usuario': '',
             'time_ago': null,
-            'srcparams': ''
+            'srcparams': '',
+            'url_profile': ''
         },
 
         /**

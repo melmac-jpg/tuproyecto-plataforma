@@ -60,7 +60,7 @@ app || (app = {});
 
             var data = window.Misc.formToJson( this.$formEdit );
             // if the value was not modified
-            if( window.Misc.trim(data['resumen_proyecto']) == window.Misc.trim(this.model.get('resumen_proyecto')) ){
+            if( window.Misc.trim(data['biografia_usuario']) == window.Misc.trim(this.model.get('biografia_usuario')) ){
                 this.close();
                 this.$editFieldTxt.blur();
 
@@ -105,7 +105,7 @@ app || (app = {});
         close: function () {
 
             this.$el.parents('.editable-item').removeClass('editing');
-            this.$editFieldTxt.val( this.model.get('resumen_proyecto') );
+            this.$editFieldTxt.val( this.model.get('biografia_usuario') );
         }
     });
 

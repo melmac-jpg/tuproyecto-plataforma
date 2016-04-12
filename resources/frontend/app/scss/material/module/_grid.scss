@@ -86,12 +86,38 @@ $breakpoint-grid-queries:
 						&, & + [class*="column"]:last-child {
 							float: none;
 						}
+
+						&.vtop {
+							vertical-align: top;
+						}
+						&.vcenter {
+							vertical-align: middle;
+						}
+						&.vbottom {
+							vertical-align: bottom;
+						}
 					}
 				}
 
 				// @for $i from 0 through $total-columns - 1 {
 				// 		// Selectors here
 			 //  }
+			}
+		}
+
+		&.valign-top {
+			> .columns, [class*="column"] + [class*="column"]:last-child {
+				vertical-align: top;
+			}
+		}
+		&.valign-center {
+			> .columns, [class*="column"] + [class*="column"]:last-child {
+				vertical-align: middle;
+			}
+		}
+		&.valign-bottom {
+			> .columns, [class*="column"] + [class*="column"]:last-child {
+				vertical-align: bottom;
 			}
 		}
 	}

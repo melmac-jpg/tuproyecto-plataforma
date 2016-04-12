@@ -62,12 +62,12 @@ class Foro extends Model {
     public static function getGlobalData()
     {
     	$categories = CategoriaForo::getCategories();
-    	$topCollaborators = RespuestaForo::getTopCollaborators();
+    	// $topCollaborators = RespuestaForo::getTopCollaborators();
     	$mostCommented = Foro::getMostCommentedPost();
 		$recentComments = RespuestaForo::getRecentComments();		
     	return array(
     			'categories' => $categories,
-    			'topCollaborators' => $topCollaborators,
+    			// 'topCollaborators' => $topCollaborators,
 				'mostCommented' => $mostCommented,
 				'recentComments' => $recentComments				
     		);
@@ -306,6 +306,8 @@ class Foro extends Model {
 		$object->nickname = $forum->usuario->nickname();
 		$object->contador_comentario = $forum->contador_comentario;
 		$object->contador_like = $forum->contador_like;
+
+		$object->url_profile = $forum->usuario->getProfileUrl();
 
 		$object->tags = $forum->tags()->get()->implode('texto_tag', ',');
 

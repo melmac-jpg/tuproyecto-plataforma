@@ -49,10 +49,10 @@ class Confirm
     {
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
             if ($this->auth->user()->codigo_estado == Estado::getState('confirm') || (empty($this->auth->user()->correo_electronico) && RegistroSesion::getConfirmEmail()) ) {
-                return redirect()->route('step.confirmar');
+                // return redirect()->route('step.confirmar');
             }
             if (session('_user_status') == Estado::getState('pending')) {
-                return redirect()->route('step.perfil', ['nickname' => $this->auth->user()->nickname_usuario]);
+                // return redirect()->route('step.perfil', ['nickname' => $this->auth->user()->nickname_usuario]);
             }
         }
         return $next($request);

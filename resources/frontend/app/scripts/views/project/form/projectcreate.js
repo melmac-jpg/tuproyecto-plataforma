@@ -21,7 +21,6 @@ app || (app = {});
         */
         initialize: function () {
             //Init Attributes
-            this.stageProjectModel = new app.CallStageProjectModel();
             this.$formCreate = this.$('#form-create-project');
             this.$modalCreateProject = $('#modal-create-project');            
 
@@ -44,7 +43,6 @@ app || (app = {});
         */
         render: function(){
             //Init Attributes
-            this.projectEditView = app.AppRouter.projectEditView;
             
             return this;
         },
@@ -166,17 +164,8 @@ app || (app = {});
                                 $formReset.find('.chosen-select')
                                           .trigger("chosen:updated");
 
-                                if($formReset.data('type')){
-                                    var data = { 'codigo_convocatoria': $formReset.data('call'), 'codigo_proyecto': re.codigo_proyecto }
-                                    
-                                    // overwrite model value id attribute and save
-                                    _this.stageProjectModel.set({'codigo_proyecto': re.codigo_proyecto},{'silent':true});
-                                    _this.stageProjectModel.save( data, {patch: true, wait:true} );
-
-                                }else{
-                                    _this.projectEditView.model.set(_this.model.toJSON(), {silent:true});
-                                    _this.projectEditView.render();
-                                }
+                                window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_entidad'), tab: 'basico'}) );
+                                
                             }else{
                                 window.Misc.showAlertBox( conf );
                             }

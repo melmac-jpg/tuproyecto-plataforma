@@ -21,7 +21,7 @@ app || (app = {});
             'click .get-preferences-user': 'onGetPreferences',
             'click .get-contacts-user': 'onGetContacts',
             'click .get-messages-user': 'onGetMessages',
-            // 'click .get-teams-user': 'onGetTeams',
+            'click .get-product-user': 'onGetProducts',
             // 'click .get-surveys-user': 'onGetSurveys',
             'click #change-photo-user': 'onChangeAvatar',
             'click #request-mentoring': 'onRequestMentoring'
@@ -65,7 +65,7 @@ app || (app = {});
             this.userDiscussionModel = new app.UserDiscussionModel();
             this.userNetworkList = new app.UserNetworkList();
             this.pendingFriendshipList = new app.UserNetworkList();
-            this.userDiscussionList = new app.UserDiscussionList();
+            this.marketPlaceList = new app.MarketPlaceList();
 
 
             this.configAvatar = {
@@ -128,6 +128,7 @@ app || (app = {});
             this.$wrapperUserNetwork = this.$('#contacts-users-friendship');
             this.$wrapperPendingFriendship = this.$('#pending-users-confirm');
             this.$wrapperUserMessage = this.$('#user-messages');
+            this.$wrapperProduct = this.$('#user-product');
 
             // overwrite model id attribute
             if( this.model.changed.codigo_usuario !== undefined ) {
@@ -224,17 +225,17 @@ app || (app = {});
                                 'userprofile': this.model.get('codigo_usuario')
                             }
                         });
-
-                        // instance of user messages view
-                        this.userDiscussionListView = new app.UserDiscussionListView({
-                            el: this.$wrapperUserMessage,
-                            collection: this.userDiscussionList,
-                            model: this.model,
-                            parameters: {
-                                'userDiscussion': this.parameters.dataFilter['user']
-                            }
-                        });
                     }
+                    this.userProductListView = new app.UserProductListView( {
+                        el: this.$wrapperProduct,
+                        collection: this.marketPlaceList,
+                        parameters: {
+                            dataFilter: {
+                                type: 'user',
+                                'srcparams-user': this.model.get('codigo_usuario')
+                            }
+                       }
+                    });
                 }
             }
 
@@ -331,6 +332,9 @@ app || (app = {});
                     },
                     'mensajes': function(){
                         _this.onGetMessages();
+                    },
+                    'productos': function(){
+                        _this.onGetProducts();
                     },
                     'default': function () {
                         _this.onGetWall();
@@ -548,6 +552,22 @@ app || (app = {});
             }
 
             this.parameters.tab = 'grupos';
+        },
+
+        /**
+        * Event to show user product
+        */
+        onGetProducts: function (e) {
+             // Render product list view
+            this.userProductListView.render();
+            this.userProductListView.trigger('getdata');
+          
+            // set route
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'productos'}), {trigger: false} );
+            }
+
+            this.parameters.tab = 'productos';
         },
 
         /**

@@ -126,6 +126,8 @@ class RespuestaForo extends Model {
 		$object->nickname = $comment->usuario->nickname();
 		$object->contador_like = $comment->contador_like;
 
+		$object->url_profile = $comment->usuario->getProfileUrl();
+
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$comment->codigo_respuesta_foro, Recurso::getResource('foro.comentario')]);
 		return $object;
@@ -146,9 +148,16 @@ class RespuestaForo extends Model {
 			throw new Exception("Foro not found");
 		}
 
-		$participants = Foro::select(DB::raw('DISTINCT(respuesta_foro.codigo_usuario) as codigo_usuario'), 'nombre_usuario', 'codigo_institucion', 'correo_electronico')
+		$participants = Foro::select(DB::raw('DISTINCT(respuesta_foro.codigo_usuario) as codigo_usuario'), 'nombre_usuario', 'usuario_institucion.codigo_institucion', 'correo_electronico')
 			->join('core.respuesta_foro', 'foro.codigo_foro', '=', 'respuesta_foro.codigo_foro')
    			->join('seguridad.usuario', 'seguridad.usuario.codigo_usuario', '=', 'respuesta_foro.codigo_usuario')
+
+   			->join('core.usuario_institucion', function($join) {
+	       		$join->on('usuario.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
+					->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+					->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+	      	})
+
    			->whereNotIn('respuesta_foro.codigo_usuario', [$answer->codigo_usuario,$forum->codigo_usuario])
    			->where('foro.codigo_foro', $answer->codigo_foro)
 			->get();
@@ -167,7 +176,7 @@ class RespuestaForo extends Model {
 		foreach ($participants as $partaker) {
 			$data['_to'] = $partaker->correo_electronico;
 			$data['_to_name'] = $partaker->nombre_usuario;
-			$data['_institution'] = $partaker->codigo_institucion;
+			$data['_institution'] = RegistroSesion::getInstitution();
 			// Send Mail Notification
 			SendEmail::notification($data);
 		}
@@ -177,7 +186,7 @@ class RespuestaForo extends Model {
 			$data['owner'] = true;
 			$data['_to'] = $forum->usuario->correo_electronico;
 			$data['_to_name'] = $forum->usuario->nombre_usuario;
-			$data['_institution'] = $forum->usuario->codigo_institucion;
+			$data['_institution'] = RegistroSesion::getInstitution();
 			SendEmail::notification($data);
 		}
 

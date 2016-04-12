@@ -42,4 +42,12 @@ class Fase extends Model {
         	return $query->get();
         });
     }
+
+    /**
+     * Defining Relations
+    */
+    public function usuario()
+    {
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
+    }
 }

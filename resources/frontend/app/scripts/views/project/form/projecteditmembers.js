@@ -19,7 +19,7 @@ app || (app = {});
             'blur #email': 'onValidateEmail'
         },
         parameters: {
-            codigo_proyecto: ''
+            codigo_usuario: ''
         },
 
         /**
@@ -75,7 +75,7 @@ app || (app = {});
             e.preventDefault();
 
             var data = window.Misc.formToJson( this.$formEdit );
-            data.codigo_proyecto = this.parameters['codigo_proyecto'];
+            data.codigo_usuario = this.parameters['codigo_usuario'];
 
             this.collection.create(data, {patch:true, wait:true});
             this.$formEdit.find(':submit').addClass('disabled');
@@ -93,10 +93,10 @@ app || (app = {});
 
             var view = new app.ProjectMembersItemView( {
                 model: projectTeamModel,
-                parameters: { codigo_proyecto: this.parameters['codigo_proyecto'] }
+                parameters: { codigo_usuario: this.parameters['codigo_usuario'] }
             } );
 
-        	if( projectTeamModel.isNew() ){
+        	if( projectTeamModel.isNew() && projectTeamModel.id  !== null){
                 this.$wrapperData.append( '' ); 
             }else{
                 this.$wrapperData.append( view.render().el ); 

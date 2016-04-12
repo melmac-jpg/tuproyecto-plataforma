@@ -17,7 +17,7 @@ app || (app = {});
             'click .remove-interest': 'onRemove'
         },
         parameters: {
-            codigo_proyecto: ''
+            codigo_usuario: ''
         },
 
         /**
@@ -70,7 +70,7 @@ app || (app = {});
             this.model.destroy({
                 'processData': true,
                 wait: true,
-                data: { '_token': $('meta[name="csrf-token"]').attr('content'), codigo_proyecto: this.parameters['codigo_proyecto'] }
+                data: { '_token': $('meta[name="csrf-token"]').attr('content'), codigo_usuario: this.parameters['codigo_usuario'] }
             });
         },
 

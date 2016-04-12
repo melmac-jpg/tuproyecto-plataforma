@@ -26,7 +26,8 @@ app || (app = {});
             'comentarios_usuario': 0,
             'imagen_usuario': '',
             'contador_like': 0,
-            'srcparams': ''
+            'srcparams': '',
+            'url_profile': ''
         },
 
         /**

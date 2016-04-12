@@ -34,14 +34,12 @@ app || (app = {});
             'nombre_tipo_pago': '',
             'nombre_tipo_envio': '',
             'unidad_producto': 0,
-            'url_proyecto': '',
-            'nombre_proyecto': '',
-            'imagen_proyecto': '',
             'imagen_producto': '',
             'url_producto': 0,
             'nombre_producto': '',
             'resumen_producto': '',
-            'evaluation_purchase': false
+            'evaluation_purchase': false,
+            'url_profile': ''
         }
     });
 

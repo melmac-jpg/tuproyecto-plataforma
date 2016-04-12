@@ -22,7 +22,6 @@ app || (app = {});
         initialize: function () {
 
             //Init Attributes
-            this.stageProjectModel = new app.CallStageProjectModel();
             this.$formCreate = this.$('#form-create-company');
             this.$modalCreateCompany = $('#modal-create-company');
 
@@ -45,8 +44,7 @@ app || (app = {});
         */
         render: function(){
             // Init Attributes
-            this.companyEditView = app.AppRouter.companyEditView;
-            
+
             return this;
         },
 
@@ -168,18 +166,8 @@ app || (app = {});
                                 $formReset.find('.chosen-select')
                                           .trigger("chosen:updated");
                                 
-                                if($formReset.data('type')){
-                                    var data = { 'codigo_convocatoria': $formReset.data('call'), 'codigo_proyecto': re.codigo_proyecto }
-
-                                    // overwrite model value id attribute and save
-                                    _this.stageProjectModel.set({'codigo_proyecto': re.codigo_proyecto},{'silent':true});
-                                    _this.stageProjectModel.save( data, {patch: true, wait:true} );
-
-                                    // window.location.reload();
-                                }else{
-                                    _this.companyEditView.model.set(_this.model.toJSON(), {silent:true});
-                                    _this.companyEditView.render();
-                                }          
+                                window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_entidad'), tab: 'basico'}) );
+                                          
                             }else{
                                 window.Misc.showAlertBox( conf );
                             }

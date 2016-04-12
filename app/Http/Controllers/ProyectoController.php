@@ -6,9 +6,9 @@ use App\Http\Controllers\Controller;
 
 use Request, Response, View, Auth, Input, App, DB, Log, Lang, URL;
 
-use TuProyecto, SendEmail;
+use TuProyecto, SendEmail, Config;
 
-use App\Proyecto, App\ModeloNegocio, App\Estado, App\ProyectoInstitucion, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagProyecto;
+use App\Proyecto, App\ModeloNegocio, App\Estado, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagUsuario, App\Entidad, App\Usuario, App\UsuarioInstitucion, App\Rol, App\DatoEntidad, App\Grupo;
 
 class ProyectoController extends Controller {
 
@@ -29,7 +29,7 @@ class ProyectoController extends Controller {
 	public function index()
 	{
 		if(Request::ajax()){
-			return Response::json(Proyecto::getProjects());
+			return Response::json(Entidad::getEntitys());
 		}
 		return View::make('core/project/main');
 	}
@@ -56,56 +56,76 @@ class ProyectoController extends Controller {
 	{
 		if (Request::ajax()) {
 			$data = Input::all();
-			$proyecto = new Proyecto;
-			if ($proyecto->isValid($data)) {
+			$entity = new Entidad;
+			if ($entity->isValid($data)) {
 
 		   		// Validate unique url
-				$seo_url = TuProyecto::seoUrl(Input::get('nombre_proyecto'));
-				$objProject = Proyecto::getProjectUrl($seo_url);
-				if($objProject instanceof Proyecto) {
-					$project_url = URL::route('proyecto.proyecto', array('project' => $objProject->url_proyecto));
+				$seo_url = TuProyecto::seoUrl(Input::get('nombre_usuario'));
+				$objEntity = Entidad::getEntityUrl($seo_url);
+				if($objEntity instanceof Entidad) {
+					$project_url = URL::route('proyecto.proyecto', array('project' => $objEntity->url_entidad));
 					return Response::json(array('success' => false, 'errors' => Lang::get('project.error.title', array('url' => $project_url))));
 				}
 
 				DB::beginTransaction();
 	        	try {
-					// Proyecto
-					$proyecto->fill($data);
-					$proyecto->codigo_estado = Estado::getState('active');
-		   			$proyecto->codigo_usuario = Auth::user()->codigo_usuario;
-		   			$proyecto->fecha_creacion_proyecto = date('Y-m-d');
-		   			$proyecto->hora_creacion_proyecto = date('H:i:s');
-		   			$proyecto->url_proyecto = $seo_url;
-		   			if(Input::has('entidad_apoyo_emprendimiento')) {
-		   				$proyecto->entidad_apoyo_emprendimiento = true;
-		   			}
-		   			$proyecto->save();
 
-		   			//Project Institution
-		   			$projectInstitution = new ProyectoInstitucion;
-		            $projectInstitution->codigo_proyecto = $proyecto->codigo_proyecto;
-		            $projectInstitution->codigo_institucion = RegistroSesion::getInstitution();
-					$projectInstitution->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('public');
-					$projectInstitution->codigo_estado = Estado::getState('active');
+	        		//User
+	        		$user = new Usuario;
+	        		$user->codigo_estado = Estado::getState('active');
+	        		$user->nombre_usuario = Input::get('nombre_usuario');
+	        		$user->biografia_usuario = Input::get('biografia_usuario');
+	        		$user->tipo_usuario = Usuario::typeUser('entity');
+	        		$user->imagen_usuario = Config::get('tuproyecto.no_image');
+	        		$user->nickname_usuario = strtolower(substr(uniqid(), 0, 15));
+	        		if(Input::has('identificacion_usuario') && Input::get('identificacion_usuario')!=0){
+	        			$user->identificacion_usuario = Input::get('identificacion_usuario');
+	        		}
+		   			$user->save();
+
+		   			//user Institution
+		   			$userInstitution = new UsuarioInstitucion;
+		            $userInstitution->codigo_usuario = $user->codigo_usuario;
+		            $userInstitution->codigo_institucion = RegistroSesion::getInstitution();
+					$userInstitution->codigo_estado = Estado::getState('active');
+					$userInstitution->fecha_registro_usuario = date('Y-m-d');
+		   			$userInstitution->hora_registro_usuario = date('H:i:s');
+					$userInstitution->codigo_rol = Rol::getRole('user');
+
+		   			$userInstitution->save();
+
+					// Entity
+					$entity->fill($data);
+		   			$entity->codigo_usuario = $user->codigo_usuario;
+		   			$entity->seg_codigo_usuario = Auth::user()->codigo_usuario;
+		   			$entity->url_entidad = $seo_url;
+		   			if(Input::has('codigo_categoria_clase_espacio') && Input::get('codigo_categoria_clase_espacio')!=0){
+	        			$entity->codigo_categoria_clase_espacio = Input::get('codigo_categoria_clase_espacio');
+	        		}
+
+	        		if(Input::has('entidad_apoyo_emprendimiento')){
+	        			$entity->entidad_apoyo_emprendimiento = Input::get('entidad_apoyo_emprendimiento');
+	        		}
+
+		   			$entity->save();
+
+		   			//Data Entity
+		   			$dataEntity = new DatoEntidad;
+		            $dataEntity->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
+					$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('public');
+					$dataEntity->codigo_estado = Estado::getState('active');
 
 					// Mail notification
 				    $data = [];
 
-		   			switch ($proyecto->codigo_clase_emprendimiento) {
+		   			switch ($entity->codigo_clase_emprendimiento) {
 					    case ClaseEmprendimiento::getClass('idea'):
 					    	$data['_subject'] = Lang::get('project.mail.create.idea.subject');
 					    	$data['_template'] = 'emails.project.createidea';
 					        break;
 
 					    case ClaseEmprendimiento::getClass('entrepreneurship'):
-				            $projectInstitution->codigo_etapa_proyecto = Input::get('codigo_etapa_proyecto');
-				   			//Group Project
-				   			$projectGroup = new GrupoProyecto;
-				            $projectGroup->codigo_usuario =  Auth::user()->codigo_usuario;
-				            $projectGroup->codigo_proyecto = $proyecto->codigo_proyecto;
-				            $projectGroup->codigo_estado = Estado::getState('active');
-				         	$projectGroup->save();
-
+				            $dataEntity->codigo_etapa_proyecto = Input::get('codigo_etapa_proyecto');
 					    	$data['_subject'] = Lang::get('project.mail.create.subject');
 					    	$data['_template'] = 'emails.project.create';
 
@@ -117,31 +137,31 @@ class ProyectoController extends Controller {
 					        break;
 
 					    case ClaseEmprendimiento::getClass('company'):
-							$projectInstitution->codigo_etapa_proyecto = Input::get('codigo_etapa_proyecto');
+							$dataEntity->codigo_etapa_proyecto = Input::get('codigo_etapa_proyecto');
 							$data['_subject'] = Lang::get('project.mail.create.company.subject');
 							$data['_template'] = 'emails.project.createcompany';
 
 					        break;
 					}
 
-					$projectInstitution->save();
-
-		   			// Prepare response
-		   			$response = Proyecto::buildProject($proyecto);
-					$response->success = true;
+					$dataEntity->save();
 
 					// Data Template
-				    $data['nombre_proyecto'] = $proyecto->nombre_proyecto;
-				    $data['url_proyecto'] = URL::route('proyecto.proyecto', array('proyecto' => $proyecto->url_proyecto), false);
+				    $data['nombre_proyecto'] = $entity->usuario->nombre_usuario;
+				    $data['url_proyecto'] = URL::route('proyecto.proyecto', array('proyecto' => $entity->url_entidad), false);
 
-				    $data['_url_user_action'] = URL::route('usuario.nickname', array('nickname' => $proyecto ->usuario->nickname_usuario), false);
-				    $data['_name_user_action'] = $proyecto->usuario->nombre_usuario;
+				    $data['_url_user_action'] = URL::route('usuario.nickname', array('nickname' => $entity ->usuario->nickname_usuario), false);
+				    $data['_name_user_action'] = $entity->usuario->nombre_usuario;
 
-				    $data['_to'] = $proyecto->usuario->correo_electronico;
-				    $data['_to_name'] = $proyecto->usuario->nombre_usuario;
-				    $data['_institution'] = $proyecto->usuario->codigo_institucion;
+				    $data['_to'] = Auth::user()->correo_electronico;
+				    $data['_to_name'] = Auth::user()->nombre_usuario;
+				    $data['_institution'] = RegistroSesion::getInstitution();
 
 				    SendEmail::notification($data);
+
+		   			// Prepare response
+                    $response = Entidad::buildEntity(Entidad::getEntityUrl($entity->url_entidad));
+					$response->success = true;
 
 					// Commit Transaction
 					DB::commit();
@@ -153,7 +173,7 @@ class ProyectoController extends Controller {
 					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 				}
 			}
-			return Response::json(array('success' => false, 'errors' => $proyecto->errors));
+			return Response::json(array('success' => false, 'errors' => $entity->errors));
 		}
     	App::abort(404);
 	}
@@ -168,12 +188,12 @@ class ProyectoController extends Controller {
 	public function show($url)
 	{
 		if (Request::ajax()) {
-			$question = Proyecto::getProjectUrl($url);
+			$question = Entidad::getEntityUrl($url);
 
-			if(!$question instanceof Proyecto) {
+			if(!$question instanceof Entidad) {
 	            App::abort(404);
 			}
-			return Response::json(Proyecto::buildProject($question));
+			return Response::json(Entidad::buildEntity($question));
 		}
 		App::abort(404);
 	}
@@ -202,46 +222,47 @@ class ProyectoController extends Controller {
 		if(Request::ajax()) {
 
 			// Decrypt src-params
-            list($codigo_proyecto) = TuProyecto::decryptSrcParams($id);
-            if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
+            list($codigo_entidad) = TuProyecto::decryptSrcParams($id);
+            if(!$codigo_entidad || !is_numeric($codigo_entidad)) {
                 App::abort(403);
             }
-
-            $dataproject = Proyecto::find($codigo_proyecto);
-			if(!$dataproject instanceof Proyecto) {
+            $dataentity = Entidad::find($codigo_entidad);
+			if(!$dataentity instanceof Entidad) {
 	            App::abort(404);
 			}
 
-			$project = Proyecto::getProjectUrl($dataproject->url_proyecto);
-			if(!$project instanceof Proyecto) {
+			$datauser = Usuario::find($dataentity->codigo_usuario);
+			if(!$datauser instanceof Usuario) {
 	            App::abort(404);
 			}
 
-			// Validate users update proyect
-			if(in_array(Auth::user()->codigo_usuario, $project->getAllowedUsers())) {
+			$entity = Entidad::getEntityUrl($dataentity->url_entidad);
+			if(!$entity instanceof Entidad) {
+	            App::abort(404);
+			}
+
+
+			// Validate users update entity
+			if(in_array(Auth::user()->codigo_usuario, $entity->getAllowedUsers())) {
 				$data = Input::all();
 
 				DB::beginTransaction();
 	        	try{
-	        		$project->fill($data);
+	        		
+	        		$entity->fill($data);
+	        		$datauser->fill($data);
 
-					if(Input::has('url_edit_proyecto') && Input::get('url_edit_proyecto') != $project->url_proyecto){
-				   		// Validate unique url
-						$objProject = Proyecto::getProjectUrl(Input::get('url_edit_proyecto'));
-						if($objProject instanceof Proyecto) {
-							$project_url = URL::route('proyecto.proyecto', array('project' => $objProject->url_proyecto));
-							DB::rollback();
-							return Response::json(array('success' => false, 'errors' => Lang::get('project.error.title', array('url' => $project_url))));
-						}
-						$project->url_proyecto = Input::get('url_edit_proyecto');
-					}
-					if (Input::has('nombre_proyecto')) {
-						$project->nombre_proyecto = Input::get('nombre_proyecto');
+					if (Input::has('nombre_usuario')) {
+						$datauser->nombre_usuario = Input::get('nombre_usuario');
 					}
 
-					//Project Institution
-		   			$projectInstitution = ProyectoInstitucion::where('codigo_proyecto',$project ->codigo_proyecto)->where('codigo_estado', Estado::getState('active'))->first();
-		   			if($projectInstitution instanceof ProyectoInstitucion) {
+					// user Institution
+					$userIntitution = UsuarioInstitucion::where('codigo_usuario',$entity->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_estado', Estado::getState('active'))->first();
+
+					//data Entity
+		   			$entityData = DatoEntidad::where('codigo_usuario_institucion',$userIntitution->codigo_usuario_institucion)->where('codigo_estado', Estado::getState('active'))->first();
+
+		   			if($entityData instanceof DatoEntidad) {
 
 		   				$data = [];
 		   				if(Input::has('codigo_categoria_proyecto') && Input::get('codigo_categoria_proyecto')!=0){
@@ -256,38 +277,39 @@ class ProyectoController extends Controller {
 
 			         	// Set data
 			         	if(is_array($data) && count($data)) {
-							ProyectoInstitucion::where('codigo_proyecto', '=', $project->codigo_proyecto)->where('codigo_estado', '=', Estado::getState('active'))
+							DatoEntidad::where('codigo_dato_entidad', '=', $entityData->codigo_dato_entidad)->where('codigo_estado', '=', Estado::getState('active'))
 							->update($data);
 						}
 					}
 
-					$project->save();
+					$entity->save();
+					$datauser->save();
 
-					// Tags project
+					// Tags user
 			   		if(Input::get('update_tags')){
-			   			$inputTags = explode(',', Input::get('tags_proyecto'));
-						$tags = $project->tags()->get();
+			   			$inputTags = explode(',', Input::get('tags_usuario'));
+						$tags = $datauser->tags()->get();
 						foreach ($tags as $tag) {
 							if(!in_array($tag->texto_tag, $inputTags)) {
-								$project->tags()->detach($tag);
+								$datauser->tags()->detach($tag);
 							}
 						}
 		   			}
 
-					if(Input::has('tags_proyecto') && is_array($inputTags) && count($inputTags) > 0) {
+					if(Input::has('tags_usuario') && is_array($inputTags) && count($inputTags) > 0) {
 				   		foreach($inputTags as $item) {
 							if(!$tags->contains('texto_tag', $item)){
 		   			  			$tag = Tag::firstOrCreate(['texto_tag' => $item]);
 								if(!$tag instanceof Tag) {
 									throw new Exception('tag not found');
 								}
-								$project->tags()->attach($tag);
+								$datauser->tags()->attach($tag);
 							}
 					   	}
 					}
 
 					// Prepare response
-					$response = Proyecto::buildProject(Proyecto::getProjectUrl($project->url_proyecto));
+					$response = Entidad::buildEntity(Entidad::getEntityUrl($entity->url_entidad));
 					$response->success = true;
 
 					DB::commit();
@@ -315,37 +337,37 @@ class ProyectoController extends Controller {
 	public function destroy($id)
 	{
 		if (Request::ajax()) {
-			$project = Proyecto::find($id);
-			if(!$project instanceof Proyecto) {
+
+			// Decrypt src-params
+            list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
+            if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+                App::abort(403);
+            }
+			$user = Usuario::find($codigo_usuario);
+			if(!$user instanceof Usuario) {
 	            App::abort(404);
 			}
 
-			$projectInstitution = ProyectoInstitucion::getProjectInstitution($project->codigo_proyecto, RegistroSesion::getInstitution());
+			$userInstitution = UsuarioInstitucion::where('codigo_usuario',$user->codigo_usuario)->where('codigo_institucion',RegistroSesion::getInstitution())->first();
 
-			if(!$projectInstitution instanceof ProyectoInstitucion) {
+			if(!$userInstitution instanceof UsuarioInstitucion) {
 				App::abort(404);
 			}
 
-			// Validate users update proyect
-			if(in_array(Auth::user()->codigo_usuario, $project->getAllowedUsers())) {
-				DB::beginTransaction();
-				try {
-					// Set removed state
-					$project->codigo_estado = Estado::getState('removed');
-					$project->save();
+			DB::beginTransaction();
+			try {
+				
+				// Set removed state
+				UsuarioInstitucion::where('codigo_usuario', '=', $userInstitution->codigo_usuario)->where('codigo_institucion', '=', $userInstitution->codigo_institucion)
+					->update(array('codigo_estado' => Estado::getState('removed')));
 
-					ProyectoInstitucion::where('codigo_proyecto', '=', $projectInstitution->codigo_proyecto)->where('codigo_institucion', '=', $projectInstitution->codigo_institucion)
-						->update(array('codigo_estado' => Estado::getState('removed')));
-
-					DB::commit();
-					return Response::json(array('success' => true));
-				}catch(\Exception $e){
-					DB::rollback();
-					Log::error($e->getMessage());
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
-				}
+				DB::commit();
+				return Response::json(array('success' => true));
+			}catch(\Exception $e){
+				DB::rollback();
+				Log::error($e->getMessage());
+				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 			}
-			App::abort(403);
 		}
     	App::abort(404);
 	}
@@ -357,18 +379,18 @@ class ProyectoController extends Controller {
 	* @param  String  $project
 	* @return Response
 	*/
-	public function showUrl($project, $tab = null)
+	public function showUrl($entity, $tab = null)
 	{
-		$project = Proyecto::getProjectUrl($project);
-		if(!$project instanceof Proyecto) {
+		$entity = Entidad::getEntityUrl($entity);
+		if(!$entity instanceof Entidad) {
             App::abort(404);
 		}
 
 		if (Request::ajax()) {
-			return Response::json(Proyecto::buildProject($project));
+			return Response::json(Entidad::buildEntity($entity));
 		}
 		$data = [];
-		$data['project'] = $project;
+		$data['entity'] = $entity;
 		return View::make('core/project/main', $data);
 	}
 }

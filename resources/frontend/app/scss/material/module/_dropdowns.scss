@@ -333,6 +333,21 @@
 		}
 	}
 
+	&.items-wrap {
+		> li {
+			a {
+				white-space: normal;
+			}
+		}
+	}
+	&.items-nowrap {
+		> li {
+			a {
+				white-space: nowrap;
+			}
+		}
+	}
+
   // You can also put custom content in these dropdowns
   &.content { @include dropdown-container(content, $triangle:false); }
 
@@ -354,6 +369,7 @@
 // styles for action on dropdown
 .action-state-drop {
 	text-decoration: none;
+	color: $charcoal;
 
 	&:hover {
 		text-decoration: none;
@@ -364,8 +380,8 @@
 	}
 
 	.icon-drop {
-		color: $charcoal;
-		vertical-align: middle;
+		color: inherit;
+		vertical-align: top;
 
 		&.icon-left {
 			margin-right: rem-calc(2);
@@ -376,6 +392,6 @@
 	}
 
 	> span {
-		color: $charcoal;
+		color: inherit;
 	}
 }
