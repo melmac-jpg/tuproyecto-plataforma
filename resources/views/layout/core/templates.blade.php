@@ -959,7 +959,7 @@
 				<span><%- nombre_privacidad_contenido %></span>
 				<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
 			</a>
-			<ul id="drop-opts-privacy-<%- url_entidad %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+			<ul id="drop-opts-privacy-<%- url_entidad %>" data-dropdown-content class="friendship-dropdown items-wrap small radius" aria-hidden="true">
 				@foreach( App\PrivacidadContenido::getPrivacyContent() as $privacy)
 					<li class="<%- codigo_privacidad_contenido == '{{ $privacy->codigo_privacidad_contenido }}' ? 'active' : '' %>" >
 						<a href="#" class="edit-privacy" id="{{ $privacy->codigo_privacidad_contenido}}" title="{{ $privacy->nombre_privacidad_contenido }}">
