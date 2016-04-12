@@ -17,7 +17,7 @@
 				li {
 					list-style: none;
 					font-size: rem-calc(14);
-					color: $aluminum;
+					color: $iron;
 					font-weight: 100;
 					padding-bottom: rem-calc(10);
 					padding-top: 0;
@@ -30,7 +30,7 @@
 					}
 					a {
 						font-weight: 100;
-						color: $aluminum;
+						color: $iron;
 						&:hover {
 							color: $white;
 						}
@@ -48,16 +48,16 @@
 					font-weight: 200;
 					display: inline;
 					&:after {
-						color: $jumbo;
+						color: $iron;
 						content:" • ";
 					}
 					&:last-child:after {
 							content:none;
 						}
 					a {
-						color: $jumbo;
+						color: $iron;
 						&:hover {
-						 color:$smoke;
+						 color:$white;
 						}
 					}
 				}
@@ -76,9 +76,9 @@
 			height: auto;
 			max-width: rem-calc(240);
 			max-height: rem-calc(100);
-			margin: {
-				top: rem-calc(10);
-				right: rem-calc(25);
+
+			@media #{$mobile-only}, #{$small-only} {
+				margin: rem-calc(15 0);
 			}
 		}
 		.inst-copyright {
@@ -86,29 +86,27 @@
 			font-weight: 200;
 			color: $aluminum;
 
-			@media #{$small-only} {
-				display: block;
-				width: 100%;
-				text-align: center;
+			@media #{$mobile-only}, #{$small-only} {
+				display: inline-block;
 				margin: {
-					top: rem-calc(25);
+					bottom: rem-calc(10);
 				}
 			}
 		}
-		ul.list-social-footer{
-			@include redefine-padding-gb( rem-calc(0 8 5));
+		ul.list-social-footer {			
+			@include redefine-padding-gb( rem-calc(0 20 0) );
+			display: inline-block;
+
+			@media #{$mobile-only}, #{$small-only} {
+				margin-top: rem-calc(10);
+			}
+
 			> li{
 				a{
 					@include opacity(.4);
 					&:hover{
 						@include opacity(1);
 					}
-				}
-			}
-
-			@media #{$small-only} {
-				margin: {
-					top: rem-calc(25);
 				}
 			}
 		}

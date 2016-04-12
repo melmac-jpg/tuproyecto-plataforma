@@ -209,35 +209,35 @@
 
 			{{-- social and copyright footer --}}
 			<div class="copyright-social-footer">			
-				<div class="row">
-					<div class="small-12 tablet-6 medium-6 columns mobile-text-center tablet-text-left">
-						{!! HTML::image((isset($parameters['imagen_footer']) ? $parameters['imagen_footer'] : Config::get('tuproyecto.logo')), 'Logo', array('id' => 'logo-bottom-inst')) !!}
+				<div class="row valign-middle">
+					<div class="mobile-12 tablet-4 columns mobile-text-center tablet-text-left">
 						<span class="inst-copyright">Todo el contenido &copy; {{ $institution->nombre_institucion }} {{ date('Y') }}</span>
 					</div>
-					<div class="small-12 tablet-6 medium-6 columns text-center">
-						<div class="row">
 
-							<div class="mobile-6 mobile-centered small-5 tablet-uncentered medium-4 medium-offset-8 tablet-7 tablet-offset-5 columns">
-								<ul class="mobile-block-grid-3 list-social-footer mobile-text-center tablet-text-right">
-									<li>
-										<a href="{{{ Cookie::get('_inst_facebook', Config::get('tuproyecto.social_facebook')) }}}" target="_blank" class="icon-circle medium icon-24 gray-dark">
-											<i class="mdi mdi-facebook"></i>
-										</a>
-									</li>
-									<li>
-										<a href="{{{ Cookie::get('_inst_twitter', Config::get('tuproyecto.social_twitter')) }}}" target="_blank" class="icon-circle medium icon-24 gray-dark">
-											<i class="mdi mdi-twitter"></i>
-										</a>
-									</li>
-									<li>
-										<a href="{{{ Cookie::get('_inst_youtube', Config::get('tuproyecto.social_youtube')) }}}" target="_blank" class="icon-circle medium icon-24 gray-dark">
-											<i class="mdi mdi-youtube-play"></i>
-										</a>
-									</li>
-								</ul>
-							</div>
-						</div>
+					<div class="mobile-12 tablet-4 columns text-center">
+						{!! HTML::image((isset($parameters['imagen_footer']) ? $parameters['imagen_footer'] : Config::get('tuproyecto.logo')), 'Logo', array('id' => 'logo-bottom-inst')) !!}
 					</div>
+
+					<div class="mobile-12 tablet-4 columns mobile-text-center tablet-text-right">
+						<ul class="mobile-block-grid-3 list-footer-social list-social-footer mobile-text-center tablet-text-right">
+							<li>
+								<a href="{{{ Cookie::get('_inst_facebook', Config::get('tuproyecto.social_facebook')) }}}" target="_blank" class="icon-circle medium icon-24 gray-dark">
+									<i class="mdi mdi-facebook"></i>
+								</a>
+							</li>
+							<li>
+								<a href="{{{ Cookie::get('_inst_twitter', Config::get('tuproyecto.social_twitter')) }}}" target="_blank" class="icon-circle medium icon-24 gray-dark">
+									<i class="mdi mdi-twitter"></i>
+								</a>
+							</li>
+							<li>
+								<a href="{{{ Cookie::get('_inst_youtube', Config::get('tuproyecto.social_youtube')) }}}" target="_blank" class="icon-circle medium icon-24 gray-dark">
+									<i class="mdi mdi-youtube-play"></i>
+								</a>
+							</li>
+						</ul>
+					</div>
+
 				</div>
 			</div>
 		</footer>
