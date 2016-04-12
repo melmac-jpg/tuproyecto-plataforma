@@ -490,7 +490,13 @@
 	{{-- Info summary project template --}}
 	<script type="text/template" id="info-summary-project-tpl">
 		<div class="content-summary-project field-for-edit edit-field clearfix" data-edit-template="summary">
-			<p class="text-summary-project block-text-medium clean-bottom project-top-info-item"><%- biografia_usuario %></p>
+			<p class="text-summary-project block-text-medium clean-bottom project-top-info-item">
+				<% if(biografia_usuario.length) { %>
+					<%- biografia_usuario %>
+				<% }else { %>
+					<span class="edit-no-result text-dmd">Ingresa un resumen</span>
+				<% } %>
+			</p>
 			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 		</div>
 		<div class="field-editing">
@@ -524,11 +530,13 @@
 						<li><span class="tag-item"><%- tag %></span></li>
 					<% }) %>
 				</ul>
+			<% }else { %>
+				<span class="edit-no-result project-top-info-item text-dmd">Selecciona los tags</span>
 			<% } %>
 			<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
 		</div>
 		<div class="field-editing content-form-editing">
-			{{-- Render template edit form--}}
+			{{-- Render template edit form --}}
 		</div>
 	</script>
 

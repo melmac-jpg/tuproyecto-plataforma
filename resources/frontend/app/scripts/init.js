@@ -622,8 +622,14 @@ var app = app || {};
                     var $el = $(el),
                         settings = {};
 
+                    // set limit scroll
                     if( $el.is('[data-limitscroll]') ){
                         settings['bottomSpacing'] = $el.data('limitscroll');
+                    }
+
+                    // default parent
+                    if( !config[selector]['getWidthFrom'] || config[selector]['getWidthFrom'].length <= 0 ){
+                        settings['getWidthFrom'] = $el.parent();
                     }
 
                     settings = $.extend({}, config[selector], settings);
@@ -1305,18 +1311,17 @@ var app = app || {};
                 var $dropdown = $(this),
                     gutterTop = $dropdown.css('margin-top'),
                     gutterLeft = $dropdown.css('margin-left'),
-                    offsetTop = $dropdown.css('top'),
-                    offsetLeft = $dropdown.css('left'),
+                    offsetTop = $dropdown.offset().top,
+                    offsetLeft = $dropdown.offset().left,
                     targetEl = Foundation.libs.dropdown.S(this).data('target'),
                     posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',
                     posAtVertical = $dropdown.hasClass('drop-right') ? 'top' : 'bottom';
-
 
                 // redefine dropdown arrow
                 if( !$dropdown.hasClass('drop-right') && !$dropdown.hasClass('drop-left') ){
 
                     // change arrow direction
-                    if( parseFloat(offsetTop) < 0 ) {
+                    if( offsetTop < $(targetEl).offset().top ) {
                         $dropdown.removeClass('drop-left drop-right drop-bottom')
                                  .addClass('drop-top');
                     }else {
@@ -1325,7 +1330,7 @@ var app = app || {};
                     }
                 }else {
                     // change arrow direction
-                    if( parseFloat(offsetLeft) < 0 ) {
+                    if( offsetLeft < $(targetEl).offset().left ) {
                         $dropdown.removeClass('drop-top drop-right drop-bottom')
                                  .addClass('drop-left');
                     }else {
@@ -1336,12 +1341,7 @@ var app = app || {};
 
                 // set new position of the dropdown
                 $dropdown.position({
-                    of: targetEl || $dropdown.parents().filter(function (indx, el) {
-                        var $parent = $(this),
-                            typePos = $parent.css('position');
-
-                        return typePos == 'relative' || typePos == 'absolute';
-                    }),
+                    of: targetEl || $dropdown.offsetParent(),
                     my: 'left+'+ gutterLeft +' top+'+ gutterTop,
                     at: posAtHorizontal +' '+ posAtVertical,
                     collision: 'flip'

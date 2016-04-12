@@ -333,6 +333,26 @@
 		}
 	}
 
+	&.items-checked {
+		> li {
+			&.active {
+				a {
+					position: relative;
+
+					&:before {
+						content: mdi('check');
+						position: absolute;
+						top: rem-calc(12);
+						left: 4px;
+						font-size: rem-calc(14);
+						color: $jumbo;
+						@extend %font-mdi;
+					}
+				}
+			}
+		}
+	}
+
 	&.items-wrap {
 		> li {
 			a {

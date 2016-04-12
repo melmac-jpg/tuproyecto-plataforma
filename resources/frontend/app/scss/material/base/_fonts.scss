@@ -372,6 +372,12 @@
 		font-size: rem-calc($text-medium);
 	}
 }
+.text-dmd {
+	font-size: $paragraph-font-size !important;
+	* {
+		font-size: $paragraph-font-size;
+	}
+}
 .text-lg {
 	font-size: rem-calc($text-large) !important;
 	* {

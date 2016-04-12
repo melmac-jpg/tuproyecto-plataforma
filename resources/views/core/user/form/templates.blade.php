@@ -35,7 +35,7 @@
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-location') ) !!}
 
-		
+
 		<div class="row">
 			<div class="columns small-12">
 				<input type="text" name="nickname_usuario" value="<%- nickname_usuario %>" placeholder="Nickname" required>
@@ -71,11 +71,11 @@
 <script type="text/template" id="edit-user-biography-form-tpl">
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-biography') ) !!}
-		<div class="row col-equal-height">
-			<div class="small-11 columns">
+		<div class="row col-equal-height valign-bottom">
+			<div class="small-9 tablet-10 columns">
 				<textarea name="biografia_usuario" rows="3" class="edit-field-text" required data-abide-validator="maxLength" data-maxlen="235" ><%- biografia_usuario %></textarea>
 			</div>
-			<div class="small-1 columns">
+			<div class="small-3 tablet-2 columns">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
@@ -249,11 +249,11 @@
 <script type="text/template" id="edit-user-experience-form-tpl">
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-experience') ) !!}
-		<div class="row col-equal-height">
-			<div class="small-11 columns">
+		<div class="row col-equal-height valign-bottom">
+			<div class="small-9 tablet-10 columns">
 				<textarea name="experiencia_usuario" rows="3" class="edit-field-text" required><%- experiencia_usuario %></textarea>
 			</div>
-			<div class="small-1 columns">
+			<div class="small-3 tablet-2 columns">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
