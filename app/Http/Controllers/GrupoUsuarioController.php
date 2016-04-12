@@ -91,7 +91,6 @@ class GrupoUsuarioController extends Controller {
 			        $data['invitation'] = Input::has('mensaje_invitacion') ? Input::get('mensaje_invitacion'): '';
 
 				    $data['_to'] = Input::get('email');
-				    $data['_institution'] = RegistroSesion::getInstitution();
 
 				    $data['rol'] = $rol->nombre_rol_usuario_grupo;
 
