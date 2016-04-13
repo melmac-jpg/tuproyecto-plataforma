@@ -325,11 +325,11 @@
 <script type="text/template" id="edit-project-summary-form-tpl">
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-summary') ) !!}
-		<div class="row col-equal-height">
-			<div class="small-11 columns">
-				<textarea name="biografia_usuario" rows="3" placeholder="resumen" class="edit-field-text" required data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
+		<div class="row col-equal-height valign-bottom">
+			<div class="small-10 columns">
+				<textarea name="biografia_usuario" rows="3" placeholder="Ingresa un resumen" class="edit-field-text" required data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 			</div>
-			<div class="small-1 columns">
+			<div class="small-2 columns">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>

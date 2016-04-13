@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 
 use Request, Response, View, Auth, Input, App, DB, Log, Lang, URL;
 
-use TuProyecto, SendEmail;
+use TuProyecto, SendEmail, Config;
 
 use App\Proyecto, App\ModeloNegocio, App\Estado, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagUsuario, App\Entidad, App\Usuario, App\UsuarioInstitucion, App\Rol, App\DatoEntidad, App\Grupo;
 
@@ -72,12 +72,15 @@ class ProyectoController extends Controller {
 
 	        		//User
 	        		$user = new Usuario;
-	        		$user->codigo_institucion = RegistroSesion::getInstitution();
 	        		$user->codigo_estado = Estado::getState('active');
 	        		$user->nombre_usuario = Input::get('nombre_usuario');
 	        		$user->biografia_usuario = Input::get('biografia_usuario');
 	        		$user->tipo_usuario = Usuario::typeUser('entity');
+	        		$user->imagen_usuario = Config::get('tuproyecto.no_image');
 	        		$user->nickname_usuario = strtolower(substr(uniqid(), 0, 15));
+	        		if(Input::has('identificacion_usuario') && Input::get('identificacion_usuario')!=0){
+	        			$user->identificacion_usuario = Input::get('identificacion_usuario');
+	        		}
 		   			$user->save();
 
 		   			//user Institution
@@ -96,6 +99,14 @@ class ProyectoController extends Controller {
 		   			$entity->codigo_usuario = $user->codigo_usuario;
 		   			$entity->seg_codigo_usuario = Auth::user()->codigo_usuario;
 		   			$entity->url_entidad = $seo_url;
+		   			if(Input::has('codigo_categoria_clase_espacio') && Input::get('codigo_categoria_clase_espacio')!=0){
+	        			$entity->codigo_categoria_clase_espacio = Input::get('codigo_categoria_clase_espacio');
+	        		}
+
+	        		if(Input::has('entidad_apoyo_emprendimiento')){
+	        			$entity->entidad_apoyo_emprendimiento = Input::get('entidad_apoyo_emprendimiento');
+	        		}
+
 		   			$entity->save();
 
 		   			//Data Entity
@@ -135,10 +146,6 @@ class ProyectoController extends Controller {
 
 					$dataEntity->save();
 
-		   			// Prepare response
-                    $response = Entidad::buildEntity(Entidad::getEntityUrl($entity->url_entidad));
-					$response->success = true;
-
 					// Data Template
 				    $data['nombre_proyecto'] = $entity->usuario->nombre_usuario;
 				    $data['url_proyecto'] = URL::route('proyecto.proyecto', array('proyecto' => $entity->url_entidad), false);
@@ -146,11 +153,15 @@ class ProyectoController extends Controller {
 				    $data['_url_user_action'] = URL::route('usuario.nickname', array('nickname' => $entity ->usuario->nickname_usuario), false);
 				    $data['_name_user_action'] = $entity->usuario->nombre_usuario;
 
-				    $data['_to'] = $entity->usuario->correo_electronico;
-				    $data['_to_name'] = $entity->usuario->nombre_usuario;
-				    $data['_institution'] = $entity->usuario->codigo_institucion;
+				    $data['_to'] = Auth::user()->correo_electronico;
+				    $data['_to_name'] = Auth::user()->nombre_usuario;
+				    $data['_institution'] = RegistroSesion::getInstitution();
 
 				    SendEmail::notification($data);
+
+		   			// Prepare response
+                    $response = Entidad::buildEntity(Entidad::getEntityUrl($entity->url_entidad));
+					$response->success = true;
 
 					// Commit Transaction
 					DB::commit();
@@ -230,6 +241,7 @@ class ProyectoController extends Controller {
 	            App::abort(404);
 			}
 
+
 			// Validate users update entity
 			if(in_array(Auth::user()->codigo_usuario, $entity->getAllowedUsers())) {
 				$data = Input::all();
@@ -245,12 +257,12 @@ class ProyectoController extends Controller {
 					}
 
 					// user Institution
-					$userIntitution = UsuarioInstitucion::where('codigo_usuario',Auth::user()->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_estado', Estado::getState('active'))->first();
+					$userIntitution = UsuarioInstitucion::where('codigo_usuario',$entity->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_estado', Estado::getState('active'))->first();
 
 					//data Entity
-		   			$dataEntity = DatoEntidad::where('codigo_usuario_institucion',$userIntitution->codigo_usuario_institucion)->where('codigo_estado', Estado::getState('active'))->first();
+		   			$entityData = DatoEntidad::where('codigo_usuario_institucion',$userIntitution->codigo_usuario_institucion)->where('codigo_estado', Estado::getState('active'))->first();
 
-		   			if($dataEntity instanceof DatoEntidad) {
+		   			if($entityData instanceof DatoEntidad) {
 
 		   				$data = [];
 		   				if(Input::has('codigo_categoria_proyecto') && Input::get('codigo_categoria_proyecto')!=0){
@@ -265,7 +277,7 @@ class ProyectoController extends Controller {
 
 			         	// Set data
 			         	if(is_array($data) && count($data)) {
-							DatoEntidad::where('codigo_dato_entidad', '=', $dataEntity->codigo_dato_entidad)->where('codigo_estado', '=', Estado::getState('active'))
+							DatoEntidad::where('codigo_dato_entidad', '=', $entityData->codigo_dato_entidad)->where('codigo_estado', '=', Estado::getState('active'))
 							->update($data);
 						}
 					}
@@ -297,7 +309,7 @@ class ProyectoController extends Controller {
 					}
 
 					// Prepare response
-					$response = Grupo::buildGroup(Grupo::getGroupUrl($entity->url_entidad));
+					$response = Entidad::buildEntity(Entidad::getEntityUrl($entity->url_entidad));
 					$response->success = true;
 
 					DB::commit();

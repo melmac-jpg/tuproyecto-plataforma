@@ -127,48 +127,125 @@
 			@endif
 		</div>
 
-		<section id="stats-numbers" class="block-vpadding-both" style="background-color:#ffffff;">
-				<div class="title-section-land text-center">
-					<h2 class="title-medium stats-numbers-title">Diseña el Cambio en Colombia</h2>
+		<section id="ecopetrol-intro-section" class="block-vpadding-both" style="background-color:#ffffff;">
+			<div class="row">
+				<div class="small-12 columns">
+​
+					<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
+						<li>
+							<div class="text-center">
+								<i class="mdi mdi-gift ecop-intro-icons vtop"></i>
+								<h5 class="title-small">Qué busca el premio</h5>
+								<p class="text-paragraph-medium paragraph-hpadding-both">Quisque ultricies hendrerit odio ac facilisis. Aliquam mattis ac tellus at hendrerit.</p>
+							</div>
+						</li>
+						<li>
+							<div class="text-center">
+								<i class="mdi mdi-account-multiple ecop-intro-icons vtop"></i>
+								<h5 class="title-small">Quiénes participan</h5>
+								<p class="text-paragraph-medium paragraph-hpadding-both">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin lobortis semper massa non consequat.</p>
+							</div>
+						</li>
+						<li>
+							<div class="text-center">
+								<i class="mdi mdi-trophy-award ecop-intro-icons vtop"></i>
+								<h5 class="title-small">Premios</h5>
+								<p class="text-paragraph-medium paragraph-hpadding-both">In ligula neque, aliquet et turpis non, efficitur pulvinar turpis. Ut at dictum est.</p>
+							</div>
+						</li>
+						<li>
+							<div class="text-center">
+								<i class="mdi mdi-school ecop-intro-icons vtop"></i>
+								<h5 class="title-small">Criterios de educación</h5>
+								<p class="text-paragraph-medium paragraph-hpadding-both">Nullam tempor neque id turpis blandit mollis. Nulla facilisi. Proin congue pulvinar sagittis. Vestibulum mollis ante ipsum.</p>
+							</div>
+						</li>
+​
+					</ul>
 				</div>
-				<div class="row">
-					<div class="small-12 columns">
-​
-						<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
-						
-							<li>							
-								<div class="text-center">
-									<label class="numbers-departamentos">32</label>
-									<h5 class="title-small stats-numbers-title">Departamentos</h5>
-									<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-departamentos.png">
-								</div>
-							</li>
-							<li>
-								<div class="text-center">
-									<label class="numbers-instituciones-educativas">298</label>
-									<h5 class="title-small stats-numbers-title">Instituciones educativas</h5>
-									<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-instituciones-educativas.png">
-								</div>
-							</li>
-							<li>
-								<div class="text-center">
-									<label class="numbers-profesores">2548</label>
-									<h5 class="title-small stats-numbers-title">Profesores</h5>
-									<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-profesores.png">
-								</div>
-							</li>
-							<li>
-								<div class="text-center">
-									<label class="numbers-kids">60807</label>
-									<h5 class="title-small stats-numbers-title">Niños y niñas</h5>
-									<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-kids.png">
-								</div>
-							</li>
-​
-						</ul>
+			</div>
+		</section>
+
+		<section id="ecopetrol-program-call" class="block-vpadding-both">
+
+			<div class="row">
+				<div class="small-twelve columns">
+					<div class="title-section-land text-left">
+						<h2 class="title-small text-left program-call-title">Convocatorias</h2>
 					</div>
 				</div>
-			</section>
+			</div>
+​
+			<div class="row">
+
+				<div class="small-12 columns">
+
+					<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-2">
+						<li>
+							<div class="text-left">
+								<img src="http://placehold.it/580x330/ffffff">
+								<p class="text-paragraph-medium paragraph-hpadding-right paragraph-vpadding-top">In rutrum, risus sit amet volutpat varius, orci ante suscipit mauris, at porta purus nisl vel mauris.</p>
+								<a class="view-this-program paragraph-vpadding-both" href="">Saber más</a>
+							</div>
+						</li>
+​
+						<li>
+							<div class="text-left">
+								<img src="http://placehold.it/580x330/ffffff">
+								<p class="text-paragraph-medium paragraph-hpadding-right paragraph-vpadding-top">Integer tristique enim quam, at euismod velit dignissim et. Praesent semper justo enim, sit amet blandit mi interdum a. Integer condimentum quis urna eu molestie</p>
+								<a class="view-this-program paragraph-vpadding-both" href="">Saber más</a>
+							</div>
+						</li>
+					</ul>
+​
+				</div>
+			</div>
+		</section>
+
+
+		<section id="ecopetrol-community-news" class="block-vpadding-both">
+			<div class="row">
+				<div class="small-twelve columns">
+					<div class="title-section-land text-left">
+						<h2 class="title-small text-left eco-news-title">Noticias</h2>
+					</div>
+				</div>
+			</div>
+​
+			<div class="row">
+				<div class="small-12 columns">
+​
+					<ul class="mobile-block-grid-1 tablet-block-grid-3 medium-block-grid-3">
+						<li>
+							<div class="text-left">
+								<img src="http://placehold.it/380x220/ffffff">
+								<h4 class="news-title title-small paragraph-vpadding-top">Maecenas placerat neque nibh.</h4>
+								<p class="text-paragraph-medium paragraph-hpadding-right">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus id lorem odio. Nunc dapibus mauris nec nisi sagittis, in facilisis mauris porta. Donec ultrices blandit mollis.</p>
+							</div>
+						</li>
+​
+						<li>
+							<div class="text-left">
+								<img src="http://placehold.it/380x220/ffffff">
+								<h4 class="news-title title-small paragraph-vpadding-top">Sed sed ligula posuere, pulvinar.</h4>
+								<p class="text-paragraph-medium paragraph-hpadding-right">Integer tristique enim quam, at euismod velit dignissim et. Praesent semper justo enim, sit amet blandit mi interdum a. Integer condimentum quis urna eu molestie</p>
+							</div>
+						</li>
+
+						<li>
+							<div class="text-left">
+								<img src="http://placehold.it/380x220/ffffff">
+								<h4 class="news-title title-small paragraph-vpadding-top">Sed sed ligula posuere, pulvinar.</h4>
+								<p class="text-paragraph-medium paragraph-hpadding-right">Integer tristique enim quam, at euismod velit dignissim et. Praesent semper justo enim, sit amet blandit mi interdum a. Integer condimentum quis urna eu molestie</p>
+							</div>
+						</li>
+​
+					</ul>
+​
+				</div>
+			</div>
+		</section>
+
 
 
 		{{-- Footer --}}
@@ -221,7 +298,7 @@
 								@if($item instanceof App\MenuInstitucion)
 									<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
 								@endif
-								
+
 								{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
 								@if($item instanceof App\MenuInstitucion)
 									<li>{!! link_to_route('blog.index', $item->nombre_item_menu) !!}</li>
@@ -247,12 +324,12 @@
 							</ul>
 						</div>
 					</div>
-					
+
 				</div>
 			</div>
 
 			{{-- social and copyright footer --}}
-			<div class="copyright-social-footer">			
+			<div class="copyright-social-footer">
 				<div class="row valign-middle">
 					<div class="mobile-12 tablet-4 columns mobile-text-center tablet-text-left">
 						<span class="inst-copyright">Todo el contenido &copy; {{ $institution->nombre_institucion }} {{ date('Y') }}</span>

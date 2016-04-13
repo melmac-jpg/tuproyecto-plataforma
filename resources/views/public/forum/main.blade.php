@@ -251,9 +251,6 @@
 			</div>
 			<div class="profile-post">
 				<ul>
-					<li class="institution-post">
-						<strong><%= nombre_institucion %></strong>
-					</li>
 					<li><a href="<%= window.Misc.urlFull( url_profile ) %>"><%= nickname %></a></li>
 					<li><%= ciudad_usuario %></li>
 					<li>Comentarios: <%= comentarios_usuario %></li>

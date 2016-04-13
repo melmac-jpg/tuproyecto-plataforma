@@ -21,7 +21,6 @@ class Entidad extends BaseModel {
 
    	protected $fillable = array('codigo_clase_emprendimiento', 'video_entidad', 'descripcion_entidad');
 	
-	// protected $nullable = ['codigo_ciudad', 'codigo_categoria_clase_espacio'];
 	public $timestamps = false;
 
    	/**
@@ -47,7 +46,7 @@ class Entidad extends BaseModel {
    		$entitys = [];
 		$query = Entidad::query();
 		$query->select('entidad.codigo_entidad','entidad.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'url_entidad', 'contador_comentario', 'contador_like',
-			DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario as owner','identificacion_usuario','descripcion_entidad', 'entidad.codigo_usuario');
+			DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario','identificacion_usuario','descripcion_entidad', 'entidad.codigo_usuario');
 
 		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
 		
@@ -143,7 +142,8 @@ class Entidad extends BaseModel {
 				$entidad->contador_comentario = $entity->contador_comentario;
 				$entidad->contador_like = $entity->contador_like;
 
-				$entidad->owner = (Auth::check() && Auth::user()->codigo_usuario == $entity->owner || Auth::user()->seg_codigo_usuario == $entity->codigo_usuario) ? true : false;
+				$entidad->owner = Auth::check() && in_array(Auth::user()->codigo_usuario, $entity->getAllowedUsers() ) ? true : false;
+
 				// Secure srcparams
 				$entidad->srcparams = TuProyecto::encryptSrcParams([$entity->codigo_entidad, Recurso::getResource('proyectos.gestion')]);
 				$entitys[] = $entidad;

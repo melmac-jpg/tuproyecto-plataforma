@@ -1,0 +1,22 @@
+.wrapper-premioecopetrol {
+
+	/**
+	* =========================
+	* General styles
+	* =========================
+	*/
+
+	// Paddings
+
+
+
+	/**
+	* =========================
+	* Sections styles
+	* =========================
+	*/
+	@extend %ecopetrol-intro-section !optional;
+	@extend %ecopetrol-program-call !optional;
+	@extend %ecopetrol-community-news !optional;
+
+}

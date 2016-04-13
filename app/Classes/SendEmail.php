@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Mail;
 
-use App\Institucion;
+use App\Institucion, App\RegistroSesion;
 
 class SendEmail {
 
@@ -19,10 +19,6 @@ class SendEmail {
 				throw new \Exception('Can not be empty _template');
 			}
 
-			if(!isset($data['_institution']) || trim($data['_institution']) == '') {
-				throw new \Exception('Can not be empty _institution');
-			}
-
 			if(!isset($data['_subject']) || trim($data['_subject']) == '') {
 				throw new \Exception('Can not be empty _subject');
 			}
@@ -36,7 +32,7 @@ class SendEmail {
 			}
 
 			// Prepare data institution
-			$institution = Institucion::find($data['_institution']);
+			$institution = Institucion::find(RegistroSesion::getInstitution());
 			$data['_inst_color'] = Institucion::getColor($institution->codigo_institucion);
 			$data['_inst_name'] = $institution->nombre_institucion;
 			$data['_inst_img'] = $institution->logo_institucion;

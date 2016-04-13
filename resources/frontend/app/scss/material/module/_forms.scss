@@ -411,6 +411,17 @@ form {
 	display: inline-block;
 }
 
+.edit-no-result {
+	display: inline-block;
+	vertical-align: middle;
+
+	font: {
+		size: inherit;
+		style: italic;
+	}
+	color: $iron;
+}
+
 // button editable
 .edit-field-button {
 	display: none;
@@ -450,7 +461,6 @@ form {
 	}
 
 	.edit-field-text {
-		margin: 0;
 		resize: none;
 		border: 1px solid $silver;
 		@include box-shadow( 1px 1px 4px $iron inset );
@@ -459,23 +469,9 @@ form {
 	&:not(.content-form-editing) {
 
 		.col-equal-height {
-			[type="submit"] {
-				position: absolute;
-				bottom: 0px;
-				left: 0px;
-				margin: {
-					right: $column-gutter / 2;
-					bottom: 0px !important;
-				}
-			}
-
-			.close-editing {
-				position: absolute;
-				bottom: rem-calc(39);
-				left: 0px;
-				margin: {
-					right: $column-gutter / 2;
-					bottom: 0px !important;
+			&.valign-bottom {
+				[type="submit"] {
+					margin-bottom: $form-spacing + rem-calc(10);
 				}
 			}
 		}

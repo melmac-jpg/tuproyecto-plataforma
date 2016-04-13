@@ -3,10 +3,12 @@
 namespace App\Passwords;
 
 use Closure;
-
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Contracts\Auth\PasswordBroker as PasswordBrokerContract;
 
 use SendEmail;
+
+use  App\RegistroSesion;
 
 class PasswordBroker extends \Illuminate\Auth\Passwords\PasswordBroker
 {
@@ -31,6 +33,7 @@ class PasswordBroker extends \Illuminate\Auth\Passwords\PasswordBroker
         // Once we have the reset token, we are ready to send the message out to this
         // user with a link to reset their password. We will then redirect back to
         // the current URI having nothing set in the session to indicate errors.
+
         $token = $this->tokens->create($user);
 
 		// Mail reminder;
@@ -40,7 +43,7 @@ class PasswordBroker extends \Illuminate\Auth\Passwords\PasswordBroker
 		$data['_subject'] = trans('passwords.mail.subject'); 
 		$data['_to'] = $user->correo_electronico;
 		$data['_to_name'] = $user->nombre_usuario;
-		$data['_institution'] = $user->codigo_institucion;
+		$data['_institution'] = RegistroSesion::getInstitution();
 
 		$data['token'] = $token;
 		SendEmail::notification($data);

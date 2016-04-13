@@ -183,7 +183,7 @@ class AuthController extends Controller {
           	->first();
 		if(!$credential instanceof Credencial) {
 	        $credential = new Credencial();
-	      	$credential->codigo_institucion = $user->codigo_institucion;
+	      	$credential->codigo_institucion = RegistroSesion::getInstitution();
 	      	$credential->codigo_tipo_credencial = TipoCredencial::getType($data['tipo_credencial']);
 	      	$credential->codigo_usuario = $user->codigo_usuario;
 	      	$credential->codigo_estado = Estado::getState('active');

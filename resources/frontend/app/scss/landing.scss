@@ -151,6 +151,11 @@
   @import "landing/layout/sections/rnai/_rnai-temporal-section-2";
   @import "landing/layout/sections/rnai/rnai-team";
 
+  // ecopetrol
+  @import "landing/layout/sections/ecopetrol/ecopetrol-intro-section";
+  @import "landing/layout/sections/ecopetrol/ecopetrol-program-call";
+  @import "landing/layout/sections/ecopetrol/ecopetrol-community-news";
+
   // login
   @import "material/layout/sections/login/login-main";
   @import "material/layout/sections/login/login";
@@ -174,4 +179,7 @@
 
   // rnai
   @import "landing/themes/rnai/rnai-main";
+  
+  // premioecopetrol
+  @import "landing/themes/ecopetrol/ecopetrol";
 
