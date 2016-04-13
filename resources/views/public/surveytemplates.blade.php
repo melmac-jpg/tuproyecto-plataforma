@@ -25,7 +25,7 @@
 									</div>
 									<div class="small-12 tablet-2 columns text-right">
 										{{-- <button type="button" class="page-next-survey button expand xmedium sky-blue btn-shadow radius">Siguiente</button> --}}
-										{!! Form::submit('Siguiente', array('class' => 'page-next-survey button expand xmedium sky-blue btn-shadow radius', 'area-text' => 'Finalizar')) !!}
+										<input class="page-next-survey button expand xmedium sky-blue btn-shadow radius" area-text="<%- label_finalizar.length ? label_finalizar : 'Finalizar' %>" type="submit" value="Siguiente">
 									</div>
 								</div>
 							</div>
