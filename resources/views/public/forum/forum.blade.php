@@ -226,9 +226,6 @@
 					{{-- FAQ forum --}}
 					@include('public.forum.faqlist')
 
-					{{-- Top gamification include --}}
-					@include('public/topgamification')
-
 					<div class="key-words">
 						<div class="title-section">
 							<h6 class="inner-title-section text-center">Palabras Clave</h6>
