@@ -70,6 +70,7 @@ app || (app = {});
                 return;
             }
 
+            // this.close();
             this.model.save(data, {patch:true, wait:true});
         },
 

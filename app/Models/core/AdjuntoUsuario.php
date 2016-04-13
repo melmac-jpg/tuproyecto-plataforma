@@ -44,16 +44,6 @@ class AdjuntoUsuario extends Model {
 
 	public static function getAttachedUser()
    	{
-   		$attachedUser = [];
-		$query = AdjuntoUsuario::query();
-		$query->select('adjunto_usuario.codigo_adjunto','codigo_tipo_adjunto','direccion_adjunto','nombre_adjunto','adjunto_usuario.codigo_usuario', 'privacidad_contenido.codigo_privacidad_contenido', 'privacidad_contenido.nombre_privacidad_contenido', 'documento.codigo_documento', 'documento.nombre_documento', 'usuario.codigo_usuario');
-    	$query->join('core.adjunto', 'adjunto_usuario.codigo_adjunto', '=', 'adjunto.codigo_adjunto');
-    	$query->join('param.documento', 'adjunto_usuario.codigo_documento', '=', 'documento.codigo_documento');
-    	$query->join('core.privacidad_contenido', 'adjunto_usuario.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
-    	$query->join('seguridad.usuario', 'adjunto_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
-		$query->where('adjunto_usuario.codigo_estado', '=', Estado::getState('active'));
-		
-
 		// Decrypt src-params
 		list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
 		if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
@@ -64,8 +54,19 @@ class AdjuntoUsuario extends Model {
             App::abort(404);
 		}
 
- 		$query->where('adjunto_usuario.codigo_usuario', '=',$user->codigo_usuario);
-		if( !Auth::check() || ( Auth::check() && !in_array(Auth::user()->codigo_usuario, $user->getAllowedUsers()))) {
+   		$attachedUser = [];
+		$query = AdjuntoUsuario::query();
+		$query->select('adjunto_usuario.codigo_adjunto','codigo_tipo_adjunto','direccion_adjunto','nombre_adjunto','adjunto_usuario.codigo_usuario', 'privacidad_contenido.codigo_privacidad_contenido', 'privacidad_contenido.nombre_privacidad_contenido', 'documento.codigo_documento', 'documento.nombre_documento', 'usuario.codigo_usuario');
+    	$query->join('core.adjunto', 'adjunto_usuario.codigo_adjunto', '=', 'adjunto.codigo_adjunto');
+    	$query->join('param.documento', 'adjunto_usuario.codigo_documento', '=', 'documento.codigo_documento');
+    	$query->join('core.privacidad_contenido', 'adjunto_usuario.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
+    	$query->join('seguridad.usuario', 'adjunto_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
+    	$query->leftJoin('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->where('adjunto_usuario.codigo_estado', '=', Estado::getState('active'));
+
+ 		$query->where('adjunto_usuario.codigo_usuario', '=', $user->codigo_usuario);
+
+ 		if( !Auth::check() || ( Auth::check() && !in_array(Auth::user()->codigo_usuario, $user->getAllowedUsers()))) {
  			$query->where('adjunto_usuario.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
  		}
 
@@ -96,7 +97,7 @@ class AdjuntoUsuario extends Model {
 		$object->direccion_adjunto = $attached->direccion_adjunto;
 		$object->name = $attached->nombre_adjunto;
 
-		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $attached->codigo_usuario) ? true : false;
+		$object->owner = Auth::check() && in_array(Auth::user()->codigo_usuario, $attached->entidad->getAllowedUsers() ) ? true : false;
 
 		return $object;
    	}
@@ -113,4 +114,13 @@ class AdjuntoUsuario extends Model {
 		$query->where('adjunto.codigo_adjunto', '=', $attached);
  		return $query->first();
    	}
+
+   	/**
+	* Defining Relations
+	*/
+
+	public function entidad()
+    {
+        return $this->hasOne('App\Entidad','codigo_usuario','codigo_usuario');
+    }
 }

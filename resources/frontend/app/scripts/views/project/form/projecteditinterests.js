@@ -32,9 +32,10 @@ app || (app = {});
             }
 
             // Init Attributes
+            this.$noResults = this.$('.no-results-filter');
             this.$fieldEditing = this.$('.field-editing');
             this.$wrapperData = this.$('.list-interests-project');
- 
+
             // Events Listener
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
@@ -46,6 +47,9 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
+
+            if( this.collection.length )
+                this.$noResults.css('display', 'none');
 
             var attributes = this.model.toJSON();
             this.$fieldEditing.html( this.template(attributes) );
@@ -101,7 +105,9 @@ app || (app = {});
         * Load spinner on the request
         */
         loadSpinner: function ( target, xhr, opts ) {
-            
+
+            this.$noResults.css('display', 'none');
+
             if( target instanceof Backbone.Collection )
                 window.Misc.setSpinner( this.$wrapperData );
         },
@@ -110,6 +116,9 @@ app || (app = {});
         * response of server
         */
         responseServer: function ( target, resp, opts ) {
+
+            if( !target.length )
+                this.$noResults.fadeIn('fast');
 
             window.Misc.removeSpinner({
                 'wrap': this.$el,
@@ -129,7 +138,7 @@ app || (app = {});
         * @param Object | jQuery $formReset
         */
         clearForm: function ($formReset) {
-            
+
             $formReset[0].reset();
             $formReset.find('[class*=chosen-select]')
                       .trigger("chosen:updated");

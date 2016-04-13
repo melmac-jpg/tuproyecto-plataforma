@@ -101,7 +101,7 @@ class GrupoUsuarioController extends Controller {
 			        }else{
 
 			        	$data['_url_confirm'] = URL::route('usuario.equipo.confirmar',['m' => TuProyecto::encryptSrcParams([Input::get('email')]),'u' => TuProyecto::encryptSrcParams([$entity->codigo_usuario]), 'r' => Input::get('codigo_rol_usuario_grupo_insti')], false);
-			        	$data['_to_name'] = $user->nombre_usuario;
+			        	$data['_to_name'] = $datauser->nombre_usuario;
 			        }
 
 				   	SendEmail::notification($data);

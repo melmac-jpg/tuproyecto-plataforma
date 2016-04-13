@@ -123,7 +123,6 @@ class Retroalimentacion extends Model {
         foreach ($participants as $partaker) {
             $data['_to'] = $partaker->correo_electronico;
             $data['_to_name'] = $partaker->nombre_usuario;
-            $data['_institution'] = $partaker->codigo_institucion;
             // Send Mail Notification
             SendEmail::notification($data);
         }
@@ -133,7 +132,6 @@ class Retroalimentacion extends Model {
             $data['owner'] = true;
             $data['_to'] = $mentoring->usuario->correo_electronico;
             $data['_to_name'] = $mentoring->usuario->nombre_usuario;
-            $data['_institution'] = $mentoring->usuario->codigo_institucion;
             SendEmail::notification($data);
         }
         // Delete Job
