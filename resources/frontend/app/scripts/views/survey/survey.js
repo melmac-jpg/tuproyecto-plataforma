@@ -136,9 +136,7 @@ app || (app = {});
         */
         loadSpinner: function ( target ) {
 
-
-            if( this.model.changed.url_encuesta )
-                window.Misc.setSpinner( this.$el );
+            window.Misc.setSpinner( this.$el );
         },
 
         /**
