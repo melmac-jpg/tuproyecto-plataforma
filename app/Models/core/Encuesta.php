@@ -56,7 +56,7 @@ class Encuesta extends Model {
 	 */ 	
    	public static function getSurveyRegister()
    	{
-   		return Encuesta::where('encuesta.codigo_encuesta', 16)
+   		return Encuesta::where('encuesta.codigo_encuesta', 31)
    			// ->whereRaw("trim(lower(url_encuesta)) = trim(lower('$url'))")
 			// ->whereRaw("trim(lower(url_encuesta)) != ''")
 			// ->whereNotNull('url_encuesta')
