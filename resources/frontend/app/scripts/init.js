@@ -601,6 +601,11 @@ var app = app || {};
                     topSpacing: 85,
                     getWidthFrom: $('.data-aside-right')
                 },
+                '.sticky-aside-left': {
+                    wrapperClassName: 'sticky-wrapper-aside',
+                    topSpacing: 85,
+                    getWidthFrom: $('.data-aside-left')
+                },
                 '.sticky-social-btns': {
                     wrapperClassName: 'sticky-wrapper-social-btns',
                     topSpacing: 90
@@ -1240,6 +1245,7 @@ var app = app || {};
             error_labels: false,
             patterns: {
                 'max_char_textarea': /^(.[\n\r]*?){10,}/,
+                'min_char_textarea': /^(.[\n\r]*?){10,}/,
                 'alpha_numeric_esp': /^[\s\wá-źÁ-Ź]+$/,
                 'alpha_dash': /^[a-zA-Z_-]+$/,
                 'alpha_num_dash': /^[a-zA-Z0-9_-]+$/,

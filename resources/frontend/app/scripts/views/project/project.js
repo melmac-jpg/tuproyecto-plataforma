@@ -147,11 +147,11 @@ app || (app = {});
         * Fires before of run render function
         */
         afterRender: function () {
-            
+
             if(window.Misc.checkSession(false)) {
                 // call image uploader crop
                 this.setImgUploaderCrop();
-            }    
+            }
 
             this.ready();
         },

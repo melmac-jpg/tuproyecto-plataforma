@@ -176,7 +176,6 @@ class RedUsuario extends Model {
 	    $data['_profession_user_action'] = Auth::user()->profesion_usuario;
 
 	    $data['_to'] = $user->correo_electronico;
-	    $data['_institution'] = $userNetwork->codigo_institucion;
 
     	$data['_url_confirm'] = URL::route('usuario.confirmacion.confirmar',['seg' => TuProyecto::encryptSrcParams([$user->codigo_usuario]),'u' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])], false);
     	$data['_to_name'] = $user->nombre_usuario;

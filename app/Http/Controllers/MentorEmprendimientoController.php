@@ -110,7 +110,6 @@ class MentorEmprendimientoController extends Controller {
 			        $data['_url_user_action'] = URL::route('usuario.nickname',['nickname' =>$userProject->nickname_usuario], false);
 			        $data['_to'] = $user->correo_electronico;
 			        $data['_to_name'] = $user->nombre_usuario;
-			        $data['_institution'] = $user->codigo_institucion;
 			        $data['_message_request'] = Input::get('descripcion_solicitud_mentoria');
 			        $data['_url_project'] = URL::route('proyecto.proyecto',['proyecto' =>$project->url_proyecto], false);
 			        $data['_name_project'] = $project->nombre_proyecto;
@@ -216,7 +215,6 @@ class MentorEmprendimientoController extends Controller {
 	        $dataEntrepreneur['_url_user_action'] = URL::route('usuario.nickname',['nickname' =>$user->nickname_usuario], false);
 	        $dataEntrepreneur['_to'] = $userProject->correo_electronico;
 	        $dataEntrepreneur['_to_name'] = $userProject->nombre_usuario;
-	        $dataEntrepreneur['_institution'] = $userProject->codigo_institucion;
 	        $dataEntrepreneur['_url_project'] = URL::route('proyecto.proyecto',['proyecto' =>$project->url_proyecto], false);
 	        $dataEntrepreneur['_name_project'] = $project->nombre_proyecto;
 	        $dataEntrepreneur['_url_user_action_owner'] = URL::route('mentoria.{rol?}.sesiones.index',['rol' => 'emprendedor'], false);
