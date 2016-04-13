@@ -88,7 +88,7 @@ app || (app = {});
                 this.model.idAttribute = 'codigo_encuesta';
                 this.model.set( {'codigo_encuesta': this.model.get('codigo_encuesta')}, {'silent':true} );
 
-                this.renderQuestions();
+                // this.renderQuestions();
             }
         },
 
@@ -123,6 +123,12 @@ app || (app = {});
 
             if( typeof(window.initComponent.configSlick) == 'function' && _.has($.fn, 'slick') )
                 window.initComponent.configSlick();
+
+            if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') )
+                window.initComponent.select2Trigger();
+
+            if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
+                window.initComponent.chosenTrigger();
         },
 
         /**
@@ -130,9 +136,7 @@ app || (app = {});
         */
         loadSpinner: function ( target ) {
 
-
-            if( this.model.changed.url_encuesta )
-                window.Misc.setSpinner( this.$el );
+            window.Misc.setSpinner( this.$el );
         },
 
         /**
@@ -344,10 +348,18 @@ app || (app = {});
                 });
                 this.surveyQuestions.setPageSize(this.parameters['pageSize'], {first:true, fetch:false, silent:false});
 
+                // remove preview button if survey is on the first page
                 if( !this.surveyQuestions.hasPreviousPage() ){
                     this.$('.page-prev-survey').addClass('hidesoft');
                 }else {
                     this.$('.page-prev-survey').removeClass('hidesoft');
+                }
+
+                // if the survey does not have next page, change it the button name
+                if( !this.surveyQuestions.hasNextPage() ) {
+                    var oldText = this.$('.page-next-survey').val();
+                    this.$('.page-next-survey').val( this.$('.page-next-survey').attr('area-text') )
+                                                   .attr('area-text', oldText);
                 }
 
             }else {

@@ -54,6 +54,8 @@ app || (app = {});
         onEditForm: function (e) {
             e.preventDefault();
 
+            var _this = this;
+
             // if it is not editing
             if( !this.$el.parents('.editable-item').hasClass('editing') ){
                 return;

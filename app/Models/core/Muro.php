@@ -208,7 +208,6 @@ class Muro extends Model {
 			$data['_subject'] = Lang::get('wall.mail.individual.subject', array('user' => $wall->usuario->nombre_usuario));
 			$data['_to'] = $user->correo_electronico;
 			$data['_to_name'] = $user->nombre_usuario;
-			$data['_institution'] = $user->codigo_institucion;
 
 			$data['comment'] = $wall->texto_muro;
 			$data['url_wall'] = URL::route('usuario.nickname', array('nickname' => $user->nickname_usuario), false);

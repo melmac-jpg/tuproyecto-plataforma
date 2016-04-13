@@ -415,7 +415,6 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$data['_subject'] = Lang::get('user.mail.acceptinvitation.subject');
 		$data['_to'] = $user->correo_electronico;
 		$data['_to_name'] = $user->nombre_usuario;
-		$data['_institution'] = RegistroSesion::getInstitution();
 
 		$data['change_password'] = Lang::get('user.mail.acceptinvitation.password', ['password' => $password]);
 		SendEmail::notification($data);
@@ -432,7 +431,6 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$data['_subject'] = Lang::get('app.confirm.mail.subject', ['user' => $user->nombre_usuario]);
 		$data['_to'] = $user->correo_electronico;
 		$data['_to_name'] = $user->nombre_usuario;
-		$data['_institution'] = RegistroSesion::getInstitution();
 		$data['_url_action'] = URL::route('usuario.confirmacion',['m' => $user->correo_electronico, 'i' => $userInstitution->codigo_usuario_institucion], false);
 
 		$data['body'] = Lang::get('app.confirm.mail.body');
@@ -450,10 +448,17 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 
     public function getAllowedUsers()
   	{
-  		return [$this->attributes['codigo_usuario']];
+  		// by default, the creator of the resource is allowed
+  		$allowed = [$this->attributes['codigo_usuario']];
+
+  		// entity session
+  		if(Auth::check() && $this->attributes['tipo_usuario'] == $this->typeUser('entity')){
+  			$allowed[] = $this->entidad->seg_codigo_usuario;
+  		}
+  		return $allowed;
   	}
 
-  	public static function getEntitysUser()
+  	public static function getEntitysUser() 
    	{   		
 		$query = Usuario::query();
 		$query->select('nombre_usuario','usuario.codigo_usuario');
@@ -467,12 +472,12 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
       	});
 
 		$query->where(function ($query){
-			$query->where('grupo_usuario.administracion_grupo_usuario',true);
-			$query->orWhere('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
+			// $query->where('grupo_usuario.administracion_grupo_usuario',true);
+			$query->where('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
 		});
 
 		$query->where('usuario.tipo_usuario',Usuario::typeUser('entity'));
-		return $query->get();
+		return $query->get(); 
 		
    	}
 

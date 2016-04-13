@@ -26,7 +26,7 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-location') ) !!}
 		<div class="row">
 			<div class="columns small-12">
-				<select name="codigo_categoria_proyecto" class="chosen-select-deselect" required data-placeholder="Seleccione una categoria">
+				<select name="codigo_categoria_proyecto" class="chosen-select" required data-placeholder="Seleccione una categoria">
 					<option value=""></option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $category)
 						<option value="{{ $category->key }}" <%- codigo_categoria_proyecto == '{{ $category->key }}' ? 'selected': ''%> >{{ $category->value }}</option>
@@ -37,7 +37,7 @@
 
 		<div class="row">
 			<div class="columns small-12">
-				<select name="codigo_ciudad" class="chosen-select-deselect" required data-placeholder="Seleccione una ubicación">
+				<select name="codigo_ciudad" class="chosen-select" required data-placeholder="Seleccione una ubicación">
 					<option value=""></option>
 					@foreach( App\Ciudad::getCities() as $city)
 						<option value="{{ $city->key }}" <%- codigo_ciudad == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
@@ -56,7 +56,7 @@
 
 <script type="text/template" id="edit-project-tags-form-tpl">
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-tags') ) !!}
-		<div class="row col-equal-height">
+		<div class="row col-equal-height valign-bottom">
 			<div class="tablet-7 columns">
 				<input type="text" id="tags_usuario" name="tags_usuario" class="edit-field-text" value="" placeholder="Nombre">
 			</div>
@@ -327,7 +327,7 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-summary') ) !!}
 		<div class="row col-equal-height valign-bottom">
 			<div class="small-10 columns">
-				<textarea name="biografia_usuario" rows="3" placeholder="resumen" class="edit-field-text" required data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
+				<textarea name="biografia_usuario" rows="3" placeholder="Ingresa un resumen" class="edit-field-text" required data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 			</div>
 			<div class="small-2 columns">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}

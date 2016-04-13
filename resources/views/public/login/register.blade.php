@@ -11,8 +11,9 @@
 			</div>
 
 			<div id="register-content" class="inner-signin panel-info">
-				@if($institution->privacidad_institucion)
-					{{-- Private institution --}}
+				
+				@if($institution->tipo_registro_institucion == App\Institucion::getTypeRegister('html'))
+					{{-- Html redirect external forms --}}
 					<div class="register-apply-inner">
 						<div class="row">
 							<div class="mobile-12 medium-9 tablet-10 tablet-centered columns">
@@ -28,8 +29,16 @@
 							</div>
 						</div>
 					</div>
+				
+				@elseif($institution->tipo_registro_institucion == App\Institucion::getTypeRegister('survey'))
+					{{-- Internal custom form --}}
+					<section id="survey-content" class="survey-content">
+						@include('public.surveytemplates')
+					</section>
+				
 				@else
-					{{-- Public institution --}}
+					
+					{{-- Default register form --}}
 					<div class="row">
 						<div class="mobile-12 tablet-11 tablet-centered columns">
 							<div class="content-social-register text-center">
@@ -58,7 +67,7 @@
 							</div>
 						</div>
 					</div>
-					
+
 					<div class="row">
 						<div class="small-12 tablet-11 tablet-centered columns">
 							{{-- Alerts --}}
@@ -80,13 +89,6 @@
 								<div class="text-center">
 									<label class="label title text-center text-md lighter-text">O crea una cuenta completando los siguientes campos:</label>
 								</div>
-
-								@if($institution->texto_registro_institucion)
-									<div class="notice-box-tp warning lower-text text-center reset-case-text text-md radius">
-										{!! $institution->texto_registro_institucion !!}
-									</div>
-									<br>
-								@endif
 
 								{!! Form::open(array('route' => 'usuario.store', 'id' => 'form-new-account', 'data-abide' => '')) !!}
 									<div class="row">
@@ -113,17 +115,19 @@
 											{!! Form::password('password', [
 												'id' => 'password',
 												'required' => 'required',
-												'pattern' => 'alpha_numeric',
+												'pattern' => 'alpha_num_dash',
 												'placeholder' => 'Contraseña'
 											]) !!}
+											<small class="error">La clave solo acepta caracteres alfanuméricos sin asentos, ni caracteres extraños.</small>
 										</div>
 										<div class="small-4 columns">
 											{!! Form::password('password_confirmation', [
 												'required' => 'required',
 												'placeholder' => 'Confirmar contraseña',
-												'pattern' => 'alpha_numeric',
+												'pattern' => 'alpha_num_dash',
 												'data-equalto' => 'password'
 											]) !!}
+											<small class="error">Las claves no coinciden</small>
 										</div>
 									</div>
 

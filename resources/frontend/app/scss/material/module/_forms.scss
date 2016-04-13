@@ -411,6 +411,17 @@ form {
 	display: inline-block;
 }
 
+.edit-no-result {
+	display: inline-block;
+	vertical-align: middle;
+
+	font: {
+		size: inherit;
+		style: italic;
+	}
+	color: $iron;
+}
+
 // button editable
 .edit-field-button {
 	display: none;

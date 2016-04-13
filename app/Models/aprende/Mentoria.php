@@ -263,7 +263,6 @@ class Mentoria extends Model {
 	    $data['_name_user_action'] = $mentoring->usuario->nombre_usuario;
 	    $data['_to'] = $event->usuario->correo_electronico;
 	    $data['_to_name'] = $event->usuario->nombre_usuario;
-	    $data['_institution'] = $event->usuario->codigo_institucion;
 	    $data['_url_user_action_owner'] = URL::route('usuario.nickname.tab',['nickname' => $event ->usuario->nickname_usuario, 'tab' => 'calendario'], false);
 	    $data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_evento, $type="complete"), TuProyecto::timeFormat($event->hora_inicio_evento));
 	    $data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($event->hora_fin_evento));
@@ -300,7 +299,6 @@ class Mentoria extends Model {
 	    $data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($event->hora_fin_evento));
 	    $data['_to'] = $mentoring->usuario->correo_electronico;
 	    $data['_to_name'] = $mentoring->usuario->nombre_usuario;
-	    $data['_institution'] = $mentoring->usuario->codigo_institucion;
 
 	    SendEmail::notification($data);
 
@@ -331,7 +329,6 @@ class Mentoria extends Model {
 	    $data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $event ->usuario->nickname_usuario], false);
 	    $data['_to'] = $event->usuario->correo_electronico;
 	    $data['_to_name'] = $event->usuario->nombre_usuario;
-	    $data['_institution'] = $event->usuario->codigo_institucion;
 	    $data['_url_qualification'] = URL::route('mentoria.evaluacion.sesion.create',['m' => TuProyecto::encryptSrcParams([$mentoring->codigo_mentoria])], false);
 
 	    SendEmail::notification($data);

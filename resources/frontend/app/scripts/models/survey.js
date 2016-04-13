@@ -22,7 +22,8 @@ app || (app = {});
             'reference_encuesta': '',
             'redirect_to': '',
             'preguntas': [],
-            'agrupaciones': []
+            'agrupaciones': [],
+            'label_finalizar': ''
         },
 
         /**

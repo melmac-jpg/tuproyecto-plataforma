@@ -155,7 +155,6 @@ class ProyectoController extends Controller {
 
 				    $data['_to'] = Auth::user()->correo_electronico;
 				    $data['_to_name'] = Auth::user()->nombre_usuario;
-				    $data['_institution'] = RegistroSesion::getInstitution();
 
 				    SendEmail::notification($data);
 

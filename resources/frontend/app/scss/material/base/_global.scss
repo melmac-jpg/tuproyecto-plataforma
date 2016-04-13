@@ -127,11 +127,13 @@ form {
 		[type="checkbox"] {
 			vertical-align: middle;
 			width: auto;// 5%;
-			margin: {
-				bottom: 0px !important;
-			}
+			// margin: {
+			// 	bottom: 0px !important;
+			// }
 		}
 		label {
+			display: inline-block;
+			vertical-align: top;
 			width: auto;// 90%;
 		}
 	}
@@ -145,6 +147,7 @@ form {
 		}
 		line-height: 1;
 		color: $form-small-text;
+
 		&.description-field-form{
 			vertical-align: super;
 			margin: {
@@ -272,6 +275,18 @@ form {
 
 				&[data-abide-validator] {
 					margin-bottom: #{$form-spacing + rem-calc(10)}; //with character counter
+
+					~ small.error, span.error {
+						position: relative;
+						top: -#{$form-spacing + rem-calc(10)};
+						margin-bottom: 0;
+					}
+				}
+
+				~ small.error, span.error {
+					position: relative;
+					top: -#{$form-spacing};
+					margin-bottom: 0px;
 				}
 			}
 

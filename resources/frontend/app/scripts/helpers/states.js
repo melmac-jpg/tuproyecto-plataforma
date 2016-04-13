@@ -114,6 +114,9 @@ window._tp = {
         'singleText': 1,
         'longText': 2,
         'number': 3,
-        'full_year': 4
+        'full_year': 4,
+        'cities': 5,
+        'pass_confirm': 6,
+        'agree_terms': 7
     }
 };

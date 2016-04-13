@@ -176,7 +176,6 @@ class RespuestaForo extends Model {
 		foreach ($participants as $partaker) {
 			$data['_to'] = $partaker->correo_electronico;
 			$data['_to_name'] = $partaker->nombre_usuario;
-			$data['_institution'] = RegistroSesion::getInstitution();
 			// Send Mail Notification
 			SendEmail::notification($data);
 		}
@@ -186,7 +185,6 @@ class RespuestaForo extends Model {
 			$data['owner'] = true;
 			$data['_to'] = $forum->usuario->correo_electronico;
 			$data['_to_name'] = $forum->usuario->nombre_usuario;
-			$data['_institution'] = RegistroSesion::getInstitution();
 			SendEmail::notification($data);
 		}
 
