@@ -116,6 +116,7 @@ window._tp = {
         'number': 3,
         'full_year': 4,
         'cities': 5,
-        'pass_confirm': 6
+        'pass_confirm': 6,
+        'agree_terms': 7
     }
 };

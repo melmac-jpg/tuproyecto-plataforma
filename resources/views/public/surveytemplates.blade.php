@@ -55,7 +55,7 @@
 	</div>
 	<div class="row">
 		<div class="small-12 columns">
-			<% if( !tipo_campo_pregunta || !_.contains(['longText','cities','pass_confirm'], _.findKey(window._tp.typeQuestionField, function(type){return type == tipo_campo_pregunta;})) ) { %>
+			<% if( !tipo_campo_pregunta || !_.contains(['longText','cities','pass_confirm','agree_terms'], _.findKey(window._tp.typeQuestionField, function(type){return type == tipo_campo_pregunta;})) ) { %>
 
 				<div class="row">
 					<div class="tablet-6 medium-5 columns end">
@@ -81,13 +81,31 @@
 				</div>
 
 			<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['pass_confirm']) { %>
+
 				<div class="row">
-					<div class="small-12 tablet-4 tablet-offset-4 columns">
-						<input type="password" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="clave" <%- !opcional_pregunta_encuesta ? 'required' : '' %>>
+					<div class="small-12 tablet-5 medium-4 columns">
+						<input type="password" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="clave" <%- !opcional_pregunta_encuesta ? 'required' : '' %> pattern="alpha_num_dash" >
+						<small class="error">La clave solo acepta caracteres alfanuméricos sin asentos, ni caracteres extraños.</small>
 					</div>
-					<div class="small-12 tablet-4 columns">
-						<input type="password" value="" placeholder="confirma la clave" data-equalto="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" <%- !opcional_pregunta_encuesta ? 'required' : '' %>>
+					<div class="small-12 tablet-5 medium-4 columns end">
+						<input type="password" value="" placeholder="confirma la clave" data-equalto="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" <%- !opcional_pregunta_encuesta ? 'required' : '' %> pattern="alpha_num_dash" >
 						<small class="error">Las claves no coinciden</small>
+					</div>
+				</div>
+
+			<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['agree_terms']) { %>
+
+				<div class="row">
+					<div class="small-12 columns">
+						<div id="terms-content" class="terms-content text-center">
+							<input type="checkbox" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="yes" <%- !opcional_pregunta_encuesta ? 'required' : '' %> >
+							<label for="aceptacion_terminos" class="label-terms dark-text">
+								Acepto los {!! link_to_route('terminos', 'Términos de Uso', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} y
+								{!! link_to_route('privacidad', 'Políticas de Privacidad', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} de
+								<span class="bold-text dark-text">{{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.</span>
+							</label>
+							<small class="error">Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.</small>
+						</div>
 					</div>
 				</div>
 			<% } %>
