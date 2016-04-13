@@ -165,9 +165,6 @@
 							{{-- Convocatorias include --}}
 							@include('public.opencalls')
 
-							{{-- Top gamification include --}}
-							@include('public.topgamification')
-
 							{{-- Blog's last posts include --}}
 							@include('public.bloglastposts')
 
