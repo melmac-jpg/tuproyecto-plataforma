@@ -1,13 +1,13 @@
 @extends('layout.core.layout')
 
 @section('content')
-	@include('public.guidevideo',
+{{-- 	@include('public.guidevideo',
 		array(
 		'urlvideo' => 'https://www.youtube.com/watch?v=BkgsWCcjjNc',
 		'playerid' => 'playerwall',
 		'title' => 'Guía Muro',
 		'module' => Lang::get('header.muro')
-	))
+	)) --}}
 	<section id="wall-wrapper">
 		<div class="row collapse top-section">
 			<div class="small-12 columns">
