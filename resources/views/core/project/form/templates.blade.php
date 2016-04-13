@@ -56,7 +56,7 @@
 
 <script type="text/template" id="edit-project-tags-form-tpl">
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-tags') ) !!}
-		<div class="row col-equal-height">
+		<div class="row col-equal-height valign-bottom">
 			<div class="tablet-7 columns">
 				<input type="text" id="tags_usuario" name="tags_usuario" class="edit-field-text" value="" placeholder="Nombre">
 			</div>

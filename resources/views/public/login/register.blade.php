@@ -13,7 +13,7 @@
 			<div id="register-content" class="inner-signin panel-info">
 				@if($institution->privacidad_institucion)
 					{{-- Private institution --}}
-					<div class="register-apply-inner">
+					{{-- <div class="register-apply-inner">
 						<div class="row">
 							<div class="mobile-12 medium-9 tablet-10 tablet-centered columns">
 								<div class="wrap-icon-confirm text-center">
@@ -27,7 +27,11 @@
 								{!! $institution->contenido_registro_institucion !!}
 							</div>
 						</div>
-					</div>
+					</div> --}}
+
+					<section id="survey-content" class="survey-content">
+						@include('public.surveytemplates')
+					</section>
 				@else
 					{{-- Public institution --}}
 					<div class="row">
@@ -58,7 +62,7 @@
 							</div>
 						</div>
 					</div>
-					
+
 					<div class="row">
 						<div class="small-12 tablet-11 tablet-centered columns">
 							{{-- Alerts --}}
