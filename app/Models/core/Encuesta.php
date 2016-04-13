@@ -76,6 +76,7 @@ class Encuesta extends Model {
 		$object->nombre_encuesta = $survey->nombre_encuesta;
 		$object->descripcion_encuesta = $survey->descripcion_encuesta;
 		$object->clase_encuesta = $survey->clase_encuesta;
+		$object->label_finalizar = $survey->label_boton_finalizar_encuesta;
 
 		switch ($survey->clase_encuesta) {
 			case Encuesta::getClass('surveygizmo'):
