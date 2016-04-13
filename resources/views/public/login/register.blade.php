@@ -117,17 +117,19 @@
 											{!! Form::password('password', [
 												'id' => 'password',
 												'required' => 'required',
-												'pattern' => 'alpha_numeric',
+												'pattern' => 'alpha_num_dash',
 												'placeholder' => 'Contraseña'
 											]) !!}
+											<small class="error">La clave solo acepta caracteres alfanuméricos sin asentos, ni caracteres extraños.</small>
 										</div>
 										<div class="small-4 columns">
 											{!! Form::password('password_confirmation', [
 												'required' => 'required',
 												'placeholder' => 'Confirmar contraseña',
-												'pattern' => 'alpha_numeric',
+												'pattern' => 'alpha_num_dash',
 												'data-equalto' => 'password'
 											]) !!}
+											<small class="error">Las claves no coinciden</small>
 										</div>
 									</div>
 

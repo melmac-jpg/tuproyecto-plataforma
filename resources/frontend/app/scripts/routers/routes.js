@@ -1125,7 +1125,8 @@ app || (app = {});
                 model: modelRegisterSurvey
             });
 
-            modelRegisterSurvey.fetch();
+            if( $('#register-section #survey-content').length )
+                modelRegisterSurvey.fetch();
         }
 
     }) );
