@@ -49,6 +49,25 @@ class Encuesta extends Model {
 			->first();
    	}
 
+	/**
+	 * Get register survey session institution.
+	 *
+	 * @return Encuesta
+	 */ 	
+   	public static function getSurveyRegister()
+   	{
+   		return Encuesta::where('encuesta.codigo_encuesta', 16)
+   			// ->whereRaw("trim(lower(url_encuesta)) = trim(lower('$url'))")
+			// ->whereRaw("trim(lower(url_encuesta)) != ''")
+			// ->whereNotNull('url_encuesta')
+			// ->join('core.encuesta_institucion', function($join) {
+			// 	$join->on('encuesta_institucion.codigo_encuesta', '=', 'encuesta.codigo_encuesta')
+			// 		->where('encuesta_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+			// 		->where('encuesta_institucion.codigo_estado', '=', Estado::getState('active'));
+	  //       })
+			->first();
+   	}
+
    	public static function buildSurvey(Encuesta $survey)
    	{
    		$object = new \stdClass();
@@ -78,13 +97,16 @@ class Encuesta extends Model {
 				if($arQuestions->count() > 0) {
 
 					// Get answers
-					$query = RespuestaEncuesta::query();
-					$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta');
-					$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
-					$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
-					$query->where('respuesta_encuesta.codigo_usuario', Auth::user()->codigo_usuario);
-					$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
-					$arAnswers = $query->get();
+					$arAnswers = [];
+					if(Auth::check()) {
+						$query = RespuestaEncuesta::query();
+						$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta');
+						$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+						$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
+						$query->where('respuesta_encuesta.codigo_usuario', Auth::user()->codigo_usuario);
+						$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+						$arAnswers = $query->get();
+					}
 
 					$questions = [];
 					foreach ($arQuestions as $question) {
@@ -120,29 +142,28 @@ class Encuesta extends Model {
 						$item->opciones = $options;
 
 						// Answers
-						switch ($question->tipo_pregunta_encuesta) {
-							case PreguntaEncuesta::getType('open'):
-								$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
-								$item->respuesta = $filter['texto_respuesta_encuesta'];
-							break;
+						$item->respuesta = [];
+						if(Auth::check()) {
+							switch ($question->tipo_pregunta_encuesta) {
+								case PreguntaEncuesta::getType('open'):
+									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
+									$item->respuesta = $filter['texto_respuesta_encuesta'];
+								break;
 
-							case PreguntaEncuesta::getType('single'):
-								$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
-								$item->respuesta = $filter['codigo_opcion_encuesta'];
-							break;
+								case PreguntaEncuesta::getType('single'):
+									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
+									$item->respuesta = $filter['codigo_opcion_encuesta'];
+								break;
 
-							case PreguntaEncuesta::getType('multiple'):
-								$answers = [];
-								$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta);
-								foreach ($filter as $answer) {
-									$answers[] = $answer->codigo_opcion_encuesta;
-								}
-								$item->respuesta = $answers;
-							break;
-
-							default:
-								$item->respuesta = [];
-							break;
+								case PreguntaEncuesta::getType('multiple'):
+									$answers = [];
+									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta);
+									foreach ($filter as $answer) {
+										$answers[] = $answer->codigo_opcion_encuesta;
+									}
+									$item->respuesta = $answers;
+								break;
+							}
 						}
 
 						// Add item

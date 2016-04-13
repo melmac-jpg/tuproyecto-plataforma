@@ -20,7 +20,7 @@ class EncuestaController extends Controller
 	 */
 	public function __construct()
 	{
-		$this->middleware('auth');
+		$this->middleware('auth', ['except' => ['register']]);
 	}
 
 	/**
@@ -230,6 +230,24 @@ class EncuestaController extends Controller
 	public function destroy($id)
 	{
 		//
+	}
+
+	/**
+	 * Get register survey session institution.
+	 *
+	 * @return \Illuminate\Http\Response
+	 */
+	public function register()
+	{
+		if ($request->ajax()) {
+			$survey = Encuesta::getSurveyRegister();
+			if(!$survey instanceof Encuesta) {
+				abort(404);
+			}
+
+			return response()->json(Encuesta::buildSurvey($survey));
+		}
+		abort(404);
 	}
 
 	/**

@@ -9,6 +9,17 @@
 		@extend .paragraph-hpadding-left;
 	}
 
+	.paragraph-vpadding-top {
+		padding-top: rem-calc(20);
+	}
+	.paragraph-vpadding-bottom {
+		padding-bottom: rem-calc(20);
+	}
+	.paragraph-vpadding-both {
+		@extend .paragraph-vpadding-top;
+		@extend .paragraph-vpadding-bottom;
+	}
+
 	// Text
 
 	.title-large {
