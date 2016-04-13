@@ -1112,7 +1112,7 @@ app || (app = {});
 
             var modelRegisterSurvey = new app.SurveyModel();
             modelRegisterSurvey.url = function () {
-                return window.Misc.urlFull( Route.route('encuesta.index') );
+                return window.Misc.urlFull( Route.route('encuesta.register') );
             };
 
             if( this.surveyView instanceof Backbone.View ) {

@@ -1,0 +1,20 @@
+%ecopetrol-intro-section {
+
+	#ecopetrol-intro-section {
+		.ecop-intro-icons {
+			font-size: rem-calc(64);
+			color: #2ece7e;
+			padding-top: rem-calc(40);
+			padding-bottom: rem-calc(35);
+		}
+		label {
+			font-size: rem-calc(60);
+			font-weight: bold;
+		}
+		.title-small {
+			color: $tuatara;
+			font-weight: 400;
+			padding-bottom: rem-calc(20);
+		}
+	}
+}

@@ -50,18 +50,46 @@
 {{-- open question survey --}}
 <script type="text/template" id="survey-open-question-tpl">
 	<div class="title-question-survey">
-		<span class="pos-question-survey"><%- numero_pregunta_encuesta %>.</span>
+		<span class="pos-question-survey"><%- numero_pregunta_encuesta ? numero_pregunta_encuesta +'.' : '' %></span>
 		<%= texto_pregunta_encuesta %>
 	</div>
 	<div class="row">
 		<div class="small-12 columns">
-			<% if( !tipo_campo_pregunta || tipo_campo_pregunta != window._tp.typeQuestionField['longText'] ) { %>
+			<% if( !tipo_campo_pregunta || !_.contains(['longText','cities','pass_confirm'], _.findKey(window._tp.typeQuestionField, function(type){return type == tipo_campo_pregunta;})) ) { %>
 
-				<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %><%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? 'maxLength' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? 'data-maxlen=200' : '' %> pattern="<%- _.findKey(window._tp.typeQuestionField, function (validate) { return validate == tipo_campo_pregunta; }) ? _.findKey(window._tp.typeQuestionField, function (validate) { return validate == tipo_campo_pregunta; }) : '' %>" >
+				<div class="row">
+					<div class="tablet-6 medium-5 columns end">
+						<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %><%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? 'maxLength' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? 'data-maxlen=200' : '' %> pattern="<%- _.findKey(window._tp.typeQuestionField, function (validate) { return validate == tipo_campo_pregunta; }) || '' %>" >
+					</div>
+				</div>
 
-			<% } else{ %>
+			<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['longText']) { %>
 
 				<textarea name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="maxWords<%- pregunta_padre ? ' requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> data-maxlen="200"><%- respuesta %></textarea>
+
+			<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['cities']) { %>
+
+				<div class="row">
+					<div class="tablet-6 medium-5 columns end">
+						<select name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" class="chosen-select" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-placeholder="Seleccione una ubicación" placeholder="Seleccione una ubicación">
+							<option value=""></option>
+							@foreach( App\Ciudad::getCities() as $city)
+								<option value="{{ $city->key }}" <%- respuesta == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
+							@endforeach
+						</select>
+					</div>
+				</div>
+
+			<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['pass_confirm']) { %>
+				<div class="row">
+					<div class="small-12 tablet-4 tablet-offset-4 columns">
+						<input type="password" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="clave" <%- !opcional_pregunta_encuesta ? 'required' : '' %>>
+					</div>
+					<div class="small-12 tablet-4 columns">
+						<input type="password" value="" placeholder="confirma la clave" data-equalto="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" <%- !opcional_pregunta_encuesta ? 'required' : '' %>>
+						<small class="error">Las claves no coinciden</small>
+					</div>
+				</div>
 			<% } %>
 		</div>
 	</div>
@@ -69,7 +97,7 @@
 {{-- single answer survey --}}
 <script type="text/template" id="survey-single-answer-tpl">
 	<div class="title-question-survey">
-		<span class="pos-question-survey"><%- numero_pregunta_encuesta %>.</span>
+		<span class="pos-question-survey"><%- numero_pregunta_encuesta ? numero_pregunta_encuesta +'.' : '' %></span>
 		<%= texto_pregunta_encuesta %>
 	</div>
 	<div class="row">
@@ -88,7 +116,7 @@
 {{-- multiple answer survey --}}
 <script type="text/template" id="surver-multiple-answer-tpl">
 	<div class="title-question-survey">
-		<span class="pos-question-survey"><%- numero_pregunta_encuesta %>.</span>
+		<span class="pos-question-survey"><%- numero_pregunta_encuesta ? numero_pregunta_encuesta +'.' : '' %></span>
 		<%= texto_pregunta_encuesta %>
 	</div>
 	<div class="row">

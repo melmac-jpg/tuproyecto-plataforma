@@ -123,6 +123,12 @@ app || (app = {});
 
             if( typeof(window.initComponent.configSlick) == 'function' && _.has($.fn, 'slick') )
                 window.initComponent.configSlick();
+
+            if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') )
+                window.initComponent.select2Trigger();
+
+            if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
+                window.initComponent.chosenTrigger();
         },
 
         /**
