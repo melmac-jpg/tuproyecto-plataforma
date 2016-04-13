@@ -237,7 +237,7 @@ class EncuestaController extends Controller
 	 *
 	 * @return \Illuminate\Http\Response
 	 */
-	public function register()
+	public function register(Request $request)
 	{
 		if ($request->ajax()) {
 			$survey = Encuesta::getSurveyRegister();
