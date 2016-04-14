@@ -1251,7 +1251,8 @@ var app = app || {};
                 'alpha_num_dash': /^[a-zA-Z0-9_-]+$/,
                 'greater_than_zero': /^[1-9]\d*(\.?\d+)?$/,
                 'number_positive': /^[0-9]\d*(\.?\d+)?$/,
-                'full_year': /[1-9][0-9]{3}/
+                'full_year': /[1-9][0-9]{3}/,
+                'url_simple': /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+(\/(.)*)?(\?(.)*)?/i
             },
             validators: {
                 maxLength: function(el, required, parent) {
