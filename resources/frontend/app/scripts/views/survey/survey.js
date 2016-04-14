@@ -88,6 +88,9 @@ app || (app = {});
                 this.model.idAttribute = 'codigo_encuesta';
                 this.model.set( {'codigo_encuesta': this.model.get('codigo_encuesta')}, {'silent':true} );
 
+                // redefine the URI
+                this.model.returnToUrlRoot();
+
                 // this.renderQuestions();
             }
         },
