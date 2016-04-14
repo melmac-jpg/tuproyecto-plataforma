@@ -14,13 +14,23 @@ app || (app = {});
         className: '',
         template: _.template( ($('#call-apply-user-tpl').html() || '') ),
         events: {
-            'submit #form-call-apply-user': 'onStore'
+            'submit #form-call-apply-user': 'onStore',
+            'click .create-form': 'onShowForm'
+        },
+        parameters: {
+            'orientacion': '',
+            'codigo_convocatoria': ''
         },
 
         /**
         * Constructor Method
         */
-        initialize: function(){
+        initialize: function(opts){
+
+             // extends parameters
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $.extend({},this.parameters, opts.parameters);
+
             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
             //Init Attributes
             this.configAlert = {
@@ -29,6 +39,10 @@ app || (app = {});
                 'speedOpen': 500,
                 'speedClose': 500
             };
+
+            this.$modalCreateEntity = $('#modal-create-project');
+            this.$modalCreateCompany = $('#modal-create-company');
+            this.$modalBase = $('#modal-base-tp');
 
             var _this = this; 
             this.render = _.wrap(this.render, function(render) { 
@@ -43,11 +57,11 @@ app || (app = {});
             }); 
 
             // Events Listener
-            // this.listenTo( this.model, "change", this.render );
             this.listenTo( this.model, "request", this.loadSpinner );
             this.listenTo( this.model, "sync", this.responseServer );
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
+
         },
 
         /*
@@ -55,13 +69,57 @@ app || (app = {});
         */
         render: function(){
 
-            var attributes = {};//this.model.toJSON();
+            var attributes = {};
+            _.extend(attributes, {'codigo_convocatoria': this.parameters['codigo_convocatoria'],  'codigo_orientacion_convocatoria': this.parameters['orientacion'] })
             this.$el.html( this.template(attributes) );
 
             //Init Attributes
             this.$formCreate = this.$('#form-call-apply-user');
 
             return this;
+        },
+
+        /**
+        * Show form for create project or company
+        */
+
+        onShowForm: function (e){
+
+            e.preventDefault();
+            this.$modalBase.foundation('reveal', 'close');
+
+            var type = e.currentTarget.id;
+
+            var _this = this,
+                typeApply = e.currentTarget.id,
+                stuffToDo = {
+                    'project' : function() {
+
+                        _this.$modalCreateEntity.find('#form-create-project').attr( {
+                            'data-type': "call", 
+                            'data-call': _this.codigo_convocatoria
+                        });
+                        _this.$modalCreateEntity.foundation('reveal', 'open'); 
+                    },
+
+                    'company' : function() {
+
+                        _this.$modalCreateCompany.find('#form-create-company').attr( {
+                            'data-type': "call", 
+                            'data-call': _this.codigo_convocatoria
+                        });
+                        _this.$modalCreateCompany.foundation('reveal', 'open');
+                    },
+
+                    'default' : function() {
+                    }
+                };
+
+            if (stuffToDo[typeApply]) {
+                stuffToDo[typeApply]();
+            } else {
+                stuffToDo['default']();
+            }
         },
 
         /**
@@ -97,6 +155,7 @@ app || (app = {});
             e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );
+            _.extend(data, { 'codigo_convocatoria': this.codigo_convocatoria })
 
             this.model.save( data, {patch: true, wait:true} );
             this.$formCreate.find(':submit').addClass('disabled');

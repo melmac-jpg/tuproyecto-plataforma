@@ -171,6 +171,57 @@ app || (app = {});
         referenceViews: function () {
 
 
+
+        // switch(this.model.get('orientacion_clase_espacio')) {
+        //         case window._tp.getOrientationSpace['user']:
+
+        //             this.groupProjectModel = new app.GroupProjectModel();
+        //             this.groupProjectModel.set({'codigo_proyecto': this.model.get('codigo_proyecto'), 'statejoin' : this.model.get('statejoin') });
+
+        //             // Instance of Buttons Actions Join Group
+        //             this.buttonsJoinGroup = new app.GroupButtonActionsView({
+        //                 el: this.$buttonsJoinActions,
+        //                 model: this.groupProjectModel,
+        //                 parameters: {
+        //                     'codigo_proyecto': this.model.get('codigo_proyecto'),
+        //                     'owner': this.model.get('owner'),
+        //                     'statejoin': this.model.get('statejoin'),
+        //                     'url_proyecto': this.model.get('url_proyecto'),
+        //                     'orientacion_clase_espacio': this.model.get('orientacion_clase_espacio'),
+        //                     'nombre_categoria_clase_espacio':  this.model.get('nombre_categoria_clase_espacio'),
+        //                     'wrapperTeamGroup': this.$wrapperTeamGroup,
+        //                     'collectiongroup': this.projectTeamList
+        //                 }
+        //             });
+        //             break;
+        //         case window._tp.getOrientationSpace['project']:
+                   
+        //             this.groupClusterModel = new app.GroupClusterModel();
+        //             this.groupClusterModel.set({'codigo_proyecto': this.model.get('codigo_proyecto'), 'statejoin' : this.model.get('statejoin') });
+
+        //             // Instance of Buttons Actions Join Group
+        //             this.buttonsJoinGroup = new app.GroupButtonActionsView({
+        //                 el: this.$buttonsJoinActions,
+        //                 model: this.groupClusterModel,
+        //                 parameters: {
+        //                     'codigo_proyecto': this.model.get('codigo_proyecto'),
+        //                     'owner': this.model.get('owner'),
+        //                     'statejoin': this.model.get('statejoin'),
+        //                     'url_proyecto': this.model.get('url_proyecto'),
+        //                     'orientacion_clase_espacio': this.model.get('orientacion_clase_espacio'),
+        //                     'nombre_categoria_clase_espacio':  this.model.get('nombre_categoria_clase_espacio'),
+        //                     'wrapperTeamGroup': this.$wrapperTeamGroup,
+        //                     'collectiongroup': this.groupClusterList
+        //                 }
+        //             });
+        //             break;
+        //         default:
+        //             // default 
+        //     }
+
+
+
+
             this.projecTeamtModel = new app.ProjectTeamModel();
             this.projecTeamtModel.set({'codigo_usuario': this.model.get('codigo_usuario'), 'statejoin' : this.model.get('statejoin') });
 

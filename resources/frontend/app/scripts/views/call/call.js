@@ -217,7 +217,16 @@ app || (app = {});
             e.preventDefault();
 
             if( window.Misc.checkSession(false) ) {
-                var applyToUser = new app.ApplyToUserView( {model:this.stageUserModel} );
+                var applyToUser = new app.ApplyToUserView( {
+                    model:this.stageUserModel,
+                    parameters: {
+                        'codigo_convocatoria': this.model.get('codigo_convocatoria'),
+                        'orientacion': this.model.get('codigo_orientacion_convocatoria')
+                    }
+
+                } );
+                applyToUser.codigo_convocatoria = this.model.get('codigo_convocatoria');
+                applyToUser.codigo_orientacion_convocatoria = this.model.get('codigo_orientacion_convocatoria');
                 this.$modalBase.addClass('small');
                 this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
 

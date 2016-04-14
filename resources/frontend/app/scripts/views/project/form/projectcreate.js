@@ -21,6 +21,7 @@ app || (app = {});
         */
         initialize: function () {
             //Init Attributes
+            this.stageUserModel = new app.CallStageUserModel();
             this.$formCreate = this.$('#form-create-project');
             this.$modalCreateProject = $('#modal-create-project');            
 
@@ -35,7 +36,7 @@ app || (app = {});
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
-            this.listenTo( this.stageProjectModel, 'sync', this.responseServerProject );
+            this.listenTo( this.stageUserModel, 'sync', this.responseServerProject );
         },
 
         /*
@@ -164,7 +165,14 @@ app || (app = {});
                                 $formReset.find('.chosen-select')
                                           .trigger("chosen:updated");
 
-                                window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_entidad'), tab: 'basico'}) );
+                                if($formReset.data('type')){
+                                    var data = { 'codigo_convocatoria': $formReset.data('call'), 'entity': re.codigo_usuario }
+
+                                    _this.stageUserModel.save( data, {patch: true, wait:true} );
+
+                                }else{
+                                    window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_entidad'), tab: 'basico'}) );
+                                }          
                                 
                             }else{
                                 window.Misc.showAlertBox( conf );

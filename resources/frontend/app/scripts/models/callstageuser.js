@@ -25,7 +25,9 @@ app || (app = {});
             'contador_inscritos': 0,
             'srcparams': '',
             'state_friendship': '',
-            'url_profile': ''        
+            'url_profile': '',
+            'codigo_convocatoria': 0,
+            'codigo_orientacion_convocatoria': 0        
         },
 
         /**
