@@ -115,9 +115,8 @@ class EncuestaController extends Controller
 				DB::beginTransaction();
 				try {
 
-					DB::rollback();
-					return response()->json(['success' => false, 'errors' => 'Hola mundo pedro camargo']);
-
+					// custom actions before insert survey
+					$survey->before();
 
 					foreach ($questions as $question)
 					{

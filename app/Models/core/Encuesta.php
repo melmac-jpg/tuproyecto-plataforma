@@ -183,7 +183,7 @@ class Encuesta extends Model {
    	}
 
 	/**
-	 * Callback response resource to surveygizmo.
+	 * Callback response resource.
 	 */
    	public function callback()
    	{
@@ -228,6 +228,14 @@ class Encuesta extends Model {
 			$userSurvey->hora_usuario_encuesta = date('H:i:s');
 			$userSurvey->save();
 		}
+   	}
+
+   	/**
+	 * Custom actions before insert.
+	 */
+   	public function before()
+   	{
+   			
    	}
 
    	/**
