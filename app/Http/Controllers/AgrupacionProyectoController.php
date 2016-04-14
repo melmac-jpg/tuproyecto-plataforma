@@ -102,12 +102,12 @@ class AgrupacionProyectoController extends Controller
                $state_join = null;
                 switch ($request->statejoin) {
                     case 'desert':
-                        GrupoUsuario::addJoinGroup($groupUser);
+                        AgrupacionProyecto::addJoinGroup($groupUser);
                         $state_join = 'join';
                     break;
                     case 'join':
                         if ($request->has('cancel_request')) {
-                            GrupoUsuario::cancelJoinGroup($groupUser);
+                            AgrupacionProyecto::cancelJoinGroup($groupUser);
                             $state_join = 'desert';
                         }
                     break;

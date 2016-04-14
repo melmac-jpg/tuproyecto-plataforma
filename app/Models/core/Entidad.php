@@ -41,6 +41,28 @@ class Entidad extends BaseModel {
         return false;
     }
 
+    public static function getUserEntitys() 
+   	{   		
+		$query = Entidad::query();
+		$query->select('nombre_usuario','usuario.codigo_usuario');
+		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftjoin('core.grupo_usuario', 'entidad.codigo_usuario', '=', 'grupo_usuario.seg_codigo_usuario');
+
+		$query->join('core.usuario_institucion', function($join) {
+       		$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+
+		$query->where('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
+		$query->whereIn('entidad.codigo_clase_emprendimiento', [ClaseEmprendimiento::getClass('entrepreneurship'), ClaseEmprendimiento::getClass('company')]);
+		$query->where('usuario.codigo_estado', '=', Estado::getState('active'));
+
+		$query->where('usuario.tipo_usuario',Usuario::typeUser('entity'));
+		return $query->get(); 
+		
+   	}
+
     public static function getEntitys()
    	{
    		$entitys = [];

@@ -115,6 +115,8 @@ class Convocatoria extends Model {
 		$query = Convocatoria::query();
 		$query->select('convocatoria.*', DB::raw('(CASE WHEN convocatoria.codigo_institucion != convocatoria_institucion.codigo_institucion THEN '.Convocatoria::getCallType('external').' ELSE convocatoria.tipo_convocatoria END) as tipo_convocatoria'));
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
+		
+		
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
 		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
@@ -128,6 +130,10 @@ class Convocatoria extends Model {
 		    case Convocatoria::getCallType('external'):
      				$query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('external'));
     		break;
+		}
+
+		if(Input::has('category')){
+			$query->where('convocatoria_institucion.codigo_cat_proceso_insti', Input::get('category'));
 		}
 
 		// Get total posts
@@ -220,6 +226,21 @@ class Convocatoria extends Model {
 			$object->requirements = [];
 			if(Auth::check()) {
 				switch ($object->codigo_orientacion_convocatoria) {
+
+					// Case 1 (Entity)
+					case OrientacionConvocatoria::getOrientation('entity'):
+						$fase = RegistroFaseUsuario::join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase')
+								->where('fase.codigo_convocatoria', $call->codigo_convocatoria)
+								->where('registro_fase_usuario.codigo_estado', Estado::getState('active'))
+								->where('registro_fase_usuario.codigo_usuario', Auth::user()->codigo_usuario)
+								->first();
+						if($fase instanceof RegistroFaseUsuario){
+							$object->registered = true;
+							$object->phase = $fase->codigo_fase;
+							$object->requirements = Convocatoria::validateRequirements($object->codigo_orientacion_convocatoria, $fase->codigo_fase, $call->codigo_convocatoria);
+						}
+					break;
+
 					// Case 2 (User)
 					case OrientacionConvocatoria::getOrientation('user'):
 						$fase = RegistroFaseUsuario::join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase')
@@ -229,6 +250,7 @@ class Convocatoria extends Model {
 								->first();
 						if($fase instanceof RegistroFaseUsuario){
 							$object->registered = true;
+			  				$object->phase = $fase->codigo_fase;
 							$object->requirements = Convocatoria::validateRequirements($object->codigo_orientacion_convocatoria, $fase->codigo_fase, $call->codigo_convocatoria);
 						}
 					break;

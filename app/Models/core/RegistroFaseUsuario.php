@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use TuProyecto;
 
-use DB, Auth, Input;
+use DB, Auth, Input, Validator;
 
 use App\Models;
 
@@ -23,6 +23,21 @@ class RegistroFaseUsuario extends Model {
 
     public $incrementing = false;
 
+
+    public function isValid($data)
+    {
+        $rules = [
+            'entity' => 'required'
+        ];
+
+        $validator = Validator::make($data, $rules);
+        if ($validator->passes()) {
+            return true;
+        }
+        $this->errors = $validator->errors();
+        return false;
+    }
+
 	public static function getParticipants(Convocatoria $program)
     {
         $participants = [];
@@ -37,8 +52,8 @@ class RegistroFaseUsuario extends Model {
         $query->select($select);
 
         switch ($program->codigo_orientacion_convocatoria) {
-            case OrientacionConvocatoria::getOrientation('project'):
-                $query->join('core.registro_fase as registro' , 'fase.codigo_fase', '=', 'registro.codigo_fase');
+            case OrientacionConvocatoria::getOrientation('entity'):
+                $query->join('core.registro_fase_usuario as registro' , 'fase.codigo_fase', '=', 'registro.codigo_fase');
             break;
             case OrientacionConvocatoria::getOrientation('user'):
                 $query->join('core.registro_fase_usuario as registro', 'fase.codigo_fase', '=', 'registro.codigo_fase');
