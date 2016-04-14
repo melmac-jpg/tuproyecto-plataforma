@@ -67,7 +67,7 @@ app || (app = {});
                 return;
             }
 
-            this.close(); // call before, because in the server response already the element doesn't exist
+            // this.close(); // call before, because in the server response already the element doesn't exist
             this.model.save(data, {patch:true, wait:true});
         },
 

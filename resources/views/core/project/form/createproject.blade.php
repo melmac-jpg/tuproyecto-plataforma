@@ -2,7 +2,6 @@
 	{{-- Title modal --}}
 	<div class="title-modal-top">
 		<h3 class="inner-title-modal text-center">Crea un emprendimiento</h3>
-
 	</div>
 	{{-- Content modal --}}
 	<div class="content-modal">
