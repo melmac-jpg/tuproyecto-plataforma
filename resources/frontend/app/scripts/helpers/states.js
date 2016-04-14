@@ -117,6 +117,9 @@ window._tp = {
         'full_year': 4,
         'cities': 5,
         'pass_confirm': 6,
-        'agree_terms': 7
+        'agree_terms': 7,
+        'email': 8,
+        'url': 9,
+        'url_simple': 10
     }
 };
