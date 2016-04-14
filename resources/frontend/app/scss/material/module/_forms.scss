@@ -16,7 +16,7 @@ form {
 
 	.ui-spinner.error {
 		display: block;
-		background: transparent;
+		background: $input-bg-color;
 	}
 
 	input[type="radio"], input[type="checkbox"] {
@@ -575,7 +575,7 @@ ul.list-info-editing {
 .ui-spinner {
 	width: 100%;
 	display: block;
-	background-color: transparent;
+	background-color: $input-bg-color;
 	margin: {
 		bottom: 0;
 	}
@@ -590,7 +590,7 @@ ul.list-info-editing {
 		border: 1px solid $alert-color;
 
 		input {
-			margin-bottom: 0;
+			margin-bottom: 0 !important;
 			@include box-shadow(none);
 		}
 	}
