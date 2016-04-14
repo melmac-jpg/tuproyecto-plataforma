@@ -20,7 +20,7 @@ class EncuestaController extends Controller
 	 */
 	public function __construct()
 	{
-		$this->middleware('auth', ['except' => ['register']]);
+		$this->middleware('auth', ['except' => ['register', 'update']]);
 	}
 
 	/**
@@ -114,6 +114,11 @@ class EncuestaController extends Controller
 
 				DB::beginTransaction();
 				try {
+
+					DB::rollback();
+					return response()->json(['success' => false, 'errors' => 'Hola mundo pedro camargo']);
+
+
 					foreach ($questions as $question)
 					{
 						// Prepare answer response

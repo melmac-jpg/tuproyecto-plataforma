@@ -340,13 +340,13 @@ app || (app = {});
             if( this.parameters.typeSurvey.toLowerCase() == 'pageable' ) {
 
                 this.surveyQuestions.fullCollection = null;
-                this.surveyQuestions.state.totalRecords = this.showHideQuestions[window._tp.classQuestionSurvey['visible']].length;
+                this.surveyQuestions.setPageSize(this.parameters['pageSize'], {first:true, fetch:false, silent:false});
+                this.surveyQuestions.reset( this.showHideQuestions[window._tp.classQuestionSurvey['visible']], {silent:false} );
                 this.surveyQuestions.switchMode('client', {
                     fetch : false,
-                    resetState : true,
+                    resetState : false,
                     models : this.showHideQuestions[window._tp.classQuestionSurvey['visible']]
                 });
-                this.surveyQuestions.setPageSize(this.parameters['pageSize'], {first:true, fetch:false, silent:false});
 
                 // remove preview button if survey is on the first page
                 if( !this.surveyQuestions.hasPreviousPage() ){
@@ -396,6 +396,7 @@ app || (app = {});
             e.stopPropagation();
 
             if(this.surveyQuestions.hasPreviousPage()) {
+
                 this.surveyQuestions.getPreviousPage();
 
                 if( this.surveyQuestions.state.currentPage <= this.surveyQuestions.state.firstPage ){
