@@ -10,13 +10,13 @@
 @endif
 
 @section('content')
-	@include('public.guidevideo',
+{{-- 	@include('public.guidevideo',
 		array(
 		'urlvideo' => 'https://www.youtube.com/watch?v=EtLhlXaee6E',
 		'playerid' => 'playerforum',
 		'title' => 'Guía Foro',
 		'module' => Lang::get('forum.forum')
-	))
+	)) --}}
 	<section id="foro-wrapper">
 		<div class="row collapse top-section">
 
@@ -225,9 +225,6 @@
 				<aside class="data-aside">
 					{{-- FAQ forum --}}
 					@include('public.forum.faqlist')
-
-					{{-- Top gamification include --}}
-					@include('public/topgamification')
 
 					<div class="key-words">
 						<div class="title-section">
