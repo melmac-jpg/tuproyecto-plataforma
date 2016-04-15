@@ -40,6 +40,9 @@ $box-shadow-browse-item: $box-shadow-item !default;
 	img {
 		width: 100%;
 	}
+
+	&.radius { @include border-radius($global-radius); }
+	&.round { @include border-radius($global-rounded); }
 }
 
 //
