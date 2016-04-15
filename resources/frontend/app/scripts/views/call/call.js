@@ -221,7 +221,8 @@ app || (app = {});
                     model:this.stageUserModel,
                     parameters: {
                         'codigo_convocatoria': this.model.get('codigo_convocatoria'),
-                        'orientacion': this.model.get('codigo_orientacion_convocatoria')
+                        'orientacion': this.model.get('codigo_orientacion_convocatoria'),
+                        'userentitys':this.model.get('userentitys')
                     }
 
                 } );

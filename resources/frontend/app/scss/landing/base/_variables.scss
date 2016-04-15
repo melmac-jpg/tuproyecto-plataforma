@@ -66,15 +66,16 @@ $mdi-font-path:       "fonts";
 $primary-bg-color: $primary-color !default;
 $secondary-bg-color: $secondary-color !default;
 
-// Institutional colors
-// --------------------
-// Terpel colors 
-$magenta-color : #DD0065 !default;
-$feel-color : #db320a !default;
-$imagine-color : #ef941d !default;
-$do-color : #b2cd52 !default;
-$share-color : #1f97d6 !default;
-$terpel-purple-color :#733490 !default;
+// base colors
+// -----------
+$gray-lighter: #fbfbfb;
+$gray-light: #EDEDED;
+$gray-cloud: #E5E5E5;
+$gray-rain: #F7F7F7;
+$gray-concrete: #F2F2F2;
+
+
+
 // social colors
 // -------------
 $facebook-color: #3b5998 !default;
@@ -82,8 +83,22 @@ $twitter-color: #55acee !default;
 $linkedin-color: #0077b5 !default;
 $youtube-color: #CD201F !default;
 
+// Institutional colors
+// --------------------
+// Terpel colors 
+$terpel-magenta-color : #DD0065 !default;
+$terpel-feel-color : #db320a !default;
+$terpel-imagine-color : #ef941d !default;
+$terpel-do-color : #b2cd52 !default;
+$terpel-share-color : #1f97d6 !default;
+$terpel-purple-color :#733490 !default;
+
 // RNAI
-$gold-color : #9E804F !default;
+$rnai-gold-color : #9E804F !default;
+
+// ecopetrol
+$ecopetrol-bright-green-color : #2ece7e !default;
+$ecopetrol-medium-green-color : #1a9158 !default;
 
 // ==========
 // 2. Fonts
