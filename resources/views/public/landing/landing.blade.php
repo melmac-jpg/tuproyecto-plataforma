@@ -177,7 +177,7 @@
 								@if($item instanceof App\MenuInstitucion)
 									<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
 								@endif
-
+								
 								{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
 								@if($item instanceof App\MenuInstitucion)
 									<li>{!! link_to_route('blog.index', $item->nombre_item_menu) !!}</li>
@@ -203,12 +203,12 @@
 							</ul>
 						</div>
 					</div>
-
+					
 				</div>
 			</div>
 
 			{{-- social and copyright footer --}}
-			<div class="copyright-social-footer">
+			<div class="copyright-social-footer">			
 				<div class="row valign-middle">
 					<div class="mobile-12 tablet-4 columns mobile-text-center tablet-text-left">
 						<span class="inst-copyright">Todo el contenido &copy; {{ $institution->nombre_institucion }} {{ date('Y') }}</span>
