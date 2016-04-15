@@ -1027,9 +1027,14 @@ var app = app || {};
 
                 $(selector).each(function(index, el) {
                     var $el = $(el);
+                    var spinner = {};
 
-                    if( !$el.spinner( "instance" ) )
-                        $el.spinner(config[selector]);
+                    if( !$el.spinner( "instance" ) ){
+                        spinner = $el.spinner(config[selector]);
+
+                        if( $el.val() == '' )
+                            spinner.spinner( "value", 0 );
+                    }
 
                     if( $el.hasClass('no-change') ) {
 

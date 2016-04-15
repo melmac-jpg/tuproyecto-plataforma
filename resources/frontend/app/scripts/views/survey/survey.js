@@ -132,6 +132,9 @@ app || (app = {});
 
             if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
                 window.initComponent.chosenTrigger();
+
+            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
+                window.initComponent.spinnerTrigger();
         },
 
         /**
