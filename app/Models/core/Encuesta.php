@@ -68,7 +68,7 @@ class Encuesta extends Model {
    	}
 
    	public static function buildSurvey(Encuesta $survey)
-   	{
+   	{  
    		$object = new \stdClass();
 		$object->codigo_encuesta = TuProyecto::encryptSrcParams([$survey->codigo_encuesta]);
 		$object->url_encuesta = $survey->url_encuesta;
@@ -86,7 +86,7 @@ class Encuesta extends Model {
 			case Encuesta::getClass('internal'):
 				// Internal
 				$object->paginacion_encuesta = $survey->paginacion_encuesta;
-				$object->redirect_to = $survey->redirect_encuesta ?: URL::to('home');
+				$object->redirect_to = $survey->redirect_encuesta ?: URL::route('home');
 
 				$query = $survey->questions();
 				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');
@@ -184,7 +184,7 @@ class Encuesta extends Model {
 	/**
 	 * Callback response resource.
 	 */
-   	public function callback()
+   	public function callback(Usuario $user)
    	{
 		// Check middleware requirements
 		$step = PasoIngresoInstitucion::query()
@@ -200,13 +200,13 @@ class Encuesta extends Model {
 			$response = PasoUsuario::query()
 				->where('codigo_institucion', $step->codigo_institucion)
 				->where('codigo_paso_ingreso', $step->codigo_paso_ingreso)
-				->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
+				->where('codigo_usuario', $user->codigo_usuario)->first();
 			if(!$response instanceof PasoUsuario) {
 
 				$response = new PasoUsuario();
 				$response->codigo_institucion = $step->codigo_institucion;
 				$response->codigo_paso_ingreso = $step->codigo_paso_ingreso;
-				$response->codigo_usuario = Auth::user()->codigo_usuario;
+				$response->codigo_usuario = $user->codigo_usuario;
 				$response->fecha_paso_usuario = date('Y-m-d H:i:s');
 				$response->hora_paso_usuario = date('H:i:s');
 				$response->save();
@@ -215,17 +215,21 @@ class Encuesta extends Model {
 
 		// Set complete user survey
 		$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)
-			->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
+			->where('usuario_encuesta.codigo_usuario', '=', $user->codigo_usuario)->first();
 		if($userSurvey instanceof UsuarioEncuesta) {
-			UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
+			UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
 		}else{
 			$userSurvey = new UsuarioEncuesta;
 			$userSurvey->codigo_encuesta = $this->codigo_encuesta;
-			$userSurvey->codigo_usuario = Auth::user()->codigo_usuario;
+			$userSurvey->codigo_usuario = $user->codigo_usuario;
 			$userSurvey->codigo_estado = Estado::getState('complete');
 			$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
 			$userSurvey->hora_usuario_encuesta = date('H:i:s');
 			$userSurvey->save();
+		}
+
+		if($this->codigo_encuesta == '31') {
+			Auth::loginUsingId($user->codigo_usuario);
 		}
    	}
 
@@ -238,8 +242,14 @@ class Encuesta extends Model {
 		$response->success = false;
 		// Survey register platform terpel
 		// $survey = $this->codigo_encuesta
+		// var_dump($this->codigo_encuesta);
+		if($this->codigo_encuesta == '31') {
+		// 	var_dump('Ingreso');
+		// }
+		// die();
 		// if($this->getCodigoEncuesta() == '3asdasd3') {
-		
+			// valid survey 
+
 			// prepare data user
 			$data = [];
 			$data['correo_electronico'] =  isset($request['pregunta_576']) ? $request['pregunta_576'] :'';
@@ -256,7 +266,6 @@ class Encuesta extends Model {
 					$response->data = "Ya se encuentra registrado un docente líder con este correo electrónico.";
 					return $response;
 				}
-
 			}else{
 
 				$user = Usuario::store($data);
@@ -266,10 +275,10 @@ class Encuesta extends Model {
 				UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 			}
 					
-		// }
+			$response->data = $user;
+		}
 
 		$response->success = true;
-		$response->data = $user;
 		return $response;
    	}
 
