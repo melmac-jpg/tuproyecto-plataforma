@@ -220,6 +220,7 @@ class Grupo extends Model {
 		$object->twitter_usuario = $entity->twitter_usuario;
 		$object->linkedin_usuario = $entity->linkedin_usuario;
 		$object->pagina_web_usuario = $entity->pagina_web_usuario;
+		$object->statejoin = $entity->statejoin;
 
 		$user = $entity->usuario;
 		$object->tags = $user->tags()->get()->implode('texto_tag', ',');

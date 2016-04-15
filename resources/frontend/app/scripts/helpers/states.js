@@ -67,7 +67,7 @@ window._tp = {
     },
 
     orientationProgram: {
-        'project': 1,
+        'entity': 1,
         'user': 2
     },
 

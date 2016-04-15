@@ -1,11 +1,24 @@
 %ecopetrol-program-call {
 	#ecopetrol-program-call {
 		background-color: $white-smoke;
-		.view-this-program {
-			color: #1a9158;
+		.program-call-section-header {
+			background-color: $white;
+		}
+		.program-call-section-title {
+			color: $ecopetrol-bright-green-color;
+			font-size: rem-calc(36);
+			font-weight: 100;
+			.section-icon {
+				font-size: rem-calc(48);
+				padding-right: rem-calc(20);
+				padding-bottom: rem-calc(3);
+			}
 		}
 		.program-call-title {
-			color: $monsoon;
+			color: $tuatara;
+		}
+		.view-program-cta {
+			color: $ecopetrol-bright-green-color;
 		}
 	}
 }

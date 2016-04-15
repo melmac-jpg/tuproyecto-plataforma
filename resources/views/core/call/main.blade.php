@@ -23,6 +23,18 @@
 					<input type="radio" name="type" id="type-external" value="2" class="check-filter filter-radio" <%- type == '2' ? 'checked' : '' %> >
 					<label for="type-external">{{ Lang::choice('app.external', 0) }}</label>
 				</li>
+
+				<li><span class="title-side-nav text-sm">Filtrar por Categoria</span></li>
+				<li>
+					<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
+					<label for="category-all">Todos</label>
+				</li>
+				@foreach( App\CategoriaProcesoInstitucion::getCategoriesProcess() as $value)
+					<li>
+						<input type="radio" name="category" id="category-{{ $value->codigo_categoria_proceso }}" value="{{ $value->codigo_categoria_proceso }}" class="check-filter filter-radio" <%- category == '{{ $value->codigo_categoria_proceso }}' ? 'checked' : '' %> >
+						<label for="category-{{ $value->codigo_categoria_proceso }}">{{ $value->nombre_categoria_proceso }}</label>
+					</li>
+				@endforeach
 			</ul>
 		{!! Form::close() !!}
 	</script>
@@ -127,7 +139,7 @@
 									</div>
 									<div class="medium-7 columns text-right">
 										<div class="row">
-											<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.project && !registered) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.project && !opened)) ? 'tablet-6': 'tablet-4' %> columns">
+											<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !registered) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !opened)) ? 'tablet-6': 'tablet-4' %> columns">
 												<a href="#" class="button white-skyblue xtiny expand radius btn-shadow btn-resetc show-participants-program btn-participants-program" title="Participantes">
 													<ul class="inline-list-grid align-center">
 														<li><i class="mdi mdi-account-multiple mdi-30 vcenter"></i></li>
@@ -140,7 +152,7 @@
 											</div>
 											{{-- Other messages --}}
 											<% if( registered ) { %>
-												<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.project && !opened)) ? 'tablet-6' : 'tablet-4' %> columns">
+												<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !opened)) ? 'tablet-6' : 'tablet-4' %> columns">
 													<div class="notice-outline-tp success radius">
 														<ul class="inline-list-grid align-center">
 															<li class="has-image">
@@ -155,8 +167,8 @@
 											<% } %>
 
 											{{-- Button apply --}}
-											<% if( (codigo_orientacion_convocatoria == window._tp.orientationProgram.project && opened) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.user && !registered && opened) ) { %>
-												<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.project && !registered)) ? 'tablet-6': 'tablet-4' %> columns">
+											<% if( (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && opened) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.user && !registered && opened) ) { %>
+												<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !registered)) ? 'tablet-6': 'tablet-4' %> columns">
 													<a href="#" id="link-join-call" class="button sky-blue medium expand radius btn-shadow">Participar</a>
 												</div>
 											<% }else if(!registered) { %>
@@ -645,7 +657,9 @@
 		</script>
 
 		{{-- form apply to user --}}
+		{{--*/ /*--}}
 			<script type="text/template" id="call-apply-user-tpl">
+					
 			<div class="program-participation">
 				<div class="row">
 					<div class="small-12 columns">
@@ -661,11 +675,58 @@
 						<div class="small-12 columns text-center">
 							<dl class="definition-info-participation">
 								<div class="terms-content">
-									<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
-									<label for="aceptacion_terminos" class="label-terms dark-text text-md">
-										Acepto los <span class="sky-blue-text bold-text">términos y políticas para esta convocatoria</span>
-									</label>
-									<small class="error">Para poder participar en esta convocatoria, debes aceptar los términos y políticas de la misma.</small>
+
+									<% if(codigo_orientacion_convocatoria == window._tp.orientationProgram.entity) { %>
+										@if(Auth::user()->tipo_usuario == App\Usuario::typeUser('person'))
+											<div class="row">
+												<div class="small-11 tablet-10 small-centered columns">
+													<ul class="no-bullet">
+														 <% _.each(userentitys, function(entity) { %>
+								                            <li>
+								                            	<input type="radio" name="entity" id="entity-<%-entity.codigo_usuario %>" value="<%-entity.codigo_usuario %>" class="check-filter filter-radio" required>
+																<label for="entity-<%-entity.codigo_usuario %>" class="label-terms dark-text text-md"><%-entity.nombre_usuario %>
+																</label>
+								                            </li>
+								                        <% }); %>
+													</ul>
+												</div>	
+											</div>
+
+											<div class="row">
+												<div class="small-12 columns text-center">
+													<dl class="definition-info-participation">
+														<dd>
+															<p class="thin-text text-center">Para participar en esta convocatoria debes elegir un emprendimiento o una empresa creados anteriormente. Si no has creado ninguno de los dos, puedes hacerlo aquí:</p>
+														</dd>
+														<dd>
+															<div class="row">
+																<div class="tablet-6 columns text-center">
+																	<a href="#" id="project" class="create-form text-md sky-blue-text">
+																		<i class="mdi mdi-file-document mdi-18 vcenter"></i>
+																		<span>Crear emprendimiento</span>
+																	</a>
+																</div>
+																<div class="tablet-6 columns text-center">
+																	<a href="#" id="company" class="create-form text-md sky-blue-text">
+																		<i class="mdi mdi-briefcase mdi-18 vcenter"></i>
+																		<span>Crear empresa</span>
+																	</a>
+																</div>
+															</div>
+														</dd>
+													</dl>
+												</div>
+											</div>
+											</br></br>
+										@endif	
+									<% } %>
+											
+										<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
+										<label for="aceptacion_terminos" class="label-terms dark-text text-md">
+											Acepto los <span class="sky-blue-text bold-text">términos y políticas para esta convocatoria</span>
+										</label>
+										<small class="error">Para poder participar en esta convocatoria, debes aceptar los términos y políticas de la misma.
+										</small>
 								</div>
 								<dd>
 									<div class="row">
@@ -678,6 +739,7 @@
 						</div>
 					</div>
 				{!! Form::close() !!}
+
 			</div>	
 		</script>
 	@endif

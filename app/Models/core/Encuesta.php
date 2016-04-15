@@ -250,11 +250,6 @@ class Encuesta extends Model {
 			
 			$user = Usuario::getUserMail($data['correo_electronico']);
 			if($user instanceof Usuario) {
-				
-				// $user = Usuario::store($data);
-				// if(RegistroSesion::getConfirmEmail()) {
-				// 	Usuario::sendConfirmacionEmail($user);
-				// }
 
 				$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $user->codigo_usuario)->first();
 				if($userSurvey instanceof UsuarioEncuesta) {
@@ -262,12 +257,19 @@ class Encuesta extends Model {
 					return $response;
 				}
 
+			}else{
+
+				$user = Usuario::store($data);
+				if(RegistroSesion::getConfirmEmail()) {
+					Usuario::sendConfirmacionEmail($user);
+				}	
+				UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 			}
 					
-			$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 		// }
 
 		$response->success = true;
+		$response->data = $user;
 		return $response;
    	}
 

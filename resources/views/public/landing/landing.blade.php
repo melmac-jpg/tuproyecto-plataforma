@@ -71,7 +71,6 @@
 		</header>
 
 		<div id="banner-land-top">
-
 			<div class="overlay_video"></div>
 			<div class="logo-institution text-center clearfix">
 				<div class="md-wrapper">
@@ -92,7 +91,6 @@
 				<div class="arrow-hint">
 					<a href="#scrolldown" class="anchor-topage">
 						<i class="fa fa-angle-down animated-arrow-1 landing-color-primary"></i>
-						{{-- <i class="fa fa-angle-down animated-arrow-2"></i> --}}
 					</a>
 				</div>
 			</div>
@@ -101,7 +99,7 @@
 				<source src="{{ (isset($parameters_institution['video_webm']) ? $parameters_institution['video_webm'] : Config::get('tuproyecto.video_webm')) }}" type="video/webm" />
 				<source src="{{ (isset($parameters_institution['video_mp4']) ? $parameters_institution['video_mp4'] : Config::get('tuproyecto.video_mp4')) }}" type="video/mp4"/>
 				<source src="{{ (isset($parameters_institution['video_ogg']) ? $parameters_institution['video_ogg'] : Config::get('tuproyecto.video_ogg')) }}" type="video/ogg" />
-			</video>
+			</video> 
 		</div>
 
 		<div id="scrolldown" class="cb"></div>
