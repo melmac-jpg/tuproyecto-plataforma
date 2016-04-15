@@ -20,7 +20,7 @@ class EncuestaController extends Controller
 	 */
 	public function __construct()
 	{
-		$this->middleware('auth', ['except' => ['register']]);
+		$this->middleware('auth', ['except' => ['register', 'update']]);
 	}
 
 	/**
@@ -96,7 +96,7 @@ class EncuestaController extends Controller
 	 */
 	public function update(Request $request, $id)
 	{
-		if ($request->ajax()) {
+		// if ($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_encuesta) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_encuesta || !is_numeric($codigo_encuesta)) {
@@ -111,6 +111,22 @@ class EncuestaController extends Controller
 			$answers = [];
 			$questions = $survey->questions()->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->get();
 			if($questions->count()) {
+				
+				// custom actions before insert survey
+				try {
+					// echo "-> $survey->codigo_encuesta";
+					// die();
+					$result = $survey->before($request->all());
+					if(!$result->success){
+						return response()->json(['success' => false, 'errors' => $result->data]);
+					}
+				}catch(\Exception $e){
+					Log::error($e->getMessage());
+					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+				}
+				
+				// Define user response survey 
+
 
 				DB::beginTransaction();
 				try {
@@ -217,7 +233,7 @@ class EncuestaController extends Controller
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 			}
-		}
+		// }
 		abort(404);
 	}
 

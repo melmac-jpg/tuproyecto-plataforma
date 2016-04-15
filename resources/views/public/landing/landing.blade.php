@@ -70,8 +70,7 @@
 
 		</header>
 
-{{-- 		<div id="banner-land-top">
-
+		{{-- <div id="banner-land-top">
 			<div class="overlay_video"></div>
 			<div class="logo-institution text-center clearfix">
 				<div class="md-wrapper">
@@ -103,6 +102,7 @@
 			</video>
 		</div> --}}
 
+
 		<div id="scrolldown" class="cb"></div>
 		<div id="main-land" class="main-section">
 			@if(isset($modules))
@@ -125,6 +125,7 @@
 				@endforeach
 			@endif
 		</div>
+
 
 		<section id="ecopetrol-intro-section" class="block-vpadding-both">
 			<div class="row">
@@ -250,6 +251,7 @@
 				</div>
 			</div>
 		</section>
+
 
 		{{-- Footer --}}
 		<footer class="footer" id="footer-land">
