@@ -4,6 +4,8 @@
 		background-color: $gray-concrete;
 		.intro-boxes {
 			background-color: $gray-lighter;
+			padding-top: rem-calc(10);
+			padding-bottom: rem-calc(10);
 			&:hover {
 				background-color: $white;
 			}
@@ -11,7 +13,7 @@
 		.ecop-intro-icons {
 			font-size: rem-calc(64);
 			color: $ecopetrol-bright-green-color;
-			padding-top: rem-calc(25);
+			padding-top: rem-calc(35);
 			padding-bottom: rem-calc(25);
 		}
 		.title-small {
