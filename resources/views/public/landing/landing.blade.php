@@ -176,7 +176,7 @@
 			</section>
 
 			<section id="ecopetrol-program-call">
-				<div class="block-vpadding-both ecopetrol-padding-left-limit program-call-section-header">
+				<div class="ecopetrol-padding-left-limit ecopetrol-section-header">
 					<div class="text-left">
 						<h2 class="text-left ecopetrol-section-title"><i class="mdi mdi-bullhorn ecop-intro-icons vcenter ecopetrol-section-icon"></i>Convocatorias</h2>
 					</div>
