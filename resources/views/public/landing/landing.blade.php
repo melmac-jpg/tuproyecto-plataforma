@@ -184,7 +184,7 @@
 
 				<div class="row collapse valign-middle full-width">
 					<div class="medium-6 large-6 columns">
-						<div class="text-left">
+						<div>
 							<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/demo-imgs/v2-temporal/convocatorias-1.jpg">
 						</div>
 					</div>
@@ -193,7 +193,23 @@
 							<h3 class="program-call-title title-large">Convocatoria para el XXV Congreso Latinoamericano sobre Espíritu Empresarial.</h3>
 							<div class="">
 							</div>
-							<a class="view-program-cta paragraph-vpadding-both" href="">Ver convocatoria</a>
+							<a class="view-program-cta paragraph-vpadding-both" href="http://demo.tuproyecto.com/convocatoria?category=2">Ver categoría emprendedor</a>
+						</div>
+					</div>
+				</div>
+
+				<div class="row collapse valign-middle full-width">
+					<div class="medium-6 large-6 columns program-call-text-box-bgcolor">
+						<div class="program-call-text-box text-right">
+							<h3 class="program-call-title title-large">Convocatoria para el XXV Congreso Latinoamericano sobre Espíritu Empresarial.</h3>
+							<div class="">
+							</div>
+							<a class="view-program-cta paragraph-vpadding-both" href="http://demo.tuproyecto.com/convocatoria?category=1">Ver categoría innovador</a>
+						</div>
+					</div>
+					<div class="medium-6 large-6 columns">
+						<div>
+							<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/demo-imgs/v2-temporal/convocatorias-2.jpg">
 						</div>
 					</div>
 				</div>
