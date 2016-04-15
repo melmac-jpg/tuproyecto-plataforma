@@ -1,7 +1,7 @@
 <section id="events-land" class="events-land">
 	@if(isset($parameters['title_calendario']))
 		<div class="strip-title-white events-title text-center landing-color-primary">
-			<h2>$parameters['title_calendario']</h2>
+			<h2>{{{ $parameters['title_calendario'] }}}</h2>
 		</div>
 	@endif
 

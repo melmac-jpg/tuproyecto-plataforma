@@ -384,6 +384,31 @@ a{
 				}
 			}
 		}
+
+		// slicks plugin
+		.slick-browse {
+			.slick-dots {
+				> li {
+
+					button {
+
+						&:hover {
+							&:before {
+								color: #{$primary-color};
+							}
+						}
+					}
+
+					&.slick-active {
+						button {
+							&:before {
+								color: #{$primary-color};
+							}
+						}
+					}
+				}
+			}
+		}
 	}
 
 	/*

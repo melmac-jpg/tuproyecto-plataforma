@@ -1,17 +1,25 @@
 %events-landing {
 	#events-land{
+		padding: {
+			top: 0;
+			bottom: 0;
+		}
 
 		ul.list-events-date {
-			padding: rem-calc(18 0);
 			@include set-color-and-bgcolor($bgcolor: $gray-cloud);
+			margin: rem-calc(0 0 20);
+			padding: {
+				top: 0px;
+				bottom: rem-calc(55);
+			}
 			// @include redefine-padding-gb( rem-calc(0 6 6), 0px, 0px);
 			// @include hide-last-items-blockgrid;
 
-			 li.item-events {
-			 	padding: rem-calc(0 10);
+			li.item-events {
+				padding: rem-calc(0 10);
 
-			 	.events-item-land {
-			 		background-color: $gray-light;
+				.events-item-land {
+					background-color: $gray-light;
 
 					&:hover {
 						background-color: $white;
@@ -46,8 +54,8 @@
 						}
 						line-height: 1.3;
 				 	}
-			 	}
-			 }
+				}
+			}
 		}
 	}
 }

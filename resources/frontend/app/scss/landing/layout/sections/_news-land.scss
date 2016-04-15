@@ -1,19 +1,18 @@
 %news-landing {
 	#news-land {
 		padding: {
-			bottom: rem-calc(40);
+			top: 0;
+			bottom: 0;
 		}
+
 		ul.list-news-land {
 			@include set-color-and-bgcolor($bgcolor: $white);
-			margin: 0;
-			// @include redefine-padding-gb( rem-calc(0 15 15), rem-calc(5), rem-calc(5));
-
-			.slick-list {
-				overflow: visible;
-				.slick-track {
-					padding: rem-calc(5 0);
-				}
+			margin: rem-calc(0 0 20);
+			padding: {
+				top: 0px;
+				bottom: rem-calc(55);
 			}
+			// @include redefine-padding-gb( rem-calc(0 15 15), rem-calc(5), rem-calc(5));
 
 			li.item-news {
 				padding: rem-calc(0 10);

@@ -1,19 +1,18 @@
 @if(isset($articles) && count($articles) > 0)
 <section id="news-land" class="news-land block-spacing-left">
 	@if(isset($parameters['title_blog']) && $parameters['title_blog'])
-		<div class="strip-title-white news-title text-center landing-color-primary">
+		{{-- <div class="strip-title-white news-title text-center landing-color-primary">
 			<h2>{{{ isset($parameters['title_blog']) ? $parameters['title_blog'] : '' }}}</h2>
-		</div>
-
+		</div> --}}
+		<div class="ecopetrol-section-header">
+	        <div class="text-left">
+	            <h2 class="text-left ecopetrol-section-title">
+	            	<i class="mdi mdi-newspaper ecop-intro-icons vcenter ecopetrol-section-icon"></i>
+	            	{{{ isset($parameters['title_blog']) ? $parameters['title_blog'] : '' }}}
+	           	</h2>
+	        </div>
+	    </div>
 	@endif
-	<div class="ecopetrol-section-header">
-        <div class="text-left">
-            <h2 class="text-left ecopetrol-section-title">
-            	<i class="mdi mdi-newspaper ecop-intro-icons vcenter ecopetrol-section-icon"></i>
-            	Noticias
-           	</h2>
-        </div>
-    </div>
 	<div class="row collapse full-width">
 		<div class="mobile-12 columns">
 			<div class="content-data-list">
