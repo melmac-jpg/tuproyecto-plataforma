@@ -11,7 +11,7 @@ use Auth, Cache, DB, Log, Lang;
 
 use TuProyecto;
 
-use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta;
+use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario;
 
 class EncuestaController extends Controller
 {
@@ -114,19 +114,20 @@ class EncuestaController extends Controller
 				
 				// custom actions before insert survey
 				try {
-					// echo "-> $survey->codigo_encuesta";
-					// die();
 					$result = $survey->before($request->all());
 					if(!$result->success){
 						return response()->json(['success' => false, 'errors' => $result->data]);
 					}
+
+					// Define user response survey 
+					$user = Auth::check() ? Auth::user() : $result->data;
+					if(!$user instanceof Usuario) {
+						throw new \Exception('Error recuperando usuario');
+					} 
 				}catch(\Exception $e){
 					Log::error($e->getMessage());
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
-				
-				// Define user response survey 
-
 
 				DB::beginTransaction();
 				try {
@@ -140,12 +141,12 @@ class EncuestaController extends Controller
 							// Case open questions
 							case PreguntaEncuesta::getType('open'):
 								if($request->has("pregunta_$question->codigo_pregunta_encuesta")) {
-									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', Auth::user()->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta )->first();
+									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta )->first();
 
 									if(!$answer instanceof RespuestaEncuesta) {
 										$answer = new RespuestaEncuesta;
 										$answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
-										$answer->codigo_usuario = Auth::user()->codigo_usuario;
+										$answer->codigo_usuario = $user->codigo_usuario;
 									}
 									$answer->codigo_estado = Estado::getState('active');
 									$answer->texto_respuesta_encuesta = $request->input("pregunta_$question->codigo_pregunta_encuesta");
@@ -164,12 +165,12 @@ class EncuestaController extends Controller
 							case PreguntaEncuesta::getType('single'):
 								if($request->has(sprintf("pregunta_%s_opcion", $question->codigo_pregunta_encuesta))){
 
-									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', Auth::user()->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta )->first();
+									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta )->first();
 
 									if(!$answer instanceof RespuestaEncuesta) {
 										$answer = new RespuestaEncuesta;
 										$answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
-										$answer->codigo_usuario = Auth::user()->codigo_usuario;
+										$answer->codigo_usuario = $user->codigo_usuario;
 									}
 									$answer->codigo_estado = Estado::getState('active');
 									$answer->codigo_opcion_encuesta = $request->input(sprintf("pregunta_%s_opcion", $question->codigo_pregunta_encuesta));
@@ -193,12 +194,12 @@ class EncuestaController extends Controller
 								foreach ($choices as $choice) {
 									if($request->has(sprintf("pregunta_%s_opcion_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta))) {
 										if($flag){
-											$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', Auth::user()->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->delete();
+											$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->delete();
 											$flag = false;
 										}
 										$answer = new RespuestaEncuesta;
 										$answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
-										$answer->codigo_usuario = Auth::user()->codigo_usuario;
+										$answer->codigo_usuario = $user->codigo_usuario;
 										$answer->codigo_estado = Estado::getState('active');
 										$answer->codigo_opcion_encuesta = $request->input(sprintf("pregunta_%s_opcion_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta));
 										$answer->fecha_respuesta_encuesta = date('Y-m-d');
@@ -220,7 +221,7 @@ class EncuestaController extends Controller
 
 					// Call callback to ended response survey
 					if ($request->has('ended')) {
-						$survey->callback();
+						$survey->callback($user);
 					}
 
 					// Commit Transaction

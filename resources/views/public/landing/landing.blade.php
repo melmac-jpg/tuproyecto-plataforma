@@ -70,7 +70,7 @@
 
 		</header>
 
-{{-- 		<div id="banner-land-top">
+		<div id="banner-land-top">
 			<div class="overlay_video"></div>
 			<div class="logo-institution text-center clearfix">
 				<div class="md-wrapper">
@@ -100,7 +100,7 @@
 				<source src="{{ (isset($parameters_institution['video_mp4']) ? $parameters_institution['video_mp4'] : Config::get('tuproyecto.video_mp4')) }}" type="video/mp4"/>
 				<source src="{{ (isset($parameters_institution['video_ogg']) ? $parameters_institution['video_ogg'] : Config::get('tuproyecto.video_ogg')) }}" type="video/ogg" />
 			</video>
-		</div> --}}
+		</div>
 
 
 		<div id="scrolldown" class="cb"></div>
@@ -124,6 +124,96 @@
 					@endif
 				@endforeach
 			@endif
+
+			{{-- <section id="ecopetrol-intro-section" class="block-vpadding-both">
+				<div class="row">
+					<div class="small-12 columns">
+
+						<div class="content-data-list">
+							<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
+								<li>
+									<a href="http://demo.tuproyecto.com/blog/general/que-busca-el-premio-ecopetrol">
+										<div class="item-wrap-list radius text-center intro-boxes">
+											<i class="mdi mdi-gift ecop-intro-icons vtop"></i>
+											<h5 class="title-small">Qué busca el premio</h5>
+											<p class="text-paragraph-medium paragraph-hpadding-both">Quisque ultricies hendrerit odio ac facilisis. Aliquam mattis ac tellus at hendrerit.</p>
+										</div>
+									</a>
+								</li>
+								<li>
+									<a href="http://demo.tuproyecto.com/blog/general/quienes-participan-en-el-premio-ecopetrol">
+										<div class="item-wrap-list radius text-center intro-boxes">
+											<i class="mdi mdi-account-multiple ecop-intro-icons vtop"></i>
+											<h5 class="title-small">Quiénes participan</h5>
+											<p class="text-paragraph-medium paragraph-hpadding-both">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin lobortis semper massa non consequat.</p>
+										</div>
+									</a>
+								</li>
+								<li>
+									<a href="http://demo.tuproyecto.com/blog/general/premios-ecopetrol">
+										<div class="item-wrap-list radius text-center intro-boxes">
+											<i class="mdi mdi-trophy-award ecop-intro-icons vtop"></i>
+											<h5 class="title-small">Premios</h5>
+											<p class="text-paragraph-medium paragraph-hpadding-both">In ligula neque, aliquet et turpis non, efficitur pulvinar turpis. Ut at dictum est.</p>
+										</div>
+									</a>
+								</li>
+								<li>
+									<a href="http://demo.tuproyecto.com/blog/general/criterios-evaluacion">
+										<div class="item-wrap-list radius text-center intro-boxes">
+											<i class="mdi mdi-school ecop-intro-icons vtop"></i>
+											<h5 class="title-small">Criterios de evaluación</h5>
+											<p class="text-paragraph-medium paragraph-hpadding-both">Nullam tempor neque id turpis blandit mollis. Nulla facilisi. Proin congue pulvinar sagittis. Vestibulum mollis ante ipsum.</p>
+										</div>
+									</a>
+								</li>
+
+							</ul>
+						</div>
+
+					</div>
+				</div>
+			</section>
+
+			<section id="ecopetrol-program-call">
+				<div class="block-vpadding-both ecopetrol-padding-left-limit program-call-section-header">
+					<div class="text-left">
+						<h2 class="text-left ecopetrol-section-title"><i class="mdi mdi-bullhorn ecop-intro-icons vcenter ecopetrol-section-icon"></i>Convocatorias</h2>
+					</div>
+				</div>
+
+				<div class="row collapse valign-middle full-width">
+					<div class="medium-6 large-6 columns">
+						<div>
+							<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/demo-imgs/v2-temporal/convocatorias-1.jpg">
+						</div>
+					</div>
+					<div class="medium-6 large-6 columns program-call-text-box-bgcolor">
+						<div class="program-call-text-box">
+							<h3 class="program-call-title title-large">Convocatoria para el XXV Congreso Latinoamericano sobre Espíritu Empresarial.</h3>
+							<div class="">
+							</div>
+							<a class="view-program-cta paragraph-vpadding-both" href="http://demo.tuproyecto.com/convocatoria?category=2">Ver categoría emprendedor</a>
+						</div>
+					</div>
+				</div>
+
+				<div class="row collapse valign-middle full-width">
+					<div class="medium-6 large-6 columns program-call-text-box-bgcolor">
+						<div class="program-call-text-box text-right">
+							<h3 class="program-call-title title-large">Convocatoria para el XXV Congreso Latinoamericano sobre Espíritu Empresarial.</h3>
+							<div class="">
+							</div>
+							<a class="view-program-cta paragraph-vpadding-both" href="http://demo.tuproyecto.com/convocatoria?category=1">Ver categoría innovador</a>
+						</div>
+					</div>
+					<div class="medium-6 large-6 columns">
+						<div>
+							<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/demo-imgs/v2-temporal/convocatorias-2.jpg">
+						</div>
+					</div>
+				</div>
+			</section> --}}
 		</div>
 
 		{{-- Footer --}}
