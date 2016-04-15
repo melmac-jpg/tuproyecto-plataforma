@@ -70,7 +70,7 @@
 
 		</header>
 
-		{{-- <div id="banner-land-top">
+		<div id="banner-land-top">
 			<div class="overlay_video"></div>
 			<div class="logo-institution text-center clearfix">
 				<div class="md-wrapper">
@@ -100,7 +100,7 @@
 				<source src="{{ (isset($parameters_institution['video_mp4']) ? $parameters_institution['video_mp4'] : Config::get('tuproyecto.video_mp4')) }}" type="video/mp4"/>
 				<source src="{{ (isset($parameters_institution['video_ogg']) ? $parameters_institution['video_ogg'] : Config::get('tuproyecto.video_ogg')) }}" type="video/ogg" />
 			</video>
-		</div> --}}
+		</div>
 
 
 		<div id="scrolldown" class="cb"></div>
@@ -132,7 +132,7 @@
 						<div class="content-data-list">
 							<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
 								<li>
-									<a href="">
+									<a href="http://demo.tuproyecto.com/blog/general/que-busca-el-premio-ecopetrol">
 										<div class="item-wrap-list radius text-center intro-boxes">
 											<i class="mdi mdi-gift ecop-intro-icons vtop"></i>
 											<h5 class="title-small">Qué busca el premio</h5>
@@ -141,7 +141,7 @@
 									</a>
 								</li>
 								<li>
-									<a href="">
+									<a href="http://demo.tuproyecto.com/blog/general/quienes-participan-en-el-premio-ecopetrol">
 										<div class="item-wrap-list radius text-center intro-boxes">
 											<i class="mdi mdi-account-multiple ecop-intro-icons vtop"></i>
 											<h5 class="title-small">Quiénes participan</h5>
@@ -150,7 +150,7 @@
 									</a>
 								</li>
 								<li>
-									<a href="">
+									<a href="http://demo.tuproyecto.com/blog/general/premios-ecopetrol">
 										<div class="item-wrap-list radius text-center intro-boxes">
 											<i class="mdi mdi-trophy-award ecop-intro-icons vtop"></i>
 											<h5 class="title-small">Premios</h5>
@@ -159,10 +159,10 @@
 									</a>
 								</li>
 								<li>
-									<a href="">
+									<a href="http://demo.tuproyecto.com/blog/general/criterios-evaluacion">
 										<div class="item-wrap-list radius text-center intro-boxes">
 											<i class="mdi mdi-school ecop-intro-icons vtop"></i>
-											<h5 class="title-small">Criterios de educación</h5>
+											<h5 class="title-small">Criterios de evaluación</h5>
 											<p class="text-paragraph-medium paragraph-hpadding-both">Nullam tempor neque id turpis blandit mollis. Nulla facilisi. Proin congue pulvinar sagittis. Vestibulum mollis ante ipsum.</p>
 										</div>
 									</a>
