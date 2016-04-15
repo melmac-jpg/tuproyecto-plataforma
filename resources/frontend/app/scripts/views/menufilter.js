@@ -160,7 +160,8 @@ app || (app = {});
                 },
                 'convocatoria': function () {
                     var attributes = {
-                        type: ''
+                        type: '',
+                        category: ''
                     };
 
                     _.extend(attributes, _this.parameters.dataFilter);

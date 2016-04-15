@@ -1,9 +1,10 @@
 %ecopetrol-intro-section {
 
 	#ecopetrol-intro-section {
+		background-color: $gray-cloud;
 		.ecop-intro-icons {
 			font-size: rem-calc(64);
-			color: #2ece7e;
+			color: $ecopetrol-bright-green-color;
 			padding-top: rem-calc(40);
 			padding-bottom: rem-calc(35);
 		}

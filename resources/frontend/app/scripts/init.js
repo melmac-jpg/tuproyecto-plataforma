@@ -1027,9 +1027,14 @@ var app = app || {};
 
                 $(selector).each(function(index, el) {
                     var $el = $(el);
+                    var spinner = {};
 
-                    if( !$el.spinner( "instance" ) )
-                        $el.spinner(config[selector]);
+                    if( !$el.spinner( "instance" ) ){
+                        spinner = $el.spinner(config[selector]);
+
+                        if( $el.val() == '' )
+                            spinner.spinner( "value", 0 );
+                    }
 
                     if( $el.hasClass('no-change') ) {
 
@@ -1251,7 +1256,8 @@ var app = app || {};
                 'alpha_num_dash': /^[a-zA-Z0-9_-]+$/,
                 'greater_than_zero': /^[1-9]\d*(\.?\d+)?$/,
                 'number_positive': /^[0-9]\d*(\.?\d+)?$/,
-                'full_year': /[1-9][0-9]{3}/
+                'full_year': /[1-9][0-9]{3}/,
+                'url_simple': /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+(\/(.)*)?(\?(.)*)?/i
             },
             validators: {
                 maxLength: function(el, required, parent) {

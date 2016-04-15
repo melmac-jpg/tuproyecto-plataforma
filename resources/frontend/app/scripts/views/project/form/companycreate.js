@@ -22,13 +22,15 @@ app || (app = {});
         initialize: function () {
 
             //Init Attributes
+
+            this.stageUserModel = new app.CallStageUserModel();
             this.$formCreate = this.$('#form-create-company');
             this.$modalCreateCompany = $('#modal-create-company');
 
             this.configAlert = {
                 'wrapper': this.$formCreate,
                 'closeTime': 8000,
-                'speedOpen': 500,
+                'speedOpen': 500, 
                 'speedClose': 500
             };
 
@@ -36,7 +38,7 @@ app || (app = {});
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
-            this.listenTo( this.stageProjectModel, 'sync', this.responseServerCompany );
+            this.listenTo( this.stageUserModel, 'sync', this.responseServerCompany );
         },
 
         /*
@@ -165,8 +167,15 @@ app || (app = {});
                                 $formReset[0].reset();
                                 $formReset.find('.chosen-select')
                                           .trigger("chosen:updated");
-                                
-                                window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_entidad'), tab: 'basico'}) );
+
+                                if($formReset.data('type')){
+                                    var data = { 'codigo_convocatoria': $formReset.data('call'), 'entity': re.codigo_usuario }
+
+                                    _this.stageUserModel.save( data, {patch: true, wait:true} );
+
+                                }else{
+                                    window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_entidad'), tab: 'basico'}) );
+                                } 
                                           
                             }else{
                                 window.Misc.showAlertBox( conf );

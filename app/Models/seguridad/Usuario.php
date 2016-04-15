@@ -320,7 +320,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			$person = new Persona;
 			// Basic data validate
 			if (!$person->isValid($data)) {
-				throw new \Exception($user->errors);
+				throw new \Exception($person->errors);
 			}
 			// Person
 			$person->fill($data);

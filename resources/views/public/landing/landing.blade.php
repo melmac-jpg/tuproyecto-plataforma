@@ -71,7 +71,6 @@
 		</header>
 
 		<div id="banner-land-top">
-
 			<div class="overlay_video"></div>
 			<div class="logo-institution text-center clearfix">
 				<div class="md-wrapper">
@@ -92,7 +91,6 @@
 				<div class="arrow-hint">
 					<a href="#scrolldown" class="anchor-topage">
 						<i class="fa fa-angle-down animated-arrow-1 landing-color-primary"></i>
-						{{-- <i class="fa fa-angle-down animated-arrow-2"></i> --}}
 					</a>
 				</div>
 			</div>
@@ -101,7 +99,7 @@
 				<source src="{{ (isset($parameters_institution['video_webm']) ? $parameters_institution['video_webm'] : Config::get('tuproyecto.video_webm')) }}" type="video/webm" />
 				<source src="{{ (isset($parameters_institution['video_mp4']) ? $parameters_institution['video_mp4'] : Config::get('tuproyecto.video_mp4')) }}" type="video/mp4"/>
 				<source src="{{ (isset($parameters_institution['video_ogg']) ? $parameters_institution['video_ogg'] : Config::get('tuproyecto.video_ogg')) }}" type="video/ogg" />
-			</video>
+			</video> 
 		</div>
 
 		<div id="scrolldown" class="cb"></div>
@@ -177,7 +175,7 @@
 								@if($item instanceof App\MenuInstitucion)
 									<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
 								@endif
-
+								
 								{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
 								@if($item instanceof App\MenuInstitucion)
 									<li>{!! link_to_route('blog.index', $item->nombre_item_menu) !!}</li>
@@ -203,12 +201,12 @@
 							</ul>
 						</div>
 					</div>
-
+					
 				</div>
 			</div>
 
 			{{-- social and copyright footer --}}
-			<div class="copyright-social-footer">
+			<div class="copyright-social-footer">			
 				<div class="row valign-middle">
 					<div class="mobile-12 tablet-4 columns mobile-text-center tablet-text-left">
 						<span class="inst-copyright">Todo el contenido &copy; {{ $institution->nombre_institucion }} {{ date('Y') }}</span>

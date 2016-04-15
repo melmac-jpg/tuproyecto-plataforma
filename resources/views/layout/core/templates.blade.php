@@ -981,7 +981,7 @@
 
 	{{-- section Buttons Group --}}
 	<script type="text/template" id="buttons-group-tpl">
-	<% if( !owner ){ %>
+
 		<% if( !_.isUndefined(statejoin) && !_.isNull(statejoin) ){ %>
 			<% if(statejoin == 'join'){ %>
 
@@ -1004,7 +1004,7 @@
 				</div>
 			<% } %>
 		<% } %>
-	<% } %>
+
 	</script>
 
 	<script type="text/template" id="discussion-confirm-hide-tpl">
