@@ -23,6 +23,18 @@
 			padding: {
 				top: rem-calc(20);
 			}
+
+			.content-sponsor-list {
+
+				ul.list-sponsor-project {
+
+					@include redefine-padding-gb( rem-calc(0 10 20) );
+
+					> li {
+						text-align: center;
+					}
+				}
+			}
 		}
 
 		// editing content
@@ -105,5 +117,8 @@
 	// containers edit form
 	#container-form-videodata {
 		width: rem-calc(700);
+	}
+	#container-form-name, #container-form-location {
+		width: rem-calc(360);
 	}
 }

@@ -33,8 +33,8 @@ app || (app = {});
 
             //Init Attributes
             this.editForms = {
-                'name-project': {'nameView': 'projectEditName', 'nameClassView': 'ProjectEditName', 'renderTo': '#drop-edit-form'},
-                'location-project': {'nameView': 'projectEditLocation', 'nameClassView': 'ProjectEditLocation', 'renderTo': '#drop-edit-form'},
+                'name-project': {'nameView': 'projectEditName', 'nameClassView': 'ProjectEditName', 'renderTo': '#drop-edit-form-alt'},
+                'location-project': {'nameView': 'projectEditLocation', 'nameClassView': 'ProjectEditLocation', 'renderTo': '#drop-edit-form-alt'},
                 'tags': {'nameView': 'projectEditTag', 'nameClassView': 'ProjectEditTag', 'renderTo': '#project-tag-container .field-editing'},
                 'video-project': {'nameView': 'projectEditVideo', 'nameClassView': 'ProjectEditVideo', 'renderTo': '#drop-edit-form-lg'},
                 'socials': {'nameView': 'projectEditSocials', 'nameClassView': 'ProjectEditSocials', 'renderTo': '#drop-edit-form'},

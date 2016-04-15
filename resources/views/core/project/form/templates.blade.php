@@ -15,7 +15,7 @@
 		<input type="hidden" id="tags_usuario" name="tags_usuario" class="edit-field-text" value="" placeholder="Nombre">
 
 		<div class="row">
-			<div class="columns tablet-3 tablet-offset-9">
+			<div class="columns tablet-4 tablet-offset-8">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
@@ -47,7 +47,7 @@
 		</div>
 
 		<div class="row">
-			<div class="columns tablet-3 tablet-offset-9">
+			<div class="columns tablet-4 tablet-offset-8">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
@@ -228,7 +228,7 @@
 <script type="text/template" id="edit-project-description-form-tpl">
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-description') ) !!}
-		<div class="row">
+		<div class="row col-equal-height valign-bottom">
 			<div class="small-9 tablet-10 columns">
 				<textarea name="descripcion_entidad" rows="3" class="edit-field-text wysiwyg-single" required><%= descripcion_entidad %></textarea>
 			</div>
@@ -308,7 +308,6 @@
 	{!! Form::close() !!}
 
 </script>
-
 <script type="text/template" id="sponsor-item-project-tpl">
 
 	<% if (!_.isUndefined(url_patrocinador) && !_.isNull(url_patrocinador) && url_patrocinador.length) { %>
@@ -319,7 +318,7 @@
 		<img src="<%- imagen_patrocinador %>" alt="<%- nombre_patrocinador %>" title="<%- nombre_patrocinador %>">
 	<% } %>
 
-	<a href="#" title="Borrar" class="close remove-sponsor">&#215;</a>
+	<a href="#" title="Borrar" class="close close-editing remove-sponsor">&#215;</a>
 </script>
 
 <script type="text/template" id="edit-project-summary-form-tpl">

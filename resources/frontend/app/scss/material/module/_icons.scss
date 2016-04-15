@@ -175,9 +175,9 @@ $material-transition-icon-delay: 0s !default;
       color: $white;
       background-color: $info-color;
     }
-    &.secondary{
+    &.secondary {
       color: $white;
-      background-color: $secondary-color;
+      background-color: scale-color($secondary-color, $lightness: -10%);
     }
     &.purple-blue {
       color: $white;
