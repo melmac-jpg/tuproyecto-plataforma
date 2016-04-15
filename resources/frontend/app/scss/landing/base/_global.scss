@@ -1,22 +1,40 @@
-	/**
-	* =========================
-	* General styles
-	* =========================
-	*/
+/**
+* =========================
+* General styles
+* =========================
+*/
 
-	// Paddings
-
-	.block-vpadding-top {
-		padding-top: rem-calc(60);
-	}
-	.block-vpadding-bottom {
-		padding-bottom: rem-calc(60);
-	}
-	.block-vpadding-both {
-		@extend .block-vpadding-top;
-		@extend .block-vpadding-bottom;
-	}
-
-
-
-
+// Paddings
+// --------
+.block-vpadding-top {
+	padding-top: rem-calc(60);
+}
+.block-vpadding-bottom {
+	padding-bottom: rem-calc(60);
+}
+.block-vpadding-both {
+	@extend .block-vpadding-top;
+	@extend .block-vpadding-bottom;
+}
+// spacing vertical
+.block-spacing-top {
+	padding-top: rem-calc(60);
+}
+.block-spacing-bottom {
+	padding-bottom: rem-calc(60);
+}
+.block-vspacing-both {
+	@extend .block-spacing-top;
+	@extend .block-spacing-bottom;
+}
+// spacing horizontal
+.block-spacing-left {
+	padding-top: rem-calc(60);
+}
+.block-spacing-right {
+	padding-bottom: rem-calc(60);
+}
+.block-hspacing-both {
+	@extend .block-spacing-left;
+	@extend .block-spacing-right;
+}
