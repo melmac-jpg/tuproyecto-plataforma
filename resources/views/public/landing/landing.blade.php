@@ -125,7 +125,7 @@
 				@endforeach
 			@endif
 
-			<section id="ecopetrol-intro-section" class="block-vpadding-both">
+			{{-- <section id="ecopetrol-intro-section" class="block-vpadding-both">
 				<div class="row">
 					<div class="small-12 columns">
 
@@ -193,7 +193,7 @@
 							<h3 class="program-call-title title-large">Convocatoria para el XXV Congreso Latinoamericano sobre Espíritu Empresarial.</h3>
 							<div class="">
 							</div>
-							<a class="view-program-cta paragraph-vpadding-both" href="">Ver convocatoria</a>
+							<a class="view-program-cta paragraph-vpadding-both" href="http://demo.tuproyecto.com/convocatoria?category=2">Ver categoría emprendedor</a>
 						</div>
 					</div>
 				</div>
@@ -204,7 +204,7 @@
 							<h3 class="program-call-title title-large">Convocatoria para el XXV Congreso Latinoamericano sobre Espíritu Empresarial.</h3>
 							<div class="">
 							</div>
-							<a class="view-program-cta paragraph-vpadding-both" href="">Ver convocatoria</a>
+							<a class="view-program-cta paragraph-vpadding-both" href="http://demo.tuproyecto.com/convocatoria?category=1">Ver categoría innovador</a>
 						</div>
 					</div>
 					<div class="medium-6 large-6 columns">
@@ -213,7 +213,7 @@
 						</div>
 					</div>
 				</div>
-			</section>
+			</section> --}}
 		</div>
 
 		{{-- Footer --}}
