@@ -260,11 +260,6 @@ class AuthController extends Controller {
 		$data['userInstitution'] = UsuarioInstitucion::getUserInstitution(Auth::user()->codigo_usuario);
 		$data['birthdate'] = Auth::user()->getDateBirth();
 
-		// Pending global define concept
-		// if(RegistroSesion::getInstitution() == 37) {
-		// 	$data['typeConcept'] = 'education';
-		// }
-
 		return View::make('core/middleware/pendingprofile', $data);
 	}
 

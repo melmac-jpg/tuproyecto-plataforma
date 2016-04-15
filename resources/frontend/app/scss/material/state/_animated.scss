@@ -179,6 +179,14 @@ $material-transition-delay: 0s !default;
 				}
 			}
 		}
+
+		.item-wrap-list {
+			@include transition(box-shadow 250ms ease-out);
+
+			&:hover {
+				@include box-shadow(1px 5px 10px scale-color($iron, $lightness: -15%));
+			}
+		}
 	}
 }
 

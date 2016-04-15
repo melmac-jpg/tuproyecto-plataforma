@@ -97,12 +97,15 @@
 // -----------------------------
   @import "site/mixins";
   @import "site/base";
+  @import "material/base/colors";
   @import "material/base/fonts";
   @import "material/base/icons";
   @import "material/base/vselectors";
   @import "material/base/functions";
+  @import "landing/base/colors";
   @import "landing/base/global";
   @import "landing/base/typography";
+  @import "landing/base/vselectors";
   @import "site/sprite";
   @import "site/icons";
   @import "material/base/utilities";
@@ -128,6 +131,7 @@
   // general
   @import "landing/layout/sections/general";
   @import "landing/layout/sections/news-land";
+  @import "landing/layout/sections/events-land";
 
   @import "landing/layout/header";
   @import "landing/layout/banner-top";
@@ -167,6 +171,7 @@
 
 // states
 // -----------------------------
+	@import "material/state/animated";
   @import "site/medias";
   // @import "landing/state/medias";
   @import "material/state/visibility";

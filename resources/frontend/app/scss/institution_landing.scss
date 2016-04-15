@@ -79,7 +79,7 @@ a{
 				color: $color-barsmenu;
 			}
 		}
-		
+
 		.contain-top-bar, .top-bar {
 			background: #{$background-header};
 		}
@@ -347,21 +347,21 @@ a{
 			}
 		}
 
-		.news-land{
-			@include set-color-and-bgcolor($color-blog, $background-blog);
-			.news-title{
-				@include set-color-and-bgcolor($color-title-blog, $background-title-blog);
-			}
-			ul.list-news-land{
-				li.item-news{
-					.news-item-land{
-						@if $background-blog {
-							@include set-color-and-bgcolor(false, scale-color($background-blog, $lightness: -25% ));
-						}
-					}
-				}
-			}
-		}
+		// .news-land{
+		// 	@include set-color-and-bgcolor($color-blog, $background-blog);
+		// 	.news-title{
+		// 		@include set-color-and-bgcolor($color-title-blog, $background-title-blog);
+		// 	}
+		// 	ul.list-news-land{
+		// 		li.item-news{
+		// 			.news-item-land{
+		// 				@if $background-blog {
+		// 					@include set-color-and-bgcolor(false, scale-color($background-blog, $lightness: -25% ));
+		// 				}
+		// 			}
+		// 		}
+		// 	}
+		// }
 
 		.register-wrap-land{
 			@include set-color-and-bgcolor($color-login, $background-login);

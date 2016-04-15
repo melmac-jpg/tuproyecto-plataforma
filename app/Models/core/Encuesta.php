@@ -56,15 +56,14 @@ class Encuesta extends Model {
 	 */ 	
    	public static function getSurveyRegister()
    	{
-   		return Encuesta::where('encuesta.codigo_encuesta', 31)
-   			// ->whereRaw("trim(lower(url_encuesta)) = trim(lower('$url'))")
-			// ->whereRaw("trim(lower(url_encuesta)) != ''")
-			// ->whereNotNull('url_encuesta')
-			// ->join('core.encuesta_institucion', function($join) {
-			// 	$join->on('encuesta_institucion.codigo_encuesta', '=', 'encuesta.codigo_encuesta')
-			// 		->where('encuesta_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-			// 		->where('encuesta_institucion.codigo_estado', '=', Estado::getState('active'));
-	  //       })
+   		return Encuesta::join('core.encuesta_institucion', function($join) {
+				$join->on('encuesta_institucion.codigo_encuesta', '=', 'encuesta.codigo_encuesta')
+					->where('encuesta_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+					->where('encuesta_institucion.codigo_estado', '=', Estado::getState('active'));
+	        })
+			->join('core.lugar_aplicacion', 'encuesta_institucion.codigo_lugar_aplicacion', '=', 'lugar_aplicacion.codigo_lugar_aplicacion')
+   			->where('codigo_modulo', Modulo::getModule('register'))
+			->where('lugar_aplicacion.codigo_estado', Estado::getState('active'))
 			->first();
    	}
 
@@ -183,7 +182,7 @@ class Encuesta extends Model {
    	}
 
 	/**
-	 * Callback response resource to surveygizmo.
+	 * Callback response resource.
 	 */
    	public function callback()
    	{
@@ -228,6 +227,50 @@ class Encuesta extends Model {
 			$userSurvey->hora_usuario_encuesta = date('H:i:s');
 			$userSurvey->save();
 		}
+   	}
+
+   	/**
+	 * Custom actions before insert.
+	 */
+   	public function before($request)
+	{	
+		$response = new \stdClass();
+		$response->success = false;
+		// Survey register platform terpel
+		// $survey = $this->codigo_encuesta
+		// if($this->getCodigoEncuesta() == '3asdasd3') {
+		
+			// prepare data user
+			$data = [];
+			$data['correo_electronico'] =  isset($request['pregunta_576']) ? $request['pregunta_576'] :'';
+			$data['nombre_usuario'] =  isset($request['pregunta_578']) ? $request['pregunta_578'] :'';
+			$data['primer_apellido_persona'] =  isset($request['pregunta_580']) ? $request['pregunta_580'] :'';
+			$data['segundo_apellido_persona'] =  isset($request['pregunta_581']) ? $request['pregunta_581'] :'';
+			$data['password'] =  isset($request['pregunta_577']) ? $request['pregunta_577'] :'';
+			
+			$user = Usuario::getUserMail($data['correo_electronico']);
+			if($user instanceof Usuario) {
+
+				$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $user->codigo_usuario)->first();
+				if($userSurvey instanceof UsuarioEncuesta) {
+					$response->data = "Ya se encuentra registrado un docente líder con este correo electrónico.";
+					return $response;
+				}
+
+			}else{
+
+				$user = Usuario::store($data);
+				if(RegistroSesion::getConfirmEmail()) {
+					Usuario::sendConfirmacionEmail($user);
+				}	
+				UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+			}
+					
+		// }
+
+		$response->success = true;
+		$response->data = $user;
+		return $response;
    	}
 
    	/**
