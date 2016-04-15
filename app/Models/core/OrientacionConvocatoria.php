@@ -14,7 +14,7 @@ class OrientacionConvocatoria extends Model {
 
     public static function getOrientation($orientation) {
     	switch ($orientation) :
-		    case 'project': return 1;
+		    case 'entity': return 1;
 		    case 'user': return 2;
 			default: return 'Not orientation identified';
 		endswitch;

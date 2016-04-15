@@ -49,7 +49,8 @@ app || (app = {});
             'grupo/:grupo(/:tab)': 'getGroup',
             'grupo(/)(?*queryString)': 'getGroupMain',
             'step/encuesta/:survey': 'getSurvey',
-            'step/perfil(?*queryString)': 'getStepProfile'
+            'step/perfil(?*queryString)': 'getStepProfile',
+            'register(/)': 'initRegister'
         },
 
         /**
@@ -540,7 +541,7 @@ app || (app = {});
 
             tab || (tab = 'basico');
 
-            this.projectModel = new app.ProjectModel(); 
+            this.projectModel = new app.ProjectModel();
             this.projectModel.idAttribute = 'url_entidad';
             this.projectModel.set({'url_entidad': project}, {'silent':true});
 
@@ -1078,7 +1079,7 @@ app || (app = {});
             }
 
             this.surveyView = new app.SurveyView( {model: this.surveyModel} );
-            // this.surveyView.render();
+
             this.surveyModel.fetch();
         },
 
@@ -1102,6 +1103,30 @@ app || (app = {});
             this.stepProfileView = new app.StepProfileView( {model: this.userProfileModel } );
 
             this.userProfileModel.fetch();
+        },
+
+        /**
+        * initialize settings of register
+        */
+        initRegister: function () {
+
+            var modelRegisterSurvey = new app.SurveyModel();
+            modelRegisterSurvey.url = function () {
+                return window.Misc.urlFull( Route.route('encuesta.register') );
+            };
+
+            if( this.surveyView instanceof Backbone.View ) {
+                this.surveyView.stopListening();
+                this.surveyView.undelegateEvents();
+            }
+
+            this.surveyView = new app.SurveyView({
+                el: $('#register-section #survey-content'),
+                model: modelRegisterSurvey
+            });
+
+            if( $('#register-section #survey-content').length )
+                modelRegisterSurvey.fetch();
         }
 
     }) );

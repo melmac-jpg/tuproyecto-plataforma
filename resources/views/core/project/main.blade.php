@@ -329,10 +329,10 @@
 													{{-- Render template edit form--}}
 												</div>
 												<div class="content-data-list content-interests-list">
+													@include('public.noresults', ['message' => '<span class="edit-no-result text-dmd">Agrega sectores de interés</span>'])
 													<ul class="list-info-editing list-interests-project disc text-md">
 														{{-- Render views item of interests --}}
 													</ul>
-													@include('public.noresults', ['message' => '<span class="edit-no-result text-dmd">Agrega sectores de interés</span>'])
 												</div>
 											</div>
 										</div>

@@ -393,6 +393,7 @@ Route::resource('faq', 'PreguntaFrecuenteController', ['only' => ['index']]);
 Route::group(['prefix' => 'encuesta'], function()
 {
 	Route::get('callback', ['as' => 'encuesta.callback', 'uses' => 'EncuestaController@callback']);	
+	Route::get('register', ['as' => 'encuesta.register', 'uses' => 'EncuestaController@register']);	
 });
 Route::resource('encuesta', 'EncuestaController', ['only' => ['index', 'show', 'update']]);
 

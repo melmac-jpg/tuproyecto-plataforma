@@ -43,6 +43,16 @@ class Institucion extends Model {
 		return 'tuproyecto';
 	}
 
+	public static function getTypeRegister($type) 
+	{
+    	switch ($type) :
+		    case 'default': return 1;
+		    case 'html': return 2;
+		    case 'survey': return 3;
+			default: return 'Not type identified';
+		endswitch;
+    }
+
 	public static function getInstitutionSlug($slug)
 	{
 		return Institucion::where('slug_institucion', '=', $slug)->first();

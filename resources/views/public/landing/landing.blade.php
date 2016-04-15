@@ -126,6 +126,7 @@
 			@endif
 		</div>
 
+<<<<<<< HEAD
 		<section id="ecopetrol-intro-section" class="block-vpadding-both">
 			<div class="row">
 				<div class="small-12 columns">
@@ -247,6 +248,8 @@
 
 
 
+=======
+>>>>>>> 11d5b796e53fed83e2ae178c44536fa5c1bfb53a
 		{{-- Footer --}}
 		<footer class="footer" id="footer-land">
 			{{-- sitemap footer --}}

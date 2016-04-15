@@ -654,7 +654,7 @@ app || (app = {});
         */
         renderInfoTag: function (model, value, opts) {
 
-            this.$('#project-tag-container').html( this.templateTag(this.model.toJSON()) );
+            this.$('#project-tag-container').removeClass('editing').html( this.templateTag(this.model.toJSON()) );
             this.ready();
         },
 
@@ -672,7 +672,7 @@ app || (app = {});
         */
         renderInfoDescription: function (model, value, opts) {
 
-            this.$('#project-description-container').html( this.templateDescription(this.model.toJSON()) );
+            this.$('#project-description-container').removeClass('editing').html( this.templateDescription(this.model.toJSON()) );
             this.ready();
         },
 
@@ -681,7 +681,7 @@ app || (app = {});
         */
         renderInfoSummary: function (model, value, opts) {
 
-            this.$('#project-summary-container').html( this.templateSummary(this.model.toJSON()) );
+            this.$('#project-summary-container').removeClass('editing').html( this.templateSummary(this.model.toJSON()) );
             this.ready();
         },
 
