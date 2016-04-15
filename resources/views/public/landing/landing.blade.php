@@ -125,7 +125,7 @@
 				@endforeach
 			@endif
 
-			{{-- <section id="ecopetrol-intro-section" class="block-vpadding-both">
+			<section id="ecopetrol-intro-section" class="block-vpadding-both">
 				<div class="row">
 					<div class="small-12 columns">
 
@@ -176,7 +176,7 @@
 			</section>
 
 			<section id="ecopetrol-program-call">
-				<div class="block-vpadding-both ecopetrol-padding-left-limit program-call-section-header">
+				<div class="ecopetrol-padding-left-limit ecopetrol-section-header">
 					<div class="text-left">
 						<h2 class="text-left ecopetrol-section-title"><i class="mdi mdi-bullhorn ecop-intro-icons vcenter ecopetrol-section-icon"></i>Convocatorias</h2>
 					</div>
@@ -213,7 +213,7 @@
 						</div>
 					</div>
 				</div>
-			</section> --}}
+			</section>
 		</div>
 
 		{{-- Footer --}}
