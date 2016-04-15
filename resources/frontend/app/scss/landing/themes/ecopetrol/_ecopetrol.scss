@@ -14,6 +14,17 @@
 		padding-left: rem-calc(60);
 	}
 
+	// section header titles
+	.ecopetrol-section-title {
+		color: $ecopetrol-bright-green-color;
+		font-size: rem-calc(36);
+		font-weight: 100;
+		.ecopetrol-section-icon {
+			font-size: rem-calc(48);
+			padding-right: rem-calc(20);
+			padding-bottom: rem-calc(3);
+		}
+	}
 
 
 	/**
