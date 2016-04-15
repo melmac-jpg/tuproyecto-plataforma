@@ -240,16 +240,10 @@ class Encuesta extends Model {
 	{	
 		$response = new \stdClass();
 		$response->success = false;
-		// Survey register platform terpel
-		// $survey = $this->codigo_encuesta
-		// var_dump($this->codigo_encuesta);
-		if($this->codigo_encuesta == '31') {
-		// 	var_dump('Ingreso');
-		// }
-		// die();
-		// if($this->getCodigoEncuesta() == '3asdasd3') {
-			// valid survey 
 
+		if($this->codigo_encuesta == '31') {
+			// valid survey 
+			
 			// prepare data user
 			$data = [];
 			$data['correo_electronico'] =  isset($request['pregunta_576']) ? $request['pregunta_576'] :'';
