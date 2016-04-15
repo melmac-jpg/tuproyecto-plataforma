@@ -126,7 +126,6 @@
 			@endif
 		</div>
 
-<<<<<<< HEAD
 		<section id="ecopetrol-intro-section" class="block-vpadding-both">
 			<div class="row">
 				<div class="small-12 columns">
@@ -170,28 +169,22 @@
 
 			<div class="block-vpadding-both ecopetrol-padding-left-limit program-call-section-header">
 				<div class="text-left">
-
 					<h2 class="text-left program-call-section-title"><i class="mdi mdi-bullhorn ecop-intro-icons vcenter section-icon"></i>Convocatorias</h2>
 				</div>
 			</div>
 
 			<div class="row collapse full-width">
-
 				<div class="medium-6 large-6 columns">
 					<div class="text-left">
 						<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/demo-imgs/v2-temporal/convocatorias-1.jpg">
 					</div>
-					
 				</div>
-
 				<div class="medium-6 large-6 columns ">
 					<h3 class="program-call-title title-large">Convocatoria para el XXV Congreso Latinoamericano sobre Espíritu Empresarial.</h3>
 					<div class="program-call-title ">
 					</div>
 					<a class="view-program-cta paragraph-vpadding-both" href="">Ver convocatoria</a>
 				</div>
-
-
 			</div>
 
 				<!-- <div class="text-left">
@@ -246,10 +239,6 @@
 			</div>
 		</section>
 
-
-
-=======
->>>>>>> 11d5b796e53fed83e2ae178c44536fa5c1bfb53a
 		{{-- Footer --}}
 		<footer class="footer" id="footer-land">
 			{{-- sitemap footer --}}
