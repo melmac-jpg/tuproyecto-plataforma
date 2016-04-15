@@ -41,12 +41,12 @@ class Entidad extends BaseModel {
         return false;
     }
 
-    public static function getUserEntitys() 
-   	{   		
+    public static function getUserEntitys($call) 
+   	{   	
 		$query = Entidad::query();
 		$query->select('nombre_usuario','usuario.codigo_usuario');
 		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
-		$query->leftjoin('core.grupo_usuario', 'entidad.codigo_usuario', '=', 'grupo_usuario.seg_codigo_usuario');
+		$query->leftjoin('core.registro_fase_usuario', 'usuario.codigo_usuario', '=', 'registro_fase_usuario.codigo_usuario');
 
 		$query->join('core.usuario_institucion', function($join) {
        		$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
@@ -54,12 +54,32 @@ class Entidad extends BaseModel {
 				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 
+      	$query->whereNotIn('entidad.codigo_usuario', function($query) use($call){
+		    $query->select('registro_fase_usuario.codigo_usuario')
+		    ->from("core.registro_fase_usuario")
+		    ->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase')
+		    ->where('fase.codigo_convocatoria',$call);
+		});
+
 		$query->where('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
+
 		$query->whereIn('entidad.codigo_clase_emprendimiento', [ClaseEmprendimiento::getClass('entrepreneurship'), ClaseEmprendimiento::getClass('company')]);
+
 		$query->where('usuario.codigo_estado', '=', Estado::getState('active'));
 
 		$query->where('usuario.tipo_usuario',Usuario::typeUser('entity'));
-		return $query->get(); 
+
+		$entitysUser = $query->get(); 
+
+		$entitys = [];
+		foreach ($entitysUser as $user) {
+			$item = new  \stdClass();
+			$item->codigo_usuario = TuProyecto::encryptSrcParams([$user->codigo_usuario]);
+			$item->nombre_usuario = $user->nombre_usuario;
+			$entitys[] = $item;
+		}
+
+		return $entitys;
 		
    	}
 

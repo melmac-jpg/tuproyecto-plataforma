@@ -681,12 +681,13 @@
 											<div class="row">
 												<div class="small-11 tablet-10 small-centered columns">
 													<ul class="no-bullet">
-														@foreach( App\Entidad::getUserEntitys() as $entity)
-															<li>
-																<input type="radio" name="entity" id="entity-{{ $entity->codigo_usuario }}" value="{{ TuProyecto::encryptSrcParams([$entity->codigo_usuario]) }}" class="check-filter filter-radio" required>
-																<label for="entity-{{ $entity->codigo_usuario }}" class="label-terms dark-text text-md">{{ $entity->nombre_usuario }}</label>
-															</li>
-														@endforeach
+														 <% _.each(userentitys, function(entity) { %>
+								                            <li>
+								                            	<input type="radio" name="entity" id="entity-<%-entity.codigo_usuario %>" value="<%-entity.codigo_usuario %>" class="check-filter filter-radio" required>
+																<label for="entity-<%-entity.codigo_usuario %>" class="label-terms dark-text text-md"><%-entity.nombre_usuario %>
+																</label>
+								                            </li>
+								                        <% }); %>
 													</ul>
 												</div>	
 											</div>

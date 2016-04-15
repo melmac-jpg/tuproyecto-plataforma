@@ -146,7 +146,49 @@ class Convocatoria extends Model {
 		if(count($data) > 0) {
 			foreach ($data as $call) {
 				$convocatoria = new \stdClass();
-				$calls[] = Convocatoria::buildCall($call);
+				$convocatoria->codigo_convocatoria = TuProyecto::encryptSrcParams([$call->codigo_convocatoria]);
+				$convocatoria->nombre_convocatoria = $call->nombre_convocatoria;
+				$convocatoria->resumen_convocatoria = $call->resumen_convocatoria;
+				$convocatoria->imagen_convocatoria = $call->imagen_convocatoria;
+				$convocatoria->descripcion_convocatoria = $call->descripcion_convocatoria;
+				$convocatoria->codigo_estado = $call->codigo_estado;
+				$convocatoria->url_convocatoria = $call->url_convocatoria;
+				$convocatoria->contador_like = $call->contador_like;
+				$convocatoria->contador_inscritos = $call->contador_inscritos;
+				$convocatoria->fecha_cierre_convocatoria = $call->fecha_cierre_convocatoria;
+				$convocatoria->tipo_convocatoria = $call->tipo_convocatoria;
+				$convocatoria->url_externa_convocatoria = $call->url_externa_convocatoria;
+
+				// Open program
+				$convocatoria->opened = false;
+
+				// Phases
+				$data = $call->fases()->orderBy('fecha_fin_fase','asc')->get();
+				$phases = [];
+				if(count($data) > 0) {
+					foreach ($data as $phase) {
+						$item = new  \stdClass();
+						$item->nombre_fase = $phase->nombre_fase;
+						$item->descripcion_fase = $phase->descripcion_fase;
+						$item->fecha_inicio_fase = $phase->fecha_inicio_fase;
+						$item->fecha_fin_fase = $phase->fecha_fin_fase;
+						$phases[] = $item;
+					}
+
+					// Open program
+					if(in_array($call->codigo_estado, [Estado::getState('active')])) {
+						$phaseRegister = $call->fase_registro();
+						if($phaseRegister instanceof Fase) {
+							$convocatoria->fecha_cierre_registro = $phaseRegister->fecha_fin_fase;
+							$convocatoria->opened = true;
+						}
+					}
+				}
+				$convocatoria->fases = $phases;
+				// Secure srcparams
+				$convocatoria->srcparams = TuProyecto::encryptSrcParams([$call->codigo_convocatoria, Recurso::getResource('convocatoria.gestion')]);
+
+				$calls[] = $convocatoria;
 			}
 		}
 
@@ -177,7 +219,6 @@ class Convocatoria extends Model {
 		$object->fecha_cierre_convocatoria = $call->fecha_cierre_convocatoria;
 		$object->tipo_convocatoria = $call->tipo_convocatoria;
 		$object->url_externa_convocatoria = $call->url_externa_convocatoria;
-
 
 		// Attributes only available whit internal program
 		if($object->tipo_convocatoria == Convocatoria::getCallType('internal')) {
@@ -236,9 +277,16 @@ class Convocatoria extends Model {
 								->first();
 						if($fase instanceof RegistroFaseUsuario){
 							$object->registered = true;
-							$object->phase = $fase->codigo_fase;
 							$object->requirements = Convocatoria::validateRequirements($object->codigo_orientacion_convocatoria, $fase->codigo_fase, $call->codigo_convocatoria);
 						}
+
+						$entitysUser = Entidad::getUserEntitys($call->codigo_convocatoria);
+
+						// dd($entitysUser);
+						if(is_array($entitysUser) && count($entitysUser)){
+							$object->userentitys = $entitysUser;
+						}
+
 					break;
 
 					// Case 2 (User)
@@ -250,7 +298,6 @@ class Convocatoria extends Model {
 								->first();
 						if($fase instanceof RegistroFaseUsuario){
 							$object->registered = true;
-			  				$object->phase = $fase->codigo_fase;
 							$object->requirements = Convocatoria::validateRequirements($object->codigo_orientacion_convocatoria, $fase->codigo_fase, $call->codigo_convocatoria);
 						}
 					break;

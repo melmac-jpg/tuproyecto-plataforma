@@ -70,7 +70,7 @@ app || (app = {});
         render: function(){
 
             var attributes = {};
-            _.extend(attributes, {'codigo_convocatoria': this.parameters['codigo_convocatoria'],  'codigo_orientacion_convocatoria': this.parameters['orientacion'] })
+            _.extend(attributes, {'codigo_convocatoria': this.parameters['codigo_convocatoria'],  'codigo_orientacion_convocatoria': this.parameters['orientacion'], 'userentitys': this.parameters['userentitys'] })
             this.$el.html( this.template(attributes) );
 
             //Init Attributes

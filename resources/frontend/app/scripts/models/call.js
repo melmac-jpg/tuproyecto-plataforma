@@ -38,7 +38,7 @@ app || (app = {});
             'codigo_estado': 0,
             'contador_like': 0,
             'srcparams': '',
-            'phase': 0
+            'userentitys': []
         },
 
         /**
