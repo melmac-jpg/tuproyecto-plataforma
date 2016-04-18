@@ -491,7 +491,7 @@ module.exports = function(grunt) {
 			// 		'../../public/css/app.css': './app/scss/app.scss',
 			// 		'../../public/css/application.css': './app/scss/application.scss'
 			// 	}
-			// },
+			// }
 			landing: {
 				options: {
 					loadPath: [

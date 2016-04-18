@@ -159,26 +159,31 @@ var app = app || {};
                     arrows: true,
                     centerPadding: '40px',
                     adaptiveHeight: true,
-                    verticalSwiping: false,
+                    verticalSwiping: true,
                     prevArrow: '<button type="button" class="slick-prev">Previous</button>',
                     nextArrow: '<button type="button" class="slick-next">Next</button>',
                     responsive: [
                         {
-                            breakpoint: 1025,
+                            breakpoint: 1440,
+                            settings: {
+                                slidesToShow: 4
+                            }
+                        },
+                        {
+                            breakpoint: 1200,
                             settings: {
                                 slidesToShow: 3
                             }
                         },
                         {
-                            breakpoint: 641,
+                            breakpoint: 980,
                             settings: {
                                 slidesToShow: 2,
-                                centerPadding: '0px',
-                                arrows: false
+                                centerPadding: '0px'
                             }
                         },
                         {
-                            breakpoint: 481,
+                            breakpoint: 640,
                             settings: {
                                 slidesToShow: 1,
                                 centerPadding: '0px',

@@ -135,7 +135,7 @@
 											<span class="prefix" title="Nickname" data-tooltip aria-haspopup="true"><i class="mdi mdi-at"></i></span>
 										</div>
 										<div class="small-11 columns">
-											<input type="text" name="nickname_usuario" value="<%- nickname_usuario %>" placeholder="Nickname" required>
+											<input type="text" name="nickname_usuario" value="<%- nickname_usuario %>" placeholder="Nickname" required pattern="nickname">
 
 										</div>
 									</div>

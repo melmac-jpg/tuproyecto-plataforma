@@ -55,7 +55,6 @@ var app = app || {};
 
             $(window).stellar();
 
-
             // redefine moment locale
             var monthsShortDot = 'Ene._Feb._Mar._Abr._May._Jun._Jul._Ago._Sep._Oct._Nov._Dic.'.split('_'),
                 monthsShort = 'Ene_Feb_Mar_Abr_May_Jun_Jul_Ago_Sep_Oct_Nov_Dic'.split('_');
@@ -1257,7 +1256,9 @@ var app = app || {};
                 'greater_than_zero': /^[1-9]\d*(\.?\d+)?$/,
                 'number_positive': /^[0-9]\d*(\.?\d+)?$/,
                 'full_year': /[1-9][0-9]{3}/,
-                'url_simple': /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+(\/(.)*)?(\?(.)*)?/i
+                'url_simple': /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+(\/(.)*)?(\?(.)*)?/i,
+                'nickname': /^[a-zA-Z0-9\._-]{0,15}$/,
+                'singleText': /(.|[\n\r])*/igm
             },
             validators: {
                 maxLength: function(el, required, parent) {

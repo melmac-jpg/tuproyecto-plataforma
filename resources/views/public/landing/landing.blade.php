@@ -10,7 +10,7 @@
 			<a href="#" class="close">&times;</a>
 		</div>
 
-		<header class="header" id="header-land">
+		<header id="header-land" class="header">
 
 			<div class="fixed contain-to-grid contain-top-bar">
 				<nav class="top-bar" data-topbar role="navigation" data-options="sticky_on: small">
