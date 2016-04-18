@@ -6,13 +6,18 @@
 		}
 
 		ul.list-news-land {
+			overflow: hidden;
 			@include set-color-and-bgcolor($bgcolor: $white);
-			margin: rem-calc(0 0 20);
+			margin: rem-calc(10 0 20);
 			padding: {
 				top: 0px;
 				bottom: rem-calc(55);
 			}
 			// @include redefine-padding-gb( rem-calc(0 15 15), rem-calc(5), rem-calc(5));
+
+			.slick-list {
+				padding-left: 0 !important;
+			}
 
 			li.item-news {
 				padding: rem-calc(0 10);
@@ -26,7 +31,7 @@
 
 					.news-item-title {
 						color: $primary-color;
-						height: rem-calc(55);
+						// height: rem-calc(55);
 					}
 					.news-image-land {
 						background-color: transparent;
@@ -41,7 +46,7 @@
 						margin: 0;
 
 						> p {
-							height: rem-calc(90);
+							// height: rem-calc(90);
 							margin-bottom: 0;
 						}
 					}

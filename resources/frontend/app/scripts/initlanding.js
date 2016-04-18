@@ -150,35 +150,40 @@ var app = app || {};
                 },
                 '.slick-news': {
                     dots: true,
-                    slidesToShow: 5,
+                    slidesToShow: 4,
                     slidesToScroll: 1,
-                    centerMode: false,
+                    centerMode: true,
                     infinite: true,
                     speed: 350,
                     cssEase: 'ease',
                     arrows: true,
-                    centerPadding: '40px',
+                    centerPadding: '150px',
                     adaptiveHeight: true,
                     verticalSwiping: false,
                     prevArrow: '<button type="button" class="slick-prev">Previous</button>',
                     nextArrow: '<button type="button" class="slick-next">Next</button>',
                     responsive: [
                         {
-                            breakpoint: 1025,
+                            breakpoint: 1440,
                             settings: {
                                 slidesToShow: 3
                             }
                         },
                         {
-                            breakpoint: 641,
+                            breakpoint: 1200,
                             settings: {
-                                slidesToShow: 2,
-                                centerPadding: '0px',
-                                arrows: false
+                                slidesToShow: 2
                             }
                         },
                         {
-                            breakpoint: 481,
+                            breakpoint: 980,
+                            settings: {
+                                slidesToShow: 2,
+                                centerPadding: '0px'
+                            }
+                        },
+                        {
+                            breakpoint: 640,
                             settings: {
                                 slidesToShow: 1,
                                 centerPadding: '0px',
