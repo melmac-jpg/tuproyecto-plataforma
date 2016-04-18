@@ -13,6 +13,7 @@ app || (app = {});
         el: '#survey-content',
         template: _.template( ($('#wrapper-main-survey-tpl').html() || '') ),
         templateGrouping: _.template( ($('#survey-wrapper-questions-tpl').html() || '') ),
+        templateAlert: _.template( ($('#survey-alert-box-tpl').html() || '') ),
         events: {
             // 'click .page-next-survey': 'onNextPage',
             'click .page-prev-survey': 'onPrevPage',
@@ -474,8 +475,14 @@ app || (app = {});
                     _this.surveyQuestions.fullCollection.set(resp.respuestas, {merge:true, add:false, remove:false});
 
                 // redirect to
-                if( _this.model.get('redirect_to') && !_this.surveyQuestions.hasNextPage() ) {
-                    window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
+                if( !_this.surveyQuestions.hasNextPage() ) {
+
+                    if( resp.message ) {
+                        _this.$el.html( _this.templateAlert({message:resp.message}) );
+
+                    }else if( _this.model.get('redirect_to') ) {
+                        window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
+                    }
                 }
 
                 // pass to next page

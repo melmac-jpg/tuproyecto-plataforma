@@ -46,6 +46,12 @@
 		</div>
 	</div>
 </script>
+{{-- success message --}}
+<script type="text/template" id="survey-alert-box-tpl">
+	<div class="panel">
+		<p><%- message %></p>
+	</div>
+</script>
 
 {{-- open question survey --}}
 <script type="text/template" id="survey-open-question-tpl">
