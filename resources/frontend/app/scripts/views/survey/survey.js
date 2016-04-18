@@ -492,7 +492,8 @@ app || (app = {});
         onCheckSub: function (e) {
             e.preventDefault();
 
-            var indx = $(e.currentTarget).prop('id'),
+            var $checkEl = $(e.currentTarget),
+                indx = $checkEl.prop('id'),
                 toAddQuestions = [],
                 toRemoveQuestions = [];
 
@@ -504,12 +505,14 @@ app || (app = {});
             var addAt = this.surveyQuestions.indexOf( this.surveyQuestions.findWhere({'codigo_pregunta_encuesta':parseInt(dataQuestion['pregunta'])}) ) + 1;
 
             // find relate questions
-            if( $(e.currentTarget).is(':checked') ) {
+            if( $checkEl.is(':checked') ) {
                 toAddQuestions = _.where(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']], {'pregunta_padre': parseInt(dataQuestion['pregunta']), 'codigo_opcion_encuesta': parseInt(dataQuestion['opcion'])});
 
-                toRemoveQuestions = _.chain(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']]).filter(function (question) {
-                    return question['pregunta_padre'] === parseInt(dataQuestion['pregunta']) && question['codigo_opcion_encuesta'] !== parseInt(dataQuestion['opcion']);
-                }).pluck('codigo_pregunta_encuesta').value();
+                if( $checkEl.is(':radio') ){
+                    toRemoveQuestions = _.chain(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']]).filter(function (question) {
+                        return question['pregunta_padre'] === parseInt(dataQuestion['pregunta']) && question['codigo_opcion_encuesta'] !== parseInt(dataQuestion['opcion']);
+                    }).pluck('codigo_pregunta_encuesta').value();
+                }
 
             }else {
                 toRemoveQuestions = _.chain(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']]).where({'pregunta_padre': parseInt(dataQuestion['pregunta']), 'codigo_opcion_encuesta': parseInt(dataQuestion['opcion'])}).pluck('codigo_pregunta_encuesta').value();
