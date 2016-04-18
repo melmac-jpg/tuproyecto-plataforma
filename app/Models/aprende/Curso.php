@@ -94,8 +94,12 @@ class Curso extends Model {
 			(Auth::check() ? DB::raw('COALESCE(inscripcion_curso.porcentaje_progreso, 0) AS porcentaje_progreso') : DB::raw('0 AS porcentaje_progreso'))
 		);
     	$query->join('aprende.categoria_curso', 'curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
-    	$query->join('aprende.curso_institucion','curso_institucion.codigo_curso', '=', 'curso.codigo_curso');
-        $query->where('curso_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+		$query->join('aprende.curso_institucion', function($join) {
+       		$join->on('curso.codigo_curso', '=', 'curso_institucion.codigo_curso')
+				->where('curso_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('curso_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+        
         if(Auth::check()) {
 	        $query->leftjoin('aprende.inscripcion_curso', function($join) {
 				$join->on('inscripcion_curso.codigo_curso', '=', 'curso.codigo_curso')
@@ -113,9 +117,6 @@ class Curso extends Model {
 		 				$query->whereRaw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN 8 THEN true ELSE false END) = true');
 		 			}
 		 			break;
-			    case 'cursos';
-	    		  	$query->where('curso.codigo_estado', Estado::getState('active'));
-			    	break;
 			}
 		}
 

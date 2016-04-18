@@ -354,8 +354,6 @@ app || (app = {});
                     models : this.showHideQuestions[window._tp.classQuestionSurvey['visible']]
                 });
 
-                console.log( this.surveyQuestions.state );
-
                 // remove preview button if survey is on the first page
                 if( !this.surveyQuestions.hasPreviousPage() ){
                     this.$('.page-prev-survey').addClass('hidesoft');
