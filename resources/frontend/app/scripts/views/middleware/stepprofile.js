@@ -172,6 +172,8 @@ app || (app = {});
                     return function () {
                         if( re.success ){
                             window.location = window.Misc.urlFull( Route.route('muro.index') );
+                        }else{
+                            window.Misc.showAlertBox( conf );
                         }
                     }
                 })(this.configAlert, resp, this)

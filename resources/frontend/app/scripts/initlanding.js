@@ -150,29 +150,29 @@ var app = app || {};
                 },
                 '.slick-news': {
                     dots: true,
-                    slidesToShow: 5,
+                    slidesToShow: 4,
                     slidesToScroll: 1,
-                    centerMode: false,
+                    centerMode: true,
                     infinite: true,
                     speed: 350,
                     cssEase: 'ease',
                     arrows: true,
-                    centerPadding: '40px',
+                    centerPadding: '150px',
                     adaptiveHeight: true,
-                    verticalSwiping: true,
+                    verticalSwiping: false,
                     prevArrow: '<button type="button" class="slick-prev">Previous</button>',
                     nextArrow: '<button type="button" class="slick-next">Next</button>',
                     responsive: [
                         {
                             breakpoint: 1440,
                             settings: {
-                                slidesToShow: 4
+                                slidesToShow: 3
                             }
                         },
                         {
                             breakpoint: 1200,
                             settings: {
-                                slidesToShow: 3
+                                slidesToShow: 2
                             }
                         },
                         {
