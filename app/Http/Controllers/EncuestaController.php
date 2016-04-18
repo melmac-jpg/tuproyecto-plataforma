@@ -226,7 +226,7 @@ class EncuestaController extends Controller
 
 					// Commit Transaction
 					DB::commit();
-					return response()->json(['success' => true, 'message' => '', 'respuestas' => $answers]);
+					return response()->json(['success' => true, 'message' => $survey->respuesta_encuesta, 'respuestas' => $answers]);
 
 				}catch(\Exception $e){
 					DB::rollback();
