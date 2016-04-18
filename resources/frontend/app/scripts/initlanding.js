@@ -147,6 +147,92 @@ var app = app || {};
                         // instead of a settings object
                     ]
                     // pauseOnDotsHover: true
+                },
+                '.slick-news': {
+                    dots: true,
+                    slidesToShow: 5,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '40px',
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        {
+                            breakpoint: 1025,
+                            settings: {
+                                slidesToShow: 3
+                            }
+                        },
+                        {
+                            breakpoint: 641,
+                            settings: {
+                                slidesToShow: 2,
+                                centerPadding: '0px',
+                                arrows: false
+                            }
+                        },
+                        {
+                            breakpoint: 481,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '0px',
+                                arrows: false
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                    // pauseOnDotsHover: true
+                },
+                '.slick-events': {
+                    dots: true,
+                    slidesToShow: 6,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '40px',
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        {
+                            breakpoint: 1025,
+                            settings: {
+                                slidesToShow: 3
+                            }
+                        },
+                        {
+                            breakpoint: 641,
+                            settings: {
+                                slidesToShow: 2,
+                                centerPadding: '0px',
+                                arrows: false
+                            }
+                        },
+                        {
+                            breakpoint: 481,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '0px',
+                                arrows: false
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                    // pauseOnDotsHover: true
                 }
             };
 
@@ -218,7 +304,7 @@ var app = app || {};
                     var checked = 0;
 
                     if ( $el.is( ":checkbox" ) ) {
-                        
+
                         $( 'input[type="checkbox"].'+ $el.attr('class') +':checked, input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]:checked' ).each(function(index, el) {
                             checked++;
                         });

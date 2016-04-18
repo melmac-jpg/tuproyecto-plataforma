@@ -170,7 +170,7 @@
 			<div id="drop-edit-form" data-dropdown-content class="md-dropdown drop-editing content medium" aria-hidden="true">
 				{{-- Render profile edit form --}}
 			</div>
-			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown drop-editing content medium" aria-hidden="true">
+			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content medium" aria-hidden="true">
 				{{-- Render profile edit form --}}
 			</div>
 			<div id="drop-edit-form-lg" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
@@ -211,7 +211,7 @@
 													{{-- Render info tags --}}
 												</div>
 
-												<div id="project-like-container">
+												<div id="project-like-container clearfix">
 													<ul class="left social-box-icons project-top-info-item">
 														<li>
 															<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
@@ -349,15 +349,20 @@
 										<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 											<div id="project-sponsor-container" class="editable-item">
 												<h5 class="title-panel text-left">
-													<i class="mdi mdi-auto-fix"></i> <span class="field-text">Aliados</span>
+													<span class="field-text">
+														<span class="icon-circle xsmall secondary icon-16 icon-title"><i class="mdi mdi-auto-fix"></i></span>
+														Aliados
+													</span>
 													<button class="edit-field-button right edit-field" data-edit-template="sponsors"><i class="mdi mdi-pencil"></i></button>
 												</h5>
 												<div class="field-editing content-form-editing">
 													{{-- Render template edit form--}}
 												</div>
-												<ul class="list-sponsor-project tablet-block-grid-4">
-													{{-- Render views item of sponsor --}}
-												</ul>
+												<div class="content-sponsor-list">
+													<ul class="list-sponsor-project list-data-editing mobile-block-grid-2 tablet-block-grid-4">
+														{{-- Render views item of sponsor --}}
+													</ul>
+												</div>
 											</div>
 										</div>
 									</div>
@@ -368,7 +373,10 @@
 										<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 											<div id="project-members-container" class="editable-item">
 												<h5 class="title-panel text-left">
-													<i class="mdi mdi-lightbulb"></i> <span class="field-text">Miembros</span>
+													<span class="field-text">
+														<span class="icon-circle xsmall secondary icon-16 icon-title"><i class="mdi mdi-lightbulb"></i></span>
+														Miembros
+													</span>
 													<button class="edit-field-button right edit-field" data-edit-template="members"><i class="mdi mdi-pencil"></i></button>
 												</h5>
 												<div class="field-editing content-form-editing">
@@ -484,7 +492,7 @@
 
 	{{-- Info Basic Project template --}}
 	<script type="text/template" id="info-basic-project-tpl">
-		<h3 class="title-detail-product-main lighter-text dark-text clean-top edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name-project">
+		<h3 class="title-detail-product-main lighter-text dark-text clean-top edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="name-project">
 			<span class="field-text"><%- nombre_usuario %></span>
 			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 		</h3>
@@ -504,7 +512,7 @@
 
 	{{-- Info Location Project template --}}
 	<script type="text/template" id="info-location-project-tpl">
-		<div class="edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
+		<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
 			<span class="edit-field project-top-info-item text-lg">
 				<span id="project-category-edit" class="gray-light-text field-text"><em><%- nombre_categoria_proyecto %></em><%= !nombre_categoria_proyecto.length ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
 				<span class="slah-separator">&frasl;</span>

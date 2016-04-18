@@ -15,6 +15,10 @@
 	}
 
 	// section header titles
+	.ecopetrol-section-header {
+		padding-top: rem-calc(30);
+		padding-bottom: rem-calc(30);
+	}
 	.ecopetrol-section-title {
 		color: $ecopetrol-bright-green-color;
 		font-size: rem-calc(36);
