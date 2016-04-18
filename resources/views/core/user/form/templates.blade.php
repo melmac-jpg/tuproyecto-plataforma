@@ -17,12 +17,6 @@
 			</div>
 		</div>
 
-		{{-- <div class="row">
-			<div class="columns small-12">
-				<input type="text" name="nickname_usuario" value="<%- nickname_usuario %>" placeholder="Nickname" required>
-			</div>
-		</div> --}}
-
 		<div class="row">
 			<div class="columns tablet-3 tablet-offset-9">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
@@ -34,17 +28,15 @@
 <script type="text/template" id="edit-user-location-form-tpl">
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-location') ) !!}
-
-
 		<div class="row">
 			<div class="columns small-12">
-				<input type="text" name="nickname_usuario" value="<%- nickname_usuario %>" placeholder="Nickname" required>
+				<input type="text" name="profesion_usuario" value="<%- profesion_usuario %>" placeholder="Titulo profesional" required>
 			</div>
 		</div>
 
 		<div class="row">
 			<div class="columns small-12">
-				<input type="text" name="profesion_usuario" value="<%- profesion_usuario %>" placeholder="Titulo profesional" required>
+				<input type="text" name="nickname_usuario" value="<%- nickname_usuario %>" placeholder="Nickname" pattern="nickname" required>
 			</div>
 		</div>
 
@@ -65,7 +57,6 @@
 			</div>
 		</div>
 	{!! Form::close() !!}
-
 </script>
 
 <script type="text/template" id="edit-user-biography-form-tpl">
