@@ -6,8 +6,8 @@
 				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-survey-base')) !!}
 					<div class="row">
 						<div class="small-12 columns">
-							<div class="panel-content with-title content-detail-survey" style="<%- color_fondo_encuesta ? 'background-color:'+ color_fondo_encuesta +';' : '' %>" >
-								<h4 class="title-panel white-text bold-header" style="<%- color_encuesta ? 'color:'+ color_encuesta +';' : '' %>">
+							<div class="panel-content with-title content-detail-survey">
+								<h4 class="title-panel white-text bold-header" style="<%- color_encuesta ? 'color:'+ color_encuesta +';' : '' %><%- color_fondo_encuesta ? 'background-color:'+ color_fondo_encuesta +';' : '' %>">
 									<i class="mdi mdi-pencil-box-outline mdi-36 vcenter icon-title"></i>
 									<%- nombre_encuesta %>
 								</h4>
