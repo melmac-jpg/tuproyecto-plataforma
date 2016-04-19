@@ -11,7 +11,7 @@ use Auth, Cache, DB, Log, Lang;
 
 use TuProyecto;
 
-use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta;
+use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta;
 
 class EncuestaController extends Controller
 {

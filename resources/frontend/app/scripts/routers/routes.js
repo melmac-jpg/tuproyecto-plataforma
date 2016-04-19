@@ -602,15 +602,15 @@ app || (app = {});
         * show view Middleware Programs
         * @param String encrypted call
         * @param String encrypted stage
-        * @param String encrypted project
+        * @param String encrypted entity
         */
-        getMiddlewarePrograms: function (nickname, program, stage, project) {
+        getMiddlewarePrograms: function (nickname, program, stage, entity) {
 
-            project || (project = null);
+            entity || (entity = null);
 
             var parameters = {
                 nickname: nickname,
-                project: project
+                entity: entity
             };
 
             // remove events if the view exist

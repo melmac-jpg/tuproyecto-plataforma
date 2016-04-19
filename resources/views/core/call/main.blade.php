@@ -139,7 +139,7 @@
 									</div>
 									<div class="medium-7 columns text-right">
 										<div class="row">
-											<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !registered) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !opened)) ? 'tablet-6': 'tablet-4' %> columns">
+											<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !registered && !registered_entity || type_user === window._tp.typeUser.entity) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !opened)) ? 'tablet-6': 'tablet-4' %> columns">
 												<a href="#" class="button white-skyblue xtiny expand radius btn-shadow btn-resetc show-participants-program btn-participants-program" title="Participantes">
 													<ul class="inline-list-grid align-center">
 														<li><i class="mdi mdi-account-multiple mdi-30 vcenter"></i></li>
@@ -151,8 +151,8 @@
 												</a>
 											</div>
 											{{-- Other messages --}}
-											<% if( registered ) { %>
-												<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !opened)) ? 'tablet-6' : 'tablet-4' %> columns">
+											<% if( registered  || registered_entity) { %>
+												<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !opened || type_user === window._tp.typeUser.entity)) ? 'tablet-6' : 'tablet-4' %> columns">
 													<div class="notice-outline-tp success radius">
 														<ul class="inline-list-grid align-center">
 															<li class="has-image">
@@ -167,8 +167,8 @@
 											<% } %>
 
 											{{-- Button apply --}}
-											<% if( (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && opened) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.user && !registered && opened) ) { %>
-												<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !registered)) ? 'tablet-6': 'tablet-4' %> columns">
+											<% if( (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && opened && !registered) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.user && !registered && opened && type_user == window._tp.typeUser.person) ) { %>
+												<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !registered && !registered_entity  )) ? 'tablet-6': 'tablet-4' %> columns">
 													<a href="#" id="link-join-call" class="button sky-blue medium expand radius btn-shadow">Participar</a>
 												</div>
 											<% }else if(!registered) { %>

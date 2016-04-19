@@ -62,8 +62,6 @@ app || (app = {});
             // this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
-            this.listenTo( this.model, 'sync', this.responseServer );
-
             // Events Listener custome
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
