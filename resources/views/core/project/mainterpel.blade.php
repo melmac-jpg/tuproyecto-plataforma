@@ -21,39 +21,6 @@
 							</label>
 						</li>
 					@endif
-					{{-- <li>
-						<input type="checkbox" name="type" id="type-trending" value="trending" class="check-filter filter-check" <%- type == 'trending' ? 'checked' : '' %> >
-						<label for="type-trending">
-							Destacados
-							<i class="right mdi mdi-star mdi-18"></i>
-						</label>
-					</li> --}}
-
-					<li><span class="title-side-nav text-sm">Filtrar por Categoria</span></li>
-					<li>
-						<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
-						<label for="category-all">Todos</label>
-					</li>
-					@foreach( App\CategoriaProyecto::getCategories() as $key => $value)
-						<li>
-							<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- category == '{{ $key }}' ? 'checked' : '' %> >
-							<label for="category-{{ $key }}">{{ $value }}</label>
-						</li>
-					@endforeach
-
-					<li><span class="title-side-nav text-sm">Filtrar por tipo</span></li>
-					<li>
-						<input type="radio" name="grade" id="grade-all" value="" class="check-filter filter-radio" <%- grade == '' ? 'checked' : '' %> >
-						<label for="grade-all">Todas</label>
-					</li>
-					@foreach( App\ClaseEmprendimiento::getClasses() as $value)
-						{{-- @if(in_array($value->codigo_clase_emprendimiento, [App\ClaseEmprendimiento::getClass('entrepreneurship'), App\ClaseEmprendimiento::getClass('company'), App\ClaseEmprendimiento::getClass('idea')])) --}}
-							<li>
-								<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->url_clase_emprendimiento }}" class="check-filter filter-radio" <%- grade == '{{ $value->url_clase_emprendimiento }}' ? 'checked' : '' %> >
-								<label for="grade-{{ $value->codigo_clase_emprendimiento }}">{{ $value->nombre_clase_emprendimiento }}</label>
-							</li>
-						{{-- @endif	--}}
-					@endforeach
 				</ul>
 			{!! Form::close() !!}
 		</div>
