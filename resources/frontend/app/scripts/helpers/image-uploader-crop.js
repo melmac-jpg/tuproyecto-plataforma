@@ -1,5 +1,5 @@
 // image-uploader-crop v1.0 for jQuery, fine-uploader, jcrop
-// =======================
+// ==========================================
 // Dependencies: jQuery, fine-uploader, jcrop
 // Author: TuProyecto.co
 // Developer: @krobing
@@ -134,7 +134,7 @@
     }
 
     // check out if exits jQuery plugin fineuploader
-    function exitsUploaderPlugin () {
+    function existUploaderPlugin () {
 
         if( ({}).hasOwnProperty.call($.fn, 'fineUploader') ){
             return true;
@@ -144,7 +144,7 @@
     }
 
     // check out if exits jQuery plugin jcrop
-    function exitsCropPlugin () {
+    function existCropPlugin () {
 
         if( ({}).hasOwnProperty.call($.fn, 'Jcrop') ){
             return true;
@@ -157,11 +157,32 @@
     * privates methods
     */
     var methods = {
+        /**
+        * reassign events and another things
+        */
         reassignActions: function() {
             this.settings.uploaderImg.off('complete');
             this.settings.uploaderImg.on('complete', methods.onCompleteLoadImg.bind(this));
             this.settings.formCrop.off('submit');
             this.settings.formCrop.on('submit', methods.submitCropImage.bind(this));
+        },
+
+        /**
+        * destroy plugin
+        */
+        destroy: function () {
+            // destroy jcrop
+            if( this.settings.imgCrop.data('Jcrop') !== undefined ){
+                this.jcrop_img.destroy();
+            }
+
+            // undelegate events
+            // this.settings.uploaderImg.off('upload');
+            this.settings.uploaderImg.off('complete');
+            this.settings.formCrop.off('submit');
+
+            // remove object plugin in data
+            this.$element.removeData('imageUploaderCrop');
         },
 
         /**
@@ -242,7 +263,7 @@
         */
         renderUploaderImg: function ($uploaderImg) {
 
-            if( !exitsUploaderPlugin() )
+            if( !existUploaderPlugin() )
                 return false;
 
             var _this = this;
@@ -299,7 +320,7 @@
         */
         renderImageCrop: function ($imgCrop, callback) {
 
-            if( !exitsCropPlugin() )
+            if( !existCropPlugin() )
                 return false;
 
             //images crop
@@ -640,6 +661,13 @@
         */
         getPreviewImg: function () {
             return this.settings.previewImg
+        },
+
+        /**
+        * destroy object plugin
+        */
+        destroy: function () {
+            methods.destroy.call(this);
         }
     };
 
