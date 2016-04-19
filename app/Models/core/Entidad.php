@@ -281,6 +281,7 @@ class Entidad extends BaseModel {
 		$object->twitter_usuario = $entity->twitter_usuario;
 		$object->linkedin_usuario = $entity->linkedin_usuario;
 		$object->pagina_web_usuario = $entity->pagina_web_usuario;
+		$object->institution = RegistroSesion::getInstitution();
 
 		$user = $entity->usuario;
 		$object->tags = $user->tags()->get()->implode('texto_tag', ',');

@@ -126,5 +126,9 @@ window._tp = {
         'email': 8,
         'url': 9,
         'url_simple': 10
+    },
+
+    getInstitution: {
+        'terpel': 37
     }
 };
