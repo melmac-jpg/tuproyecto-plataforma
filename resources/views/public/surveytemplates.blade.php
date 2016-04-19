@@ -224,6 +224,9 @@
 	<div class="title-question-survey">
 		<span class="pos-question-survey"><%- numero_pregunta_encuesta ? numero_pregunta_encuesta +'.' : '' %></span>
 		<%= texto_pregunta_encuesta %>
+		<% if(tipo_campo_pregunta == window._tp.typeQuestionField['image']) { %>
+			<a href="#" title="Cargar imagen" class="upload-image-survey-question text-md sky-blue-text">Cargar Imagen</a>
+		<% } %>
 	</div>
 	<div class="row">
 		<div class="small-12 columns">
