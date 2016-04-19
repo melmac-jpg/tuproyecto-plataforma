@@ -53,6 +53,13 @@ class Institucion extends Model {
 		endswitch;
     }
 
+    public static function getInstitution($institution) {
+    	switch ($institution) :
+		    case 'terpel': return 37;
+			default: return 'Not institution identified';
+		endswitch;
+    }
+
 	public static function getInstitutionSlug($slug)
 	{
 		return Institucion::where('slug_institucion', '=', $slug)->first();
