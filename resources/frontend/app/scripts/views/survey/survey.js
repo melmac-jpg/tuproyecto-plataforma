@@ -547,6 +547,9 @@ app || (app = {});
 
             // add questions
             this.surveyQuestions.add(toAddQuestions, {at: addAt});
+
+            this.surveyQuestions.switchMode('client', { fetch: false, resetState: true });
+            // console.log( this.surveyQuestions.state );
         }
     });
 
