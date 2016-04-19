@@ -76,6 +76,7 @@ class Terpel
 		$data = [];
 		$data['nombre_usuario'] =  isset($request['pregunta_559']) ? $request['pregunta_559'] :'';
 		$data['biografia_usuario'] =  isset($request['pregunta_587']) ? $request['pregunta_587'] :'';
+		$data['imagen_usuario'] =  isset($request['pregunta_614']) ? $request['pregunta_614'] : config('tuproyecto.no_image');
 
 		if(!$entity instanceof Entidad) {
 			// Create entity
@@ -98,7 +99,7 @@ class Terpel
 	        		$user->biografia_usuario = $data['biografia_usuario'];
 	        		$user->codigo_estado = Estado::getState('active');
 	        		$user->tipo_usuario = Usuario::typeUser('entity');
-	        		$user->imagen_usuario = config('tuproyecto.no_image');
+	        		$user->imagen_usuario = $data['imagen_usuario'];
 	        		$user->nickname_usuario = strtolower(substr(uniqid(), 0, 15));
 	        		$user->save();
 
@@ -138,6 +139,12 @@ class Terpel
 		
 		}else{
 			// Update entity
+			$user = Usuario::findOrFail($entity->codigo_usuario);
+    		$user->nombre_usuario = $data['nombre_usuario'];
+    		$user->biografia_usuario = $data['biografia_usuario'];
+    		$user->imagen_usuario = $data['imagen_usuario'];
+    		$user->save();
+
 			return $entity;
 		}
 	}	

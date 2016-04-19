@@ -29,11 +29,12 @@ app || (app = {});
             'click .get-program-project': 'onGetProgram',
             'click .get-basic-project': 'onGetBasic',
             'click .get-documents-project': 'onGetDocument',
+            'click .get-surveys-project': 'onGetSurvey',
             'click #change-image-project': 'onChangeImage',
             'click .on-remove-project': 'onRemove'
         },
         parameters: {
-            tab: 'basico'
+            tab: 'basico' 
         },
         isDefault: true,
 
@@ -59,6 +60,7 @@ app || (app = {});
             this.interestsList = new app.UserInterestsList();
             this.projectTeamList = new app.ProjectTeamList();
             this.projectSponsorList = new app.ProjectSponsorList();
+            this.surveysList = new app.SurveysList();
             this.configAlert = {
                 'wrapper': '#main-wrap',
                 'closeTime': 6000,
@@ -106,13 +108,18 @@ app || (app = {});
         render: function() {
 
             var attributes = this.model.toJSON();
-            attributes.tab = this.parameters.tab;
+
+            this.parameters.tab = (this.model.get('institution') == window._tp.getInstitution['terpel'] && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
+
+            attributes.tab =  (this.model.get('institution') == window._tp.getInstitution['terpel'] && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
+        
             this.$el.html( this.template(attributes) );
 
             // Initialize attributes
             this.$likeLink = this.$('.data-post-share.TPlikelink');
             this.$countLikes = this.$('.data-count-likes');
             this.$wrapperProduct = this.$('#project-product');
+            this.$wrapperSurvey = this.$('#project-survey');
             this.$buttonsActions = this.$('#buttons-project-privacy-action');
             this.$wrapperDocuments = this.$('#wrap-documents');
 
@@ -194,10 +201,10 @@ app || (app = {});
                 model: this.model,
                 parameters: {
                     'interests': this.interestsList,
-                    'members': this.projectTeamList,
                     'sponsors': this.projectSponsorList,
+                    'members': this.projectTeamList,
                     'user': this.model.get('codigo_usuario'),
-                    'entity': this.model.get('codigo_entidad'),
+                    'entity': this.model.get('codigo_entidad') 
                 }
             });
 
@@ -248,23 +255,36 @@ app || (app = {});
                     }
              } );
 
-            // Interests
-            this.interestsList.fetch({
-                data: {codigo_usuario: this.model.get('codigo_usuario')},
-                reset: true
-            });
+           if(this.model.get('institution') != window._tp.getInstitution['terpel']) {
+                // Interests
+                this.interestsList.fetch({
+                    data: {codigo_usuario: this.model.get('codigo_usuario')},
+                    reset: true
+                });
 
-            // Members
-            this.projectTeamList.fetch({
-                data: {codigo_usuario: this.model.get('codigo_usuario')},
-                reset: true
-            });
+                // Members
+                this.projectTeamList.fetch({
+                    data: {codigo_usuario: this.model.get('codigo_usuario')},
+                    reset: true
+                });
 
-            // Sponsors
-            this.projectSponsorList.fetch({
-                data: {codigo_entidad: this.model.get('codigo_entidad')},
-                reset: true
-            });
+                // Sponsors
+                this.projectSponsorList.fetch({
+                    data: {codigo_entidad: this.model.get('codigo_entidad')},
+                    reset: true
+                });
+            }    
+
+            // Surveys
+            this.projectSurveyListView = new app.ProjectSurveyListView( {
+                    el: this.$wrapperSurvey,
+                    collection: this.surveysList,
+                    parameters: {
+                        dataFilter: {
+                            user: this.model.get('codigo_usuario')
+                        }
+                   }
+            } );
 
             // this.projectProgramListView = new app.ProjectProgramListView( {
             //         collection: this.callList,
@@ -276,9 +296,8 @@ app || (app = {});
 
             // to check project tabs
             if( this.parameters.tab.length ){
-                this.stuffTab( this.parameters.tab );
+                this.stuffTab(this.parameters.tab);
             }
-
 
             // likes
             this.likeLinkView = new window.app.LikeView({
@@ -478,6 +497,7 @@ app || (app = {});
         * @param String tab
         */
         stuffTab: function ( tab ) {
+
             var _this = this,
                 stuffTab = {
                     'basico' : function() {
@@ -497,6 +517,9 @@ app || (app = {});
                     },
                     'documentos' : function() {
                         _this.onGetDocument();
+                    },
+                    'encuestas' : function() {
+                        _this.onGetSurvey();    
                     },
                     'default': function () {
                         _this.onGetBasic();
@@ -584,6 +607,21 @@ app || (app = {});
             }
 
             this.parameters.tab = 'documentos';
+        },
+
+        onGetSurvey: function (e) {
+
+            // Render list surveys
+            this.projectSurveyListView.render();
+            this.projectSurveyListView.trigger('getdata');
+
+           // set route
+            if(!this.isDefault){
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_entidad'), tab: 'encuestas'}), {trigger: false} );
+            }
+
+            this.parameters.tab = 'encuestas';
+
         },
 
         /**

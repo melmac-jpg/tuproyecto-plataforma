@@ -27,6 +27,7 @@ app || (app = {});
         */
         initialize : function(opts) {
 
+
             if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = $.extend({}, this.parameters, opts.parameters);
 
@@ -35,7 +36,6 @@ app || (app = {});
             // Events Listener
             this.listenTo( this.model, 'request', this.loadSpinner);
             this.listenTo( this.model, 'sync', this.responseServer );
-
         },
 
         /*

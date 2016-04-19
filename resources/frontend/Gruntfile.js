@@ -288,6 +288,8 @@ module.exports = function(grunt) {
 							'./app/scripts/views/project/projectitemroster.js',
 							'./app/scripts/views/project/projectmembersitem.js',
 							'./app/scripts/views/project/projectsponsoritem.js',
+							'./app/scripts/views/project/projectsurveylist.js',
+							'./app/scripts/views/project/projectsurveyitem.js',
 							'./app/scripts/views/project/form/projectcreate.js',
 							'./app/scripts/views/project/form/projectstepbase.js',
 							'./app/scripts/views/project/form/companycreate.js',

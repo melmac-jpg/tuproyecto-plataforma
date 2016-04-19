@@ -28,9 +28,23 @@ class EncuestaController extends Controller
 	 *
 	 * @return \Illuminate\Http\Response
 	 */
-	public function index()
+	public function index(Request $request)
 	{
-		abort(404);
+		if($request->ajax()) {
+            if($request->has('user')) {
+            	// Decrypt src-params
+		        list($codigo_usuario) = TuProyecto::decryptSrcParams($request->user);
+		        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+		            abort(403);
+		        }
+                $user = Usuario::find($codigo_usuario);
+                if(!$user instanceof Usuario) {
+                    abort(404);
+                }
+                return response()->json(Encuesta::getSurveyEntity($user->codigo_usuario));
+            }
+        }
+        abort(404);
 	}
 
 	/**
@@ -218,7 +232,6 @@ class EncuestaController extends Controller
 							break;
 
 							case PreguntaEncuesta::getType('upload'):
-								
 								if($request->has("pregunta_$question->codigo_pregunta_encuesta")) {
 									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->first();
 
@@ -237,7 +250,7 @@ class EncuestaController extends Controller
 									$answerResponse->respuesta = $answer->texto_respuesta_encuesta;
 									$answers[] = $answerResponse;
 								}
-								
+
 							break;
 						}
 					}

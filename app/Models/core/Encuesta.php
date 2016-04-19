@@ -6,9 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 use TuProyecto;
 
-use Custom\Terpel;
+use Auth, URL, Input;
 
-use Auth, URL;
+use Custom\Terpel;
 
 use App\Models, App\Entidad;
 
@@ -30,6 +30,53 @@ class Encuesta extends Model {
 			default: return 'Not survey identified';
 		endswitch;
     }
+
+
+    public static function getSurveyEntity($user)
+   	{
+   		$surveys = [];
+		$query = Encuesta::query();
+		$query->select('encuesta.codigo_encuesta','encuesta.nombre_encuesta', 'usuario.nombre_usuario','imagen_encuesta');
+		$query->join('core.usuario_encuesta', 'encuesta.codigo_encuesta', '=', 'usuario_encuesta.codigo_encuesta');
+
+		// User survey
+		$query->join('seguridad.usuario', 'usuario_encuesta.codigo_usuario', '=', 'usuario.codigo_usuario');
+		// $query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+		$query->leftJoin('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+
+		$query->join('core.encuesta_institucion', function($join) {
+       		$join->on('encuesta.codigo_encuesta', '=', 'encuesta_institucion.codigo_encuesta')
+				->where('encuesta_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('encuesta_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+
+		$query-> where('usuario_encuesta.codigo_usuario', $user);
+	
+   		$query->orderBy('encuesta.codigo_encuesta','desc');
+
+		// Get total posts
+		$total_entries = $query->get()->count();
+
+		// Get posts
+		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+
+		if(count($data) > 0) {
+			foreach ($data as $survey) {
+
+				$datasurvey = new \stdClass();
+				$datasurvey->codigo_encuesta = $survey->codigo_encuesta;
+				$datasurvey->nombre_encuesta = $survey->nombre_encuesta;
+				$datasurvey->nombre_usuario = $survey->nombre_usuario;
+				$datasurvey->imagen_encuesta = $survey->imagen_encuesta;
+				$surveys[] = $datasurvey;
+			}
+		}
+
+		$response = new \stdClass();
+		$response->total_entries = $total_entries;
+		$response->items = $surveys;
+   		return $response;
+   	}
 
 	public static function getClass($class) {
     	switch ($class) :
@@ -150,7 +197,7 @@ class Encuesta extends Model {
 							$config = new \stdClass();
 							$config->minWidthImg = $question->ancho_pregunta_encuesta;
 							$config->minHeightImg = $question->alto_pregunta_encuesta;
-							
+
 							$item->upload_config = $config;
 						}
 						
@@ -176,6 +223,11 @@ class Encuesta extends Model {
 										$answers[] = $answer->codigo_opcion_encuesta;
 									}
 									$item->respuesta = $answers;
+								break;
+
+								case PreguntaEncuesta::getType('upload'):
+									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
+									$item->respuesta = $filter['texto_respuesta_encuesta'];
 								break;
 							}
 						}
