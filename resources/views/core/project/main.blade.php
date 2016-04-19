@@ -16,7 +16,7 @@
 						<li>
 							<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
 							<label for="type-owner">
-								{{ transtp('terpel.myprojects') }} 
+								{{ transtp('myprojects') }} 
 								<i class="right mdi mdi-clipboard-text mdi-18"></i>
 							</label>
 						</li>

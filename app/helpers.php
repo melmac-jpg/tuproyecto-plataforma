@@ -1,12 +1,12 @@
-<?
+<?php
 
 function transtp($keyname)
 {
-	return App\RegistroSesion::getInstitution();
-	// $value = trans($keyname);
-	// if($value != $keyname){
-	// 	return $value;
-	// }
+	$localKey = sprintf('%s.%s', App\RegistroSesion::getInstitutionSlug(), $keyname);
+	$value = trans($localKey);
+	if($value != $localKey){
+		return $value;
+	}
 
-	// return 'Buscar defecto';
+	return trans(sprintf('tuproyecto.%s', $keyname));
 }

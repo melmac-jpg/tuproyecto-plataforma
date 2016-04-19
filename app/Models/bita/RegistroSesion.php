@@ -127,4 +127,8 @@ class RegistroSesion extends Model {
     public static function getTwitterSecretKey() {
     	return session('_twitter_secret_key', config('services.twitter.client_secret'));
     }
+
+    public static function institution() {
+    	return Institucion::findOrFail(RegistroSesion::getInstitution());
+    }
 }

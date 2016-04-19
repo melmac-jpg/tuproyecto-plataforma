@@ -135,7 +135,8 @@ class Entidad extends BaseModel {
 				$query->whereNotIn('usuario.imagen_usuario', [
 					'https://lh5.googleusercontent.com/-NzhKr_iafRU/VG5tNVnWJbI/AAAAAAAAKPk/I4uuQCQPJT4/w770-h343-no/proyecto_desarrollo.png',
 					'https://lh5.googleusercontent.com/-smTUYpMTfv4/UjH44X0eqvI/AAAAAAAABLs/tC3E7y7UbZ0/s444/noimagen.jpg',
-					'http://tuproyecto.com/img/no-project.png'				
+					'http://tuproyecto.com/img/no-project.png',
+					'http://static.tuproyecto.com/images/svg/no-image.svg'
 				]);
 		    	$query->whereNotNull('usuario.imagen_usuario');
 		    	$query->where('dato_entidad.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
