@@ -1090,8 +1090,8 @@ ul.list-user-likes {
 	}
 }
 
-// Styles for profile photo edit
-// ----------------------------
+// Styles for photo and video editing
+// ----------------------------------
 .wrapper-image-edit, .wrapper-video-edit {
   overflow: hidden;
   position: relative;
@@ -1124,19 +1124,20 @@ ul.list-user-likes {
 	@include transition-delay(0s);
 	@include transition-duration(0s);
 
-	&.change-photo, &.change-video {
+	&:hover{
+		background-color: transparentize($black, .3);
+	}
 
+	.editing-photo-message, .editing-video-message {
+		display: none;
+	}
+
+	&.change-photo, &.change-video {
 		span {
-			margin: {
-				left: rem-calc(8);
-			}
 			display: none;
-			&.editing-photo-message, &.editing-video-message {
-				display: inline-block;
-			}
 		}
-		&:hover{
-			background-color: transparentize($black, .3);
+		.editing-photo-message, .editing-video-message {
+			display: inline-block;
 		}
 	}
 }

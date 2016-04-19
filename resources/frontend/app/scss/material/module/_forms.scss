@@ -192,7 +192,7 @@ form {
 				&:before {
 					content: '';
 					display: table-cell;
-					width: auto;
+					width: 1%; //auto;
 					max-width: 1%;
 					vertical-align: top;
 					@extend %font-mdi;

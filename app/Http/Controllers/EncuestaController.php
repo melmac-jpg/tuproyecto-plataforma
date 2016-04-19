@@ -110,7 +110,7 @@ class EncuestaController extends Controller
 	 */
 	public function update(Request $request, $id)
 	{
-		// if ($request->ajax()) {
+		if ($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_encuesta) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_encuesta || !is_numeric($codigo_encuesta)) {
@@ -155,7 +155,7 @@ class EncuestaController extends Controller
 							// Case open questions
 							case PreguntaEncuesta::getType('open'):
 								if($request->has("pregunta_$question->codigo_pregunta_encuesta")) {
-									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta )->first();
+									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->first();
 
 									if(!$answer instanceof RespuestaEncuesta) {
 										$answer = new RespuestaEncuesta;
@@ -230,6 +230,29 @@ class EncuestaController extends Controller
 									$answers[] = $answerResponse;
 								}
 							break;
+
+							case PreguntaEncuesta::getType('upload'):
+								
+								if($request->has("pregunta_$question->codigo_pregunta_encuesta")) {
+									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->first();
+
+									if(!$answer instanceof RespuestaEncuesta) {
+										$answer = new RespuestaEncuesta;
+										$answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
+										$answer->codigo_usuario = $user->codigo_usuario;
+									}
+									$answer->codigo_estado = Estado::getState('active');
+									$answer->texto_respuesta_encuesta = $request->input("pregunta_$question->codigo_pregunta_encuesta");
+									$answer->fecha_respuesta_encuesta = date('Y-m-d');
+									$answer->hora_respuesta_encuesta = date('H:i:s');
+									$answer->save();
+
+									// Add answer response
+									$answerResponse->respuesta = $answer->texto_respuesta_encuesta;
+									$answers[] = $answerResponse;
+								}
+								
+							break;
 						}
 					}
 
@@ -248,7 +271,7 @@ class EncuestaController extends Controller
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 			}
-		// }
+		}
 		abort(404);
 	}
 

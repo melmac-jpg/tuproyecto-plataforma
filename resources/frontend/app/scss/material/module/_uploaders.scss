@@ -4,7 +4,8 @@
 // @frontend @krobing
 // -------------------------
 
-// Style for uploader image
+// Styles for uploader image
+// ------------------------
 .uploader-image{
 	.qq-uploader-project-img {
 		padding-top: rem-calc(10);
@@ -44,8 +45,10 @@
 	}
 }
 
-.uploader-avatar{
-	.qq-uploader-avatar{
+// Styles for uploader avatar
+// --------------------------
+.uploader-avatar, .uploader-image {
+	.qq-uploader-avatar, .qq-uploader-picture {
 		ul.qq-upload-list-selector{
 			position: absolute;
 			top: 0;
@@ -56,7 +59,7 @@
 				list-style: none none outside;
 			}
 		}
-		.qq-upload-btn-avatar{
+		.qq-upload-btn-avatar, .qq-upload-btn-picture {
 			display: inline-block;
 			vertical-align: top;
 			font: {
@@ -83,6 +86,7 @@
 }
 
 // Style for uploader files
+// ------------------------
 .qq-uploader-attachments {
 		position: relative;
 		border: 1px dashed $iron;
@@ -194,7 +198,7 @@
 		}
 }
 
-// styles for section images to crop
+// Styles for section images to crop
 .image-area-drop {
 	position: relative;
 

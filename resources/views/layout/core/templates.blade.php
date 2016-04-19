@@ -43,7 +43,7 @@
 		</div>
 	<% } %>
 </script>
-
+{{-- modal event description --}}
 <script type="text/template" id="event-modal-tpl">
 	<div class="content-event">
 		<div class="event-date-info text-center inst-bgcolor inst-color">
@@ -197,7 +197,7 @@
 	</div>
 </script>
 
-{{-- comment Discussion template --}}
+{{-- comment discussion template --}}
 <script type="text/template" id="comment-discussion-tpl">
 	<div class="row">
 		<div class="small-12 columns">
@@ -979,7 +979,7 @@
 		</li>
 	</script>
 
-	{{-- section Buttons Group --}}
+	{{-- Section buttons group --}}
 	<script type="text/template" id="buttons-group-tpl">
 
 		<% if( !_.isUndefined(statejoin) && !_.isNull(statejoin) ){ %>
@@ -1037,7 +1037,7 @@
             <small class="description-field-form">
             	<span>Arrastra el cuadrado para cambiar la posición y el tamaño.</span>
 	            <div class="qq-upload-button-selector qq-upload-btn-picture">
-		            <div>Cambiar foto.</div>
+		            <div>Cambiar imagen.</div>
 		        </div>
             </small>
             <ul class="qq-upload-list-selector" aria-live="polite" aria-relevant="additions removals">

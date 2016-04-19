@@ -24,7 +24,7 @@ class Requirements
     protected $except = [
         'logout',
         'step/*',
-        'encuesta/callback'
+        'encuesta/*'
     ];
 
     /**
@@ -54,7 +54,7 @@ class Requirements
                     switch ($requirement->codigo_modulo) {
                         case Modulo::getModule('surveys'):
                             $surveys = Encuesta::findOrFail($requirement->codigo_recurso_modulo);
-                            return redirect()->route('step.encuesta.show', ['encuesta' => $surveys->url_encuesta]);
+                            return redirect()->route('encuesta.show', ['encuesta' => $surveys->url_encuesta]);
                         break;
                     }
                 }

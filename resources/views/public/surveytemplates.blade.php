@@ -35,6 +35,61 @@
 			</div>
 		</div>
 	</div>
+
+	{{-- image upload modal survey --}}
+	<div id="modal-image-survey" class="reveal-modal-main xmedium clearfix" data-reveal >
+		{{-- Title modal --}}
+		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-survey-image-crop'))  !!}
+			<div class="title-modal-top">
+				<h3 class="inner-title-modal text-center">Agrega una imagen</h3>
+			</div>
+			{{-- Content modal --}}
+			<div class="content-modal">
+				<div class="row">
+					<div class="tablet-6 columns">
+						<label class="label-terms">Ajustar imagen</label>
+						<div id="uploader-image-survey" class="uploader-survey uploader-image"></div>
+					</div>
+					<div class="tablet-6 columns">
+						<label class="label-terms">Vista previa</label>
+						<span class="text-xmd light-text">Tamaño real de la imagen <span class="image-size-real">(770px Por 460px)</span></span>
+					</div>
+				</div>
+				<div class="row">
+					<div class="tablet-6 columns">
+						<div id="image-crop-survey" class="crop-survey-img">
+							<img id="image-survey-tocrop" src="" class="image-to-crop" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';" />
+						</div>
+
+						<input type="hidden" id="crop_type" name="crop_type" />
+						<input type="hidden" id="file_name" name="file_name" />
+						<input type="hidden" id="file_type" name="file_type" />
+						<input type="hidden" class="crop-x" name="x" />
+						<input type="hidden" class="crop-y" name="y" />
+						<input type="hidden" class="crop-w" name="w" />
+						<input type="hidden" class="crop-h" name="h" />
+					</div>
+					<div class="tablet-6 columns">
+						<div id="preview-survey-question" class="crop-preview-img">
+							<img id="survey-preview-tocrop" src="" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';" />
+						</div>
+					</div>
+				</div>
+			</div>
+			{{-- Footer modal --}}
+			<div class="footer-modal">
+				<div class="row">
+					<div class="tablet-3 tablet-offset-6 columns end">
+						<a href="#" class="close-reveal-modal button small expand white btn-shadow radius">Cancelar</a>
+					</div>
+					<div class="tablet-3 columns">
+						<button type="submit" class="button small sky-blue expand btn-shadow radius">Confirmar</button>
+					</div>
+				</div>
+			</div>
+		{!! Form::close() !!}
+		<a class="close content-close close-reveal-modal">&#215;</a>
+	</div>
 </script>
 
 {{-- wrapper questions survey --}}
@@ -59,6 +114,7 @@
 
 {{-- open question survey --}}
 <script type="text/template" id="survey-open-question-tpl">
+	<% if(!opcional_pregunta_encuesta) { %><em class="required-msg thin-text gray-light-text text-xmd"><span class="alert-text">*</span> Pregunta obligatoria</em><% } %>
 	<div class="title-question-survey">
 		<span class="pos-question-survey"><%- numero_pregunta_encuesta ? numero_pregunta_encuesta +'.' : '' %></span>
 		<%= texto_pregunta_encuesta %>
@@ -124,6 +180,7 @@
 </script>
 {{-- single answer survey --}}
 <script type="text/template" id="survey-single-answer-tpl">
+	<% if(!opcional_pregunta_encuesta) { %><em class="required-msg thin-text gray-light-text text-xmd"><span class="alert-text">*</span> Pregunta obligatoria</em><% } %>
 	<div class="title-question-survey">
 		<span class="pos-question-survey"><%- numero_pregunta_encuesta ? numero_pregunta_encuesta +'.' : '' %></span>
 		<%= texto_pregunta_encuesta %>
@@ -143,6 +200,7 @@
 </script>
 {{-- multiple answer survey --}}
 <script type="text/template" id="surver-multiple-answer-tpl">
+	<% if(!opcional_pregunta_encuesta) { %><em class="required-msg thin-text gray-light-text text-xmd"><span class="alert-text">*</span> Pregunta obligatoria</em><% } %>
 	<div class="title-question-survey">
 		<span class="pos-question-survey"><%- numero_pregunta_encuesta ? numero_pregunta_encuesta +'.' : '' %></span>
 		<%= texto_pregunta_encuesta %>
@@ -157,6 +215,41 @@
 					</li>
 				<% }) %>
 			</ul>
+		</div>
+	</div>
+</script>
+{{-- uploader answer survey --}}
+<script type="text/template" id="survey-upload-answer-tpl">
+	<% if(!opcional_pregunta_encuesta) { %><em class="required-msg thin-text gray-light-text text-xmd"><span class="alert-text">*</span> Pregunta obligatoria</em><% } %>
+	<div class="title-question-survey">
+		<span class="pos-question-survey"><%- numero_pregunta_encuesta ? numero_pregunta_encuesta +'.' : '' %></span>
+		<%= texto_pregunta_encuesta %>
+		<% if(tipo_campo_pregunta == window._tp.typeQuestionField['image']) { %>
+			<a href="#" title="Cargar imagen" class="upload-image-survey-question text-md sky-blue-text">Cargar Imagen</a>
+		<% } %>
+	</div>
+	<div class="row">
+		<div class="small-12 columns">
+			<% if(tipo_campo_pregunta == window._tp.typeQuestionField['image']) { %>
+
+				<div class="row">
+					<div class="tablet-6 medium-5 columns end">
+						<div class="wrapper-image-survey wrapper-image-edit image-area-drop">
+							<img id="image-thumb-<%- codigo_pregunta_encuesta %>" src="<%- respuesta %>" class="thumbnail-image-survey item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';" >
+							<button class="upload-image-survey-question edit-photo <%- window.Misc.isUrl(respuesta) ? 'change-photo' : '' %> small">
+								<div class="edit-photo-content">
+									<i class="mdi mdi-camera mdi-24 vcenter"></i>
+									<span>Añadir una Imagen</span>
+									<span class="editing-photo-message">Cambiar Imagen</span>
+								</div>
+							</button>
+						</div>
+						<input type="hidden" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" <%- !opcional_pregunta_encuesta ? 'required' : '' %> >
+						<small class="error">Carga una imagen</small>
+					</div>
+				</div>
+
+			<% } %>
 		</div>
 	</div>
 </script>

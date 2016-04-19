@@ -8,7 +8,9 @@ use TuProyecto;
 
 use Auth, URL, Input;
 
-use App\Models;
+use Custom\Terpel;
+
+use App\Models, App\Entidad;
 
 class Encuesta extends Model {
 	/**
@@ -190,6 +192,16 @@ class Encuesta extends Model {
 						}
 						$item->opciones = $options;
 
+
+						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('upload')])) {
+							$config = new \stdClass();
+							$config->minWidthImg = $question->ancho_pregunta_encuesta;
+							$config->minHeightImg = $question->alto_pregunta_encuesta;
+							
+							$item->upload_config = $config;
+						}
+						
+
 						// Answers
 						$item->respuesta = [];
 						if(Auth::check()) {
@@ -277,8 +289,11 @@ class Encuesta extends Model {
 			$userSurvey->save();
 		}
 
-		if($this->codigo_encuesta == '31') {
-			Auth::loginUsingId($user->codigo_usuario);
+		// After actions
+		switch ($this->codigo_encuesta) {
+			case Terpel::$register:
+				Auth::loginUsingId($user->codigo_usuario);
+			break;
 		}
    	}
 
@@ -290,37 +305,22 @@ class Encuesta extends Model {
 		$response = new \stdClass();
 		$response->success = false;
 
-		if($this->codigo_encuesta == '31') {
-			// valid survey 
-
-			// prepare data user
-			$data = [];
-			$data['correo_electronico'] =  isset($request['pregunta_576']) ? $request['pregunta_576'] :'';
-			$data['nombre_usuario'] =  isset($request['pregunta_578']) ? $request['pregunta_578'] :'';
-			$data['primer_apellido_persona'] =  isset($request['pregunta_580']) ? $request['pregunta_580'] :'';
-			$data['segundo_apellido_persona'] =  isset($request['pregunta_581']) ? $request['pregunta_581'] :'';
-			$data['password'] =  isset($request['pregunta_577']) ? $request['pregunta_577'] :'';
-			
-			$user = Usuario::getUserMail($data['correo_electronico']);
-			if($user instanceof Usuario) {
-
-				$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $user->codigo_usuario)->first();
-				if($userSurvey instanceof UsuarioEncuesta) {
-					$response->data = "Ya se encuentra registrado un docente líder con este correo electrónico.";
+		switch ($this->codigo_encuesta) {
+			case Terpel::$register:
+				$response->data = Terpel::register($this, $request);
+				if(!$response->data instanceof Usuario){
 					return $response;
 				}
-			}else{
+			break;
 
-				$user = Usuario::store($data);
-				if(RegistroSesion::getConfirmEmail()) {
-					Usuario::sendConfirmacionEmail($user);
-				}	
-				UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
-			}
-					
-			$response->data = $user;
+			case Terpel::$project:
+				$response->data = Terpel::project($this, $request);
+				if(!$response->data instanceof Entidad){
+					return $response;
+				}				
+			break;
 		}
-
+	
 		$response->success = true;
 		return $response;
    	}

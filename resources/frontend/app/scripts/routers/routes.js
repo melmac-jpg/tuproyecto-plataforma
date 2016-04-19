@@ -48,7 +48,7 @@ app || (app = {});
             'search(/)(?*queryString)': 'getSearchMain',
             'grupo/:grupo(/:tab)': 'getGroup',
             'grupo(/)(?*queryString)': 'getGroupMain',
-            'step/encuesta/:survey': 'getSurvey',
+            'encuesta/:survey': 'getSurvey',
             'step/perfil(?*queryString)': 'getStepProfile',
             'register(/)': 'initRegister'
         },
