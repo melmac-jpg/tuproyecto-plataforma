@@ -58,7 +58,7 @@
 				<div class="row">
 					<div class="tablet-6 columns">
 						<div id="image-crop-survey" class="crop-survey-img">
-							<img id="image-survey-tocrop" src="" class="image-to-crop" />
+							<img id="image-survey-tocrop" src="" class="image-to-crop" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';" />
 						</div>
 
 						<input type="hidden" id="crop_type" name="crop_type" />
@@ -71,7 +71,7 @@
 					</div>
 					<div class="tablet-6 columns">
 						<div id="preview-survey-question" class="crop-preview-img">
-							<img id="survey-preview-tocrop" src="" />
+							<img id="survey-preview-tocrop" src="" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';" />
 						</div>
 					</div>
 				</div>
@@ -114,6 +114,7 @@
 
 {{-- open question survey --}}
 <script type="text/template" id="survey-open-question-tpl">
+	<% if(!opcional_pregunta_encuesta) { %><em class="required-msg thin-text gray-light-text text-xmd"><span class="alert-text">*</span> Pregunta obligatoria</em><% } %>
 	<div class="title-question-survey">
 		<span class="pos-question-survey"><%- numero_pregunta_encuesta ? numero_pregunta_encuesta +'.' : '' %></span>
 		<%= texto_pregunta_encuesta %>
@@ -179,6 +180,7 @@
 </script>
 {{-- single answer survey --}}
 <script type="text/template" id="survey-single-answer-tpl">
+	<% if(!opcional_pregunta_encuesta) { %><em class="required-msg thin-text gray-light-text text-xmd"><span class="alert-text">*</span> Pregunta obligatoria</em><% } %>
 	<div class="title-question-survey">
 		<span class="pos-question-survey"><%- numero_pregunta_encuesta ? numero_pregunta_encuesta +'.' : '' %></span>
 		<%= texto_pregunta_encuesta %>
@@ -198,6 +200,7 @@
 </script>
 {{-- multiple answer survey --}}
 <script type="text/template" id="surver-multiple-answer-tpl">
+	<% if(!opcional_pregunta_encuesta) { %><em class="required-msg thin-text gray-light-text text-xmd"><span class="alert-text">*</span> Pregunta obligatoria</em><% } %>
 	<div class="title-question-survey">
 		<span class="pos-question-survey"><%- numero_pregunta_encuesta ? numero_pregunta_encuesta +'.' : '' %></span>
 		<%= texto_pregunta_encuesta %>
@@ -217,9 +220,13 @@
 </script>
 {{-- uploader answer survey --}}
 <script type="text/template" id="survey-upload-answer-tpl">
+	<% if(!opcional_pregunta_encuesta) { %><em class="required-msg thin-text gray-light-text text-xmd"><span class="alert-text">*</span> Pregunta obligatoria</em><% } %>
 	<div class="title-question-survey">
 		<span class="pos-question-survey"><%- numero_pregunta_encuesta ? numero_pregunta_encuesta +'.' : '' %></span>
 		<%= texto_pregunta_encuesta %>
+		<% if(tipo_campo_pregunta == window._tp.typeQuestionField['image']) { %>
+			<a href="#" title="Cargar imagen" class="upload-image-survey-question text-md sky-blue-text">Cargar Imagen</a>
+		<% } %>
 	</div>
 	<div class="row">
 		<div class="small-12 columns">

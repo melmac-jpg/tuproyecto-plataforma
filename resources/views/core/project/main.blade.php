@@ -259,7 +259,10 @@
 									<a href="#project-program" title="Convocatorias" class="get-program-project" aria-controls="project-program">Convocatorias</a>
 								</li>-->
 								<li class="tab-title  <%- tab=='documentos' ? 'active' : '' %> ">
-									<a href="#project-document" title="	Documentos" class="get-documents-project">Documentos</a>
+									<a href="#project-document" title="Documentos" class="get-documents-project">Documentos</a>
+								</li>
+								<li class="tab-title  <%- tab=='encuestas' ? 'active' : '' %> ">
+									<a href="#project-survey" title="Encuestas" class="get-surveys-project">Encuestas</a>
 								</li>
 							</ul>
 						</div>
@@ -451,7 +454,7 @@
 								</div>
 							</div>
 
-							{{-- Content project program --}}
+							{{-- Content project documen --}}
 							<div class="content <%- tab=='documentos' ? 'active' : '' %>" id="project-document">
 								<div class="row">
 									<div class="small-12 columns">
@@ -468,6 +471,21 @@
 									</div>
 								</div>
 							</div>
+
+							{{-- Content project survey --}}
+							<div class="content <%- tab=='encuestas' ? 'active' : '' %>" id="project-survey">
+								<div class="row">
+									<div class="small-12 columns">
+										<div id="content-survey-list" class="content-browse-list content-data-list h-hollow-top">
+											@include('public.noresults')
+											<ul id='project-survey-list' class="tablet-block-grid-3 medium-block-grid-3 browse-list-mask">
+												<!-- Render survey list -->
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+
 						</div>
 					</div>
 				</div>
@@ -563,6 +581,24 @@
 						</div>
 					</div>
 				</div>
+			</div>
+		</div>
+	</script>
+
+	{{-- item Survey list --}}
+	<script type="text/template" id="project-survey-item-list-tpl">
+		<div class="item-wrap-list">
+			<div class="top-item-mask no-border">
+				<a href="#" class="item-thumb">
+					<img src="<%= imagen_encuesta %>" alt="<%= nombre_encuesta %>">
+				</a>
+			</div>
+			<div class="content-item-mask text-left">
+				<h5 class="title-item-list">
+					<a href="" title="<%- nombre_encuesta %>" class="item-thumb">
+					<%- nombre_encuesta %>
+				</a>
+				</h5>
 			</div>
 		</div>
 	</script>

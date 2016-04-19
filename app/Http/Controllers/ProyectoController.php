@@ -8,7 +8,7 @@ use Request, Response, View, Auth, Input, App, DB, Log, Lang, URL;
 
 use TuProyecto, SendEmail, Config;
 
-use App\ModeloNegocio, App\Estado, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagUsuario, App\Entidad, App\Usuario, App\UsuarioInstitucion, App\Rol, App\DatoEntidad, App\Grupo;
+use App\ModeloNegocio, App\Estado, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagUsuario, App\Entidad, App\Usuario, App\UsuarioInstitucion, App\Rol, App\DatoEntidad, App\Grupo, App\Institucion;
 
 class ProyectoController extends Controller {
 
@@ -30,6 +30,9 @@ class ProyectoController extends Controller {
 	{
 		if(Request::ajax()){
 			return Response::json(Entidad::getEntitys());
+		}
+		if(RegistroSesion::getInstitution() == Institucion::getInstitution('terpel')){
+			return View::make('core/project/mainterpel');
 		}
 		return View::make('core/project/main');
 	}
@@ -384,12 +387,16 @@ class ProyectoController extends Controller {
 		if(!$entity instanceof Entidad) {
             App::abort(404);
 		}
-
 		if (Request::ajax()) {
 			return Response::json(Entidad::buildEntity($entity));
 		}
+
 		$data = [];
 		$data['entity'] = $entity;
+
+		if(RegistroSesion::getInstitution() == Institucion::getInstitution('terpel')){
+			return View::make('core/project/mainterpel', $data);
+		}
 		return View::make('core/project/main', $data);
 	}
 }

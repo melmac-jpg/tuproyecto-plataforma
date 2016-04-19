@@ -1037,7 +1037,7 @@
             <small class="description-field-form">
             	<span>Arrastra el cuadrado para cambiar la posición y el tamaño.</span>
 	            <div class="qq-upload-button-selector qq-upload-btn-picture">
-		            <div>Cambiar foto.</div>
+		            <div>Cambiar imagen.</div>
 		        </div>
             </small>
             <ul class="qq-upload-list-selector" aria-live="polite" aria-relevant="additions removals">

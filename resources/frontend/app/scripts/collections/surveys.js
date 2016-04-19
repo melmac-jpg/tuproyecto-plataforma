@@ -13,7 +13,7 @@ app || (app = {});
 
         mode: 'server',
         url: function() {
-            return window.Misc.urlFull( Route.route('usuario.encuestas') );
+            return window.Misc.urlFull( Route.route('encuesta.index') );
         },
         model: app.SurveyModel,
         state: {

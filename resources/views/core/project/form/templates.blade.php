@@ -467,7 +467,7 @@
 
 	{{-- Info Basic Project template --}}
 	<script type="text/template" id="info-basic-project-tpl">
-		<h3 class="title-detail-product-main lighter-text dark-text clean-top edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name-project">
+		<h3 class="title-detail-product-main lighter-text dark-text clean-top edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="name-project">
 			<span class="field-text"><%- nombre_usuario %></span>
 			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 		</h3>
@@ -487,9 +487,9 @@
 
 	{{-- Info Location Project template --}}
 	<script type="text/template" id="info-location-project-tpl">
-		<div class="edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
+		<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
 			<span class="edit-field project-top-info-item text-lg">
-				<span id="project-category-edit" class="gray-light-text field-text"><em><%- nombre_categoria_proyecto %></em><%= !nombre_categoria_proyecto.length ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
+				<span id="project-category-edit" class="gray-light-text field-text"><em><%- nombre_categoria_proyecto %></em><%= _.isUndefined(nombre_categoria_proyecto) ||  _.isNull(nombre_categoria_proyecto) ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
 				<span class="slah-separator">&frasl;</span>
 				<span class="gray-light-text field-text">
 					<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
