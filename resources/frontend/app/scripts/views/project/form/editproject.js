@@ -91,9 +91,12 @@ app || (app = {});
                 $(document).foundation('tab', 'reflow');
                 $(document).foundation('dropdown', 'reflow');
             }
-            this.swicthEditForm('interests');
-            this.swicthEditForm('members');
-            this.swicthEditForm('sponsors');
+            
+            if( $(this.el).attr('id') == 'project-content' ){
+                this.swicthEditForm('interests');
+                this.swicthEditForm('members');
+                this.swicthEditForm('sponsors');
+            }    
         },
 
         /**

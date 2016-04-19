@@ -370,6 +370,21 @@
 
 </script>
 
+{{-- Image Profile template --}}
+<script type="text/template" id="main-image-profile-user-tpl">
+	<img src="<%- imagen_usuario %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="image-user-profile" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+	<% if(owner){ %>
+		<button id="change-image-step-profile" class="edit-photo change-photo small">
+			<div class="edit-photo-content">
+				<i class="mdi mdi-camera mdi-24 vcenter"></i>
+				<span>Añadir una Imagen</span>
+				<span class="editing-photo-message">Cambiar Imagen</span>
+			</div>
+		</button>
+	<% } %>
+	<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>">
+</script>
+
 <script type="text/template" id="reason-item-user-tpl">
 	<em><%- nombre_razon_registro %></em>
 	<a href="#" title="Borrar" class="close remove-reason">&#215;</a>
@@ -390,4 +405,132 @@
 <script type="text/template" id="interest-item-user-tpl">
 	<em><%- nombre_sector_interes %></em>
 	<a href="#" title="Borrar" class="close remove-interest">&#215;</a>
+</script>
+
+{{-- Info Basic Profile template --}}
+<script type="text/template" id="info-basic-profile-tpl">
+	<h3 class="title-detail-product-main lighter-text dark-text clean-top edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name">
+		<span class="field-text"><%- nombre_usuario %></span>
+		<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+	</h3>
+</script>
+
+{{-- Info Location Profile template --}}
+<script type="text/template" id="info-location-profile-tpl">
+	<div class="edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location">
+		<span class="edit-field project-top-info-item text-lg">
+		<span><%- profesion_usuario %></span>
+		<span class="slah-separator">&frasl;</span>
+			<span id="project-category-edit" class="gray-light-text field-text"><em><%- nickname_usuario %></em><%= !nickname_usuario.length ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
+			<span class="slah-separator">&frasl;</span>
+			<span class="gray-light-text field-text">
+				<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
+					<i class="mdi mdi-map-marker-radius mdi-21 vcenter"></i>
+					<%- nombre_ciudad %>, <%- nombre_pais %>
+				<% }else { %>
+					<span class="edit-no-result text-dmd">Ciudad, País</span>
+				<% } %>
+			</span>
+		</span>
+		<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
+	</div>
+</script>
+
+{{-- Info summary Profile template --}}
+<script type="text/template" id="info-summary-profile-tpl">
+	<div id="user-biography-container" class="editable-item">
+		<div class="content-description-profile field-for-edit edit-field clearfix" data-edit-template="biography">
+			<p class="block-text-xmedium"><%- window.Misc.maxLen(biografia_usuario, 235) %></p>
+			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+		</div>
+		<div class="field-editing">
+			{{-- Render template edit form--}}
+		</div>
+	</div>
+</script>
+
+<script type="text/template" id="info-basic-user-profile-tpl">
+	<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+		<div id="user-basic-container" class="editable-item clearfix">
+			<h5 class="title-panel text-left">
+				<span class="field-text">Actualización Datosd</span>
+				<button class="edit-field-button edit-field right" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" aria-expanded="false" data-options="align:left;" data-edit-template="basic"><i class="mdi mdi-pencil"></i></button>
+			</h5>
+		</div>
+		<ul class="data-basic-profile tablet-block-grid-2">
+			<li>
+				<div class="item-basic-profile">
+					<span class="icon-data-basic"><i class="mdi mdi-web"></i></span>
+					<em>
+						<% if (!_.isUndefined(pagina_web_usuario) && !_.isNull(pagina_web_usuario) && window.Misc.isUrl(pagina_web_usuario)) { %>
+							<a href="<%- pagina_web_usuario %>" target="_blank"><%- pagina_web_usuario %></a>
+						<% } %>
+					</em>
+				</div>
+			</li>
+			<li>
+				<div class="item-basic-profile">
+					<span class="icon-data-basic"><i class="mdi mdi-cake"></i></span>
+					<em><%- window.moment(fecha_nacimiento_usuario, "YYYY MM DD").format("Do MMMM") %></em>
+				</div>
+			</li>
+
+			</li>
+			<% if(owner) { %>
+				<li>
+					<div class="item-basic-profile">
+						<span class="icon-data-basic"><i class="mdi mdi-email"></i></span>
+						<em><%- correo_electronico %></em>
+						<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+					</div>
+				</li>
+				<li>
+					<div class="item-basic-profile">
+						<span class="icon-data-basic"><i class="mdi mdi-home"></i></span>
+						<em><%- direccion_usuario %> <%- barrio_usuario %></em>
+						<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+					</div>
+				</li>
+				<li>
+					<div class="item-basic-profile">
+						<span class="icon-data-basic"><i class="mdi mdi-cellphone-android"></i></span>
+						<em><%- movil_usuario %></em>
+						<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+					</div>
+				</li>
+				<li>
+					<div class="item-basic-profile">
+						<span class="icon-data-basic"><i class="mdi mdi-phone"></i></span>
+						<em><%- telefono_usuario %></em>
+						<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+					</div>
+				</li>
+				<li>
+					<div class="item-basic-profile">
+						<span class="icon-data-basic"><i class="mdi mdi-gender-male-female"></i></span>
+						<em><%- nombre_genero %></em>
+						<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+					</div>
+				</li>
+				<li>
+					<div class="item-basic-profile">
+						<span class="icon-data-basic"><i class="mdi mdi-human-male-female"></i></span>
+						<em><%- nombre_estado_civil %></em>
+						<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+					</div>
+				</li>
+				<li>
+					<div class="item-basic-profile">
+						<span class="icon-data-basic"><i class="mdi mdi-account-key"></i></span>
+						<em><%- identificacion_usuario %></em>
+						<span class="right light-text"><i class="mdi mdi-lock"></i></span>
+					</div>
+				</li>
+			<% } %>
+		</ul>
+		<% if(owner) { %>
+			<br>
+			<em class="text-md light-text">Los campos marcados con (<i class="mdi mdi-lock"></i>) no son visibles al público y son de uso exclusivo para programas y convocatorias.</em>
+		<% } %>
+	</div>
 </script>

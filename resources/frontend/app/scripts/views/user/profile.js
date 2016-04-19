@@ -251,7 +251,8 @@ app || (app = {});
                             'reasonsList': this.reasonList,
                             'educationList': this.educationList,
                             'specialitiesList': this.specialitiesList,
-                            'interestsList': this.interestsList
+                            'interestsList': this.interestsList,
+                            'user': this.model.get('codigo_usuario')
                         }
                     });
 

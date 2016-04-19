@@ -211,6 +211,7 @@ app || (app = {});
                 case window._tp.typeQuestionSurvey['open']: renderQuestion = 'templateOpenQuestion'; break;
                 case window._tp.typeQuestionSurvey['single']: renderQuestion = 'templateSingleQuestion'; break;
                 case window._tp.typeQuestionSurvey['multiple']: renderQuestion = 'templateMultipleQuestion'; break;
+                case window._tp.typeQuestionSurvey['upload']: renderQuestion = 'templateUploadQuestion'; break;
                 default: renderQuestion = 'templateOpenQuestion'; break;
             }
 
@@ -303,6 +304,7 @@ app || (app = {});
                 case window._tp.typeQuestionSurvey['open']: renderQuestion = 'templateOpenQuestion'; break;
                 case window._tp.typeQuestionSurvey['single']: renderQuestion = 'templateSingleQuestion'; break;
                 case window._tp.typeQuestionSurvey['multiple']: renderQuestion = 'templateMultipleQuestion'; break;
+                case window._tp.typeQuestionSurvey['upload']: renderQuestion = 'templateUploadQuestion'; break;
                 default: renderQuestion = 'templateOpenQuestion'; break;
             }
 

@@ -43,7 +43,7 @@
 		</div>
 	<% } %>
 </script>
-
+{{-- modal event description --}}
 <script type="text/template" id="event-modal-tpl">
 	<div class="content-event">
 		<div class="event-date-info text-center inst-bgcolor inst-color">
@@ -197,7 +197,7 @@
 	</div>
 </script>
 
-{{-- comment Discussion template --}}
+{{-- comment discussion template --}}
 <script type="text/template" id="comment-discussion-tpl">
 	<div class="row">
 		<div class="small-12 columns">
@@ -979,7 +979,7 @@
 		</li>
 	</script>
 
-	{{-- section Buttons Group --}}
+	{{-- Section buttons group --}}
 	<script type="text/template" id="buttons-group-tpl">
 
 		<% if( !_.isUndefined(statejoin) && !_.isNull(statejoin) ){ %>

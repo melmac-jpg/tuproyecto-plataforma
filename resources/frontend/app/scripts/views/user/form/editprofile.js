@@ -70,12 +70,17 @@ app || (app = {});
         render: function() {
 
             // delegate events of programs
-            if( $(this.el).attr('id') != 'user-content' ){
-                $(this.el).off();
-                this.delegateEvents({
-                    'click .edit-field': 'onOpenEditForm'
-                });
-            }    
+            // if( $(this.el).attr('id') != 'user-content' ){
+            //     $(this.el).off();
+            //     this.delegateEvents({
+            //         'click .edit-field': 'onOpenEditForm'
+            //     });
+            // }    
+
+            $(this.el).off('click', '.edit-field');
+            this.delegateEvents({
+                'click .edit-field': 'onOpenEditForm'
+            });
 
             return this;
         },
@@ -132,11 +137,19 @@ app || (app = {});
 
             var toRenderView = {
                 'name' : function() {
-                    _this.renderViewToEdit('name');
+                    _this.renderViewToEdit('name', {
+                        parameters: {
+                            'dropdown': _this.editForms['name'].renderTo
+                        }
+                    });                        
                 },
 
                 'location' : function() {
-                    _this.renderViewToEdit('location');
+                    _this.renderViewToEdit('location', {
+                        parameters: {
+                            'dropdown': _this.editForms['location'].renderTo
+                        }
+                    });
                 },
 
                 'biography' : function() {
@@ -152,7 +165,11 @@ app || (app = {});
                 },
                 
                 'basic' : function() {
-                    _this.renderViewToEdit('basic');
+                    _this.renderViewToEdit('basic', {
+                        parameters: {
+                            'dropdown': _this.editForms['basic'].renderTo
+                        }
+                    });
                 },
 
                 'experience' : function() {
@@ -189,7 +206,10 @@ app || (app = {});
                 'interests': function () {
                     var params = {
                         el: '#user-interests-container',
-                        collection: _this.parameters['interestsList']
+                        collection: _this.parameters['interestsList'],
+                        parameters: {
+                            'codigo_usuario': _this.parameters['user']
+                        }
                     };
 
                     _this.renderViewToEdit('interests', params);

@@ -10,12 +10,12 @@ use TuProyecto;
 
 use Request, View, Response, App, Auth;
 
-use App\Convocatoria, App\Fase, App\OrientacionConvocatoria, App\Proyecto, App\Usuario;
+use App\Convocatoria, App\Fase, App\OrientacionConvocatoria, App\Entidad, App\Usuario;
 
 class ConvocatoriaController extends Controller {
 
     /**
-     * Instantiate a new ProyectoController instance.
+     * Instantiate a new ConvocatoriaController instance.
      */
     public function __construct()
     {
@@ -115,16 +115,25 @@ class ConvocatoriaController extends Controller {
 	 * @param  string encrypted  $codigo_fase
 	 * @return Response
 	 */
-	public function apply($nickname_usuario, $codigo_convocatoria, $codigo_fase, $url_proyecto = null)
+	public function apply($nickname_usuario, $codigo_convocatoria, $codigo_fase, $url_entidad = null)
 	{
 		$user = Usuario::getUser($nickname_usuario);
 		if(!$user instanceof Usuario) {
 			abort(404);
 		}
 
-		if(Auth::user()->codigo_usuario != $user->codigo_usuario) {
-			abort(403);
-		}
+		// $dataPerson = Persona::where('codigo_usuario', $user->codigo_usuario)->first;
+		
+		// $person = Persona::find($dataPerson->codigo_persona);
+
+		// if(!$person instanceof Persona) {
+		// 	abort(404);
+		// }
+
+
+		// if(Auth::user()->codigo_usuario != $user->codigo_usuario) {
+		// 	abort(403);
+		// }
 
 		list($codigo_convocatoria) = TuProyecto::decryptSrcParams($codigo_convocatoria);
         if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
@@ -135,9 +144,9 @@ class ConvocatoriaController extends Controller {
 			abort(404);
 		}
 
-		if($program->codigo_orientacion_convocatoria == OrientacionConvocatoria::getOrientation('project')) {
-			$project = Proyecto::getProjectUrl($url_proyecto);
-			if(!$project instanceof Proyecto) {
+		if($program->codigo_orientacion_convocatoria == OrientacionConvocatoria::getOrientation('entity')) {
+			$entity = Entidad::getEntityUrl($url_entidad);
+			if(!$entity instanceof Entidad) {
 				abort(404);
 			}
 		}
