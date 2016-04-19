@@ -56,28 +56,26 @@ class Encuesta extends Model {
 	 */ 	
    	public static function getSurveyRegister()
    	{
-   		return Encuesta::where('encuesta.codigo_encuesta', 31)
-   			// ->whereRaw("trim(lower(url_encuesta)) = trim(lower('$url'))")
-			// ->whereRaw("trim(lower(url_encuesta)) != ''")
-			// ->whereNotNull('url_encuesta')
-			// ->join('core.encuesta_institucion', function($join) {
-			// 	$join->on('encuesta_institucion.codigo_encuesta', '=', 'encuesta.codigo_encuesta')
-			// 		->where('encuesta_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-			// 		->where('encuesta_institucion.codigo_estado', '=', Estado::getState('active'));
-	  //       })
+   		return Encuesta::join('core.encuesta_institucion', function($join) {
+				$join->on('encuesta_institucion.codigo_encuesta', '=', 'encuesta.codigo_encuesta')
+					->where('encuesta_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+					->where('encuesta_institucion.codigo_estado', '=', Estado::getState('active'));
+	        })
+			->join('core.lugar_aplicacion', 'encuesta_institucion.codigo_lugar_aplicacion', '=', 'lugar_aplicacion.codigo_lugar_aplicacion')
+   			->where('codigo_modulo', Modulo::getModule('register'))
+			->where('lugar_aplicacion.codigo_estado', Estado::getState('active'))
 			->first();
    	}
 
    	public static function buildSurvey(Encuesta $survey)
-   	{
+   	{  
    		$object = new \stdClass();
 		$object->codigo_encuesta = TuProyecto::encryptSrcParams([$survey->codigo_encuesta]);
 		$object->url_encuesta = $survey->url_encuesta;
 		$object->nombre_encuesta = $survey->nombre_encuesta;
 		$object->descripcion_encuesta = $survey->descripcion_encuesta;
 		$object->clase_encuesta = $survey->clase_encuesta;
-		$object->label_finalizar = $survey->label_boton_finalizar_encuesta;
-
+		
 		switch ($survey->clase_encuesta) {
 			case Encuesta::getClass('surveygizmo'):
 				// Surveygizmo
@@ -86,13 +84,16 @@ class Encuesta extends Model {
 
 			case Encuesta::getClass('internal'):
 				// Internal
+				$object->label_finalizar = $survey->label_boton_finalizar_encuesta;
+				$object->color_fondo_encuesta = $survey->color_fondo_encuesta;
+				$object->color_encuesta = $survey->color_encuesta;
 				$object->paginacion_encuesta = $survey->paginacion_encuesta;
-				$object->redirect_to = $survey->redirect_encuesta ?: URL::to('home');
+				$object->redirect_to = $survey->redirect_encuesta ?: URL::route('home');
 
 				$query = $survey->questions();
 				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
-				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc');
+				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc')->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
 				$arQuestions = $query->get();
 
 				if($arQuestions->count() > 0) {
@@ -183,9 +184,9 @@ class Encuesta extends Model {
    	}
 
 	/**
-	 * Callback response resource to surveygizmo.
+	 * Callback response resource.
 	 */
-   	public function callback()
+   	public function callback(Usuario $user)
    	{
 		// Check middleware requirements
 		$step = PasoIngresoInstitucion::query()
@@ -201,13 +202,13 @@ class Encuesta extends Model {
 			$response = PasoUsuario::query()
 				->where('codigo_institucion', $step->codigo_institucion)
 				->where('codigo_paso_ingreso', $step->codigo_paso_ingreso)
-				->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
+				->where('codigo_usuario', $user->codigo_usuario)->first();
 			if(!$response instanceof PasoUsuario) {
 
 				$response = new PasoUsuario();
 				$response->codigo_institucion = $step->codigo_institucion;
 				$response->codigo_paso_ingreso = $step->codigo_paso_ingreso;
-				$response->codigo_usuario = Auth::user()->codigo_usuario;
+				$response->codigo_usuario = $user->codigo_usuario;
 				$response->fecha_paso_usuario = date('Y-m-d H:i:s');
 				$response->hora_paso_usuario = date('H:i:s');
 				$response->save();
@@ -216,18 +217,65 @@ class Encuesta extends Model {
 
 		// Set complete user survey
 		$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)
-			->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
+			->where('usuario_encuesta.codigo_usuario', '=', $user->codigo_usuario)->first();
 		if($userSurvey instanceof UsuarioEncuesta) {
-			UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
+			UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
 		}else{
 			$userSurvey = new UsuarioEncuesta;
 			$userSurvey->codigo_encuesta = $this->codigo_encuesta;
-			$userSurvey->codigo_usuario = Auth::user()->codigo_usuario;
+			$userSurvey->codigo_usuario = $user->codigo_usuario;
 			$userSurvey->codigo_estado = Estado::getState('complete');
 			$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
 			$userSurvey->hora_usuario_encuesta = date('H:i:s');
 			$userSurvey->save();
 		}
+
+		if($this->codigo_encuesta == '31') {
+			Auth::loginUsingId($user->codigo_usuario);
+		}
+   	}
+
+   	/**
+	 * Custom actions before insert.
+	 */
+   	public function before($request)
+	{	
+		$response = new \stdClass();
+		$response->success = false;
+
+		if($this->codigo_encuesta == '31') {
+			// valid survey 
+
+			// prepare data user
+			$data = [];
+			$data['correo_electronico'] =  isset($request['pregunta_576']) ? $request['pregunta_576'] :'';
+			$data['nombre_usuario'] =  isset($request['pregunta_578']) ? $request['pregunta_578'] :'';
+			$data['primer_apellido_persona'] =  isset($request['pregunta_580']) ? $request['pregunta_580'] :'';
+			$data['segundo_apellido_persona'] =  isset($request['pregunta_581']) ? $request['pregunta_581'] :'';
+			$data['password'] =  isset($request['pregunta_577']) ? $request['pregunta_577'] :'';
+			
+			$user = Usuario::getUserMail($data['correo_electronico']);
+			if($user instanceof Usuario) {
+
+				$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $user->codigo_usuario)->first();
+				if($userSurvey instanceof UsuarioEncuesta) {
+					$response->data = "Ya se encuentra registrado un docente líder con este correo electrónico.";
+					return $response;
+				}
+			}else{
+
+				$user = Usuario::store($data);
+				if(RegistroSesion::getConfirmEmail()) {
+					Usuario::sendConfirmacionEmail($user);
+				}	
+				UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+			}
+					
+			$response->data = $user;
+		}
+
+		$response->success = true;
+		return $response;
    	}
 
    	/**

@@ -397,13 +397,4 @@ class UsuarioController extends Controller {
 		}
 		return View::make('core/user/main');
 	}
-
-	public function surveys()
-	{
-		if (Request::ajax()) {
-			return Response::json(Usuario::getSurveys());
-		}
-        App::abort(404);
-	}
-
 }

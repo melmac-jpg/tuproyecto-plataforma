@@ -74,6 +74,7 @@ app || (app = {});
                 minWidthImg : 240,
                 minHeightImg : 240
             };
+            
             this.configAlert = {
                 'wrapper': this.$el,
                 'closeTime': 7000,

@@ -1,20 +1,28 @@
 %ecopetrol-intro-section {
 
 	#ecopetrol-intro-section {
+		background-color: $gray-concrete;
+		.intro-boxes {
+			background-color: $gray-lighter;
+			padding-top: rem-calc(10);
+			padding-bottom: rem-calc(10);
+			&:hover {
+				background-color: $white;
+			}
+		}
 		.ecop-intro-icons {
 			font-size: rem-calc(64);
-			color: #2ece7e;
-			padding-top: rem-calc(40);
-			padding-bottom: rem-calc(35);
-		}
-		label {
-			font-size: rem-calc(60);
-			font-weight: bold;
+			color: $ecopetrol-bright-green-color;
+			padding-top: rem-calc(35);
+			padding-bottom: rem-calc(25);
 		}
 		.title-small {
 			color: $tuatara;
 			font-weight: 400;
 			padding-bottom: rem-calc(20);
+		}
+		.text-paragraph-medium {
+			height: rem-calc(96);
 		}
 	}
 }

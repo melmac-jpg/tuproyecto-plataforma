@@ -13,6 +13,7 @@ app || (app = {});
         el: '#survey-content',
         template: _.template( ($('#wrapper-main-survey-tpl').html() || '') ),
         templateGrouping: _.template( ($('#survey-wrapper-questions-tpl').html() || '') ),
+        templateAlert: _.template( ($('#survey-alert-box-tpl').html() || '') ),
         events: {
             // 'click .page-next-survey': 'onNextPage',
             'click .page-prev-survey': 'onPrevPage',
@@ -474,8 +475,14 @@ app || (app = {});
                     _this.surveyQuestions.fullCollection.set(resp.respuestas, {merge:true, add:false, remove:false});
 
                 // redirect to
-                if( _this.model.get('redirect_to') && !_this.surveyQuestions.hasNextPage() ) {
-                    window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
+                if( !_this.surveyQuestions.hasNextPage() ) {
+
+                    if( resp.message ) {
+                        _this.$el.html( _this.templateAlert({message:resp.message}) );
+
+                    }else if( _this.model.get('redirect_to') ) {
+                        window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
+                    }
                 }
 
                 // pass to next page
@@ -492,7 +499,10 @@ app || (app = {});
         onCheckSub: function (e) {
             e.preventDefault();
 
-            var indx = $(e.currentTarget).prop('id');
+            var $checkEl = $(e.currentTarget),
+                indx = $checkEl.prop('id'),
+                toAddQuestions = [],
+                toRemoveQuestions = [];
 
             // split question code and option code
             var dataQuestion = _.chain(indx.split('_')).groupBy(function(question, index){
@@ -502,16 +512,23 @@ app || (app = {});
             var addAt = this.surveyQuestions.indexOf( this.surveyQuestions.findWhere({'codigo_pregunta_encuesta':parseInt(dataQuestion['pregunta'])}) ) + 1;
 
             // find relate questions
-            var toAddQuestions = _.where(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']], {'pregunta_padre': parseInt(dataQuestion['pregunta']), 'codigo_opcion_encuesta': parseInt(dataQuestion['opcion'])});
+            if( $checkEl.is(':checked') ) {
+                toAddQuestions = _.where(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']], {'pregunta_padre': parseInt(dataQuestion['pregunta']), 'codigo_opcion_encuesta': parseInt(dataQuestion['opcion'])});
 
-            var toRemoveQuestions = _.chain(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']]).filter(function (question) {
-                return question['pregunta_padre'] === parseInt(dataQuestion['pregunta']) && question['codigo_opcion_encuesta'] !== parseInt(dataQuestion['opcion']);
-            }).pluck('codigo_pregunta_encuesta').value();
+                if( $checkEl.is(':radio') ){
+                    toRemoveQuestions = _.chain(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']]).filter(function (question) {
+                        return question['pregunta_padre'] === parseInt(dataQuestion['pregunta']) && question['codigo_opcion_encuesta'] !== parseInt(dataQuestion['opcion']);
+                    }).pluck('codigo_pregunta_encuesta').value();
+                }
+
+            }else {
+                toRemoveQuestions = _.chain(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']]).where({'pregunta_padre': parseInt(dataQuestion['pregunta']), 'codigo_opcion_encuesta': parseInt(dataQuestion['opcion'])}).pluck('codigo_pregunta_encuesta').value();
+            }
 
             // remove questions
             if( toRemoveQuestions.length ){
 
-                this.surveyQuestions.fullCollection.remove( this.surveyQuestions.fullCollection.filter(function (questionModel) {
+                this.surveyQuestions.remove( this.surveyQuestions.filter(function (questionModel) {
                     return _.contains(toRemoveQuestions, questionModel.get('codigo_pregunta_encuesta'));
                 }) );
             }

@@ -1,0 +1,61 @@
+%events-landing {
+	#events-land{
+		padding: {
+			top: 0;
+			bottom: 0;
+		}
+
+		ul.list-events-date {
+			@include set-color-and-bgcolor($bgcolor: $gray-cloud);
+			margin: rem-calc(0 0 20);
+			padding: {
+				top: 0px;
+				bottom: rem-calc(55);
+			}
+			// @include redefine-padding-gb( rem-calc(0 6 6), 0px, 0px);
+			// @include hide-last-items-blockgrid;
+
+			li.item-events {
+				padding: rem-calc(0 10);
+
+				.events-item-land {
+					background-color: $gray-light;
+
+					&:hover {
+						background-color: $white;
+					}
+
+					.event-item-title {
+				 		height: rem-calc(42);
+				 		font: {
+					 		family: $font-family-sanfrancisco;
+					 		size: rem-calc(15);
+					 		weight: 300;
+				 		}
+						text-transform: capitalize;
+				 	}
+
+				 	.event-date{
+						font: {
+							size: rem-calc(65);
+							weight: 700;
+						}
+						margin: {
+							bottom: rem-calc(5);
+						}
+						text-transform: uppercase;
+				 	}
+
+				 	.place-event {
+						color: $white;
+						font: {
+							size: rem-calc(12);
+							weight: 300;
+						}
+						line-height: 1.3;
+				 	}
+				}
+			}
+		}
+	}
+}

@@ -30,6 +30,7 @@ class Modulo extends Model {
 		    case 'learn': return 24;
 		    case 'marketplace': return 25;
 		    case 'calls': return 26;
+		    case 'register': return 29;
 			default: return 'Not module identified';
 		endswitch;
     }

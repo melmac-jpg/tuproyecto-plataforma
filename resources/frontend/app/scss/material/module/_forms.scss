@@ -479,14 +479,10 @@ form {
 }
 
 // list info editing global
-ul.list-info-editing {
+ul.list-data-editing, ul.list-info-editing {
 
 	> li {
 	  position: relative;
-
-	  &:not(:last-of-type) {
-	    padding: rem-calc(0 0 10);
-	  }
 
 	  .close {
 	    position: absolute;
@@ -507,6 +503,12 @@ ul.list-info-editing {
 	    }
 	  }
 	}
+}
+ul.list-info-editing {
+
+	&:not(:last-of-type) {
+    padding: rem-calc(0 0 10);
+  }
 }
 
 // editable container

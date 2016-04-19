@@ -7,7 +7,7 @@
 					<div class="row">
 						<div class="small-12 columns">
 							<div class="panel-content with-title content-detail-survey">
-								<h4 class="title-panel white-text bold-header">
+								<h4 class="title-panel white-text bold-header" style="<%- color_encuesta ? 'color:'+ color_encuesta +';' : '' %><%- color_fondo_encuesta ? 'background-color:'+ color_fondo_encuesta +';' : '' %>">
 									<i class="mdi mdi-pencil-box-outline mdi-36 vcenter icon-title"></i>
 									<%- nombre_encuesta %>
 								</h4>
@@ -43,6 +43,16 @@
 		<div class="title-panel">
 			<h4 class="dark-text heavy-header"><%- nombre_grupo_pregunta_encuesta %></h4>
 			<p class="gray-dark-text text-md"><%- desc_grupo_pregunta_encuesta %></p>
+		</div>
+	</div>
+</script>
+{{-- success message --}}
+<script type="text/template" id="survey-alert-box-tpl">
+	<div class="row">
+		<div class="small-12 columns">
+			<div class="panel">
+				<%= message %>
+			</div>
 		</div>
 	</div>
 </script>

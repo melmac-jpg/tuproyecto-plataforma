@@ -72,6 +72,22 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		return false;
 	}
 
+	public function isValidUpdate($data)
+	{
+		$rules = array(
+			'correo_electronico' => 'email|unique:pgsql.seguridad.usuario,correo_electronico,'.$this->codigo_usuario.',codigo_usuario',
+			'nickname_usuario' => 'max:15|unique:pgsql.seguridad.usuario,nickname_usuario,'.$this->codigo_usuario.',codigo_usuario',
+			'fecha_nacimiento_usuario' => 'date_format:Y-m-d'
+		);
+
+		$validator = Validator::make($data, $rules);
+		if ($validator->passes()) {
+			return true;
+		}
+		$this->errors = $validator->errors();
+		return false;
+	}
+	
 	public static function typeUser($type) {
     	switch ($type) :
 		    case 'person': return 1;
@@ -168,22 +184,6 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			return Usuario::$gender[$gender];
 		}
 		return '';
-	}
-
-	public function isValidUpdate($data)
-	{
-		$rules = array(
-			'correo_electronico' => 'email|unique:pgsql.seguridad.usuario,correo_electronico,'.$this->codigo_usuario.',codigo_usuario',
-			'nickname_usuario' => 'max:15|unique:pgsql.seguridad.usuario,nickname_usuario,'.$this->codigo_usuario.',codigo_usuario',
-			'fecha_nacimiento_usuario' => 'date_format:Y-m-d'
-		);
-
-		$validator = Validator::make($data, $rules);
-		if ($validator->passes()) {
-			return true;
-		}
-		$this->errors = $validator->errors();
-		return false;
 	}
 
 	public function setNicknameUsuarioAttribute($nickname)
@@ -320,7 +320,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			$person = new Persona;
 			// Basic data validate
 			if (!$person->isValid($data)) {
-				throw new \Exception($user->errors);
+				throw new \Exception($person->errors);
 			}
 			// Person
 			$person->fill($data);
