@@ -150,7 +150,7 @@ class Encuesta extends Model {
 							$config = new \stdClass();
 							$config->minWidthImg = $question->ancho_pregunta_encuesta;
 							$config->minHeightImg = $question->alto_pregunta_encuesta;
-							
+
 							$item->upload_config = $config;
 						}
 						
@@ -176,6 +176,11 @@ class Encuesta extends Model {
 										$answers[] = $answer->codigo_opcion_encuesta;
 									}
 									$item->respuesta = $answers;
+								break;
+
+								case PreguntaEncuesta::getType('upload'):
+									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
+									$item->respuesta = $filter['texto_respuesta_encuesta'];
 								break;
 							}
 						}

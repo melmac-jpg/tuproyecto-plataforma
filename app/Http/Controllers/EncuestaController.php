@@ -218,7 +218,6 @@ class EncuestaController extends Controller
 							break;
 
 							case PreguntaEncuesta::getType('upload'):
-								
 								if($request->has("pregunta_$question->codigo_pregunta_encuesta")) {
 									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->first();
 
@@ -237,7 +236,7 @@ class EncuestaController extends Controller
 									$answerResponse->respuesta = $answer->texto_respuesta_encuesta;
 									$answers[] = $answerResponse;
 								}
-								
+
 							break;
 						}
 					}
