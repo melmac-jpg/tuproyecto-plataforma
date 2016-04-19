@@ -21,7 +21,8 @@ class PreguntaEncuesta extends Model
     	switch ($type) :
 		    case 'open': return 1;
 		    case 'single': return 2;
-		    case 'multiple': return 3;
+            case 'multiple': return 3;
+		    case 'upload': return 4;
 			default: return 'Not type identified';
 		endswitch;
     }

@@ -1,0 +1,144 @@
+<?php
+
+namespace Custom;
+
+use TuProyecto;
+
+use Auth, Log, DB;
+
+use App\Usuario, App\Encuesta, App\UsuarioInstitucion, App\RegistroSesion, App\UsuarioEncuesta, App\RespuestaEncuesta, App\Entidad, App\Estado, App\Rol, App\ClaseEmprendimiento, App\DatoEntidad, App\PrivacidadContenido;
+
+class Terpel
+{
+	public static $register = 31;
+
+	public static $project = 29;
+
+   	/**
+	 * Custom actions insert register terpel.
+	 * 
+ 	 * @var Array request $request 
+ 	 * @var Encuesta $survey data 
+	 */
+	public static function register(Encuesta $survey, $request) 
+	{ 
+		// Valid survey
+		if(isset($request['pregunta_561'])) {
+			$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', 561)->where('respuesta_encuesta.texto_respuesta_encuesta', $request['pregunta_561'])->first();
+			if($answer instanceof RespuestaEncuesta) {
+				return "Ya se encuentra registrado una institución con este código DANE.";
+			}
+		}
+
+		// prepare data user
+		$data = [];
+		$data['correo_electronico'] =  isset($request['pregunta_576']) ? $request['pregunta_576'] :'';
+		$data['nombre_usuario'] =  isset($request['pregunta_578']) ? $request['pregunta_578'] :'';
+		$data['primer_apellido_persona'] =  isset($request['pregunta_580']) ? $request['pregunta_580'] :'';
+		$data['segundo_apellido_persona'] =  isset($request['pregunta_581']) ? $request['pregunta_581'] :'';
+		$data['password'] =  isset($request['pregunta_577']) ? $request['pregunta_577'] :'';
+		
+		$user = Usuario::getUserMail($data['correo_electronico']);
+		if($user instanceof Usuario) {
+			$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $survey->codigo_encuesta)->where('codigo_usuario', '=', $user->codigo_usuario)->first();
+			if($userSurvey instanceof UsuarioEncuesta) {
+				return "Ya se encuentra registrado un docente líder con este correo electrónico.";
+			}
+		}else{
+			$user = Usuario::store($data);
+			if(RegistroSesion::getConfirmEmail()) {
+				Usuario::sendConfirmacionEmail($user);
+			}	
+			UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+		}
+
+		return $user;
+	}
+
+   	/**
+	 * Custom actions create project terpel.
+	 * 
+ 	 * @var Array request $request 
+ 	 * @var Encuesta $survey data 
+	 */
+	public static function project(Encuesta $survey, $request) 
+	{
+		$query = Entidad::query();
+		$query->join('core.usuario_institucion', function($join) {
+       		$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+		$query->where('seg_codigo_usuario', Auth::user()->codigo_usuario);
+		$entity = $query->first();
+
+		// Prepare data entity
+		$data = [];
+		$data['nombre_usuario'] =  isset($request['pregunta_559']) ? $request['pregunta_559'] :'';
+		$data['biografia_usuario'] =  isset($request['pregunta_587']) ? $request['pregunta_587'] :'';
+
+		if(!$entity instanceof Entidad) {
+			// Create entity
+	   		// Validate unique url
+			$seo_url = TuProyecto::seoUrl($data['nombre_usuario']);
+			$objEntity = Entidad::getEntityUrl($seo_url);
+			if($objEntity instanceof Entidad) {
+				$project_url = URL::route('proyecto.proyecto', ['project' => $objEntity->url_entidad]);
+				return trans('project.error.title', ['url' => $project_url]);
+			}
+			// Create entity
+			$entity = new Entidad;
+			if ($entity->isValid($data)) {
+					
+				DB::beginTransaction();
+				try {
+					// User
+	        		$user = new Usuario;
+	        		$user->nombre_usuario = $data['nombre_usuario'];
+	        		$user->biografia_usuario = $data['biografia_usuario'];
+	        		$user->codigo_estado = Estado::getState('active');
+	        		$user->tipo_usuario = Usuario::typeUser('entity');
+	        		$user->imagen_usuario = config('tuproyecto.no_image');
+	        		$user->nickname_usuario = strtolower(substr(uniqid(), 0, 15));
+	        		$user->save();
+
+	        		// User Institution
+		   			$userInstitution = new UsuarioInstitucion;
+		            $userInstitution->codigo_usuario = $user->codigo_usuario;
+		            $userInstitution->codigo_institucion = RegistroSesion::getInstitution();
+					$userInstitution->codigo_estado = Estado::getState('active');
+					$userInstitution->fecha_registro_usuario = date('Y-m-d');
+		   			$userInstitution->hora_registro_usuario = date('H:i:s');
+					$userInstitution->codigo_rol = Rol::getRole('user');
+		   			$userInstitution->save();
+
+		   			// Entity
+		   			$entity->codigo_usuario = $user->codigo_usuario;
+		   			$entity->seg_codigo_usuario = Auth::user()->codigo_usuario;
+		   			$entity->codigo_clase_emprendimiento = ClaseEmprendimiento::getClass('entrepreneurship');
+		   			$entity->url_entidad = $seo_url;
+		   			$entity->save();
+			   		
+		   			// Data Entity
+		   			$dataEntity = new DatoEntidad;
+		            $dataEntity->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
+					$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('public');
+					$dataEntity->codigo_estado = Estado::getState('active');
+					$dataEntity->save();
+
+	   				DB::commit();
+	   				return $entity;
+			   	}catch(\Exception $e){
+				    DB::rollback();
+					Log::error($e->getMessage());
+					return trans('app.exception');
+				}
+			}
+			return $entity->errors;
+		
+		}else{
+			// Update entity
+			return $entity;
+		}
+	}	
+}

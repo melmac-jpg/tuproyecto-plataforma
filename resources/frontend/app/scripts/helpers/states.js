@@ -61,6 +61,11 @@ window._tp = {
         'purchaser': 2
     },
 
+    typeUser: {
+        'person': 1,
+        'entity': 2
+    },
+
     typeProgram: {
         'internal': 1,
         'external': 2

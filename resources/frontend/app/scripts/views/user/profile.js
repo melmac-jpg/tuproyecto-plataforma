@@ -74,6 +74,7 @@ app || (app = {});
                 minWidthImg : 240,
                 minHeightImg : 240
             };
+            
             this.configAlert = {
                 'wrapper': this.$el,
                 'closeTime': 7000,
@@ -250,7 +251,8 @@ app || (app = {});
                             'reasonsList': this.reasonList,
                             'educationList': this.educationList,
                             'specialitiesList': this.specialitiesList,
-                            'interestsList': this.interestsList
+                            'interestsList': this.interestsList,
+                            'user': this.model.get('codigo_usuario')
                         }
                     });
 

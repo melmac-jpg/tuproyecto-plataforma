@@ -1,5 +1,42 @@
 {{-- template survey form base --}}
 <script type="text/template" id="wrapper-main-survey-tpl">
+	<div class="row">
+		<div class="small-12 columns">
+			<div id="content-form-survey">
+				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-survey-base')) !!}
+					<div class="row">
+						<div class="small-12 columns">
+							<div class="panel-content with-title content-detail-survey">
+								<h4 class="title-panel white-text bold-header" style="<%- color_encuesta ? 'color:'+ color_encuesta +';' : '' %><%- color_fondo_encuesta ? 'background-color:'+ color_fondo_encuesta +';' : '' %>">
+									<i class="mdi mdi-pencil-box-outline mdi-36 vcenter icon-title"></i>
+									<%- nombre_encuesta %>
+								</h4>
+								<% if(descripcion_encuesta) { %>
+									<p class="gray-dark-text description-survey"><%- descripcion_encuesta %></p>
+								<% } %>
+							</div>
+							<div id="content-asked-questions" class="content-panels">
+								{{-- render question item --}}
+							</div>
+							<div class="buttons-action-survey hidesoft">
+								<div class="row">
+									<div class="small-12 tablet-2 tablet-offset-8 columns text-right">
+										<button type="button" class="page-prev-survey button expand xmedium white-skyblue btn-shadow radius">Anterior</button>
+									</div>
+									<div class="small-12 tablet-2 columns text-right">
+										{{-- <button type="button" class="page-next-survey button expand xmedium sky-blue btn-shadow radius">Siguiente</button> --}}
+										<input class="page-next-survey button expand xmedium sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" value="Siguiente">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				{!! Form::close() !!}
+			</div>
+		</div>
+	</div>
+
+	{{-- image upload modal survey --}}
 	<div id="modal-image-survey" class="reveal-modal-main xmedium clearfix" data-reveal >
 		{{-- Title modal --}}
 		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-survey-image-crop'))  !!}
@@ -15,7 +52,7 @@
 					</div>
 					<div class="tablet-6 columns">
 						<label class="label-terms">Vista previa</label>
-						<span class="text-xmd light-text">Tamaño real de la imagen (770px X 460px)</span>
+						<span class="text-xmd light-text">Tamaño real de la imagen <span class="image-size-real">(770px Por 460px)</span></span>
 					</div>
 				</div>
 				<div class="row">
@@ -52,41 +89,6 @@
 			</div>
 		{!! Form::close() !!}
 		<a class="close content-close close-reveal-modal">&#215;</a>
-	</div>
-	<div class="row">
-		<div class="small-12 columns">
-			<div id="content-form-survey">
-				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-survey-base')) !!}
-					<div class="row">
-						<div class="small-12 columns">
-							<div class="panel-content with-title content-detail-survey">
-								<h4 class="title-panel white-text bold-header" style="<%- color_encuesta ? 'color:'+ color_encuesta +';' : '' %><%- color_fondo_encuesta ? 'background-color:'+ color_fondo_encuesta +';' : '' %>">
-									<i class="mdi mdi-pencil-box-outline mdi-36 vcenter icon-title"></i>
-									<%- nombre_encuesta %>
-								</h4>
-								<% if(descripcion_encuesta) { %>
-									<p class="gray-dark-text description-survey"><%- descripcion_encuesta %></p>
-								<% } %>
-							</div>
-							<div id="content-asked-questions" class="content-panels">
-								{{-- render question item --}}
-							</div>
-							<div class="buttons-action-survey hidesoft">
-								<div class="row">
-									<div class="small-12 tablet-2 tablet-offset-8 columns text-right">
-										<button type="button" class="page-prev-survey button expand xmedium white-skyblue btn-shadow radius">Anterior</button>
-									</div>
-									<div class="small-12 tablet-2 columns text-right">
-										{{-- <button type="button" class="page-next-survey button expand xmedium sky-blue btn-shadow radius">Siguiente</button> --}}
-										<input class="page-next-survey button expand xmedium sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" value="Siguiente">
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				{!! Form::close() !!}
-			</div>
-		</div>
 	</div>
 </script>
 

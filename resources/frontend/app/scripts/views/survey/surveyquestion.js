@@ -110,6 +110,11 @@ app || (app = {});
             var _this = this,
                 configImg = this.model.get('upload_config');
 
+            if( !_.isUndefined(configImg) ){
+                this.$modalImageCrop.find('.image-size-real')
+                                        .text('('+ (configImg['minWidthImg'] || 770) +'px Por '+ (configImg['minHeightImg'] || 460) +'px)');
+            }
+
             this.$el.imageUploaderCrop({
                 formCrop: $('#form-survey-image-crop'),
                 imgCrop: $('#image-survey-tocrop'),
