@@ -36,7 +36,7 @@ class Encuesta extends Model {
    	{
    		$surveys = [];
 		$query = Encuesta::query();
-		$query->select('encuesta.codigo_encuesta','encuesta.nombre_encuesta', 'usuario.nombre_usuario','imagen_encuesta');
+		$query->select('encuesta.codigo_encuesta','encuesta.nombre_encuesta', 'usuario.nombre_usuario','imagen_encuesta','url_encuesta','usuario_encuesta.codigo_usuario');
 		$query->join('core.usuario_encuesta', 'encuesta.codigo_encuesta', '=', 'usuario_encuesta.codigo_encuesta');
 
 		// User survey
@@ -52,7 +52,7 @@ class Encuesta extends Model {
 
 		$query-> where('usuario_encuesta.codigo_usuario', $user);
 	
-   		$query->orderBy('encuesta.codigo_encuesta','desc');
+   		$query->orderBy('encuesta.codigo_encuesta','asc');
 
 		// Get total posts
 		$total_entries = $query->get()->count();
@@ -68,6 +68,8 @@ class Encuesta extends Model {
 				$datasurvey->nombre_encuesta = $survey->nombre_encuesta;
 				$datasurvey->nombre_usuario = $survey->nombre_usuario;
 				$datasurvey->imagen_encuesta = $survey->imagen_encuesta;
+				$datasurvey->url_encuesta = $survey->url_encuesta;
+				$datasurvey->owner = Auth::check() && in_array(Auth::user()->codigo_usuario, $survey->usuario_encuesta->usuario->getAllowedUsers() ) ? true : false;
 				$surveys[] = $datasurvey;
 			}
 		}
@@ -295,10 +297,30 @@ class Encuesta extends Model {
 		}
 
 		// After actions
-		switch ($this->codigo_encuesta) {
-			case Terpel::$register:
-				Auth::loginUsingId($user->codigo_usuario);
-			break;
+		if(in_array($this->codigo_encuesta, [Terpel::$register])) {
+			Auth::loginUsingId($user->codigo_usuario);
+		
+		}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
+			// Terpel siente, imagina, haz, comparte
+
+			// Check middleware requirements
+			if($step instanceof PasoIngresoInstitucion)
+			{
+				$response = PasoUsuario::query()
+					->where('codigo_institucion', $step->codigo_institucion)
+					->where('codigo_paso_ingreso', $step->codigo_paso_ingreso)
+					->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
+				if(!$response instanceof PasoUsuario) {
+
+					$response = new PasoUsuario();
+					$response->codigo_institucion = $step->codigo_institucion;
+					$response->codigo_paso_ingreso = $step->codigo_paso_ingreso;
+					$response->codigo_usuario = Auth::user()->codigo_usuario;
+					$response->fecha_paso_usuario = date('Y-m-d H:i:s');
+					$response->hora_paso_usuario = date('H:i:s');
+					$response->save();
+				}
+			}
 		}
    	}
 
@@ -340,6 +362,12 @@ class Encuesta extends Model {
    	/**
 	 * Defining Relations
 	*/
+
+	public function usuario_encuesta()
+    {
+        return $this->hasOne('App\UsuarioEncuesta','codigo_usuario','codigo_usuario');
+    }
+
     public function questions()
     {
         return $this->hasMany('App\PreguntaEncuesta','codigo_encuesta','codigo_encuesta');
