@@ -42,7 +42,7 @@ class Curso extends Model {
 		);
 		$query->join('aprende.categoria_curso', 'curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
 		$query->join('aprende.curso_institucion','curso_institucion.codigo_curso', '=', 'curso.codigo_curso');
-        $query->where('curso_institucion.codigo_institucion', '=', Cookie::get('_inst_key'));
+        $query->where('curso_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		if(Auth::check()) {
 			$query->leftjoin('aprende.inscripcion_curso', function($join) {
 				$join->on('inscripcion_curso.codigo_curso', '=', 'curso.codigo_curso')
