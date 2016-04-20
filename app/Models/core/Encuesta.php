@@ -295,10 +295,30 @@ class Encuesta extends Model {
 		}
 
 		// After actions
-		switch ($this->codigo_encuesta) {
-			case Terpel::$register:
-				Auth::loginUsingId($user->codigo_usuario);
-			break;
+		if(in_array($this->codigo_encuesta, [Terpel::$register])) {
+			Auth::loginUsingId($user->codigo_usuario);
+		
+		}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
+			// Terpel siente, imagina, haz, comparte
+
+			// Check middleware requirements
+			if($step instanceof PasoIngresoInstitucion)
+			{
+				$response = PasoUsuario::query()
+					->where('codigo_institucion', $step->codigo_institucion)
+					->where('codigo_paso_ingreso', $step->codigo_paso_ingreso)
+					->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
+				if(!$response instanceof PasoUsuario) {
+
+					$response = new PasoUsuario();
+					$response->codigo_institucion = $step->codigo_institucion;
+					$response->codigo_paso_ingreso = $step->codigo_paso_ingreso;
+					$response->codigo_usuario = Auth::user()->codigo_usuario;
+					$response->fecha_paso_usuario = date('Y-m-d H:i:s');
+					$response->hora_paso_usuario = date('H:i:s');
+					$response->save();
+				}
+			}
 		}
    	}
 
@@ -310,20 +330,27 @@ class Encuesta extends Model {
 		$response = new \stdClass();
 		$response->success = false;
 
-		switch ($this->codigo_encuesta) {
-			case Terpel::$register:
-				$response->data = Terpel::register($this, $request);
-				if(!$response->data instanceof Usuario){
-					return $response;
-				}
-			break;
+		if(in_array($this->codigo_encuesta, [Terpel::$register])) {
+			// Terpel registro
+			$response->data = Terpel::register($this, $request);
+			if(!$response->data instanceof Usuario){
+				return $response;
+			}
+		
+		}elseif(in_array($this->codigo_encuesta, [Terpel::$project])) {
+			// Terpel crear projecto
+			$result = Terpel::project($this, $request);
+			if(!$result instanceof Usuario){
+				$response->data = $result;
+				return $response;
+			}
 
-			case Terpel::$project:
-				$response->data = Terpel::project($this, $request);
-				if(!$response->data instanceof Entidad){
-					return $response;
-				}				
-			break;
+		}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
+			// Terpel siente, imagina, haz, comparte
+			$response->data = Terpel::entity($this, $request);
+			if(!$response->data instanceof Usuario){
+				return $response;
+			}					
 		}
 	
 		$response->success = true;

@@ -162,7 +162,6 @@ class Convocatoria extends Model {
 		$object->fecha_cierre_convocatoria = $call->fecha_cierre_convocatoria;
 		$object->tipo_convocatoria = $call->tipo_convocatoria;
 		$object->url_externa_convocatoria = $call->url_externa_convocatoria;
-		$object->type_user = Auth::user()->tipo_usuario;
 
 		// Attributes only available whit internal program
 		if($object->tipo_convocatoria == Convocatoria::getCallType('internal')) {
@@ -211,6 +210,8 @@ class Convocatoria extends Model {
 			$object->registered_entity = false;
 			$object->requirements = [];
 			if(Auth::check()) {
+				$object->type_user = Auth::user()->tipo_usuario;
+
 				switch ($object->codigo_orientacion_convocatoria) {
 
 					// Case 1 (Entity)
