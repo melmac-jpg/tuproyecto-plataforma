@@ -164,10 +164,7 @@
 												<div id="project-summary-container" class="editable-item">
 													{{-- Render info summary--}}
 												</div>
-
-												<div id="project-location-container" class="editable-item">
-													{{-- Render info location --}}
-												</div>
+												
 												<div id="project-like-container clearfix">
 													<ul class="left social-box-icons project-top-info-item">
 														<li>
@@ -311,13 +308,13 @@
 	<script type="text/template" id="project-survey-item-list-tpl">
 		<div class="item-wrap-list">
 			<div class="top-item-mask no-border">
-				<a href="#" class="item-thumb">
+				<a href="<%= owner ? window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta})) : window.Misc.urlFull(Route.route('encuesta.revision', {'encuesta': url_encuesta})) %>" class="item-thumb">
 					<img src="<%= imagen_encuesta %>" alt="<%= nombre_encuesta %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')">
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
 				<h5 class="title-item-list">
-					<a href="" title="<%- nombre_encuesta %>" class="item-thumb">
+					<a href="<%= owner ? window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta})) : window.Misc.urlFull(Route.route('encuesta.revision', {'encuesta': url_encuesta})) %>" title="<%- nombre_encuesta %>" class="item-thumb">
 					<%- nombre_encuesta %>
 				</a>
 				</h5>

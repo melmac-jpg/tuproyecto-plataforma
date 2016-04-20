@@ -36,7 +36,7 @@ class Encuesta extends Model {
    	{
    		$surveys = [];
 		$query = Encuesta::query();
-		$query->select('encuesta.codigo_encuesta','encuesta.nombre_encuesta', 'usuario.nombre_usuario','imagen_encuesta');
+		$query->select('encuesta.codigo_encuesta','encuesta.nombre_encuesta', 'usuario.nombre_usuario','imagen_encuesta','url_encuesta','usuario_encuesta.codigo_usuario');
 		$query->join('core.usuario_encuesta', 'encuesta.codigo_encuesta', '=', 'usuario_encuesta.codigo_encuesta');
 
 		// User survey
@@ -52,7 +52,7 @@ class Encuesta extends Model {
 
 		$query-> where('usuario_encuesta.codigo_usuario', $user);
 	
-   		$query->orderBy('encuesta.codigo_encuesta','desc');
+   		$query->orderBy('encuesta.codigo_encuesta','asc');
 
 		// Get total posts
 		$total_entries = $query->get()->count();
@@ -68,6 +68,9 @@ class Encuesta extends Model {
 				$datasurvey->nombre_encuesta = $survey->nombre_encuesta;
 				$datasurvey->nombre_usuario = $survey->nombre_usuario;
 				$datasurvey->imagen_encuesta = $survey->imagen_encuesta;
+				$datasurvey->url_encuesta = $survey->url_encuesta;
+				$datasurvey->owner = true;
+				// $datasurvey->owner = Auth::check() && in_array(Auth::user()->codigo_usuario, $survey->getAllowedUsers() ) ? true : false;
 				$surveys[] = $datasurvey;
 			}
 		}
@@ -360,6 +363,12 @@ class Encuesta extends Model {
    	/**
 	 * Defining Relations
 	*/
+
+	public function usuario_encuesta()
+    {
+        return $this->hasOne('App\UsuarioEncuesta','codigo_usuario','codigo_usuario');
+    }
+
     public function questions()
     {
         return $this->hasMany('App\PreguntaEncuesta','codigo_encuesta','codigo_encuesta');
