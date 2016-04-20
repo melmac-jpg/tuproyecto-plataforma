@@ -69,9 +69,7 @@ class Encuesta extends Model {
 				$datasurvey->nombre_usuario = $survey->nombre_usuario;
 				$datasurvey->imagen_encuesta = $survey->imagen_encuesta;
 				$datasurvey->url_encuesta = $survey->url_encuesta;
-				$user = Usuario::find($survey->codigo_usuario);
-				// $datauser = $survey->usuario_encuesta->usuario->codigo_usuario;
-				$datasurvey->owner = Auth::check() && in_array(Auth::user()->codigo_usuario, $user->getAllowedUsers() ) ? true : false;
+				$datasurvey->owner = Auth::check() && in_array(Auth::user()->codigo_usuario, $survey->usuario_encuesta->usuario->getAllowedUsers() ) ? true : false;
 				$surveys[] = $datasurvey;
 			}
 		}
@@ -367,7 +365,7 @@ class Encuesta extends Model {
 
 	public function usuario_encuesta()
     {
-        return $this->hasOne('App\UsuarioEncuesta','codigo_encuesta','codigo_encuesta');
+        return $this->hasOne('App\UsuarioEncuesta','codigo_usuario','codigo_usuario');
     }
 
     public function questions()

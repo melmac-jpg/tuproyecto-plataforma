@@ -511,7 +511,7 @@
 						<li><span class="tag-item"><%- tag %></span></li>
 					<% }) %>
 				</ul>
-			<% }else { %>
+			<% }else if(owner) { %>
 				<span class="edit-no-result project-top-info-item text-dmd">Selecciona los tags</span>
 			<% } %>
 			<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>

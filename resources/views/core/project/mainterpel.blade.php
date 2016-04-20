@@ -181,15 +181,20 @@
 																<span class="data-count-likes text-md"><%- contador_like %></span>
 															</a>
 														</li>
+														
 													</ul>
+													<% if(owner){ %>
+														<ul class="no-bullet right">
+															<li>
+																<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': 'disena-el-cambio-proyecto'})) %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
+																   <i class="mdi mdi-pencil"></i>
+																	Editar
+																</a>
+															</li>
+														</ul>
+													<% } %>		
 												</div>
 											</div>
-										</div>
-										<div class="row">
-											<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': 'disena-el-cambio-proyecto'})) %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
-											   <i class="mdi mdi-pencil"></i>
-												Editar
-											</a>
 										</div>
 									</div>
 								</div>
