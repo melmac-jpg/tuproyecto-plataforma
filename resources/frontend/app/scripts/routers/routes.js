@@ -49,6 +49,7 @@ app || (app = {});
             'grupo/:grupo(/:tab)': 'getGroup',
             'grupo(/)(?*queryString)': 'getGroupMain',
             'encuesta/:survey': 'getSurvey',
+            'encuesta/revision/:survey': 'getSurveyPreview',
             'step/perfil(?*queryString)': 'getStepProfile',
             'register(/)': 'initRegister'
         },
@@ -1081,6 +1082,24 @@ app || (app = {});
             this.surveyView = new app.SurveyView( {model: this.surveyModel} );
 
             this.surveyModel.fetch();
+        },
+
+        /**
+        * get survey preview
+        * @param survey
+        */
+        getSurveyPreview: function (survey) {
+
+            this.surveyModel = new app.SurveyModel();
+            this.surveyModel.idAttribute = 'url_encuesta';
+            this.surveyModel.set({'url_encuesta': survey}, {silent:true});
+
+            if( this.surveyPreview instanceof Backbone.View ) {
+                this.surveyPreview.stopListening();
+                this.surveyPreview.undelegateEvents();
+            }
+
+            // this.surveyPreview =
         },
 
         /**

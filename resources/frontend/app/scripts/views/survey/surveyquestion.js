@@ -208,7 +208,6 @@ app || (app = {});
                                 _this.$('#image-thumb-'+ _this.model.get('codigo_pregunta_encuesta')).attr('src', resp.file_path);
                                 _this.$('#pregunta_'+ _this.model.get('codigo_pregunta_encuesta') +'_opcion_0').val(resp.file_path);
 
-
                                 _this.$modalImageCrop.foundation('reveal', 'close');
                             }else{
                                 window.Misc.showAlertBox( confCrop );

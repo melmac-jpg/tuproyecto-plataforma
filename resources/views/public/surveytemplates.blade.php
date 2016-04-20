@@ -91,6 +91,14 @@
 		<a class="close content-close close-reveal-modal">&#215;</a>
 	</div>
 </script>
+{{-- template review survey --}}
+<script type="text/template" id="survey-review-tpl">
+	<div class="row">
+		<div class="small-12 columns">
+
+		</div>
+	</div>
+</script>
 
 {{-- wrapper questions survey --}}
 <script type="text/template" id="survey-wrapper-questions-tpl">
@@ -151,7 +159,7 @@
 				<div class="row">
 					<div class="small-12 tablet-5 medium-4 columns">
 						<input type="password" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="" placeholder="clave" <%- !opcional_pregunta_encuesta ? 'required' : '' %> pattern="alpha_num_dash" >
-						<small class="error">La clave solo acepta caracteres alfanuméricos sin asentos, ni caracteres extraños.</small>
+						<small class="error">La clave solo acepta caracteres alfanuméricos sin acentos, ni caracteres extraños.</small>
 					</div>
 					<div class="small-12 tablet-5 medium-4 columns end">
 						<input type="password" value="" placeholder="confirma la clave" data-equalto="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" <%- !opcional_pregunta_encuesta ? 'required' : '' %> pattern="alpha_num_dash" >
