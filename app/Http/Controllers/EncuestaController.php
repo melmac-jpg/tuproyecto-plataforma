@@ -84,10 +84,8 @@ class EncuestaController extends Controller
 		if ($request->ajax()) {
 			return response()->json(Encuesta::buildSurvey($survey));
 		}
-		// Case surveygizmo
-		$url_survey = sprintf('www.surveygizmo.com/s3/%s/%s?%s=%s', $survey->codigo_surveygizmo, $survey->name_surveygizmo, $survey->keyname_surveygizmo, Auth::user()->codigo_usuario);
 
-		return view('core.survey.main', ['url_survey' => $url_survey, 'survey' => $survey]);
+		return view('core.survey.main');
 	}
 
 	/**
@@ -301,5 +299,25 @@ class EncuestaController extends Controller
 			return response()->json(Encuesta::buildSurvey($survey));
 		}
 		abort(404);
+	}
+
+	/**
+	 * Display the specified resource version review.
+	 *
+	 * @param  string  $url
+	 * @return \Illuminate\Http\Response
+	 */
+	public function revision(Request $request, $url)
+	{
+		$survey = Encuesta::getSurveyUrl($url);
+		if(!$survey instanceof Encuesta) {
+			abort(404);
+		}
+
+		return view('core.survey.main');
+
+		// echo 'Hola mundo URL -> '.$survey->url_encuesta;
+
+			// return response()->json(Encuesta::buildSurvey($survey));
 	}
 }
