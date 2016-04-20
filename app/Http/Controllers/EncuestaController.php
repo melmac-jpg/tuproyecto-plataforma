@@ -315,9 +315,5 @@ class EncuestaController extends Controller
 		}
 
 		return view('core.survey.main');
-
-		// echo 'Hola mundo URL -> '.$survey->url_encuesta;
-
-			// return response()->json(Encuesta::buildSurvey($survey));
 	}
 }
