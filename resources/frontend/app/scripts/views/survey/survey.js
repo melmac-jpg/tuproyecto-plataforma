@@ -250,6 +250,16 @@ app || (app = {});
             }
 
             this.ready();
+
+            // trigger change of checkes and radios
+            if( (this.surveyQuestions.indexOf(questionModel) + 1) >= this.surveyQuestions.length ) {
+                if ( this.$('[area-has-subquestion]').length ) {
+
+                    window.setTimeout(function () {
+                        this.$('[area-has-subquestion]').trigger('change');
+                    }.bind(this), 500)
+                }
+            }
         },
 
         /**

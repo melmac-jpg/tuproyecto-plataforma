@@ -16,44 +16,11 @@
 						<li>
 							<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
 							<label for="type-owner">
-								Mis emprendimientos
+								{{ transtp('myprojects') }} 
 								<i class="right mdi mdi-clipboard-text mdi-18"></i>
 							</label>
 						</li>
 					@endif
-					{{-- <li>
-						<input type="checkbox" name="type" id="type-trending" value="trending" class="check-filter filter-check" <%- type == 'trending' ? 'checked' : '' %> >
-						<label for="type-trending">
-							Destacados
-							<i class="right mdi mdi-star mdi-18"></i>
-						</label>
-					</li> --}}
-
-					<li><span class="title-side-nav text-sm">Filtrar por Categoria</span></li>
-					<li>
-						<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
-						<label for="category-all">Todos</label>
-					</li>
-					@foreach( App\CategoriaProyecto::getCategories() as $key => $value)
-						<li>
-							<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- category == '{{ $key }}' ? 'checked' : '' %> >
-							<label for="category-{{ $key }}">{{ $value }}</label>
-						</li>
-					@endforeach
-
-					<li><span class="title-side-nav text-sm">Filtrar por tipo</span></li>
-					<li>
-						<input type="radio" name="grade" id="grade-all" value="" class="check-filter filter-radio" <%- grade == '' ? 'checked' : '' %> >
-						<label for="grade-all">Todas</label>
-					</li>
-					@foreach( App\ClaseEmprendimiento::getClasses() as $value)
-						{{-- @if(in_array($value->codigo_clase_emprendimiento, [App\ClaseEmprendimiento::getClass('entrepreneurship'), App\ClaseEmprendimiento::getClass('company'), App\ClaseEmprendimiento::getClass('idea')])) --}}
-							<li>
-								<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->url_clase_emprendimiento }}" class="check-filter filter-radio" <%- grade == '{{ $value->url_clase_emprendimiento }}' ? 'checked' : '' %> >
-								<label for="grade-{{ $value->codigo_clase_emprendimiento }}">{{ $value->nombre_clase_emprendimiento }}</label>
-							</li>
-						{{-- @endif	--}}
-					@endforeach
 				</ul>
 			{!! Form::close() !!}
 		</div>
@@ -116,6 +83,7 @@
 								</a>
 								<span class="text-xmd light-text">A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 							</li>
+							
 						</ul>
 					</li>
 				</ul>
@@ -167,12 +135,6 @@
 	<script type="text/template" id="project-detail-tpl">
 		<% if(owner){ %>
 			{{-- dropdown edit form --}}
-			<div id="drop-edit-form" data-dropdown-content class="md-dropdown drop-editing content medium" aria-hidden="true">
-				{{-- Render profile edit form --}}
-			</div>
-			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content medium" aria-hidden="true">
-				{{-- Render profile edit form --}}
-			</div>
 			<div id="drop-edit-form-lg" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
 				{{-- Render profile edit form --}}
 			</div>
@@ -180,14 +142,14 @@
 
 		<div id="wrapper-detail-project">
 			{{-- header project --}}
-			<div id="project-header-content" class="<%- owner ? 'editable' : '' %>">
+			<div id="project-header-content" class="<%- owner ? '' : '' %>">
 				<div class="row">
 					<div class="small-12 columns">
 						<div class="project-basic-info">
 							<div class="row col-equal-height">
 								<div class="tablet-4 columns">
-									<div id="project-main-image" class="wrapper-image-edit image-area-drop">
-										{{-- Render image template--}}
+									<div id="project-main" class="wrapper-image-edit image-area-drop">
+										<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 									</div>
 								</div>
 								<div class="tablet-8 columns">
@@ -223,7 +185,12 @@
 												</div>
 											</div>
 										</div>
-
+										<div class="row">
+											<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': 'disena-el-cambio-proyecto'})) %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
+											   <i class="mdi mdi-pencil"></i>
+												Editar
+											</a>
+										</div>
 									</div>
 								</div>
 							</div>
@@ -239,13 +206,13 @@
 						<div id="project-submenu-tabs" class="clearfix">
 							<ul id="project-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
 								<li class="tab-title  <%- tab=='encuestas' ? 'active' : '' %> ">
-									<a href="#project-survey" title="Encuestas" class="get-surveys-project">Encuestas</a>
+									<a href="#project-survey" title="{{ transtp('surveys') }}" class="get-surveys-project">{{ transtp('surveys') }} </a>
 								</li>
 								<li class="tab-title  <%- tab=='discusiones' ? 'active' : '' %> ">
-									<a href="#project-discussion" title="Conversaciones" class="get-discussion-project">Conversaciones</a>
+									<a href="#project-discussion" title="{{ transtp('conversations')}}" class="get-discussion-project">{{ transtp('conversations')}}</a>
 								</li>
 								<li class="tab-title  <%- tab=='documentos' ? 'active' : '' %> ">
-									<a href="#project-document" title="Documentos" class="get-documents-project">Documentos</a>
+									<a href="#project-document" title="{{ transtp('documents')}}" class="get-documents-project">{{ transtp('documents')}}</a>
 								</li>
 							</ul>
 						</div>
@@ -345,7 +312,7 @@
 		<div class="item-wrap-list">
 			<div class="top-item-mask no-border">
 				<a href="#" class="item-thumb">
-					<img src="<%= imagen_encuesta %>" alt="<%= nombre_encuesta %>">
+					<img src="<%= imagen_encuesta %>" alt="<%= nombre_encuesta %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')">
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
