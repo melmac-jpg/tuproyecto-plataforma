@@ -19,7 +19,8 @@ app || (app = {});
             'click .upload-image-survey-question': 'onChangeImage'
         },
         parameters: {
-            renderTemplate: 'templateOpenQuestion'
+            renderTemplate: 'templateOpenQuestion',
+            review: false
         },
 
         /**
@@ -51,6 +52,7 @@ app || (app = {});
         */
         render: function () {
             var attributes = this.model.toJSON();
+            attributes.review = this.parameters.review;
 
             this.$el.html( this[this.parameters['renderTemplate']](attributes) ).fadeIn('fast');
 
@@ -63,7 +65,7 @@ app || (app = {});
                 this.model.set( {'codigo_pregunta_encuesta': this.model.get('codigo_pregunta_encuesta')}, {'silent':false} );
             }
 
-            if( this.model.get('tipo_campo_pregunta') == window._tp.typeQuestionField['image'] || this.model.get('tipo_campo_pregunta') == window._tp.typeQuestionField['image_multiple'] ){
+            if( !this.parameters.review && this.model.get('tipo_campo_pregunta') == window._tp.typeQuestionField['image'] || this.model.get('tipo_campo_pregunta') == window._tp.typeQuestionField['image_multiple'] ){
 
                 this.$modalImageCrop = $('#modal-image-survey');
 

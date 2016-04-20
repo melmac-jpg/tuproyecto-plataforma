@@ -9,12 +9,17 @@ app || (app = {});
 
 (function  ($, window, document, undefined) {
 
-    app.SurveyReview = Backbone.View.extend({
+    app.SurveyReview = app.SurveyView.extend({
         el: '#survey-content',
-        template: _.template( ($('#wrapper-main-survey-tpl').html() || '') ),
+        template: _.template( ($('#survey-review-tpl').html() || '') ),
         events: {
+            'click .page-next-survey': 'onNextPage',
+            'click .page-prev-survey': 'onPrevPage'
         },
         parameters: {
+            'pageSize': 10,
+            'typeSurvey': 'pageable',
+            'review': true
         },
 
         /**
@@ -28,6 +33,9 @@ app || (app = {});
                 this.parameters = $.extend({}, this.parameters, opts.parameters);
 
             // Init Attributes
+            this.$contentQuestions = null;
+            this.surveyQuestions = new app.surveyQuestionsList();
+            this.showHideQuestions = [];
             this.configAlert = {
                 'wrapper': '#main-wrap',
                 'closeTime': 8000,
@@ -52,6 +60,8 @@ app || (app = {});
             this.listenTo(this.model, 'change:preguntas', this.renderQuestions);
             this.listenTo(this.model, 'request', this.loadSpinner);
             this.listenTo(this.model, 'sync', this.responseServer);
+            this.listenTo(this.surveyQuestions, 'add', this.addOne);
+            this.listenTo(this.surveyQuestions, 'reset', this.addAll);
 
             this.on('beforeRender', this.beforeRender);
             this.on('afterRender', this.afterRender);
@@ -62,10 +72,13 @@ app || (app = {});
         */
         render: function () {
             var attributes = this.model.toJSON();
+            attributes.review = this.parameters.review;
 
             this.$el.html( this.template(attributes) );
 
             // Initialize renference to elements
+            this.$contentQuestions = this.$('#content-asked-questions');
+            this.$btnsActions = this.$('.buttons-action-survey');
 
             // overwrite model id attribute
             if( this.model.changed.codigo_encuesta !== undefined ) {
@@ -75,35 +88,9 @@ app || (app = {});
 
                 // redefine the URI
                 this.model.returnToUrlRoot();
+
+                // this.renderQuestions();
             }
-        },
-
-        /**
-        * Fires before of run render function
-        */
-        beforeRender: function () {
-            // code goes here
-        },
-
-        /**
-        * Fires before of run render function
-        */
-        afterRender: function () {
-            this.ready();
-        },
-
-        /**
-        * fires libraries js
-        */
-        ready: function () {
-
-            // trigger libraries
-            if( _.has($.fn, 'foundation') ){
-                // this.$formSurvey.foundation('abide');
-                // $(document).foundation('tab', 'reflow');
-            }
-
-            // reassign plugins
         },
 
         /**

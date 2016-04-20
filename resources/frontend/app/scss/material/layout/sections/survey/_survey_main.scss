@@ -2,10 +2,10 @@
 // ------------------
 %survey-main {
 
-	#content-form-survey {
+	#content-form-survey, #content-review-survey {
 
 		// styles for detail questions
-		.content-detail-survey {
+		.content-detail-survey, .content-review-survey {
 			padding: 0;
 
 			.title-panel {
