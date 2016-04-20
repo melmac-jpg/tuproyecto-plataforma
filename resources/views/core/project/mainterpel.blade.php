@@ -164,7 +164,10 @@
 												<div id="project-summary-container" class="editable-item">
 													{{-- Render info summary--}}
 												</div>
-												
+												<div id="project-tag-container" class="editable-item">
+													{{-- Render info tags --}}
+												</div>
+
 												<div id="project-like-container clearfix">
 													<ul class="left social-box-icons project-top-info-item">
 														<li>
@@ -239,7 +242,7 @@
 									<div class="small-12 columns">
 										<div id="content-survey-list" class="content-browse-list content-data-list h-hollow-top">
 											@include('public.noresults')
-											<ul id='project-survey-list' class="tablet-block-grid-3 medium-block-grid-3 browse-list-mask">
+											<ul id='project-survey-list' class="tablet-block-grid-4 medium-block-grid-4 browse-list-mask">
 												<!-- Render survey list -->
 											</ul>
 										</div>
