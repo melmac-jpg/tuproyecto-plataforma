@@ -186,7 +186,6 @@ class Entidad extends BaseModel {
 				$entitys[] = $entidad;
 			}
 		} 
-
 		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $entitys;

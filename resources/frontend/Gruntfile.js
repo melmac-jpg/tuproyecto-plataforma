@@ -456,6 +456,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/group/form/editgroup.js',
 							'./app/scripts/views/survey/survey.js',
 							'./app/scripts/views/survey/surveyquestion.js',
+							'./app/scripts/views/survey/surveyreview.js',
 							'./app/scripts/routers/routes.js',
 							'./app/scripts/init.js',
 							'./app/scripts/animated.js'

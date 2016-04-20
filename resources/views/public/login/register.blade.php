@@ -11,7 +11,7 @@
 			</div>
 
 			<div id="register-content" class="inner-signin panel-info">
-				
+
 				@if($institution->tipo_registro_institucion == App\Institucion::getTypeRegister('html'))
 					{{-- Html redirect external forms --}}
 					<div class="register-apply-inner">
@@ -29,15 +29,15 @@
 							</div>
 						</div>
 					</div>
-				
+
 				@elseif($institution->tipo_registro_institucion == App\Institucion::getTypeRegister('survey'))
 					{{-- Internal custom form --}}
 					<section id="survey-content" class="survey-content">
 						@include('public.surveytemplates')
 					</section>
-				
+
 				@else
-					
+
 					{{-- Default register form --}}
 					<div class="row">
 						<div class="mobile-12 tablet-11 tablet-centered columns">
@@ -118,7 +118,7 @@
 												'pattern' => 'alpha_num_dash',
 												'placeholder' => 'Contraseña'
 											]) !!}
-											<small class="error">La clave solo acepta caracteres alfanuméricos sin asentos, ni caracteres extraños.</small>
+											<small class="error">La clave solo acepta caracteres alfanuméricos sin acentos, ni caracteres extraños.</small>
 										</div>
 										<div class="small-4 columns">
 											{!! Form::password('password_confirmation', [

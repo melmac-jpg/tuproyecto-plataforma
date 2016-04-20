@@ -83,6 +83,7 @@
 								</a>
 								<span class="text-xmd light-text">A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 							</li>
+							
 						</ul>
 					</li>
 				</ul>
@@ -134,12 +135,6 @@
 	<script type="text/template" id="project-detail-tpl">
 		<% if(owner){ %>
 			{{-- dropdown edit form --}}
-			<div id="drop-edit-form" data-dropdown-content class="md-dropdown drop-editing content medium" aria-hidden="true">
-				{{-- Render profile edit form --}}
-			</div>
-			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content medium" aria-hidden="true">
-				{{-- Render profile edit form --}}
-			</div>
 			<div id="drop-edit-form-lg" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
 				{{-- Render profile edit form --}}
 			</div>
@@ -147,14 +142,14 @@
 
 		<div id="wrapper-detail-project">
 			{{-- header project --}}
-			<div id="project-header-content" class="<%- owner ? 'editable' : '' %>">
+			<div id="project-header-content" class="<%- owner ? '' : '' %>">
 				<div class="row">
 					<div class="small-12 columns">
 						<div class="project-basic-info">
 							<div class="row col-equal-height">
 								<div class="tablet-4 columns">
-									<div id="project-main-image" class="wrapper-image-edit image-area-drop">
-										{{-- Render image template--}}
+									<div id="project-main" class="wrapper-image-edit image-area-drop">
+										<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 									</div>
 								</div>
 								<div class="tablet-8 columns">
@@ -169,10 +164,10 @@
 												<div id="project-summary-container" class="editable-item">
 													{{-- Render info summary--}}
 												</div>
-
-												<div id="project-location-container" class="editable-item">
-													{{-- Render info location --}}
+												<div id="project-tag-container" class="editable-item">
+													{{-- Render info tags --}}
 												</div>
+
 												<div id="project-like-container clearfix">
 													<ul class="left social-box-icons project-top-info-item">
 														<li>
@@ -186,11 +181,21 @@
 																<span class="data-count-likes text-md"><%- contador_like %></span>
 															</a>
 														</li>
+														
 													</ul>
+													<% if(owner){ %>
+														<ul class="no-bullet right">
+															<li>
+																<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': 'disena-el-cambio-proyecto'})) %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
+																   <i class="mdi mdi-pencil"></i>
+																	Editar
+																</a>
+															</li>
+														</ul>
+													<% } %>		
 												</div>
 											</div>
 										</div>
-
 									</div>
 								</div>
 							</div>
@@ -206,13 +211,13 @@
 						<div id="project-submenu-tabs" class="clearfix">
 							<ul id="project-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
 								<li class="tab-title  <%- tab=='encuestas' ? 'active' : '' %> ">
-									<a href="#project-survey" title="Encuestas" class="get-surveys-project">Encuestas</a>
+									<a href="#project-survey" title="{{ transtp('surveys') }}" class="get-surveys-project">{{ transtp('surveys') }} </a>
 								</li>
 								<li class="tab-title  <%- tab=='discusiones' ? 'active' : '' %> ">
-									<a href="#project-discussion" title="Conversaciones" class="get-discussion-project">Conversaciones</a>
+									<a href="#project-discussion" title="{{ transtp('conversations')}}" class="get-discussion-project">{{ transtp('conversations')}}</a>
 								</li>
 								<li class="tab-title  <%- tab=='documentos' ? 'active' : '' %> ">
-									<a href="#project-document" title="Documentos" class="get-documents-project">Documentos</a>
+									<a href="#project-document" title="{{ transtp('documents')}}" class="get-documents-project">{{ transtp('documents')}}</a>
 								</li>
 							</ul>
 						</div>
@@ -242,7 +247,7 @@
 									<div class="small-12 columns">
 										<div id="content-survey-list" class="content-browse-list content-data-list h-hollow-top">
 											@include('public.noresults')
-											<ul id='project-survey-list' class="tablet-block-grid-3 medium-block-grid-3 browse-list-mask">
+											<ul id='project-survey-list' class="tablet-block-grid-4 medium-block-grid-4 browse-list-mask">
 												<!-- Render survey list -->
 											</ul>
 										</div>
@@ -311,13 +316,13 @@
 	<script type="text/template" id="project-survey-item-list-tpl">
 		<div class="item-wrap-list">
 			<div class="top-item-mask no-border">
-				<a href="#" class="item-thumb">
-					<img src="<%= imagen_encuesta %>" alt="<%= nombre_encuesta %>">
+				<a href="<%= owner ? window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta})) : window.Misc.urlFull(Route.route('encuesta.revision', {'encuesta': url_encuesta})) %>" class="item-thumb">
+					<img src="<%= imagen_encuesta %>" alt="<%= nombre_encuesta %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')">
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
 				<h5 class="title-item-list">
-					<a href="" title="<%- nombre_encuesta %>" class="item-thumb">
+					<a href="<%= owner ? window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta})) : window.Misc.urlFull(Route.route('encuesta.revision', {'encuesta': url_encuesta})) %>" title="<%- nombre_encuesta %>" class="item-thumb">
 					<%- nombre_encuesta %>
 				</a>
 				</h5>

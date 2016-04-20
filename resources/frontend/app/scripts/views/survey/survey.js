@@ -22,7 +22,8 @@ app || (app = {});
         },
         parameters: {
             'pageSize': 5,
-            'typeSurvey': 'pageable'
+            'typeSurvey': 'pageable',
+            'review': false
         },
 
         /**
@@ -75,6 +76,7 @@ app || (app = {});
         */
         render: function () {
             var attributes = this.model.toJSON();
+            attributes.review = this.parameters.review;
 
             this.$el.html( this.template(attributes) );
 
@@ -91,8 +93,6 @@ app || (app = {});
 
                 // redefine the URI
                 this.model.returnToUrlRoot();
-
-                // this.renderQuestions();
             }
         },
 
@@ -117,7 +117,7 @@ app || (app = {});
 
             // trigger libraries
             if( _.has($.fn, 'foundation') ){
-                this.$formSurvey.foundation('abide');
+                if( this.$formSurvey != undefined ) this.$formSurvey.foundation('abide');
                 // $(document).foundation('tab', 'reflow');
             }
 
@@ -186,12 +186,14 @@ app || (app = {});
             }
 
             // remove spinner on submit button
-            window.Misc.removeSpinner({
-                'wrap': this.$formSurvey.find(':submit'),
-                'direct': true
-            });
+            if( this.$formSurvey != undefined ) {
+                window.Misc.removeSpinner({
+                    'wrap': this.$formSurvey.find(':submit'),
+                    'direct': true
+                });
 
-            this.$formSurvey.find(':submit').removeClass('disabled');
+                this.$formSurvey.find(':submit').removeClass('disabled');
+            }
         },
 
         /**
@@ -217,9 +219,11 @@ app || (app = {});
 
             var view = new app.SurveyQuestionView({
                 model: questionModel,
-                className: 'panel-item item-question-survey wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
+                id: 'wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
+                className: 'panel-item item-question-survey',
                 parameters: {
-                    renderTemplate: renderQuestion
+                    renderTemplate: renderQuestion,
+                    review: this.parameters.review
                 }
             });
 
@@ -267,8 +271,9 @@ app || (app = {});
         */
         addAll: function () {
 
-            if( this.surveyQuestions.length )
-                this.$btnsActions.removeClass('hidesoft');
+            if( this.surveyQuestions.length ) {
+                if( this.$btnsActions != undefined ) this.$btnsActions.removeClass('hidesoft');
+            }
 
             $(window).scrollTop(0);
             this.$contentQuestions.html('');
@@ -320,9 +325,11 @@ app || (app = {});
 
             var view = new app.SurveyQuestionView({
                 model: question,
-                className: 'panel-item item-question-survey wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
+                id: 'wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
+                className: 'panel-item item-question-survey',
                 parameters: {
-                    renderTemplate: renderQuestion
+                    renderTemplate: renderQuestion,
+                    review: this.parameters.review
                 }
             });
 
@@ -338,7 +345,7 @@ app || (app = {});
         */
         renderQuestions: function (model, value) {
 
-            this.$btnsActions.addClass('hidesoft');
+            if( this.$btnsActions != undefined ) this.$btnsActions.addClass('hidesoft');
 
             var _this = this,
                 partitionQuestions = [];
@@ -348,7 +355,7 @@ app || (app = {});
                 return;
 
             // set per page size
-            if( !!Math.floor(this.model.get('paginacion_encuesta')) )
+            if( !!Math.floor(this.model.get('paginacion_encuesta')) && !this.parameters.review )
                 this.parameters['pageSize'] = Math.floor(this.model.get('paginacion_encuesta'));
 
             // get shown and hidden questions split
@@ -404,7 +411,6 @@ app || (app = {});
 
                 }, this);
             }
-
         },
 
         /**
@@ -426,6 +432,7 @@ app || (app = {});
 
                 if( this.surveyQuestions.state.currentPage+1 == this.surveyQuestions.state.lastPage ){
                     var oldText = this.$('.page-next-survey').val();
+
                     this.$('.page-next-survey').val( this.$('.page-next-survey').attr('area-text') )
                                                    .attr('area-text', oldText);
                 }
@@ -456,11 +463,13 @@ app || (app = {});
                 }
 
                 // remove spinner on submit button
-                window.Misc.removeSpinner({
-                    'wrap': this.$formSurvey.find(':submit'),
-                    'direct': true
-                });
-                this.$formSurvey.find(':submit').removeClass('disabled');
+                if( this.$formSurvey != undefined ) {
+                    window.Misc.removeSpinner({
+                        'wrap': this.$formSurvey.find(':submit'),
+                        'direct': true
+                    });
+                    this.$formSurvey.find(':submit').removeClass('disabled');
+                }
             }
         },
 
@@ -547,6 +556,10 @@ app || (app = {});
 
             // add questions
             this.surveyQuestions.add(toAddQuestions, {at: addAt});
+        },
+
+        renderSubQuestion: function () {
+            // body...
         }
     });
 
