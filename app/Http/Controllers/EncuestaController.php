@@ -134,7 +134,7 @@ class EncuestaController extends Controller
 					}
 
 					// Define user response survey 
-					$user = Auth::check() ? Auth::user() : $result->data;
+					$user = Auth::check() ? ((isset($result->data) && $result->data instanceof Usuario) ? $result->data : Auth::user()) : $result->data;
 					if(!$user instanceof Usuario) {
 						throw new \Exception('Error recuperando usuario');
 					} 
@@ -301,41 +301,5 @@ class EncuestaController extends Controller
 			return response()->json(Encuesta::buildSurvey($survey));
 		}
 		abort(404);
-	}
-
-	/**
-	 * Callback response resource to surveygizmo.
-	 *
-	 * @return \Illuminate\Http\Response
-	 */
-	public function callback(Request $request)
-	{
-		if ($request->has('survey')) {
-			DB::beginTransaction();
-			try {
-				$survey = Encuesta::find($request->survey);
-				if(!$survey instanceof Encuesta){
-					abort(403);
-				}
-
-				// Success callback
-				$survey->callback();
-
-				// Commit Transaction
-				DB::commit();
-
-				// Evaluate redirect
-				if($request->has('redirect')){
-					return redirect($request->redirect);
-				}
-
-			}catch(\Exception $e) {
-				DB::rollback();
-				Log::error($e->getMessage());
-			}
-
-			return redirect()->route('home');
-		}
-		abort(403);
 	}
 }
