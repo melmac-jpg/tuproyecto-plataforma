@@ -366,7 +366,7 @@ class Encuesta extends Model {
 
 	public function usuario_encuesta()
     {
-        return $this->hasOne('App\UsuarioEncuesta','codigo_usuario','codigo_usuario');
+        return $this->hasOne('App\UsuarioEncuesta','codigo_encuesta','codigo_encuesta');
     }
 
     public function questions()

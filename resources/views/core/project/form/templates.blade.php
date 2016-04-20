@@ -343,9 +343,7 @@
 			<div class="small-12 medium-9 medium-centered columns">
 				<p class="text-center">Archivos adjuntos</p>
 				<% if(owner){ %>
-					<small class="description-field-form text-center">En esta sección podrás cargar documentos adjuntos que sean requeridos para una convocatoria o para el proceso de aplicación a una red de inversión ángel.</small>
-					<small class="description-field-form text-center">También puedes subir archivos que complementen la información de tu proyecto.
-					</small>
+					<small class="description-field-form text-center">En esta sección podrás subir imágenes y documentos que complementen la información de tu proyecto</small>
 				<% } %>
 			</div>
 		</div>
