@@ -4,7 +4,7 @@ namespace Custom;
 
 use TuProyecto;
 
-use Auth, Log, DB;
+use Auth, Log, DB, URL;
 
 use App\Usuario, App\Encuesta, App\UsuarioInstitucion, App\RegistroSesion, App\UsuarioEncuesta, App\RespuestaEncuesta, App\Entidad, App\Estado, App\Rol, App\ClaseEmprendimiento, App\DatoEntidad, App\PrivacidadContenido;
 
@@ -13,6 +13,14 @@ class Terpel
 	public static $register = 31;
 
 	public static $project = 29;
+
+	public static $siente = 22;
+
+	public static $imagina = 23;
+
+	public static $haz = 24;
+
+	public static $comparte = 25;
 
    	/**
 	 * Custom actions insert register terpel.
@@ -32,10 +40,10 @@ class Terpel
 
 		// prepare data user
 		$data = [];
-		$data['correo_electronico'] =  isset($request['pregunta_576']) ? $request['pregunta_576'] :'';
-		$data['nombre_usuario'] =  isset($request['pregunta_578']) ? $request['pregunta_578'] :'';
-		$data['primer_apellido_persona'] =  isset($request['pregunta_580']) ? $request['pregunta_580'] :'';
-		$data['segundo_apellido_persona'] =  isset($request['pregunta_581']) ? $request['pregunta_581'] :'';
+		$data['correo_electronico'] =  isset($request['pregunta_576']) ? trim($request['pregunta_576']) :'';
+		$data['nombre_usuario'] =  isset($request['pregunta_578']) ? trim($request['pregunta_578']) :'';
+		$data['primer_apellido_persona'] =  isset($request['pregunta_580']) ? trim($request['pregunta_580']) :'';
+		$data['segundo_apellido_persona'] =  isset($request['pregunta_581']) ? trim($request['pregunta_581']) :'';
 		$data['password'] =  isset($request['pregunta_577']) ? $request['pregunta_577'] :'';
 		
 		$user = Usuario::getUserMail($data['correo_electronico']);
@@ -63,14 +71,7 @@ class Terpel
 	 */
 	public static function project(Encuesta $survey, $request) 
 	{
-		$query = Entidad::query();
-		$query->join('core.usuario_institucion', function($join) {
-       		$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
-				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
-      	});
-		$query->where('seg_codigo_usuario', Auth::user()->codigo_usuario);
-		$entity = $query->first();
+		$user = self::entity();
 
 		// Prepare data entity
 		$data = [];
@@ -78,7 +79,7 @@ class Terpel
 		$data['biografia_usuario'] =  isset($request['pregunta_587']) ? $request['pregunta_587'] :'';
 		$data['imagen_usuario'] =  isset($request['pregunta_614']) ? $request['pregunta_614'] : config('tuproyecto.no_image');
 
-		if(!$entity instanceof Entidad) {
+		if(!$user instanceof Usuario) {
 			// Create entity
 	   		// Validate unique url
 			$seo_url = TuProyecto::seoUrl($data['nombre_usuario']);
@@ -128,7 +129,8 @@ class Terpel
 					$dataEntity->save();
 
 	   				DB::commit();
-	   				return $entity;
+	   				return $user;
+
 			   	}catch(\Exception $e){
 				    DB::rollback();
 					Log::error($e->getMessage());
@@ -139,13 +141,34 @@ class Terpel
 		
 		}else{
 			// Update entity
-			$user = Usuario::findOrFail($entity->codigo_usuario);
     		$user->nombre_usuario = $data['nombre_usuario'];
     		$user->biografia_usuario = $data['biografia_usuario'];
     		$user->imagen_usuario = $data['imagen_usuario'];
     		$user->save();
 
-			return $entity;
+			return $user;
 		}
 	}	
+
+	/**
+	 * Get project user terpel.
+	 * 
+ 	 * @var Array request $request 
+ 	 * @var Encuesta $survey data 
+	 */
+	public static function entity() 
+	{
+		$query = Usuario::query();
+		$query->select('usuario.*');
+		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+
+		$query->join('core.usuario_institucion', function($join) {
+       		$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+
+		$query->where('entidad.seg_codigo_usuario', Auth::user()->codigo_usuario);
+		return $query->first();
+	}
 }

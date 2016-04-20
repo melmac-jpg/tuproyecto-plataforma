@@ -84,10 +84,8 @@ class EncuestaController extends Controller
 		if ($request->ajax()) {
 			return response()->json(Encuesta::buildSurvey($survey));
 		}
-		// Case surveygizmo
-		$url_survey = sprintf('www.surveygizmo.com/s3/%s/%s?%s=%s', $survey->codigo_surveygizmo, $survey->name_surveygizmo, $survey->keyname_surveygizmo, Auth::user()->codigo_usuario);
 
-		return view('core.survey.main', ['url_survey' => $url_survey, 'survey' => $survey]);
+		return view('core.survey.main');
 	}
 
 	/**
@@ -134,7 +132,7 @@ class EncuestaController extends Controller
 					}
 
 					// Define user response survey 
-					$user = Auth::check() ? Auth::user() : $result->data;
+					$user = Auth::check() ? ((isset($result->data) && $result->data instanceof Usuario) ? $result->data : Auth::user()) : $result->data;
 					if(!$user instanceof Usuario) {
 						throw new \Exception('Error recuperando usuario');
 					} 
@@ -304,38 +302,22 @@ class EncuestaController extends Controller
 	}
 
 	/**
-	 * Callback response resource to surveygizmo.
+	 * Display the specified resource version review.
 	 *
+	 * @param  string  $url
 	 * @return \Illuminate\Http\Response
 	 */
-	public function callback(Request $request)
+	public function revision(Request $request, $url)
 	{
-		if ($request->has('survey')) {
-			DB::beginTransaction();
-			try {
-				$survey = Encuesta::find($request->survey);
-				if(!$survey instanceof Encuesta){
-					abort(403);
-				}
-
-				// Success callback
-				$survey->callback();
-
-				// Commit Transaction
-				DB::commit();
-
-				// Evaluate redirect
-				if($request->has('redirect')){
-					return redirect($request->redirect);
-				}
-
-			}catch(\Exception $e) {
-				DB::rollback();
-				Log::error($e->getMessage());
-			}
-
-			return redirect()->route('home');
+		$survey = Encuesta::getSurveyUrl($url);
+		if(!$survey instanceof Encuesta) {
+			abort(404);
 		}
-		abort(403);
+
+		return view('core.survey.main');
+
+		// echo 'Hola mundo URL -> '.$survey->url_encuesta;
+
+			// return response()->json(Encuesta::buildSurvey($survey));
 	}
 }
