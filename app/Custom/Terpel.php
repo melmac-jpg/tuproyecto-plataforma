@@ -77,6 +77,7 @@ class Terpel
 		$query->select('opcion_encuesta.codigo_pregunta_encuesta', 'codigo_opcion_encuesta', 'texto_opcion_encuesta');
 		$query->join('core.pregunta_encuesta', 'opcion_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 		$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
+		$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);	
 		$query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 12);	
 		$thematics = $query->get();
 
@@ -89,7 +90,7 @@ class Terpel
 		if($ctrThematics > 2) {
 			return "No puede seleccionar mas de dos temáticas y/o subtemáticas abordar por el proyecto, por favor seleccione únicamente las dos principales. ";
 		}
-
+		
 		// Recuperar codigo de usuario (Proyecto)
 		$user = self::entity();
 
@@ -123,6 +124,20 @@ class Terpel
 	        		$user->imagen_usuario = $data['imagen_usuario'];
 	        		$user->nickname_usuario = strtolower(substr(uniqid(), 0, 15));
 	        		$user->save();
+
+					// Tags user tematicas
+					$tags = $user->tags()->get();
+	        		foreach ($thematics as $thematic) {
+						if(isset($request["pregunta_{$thematic->codigo_pregunta_encuesta}_opcion_{$thematic->codigo_opcion_encuesta}"])) {
+							if(!$tags->contains('texto_tag', $thematic->texto_opcion_encuesta)){
+								$tag = Tag::firstOrCreate(['texto_tag' => $thematic->texto_opcion_encuesta]);
+								if(!$tag instanceof Tag) {
+									throw new \Exception('tag not found');
+								}
+								$user->tags()->attach($tag);
+							}	
+						}
+					}
 
 	        		// User Institution
 		   			$userInstitution = new UsuarioInstitucion;
@@ -169,16 +184,11 @@ class Terpel
 	    		$user->imagen_usuario = $data['imagen_usuario'];
 	    		$user->save();
 
-				// Tags user
-		   		// if(Input::get('update_tags')){
-		   			// $inputTags = explode(',', Input::get('tags_usuario'));
-					// foreach ($tags as $tag) {
-						// if(!in_array($tag->texto_tag, $inputTags)) {
-							// $user->tags()->detach($tag);
-						// }
-					// }
-	   			// }
+	    		// Elimino respuestas encuesta para tematicas
+				$sql = "DELETE FROM core.respuesta_encuesta USING core.pregunta_encuesta WHERE respuesta_encuesta.codigo_pregunta_encuesta = pregunta_encuesta.codigo_pregunta_encuesta AND pregunta_encuesta.codigo_encuesta = ? AND pregunta_encuesta.codigo_estado = ? AND pregunta_encuesta.codigo_grupo_pregunta_encuesta = ? AND respuesta_encuesta.codigo_usuario = ?";        
+				$status = DB::delete($sql, [$survey->codigo_encuesta, Estado::getState('active'), 12, Auth::user()->codigo_usuario]);
 
+				// Tags user tematicas
 				$tags = $user->tags()->get();
 				foreach ($thematics as $thematic) {
 					if(isset($request["pregunta_{$thematic->codigo_pregunta_encuesta}_opcion_{$thematic->codigo_opcion_encuesta}"])) {
@@ -196,22 +206,6 @@ class Terpel
 						}
 					}
 				}
-
-				// if(Input::has('tags_usuario') && is_array($inputTags) && count($inputTags) > 0) {
-			 //   		foreach($inputTags as $item) {
-				// 		if(!$tags->contains('texto_tag', $item)){
-	   // 			  			$tag = Tag::firstOrCreate(['texto_tag' => $item]);
-				// 			if(!$tag instanceof Tag) {
-				// 				throw new Exception('tag not found');
-				// 			}
-				// 			$datauser->tags()->attach($tag);
-				// 		}
-				//    	}
-				// }
-
-
-   	// 			DB::rollback();
-				// return 'Insertanto tags';
 				
 				DB::commit();
 				return $user;
