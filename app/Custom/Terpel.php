@@ -6,7 +6,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL;
 
-use App\Usuario, App\Encuesta, App\UsuarioInstitucion, App\RegistroSesion, App\UsuarioEncuesta, App\RespuestaEncuesta, App\Entidad, App\Estado, App\Rol, App\ClaseEmprendimiento, App\DatoEntidad, App\PrivacidadContenido;
+use App\Usuario, App\Encuesta, App\UsuarioInstitucion, App\RegistroSesion, App\UsuarioEncuesta, App\RespuestaEncuesta, App\Entidad, App\Estado, App\Rol, App\ClaseEmprendimiento, App\DatoEntidad, App\PrivacidadContenido, App\OpcionPreguntaEncuesta, App\Tag;
 
 class Terpel
 {
@@ -71,6 +71,26 @@ class Terpel
 	 */
 	public static function project(Encuesta $survey, $request) 
 	{
+		// Valid survey
+		// Validar maximo 2 tematicas por proyecto
+		$query = OpcionPreguntaEncuesta::query();
+		$query->select('opcion_encuesta.codigo_pregunta_encuesta', 'codigo_opcion_encuesta', 'texto_opcion_encuesta');
+		$query->join('core.pregunta_encuesta', 'opcion_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
+		$query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 12);	
+		$thematics = $query->get();
+
+		$ctrThematics = 0;
+		foreach ($thematics as $thematic) {
+			if(isset($request["pregunta_{$thematic->codigo_pregunta_encuesta}_opcion_{$thematic->codigo_opcion_encuesta}"])) {
+				$ctrThematics ++;
+			}
+		}
+		if($ctrThematics > 2) {
+			return "No puede seleccionar mas de dos temáticas y/o subtemáticas abordar por el proyecto, por favor seleccione únicamente las dos principales. ";
+		}
+
+		// Recuperar codigo de usuario (Proyecto)
 		$user = self::entity();
 
 		// Prepare data entity
@@ -140,13 +160,66 @@ class Terpel
 			return $entity->errors;
 		
 		}else{
-			// Update entity
-    		$user->nombre_usuario = $data['nombre_usuario'];
-    		$user->biografia_usuario = $data['biografia_usuario'];
-    		$user->imagen_usuario = $data['imagen_usuario'];
-    		$user->save();
+			DB::beginTransaction();
+			try {
+			
+				// Update entity
+	    		$user->nombre_usuario = $data['nombre_usuario'];
+	    		$user->biografia_usuario = $data['biografia_usuario'];
+	    		$user->imagen_usuario = $data['imagen_usuario'];
+	    		$user->save();
 
-			return $user;
+				// Tags user
+		   		// if(Input::get('update_tags')){
+		   			// $inputTags = explode(',', Input::get('tags_usuario'));
+					// foreach ($tags as $tag) {
+						// if(!in_array($tag->texto_tag, $inputTags)) {
+							// $user->tags()->detach($tag);
+						// }
+					// }
+	   			// }
+
+				$tags = $user->tags()->get();
+				foreach ($thematics as $thematic) {
+					if(isset($request["pregunta_{$thematic->codigo_pregunta_encuesta}_opcion_{$thematic->codigo_opcion_encuesta}"])) {
+						if(!$tags->contains('texto_tag', $thematic->texto_opcion_encuesta)){
+							$tag = Tag::firstOrCreate(['texto_tag' => $thematic->texto_opcion_encuesta]);
+							if(!$tag instanceof Tag) {
+								throw new \Exception('tag not found');
+							}
+							$user->tags()->attach($tag);
+						}	
+					}else{
+						if($tags->contains('texto_tag', $thematic->texto_opcion_encuesta)){
+							$tag = $tags->where('texto_tag', $thematic->texto_opcion_encuesta)->first();
+							$user->tags()->detach($tag);
+						}
+					}
+				}
+
+				// if(Input::has('tags_usuario') && is_array($inputTags) && count($inputTags) > 0) {
+			 //   		foreach($inputTags as $item) {
+				// 		if(!$tags->contains('texto_tag', $item)){
+	   // 			  			$tag = Tag::firstOrCreate(['texto_tag' => $item]);
+				// 			if(!$tag instanceof Tag) {
+				// 				throw new Exception('tag not found');
+				// 			}
+				// 			$datauser->tags()->attach($tag);
+				// 		}
+				//    	}
+				// }
+
+
+   	// 			DB::rollback();
+				// return 'Insertanto tags';
+				
+				DB::commit();
+				return $user;
+			}catch(\Exception $e){
+			    DB::rollback();
+				Log::error($e->getMessage());
+				return trans('app.exception');
+			}
 		}
 	}	
 
