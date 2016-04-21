@@ -2,12 +2,32 @@
 
 	#ecopetrol-intro-section {
 		background-color: $gray-concrete;
+
 		.intro-boxes {
 			background-color: $gray-lighter;
 			padding-top: rem-calc(10);
 			padding-bottom: rem-calc(10);
+
 			&:hover {
 				background-color: $white;
+				.view-more-cta {
+					color: $ecopetrol-bright-green-color;
+				}
+			}
+			.text-paragraph-medium {
+				margin-bottom: 0;
+			}
+			.view-more-dots {
+				color: $gainsboro;
+				font-size: rem-calc(32);
+				display: block;
+			}
+			.view-more-cta {
+				color: $monsoon;
+				display: block;
+				font-weight: 100;
+				margin-top: rem-calc(30);
+				margin-bottom: rem-calc(40);
 			}
 		}
 		.ecop-intro-icons {

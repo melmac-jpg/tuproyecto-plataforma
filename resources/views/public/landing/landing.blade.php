@@ -125,7 +125,18 @@
 				@endforeach
 			@endif
 
-			{{-- <section id="ecopetrol-intro-section" class="block-vpadding-both">
+
+			{{-- <section id="ecopetrol-institution-description">
+				<div class="row">
+					<div class="small-12 columns">
+						<div class="panel-content radius text-left description-text-box">
+							<p class="paragraph-hpadding-both paragraph-vpadding-both description-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin a rutrum lacus. In rutrum, risus sit amet volutpat varius, orci ante suscipit mauris, at porta purus nisl vel mauris. Suspendisse eu neque ac massa pulvinar interdum. Quisque eget auctor mauris, at hendrerit urna.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="ecopetrol-intro-section" class="block-vpadding-both">
 				<div class="row">
 					<div class="small-12 columns">
 
@@ -136,7 +147,8 @@
 										<div class="item-wrap-list radius text-center intro-boxes">
 											<i class="mdi mdi-gift ecop-intro-icons vtop"></i>
 											<h5 class="title-small">Qué busca el premio</h5>
-											<p class="text-paragraph-medium paragraph-hpadding-both">Quisque ultricies hendrerit odio ac facilisis. Aliquam mattis ac tellus at hendrerit.</p>
+											<i class="mdi mdi-dots-horizontal view-more-dots"></i>
+											<span class="view-more-cta">ver más</span>
 										</div>
 									</a>
 								</li>
@@ -145,7 +157,8 @@
 										<div class="item-wrap-list radius text-center intro-boxes">
 											<i class="mdi mdi-account-multiple ecop-intro-icons vtop"></i>
 											<h5 class="title-small">Quiénes participan</h5>
-											<p class="text-paragraph-medium paragraph-hpadding-both">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin lobortis semper massa non consequat.</p>
+											<i class="mdi mdi-dots-horizontal view-more-dots"></i>
+											<span class="view-more-cta">ver más</span>
 										</div>
 									</a>
 								</li>
@@ -154,16 +167,18 @@
 										<div class="item-wrap-list radius text-center intro-boxes">
 											<i class="mdi mdi-trophy-award ecop-intro-icons vtop"></i>
 											<h5 class="title-small">Premios</h5>
-											<p class="text-paragraph-medium paragraph-hpadding-both">In ligula neque, aliquet et turpis non, efficitur pulvinar turpis. Ut at dictum est.</p>
+											<i class="mdi mdi-dots-horizontal view-more-dots"></i>
+											<span class="view-more-cta">ver más</span>
 										</div>
 									</a>
 								</li>
 								<li>
 									<a href="http://demo.tuproyecto.com/blog/general/criterios-evaluacion">
 										<div class="item-wrap-list radius text-center intro-boxes">
-											<i class="mdi mdi-school ecop-intro-icons vtop"></i>
+											<i class="mdi mdi-certificate ecop-intro-icons vtop"></i>
 											<h5 class="title-small">Criterios de evaluación</h5>
-											<p class="text-paragraph-medium paragraph-hpadding-both">Nullam tempor neque id turpis blandit mollis. Nulla facilisi. Proin congue pulvinar sagittis. Vestibulum mollis ante ipsum.</p>
+											<i class="mdi mdi-dots-horizontal view-more-dots"></i>
+											<span class="view-more-cta">ver más</span>
 										</div>
 									</a>
 								</li>
@@ -176,40 +191,27 @@
 			</section>
 
 			<section id="ecopetrol-program-call">
-				<div class="ecopetrol-padding-left-limit ecopetrol-section-header">
+				<div class="ecopetrol-section-header">
 					<div class="text-left">
-						<h2 class="text-left ecopetrol-section-title"><i class="mdi mdi-bullhorn ecop-intro-icons vcenter ecopetrol-section-icon"></i>Convocatorias</h2>
+						<h2 class="text-center ecopetrol-section-title"><i class="mdi mdi-bullhorn ecop-intro-icons vcenter ecopetrol-section-icon"></i>Convocatorias</h2>
 					</div>
 				</div>
 
-				<div class="row collapse valign-middle full-width">
+				<div class="row">
 					<div class="medium-6 large-6 columns">
-						<div>
-							<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/demo-imgs/v2-temporal/convocatorias-1.jpg">
-						</div>
-					</div>
-					<div class="medium-6 large-6 columns program-call-text-box-bgcolor">
-						<div class="program-call-text-box">
-							<h3 class="program-call-title title-large">Convocatoria para el XXV Congreso Latinoamericano sobre Espíritu Empresarial.</h3>
-							<div class="">
-							</div>
-							<a class="view-program-cta paragraph-vpadding-both" href="http://demo.tuproyecto.com/convocatoria?category=2">Ver categoría emprendedor</a>
-						</div>
-					</div>
-				</div>
-
-				<div class="row collapse valign-middle full-width">
-					<div class="medium-6 large-6 columns program-call-text-box-bgcolor">
-						<div class="program-call-text-box text-right">
-							<h3 class="program-call-title title-large">Convocatoria para el XXV Congreso Latinoamericano sobre Espíritu Empresarial.</h3>
-							<div class="">
-							</div>
-							<a class="view-program-cta paragraph-vpadding-both" href="http://demo.tuproyecto.com/convocatoria?category=1">Ver categoría innovador</a>
+						<div class="panel-content radius text-center description-box">
+							<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/ecopetrol-icon-innovador.png" alt="ecopetrol innovador">
+							<h3 class="title-small">Ecopetrol <em>Innovador</em></h3>
+							<p class="text-paragraph-normal paragraph-hpadding-both paragraph-vpadding-both description-text">Proyectos turísticos innovadores que promuevan, protejan y fortalezcan la riqueza cultural y ancestral del Huila de manera responsable e incluyente.</p>
+							<a href="#" class="button small thin-text radius btn-lowerc view-programs-cta ecopetrol-bright-green-color">Registra tu institución</a>
 						</div>
 					</div>
 					<div class="medium-6 large-6 columns">
-						<div>
-							<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/demo-imgs/v2-temporal/convocatorias-2.jpg">
+						<div class="panel-content radius text-center description-box">
+							<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/ecopetrol-icon-emprendedor.png" alt="ecopetrol emprendedor">
+							<h3 class="title-small">Ecopetrol <em>Emprendedor</em></h3>
+							<p class="text-paragraph-normal paragraph-hpadding-both paragraph-vpadding-both description-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin a rutrum lacus. In rutrum, risus sit amet volutpat varius, orci ante suscipit mauris, at porta purus nisl vel mauris. Suspendisse eu neque ac massa pulvinar interdum. Quisque eget auctor mauris, at hendrerit urna.</p>
+							<a href="#" class="button small thin-text radius btn-lowerc view-programs-cta ecopetrol-bright-green-color">Registra tu institución</a>
 						</div>
 					</div>
 				</div>

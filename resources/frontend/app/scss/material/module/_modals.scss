@@ -210,8 +210,9 @@
 
 	&#modal-login {
 		position: fixed;
-		height: 80%;
-		max-height: rem-calc(550);
+		height: auto;
+		max-height: 80%;
+		// max-height: rem-calc(550);
 		top: 15% !important;
 
 		.content-modal {
