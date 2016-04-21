@@ -226,7 +226,6 @@ class Terpel
 	public static function entity() 
 	{
 		$query = Usuario::query();
-		$query->select('usuario.*');
 		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
 
 		$query->join('core.usuario_institucion', function($join) {

@@ -7,9 +7,9 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Auth, Cache, DB, Log, Lang;
+use Auth, Cache, DB, Log, Lang, URL;
 
-use TuProyecto;
+use TuProyecto, Custom\Terpel;
 
 use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario;
 
@@ -82,7 +82,35 @@ class EncuestaController extends Controller
 		}
 
 		if ($request->ajax()) {
-			return response()->json(Encuesta::buildSurvey($survey));
+
+			// Decrypt src-params
+			if($request->has('codigo_usuario')) {
+				list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
+				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+					abort(403);
+				}
+				$user = Usuario::findOrfail($codigo_usuario);
+			
+			}else{
+				// Temp response fundacionterpel
+				if(in_array($survey->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
+					// Terpel siente, imagina, haz, comparte
+					$user = Terpel::entity();
+				}
+			}
+			
+			$answers = [];
+			if(Auth::check()) {
+				$query = RespuestaEncuesta::query();
+				$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta');
+				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+				$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
+				$query->where('respuesta_encuesta.codigo_usuario', (isset($user) && $user instanceof Usuario) ? $user->codigo_usuario : Auth::user()->codigo_usuario);
+				$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+				$answers = $query->get();
+			}
+			
+			return response()->json(Encuesta::buildSurvey($survey, $answers));
 		}
 
 		return view('core.survey.main');
@@ -109,6 +137,7 @@ class EncuestaController extends Controller
 	public function update(Request $request, $id)
 	{
 		if ($request->ajax()) {
+
 			// Decrypt src-params
 			list($codigo_encuesta) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_encuesta || !is_numeric($codigo_encuesta)) {
@@ -119,6 +148,9 @@ class EncuestaController extends Controller
 			if(!$survey instanceof Encuesta) {
 				abort(404);
 			}
+
+			$response = new \stdClass();
+			$response->message = $survey->respuesta_encuesta;
 
 			$answers = [];
 			$questions = $survey->questions()->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->get();
@@ -131,6 +163,16 @@ class EncuestaController extends Controller
 						return response()->json(['success' => false, 'errors' => $result->data]);
 					}
 
+					// Overwrite redirect_to custom
+					if(isset($result->redirect_to)) {
+						$response->redirect_to = $result->redirect_to;
+					}
+
+					// Overwrite message custom
+					if(isset($result->message)) {
+						$response->message = $result->message;
+					}
+
 					// Define user response survey 
 					$user = Auth::check() ? ((isset($result->data) && $result->data instanceof Usuario) ? $result->data : Auth::user()) : $result->data;
 					if(!$user instanceof Usuario) {
@@ -141,6 +183,7 @@ class EncuestaController extends Controller
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 
+				// Init save survey
 				DB::beginTransaction();
 				try {
 					foreach ($questions as $question)
@@ -252,18 +295,21 @@ class EncuestaController extends Controller
 							break;
 						}
 					}
-
-					// Call callback to ended response survey
+				
+					// custom actions after insert survey
 					if ($request->has('ended')) {
 						$survey->callback($user);
 					}
 
+					$response->success = true;
+					$response->respuestas = $answers;
+					
+					// $response->success = false;
+					// $response->errors = "Dropecamargo";
+
 					// Commit Transaction
 					DB::commit();
-					return response()->json(['success' => false, 'errors' => 'TODO GUARDADO']);
-
-					return response()->json(['success' => true, 'message' => $survey->respuesta_encuesta, 'respuestas' => $answers]);
-
+					return response()->json($response);
 				}catch(\Exception $e){
 					DB::rollback();
 					Log::error($e->getMessage());
