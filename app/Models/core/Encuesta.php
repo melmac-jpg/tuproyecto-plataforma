@@ -118,7 +118,7 @@ class Encuesta extends Model {
 			->first();
    	}
 
-   	public static function buildSurvey(Encuesta $survey, $arAnswers)
+   	public static function buildSurvey(Encuesta $survey, $arAnswers = null)
    	{  
    		$object = new \stdClass();
 		$object->codigo_encuesta = TuProyecto::encryptSrcParams([$survey->codigo_encuesta]);
@@ -332,6 +332,14 @@ class Encuesta extends Model {
 			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);				
 
 		}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
+			if($this->codigo_encuesta == Terpel::$haz) {
+				$result = Terpel::haz($this, $request);
+				if(!$result->success) {
+					$response->data = $result->data;
+					return $response;
+				}
+			}
+
 			// Terpel siente, imagina, haz, comparte
 			$result = Terpel::entity();
 			if(!$result instanceof Usuario){

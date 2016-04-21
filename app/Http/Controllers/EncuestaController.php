@@ -196,6 +196,7 @@ class EncuestaController extends Controller
 							// Case open questions
 							case PreguntaEncuesta::getType('open'):
 								if($request->has("pregunta_$question->codigo_pregunta_encuesta")) {
+
 									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->first();
 
 									if(!$answer instanceof RespuestaEncuesta) {
