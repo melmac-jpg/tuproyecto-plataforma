@@ -305,9 +305,6 @@ class EncuestaController extends Controller
 					$response->success = true;
 					$response->respuestas = $answers;
 					
-					// $response->success = false;
-					// $response->errors = "Dropecamargo";
-
 					// Commit Transaction
 					DB::commit();
 					return response()->json($response);
