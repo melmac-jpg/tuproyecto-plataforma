@@ -17,6 +17,13 @@ $rnai-gold-button-bg : $rnai-gold-color;
 $rnai-gold-button-bg-hover : scale-color($rnai-gold-button-bg, $lightness:$rnai-button-function-factor);
 $rnai-gold-border-color : scale-color($rnai-gold-button-bg, $lightness: -1 * $rnai-button-function-factor);
 
+// ecopetrol
+$ecopetrol-button-border-width : 3px;
+$ecopetrol-button-function-factor : 15%;
+$ecopetrol-bright-green-button-bg : $ecopetrol-bright-green-color;
+$ecopetrol-bright-green-button-bg-hover : scale-color($ecopetrol-bright-green-button-bg, $lightness:$ecopetrol-button-function-factor);
+$ecopetrol-bright-green-border-color : scale-color($ecopetrol-bright-green-button-bg, $lightness: -1 * $ecopetrol-button-function-factor);
+
 
 //
 // button styles
@@ -38,6 +45,17 @@ button, .button {
 	&.rnai-gold-color {
 		@include button-style($bg:$rnai-gold-button-bg, $bg-hover:$rnai-gold-button-bg-hover, $border-color:$rnai-gold-border-color);
 		border-width: $rnai-button-border-width;
+		border-top: none;
+		border-left: none;
+		border-right: none;
+	}
+}
+
+// ecopetrol
+button, .button {
+	&.ecopetrol-bright-green-color {
+		@include button-style($bg:$ecopetrol-bright-green-button-bg, $bg-hover:$ecopetrol-bright-green-button-bg-hover, $border-color:$ecopetrol-bright-green-border-color);
+		border-width: $ecopetrol-button-border-width;
 		border-top: none;
 		border-left: none;
 		border-right: none;

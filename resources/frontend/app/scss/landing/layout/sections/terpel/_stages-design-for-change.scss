@@ -21,5 +21,17 @@
 			color: $terpel-share-color;
 			margin-top: rem-calc(40);
 		}
+		.title-large {
+			margin-bottom: rem-calc(17);
+		}
+		.stages-boxes {
+			.stages-dfc-text {
+				.stages-dfc-slogans {
+					color: $aluminum;
+					font-weight: 200;
+					font-size: rem-calc(14);
+				}
+			}
+		}
 	}
 }

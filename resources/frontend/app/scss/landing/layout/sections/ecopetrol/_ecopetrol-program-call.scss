@@ -1,27 +1,25 @@
 %ecopetrol-program-call {
+
 	#ecopetrol-program-call {
-		background-color: $white;
+		background-color: $gray-cloud;
 
-		.program-call-text-box-bgcolor {
-			background-color: $gray-rain;
-		}
-
-		.program-call-text-box {
-			padding: rem-calc(0 100);
-		}
-
-		.program-call-title {
-			color: $tuatara;
-			font-weight: 400;
-
-			@media #{$mobile-only}, #{$small-only}, #{$tablet-only}, #{$medium-only}, #{$large-only} {
+		.description-box {
+			background-color: $gray-lighter;
+			padding: rem-calc(80 50);
+			.title-small {
+				color: $tuatara;
 				font-size: rem-calc(24);
-				padding-top: rem-calc(40);
+				font-weight: 300;
+				em {
+					text-transform: uppercase;
+					color: $ecopetrol-bright-green-color;
+				}
 			}
-		}
-
-		.view-program-cta {
-			color: $ecopetrol-bright-green-color;
+			.view-programs-cta {
+				margin-bottom: rem-calc(20);
+			}
 		}
 	}
 }
+
+//@media #{$mobile-only}, #{$small-only}, #{$tablet-only}, #{$medium-only}, #{$large-only}
