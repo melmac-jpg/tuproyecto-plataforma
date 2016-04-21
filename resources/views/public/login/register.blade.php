@@ -39,7 +39,7 @@
 				@else
 
 					{{-- Default register form --}}
-					@if(App\RegistroSesion::getLoginSocial())	
+					@if(App\RegistroSesion::getLoginSocial())
 						<div class="row">
 							<div class="mobile-12 tablet-11 tablet-centered columns">
 								<div class="content-social-register text-center">
@@ -68,7 +68,7 @@
 								</div>
 							</div>
 						</div>
-					@endif	
+					@endif
 
 					<div class="row">
 						<div class="small-12 tablet-11 tablet-centered columns">
@@ -169,11 +169,11 @@
 											<label class="label single">Género</label>
 											<ul class="list-circles-entrepreneurship">
 												<li>
-													<input type="radio" name="genero_persona" id="genero_male" value="1" class="check-filter filter-radio" required>
+													<input type="radio" name="genero_persona" id="genero_male" value="1" class="check-filter md-radio" required>
 													<label for="genero_male">Hombre</label>
 												</li>
 												<li>
-													<input type="radio" name="genero_persona" id="genero_female" value="2" class="check-filter filter-radio" required>
+													<input type="radio" name="genero_persona" id="genero_female" value="2" class="check-filter md-radio" required>
 													<label for="genero_female">Mujer</label>
 												</li>
 											</ul>
