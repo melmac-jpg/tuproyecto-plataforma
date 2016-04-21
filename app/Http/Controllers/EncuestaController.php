@@ -7,9 +7,9 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Auth, Cache, DB, Log, Lang;
+use Auth, Cache, DB, Log, Lang, URL;
 
-use TuProyecto;
+use TuProyecto, Custom\Terpel;
 
 use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario;
 
@@ -28,9 +28,23 @@ class EncuestaController extends Controller
 	 *
 	 * @return \Illuminate\Http\Response
 	 */
-	public function index()
+	public function index(Request $request)
 	{
-		abort(404);
+		if($request->ajax()) {
+            if($request->has('user')) {
+            	// Decrypt src-params
+		        list($codigo_usuario) = TuProyecto::decryptSrcParams($request->user);
+		        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+		            abort(403);
+		        }
+                $user = Usuario::find($codigo_usuario);
+                if(!$user instanceof Usuario) {
+                    abort(404);
+                }
+                return response()->json(Encuesta::getSurveyEntity($user->codigo_usuario));
+            }
+        }
+        abort(404);
 	}
 
 	/**
@@ -68,12 +82,38 @@ class EncuestaController extends Controller
 		}
 
 		if ($request->ajax()) {
-			return response()->json(Encuesta::buildSurvey($survey));
-		}
-		// Case surveygizmo
-		$url_survey = sprintf('www.surveygizmo.com/s3/%s/%s?%s=%s', $survey->codigo_surveygizmo, $survey->name_surveygizmo, $survey->keyname_surveygizmo, Auth::user()->codigo_usuario);
 
-		return view('core.survey.main', ['url_survey' => $url_survey, 'survey' => $survey]);
+			// Decrypt src-params
+			if($request->has('codigo_usuario')) {
+				list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
+				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+					abort(403);
+				}
+				$user = Usuario::findOrfail($codigo_usuario);
+			
+			}else{
+				// Temp response fundacionterpel
+				if(in_array($survey->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
+					// Terpel siente, imagina, haz, comparte
+					$user = Terpel::entity();
+				}
+			}
+			
+			$answers = [];
+			if(Auth::check()) {
+				$query = RespuestaEncuesta::query();
+				$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta');
+				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+				$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
+				$query->where('respuesta_encuesta.codigo_usuario', (isset($user) && $user instanceof Usuario) ? $user->codigo_usuario : Auth::user()->codigo_usuario);
+				$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+				$answers = $query->get();
+			}
+			
+			return response()->json(Encuesta::buildSurvey($survey, $answers));
+		}
+
+		return view('core.survey.main');
 	}
 
 	/**
@@ -96,7 +136,8 @@ class EncuestaController extends Controller
 	 */
 	public function update(Request $request, $id)
 	{
-		// if ($request->ajax()) {
+		if ($request->ajax()) {
+
 			// Decrypt src-params
 			list($codigo_encuesta) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_encuesta || !is_numeric($codigo_encuesta)) {
@@ -107,6 +148,9 @@ class EncuestaController extends Controller
 			if(!$survey instanceof Encuesta) {
 				abort(404);
 			}
+
+			$response = new \stdClass();
+			$response->message = $survey->respuesta_encuesta;
 
 			$answers = [];
 			$questions = $survey->questions()->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->get();
@@ -119,8 +163,18 @@ class EncuestaController extends Controller
 						return response()->json(['success' => false, 'errors' => $result->data]);
 					}
 
+					// Overwrite redirect_to custom
+					if(isset($result->redirect_to)) {
+						$response->redirect_to = $result->redirect_to;
+					}
+
+					// Overwrite message custom
+					if(isset($result->message)) {
+						$response->message = $result->message;
+					}
+
 					// Define user response survey 
-					$user = Auth::check() ? Auth::user() : $result->data;
+					$user = Auth::check() ? ((isset($result->data) && $result->data instanceof Usuario) ? $result->data : Auth::user()) : $result->data;
 					if(!$user instanceof Usuario) {
 						throw new \Exception('Error recuperando usuario');
 					} 
@@ -129,6 +183,7 @@ class EncuestaController extends Controller
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 
+				// Init save survey
 				DB::beginTransaction();
 				try {
 					foreach ($questions as $question)
@@ -141,7 +196,8 @@ class EncuestaController extends Controller
 							// Case open questions
 							case PreguntaEncuesta::getType('open'):
 								if($request->has("pregunta_$question->codigo_pregunta_encuesta")) {
-									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta )->first();
+
+									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->first();
 
 									if(!$answer instanceof RespuestaEncuesta) {
 										$answer = new RespuestaEncuesta;
@@ -194,7 +250,7 @@ class EncuestaController extends Controller
 								foreach ($choices as $choice) {
 									if($request->has(sprintf("pregunta_%s_opcion_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta))) {
 										if($flag){
-											$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->delete();
+											$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->delete();
 											$flag = false;
 										}
 										$answer = new RespuestaEncuesta;
@@ -216,25 +272,49 @@ class EncuestaController extends Controller
 									$answers[] = $answerResponse;
 								}
 							break;
+
+							case PreguntaEncuesta::getType('upload'):
+								if($request->has("pregunta_$question->codigo_pregunta_encuesta")) {
+									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->first();
+
+									if(!$answer instanceof RespuestaEncuesta) {
+										$answer = new RespuestaEncuesta;
+										$answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
+										$answer->codigo_usuario = $user->codigo_usuario;
+									}
+									$answer->codigo_estado = Estado::getState('active');
+									$answer->texto_respuesta_encuesta = $request->input("pregunta_$question->codigo_pregunta_encuesta");
+									$answer->fecha_respuesta_encuesta = date('Y-m-d');
+									$answer->hora_respuesta_encuesta = date('H:i:s');
+									$answer->save();
+
+									// Add answer response
+									$answerResponse->respuesta = $answer->texto_respuesta_encuesta;
+									$answers[] = $answerResponse;
+								}
+
+							break;
 						}
 					}
-
-					// Call callback to ended response survey
+				
+					// custom actions after insert survey
 					if ($request->has('ended')) {
 						$survey->callback($user);
 					}
 
+					$response->success = true;
+					$response->respuestas = $answers;
+					
 					// Commit Transaction
 					DB::commit();
-					return response()->json(['success' => true, 'message' => '', 'respuestas' => $answers]);
-
+					return response()->json($response);
 				}catch(\Exception $e){
 					DB::rollback();
 					Log::error($e->getMessage());
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 			}
-		// }
+		}
 		abort(404);
 	}
 
@@ -268,38 +348,29 @@ class EncuestaController extends Controller
 	}
 
 	/**
-	 * Callback response resource to surveygizmo.
+	 * Display the specified resource version review.
 	 *
+	 * @param  string  $url
 	 * @return \Illuminate\Http\Response
 	 */
-	public function callback(Request $request)
+	public function revision(Request $request, $url, $user)
 	{
-		if ($request->has('survey')) {
-			DB::beginTransaction();
-			try {
-				$survey = Encuesta::find($request->survey);
-				if(!$survey instanceof Encuesta){
-					abort(403);
-				}
-
-				// Success callback
-				$survey->callback();
-
-				// Commit Transaction
-				DB::commit();
-
-				// Evaluate redirect
-				if($request->has('redirect')){
-					return redirect($request->redirect);
-				}
-
-			}catch(\Exception $e) {
-				DB::rollback();
-				Log::error($e->getMessage());
-			}
-
-			return redirect()->route('home');
+		$survey = Encuesta::getSurveyUrl($url);
+		if(!$survey instanceof Encuesta) {
+			abort(404);
 		}
-		abort(403);
+
+		// Decrypt src-params
+		list($codigo_usuario) = TuProyecto::decryptSrcParams($user);
+		if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+			abort(403);
+		}
+
+		$user = Usuario::find($codigo_usuario);
+		if(!$user instanceof Usuario) {
+			abort(404);
+		}
+
+		return view('core.survey.main');
 	}
 }

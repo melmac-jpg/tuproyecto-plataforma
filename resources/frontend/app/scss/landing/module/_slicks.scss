@@ -1,0 +1,37 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Styles for slicks
+// ----------------------------
+
+// Styles for slick browse
+.slick-browse {
+	padding-bottom: rem-calc(55);
+
+	.slick-prev, .slick-next {
+		font-size: rem-calc(32);
+
+		&:before{
+			color: $aluminum;
+		}
+	}
+
+	.slick-dots {
+		margin: rem-calc(0 50 10);
+
+		> li {
+    	button {
+    		&:before {
+    			font-size: 10px;
+    		}
+    	}
+    }
+	}
+
+	.slick-list {
+		// overflow: visible;
+
+		.slick-track {
+			padding: rem-calc(10 0);
+		}
+	}
+}

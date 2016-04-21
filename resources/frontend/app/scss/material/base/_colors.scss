@@ -45,12 +45,28 @@
 	@extend %color-white;
 }
 
-.sky-blue-text {
-	@extend %color-sky-blue;
+.alert-text {
+	@extend %color-alert;
+}
+
+.success-text {
+	@extend %color-success;
+}
+
+.warning-text {
+	@extend %color-warning;
+}
+
+.info-text {
+	@extend %color-info;
 }
 
 .purple-blue-text {
 	@extend %color-purple-blue;
+}
+
+.sky-blue-text {
+	@extend %color-sky-blue;
 }
 
 .success-text {

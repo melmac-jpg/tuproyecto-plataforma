@@ -61,6 +61,11 @@ window._tp = {
         'purchaser': 2
     },
 
+    typeUser: {
+        'person': 1,
+        'entity': 2
+    },
+
     typeProgram: {
         'internal': 1,
         'external': 2
@@ -102,7 +107,8 @@ window._tp = {
     typeQuestionSurvey: {
         'open': 1,
         'single': 2,
-        'multiple': 3
+        'multiple': 3,
+        'upload': 4
     },
 
     classQuestionSurvey: {
@@ -120,6 +126,13 @@ window._tp = {
         'agree_terms': 7,
         'email': 8,
         'url': 9,
-        'url_simple': 10
+        'url_simple': 10,
+        'image': 11,
+        'image_multiple': 12,
+        'attachment': 13
+    },
+
+    getInstitution: {
+        'terpel': 37
     }
 };

@@ -17,11 +17,19 @@ app || (app = {});
         events: {
             'submit #form-edit-user-interests': 'onEditForm'
         },
+        parameters: {
+            codigo_usuario: ''
+        },
 
         /**
         * Constructor Method
         */
         initialize : function(opts) {
+
+            // Extend options parameters
+            if( _.isObject(opts.parameters) ){
+                _.extend(this.parameters, opts.parameters);
+            }
 
             // Init Attributes
             this.$fieldEditing = this.$('.field-editing');
@@ -55,6 +63,7 @@ app || (app = {});
             e.preventDefault();
 
             var data = window.Misc.formToJson( this.$formEdit );
+            data.codigo_usuario = this.parameters['codigo_usuario'];
 
             if( _.isUndefined(this.collection.findWhere( {'codigo_sector_interes': parseInt(data['codigo_sector_interes']) } )) ){
 

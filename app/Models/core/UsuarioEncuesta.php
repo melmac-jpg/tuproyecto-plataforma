@@ -17,4 +17,13 @@ class UsuarioEncuesta extends Model {
 	public $incrementing = false;
 
 	public $timestamps = false;
+
+	/**
+	* Defining Relations
+	*/
+
+	public function usuario()
+    {
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
+    }
 }

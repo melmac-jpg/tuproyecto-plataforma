@@ -6,9 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 use TuProyecto;
 
-use Auth, URL;
+use Auth, URL, Input;
 
-use App\Models;
+use Custom\Terpel;
+
+use App\Models, App\Entidad;
 
 class Encuesta extends Model {
 	/**
@@ -28,6 +30,55 @@ class Encuesta extends Model {
 			default: return 'Not survey identified';
 		endswitch;
     }
+
+
+    public static function getSurveyEntity($user)
+   	{
+   		$surveys = [];
+		$query = Encuesta::query();
+		$query->select('encuesta.codigo_encuesta','encuesta.nombre_encuesta', 'usuario.nombre_usuario','imagen_encuesta','url_encuesta','usuario_encuesta.codigo_usuario');
+		$query->join('core.usuario_encuesta', 'encuesta.codigo_encuesta', '=', 'usuario_encuesta.codigo_encuesta');
+
+		// User survey
+		$query->join('seguridad.usuario', 'usuario_encuesta.codigo_usuario', '=', 'usuario.codigo_usuario');
+		// $query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+		$query->leftJoin('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+
+		$query->join('core.encuesta_institucion', function($join) {
+       		$join->on('encuesta.codigo_encuesta', '=', 'encuesta_institucion.codigo_encuesta')
+				->where('encuesta_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('encuesta_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+
+		$query-> where('usuario_encuesta.codigo_usuario', $user);
+   		$query->orderBy('encuesta.codigo_encuesta','asc');
+
+		// Get total posts
+		$total_entries = $query->get()->count();
+
+		// Get posts
+		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+
+		if(count($data) > 0) {
+			foreach ($data as $survey) {
+
+				$datasurvey = new \stdClass();
+				$datasurvey->codigo_usuario =  TuProyecto::encryptSrcParams([$survey->codigo_usuario]);
+				$datasurvey->codigo_encuesta = $survey->codigo_encuesta;
+				$datasurvey->nombre_encuesta = $survey->nombre_encuesta;
+				$datasurvey->nombre_usuario = $survey->nombre_usuario;
+				$datasurvey->imagen_encuesta = $survey->imagen_encuesta;
+				$datasurvey->url_encuesta = $survey->url_encuesta;
+				$datasurvey->owner = Auth::check() && in_array(Auth::user()->codigo_usuario, $survey->usuario_encuesta->usuario->getAllowedUsers() ) ? true : false;
+				$surveys[] = $datasurvey;
+			}
+		}
+
+		$response = new \stdClass();
+		$response->total_entries = $total_entries;
+		$response->items = $surveys;
+   		return $response;
+   	}
 
 	public static function getClass($class) {
     	switch ($class) :
@@ -67,7 +118,7 @@ class Encuesta extends Model {
 			->first();
    	}
 
-   	public static function buildSurvey(Encuesta $survey)
+   	public static function buildSurvey(Encuesta $survey, $arAnswers = null)
    	{  
    		$object = new \stdClass();
 		$object->codigo_encuesta = TuProyecto::encryptSrcParams([$survey->codigo_encuesta]);
@@ -75,39 +126,25 @@ class Encuesta extends Model {
 		$object->nombre_encuesta = $survey->nombre_encuesta;
 		$object->descripcion_encuesta = $survey->descripcion_encuesta;
 		$object->clase_encuesta = $survey->clase_encuesta;
-		$object->label_finalizar = $survey->label_boton_finalizar_encuesta;
-
+		
 		switch ($survey->clase_encuesta) {
-			case Encuesta::getClass('surveygizmo'):
-				// Surveygizmo
-				$object->url_surveygizmo = sprintf('www.surveygizmo.com/s3/%s/%s?%s=%s', $survey->codigo_surveygizmo, $survey->name_surveygizmo, $survey->keyname_surveygizmo, Auth::user()->codigo_usuario);
-			break;
 
 			case Encuesta::getClass('internal'):
 				// Internal
+				$object->label_finalizar = $survey->label_boton_finalizar_encuesta;
+				$object->color_fondo_encuesta = $survey->color_fondo_encuesta;
+				$object->color_encuesta = $survey->color_encuesta;
 				$object->paginacion_encuesta = $survey->paginacion_encuesta;
 				$object->redirect_to = $survey->redirect_encuesta ?: URL::route('home');
 
 				$query = $survey->questions();
 				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
-				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc');
+				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc')->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
 				$arQuestions = $query->get();
 
 				if($arQuestions->count() > 0) {
-
-					// Get answers
-					$arAnswers = [];
-					if(Auth::check()) {
-						$query = RespuestaEncuesta::query();
-						$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta');
-						$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
-						$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
-						$query->where('respuesta_encuesta.codigo_usuario', Auth::user()->codigo_usuario);
-						$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
-						$arAnswers = $query->get();
-					}
-
+					
 					$questions = [];
 					foreach ($arQuestions as $question) {
 						$item = new \stdClass();
@@ -141,6 +178,15 @@ class Encuesta extends Model {
 						}
 						$item->opciones = $options;
 
+
+						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('upload')])) {
+							$config = new \stdClass();
+							$config->minWidthImg = $question->ancho_pregunta_encuesta;
+							$config->minHeightImg = $question->alto_pregunta_encuesta;
+
+							$item->upload_config = $config;
+						}
+						
 						// Answers
 						$item->respuesta = [];
 						if(Auth::check()) {
@@ -163,6 +209,11 @@ class Encuesta extends Model {
 									}
 									$item->respuesta = $answers;
 								break;
+
+								case PreguntaEncuesta::getType('upload'):
+									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
+									$item->respuesta = $filter['texto_respuesta_encuesta'];
+								break;
 							}
 						}
 
@@ -177,7 +228,7 @@ class Encuesta extends Model {
 				}
 			break;
 		}
-
+		
 		return $object;
    	}
 
@@ -228,8 +279,31 @@ class Encuesta extends Model {
 			$userSurvey->save();
 		}
 
-		if($this->codigo_encuesta == '31') {
+		// After actions
+		if(in_array($this->codigo_encuesta, [Terpel::$register])) {
 			Auth::loginUsingId($user->codigo_usuario);
+		
+		}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
+			// Terpel siente, imagina, haz, comparte
+
+			// Check middleware requirements
+			if($step instanceof PasoIngresoInstitucion)
+			{
+				$response = PasoUsuario::query()
+					->where('codigo_institucion', $step->codigo_institucion)
+					->where('codigo_paso_ingreso', $step->codigo_paso_ingreso)
+					->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
+				if(!$response instanceof PasoUsuario) {
+
+					$response = new PasoUsuario();
+					$response->codigo_institucion = $step->codigo_institucion;
+					$response->codigo_paso_ingreso = $step->codigo_paso_ingreso;
+					$response->codigo_usuario = Auth::user()->codigo_usuario;
+					$response->fecha_paso_usuario = date('Y-m-d H:i:s');
+					$response->hora_paso_usuario = date('H:i:s');
+					$response->save();
+				}
+			}
 		}
    	}
 
@@ -240,44 +314,51 @@ class Encuesta extends Model {
 	{	
 		$response = new \stdClass();
 		$response->success = false;
-		// Survey register platform terpel
-		// $survey = $this->codigo_encuesta
-		// var_dump($this->codigo_encuesta);
-		if($this->codigo_encuesta == '31') {
-		// 	var_dump('Ingreso');
-		// }
-		// die();
-		// if($this->getCodigoEncuesta() == '3asdasd3') {
-			// valid survey 
 
-			// prepare data user
-			$data = [];
-			$data['correo_electronico'] =  isset($request['pregunta_576']) ? $request['pregunta_576'] :'';
-			$data['nombre_usuario'] =  isset($request['pregunta_578']) ? $request['pregunta_578'] :'';
-			$data['primer_apellido_persona'] =  isset($request['pregunta_580']) ? $request['pregunta_580'] :'';
-			$data['segundo_apellido_persona'] =  isset($request['pregunta_581']) ? $request['pregunta_581'] :'';
-			$data['password'] =  isset($request['pregunta_577']) ? $request['pregunta_577'] :'';
-			
-			$user = Usuario::getUserMail($data['correo_electronico']);
-			if($user instanceof Usuario) {
+		if(in_array($this->codigo_encuesta, [Terpel::$register])) {
+			// Terpel registro
+			$response->data = Terpel::register($this, $request);
+			if(!$response->data instanceof Usuario){
+				return $response;
+			}
+		
+		}elseif(in_array($this->codigo_encuesta, [Terpel::$project])) {
+			// Terpel crear proyecto
+			$result = Terpel::project($this, $request);
+			if(!$result instanceof Usuario){
+				$response->data = $result;
+				return $response;
+			}
 
-				$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $user->codigo_usuario)->first();
-				if($userSurvey instanceof UsuarioEncuesta) {
-					$response->data = "Ya se encuentra registrado un docente líder con este correo electrónico.";
+			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);				
+
+		}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
+			if($this->codigo_encuesta == Terpel::$haz) {
+				$result = Terpel::haz($this, $request);
+				if(!$result->success) {
+					$response->data = $result->data;
 					return $response;
 				}
-			}else{
-
-				$user = Usuario::store($data);
-				if(RegistroSesion::getConfirmEmail()) {
-					Usuario::sendConfirmacionEmail($user);
-				}	
-				UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 			}
-					
-			$response->data = $user;
-		}
 
+			// Terpel siente, imagina, haz, comparte
+			$result = Terpel::entity();
+			if(!$result instanceof Usuario){
+				return $response;
+			}
+			
+			// If firts instert show message, else redirect 
+			if($this->codigo_encuesta == Terpel::$comparte) {
+				$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $result->codigo_usuario)->first();
+				if($userSurvey instanceof UsuarioEncuesta) {
+					$response->message = '';
+				}
+			}
+
+			$response->data = $result;
+			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);	
+		}
+	
 		$response->success = true;
 		return $response;
    	}
@@ -285,6 +366,12 @@ class Encuesta extends Model {
    	/**
 	 * Defining Relations
 	*/
+
+	public function usuario_encuesta()
+    {
+        return $this->hasOne('App\UsuarioEncuesta','codigo_usuario','codigo_usuario');
+    }
+
     public function questions()
     {
         return $this->hasMany('App\PreguntaEncuesta','codigo_encuesta','codigo_encuesta');

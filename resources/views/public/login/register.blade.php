@@ -11,7 +11,7 @@
 			</div>
 
 			<div id="register-content" class="inner-signin panel-info">
-				
+
 				@if($institution->tipo_registro_institucion == App\Institucion::getTypeRegister('html'))
 					{{-- Html redirect external forms --}}
 					<div class="register-apply-inner">
@@ -29,44 +29,46 @@
 							</div>
 						</div>
 					</div>
-				
+
 				@elseif($institution->tipo_registro_institucion == App\Institucion::getTypeRegister('survey'))
 					{{-- Internal custom form --}}
 					<section id="survey-content" class="survey-content">
 						@include('public.surveytemplates')
 					</section>
-				
-				@else
-					
-					{{-- Default register form --}}
-					<div class="row">
-						<div class="mobile-12 tablet-11 tablet-centered columns">
-							<div class="content-social-register text-center">
-								<label class="label title text-center text-md lighter-text">Regístrate a través de:</label>
 
-								<ul class="social-login mobile-block-grid-1 tablet-block-grid-3 list-register-social text-center">
-									<li>
-										<a href="auth/facebook" class="login_facebook button small expand social-btn-facebook btn-lowerc radius btn-shadow btn-bold social-btn-register text-left">
-											Facebook
-											<i class="right mdi mdi-facebook icon-btn"></i>
-										</a>
-									</li>
-									<li>
-										<a href="auth/linkedin" class="login_linkedin button small expand social-btn-linkedin btn-lowerc radius btn-shadow btn-bold social-btn-register text-left">
-											Linkedin
-											<i class="right mdi mdi-linkedin-box icon-btn"></i>
-										</a>
-									</li>
-									<li>
-										<a href="{{ URL::route('auth.twitter') }}" class="login_twitter button small expand btn-lowerc radius btn-shadow btn-bold social-btn-twitter social-btn-register text-left">
-											Twitter
-											<i class="right mdi mdi-twitter icon-btn"></i>
-										</a>
-									</li>
-								</ul>
+				@else
+
+					{{-- Default register form --}}
+					@if(App\RegistroSesion::getLoginSocial())
+						<div class="row">
+							<div class="mobile-12 tablet-11 tablet-centered columns">
+								<div class="content-social-register text-center">
+									<label class="label title text-center text-md lighter-text">Regístrate a través de:</label>
+
+									<ul class="social-login mobile-block-grid-1 tablet-block-grid-3 list-register-social text-center">
+										<li>
+											<a href="auth/facebook" class="login_facebook button small expand social-btn-facebook btn-lowerc radius btn-shadow btn-bold social-btn-register text-left">
+												Facebook
+												<i class="right mdi mdi-facebook icon-btn"></i>
+											</a>
+										</li>
+										<li>
+											<a href="auth/linkedin" class="login_linkedin button small expand social-btn-linkedin btn-lowerc radius btn-shadow btn-bold social-btn-register text-left">
+												Linkedin
+												<i class="right mdi mdi-linkedin-box icon-btn"></i>
+											</a>
+										</li>
+										<li>
+											<a href="{{ URL::route('auth.twitter') }}" class="login_twitter button small expand btn-lowerc radius btn-shadow btn-bold social-btn-twitter social-btn-register text-left">
+												Twitter
+												<i class="right mdi mdi-twitter icon-btn"></i>
+											</a>
+										</li>
+									</ul>
+								</div>
 							</div>
 						</div>
-					</div>
+					@endif
 
 					<div class="row">
 						<div class="small-12 tablet-11 tablet-centered columns">
@@ -87,7 +89,7 @@
 
 							<div class="content-register-inner">
 								<div class="text-center">
-									<label class="label title text-center text-md lighter-text">O crea una cuenta completando los siguientes campos:</label>
+									<label class="label title text-center text-md lighter-text"> Crea una cuenta completando los siguientes campos:</label>
 								</div>
 
 								{!! Form::open(array('route' => 'usuario.store', 'id' => 'form-new-account', 'data-abide' => '')) !!}
@@ -118,7 +120,7 @@
 												'pattern' => 'alpha_num_dash',
 												'placeholder' => 'Contraseña'
 											]) !!}
-											<small class="error">La clave solo acepta caracteres alfanuméricos sin asentos, ni caracteres extraños.</small>
+											<small class="error">La clave solo acepta caracteres alfanuméricos sin acentos, ni caracteres extraños.</small>
 										</div>
 										<div class="small-4 columns">
 											{!! Form::password('password_confirmation', [
@@ -167,11 +169,11 @@
 											<label class="label single">Género</label>
 											<ul class="list-circles-entrepreneurship">
 												<li>
-													<input type="radio" name="genero_persona" id="genero_male" value="1" class="check-filter filter-radio" required>
+													<input type="radio" name="genero_persona" id="genero_male" value="1" class="check-filter md-radio" required>
 													<label for="genero_male">Hombre</label>
 												</li>
 												<li>
-													<input type="radio" name="genero_persona" id="genero_female" value="2" class="check-filter filter-radio" required>
+													<input type="radio" name="genero_persona" id="genero_female" value="2" class="check-filter md-radio" required>
 													<label for="genero_female">Mujer</label>
 												</li>
 											</ul>

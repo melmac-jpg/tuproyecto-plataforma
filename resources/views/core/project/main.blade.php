@@ -16,7 +16,7 @@
 						<li>
 							<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
 							<label for="type-owner">
-								Mis emprendimientos
+								{{ transtp('myprojects') }} 
 								<i class="right mdi mdi-clipboard-text mdi-18"></i>
 							</label>
 						</li>
@@ -170,7 +170,7 @@
 			<div id="drop-edit-form" data-dropdown-content class="md-dropdown drop-editing content medium" aria-hidden="true">
 				{{-- Render profile edit form --}}
 			</div>
-			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown drop-editing content medium" aria-hidden="true">
+			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content medium" aria-hidden="true">
 				{{-- Render profile edit form --}}
 			</div>
 			<div id="drop-edit-form-lg" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
@@ -211,7 +211,7 @@
 													{{-- Render info tags --}}
 												</div>
 
-												<div id="project-like-container">
+												<div id="project-like-container clearfix">
 													<ul class="left social-box-icons project-top-info-item">
 														<li>
 															<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
@@ -259,7 +259,10 @@
 									<a href="#project-program" title="Convocatorias" class="get-program-project" aria-controls="project-program">Convocatorias</a>
 								</li>-->
 								<li class="tab-title  <%- tab=='documentos' ? 'active' : '' %> ">
-									<a href="#project-document" title="	Documentos" class="get-documents-project">Documentos</a>
+									<a href="#project-document" title="Documentos" class="get-documents-project">Documentos</a>
+								</li>
+								<li class="tab-title  <%- tab=='encuestas' ? 'active' : '' %> ">
+									<a href="#project-survey" title="Encuestas" class="get-surveys-project">{{ transtp('surveys') }}</a>
 								</li>
 							</ul>
 						</div>
@@ -349,15 +352,20 @@
 										<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 											<div id="project-sponsor-container" class="editable-item">
 												<h5 class="title-panel text-left">
-													<i class="mdi mdi-auto-fix"></i> <span class="field-text">Aliados</span>
+													<span class="field-text">
+														<span class="icon-circle xsmall secondary icon-16 icon-title"><i class="mdi mdi-auto-fix"></i></span>
+														Aliados
+													</span>
 													<button class="edit-field-button right edit-field" data-edit-template="sponsors"><i class="mdi mdi-pencil"></i></button>
 												</h5>
 												<div class="field-editing content-form-editing">
 													{{-- Render template edit form--}}
 												</div>
-												<ul class="list-sponsor-project tablet-block-grid-4">
-													{{-- Render views item of sponsor --}}
-												</ul>
+												<div class="content-sponsor-list">
+													<ul class="list-sponsor-project list-data-editing mobile-block-grid-2 tablet-block-grid-4">
+														{{-- Render views item of sponsor --}}
+													</ul>
+												</div>
 											</div>
 										</div>
 									</div>
@@ -368,7 +376,10 @@
 										<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 											<div id="project-members-container" class="editable-item">
 												<h5 class="title-panel text-left">
-													<i class="mdi mdi-lightbulb"></i> <span class="field-text">Miembros</span>
+													<span class="field-text">
+														<span class="icon-circle xsmall secondary icon-16 icon-title"><i class="mdi mdi-lightbulb"></i></span>
+														Miembros
+													</span>
 													<button class="edit-field-button right edit-field" data-edit-template="members"><i class="mdi mdi-pencil"></i></button>
 												</h5>
 												<div class="field-editing content-form-editing">
@@ -443,7 +454,7 @@
 								</div>
 							</div>
 
-							{{-- Content project program --}}
+							{{-- Content project documen --}}
 							<div class="content <%- tab=='documentos' ? 'active' : '' %>" id="project-document">
 								<div class="row">
 									<div class="small-12 columns">
@@ -460,132 +471,27 @@
 									</div>
 								</div>
 							</div>
+
+							{{-- Content project survey --}}
+							<div class="content <%- tab=='encuestas' ? 'active' : '' %>" id="project-survey">
+								<div class="row">
+									<div class="small-12 columns">
+										<div id="content-survey-list" class="content-browse-list content-data-list h-hollow-top">
+											@include('public.noresults')
+											<ul id='project-survey-list' class="tablet-block-grid-3 medium-block-grid-3 browse-list-mask">
+												<!-- Render survey list -->
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+
 						</div>
 					</div>
 				</div>
 			</div>
 		</div>
 
-	</script>
-
-	{{-- Image main Project template --}}
-	<script type="text/template" id="main-image-project-tpl">
-		<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
-		<% if(owner){ %>
-			<button id="change-image-project" class="edit-photo change-photo small">
-				<div class="edit-photo-content">
-					<i class="mdi mdi-camera mdi-24 vcenter"></i>
-					<span>Añadir una Imagen</span>
-					<span class="editing-photo-message">Cambiar Imagen</span>
-				</div>
-			</button>
-		<% } %>
-	</script>
-
-	{{-- Info Basic Project template --}}
-	<script type="text/template" id="info-basic-project-tpl">
-		<h3 class="title-detail-product-main lighter-text dark-text clean-top edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="name-project">
-			<span class="field-text"><%- nombre_usuario %></span>
-			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-		</h3>
-	</script>
-
-	{{-- Info summary project template --}}
-	<script type="text/template" id="info-summary-project-tpl">
-		<div class="content-summary-project field-for-edit edit-field clearfix" data-edit-template="summary">
-			<p class="text-summary-project block-text-medium clean-bottom project-top-info-item"><%- biografia_usuario %><%= !biografia_usuario.length ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %>
-			</p>
-			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-		</div>
-		<div class="field-editing">
-			{{-- Render template edit form--}}
-		</div>
-	</script>
-
-	{{-- Info Location Project template --}}
-	<script type="text/template" id="info-location-project-tpl">
-		<div class="edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
-			<span class="edit-field project-top-info-item text-lg">
-				<span id="project-category-edit" class="gray-light-text field-text"><em><%- nombre_categoria_proyecto %></em><%= !nombre_categoria_proyecto.length ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
-				<span class="slah-separator">&frasl;</span>
-				<span class="gray-light-text field-text">
-					<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
-						<i class="mdi mdi-map-marker-radius mdi-21 vcenter"></i>
-						<%- nombre_ciudad %>, <%- nombre_pais %>
-					<% }else { %>
-						<span class="edit-no-result text-dmd">Ciudad, País</span>
-					<% } %>
-				</span>
-			</span>
-			<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
-		</div>
-	</script>
-
-	{{-- Info Tags Project template--}}
-	<script type="text/template" id="info-tag-project-tpl">
-		<div class="edit-field" data-edit-template="tags">
-			<% if(tags.length) { %>
-				<ul class="tags-icon-list field-text project-top-info-item">
-					<% _.each(tags.split(','), function (tag) { %>
-						<li><span class="tag-item"><%- tag %></span></li>
-					<% }) %>
-				</ul>
-			<% }else { %>
-				<span class="edit-no-result project-top-info-item text-dmd">Selecciona los tags</span>
-			<% } %>
-			<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
-		</div>
-		<div class="field-editing content-form-editing">
-			{{-- Render template edit form --}}
-		</div>
-	</script>
-
-	{{-- Info Video Project template--}}
-	<script type="text/template" id="info-video-project-tpl">
-		<div class="video-content-preview wrapper-video-edit flex-video widescreen vimeo">
-			<i class="icon icon-cam-video icon-placeholder"></i>
-			<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
-
-			<% if(owner){ %>
-				<button class="edit-video change-video small edit-field" data-dropdown="drop-edit-form-lg" aria-controls="drop-edit-form-lg" aria-expanded="false" data-options="align:right;" data-edit-template="video-project">
-					<div class="edit-video-content">
-						<i class="icon icon-cam-video icon-24 vcenter"></i>
-						<span>Añadir un vídeo</span>
-						<span class="editing-video-message">Cambiar vídeo</span>
-					</div>
-				</button>
-			<% } %>
-		</div>
-	</script>
-
-	{{-- Info Socials Project template--}}
-	<script type="text/template" id="info-socials-project-tpl">
-		<ul class="socials-project-share">
-			<li>
-				<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter mdi-24 <%- twitter_usuario ? 'twitter' : '' %>"></i></a>
-			</li>
-			<li>
-				<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-24 <%- facebook_usuario ? 'facebook' : '' %>"></i></a>
-			</li>
-			<li>
-				<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-24 <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>
-			</li>
-		</ul>
-		<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
-	</script>
-
-	<script type="text/template" id="info-description-project-tpl">
-
-		<h5 class="title-panel text-left">
-			<span class="field-text">Descripción general</span>
-			<button class="right edit-field-button edit-field" data-edit-template="description"><i class="mdi mdi-pencil"></i></button>
-		</h5>
-		<div class="content-description-project field-for-edit edit-field clearfix" data-edit-template="description">
-			<div class="prepared-to-edit text-md"><%= window.Misc.stripTags(descripcion_entidad) ? descripcion_entidad : '' %><%= !window.Misc.stripTags(descripcion_entidad) ? '<span class="edit-no-result text-dmd">Agrega una descripción...</span>' : '' %></div>
-		</div>
-		<div class="field-editing">
-			{{-- Render template edit form--}}
-		</div>
 	</script>
 
 	{{-- item Product list --}}
@@ -675,6 +581,24 @@
 						</div>
 					</div>
 				</div>
+			</div>
+		</div>
+	</script>
+
+	{{-- item Survey list --}}
+	<script type="text/template" id="project-survey-item-list-tpl">
+		<div class="item-wrap-list">
+			<div class="top-item-mask no-border">
+				<a href="#" class="item-thumb">
+					<img src="<%= imagen_encuesta %>" alt="<%= nombre_encuesta %>">
+				</a>
+			</div>
+			<div class="content-item-mask text-left">
+				<h5 class="title-item-list">
+					<a href="" title="<%- nombre_encuesta %>" class="item-thumb">
+					<%- nombre_encuesta %>
+				</a>
+				</h5>
 			</div>
 		</div>
 	</script>

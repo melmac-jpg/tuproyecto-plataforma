@@ -7,7 +7,7 @@
 					<div class="row">
 						<div class="small-12 columns">
 							<div class="panel-content with-title content-detail-survey">
-								<h4 class="title-panel white-text bold-header">
+								<h4 class="title-panel white-text bold-header" style="<%- color_encuesta ? 'color:'+ color_encuesta +';' : '' %><%- color_fondo_encuesta ? 'background-color:'+ color_fondo_encuesta +';' : '' %>">
 									<i class="mdi mdi-pencil-box-outline mdi-36 vcenter icon-title"></i>
 									<%- nombre_encuesta %>
 								</h4>
@@ -25,13 +25,99 @@
 									</div>
 									<div class="small-12 tablet-2 columns text-right">
 										{{-- <button type="button" class="page-next-survey button expand xmedium sky-blue btn-shadow radius">Siguiente</button> --}}
-										<input class="page-next-survey button expand xmedium sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" value="Siguiente">
+										<button class="page-next-survey button expand xmedium sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" >Siguiente</button>
 									</div>
 								</div>
 							</div>
 						</div>
 					</div>
 				{!! Form::close() !!}
+			</div>
+		</div>
+	</div>
+
+	{{-- image upload modal survey --}}
+	<div id="modal-image-survey" class="reveal-modal-main xmedium clearfix" data-reveal >
+		{{-- Title modal --}}
+		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-survey-image-crop'))  !!}
+			<div class="title-modal-top">
+				<h3 class="inner-title-modal text-center">Agrega una imagen</h3>
+			</div>
+			{{-- Content modal --}}
+			<div class="content-modal">
+				<div class="row">
+					<div class="tablet-6 columns">
+						<label class="label-terms">Ajustar imagen</label>
+						<div id="uploader-image-survey" class="uploader-survey uploader-image"></div>
+					</div>
+					<div class="tablet-6 columns">
+						<label class="label-terms">Vista previa</label>
+						<span class="text-xmd light-text">Tamaño real de la imagen <span class="image-size-real">(770px Por 460px)</span></span>
+					</div>
+				</div>
+				<div class="row">
+					<div class="tablet-6 columns">
+						<div id="image-crop-survey" class="crop-survey-img">
+							<img id="image-survey-tocrop" src="" class="image-to-crop" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';" />
+						</div>
+
+						<input type="hidden" id="crop_type" name="crop_type" />
+						<input type="hidden" id="file_name" name="file_name" />
+						<input type="hidden" id="file_type" name="file_type" />
+						<input type="hidden" class="crop-x" name="x" />
+						<input type="hidden" class="crop-y" name="y" />
+						<input type="hidden" class="crop-w" name="w" />
+						<input type="hidden" class="crop-h" name="h" />
+					</div>
+					<div class="tablet-6 columns">
+						<div id="preview-survey-question" class="crop-preview-img">
+							<img id="survey-preview-tocrop" src="" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';" />
+						</div>
+					</div>
+				</div>
+			</div>
+			{{-- Footer modal --}}
+			<div class="footer-modal">
+				<div class="row">
+					<div class="tablet-3 tablet-offset-6 columns end">
+						<a href="#" class="close-reveal-modal button small expand white btn-shadow radius">Cancelar</a>
+					</div>
+					<div class="tablet-3 columns">
+						<button type="submit" class="button small sky-blue expand btn-shadow radius">Confirmar</button>
+					</div>
+				</div>
+			</div>
+		{!! Form::close() !!}
+		<a class="close content-close close-reveal-modal">&#215;</a>
+	</div>
+</script>
+{{-- template review survey --}}
+<script type="text/template" id="survey-review-tpl">
+	<div class="row">
+		<div class="small-12 columns">
+			<div id="content-review-survey">
+				<div class="panel-content with-title content-review-survey">
+					<h4 class="title-panel white-text bold-header" style="<%- color_encuesta ? 'color:'+ color_encuesta +';' : '' %><%- color_fondo_encuesta ? 'background-color:'+ color_fondo_encuesta +';' : '' %>">
+						<i class="mdi mdi-pencil-box-outline mdi-36 vcenter icon-title"></i>
+						<%- nombre_encuesta %>
+					</h4>
+					<% if(descripcion_encuesta) { %>
+						<p class="gray-dark-text description-survey"><%- descripcion_encuesta %></p>
+					<% } %>
+				</div>
+				<div id="content-asked-questions" class="content-panels">
+					{{-- render question item --}}
+				</div>
+				<div class="buttons-action-survey hidesoft">
+					<div class="row">
+						<div class="small-12 tablet-2 tablet-offset-8 columns text-right">
+							<button type="button" class="page-prev-survey button expand xmedium white-skyblue btn-shadow radius">Anterior</button>
+						</div>
+						<div class="small-12 tablet-2 columns text-right">
+							<button type="button" class="page-next-survey button expand xmedium sky-blue btn-shadow radius" area-text="<%- 'Cerrar' %>">Siguiente</button>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -46,107 +132,211 @@
 		</div>
 	</div>
 </script>
+{{-- success message --}}
+<script type="text/template" id="survey-alert-box-tpl">
+	<div class="row">
+		<div class="small-12 columns">
+			<div class="panel">
+				<%= message %>
+			</div>
+		</div>
+	</div>
+</script>
 
 {{-- open question survey --}}
 <script type="text/template" id="survey-open-question-tpl">
+	<% if(!opcional_pregunta_encuesta && tipo_campo_pregunta != window._tp.typeQuestionField['agree_terms'] && !review) { %>
+		<em class="required-msg thin-text gray-light-text text-xmd"><span class="alert-text">*</span> Pregunta obligatoria</em>
+	<% } %>
 	<div class="title-question-survey">
 		<span class="pos-question-survey"><%- numero_pregunta_encuesta ? numero_pregunta_encuesta +'.' : '' %></span>
 		<%= texto_pregunta_encuesta %>
 	</div>
-	<div class="row">
-		<div class="small-12 columns">
-			<% if( !tipo_campo_pregunta || !_.contains(['longText','cities','pass_confirm','agree_terms'], _.findKey(window._tp.typeQuestionField, function(type){return type == tipo_campo_pregunta;})) ) { %>
-
-				<div class="row">
-					<div class="tablet-6 medium-5 columns end">
-						<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %><%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? 'maxLength' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? 'data-maxlen=200' : '' %> pattern="<%- _.findKey(window._tp.typeQuestionField, function (validate) { return validate == tipo_campo_pregunta; }) || '' %>" class="<%- tipo_campo_pregunta == window._tp.typeQuestionField['number'] ? 'spinner-quantity' : '' %>" >
-					</div>
+	{{-- review answer --}}
+	<% if(review) { %>
+		<% if(!_.isNull(respuesta) && !_.isUndefined(respuesta)) { %>
+			<div class="row">
+				<div class="small-12 columns">
+					<p class="text-md"><%- respuesta %></p>
 				</div>
+			</div>
+		<% } %>
+	<% }else { %>
+		<div class="row">
+			<div class="small-12 columns">
+				<% if( !tipo_campo_pregunta || !_.contains(['longText','cities','pass_confirm','agree_terms'], _.findKey(window._tp.typeQuestionField, function(type){return type == tipo_campo_pregunta;})) ) { %>
 
-			<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['longText']) { %>
-
-				<textarea name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="maxWords<%- pregunta_padre ? ' requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> data-maxlen="200"><%- respuesta %></textarea>
-
-			<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['cities']) { %>
-
-				<div class="row">
-					<div class="tablet-6 medium-5 columns end">
-						<select name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" class="chosen-select" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-placeholder="Seleccione una ubicación" placeholder="Seleccione una ubicación">
-							<option value=""></option>
-							@foreach( App\Ciudad::getCities() as $city)
-								<option value="{{ $city->key }}" <%- respuesta == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
-							@endforeach
-						</select>
-					</div>
-				</div>
-
-			<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['pass_confirm']) { %>
-
-				<div class="row">
-					<div class="small-12 tablet-5 medium-4 columns">
-						<input type="password" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="" placeholder="clave" <%- !opcional_pregunta_encuesta ? 'required' : '' %> pattern="alpha_num_dash" >
-						<small class="error">La clave solo acepta caracteres alfanuméricos sin asentos, ni caracteres extraños.</small>
-					</div>
-					<div class="small-12 tablet-5 medium-4 columns end">
-						<input type="password" value="" placeholder="confirma la clave" data-equalto="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" <%- !opcional_pregunta_encuesta ? 'required' : '' %> pattern="alpha_num_dash" >
-						<small class="error">Las claves no coinciden</small>
-					</div>
-				</div>
-
-			<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['agree_terms']) { %>
-
-				<div class="row">
-					<div class="small-12 columns">
-						<div id="terms-content" class="terms-content text-center">
-							<input type="checkbox" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="yes" <%- !opcional_pregunta_encuesta ? 'required' : '' %> >
-							<label for="" class="label-terms dark-text">
-								Acepto los {!! link_to_route('terminos', 'Términos de Uso', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} y
-								{!! link_to_route('privacidad', 'Políticas de Privacidad', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} de
-								<span class="bold-text dark-text">{{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.</span>
-							</label>
-							<small class="error">Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.</small>
+					<div class="row">
+						<div class="tablet-6 medium-5 columns end">
+							<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %><%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? 'maxLength' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? 'data-maxlen=200' : '' %> pattern="<%- _.findKey(window._tp.typeQuestionField, function (validate) { return validate == tipo_campo_pregunta; }) || '' %>" class="<%- tipo_campo_pregunta == window._tp.typeQuestionField['number'] ? 'spinner-quantity' : '' %>" >
 						</div>
 					</div>
-				</div>
-			<% } %>
+
+				<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['longText']) { %>
+
+					<textarea name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="maxWords<%- pregunta_padre ? ' requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> data-maxlen="200"><%- respuesta %></textarea>
+
+				<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['cities']) { %>
+
+					<div class="row">
+						<div class="tablet-6 medium-5 columns end">
+							<select name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" class="chosen-select" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-placeholder="Seleccione una ubicación" placeholder="Seleccione una ubicación">
+								<option value=""></option>
+								@foreach( App\Ciudad::getCities() as $city)
+									<option value="{{ $city->key }}" <%- respuesta == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
+								@endforeach
+							</select>
+						</div>
+					</div>
+
+				<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['pass_confirm']) { %>
+
+					<div class="row">
+						<div class="small-12 tablet-5 medium-4 columns">
+							<input type="password" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="" placeholder="clave" <%- !opcional_pregunta_encuesta ? 'required' : '' %> pattern="alpha_num_dash" >
+							<small class="error">La clave solo acepta caracteres alfanuméricos sin acentos, ni caracteres extraños.</small>
+						</div>
+						<div class="small-12 tablet-5 medium-4 columns end">
+							<input type="password" value="" placeholder="confirma la clave" data-equalto="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" <%- !opcional_pregunta_encuesta ? 'required' : '' %> pattern="alpha_num_dash" >
+							<small class="error">Las claves no coinciden</small>
+						</div>
+					</div>
+
+				<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['agree_terms']) { %>
+
+					<div class="row">
+						<div class="small-12 columns">
+							<div id="terms-content" class="terms-content text-center">
+								<input type="checkbox" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="yes" <%- !opcional_pregunta_encuesta ? 'required' : '' %> >
+								<label for="" class="label-terms dark-text">
+									Acepto los {!! link_to_route('terminos', 'Términos de Uso', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} y
+									{!! link_to_route('privacidad', 'Políticas de Privacidad', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} de
+									<span class="bold-text dark-text">{{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.</span>
+								</label>
+								<small class="error">Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.</small>
+							</div>
+						</div>
+					</div>
+				<% } %>
+			</div>
 		</div>
-	</div>
+	<% } %>
 </script>
 {{-- single answer survey --}}
 <script type="text/template" id="survey-single-answer-tpl">
+	<% if(!opcional_pregunta_encuesta && !review) { %>
+		<em class="required-msg thin-text gray-light-text text-xmd"><span class="alert-text">*</span> Pregunta obligatoria</em>
+	<% } %>
 	<div class="title-question-survey">
 		<span class="pos-question-survey"><%- numero_pregunta_encuesta ? numero_pregunta_encuesta +'.' : '' %></span>
 		<%= texto_pregunta_encuesta %>
 	</div>
-	<div class="row">
-		<div class="small-12 columns">
-			<ul class="list-checked-survey no-bullet">
-				<% _.each(opciones, function(option) { %>
-					<li>
-						<input type="radio" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- respuesta == option.codigo_opcion_encuesta ? 'checked' : '' %> class="filter-radio option-check-survey" >
-						<label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>"><%- option.texto_opcion_encuesta %></label>
-					</li>
-				<% }) %>
-			</ul>
+	{{-- review answer --}}
+	<% if(review) { %>
+		<% if(!_.isNull(respuesta) && !_.isUndefined(respuesta)) { %>
+			<div class="row">
+				<div class="small-12 columns">
+					<ul class="disc">
+						<% _.chain(opciones).filter(function(option) { return respuesta == option.codigo_opcion_encuesta; }).each(function (option) { %>
+							<li><span class="text-md"><%- option.texto_opcion_encuesta %></span></li>
+						<% }) %>
+					</ul>
+				</div>
+			</div>
+		<% } %>
+	<% }else { %>
+		<div class="row">
+			<div class="small-12 columns">
+				<ul class="list-checked-survey no-bullet">
+					<% _.each(opciones, function(option) { %>
+						<li>
+							<input type="radio" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- respuesta == option.codigo_opcion_encuesta ? 'checked' : '' %> class="md-radio option-check-survey" >
+							<label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>"><%- option.texto_opcion_encuesta %></label>
+						</li>
+					<% }) %>
+				</ul>
+			</div>
 		</div>
-	</div>
+	<% } %>
 </script>
 {{-- multiple answer survey --}}
 <script type="text/template" id="surver-multiple-answer-tpl">
+	<% if(!opcional_pregunta_encuesta && !review) { %>
+		<em class="required-msg thin-text gray-light-text text-xmd"><span class="alert-text">*</span> Pregunta obligatoria</em>
+	<% } %>
 	<div class="title-question-survey">
 		<span class="pos-question-survey"><%- numero_pregunta_encuesta ? numero_pregunta_encuesta +'.' : '' %></span>
 		<%= texto_pregunta_encuesta %>
 	</div>
-	<div class="row">
-		<div class="small-12 columns">
-			<ul class="list-checked-survey no-bullet">
-				<% _.each(opciones, function(option) { %>
-					<li>
-						<input type="checkbox" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" data-abide-validator="<%- !opcional_pregunta_encuesta ? 'onChecked' : '' %><%- pregunta_padre ? ' requiredOf' : '' %>" data-relchecks="pregunta_<%- codigo_pregunta_encuesta %>_opcion" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- _.isArray(respuesta) ? (_.contains(respuesta, option.codigo_opcion_encuesta) ? 'checked' : '') : (respuesta == option.codigo_opcion_encuesta ? 'checked' : '') %> class="filter-check option-check-survey" >
-						<label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>"><%- option.texto_opcion_encuesta %></label>
-					</li>
-				<% }) %>
-			</ul>
+	{{-- review answer --}}
+	<% if(review) { %>
+		<% if(!_.isNull(respuesta) && !_.isUndefined(respuesta)) { %>
+			<div class="row">
+				<div class="small-12 columns">
+					<ul class="disc">
+						<% _.chain(opciones).filter(function(option) { return _.isArray(respuesta) ? _.contains(respuesta, option.codigo_opcion_encuesta) : (respuesta == option.codigo_opcion_encuesta); }).each(function (option) { %>
+							<li><span class="text-md"><%- option.texto_opcion_encuesta %></span></li>
+						<% }) %>
+					</ul>
+				</div>
+			</div>
+		<% } %>
+	<% }else { %>
+		<div class="row">
+			<div class="small-12 columns">
+				<ul class="list-checked-survey no-bullet">
+					<% _.each(opciones, function (option) { %>
+						<li>
+							<input type="checkbox" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" data-abide-validator="<%- !opcional_pregunta_encuesta ? 'onChecked' : '' %><%- pregunta_padre ? ' requiredOf' : '' %>" data-relchecks="pregunta_<%- codigo_pregunta_encuesta %>_opcion" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- _.isArray(respuesta) ? (_.contains(respuesta, option.codigo_opcion_encuesta) ? 'checked' : '') : (respuesta == option.codigo_opcion_encuesta ? 'checked' : '') %> class="md-check option-check-survey" >
+							<label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>"><%- option.texto_opcion_encuesta %></label>
+						</li>
+					<% }) %>
+				</ul>
+			</div>
 		</div>
+	<% } %>
+</script>
+{{-- uploader answer survey --}}
+<script type="text/template" id="survey-upload-answer-tpl">
+	<% if(!opcional_pregunta_encuesta && !review ) { %>
+		<em class="required-msg thin-text gray-light-text text-xmd"><span class="alert-text">*</span> Pregunta obligatoria</em>
+	<% } %>
+	<div class="title-question-survey">
+		<span class="pos-question-survey"><%- numero_pregunta_encuesta ? numero_pregunta_encuesta +'.' : '' %></span>
+		<%= texto_pregunta_encuesta %>
+		<% if(tipo_campo_pregunta == window._tp.typeQuestionField['image'] && !review) { %>
+			<a href="#" title="Cargar imagen" class="upload-image-survey-question text-md sky-blue-text">Cargar Imagen</a>
+		<% } %>
 	</div>
+	{{-- review answer --}}
+	<% if(review) { %>
+		<% if(!_.isNull(respuesta) && !_.isUndefined(respuesta)) { %>
+			<div class="row">
+				<div class="tablet-6 medium-5 columns end">
+					<img id="image-thumb-<%- codigo_pregunta_encuesta %>" src="<%- respuesta %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';" >
+				</div>
+			</div>
+		<% } %>
+	<% } else if(tipo_campo_pregunta == window._tp.typeQuestionField['image']) { %>
+		<div class="row">
+			<div class="small-12 columns">
+				<div class="row">
+					<div class="tablet-6 medium-5 columns end">
+						<div class="wrapper-image-survey wrapper-image-edit image-area-drop">
+							<img id="image-thumb-<%- codigo_pregunta_encuesta %>" src="<%- respuesta %>" class="thumbnail-image-survey item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';" >
+							<button class="upload-image-survey-question edit-photo <%- window.Misc.isUrl(respuesta) ? 'change-photo' : '' %> small">
+								<div class="edit-photo-content">
+									<i class="mdi mdi-camera mdi-24 vcenter"></i>
+									<span>Añadir una Imagen</span>
+									<span class="editing-photo-message">Cambiar Imagen</span>
+								</div>
+							</button>
+						</div>
+						<input type="hidden" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" <%- !opcional_pregunta_encuesta ? 'required' : '' %> >
+						<small class="error">Carga una imagen</small>
+					</div>
+				</div>
+			</div>
+		</div>
+	<% } %>
 </script>

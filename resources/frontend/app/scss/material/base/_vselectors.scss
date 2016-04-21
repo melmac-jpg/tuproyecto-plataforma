@@ -81,6 +81,46 @@
 	}
 }
 
+%color-alert {
+	color: #{$alert-color} !important;
+	* {
+		color: #{$alert-color};
+	}
+}
+%bgcolor-alert {
+	background-color: #{$alert-color} !important;
+}
+
+%color-success {
+	color: #{$success-color} !important;
+	* {
+		color: #{$success-color};
+	}
+}
+%bgcolor-success {
+	background-color: #{$success-color} !important;
+}
+
+%color-warning {
+	color: #{$warning-color} !important;
+	* {
+		color: #{$warning-color};
+	}
+}
+%bgcolor-warning {
+	background-color: #{$warning-color} !important;
+}
+
+%color-info {
+	color: #{$info-color} !important;
+	* {
+		color: #{$info-color};
+	}
+}
+%bgcolor-info {
+	background-color: #{$info-color} !important;
+}
+
 %color-sky-blue {
 	color: #{$sky-blue} !important;
 	* {

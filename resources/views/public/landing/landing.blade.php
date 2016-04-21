@@ -10,7 +10,7 @@
 			<a href="#" class="close">&times;</a>
 		</div>
 
-		<header class="header" id="header-land">
+		<header id="header-land" class="header">
 
 			<div class="fixed contain-to-grid contain-top-bar">
 				<nav class="top-bar" data-topbar role="navigation" data-options="sticky_on: small">
@@ -125,7 +125,8 @@
 				@endforeach
 			@endif
 
-			<!-- <section id="ecopetrol-institution-description">
+
+			{{-- <section id="ecopetrol-institution-description">
 				<div class="row">
 					<div class="small-12 columns">
 						<div class="panel-content radius text-left description-text-box">
@@ -135,8 +136,7 @@
 				</div>
 			</section>
 
-
-			<section id="ecopetrol-intro-section" class="block-vpadding-bottom">
+			<section id="ecopetrol-intro-section" class="block-vpadding-both">
 				<div class="row">
 					<div class="small-12 columns">
 
@@ -215,11 +215,7 @@
 						</div>
 					</div>
 				</div>
-
-			</section> -->
-
-
-
+			</section> --}}
 		</div>
 
 		{{-- Footer --}}

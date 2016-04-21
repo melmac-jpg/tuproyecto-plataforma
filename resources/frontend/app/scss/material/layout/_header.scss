@@ -98,6 +98,8 @@
 
 		.top-bar-section {
 			li:not(.has-form) {
+				padding: 0;
+
 				a:not(.button) {
 					height: $topbar-height;
 				}

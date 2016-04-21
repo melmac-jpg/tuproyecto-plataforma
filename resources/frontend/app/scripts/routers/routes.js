@@ -48,7 +48,8 @@ app || (app = {});
             'search(/)(?*queryString)': 'getSearchMain',
             'grupo/:grupo(/:tab)': 'getGroup',
             'grupo(/)(?*queryString)': 'getGroupMain',
-            'step/encuesta/:survey': 'getSurvey',
+            'encuesta/:survey': 'getSurvey',
+            'encuesta/revision/:survey/:encriptuser': 'getSurveyReview',
             'step/perfil(?*queryString)': 'getStepProfile',
             'register(/)': 'initRegister'
         },
@@ -602,15 +603,15 @@ app || (app = {});
         * show view Middleware Programs
         * @param String encrypted call
         * @param String encrypted stage
-        * @param String encrypted project
+        * @param String encrypted entity
         */
-        getMiddlewarePrograms: function (nickname, program, stage, project) {
+        getMiddlewarePrograms: function (nickname, program, stage, entity) {
 
-            project || (project = null);
+            entity || (entity = null);
 
             var parameters = {
                 nickname: nickname,
-                project: project
+                entity: entity
             };
 
             // remove events if the view exist
@@ -1081,6 +1082,26 @@ app || (app = {});
             this.surveyView = new app.SurveyView( {model: this.surveyModel} );
 
             this.surveyModel.fetch();
+        },
+
+        /**
+        * get survey preview
+        * @param survey
+        */
+        getSurveyReview: function (survey, encriptuser) {
+
+            this.surveyModel = new app.SurveyModel();
+            this.surveyModel.idAttribute = 'url_encuesta';
+            this.surveyModel.set({'url_encuesta': survey}, {silent:true});
+
+            if( this.surveyPreview instanceof Backbone.View ) {
+                this.surveyPreview.stopListening();
+                this.surveyPreview.undelegateEvents();
+            }
+
+            this.surveyPreview = new app.SurveyReview( {model:this.surveyModel, parameters: {'pageSize': 100}} );
+
+            this.surveyModel.fetch({ data:{'codigo_usuario':encriptuser} });
         },
 
         /**

@@ -35,7 +35,7 @@ app || (app = {});
             //Init Attribute
             this.$modalImageCrop = $('#modal-image-step-profile');
 
-                this.configAlert = {
+            this.configAlert = {
                 'wrapper': this.$el,
                 'closeTime': 6000,
                 'speedOpen': 500,
@@ -60,8 +60,6 @@ app || (app = {});
             this.listenTo( this.model, 'change:imagen_usuario', this.renderMainImage );
 
             // this.listenTo( this.model, 'request', this.loadSpinner );
-            this.listenTo( this.model, 'sync', this.responseServer );
-
             this.listenTo( this.model, 'sync', this.responseServer );
 
             // Events Listener custome
@@ -170,8 +168,12 @@ app || (app = {});
                 'direct': false,
                 'callback': (function (conf, re, _this) {
                     return function () {
-                        if( re.success ){
-                            window.location = window.Misc.urlFull( Route.route('muro.index') );
+                        if(re.success != undefined) {
+                            if( re.success ){
+                                window.location = window.Misc.urlFull( Route.route('muro.index') );
+                            }else{
+                                window.Misc.showAlertBox( conf );
+                            }
                         }
                     }
                 })(this.configAlert, resp, this)

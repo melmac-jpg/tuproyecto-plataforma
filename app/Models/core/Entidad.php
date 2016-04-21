@@ -19,7 +19,7 @@ class Entidad extends BaseModel {
 
    	protected $primaryKey = 'codigo_entidad';
 
-   	protected $fillable = array('codigo_clase_emprendimiento', 'video_entidad', 'descripcion_entidad');
+   	protected $fillable = ['codigo_clase_emprendimiento', 'video_entidad', 'descripcion_entidad'];
 	
 	public $timestamps = false;
 
@@ -62,11 +62,8 @@ class Entidad extends BaseModel {
 		});
 
 		$query->where('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
-
 		$query->whereIn('entidad.codigo_clase_emprendimiento', [ClaseEmprendimiento::getClass('entrepreneurship'), ClaseEmprendimiento::getClass('company')]);
-
 		$query->where('usuario.codigo_estado', '=', Estado::getState('active'));
-
 		$query->where('usuario.tipo_usuario',Usuario::typeUser('entity'));
 
 		$entitysUser = $query->get(); 
@@ -91,7 +88,6 @@ class Entidad extends BaseModel {
 			DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario','identificacion_usuario','descripcion_entidad', 'entidad.codigo_usuario');
 
 		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
-		
 		$query->join('core.usuario_institucion', function($join) {
        		$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
@@ -99,7 +95,6 @@ class Entidad extends BaseModel {
       	});
 
 		$query->join('core.dato_entidad', 'usuario_institucion.codigo_usuario_institucion', '=', 'dato_entidad.codigo_usuario_institucion');
-
 		$query->join('core.clase_emprendimiento', 'entidad.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
 
 		switch (Input::get('type')) {
@@ -191,7 +186,6 @@ class Entidad extends BaseModel {
 				$entitys[] = $entidad;
 			}
 		} 
-
 		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $entitys;
@@ -219,11 +213,8 @@ class Entidad extends BaseModel {
 
 		$query->join('core.dato_entidad', 'usuario_institucion.codigo_usuario_institucion', '=', 'dato_entidad.codigo_usuario_institucion');
 		$query->join('core.clase_emprendimiento', 'entidad.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
-
 		$query->leftjoin('core.categoria_proyecto', 'dato_entidad.codigo_categoria_proyecto', '=', 'categoria_proyecto.codigo_categoria_proyecto');
-
 		$query->leftjoin('core.privacidad_contenido', 'dato_entidad.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
-
 		$query->whereRaw(("trim(lower(url_entidad)) = trim(lower('$entity'))"));
 		return $query->first();
 	}
@@ -281,6 +272,7 @@ class Entidad extends BaseModel {
 		$object->twitter_usuario = $entity->twitter_usuario;
 		$object->linkedin_usuario = $entity->linkedin_usuario;
 		$object->pagina_web_usuario = $entity->pagina_web_usuario;
+		$object->institution = RegistroSesion::getInstitution();
 
 		$user = $entity->usuario;
 		$object->tags = $user->tags()->get()->implode('texto_tag', ',');

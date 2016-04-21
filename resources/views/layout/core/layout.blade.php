@@ -34,7 +34,7 @@
 	{{-- Header Site --}}
 	<header id="header-wrap" class="fixed">
 		@include('layout.core.header')
-		@if (Auth::check() && Auth::user()->tipo_usuario == App\Usuario::typeUser('person'))
+		@if (Auth::check() && Auth::user()->tipo_usuario == App\Usuario::typeUser('person') && App\RegistroSesion::institution()->botones_creacion)
 			<div class="full-width content-btn-create">
 				<div class="drop-plus-create">
 					<a data-dropdown="drop-opt-create" data-options="is_hover:false" aria-controls="drop-opt-create" aria-expanded="false" class="btn-plus-create md-animated-icon md-plus__icon bubbleback md-circle circle-shadow inst-bgcolor right" tabindex="-1">

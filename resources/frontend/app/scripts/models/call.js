@@ -34,11 +34,13 @@ app || (app = {});
             'documentos' : [],
             'requirements' : [],
             'registered': false,
+            'registered_entity': false,
             'opened': false,
             'codigo_estado': 0,
             'contador_like': 0,
             'srcparams': '',
-            'userentitys': []
+            'userentitys': [],
+            'type_user': 0
         },
 
         /**
