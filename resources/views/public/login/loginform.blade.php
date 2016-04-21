@@ -30,7 +30,7 @@
 			</div>
 		</div>
 	</div>
-@endif	
+@endif
 
 <div class="row">
 	<div class="small-12 columns">
@@ -45,7 +45,7 @@
 
 		<div class="content-login-inner">
 			<div class="text-center">
-				<label class="label title text-center text-md lighter-text">Ingresa con tu e-mail y contraseña</label>
+				<label class="label title text-center text-md light-text">Ingresa con tu e-mail y contraseña</label>
 			</div>
 			{!! Form::open(array('route' => 'auth.login','id' => 'form-login-email', 'data-abide' => '')) !!}
 				<div class="row collapse">
@@ -91,7 +91,7 @@
 				<div class="row">
 					<div class="small-12 columns text-center">
 						{!! link_to('password/email', Lang::get('user.forgot.password'), array(
-							'class' => 'text-sm sky-blue-text'
+							'class' => 'text-sm sky-blue-text lighter-text'
 						)) !!}
 					</div>
 				</div>
