@@ -327,6 +327,7 @@ class Encuesta extends Model {
 			// Terpel crear proyecto
 			$result = Terpel::project($this, $request);
 			if(!$result instanceof Usuario){
+				$response->data = $result;
 				return $response;
 			}
 			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);				
