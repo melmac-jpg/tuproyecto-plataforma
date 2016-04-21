@@ -28,6 +28,37 @@
 
 	{{-- Section Projects --}}
 	<script type="text/template" id="project-list-tpl">
+
+	<div class="row">
+			<div class="small-12 columns">
+				<div class="panel">
+					<p class="text-center">
+						<strong>Felicitaciones has finalizado el registro del proyecto, una vez que finalice el plazo de inscripciones nos pondremos en contacto contigo.</strong> Deberás actualizar la información del desarrollo del tú proyecto durante el tiempo que está abierta la convocatoria (actualizar el video, imágenes, documentos, información general): 
+					</p>
+					<div class="row">
+						<div class="small-12 medium-2 medium-centered columns">
+							<a href="https://tuproyectosupport.zendesk.com/hc/es/articles/218902677" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc expand" target="_blank">
+								APRENDE COMO AQUÍ
+							</a>
+						</div>
+					</div>
+					<br>
+					<p class="text-center">
+						Tambien puedes ver tu proyecto en el siguiente enlace:
+					</p>
+
+					<div class="row">
+						<div class="small-12 medium-2 medium-centered columns">
+							<a href="http://disenaelcambio.fundacionterpel.org/proyecto?v=list&type=owner" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc expand">
+								Ver mi proyecto
+							</a>
+						</div>
+					</div>
+
+				</div>	
+			</div>	
+		</div>
+
 		<div class="row">
 			<div class="small-12 columns">
 				<div id="project-content-main" class="h-hollow-top">
