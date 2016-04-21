@@ -414,6 +414,7 @@ app || (app = {});
                 }
 
                 // if the survey does not have next page, change it the button name
+                console.log( this.surveyQuestions.hasNextPage() );
                 if( !this.surveyQuestions.hasNextPage() ) {
                     var oldText = this.$('.page-next-survey').text();
                     this.$('.page-next-survey').text( this.$('.page-next-survey').attr('area-text') )
@@ -502,6 +503,9 @@ app || (app = {});
                     });
                     this.$formSurvey.find(':submit').removeClass('disabled');
                 }
+            }else {
+                if( this.parameters.review )
+                    window.history.back(0);
             }
         },
 
@@ -609,13 +613,15 @@ app || (app = {});
             // remove questions
             if( toRemoveQuestions.length ){
 
-                this.surveyQuestions.fullCollection.remove( this.surveyQuestions.fullCollection.filter(function (questionModel) {
+                this.surveyQuestions.remove( this.surveyQuestions.filter(function (questionModel) {
                     return _.contains(toRemoveQuestions, questionModel.get('codigo_pregunta_encuesta'));
                 }) );
             }
 
             // add questions
             this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt});
+
+            // console.log( this.surveyQuestions, this.surveyQuestions.state );
         }
     });
 

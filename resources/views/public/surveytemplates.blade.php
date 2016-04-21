@@ -114,7 +114,7 @@
 							<button type="button" class="page-prev-survey button expand xmedium white-skyblue btn-shadow radius">Anterior</button>
 						</div>
 						<div class="small-12 tablet-2 columns text-right">
-							<button type="button" class="page-next-survey button expand xmedium sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Cerrar' %>">Siguiente</button>
+							<button type="button" class="page-next-survey button expand xmedium sky-blue btn-shadow radius" area-text="<%- 'Cerrar' %>">Siguiente</button>
 						</div>
 					</div>
 				</div>
