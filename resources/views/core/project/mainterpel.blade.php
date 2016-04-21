@@ -28,6 +28,37 @@
 
 	{{-- Section Projects --}}
 	<script type="text/template" id="project-list-tpl">
+
+	<div class="row">
+			<div class="small-12 columns">
+				<div class="panel">
+					<p class="text-center">
+						<strong>Felicitaciones has finalizado el registro del proyecto, una vez que finalice el plazo de inscripciones nos pondremos en contacto contigo.</strong> Deberás actualizar la información del desarrollo del tú proyecto durante el tiempo que está abierta la convocatoria (actualizar el video, imágenes, documentos, información general): 
+					</p>
+					<div class="row">
+						<div class="small-12 medium-2 medium-centered columns">
+							<a href="https://tuproyectosupport.zendesk.com/hc/es/articles/218902677" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc expand" target="_blank">
+								APRENDE COMO AQUÍ
+							</a>
+						</div>
+					</div>
+					<br>
+					<p class="text-center">
+						Tambien puedes ver tu proyecto en el siguiente enlace:
+					</p>
+
+					<div class="row">
+						<div class="small-12 medium-2 medium-centered columns">
+							<a href="http://disenaelcambio.fundacionterpel.org/proyecto?v=list&type=owner" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc expand">
+								Ver mi proyecto
+							</a>
+						</div>
+					</div>
+
+				</div>	
+			</div>	
+		</div>
+
 		<div class="row">
 			<div class="small-12 columns">
 				<div id="project-content-main" class="h-hollow-top">
@@ -316,13 +347,13 @@
 	<script type="text/template" id="project-survey-item-list-tpl">
 		<div class="item-wrap-list">
 			<div class="top-item-mask no-border">
-				<a href="<%= owner ? window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta})) : window.Misc.urlFull(Route.route('encuesta.revision', {'encuesta': url_encuesta})) %>" class="item-thumb">
+				<a href="<%= owner ? window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta})) : window.Misc.urlFull(Route.route('encuesta.revision', {'encuesta': url_encuesta, 'usuario': codigo_usuario})) %>" class="item-thumb">
 					<img src="<%= imagen_encuesta %>" alt="<%= nombre_encuesta %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')">
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
 				<h5 class="title-item-list">
-					<a href="<%= owner ? window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta})) : window.Misc.urlFull(Route.route('encuesta.revision', {'encuesta': url_encuesta})) %>" title="<%- nombre_encuesta %>" class="item-thumb">
+					<a href="<%= owner ? window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta})) : window.Misc.urlFull(Route.route('encuesta.revision', {'encuesta': url_encuesta, 'usuario': codigo_usuario})) %>" title="<%- nombre_encuesta %>" class="item-thumb">
 					<%- nombre_encuesta %>
 				</a>
 				</h5>

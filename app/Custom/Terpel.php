@@ -6,7 +6,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL;
 
-use App\Usuario, App\Encuesta, App\UsuarioInstitucion, App\RegistroSesion, App\UsuarioEncuesta, App\RespuestaEncuesta, App\Entidad, App\Estado, App\Rol, App\ClaseEmprendimiento, App\DatoEntidad, App\PrivacidadContenido, App\OpcionPreguntaEncuesta, App\Tag;
+use App\Usuario, App\Encuesta, App\UsuarioInstitucion, App\RegistroSesion, App\UsuarioEncuesta, App\RespuestaEncuesta, App\Entidad, App\Estado, App\Rol, App\ClaseEmprendimiento, App\DatoEntidad, App\PrivacidadContenido, App\OpcionPreguntaEncuesta, App\Tag, App\PreguntaEncuesta;
 
 class Terpel
 {
@@ -91,6 +91,9 @@ class Terpel
 			return "No puede seleccionar mas de dos temáticas y/o subtemáticas abordar por el proyecto, por favor seleccione únicamente las dos principales. ";
 		}
 		
+		// Validar Nuasda xs
+		
+
 		// Recuperar codigo de usuario (Proyecto)
 		$user = self::entity();
 
@@ -226,7 +229,6 @@ class Terpel
 	public static function entity() 
 	{
 		$query = Usuario::query();
-		$query->select('usuario.*');
 		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
 
 		$query->join('core.usuario_institucion', function($join) {
@@ -237,5 +239,37 @@ class Terpel
 
 		$query->where('entidad.seg_codigo_usuario', Auth::user()->codigo_usuario);
 		return $query->first();
+	}
+
+   	/**
+	 * Custom actions create survey haz terpel.
+	 * 
+ 	 * @var Array request $request 
+ 	 * @var Encuesta $survey data 
+	 */
+	public static function haz(Encuesta $survey, $request) 
+	{
+		$response = new \stdClass();
+		$response->success = true;
+
+		$query = PreguntaEncuesta::query();
+		$query->select('pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
+		$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);	
+		$query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 11);	
+		$questions = $query->get();
+
+		$sumanswers = 0;
+		foreach ($questions as $question) {
+			if(isset($request["pregunta_{$question->codigo_pregunta_encuesta}"])) {
+				$sumanswers += $request["pregunta_{$question->codigo_pregunta_encuesta}"];
+			}
+		}
+		if($sumanswers == 0) {
+			$response->success = false;
+			$response->data = 'El número de docentes por asignatura que participan o apoyan el proyecto debe ser mayor a cero en al menos una asignatura.';
+		}
+
+		return $response;
 	}
 }

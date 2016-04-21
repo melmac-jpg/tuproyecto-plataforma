@@ -51,7 +51,6 @@ class Encuesta extends Model {
       	});
 
 		$query-> where('usuario_encuesta.codigo_usuario', $user);
-	
    		$query->orderBy('encuesta.codigo_encuesta','asc');
 
 		// Get total posts
@@ -64,6 +63,7 @@ class Encuesta extends Model {
 			foreach ($data as $survey) {
 
 				$datasurvey = new \stdClass();
+				$datasurvey->codigo_usuario =  TuProyecto::encryptSrcParams([$survey->codigo_usuario]);
 				$datasurvey->codigo_encuesta = $survey->codigo_encuesta;
 				$datasurvey->nombre_encuesta = $survey->nombre_encuesta;
 				$datasurvey->nombre_usuario = $survey->nombre_usuario;
@@ -118,7 +118,7 @@ class Encuesta extends Model {
 			->first();
    	}
 
-   	public static function buildSurvey(Encuesta $survey)
+   	public static function buildSurvey(Encuesta $survey, $arAnswers = null)
    	{  
    		$object = new \stdClass();
 		$object->codigo_encuesta = TuProyecto::encryptSrcParams([$survey->codigo_encuesta]);
@@ -128,10 +128,6 @@ class Encuesta extends Model {
 		$object->clase_encuesta = $survey->clase_encuesta;
 		
 		switch ($survey->clase_encuesta) {
-			case Encuesta::getClass('surveygizmo'):
-				// Surveygizmo
-				$object->url_surveygizmo = sprintf('www.surveygizmo.com/s3/%s/%s?%s=%s', $survey->codigo_surveygizmo, $survey->name_surveygizmo, $survey->keyname_surveygizmo, Auth::user()->codigo_usuario);
-			break;
 
 			case Encuesta::getClass('internal'):
 				// Internal
@@ -148,19 +144,7 @@ class Encuesta extends Model {
 				$arQuestions = $query->get();
 
 				if($arQuestions->count() > 0) {
-
-					// Get answers
-					$arAnswers = [];
-					if(Auth::check()) {
-						$query = RespuestaEncuesta::query();
-						$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta');
-						$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
-						$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
-						$query->where('respuesta_encuesta.codigo_usuario', Auth::user()->codigo_usuario);
-						$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
-						$arAnswers = $query->get();
-					}
-
+					
 					$questions = [];
 					foreach ($arQuestions as $question) {
 						$item = new \stdClass();
@@ -203,7 +187,6 @@ class Encuesta extends Model {
 							$item->upload_config = $config;
 						}
 						
-
 						// Answers
 						$item->respuesta = [];
 						if(Auth::check()) {
@@ -245,7 +228,7 @@ class Encuesta extends Model {
 				}
 			break;
 		}
-
+		
 		return $object;
    	}
 
@@ -340,19 +323,39 @@ class Encuesta extends Model {
 			}
 		
 		}elseif(in_array($this->codigo_encuesta, [Terpel::$project])) {
-			// Terpel crear projecto
+			// Terpel crear proyecto
 			$result = Terpel::project($this, $request);
 			if(!$result instanceof Usuario){
 				$response->data = $result;
 				return $response;
 			}
+			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);				
 
 		}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
+			if($this->codigo_encuesta == Terpel::$haz) {
+				$result = Terpel::haz($this, $request);
+				if(!$result->success) {
+					$response->data = $result->data;
+					return $response;
+				}
+			}
+
 			// Terpel siente, imagina, haz, comparte
-			$response->data = Terpel::entity($this, $request);
-			if(!$response->data instanceof Usuario){
+			$result = Terpel::entity();
+			if(!$result instanceof Usuario){
 				return $response;
-			}					
+			}
+			
+			// If firts instert show message, else redirect 
+			if($this->codigo_encuesta == Terpel::$comparte) {
+				$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $result->codigo_usuario)->first();
+				if($userSurvey instanceof UsuarioEncuesta) {
+					$response->message = '';
+				}
+			}
+
+			$response->data = $result;
+			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);	
 		}
 	
 		$response->success = true;

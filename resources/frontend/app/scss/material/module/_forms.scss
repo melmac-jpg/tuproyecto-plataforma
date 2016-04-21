@@ -172,7 +172,7 @@ form {
 		}
 
 		// filter checks
-		&.filter-check, &.filter-radio {
+		&.filter-check, &.filter-radio, &.md-check, &.md-radio {
 			position: absolute;
 			left: -9999px;
 			@include opacity(0);
@@ -192,7 +192,7 @@ form {
 				&:before {
 					content: '';
 					display: table-cell;
-					width: 1%; //auto;
+					width: auto;
 					max-width: 1%;
 					vertical-align: top;
 					@extend %font-mdi;
@@ -206,7 +206,16 @@ form {
 				color: $sky-blue !important;
 			}
 		}
-		&.filter-check {
+		&.filter-check, &.filter-radio {
+			& + label {
+				width: 100%;
+
+				&:before {
+					width: 1%;
+				}
+			}
+		}
+		&.filter-check, &.md-check {
 
 			& + label {
 				&:before {
@@ -221,7 +230,7 @@ form {
 			}
 		}
 
-		&.filter-radio {
+		&.filter-radio, &.md-radio {
 
 			& + label {
 				&:before {
@@ -256,7 +265,7 @@ form {
 
 		> input[type="radio"], input[type="checkbox"] {
 
-			&.filter-check, &.filter-radio {
+			&.filter-check, &.filter-radio, &.md-check, &.md-radio {
 				border-color: $alert-color;
 
 				+ label {

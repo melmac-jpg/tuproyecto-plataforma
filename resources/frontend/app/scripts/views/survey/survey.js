@@ -21,7 +21,7 @@ app || (app = {});
             'change [area-has-subquestion]': 'onCheckSub'
         },
         parameters: {
-            'pageSize': 5,
+            'pageSize': 10,
             'typeSurvey': 'pageable',
             'review': false
         },
@@ -64,7 +64,7 @@ app || (app = {});
             this.listenTo(this.model, 'change:preguntas', this.renderQuestions);
             this.listenTo(this.model, 'request', this.loadSpinner);
             this.listenTo(this.model, 'sync', this.responseServer);
-            this.listenTo(this.surveyQuestions, 'add', this.addOne);
+            this.listenTo(this.surveyQuestions.fullCollection, 'add', this.addOne);
             this.listenTo(this.surveyQuestions, 'reset', this.addAll);
 
             this.on('beforeRender', this.beforeRender);
@@ -256,14 +256,46 @@ app || (app = {});
             this.ready();
 
             // trigger change of checkes and radios
-            if( (this.surveyQuestions.indexOf(questionModel) + 1) >= this.surveyQuestions.length ) {
-                if ( this.$('[area-has-subquestion]').length ) {
+            var subOptions = questionModel.get('subpregunta_pregunta') ? questionModel.get('opciones') : {};
 
-                    window.setTimeout(function () {
-                        this.$('[area-has-subquestion]').trigger('change');
-                    }.bind(this), 500)
-                }
+            if( subOptions.length ) {
+
+                window.setTimeout(function () {
+                    $.each(subOptions, function(key, option) {
+                        var typeCheck = null,
+                            isChecked = false,
+                            dataQuestion = {
+                                'pregunta': questionModel.get('codigo_pregunta_encuesta'),
+                                'opcion': option.codigo_opcion_encuesta
+                            };
+
+                        switch( questionModel.get('tipo_pregunta_encuesta') ){
+                            case window._tp.typeQuestionSurvey['single']:
+                                typeCheck = 'radio';
+                                isChecked = (questionModel.get('respuesta') == option.codigo_opcion_encuesta);
+                                break;
+                            case window._tp.typeQuestionSurvey['multiple']:
+                                typeCheck = 'checkbox';
+                                isChecked = _.isArray(questionModel.get('respuesta')) ? _.contains(questionModel.get('respuesta'), option.codigo_opcion_encuesta) : (questionModel.get('respuesta') == option.codigo_opcion_encuesta);
+                                break;
+                            default: typeCheck = null; isChecked = false; break;
+                        }
+
+                        // render or remove sub questions
+                        this.renderSubQuestion(dataQuestion, typeCheck, isChecked);
+
+                    }.bind(this));
+                }.bind(this), 500);
             }
+
+            // if( (this.surveyQuestions.indexOf(questionModel) + 1) >= this.surveyQuestions.length ) {
+            //     if ( this.$('[area-has-subquestion]').length ) {
+
+            //         window.setTimeout(function () {
+            //             this.$('[area-has-subquestion]').trigger('change');
+            //         }.bind(this), 500)
+            //     }
+            // }
         },
 
         /**
@@ -355,7 +387,7 @@ app || (app = {});
                 return;
 
             // set per page size
-            if( !!Math.floor(this.model.get('paginacion_encuesta')) && !this.parameters.review )
+            if( !!Math.floor(this.model.get('paginacion_encuesta')) /*&& !this.parameters.review */)
                 this.parameters['pageSize'] = Math.floor(this.model.get('paginacion_encuesta'));
 
             // get shown and hidden questions split
@@ -383,8 +415,8 @@ app || (app = {});
 
                 // if the survey does not have next page, change it the button name
                 if( !this.surveyQuestions.hasNextPage() ) {
-                    var oldText = this.$('.page-next-survey').val();
-                    this.$('.page-next-survey').val( this.$('.page-next-survey').attr('area-text') )
+                    var oldText = this.$('.page-next-survey').text();
+                    this.$('.page-next-survey').text( this.$('.page-next-survey').attr('area-text') )
                                                    .attr('area-text', oldText);
                 }
 
@@ -431,9 +463,9 @@ app || (app = {});
                 }
 
                 if( this.surveyQuestions.state.currentPage+1 == this.surveyQuestions.state.lastPage ){
-                    var oldText = this.$('.page-next-survey').val();
+                    var oldText = this.$('.page-next-survey').text();
 
-                    this.$('.page-next-survey').val( this.$('.page-next-survey').attr('area-text') )
+                    this.$('.page-next-survey').text( this.$('.page-next-survey').attr('area-text') )
                                                    .attr('area-text', oldText);
                 }
             }
@@ -470,6 +502,9 @@ app || (app = {});
                     });
                     this.$formSurvey.find(':submit').removeClass('disabled');
                 }
+            }else {
+                if( this.parameters.review )
+                    window.history.back(0);
             }
         },
 
@@ -522,21 +557,49 @@ app || (app = {});
 
             var $checkEl = $(e.currentTarget),
                 indx = $checkEl.prop('id'),
-                toAddQuestions = [],
-                toRemoveQuestions = [];
+                typeCheck = null,
+                isChecked = false;
 
             // split question code and option code
             var dataQuestion = _.chain(indx.split('_')).groupBy(function(question, index){
                 return Math.floor(index/2);
             }).toArray().object().value();
 
+            // type check
+            if($checkEl.is(':checkbox')) {
+                typeCheck = 'checkbox';
+            }else if($checkEl.is(':radio')) {
+                typeCheck = 'radio';
+            }
+
+            // is checked
+            isChecked = $checkEl.is(':checked');
+
+            // render or remove sub questions
+            this.renderSubQuestion(dataQuestion, typeCheck, isChecked);
+        },
+
+        /**
+        * render or remove sub questions
+        * @param Object dataQuestion
+        * @param String typeCheck
+        * @param Boolean isChecked
+        */
+        renderSubQuestion: function (dataQuestion, typeCheck, isChecked) {
+            dataQuestion || (dataQuestion = {});
+            typeCheck || (typeCheck = '');
+            isChecked || (isChecked = false);
+
+            var toAddQuestions = [],
+                toRemoveQuestions = [];
+
             var addAt = this.surveyQuestions.indexOf( this.surveyQuestions.findWhere({'codigo_pregunta_encuesta':parseInt(dataQuestion['pregunta'])}) ) + 1;
 
             // find relate questions
-            if( $checkEl.is(':checked') ) {
+            if( isChecked ) {
                 toAddQuestions = _.where(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']], {'pregunta_padre': parseInt(dataQuestion['pregunta']), 'codigo_opcion_encuesta': parseInt(dataQuestion['opcion'])});
 
-                if( $checkEl.is(':radio') ){
+                if( typeCheck.toLowerCase() == 'radio' ){
                     toRemoveQuestions = _.chain(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']]).filter(function (question) {
                         return question['pregunta_padre'] === parseInt(dataQuestion['pregunta']) && question['codigo_opcion_encuesta'] !== parseInt(dataQuestion['opcion']);
                     }).pluck('codigo_pregunta_encuesta').value();
@@ -555,11 +618,9 @@ app || (app = {});
             }
 
             // add questions
-            this.surveyQuestions.add(toAddQuestions, {at: addAt});
-        },
+            this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt});
 
-        renderSubQuestion: function () {
-            // body...
+            // console.log( this.surveyQuestions, this.surveyQuestions.state );
         }
     });
 
