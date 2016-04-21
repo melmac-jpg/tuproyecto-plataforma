@@ -21,7 +21,7 @@ app || (app = {});
             'change [area-has-subquestion]': 'onCheckSub'
         },
         parameters: {
-            'pageSize': 5,
+            'pageSize': 10,
             'typeSurvey': 'pageable',
             'review': false
         },
@@ -64,7 +64,7 @@ app || (app = {});
             this.listenTo(this.model, 'change:preguntas', this.renderQuestions);
             this.listenTo(this.model, 'request', this.loadSpinner);
             this.listenTo(this.model, 'sync', this.responseServer);
-            this.listenTo(this.surveyQuestions, 'add', this.addOne);
+            this.listenTo(this.surveyQuestions.fullCollection, 'add', this.addOne);
             this.listenTo(this.surveyQuestions, 'reset', this.addAll);
 
             this.on('beforeRender', this.beforeRender);
@@ -387,7 +387,7 @@ app || (app = {});
                 return;
 
             // set per page size
-            if( !!Math.floor(this.model.get('paginacion_encuesta')) && !this.parameters.review )
+            if( !!Math.floor(this.model.get('paginacion_encuesta')) /*&& !this.parameters.review */)
                 this.parameters['pageSize'] = Math.floor(this.model.get('paginacion_encuesta'));
 
             // get shown and hidden questions split
@@ -609,13 +609,13 @@ app || (app = {});
             // remove questions
             if( toRemoveQuestions.length ){
 
-                this.surveyQuestions.remove( this.surveyQuestions.filter(function (questionModel) {
+                this.surveyQuestions.fullCollection.remove( this.surveyQuestions.fullCollection.filter(function (questionModel) {
                     return _.contains(toRemoveQuestions, questionModel.get('codigo_pregunta_encuesta'));
                 }) );
             }
 
             // add questions
-            this.surveyQuestions.add(toAddQuestions, {at: addAt});
+            this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt});
         }
     });
 
