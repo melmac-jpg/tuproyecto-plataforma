@@ -49,7 +49,7 @@ app || (app = {});
             'grupo/:grupo(/:tab)': 'getGroup',
             'grupo(/)(?*queryString)': 'getGroupMain',
             'encuesta/:survey': 'getSurvey',
-            'encuesta/revision/:survey': 'getSurveyReview',
+            'encuesta/revision/:survey/:encriptuser': 'getSurveyReview',
             'step/perfil(?*queryString)': 'getStepProfile',
             'register(/)': 'initRegister'
         },
@@ -1088,7 +1088,7 @@ app || (app = {});
         * get survey preview
         * @param survey
         */
-        getSurveyReview: function (survey) {
+        getSurveyReview: function (survey, encriptuser) {
 
             this.surveyModel = new app.SurveyModel();
             this.surveyModel.idAttribute = 'url_encuesta';
@@ -1101,7 +1101,7 @@ app || (app = {});
 
             this.surveyPreview = new app.SurveyReview( {model:this.surveyModel, parameters: {'pageSize': 100}} );
 
-            this.surveyModel.fetch();
+            this.surveyModel.fetch({ data:{'codigo_usuario':encriptuser} });
         },
 
         /**
