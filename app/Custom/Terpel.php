@@ -92,10 +92,6 @@ class Terpel
 		}
 		
 		// Validate Numbers students for grade
-
-		$response = new \stdClass();
-		$response->success = true;
-
 		$query = PreguntaEncuesta::query();
 		$query->select('pregunta_encuesta.codigo_pregunta_encuesta');
 		$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
