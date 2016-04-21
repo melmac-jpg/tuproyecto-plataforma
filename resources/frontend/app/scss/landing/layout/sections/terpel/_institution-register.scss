@@ -3,12 +3,29 @@
 	#institution-register {
 		background-color: $white-smoke;
 		.reg-img {
-			padding-top: rem-calc(12);
+			padding-top: rem-calc(8);
 		}
 		.reg-title {
 			color: $terpel-do-color;
 			margin-bottom: rem-calc(20);
 		}
-
+		.inst-reg-paragraph {
+			em {
+				font-style: normal;
+				font-weight: 400;
+			}
+			.feel {color: $terpel-feel-color;}
+			.imagine {color: $terpel-imagine-color;}
+			.do {color: $terpel-do-color;}
+			.share {color: $terpel-share-color;}
+		}
+		.challenge-register-note {
+			font-size: rem-calc(14);
+			em {
+				color: $tuatara;
+				font-style: normal;
+				font-weight: 400;
+			}
+		}
 	}
 }

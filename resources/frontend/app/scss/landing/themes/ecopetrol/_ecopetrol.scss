@@ -36,6 +36,7 @@
 	* Sections styles
 	* =========================
 	*/
+	@extend %ecopetrol-institution-description !optional;
 	@extend %ecopetrol-intro-section !optional;
 	@extend %ecopetrol-program-call !optional;
 	@extend %ecopetrol-community-news !optional;

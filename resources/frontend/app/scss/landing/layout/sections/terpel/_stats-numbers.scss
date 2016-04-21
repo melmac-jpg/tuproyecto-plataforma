@@ -1,20 +1,30 @@
 %terpel-stats-numbers {
 
 	#stats-numbers {
+		background-color: $white;
 		.stats-numbers-title {
 			color: $base;
 		}
-		.numbers-departamentos {
+		.numbers-departamentos, .terpel-stats-icons-do {
 			color: $terpel-do-color;
 		}
-		.numbers-instituciones-educativas {
+		.numbers-instituciones-educativas, .terpel-stats-icons-feel {
 			color: $terpel-feel-color;
 		}
-		.numbers-profesores {
+		.numbers-profesores, .terpel-stats-icons-imagine {
 			color: $terpel-imagine-color;
 		}
-		.numbers-kids {
+		.numbers-kids, .terpel-stats-icons-share {
 			color: $terpel-share-color;
+		}
+		.terpel-stats-icons-do,
+		.terpel-stats-icons-feel,
+		.terpel-stats-icons-imagine,
+		.terpel-stats-icons-share
+		{
+			font-size: rem-calc(64);
+			// padding-top: rem-calc(35);
+			// padding-bottom: rem-calc(25);
 		}
 		label {
 			font-size: rem-calc(60);

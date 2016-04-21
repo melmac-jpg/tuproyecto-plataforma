@@ -51,7 +51,6 @@ class Encuesta extends Model {
       	});
 
 		$query-> where('usuario_encuesta.codigo_usuario', $user);
-	
    		$query->orderBy('encuesta.codigo_encuesta','asc');
 
 		// Get total posts
@@ -119,7 +118,7 @@ class Encuesta extends Model {
 			->first();
    	}
 
-   	public static function buildSurvey(Encuesta $survey, $arAnswers)
+   	public static function buildSurvey(Encuesta $survey, $arAnswers = null)
    	{  
    		$object = new \stdClass();
 		$object->codigo_encuesta = TuProyecto::encryptSrcParams([$survey->codigo_encuesta]);
@@ -330,13 +329,32 @@ class Encuesta extends Model {
 				$response->data = $result;
 				return $response;
 			}
+
 			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);				
 
 		}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
+
 			// Terpel siente, imagina, haz, comparte
 			$result = Terpel::entity();
 			if(!$result instanceof Usuario){
 				return $response;
+			}
+			
+			// Valid survey haz
+			if($this->codigo_encuesta == Terpel::$haz) {
+				$result = Terpel::haz($this, $request);
+				if(!$result->success) {
+					$response->data = $result->data;
+					return $response;
+				}
+			}
+
+			// If firts instert show message, else redirect 
+			if($this->codigo_encuesta == Terpel::$comparte) {
+				$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $result->codigo_usuario)->first();
+				if($userSurvey instanceof UsuarioEncuesta) {
+					$response->message = '';
+				}
 			}
 
 			$response->data = $result;
