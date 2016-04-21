@@ -64,6 +64,7 @@ class Encuesta extends Model {
 			foreach ($data as $survey) {
 
 				$datasurvey = new \stdClass();
+				$datasurvey->codigo_usuario =  TuProyecto::encryptSrcParams([$survey->codigo_usuario]);
 				$datasurvey->codigo_encuesta = $survey->codigo_encuesta;
 				$datasurvey->nombre_encuesta = $survey->nombre_encuesta;
 				$datasurvey->nombre_usuario = $survey->nombre_usuario;
@@ -161,6 +162,9 @@ class Encuesta extends Model {
 						$arAnswers = $query->get();
 					}
 
+					die($filter = $arAnswers->where('codigo_pregunta_encuesta', 613)->first());
+
+
 					$questions = [];
 					foreach ($arQuestions as $question) {
 						$item = new \stdClass();
@@ -203,7 +207,6 @@ class Encuesta extends Model {
 							$item->upload_config = $config;
 						}
 						
-
 						// Answers
 						$item->respuesta = [];
 						if(Auth::check()) {
