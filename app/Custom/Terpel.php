@@ -91,8 +91,28 @@ class Terpel
 			return "No puede seleccionar mas de dos temáticas y/o subtemáticas abordar por el proyecto, por favor seleccione únicamente las dos principales. ";
 		}
 		
-		// Validar Nuasda xs
-		
+		// Validate Numbers students for grade
+
+		$response = new \stdClass();
+		$response->success = true;
+
+		$query = PreguntaEncuesta::query();
+		$query->select('pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
+		$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);	
+		$query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 10);	
+		$questions = $query->get();
+
+		$sumanswers = 0;
+		foreach ($questions as $question) {
+			if(isset($request["pregunta_{$question->codigo_pregunta_encuesta}"])) {
+				$sumanswers += $request["pregunta_{$question->codigo_pregunta_encuesta}"];
+			}
+		}
+		if($sumanswers == 0) {
+			return 'El número de estudiantes líderes del proyecto por grado debe ser mayor a cero en al menos un grado.';
+		}
+
 
 		// Recuperar codigo de usuario (Proyecto)
 		$user = self::entity();

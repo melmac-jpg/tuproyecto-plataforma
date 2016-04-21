@@ -330,6 +330,7 @@ class Encuesta extends Model {
 				$response->data = $result;
 				return $response;
 			}
+
 			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);				
 
 		}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
