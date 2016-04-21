@@ -161,6 +161,9 @@ class Encuesta extends Model {
 						$arAnswers = $query->get();
 					}
 
+					die($filter = $arAnswers->where('codigo_pregunta_encuesta', 613)->first());
+
+
 					$questions = [];
 					foreach ($arQuestions as $question) {
 						$item = new \stdClass();
@@ -203,7 +206,6 @@ class Encuesta extends Model {
 							$item->upload_config = $config;
 						}
 						
-
 						// Answers
 						$item->respuesta = [];
 						if(Auth::check()) {
