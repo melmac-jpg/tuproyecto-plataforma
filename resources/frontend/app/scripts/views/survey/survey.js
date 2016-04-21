@@ -414,7 +414,6 @@ app || (app = {});
                 }
 
                 // if the survey does not have next page, change it the button name
-                console.log( this.surveyQuestions.hasNextPage() );
                 if( !this.surveyQuestions.hasNextPage() ) {
                     var oldText = this.$('.page-next-survey').text();
                     this.$('.page-next-survey').text( this.$('.page-next-survey').attr('area-text') )
