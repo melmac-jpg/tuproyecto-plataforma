@@ -84,9 +84,9 @@
 </div>
 
 {{-- Modal login --}}
-<div id="modal-login" class="reveal-modal-form tiny clearfix" data-reveal>
+<div id="modal-login" class="reveal-modal-form tiny clearfix scroll-general-v" data-reveal>
 	{{-- Content modal --}}
-	<div class="content-modal scroll-general-v">
+	<div class="content-modal {{-- scroll-general-v --}}">
 		<div id="login-section" class="wrapper-signin">
 			@include ('public.login.loginform')
 		</div>

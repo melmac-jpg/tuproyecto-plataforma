@@ -26,3 +26,13 @@
 	@extend %news-landing !optional;
 	@extend %events-landing !optional;
 }
+
+/**
+* ===================================
+*	Styles for login and register forms
+* ===================================
+*/
+.wrapper-signin {
+	@extend %login-main !optional;
+	@extend %login-form !optional;
+}
