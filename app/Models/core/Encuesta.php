@@ -129,10 +129,6 @@ class Encuesta extends Model {
 		$object->clase_encuesta = $survey->clase_encuesta;
 		
 		switch ($survey->clase_encuesta) {
-			case Encuesta::getClass('surveygizmo'):
-				// Surveygizmo
-				$object->url_surveygizmo = sprintf('www.surveygizmo.com/s3/%s/%s?%s=%s', $survey->codigo_surveygizmo, $survey->name_surveygizmo, $survey->keyname_surveygizmo, Auth::user()->codigo_usuario);
-			break;
 
 			case Encuesta::getClass('internal'):
 				// Internal
@@ -161,9 +157,6 @@ class Encuesta extends Model {
 						$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
 						$arAnswers = $query->get();
 					}
-
-					die($filter = $arAnswers->where('codigo_pregunta_encuesta', 613)->first());
-
 
 					$questions = [];
 					foreach ($arQuestions as $question) {
@@ -248,7 +241,7 @@ class Encuesta extends Model {
 				}
 			break;
 		}
-
+		
 		return $object;
    	}
 
