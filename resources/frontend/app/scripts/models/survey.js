@@ -26,7 +26,8 @@ app || (app = {});
             'label_finalizar': '',
             'color_fondo_encuesta': '',
             'color_encuesta': '',
-            'imagen_encuesta': ''
+            'imagen_encuesta': '',
+            'codigo_usuario': 0
         },
 
         /**

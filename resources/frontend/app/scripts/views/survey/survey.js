@@ -616,8 +616,6 @@ app || (app = {});
 
             // add questions
             this.surveyQuestions.add(toAddQuestions, {at: addAt});
-
-            // this.surveyQuestions.setPageSize(this.parameters['pageSize'], {first:false, fetch:false, silent:false, reset:false});
         }
     });
 

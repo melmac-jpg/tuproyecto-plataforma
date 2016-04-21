@@ -260,6 +260,8 @@ class EncuestaController extends Controller
 
 					// Commit Transaction
 					DB::commit();
+					return response()->json(['success' => false, 'errors' => 'TODO GUARDADO']);
+
 					return response()->json(['success' => true, 'message' => $survey->respuesta_encuesta, 'respuestas' => $answers]);
 
 				}catch(\Exception $e){
@@ -307,10 +309,21 @@ class EncuestaController extends Controller
 	 * @param  string  $url
 	 * @return \Illuminate\Http\Response
 	 */
-	public function revision(Request $request, $url)
+	public function revision(Request $request, $url, $user)
 	{
 		$survey = Encuesta::getSurveyUrl($url);
 		if(!$survey instanceof Encuesta) {
+			abort(404);
+		}
+
+		// Decrypt src-params
+		list($codigo_usuario) = TuProyecto::decryptSrcParams($user);
+		if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+			abort(403);
+		}
+
+		$user = Usuario::find($codigo_usuario);
+		if(!$user instanceof Usuario) {
 			abort(404);
 		}
 
