@@ -342,9 +342,9 @@ class Encuesta extends Model {
 			
 			// Valid survey haz
 			if($this->codigo_encuesta == Terpel::$haz) {
-				$result = Terpel::haz($this, $request);
-				if(!$result->success) {
-					$response->data = $result->data;
+				$valid = Terpel::haz($this, $request);
+				if(!$valid->success) {
+					$response->data = $valid->data;
 					return $response;
 				}
 			}

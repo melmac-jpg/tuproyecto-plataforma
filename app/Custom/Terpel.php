@@ -88,7 +88,7 @@ class Terpel
 			}
 		}
 		if($ctrThematics > 2) {
-			return "No puede seleccionar mas de dos temáticas y/o subtemáticas abordar por el proyecto, por favor seleccione únicamente las dos principales. ";
+			return "No puede seleccionar más de dos temáticas y/o subtemáticas abordar por el proyecto, por favor seleccione únicamente las dos principales. ";
 		}
 		
 		// Validate Numbers students for grade
