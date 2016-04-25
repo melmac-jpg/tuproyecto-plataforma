@@ -20,7 +20,7 @@ class EncuestaController extends Controller
 	 */
 	public function __construct()
 	{
-		$this->middleware('auth', ['except' => ['register', 'update']]);
+		$this->middleware('auth', ['except' => ['index', 'register', 'update', 'revision', 'show']]);
 	}
 
 	/**

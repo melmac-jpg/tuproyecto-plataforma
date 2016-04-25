@@ -19,13 +19,15 @@
 			.do {color: $terpel-do-color;}
 			.share {color: $terpel-share-color;}
 		}
+		.challenge-register-date {
+			color: $terpel-share-color;
+			font-style: normal;
+		}
 		.challenge-register-note {
 			font-size: rem-calc(14);
-			em {
-				color: $tuatara;
-				font-style: normal;
-				font-weight: 400;
-			}
+			color: $tuatara;
+			font-style: normal;
+			font-weight: 400;
 		}
 	}
 }

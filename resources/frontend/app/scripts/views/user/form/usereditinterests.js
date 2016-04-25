@@ -82,7 +82,12 @@ app || (app = {});
         */
         addOne: function (specialityModel) {
 
-            var view = new app.UserInterestItemView( {model: specialityModel} );
+            var view = new app.UserInterestItemView( {
+                model: specialityModel,
+                parameters: {
+                    'codigo_usuario': this.parameters['codigo_usuario']
+                }
+            } );
             this.$wrapperData.append( view.render().el );
         },
 

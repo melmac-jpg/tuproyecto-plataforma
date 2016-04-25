@@ -261,9 +261,9 @@
 								<li class="tab-title  <%- tab=='documentos' ? 'active' : '' %> ">
 									<a href="#project-document" title="Documentos" class="get-documents-project">Documentos</a>
 								</li>
-								<li class="tab-title  <%- tab=='encuestas' ? 'active' : '' %> ">
+								<!--<li class="tab-title  <%- tab=='encuestas' ? 'active' : '' %> ">
 									<a href="#project-survey" title="Encuestas" class="get-surveys-project">{{ transtp('surveys') }}</a>
-								</li>
+								</li>-->
 							</ul>
 						</div>
 					</div>
