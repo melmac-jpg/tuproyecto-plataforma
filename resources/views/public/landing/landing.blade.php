@@ -12,14 +12,14 @@
 
 		<header id="header-land" class="header">
 
-			<div class="fixed contain-to-grid contain-top-bar">
-				<nav class="top-bar" data-topbar role="navigation" data-options="sticky_on: small">
+			<div class="fixed contain-top-bar">
+				<nav id="nav-header" class="top-bar" data-topbar role="navigation" data-options="sticky_on: small">
 
 					<ul class="title-area">
 						<li class="name">
 							<ul class="right hide-for-tablet-up sign-in-links">
 								<li>
-									<a href="{{ URL::route('login') }}" class="color-register-land reset-case-text">Iniciar sesión</a>
+									<a href="{{ URL::route('login') }}" class="reset-case-text">Iniciar sesión</a>
 								</li>
 								<li class="has-form">
 									<a href="{{ URL::route('register') }}" class="button large radius landing-color-secondary landing-bgcolor-primary reset-case-text">Regístrate</a>
@@ -27,42 +27,74 @@
 							</ul>
 						</li>
 						<li class="toggle-topbar icon-bars-menu">
-							<a href="#"><i class="fa fa-bars"></i></a>
+							<a href="#"><i class="mdi mdi-menu"></i></a>
 						</li>
 					</ul>
 
+					{{-- navegation top menu --}}
 					<section class="top-bar-section">
-						<!-- Left Nav Section -->
-						<ul class="left">
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
-							@endif
+						<ul id="nav-menus-grid" class="inline-list-grid">
+							<li class="left-nav-top-bar">
+								{{-- Left Nav Section --}}
+								<div class="left {{-- show-for-large-up --}} wrap-inst-logo">
+									<a href="{{ URL::route('home') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
+										{!! HTML::image(App\RegistroSesion::getInstitutionImg(), App\RegistroSesion::getInstitutionName()) !!}
+									</a>
+								</div>
+								<ul class="left-top-menu inline-list-grid">
+									<li>&nbsp;</li>
+									{{-- Form search --}}
+									<li class="has-form item-field-search">
+										{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
+											<div class="field-search text-left">
+												<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red." >
+												<button type="button" class="btn-search text-left" data-focuses="search-txt">
+													<i class="mdi mdi-magnify icon-search"></i>
+												</button>
+											</div>
+										{!! Form::close() !!}
+									</li>
+								</ul>
+							</li>
+							<li class="right-nav-top-bar">
+								<ul class="inline-list-grid">
+									<li>
+										{{-- Right Nav Section --}}
+										<ul class="right right-top-menu inline-list-grid">
+											{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
+											@if($item instanceof App\MenuInstitucion)
+												<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
+											@endif
 
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('blog.index', $item->nombre_item_menu) !!}</li>
-							@endif
+											{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
+											@if($item instanceof App\MenuInstitucion)
+												<li>{!! link_to_route('blog.index', $item->nombre_item_menu) !!}</li>
+											@endif
 
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('foro.index', $item->nombre_item_menu) !!}</li>
-							@endif
+											{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
+											@if($item instanceof App\MenuInstitucion)
+												<li>{!! link_to_route('foro.index', $item->nombre_item_menu) !!}</li>
+											@endif
 
-							{{--*/ $item = App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')); /*--}}
-							@if($item instanceof App\MenuInstitucion)
-								<li>{!! link_to_route('calendario.index', $item->nombre_item_menu) !!}</li>
-							@endif
-						</ul>
-
-						<!-- Right Nav Section -->
-						<ul class="right show-for-tablet-up">
-						  <li>
-						  	<a href="{{ URL::route('login') }}" class="color-register-land reset-case-text" data-reveal-id="modal-login">Iniciar Sesión</a>
-						  </li>
-						  <li class="has-form">
-						  	<a href="{{ URL::route('register') }}" class="button small radius landing-color-secondary landing-bgcolor-primary reset-case-text">Regístrate</a>
-						  </li>
+											{{--*/ $item = App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')); /*--}}
+											@if($item instanceof App\MenuInstitucion)
+												<li>{!! link_to_route('calendario.index', $item->nombre_item_menu) !!}</li>
+											@endif
+										</ul>
+									</li>
+									<li>
+										{{-- sign-in buttons --}}
+										<ul class="right singin-buttons-top-menu inline-list-grid valign-top show-for-tablet-up">
+											<li class="no-warp">
+												<a href="{{ URL::route('login') }}" class="button radius inst-primary-outline color-like-links" data-reveal-id="modal-login">Iniciar Sesión</a>
+											</li>
+											<li>
+												<a href="{{ URL::route('register') }}" class="button radius button-inst-primary">Regístrate</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li>
 						</ul>
 					</section>
 				</nav>
@@ -71,37 +103,20 @@
 		</header>
 
 		<div id="banner-land-top">
-			<div class="overlay_video"></div>
-			<div class="logo-institution text-center clearfix">
-				<div class="md-wrapper">
-					<div class="row collapse">
-						<div class="mobile-5 mobile-centered tablet-12 columns">
-							{!! HTML::image( (isset($parameters['imagen_banner']) ? $parameters['imagen_banner'] : Config::get('tuproyecto.logo')), 'Logo') !!}
+			<figure class="content-image-banner">
+				{!! HTML::image( (isset($parameters['imagen_banner']) ? $parameters['imagen_banner'] : Config::get('tuproyecto.logo')), 'Logo') !!}
+			</figure>
+			<div class="content-banner">
+				<div class="row">
+					<div class="small-12-columns">
+						<div class="text-content-banner panel-content radius text-center">
+							<p class="text-banner text-center show-for-tablet-up">{{ (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') }}</p>
+							<a href="{{ URL::route('register') }}" class="button radius button-inst-primary">Regístrate</a>
 						</div>
 					</div>
 				</div>
 			</div>
-			<div class="content-banner text-center">
-				<div class="md-wrapper">
-					<h2 class="title-content-banner">{{ (isset($parameters['title_banner']) ? $parameters['title_banner'] : '') }}</h2>
-					<p class="text-content-banner show-for-tablet-up">{{ (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') }}</p>
-				</div>
-			</div>
-			<div class="md-wrapper">
-				<div class="arrow-hint">
-					<a href="#scrolldown" class="anchor-topage">
-						<i class="fa fa-angle-down animated-arrow-1 landing-color-primary"></i>
-					</a>
-				</div>
-			</div>
-
-			<video class="video hide-for-small-only" autoplay="autoplay" loop="" muted="">
-				<source src="{{ (isset($parameters_institution['video_webm']) ? $parameters_institution['video_webm'] : Config::get('tuproyecto.video_webm')) }}" type="video/webm" />
-				<source src="{{ (isset($parameters_institution['video_mp4']) ? $parameters_institution['video_mp4'] : Config::get('tuproyecto.video_mp4')) }}" type="video/mp4"/>
-				<source src="{{ (isset($parameters_institution['video_ogg']) ? $parameters_institution['video_ogg'] : Config::get('tuproyecto.video_ogg')) }}" type="video/ogg" />
-			</video>
 		</div>
-
 
 		<div id="scrolldown" class="cb"></div>
 		<div id="main-land" class="main-section">

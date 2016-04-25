@@ -51,37 +51,6 @@
 // Small Resolution Mobile-only
 @media #{$small-only} {
 
-	//Styles platform
-	#{$wrapper-all}{
-		/*
-		* Header - topbar
-		* ----------------
-		*/
-		#{$header-wrap}{
-			// h1{
-			// 	font: {
-			// 		size: rem-calc(13pt);
-			// 	}
-			// }
-
-			// a{
-			// 	font: {
-			// 		size: rem-calc(12pt);
-			// 	}
-			// }
-
-			// margin-bottom: rem-calc(25px);
-		}
-
-		/*
-		* Main Container
-		* ---------------
-		*/
-		#{$main-wrap}{
-			margin: 0 auto rem-calc(60px);
-		}
-	}
-
 	//Styles landing
 	#{$wrapper-land}{
 		/*
@@ -89,7 +58,7 @@
 		* ----------------
 		*/
 		#{$header-land}{
-			.color-register-land{
+			.color-register-land {
 				line-height: $topbar-height;
 				padding: {
 					right: $topbar-link-padding;
@@ -165,7 +134,7 @@
 	* Header - topbar
 	* ----------------
 	*/
-	#{$header-wrap}{
+	#{$header-land}{
 
 		// top menu
 		#nav-header {
@@ -201,14 +170,8 @@
 
 				ul.left-top-menu {
 					padding: {
-						right: rem-calc(100);
+						right: 0;
 					}
-				}
-			}
-
-			.right-top-menu {
-				padding: {
-					right: rem-calc(60);
 				}
 			}
 		}
@@ -227,27 +190,6 @@
 @media #{$tablet-only} {
 
 	@include block-grid-html-classes($size:tablet-only,$include-spacing:false);
-
-	//Styles platform
-	#{$wrapper-all}{
-		/*
-		* Header - topbar
-		* ----------------
-		*/
-		#{$header-wrap}{
-			h1{
-				font: {
-					size: rem-calc(15pt);
-				}
-			}
-
-			a{
-				font: {
-					size: rem-calc(10pt);
-				}
-			}
-		}
-	}
 
 	//Styles landing
 	#{$wrapper-land}{
@@ -274,32 +216,7 @@
 	* Header - topbar
 	* ----------------
 	*/
-	#{$header-wrap}{
-
-		#nav-header {
-			padding: {
-				left: 0;
-				right: 0;
-			};
-
-			.institution-name {
-				margin: {
-					left: 0;
-				}
-			}
-		}
-	}
-
-	//Styles platform
-	#{$wrapper-all}{
-
-		/*
-		* Main Container
-		* ---------------
-		*/
-		#{$main-wrap}{
-			margin: 0 auto rem-calc(60);
-		}
+	#{$header-land}{
 	}
 }
 
@@ -311,38 +228,13 @@
 		width: rem-calc(1025)+$column-gutter;
 	}
 
-	//Styles platform
-	#{$wrapper-all}{
-
-		/*
-		* Header - topbar
-		* ----------------
-		*/
-		#{$header-wrap}{
-			h1{
-				font: {
-					size: rem-calc(18pt);
-				}
-			}
-		}
-
-		/*
-		* Main Container
-		* ---------------
-		*/
-		#{$main-wrap}{
-			width: rem-calc(1025)+$column-gutter;
-			margin: 0 auto rem-calc(60);
-		}
-	}
-
 	//Styles landing
 	#{$wrapper-land}{
 		/*
 		* Banner landing
 		* ---------------
 		*/
-		#banner-land-top{
+		#{$banner-land-top} {
 			.content-banner{
 				.title-content-banner{
 					font: {
@@ -360,7 +252,7 @@
 	* Header - topbar
 	* ----------------
 	*/
-	#{$header-wrap}{
+	#{$header-land} {
 
 		// styles for top menu
 		#nav-header {

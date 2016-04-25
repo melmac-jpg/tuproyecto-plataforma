@@ -301,9 +301,46 @@ var app = app || {};
     //-----------------------
     $(document).foundation({
         abide: {
-            timeout: 500,
+            timeout: 100,
             error_labels: false,
+            patterns: {
+                'max_char_textarea': /^(.[\n\r]*?){10,}/,
+                'min_char_textarea': /^(.[\n\r]*?){10,}/,
+                'alpha_numeric_esp': /^[\s\wá-źÁ-Ź]+$/,
+                'alpha_dash': /^[a-zA-Z_-]+$/,
+                'alpha_num_dash': /^[a-zA-Z0-9_-]+$/,
+                'greater_than_zero': /^[1-9]\d*(\.?\d+)?$/,
+                'number_positive': /^[0-9]\d*(\.?\d+)?$/,
+                'full_year': /[1-9][0-9]{3}/,
+                'url_simple': /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+(\/(.)*)?(\?(.)*)?/i,
+                'nickname': /^[a-zA-Z0-9\._-]{0,15}$/,
+                'singleText': /(.|[\n\r])*/igm
+            },
             validators: {
+                maxLength: function(el, required, parent) {
+                    var $el = $(el),
+                        textFld = $el.val(),
+                        maxLength = parseInt( $el.data('maxlen') ),
+                        $counter = $el.next('span.count-field-char').length ? $el.next('span.count-field-char') : $('<span>').addClass('count-field-char');
+
+                    $counter.text( maxLength-textFld.length +' Caracteres' );
+                    $counter.insertAfter($el);
+
+                    return  textFld.length > maxLength ? false : true;
+                },
+                maxWords: function  (el, required, parent) {
+                    var $el = $(el),
+                        textFld = $el.val(),
+                        maxLength = parseInt( $el.data('maxlen') ),
+                        hasLength = 0,
+                        $counter = $el.next('span.count-field-char').length ? $el.next('span.count-field-char') : $('<span>').addClass('count-field-char');
+
+                    hasLength = textFld.length ? window.Misc.trim(textFld.replace(/\s{2,}|\t/g,' ')).split(' ').length : 0;
+                    $counter.text( (maxLength-hasLength) +' Palabras' );
+                    $counter.insertAfter($el);
+
+                    return  hasLength > maxLength ? false : true;
+                },
                 onChecked: function(el, required, parent) {
                     var $el = $(el);
                     var checked = 0;
@@ -323,6 +360,13 @@ var app = app || {};
                     }
 
                     return checked;
+                },
+                requiredOf: function(el, required, parent) {
+                    var from  = document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
+                        to    = el.value,
+                        valid = (from.length ? !!(to.length) : true);
+
+                    return valid;
                 }
             }
         }
