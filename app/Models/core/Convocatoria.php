@@ -72,7 +72,7 @@ class Convocatoria extends Model {
 			// Registro fase usuario
 			$query->leftJoin('core.registro_fase_usuario', function($join) {
 			   $join->on('fase.codigo_fase', '=', 'registro_fase_usuario.codigo_fase')
-					->where('registro_fase_usuario.codigo_usuario', '=', 70610);
+					->where('registro_fase_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario );
 			});
 
 		 	// User Entity
@@ -86,7 +86,7 @@ class Convocatoria extends Model {
 			$query->whereRaw('convocatoria.fecha_cierre_convocatoria >= now()');
 			$query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('internal'));
 
-			$query->where('registro_fase_usuario.codigo_estado', '=', Estado::getState('pending'));
+			// $query->where('registro_fase_usuario.codigo_estado', '=', Estado::getState('pending'));
 
 			$query->whereRaw('CURRENT_DATE between fase.fecha_inicio_fase and fase.fecha_fin_fase');
 			$query->where('fase.fase_registro', '=', 'true');
