@@ -278,19 +278,19 @@
 							right: 0;
 						}
 
-						input[type="text"] {
-							width: 100%;
-							clip: rect(0px, auto, auto, 0px);
-							padding: {
-								left: rem-calc(15);
-								right: rem-calc(50);
-							}
+						// input[type="text"] {
+						// 	width: 100%;
+						// 	clip: rect(0px, auto, auto, 0px);
+						// 	padding: {
+						// 		left: rem-calc(15);
+						// 		right: rem-calc(50);
+						// 	}
 
-							& ~ .btn-search {
-								left: auto;
-								right: rem-calc(10);
-							}
-						}
+						// 	& ~ .btn-search {
+						// 		left: auto;
+						// 		right: rem-calc(10);
+						// 	}
+						// }
 					}
 				}
 				.right-nav-top-bar {

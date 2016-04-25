@@ -10,7 +10,7 @@
 	width: 100%;
 	height: auto;
 	margin-top: -#{$topbar-height};
-	padding-bottom: rem-calc(40);
+	padding-bottom: rem-calc(15);
 
 	.content-image-banner {
 		position: relative;
@@ -59,6 +59,7 @@
 
 		.text-content-banner {
 			padding: rem-calc(30);
+			margin: 0;
 
 			.text-banner {
 				font: {

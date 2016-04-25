@@ -38,8 +38,8 @@ $black       : #000000;
 
 // We use these as default colors throughout
 // -----------------------------------------
-$primary-color: $black;
-$secondary-color: #E1E1E1;
+$primary-color: $black !default;
+$secondary-color: #E1E1E1 !default;
 $alert-color: #EB3F3F;
 $success-color: #5EB741;
 $warning-color: #E2AC00;
@@ -63,8 +63,8 @@ $mdi-font-path:       "fonts";
 // ===========
 // 1. Colors
 // ===========
-$primary-bg-color: $primary-color;
-$secondary-bg-color: $secondary-color;
+$primary-bg-color: $primary-color !default;
+$secondary-bg-color: $secondary-color !default;
 
 // base colors
 // -----------

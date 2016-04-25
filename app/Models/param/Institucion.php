@@ -129,7 +129,7 @@ class Institucion extends Model {
 		$query->where('parametro.codigo_clase_parametro', ClaseParametro::getClass('landing'));
 		$params = $query->get();
 		foreach($params as $param) {
-			$sass_params .= '$'.strtolower(trim($param->nombre_parametro)).'_land: '.trim($param->valor_parametro).';';
+			$sass_params .= '$'.strtolower(trim($param->nombre_parametro)).': '.trim($param->valor_parametro).';';
 		}
 
 		// Prepare params modules

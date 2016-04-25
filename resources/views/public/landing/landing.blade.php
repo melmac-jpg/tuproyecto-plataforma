@@ -12,7 +12,7 @@
 
 		<header id="header-land" class="header">
 
-			<div class="fixed contain-top-bar">
+			<div class="fixed contain-top-bar sticky-top-menu">
 				<nav id="nav-header" class="top-bar" data-topbar role="navigation" data-options="sticky_on: small">
 
 					<ul class="title-area">
@@ -86,10 +86,10 @@
 										{{-- sign-in buttons --}}
 										<ul class="right singin-buttons-top-menu inline-list-grid valign-top show-for-tablet-up">
 											<li class="no-warp">
-												<a href="{{ URL::route('login') }}" class="button radius inst-primary-outline color-like-links" data-reveal-id="modal-login">Iniciar Sesión</a>
+												<a href="{{ URL::route('login') }}" class="button radius inst-secondary-outline color-like-links" data-reveal-id="modal-login">Iniciar Sesión</a>
 											</li>
 											<li>
-												<a href="{{ URL::route('register') }}" class="button radius button-inst-primary">{{ transtp('register') }}</a>
+												<a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">{{ transtp('register') }}</a>
 											</li>
 										</ul>
 									</li>
@@ -111,7 +111,7 @@
 					<div class="small-12-columns">
 						<div class="text-content-banner panel-content radius text-center">
 							<p class="text-banner text-center show-for-tablet-up">{{ (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') }}</p>
-							<a href="{{ URL::route('register') }}" class="button radius button-inst-primary">Regístrate</a>
+							<a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">Regístrate</a>
 						</div>
 					</div>
 				</div>

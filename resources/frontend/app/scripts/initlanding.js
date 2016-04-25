@@ -31,6 +31,7 @@ var app = app || {};
             this.configSlick();
             this.autoOpenModal();
             this.configScrollbar();
+            this.configSticky();
             // this.startParallaxScroll();
         },
 
@@ -285,6 +286,52 @@ var app = app || {};
 
                     if( !$el.hasClass('ps-container') )
                         $el.perfectScrollbar( config[selector] );
+                });
+            }
+        },
+
+        /**
+        * Init sticky plugin
+        */
+        configSticky: function () {
+            var config = {
+                '.sticky-top-menu': {
+                    wrapperClassName: 'sticky-wrapper-topmenu',
+                    topSpacing: 0,
+                }
+            }
+
+            for (var selector in config){
+                $(selector).each(function(index, el) {
+                    var $el = $(el),
+                        settings = {};
+
+                    // set limit scroll
+                    if( $el.is('[data-limitscroll]') ){
+                        settings['bottomSpacing'] = $el.data('limitscroll');
+                    }
+
+                    // default parent
+                    if( !config[selector]['getWidthFrom'] || config[selector]['getWidthFrom'].length <= 0 ){
+                        settings['getWidthFrom'] = $el.parent();
+                    }
+
+                    settings = $.extend({}, config[selector], settings);
+
+                    if( !$el.parent('[class*="sticky-wrapper"]').length ){
+                        $el.sticky( settings );
+
+                        // handler events
+                        if(selector == '.sticky-top-menu') {
+                            $( window ).scroll(function() {
+                                if( $el.offset().top > 380 ) {
+                                    $el.addClass('sticky-menu-limit');
+                                }else {
+                                    $el.removeClass('sticky-menu-limit');
+                                }
+                            });
+                        }
+                    }
                 });
             }
         },
