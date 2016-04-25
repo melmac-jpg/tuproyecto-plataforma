@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'register' => 'Regístrate',
+	
 	'myprojects' => 'Mis emprendimientos',
 	'surveys' => 'Encuestas',
 	'conversations' => 'Conversaciones',
