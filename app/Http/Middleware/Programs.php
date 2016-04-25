@@ -51,8 +51,20 @@ class Programs
     public function handle($request, Closure $next)
     {       
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
-            $program = Convocatoria::applySteps();
-            // die($program);
+            $requirements = Convocatoria::applySteps();
+            if($requirements->count()) {
+                die('exite request');
+            //     foreach ($requirements as $requirement) {
+            //         switch ($requirement->codigo_modulo) {
+            //             case Modulo::getModule('surveys'):
+            //                 $surveys = Encuesta::findOrFail($requirement->codigo_recurso_modulo);
+            //                 return redirect()->route('encuesta.show', ['encuesta' => $surveys->url_encuesta]);
+            //             break;
+            //         }
+            //     }
+            }
+
+            die($requirements);
             // if($program instanceof Convocatoria) {
             //     switch ($program->codigo_orientacion_convocatoria) {
             //         case OrientacionConvocatoria::getOrientation('entity'):
