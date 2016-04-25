@@ -58,6 +58,7 @@ class Convocatoria extends Model {
 	public static function applySteps()
 	{
 		$query = RequisitoFase::query();
+		$query->select('requisito_fase.*', 'url_encuesta');
 
 		// Convocatoria
 		$query->join('core.fase', 'requisito_fase.codigo_fase', '=', 'fase.codigo_fase');
@@ -66,6 +67,12 @@ class Convocatoria extends Model {
        		$join->on('convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria')
 				->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+
+		// Registro fase usuario
+		$query->join('core.registro_fase_usuario', function($join) {
+       		$join->on('registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase')
+                ->where('registro_fase_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario);
       	});
 
 		// Encuesta
@@ -88,7 +95,7 @@ class Convocatoria extends Model {
 		$query->where('requisito_fase.codigo_modulo', '=', Modulo::getModule('surveys'));
         $query->whereNull('usuario_encuesta.hora_usuario_encuesta');
 
-		return $query->get();
+		return $query->first();
 	}
 
 	public static function getCalls()

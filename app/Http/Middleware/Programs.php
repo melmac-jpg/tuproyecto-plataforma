@@ -9,7 +9,7 @@ use TuProyecto;
 
 use Auth;
 
-use App\Convocatoria, App\OrientacionConvocatoria;
+use App\Convocatoria, App\OrientacionConvocatoria, App\RequisitoFase;
 
 class Programs
 {
@@ -51,11 +51,9 @@ class Programs
     public function handle($request, Closure $next)
     {       
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
-            $requirements = Convocatoria::applySteps();
-            if($requirements->count()) {
-                foreach ($requirements as $requirement) {
-                    return redirect()->route('encuesta.show', ['encuesta' => $requirement->url_encuesta]);
-                }
+            $requirement = Convocatoria::applySteps();
+            if($requirement instanceof RequisitoFase) {
+                return redirect()->route('encuesta.show', ['encuesta' => $requirement->url_encuesta]);
             }
         }
         return $next($request);
