@@ -52,15 +52,14 @@ class Programs
     {       
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
             // $program = Convocatoria::applySteps();
-            // // dd($program );
             // if($program instanceof Convocatoria) {
             //     switch ($program->codigo_orientacion_convocatoria) {
             //         case OrientacionConvocatoria::getOrientation('entity'):
-            //                 return redirect()->route('convocatoria.proyecto.aplicar', ['convocatoria' => TuProyecto::encryptSrcParams([$program->codigo_convocatoria]), 'fase' => TuProyecto::encryptSrcParams([$program->codigo_fase]), 'nickname' => Auth::user()->nickname_usuario, 'proyecto' => $program->url_entidad]);
+            //                 return redirect()->route('convocatoria.proyecto.aplicar', ['convocatoria' => TuProyecto::encryptSrcParams([$program->codigo_convocatoria]), 'fase' => TuProyecto::encryptSrcParams([$program->codigo_fase]), 'nickname' => Auth::user()->nickname_usuario, 'proyecto' => $program->url_entidad, 'person' => TuProyecto::encryptSrcParams([$program->codigo_persona])]);
             //             break;
                     
             //         case OrientacionConvocatoria::getOrientation('user'):
-            //                 return redirect()->route('convocatoria.usuario.aplicar', ['convocatoria' => TuProyecto::encryptSrcParams([$program->codigo_convocatoria]), 'fase' => TuProyecto::encryptSrcParams([$program->codigo_fase]), 'nickname' => Auth::user()->nickname_usuario]);
+            //                 return redirect()->route('convocatoria.proyecto.aplicar', ['convocatoria' => TuProyecto::encryptSrcParams([$program->codigo_convocatoria]), 'fase' => TuProyecto::encryptSrcParams([$program->codigo_fase]), 'nickname' => Auth::user()->nickname_usuario, 'person' => TuProyecto::encryptSrcParams([$program->codigo_persona])]);
             //             break;
             //     }
             // }
