@@ -146,8 +146,10 @@ class Institucion extends Model {
 		$params = $query->get();
 
 		foreach($params as $param) {
-			$sass_params .= '$'.strtolower(trim($param->nombre_parametro)).': '.trim($param->valor_parametro_modulo).';';
+			$sass_params .= '$'.strtolower(trim($param->nombre_parametro)).'_land: '.trim($param->valor_parametro_modulo).';';
 		}
+
+		dd($sass_params);
 
         $string_sass = $sass_params.file_get_contents(base_path().'/resources/frontend/app/scss/institution_landing.scss');
         $string_css = $scss_compiler->compile($string_sass);

@@ -51,7 +51,8 @@ class Programs
     public function handle($request, Closure $next)
     {       
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
-            // $program = Convocatoria::applySteps();
+            $program = Convocatoria::applySteps();
+            // die($program);
             // if($program instanceof Convocatoria) {
             //     switch ($program->codigo_orientacion_convocatoria) {
             //         case OrientacionConvocatoria::getOrientation('entity'):
