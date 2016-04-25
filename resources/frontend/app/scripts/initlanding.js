@@ -324,7 +324,7 @@ var app = app || {};
                         // handler events
                         if(selector == '.sticky-top-menu') {
                             $( window ).scroll(function() {
-                                if( $el.offset().top > 380 ) {
+                                if( $el.offset().top > 300 ) {
                                     $el.addClass('sticky-menu-limit');
                                 }else {
                                     $el.removeClass('sticky-menu-limit');
