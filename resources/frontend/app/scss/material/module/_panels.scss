@@ -8,7 +8,7 @@
 .panel-info {
 	@include panel( $padding: rem-calc(20) );
 	border: 0px;
-	@include box-shadow(1px 1px 2px $iron);
+	@include box-shadow(1px 1px 6px $jumbo);
 	position: relative;
 
 	&.with-title {
@@ -17,9 +17,8 @@
 		}
 	}
 
-	&.radius {
-		@include radius;
-	}
+	&.radius { @include border-radius($global-radius); }
+	&.round { @include border-radius($global-rounded); }
 
 	.title-panel {
 		position: absolute;
@@ -52,7 +51,7 @@
 .panel-content {
 	@include panel( $padding: rem-calc(20) );
 	border: 0px;
-	@include box-shadow(2px 2px 4px $iron);
+	@include box-shadow(1px 1px 6px $jumbo);
 	position: relative;
 
 	&.with-title {
@@ -60,6 +59,9 @@
 			top: rem-calc(90);
 		}
 	}
+
+	&.radius { @include border-radius($global-radius); }
+	&.round { @include border-radius($global-rounded); }
 
 	.title-panel {
 		position: absolute;
@@ -93,6 +95,9 @@
 		}
 	}
 
+	&.radius { @include border-radius($global-radius); }
+	&.round { @include border-radius($global-rounded); }
+
 	.title-panel {
 		position: absolute;
 		top: 0px;
@@ -119,6 +124,9 @@
 	margin: {
 		bottom: rem-calc(10);
 	}
+
+	&.radius { @include border-radius($global-radius); }
+	&.round { @include border-radius($global-rounded); }
 
 	.panel-item {
 		@include panel( $bg: $white, $padding: rem-calc(20) );

@@ -579,6 +579,58 @@ ul.list-info-editing {
 	}
 }
 
+// Styles for photo and video editing
+// ----------------------------------
+.wrapper-image-edit, .wrapper-video-edit {
+  overflow: hidden;
+  position: relative;
+
+  &:hover, &:focus, &.qq-upload-drop-area-active {
+    .edit-photo, .change-photo, .edit-video, .change-video {
+      display: block;
+      visibility: visible;
+    }
+  }
+
+  > img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.edit-photo, .change-photo, .edit-video, .change-video {
+	text-transform: none;
+	position: absolute;
+	bottom: 0px;
+	margin: 0px;
+	width: 100%;
+	background-color: transparentize($black, .5);
+	font: {
+		size: rem-calc(16);
+	}
+	display: none;
+	visibility: hidden;
+	@include transition-delay(0s);
+	@include transition-duration(0s);
+
+	&:hover{
+		background-color: transparentize($black, .3);
+	}
+
+	.editing-photo-message, .editing-video-message {
+		display: none;
+	}
+
+	&.change-photo, &.change-video {
+		span {
+			display: none;
+		}
+		.editing-photo-message, .editing-video-message {
+			display: inline-block;
+		}
+	}
+}
+
 // ===========================
 // 03. Styles for input styles
 // ===========================
@@ -610,6 +662,41 @@ ul.list-info-editing {
 // =======================
 // 04. Styles for previews
 // =======================
+// Styles for crop preview product
+.crop-preview-img-product, .crop-preview-img {
+	position: relative;
+	width: 100%;
+	height: auto;
+	min-height: 150px;
+	overflow: hidden;
+	margin: {
+		left: auto;
+		right: auto;
+	}
+}
+.crop-preview-img-product {
+	margin: {
+		top: rem-calc(15);
+	}
+}
+.crop-preview-avatar {
+	width: 240px;
+	height: 240px;
+	overflow: hidden;
+	margin: {
+		left: auto;
+		right: auto;
+	}
+}
+.crop-avatar-img {
+	> * {
+		margin: {
+			left: auto;
+			right: auto;
+		}
+	}
+}
+
 // Style video placeholder
 .video-content-preview {
 	position: relative;

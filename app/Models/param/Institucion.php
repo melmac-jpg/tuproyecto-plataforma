@@ -43,7 +43,7 @@ class Institucion extends Model {
 		return 'tuproyecto';
 	}
 
-	public static function getTypeRegister($type) 
+	public static function getTypeRegister($type)
 	{
     	switch ($type) :
 		    case 'default': return 1;
@@ -194,8 +194,8 @@ class Institucion extends Model {
 	}
 
 	public static function getStateValidation($codigo_institucion)
-	{		
-		$query = ValidacionEstadoLogin::query();	
+	{
+		$query = ValidacionEstadoLogin::query();
 		$query->where('codigo_institucion', $codigo_institucion);
 		return $query->lists('codigo_estado');
 	}
