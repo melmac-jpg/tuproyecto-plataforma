@@ -333,13 +333,6 @@ class Encuesta extends Model {
 			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);				
 
 		}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
-			if($this->codigo_encuesta == Terpel::$haz) {
-				$result = Terpel::haz($this, $request);
-				if(!$result->success) {
-					$response->data = $result->data;
-					return $response;
-				}
-			}
 
 			// Terpel siente, imagina, haz, comparte
 			$result = Terpel::entity();
@@ -347,6 +340,15 @@ class Encuesta extends Model {
 				return $response;
 			}
 			
+			// Valid survey haz
+			if($this->codigo_encuesta == Terpel::$haz) {
+				$valid = Terpel::haz($this, $request);
+				if(!$valid->success) {
+					$response->data = $valid->data;
+					return $response;
+				}
+			}
+
 			// If firts instert show message, else redirect 
 			if($this->codigo_encuesta == Terpel::$comparte) {
 				$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $result->codigo_usuario)->first();
