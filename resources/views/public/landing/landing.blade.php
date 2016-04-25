@@ -88,7 +88,7 @@
 											<li class="no-warp">
 												<a href="{{ URL::route('login') }}" class="button radius inst-secondary-outline color-like-links" data-reveal-id="modal-login">Iniciar Sesión</a>
 											</li>
-											<li>
+											<li class="no-warp">
 												<a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">{{ transtp('register') }}</a>
 											</li>
 										</ul>
