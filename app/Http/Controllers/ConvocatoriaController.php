@@ -122,15 +122,6 @@ class ConvocatoriaController extends Controller {
 			abort(404);
 		}
 
-		// $dataPerson = Persona::where('codigo_usuario', $user->codigo_usuario)->first;
-		
-		// $person = Persona::find($dataPerson->codigo_persona);
-
-		// if(!$person instanceof Persona) {
-		// 	abort(404);
-		// }
-
-
 		// if(Auth::user()->codigo_usuario != $user->codigo_usuario) {
 		// 	abort(403);
 		// }
