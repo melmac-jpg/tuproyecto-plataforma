@@ -6,13 +6,22 @@
 		.description-box {
 			background-color: $gray-lighter;
 			padding: rem-calc(80 50);
+			@include box-shadow(none);
+			&:hover {
+				box-shadow: 1px 1px 5px $iron;
+			}
+
 			.title-small {
 				color: $tuatara;
 				font-size: rem-calc(24);
-				font-weight: 300;
+				font-weight: 400;
+				margin: rem-calc(30 0);
+				padding-top: rem-calc(30);
+				border-top: 1px solid $gainsboro;
 				em {
 					text-transform: uppercase;
 					color: $ecopetrol-bright-green-color;
+					font-style: normal;
 				}
 			}
 			.view-programs-cta {

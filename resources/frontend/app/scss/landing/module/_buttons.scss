@@ -55,9 +55,11 @@ button, .button {
 button, .button {
 	&.ecopetrol-bright-green-color {
 		@include button-style($bg:$ecopetrol-bright-green-button-bg, $bg-hover:$ecopetrol-bright-green-button-bg-hover, $border-color:$ecopetrol-bright-green-border-color);
-		border-width: $ecopetrol-button-border-width;
 		border-top: none;
 		border-left: none;
 		border-right: none;
+		font-size: rem-calc(25);
+		font-weight: 100;
+		padding: rem-calc(10 50);
 	}
 }
