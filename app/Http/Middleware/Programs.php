@@ -27,7 +27,7 @@ class Programs
      */
     protected $except = [
         'logout',
-        'convocatoria/aplicar/*'
+        'encuesta/*'    
     ];
 
     /**
@@ -53,29 +53,10 @@ class Programs
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
             $requirements = Convocatoria::applySteps();
             if($requirements->count()) {
-                die('exite request');
-            //     foreach ($requirements as $requirement) {
-            //         switch ($requirement->codigo_modulo) {
-            //             case Modulo::getModule('surveys'):
-            //                 $surveys = Encuesta::findOrFail($requirement->codigo_recurso_modulo);
-            //                 return redirect()->route('encuesta.show', ['encuesta' => $surveys->url_encuesta]);
-            //             break;
-            //         }
-            //     }
+                foreach ($requirements as $requirement) {
+                    return redirect()->route('encuesta.show', ['encuesta' => $requirement->url_encuesta]);
+                }
             }
-
-            die($requirements);
-            // if($program instanceof Convocatoria) {
-            //     switch ($program->codigo_orientacion_convocatoria) {
-            //         case OrientacionConvocatoria::getOrientation('entity'):
-            //                 return redirect()->route('convocatoria.proyecto.aplicar', ['convocatoria' => TuProyecto::encryptSrcParams([$program->codigo_convocatoria]), 'fase' => TuProyecto::encryptSrcParams([$program->codigo_fase]), 'nickname' => Auth::user()->nickname_usuario, 'proyecto' => $program->url_entidad, 'person' => TuProyecto::encryptSrcParams([$program->codigo_persona])]);
-            //             break;
-                    
-            //         case OrientacionConvocatoria::getOrientation('user'):
-            //                 return redirect()->route('convocatoria.proyecto.aplicar', ['convocatoria' => TuProyecto::encryptSrcParams([$program->codigo_convocatoria]), 'fase' => TuProyecto::encryptSrcParams([$program->codigo_fase]), 'nickname' => Auth::user()->nickname_usuario, 'person' => TuProyecto::encryptSrcParams([$program->codigo_persona])]);
-            //             break;
-            //     }
-            // }
         }
         return $next($request);
     }

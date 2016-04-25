@@ -58,7 +58,6 @@ class Convocatoria extends Model {
 	public static function applySteps()
 	{
 		$query = RequisitoFase::query();
-		// $query->select('requisito_fase.*');
 
 		// Convocatoria
 		$query->join('core.fase', 'requisito_fase.codigo_fase', '=', 'fase.codigo_fase');
