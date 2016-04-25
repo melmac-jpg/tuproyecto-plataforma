@@ -22,7 +22,7 @@
 									<a href="{{ URL::route('login') }}" class="color-register-land reset-case-text">Iniciar sesión</a>
 								</li>
 								<li class="has-form">
-									<a href="{{ URL::route('register') }}" class="button large radius landing-color-secondary landing-bgcolor-primary reset-case-text">Regístrate</a>
+									<a href="{{ URL::route('register') }}" class="button large radius landing-color-secondary landing-bgcolor-primary reset-case-text">{{ transtp('register') }}</a>
 								</li>
 							</ul>
 						</li>
@@ -61,7 +61,7 @@
 						  	<a href="{{ URL::route('login') }}" class="color-register-land reset-case-text" data-reveal-id="modal-login">Iniciar Sesión</a>
 						  </li>
 						  <li class="has-form">
-						  	<a href="{{ URL::route('register') }}" class="button small radius landing-color-secondary landing-bgcolor-primary reset-case-text">Regístrate</a>
+						  	<a href="{{ URL::route('register') }}" class="button small radius landing-color-secondary landing-bgcolor-primary reset-case-text">{{ transtp('register') }}</a>
 						  </li>
 						</ul>
 					</section>
