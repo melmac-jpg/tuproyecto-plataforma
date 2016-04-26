@@ -125,7 +125,7 @@
 				@endforeach
 			@endif
 
-			@include('public.landing.institutions.terpel')
+			@include('public.landing.institutions.ecopetrol')
 		</div>
 
 		{{-- Footer --}}
