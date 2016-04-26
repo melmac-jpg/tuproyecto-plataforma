@@ -52,6 +52,8 @@
 		</div>
 	</div>
 </section>
+
+
 <!-- tipos de convocatorias -->
 <section id="ecopetrol-program-call">
 	<div class="ecopetrol-section-header">
@@ -79,8 +81,6 @@
 		</div>
 	</div>
 </section>
-
-
 
 <section id="ecopetrol-support-organizers-companies" class="block-vpadding-both">
 	<div class="row">
