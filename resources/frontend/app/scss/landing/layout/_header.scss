@@ -152,12 +152,12 @@
 
 			#nav-header {
 				background-color: $background-header-land;
-				@include opacity(.9);
-				@include box-shadow(0px 2px 10px $jumbo);
+				@include opacity(.8);
+				@include box-shadow(0px 0px 15px $oil);
 
 				.top-bar-section {
 					ul li > a {
-						color: transparentize($color-header-land, .8);
+						color: transparentize($color-header-land, .9);
 					}
 				}
 			}

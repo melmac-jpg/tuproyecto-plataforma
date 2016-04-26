@@ -38,7 +38,8 @@
 								{{-- Left Nav Section --}}
 								<div class="left {{-- show-for-large-up --}} wrap-inst-logo">
 									<a href="{{ URL::route('home') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
-										{!! HTML::image(App\RegistroSesion::getInstitutionImg(), App\RegistroSesion::getInstitutionName()) !!}
+										{!! HTML::image( (isset($parameters['imagen_header_land']) ? $parameters['imagen_header_land'] : App\RegistroSesion::getInstitutionImg()), App\RegistroSesion::getInstitutionName()) !!}
+										{{-- {!! HTML::image(App\RegistroSesion::getInstitutionImg(), App\RegistroSesion::getInstitutionName()) !!} --}}
 									</a>
 								</div>
 								<ul class="left-top-menu inline-list-grid">
