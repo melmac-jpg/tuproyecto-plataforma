@@ -38,8 +38,7 @@
 								{{-- Left Nav Section --}}
 								<div class="left {{-- show-for-large-up --}} wrap-inst-logo">
 									<a href="{{ URL::route('home') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
-										{!! HTML::image( (isset($parameters['imagen_header_land']) ? $parameters['imagen_header_land'] : App\RegistroSesion::getInstitutionImg()), App\RegistroSesion::getInstitutionName()) !!}
-										{{-- {!! HTML::image(App\RegistroSesion::getInstitutionImg(), App\RegistroSesion::getInstitutionName()) !!} --}}
+									{!! HTML::image( (isset($parameters['imagen_header']) ? $parameters['imagen_header'] : App\RegistroSesion::getInstitutionImg()), App\RegistroSesion::getInstitutionName()) !!}									
 									</a>
 								</div>
 								<ul class="left-top-menu inline-list-grid">
@@ -105,14 +104,13 @@
 
 		<div id="banner-land-top">
 			<figure class="content-image-banner">
-				{!! HTML::image( (isset($parameters['imagen_banner']) ? $parameters['imagen_banner'] : Config::get('tuproyecto.logo')), 'Logo') !!}
+				{!! HTML::image( (isset($parameters['imagen_banner']) ? $parameters['imagen_banner'] : Config::get('tuproyecto.logo')), App\RegistroSesion::getInstitutionName()) !!}
 			</figure>
 			<div class="content-banner">
 				<div class="row">
 					<div class="small-11 small-centered columns">
 						<div class="text-content-banner panel-content radius text-center">
-							<p class="text-banner text-center show-for-tablet-up">{{ (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') }}</p>
-							<a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">Regístrate</a>
+							<div class="text-banner text-center show-for-tablet-up">{!! (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') !!}</div>
 						</div>
 					</div>
 				</div>
@@ -144,7 +142,7 @@
 				@endforeach
 			@endif
 
-			@include('public.landing.institutions.ecopetrol')
+			{{-- @include('public.landing.institutions.ecopetrol') --}}
 
 		</div>
 

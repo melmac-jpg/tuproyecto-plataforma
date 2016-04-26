@@ -1,15 +1,5 @@
-<!-- descripción de institución -->
-<section id="ecopetrol-institution-description">
-	<div class="row">
-		<div class="small-12 columns">
-			<div class="panel-content radius text-left description-text-box">
-				<p class="paragraph-hpadding-both paragraph-vpadding-both description-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin a rutrum lacus. In rutrum, risus sit amet volutpat varius, orci ante suscipit mauris, at porta purus nisl vel mauris. Suspendisse eu neque ac massa pulvinar interdum. Quisque eget auctor mauris, at hendrerit urna.</p>
-			</div>
-		</div>
-	</div>
-</section>
 <!-- ecopetrol introducción -->
-<section id="ecopetrol-intro-section" class="block-vpadding-both">
+<section id="ecopetrol-intro-section" class="block-vpadding-bottom">
 	<div class="row">
 		<div class="small-12 columns">
 
@@ -62,8 +52,9 @@
 		</div>
 	</div>
 </section>
+
 <!-- tipos de convocatorias -->
-<section id="ecopetrol-program-call">
+<section id="ecopetrol-program-call" class="block-vpadding-bottom">
 	<div class="ecopetrol-section-header">
 		<div class="text-left">
 			<h2 class="text-center ecopetrol-section-title"><i class="mdi mdi-bullhorn ecop-intro-icons vcenter ecopetrol-section-icon"></i>Convocatorias</h2>
@@ -76,7 +67,7 @@
 				<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/ecopetrol-icon-innovador.png" alt="ecopetrol innovador">
 				<h3 class="title-small">Ecopetrol <em>Innovadora</em></h3>
 				<p class="text-paragraph-normal paragraph-hpadding-both paragraph-vpadding-both description-text">Postula aquí tus tesis de grado o trabajos académicos (pregrado o posgrado) en temas relevantes para Ecopetrol.</p>
-				<a href="#" class="button medium radius btn-lowerc view-programs-cta ecopetrol-bright-green-color">ver más</a>
+				<a href="http://demo.tuproyecto.com/convocatoria?category=1" class="button medium radius btn-lowerc view-programs-cta ecopetrol-bright-green-color">ver más</a>
 			</div>
 		</div>
 		<div class="medium-6 large-6 columns">
@@ -84,13 +75,11 @@
 				<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/ecopetrol-icon-emprendedor.png" alt="ecopetrol emprendedor">
 				<h3 class="title-small">Ecopetrol <em>Emprendedora</em></h3>
 				<p class="text-paragraph-normal paragraph-hpadding-both paragraph-vpadding-both description-text">Postula tus soluciones innovadoras que contribuyan al crecimiento diversificado de la economía regional y a la generación de energía, y tecnologías o soluciones en estado de desarrollo que permitan disminuir los costos de perforación.</p>
-				<a href="#" class="button medium radius btn-lowerc view-programs-cta ecopetrol-bright-green-color">ver más</a>
+				<a href="http://demo.tuproyecto.com/convocatoria?category=2" class="button medium radius btn-lowerc view-programs-cta ecopetrol-bright-green-color">ver más</a>
 			</div>
 		</div>
 	</div>
 </section>
-
-
 
 <section id="ecopetrol-support-organizers-companies" class="block-vpadding-both">
 	<div class="row">
