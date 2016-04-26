@@ -81,21 +81,15 @@ a{
 			}
 		}
 
-		.contain-top-bar, .top-bar {
-			// background: #{$background-header-land};
-		}
-
 		.top-bar-section{
 			li:not(.has-form){
 				a:not(.color-register-land){
-					// color: #{$color-header-land};
-					// background: #{$background-header-land};
+
 					font: {
 						weight: #{$fontweight-header-land};
 					}
 					&:hover{
 						color: #{$color-hover-header-land};
-						// background: #{$background-hover-header-land};
 					}
 				}
 			}

@@ -8,7 +8,7 @@
 .panel-info {
 	@include panel( $padding: rem-calc(20) );
 	border: 0px;
-	@include box-shadow(1px 1px 6px $jumbo);
+	@include box-shadow(2px 2px 6px $jumbo);
 	position: relative;
 
 	&.with-title {
@@ -51,7 +51,7 @@
 .panel-content {
 	@include panel( $padding: rem-calc(20) );
 	border: 0px;
-	@include box-shadow(1px 1px 6px $jumbo);
+	@include box-shadow(2px 2px 6px $jumbo);
 	position: relative;
 
 	&.with-title {

@@ -15,6 +15,8 @@
 			left: rem-calc(15);
 			right: rem-calc(15);
 		}
+		@include box-shadow(0px 17px 25px $charcoal inset, 0px 30px 40px transparentize($charcoal, .3) inset);
+		@include transition(all ease-out 300ms);
 
 		.row {
 			max-width: $row-width;
