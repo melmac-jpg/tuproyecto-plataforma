@@ -104,14 +104,15 @@
 
 		<div id="banner-land-top">
 			<figure class="content-image-banner">
-				{!! HTML::image( (isset($parameters['imagen_banner']) ? $parameters['imagen_banner'] : Config::get('tuproyecto.logo')), 'Logo') !!}
+				{!! HTML::image( (isset($parameters['imagen_banner']) ? $parameters['imagen_banner'] : Config::get('tuproyecto.logo')), App\RegistroSesion::getInstitutionName()) !!}
 			</figure>
 			<div class="content-banner">
 				<div class="row">
 					<div class="small-11 small-centered columns">
 						<div class="text-content-banner panel-content radius text-center">
-							<p class="text-banner text-center show-for-tablet-up">{{ (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') }}</p>
-							<a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">Regístrate</a>
+							{!! (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') !!}
+							{{-- <p class="text-banner text-center show-for-tablet-up">{{ (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') }}</p> --}}
+							{{-- <a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">Regístrate</a> --}}
 						</div>
 					</div>
 				</div>
