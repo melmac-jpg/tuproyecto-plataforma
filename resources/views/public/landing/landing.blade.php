@@ -110,9 +110,7 @@
 				<div class="row">
 					<div class="small-11 small-centered columns">
 						<div class="text-content-banner panel-content radius text-center">
-							{!! (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') !!}
-							{{-- <p class="text-banner text-center show-for-tablet-up">{{ (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') }}</p> --}}
-							{{-- <a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">Regístrate</a> --}}
+							<div class="text-banner text-center show-for-tablet-up">{!! (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') !!}</div>
 						</div>
 					</div>
 				</div>
