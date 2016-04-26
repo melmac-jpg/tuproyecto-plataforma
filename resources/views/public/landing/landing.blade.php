@@ -19,10 +19,10 @@
 						<li class="name">
 							<ul class="right hide-for-tablet-up sign-in-links">
 								<li>
-									<a href="{{ URL::route('login') }}" class="reset-case-text">Iniciar sesión</a>
+									<a href="{{ URL::route('login') }}" class="button radius inst-secondary-outline color-like-links">Iniciar sesión</a>
 								</li>
 								<li class="has-form">
-									<a href="{{ URL::route('register') }}" class="button large radius landing-color-secondary landing-bgcolor-primary reset-case-text">{{ transtp('register') }}</a>
+									<a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">{{ transtp('register') }}</a>
 								</li>
 							</ul>
 						</li>
@@ -38,7 +38,8 @@
 								{{-- Left Nav Section --}}
 								<div class="left {{-- show-for-large-up --}} wrap-inst-logo">
 									<a href="{{ URL::route('home') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
-										{!! HTML::image(App\RegistroSesion::getInstitutionImg(), App\RegistroSesion::getInstitutionName()) !!}
+										{!! HTML::image( (isset($parameters['imagen_header_land']) ? $parameters['imagen_header_land'] : App\RegistroSesion::getInstitutionImg()), App\RegistroSesion::getInstitutionName()) !!}
+										{{-- {!! HTML::image(App\RegistroSesion::getInstitutionImg(), App\RegistroSesion::getInstitutionName()) !!} --}}
 									</a>
 								</div>
 								<ul class="left-top-menu inline-list-grid">
@@ -116,9 +117,12 @@
 					</div>
 				</div>
 			</div>
+			{{-- <a href="#scrolldown" class="play-video-land">
+				<i class="icon-play-land mdi mdi-play-circle"></i>
+				<span>Ver video</span>
+			</a> --}}
 		</div>
 
-		<div id="scrolldown" class="cb"></div>
 		<div id="main-land" class="main-section">
 			@if(isset($modules))
 				@foreach ($modules as $module)
@@ -140,7 +144,8 @@
 				@endforeach
 			@endif
 
-			{{-- @include('public.landing.institutions.terpel') --}}
+			@include('public.landing.institutions.ecopetrol')
+
 		</div>
 
 		{{-- Footer --}}

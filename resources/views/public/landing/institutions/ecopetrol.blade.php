@@ -1,90 +1,160 @@
-	<section id="ecopetrol-institution-description">
-		<div class="row">
-			<div class="small-12 columns">
-				<div class="panel-content radius text-left description-text-box">
-					<p class="paragraph-hpadding-both paragraph-vpadding-both description-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin a rutrum lacus. In rutrum, risus sit amet volutpat varius, orci ante suscipit mauris, at porta purus nisl vel mauris. Suspendisse eu neque ac massa pulvinar interdum. Quisque eget auctor mauris, at hendrerit urna.</p>
-				</div>
+<!-- descripción de institución -->
+<section id="ecopetrol-institution-description">
+	<div class="row">
+		<div class="small-12 columns">
+			<div class="panel-content radius text-left description-text-box">
+				<p class="paragraph-hpadding-both paragraph-vpadding-both description-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin a rutrum lacus. In rutrum, risus sit amet volutpat varius, orci ante suscipit mauris, at porta purus nisl vel mauris. Suspendisse eu neque ac massa pulvinar interdum. Quisque eget auctor mauris, at hendrerit urna.</p>
 			</div>
 		</div>
-	</section>
+	</div>
+</section>
+<!-- ecopetrol introducción -->
+<section id="ecopetrol-intro-section" class="block-vpadding-both">
+	<div class="row">
+		<div class="small-12 columns">
 
-	<section id="ecopetrol-intro-section" class="block-vpadding-both">
-		<div class="row">
-			<div class="small-12 columns">
+			<div class="content-data-list">
+				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
+					<li>
+						<a href="http://demo.tuproyecto.com/blog/general/que-busca-el-premio-ecopetrol">
+							<div class="item-wrap-list radius text-center intro-boxes">
+								<i class="mdi mdi-gift ecop-intro-icons vtop"></i>
+								<h5 class="title-small">Qué busca el premio</h5>
+								<i class="mdi mdi-dots-horizontal view-more-dots"></i>
+								<span class="view-more-cta">ver más</span>
+							</div>
+						</a>
+					</li>
+					<li>
+						<a href="http://demo.tuproyecto.com/blog/general/quienes-participan-en-el-premio-ecopetrol">
+							<div class="item-wrap-list radius text-center intro-boxes">
+								<i class="mdi mdi-account-multiple ecop-intro-icons vtop"></i>
+								<h5 class="title-small">Quiénes participan</h5>
+								<i class="mdi mdi-dots-horizontal view-more-dots"></i>
+								<span class="view-more-cta">ver más</span>
+							</div>
+						</a>
+					</li>
+					<li>
+						<a href="http://demo.tuproyecto.com/blog/general/premios-ecopetrol">
+							<div class="item-wrap-list radius text-center intro-boxes">
+								<i class="mdi mdi-trophy-award ecop-intro-icons vtop"></i>
+								<h5 class="title-small">Premios</h5>
+								<i class="mdi mdi-dots-horizontal view-more-dots"></i>
+								<span class="view-more-cta">ver más</span>
+							</div>
+						</a>
+					</li>
+					<li>
+						<a href="http://demo.tuproyecto.com/blog/general/criterios-evaluacion">
+							<div class="item-wrap-list radius text-center intro-boxes">
+								<i class="mdi mdi-certificate ecop-intro-icons vtop"></i>
+								<h5 class="title-small">Criterios de evaluación</h5>
+								<i class="mdi mdi-dots-horizontal view-more-dots"></i>
+								<span class="view-more-cta">ver más</span>
+							</div>
+						</a>
+					</li>
 
-				<div class="content-data-list">
-					<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
-						<li>
-							<a href="http://demo.tuproyecto.com/blog/general/que-busca-el-premio-ecopetrol">
-								<div class="item-wrap-list radius text-center intro-boxes">
-									<i class="mdi mdi-gift ecop-intro-icons vtop"></i>
-									<h5 class="title-small">Qué busca el premio</h5>
-									<i class="mdi mdi-dots-horizontal view-more-dots"></i>
-									<span class="view-more-cta">ver más</span>
-								</div>
-							</a>
-						</li>
-						<li>
-							<a href="http://demo.tuproyecto.com/blog/general/quienes-participan-en-el-premio-ecopetrol">
-								<div class="item-wrap-list radius text-center intro-boxes">
-									<i class="mdi mdi-account-multiple ecop-intro-icons vtop"></i>
-									<h5 class="title-small">Quiénes participan</h5>
-									<i class="mdi mdi-dots-horizontal view-more-dots"></i>
-									<span class="view-more-cta">ver más</span>
-								</div>
-							</a>
-						</li>
-						<li>
-							<a href="http://demo.tuproyecto.com/blog/general/premios-ecopetrol">
-								<div class="item-wrap-list radius text-center intro-boxes">
-									<i class="mdi mdi-trophy-award ecop-intro-icons vtop"></i>
-									<h5 class="title-small">Premios</h5>
-									<i class="mdi mdi-dots-horizontal view-more-dots"></i>
-									<span class="view-more-cta">ver más</span>
-								</div>
-							</a>
-						</li>
-						<li>
-							<a href="http://demo.tuproyecto.com/blog/general/criterios-evaluacion">
-								<div class="item-wrap-list radius text-center intro-boxes">
-									<i class="mdi mdi-certificate ecop-intro-icons vtop"></i>
-									<h5 class="title-small">Criterios de evaluación</h5>
-									<i class="mdi mdi-dots-horizontal view-more-dots"></i>
-									<span class="view-more-cta">ver más</span>
-								</div>
-							</a>
-						</li>
+				</ul>
+			</div>
 
-					</ul>
-				</div>
+		</div>
+	</div>
+</section>
+<!-- tipos de convocatorias -->
+<section id="ecopetrol-program-call">
+	<div class="ecopetrol-section-header">
+		<div class="text-left">
+			<h2 class="text-center ecopetrol-section-title"><i class="mdi mdi-bullhorn ecop-intro-icons vcenter ecopetrol-section-icon"></i>Convocatorias</h2>
+		</div>
+	</div>
 
+	<div class="row">
+		<div class="medium-6 large-6 columns">
+			<div class="panel-content radius text-center description-box">
+				<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/ecopetrol-icon-innovador.png" alt="ecopetrol innovador">
+				<h3 class="title-small">Ecopetrol <em>Innovadora</em></h3>
+				<p class="text-paragraph-normal paragraph-hpadding-both paragraph-vpadding-both description-text">Postula aquí tus tesis de grado o trabajos académicos (pregrado o posgrado) en temas relevantes para Ecopetrol.</p>
+				<a href="#" class="button medium radius btn-lowerc view-programs-cta ecopetrol-bright-green-color">ver más</a>
 			</div>
 		</div>
-	</section>
-
-	<section id="ecopetrol-program-call">
-		<div class="ecopetrol-section-header">
-			<div class="text-left">
-				<h2 class="text-center ecopetrol-section-title"><i class="mdi mdi-bullhorn ecop-intro-icons vcenter ecopetrol-section-icon"></i>Convocatorias</h2>
+		<div class="medium-6 large-6 columns">
+			<div class="panel-content radius text-center description-box">
+				<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/ecopetrol-icon-emprendedor.png" alt="ecopetrol emprendedor">
+				<h3 class="title-small">Ecopetrol <em>Emprendedora</em></h3>
+				<p class="text-paragraph-normal paragraph-hpadding-both paragraph-vpadding-both description-text">Postula tus soluciones innovadoras que contribuyan al crecimiento diversificado de la economía regional y a la generación de energía, y tecnologías o soluciones en estado de desarrollo que permitan disminuir los costos de perforación.</p>
+				<a href="#" class="button medium radius btn-lowerc view-programs-cta ecopetrol-bright-green-color">ver más</a>
 			</div>
 		</div>
+	</div>
+</section>
 
-		<div class="row">
-			<div class="medium-6 large-6 columns">
-				<div class="panel-content radius text-center description-box">
-					<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/ecopetrol-icon-innovador.png" alt="ecopetrol innovador">
-					<h3 class="title-small">Ecopetrol <em>Innovador</em></h3>
-					<p class="text-paragraph-normal paragraph-hpadding-both paragraph-vpadding-both description-text">El Premio Ecopetrol a la Innovación es organizado por ECOPETROL S.A. e iNNpulsa Colombia, institución del gobierno nacional creada para apoyar y promover el crecimiento empresarial extraordinario jalonado por la innovación.</p>
-					<a href="#" class="button medium radius btn-lowerc view-programs-cta ecopetrol-bright-green-color">ver más</a>
+
+
+<section id="ecopetrol-support-organizers-companies" class="block-vpadding-both">
+	<div class="row">
+		<div class="small-6 columns">
+			<div class="ecopetrol-section-header">
+				<div class="text-left">
+					<h2 class="text-left ecopetrol-section-title">Organizan</h2>
 				</div>
 			</div>
-			<div class="medium-6 large-6 columns">
-				<div class="panel-content radius text-center description-box">
-					<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/ecopetrol-icon-emprendedor.png" alt="ecopetrol emprendedor">
-					<h3 class="title-small">Ecopetrol <em>Emprendedor</em></h3>
-					<p class="text-paragraph-normal paragraph-hpadding-both paragraph-vpadding-both description-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin a rutrum lacus. In rutrum, risus sit amet volutpat varius, orci ante suscipit mauris, at porta purus nisl vel mauris. Suspendisse eu neque ac massa pulvinar interdum.</p>
-					<a href="#" class="button medium radius btn-lowerc view-programs-cta ecopetrol-bright-green-color">ver más</a>
-				</div>
+			<div class="content-data-list">
+				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-3">
+					<li>
+						<a href="http://www.ecopetrol.com.co/wps/portal/es" target="_blank">
+							<div class="item-wrap-list logo-support-organizers-companies">
+								<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/logo-ecopetrol-organiza.png" alt="logo Ecopetrol como organizador">
+							</div>
+						</a>
+					</li>
+					<li>
+						<a href="https://www.innpulsacolombia.com/" target="_blank">
+							<div class="item-wrap-list logo-support-organizers-companies">
+								<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/logo-innpulsa.png" alt="logo Innpulsa como organizador">
+							</div>
+						</a>
+					</li>
+				</ul>
 			</div>
 		</div>
-	</section>
+		<div class="small-6 columns">
+			<div class="ecopetrol-section-header">
+				<div class="text-left">
+					<h2 class="text-left ecopetrol-section-title">Apoyan</h2>
+				</div>
+			</div>
+			<div class="content-data-list">
+				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-3">
+					<li>
+						<a href="http://www.colciencias.gov.co/" target="_blank">
+							<div class="item-wrap-list logo-support-organizers-companies">
+								<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/logo-colciencias.png" alt="logo Colciencias apoya">
+							</div>
+						</a>
+					</li>
+					<li>
+						<a href="http://acipet.com/" target="_blank">
+							<div class="item-wrap-list logo-support-organizers-companies">
+								<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/logo-acipet.png" alt="logo Acipet apoya">
+							</div>
+						</a>
+					</li>
+					<li>
+						<a href="https://www.renata.edu.co/" target="_blank">
+							<div class="item-wrap-list logo-support-organizers-companies">
+								<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/logo-renata.png" alt="logo Renata apoya">
+							</div>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+
+
+
