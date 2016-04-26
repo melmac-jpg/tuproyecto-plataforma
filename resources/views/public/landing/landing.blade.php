@@ -38,9 +38,6 @@
 								{{-- Left Nav Section --}}
 								<div class="left {{-- show-for-large-up --}} wrap-inst-logo">
 									<a href="{{ URL::route('home') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
-									<?php
-										// dd($parameters);
-									?>
 									{!! HTML::image( (isset($parameters['imagen_header']) ? $parameters['imagen_header'] : App\RegistroSesion::getInstitutionImg()), App\RegistroSesion::getInstitutionName()) !!}									
 									</a>
 								</div>
@@ -146,7 +143,8 @@
 				@endforeach
 			@endif
 
-			{{-- @include('public.landing.institutions.terpel') --}}
+			{{-- @include('public.landing.institutions.ecopetrol') --}}
+
 		</div>
 
 		{{-- Footer --}}
