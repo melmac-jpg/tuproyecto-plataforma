@@ -108,7 +108,7 @@ a{
 
 								&:hover:not(.button):not(.inst-logo),
 								&.active:not(.button):not(.inst-logo) {
-									color: #{$topbar-link-color-active};
+									color: #{$color-hover-header-land};
 									border-bottom: 3px solid #{$color-hover-header-land};
 								}
 							}
