@@ -64,6 +64,8 @@ $mdi-font-path:       "fonts";
 // ===========
 // 1. Colors
 // ===========
+$primary-bg-color: $primary-color !default;
+$secondary-bg-color: $secondary-color !default;
 
 // base colors
 // -----------
@@ -175,25 +177,3 @@ $letterspacing-header: .3px !default;
 $texttransform-header:  uppercase !default;
 $color-body:           $white !default;
 $background-body:      $black !default;
-
-// Landing
-// -------
-$primary-bg-color: $primary-color !default;
-$secondary-bg-color: $secondary-color !default;
-$color-header-land: $black !default;
-$background-header-land: $white !default;
-$color-hover-header-land: $color-header-land !default;
-$background-hover-header-land: scale-color($background-header-land, $lightness: -10%) !default;
-$fontweight-header-land: 200 !default;
-$color-active-header-land: $base !default;
-$color-barsmenu-land: #152D6D !default;
-$color-title-header-land: #FF2F16 !default;
-$color-gradient-banner-land: $primary-bg-color !default;
-$color-banner-land: $white !default;
-$fontsize-banner-land: 50px !default;
-$fontstyle-banner-land: normal !default;
-$fontweight-banner-land: bold !default;
-$fontfamily-banner-land: $font-family-frutiger-roman !default;
-$color-arrow-banner-land: $secondary-color !default;
-$color-body-land: #16275E !default;
-$background-body-land: #56D1E6 !default;

@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, URL, Input;
 
-use Custom\Terpel;
+use Custom\Terpel, Custom\Ecopetrol;
 
 use App\Models, App\Entidad;
 
@@ -358,6 +358,17 @@ class Encuesta extends Model {
 			}
 
 			$response->data = $result;
+			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);	
+		
+		}elseif(in_array($this->codigo_encuesta, [Ecopetrol::$national, Ecopetrol::$regional, Ecopetrol::$innovation])){
+			
+			// Ecopetrol create project
+			$result = Ecopetrol::project($this, $request);
+			if(!$result instanceof Usuario){
+				$response->data = $result;
+				return $response;
+			}
+
 			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);	
 		}
 	

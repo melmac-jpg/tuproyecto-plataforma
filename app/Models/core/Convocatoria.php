@@ -57,42 +57,45 @@ class Convocatoria extends Model {
 
 	public static function applySteps()
 	{
-		// $cache = sprintf('_%s_%s_%s', 'requirements_program_middleware', RegistroSesion::getInstitution(), Auth::user()->codigo_usuario);
-		// if (Cache::has($cache)) {
-		// 	return Cache::get($cache);
-		// }
+		$query = RequisitoFase::query();
+		$query->select('requisito_fase.*', 'url_encuesta');
 
-		// return Cache::rememberForever($cache, function() {
-			$query = Convocatoria::query();
-			$query->select('convocatoria.codigo_orientacion_convocatoria', 'convocatoria.codigo_convocatoria', 'entidad.url_entidad','registro_fase_usuario.codigo_fase', 'registro_fase_usuario.codigo_usuario','persona.codigo_persona');
+		// Convocatoria
+		$query->join('core.fase', 'requisito_fase.codigo_fase', '=', 'fase.codigo_fase');
+		$query->join('core.convocatoria','fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
+		$query->join('core.convocatoria_institucion', function($join) {
+       		$join->on('convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria')
+				->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
 
-			$query->join('core.convocatoria_institucion', 'convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
-			$query->join('core.fase','fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
-			
-			// Registro fase usuario
-			$query->leftJoin('core.registro_fase_usuario', function($join) {
-			   $join->on('fase.codigo_fase', '=', 'registro_fase_usuario.codigo_fase')
-					->where('registro_fase_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario );
-			});
+		// Registro fase usuario
+		$query->join('core.registro_fase_usuario', function($join) {
+       		$join->on('registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase')
+                ->where('registro_fase_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario);
+      	});
 
-		 	// User Entity
-			$query->leftjoin('core.entidad', 'registro_fase_usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
-		    // User Person
-		    $query->leftjoin('core.persona', 'registro_fase_usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+		// Encuesta
+		$query->join('core.encuesta', 'requisito_fase.codigo_registro_modulo', '=', 'encuesta.codigo_encuesta');
+		$query->join('core.encuesta_institucion', function($join) {
+       		$join->on('encuesta.codigo_encuesta', '=', 'encuesta_institucion.codigo_encuesta')
+				->where('encuesta_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('encuesta_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
 
-			$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-			$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
-			$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
-			$query->whereRaw('convocatoria.fecha_cierre_convocatoria >= now()');
-			$query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('internal'));
+		// Usuario encuesta
+        $query->leftJoin('core.usuario_encuesta', function($join) {
+            $join->on('encuesta.codigo_encuesta', '=', 'usuario_encuesta.codigo_encuesta')
+                ->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario);
+        });
 
-			// $query->where('registro_fase_usuario.codigo_estado', '=', Estado::getState('pending'));
+		$query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('internal'));
+		$query->whereRaw('convocatoria.fecha_cierre_convocatoria >= now()');
+		$query->whereRaw('CURRENT_DATE between fase.fecha_inicio_fase and fase.fecha_fin_fase');
+		$query->where('requisito_fase.codigo_modulo', '=', Modulo::getModule('surveys'));
+        $query->whereNull('usuario_encuesta.hora_usuario_encuesta');
 
-			$query->whereRaw('CURRENT_DATE between fase.fecha_inicio_fase and fase.fecha_fin_fase');
-			$query->where('fase.fase_registro', '=', 'true');
-
-			return $query->first();
-		// });
+		return $query->first();
 	}
 
 	public static function getCalls()

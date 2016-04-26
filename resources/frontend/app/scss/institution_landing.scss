@@ -1,5 +1,5 @@
-@import "site/css3-mixins";
-@import "site/mixins";
+@import "material/base/css3-mixins";
+@import "material/base/mixins";
 /* Landing Components */
 // bases
 // -----------------------------
@@ -9,6 +9,7 @@
 // modules
 // -----------------------------
 @import "landing/module/inst-buttons";
+
 
 
 // ----------------
@@ -57,10 +58,10 @@ a{
 }
 %gradient-banner-land{
 	background-size:100%;
-	background-image:-webkit-gradient(linear, 0% 0%, 100% 100%, color-stop(40%, scale-color($color-gradient-banner, $lightness: 60%)),color-stop(60%, $color-gradient-banner));
-	background-image:-moz-linear-gradient(left, scale-color($color-gradient-banner, $lightness: 60%) 40%,$color-gradient-banner 60%);
-	background-image:-webkit-linear-gradient(left, scale-color($color-gradient-banner, $lightness: 60%) 40%,$color-gradient-banner 60%);
-	background-image:linear-gradient(to right bottom, scale-color($color-gradient-banner, $lightness: 60%) 40%,$color-gradient-banner 60%);
+	background-image: -webkit-gradient(linear, 0% 0%, 100% 100%, color-stop(40%, scale-color($color-gradient-banner-land, $lightness: 60%)),color-stop(60%, $color-gradient-banner-land));
+	background-image: -moz-linear-gradient(left, scale-color($color-gradient-banner-land, $lightness: 60%) 40%,$color-gradient-banner-land 60%);
+	background-image: -webkit-linear-gradient(left, scale-color($color-gradient-banner-land, $lightness: 60%) 40%,$color-gradient-banner-land 60%);
+	background-image: linear-gradient(to right bottom, scale-color($color-gradient-banner-land, $lightness: 60%) 40%,$color-gradient-banner-land 60%);
 }
 
 .gradient-inst-land{
@@ -76,33 +77,47 @@ a{
 	#header-land{
 		.icon-bars-menu {
 			a{
-				color: $color-barsmenu;
+				color: $color-barsmenu-land;
 			}
-		}
-
-		.contain-top-bar, .top-bar {
-			background: #{$background-header};
 		}
 
 		.top-bar-section{
 			li:not(.has-form){
 				a:not(.color-register-land){
-					color: #{$color-header};
-					background: #{$background-header};
 					font: {
-						weight: #{$fontweight-header};
+						weight: #{$fontweight-header-land};
 					}
 					&:hover{
-						color: #{$color-hover-header};
-						background: #{$background-hover-header};
+						color: #{$color-hover-header-land};
 					}
 				}
 			}
 		}
 
-		.color-register-land{
-			color: #{$color-title-header};
-			background: #{$background-header};
+		// wrapper nav
+		.contain-top-bar {
+			&.sticky-menu-limit {
+
+				#nav-header {
+					background-color: #{$background-header-land};
+
+					.top-bar-section {
+						ul li:not(.has-form) {
+							> a {
+								color: #{$color-header-land};
+
+								&:hover:not(.button):not(.inst-logo),
+								&.active:not(.button):not(.inst-logo) {
+									color: #{$color-hover-header-land};
+									border-bottom: 3px solid #{$color-hover-header-land};
+								}
+							}
+						}
+
+						.icon-search { color: #{$color-header-land}; }
+					}
+				}
+			}
 		}
 	}
 
@@ -112,33 +127,28 @@ a{
 	*/
 	#banner-land-top{
 
-		// @extend %gradient-banner-land;
-		background: $background-banner;
+		.content-banner {
+			color: #{$color-banner-land};
 
-		.overlay_video{
-			// @extend %gradient-banner-land;
-			background: $background-banner;
-		}
+			.text-content-banner {
 
-		.content-banner{
-			color: #{$color-banner};
-			*{
-				font: {
-					family: $fontfamily-banner;
-					style: #{$fontstyle-banner};
-				}
-				color: #{$color-banner};
-			}
-			.title-content-banner{
-				font: {
-					size: $fontsize-banner;
-					weight: #{$fontweight-banner};
+				.text-banner {
+					font: {
+						family: $fontfamily-banner-land;
+						weight: $fontweight-banner-land;
+						size: rem-calc($fontsize-banner-land);
+						style: $fontstyle-banner-land;
+					}
 				}
 			}
 		}
-		.arrow-hint{
-			> .a{
-				@include set-color-and-bgcolor($color-icon-banner, false);
+
+		// icon play video
+		.play-video-land {
+			color: #{$color-icon-banner-land};
+
+			.icon-play-land {
+				color: #{$color-icon-banner-land};
 			}
 		}
 	}
@@ -149,148 +159,18 @@ a{
 	*/
 	#main-land{
 
-		// @each $name, $color, $color-title, $background, $imagen, $background-title, $fontsize, $fontsize-title in #{$bloquestexto} {
-
-		// 	.section-land.#{$name}{
-		// 		color: red;
-
-		// 		@if $imagen {
-		// 			background-image: url($imagen);
-		// 			background-repeat: no-repeat;
-		// 			@include background-size(100%);
-		// 		}
-
-		// 		.title-section-land{
-		// 			@include set-color-and-bgcolor($color-title, $background-title);
-		// 			@if $fontsize-title {
-		// 				font: {
-		// 						size: #{$fontsize-title}px;
-		// 				}
-		// 			}
-		// 		}
-		// 		.text-description-land{
-		// 			@include set-color-and-bgcolor($color, $background);
-		// 			@if $fontsize {
-		// 				font: {
-		// 					size: #{$fontsize}px;
-		// 				}
-		// 			}
-		// 		}
-		// 	}
-		// }
-
-		// Personalización bloques de texto
-		.section-land{
-			&.bloquetexto1{
-				@include set-color-and-bgcolor($color-bloquetexto1, $background-bloquetexto1);
-
-				.title-section-land{
-					@include set-color-and-bgcolor($color-title-bloquetexto1, $background-title-bloquetexto1);
-					font: {
-						@if $fontsize-title-bloquetexto1 {
-								font-size: #{$fontsize-title-bloquetexto1}px;
-						}
-					}
-				}
-				.text-description-land{
-					font: {
-						@if $fontsize-bloquetexto1 {
-							font-size: #{$fontsize-bloquetexto1}px;
-						}
-					}
-				}
-			}
-			&.bloquetexto2{
-				@include set-color-and-bgcolor($color-bloquetexto2, $background-bloquetexto2);
-
-				.title-section-land{
-					@include set-color-and-bgcolor($color-title-bloquetexto2, $background-title-bloquetexto2);
-					font: {
-						@if $fontsize-title-bloquetexto2 {
-								font-size: #{$fontsize-title-bloquetexto2}px;
-						}
-					}
-				}
-				.text-description-land{
-					font: {
-						@if $fontsize-bloquetexto2 {
-							font-size: #{$fontsize-bloquetexto2}px;
-						}
-					}
-				}
-			}
-			&.bloquetexto3{
-				@include set-color-and-bgcolor($color-bloquetexto3, $background-bloquetexto3);
-
-				.title-section-land{
-					@include set-color-and-bgcolor($color-title-bloquetexto3, $background-title-bloquetexto3);
-					font: {
-						@if $fontsize-title-bloquetexto3 {
-								font-size: #{$fontsize-title-bloquetexto3}px;
-						}
-					}
-				}
-				.text-description-land{
-					font: {
-						@if $fontsize-bloquetexto3 {
-							font-size: #{$fontsize-bloquetexto3}px;
-						}
-					}
-				}
-			}
-			&.bloquetexto4{
-				@include set-color-and-bgcolor($color-bloquetexto4, $background-bloquetexto4);
-
-				.title-section-land{
-					@include set-color-and-bgcolor($color-title-bloquetexto4, $background-title-bloquetexto4);
-					font: {
-						@if $fontsize-title-bloquetexto4 {
-								font-size: #{$fontsize-title-bloquetexto4}px;
-						}
-					}
-				}
-				.text-description-land{
-					font: {
-						@if $fontsize-bloquetexto4 {
-							font-size: #{$fontsize-bloquetexto4}px;
-						}
-					}
-				}
-			}
-
-			&.bloquetexto5{
-				@include set-color-and-bgcolor($color-bloquetexto5, $background-bloquetexto5);
-
-				.title-section-land{
-					@include set-color-and-bgcolor($color-title-bloquetexto5, $background-title-bloquetexto5);
-					font: {
-						@if $fontsize-title-bloquetexto5 {
-								font-size: #{$fontsize-title-bloquetexto5}px;
-						}
-					}
-				}
-				.text-description-land{
-					font: {
-						@if $fontsize-bloquetexto5 {
-							font-size: #{$fontsize-bloquetexto5}px;
-						}
-					}
-				}
-			}
-		}
-
 		.statistic-count{
-			@include set-color-and-bgcolor($color-cifras, $background-cifras);
+			@include set-color-and-bgcolor($color-cifras-land, $background-cifras-land);
 
 			ul.list-statistic-count{
 				> li{
 					label{
 						.light-text{
-							color: $color-title-cifras !important;
+							color: $color-title-cifras-land !important;
 						}
 					}
 					.desct-statistic-count{
-						@include set-color-and-bgcolor($color-title-cifras, false);
+						@include set-color-and-bgcolor($color-title-cifras-land, false);
 					}
 				}
 			}
@@ -299,14 +179,14 @@ a{
 		.business-images{
 			.overlay-image{
 				.desc-overlay-image{
-					@include set-color-and-bgcolor($color-title-proyectos, false);
+					@include set-color-and-bgcolor($color-title-proyectos-land, false);
 				}
 
 				ul.list-icon-overlay{
 					> li{
 						.icon-image-overlay{
 							[class*=trophy]{
-								@include set-color-and-bgcolor($color-icon-proyectos, false);
+								@include set-color-and-bgcolor($color-icon-proyectos-land, false);
 							}
 						}
 					}
@@ -315,35 +195,35 @@ a{
 		}
 
 		.work-info-land{
-			@include set-color-and-bgcolor($color-beneficios, $background-beneficios);
-			@if $background-beneficios{
+			@include set-color-and-bgcolor($color-beneficios-land, $background-beneficios-land);
+			@if $background-beneficios-land{
 
-				@include gradient-inst-land(#ffffff 10%, $background-beneficios 90%);
+				@include gradient-inst-land(#ffffff 10%, $background-beneficios-land 90%);
 			}
 			ul.list-work-info{
 				> li{
 					.desc-work-info{
-						@include set-color-and-bgcolor($color-beneficios, false);
+						@include set-color-and-bgcolor($color-beneficios-land, false);
 					}
 				}
 			}
 		}
 
 		.partners-logos{
-			@include set-color-and-bgcolor($color-aliados, $background-aliados);
+			@include set-color-and-bgcolor($color-aliados-land, $background-aliados-land);
 			.partner-title{
-				@include set-color-and-bgcolor($color-title-aliados, $background-title-aliados);
+				@include set-color-and-bgcolor($color-title-aliados-land, $background-title-aliados-land);
 
 				font: {
-					size: $fontsize-title-aliados;
+					size: $fontsize-title-aliados-land;
 				}
 			}
 		}
 
 		.events-land{
-			@include set-color-and-bgcolor($color-calendario, $background-calendario);
+			@include set-color-and-bgcolor($color-calendario-land, $background-calendario-land);
 			.events-title{
-				@include set-color-and-bgcolor($color-title-calendario, $background-title-calendario);
+				@include set-color-and-bgcolor($color-title-calendario-land, $background-title-calendario-land);
 			}
 		}
 
@@ -364,10 +244,10 @@ a{
 		// }
 
 		.register-wrap-land{
-			@include set-color-and-bgcolor($color-login, $background-login);
+			@include set-color-and-bgcolor($color-login-land, $background-login-land);
 
 			.register-title{
-				@include set-color-and-bgcolor($color-title-login, $background-title-login);
+				@include set-color-and-bgcolor($color-title-login-land, $background-title-login-land);
 			}
 
 			.note-register-land{
@@ -380,7 +260,7 @@ a{
 					}
 				}
 				.link-register{
-					@include set-color-and-bgcolor($color-title-login, false);
+					@include set-color-and-bgcolor($color-title-login-land, false);
 				}
 			}
 		}
