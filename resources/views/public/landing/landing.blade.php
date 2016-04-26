@@ -144,7 +144,7 @@
 				@endforeach
 			@endif
 
-			{{-- @include('public.landing.institutions.ecopetrol') --}}
+			@include('public.landing.institutions.ecopetrol')
 
 		</div>
 

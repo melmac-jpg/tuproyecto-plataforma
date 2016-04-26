@@ -1,5 +1,5 @@
 <!-- ecopetrol introducción -->
-<section id="ecopetrol-intro-section" class="block-vpadding-both">
+<section id="ecopetrol-intro-section" class="block-vpadding-bottom">
 	<div class="row">
 		<div class="small-12 columns">
 
@@ -53,9 +53,8 @@
 	</div>
 </section>
 
-
 <!-- tipos de convocatorias -->
-<section id="ecopetrol-program-call">
+<section id="ecopetrol-program-call" class="block-vpadding-bottom">
 	<div class="ecopetrol-section-header">
 		<div class="text-left">
 			<h2 class="text-center ecopetrol-section-title"><i class="mdi mdi-bullhorn ecop-intro-icons vcenter ecopetrol-section-icon"></i>Convocatorias</h2>
