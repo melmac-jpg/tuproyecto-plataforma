@@ -43,7 +43,7 @@ class Institucion extends Model {
 		return 'tuproyecto';
 	}
 
-	public static function getTypeRegister($type) 
+	public static function getTypeRegister($type)
 	{
     	switch ($type) :
 		    case 'default': return 1;
@@ -146,7 +146,7 @@ class Institucion extends Model {
 		$params = $query->get();
 
 		foreach($params as $param) {
-			$sass_params .= '$'.strtolower(trim($param->nombre_parametro)).': '.trim($param->valor_parametro_modulo).';';
+			$sass_params .= '$'.strtolower(trim($param->nombre_parametro)).'_land: '.trim($param->valor_parametro_modulo).';';
 		}
 
         $string_sass = $sass_params.file_get_contents(base_path().'/resources/frontend/app/scss/institution_landing.scss');
@@ -194,8 +194,8 @@ class Institucion extends Model {
 	}
 
 	public static function getStateValidation($codigo_institucion)
-	{		
-		$query = ValidacionEstadoLogin::query();	
+	{
+		$query = ValidacionEstadoLogin::query();
 		$query->where('codigo_institucion', $codigo_institucion);
 		return $query->lists('codigo_estado');
 	}

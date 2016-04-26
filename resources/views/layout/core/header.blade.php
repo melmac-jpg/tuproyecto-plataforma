@@ -59,7 +59,7 @@
 									<li>{!! link_to_route('proyecto.index', $item->nombre_item_menu, [], ['data-section' => 'proyecto']) !!}</li>
 								@endif
 
-								<!-- {{--*/ $item = App\Menu::has(App\Modulo::getModule('teams'), App\TipoMenu::getType('platform'));  
+								<!-- {{--*/ $item = App\Menu::has(App\Modulo::getModule('teams'), App\TipoMenu::getType('platform'));
 								 /*--}} -->
 								<!-- @if($item instanceof App\MenuInstitucion)
 									<li>{!! link_to_route('grupo.index', $item->nombre_item_menu, [], ['data-section' => 'grupo']) !!}</li>
@@ -126,7 +126,7 @@
 												</a>
 											</li>
 										@endforeach
-									@endif	
+									@endif
 									<li>
 										<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
 											{{ Lang::get('user.search') }}

@@ -31,6 +31,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/backbone/backbone.js',
 						 	'./app/libs/slick.js/slick/slick.js',
 						 	'./app/libs/perfect-scrollbar/js/perfect-scrollbar.jquery.js',
+						 	'./app/libs/sticky/jquery.sticky.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						 	// './app/libs/stellar/jquery.stellar.js'
 						],
@@ -40,7 +41,8 @@ module.exports = function(grunt) {
 							'./app/scripts/views/login/usersignup.js',
 							'./app/scripts/views/login/sociallogin.js',
 							'./app/scripts/routers/routeslanding.js',
-							'./app/scripts/initlanding.js'
+							'./app/scripts/initlanding.js',
+							'./app/scripts/animated.js'
 						]
 					}
 			},

@@ -91,6 +91,7 @@ class Convocatoria extends Model {
 			$query->whereRaw('CURRENT_DATE between fase.fecha_inicio_fase and fase.fecha_fin_fase');
 			$query->where('fase.fase_registro', '=', 'true');
 
+			return $query->toSql();
 			return $query->first();
 		// });
 	}

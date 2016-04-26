@@ -3,38 +3,173 @@
 * ----------------
 */
 #{$header-land}{
-	.icon-bars-menu{
+	position: absolute;
+	top: 0px;
+	left: 0px;
+	width: 100%;
+	height: auto;
+
+	// styles for top menu
+	#nav-header {
+		padding: {
+			left: rem-calc(15);
+			right: rem-calc(15);
+		}
+		// @include box-shadow(0px 37px 39px -30px $oil inset);
+		@include transition(all ease-out 300ms);
+
+		.row {
+			max-width: $row-width;
+		}
+
+		// logo institution
+		.inst-logo {
+			padding: rem-calc(10 0) !important;
+			@include clearfix;
+
+			img{
+				width: auto;
+				height: rem-calc(60);
+				float: left;
+			}
+		}
+
+		// name institution
+		.institution-name {
+			font: {
+				size: rem-calc(18);
+			}
+			line-height: $topbar-height;
+			margin: rem-calc(0 0 0 20);
+		}
+
+		.has-dropdown {
+			> a{
+				padding: {
+					right: rem-calc($topbar-link-padding) !important;
+				}
+				&:after{
+					right: rem-calc(-10);
+				}
+
+				&.avatar{
+					margin: 0px;
+					padding: {
+						right: 0px !important;
+					}
+					&:after{
+						right: -1em;
+					}
+				}
+			}
+		}
+
+		.top-bar-section {
+
+			li {
+				> a {
+					letter-spacing: 1px;
+				}
+
+				> a.button, button {
+					top: 0;
+					margin: 0;
+					padding: {
+						top: rem-calc(10);
+						bottom: rem-calc(10);
+					}
+
+					&.color-like-links {
+						color: $color-header-land !important;
+					}
+				}
+			}
+
+			li:not(.has-form) {
+				padding: 0;
+
+				a:not(.button) {
+					height: $topbar-height;
+				}
+				a:hover:not(.button):not(.inst-logo),
+				a.active:not(.button):not(.inst-logo) {
+						color: $color-hover-header-land;
+						border-bottom: 3px solid $color-hover-header-land;
+				}
+			}
+
+			.dropdown {
+				@include box-shadow(0px 1px 2px $iron);
+
+				li {
+					&:not(.has-form) {
+						a:not(.button):not(.inst-logo) {
+							text-transform: none;
+							line-height: $topbar-height / 2;
+							height: $topbar-height / 2;
+							padding: rem-calc(0 10);
+							font: {
+								size: rem-calc(14);
+							}
+
+							&:hover {
+								background-color: $silver;
+								border: none;
+							}
+						}
+						a.active:not(.button):not(.inst-logo) {
+							background-color: $silver;
+							border: none;
+						}
+					}
+				}
+			}
+
+			.left-nav-top-bar {
+				width: 100%;
+			}
+
+			ul.left-top-menu {
+				display: block;
+
+				.item-field-search {
+					width: 100%;
+				}
+			}
+			.icon-search { color: $white; }
+
+			ul.singin-buttons-top-menu {
+				li:not(:first-child) {
+					padding-left: rem-calc(15);
+				}
+			}
+		}
+	}
+
+	// wrapper nav
+	.contain-top-bar {
+		&.sticky-menu-limit {
+
+			#nav-header {
+				background-color: $background-header-land;
+				@include opacity(.8);
+				@include box-shadow(0px 0px 15px $oil);
+
+				.top-bar-section {
+					ul li > a {
+						color: transparentize($color-header-land, .9);
+					}
+				}
+			}
+		}
+	}
+
+	.icon-bars-menu {
 		a{
 			color: $color-barsmenu-land;
 		}
 		left: 0px;
 		right: auto;
-	}
-	.color-register-land {
-		color: $color-title-header-land;
-		font: {
-			family: $topbar-link-font-family;
-			weight: 500;
-			size: $topbar-link-font-size;
-		}
-		text-transform: $topbar-link-text-transform;
-		&:hover{
-			background-color: transparent;
-		}
-		@include hover-link;
-	}
-
-	.top-bar-section {
-		ul {
-			li {
-			  > a.button {
-			  	top: rem-calc(25);
-			  	font: {
-			  		weight: 600;
-			  	}
-			  }
-			}
-		}
 	}
 
 	.sign-in-links {

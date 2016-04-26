@@ -18,43 +18,43 @@
 // @import "foundation"; // Foundation 5 by Zurb
 
 // Behold, here are all the Foundation components.
-  @import "foundation/components/grid";
-  @import "foundation/components/accordion";
-  @import "foundation/components/alert-boxes";
-  @import "foundation/components/block-grid";
-  @import "foundation/components/breadcrumbs";
-  @import "foundation/components/button-groups";
-  @import "foundation/components/buttons";
-  @import "foundation/components/clearing";
-  @import "foundation/components/dropdown";
-  @import "foundation/components/dropdown-buttons";
-  @import "foundation/components/flex-video";
-  @import "foundation/components/forms";
-  @import "foundation/components/icon-bar";
-  @import "foundation/components/inline-lists";
-  @import "foundation/components/joyride";
-  @import "foundation/components/keystrokes";
-  @import "foundation/components/labels";
-  @import "foundation/components/magellan";
-  @import "foundation/components/orbit";
-  @import "foundation/components/pagination";
-  @import "foundation/components/panels";
-  @import "foundation/components/pricing-tables";
-  @import "foundation/components/progress-bars";
-  @import "foundation/components/range-slider";
-  @import "foundation/components/reveal";
-  @import "foundation/components/side-nav";
-  @import "foundation/components/split-buttons";
-  @import "foundation/components/sub-nav";
-  @import "foundation/components/switches";
-  @import "foundation/components/tables";
-  @import "foundation/components/tabs";
-  @import "foundation/components/thumbs";
-  @import "foundation/components/tooltips";
-  @import "foundation/components/top-bar";
-  @import "foundation/components/type";
-  @import "foundation/components/offcanvas";
-  @import "foundation/components/visibility";
+	@import "foundation/components/grid";
+	@import "foundation/components/accordion";
+	@import "foundation/components/alert-boxes";
+	@import "foundation/components/block-grid";
+	@import "foundation/components/breadcrumbs";
+	@import "foundation/components/button-groups";
+	@import "foundation/components/buttons";
+	@import "foundation/components/clearing";
+	@import "foundation/components/dropdown";
+	@import "foundation/components/dropdown-buttons";
+	@import "foundation/components/flex-video";
+	@import "foundation/components/forms";
+	@import "foundation/components/icon-bar";
+	@import "foundation/components/inline-lists";
+	@import "foundation/components/joyride";
+	@import "foundation/components/keystrokes";
+	@import "foundation/components/labels";
+	@import "foundation/components/magellan";
+	@import "foundation/components/orbit";
+	@import "foundation/components/pagination";
+	@import "foundation/components/panels";
+	@import "foundation/components/pricing-tables";
+	@import "foundation/components/progress-bars";
+	@import "foundation/components/range-slider";
+	@import "foundation/components/reveal";
+	@import "foundation/components/side-nav";
+	@import "foundation/components/split-buttons";
+	@import "foundation/components/sub-nav";
+	@import "foundation/components/switches";
+	@import "foundation/components/tables";
+	@import "foundation/components/tabs";
+	@import "foundation/components/thumbs";
+	@import "foundation/components/tooltips";
+	@import "foundation/components/top-bar";
+	@import "foundation/components/type";
+	@import "foundation/components/offcanvas";
+	@import "foundation/components/visibility";
 
 /*!
 *  Font Awesome 4.3.0 by @davegandy - http://fontawesome.io - @fontawesome
@@ -72,60 +72,59 @@
 	@import "rotated-flipped";
 	@import "stacked";
 	@import "icons";
-  @import "animated";
+	@import "animated";
 
 /**
 * Chosen library
 */
-  // @import "chosen";
+	// @import "chosen";
 
 /* MaterialDesignIcons.com */
-  @import "mdi/scss/variables";
-  @import "mdi/scss/path";
-  @import "mdi/scss/core";
-  @import "mdi/scss/icons";
-  @import "mdi/scss/extras";
+	@import "mdi/scss/variables";
+	@import "mdi/scss/path";
+	@import "mdi/scss/core";
+	@import "mdi/scss/icons";
+	@import "mdi/scss/extras";
 
 /**
 * Slick library
 */
-  @import "slick";
-  @import "slick-theme";
+	@import "slick";
+	@import "slick-theme";
 
 /* App Components */
 // bases
 // -----------------------------
-  @import "site/mixins";
-  @import "site/base";
-  @import "material/base/colors";
-  @import "material/base/fonts";
-  @import "material/base/icons";
-  @import "material/base/vselectors";
-  @import "material/base/functions";
-  @import "landing/base/colors";
-  @import "landing/base/global";
-  @import "landing/base/typography";
-  @import "landing/base/vselectors";
-  @import "site/sprite";
-  @import "site/icons";
-  @import "material/base/utilities";
+	@import "site/mixins";
+	@import "site/base";
+	@import "material/base/colors";
+	@import "material/base/fonts";
+	@import "material/base/icons";
+	@import "material/base/vselectors";
+	@import "material/base/functions";
+	@import "landing/base/colors";
+	@import "landing/base/global";
+	@import "landing/base/typography";
+	@import "landing/base/vselectors";
+	@import "material/base/utilities";
 // modules
 // -----------------------------
-  @import "material/module/icons";
-  @import "material/module/grid";
-  @import "material/module/type";
-  @import "material/module/buttons";
-  @import "material/module/modals";
-  @import "material/module/panels";
-  @import "material/module/tables";
-  @import "material/module/listitems";
-  @import "material/module/alerts";
-  @import "material/base/global";
-  @import "material/module/slicks";
-  @import "landing/module/alerts";
-  @import "landing/module/buttons";
-  @import "landing/module/modals";
-  @import "landing/module/slicks";
+	@import "material/module/icons";
+	@import "material/module/grid";
+	@import "material/module/type";
+	@import "material/module/buttons";
+	@import "material/module/modals";
+	@import "material/module/panels";
+	@import "material/module/tables";
+	@import "material/module/listitems";
+	@import "material/module/alerts";
+	@import "material/module/slicks";
+	@import "material/module/forms";
+	@import "material/base/global";
+	@import "landing/module/alerts";
+	@import "landing/module/buttons";
+	@import "landing/module/modals";
+	@import "landing/module/slicks";
 
 // layouts
 // ---------------------------------
@@ -138,6 +137,10 @@
   @import "landing/layout/banner-top";
   @import "landing/layout/main";
   @import "landing/layout/footer";
+
+  // login
+  @import "material/layout/sections/login/login-main";
+  @import "material/layout/sections/login/login";
 
   // terpel
   @import "landing/layout/sections/terpel/institution-register";
@@ -168,31 +171,27 @@
   @import "landing/layout/sections/ecopetrol/ecopetrol-timeline";
   @import "landing/layout/sections/ecopetrol/ecopetrol-support-organizers-companies";
 
-  // login
-  @import "material/layout/sections/login/login-main";
-  @import "material/layout/sections/login/login";
 
 // states
 // -----------------------------
 	@import "material/state/animated";
-  @import "site/medias";
-  // @import "landing/state/medias";
-  @import "material/state/visibility";
+	@import "landing/state/medias";
+	@import "material/state/visibility";
 
-// institution
+// themes institutions
 // ----------------------------
-  // terpel
-  @import "landing/themes/terpel/terpel-main";
+	// terpel
+	@import "landing/themes/terpel/terpel-main";
 
-  // reb
-  @import "landing/themes/reb/reb-main";
+	// reb
+	@import "landing/themes/reb/reb-main";
 
-  // hilandoempresa
-  @import "landing/themes/hilandoempresa/hilandoempresa-main";
+	// hilandoempresa
+	@import "landing/themes/hilandoempresa/hilandoempresa-main";
 
-  // rnai
-  @import "landing/themes/rnai/rnai-main";
+	// rnai
+	@import "landing/themes/rnai/rnai-main";
 
-  // premioecopetrol
-  @import "landing/themes/ecopetrol/ecopetrol";
+	// premioecopetrol
+	@import "landing/themes/ecopetrol/ecopetrol";
 
