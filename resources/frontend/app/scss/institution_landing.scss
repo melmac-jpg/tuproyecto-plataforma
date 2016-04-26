@@ -84,7 +84,6 @@ a{
 		.top-bar-section{
 			li:not(.has-form){
 				a:not(.color-register-land){
-
 					font: {
 						weight: #{$fontweight-header-land};
 					}
@@ -103,13 +102,19 @@ a{
 					background-color: #{$background-header-land};
 
 					.top-bar-section {
-						ul li > a {
-							color: $color-header-land;
+						ul li:not(.has-form) {
+							> a {
+								color: #{$color-header-land};
 
-							&:hover {
-								color: #{$color-hover-header-land};
+								&:hover:not(.button):not(.inst-logo),
+								&.active:not(.button):not(.inst-logo) {
+									color: #{$topbar-link-color-active};
+									border-bottom: 3px solid #{$color-hover-header-land};
+								}
 							}
 						}
+
+						.icon-search { color: #{$color-header-land}; }
 					}
 				}
 			}
@@ -122,33 +127,28 @@ a{
 	*/
 	#banner-land-top{
 
-		// @extend %gradient-banner-land;
-		// background: $background-banner-land;
+		.content-banner {
+			color: #{$color-banner-land};
 
-		.overlay_video{
-			// @extend %gradient-banner-land;
-			background: $background-banner-land;
-		}
+			.text-content-banner {
 
-		.content-banner{
-			// color: #{$color-banner-land};
-			// * {
-			// 	font: {
-			// 		family: $fontfamily-banner-land;
-			// 		style: #{$fontstyle-banner-land};
-			// 	}
-			// 	color: #{$color-banner-land};
-			// }
-			.title-content-banner{
-				font: {
-					size: $fontsize-banner-land;
-					weight: #{$fontweight-banner-land};
+				.text-banner {
+					font: {
+						family: $fontfamily-banner-land;
+						weight: $fontweight-banner-land;
+						size: rem-calc($fontsize-banner-land);
+						style: $fontstyle-banner-land;
+					}
 				}
 			}
 		}
-		.arrow-hint{
-			> .a{
-				@include set-color-and-bgcolor($color-icon-banner-land, false);
+
+		// icon play video
+		.play-video-land {
+			color: #{$color-icon-banner-land};
+
+			.icon-play-land {
+				color: #{$color-icon-banner-land};
 			}
 		}
 	}
