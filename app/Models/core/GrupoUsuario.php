@@ -146,8 +146,9 @@ class GrupoUsuario extends Model {
    	}
 
    	public static function cancelJoinGroup($user){
+
    		// Set removed grupo user
-		GrupoUsuario::where('seg_codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_usuario', $user->codigo_usuario)
+		GrupoUsuario::where('seg_codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_usuario', $user)
 			->update(['codigo_estado' => Estado::getState('removed')]);
    	}
 }

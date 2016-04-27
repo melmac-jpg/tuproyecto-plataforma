@@ -32,7 +32,9 @@ class ProyectoController extends Controller {
 			return Response::json(Entidad::getEntitys());
 		}
 		if(RegistroSesion::getInstitution() == Institucion::getInstitution('terpel')){
-			return View::make('core/project/mainterpel');
+			return View::make('core/project/institutions/mainterpel');
+		}elseif (RegistroSesion::getInstitution() == Institucion::getInstitution('ecopetrol')) {
+			return View::make('core/project/institutions/mainecopetrol');
 		}
 		return View::make('core/project/main');
 	}
@@ -395,7 +397,9 @@ class ProyectoController extends Controller {
 		$data['entity'] = $entity;
 
 		if(RegistroSesion::getInstitution() == Institucion::getInstitution('terpel')){
-			return View::make('core/project/mainterpel', $data);
+			return View::make('core/project/institutions/mainterpel', $data);
+		}elseif (RegistroSesion::getInstitution() == Institucion::getInstitution('ecopetrol')) {
+			return View::make('core/project/institutions/mainecopetrol', $data);
 		}
 		return View::make('core/project/main', $data);
 	}
