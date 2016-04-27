@@ -109,9 +109,9 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
 
-            this.parameters.tab = (this.model.get('institution') == window._tp.getInstitution['terpel'] && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
+            this.parameters.tab = (this.model.get('institution') == window._tp.getInstitution['terpel'] || this.model.get('institution') == window._tp.getInstitution['ecopetrol'] && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
 
-            attributes.tab =  (this.model.get('institution') == window._tp.getInstitution['terpel'] && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
+            attributes.tab =  (this.model.get('institution') == window._tp.getInstitution['terpel'] || this.model.get('institution') == window._tp.getInstitution['ecopetrol'] && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
         
             this.$el.html( this.template(attributes) );
 
@@ -255,15 +255,9 @@ app || (app = {});
                     }
              } );
 
-           if(this.model.get('institution') != window._tp.getInstitution['terpel']) {
+           if(this.model.get('institution') != window._tp.getInstitution['terpel'] && this.model.get('institution') != window._tp.getInstitution['ecopetrol'] ) {
                 // Interests
                 this.interestsList.fetch({
-                    data: {codigo_usuario: this.model.get('codigo_usuario')},
-                    reset: true
-                });
-
-                // Members
-                this.projectTeamList.fetch({
                     data: {codigo_usuario: this.model.get('codigo_usuario')},
                     reset: true
                 });
@@ -273,7 +267,15 @@ app || (app = {});
                     data: {codigo_entidad: this.model.get('codigo_entidad')},
                     reset: true
                 });
-            }    
+            }
+            
+            if(this.model.get('institution') != window._tp.getInstitution['terpel']) {
+            // Members
+                this.projectTeamList.fetch({
+                    data: {codigo_usuario: this.model.get('codigo_usuario')},
+                    reset: true
+                });
+            }        
 
             // Surveys
             this.projectSurveyListView = new app.ProjectSurveyListView( {

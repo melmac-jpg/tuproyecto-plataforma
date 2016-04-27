@@ -133,6 +133,7 @@ window._tp = {
     },
 
     getInstitution: {
-        'terpel': 37
+        'terpel': 37,
+        'ecopetrol': 53
     }
 };
