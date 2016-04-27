@@ -21,7 +21,7 @@
 								<li>
 									<a href="{{ URL::route('login') }}" class="button radius inst-secondary-outline color-like-links">Iniciar sesión</a>
 								</li>
-								<li class="has-form">
+								<li>
 									<a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">{{ transtp('register') }}</a>
 								</li>
 							</ul>
@@ -104,23 +104,43 @@
 		</header>
 
 		<div id="banner-land-top">
-			<figure class="content-image-banner">
-				{!! HTML::image( (isset($parameters['imagen_banner']) ? $parameters['imagen_banner'] : Config::get('tuproyecto.logo')), 'Logo') !!}
-			</figure>
+			<figure class="content-image-banner">{{-- {!! HTML::image( (isset($parameters['imagen_banner']) ? $parameters['imagen_banner'] : Config::get('tuproyecto.logo')), 'Logo') !!} --}}</figure>
 			<div class="content-banner">
 				<div class="row">
 					<div class="small-11 small-centered columns">
-						<div class="text-content-banner panel-content radius text-center">
-							<p class="text-banner text-center show-for-tablet-up">{{ (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') }}</p>
-							<a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">Regístrate</a>
+						<div class="text-content-banner panel-content radius text-center show-for-tablet-up">
+							<div class="text-banner text-center">{{ (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') }}</div>
 						</div>
 					</div>
 				</div>
 			</div>
-			{{-- <a href="#scrolldown" class="play-video-land">
+			<a href="#" data-reveal-id="modal-video-landing" class="play-video-land">
 				<i class="icon-play-land mdi mdi-play-circle"></i>
 				<span>Ver video</span>
-			</a> --}}
+			</a>
+			<div id="modal-video-landing" class="reveal-modal-ground full clearfix" data-reveal>
+				{{-- Content modal --}}
+				<div class="content-modal">
+					<div id="container-video-land" class="flex-player full-player">
+						<video id="player-video-landing" class="" controls preload="auto" showinfo="0" width="640" height="264">
+							<source type="video/youtube" src="https://youtu.be/mWRsgZuwf_8" />
+							<object class="" width="640" height="264" type="application/x-shockwave-flash"
+								data="{!! asset('js/vendor/flashmediaelement.swf') !!}">
+								<param name="movie" value="{!! asset('js/vendor/flashmediaelement.swf') !!}" />
+								<param name="allowfullscreen" value="true" />
+								<param name="allowScriptAccess" value="always">
+								<param name="allowNetworking" value="all">
+								<param name="wmode" value="opaque">
+								<param name="bgcolor" value="#000000">
+								<param name="flashvars" value="" />
+
+								{{-- <img src="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264" alt="Poster Image" title="No video playback capabilities." /> --}}
+							</object>
+						</video>
+					</div>
+				</div>
+				<a class="close content-close close-reveal-modal">&#215;</a>
+			</div>
 		</div>
 
 		<div id="main-land" class="main-section">

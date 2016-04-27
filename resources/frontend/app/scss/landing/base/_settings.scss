@@ -1115,14 +1115,14 @@ $panel-bg: $white;
 
 // We use these to control the style of the modal itself.
 // $reveal-modal-bg: $white;
-$reveal-position-top: rem-calc(50);//rem-calc(100);
+$reveal-position-top: rem-calc(50);
 $reveal-default-width: 60%;//80%;
 // $reveal-max-width: $row-width;
 // $reveal-modal-padding: rem-calc(20);
 // $reveal-box-shadow: 0 0 10px rgba($black,.4);
 
 // We use these to style the reveal close button
-$reveal-close-font-size: rem-calc(20);//rem-calc(40);
+$reveal-close-font-size: rem-calc(40);
 // $reveal-close-top: rem-calc(8);
 // $reveal-close-side: rem-calc(11);
 // $reveal-close-color: $base;
@@ -1420,7 +1420,7 @@ $topbar-link-bg-active: transparent;
 $topbar-link-bg-active-hover: $topbar-link-bg-hover;
 $topbar-link-font-family: $font-family-sanfrancisco;
 $topbar-link-text-transform: uppercase;
-$topbar-link-padding: 20px; //$topbar-height / 3;
+$topbar-link-padding: 0px; //$topbar-height / 3;
 // $topbar-back-link-size: $h5-font-size;
 // $topbar-link-dropdown-padding: 20px;
 

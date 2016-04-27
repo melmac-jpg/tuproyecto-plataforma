@@ -104,7 +104,9 @@ a{
 					.top-bar-section {
 						ul li:not(.has-form) {
 							> a {
-								color: #{$color-header-land};
+								&:not(.button):not(.inst-logo) {
+									color: #{$color-header-land};
+								}
 
 								&:hover:not(.button):not(.inst-logo),
 								&.active:not(.button):not(.inst-logo) {
@@ -138,6 +140,11 @@ a{
 						weight: $fontweight-banner-land;
 						size: rem-calc($fontsize-banner-land);
 						style: $fontstyle-banner-land;
+					}
+
+					p {
+						font: inherit;
+						color: inherit;
 					}
 				}
 			}

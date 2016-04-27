@@ -24,6 +24,14 @@
 	*/
 	#{$header-wrap}{
 	}
+
+	/*
+	* Banner landing
+	* ---------------
+	*/
+	#{$banner-land-top}{
+
+	}
 }
 @media #{$mobile-only} {
 
@@ -172,6 +180,10 @@
 					padding: {
 						right: 0;
 					}
+
+					.item-field-search {
+						padding-right: 0;
+					}
 				}
 			}
 		}
@@ -206,6 +218,25 @@
 				}
 			}
 		}
+	}
+}
+
+// Medium Resolution Tablet-up
+@media #{$medium-up} {
+
+	/*
+	* Header - topbar
+	* ----------------
+	*/
+	#{$header-land}{
+	}
+
+	/*
+	* Banner landing
+	* ---------------
+	*/
+	#{$banner-land-top}{
+
 	}
 }
 
