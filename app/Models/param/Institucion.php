@@ -145,7 +145,7 @@ class Institucion extends Model {
 		$query->where(function ($query) {
 			$query->whereNotIn('parametro_modulo.codigo_parametro', [Parametro::getParameter('imagen'), Parametro::getParameter('title'), Parametro::getParameter('text')]);
 			$query->orWhere(function ($query) {
-				$query->where('parametro_modulo.codigo_parametro', Parametro::getParameter('imagen'))->where('parametro_modulo.codigo_modulo', 4);
+				$query->where('parametro_modulo.codigo_parametro', Parametro::getParameter('imagen'))->where('parametro_modulo.codigo_modulo', Modulo::getModule('banner'));
 			});
 		});
 
