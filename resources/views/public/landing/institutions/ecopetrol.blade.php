@@ -38,8 +38,8 @@
 					<li>
 						<a href="http://demo.tuproyecto.com/blog/general/criterios-evaluacion">
 							<div class="item-wrap-list radius text-center intro-boxes">
-								<i class="mdi mdi-certificate ecop-intro-icons vtop"></i>
-								<h5 class="title-small">Criterios de evaluación</h5>
+								<i class="mdi mdi-calendar ecop-intro-icons vtop"></i>
+								<h5 class="title-small">Cronograma</h5>
 								<i class="mdi mdi-dots-horizontal view-more-dots"></i>
 								<span class="view-more-cta">ver más</span>
 							</div>
