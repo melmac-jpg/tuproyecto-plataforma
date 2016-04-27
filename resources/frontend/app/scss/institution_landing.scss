@@ -136,7 +136,7 @@ a{
 					font: {
 						family: $fontfamily-banner-land;
 						weight: $fontweight-banner-land;
-						size: rem-calc($fontsize-banner-land);
+						size: $fontsize-banner-land;
 						style: $fontstyle-banner-land;
 					}
 					p {
