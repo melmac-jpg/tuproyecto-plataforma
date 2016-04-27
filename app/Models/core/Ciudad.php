@@ -33,8 +33,9 @@ class Ciudad extends Model {
 
         return Cache::rememberForever('_cities', function() {
             $query = Ciudad::query();
-            $query->select('codigo_ciudad as key', DB::raw('upper(nombre_ciudad) as value'));
+            $query->select('codigo_ciudad as key', DB::raw("trim(initcap(nombre_ciudad) || ' - ' || COALESCE(initcap(distrito_ciudad), '')) as value"));
             $query->whereRaw("ciudad.codigo_pais = 'COL'");    
+            $query->orderby('distrito_ciudad','asc');
             $query->orderby('nombre_ciudad','asc');
             return $query->get();      
         });

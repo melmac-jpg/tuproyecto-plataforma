@@ -139,6 +139,10 @@ a{
 						size: rem-calc($fontsize-banner-land);
 						style: $fontstyle-banner-land;
 					}
+					p {
+						font: inherit;
+						color: inherit;
+					}
 				}
 			}
 		}

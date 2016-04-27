@@ -304,6 +304,10 @@ class EncuestaController extends Controller
 
 					$response->success = true;
 					$response->respuestas = $answers;
+
+					// DB::rollback();
+					// $response->success = false;
+					// $response->errors = 'Todo OK pedro camargo';
 					
 					// Commit Transaction
 					DB::commit();
