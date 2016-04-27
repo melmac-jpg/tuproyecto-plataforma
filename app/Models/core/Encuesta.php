@@ -281,11 +281,11 @@ class Encuesta extends Model {
 
 		// After actions
 		if(in_array($this->codigo_encuesta, [Terpel::$register])) {
+			// Register terpel
 			Auth::loginUsingId($user->codigo_usuario);
 		
 		}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
 			// Terpel siente, imagina, haz, comparte
-
 			// Check middleware requirements
 			if($step instanceof PasoIngresoInstitucion)
 			{
@@ -369,6 +369,7 @@ class Encuesta extends Model {
 				return $response;
 			}
 
+			$response->data = $result;
 			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);	
 		}
 	
