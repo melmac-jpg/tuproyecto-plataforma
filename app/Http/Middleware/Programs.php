@@ -9,7 +9,7 @@ use TuProyecto;
 
 use Auth;
 
-use App\Convocatoria, App\OrientacionConvocatoria;
+use App\Convocatoria, App\OrientacionConvocatoria, App\RequisitoFase;
 
 class Programs
 {
@@ -27,7 +27,7 @@ class Programs
      */
     protected $except = [
         'logout',
-        'convocatoria/aplicar/*'
+        'encuesta/*'    
     ];
 
     /**
@@ -51,19 +51,10 @@ class Programs
     public function handle($request, Closure $next)
     {       
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
-            $program = Convocatoria::applySteps();
-            // die($program);
-            // if($program instanceof Convocatoria) {
-            //     switch ($program->codigo_orientacion_convocatoria) {
-            //         case OrientacionConvocatoria::getOrientation('entity'):
-            //                 return redirect()->route('convocatoria.proyecto.aplicar', ['convocatoria' => TuProyecto::encryptSrcParams([$program->codigo_convocatoria]), 'fase' => TuProyecto::encryptSrcParams([$program->codigo_fase]), 'nickname' => Auth::user()->nickname_usuario, 'proyecto' => $program->url_entidad, 'person' => TuProyecto::encryptSrcParams([$program->codigo_persona])]);
-            //             break;
-                    
-            //         case OrientacionConvocatoria::getOrientation('user'):
-            //                 return redirect()->route('convocatoria.proyecto.aplicar', ['convocatoria' => TuProyecto::encryptSrcParams([$program->codigo_convocatoria]), 'fase' => TuProyecto::encryptSrcParams([$program->codigo_fase]), 'nickname' => Auth::user()->nickname_usuario, 'person' => TuProyecto::encryptSrcParams([$program->codigo_persona])]);
-            //             break;
-            //     }
-            // }
+            $requirement = Convocatoria::applySteps();
+            if($requirement instanceof RequisitoFase) {
+                return redirect()->route('encuesta.show', ['encuesta' => $requirement->url_encuesta]);
+            }
         }
         return $next($request);
     }

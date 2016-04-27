@@ -21,7 +21,7 @@
 		width: 100%;
 		height: rem-calc(540);
 		overflow: hidden;
-		background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/demo-imgs/ecopetrol-landing-header-img.jpg") center/cover no-repeat;
+		background: transparent url($imagen-banner-land) center/cover no-repeat;
 
 		img {
 			width: 100%;
@@ -65,7 +65,7 @@
 	// icon play video
 	.play-video-land {
 		position: absolute;
-		top: 40%;
+		top: 35%;
 		left: 50%;
 		margin:{
 			top: rem-calc(-30);
@@ -85,7 +85,7 @@
 		}
 
 		.icon-play-land {
-			font-size: rem-calc(60);
+			font-size: rem-calc(64);
 			color: $color-icon-banner-land;
 		}
 	}

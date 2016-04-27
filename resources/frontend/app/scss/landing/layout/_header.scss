@@ -130,10 +130,6 @@
 			// left items menu
 			ul.left-top-menu {
 				display: block;
-
-				.item-field-search {
-					width: 100%;
-				}
 			}
 			// right items menu
 			ul.right-top-menu {
@@ -142,7 +138,17 @@
 				}
 			}
 			// icon field search
-			.icon-search { color: $white; }
+			.item-field-search {
+				width: 100%;
+
+				.btn-search {
+					padding: {
+						left: 0;
+						right: 0;
+					}
+				}
+				.icon-search { color: $white; }
+			}
 
 			ul.singin-buttons-top-menu {
 				li:not(:first-child) {

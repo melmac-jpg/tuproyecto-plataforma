@@ -39,6 +39,8 @@ class Institucion extends Model {
 			return 'fundacionterpel';
 		}elseif (strpos(Request::getHost(), 'redmentor') !== false) {
 			return 'mentor';
+		}elseif (strpos(Request::getHost(), 'premioalainnovacion') !== false) {
+			return 'premioecopetrol';
 		}
 		return 'tuproyecto';
 	}
@@ -56,6 +58,7 @@ class Institucion extends Model {
     public static function getInstitution($institution) {
     	switch ($institution) :
 		    case 'terpel': return 37;
+		    case 'ecopetrol': return 53;
 			default: return 'Not institution identified';
 		endswitch;
     }
@@ -148,7 +151,9 @@ class Institucion extends Model {
 		foreach($params as $param) {
 			$sass_params .= '$'.strtolower(trim($param->nombre_parametro)).'_land: '.trim($param->valor_parametro_modulo).';';
 		}
-
+		
+		// dd($sass_params);
+		
         $string_sass = $sass_params.file_get_contents(base_path().'/resources/frontend/app/scss/institution_landing.scss');
         $string_css = $scss_compiler->compile($string_sass);
 		$file = public_path().'/css/institution/'.$institution->slug_institucion.'_landing.css';

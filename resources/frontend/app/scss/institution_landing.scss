@@ -129,6 +129,12 @@ a{
 	*/
 	#banner-land-top{
 
+		// banner background image
+		.content-image-banner {
+			background-image: url($imagen-banner-land);
+		}
+
+		// banner central content
 		.content-banner {
 			color: #{$color-banner-land};
 
@@ -138,7 +144,7 @@ a{
 					font: {
 						family: $fontfamily-banner-land;
 						weight: $fontweight-banner-land;
-						size: rem-calc($fontsize-banner-land);
+						size: $fontsize-banner-land;
 						style: $fontstyle-banner-land;
 					}
 

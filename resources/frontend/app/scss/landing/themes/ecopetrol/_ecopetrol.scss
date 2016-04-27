@@ -30,6 +30,13 @@
 		}
 	}
 
+	/**
+	* =========================
+	* Structure styles
+	* =========================
+	*/
+	@extend %ecopetrol-banner !optional;
+
 
 	/**
 	* =========================
@@ -41,5 +48,6 @@
 	@extend %ecopetrol-program-call !optional;
 	@extend %ecopetrol-community-news !optional;
 	@extend %ecopetrol-timeline !optional;
+	@extend %ecopetrol-support-organizers-companies !optional;
 
 }

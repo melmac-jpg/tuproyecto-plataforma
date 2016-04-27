@@ -38,8 +38,7 @@
 								{{-- Left Nav Section --}}
 								<div class="left {{-- show-for-large-up --}} wrap-inst-logo">
 									<a href="{{ URL::route('home') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
-										{!! HTML::image( (isset($parameters['imagen_header_land']) ? $parameters['imagen_header_land'] : App\RegistroSesion::getInstitutionImg()), App\RegistroSesion::getInstitutionName()) !!}
-										{{-- {!! HTML::image(App\RegistroSesion::getInstitutionImg(), App\RegistroSesion::getInstitutionName()) !!} --}}
+									{!! HTML::image( (isset($parameters['imagen_header']) ? $parameters['imagen_header'] : App\RegistroSesion::getInstitutionImg()), App\RegistroSesion::getInstitutionName()) !!}
 									</a>
 								</div>
 								<ul class="left-top-menu inline-list-grid">
@@ -109,7 +108,7 @@
 				<div class="row">
 					<div class="small-11 small-centered columns">
 						<div class="text-content-banner panel-content radius text-center show-for-tablet-up">
-							<div class="text-banner text-center">{{ (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') }}</div>
+							<div class="text-banner text-center">{!! (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') !!}</div>
 						</div>
 					</div>
 				</div>
@@ -164,7 +163,8 @@
 				@endforeach
 			@endif
 
-			{{-- @include('public.landing.institutions.terpel') --}}
+			{{-- @include('public.landing.institutions.ecopetrol') --}}
+
 		</div>
 
 		{{-- Footer --}}

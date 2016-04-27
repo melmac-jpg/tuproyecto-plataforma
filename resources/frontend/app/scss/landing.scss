@@ -129,47 +129,50 @@
 
 // layouts
 // ---------------------------------
-	// general
-	@import "landing/layout/sections/general";
-	@import "landing/layout/sections/news-land";
-	@import "landing/layout/sections/events-land";
+  // general
+  @import "landing/layout/sections/general";
+  @import "landing/layout/sections/news-land";
+  @import "landing/layout/sections/events-land";
 
-	@import "landing/layout/header";
-	@import "landing/layout/banner-top";
-	@import "landing/layout/main";
-	@import "landing/layout/footer";
+  @import "landing/layout/header";
+  @import "landing/layout/banner-top";
+  @import "landing/layout/main";
+  @import "landing/layout/footer";
 
-	// login
-	@import "material/layout/sections/login/login-main";
-	@import "material/layout/sections/login/login";
+  // login
+  @import "material/layout/sections/login/login-main";
+  @import "material/layout/sections/login/login";
 
-	// terpel
-	@import "landing/layout/sections/terpel/institution-register";
-	@import "landing/layout/sections/terpel/stages-design-for-change";
-	@import "landing/layout/sections/terpel/entrepreneurship";
-	@import "landing/layout/sections/terpel/stats-numbers";
-	@import "landing/layout/sections/terpel/institution-description";
+  // terpel
+  @import "landing/layout/sections/terpel/institution-register";
+  @import "landing/layout/sections/terpel/stages-design-for-change";
+  @import "landing/layout/sections/terpel/entrepreneurship";
+  @import "landing/layout/sections/terpel/stats-numbers";
+  @import "landing/layout/sections/terpel/institution-description";
 
-	// bavaria
-	@import "landing/layout/sections/reb/reb-institution-description";
+  // bavaria
+  @import "landing/layout/sections/reb/reb-institution-description";
 
-	// hilandoempresa
-	@import "landing/layout/sections/hilandoempresa/hilandoempresa-institution-description";
-	@import "landing/layout/sections/hilandoempresa/hilandoempresa-institution-register";
+  // hilandoempresa
+  @import "landing/layout/sections/hilandoempresa/hilandoempresa-institution-description";
+  @import "landing/layout/sections/hilandoempresa/hilandoempresa-institution-register";
 
-	// rnai
-	@import "landing/layout/sections/rnai/_rnai-temporal-section";
-	@import "landing/layout/sections/rnai/rnai-institution-description";
-	@import "landing/layout/sections/rnai/rnai-video-presentation";
-	@import "landing/layout/sections/rnai/_rnai-temporal-section-2";
-	@import "landing/layout/sections/rnai/rnai-team";
+  // rnai
+  @import "landing/layout/sections/rnai/_rnai-temporal-section";
+  @import "landing/layout/sections/rnai/rnai-institution-description";
+  @import "landing/layout/sections/rnai/rnai-video-presentation";
+  @import "landing/layout/sections/rnai/_rnai-temporal-section-2";
+  @import "landing/layout/sections/rnai/rnai-team";
 
-	// ecopetrol
-	@import "landing/layout/sections/ecopetrol/ecopetrol-institution-description";
-	@import "landing/layout/sections/ecopetrol/ecopetrol-intro-section";
-	@import "landing/layout/sections/ecopetrol/ecopetrol-program-call";
-	@import "landing/layout/sections/ecopetrol/ecopetrol-community-news";
-	@import "landing/layout/sections/ecopetrol/ecopetrol-timeline";
+  // ecopetrol
+  @import "landing/layout/sections/ecopetrol/ecopetrol-banner";
+  @import "landing/layout/sections/ecopetrol/ecopetrol-institution-description";
+  @import "landing/layout/sections/ecopetrol/ecopetrol-intro-section";
+  @import "landing/layout/sections/ecopetrol/ecopetrol-program-call";
+  @import "landing/layout/sections/ecopetrol/ecopetrol-community-news";
+  @import "landing/layout/sections/ecopetrol/ecopetrol-timeline";
+  @import "landing/layout/sections/ecopetrol/ecopetrol-support-organizers-companies";
+
 
 // states
 // -----------------------------
