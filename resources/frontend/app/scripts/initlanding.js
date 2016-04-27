@@ -32,6 +32,8 @@ var app = app || {};
             this.autoOpenModal();
             this.configScrollbar();
             this.configSticky();
+            this.initModalVideo();
+            // this.initVideoPlayer();
             // this.startParallaxScroll();
         },
 
@@ -334,6 +336,55 @@ var app = app || {};
                     }
                 });
             }
+        },
+
+        /**
+        * init event handlers for modal video
+        */
+        initModalVideo: function () {
+            var _this = this;
+
+            $(document).on('opened.fndtn.reveal', '[data-reveal]#modal-video-landing', function (event) {
+
+                if(event.namespace != 'fndtn.reveal') return;
+
+                var $modal = $(this);
+                _this.initVideoPlayer();
+
+                if( $modal.hasClass('full') ){
+                    $('body').css('overflow', 'hidden');
+                }
+            });
+
+            $(document).on('close.fndtn.reveal', '[data-reveal]#modal-video-landing', function (event) {
+
+                if(event.namespace != 'fndtn.reveal') return;
+
+                var $modal = $(this);
+
+                _this.playerVideoLand.pause();
+                _this.playerVideoLand.remove();
+
+                $('body').css('overflow', 'auto');
+            });
+        },
+
+        /**
+        * init video player
+        */
+        initVideoPlayer: function () {
+
+            this.playerVideoLand = new MediaElementPlayer('#player-video-landing', {
+                pluginPath: window.Misc.urlFull('js/vendor/'),
+                plugins: ['flash','silverlight','youtube','vimeo'],
+                enablePluginDebug: true,
+                alwaysShowControls: true,
+                videoVolume: 'horizontal',
+                features: ['playpause','volume','current','duration','progress','fullscreen'],
+                success: function (media, element) {
+                    media.play();
+                }
+            });
         },
 
         /**

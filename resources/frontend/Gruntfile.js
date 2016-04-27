@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -32,6 +32,9 @@ module.exports = function(grunt) {
 						 	'./app/libs/slick.js/slick/slick.js',
 						 	'./app/libs/perfect-scrollbar/js/perfect-scrollbar.jquery.js',
 						 	'./app/libs/sticky/jquery.sticky.js',
+						 	'./app/libs/swfobject/swfobject/src/swfobject.js',
+						 	'./app/libs/froogaloop/froogaloop.js',
+						 	'./app/libs/mediaelement/build/mediaelement-and-player.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						 	// './app/libs/stellar/jquery.stellar.js'
 						],
@@ -483,20 +486,20 @@ module.exports = function(grunt) {
 				compass: true,
 				update: false
 			},
-			app: {
-				options: {
-					loadPath: [
-						'./app/libs/foundation/scss',
-						'./app/libs/fontawesome/scss',
-						'./app/libs/slick.js/slick',
-						'./app/libs/'
-					],
-				},
-				files: {
-					'../../public/css/app.css': './app/scss/app.scss',
-					'../../public/css/application.css': './app/scss/application.scss'
-				}
-			},
+			// app: {
+			// 	options: {
+			// 		loadPath: [
+			// 			'./app/libs/foundation/scss',
+			// 			'./app/libs/fontawesome/scss',
+			// 			'./app/libs/slick.js/slick',
+			// 			'./app/libs/'
+			// 		],
+			// 	},
+			// 	files: {
+			// 		'../../public/css/app.css': './app/scss/app.scss',
+			// 		'../../public/css/application.css': './app/scss/application.scss'
+			// 	}
+			// },
 			landing: {
 				options: {
 					loadPath: [
@@ -537,7 +540,8 @@ module.exports = function(grunt) {
 			    		'./app/libs/select2/dist/css/select2.css',
 			    	],
 			    	'../../public/css/vendor-landing.min.css': [
-			    		'./app/libs/perfect-scrollbar/css/perfect-scrollbar.css'
+			    		'./app/libs/perfect-scrollbar/css/perfect-scrollbar.css',
+			    		'./app/libs/mediaelement/build/mediaelementplayer.css'
 			    	]
 			  }
 			}
