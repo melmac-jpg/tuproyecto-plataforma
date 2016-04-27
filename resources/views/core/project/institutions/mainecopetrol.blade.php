@@ -27,7 +27,7 @@
 	</script>
 
 	{{-- Section Projects --}}
-	<script type="text/template" id="project-list-tpl">
+	<script type=" /template" id="project-list-tpl">
 		<div class="row">
 			<div class="small-12 columns">
 				<div id="project-content-main" class="h-hollow-top">
@@ -148,8 +148,8 @@
 						<div class="project-basic-info">
 							<div class="row col-equal-height">
 								<div class="tablet-4 columns">
-									<div id="project-main" class="wrapper-image-edit image-area-drop">
-										<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+									<div id="project-main-image" class="wrapper-image-edit image-area-drop">
+										{{-- Render image template--}}
 									</div>
 								</div>
 								<div class="tablet-8 columns">
@@ -183,16 +183,6 @@
 														</li>
 														
 													</ul>
-													<% if(owner){ %>
-														<ul class="no-bullet right">
-															<li>
-																<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': 'disena-el-cambio-proyecto'})) %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
-																   <i class="mdi mdi-pencil"></i>
-																	Editar
-																</a>
-															</li>
-														</ul>
-													<% } %>		
 												</div>
 											</div>
 										</div>
@@ -213,8 +203,8 @@
 								<li class="tab-title  <%- tab=='encuestas' ? 'active' : '' %> ">
 									<a href="#project-survey" title="{{ transtp('surveys') }}" class="get-surveys-project">{{ transtp('surveys') }} </a>
 								</li>
-								<li class="tab-title  <%- tab=='discusiones' ? 'active' : '' %> ">
-									<a href="#project-discussion" title="{{ transtp('conversations')}}" class="get-discussion-project">{{ transtp('conversations')}}</a>
+								<li class="tab-title  <%- tab=='integrantes' ? 'active' : '' %>">
+									<a href="#project-members" title="{{ transtp('members')}}" class="get-members-project" aria-controls="project-members">{{ transtp('members')}}</a>
 								</li>
 								<li class="tab-title  <%- tab=='documentos' ? 'active' : '' %> ">
 									<a href="#project-document" title="{{ transtp('documents')}}" class="get-documents-project">{{ transtp('documents')}}</a>
@@ -255,33 +245,26 @@
 								</div>
 							</div>
 
-							{{-- Content project discussion --}}
-							<div class="content <%- tab=='discusiones' ? 'active' : '' %>" id="project-discussion">
+							{{-- Content project members --}}
+							<div class="content <%- tab=='integrantes' ? 'active' : '' %>" id="project-members">
 								<div class="row">
 									<div class="small-12 columns">
-										<div class="product-img-main">
-											<section id="mentoring-wrapper">
-												<section id="mentoring-content" class="mentoring-content">
-													<div id="container-sections-mentoring">
-														<div class="content active" id="wrapper-posts-discussion">
-															@if(Auth::check())
-																{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-project') ) !!}
-																	<div class="textarea-post-discussion clearfix">
-																		<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
-																		<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
-																		<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-																	</div>
-																	<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
-																{!! Form::close() !!}
-															@endif
-															@include('public.noresults', ['message' => 'No hay discusiones'])
-															<section id="discussion-posts-wrap" class="">
-																{{-- Render Tasks template --}}
-															</section>
-														</div>
-													</div>
-												</<section>
-											</section>
+										<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+											<div id="project-members-container" class="editable-item">
+												<h5 class="title-panel text-left">
+													<span class="field-text">
+														<span class="icon-circle xsmall secondary icon-16 icon-title"><i class="mdi mdi-lightbulb"></i></span>
+														Miembros
+													</span>
+													<button class="edit-field-button right edit-field" data-edit-template="members"><i class="mdi mdi-pencil"></i></button>
+												</h5>
+												<div class="field-editing content-form-editing">
+													{{-- Render template edit form--}}
+												</div>
+												<ul class="list-members-project tablet-block-grid-2">
+													{{-- Render views item of members --}}
+												</ul>
+											</div>
 										</div>
 									</div>
 								</div>
@@ -326,6 +309,12 @@
 					<%- nombre_encuesta %>
 				</a>
 				</h5>
+				<% if(owner){ %>
+					<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta})) %>" class=" small sky-blue radius btn-bold btn-shadow btn-lowerc">
+					   <i class="mdi mdi-pencil"></i>
+					   Editar
+					</a>
+				<% } %>		
 			</div>
 		</div>
 	</script>

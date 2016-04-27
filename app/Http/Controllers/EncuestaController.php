@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use Auth, Cache, DB, Log, Lang, URL;
 
-use TuProyecto, Custom\Terpel;
+use TuProyecto, Custom\Terpel, Custom\Ecopetrol;
 
 use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario;
 
@@ -92,10 +92,16 @@ class EncuestaController extends Controller
 				$user = Usuario::findOrfail($codigo_usuario);
 			
 			}else{
-				// Temp response fundacionterpel
+				// Response fundacionterpel
 				if(in_array($survey->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
 					// Terpel siente, imagina, haz, comparte
 					$user = Terpel::entity();
+				}
+
+				// Response ecopetrol
+				if(in_array($survey->codigo_encuesta, [Ecopetrol::$national, Ecopetrol::$regional, Ecopetrol::$innovation])) {
+					// Ecopetrol nacional, regional, innovacion
+					$user = Ecopetrol::entity($survey);
 				}
 			}
 			

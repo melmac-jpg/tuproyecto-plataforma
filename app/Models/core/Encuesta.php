@@ -265,8 +265,7 @@ class Encuesta extends Model {
 		}
 
 		// Set complete user survey
-		$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)
-			->where('usuario_encuesta.codigo_usuario', '=', $user->codigo_usuario)->first();
+		$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)->where('usuario_encuesta.codigo_usuario', '=', $user->codigo_usuario)->first();
 		if($userSurvey instanceof UsuarioEncuesta) {
 			UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
 		}else{
@@ -304,6 +303,22 @@ class Encuesta extends Model {
 					$response->save();
 				}
 			}
+
+		}elseif(in_array($this->codigo_encuesta, [Ecopetrol::$national, Ecopetrol::$regional, Ecopetrol::$innovation])) {
+			// Ecopetrol nacional, regional, innovacion
+			// Set complete user survey
+			$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
+			if($userSurvey instanceof UsuarioEncuesta) {
+				UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
+			}else{
+				$userSurvey = new UsuarioEncuesta;
+				$userSurvey->codigo_encuesta = $this->codigo_encuesta;
+				$userSurvey->codigo_usuario = Auth::user()->codigo_usuario;
+				$userSurvey->codigo_estado = Estado::getState('complete');
+				$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
+				$userSurvey->hora_usuario_encuesta = date('H:i:s');
+				$userSurvey->save();
+			}	
 		}
    	}
 
