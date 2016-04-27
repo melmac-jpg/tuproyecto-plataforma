@@ -39,6 +39,8 @@ class Institucion extends Model {
 			return 'fundacionterpel';
 		}elseif (strpos(Request::getHost(), 'redmentor') !== false) {
 			return 'mentor';
+		}elseif (strpos(Request::getHost(), 'premioalainnovacion') !== false) {
+			return 'premioecopetrol';
 		}
 		return 'tuproyecto';
 	}
