@@ -86,7 +86,11 @@ class Ecopetrol
 	   			// Data Entity
 	   			$dataEntity = new DatoEntidad;
 	            $dataEntity->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
-				$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('public');
+	            if($survey->codigo_encuesta == Ecopetrol::$innovation){
+					$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('private');	
+	            }else{
+					$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('public');	
+	            }
 				$dataEntity->codigo_estado = Estado::getState('active');
 				$dataEntity->save();
 
