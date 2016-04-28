@@ -13,7 +13,7 @@
 		<header id="header-land" class="header">
 
 			<div class="fixed contain-top-bar sticky-top-menu">
-				<nav id="nav-header" class="top-bar" data-topbar role="navigation" data-options="sticky_on: small">
+				<nav id="nav-header" class="top-bar" data-topbar role="navigation" {{-- data-options="sticky_on: small" --}}>
 
 					<ul class="title-area">
 						<li class="name">
@@ -59,27 +59,12 @@
 							<li class="right-nav-top-bar">
 								<ul class="inline-list-grid">
 									<li>
-										{{-- Right Nav Section --}}
+										{{-- Nav Section --}}
+										{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('landing')); /*--}}
 										<ul class="right right-top-menu inline-list-grid">
-											{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
-											@if($item instanceof App\MenuInstitucion)
-												<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
-											@endif
-
-											{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
-											@if($item instanceof App\MenuInstitucion)
-												<li>{!! link_to_route('blog.index', $item->nombre_item_menu) !!}</li>
-											@endif
-
-											{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
-											@if($item instanceof App\MenuInstitucion)
-												<li>{!! link_to_route('foro.index', $item->nombre_item_menu) !!}</li>
-											@endif
-
-											{{--*/ $item = App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')); /*--}}
-											@if($item instanceof App\MenuInstitucion)
-												<li>{!! link_to_route('calendario.index', $item->nombre_item_menu) !!}</li>
-											@endif
+											@foreach ($parents as $parent)
+												<li><a href="{{ $parent->ruta_menu_institucion ?: '#' }}" data-section="{{ $parent->seccion_menu_institucion }}">{{ $parent->nombre_item_menu }}</a></li>
+											@endforeach
 										</ul>
 									</li>
 									<li>
@@ -177,56 +162,18 @@
 
 				<nav class="footer-site-map">
 					<div class="row">
-						<div class="mobile-12 tablet-6 medium-3 columns">
-							<ul>
-								<li>Ecosistema</li>
-								{{--*/ $item = App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')); /*--}}
-								@if($item instanceof App\MenuInstitucion)
-									<li>{!! link_to_route('calendario.index', $item->nombre_item_menu) !!}</li>
-								@endif
-
-								{{--*/ $item = App\Menu::has(App\Modulo::getModule('calls'), App\TipoMenu::getType('platform')); /*--}}
-								@if($item instanceof App\MenuInstitucion)
-									<li>{!! link_to_route('convocatoria.index', $item->nombre_item_menu) !!}</li>
-								@endif
-
-								{{--*/ $item = App\Menu::has(App\Modulo::getModule('marketplace'), App\TipoMenu::getType('platform')); /*--}}
-								@if($item instanceof App\MenuInstitucion)
-									<li>{!! link_to_route('marketplace.index', $item->nombre_item_menu) !!}</li>
-								@endif
-							</ul>
-						</div>
-
-
-						<div class="mobile-12 tablet-6 medium-3 columns">
-							<ul>
-								<li>Comunidad</li>
-								{{--*/ $item = App\Menu::has(App\Modulo::getModule('projects'), App\TipoMenu::getType('platform')); /*--}}
-								@if($item instanceof App\MenuInstitucion)
-									<li>{!! link_to_route('proyecto.index', $item->nombre_item_menu) !!}</li>
-								@endif
-
-								{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
-								@if($item instanceof App\MenuInstitucion)
-									<li>{!! link_to_route('foro.index', $item->nombre_item_menu) !!}</li>
-								@endif
-							</ul>
-						</div>
-
-						<div class="mobile-12 tablet-6 medium-3 columns">
-							<ul>
-								<li>Conocimiento</li>
-								{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
-								@if($item instanceof App\MenuInstitucion)
-									<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
-								@endif
-
-								{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
-								@if($item instanceof App\MenuInstitucion)
-									<li>{!! link_to_route('blog.index', $item->nombre_item_menu) !!}</li>
-								@endif
-							</ul>
-						</div>
+						{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('sitemap')); /*--}}
+						@foreach ($parents as $parent)
+							<div class="mobile-12 tablet-6 medium-3 columns">
+								<ul>
+									<li>{{ $parent->nombre_item_menu }}</li>
+									{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('sitemap'), $parent->codigo_menu_institucion); /*--}}
+									@foreach ($children as $son)
+										<li><a href="{{ $son->ruta_menu_institucion ?: '#' }}">{{ $son->nombre_item_menu }}</a></li>
+									@endforeach
+								</ul>
+							</div>
+						@endforeach
 
 						<div class="mobile-12 tablet-6 medium-3 columns">
 							<ul>
