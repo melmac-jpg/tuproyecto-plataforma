@@ -10,14 +10,14 @@
 			<a href="#" class="close">&times;</a>
 		</div>
 
-		<header id="header-land" class="header">
+		<header id="header-land" class="fixed header">
 
-			<div class="fixed contain-top-bar sticky-top-menu">
+			<div class="contain-top-bar sticky-top-menu">
 				<nav id="nav-header" class="top-bar" data-topbar role="navigation" {{-- data-options="sticky_on: small" --}}>
 
 					<ul class="title-area">
 						<li class="name">
-							<ul class="right hide-for-tablet-up sign-in-links">
+							<ul class="right hide-for-medium-up sign-in-links singin-buttons-top-menu">
 								<li>
 									<a href="{{ URL::route('login') }}" class="button radius inst-secondary-outline color-like-links">Iniciar sesión</a>
 								</li>
@@ -36,7 +36,7 @@
 						<ul id="nav-menus-grid" class="inline-list-grid">
 							<li class="left-nav-top-bar">
 								{{-- Left Nav Section --}}
-								<div class="left {{-- show-for-large-up --}} wrap-inst-logo">
+								<div class="left wrap-inst-logo show-for-medium-up">
 									<a href="{{ URL::route('home') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
 									{!! HTML::image( (isset($parameters['imagen_header']) ? $parameters['imagen_header'] : App\RegistroSesion::getInstitutionImg()), App\RegistroSesion::getInstitutionName()) !!}
 									</a>
@@ -69,7 +69,7 @@
 									</li>
 									<li>
 										{{-- sign-in buttons --}}
-										<ul class="right singin-buttons-top-menu inline-list-grid valign-top show-for-tablet-up">
+										<ul class="right singin-buttons-top-menu inline-list-grid valign-top show-for-medium-up">
 											<li class="no-warp">
 												<a href="{{ URL::route('login') }}" class="button radius inst-secondary-outline color-like-links" data-reveal-id="modal-login">Iniciar Sesión</a>
 											</li>
@@ -99,7 +99,7 @@
 				</div>
 			</div>
 
-			@if($institution->video_institucion) 
+			@if($institution->video_institucion)
 				<a href="#" data-reveal-id="modal-video-landing" class="play-video-land">
 					<i class="icon-play-land mdi mdi-play-circle"></i>
 					<span>Ver video</span>

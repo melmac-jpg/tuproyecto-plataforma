@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Redirect, View, Auth, Input, Lang, Response, App, Log, Socialize, TuProyecto;
+use Session, Request, Redirect, View, Auth, Input, Lang, Response, App, Log, Socialize, TuProyecto, URL;
 
 use App\Usuario, App\Institucion, App\UsuarioInstitucion, App\RegistroSesion, App\Estado, App\Credencial, App\TipoCredencial, App\TipoConcepto;
 
@@ -55,7 +55,6 @@ class AuthController extends Controller {
 			if(!$user instanceof Usuario) {
 	        	return Redirect::to('login')->with('login_open', 'data-openauto')->with('login_error', 'No existe una cuenta con el correo electronico asociado')->withInput();
 			}
-
 			// Login data
 			$userdata = ['correo_electronico' => $user->correo_electronico, 'password' => Input::get('password')];
 			$data = ['login_open' => 'data-openauto', 'login_error' => Lang::get('app.valid.login')];
@@ -66,8 +65,9 @@ class AuthController extends Controller {
 				$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 				if($userInstitution instanceof UsuarioInstitucion) {
 					if( !in_array($userInstitution->codigo_estado, [Estado::getState('locked'), Estado::getState('inactive')]) ) {
+
 						if(Auth::attempt($userdata)) {
-				   		    return Redirect::intended('home');
+				   		    return Redirect::intended();
 				       	}
 		       			return Redirect::to('login')->with($data)->withInput();
 					}

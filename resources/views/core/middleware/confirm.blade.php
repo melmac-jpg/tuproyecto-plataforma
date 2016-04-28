@@ -15,7 +15,7 @@
 								</span>
 							</div>
 
-							<p class="text-center text-md lighter-text">{!! empty(Auth::user()->correo_electronico) ? Lang::get('app.confirm.mail.empty') : Lang::get('app.confirm.mail', ['mail' => Auth::user()->correo_electronico]) !!}</p>
+							<p class="text-center text-md lighter-text">{!! empty(Auth::user()->correo_electronico) ? Lang::get('app.confirm.mail.empty') : Lang::get('app.confirm.mail', ['mail' => Auth::user()->correo_electronico, 'institution' => App\RegistroSesion::getInstitutionName()]) !!}</p>
 
 							{!! Form::open(['route' => null, 'id' => 'form-forward-confirm', 'data-abide' => '']) !!}
 								<h6 class="inner-title-modal text-center">¡Actualiza los siguientes datos!</h6>
