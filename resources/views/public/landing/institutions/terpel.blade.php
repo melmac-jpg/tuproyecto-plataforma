@@ -1,7 +1,7 @@
 <!-- descripción de institución -->
 <section id="institution-description" class="block-vpadding-both">
 	<div class="strip-title-white title-section-land text-center">
-		<h2 class="title-medium institution-description-title">Fundación Terpel</h2>
+		<h2 class="title-medium institution-description-title">DISEÑA EL CAMBIO</h2>
 	</div>
 	<div class="row">
 		<div class="medium-12 columns">
@@ -18,7 +18,7 @@
 		<div class="mobile-12 tablet-6 medium-8 columns">
 			<h3 class="title-medium reg-title">Reto Diseña el Cambio 2016</h3>
 			<p class="text-paragraph-normal inst-reg-paragraph">Para participar en el reto anual, cada IE debe inscribir en la plataforma virtual 1 proyecto realizado por estudiantes de 5o a 11o grados (de uno o varios grados), con el acompañamiento de los maestros, en el cual desarrollen sus ideas para cambiar alguna circunstancia o problemática de su comunidad, siguiendo la metodología de los 4 pasos: <em class="feel">Siente</em>, <em class="imagine">Imagina</em>, <em class="do">Haz </em>y <em class="share">Comparte</em>.</p>
-			<p class="text-paragraph-normal"><em class="challenge-register-date"><b>Calendario 2016:</b> apertura  22 de abril – cierre 23 de septiembre.</em><br><em class="challenge-register-note">Durante este tiempo las IE deben registrar el desarrollo y resultados de cada paso del proyecto en la plataforma virtual.</em></p>
+			<p class="text-paragraph-normal"><a href="calendario"><em class="challenge-register-date"><b>Calendario 2016:</b> apertura  22 de abril – cierre 23 de septiembre.</em></a><br><em class="challenge-register-note">Durante este tiempo las IE deben registrar el desarrollo y resultados de cada paso del proyecto en la plataforma virtual.</em></p>
 			<a href="http://disenaelcambio.fundacionterpel.org/register" class="button large thin-text terpel-magenta radius btn-lowerc">Registra tu institución</a>
 		</div>
 	</div>

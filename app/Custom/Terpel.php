@@ -38,6 +38,10 @@ class Terpel
 			}
 		}
 
+		if( (!isset($request['pregunta_570']) && !isset($request['pregunta_571'])) || ($request['pregunta_570'] == 0 && $request['pregunta_571'] == 0) ) {
+			return "Debe ingresar el número total de estudiantes de primaria y/o secundaria de la institución.";
+		}
+
 		// prepare data user
 		$data = [];
 		$data['correo_electronico'] =  isset($request['pregunta_576']) ? trim($request['pregunta_576']) :'';
