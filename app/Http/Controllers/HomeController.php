@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Redirect, View, Input, Response;
+use Request, Redirect, View, Input, Response, Session;
 
 use TuProyecto;
 
@@ -31,6 +31,7 @@ class HomeController extends Controller {
 	 */
 	public function index()
 	{
+		dd(Session::all());
 		return Redirect::route('muro.index');
 	}
 
