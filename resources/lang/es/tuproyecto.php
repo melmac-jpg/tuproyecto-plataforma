@@ -7,4 +7,8 @@ return [
 	'surveys' => 'Encuestas',
 	'conversations' => 'Conversaciones',
 	'documents' => 'Documentos',
+
+	'programs' => [
+		'apply' => 'Participa'
+	]
 ];

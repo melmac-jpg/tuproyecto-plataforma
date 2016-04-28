@@ -64,4 +64,9 @@ class Menu extends Model {
         $items = Menu::getOptionsMenu($type);
         return $items->where('tipo_menu_institucion', self::getType('son'))->where('menu_padre', $parent);   
     }
+
+    public static function getAllChildren($type) {
+        $items = Menu::getOptionsMenu($type);
+        return $items->where('tipo_menu_institucion', self::getType('son'));   
+    }
 }
