@@ -18,6 +18,7 @@ button, .button {
 
 		&:hover {
 			background-color : scale-color($primary-bg-color, $lightness: $bg-hover-lightness) !important;
+			color: $white;
 		}
 	}
 	&.button-inst-secondary {
@@ -28,6 +29,7 @@ button, .button {
 
 		&:hover {
 			background-color : scale-color($secondary-bg-color, $lightness: $bg-hover-lightness) !important;
+			color: $white;
 		}
 	}
 	&.inst-primary-outline {

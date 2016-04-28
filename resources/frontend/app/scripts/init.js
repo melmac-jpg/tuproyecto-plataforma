@@ -624,19 +624,20 @@ var app = app || {};
             for (var selector in config){
                 $(selector).each(function(index, el) {
                     var $el = $(el),
+                        default = {},
                         settings = {};
 
                     // set limit scroll
                     if( $el.is('[data-limitscroll]') ){
-                        settings['bottomSpacing'] = $el.data('limitscroll');
+                        default['bottomSpacing'] = $el.data('limitscroll');
                     }
 
                     // default parent
                     if( !config[selector]['getWidthFrom'] || config[selector]['getWidthFrom'].length <= 0 ){
-                        settings['getWidthFrom'] = $el.parent();
+                        default['getWidthFrom'] = $el.parent();
                     }
 
-                    settings = $.extend({}, config[selector], settings);
+                    settings = $.extend({}, config[selector], default);
 
                     if( !$el.parent('[class*="sticky-wrapper"]').length ){
                         $el.sticky( settings );
