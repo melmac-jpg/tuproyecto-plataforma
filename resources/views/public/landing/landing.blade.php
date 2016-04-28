@@ -59,27 +59,12 @@
 							<li class="right-nav-top-bar">
 								<ul class="inline-list-grid">
 									<li>
-										{{-- Right Nav Section --}}
+										{{-- Nav Section --}}
+										{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('landing')); /*--}}
 										<ul class="right right-top-menu inline-list-grid">
-											{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
-											@if($item instanceof App\MenuInstitucion)
-												<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
-											@endif
-
-											{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
-											@if($item instanceof App\MenuInstitucion)
-												<li>{!! link_to_route('blog.index', $item->nombre_item_menu) !!}</li>
-											@endif
-
-											{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
-											@if($item instanceof App\MenuInstitucion)
-												<li>{!! link_to_route('foro.index', $item->nombre_item_menu) !!}</li>
-											@endif
-
-											{{--*/ $item = App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')); /*--}}
-											@if($item instanceof App\MenuInstitucion)
-												<li>{!! link_to_route('calendario.index', $item->nombre_item_menu) !!}</li>
-											@endif
+											@foreach ($parents as $parent)
+												<li><a href="{{ $parent->ruta_menu_institucion ?: '#' }}" data-section="{{ $parent->seccion_menu_institucion }}">{{ $parent->nombre_item_menu }}</a></li>
+											@endforeach
 										</ul>
 									</li>
 									<li>
