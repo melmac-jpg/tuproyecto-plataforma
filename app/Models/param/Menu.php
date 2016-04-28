@@ -46,15 +46,6 @@ class Menu extends Model {
         });
 	}
 
-    public static function has($module, $type) {
-        $options = Menu::getOptionsMenu($type);
-
-        if($options->contains('codigo_modulo', $module)){
-            return $options->where('codigo_modulo', $module)->first();
-        } 
-        return false;   
-    }
-
     public static function getParents($type) {
         $items = Menu::getOptionsMenu($type);
         return $items->where('tipo_menu_institucion', self::getType('parent'));   
