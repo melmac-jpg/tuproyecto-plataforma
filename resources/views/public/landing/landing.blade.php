@@ -13,7 +13,7 @@
 		<header id="header-land" class="header">
 
 			<div class="fixed contain-top-bar sticky-top-menu">
-				<nav id="nav-header" class="top-bar" data-topbar role="navigation" data-options="sticky_on: small">
+				<nav id="nav-header" class="top-bar" data-topbar role="navigation" {{-- data-options="sticky_on: small" --}}>
 
 					<ul class="title-area">
 						<li class="name">

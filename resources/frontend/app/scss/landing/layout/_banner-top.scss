@@ -21,7 +21,9 @@
 		width: 100%;
 		height: rem-calc(540);
 		overflow: hidden;
-		background: transparent url($imagen-banner-land) center/cover no-repeat;
+		background: transparent url($imagen-banner-land) 50% 30%/cover no-repeat;
+		image-rendering: crisp-edges;
+		image-rendering: pixelated;
 
 		img {
 			width: 100%;
