@@ -11,6 +11,8 @@ use Auth;
 
 use App\Convocatoria, App\OrientacionConvocatoria, App\RequisitoFase;
 
+use  App\Menu, App\TipoMenu;
+
 class Programs
 {
     /**
@@ -50,6 +52,7 @@ class Programs
      */
     public function handle($request, Closure $next)
     {       
+
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
             $requirement = Convocatoria::applySteps();
             if($requirement instanceof RequisitoFase) {
