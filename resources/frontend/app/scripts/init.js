@@ -736,7 +736,10 @@ var app = app || {};
         * Init settings forms modal
         */
         initModalForm: function  () {
-            $(document).on('open.fndtn.reveal', '[data-reveal].reveal-modal-form', function () {
+            $(document).on('open.fndtn.reveal', '[data-reveal].reveal-modal-form', function (event) {
+
+                if(event.namespace != 'fndtn.reveal') return;
+
                 var $modal = $(this);
                 $modal.foundation('reveal', {bg_class:'reveal-modal-bgform', bg:$('.reveal-modal-bgform')});
 
@@ -745,7 +748,10 @@ var app = app || {};
                 }
             });
 
-            $(document).on('closed.fndtn.reveal', '[data-reveal].reveal-modal-form', function () {
+            $(document).on('closed.fndtn.reveal', '[data-reveal].reveal-modal-form', function (event) {
+
+                if(event.namespace != 'fndtn.reveal') return;
+
                 var $modal = $(this);
                 $('.reveal-modal-bgform').css('display', 'none');
                 $modal.foundation('reveal', {bg_class:'reveal-modal-bg', bg:$('.reveal-modal-bg')});
@@ -759,7 +765,10 @@ var app = app || {};
         */
         swfObjectYoutube: function () {
 
-            $(document).on('opened.fndtn.reveal', '[data-reveal]', function () {
+            $(document).on('opened.fndtn.reveal', '[data-reveal]', function (event) {
+
+                if(event.namespace != 'fndtn.reveal') return;
+
                 var $modal = $(this);
                 var $videoSwfobjs = $modal.find('.video-swfobject');
 
@@ -793,7 +802,10 @@ var app = app || {};
 
             var player = null;
             var closedModal = false;
-            $(document).on('opened.fndtn.reveal', '[data-reveal]', function () {
+            $(document).on('opened.fndtn.reveal', '[data-reveal]', function (event) {
+
+                if(event.namespace != 'fndtn.reveal') return;
+
                 var $modal = $(this),
                     $videoObjs = $modal.find('.video-swfobject');
                     // player = null;
@@ -844,7 +856,10 @@ var app = app || {};
                 }
             });
 
-            $(document).on('close.fndtn.reveal', '[data-reveal]', function () {
+            $(document).on('close.fndtn.reveal', '[data-reveal]', function (event) {
+
+                if(event.namespace != 'fndtn.reveal') return;
+
                 closedModal = true;
             });
         },

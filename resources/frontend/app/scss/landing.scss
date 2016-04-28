@@ -120,6 +120,7 @@
 	@import "material/module/alerts";
 	@import "material/module/slicks";
 	@import "material/module/forms";
+	@import "material/module/players";
 	@import "material/base/global";
 	@import "landing/module/alerts";
 	@import "landing/module/buttons";
@@ -164,6 +165,7 @@
   @import "landing/layout/sections/rnai/rnai-team";
 
   // ecopetrol
+  @import "landing/layout/sections/ecopetrol/ecopetrol-banner";
   @import "landing/layout/sections/ecopetrol/ecopetrol-institution-description";
   @import "landing/layout/sections/ecopetrol/ecopetrol-intro-section";
   @import "landing/layout/sections/ecopetrol/ecopetrol-program-call";

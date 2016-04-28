@@ -54,6 +54,7 @@ class RegistroSesion extends Model {
         Session::put('_twitter_api_key', $institution->twitter_api_key);
         Session::put('_twitter_secret_key', $institution->twitter_secret_key);
         Session::put('_login_social', $institution->login_social);
+        Session::put('_home', $institution->home);
 	}
 
 	public static function entrySteps()
@@ -132,6 +133,10 @@ class RegistroSesion extends Model {
     public static function getLoginSocial() {
     	return session('_login_social', true);
     }
+
+    public static function getInstitutionHome() {
+		return Session::get( '_home', Cookie::get('_home') );
+	}
 
     public static function institution() {
     	return Institucion::findOrFail(RegistroSesion::getInstitution());

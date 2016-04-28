@@ -5,7 +5,7 @@
 
 // modal landing
 // -------------
-.modal-land{
+.modal-land {
 
 	position: fixed;
 	top: 15% !important;
@@ -39,7 +39,7 @@
 /**
 * Modal Login
 */
-#modal-login-email{
+#modal-login-email {
 	ul.links-recoverpass{
 		display: inline-block;
 		> li{
@@ -50,6 +50,85 @@
 			}
 			a{
 				@include hover-link
+			}
+		}
+	}
+}
+
+.#{$reveal-modal-class}-ground {
+	@include reveal-modal-base;
+	@include reveal-modal-style(
+		$bg: $black,
+		$padding: false,
+		$border: false,
+		$box-shadow: true,
+		$top-offset: $reveal-position-top,
+		$radius: false
+	);
+
+	&.radius { @include reveal-modal-style($radius:true); }
+	&.round  { @include reveal-modal-style($radius:$reveal-round); }
+	&.collapse { @include reveal-modal-style($padding:0); }
+	&.xtiny  { @include reveal-modal-base(false, 25%); }
+	&.tiny  { @include reveal-modal-base(false, 30%); }
+	&.xsmall { @include reveal-modal-base(false, 35%); }
+	&.small { @include reveal-modal-base(false, 40%); }
+	&.xmedium  { @include reveal-modal-base(false, 50%); }
+	&.medium  { @include reveal-modal-base(false, 60%); }
+	&.large { @include reveal-modal-base(false, 70%); }
+	&.xlarge { @include reveal-modal-base(false, 95%); }
+	&.full {
+		@include reveal-modal-base(false, 100vw);
+		top: $topbar-height;
+		left:0;
+		height: auto;//100%;
+		// height: 100vh;
+		min-height:100vh;
+		max-width: 100vw !important;
+		margin-left: 0 !important;
+	}
+
+	// close item
+	.#{$close-reveal-modal-class}{
+		@include reveal-close(
+			$color: $base
+		);
+		top: rem-calc(3);
+
+		&:hover, &:focus {
+			text-decoration: none;
+		}
+		&:hover{
+			@include text-shadow(0px 0px 3px $base);
+		}
+	}
+
+	.title-modal-top {
+		@extend .title-modal-top;
+
+    .inner-title-modal {
+      color: $monsoon;
+    }
+	}
+	.content-modal {
+		@extend .content-modal;
+	}
+	.footer-modal {
+		@extend .footer-modal;
+	}
+
+	&#modal-video-landing {
+		position: fixed;
+		width: 100%;
+		height: 100%;
+		overflow-y: auto;
+		top: 0px !important; //$topbar-height !important;
+
+		.content-modal {
+			height: 100%;
+
+			.alert-box-tp {
+				position: absolute;
 			}
 		}
 	}

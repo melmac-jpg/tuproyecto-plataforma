@@ -142,17 +142,27 @@ class Institucion extends Model {
 		$query->join('param.parametro', 'parametro_modulo.codigo_parametro', '=', 'parametro.codigo_parametro');
 		$query->where('parametro_modulo.codigo_estado', Estado::getState('active'));
 		$query->where('parametro.codigo_clase_parametro', ClaseParametro::getClass('landing'));
-		$query->whereNotIn('parametro.codigo_parametro', [Parametro::getParameter('imagen'), Parametro::getParameter('title'), Parametro::getParameter('text')]);
+		$query->where(function ($query) {
+			$query->whereNotIn('parametro_modulo.codigo_parametro', [Parametro::getParameter('imagen'), Parametro::getParameter('title'), Parametro::getParameter('text')]);
+			$query->orWhere(function ($query) {
+				$query->where('parametro_modulo.codigo_parametro', Parametro::getParameter('imagen'))->where('parametro_modulo.codigo_modulo', Modulo::getModule('banner'));
+			});
+		});
+
 		$query->where('parametro_modulo.codigo_institucion', $institution->codigo_institucion);
    		$query->orderBy('parametro_modulo.codigo_modulo','asc');
    		$query->orderBy('parametro_modulo.codigo_parametro','asc');
 		$params = $query->get();
 
 		foreach($params as $param) {
-			$sass_params .= '$'.strtolower(trim($param->nombre_parametro)).'_land: '.trim($param->valor_parametro_modulo).';';
+			$sass_params .= '$'.trim($param->nombre_parametro).'_land: ';
+			if(TipoParametro::getType('image') == $param->codigo_tipo_parametro){
+				$sass_params .= "'".trim($param->valor_parametro_modulo)."'";
+			}else{
+				$sass_params .= trim($param->valor_parametro_modulo);
+			}
+			$sass_params .= ';';
 		}
-		
-		// dd($sass_params);
 		
         $string_sass = $sass_params.file_get_contents(base_path().'/resources/frontend/app/scss/institution_landing.scss');
         $string_css = $scss_compiler->compile($string_sass);
