@@ -22,7 +22,34 @@
 	* Header - topbar
 	* ----------------
 	*/
-	#{$header-wrap}{
+	#{$header-land}{
+		// top menu
+		#nav-header {
+			.top-bar-section {
+
+				li:not(.has-form) {
+					> a:not(.button) {
+						height: auto;
+					}
+				}
+
+				ul.right-top-menu {
+					display: block;
+
+					> li {
+						display: list-item;
+						padding: {
+							left: 0;
+						}
+					}
+				}
+
+				// logo and search field
+				.left-nav-top-bar {
+					width: 0px;
+				}
+			}
+		}
 	}
 
 	/*
@@ -30,7 +57,6 @@
 	* ---------------
 	*/
 	#{$banner-land-top}{
-
 	}
 }
 @media #{$mobile-only} {
@@ -229,6 +255,33 @@
 	* ----------------
 	*/
 	#{$header-land}{
+		// top menu
+		#nav-header {
+			.top-bar-section {
+
+				li:not(.has-form) {
+					> a:not(.button) {
+						height: $topbar-height;
+					}
+				}
+
+				ul.right-top-menu {
+					@include base-list-grid;
+
+					> li {
+						padding: {
+							left: rem-calc(20);
+							right: rem-calc(20);
+						}
+					}
+				}
+
+				// logo and search field
+				.left-nav-top-bar {
+					width: 100%;
+				}
+			}
+		}
 	}
 
 	/*

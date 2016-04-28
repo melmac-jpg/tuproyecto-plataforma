@@ -75,21 +75,28 @@ a{
 	* ----------------
 	*/
 	#header-land{
-		.icon-bars-menu {
-			a{
-				color: $color-barsmenu-land;
+
+		// styles for top menu
+		#nav-header {
+
+			&.expanded { background-color: $background-header-land; }
+
+			.icon-bars-menu {
+				a{
+					color: $color-barsmenu-land;
+				}
 			}
-		}
 
-		.top-bar-section{
-			li:not(.has-form){
-				a:not(.color-register-land) {
-					font: {
-						weight: #{$fontweight-header-land};
-					}
+			.top-bar-section {
+				li:not(.has-form) {
+					a:not(.color-register-land) {
+						font: {
+							weight: #{$fontweight-header-land};
+						}
 
-					&:not(.button):not(.inst-logo):hover {
-						color: #{$color-hover-header-land};
+						// &:hover:not(.button):not(.inst-logo) {
+						// 	color: #{$color-hover-header-land};
+						// }
 					}
 				}
 			}
