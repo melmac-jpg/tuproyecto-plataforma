@@ -91,7 +91,7 @@
 	                                                <td valign="top">
 	                                                    <div>
 	                                                    	<div style="text-align:center;">
-	                                                    		<span style="{{ $font_family }}; color:{{ $bgcolor_inst }}; ">{{{ strtoupper($_inst_name) }}}</span>
+	                                                    		<span style="{{ $font_family }}; color:{{ $bgcolor_inst }}; ">{{{ $_inst_name }}}</span>
 	                                                    	</div>
 	                                                    </div>
 													</td>
