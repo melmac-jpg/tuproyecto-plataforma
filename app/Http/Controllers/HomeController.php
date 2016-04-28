@@ -31,7 +31,7 @@ class HomeController extends Controller {
 	 */
 	public function index()
 	{
-		Session::put('url.intended', URL::to('/').'/'.RegistroSesion::getInstitutionHome());
+		// Session::put('url.intended', URL::to('/').'/'.RegistroSesion::getInstitutionHome());
 		// dd(Session::all());
 		return Redirect::route('muro.index');
 	}
