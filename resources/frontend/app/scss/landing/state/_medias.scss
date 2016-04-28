@@ -27,10 +27,26 @@
 		#nav-header {
 			.top-bar-section {
 
+				#nav-menus-grid {
+					display: block;
+
+					> li {
+						display: list-item;
+					}
+
+					.right-nav-top-bar {
+						float: none;
+					}
+				}
+
 				li:not(.has-form) {
 					> a:not(.button) {
 						height: auto;
 					}
+				}
+
+				ul.left-top-menu {
+					display: table;
 				}
 
 				ul.right-top-menu {
@@ -42,11 +58,6 @@
 							left: 0;
 						}
 					}
-				}
-
-				// logo and search field
-				.left-nav-top-bar {
-					width: 0px;
 				}
 			}
 		}
@@ -196,12 +207,6 @@
 					}
 				}
 
-				.right-nav-top-bar {
-					float: right;
-					display: block;
-					width: auto;
-				}
-
 				ul.left-top-menu {
 					padding: {
 						right: 0;
@@ -259,12 +264,33 @@
 		#nav-header {
 			.top-bar-section {
 
+				#nav-menus-grid {
+					@include base-list-grid;
+
+					.left-nav-top-bar {
+						width: 100%;
+						padding: 0;
+					}
+
+					.right-nav-top-bar {
+						float: right;
+						display: block;
+						width: auto;
+						padding: 0;
+					}
+				}
+
 				li:not(.has-form) {
 					> a:not(.button) {
 						height: $topbar-height;
 					}
 				}
 
+				// left items menu
+				ul.left-top-menu {
+					display: block;
+				}
+				// right items menu
 				ul.right-top-menu {
 					@include base-list-grid;
 
@@ -274,11 +300,6 @@
 							right: rem-calc(20);
 						}
 					}
-				}
-
-				// logo and search field
-				.left-nav-top-bar {
-					width: 100%;
 				}
 			}
 		}

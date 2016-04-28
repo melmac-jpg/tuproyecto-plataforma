@@ -5,4 +5,8 @@ return [
 	'surveys' => 'Formulario',
 	'documents' => 'Anexos',
 	'members' => 'Integrantes',
+
+	'programs' => [
+		'apply' => 'Postula tu trabajo'
+	]
 ];

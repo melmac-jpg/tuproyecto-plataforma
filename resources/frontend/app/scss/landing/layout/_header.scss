@@ -87,13 +87,18 @@
 					padding: rem-calc(10 20);
 				}
 
-				a:not(.button) {
-					height: $topbar-height;
-				}
-				a:hover:not(.button):not(.inst-logo),
-				a.active:not(.button):not(.inst-logo) {
-						color: $color-hover-header-land;
-						border-bottom: 3px solid $color-hover-header-land;
+				> a {
+					white-space: nowrap;
+
+					&:not(.button) {
+						height: $topbar-height;
+					}
+
+					&:hover:not(.button):not(.inst-logo),
+					&.active:not(.button):not(.inst-logo) {
+							color: $color-hover-header-land;
+							border-bottom: 3px solid $color-hover-header-land;
+					}
 				}
 			}
 
@@ -122,6 +127,11 @@
 						}
 					}
 				}
+			}
+
+			// logo and search field
+			.left-nav-top-bar {
+				width: 100%;
 			}
 
 			// left items menu
