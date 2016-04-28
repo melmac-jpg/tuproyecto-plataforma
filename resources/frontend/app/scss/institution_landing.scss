@@ -98,7 +98,8 @@ a{
 							color: $color-before-header-land;
 
 							&:hover {
-								color: scale-color($color-before-header-land, $lightness: 15%);
+								color: scale-color($color-before-header-land, $lightness: -15%);
+								border-bottom-color: scale-color($color-before-header-land, $lightness: -15%);
 							}
 						}
 					}
