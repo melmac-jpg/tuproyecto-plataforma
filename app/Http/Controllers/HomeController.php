@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Redirect, View, Input, Response;
+use Session, Request, Redirect, View, Input, Response;
 
 use TuProyecto;
 
