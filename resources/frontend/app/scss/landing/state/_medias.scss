@@ -22,7 +22,45 @@
 	* Header - topbar
 	* ----------------
 	*/
-	#{$header-wrap}{
+	#{$header-land}{
+		// top menu
+		#nav-header {
+			.top-bar-section {
+
+				#nav-menus-grid {
+					display: block;
+
+					> li {
+						display: list-item;
+					}
+
+					.right-nav-top-bar {
+						float: none;
+					}
+				}
+
+				li:not(.has-form) {
+					> a:not(.button) {
+						height: auto;
+					}
+				}
+
+				ul.left-top-menu {
+					display: table;
+				}
+
+				ul.right-top-menu {
+					display: block;
+
+					> li {
+						display: list-item;
+						padding: {
+							left: 0;
+						}
+					}
+				}
+			}
+		}
 	}
 
 	/*
@@ -30,7 +68,6 @@
 	* ---------------
 	*/
 	#{$banner-land-top}{
-
 	}
 }
 @media #{$mobile-only} {
@@ -170,12 +207,6 @@
 					}
 				}
 
-				.right-nav-top-bar {
-					float: right;
-					display: block;
-					width: auto;
-				}
-
 				ul.left-top-menu {
 					padding: {
 						right: 0;
@@ -229,6 +260,49 @@
 	* ----------------
 	*/
 	#{$header-land}{
+		// top menu
+		#nav-header {
+			.top-bar-section {
+
+				#nav-menus-grid {
+					@include base-list-grid;
+
+					.left-nav-top-bar {
+						width: 100%;
+						padding: 0;
+					}
+
+					.right-nav-top-bar {
+						float: right;
+						display: block;
+						width: auto;
+						padding: 0;
+					}
+				}
+
+				li:not(.has-form) {
+					> a:not(.button) {
+						height: $topbar-height;
+					}
+				}
+
+				// left items menu
+				ul.left-top-menu {
+					display: block;
+				}
+				// right items menu
+				ul.right-top-menu {
+					@include base-list-grid;
+
+					> li {
+						padding: {
+							left: rem-calc(20);
+							right: rem-calc(20);
+						}
+					}
+				}
+			}
+		}
 	}
 
 	/*

@@ -131,6 +131,7 @@ $footer-land: '#footer-land' !default;
 // 7.1. Default Landing Variables
 // ------------------------------
 $color-header-land: rgba($white, .7) !default;
+$color-before-header-land: rgba($white, .7) !default;
 $background-header-land: $white !default;
 $color-hover-header-land: $white !default;
 $background-hover-header-land: scale-color($background-header-land, $lightness: -10%) !default;
@@ -143,7 +144,7 @@ $background-banner-land: $primary-bg-color !default;
 $color-gradient-banner-land: $background-banner-land !default;
 $fontsize-banner-land: 30px !default;
 $fontstyle-banner-land: normal !default;
-$fontweight-banner-land: $font-weight-lighter !default;
+$fontweight-banner-land: 100 !default;
 $fontfamily-banner-land: $font-family-sanfrancisco !default;
 $color-icon-banner-land: $primary-color !default;
 $imagen-banner-land: '' !default;
