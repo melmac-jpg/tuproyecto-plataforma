@@ -5,11 +5,11 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Redirect, View, Input, Response, Session;
+use Request, Redirect, View, Input, Response, Session, URL;
 
 use TuProyecto;
 
-use App\TerminosCondiciones;
+use App\TerminosCondiciones, App\RegistroSesion;
 
 class HomeController extends Controller {
 
@@ -31,7 +31,8 @@ class HomeController extends Controller {
 	 */
 	public function index()
 	{
-		dd(Session::all());
+		Session::put('url.intended', URL::to('/').'/'.RegistroSesion::getInstitutionHome());
+		// dd(Session::all());
 		return Redirect::route('muro.index');
 	}
 
