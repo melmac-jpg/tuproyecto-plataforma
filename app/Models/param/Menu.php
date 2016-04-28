@@ -41,7 +41,7 @@ class Menu extends Model {
     		$query->where('menu_institucion.codigo_estado', Estado::getState('active'));
     		$query->where('menu_institucion.codigo_institucion', RegistroSesion::getInstitution());
     		$query->where('menu.codigo_tipo_menu', $type);
-            $query->orderby('orden_menu_institucion','asc');
+            $query->orderby('menu_padre','asc')->orderby('orden_menu_institucion','asc');
             return $query->get();      
         });
 	}
