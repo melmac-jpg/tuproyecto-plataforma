@@ -34,11 +34,11 @@
 						{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); /*--}}
 						@foreach ($parents as $parent)
 							<li class="has-dropdown">
-								<a href="#">{{ $parent->nombre_item_menu }}</a>
+								<a href="{{ $parent->ruta_menu_institucion ?: '#' }}">{{ $parent->nombre_item_menu }}</a>
 								<ul class="dropdown right">
 									{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); /*--}}
 									@foreach ($children as $son)
-										<li><a href="{{ $son->ruta_menu_institucion ?: '#' }}" data-section="{{ $parent->seccion_menu_institucion }}">{{ $son->nombre_item_menu }}</a></li>
+										<li><a href="{{ $son->ruta_menu_institucion ?: '#' }}" data-section="{{ $son->seccion_menu_institucion }}">{{ $son->nombre_item_menu }}</a></li>
 									@endforeach
 								</ul>
 							</li>
