@@ -20,6 +20,7 @@ class TipoMenu extends Model {
     	switch ($type) :
 		    case 'landing': return 1;
 		    case 'platform': return 2;
+		    case 'sitemap': return 3;
 			default: return 'Not type identified';
 		endswitch;
     }
