@@ -34,7 +34,7 @@ class Menu extends Model {
 
         return Cache::rememberForever($cache, function() use($type) {
             $query = MenuInstitucion::query();
-            $query->select('menu_institucion.codigo_menu_institucion', 'nombre_item_menu', 'tipo_menu_institucion', 'ruta_menu_institucion', 'par_codigo_menu_institucion as menu_padre');
+            $query->select('menu_institucion.codigo_menu_institucion', 'nombre_item_menu', 'tipo_menu_institucion', 'ruta_menu_institucion', 'seccion_menu_institucion' ,'par_codigo_menu_institucion as menu_padre');
             $query->join('param.menu', 'menu_institucion.codigo_menu', '=', 'menu.codigo_menu');
             $query->leftJoin('param.submenu_institucion', 'menu_institucion.codigo_menu_institucion', '=', 'submenu_institucion.codigo_menu_institucion');
 
