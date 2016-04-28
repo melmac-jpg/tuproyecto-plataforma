@@ -7,6 +7,6 @@ return [
 	'members' => 'Integrantes',
 
 	'programs' => [
-		'apply' => 'Registra tu trabajo'
+		'apply' => 'Postula tu trabajo'
 	]
 ];
