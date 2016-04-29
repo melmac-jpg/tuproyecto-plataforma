@@ -2,12 +2,24 @@
 
 	#institution-register {
 		background-color: $white-smoke;
-		.reg-img {
-			padding-top: rem-calc(8);
+		.reg-video {
+			margin-top: rem-calc(10);
+			// @media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+			// }
+		}
+		@media screen and (max-width: 980px) {
+			.reg-video {
+				margin-top: rem-calc(0);
+			}
 		}
 		.reg-title {
 			color: $terpel-do-color;
 			margin-bottom: rem-calc(20);
+		}
+		@media screen and (max-width: 980px) {
+			.reg-title {
+				margin-top: rem-calc(10);
+			}
 		}
 		.inst-reg-paragraph {
 			em {
