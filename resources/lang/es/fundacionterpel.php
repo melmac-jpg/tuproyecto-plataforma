@@ -4,7 +4,7 @@ return [
     'register' => 'Registra tu institución',
 
 	'myprojects' => 'Mis proyectos',
-	'surveys' => 'Diseña el cambio',
+	'surveys' => 'Metodología',
 	'conversations' => 'Comentarios',
 	'documents' => 'Imágenes y documentos',
 ];

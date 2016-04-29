@@ -35,12 +35,12 @@ class Menu extends Model {
     }
 
 	public static function getOptionsMenu($type) {
-        // $cache = sprintf('_%s_%s_%s', 'options_menu', RegistroSesion::getInstitution(), $type);
-        // if (Cache::has($cache)) {
-        //     return Cache::get($cache);    
-        // }
+        $cache = sprintf('_%s_%s_%s', 'options_menu', RegistroSesion::getInstitution(), $type);
+        if (Cache::has($cache)) {
+            return Cache::get($cache);    
+        }
 
-        // return Cache::rememberForever($cache, function() use($type) {
+        return Cache::rememberForever($cache, function() use($type) {
             $query = MenuInstitucion::query();
             $query->select('menu_institucion.codigo_menu_institucion', 'nombre_item_menu', 'tipo_menu_institucion', 'ruta_menu_institucion', 'seccion_menu_institucion', 'tipo_enlace_menu_institucion' ,'par_codigo_menu_institucion as menu_padre');
             $query->join('param.menu', 'menu_institucion.codigo_menu', '=', 'menu.codigo_menu');
@@ -51,7 +51,7 @@ class Menu extends Model {
     		$query->where('menu.codigo_tipo_menu', $type);
             $query->orderby('menu_padre','asc')->orderby('orden_menu_institucion','asc');
             return $query->get();      
-        // });
+        });
 	}
 
     public static function getParents($type) {
