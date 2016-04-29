@@ -129,7 +129,8 @@ window._tp = {
         'url_simple': 10,
         'image': 11,
         'image_multiple': 12,
-        'attachment': 13
+        'attachment': 13,
+        'date': 14
     },
 
     getInstitution: {
