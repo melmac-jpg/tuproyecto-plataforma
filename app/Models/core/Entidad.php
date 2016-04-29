@@ -198,7 +198,7 @@ class Entidad extends BaseModel {
 	public static function getEntityUrl($entity)
 	{
 		$query = Entidad::query();
-		$query->select('entidad.*', 'nombre_ciudad', 'nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'nombre_categoria_proyecto', 'usuario.nombre_usuario', 'usuario.imagen_usuario','biografia_usuario','facebook_usuario','twitter_usuario','linkedin_usuario', 'pagina_web_usuario', 'identificacion_usuario','dato_entidad.codigo_etapa_proyecto','dato_entidad.codigo_categoria_proyecto','dato_entidad.codigo_privacidad_contenido','descripcion_entidad','usuario.codigo_ciudad','nombre_ciudad','nombre_clase_emprendimiento','entidad.codigo_clase_emprendimiento');
+		$query->select('entidad.*', 'nombre_ciudad', 'nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'nombre_categoria_proyecto', 'usuario.nombre_usuario', 'usuario.imagen_usuario','biografia_usuario','facebook_usuario','twitter_usuario','linkedin_usuario', 'pagina_web_usuario', 'identificacion_usuario','dato_entidad.codigo_etapa_proyecto','dato_entidad.codigo_categoria_proyecto','dato_entidad.codigo_privacidad_contenido','descripcion_entidad','usuario.codigo_ciudad','nombre_ciudad','nombre_clase_emprendimiento','entidad.codigo_clase_emprendimiento', 'cargo_entidad');
 
 		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
 		// City / Country
@@ -250,6 +250,8 @@ class Entidad extends BaseModel {
 		$object->nombre_privacidad_contenido = $entity->nombre_privacidad_contenido;
 		$object->icono_privacidad_contenido = $entity->icono_privacidad_contenido;
 		$object->nombre_categoria_proyecto = $entity->nombre_categoria_proyecto;
+		$object->cargo_entidad = $entity->cargo_entidad;
+
 
 		// Get data ClassEntrepreneurship
 		$entityclass = $entity->claseEmprendimiento;
