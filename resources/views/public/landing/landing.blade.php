@@ -169,7 +169,7 @@
 									<li>{{ $parent->nombre_item_menu }}</li>
 									{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('sitemap'), $parent->codigo_menu_institucion); /*--}}
 									@foreach ($children as $son)
-										<li><a href="{{ $son->ruta_menu_institucion ? url($parent->ruta_menu_institucion) : '#' }}">{{ $son->nombre_item_menu }}</a></li>
+										<li><a href="{{ $son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '#' }}">{{ $son->nombre_item_menu }}</a></li>
 									@endforeach
 								</ul>
 							</div>
