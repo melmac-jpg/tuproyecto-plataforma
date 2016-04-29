@@ -12,10 +12,12 @@
 <!-- registro -->
 <section id="institution-register" class="block-vpadding-both">
 	<div class="row">
-		<div class="mobile-12 tablet-6 medium-4 columns">
-			<iframe width="380" height="220" src="https://www.youtube.com/embed/VsjUj97Zz7I?rel=0&showinfo=0&amp;controls=0" frameborder="0" allowfullscreen></iframe>
+		<div class="mobile-12 tablet-12 medium-4 columns">
+			<div class="flex-video widescreen vimeo reg-video">
+				<iframe width="380" height="220" src="https://www.youtube.com/embed/VsjUj97Zz7I?rel=0&showinfo=0&amp;controls=0" frameborder="0" allowfullscreen></iframe>
+			</div>
 		</div>
-		<div class="mobile-12 tablet-6 medium-8 columns">
+		<div class="mobile-12 tablet-12 medium-8 columns">
 			<h3 class="title-medium reg-title">Reto Diseña el Cambio 2016</h3>
 			<p class="text-paragraph-normal inst-reg-paragraph">Para participar en el reto anual, cada IE debe inscribir en la plataforma virtual 1 proyecto realizado por estudiantes de 5o a 11o grados (de uno o varios grados), con el acompañamiento de los maestros, en el cual desarrollen sus ideas para cambiar alguna circunstancia o problemática de su comunidad, siguiendo la metodología de los 4 pasos: <em class="feel">Siente</em>, <em class="imagine">Imagina</em>, <em class="do">Haz </em>y <em class="share">Comparte</em>.</p>
 			<p class="text-paragraph-normal"><a href="calendario"><em class="challenge-register-date"><b>Calendario 2016:</b> apertura  29 de abril – cierre 23 de septiembre.</em></a><br><em class="challenge-register-note">Durante este tiempo las IE deben registrar el desarrollo y resultados de cada paso del proyecto en esta plataforma virtual.</em></p>
@@ -73,21 +75,27 @@
 			<ul class="mobile-block-grid-1 tablet-block-grid-3 medium-block-grid-3">
 				<li>
 					<div class="text-left">
-						<iframe width="380" height="220" src="https://www.youtube.com/embed/wDLFI1ZjUrw?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+						<div class="flex-video widescreen vimeo">
+							<iframe width="380" height="220" src="https://www.youtube.com/embed/wDLFI1ZjUrw?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+						</div>
 						<h4 class="entrepreneurship-1-title title-small">2013 - Cuando la palabra vive.</h4>
 						<p class="text-paragraph-medium">Los niños de la IE Bilingüe Inga Mocoa identificaron que su comunidad estaba perdiendo su identidad cultural y desarrollaron un nuevo modelo pedagógico propio de la cultura Inga para recuperarla, trabajando con el apoyo de los ancianos, las Mamas y Taitas.</p>
 					</div>
 				</li>
 				<li>
 					<div class="text-left">
-						<iframe width="380" height="220" src="https://www.youtube.com/embed/Lc94nYDZ4CA?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+						<div class="flex-video widescreen vimeo">
+							<iframe width="380" height="220" src="https://www.youtube.com/embed/Lc94nYDZ4CA?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+						</div>
 						<h4 class="entrepreneurship-2-title title-small">2014 - Cigabiónica.</h4>
 						<p class="text-paragraph-medium">Los niños de la IE Hojas Anchas diseñaron y fabricaron un avión con materiales reciclados para reforestar las zonas montañosas cercanas, afectadas por la minería de oro a cielo abierto, logrando recuperar en 4 meses parte del paisaje cultural cafetero.</p>
 					</div>
 				</li>
 				<li>
 					<div class="text-left">
-						<iframe width="380" height="220" src="https://www.youtube.com/embed/p5Vy2qwg504?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+						<div class="flex-video widescreen vimeo">
+							<iframe width="380" height="220" src="https://www.youtube.com/embed/p5Vy2qwg504?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+						</div>
 						<h4 class="entrepreneurship-3-title title-small">2015 - Utilización de residuos de la industria cafetera.</h4>
 						<p class="text-paragraph-medium">Los niños de la IE El Naranjal crearon leños ecológicos no contaminantes, con el fin de disminuir el impacto negativo de los residuos del procesamiento del café en el medio ambiente y además reemplazar la madera y el carbón para la combustión.</p>
 					</div>

@@ -151,7 +151,7 @@
 				@endforeach
 			@endif
 
-			{{-- @include('public.landing.institutions.terpel') --}}
+			@include('public.landing.institutions.terpel')
 
 		</div>
 
