@@ -166,7 +166,7 @@
 						@foreach ($parents as $parent)
 							<div class="mobile-12 tablet-6 medium-3 columns">
 								<ul>
-									<li><a href="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($parent->ruta_menu_institucion ? url($parent->ruta_menu_institucion) : '#') : $parent->ruta_menu_institucion }}" target="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $parent->seccion_menu_institucion }}">{{ $parent->nombre_item_menu }}</a></li>
+									<li>{{ $parent->nombre_item_menu }}</li>
 									{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('sitemap'), $parent->codigo_menu_institucion); /*--}}
 									@foreach ($children as $son)
 										<li><a href="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '#') : $son->ruta_menu_institucion }}" target="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $son->seccion_menu_institucion }}">{{ $son->nombre_item_menu }}</a></li>
