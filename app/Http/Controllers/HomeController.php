@@ -44,11 +44,7 @@ class HomeController extends Controller {
 		// }
 		// App::abort(404);
 
-		// Session::put('url.intended', URL::to('/').'/'.RegistroSesion::getInstitutionHome());
-		// dd(Session::all());
 		return Redirect::route('muro.index');
-
-		// dd('Hola mundo /');
 	}
 
 	public function breadcrumb()
