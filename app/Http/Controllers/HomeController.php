@@ -31,24 +31,20 @@ class HomeController extends Controller {
 	 */
 	public function index()
 	{
-		// $institution = Institucion::find(RegistroSesion::getInstitution());
-		// if($institution instanceof Institucion) {
-		// 	// Compile style institution
-		// 	Institucion::compileStyleLanding($institution);
+		$institution = Institucion::find(RegistroSesion::getInstitution());
+		if($institution instanceof Institucion) {
+			// Compile style institution
+			Institucion::compileStyleLanding($institution);
 
-	 //   		// Data prepare
-	 //   		RegistroSesion::dataPrepare($institution);
+	   		// Data prepare
+	   		RegistroSesion::dataPrepare($institution);
 
-		// 	$data = Institucion::getLandingData($institution);
-		// 	return View::make('public.landing.landing', $data);
-		// }
-		// App::abort(404);
+			$data = Institucion::getLandingData($institution);
+			return View::make('public.landing.landing', $data);
+		}
+		App::abort(404);
 
-		// Session::put('url.intended', URL::to('/').'/'.RegistroSesion::getInstitutionHome());
-		// dd(Session::all());
-		return Redirect::route('muro.index');
-
-		// dd('Hola mundo /');
+		// return Redirect::route('muro.index');
 	}
 
 	public function breadcrumb()

@@ -67,7 +67,7 @@ class AuthController extends Controller {
 					if( !in_array($userInstitution->codigo_estado, [Estado::getState('locked'), Estado::getState('inactive')]) ) {
 
 						if(Auth::attempt($userdata)) {
-				   		    return Redirect::intended('home');
+				   		    return Redirect::intended(RegistroSesion::getInstitutionHome());
 				       	}
 		       			return Redirect::to('login')->with($data)->withInput();
 					}
