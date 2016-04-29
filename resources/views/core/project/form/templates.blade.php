@@ -419,7 +419,7 @@
 									<span class="label-codigo-documento qq-hide">tipo de documento</span>
 								</div>
 								<div class="small-6 columns">
-									{!! Form::select('codigo_privacidad_contenido', ( ['' => ''] + App\PrivacidadContenido::getPrivaciesContent() ), App\PrivacidadContenido::getPrivacy('private'), ['class' => 'chosen-select-nosearch',
+									{!! Form::select('codigo_privacidad_contenido', ( ['' => ''] + App\PrivacidadContenido::getPrivaciesContent() ), App\PrivacidadContenido::getPrivacy('public'), ['class' => 'chosen-select-nosearch',
 											'id' => 'codigo_privacidad_contenido',
 											'data-placeholder' => 'Seleccione privacidad',
 											'required' => 'required'
