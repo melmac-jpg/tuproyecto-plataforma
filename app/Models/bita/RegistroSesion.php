@@ -98,6 +98,10 @@ class RegistroSesion extends Model {
 		return Session::get( '_inst_img', Cookie::get('_inst_img') );
 	}
 
+	public static function getInstitutionHome() {
+		return Session::get( '_inst_home', 'muro' );
+	}
+
 	public static function getPrivacy() {
 		return Session::get( '_inst_privacy', Cookie::get('_inst_privacy') );
 	}
@@ -133,10 +137,6 @@ class RegistroSesion extends Model {
     public static function getLoginSocial() {
     	return session('_login_social', true);
     }
-
-    public static function getInstitutionHome() {
-		return Session::get( '_inst_home', 'muro');
-	}
 
     public static function institution() {
     	return Institucion::findOrFail(RegistroSesion::getInstitution());
