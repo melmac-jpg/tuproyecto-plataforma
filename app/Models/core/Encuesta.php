@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Collection;
 
 use TuProyecto;
 
@@ -189,7 +190,7 @@ class Encuesta extends Model {
 						
 						// Answers
 						$item->respuesta = [];
-						if(Auth::check()) {
+						if($arAnswers instanceof Collection) {
 							switch ($question->tipo_pregunta_encuesta) {
 								case PreguntaEncuesta::getType('open'):
 									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
