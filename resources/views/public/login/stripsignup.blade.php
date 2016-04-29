@@ -6,7 +6,7 @@
 					<a href="#" data-reveal-id="modal-login" class="button expand xsmall white btn-lowerc btn-shadow radius bold-text">Inicia sesión</a>
 				</li>
 				<li>
-					<a href="{{ URL::route('register') }}" class="button expand xsmall sky-blue btn-lowerc btn-shadow radius bold-btn">Regístrate</a>
+					<a href="{{ URL::route('register') }}" class="button expand xsmall sky-blue btn-lowerc btn-shadow radius bold-btn">{{ transtp('register') }}</a>
 				</li>
 			</ul>
 		</div>
