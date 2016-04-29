@@ -63,7 +63,7 @@
 										{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('landing')); /*--}}
 										<ul class="right right-top-menu inline-list-grid">
 											@foreach ($parents as $parent)
-												<li><a href="{{ $parent->ruta_menu_institucion ? url($parent->ruta_menu_institucion) : '#' }}" data-section="{{ $parent->seccion_menu_institucion }}">{{ $parent->nombre_item_menu }}</a></li>
+												<li><a href="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($parent->ruta_menu_institucion ? url($parent->ruta_menu_institucion) : '#') : $parent->ruta_menu_institucion }}" target="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $parent->seccion_menu_institucion }}">{{ $parent->nombre_item_menu }}</a></li>
 											@endforeach
 										</ul>
 									</li>
