@@ -165,9 +165,9 @@
 													{{-- Render info summary--}}
 												</div>
 
-												<!--<div id="project-location-container" class="editable-item">
+												<div id="project-location-container" class="editable-item">
 													{{-- Render info location --}}
-												</div>-->
+												</div>
 
 												<div id="project-tag-container" class="editable-item">
 													{{-- Render info tags --}}
@@ -241,22 +241,24 @@
 										{{-- Render info video --}}
 									</div>
 								</div>
-								<div id="project-share-container" class="panel <%- owner ? 'editable' : '' %>">
-									<ul class="list-share-project list-separator">
-										<li class="clearfix">
-											@include('public.guidevideo',
-												array(
-												'urlvideo' => 'https://www.youtube.com/watch?v=BlXP9CKRjgI',
-												'playerid' => 'playerwall',
-												'title' => 'Cómo subir un video en youtube'
-											)) 
-											<a href="#" class="small sky-blue radius btn-bold btn-shadow btn-lowerc" data-reveal-id="videoModal">
-												   <i class="mdi mdi-youtube-play"></i>
-													Cómo subir un video en youtube
-											</a>
-										</li>
-									</ul>
-								</div>
+								<% if(owner){ %>
+									<div id="project-share-container" class="panel <%- owner ? 'editable' : '' %>">
+										<ul class="list-share-project list-separator">
+											<li class="clearfix">
+												@include('public.guidevideo',
+													array(
+													'urlvideo' => 'https://www.youtube.com/watch?v=BlXP9CKRjgI',
+													'playerid' => 'playerwall',
+													'title' => 'Cómo subir un video en youtube'
+												)) 
+												<a href="#" class="small sky-blue radius btn-bold btn-shadow btn-lowerc" data-reveal-id="videoModal">
+													   <i class="mdi mdi-youtube-play"></i>
+														Cómo subir un video en youtube
+												</a>
+											</li>
+										</ul>
+									</div>
+								<% } %>	
 							</div>
 						</aside>
 					</div>
