@@ -67,7 +67,7 @@ class AuthController extends Controller {
 					if( !in_array($userInstitution->codigo_estado, [Estado::getState('locked'), Estado::getState('inactive')]) ) {
 
 						if(Auth::attempt($userdata)) {
-				   		    return Redirect::intended(RegistroSesion::getInstitutionHome());
+				   		    return Redirect::intended('home');
 				       	}
 		       			return Redirect::to('login')->with($data)->withInput();
 					}
@@ -129,7 +129,7 @@ class AuthController extends Controller {
 		        
 		        	$user = $this->socialAuth($data);
 		        	if(isset($user['success']) && $user['success'] == true) {
-		   		    	return redirect()->intended(RegistroSesion::getInstitutionHome());
+		   		    	return redirect()->intended('home');
 	        		}
 	        		Log::error($user);
 	   		    	return redirect()->route('login')->with(['login_error' => $user['errors']]);
