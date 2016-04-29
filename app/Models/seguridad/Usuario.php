@@ -366,6 +366,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$object->codigo_usuario_institucion = $user->codigo_usuario_institucion;
 		$object->rol_usuario_institucion = $user->rol_usuario_institucion;
 		$object->codigo_concepto_institucion = $user->codigo_concepto_institucion;
+		$object->cargo_entidad = $user->cargo_entidad;
 
 
 		$object->twitter_usuario = $user->twitter_usuario;
