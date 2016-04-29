@@ -13,7 +13,7 @@
 <section id="institution-register" class="block-vpadding-both">
 	<div class="row">
 		<div class="mobile-12 tablet-6 medium-4 columns">
-			<iframe width="380" height="220" src="https://www.youtube.com/embed/VsjUj97Zz7I?rel=0&showinfo=0" frameborder="0" allowfullscreen></iframe>
+			<iframe width="380" height="220" src="https://www.youtube.com/embed/VsjUj97Zz7I?rel=0&showinfo=0&amp;controls=0" frameborder="0" allowfullscreen></iframe>
 		</div>
 		<div class="mobile-12 tablet-6 medium-8 columns">
 			<h3 class="title-medium reg-title">Reto Diseña el Cambio 2016</h3>
@@ -73,23 +73,23 @@
 			<ul class="mobile-block-grid-1 tablet-block-grid-3 medium-block-grid-3">
 				<li>
 					<div class="text-left">
-						<img src="http://placehold.it/380x220/ffffff">
-						<h4 class="entrepreneurship-1-title title-small">Maecenas placerat neque nibh.</h4>
-						<p class="text-paragraph-medium">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus id lorem odio. Nunc dapibus mauris nec nisi sagittis, in facilisis mauris porta. Donec ultrices blandit mollis.</p>
+						<iframe width="380" height="220" src="https://www.youtube.com/embed/wDLFI1ZjUrw?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+						<h4 class="entrepreneurship-1-title title-small">2013 - Cuando la palabra vive.</h4>
+						<p class="text-paragraph-medium">Los niños de la IE Bilingüe Inga Mocoa identificaron que su comunidad estaba perdiendo su identidad cultural y desarrollaron un nuevo modelo pedagógico propio de la cultura Inga para recuperarla, trabajando con el apoyo de los ancianos, las Mamas y Taitas.</p>
 					</div>
 				</li>
 				<li>
 					<div class="text-left">
-						<img src="http://placehold.it/380x220/ffffff">
-						<h4 class="entrepreneurship-2-title title-small">Sed sed ligula posuere, pulvinar.</h4>
-						<p class="text-paragraph-medium">Integer tristique enim quam, at euismod velit dignissim et. Praesent semper justo enim, sit amet blandit mi interdum a. Integer condimentum quis urna eu molestie</p>
+						<iframe width="380" height="220" src="https://www.youtube.com/embed/Lc94nYDZ4CA?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+						<h4 class="entrepreneurship-2-title title-small">2014 - Cigabiónica.</h4>
+						<p class="text-paragraph-medium">Los niños de la IE Hojas Anchas diseñaron y fabricaron un avión con materiales reciclados para reforestar las zonas montañosas cercanas, afectadas por la minería de oro a cielo abierto, logrando recuperar en 4 meses parte del paisaje cultural cafetero.</p>
 					</div>
 				</li>
 				<li>
 					<div class="text-left">
-						<img src="http://placehold.it/380x220/ffffff">
-						<h4 class="entrepreneurship-3-title title-small">Proin vehicula mi in augue aliquam.</h4>
-						<p class="text-paragraph-medium">Aenean ut diam vestibulum, dapibus augue tempus, molestie erat. Morbi ac convallis est, eu sollicitudin nisl. Fusce ipsum lectus, bibendum eget cursus at, viverra sed nulla. Aliquam bibendum tortor tincidunt, mattis lacus id, ultricies nisi.</p>
+						<iframe width="380" height="220" src="https://www.youtube.com/embed/p5Vy2qwg504?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+						<h4 class="entrepreneurship-3-title title-small">2015 - Utilización de residuos de la industria cafetera.</h4>
+						<p class="text-paragraph-medium">Los niños de la IE El Naranjal crearon leños ecológicos no contaminantes, con el fin de disminuir el impacto negativo de los residuos del procesamiento del café en el medio ambiente y además reemplazar la madera y el carbón para la combustión.</p>
 					</div>
 				</li>
 			</ul>
