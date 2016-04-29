@@ -63,7 +63,7 @@
 										{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('landing')); /*--}}
 										<ul class="right right-top-menu inline-list-grid">
 											@foreach ($parents as $parent)
-												<li><a href="{{ $parent->ruta_menu_institucion ?: '#' }}" data-section="{{ $parent->seccion_menu_institucion }}">{{ $parent->nombre_item_menu }}</a></li>
+												<li><a href="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($parent->ruta_menu_institucion ? url($parent->ruta_menu_institucion) : '#') : $parent->ruta_menu_institucion }}" target="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $parent->seccion_menu_institucion }}">{{ $parent->nombre_item_menu }}</a></li>
 											@endforeach
 										</ul>
 									</li>
@@ -151,7 +151,7 @@
 				@endforeach
 			@endif
 
-			{{-- @include('public.landing.institutions.ecopetrol') --}}
+			{{-- @include('public.landing.institutions.terpel') --}}
 
 		</div>
 
@@ -169,7 +169,7 @@
 									<li>{{ $parent->nombre_item_menu }}</li>
 									{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('sitemap'), $parent->codigo_menu_institucion); /*--}}
 									@foreach ($children as $son)
-										<li><a href="{{ $son->ruta_menu_institucion ?: '#' }}">{{ $son->nombre_item_menu }}</a></li>
+										<li><a href="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '#') : $son->ruta_menu_institucion }}" target="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $son->seccion_menu_institucion }}">{{ $son->nombre_item_menu }}</a></li>
 									@endforeach
 								</ul>
 							</div>
