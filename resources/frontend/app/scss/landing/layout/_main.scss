@@ -36,3 +36,14 @@
 	@extend %login-main !optional;
 	@extend %login-form !optional;
 }
+
+/**
+* =====================================
+* modal player video
+* =====================================
+*/
+#modal-video-landing {
+	#container-video-land {
+		top: rem-calc(30);
+	}
+}

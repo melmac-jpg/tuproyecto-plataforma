@@ -9,8 +9,8 @@
 	background: $gray-rain;
 	width: 100%;
 	height: auto;
-	margin-top: -#{$topbar-height};
 	padding-bottom: rem-calc(20);
+	// margin-top: -#{$topbar-height};
 
 	// banner background image
 	.content-image-banner {
@@ -19,14 +19,20 @@
 		left: 0px;
 		margin: 0px;
 		width: 100%;
-		height: rem-calc(550);
+		height: rem-calc(540);
 		overflow: hidden;
-		background-color: transparent;
+		background: transparent url($imagen-banner-land) 50% 30%/cover no-repeat;
+		image-rendering: -moz-crisp-edges;         /* Firefox */
+    image-rendering:   -o-crisp-edges;         /* Opera */
+    image-rendering: -webkit-optimize-contrast;/* Webkit (non-standard naming) */
+    image-rendering: crisp-edges;
+    -ms-interpolation-mode: nearest-neighbor;  /* IE (non-standard property) */
 
 		img {
 			width: 100%;
 			height: auto;
-    	min-height: 100%;
+			min-height: auto;
+			min-width: 100%;
 		}
 	}
 
@@ -36,7 +42,7 @@
 		width: 100%;
 		z-index: 2;
 		margin: {
-			top: rem-calc(-80);
+			top: rem-calc(-70);
 		}
 		color: $color-banner-land;
 
@@ -52,6 +58,11 @@
 					style: $fontstyle-banner-land;
 				}
 				color: $body-font-color;
+
+				p {
+					font: inherit;
+					color: inherit;
+				}
 			}
 		}
 	}
@@ -59,18 +70,18 @@
 	// icon play video
 	.play-video-land {
 		position: absolute;
-		top: 40%;
+		top: 35%;
 		left: 50%;
 		margin:{
-			top: rem-calc(-24);
-			left: rem-calc(-24);
+			top: rem-calc(-30);
+			left: rem-calc(-30);
 		}
 		z-index: 3;
 		color: $color-icon-banner-land;
 		text-align: center;
 
 		> span {
-			display: inline-block;
+			display: block;
 			width: 100%;
 			font: {
 				size: rem-calc(16);
@@ -79,7 +90,7 @@
 		}
 
 		.icon-play-land {
-			font-size: rem-calc(60);
+			font-size: rem-calc(64);
 			color: $color-icon-banner-land;
 		}
 	}

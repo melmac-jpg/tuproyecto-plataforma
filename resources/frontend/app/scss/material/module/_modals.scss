@@ -120,7 +120,7 @@
 }
 // Styles for forms reveal modal
 //----------------------
-.#{$reveal-modal-class}-form{
+.#{$reveal-modal-class}-form {
 
 	@include reveal-modal-base;
 	@include reveal-modal-style(

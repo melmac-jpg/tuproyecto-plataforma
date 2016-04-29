@@ -32,6 +32,8 @@ var app = app || {};
             this.autoOpenModal();
             this.configScrollbar();
             this.configSticky();
+            this.initModalVideo();
+            // this.initVideoPlayer();
             // this.startParallaxScroll();
         },
 
@@ -297,6 +299,7 @@ var app = app || {};
             var config = {
                 '.sticky-top-menu': {
                     wrapperClassName: 'sticky-wrapper-topmenu',
+                    getWidthFrom: $('#header-land'),
                     topSpacing: 0,
                 }
             }
@@ -304,19 +307,20 @@ var app = app || {};
             for (var selector in config){
                 $(selector).each(function(index, el) {
                     var $el = $(el),
+                        defaults = {},
                         settings = {};
 
                     // set limit scroll
                     if( $el.is('[data-limitscroll]') ){
-                        settings['bottomSpacing'] = $el.data('limitscroll');
+                        defaults['bottomSpacing'] = $el.data('limitscroll');
                     }
 
-                    // default parent
+                    // defaults parent
                     if( !config[selector]['getWidthFrom'] || config[selector]['getWidthFrom'].length <= 0 ){
-                        settings['getWidthFrom'] = $el.parent();
+                        defaults['getWidthFrom'] = $el.parent();
                     }
 
-                    settings = $.extend({}, config[selector], settings);
+                    settings = $.extend({}, config[selector], defaults);
 
                     if( !$el.parent('[class*="sticky-wrapper"]').length ){
                         $el.sticky( settings );
@@ -334,6 +338,55 @@ var app = app || {};
                     }
                 });
             }
+        },
+
+        /**
+        * init event handlers for modal video
+        */
+        initModalVideo: function () {
+            var _this = this;
+
+            $(document).on('opened.fndtn.reveal', '[data-reveal]#modal-video-landing', function (event) {
+
+                if(event.namespace != 'fndtn.reveal') return;
+
+                var $modal = $(this);
+                _this.initVideoPlayer();
+
+                if( $modal.hasClass('full') ){
+                    $('body').css('overflow', 'hidden');
+                }
+            });
+
+            $(document).on('close.fndtn.reveal', '[data-reveal]#modal-video-landing', function (event) {
+
+                if(event.namespace != 'fndtn.reveal') return;
+
+                var $modal = $(this);
+
+                _this.playerVideoLand.pause();
+                _this.playerVideoLand.remove();
+
+                $('body').css('overflow', 'auto');
+            });
+        },
+
+        /**
+        * init video player
+        */
+        initVideoPlayer: function () {
+
+            this.playerVideoLand = new MediaElementPlayer('#player-video-landing', {
+                pluginPath: window.Misc.urlFull('js/vendor/'),
+                plugins: ['flash','silverlight','youtube','vimeo'],
+                enablePluginDebug: true,
+                alwaysShowControls: true,
+                videoVolume: 'horizontal',
+                features: ['playpause','volume','current','duration','progress','fullscreen'],
+                success: function (media, element) {
+                    media.play();
+                }
+            });
         },
 
         /**

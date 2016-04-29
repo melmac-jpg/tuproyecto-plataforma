@@ -1,0 +1,152 @@
+<?php
+
+namespace Custom;
+
+use TuProyecto;
+
+use Auth, Log, DB, URL;
+
+use App\Usuario, App\Encuesta, App\UsuarioInstitucion, App\RegistroSesion, App\UsuarioEncuesta, App\RespuestaEncuesta, App\Entidad, App\Estado, App\Rol, App\ClaseEmprendimiento, App\DatoEntidad, App\PrivacidadContenido, App\OpcionPreguntaEncuesta, App\Tag, App\PreguntaEncuesta;
+
+class Ecopetrol
+{
+	public static $national = 32;
+
+	public static $regional = 33;
+
+	public static $innovation = 34;
+
+   	/**
+	 * Custom actions create project ecopetrol.
+	 * 
+ 	 * @var Array request $request 
+ 	 * @var Encuesta $survey data 
+	 */
+	public static function project(Encuesta $survey, $request) 
+	{
+		// Recuperar codigo de usuario (Proyecto)
+		$user = self::entity($survey);
+
+		// Prepare data entity
+		$data = [];
+		$data['imagen_usuario'] = config('tuproyecto.no_image');
+
+		if($survey->codigo_encuesta == Ecopetrol::$national){
+			$data['nombre_usuario'] =  isset($request['pregunta_662']) ? $request['pregunta_662'] :'';
+			$data['biografia_usuario'] =  isset($request['pregunta_663']) ? $request['pregunta_663'] :'';
+		
+		}elseif($survey->codigo_encuesta == Ecopetrol::$regional){
+			$data['nombre_usuario'] =  isset($request['pregunta_692']) ? $request['pregunta_692'] :'';
+			$data['biografia_usuario'] =  isset($request['pregunta_694']) ? $request['pregunta_694'] :'';
+
+		}elseif($survey->codigo_encuesta == Ecopetrol::$innovation){
+			$data['nombre_usuario'] =  isset($request['pregunta_729']) ? $request['pregunta_729'] :'';
+			$data['biografia_usuario'] =  isset($request['pregunta_736']) ? $request['pregunta_736'] :'';
+		}
+		
+		if(!$user instanceof Usuario) {
+			// Create entity
+	   		// Validate unique url
+			$seo_url = TuProyecto::seoUrl($data['nombre_usuario']);
+			$objEntity = Entidad::getEntityUrl($seo_url);
+			if($objEntity instanceof Entidad) {
+				$project_url = URL::route('proyecto.proyecto', ['project' => $objEntity->url_entidad]);
+				return trans('project.error.title', ['url' => $project_url]);
+			}
+			// Create entity
+			$entity = new Entidad;
+			if ($entity->isValid($data)) {
+				
+				DB::beginTransaction();
+				try {
+					// User
+	        		$user = new Usuario;
+	        		$user->nombre_usuario = $data['nombre_usuario'];
+	        		$user->biografia_usuario = $data['biografia_usuario'];
+	        		$user->codigo_estado = Estado::getState('active');
+	        		$user->tipo_usuario = Usuario::typeUser('entity');
+	        		$user->imagen_usuario = $data['imagen_usuario'];
+	        		$user->nickname_usuario = strtolower(substr(uniqid(), 0, 15));
+	        		$user->save();
+
+	        		// User Institution
+		   			$userInstitution = new UsuarioInstitucion;
+		            $userInstitution->codigo_usuario = $user->codigo_usuario;
+		            $userInstitution->codigo_institucion = RegistroSesion::getInstitution();
+					$userInstitution->codigo_estado = Estado::getState('active');
+					$userInstitution->fecha_registro_usuario = date('Y-m-d');
+		   			$userInstitution->hora_registro_usuario = date('H:i:s');
+					$userInstitution->codigo_rol = Rol::getRole('user');
+		   			$userInstitution->save();
+
+		   			// Entity
+		   			$entity->codigo_usuario = $user->codigo_usuario;
+		   			$entity->seg_codigo_usuario = Auth::user()->codigo_usuario;
+		   			$entity->codigo_clase_emprendimiento = ClaseEmprendimiento::getClass('entrepreneurship');
+		   			$entity->url_entidad = $seo_url;
+		   			$entity->save();
+			   		
+		   			// Data Entity
+		   			$dataEntity = new DatoEntidad;
+		            $dataEntity->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
+		            if($survey->codigo_encuesta == Ecopetrol::$innovation){
+						$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('private');	
+		            }else{
+						$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('public');	
+		            }
+					$dataEntity->codigo_estado = Estado::getState('active');
+					$dataEntity->save();
+
+	   				DB::commit();
+	   				return $user;
+
+			   	}catch(\Exception $e){
+				    DB::rollback();
+					Log::error($e->getMessage());
+					return trans('app.exception');
+				}
+			}
+			return $entity->errors;
+		}else{
+			DB::beginTransaction();
+			try {
+			
+				// Update entity
+	    		$user->nombre_usuario = $data['nombre_usuario'];
+	    		$user->biografia_usuario = $data['biografia_usuario'];
+	    		$user->save();
+
+	    		DB::commit();
+				return $user;
+			}catch(\Exception $e){
+			    DB::rollback();
+				Log::error($e->getMessage());
+				return trans('app.exception');
+			}
+		}
+	}
+
+	/**
+	 * Get project user terpel.
+	 * 
+ 	 * @var Array request $request 
+ 	 * @var Encuesta $survey data 
+	 */
+	public static function entity(Encuesta $survey) 
+	{
+		$query = Usuario::query();
+		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->join('core.usuario_institucion', function($join) {
+       		$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+		
+		$query->join('core.usuario_encuesta', function($join) use($survey) {
+       		$join->on('usuario.codigo_usuario', '=', 'usuario_encuesta.codigo_usuario')
+				->where('codigo_encuesta', '=', $survey->codigo_encuesta);
+      	});
+
+		return $query->first();
+	}	
+}

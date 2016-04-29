@@ -75,20 +75,33 @@ a{
 	* ----------------
 	*/
 	#header-land{
-		.icon-bars-menu {
-			a{
-				color: $color-barsmenu-land;
-			}
-		}
 
-		.top-bar-section{
-			li:not(.has-form){
-				a:not(.color-register-land){
-					font: {
-						weight: #{$fontweight-header-land};
-					}
-					&:hover{
-						color: #{$color-hover-header-land};
+		// styles for top menu
+		#nav-header {
+
+			&.expanded { background-color: $background-header-land; }
+
+			.icon-bars-menu {
+				a{
+					color: $color-barsmenu-land;
+				}
+			}
+
+			.top-bar-section {
+				li:not(.has-form) {
+					> a {
+
+						&:not(.button):not(.inst-logo):not(.color-register-land), &.color-like-links {
+							font: {
+								weight: #{$fontweight-header-land};
+							}
+							color: $color-before-header-land;
+
+							&:hover {
+								color: scale-color($color-before-header-land, $lightness: -15%);
+								border-bottom-color: scale-color($color-before-header-land, $lightness: -15%);
+							}
+						}
 					}
 				}
 			}
@@ -104,7 +117,9 @@ a{
 					.top-bar-section {
 						ul li:not(.has-form) {
 							> a {
-								color: #{$color-header-land};
+								&:not(.button):not(.inst-logo), &.color-like-links {
+									color: #{$color-header-land};
+								}
 
 								&:hover:not(.button):not(.inst-logo),
 								&.active:not(.button):not(.inst-logo) {
@@ -127,6 +142,12 @@ a{
 	*/
 	#banner-land-top{
 
+		// banner background image
+		.content-image-banner {
+			background-image: url($imagen-banner-land);
+		}
+
+		// banner central content
 		.content-banner {
 			color: #{$color-banner-land};
 
@@ -136,8 +157,13 @@ a{
 					font: {
 						family: $fontfamily-banner-land;
 						weight: $fontweight-banner-land;
-						size: rem-calc($fontsize-banner-land);
+						size: $fontsize-banner-land;
 						style: $fontstyle-banner-land;
+					}
+
+					p {
+						font: inherit;
+						color: inherit;
 					}
 				}
 			}

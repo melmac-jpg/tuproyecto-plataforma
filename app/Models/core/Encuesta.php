@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, URL, Input;
 
-use Custom\Terpel;
+use Custom\Terpel, Custom\Ecopetrol;
 
 use App\Models, App\Entidad;
 
@@ -265,8 +265,7 @@ class Encuesta extends Model {
 		}
 
 		// Set complete user survey
-		$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)
-			->where('usuario_encuesta.codigo_usuario', '=', $user->codigo_usuario)->first();
+		$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)->where('usuario_encuesta.codigo_usuario', '=', $user->codigo_usuario)->first();
 		if($userSurvey instanceof UsuarioEncuesta) {
 			UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
 		}else{
@@ -281,11 +280,11 @@ class Encuesta extends Model {
 
 		// After actions
 		if(in_array($this->codigo_encuesta, [Terpel::$register])) {
+			// Register terpel
 			Auth::loginUsingId($user->codigo_usuario);
 		
 		}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
 			// Terpel siente, imagina, haz, comparte
-
 			// Check middleware requirements
 			if($step instanceof PasoIngresoInstitucion)
 			{
@@ -304,6 +303,22 @@ class Encuesta extends Model {
 					$response->save();
 				}
 			}
+
+		}elseif(in_array($this->codigo_encuesta, [Ecopetrol::$national, Ecopetrol::$regional, Ecopetrol::$innovation])) {
+			// Ecopetrol nacional, regional, innovacion
+			// Set complete user survey
+			$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
+			if($userSurvey instanceof UsuarioEncuesta) {
+				UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
+			}else{
+				$userSurvey = new UsuarioEncuesta;
+				$userSurvey->codigo_encuesta = $this->codigo_encuesta;
+				$userSurvey->codigo_usuario = Auth::user()->codigo_usuario;
+				$userSurvey->codigo_estado = Estado::getState('complete');
+				$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
+				$userSurvey->hora_usuario_encuesta = date('H:i:s');
+				$userSurvey->save();
+			}	
 		}
    	}
 
@@ -355,6 +370,18 @@ class Encuesta extends Model {
 				if($userSurvey instanceof UsuarioEncuesta) {
 					$response->message = '';
 				}
+			}
+
+			$response->data = $result;
+			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);	
+		
+		}elseif(in_array($this->codigo_encuesta, [Ecopetrol::$national, Ecopetrol::$regional, Ecopetrol::$innovation])){
+			
+			// Ecopetrol create project
+			$result = Ecopetrol::project($this, $request);
+			if(!$result instanceof Usuario){
+				$response->data = $result;
+				return $response;
 			}
 
 			$response->data = $result;

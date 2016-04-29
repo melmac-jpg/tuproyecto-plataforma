@@ -169,7 +169,7 @@
 											{{-- Button apply --}}
 											<% if( (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && opened && !registered) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.user && !registered && opened && type_user == window._tp.typeUser.person) ) { %>
 												<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !registered && !registered_entity  )) ? 'tablet-6': 'tablet-4' %> columns">
-													<a href="#" id="link-join-call" class="button sky-blue medium expand radius btn-shadow">Participar</a>
+													<a href="#" id="link-join-call" class="button sky-blue medium expand radius btn-shadow">{{ transtp('programs.apply') }}</a>
 												</div>
 											<% }else if(!registered) { %>
 												<div class="tablet-6 columns">

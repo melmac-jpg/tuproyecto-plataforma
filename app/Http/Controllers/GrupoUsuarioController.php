@@ -169,7 +169,8 @@ class GrupoUsuarioController extends Controller {
 	        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 	            App::abort(403);
 	        }
-			$groupUser = GrupoUsuario::removeUserGroup($codigo_usuario,Input::get('seg_codigo_usuario'));
+			$groupUser = GrupoUsuario::where('codigo_usuario', '=', $codigo_usuario)->where('seg_codigo_usuario', '=', Input::get('seg_codigo_usuario'))->first();
+
 			if(!$groupUser instanceof GrupoUsuario) {
 				App::abort(404);
 			}

@@ -10,18 +10,18 @@
 			<a href="#" class="close">&times;</a>
 		</div>
 
-		<header id="header-land" class="header">
+		<header id="header-land" class="fixed header">
 
-			<div class="fixed contain-top-bar sticky-top-menu">
-				<nav id="nav-header" class="top-bar" data-topbar role="navigation" data-options="sticky_on: small">
+			<div class="contain-top-bar sticky-top-menu">
+				<nav id="nav-header" class="top-bar" data-topbar role="navigation" {{-- data-options="sticky_on: small" --}}>
 
 					<ul class="title-area">
 						<li class="name">
-							<ul class="right hide-for-tablet-up sign-in-links">
+							<ul class="right hide-for-medium-up sign-in-links singin-buttons-top-menu">
 								<li>
 									<a href="{{ URL::route('login') }}" class="button radius inst-secondary-outline color-like-links">Iniciar sesión</a>
 								</li>
-								<li class="has-form">
+								<li>
 									<a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">{{ transtp('register') }}</a>
 								</li>
 							</ul>
@@ -36,10 +36,9 @@
 						<ul id="nav-menus-grid" class="inline-list-grid">
 							<li class="left-nav-top-bar">
 								{{-- Left Nav Section --}}
-								<div class="left {{-- show-for-large-up --}} wrap-inst-logo">
+								<div class="left wrap-inst-logo show-for-medium-up">
 									<a href="{{ URL::route('home') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
-										{!! HTML::image( (isset($parameters['imagen_header_land']) ? $parameters['imagen_header_land'] : App\RegistroSesion::getInstitutionImg()), App\RegistroSesion::getInstitutionName()) !!}
-										{{-- {!! HTML::image(App\RegistroSesion::getInstitutionImg(), App\RegistroSesion::getInstitutionName()) !!} --}}
+									{!! HTML::image( (isset($parameters['imagen_header']) ? $parameters['imagen_header'] : App\RegistroSesion::getInstitutionImg()), App\RegistroSesion::getInstitutionName()) !!}
 									</a>
 								</div>
 								<ul class="left-top-menu inline-list-grid">
@@ -60,32 +59,17 @@
 							<li class="right-nav-top-bar">
 								<ul class="inline-list-grid">
 									<li>
-										{{-- Right Nav Section --}}
+										{{-- Nav Section --}}
+										{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('landing')); /*--}}
 										<ul class="right right-top-menu inline-list-grid">
-											{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
-											@if($item instanceof App\MenuInstitucion)
-												<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
-											@endif
-
-											{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
-											@if($item instanceof App\MenuInstitucion)
-												<li>{!! link_to_route('blog.index', $item->nombre_item_menu) !!}</li>
-											@endif
-
-											{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
-											@if($item instanceof App\MenuInstitucion)
-												<li>{!! link_to_route('foro.index', $item->nombre_item_menu) !!}</li>
-											@endif
-
-											{{--*/ $item = App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')); /*--}}
-											@if($item instanceof App\MenuInstitucion)
-												<li>{!! link_to_route('calendario.index', $item->nombre_item_menu) !!}</li>
-											@endif
+											@foreach ($parents as $parent)
+												<li><a href="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($parent->ruta_menu_institucion ? url($parent->ruta_menu_institucion) : '#') : $parent->ruta_menu_institucion }}" target="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $parent->seccion_menu_institucion }}">{{ $parent->nombre_item_menu }}</a></li>
+											@endforeach
 										</ul>
 									</li>
 									<li>
 										{{-- sign-in buttons --}}
-										<ul class="right singin-buttons-top-menu inline-list-grid valign-top show-for-tablet-up">
+										<ul class="right singin-buttons-top-menu inline-list-grid valign-top show-for-medium-up">
 											<li class="no-warp">
 												<a href="{{ URL::route('login') }}" class="button radius inst-secondary-outline color-like-links" data-reveal-id="modal-login">Iniciar Sesión</a>
 											</li>
@@ -104,23 +88,46 @@
 		</header>
 
 		<div id="banner-land-top">
-			<figure class="content-image-banner">
-				{!! HTML::image( (isset($parameters['imagen_banner']) ? $parameters['imagen_banner'] : Config::get('tuproyecto.logo')), 'Logo') !!}
-			</figure>
+			<figure class="content-image-banner">{{-- {!! HTML::image( (isset($parameters['imagen_banner']) ? $parameters['imagen_banner'] : Config::get('tuproyecto.logo')), 'Logo') !!} --}}</figure>
 			<div class="content-banner">
 				<div class="row">
 					<div class="small-11 small-centered columns">
-						<div class="text-content-banner panel-content radius text-center">
-							<p class="text-banner text-center show-for-tablet-up">{{ (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') }}</p>
-							<a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">Regístrate</a>
+						<div class="text-content-banner panel-content radius text-center show-for-tablet-up">
+							<div class="text-banner text-center">{!! (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') !!}</div>
 						</div>
 					</div>
 				</div>
 			</div>
-			{{-- <a href="#scrolldown" class="play-video-land">
-				<i class="icon-play-land mdi mdi-play-circle"></i>
-				<span>Ver video</span>
-			</a> --}}
+
+			@if($institution->video_institucion)
+				<a href="#" data-reveal-id="modal-video-landing" class="play-video-land">
+					<i class="icon-play-land mdi mdi-play-circle"></i>
+					<span>Ver video</span>
+				</a>
+				<div id="modal-video-landing" class="reveal-modal-ground full clearfix" data-reveal>
+					{{-- Content modal --}}
+					<div class="content-modal">
+						<div id="container-video-land" class="flex-player full-player">
+							<video id="player-video-landing" class="" controls preload="auto" showinfo="0" width="640" height="264">
+								<source type="video/youtube" src="{{ $institution->video_institucion }}" />
+								<object class="" width="640" height="264" type="application/x-shockwave-flash"
+									data="{!! asset('js/vendor/flashmediaelement.swf') !!}">
+									<param name="movie" value="{!! asset('js/vendor/flashmediaelement.swf') !!}" />
+									<param name="allowfullscreen" value="true" />
+									<param name="allowScriptAccess" value="always">
+									<param name="allowNetworking" value="all">
+									<param name="wmode" value="opaque">
+									<param name="bgcolor" value="#000000">
+									<param name="flashvars" value="" />
+
+									{{-- <img src="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264" alt="Poster Image" title="No video playback capabilities." /> --}}
+								</object>
+							</video>
+						</div>
+					</div>
+					<a class="close content-close close-reveal-modal">&#215;</a>
+				</div>
+			@endif
 		</div>
 
 		<div id="main-land" class="main-section">
@@ -144,7 +151,7 @@
 				@endforeach
 			@endif
 
-			@include('public.landing.institutions.ecopetrol')
+			@include('public.landing.institutions.terpel')
 
 		</div>
 
@@ -155,56 +162,18 @@
 
 				<nav class="footer-site-map">
 					<div class="row">
-						<div class="mobile-12 tablet-6 medium-3 columns">
-							<ul>
-								<li>Ecosistema</li>
-								{{--*/ $item = App\Menu::has(App\Modulo::getModule('calendar'), App\TipoMenu::getType('platform')); /*--}}
-								@if($item instanceof App\MenuInstitucion)
-									<li>{!! link_to_route('calendario.index', $item->nombre_item_menu) !!}</li>
-								@endif
-
-								{{--*/ $item = App\Menu::has(App\Modulo::getModule('calls'), App\TipoMenu::getType('platform')); /*--}}
-								@if($item instanceof App\MenuInstitucion)
-									<li>{!! link_to_route('convocatoria.index', $item->nombre_item_menu) !!}</li>
-								@endif
-
-								{{--*/ $item = App\Menu::has(App\Modulo::getModule('marketplace'), App\TipoMenu::getType('platform')); /*--}}
-								@if($item instanceof App\MenuInstitucion)
-									<li>{!! link_to_route('marketplace.index', $item->nombre_item_menu) !!}</li>
-								@endif
-							</ul>
-						</div>
-
-
-						<div class="mobile-12 tablet-6 medium-3 columns">
-							<ul>
-								<li>Comunidad</li>
-								{{--*/ $item = App\Menu::has(App\Modulo::getModule('projects'), App\TipoMenu::getType('platform')); /*--}}
-								@if($item instanceof App\MenuInstitucion)
-									<li>{!! link_to_route('proyecto.index', $item->nombre_item_menu) !!}</li>
-								@endif
-
-								{{--*/ $item = App\Menu::has(App\Modulo::getModule('forum'), App\TipoMenu::getType('platform')); /*--}}
-								@if($item instanceof App\MenuInstitucion)
-									<li>{!! link_to_route('foro.index', $item->nombre_item_menu) !!}</li>
-								@endif
-							</ul>
-						</div>
-
-						<div class="mobile-12 tablet-6 medium-3 columns">
-							<ul>
-								<li>Conocimiento</li>
-								{{--*/ $item = App\Menu::has(App\Modulo::getModule('learn'), App\TipoMenu::getType('platform')); /*--}}
-								@if($item instanceof App\MenuInstitucion)
-									<li>{!! link_to_route('aprende.index', $item->nombre_item_menu) !!}</li>
-								@endif
-
-								{{--*/ $item = App\Menu::has(App\Modulo::getModule('blog'), App\TipoMenu::getType('platform')); /*--}}
-								@if($item instanceof App\MenuInstitucion)
-									<li>{!! link_to_route('blog.index', $item->nombre_item_menu) !!}</li>
-								@endif
-							</ul>
-						</div>
+						{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('sitemap')); /*--}}
+						@foreach ($parents as $parent)
+							<div class="mobile-12 tablet-6 medium-3 columns">
+								<ul>
+									<li>{{ $parent->nombre_item_menu }}</li>
+									{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('sitemap'), $parent->codigo_menu_institucion); /*--}}
+									@foreach ($children as $son)
+										<li><a href="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '#') : $son->ruta_menu_institucion }}" target="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $son->seccion_menu_institucion }}">{{ $son->nombre_item_menu }}</a></li>
+									@endforeach
+								</ul>
+							</div>
+						@endforeach
 
 						<div class="mobile-12 tablet-6 medium-3 columns">
 							<ul>

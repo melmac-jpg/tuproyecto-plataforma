@@ -45,14 +45,6 @@ class Authenticate
                 }
                 return redirect()->guest( Institucion::getInstitutionHost() );
             }
-
-            // if ($this->auth->guest()) {
-            //     if ($request->ajax()) {
-            //         return response('Unauthorized.', 401);
-            //     } else {
-            //         return redirect()->guest('login');
-            //     }
-            // }
         }
         return $next($request);
     }
