@@ -40,11 +40,11 @@ class Authenticate
             if ($request->ajax()) {
                 return response('Unauthorized.', 401);
             } else {
-                // if( RegistroSesion::getInstitutionSlug() ) {
-                //     return redirect()->guest( RegistroSesion::getInstitutionSlug() );
-                // }
-                // return redirect()->guest( Institucion::getInstitutionHost() );
-                return redirect()->guest('/');
+                if( RegistroSesion::getInstitutionSlug() ) {
+                    return redirect()->guest( RegistroSesion::getInstitutionSlug() );
+                }
+                return redirect()->guest( Institucion::getInstitutionHost() );
+                // return redirect()->guest('/');
             }
         }
         return $next($request);
