@@ -487,8 +487,10 @@
 	<script type="text/template" id="info-location-project-tpl">
 		<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
 			<span class="edit-field project-top-info-item text-lg">
-				<span id="project-category-edit" class="gray-light-text field-text"><em><%- nombre_categoria_proyecto %></em><%= _.isUndefined(nombre_categoria_proyecto) ||  _.isNull(nombre_categoria_proyecto) ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
-				<span class="slah-separator">&frasl;</span>
+				@if(App\RegistroSesion::getInstitution() != App\Institucion::getInstitution('terpel'))
+					<span id="project-category-edit" class="gray-light-text field-text"><em><%- nombre_categoria_proyecto %></em><%= _.isUndefined(nombre_categoria_proyecto) ||  _.isNull(nombre_categoria_proyecto) ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
+					<span class="slah-separator">&frasl;</span>
+				@endif	
 				<span class="gray-light-text field-text">
 					<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
 						<i class="mdi mdi-map-marker-radius mdi-21 vcenter"></i>
