@@ -348,6 +348,13 @@ var app = app || {};
                     format: 'Y-m-d H:i',
                     step: 30,
                     mask: '9999-19-39 29:59'
+                },
+                '.datepk': {
+                    lang: 'es',
+                    timepicker: false,
+                    format: 'Y-m-d',
+                    step: 30,
+                    mask: '9999-19-39'
                 }
             }
 

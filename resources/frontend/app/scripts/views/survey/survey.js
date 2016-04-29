@@ -136,6 +136,9 @@ app || (app = {});
 
             if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
                 window.initComponent.spinnerTrigger();
+
+            if( typeof(window.initComponent.datepickerTrigger) == 'function' && _.has($.fn, 'datetimepicker') )
+                window.initComponent.datepickerTrigger();
         },
 
         /**
