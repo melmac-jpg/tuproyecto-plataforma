@@ -69,7 +69,7 @@
 									</li>
 									<li>
 										{{-- sign-in buttons --}}
-										<ul class="right singin-buttons-top-menu inline-list-grid valign-top show-for-medium-up">
+										<ul class="right singin-buttons-top-menu inline-list-grid valign-center show-for-medium-up">
 											<li class="no-warp">
 												<a href="{{ URL::route('login') }}" class="button radius inst-secondary-outline color-like-links" data-reveal-id="modal-login">Iniciar Sesión</a>
 											</li>
