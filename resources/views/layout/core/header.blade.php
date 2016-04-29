@@ -38,7 +38,7 @@
 								<ul class="dropdown right">
 									{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); /*--}}
 									@foreach ($children as $son)
-										<li><a href="{{ $son->ruta_menu_institucion ?: '#' }}" data-section="{{ $son->seccion_menu_institucion }}">{{ $son->nombre_item_menu }}</a></li>
+										<li><a href="{{ $son->ruta_menu_institucion ? url($parent->ruta_menu_institucion) : '#' }}" data-section="{{ $son->seccion_menu_institucion }}">{{ $son->nombre_item_menu }}</a></li>
 									@endforeach
 								</ul>
 							</li>
@@ -156,7 +156,7 @@
 	<ul class="off-canvas-list">
 		{{--*/ $children = App\Menu::getAllChildren(App\TipoMenu::getType('platform')); /*--}}
 		@foreach ($children as $son)
-			<li><a href="{{ $son->ruta_menu_institucion ?: '#' }}" data-section="{{ $son->seccion_menu_institucion }}">{{ $son->nombre_item_menu }}</a></li>
+			<li><a href="{{ $son->ruta_menu_institucion ? url($parent->ruta_menu_institucion) : '#' }}" data-section="{{ $son->seccion_menu_institucion }}">{{ $son->nombre_item_menu }}</a></li>
 		@endforeach
 
 		@if (Auth::guest())
