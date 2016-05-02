@@ -31,7 +31,7 @@ class AdjuntoRespuestaEncuesta extends Model
   //           App::abort(404);
 		// }
 
-   		$attachedUser = [];
+   		$attachedAnswer = [];
 		$query = AdjuntoRespuestaEncuesta::query();
 		$query->select('adjunto.codigo_adjunto', 'direccion_adjunto', 'nombre_adjunto');
     	$query->join('core.adjunto', 'adjunto_respuesta_encuesta.codigo_adjunto', '=', 'adjunto.codigo_adjunto');
@@ -53,10 +53,10 @@ class AdjuntoRespuestaEncuesta extends Model
 
 		if(count($data) > 0) {
 			foreach ($data as $attached) {
-				// $attachedUser[] = AdjuntoUsuario::buildAttached($attached);
+				// $attachedAnswer[] = AdjuntoUsuario::buildAttached($attached);
 			}
 		}
-   		return $attachedUser;
+   		return $attachedAnswer;
    	}
 
 }
