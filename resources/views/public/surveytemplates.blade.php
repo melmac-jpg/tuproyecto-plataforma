@@ -145,6 +145,10 @@
 		</div>
 	</div>
 </script>
+{{-- invalid data message --}}
+<script type="text/template" id="survey-invalid-message-tpl">
+	<p>Faltan datos requeridos</p>
+</script>
 
 {{-- open question survey --}}
 <script type="text/template" id="survey-open-question-tpl">
@@ -373,7 +377,7 @@
 		<div class="row">
 			<div class="small-12 tablet-4 tablet-centered columns">
 				<div id="button-upload" class="qq-upload-button-selector qq-upload-btn-file button tiny expand sky-blue btn-shadow radius">
-					<div>Selecciona tu archivo</div>
+					<div>Selecciona un archivo</div>
 				</div>
 			</div>
 		</div>
