@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
 use Cache, DB;
+use App\RegistroSesion;
 
 class Ciudad extends Model {
 
@@ -27,17 +28,19 @@ class Ciudad extends Model {
 
     public static function getCities()
     {
-        if (Cache::has('_cities')) {
-            return Cache::get('_cities');    
+        $cache = sprintf('_%s_%s', '_cities', RegistroSesion::getInstitution());
+        if (Cache::has($cache)) {
+            return Cache::get($cache);    
         }
 
-        return Cache::rememberForever('_cities', function() {
+        return Cache::rememberForever($cache, function() {
             $query = Ciudad::query();
             $query->select('codigo_ciudad as key', DB::raw("trim(initcap(nombre_ciudad) || ' - ' || COALESCE(initcap(distrito_ciudad), '')) as value"));
-            $query->whereRaw("ciudad.codigo_pais = 'COL'");    
+            $query->join('core.pais_institucion', 'ciudad.codigo_pais', '=', 'pais_institucion.codigo_pais');
+            $query->where('pais_institucion.codigo_institucion', RegistroSesion::getInstitution());
             $query->orderby('distrito_ciudad','asc');
             $query->orderby('nombre_ciudad','asc');
-            return $query->get();      
+            return $query->get();
         });
     }
 
@@ -46,14 +49,16 @@ class Ciudad extends Model {
     */
     public static function getCitiesList()
     {
-        if (Cache::has('_cities_list')) {
-          return Cache::get('_cities_list');    
+        $cache = sprintf('_%s_%s', '_cities_list', RegistroSesion::getInstitution());
+        if (Cache::has($cache)) {
+            return Cache::get($cache);    
         }
 
         return Cache::rememberForever('_cities_list', function() {
             $query = Ciudad::query();
             $query->select('codigo_ciudad', DB::raw('upper(nombre_ciudad) as nombre_ciudad'));
-            $query->whereRaw("ciudad.codigo_pais = 'COL'");
+            $query->join('core.pais_institucion', 'ciudad.codigo_pais', '=', 'pais_institucion.codigo_pais');
+            $query->where('pais_institucion.codigo_institucion', RegistroSesion::getInstitution());
             $query->orderby('nombre_ciudad', 'asc');
             return $query->lists('nombre_ciudad','codigo_ciudad')->toArray();    
         });

@@ -310,7 +310,7 @@ class EncuestaController extends Controller
 
 					// custom actions standby insert survey
 					// if ($request->has('continue-after')) {
-						$survey->standby($user);
+						// $survey->standby($user);
 					// }
 
 					$response->success = true;
