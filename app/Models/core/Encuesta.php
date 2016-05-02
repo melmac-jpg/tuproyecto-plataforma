@@ -11,7 +11,7 @@ use Auth, URL, Input;
 
 use Custom\Terpel, Custom\Ecopetrol;
 
-use App\Models, App\Entidad;
+use App\Models;
 
 class Encuesta extends Model {
 	/**
