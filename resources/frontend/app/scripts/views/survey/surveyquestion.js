@@ -19,6 +19,7 @@ app || (app = {});
             'click .upload-image-survey-question': 'onChangeImage'
         },
         parameters: {
+            codigo_encuesta: '',
             renderTemplate: 'templateOpenQuestion',
             review: false
         },
@@ -344,6 +345,7 @@ app || (app = {});
                 session: {
                     endpoint: window.Misc.urlFull(Route.route('adjunto.encuesta.index')),
                     params: {
+                        'codigo_encuesta': this.parameters['codigo_encuesta'],
                         'codigo_pregunta_encuesta': _this.model.get('codigo_pregunta_encuesta')
                     },
                     refreshOnRequest: false

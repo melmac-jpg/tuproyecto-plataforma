@@ -14,11 +14,13 @@ app || (app = {});
         template: _.template( ($('#wrapper-main-survey-tpl').html() || '') ),
         templateGrouping: _.template( ($('#survey-wrapper-questions-tpl').html() || '') ),
         templateAlert: _.template( ($('#survey-alert-box-tpl').html() || '') ),
+        templateInvalidMsg: _.template( ($('#survey-invalid-message-tpl').html() || '') ),
         events: {
             // 'click .page-next-survey': 'onNextPage',
             'click .page-prev-survey': 'onPrevPage',
             'submit #form-survey-base': 'onStore',
-            'change [area-has-subquestion]': 'onCheckSub'
+            'change [area-has-subquestion]': 'onCheckSub',
+            'invalid.fndtn.abide #form-survey-base': 'invalidData'
         },
         parameters: {
             'pageSize': 10,
@@ -225,6 +227,7 @@ app || (app = {});
                 id: 'wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
                 className: 'panel-item item-question-survey',
                 parameters: {
+                    codigo_encuesta: this.model.get('codigo_encuesta'),
                     renderTemplate: renderQuestion,
                     review: this.parameters.review
                 }
@@ -629,6 +632,19 @@ app || (app = {});
             this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt});
 
             // console.log( this.surveyQuestions, this.surveyQuestions.state );
+        },
+
+        /**
+        * validate data
+        */
+        invalidData: function (e) {
+
+            window.Misc.showAlertBox(_.extend({}, this.configAlert,{
+                text: this.templateInvalidMsg({}),
+                type: 'alert'
+            }));
+
+            // e.target;
         }
     });
 
