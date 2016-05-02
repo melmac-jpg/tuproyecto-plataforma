@@ -33,9 +33,9 @@
 				@elseif($institution->tipo_registro_institucion == App\Institucion::getTypeRegister('survey'))
 					{{-- Internal custom form --}}
 					<section id="survey-content" class="survey-content">
-						@include('public.surveytemplates')
+						{{-- Render survey --}}
 					</section>
-
+					@include('public.surveytemplates')
 				@else
 
 					{{-- Default register form --}}

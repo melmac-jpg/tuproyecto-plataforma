@@ -14,23 +14,22 @@ app || (app = {});
         className: 'edit-form',
         template: _.template( ($('#edit-project-documents-form-tpl').html() || '') ),
         events: {
-           // 
+           //
         },
         parameters: {
-            // 
+            //
         },
-        
+
         /**
         * Constructor Method
         */
         initialize : function(opts) {
- 
+
             if ( opts !== undefined && _.isObject(opts.parameters) ) {
                 this.parameters = $.extend({},this.parameters, opts.parameters);
             };
 
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onReadyFile', 'onCompleteLoadFile'
-                , 'onCompleteFetchFiles');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onReadyFile', 'onCompleteLoadFile', 'onCompleteFetchFiles');
 
             // Init Attributes
             this.configAlert = {
@@ -40,16 +39,16 @@ app || (app = {});
                 'speedClose': 500
             };
 
-            var _this = this; 
-            this.render = _.wrap(this.render, function(render) { 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
+                return _this;
             });
 
             // Events Listener
@@ -163,7 +162,7 @@ app || (app = {});
         * render files uploader
         */
         renderUploaderFile: function () {
-            
+
             var _this = this;
             this.$uploaderFile.fineUploader({
                 debug: false,
@@ -277,7 +276,7 @@ app || (app = {});
             var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', id);
             this.$uploaderFile.fineUploader('setUuid', id, resp.uuid);
             this.itemWasLoaded($itemFile, resp);
-          
+
         },
 
         /**
@@ -308,17 +307,17 @@ app || (app = {});
         *
         */
         itemWasLoaded: function ($itemFile, fileObj) {
-        
+
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
 
              if(!this.model.get('owner')){
                 $itemFile.find(".qq-upload-delete").css('display', 'none');
-            } 
+            }
 
             $itemFile.find('select').addClass('qq-hide')
                 .filter('[class*=chosen-select]')
                 .next('.chosen-container').addClass('qq-hide');
-            
+
             if( fileObj['codigo_documento'] !== undefined ){
                 $itemFile.find('#codigo_documento option[value='+ fileObj.codigo_documento +']')
                          .attr('selected', true);

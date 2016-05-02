@@ -4,6 +4,12 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
+use TuProyecto, Custom\Terpel, Custom\Ecopetrol;
+
+use Input, Auth;
+
+use App\Models;
+
 class AdjuntoRespuestaEncuesta extends Model
 {
 	/**
@@ -17,46 +23,75 @@ class AdjuntoRespuestaEncuesta extends Model
 
 	public $incrementing = false;
 
-	// protected $fillable = ['codigo_usuario', 'codigo_documento'];
-
 	public static function getAttachedAnswer()
    	{
-		// // Decrypt src-params
-		// list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
-		// if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-		// 	App::abort(403);
-		// }
-		// $user = Usuario::find($codigo_usuario);
-		// if(!$user instanceof Usuario) {
-  //           App::abort(404);
-		// }
+		// Decrypt src-params
+		list($codigo_encuesta) = TuProyecto::decryptSrcParams(Input::get('codigo_encuesta'));
+		if(!$codigo_encuesta || !is_numeric($codigo_encuesta)) {
+			App::abort(403);
+		}
+		$survey = Encuesta::find($codigo_encuesta);
+		if(!$survey instanceof Encuesta) {
+			abort(404);
+		}
 
-   		$attachedUser = [];
-		$query = AdjuntoRespuestaEncuesta::query();
-		$query->select('adjunto.codigo_adjunto', 'direccion_adjunto', 'nombre_adjunto');
-    	$query->join('core.adjunto', 'adjunto_respuesta_encuesta.codigo_adjunto', '=', 'adjunto.codigo_adjunto');
-  //   	$query->join('param.documento', 'adjunto_usuario.codigo_documento', '=', 'documento.codigo_documento');
-  //   	$query->join('core.privacidad_contenido', 'adjunto_usuario.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
-  //   	$query->join('seguridad.usuario', 'adjunto_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
-  //   	$query->leftJoin('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
-		$query->where('adjunto_respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
+		if(Input::has('codigo_usuario')) {
+			list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
+			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+				abort(403);
+			}
+			$user = Usuario::findOrfail($codigo_usuario);
 
- 	// 	$query->where('adjunto_usuario.codigo_usuario', '=', $user->codigo_usuario);
+		}else{
+			// Response fundacionterpel
+			if(in_array($survey->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
+				// Terpel siente, imagina, haz, comparte
+				$user = Terpel::entity();
+			}
 
- 	// 	if( !Auth::check() || ( Auth::check() && !in_array(Auth::user()->codigo_usuario, $user->getAllowedUsers()))) {
- 	// 		$query->where('adjunto_usuario.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
- 	// 	}
-
-		$query->orderBy('adjunto_respuesta_encuesta.codigo_adjunto','desc');
-        // Get posts
-		return $data = $query->get();
-
-		if(count($data) > 0) {
-			foreach ($data as $attached) {
-				// $attachedUser[] = AdjuntoUsuario::buildAttached($attached);
+			// Response ecopetrol
+			if(in_array($survey->codigo_encuesta, [Ecopetrol::$national, Ecopetrol::$regional, Ecopetrol::$innovation])) {
+				// Ecopetrol nacional, regional, innovacion
+				$user = Ecopetrol::entity($survey);
 			}
 		}
-   		return $attachedUser;
+
+   		$attachedAnswer = [];
+		if(Auth::check() || (isset($user) && $user instanceof Usuario)) {
+			$query = AdjuntoRespuestaEncuesta::query();
+			$query->select('adjunto.codigo_adjunto', 'direccion_adjunto', 'nombre_adjunto');
+	    	$query->join('core.adjunto', 'adjunto_respuesta_encuesta.codigo_adjunto', '=', 'adjunto.codigo_adjunto');
+	    	$query->join('core.respuesta_encuesta', 'adjunto_respuesta_encuesta.codigo_respuesta_encuesta', '=', 'respuesta_encuesta.codigo_respuesta_encuesta');
+	    	$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+
+			$query->where('pregunta_encuesta.codigo_encuesta', '=', $survey->codigo_encuesta);
+			$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', Input::get('codigo_pregunta_encuesta'));
+			$query->where('adjunto_respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
+	 		$query->where('respuesta_encuesta.codigo_usuario', '=', (isset($user) && $user instanceof Usuario) ? $user->codigo_usuario : Auth::user()->codigo_usuario);
+
+			$query->orderBy('adjunto_respuesta_encuesta.codigo_adjunto','desc');
+	        // Get posts
+			$data = $query->get();
+
+			if(count($data) > 0) {
+				foreach ($data as $attached) {
+					$attachedAnswer[] = self::buildAttached($attached);
+				}
+			}
+		}
+
+   		return $attachedAnswer;
    	}
 
+   	/**
+	 * Build Attached User.
+	 */
+   	public static function buildAttached($attached)
+   	{
+		$object = new \stdClass();
+		$object->uuid = TuProyecto::encryptSrcParams([$attached->codigo_adjunto]);
+		$object->name = $attached->direccion_adjunto;
+		$object->direccion_adjunto = $attached->direccion_adjunto;
+		return $object;
+   	}
 }

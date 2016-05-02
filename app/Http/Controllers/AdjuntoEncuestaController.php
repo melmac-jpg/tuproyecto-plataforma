@@ -58,7 +58,7 @@ class AdjuntoEncuestaController extends Controller
                 if ($request->hasFile('file'))
                 {
                     $file = $request->file('file');
-                    $result = Adjunto::upload($file->getRealPath(), $file->getClientOriginalName(), 'document');
+                    $result = Adjunto::upload($file->getRealPath(), sprintf('%s.%s', rand(), $file->getClientOriginalExtension()), 'document');
                     if(is_object($result) && $result->success === true) {
                         return response()->json(['success' => true, 'direccion_adjunto' => $result->file_path]);
                     }

@@ -208,6 +208,11 @@
 			}
 		}
 }
+.error {
+	.qq-uploader-attachments {
+		border-color: $alert-color;
+	}
+}
 
 // Styles for section images to crop
 .image-area-drop {
