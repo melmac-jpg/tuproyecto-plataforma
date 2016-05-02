@@ -19,6 +19,7 @@ app || (app = {});
             'click .upload-image-survey-question': 'onChangeImage'
         },
         parameters: {
+            codigo_encuesta: '',
             renderTemplate: 'templateOpenQuestion',
             review: false
         },
@@ -27,7 +28,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function (opts) {
-            _.bindAll(this, 'openModalImg', 'closeModalImg');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg', 'onReadyFile', 'onCompleteLoadFile', 'onCompleteFetchFiles');
 
             // extends parameters
             if( opts !== undefined && _.isObject(opts.parameters) )
@@ -40,6 +41,18 @@ app || (app = {});
                 'speedOpen': 500,
                 'speedClose': 500
             };
+
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
+
+                _this.trigger('beforeRender');
+
+                render();
+
+                _this.trigger('afterRender');
+
+                return _this;
+            });
 
             // Events Listeners
             this.listenTo(this.model, 'change', this.render);
@@ -65,15 +78,21 @@ app || (app = {});
                 this.model.set( {'codigo_pregunta_encuesta': this.model.get('codigo_pregunta_encuesta')}, {'silent':false} );
             }
 
-            if( !this.parameters.review && this.model.get('tipo_campo_pregunta') == window._tp.typeQuestionField['image'] || this.model.get('tipo_campo_pregunta') == window._tp.typeQuestionField['image_multiple'] ){
-
-                this.$modalImageCrop = $('#modal-image-survey');
-
-                // call image uploader crop
-                this.setImgUploaderCrop();
-            }
-
             return this;
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        beforeRender: function () {
+            // code goes here
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        afterRender: function () {
+            // this.ready();
         },
 
         /*
@@ -89,6 +108,29 @@ app || (app = {});
             this.$el.fadeOut('fast', function (){
                 _this.$el.remove();
             });
+        },
+
+        /**
+        * fires libraries js
+        */
+        ready: function () {
+
+            // if type question is image uploder
+            if( !this.parameters.review && this.model.get('tipo_campo_pregunta') == window._tp.typeQuestionField['image'] || this.model.get('tipo_campo_pregunta') == window._tp.typeQuestionField['image_multiple'] ){
+
+                this.$modalImageCrop = $('#modal-image-survey');
+
+                // call image uploader crop
+                this.setImgUploaderCrop();
+            }
+
+            // if type question is attachment uploader
+            if( !this.parameters.review && this.model.get('tipo_campo_pregunta') == window._tp.typeQuestionField['attachment'] ) {
+                this.$uploaderFile = this.$('#attach-file-survey');
+
+                // call file uploader
+                this.renderUploaderFile();
+            }
         },
 
         /**
@@ -286,6 +328,177 @@ app || (app = {});
             // detach events
             this.$modalImageCrop.off('opened');
             $(document).off('closed.fndtn.reveal');
+        },
+
+        // ==============================================
+        //           start attachment uploader
+        // ==============================================
+        /**
+        * render files uploader
+        */
+        renderUploaderFile: function () {
+
+            var _this = this;
+            this.$uploaderFile.fineUploader({
+                debug: false,
+                template: 'qq-attachments-survey-template',
+                session: {
+                    endpoint: window.Misc.urlFull(Route.route('adjunto.encuesta.index')),
+                    params: {
+                        'codigo_encuesta': this.parameters['codigo_encuesta'],
+                        'codigo_pregunta_encuesta': _this.model.get('codigo_pregunta_encuesta')
+                    },
+                    refreshOnRequest: false
+                },
+                request: {
+                    inputName: 'file',
+                    endpoint: window.Misc.urlFull(Route.route('adjunto.encuesta.index')),
+                    customHeaders: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
+                    },
+                    params: {
+                        '_token': $('meta[name="csrf-token"]').attr('content')
+                    }
+                },
+                deleteFile: {
+                    enabled: true,
+                    endpoint: window.Misc.urlFull(Route.route('adjunto.encuesta.index')),
+                    customHeaders: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
+                    },
+                    params: {
+                        '_token': $('meta[name="csrf-token"]').attr('content'),
+                        'codigo_encuesta': this.parameters['codigo_encuesta'],
+                        'codigo_pregunta_encuesta': _this.model.get('codigo_pregunta_encuesta')
+                    },
+                    forceConfirm: true
+                },
+                // form: {
+                //     element: 'form-survey-base',
+                //     interceptSubmit: false
+                // },
+                thumbnails: {
+                    placeholders: {
+                        waitingPath: 'img/waiting-generic.png',
+                        notAvailablePath: 'img/not_available-generic.png'
+                    }
+                },
+                autoUpload: true,
+                multiple: false,
+                validation: {
+                    allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx', 'pps', 'ppt', 'pptx', 'png', 'jpg', 'jpeg'],
+                    itemLimit: 1,
+                    sizeLimit: (8 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
+                },
+                // Events handlers
+                callbacks: {
+                    onSubmitted: _this.onReadyFile,
+                    onComplete: _this.onCompleteLoadFile,
+                    onSessionRequestComplete: _this.onCompleteFetchFiles
+                },
+                dragAndDrop: {
+                    extraDropzones: []
+                },
+                showMessage: function (message) {
+                    return alertify.alert(message);
+                },
+                showConfirm: function (message) {
+                    var promise = new qq.Promise();
+                    alertify.confirm(message, function(result) {
+                        if (result) {
+                            return promise.success(result);
+                        } else {
+                            return promise.failure();
+                        }
+                    });
+                    return promise;
+                },
+                showPrompt: function (message, defaultValue) {
+                    var promise = new qq.Promise();
+
+                    alertify.prompt(message, function(result, inStr) {
+                        if (result) {
+                            return promise.success(inStr);
+                        } else {
+                            return promise.failure(inStr);
+                        }
+                    }, defaultValue);
+                    return promise;
+                }
+            });
+        },
+
+        /**
+        * when the file is put over loader
+        * @param Number id
+        * @param String name
+        */
+        onReadyFile: function (id, name) {
+
+            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
+                window.initComponent.chosenTrigger();
+        },
+
+        /**
+        * complete upload of file
+        * @param Number id
+        * @param Strinf name
+        * @param Object resp
+        */
+        onCompleteLoadFile: function (id, name, resp) {
+
+            var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', id);
+            this.$uploaderFile.fineUploader('setUuid', id, resp.uuid);
+            this.itemWasLoaded($itemFile, resp);
+
+        },
+
+        /**
+        * on complete fetch files
+        * @param Array resp | object array
+        * @param Boolean succcess
+        */
+        onCompleteFetchFiles: function (resp, success) {
+
+            var _this = this,
+                count = 0;
+
+            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
+                window.initComponent.chosenTrigger();
+
+            if( success ) {
+                _.each(resp, function(file) {
+
+                    var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', count);
+                    this.itemWasLoaded($itemFile, file);
+
+                    count++;
+                }, this);
+            }
+        },
+
+        /**
+        *
+        */
+        itemWasLoaded: function ($itemFile, fileObj) {
+
+            $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
+
+            var $fieldFile = $('<input type="hidden" name="pregunta_'+ this.model.get('codigo_pregunta_encuesta') +'">');
+
+            $fieldFile.val( fileObj.direccion_adjunto );
+
+            if( !this.model.get('opcional_pregunta_encuesta') ) {
+
+                $fieldFile.attr('data-abide-validator', 'oneDataMinimun');
+                $fieldFile.attr('data-reldata', 'pregunta_'+ this.model.get('codigo_pregunta_encuesta'));
+            }
+
+            $fieldFile.appendTo($itemFile);
+            $('#form-survey-base').foundation('abide');
+            $fieldFile.trigger('change');
         }
     });
 

@@ -159,7 +159,15 @@
 																<i class="mdi mdi-account-check mdi-36 vcenter"></i>
 															</li>
 															<li class="text-left">
-																<span class="text-sm gray-light-text">Eres participante en esta convocatoria</span>
+																<span class="text-sm gray-light-text">
+																	<% if(complete_survey) {%>
+																		Eres participante en esta convocatoria
+																	<% }else{%>
+																		<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta}))%>" target="_blank">	
+																			Continuar registro
+																		</a>	
+																	<% }%>	
+																</span>
 															</li>
 														</ul>
 													</div>

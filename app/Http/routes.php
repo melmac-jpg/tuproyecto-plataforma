@@ -375,6 +375,7 @@ Route::group(['prefix' => 'adjunto'], function()
 {
 	Route::resource('producto', 'AdjuntoProductoController', ['only' => ['index','update', 'destroy']]);
 	Route::resource('usuario', 'AdjuntoUsuarioController', ['only' => ['index', 'store', 'update', 'destroy']]);
+	Route::resource('encuesta', 'AdjuntoEncuestaController', ['only' => ['index', 'store']]);
 });
 Route::resource('adjunto', 'AdjuntoController', ['only' => ['index']]);
 
@@ -391,8 +392,8 @@ Route::resource('faq', 'PreguntaFrecuenteController', ['only' => ['index']]);
 | Prefix Survey
 */
 Route::group(['prefix' => 'encuesta'], function()
-{
-	Route::get('register', ['as' => 'encuesta.register', 'uses' => 'EncuestaController@register']);	
+{	
+	Route::get('register', ['as' => 'encuesta.register', 'uses' => 'EncuestaController@register']);
 	Route::get('revision/{encuesta}/{usuario}', ['as' => 'encuesta.revision', 'uses' => 'EncuestaController@revision']);	
 });
 Route::resource('encuesta', 'EncuestaController', ['only' => ['index', 'show', 'update']]);
