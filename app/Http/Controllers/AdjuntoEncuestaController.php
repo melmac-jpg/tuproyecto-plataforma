@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
+use Log;
+
 class AdjuntoEncuestaController extends Controller
 {
     /**
@@ -24,10 +26,10 @@ class AdjuntoEncuestaController extends Controller
      */
     public function index()
     {
-        if (Request::ajax()) {
+        // if($request->ajax()) {
             // return Response::json(AdjuntoUsuario::getAttachedUser());
-        }
-        App::abort(404);
+        // }
+        // abort(404);
     }
 
     /**
@@ -48,12 +50,12 @@ class AdjuntoEncuestaController extends Controller
      */
     public function store(Request $request)
     {
-        if (Request::ajax()) {
-            $data = Input::all();
+        // if($request->ajax()) {
+            $data = $request->all();
 
-            return Response::json(['success' => false, 'errors' => 'Hola mundo error']);
+            // return response()->json(['success' => false, 'errors' => 'Hola mundo error']);
 
-            // // Decrypt src-params
+            // Decrypt src-params
             // list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
             // if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
             //     App::abort(403);
@@ -66,10 +68,10 @@ class AdjuntoEncuestaController extends Controller
             // $attachedUser = new AdjuntoUsuario;
             // if ($attachedUser->isValid($data)) {
             //     DB::beginTransaction();
-            //     try {
-            //         if (Request::hasFile('file'))
-            //         {
-            //             $file = Input::file('file');
+                try {
+                    if ($request->hasFile('file'))
+                    {
+                        $file = $request->file('file');
             //             $result = Adjunto::upload($file->getRealPath(), $file->getClientOriginalName(), 'document');
             //             if(is_object($result) && $result->success === true) {
             //                 // Adjunto
@@ -97,19 +99,21 @@ class AdjuntoEncuestaController extends Controller
             //                 // Commit Transaction
             //                 DB::commit();
             //                 return Response::json($response);
+                                return response()->json(['success' => true, 'file' => 'OK']);
+
             //             }
-            //         }
+                    }
             //         DB::rollback();
-            //         return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
-            //     }catch(\Exception $e){
+                    return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+                }catch(\Exception $e) {
             //         DB::rollback();
-            //         Log::error($e->getMessage());
-            //         return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
-            //     }
+                    Log::error($e->getMessage());
+                    return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+                }
             // }
             // return Response::json(array('success' => false, 'errors' => $attachedUser->errors));
-        }
-        App::abort(404);
+        // }
+        // abort(404);
     }
 
     /**
