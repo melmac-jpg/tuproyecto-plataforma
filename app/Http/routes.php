@@ -391,9 +391,11 @@ Route::resource('faq', 'PreguntaFrecuenteController', ['only' => ['index']]);
 | Prefix Survey
 */
 Route::group(['prefix' => 'encuesta'], function()
-{
-	Route::get('register', ['as' => 'encuesta.register', 'uses' => 'EncuestaController@register']);	
+{	
+	Route::get('register', ['as' => 'encuesta.register', 'uses' => 'EncuestaController@register']);
 	Route::get('revision/{encuesta}/{usuario}', ['as' => 'encuesta.revision', 'uses' => 'EncuestaController@revision']);	
+	
+	Route::resource('adjunto', 'AdjuntoEncuestaController', ['only' => ['index', 'store']]);
 });
 Route::resource('encuesta', 'EncuestaController', ['only' => ['index', 'show', 'update']]);
 
