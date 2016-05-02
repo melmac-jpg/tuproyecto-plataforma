@@ -142,7 +142,7 @@ class EncuestaController extends Controller
 	 */
 	public function update(Request $request, $id)
 	{
-		// if ($request->ajax()) {
+		if ($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_encuesta) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_encuesta || !is_numeric($codigo_encuesta)) {
@@ -342,8 +342,8 @@ class EncuestaController extends Controller
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 			}
-		// }
-		// abort(404);
+		}
+		abort(404);
 	}
 
 	/**

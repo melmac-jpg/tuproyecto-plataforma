@@ -4,6 +4,10 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
+use TuProyecto;
+
+use Input;
+
 class AdjuntoRespuestaEncuesta extends Model
 {
 	/**
@@ -21,7 +25,12 @@ class AdjuntoRespuestaEncuesta extends Model
 
 	public static function getAttachedAnswer()
    	{
-		// // Decrypt src-params
+		// Decrypt src-params
+		list($codigo_encuesta) = TuProyecto::decryptSrcParams(Input::get('codigo_encuesta'));
+		if(!$codigo_encuesta || !is_numeric($codigo_encuesta)) {
+			App::abort(403);
+		}
+
 		// list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
 		// if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 		// 	App::abort(403);
@@ -49,14 +58,24 @@ class AdjuntoRespuestaEncuesta extends Model
 
 		$query->orderBy('adjunto_respuesta_encuesta.codigo_adjunto','desc');
         // Get posts
-		return $data = $query->get();
+		$data = $query->get();
 
 		if(count($data) > 0) {
 			foreach ($data as $attached) {
-				// $attachedAnswer[] = AdjuntoUsuario::buildAttached($attached);
+				$attachedAnswer[] = self::buildAttached($attached);
 			}
 		}
    		return $attachedAnswer;
    	}
 
+   	/**
+	 * Build Attached User.
+	 */
+   	public static function buildAttached($attached)
+   	{
+		$object = new \stdClass();
+		$object->uuid = TuProyecto::encryptSrcParams([$attached->codigo_adjunto]);
+		$object->direccion_adjunto = $attached->direccion_adjunto;
+		return $object;
+   	}
 }
