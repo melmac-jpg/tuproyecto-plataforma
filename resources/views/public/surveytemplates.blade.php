@@ -356,7 +356,7 @@
 				<div class="row">
 					<div class="tablet-10 medium-9 tablet-centered columns">
 						<div id="attach-file-survey" class="uploader-attachments"></div>
-						<input type="hidden" name="pregunta_<%- codigo_pregunta_encuesta %>" value="<%- respuesta %>" <%- !opcional_pregunta_encuesta ? 'required' : '' %> >
+						<input type="hidden" name="pregunta_<%- codigo_pregunta_encuesta %>" value="" data-abide-validator="<%- !opcional_pregunta_encuesta ? 'oneDataMinimun' : '' %>" <%- !opcional_pregunta_encuesta ? 'data-reldata=pregunta_'+ codigo_pregunta_encuesta : '' %>>
 					</div>
 				</div>
 			</div>

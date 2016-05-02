@@ -483,11 +483,19 @@ app || (app = {});
 
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
 
-            var $fieldFile = $('<input type="hidden" name="pregunta_'+ this.model.get('codigo_pregunta_encuesta') +'" id="pregunta_'+ this.model.get('codigo_pregunta_encuesta') +'_opcion_0">');
+            var $fieldFile = $('<input type="hidden" name="pregunta_'+ this.model.get('codigo_pregunta_encuesta') +'">');
 
             $fieldFile.val( fileObj.direccion_adjunto );
 
+            if( !this.model.get('opcional_pregunta_encuesta') ) {
+                console.log( $fieldFile );
+                $fieldFile.attr('data-abide-validator', 'oneDataMinimun');
+                $fieldFile.attr('data-reldata', 'pregunta_'+ this.model.get('codigo_pregunta_encuesta'));
+            }
+
             $fieldFile.appendTo($itemFile);
+            $('#form-survey-base').foundation('abide');
+            $fieldFile.trigger('change');
 
             // $itemFile.find('select').addClass('qq-hide')
             //     .filter('[class*=chosen-select]')

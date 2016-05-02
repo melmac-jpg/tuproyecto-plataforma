@@ -1328,6 +1328,25 @@ var app = app || {};
 
                     return checked;
                 },
+                oneDataMinimun: function (el, required, parent) {
+                    var $el = $(el),
+                        quantity = 0;
+
+                    $( 'input[data-reldata="'+ $el.data('reldata') +'"]' ).each(function(index, el) {
+
+                        if( $(el).val().length && $(el).data('invalid') != undefined )
+                            quantity++;
+                    });
+
+                    // validate associated checks
+                    if( quantity ){
+                        $( 'input[data-reldata="'+ $el.data('reldata') +'"]' ).parent().removeClass('error');
+                    }else {
+                        $( 'input[data-reldata="'+ $el.data('reldata') +'"]' ).parent().addClass('error');
+                    }
+
+                    return quantity;
+                },
                 requiredOf: function(el, required, parent) {
                     var from  = document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
                         to    = el.value,
