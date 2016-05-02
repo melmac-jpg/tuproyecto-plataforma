@@ -90,7 +90,7 @@ class EncuestaController extends Controller
 					abort(403);
 				}
 				$user = Usuario::findOrfail($codigo_usuario);
-			
+
 			}else{
 				// Response fundacionterpel
 				if(in_array($survey->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
@@ -104,7 +104,7 @@ class EncuestaController extends Controller
 					$user = Ecopetrol::entity($survey);
 				}
 			}
-			
+
 			$answers = [];
 			if(Auth::check()) {
 				$query = RespuestaEncuesta::query();
@@ -115,7 +115,7 @@ class EncuestaController extends Controller
 				$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
 				$answers = $query->get();
 			}
-			
+
 			return response()->json(Encuesta::buildSurvey($survey, $answers));
 		}
 
@@ -161,7 +161,7 @@ class EncuestaController extends Controller
 			$answers = [];
 			$questions = $survey->questions()->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->get();
 			if($questions->count()) {
-				
+
 				// custom actions before insert survey
 				try {
 					$result = $survey->before($request->all());
@@ -179,11 +179,11 @@ class EncuestaController extends Controller
 						$response->message = $result->message;
 					}
 
-					// Define user response survey 
+					// Define user response survey
 					$user = Auth::check() ? ((isset($result->data) && $result->data instanceof Usuario) ? $result->data : Auth::user()) : $result->data;
 					if(!$user instanceof Usuario) {
 						throw new \Exception('Error recuperando usuario');
-					} 
+					}
 				}catch(\Exception $e){
 					Log::error($e->getMessage());
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
@@ -302,15 +302,18 @@ class EncuestaController extends Controller
 							break;
 						}
 					}
-				
+
 					// custom actions after insert survey
 					if ($request->has('ended')) {
 						$survey->callback($user);
 					}
 
-					$response->success = true;
-					$response->respuestas = $answers;
-					
+					// $response->success = true;
+					// $response->respuestas = $answers;
+
+					$response->success = false;
+					$response->errors = 'Prueba uploader';
+
 					// Commit Transaction
 					DB::commit();
 					return response()->json($response);

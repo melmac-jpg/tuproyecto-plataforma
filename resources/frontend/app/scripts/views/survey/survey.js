@@ -256,6 +256,8 @@ app || (app = {});
                 }
             }
 
+            // call libraries and dependencies
+            view.ready();
             this.ready();
 
             // trigger change of checkes and radios
