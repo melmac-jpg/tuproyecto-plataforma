@@ -342,48 +342,47 @@ app || (app = {});
                 debug: false,
                 template: 'qq-attachments-survey-template',
                 session: {
-                    endpoint: window.Misc.urlFull(Route.route('adjunto.usuario.index')),
+                    endpoint: window.Misc.urlFull(Route.route('adjunto.encuesta.index')),
                     params: {
-                        'codigo_usuario': _this.model.get('codigo_usuario')
+                        'codigo_pregunta_encuesta': _this.model.get('codigo_pregunta_encuesta')
                     },
                     refreshOnRequest: false
                 },
                 request: {
-                    inputName: 'pregunta_'+ this.model.get('codigo_pregunta_encuesta'), //'file',
-                    endpoint: window.Misc.urlFull(Route.route('adjunto.usuario.index')),
+                    inputName: 'file',
+                    endpoint: window.Misc.urlFull(Route.route('adjunto.encuesta.index')),
                     customHeaders: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                         'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
                     },
                     params: {
-                        '_token': $('meta[name="csrf-token"]').attr('content'),
-                        'codigo_usuario': _this.model.get('codigo_usuario')
+                        '_token': $('meta[name="csrf-token"]').attr('content')
                     }
                 },
                 deleteFile: {
                     enabled: true,
-                    endpoint: window.Misc.urlFull(Route.route('adjunto.usuario.index')),
+                    endpoint: window.Misc.urlFull(Route.route('adjunto.encuesta.index')),
                     customHeaders: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                         'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
                     },
                     params: {
                         '_token': $('meta[name="csrf-token"]').attr('content'),
-                        'codigo_usuario': _this.model.get('codigo_usuario')
+                        'codigo_pregunta_encuesta': _this.model.get('codigo_pregunta_encuesta')
                     },
                     forceConfirm: true
                 },
-                form: {
-                    element: 'form-survey-base',
-                    interceptSubmit: false
-                },
+                // form: {
+                //     element: 'form-survey-base',
+                //     interceptSubmit: false
+                // },
                 thumbnails: {
                     placeholders: {
                         waitingPath: 'img/waiting-generic.png',
                         notAvailablePath: 'img/not_available-generic.png'
                     }
                 },
-                autoUpload: false,
+                autoUpload: true,
                 multiple: false,
                 validation: {
                     allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx', 'pps', 'ppt', 'pptx', 'png', 'jpg', 'jpeg'],
@@ -484,6 +483,11 @@ app || (app = {});
 
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
 
+            var $fieldFile = $('<input type="hidden" name="pregunta_'+ this.model.get('codigo_pregunta_encuesta') +'" id="pregunta_'+ this.model.get('codigo_pregunta_encuesta') +'_opcion_0">');
+
+            $fieldFile.val( fileObj.direccion_adjunto );
+
+            $fieldFile.appendTo($itemFile);
 
             // $itemFile.find('select').addClass('qq-hide')
             //     .filter('[class*=chosen-select]')

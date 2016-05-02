@@ -106,7 +106,7 @@ class EncuestaController extends Controller
 			}
 
 			$answers = [];
-			if(Auth::check()) {
+			if(Auth::check() || (isset($user) && $user instanceof Usuario)) {
 				$query = RespuestaEncuesta::query();
 				$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta');
 				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');

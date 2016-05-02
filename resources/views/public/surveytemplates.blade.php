@@ -356,6 +356,7 @@
 				<div class="row">
 					<div class="tablet-10 medium-9 tablet-centered columns">
 						<div id="attach-file-survey" class="uploader-attachments"></div>
+						<input type="hidden" name="pregunta_<%- codigo_pregunta_encuesta %>" value="<%- respuesta %>" <%- !opcional_pregunta_encuesta ? 'required' : '' %> >
 					</div>
 				</div>
 			</div>

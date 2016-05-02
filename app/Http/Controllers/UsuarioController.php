@@ -75,11 +75,12 @@ class UsuarioController extends Controller {
 					Usuario::sendConfirmacionEmail($user);
 				}
 			}catch(\Exception $e){
-				return Redirect::to('register')->with('register_open', 'data-openauto')->withErrors($e->getMessage())->withInput();
+				Log::error($e->getMessage());
+				return Redirect::to('register')->with('register_open', 'data-openauto')->withErrors(Lang::get('app.exception'))->withInput();
 			}
 			// Login User
         	Auth::loginUsingId($user->codigo_usuario);
-			return Redirect::route('home');
+			return Redirect::intended(RegistroSesion::getInstitutionHome());
 		}
 		return Redirect::to('register')->with('register_open', 'data-openauto')->withErrors($user->errors)->withInput();
 	}

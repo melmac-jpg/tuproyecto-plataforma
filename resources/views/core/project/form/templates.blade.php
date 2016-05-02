@@ -492,7 +492,7 @@
 					<span class="slah-separator">&frasl;</span>
 				@endif
 				@if(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('terpel'))
-					<span id="project-category-edit" class="gray-light-text field-text"><em><%- cargo_entidad %></em><%= _.isUndefined(cargo_entidad) ||  _.isNull(cargo_entidad) ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
+					<span id="project-category-edit" class="gray-light-text field-text"><em><%- cargo_entidad %></em><%= _.isUndefined(cargo_entidad) ||  _.isNull(cargo_entidad) ? '<span class="edit-no-result project-top-info-item text-dmd">Institución</span>' : '' %></span>
 					<span class="slah-separator">&frasl;</span>
 				@endif		
 				<span class="gray-light-text field-text">

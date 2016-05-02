@@ -15,21 +15,23 @@
 			<div class="contain-top-bar sticky-top-menu">
 				<nav id="nav-header" class="top-bar" data-topbar role="navigation" {{-- data-options="sticky_on: small" --}}>
 
-					<ul class="title-area">
-						<li class="name">
-							<ul class="right hide-for-medium-up sign-in-links singin-buttons-top-menu">
-								<li>
-									<a href="{{ URL::route('login') }}" class="button radius inst-secondary-outline color-like-links">Iniciar sesión</a>
-								</li>
-								<li>
-									<a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">{{ transtp('register') }}</a>
-								</li>
-							</ul>
-						</li>
-						<li class="toggle-topbar icon-bars-menu">
-							<a href="#"><i class="mdi mdi-menu"></i></a>
-						</li>
-					</ul>
+					@if(Auth::guest())
+						<ul class="title-area">
+							<li class="name">
+								<ul class="right hide-for-medium-up sign-in-links singin-buttons-top-menu">
+									<li>
+										<a href="{{ URL::route('login') }}" class="button radius inst-secondary-outline color-like-links">Iniciar sesión</a>
+									</li>
+									<li>
+										<a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">{{ transtp('register') }}</a>
+									</li>
+								</ul>
+							</li>
+							<li class="toggle-topbar icon-bars-menu">
+								<a href="#"><i class="mdi mdi-menu"></i></a>
+							</li>
+						</ul>
+					@endif
 
 					{{-- navegation top menu --}}
 					<section class="top-bar-section">
@@ -67,17 +69,19 @@
 											@endforeach
 										</ul>
 									</li>
-									<li>
-										{{-- sign-in buttons --}}
-										<ul class="right singin-buttons-top-menu inline-list-grid valign-center show-for-medium-up">
-											<li class="no-warp">
-												<a href="{{ URL::route('login') }}" class="button radius inst-secondary-outline color-like-links" data-reveal-id="modal-login">Iniciar Sesión</a>
-											</li>
-											<li class="no-warp">
-												<a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">{{ transtp('register') }}</a>
-											</li>
-										</ul>
-									</li>
+									@if(Auth::guest())
+										<li>
+											{{-- sign-in buttons --}}
+											<ul class="right singin-buttons-top-menu inline-list-grid valign-center show-for-medium-up">
+												<li class="no-warp">
+													<a href="{{ URL::route('login') }}" class="button radius inst-secondary-outline color-like-links" data-reveal-id="modal-login">Iniciar Sesión</a>
+												</li>
+												<li class="no-warp">
+													<a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">{{ transtp('register') }}</a>
+												</li>
+											</ul>
+										</li>
+									@endif
 								</ul>
 							</li>
 						</ul>

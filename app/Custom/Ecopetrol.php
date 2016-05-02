@@ -147,6 +147,7 @@ class Ecopetrol
 				->where('codigo_encuesta', '=', $survey->codigo_encuesta);
       	});
 
+		$query->where('entidad.seg_codigo_usuario', Auth::user()->codigo_usuario);
 		return $query->first();
 	}	
 }
