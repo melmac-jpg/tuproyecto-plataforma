@@ -647,15 +647,15 @@ app || (app = {});
             var $target = $(e.target).find(':input[data-invalid]:eq(0)');
 
 
-            console.log( $target );
+            // console.log( $target );
 
-            $("html, body").animate({
-                scrollTop: ( $target.offset().top + 80 ) +"px"
-            }, {
-                duration: 1000,
-                easing: 'swing',
-                complete: null
-            });
+            // $("html, body").animate({
+            //     scrollTop: ( $target.offset().top + 80 ) +"px"
+            // }, {
+            //     duration: 1000,
+            //     easing: 'swing',
+            //     complete: null
+            // });
         }
     });
 
