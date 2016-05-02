@@ -20,7 +20,7 @@ app || (app = {});
             'click .page-prev-survey': 'onPrevPage',
             'submit #form-survey-base': 'onStore',
             'change [area-has-subquestion]': 'onCheckSub',
-            // 'invalid.fndtn.abide #form-survey-base': 'invalidData'
+            'invalid.fndtn.abide #form-survey-base': 'invalidData'
         },
         parameters: {
             'pageSize': 10,
