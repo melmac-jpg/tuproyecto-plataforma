@@ -551,8 +551,8 @@ app || (app = {});
                 _this.onNextPage();
             }});
 
-            // this.$formSurvey.find(':submit').addClass('disabled');
-            // window.Misc.setSpinner( this.$formSurvey.find(':submit') );
+            this.$formSurvey.find(':submit').addClass('disabled');
+            window.Misc.setSpinner( this.$formSurvey.find(':submit') );
         },
 
         /**

@@ -302,11 +302,16 @@ class EncuestaController extends Controller
 							break;
 						}
 					}
-				
+
 					// custom actions after insert survey
 					if ($request->has('ended')) {
 						$survey->callback($user);
 					}
+
+					// custom actions standby insert survey
+					// if ($request->has('continue-after')) {
+						$survey->standby($user);
+					// }
 
 					$response->success = true;
 					$response->respuestas = $answers;

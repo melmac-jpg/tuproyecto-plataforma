@@ -26,7 +26,7 @@
 									<div class="small-6 tablet-2 columns text-right">
 										{{-- <button type="button" class="page-next-survey button expand xmedium sky-blue btn-shadow radius">Siguiente</button> --}}
 							
-										<button  id="continue_after" class="button expand xmedium sky-blue btn-shadow radius button-save" area-text="Guardar y continuar después" type="submit" >Guardar y continuar después</button>
+										<!--<button  id="continue_after" class="button expand xmedium sky-blue btn-shadow radius button-save" area-text="Guardar y continuar después" type="submit" >Guardar y continuar después</button>-->
 
 										<button class="page-next-survey button expand xmedium sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" >Siguiente</button>
 									</div>
