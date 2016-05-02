@@ -327,11 +327,8 @@ class EncuestaController extends Controller
 						// $survey->standby($user);
 					// }
 
-					$response->success = false;
-					$response->errors = 'Adjuntos formulario';
-
-					// $response->success = true;
-					// $response->respuestas = $answers;
+					$response->success = true;
+					$response->respuestas = $answers;
 
 					// Commit Transaction
 					DB::commit();
