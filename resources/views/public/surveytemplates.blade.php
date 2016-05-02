@@ -147,7 +147,7 @@
 </script>
 {{-- invalid data message --}}
 <script type="text/template" id="survey-invalid-message-tpl">
-	<p>Faltan datos requeridos</p>
+	<p>Por favor corrige todos los campos requeridos e intenta nuevamente.</p>
 </script>
 
 {{-- open question survey --}}

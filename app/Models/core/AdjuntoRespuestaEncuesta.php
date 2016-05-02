@@ -90,6 +90,7 @@ class AdjuntoRespuestaEncuesta extends Model
    	{
 		$object = new \stdClass();
 		$object->uuid = TuProyecto::encryptSrcParams([$attached->codigo_adjunto]);
+		$object->name = $attached->direccion_adjunto;
 		$object->direccion_adjunto = $attached->direccion_adjunto;
 		return $object;
    	}

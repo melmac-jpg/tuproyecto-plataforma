@@ -652,7 +652,7 @@ app || (app = {});
             $("html, body").animate({
                 scrollTop: ( $target.offset().top + 80 ) +"px"
             }, {
-                duration: 2000,
+                duration: 1000,
                 easing: 'swing',
                 complete: null
             });

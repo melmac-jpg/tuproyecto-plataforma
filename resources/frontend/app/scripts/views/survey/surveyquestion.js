@@ -370,6 +370,7 @@ app || (app = {});
                     },
                     params: {
                         '_token': $('meta[name="csrf-token"]').attr('content'),
+                        'codigo_encuesta': this.parameters['codigo_encuesta'],
                         'codigo_pregunta_encuesta': _this.model.get('codigo_pregunta_encuesta')
                     },
                     forceConfirm: true
