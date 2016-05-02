@@ -324,6 +324,26 @@ class Encuesta extends Model {
    	}
 
    	/**
+	 * Standby response resource.
+	 */
+   	public function standby(Usuario $user)
+   	{
+   		if(in_array($this->codigo_encuesta, [Ecopetrol::$national, Ecopetrol::$regional, Ecopetrol::$innovation])) {
+			// Ecopetrol nacional, regional, innovacion
+			// Set complete user survey
+			$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
+			if($userSurvey instanceof UsuarioEncuesta) {
+				UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('pending')]);
+			}	
+		}
+		// Set complete user survey
+		$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)->where('usuario_encuesta.codigo_usuario', '=', $user->codigo_usuario)->first();
+		if($userSurvey instanceof UsuarioEncuesta) {
+			UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->update(['codigo_estado' => Estado::getState('pending')]);
+		}
+   	}
+
+   	/**
 	 * Custom actions before insert.
 	 */
    	public function before($request)

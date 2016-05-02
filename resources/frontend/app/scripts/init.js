@@ -1334,7 +1334,7 @@ var app = app || {};
 
                     $( 'input[data-reldata="'+ $el.data('reldata') +'"]' ).each(function(index, el) {
 
-                        if( $(el).val().length && $(el).data('invalid') != undefined )
+                        if( $(el).val().length && $(el).data('invalid') == undefined )
                             quantity++;
                     });
 

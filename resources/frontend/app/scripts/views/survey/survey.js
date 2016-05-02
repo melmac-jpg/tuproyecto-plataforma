@@ -517,13 +517,16 @@ app || (app = {});
         * store survey questions
         */
         onStore: function (e) {
+
             e.preventDefault();
 
             var _this = this;
 
             var data = window.Misc.formToJson(e.target);
 
-            // reach to the end
+            data['continue-after'] = true;
+
+            // // reach to the end
             if( this.surveyQuestions.state.currentPage == this.surveyQuestions.state.lastPage  ) data['ended'] = true;
 
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {

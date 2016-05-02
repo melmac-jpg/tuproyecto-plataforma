@@ -11,7 +11,7 @@ use Auth, Cache, DB, Log, Lang, URL;
 
 use TuProyecto, Custom\Terpel, Custom\Ecopetrol;
 
-use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario;
+use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario, App\Adjunto, App\TipoAdjunto, App\AdjuntoRespuestaEncuesta;
 
 class EncuestaController extends Controller
 {
@@ -142,8 +142,7 @@ class EncuestaController extends Controller
 	 */
 	public function update(Request $request, $id)
 	{
-		if ($request->ajax()) {
-
+		// if ($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_encuesta) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_encuesta || !is_numeric($codigo_encuesta)) {
@@ -297,8 +296,23 @@ class EncuestaController extends Controller
 									// Add answer response
 									$answerResponse->respuesta = $answer->texto_respuesta_encuesta;
 									$answers[] = $answerResponse;
-								}
 
+									if(in_array($question->tipo_campo_pregunta, [13])) {
+
+										// Adjunto
+							   			$attached = new Adjunto();
+										$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('document');
+							   			$attached->direccion_adjunto = $request->input("pregunta_$question->codigo_pregunta_encuesta");
+							   			$attached->save();
+
+										// Adjunto Usuario
+										$attachedAnswer = new AdjuntoRespuestaEncuesta;
+										$attachedAnswer->codigo_adjunto = $attached->codigo_adjunto;
+										$attachedAnswer->codigo_respuesta_encuesta = $answer->codigo_respuesta_encuesta;
+										$attachedAnswer->codigo_estado = Estado::getState('active');
+							   			$attachedAnswer->save();
+									}
+								}
 							break;
 						}
 					}
@@ -308,11 +322,16 @@ class EncuestaController extends Controller
 						$survey->callback($user);
 					}
 
-					// $response->success = true;
-					// $response->respuestas = $answers;
+					// custom actions standby insert survey
+					// if ($request->has('continue-after')) {
+						// $survey->standby($user);
+					// }
 
 					$response->success = false;
-					$response->errors = 'Prueba uploader';
+					$response->errors = 'Adjuntos formulario';
+
+					// $response->success = true;
+					// $response->respuestas = $answers;
 
 					// Commit Transaction
 					DB::commit();
@@ -323,8 +342,8 @@ class EncuestaController extends Controller
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 			}
-		}
-		abort(404);
+		// }
+		// abort(404);
 	}
 
 	/**

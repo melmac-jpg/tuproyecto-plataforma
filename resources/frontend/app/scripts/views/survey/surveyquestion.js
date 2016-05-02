@@ -488,7 +488,7 @@ app || (app = {});
             $fieldFile.val( fileObj.direccion_adjunto );
 
             if( !this.model.get('opcional_pregunta_encuesta') ) {
-                console.log( $fieldFile );
+
                 $fieldFile.attr('data-abide-validator', 'oneDataMinimun');
                 $fieldFile.attr('data-reldata', 'pregunta_'+ this.model.get('codigo_pregunta_encuesta'));
             }
@@ -496,25 +496,6 @@ app || (app = {});
             $fieldFile.appendTo($itemFile);
             $('#form-survey-base').foundation('abide');
             $fieldFile.trigger('change');
-
-            // $itemFile.find('select').addClass('qq-hide')
-            //     .filter('[class*=chosen-select]')
-            //     .next('.chosen-container').addClass('qq-hide');
-
-            // if( fileObj['codigo_documento'] !== undefined ){
-            //     $itemFile.find('#codigo_documento option[value='+ fileObj.codigo_documento +']')
-            //              .attr('selected', true);
-
-            //     $itemFile.find('.label-codigo-documento').text(fileObj.label_documento).removeClass('qq-hide');
-            // }
-
-            // if ( fileObj['codigo_privacidad_contenido'] !== undefined ){
-            //     $itemFile.find('#codigo_privacidad_contenido option[value='+ fileObj['codigo_privacidad_contenido'] +']')
-            //              .attr('selected', true);
-
-            //     $itemFile.find('.label-codigo_privacidad').text(fileObj.label_privacidad_contenido).removeClass('qq-hide');
-            // }
-
         }
     });
 

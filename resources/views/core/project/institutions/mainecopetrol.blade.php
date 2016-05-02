@@ -226,6 +226,30 @@
 										{{-- Render info video --}}
 									</div>
 								</div>
+								<div id="project-share-container" class="panel <%- owner ? 'editable' : '' %>">
+									<ul class="list-share-project list-separator">
+										<% if(owner){ %>
+											<li class="clearfix">
+												<ul id="buttons-project-privacy-action" class="left no-bullet states-product-privacy">
+													{{-- Render buttoms follows --}}
+												</ul>
+											</li>
+
+											<li class="clearfix">
+												@include('public.guidevideo',
+													array(
+													'urlvideo' => 'https://www.youtube.com/watch?v=BlXP9CKRjgI',
+													'playerid' => 'playerwall',
+													'title' => 'Cómo subir un video en youtube'
+												)) 
+												<a href="#" class="small sky-blue radius btn-bold btn-shadow btn-lowerc" data-reveal-id="videoModal">
+													   <i class="mdi mdi-youtube-play"></i>
+														Cómo subir un video en youtube
+												</a>
+											</li>
+										<% } %>
+									</ul>
+								</div>
 							</div>
 						</aside>
 					</div>
@@ -309,6 +333,7 @@
 					<%- nombre_encuesta %>
 				</a>
 				</h5>
+				<br>
 				<% if(owner){ %>
 					<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta})) %>" class=" small sky-blue radius btn-bold btn-shadow btn-lowerc">
 					   <i class="mdi mdi-pencil"></i>

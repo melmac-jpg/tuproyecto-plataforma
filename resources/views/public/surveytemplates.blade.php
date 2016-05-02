@@ -23,8 +23,11 @@
 									<div class="small-12 tablet-2 tablet-offset-8 columns text-right">
 										<button type="button" class="page-prev-survey button expand xmedium white-skyblue btn-shadow radius">Anterior</button>
 									</div>
-									<div class="small-12 tablet-2 columns text-right">
+									<div class="small-6 tablet-2 columns text-right">
 										{{-- <button type="button" class="page-next-survey button expand xmedium sky-blue btn-shadow radius">Siguiente</button> --}}
+
+										<!--<button  id="continue_after" class="button expand xmedium sky-blue btn-shadow radius button-save" area-text="Guardar y continuar después" type="submit" >Guardar y continuar después</button>-->
+
 										<button class="page-next-survey button expand xmedium sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" >Siguiente</button>
 									</div>
 								</div>
@@ -356,7 +359,7 @@
 				<div class="row">
 					<div class="tablet-10 medium-9 tablet-centered columns">
 						<div id="attach-file-survey" class="uploader-attachments"></div>
-						<input type="hidden" name="pregunta_<%- codigo_pregunta_encuesta %>" value="" data-abide-validator="<%- !opcional_pregunta_encuesta ? 'oneDataMinimun' : '' %>" <%- !opcional_pregunta_encuesta ? 'data-reldata=pregunta_'+ codigo_pregunta_encuesta : '' %>>
+						<input type="hidden" name="pregunta_<%- codigo_pregunta_encuesta %>_validate" value="" data-abide-validator="<%- !opcional_pregunta_encuesta ? 'oneDataMinimun' : '' %>" <%- !opcional_pregunta_encuesta ? 'data-reldata=pregunta_'+ codigo_pregunta_encuesta : '' %>>
 					</div>
 				</div>
 			</div>
