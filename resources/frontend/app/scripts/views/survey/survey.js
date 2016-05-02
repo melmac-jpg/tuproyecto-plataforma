@@ -644,7 +644,18 @@ app || (app = {});
                 type: 'alert'
             }));
 
-            // e.target;
+            var $target = $(e.target).find(':input[data-invalid]:eq(0)');
+
+
+            console.log( $target );
+
+            $("html, body").animate({
+                scrollTop: ( $target.offset().top + 80 ) +"px"
+            }, {
+                duration: 2000,
+                easing: 'swing',
+                complete: null
+            });
         }
     });
 
