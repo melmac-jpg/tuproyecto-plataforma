@@ -25,7 +25,7 @@ class Ciudad extends Model {
 
         return Cache::rememberForever($cache, function() {
             $query = Ciudad::query();
-            $query->select('codigo_ciudad as key', DB::raw("trim(initcap(nombre_ciudad) || ' - ' || COALESCE(initcap(distrito_ciudad), '') || ' - ' || COALESCE(initcap(codigo_pais), '')) as value"));
+            $query->select('codigo_ciudad as key', DB::raw("trim(initcap(nombre_ciudad) || ' - ' || COALESCE(initcap(distrito_ciudad), '') || ' - ' || COALESCE(initcap(pais.codigo_pais), '')) as value"));
             $query->join('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
 
             $query->join('core.pais_institucion', function($join) {
