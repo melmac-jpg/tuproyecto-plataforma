@@ -38,16 +38,6 @@ class RegistroFaseUsuario extends Model {
         return false;
     }
 
-    /**
-     * SQL used to validate the state of purchase.
-     *
-     * @var string
-     */
-    public static $raw_survey = '(CASE 
-            WHEN (COALESCE(usuario_encuesta.codigo_estado, 0) = 11)  THEN \'complete\' 
-            WHEN (COALESCE(usuario_encuesta.codigo_estado, 0) = 14)  THEN \'pending\'
-        END)';
-
     public static function verifyRegisterUser(Convocatoria $call, $typeuser) 
     {       
         $query = RegistroFaseUsuario::query();
@@ -194,7 +184,8 @@ class RegistroFaseUsuario extends Model {
         $object->srcparams = TuProyecto::encryptSrcParams([$partcipant->codigo_usuario]);
 
         $object->url_profile = $partcipant->usuario->getProfileUrl();
-
+        $object->owner =  Auth::check() && Auth::user()->codigo_usuario == $partcipant->codigo_usuario ? true : false;
+    
         return $object;
     }
 

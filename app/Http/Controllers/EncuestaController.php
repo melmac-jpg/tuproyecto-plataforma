@@ -297,20 +297,30 @@ class EncuestaController extends Controller
 									$answerResponse->respuesta = $answer->texto_respuesta_encuesta;
 									$answers[] = $answerResponse;
 
-									if(in_array($question->tipo_campo_pregunta, [13])) {
+									if(in_array($question->tipo_campo_pregunta, [Encuesta::getFieldType('file')])) {
 
-										// Adjunto
-							   			$attached = new Adjunto();
-										$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('document');
-							   			$attached->direccion_adjunto = $request->input("pregunta_$question->codigo_pregunta_encuesta");
-							   			$attached->save();
+										$attachedAnswer = AdjuntoRespuestaEncuesta::where('codigo_respuesta_encuesta', $answer->codigo_respuesta_encuesta)->first();
+										if(!$attachedAnswer instanceof AdjuntoRespuestaEncuesta) {
+											// Adjunto
+								   			$attached = new Adjunto();
+											$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('document');
+								   			$attached->direccion_adjunto = $request->input("pregunta_$question->codigo_pregunta_encuesta");
+								   			$attached->save();
 
-										// Adjunto Usuario
-										$attachedAnswer = new AdjuntoRespuestaEncuesta;
-										$attachedAnswer->codigo_adjunto = $attached->codigo_adjunto;
-										$attachedAnswer->codigo_respuesta_encuesta = $answer->codigo_respuesta_encuesta;
-										$attachedAnswer->codigo_estado = Estado::getState('active');
-							   			$attachedAnswer->save();
+											// Adjunto Usuario
+											$attachedAnswer = new AdjuntoRespuestaEncuesta;
+											$attachedAnswer->codigo_adjunto = $attached->codigo_adjunto;
+											$attachedAnswer->codigo_respuesta_encuesta = $answer->codigo_respuesta_encuesta;
+											$attachedAnswer->codigo_estado = Estado::getState('active');
+								   			$attachedAnswer->save();
+								   		}else{
+								   			
+								   			$attached = Adjunto::find($attachedAnswer->codigo_adjunto);
+								   			if($attached instanceof Adjunto){
+								   				$attached->direccion_adjunto = $request->input("pregunta_$question->codigo_pregunta_encuesta");
+								   				$attached->save();	
+								   			}	
+								   		}
 									}
 								}
 							break;
@@ -327,11 +337,8 @@ class EncuestaController extends Controller
 						// $survey->standby($user);
 					// }
 
-					$response->success = false;
-					$response->errors = 'Adjuntos formulario';
-
-					// $response->success = true;
-					// $response->respuestas = $answers;
+					$response->success = true;
+					$response->respuestas = $answers;
 
 					// Commit Transaction
 					DB::commit();
