@@ -18,9 +18,9 @@
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Comet Chat Css --}}
-		{{-- <link type="text/css" rel="stylesheet" media="all" href="/chat/cometchatcss.php" /> --}}
+		<link type="text/css" rel="stylesheet" media="all" href="/chat/cometchatcss.php" />
 		{{-- Woopra --}}
-		{{-- @include('public.woopra') --}}
+		@include('public.woopra')
 	@endif
 
 	{{-- Modernizr --}}
@@ -142,10 +142,10 @@
 	@if ($app->environment('production'))
 		@if (Auth::check())
 			{{-- Comet Chat Js --}}
-			{{-- <script type="text/javascript" src="/chat/cometchatjs.php" charset="utf-8"></script> --}}
+			<script type="text/javascript" src="/chat/cometchatjs.php" charset="utf-8"></script>
 		@endif
 		{{-- Zendesk SDK --}}
-		{{-- @include('public.zendesk') --}}
+		@include('public.zendesk')
 		{{-- Google Analytics API --}}
 		@include('public.googleanalytics')
 	@endif
