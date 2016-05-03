@@ -112,7 +112,7 @@ var app = app || {};
                 switch(typeLength){
                     case 'maxLength':
                         hasLength = textFld.length;
-                        textLen = ' Carateres';
+                        textLen = ' Caracteres';
                     break;
 
                     case 'maxWords':
@@ -121,7 +121,7 @@ var app = app || {};
                     break;
 
                     default:
-                        hasLength = textFld.length; textLen = ' Carateres';
+                        hasLength = textFld.length; textLen = ' Caracteres';
                     break;
                 }
 
@@ -1281,7 +1281,7 @@ var app = app || {};
                 'full_year': /[1-9][0-9]{3}/,
                 'url_simple': /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+(\/(.)*)?(\?(.)*)?/i,
                 'nickname': /^[a-zA-Z0-9\._-]{0,15}$/,
-                'singleText': /(.|[\n\r])*/igm
+                'singleText': /(.|[\n\r])*/i
             },
             validators: {
                 maxLength: function(el, required, parent) {

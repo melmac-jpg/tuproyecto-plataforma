@@ -406,13 +406,13 @@ app || (app = {});
             if( this.parameters.typeSurvey.toLowerCase() == 'pageable' ) {
 
                 this.surveyQuestions.fullCollection = null;
-                this.surveyQuestions.setPageSize(this.parameters['pageSize'], {first:true, fetch:false, silent:false});
-                this.surveyQuestions.reset( this.showHideQuestions[window._tp.classQuestionSurvey['visible']], {silent:false} );
+                this.surveyQuestions.state.totalRecords = this.showHideQuestions[window._tp.classQuestionSurvey['visible']].length;
                 this.surveyQuestions.switchMode('client', {
                     fetch : false,
                     resetState : false,
                     models : this.showHideQuestions[window._tp.classQuestionSurvey['visible']]
                 });
+                this.surveyQuestions.setPageSize(this.parameters['pageSize'], {first:true, fetch:false});
 
                 // remove preview button if survey is on the first page
                 if( !this.surveyQuestions.hasPreviousPage() ){
@@ -644,18 +644,17 @@ app || (app = {});
                 type: 'alert'
             }));
 
-            var $target = $(e.target).find(':input[data-invalid]:eq(0)');
+            var $target = $(e.target).find(':input[data-invalid]:eq(0)').parents('.item-question-survey');
 
-
-            console.log( $target );
-
-            $("html, body").animate({
-                scrollTop: ( $target.offset().top + 80 ) +"px"
-            }, {
-                duration: 1000,
-                easing: 'swing',
-                complete: null
-            });
+            $target.parents().filter(function () {
+                        return ( _.contains(['fixed','relative'], $(this).css('position')) && _.contains(['auto','scroll'], $(this).css('overflow')) ) || $(this).is('body');
+                    }).animate({
+                        scrollTop: ( $target.offset().top - 85 ) +"px"
+                    }, {
+                        duration: 1000,
+                        easing: 'swing',
+                        complete: null
+                    });
         }
     });
 
