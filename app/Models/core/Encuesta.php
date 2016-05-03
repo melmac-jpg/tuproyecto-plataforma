@@ -32,6 +32,12 @@ class Encuesta extends Model {
 		endswitch;
     }
 
+	public static function getFieldType($type) {
+    	switch ($type) :
+		    case 'file': return 13;
+			default: return 'Not type identified';
+		endswitch;
+    }
 
     public static function getSurveyEntity($user)
    	{
