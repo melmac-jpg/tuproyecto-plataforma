@@ -18,10 +18,12 @@ class Ciudad extends Model {
     }
     public static function getCities()
     {
-        // if (Cache::has('_cities')) {
-        //     return Cache::get('_cities');    
-        // }
-        // return Cache::rememberForever('_cities', function() {
+        $cache = sprintf('_%s_%s', '_cities_institucion_', RegistroSesion::getInstitution());
+        if (Cache::has($cache)) {
+            return Cache::get($cache);    
+        }
+
+        return Cache::rememberForever($cache, function() {
             $query = Ciudad::query();
             $query->select('codigo_ciudad as key', DB::raw("trim(initcap(nombre_ciudad) || ' - ' || COALESCE(initcap(distrito_ciudad), '')) as value"));
             $query->join('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
@@ -35,7 +37,7 @@ class Ciudad extends Model {
             $query->orderby('distrito_ciudad','asc');
             $query->orderby('nombre_ciudad','asc'); 
             return $query->get();      
-        // });
+        });
     }
     /**
     * Cities List.
