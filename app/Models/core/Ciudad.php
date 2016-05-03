@@ -34,7 +34,7 @@ class Ciudad extends Model {
 
             $query->whereRaw("ciudad.codigo_pais = 'COL'");    
             $query->orderby('distrito_ciudad','asc');
-            $query->orderby('nombre_ciudad','asc');
+            $query->orderby('nombre_ciudad','asc'); 
             return $query->get();      
         // });
     }
