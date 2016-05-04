@@ -280,8 +280,8 @@
                 request: this.settings.uploadding,
                 thumbnails: {
                     placeholders: {
-                        waitingPath: 'img/waiting-generic.png',
-                        notAvailablePath: 'img/not_available-generic.png'
+                        waitingPath: window.Misc.urlFull('img/waiting-generic.png'),
+                        notAvailablePath: window.Misc.urlFull('img/not_available-generic.png')
                     }
                 },
                 autoUpload: true,

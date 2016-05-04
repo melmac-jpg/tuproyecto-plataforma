@@ -362,7 +362,7 @@ app || (app = {});
                     }
                 },
                 deleteFile: {
-                    enabled: true,
+                    enabled: false,
                     endpoint: window.Misc.urlFull(Route.route('adjunto.encuesta.index')),
                     customHeaders: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
@@ -381,15 +381,16 @@ app || (app = {});
                 // },
                 thumbnails: {
                     placeholders: {
-                        waitingPath: 'img/waiting-generic.png',
-                        notAvailablePath: 'img/not_available-generic.png'
+                        waitingPath: window.Misc.urlFull('img/waiting-generic.png'),
+                        notAvailablePath: window.Misc.urlFull('img/not_available-generic.png')
                     }
                 },
                 autoUpload: true,
                 multiple: false,
                 validation: {
                     allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx', 'pps', 'ppt', 'pptx', 'png', 'jpg', 'jpeg'],
-                    itemLimit: 1,
+                    itemLimit: 0,
+                    stopOnFirstInvalidFile: false,
                     sizeLimit: (8 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
                 },
                 // Events handlers
