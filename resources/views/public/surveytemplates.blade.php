@@ -20,13 +20,27 @@
 							</div>
 							<div class="buttons-action-survey hidesoft">
 								<div class="row">
-									<div class="small-12 tablet-2 tablet-offset-8 columns text-right">
-										<button type="button" class="page-prev-survey button expand xmedium white-skyblue btn-shadow radius">Anterior</button>
+									{{-- <div class="row">
+										<div class="small-12 columns">
+										</div>
 									</div>
-									<div class="small-6 tablet-2 columns text-right">
-										{{-- <button type="button" class="page-next-survey button expand xmedium sky-blue btn-shadow radius">Siguiente</button> --}}
-
-										<button class="page-next-survey button expand xmedium sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" >Siguiente</button>
+									<div class="small-6 tablet-2 tablet-offset-8 columns text-right">
+									</div> --}}
+									<div class="small-12 columns text-right">
+										<ul class="inline-list-items">
+											<% if(preguardado_encuesta) { %>
+												<li>
+													<a href="{{ URL::route('muro.index') }}" title="Cancelar" class="button xmedium secondary btn-shadow radius">Cancelar</a>
+												</li>
+											<% } %>
+											<li>
+												<button type="button" class="page-prev-survey button xmedium white-skyblue btn-shadow radius">Anterior</button>
+											</li>
+											<li>
+												{{-- <button type="button" class="page-next-survey button xmedium sky-blue btn-shadow radius">Siguiente</button> --}}
+												<button class="page-next-survey button xmedium sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" >Siguiente</button>
+											</li>
+										</ul>
 									</div>
 								</div>
 								<div class="row">
