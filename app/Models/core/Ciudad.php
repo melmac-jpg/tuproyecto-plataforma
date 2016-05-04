@@ -38,8 +38,9 @@ class Ciudad extends Model {
 
             $query->orderby('distrito_ciudad','asc');
             $query->orderby('nombre_ciudad','asc'); 
-            return $query->get();      
-        });
+            return $query->get();  
+
+        }); 
     }
     /**
     * Cities List.
