@@ -47,24 +47,24 @@ class Ecopetrol
 		    $data['biografia_usuario'] =  isset($request['pregunta_736']) ? $request['pregunta_736'] :'';
 		}
 		elseif($survey->codigo_encuesta == Ecopetrol::$formulario_37){
-		    $data['nombre_usuario'] =  isset($request['pregunta_799']) ? $request['pregunta_729'] :'';
-		    $data['biografia_usuario'] =  isset($request['pregunta_800']) ? $request['pregunta_736'] :'';
+		    $data['nombre_usuario'] =  isset($request['pregunta_799']) ? $request['pregunta_799'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_800']) ? $request['pregunta_800'] :'';
 		}
 		elseif($survey->codigo_encuesta == Ecopetrol::$formulario_38){
-		    $data['nombre_usuario'] =  isset($request['pregunta_837']) ? $request['pregunta_729'] :'';
-		    $data['biografia_usuario'] =  isset($request['pregunta_838']) ? $request['pregunta_736'] :'';
+		    $data['nombre_usuario'] =  isset($request['pregunta_837']) ? $request['pregunta_837'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_838']) ? $request['pregunta_838'] :'';
 		}
 		elseif($survey->codigo_encuesta == Ecopetrol::$formulario_39){
-		    $data['nombre_usuario'] =  isset($request['pregunta_875']) ? $request['pregunta_729'] :'';
-		    $data['biografia_usuario'] =  isset($request['pregunta_876']) ? $request['pregunta_736'] :'';
+		    $data['nombre_usuario'] =  isset($request['pregunta_875']) ? $request['pregunta_875'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_876']) ? $request['pregunta_876'] :'';
 		}
 		elseif($survey->codigo_encuesta == Ecopetrol::$formulario_40){
-		    $data['nombre_usuario'] =  isset($request['pregunta_913']) ? $request['pregunta_729'] :'';
-		    $data['biografia_usuario'] =  isset($request['pregunta_914']) ? $request['pregunta_736'] :'';
+		    $data['nombre_usuario'] =  isset($request['pregunta_913']) ? $request['pregunta_913'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_914']) ? $request['pregunta_914'] :'';
 		}
 		elseif($survey->codigo_encuesta == Ecopetrol::$formulario_41){
-		    $data['nombre_usuario'] =  isset($request['pregunta_952']) ? $request['pregunta_729'] :'';
-		    $data['biografia_usuario'] =  isset($request['pregunta_953']) ? $request['pregunta_736'] :'';
+		    $data['nombre_usuario'] =  isset($request['pregunta_952']) ? $request['pregunta_952'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_953']) ? $request['pregunta_953'] :'';
 		}
 
 		if(!$user instanceof Usuario) {
