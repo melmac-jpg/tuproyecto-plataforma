@@ -18,7 +18,7 @@ class Ecopetrol
 	public static $formulario_39 = 39;
 	public static $formulario_40 = 40;
 	public static $formulario_41 = 41;
-	
+
    	/**
 	 * Custom actions create project ecopetrol.
 	 * 
@@ -112,11 +112,7 @@ class Ecopetrol
 		   			// Data Entity
 		   			$dataEntity = new DatoEntidad;
 		            $dataEntity->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
-		            if($survey->codigo_encuesta == Ecopetrol::$innovation){
-						$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('private');	
-		            }else{
-						$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('public');	
-		            }
+					$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('private');	
 					$dataEntity->codigo_estado = Estado::getState('active');
 					$dataEntity->save();
 
