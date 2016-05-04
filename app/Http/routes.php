@@ -395,6 +395,7 @@ Route::group(['prefix' => 'encuesta'], function()
 {	
 	Route::get('register', ['as' => 'encuesta.register', 'uses' => 'EncuestaController@register']);
 	Route::get('revision/{encuesta}/{usuario}', ['as' => 'encuesta.revision', 'uses' => 'EncuestaController@revision']);	
+	Route::get('cancelar/{encuesta}', ['as' => 'encuesta.cancelar', 'uses' => 'EncuestaController@cancelar']);
 });
 Route::resource('encuesta', 'EncuestaController', ['only' => ['index', 'show', 'update']]);
 

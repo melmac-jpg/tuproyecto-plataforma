@@ -143,6 +143,7 @@ class Encuesta extends Model {
 				$object->color_encuesta = $survey->color_encuesta;
 				$object->paginacion_encuesta = $survey->paginacion_encuesta;
 				$object->redirect_to = $survey->redirect_encuesta ?: URL::route('home');
+				$object->preguardado_encuesta = $survey->preguardado_encuesta;
 
 				$query = $survey->questions();
 				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');

@@ -20,9 +20,11 @@ app || (app = {});
             'click .page-prev-survey': 'onPrevPage',
             'submit #form-survey-base': 'onStore',
             'change [area-has-subquestion]': 'onCheckSub',
-            'invalid.fndtn.abide #form-survey-base': 'invalidData'
+            'invalid.fndtn.abide #form-survey-base': 'invalidData',
+            'click #continue-after': 'onStore'
         },
         parameters: {
+            'dataFilter' : {},
             'pageSize': 10,
             'typeSurvey': 'pageable',
             'review': false
@@ -79,6 +81,7 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             attributes.review = this.parameters.review;
+            attributes.dataFilter = this.parameters.dataFilter;
 
             this.$el.html( this.template(attributes) );
 
@@ -525,12 +528,13 @@ app || (app = {});
 
             var _this = this;
 
-            var data = window.Misc.formToJson(e.target);
+            var data = window.Misc.formToJson(this.$formSurvey);
 
-            data['continue-after'] = true;
-
-            // // reach to the end
+            // reach to the end
             if( this.surveyQuestions.state.currentPage == this.surveyQuestions.state.lastPage  ) data['ended'] = true;
+
+            // if save and continue after button throws it
+            if( $(e.currentTarget).hasClass('btn-continue-after') ) data['continue_after'] = true;
 
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
 

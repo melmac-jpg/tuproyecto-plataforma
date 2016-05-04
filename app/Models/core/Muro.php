@@ -226,7 +226,11 @@ class Muro extends Model {
    		$comments = $this->comentarios()
    			->join('core.comentario', 'comentario_muro.codigo_comentario', '=', 'comentario.codigo_comentario')
 			->join('seguridad.usuario', 'comentario.codigo_usuario', '=', 'usuario.codigo_usuario')
-			->join('param.institucion', 'institucion.codigo_institucion', '=', 'usuario.codigo_institucion')
+			->join('core.usuario_institucion', function($join) {
+	       		$join->on('usuario.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
+					->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+					->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+	      	})
    			->where('core.comentario_muro.codigo_estado', Estado::getState('active'))
    			->orderBy('comentario.fecha_comentario','asc')
    			->orderBy('comentario.hora_comentario','asc')

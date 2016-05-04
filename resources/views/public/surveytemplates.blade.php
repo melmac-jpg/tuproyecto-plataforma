@@ -20,17 +20,36 @@
 							</div>
 							<div class="buttons-action-survey hidesoft">
 								<div class="row">
-									<div class="small-12 tablet-2 tablet-offset-8 columns text-right">
-										<button type="button" class="page-prev-survey button expand xmedium white-skyblue btn-shadow radius">Anterior</button>
+									{{-- <div class="row">
+										<div class="small-12 columns">
+										</div>
 									</div>
-									<div class="small-6 tablet-2 columns text-right">
-										{{-- <button type="button" class="page-next-survey button expand xmedium sky-blue btn-shadow radius">Siguiente</button> --}}
-
-										<!--<button  id="continue_after" class="button expand xmedium sky-blue btn-shadow radius button-save" area-text="Guardar y continuar después" type="submit" >Guardar y continuar después</button>-->
-
-										<button class="page-next-survey button expand xmedium sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" >Siguiente</button>
+									<div class="small-6 tablet-2 tablet-offset-8 columns text-right">
+									</div> --}}
+									<div class="small-12 columns text-right">
+										<ul class="inline-list-items">
+											<% if(preguardado_encuesta) { %>
+												<li>
+													<a href="<%= window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': codigo_encuesta, 'program': dataFilter.program ? dataFilter.program : '' }) )%>" title="Cancelar" class="button xmedium secondary btn-shadow radius">Cancelar</a>
+												</li>
+											<% } %>
+											<li>
+												<button type="button" class="page-prev-survey button xmedium white-skyblue btn-shadow radius">Anterior</button>
+											</li>
+											<li>
+												{{-- <button type="button" class="page-next-survey button xmedium sky-blue btn-shadow radius">Siguiente</button> --}}
+												<button class="page-next-survey button xmedium sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" >Siguiente</button>
+											</li>
+										</ul>
 									</div>
 								</div>
+								<% if(preguardado_encuesta) { %>
+									{{-- <div class="row">
+										<div class="small-12 tablet-4 tablet-offset-8 columns">
+											<button id="continue-after" class="button expand xmedium sky-blue btn-shadow radius btn-resetc btn-continue-after">Guardar y continuar después</button>
+										</div>
+									</div> --}}
+								<% } %>
 							</div>
 						</div>
 					</div>
