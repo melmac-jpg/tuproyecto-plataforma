@@ -28,7 +28,7 @@
 					<li>
 						<a href="http://premioalainnovacion.ecopetrol.com.co/blog/general/premios-ecopetrol">
 							<div class="item-wrap-list radius text-center intro-boxes">
-								<i class="mdi mdi-trophy-award ecop-intro-icons vtop"></i>
+								<i class="mdi mdi-seal ecop-intro-icons vtop"></i>
 								<h5 class="title-small">Premios</h5>
 								<i class="mdi mdi-dots-horizontal view-more-dots"></i>
 								<span class="view-more-cta">ver más</span>
@@ -45,7 +45,6 @@
 							</div>
 						</a>
 					</li>
-
 				</ul>
 			</div>
 
