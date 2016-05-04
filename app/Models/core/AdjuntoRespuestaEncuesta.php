@@ -50,7 +50,7 @@ class AdjuntoRespuestaEncuesta extends Model
 			}
 
 			// Response ecopetrol
-			if(in_array($survey->codigo_encuesta, [Ecopetrol::$national, Ecopetrol::$regional, Ecopetrol::$innovation])) {
+			if(in_array($survey->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41])) {
 				// Ecopetrol nacional, regional, innovacion
 				$user = Ecopetrol::entity($survey);
 			}
