@@ -20,17 +20,36 @@
 							</div>
 							<div class="buttons-action-survey hidesoft">
 								<div class="row">
-									<div class="small-12 tablet-2 tablet-offset-8 columns text-right">
-										<button type="button" class="page-prev-survey button expand xmedium white-skyblue btn-shadow radius">Anterior</button>
+									{{-- <div class="row">
+										<div class="small-12 columns">
+										</div>
 									</div>
-									<div class="small-6 tablet-2 columns text-right">
-										{{-- <button type="button" class="page-next-survey button expand xmedium sky-blue btn-shadow radius">Siguiente</button> --}}
-
-										<!--<button  id="continue_after" class="button expand xmedium sky-blue btn-shadow radius button-save" area-text="Guardar y continuar después" type="submit" >Guardar y continuar después</button>-->
-
-										<button class="page-next-survey button expand xmedium sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" >Siguiente</button>
+									<div class="small-6 tablet-2 tablet-offset-8 columns text-right">
+									</div> --}}
+									<div class="small-12 columns text-right">
+										<ul class="inline-list-items">
+											<% if(preguardado_encuesta) { %>
+												<li>
+													<a href="{{ URL::route('encuesta.cancelar') }}" title="Cancelar" class="button xmedium secondary btn-shadow radius">Cancelar</a>
+												</li>
+											<% } %>
+											<li>
+												<button type="button" class="page-prev-survey button xmedium white-skyblue btn-shadow radius">Anterior</button>
+											</li>
+											<li>
+												{{-- <button type="button" class="page-next-survey button xmedium sky-blue btn-shadow radius">Siguiente</button> --}}
+												<button class="page-next-survey button xmedium sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" >Siguiente</button>
+											</li>
+										</ul>
 									</div>
 								</div>
+								<% if(preguardado_encuesta) { %>
+									<div class="row">
+										<div class="small-12 tablet-4 tablet-offset-8 columns">
+											<button id="continue-after" class="button expand xmedium sky-blue btn-shadow radius btn-resetc btn-continue-after">Guardar y continuar después</button>
+										</div>
+									</div>
+								<% } %>
 							</div>
 						</div>
 					</div>
@@ -175,13 +194,13 @@
 
 					<div class="row">
 						<div class="tablet-6 medium-5 columns end">
-							<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? '' : '' %><%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? 'maxLength' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? 'data-maxlen=200' : '' %> pattern="<%- _.findKey(window._tp.typeQuestionField, function (validate) { return validate == tipo_campo_pregunta; }) || '' %>" class="" >
+							<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? '' : '' %><%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? 'maxLength' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? (longitud_pregunta_encuesta ? 'data-maxlen='+longitud_pregunta_encuesta : 'data-maxlen=200') : '' %> pattern="<%- _.findKey(window._tp.typeQuestionField, function (validate) { return validate == tipo_campo_pregunta; }) || '' %>" class="" >
 						</div>
 					</div>
 
 				<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['longText']) { %>
 
-					<textarea name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="maxWords<%- pregunta_padre ? ' requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> data-maxlen="200"><%- respuesta %></textarea>
+					<textarea name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="maxWords<%- pregunta_padre ? '' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> data-maxlen="<%- longitud_pregunta_encuesta ? longitud_pregunta_encuesta : '200' %>"><%- respuesta %></textarea>
 
 				<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['cities']) { %>
 
@@ -226,7 +245,7 @@
 					</div>
 				<% } else if(tipo_campo_pregunta == window._tp.typeQuestionField['date']) { %>
 					<div class="row">
-						<div class="tablet-6 medium-5 columns end">
+						<div class="tablet-3 medium-2 columns end">
 							<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> pattern="<%- _.findKey(window._tp.typeQuestionField, function (validate) { return validate == tipo_campo_pregunta; }) || '' %>" class="datepk" >
 						</div>
 					</div>
@@ -373,7 +392,7 @@
 {{-- Template attachments file uploader --}}
 <script type="text/template" id="qq-attachments-survey-template">
 
-	<div class="qq-uploader-selector qq-uploader qq-uploader-attachments" qq-drop-area-text="Documentos">
+	<div class="qq-uploader-selector qq-uploader qq-uploader-attachments" qq-drop-area-text="Arrastra un archivo hasta aquí">
 		<div class="row">
 			<div class="small-12 tablet-4 tablet-centered columns">
 				<div id="button-upload" class="qq-upload-button-selector qq-upload-btn-file button tiny expand sky-blue btn-shadow radius">

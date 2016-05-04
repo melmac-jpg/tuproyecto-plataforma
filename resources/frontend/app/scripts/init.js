@@ -1348,8 +1348,10 @@ var app = app || {};
                     return quantity;
                 },
                 requiredOf: function(el, required, parent) {
-                    var from  = document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
-                        to    = el.value,
+                    var $el = $(el);
+
+                    var from  = $('#'+ $el.data('requiredof')).val(), //document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
+                        to    = $el.val(),
                         valid = (from.length ? !!(to.length) : true);
 
                     return valid;

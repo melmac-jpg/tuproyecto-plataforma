@@ -314,7 +314,7 @@ class EncuestaController extends Controller
 											$attachedAnswer->codigo_estado = Estado::getState('active');
 								   			$attachedAnswer->save();
 								   		}else{
-								   			
+
 								   			$attached = Adjunto::find($attachedAnswer->codigo_adjunto);
 								   			if($attached instanceof Adjunto){
 								   				$attached->direccion_adjunto = $request->input("pregunta_$question->codigo_pregunta_encuesta");
@@ -332,8 +332,8 @@ class EncuestaController extends Controller
 						$survey->callback($user);
 					}
 
-					// custom actions standby insert survey
-					// if ($request->has('continue-after')) {
+					// Custom actions standby insert survey
+					// if ($request->has('continue_after')) {
 						// $survey->standby($user);
 					// }
 
@@ -407,5 +407,16 @@ class EncuestaController extends Controller
 		}
 
 		return view('core.survey.main');
+	}
+
+	/**
+	 * Display the specified resource version review.
+	 *
+	 * @param  string  $url
+	 * @return \Illuminate\Http\Response
+	 */
+	public function cancelar(Request $request)
+	{
+		dd('Encuesta cancelar');
 	}
 }

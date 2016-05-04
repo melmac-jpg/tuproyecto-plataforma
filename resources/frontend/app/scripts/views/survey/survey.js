@@ -20,7 +20,8 @@ app || (app = {});
             'click .page-prev-survey': 'onPrevPage',
             'submit #form-survey-base': 'onStore',
             'change [area-has-subquestion]': 'onCheckSub',
-            'invalid.fndtn.abide #form-survey-base': 'invalidData'
+            'invalid.fndtn.abide #form-survey-base': 'invalidData',
+            'click #continue-after': 'onStore'
         },
         parameters: {
             'pageSize': 10,
@@ -233,9 +234,9 @@ app || (app = {});
                 }
             });
 
-            if( _.isNumber(opts.index) && (this.surveyQuestions.at(opts.index - 1) instanceof Backbone.Model) ) {
+            if( _.isNumber(opts.at) && (this.surveyQuestions.at(opts.at - 1) instanceof Backbone.Model) ) {
 
-                this.surveyQuestions.at(opts.index - 1).trigger('addAfter', view.render().el);
+                this.surveyQuestions.at(opts.at - 1).trigger('addAfter', view.render().el);
             }else {
 
                 wrapperQuestion = _.findWhere( this.model.get('agrupaciones') , {codigo_grupo_pregunta_encuesta: questionModel.get('codigo_grupo_pregunta_encuesta')} );
@@ -525,12 +526,13 @@ app || (app = {});
 
             var _this = this;
 
-            var data = window.Misc.formToJson(e.target);
+            var data = window.Misc.formToJson(this.$formSurvey);
 
-            data['continue-after'] = true;
-
-            // // reach to the end
+            // reach to the end
             if( this.surveyQuestions.state.currentPage == this.surveyQuestions.state.lastPage  ) data['ended'] = true;
+
+            // if save and continue after button throws it
+            if( $(e.currentTarget).hasClass('btn-continue-after') ) data['continue_after'] = true;
 
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
 
@@ -631,7 +633,7 @@ app || (app = {});
             // add questions
             this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt});
 
-            // console.log( this.surveyQuestions, this.surveyQuestions.state );
+            // console.log(this.surveyQuestions, this.surveyQuestions.state );
         },
 
         /**
