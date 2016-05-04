@@ -9,6 +9,7 @@ return [
 	'documents' => 'Documentos',
 
 	'programs' => [
-		'apply' => 'Participa'
+		'apply' => 'Participa',
+		'cancelregistration' => 'Cancelar inscripción'
 	]
 ];

@@ -7,6 +7,7 @@ return [
 	'members' => 'Integrantes',
 
 	'programs' => [
-		'apply' => 'Postula tu trabajo'
+		'apply' => 'Postula tu trabajo',
+		'cancelregistration' => 'Cancelar postulación'
 	]
 ];
