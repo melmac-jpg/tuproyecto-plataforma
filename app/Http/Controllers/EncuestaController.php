@@ -11,7 +11,7 @@ use Auth, Cache, DB, Log, Lang, URL;
 
 use TuProyecto, Custom\Terpel, Custom\Ecopetrol;
 
-use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario, App\Adjunto, App\TipoAdjunto, App\AdjuntoRespuestaEncuesta;
+use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario, App\Adjunto, App\TipoAdjunto, App\AdjuntoRespuestaEncuesta, App\Convocatoria, App\Fase, App\RegistroFaseUsuario;
 
 class EncuestaController extends Controller
 {
@@ -415,8 +415,36 @@ class EncuestaController extends Controller
 	 * @param  string  $url
 	 * @return \Illuminate\Http\Response
 	 */
-	public function cancelar(Request $request)
+	public function cancelar(Request $request, $id)
 	{
-		dd('Encuesta cancelar');
+		// Decrypt src-params
+		list($codigo_encuesta) = TuProyecto::decryptSrcParams($id);
+		if(!$codigo_encuesta || !is_numeric($codigo_encuesta)) {
+			abort(403);
+		}
+
+		$survey = Encuesta::find($codigo_encuesta);
+		if(!$survey instanceof Encuesta) {
+			abort(404);
+		}
+		
+		// If survey is required for program 
+		if($request->has('program')) {
+
+			$call = Convocatoria::getCall($request->program);
+			if($call instanceof Convocatoria) {
+				// Phase register
+				$fase = Fase::where('codigo_convocatoria', $call->codigo_convocatoria)
+					->where('codigo_estado', Estado::getState('active'))->where('fase_registro', true)
+					->whereRaw('CURRENT_DATE between fecha_inicio_fase and fecha_fin_fase')
+					->first();
+				if($fase instanceof Fase) {
+					RegistroFaseUsuario::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_fase', $fase->codigo_fase)->update(['codigo_estado' => Estado::getState('pending')]);
+				}
+			}
+
+			return redirect()->route('convocatoria.convocatoria', ['convocatoria' => $call->url_convocatoria]);
+		}		
+		return redirect()->route('muro.index');
 	}
 }

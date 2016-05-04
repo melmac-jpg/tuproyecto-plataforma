@@ -143,6 +143,7 @@ class Encuesta extends Model {
 				$object->color_encuesta = $survey->color_encuesta;
 				$object->paginacion_encuesta = $survey->paginacion_encuesta;
 				$object->redirect_to = $survey->redirect_encuesta ?: URL::route('home');
+				$object->preguardado_encuesta = $survey->preguardado_encuesta;
 
 				$query = $survey->questions();
 				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');
@@ -164,7 +165,6 @@ class Encuesta extends Model {
 						$item->codigo_grupo_pregunta_encuesta = $question->codigo_grupo_pregunta_encuesta;
 						$item->numero_pregunta_encuesta = $question->numero_pregunta_encuesta;
 						$item->longitud_pregunta_encuesta = $question->longitud_pregunta_encuesta;
-						$item->preguardado_encuesta = $question->preguardado_encuesta;
 
 						$item->subpregunta_pregunta = $question->subpregunta_pregunta;
 						$item->pregunta_padre = $question->pregunta_padre;

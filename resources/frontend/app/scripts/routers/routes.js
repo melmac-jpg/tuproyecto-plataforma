@@ -48,7 +48,7 @@ app || (app = {});
             'search(/)(?*queryString)': 'getSearchMain',
             'grupo/:grupo(/:tab)': 'getGroup',
             'grupo(/)(?*queryString)': 'getGroupMain',
-            'encuesta/:survey': 'getSurvey',
+            'encuesta/:survey(?*queryString)': 'getSurvey',
             'encuesta/revision/:survey/:encriptuser': 'getSurveyReview',
             'step/perfil(?*queryString)': 'getStepProfile',
             'register(/)': 'initRegister'
@@ -1068,7 +1068,9 @@ app || (app = {});
         * get survey
         * @param survey
         */
-        getSurvey: function (survey) {
+        getSurvey: function (survey, queryString) {
+
+            var queries = this.parseQueryString(queryString);
 
             this.surveyModel = new app.SurveyModel();
             this.surveyModel.idAttribute = 'url_encuesta';
@@ -1079,7 +1081,7 @@ app || (app = {});
                 this.surveyView.undelegateEvents();
             }
 
-            this.surveyView = new app.SurveyView( {model: this.surveyModel} );
+            this.surveyView = new app.SurveyView( {model: this.surveyModel, parameters: {'dataFilter': queries} });
 
             this.surveyModel.fetch();
         },

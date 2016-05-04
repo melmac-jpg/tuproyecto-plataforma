@@ -24,6 +24,7 @@ app || (app = {});
             'click #continue-after': 'onStore'
         },
         parameters: {
+            'dataFilter' : {},
             'pageSize': 10,
             'typeSurvey': 'pageable',
             'review': false
@@ -80,6 +81,7 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             attributes.review = this.parameters.review;
+            attributes.dataFilter = this.parameters.dataFilter;
 
             this.$el.html( this.template(attributes) );
 

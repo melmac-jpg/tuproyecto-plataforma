@@ -72,7 +72,8 @@ class Convocatoria extends Model {
 		// Registro fase usuario
 		$query->join('core.registro_fase_usuario', function($join) {
        		$join->on('registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase')
-                ->where('registro_fase_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario);
+                ->where('registro_fase_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario)
+				->where('registro_fase_usuario.codigo_estado', '=', Estado::getState('active'));
       	});
 
 		// Encuesta

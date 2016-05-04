@@ -30,7 +30,7 @@
 										<ul class="inline-list-items">
 											<% if(preguardado_encuesta) { %>
 												<li>
-													<a href="{{ URL::route('encuesta.cancelar') }}" title="Cancelar" class="button xmedium secondary btn-shadow radius">Cancelar</a>
+													<a href="<%= window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': codigo_encuesta, 'program': dataFilter.program ? dataFilter.program : '' }) )%>" title="Cancelar" class="button xmedium secondary btn-shadow radius">Cancelar</a>
 												</li>
 											<% } %>
 											<li>
@@ -44,11 +44,11 @@
 									</div>
 								</div>
 								<% if(preguardado_encuesta) { %>
-									<div class="row">
+									{{-- <div class="row">
 										<div class="small-12 tablet-4 tablet-offset-8 columns">
 											<button id="continue-after" class="button expand xmedium sky-blue btn-shadow radius btn-resetc btn-continue-after">Guardar y continuar después</button>
 										</div>
-									</div>
+									</div> --}}
 								<% } %>
 							</div>
 						</div>
