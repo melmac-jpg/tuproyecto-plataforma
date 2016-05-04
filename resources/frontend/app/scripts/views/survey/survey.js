@@ -233,9 +233,9 @@ app || (app = {});
                 }
             });
 
-            if( _.isNumber(opts.index) && (this.surveyQuestions.at(opts.index - 1) instanceof Backbone.Model) ) {
+            if( _.isNumber(opts.at) && (this.surveyQuestions.at(opts.at - 1) instanceof Backbone.Model) ) {
 
-                this.surveyQuestions.at(opts.index - 1).trigger('addAfter', view.render().el);
+                this.surveyQuestions.at(opts.at - 1).trigger('addAfter', view.render().el);
             }else {
 
                 wrapperQuestion = _.findWhere( this.model.get('agrupaciones') , {codigo_grupo_pregunta_encuesta: questionModel.get('codigo_grupo_pregunta_encuesta')} );
@@ -631,7 +631,7 @@ app || (app = {});
             // add questions
             this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt});
 
-            // console.log( this.surveyQuestions, this.surveyQuestions.state );
+            // console.log(this.surveyQuestions, this.surveyQuestions.state );
         },
 
         /**
