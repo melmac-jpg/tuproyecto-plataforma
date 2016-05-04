@@ -333,7 +333,7 @@ class EncuestaController extends Controller
 					}
 
 					// Custom actions standby insert survey
-					// if ($request->has('continue-after')) {
+					// if ($request->has('continue_after')) {
 						// $survey->standby($user);
 					// }
 
@@ -407,5 +407,16 @@ class EncuestaController extends Controller
 		}
 
 		return view('core.survey.main');
+	}
+
+	/**
+	 * Display the specified resource version review.
+	 *
+	 * @param  string  $url
+	 * @return \Illuminate\Http\Response
+	 */
+	public function cancelar(Request $request)
+	{
+		dd('Encuesta cancelar');
 	}
 }
