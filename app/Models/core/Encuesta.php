@@ -313,7 +313,7 @@ class Encuesta extends Model {
 				}
 			}
 
-		}elseif(in_array($this->codigo_encuesta, [Ecopetrol::$national, Ecopetrol::$regional, Ecopetrol::$innovation])) {
+		}elseif(in_array($this->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41])) {
 			// Ecopetrol nacional, regional, innovacion
 			// Set complete user survey
 			$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
@@ -350,7 +350,7 @@ class Encuesta extends Model {
 			$userSurvey->save();
 		}
 
-   		if(in_array($this->codigo_encuesta, [Ecopetrol::$national, Ecopetrol::$regional, Ecopetrol::$innovation])) {
+   		if(in_array($this->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41])) {
 			// Ecopetrol nacional, regional, innovacion
 			// Set complete user survey
 			$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
@@ -421,7 +421,7 @@ class Encuesta extends Model {
 			$response->data = $result;
 			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);	
 		
-		}elseif(in_array($this->codigo_encuesta, [Ecopetrol::$national, Ecopetrol::$regional, Ecopetrol::$innovation])){
+		}elseif(in_array($this->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41])){
 			
 			// Ecopetrol create project
 			$result = Ecopetrol::project($this, $request);

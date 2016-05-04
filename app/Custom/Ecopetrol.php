@@ -10,12 +10,15 @@ use App\Usuario, App\Encuesta, App\UsuarioInstitucion, App\RegistroSesion, App\U
 
 class Ecopetrol
 {
-	public static $national = 32;
-
-	public static $regional = 33;
-
-	public static $innovation = 34;
-
+	public static $formulario_32 = 32;
+	public static $formulario_33 = 33;
+	public static $formulario_34 = 34;
+	public static $formulario_37 = 37;
+	public static $formulario_38 = 38;
+	public static $formulario_39 = 39;
+	public static $formulario_40 = 40;
+	public static $formulario_41 = 41;
+	
    	/**
 	 * Custom actions create project ecopetrol.
 	 * 
@@ -31,19 +34,39 @@ class Ecopetrol
 		$data = [];
 		$data['imagen_usuario'] = config('tuproyecto.no_image');
 
-		if($survey->codigo_encuesta == Ecopetrol::$national){
-			$data['nombre_usuario'] =  isset($request['pregunta_662']) ? $request['pregunta_662'] :'';
-			$data['biografia_usuario'] =  isset($request['pregunta_663']) ? $request['pregunta_663'] :'';
-		
-		}elseif($survey->codigo_encuesta == Ecopetrol::$regional){
-			$data['nombre_usuario'] =  isset($request['pregunta_692']) ? $request['pregunta_692'] :'';
-			$data['biografia_usuario'] =  isset($request['pregunta_694']) ? $request['pregunta_694'] :'';
+		if($survey->codigo_encuesta == Ecopetrol::$formulario_32){
+		    $data['nombre_usuario'] =  isset($request['pregunta_662']) ? $request['pregunta_662'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_663']) ? $request['pregunta_663'] :'';
 
-		}elseif($survey->codigo_encuesta == Ecopetrol::$innovation){
-			$data['nombre_usuario'] =  isset($request['pregunta_729']) ? $request['pregunta_729'] :'';
-			$data['biografia_usuario'] =  isset($request['pregunta_736']) ? $request['pregunta_736'] :'';
+		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_33){
+		    $data['nombre_usuario'] =  isset($request['pregunta_692']) ? $request['pregunta_692'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_694']) ? $request['pregunta_694'] :'';
+
+		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_34){
+		    $data['nombre_usuario'] =  isset($request['pregunta_729']) ? $request['pregunta_729'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_736']) ? $request['pregunta_736'] :'';
 		}
-		
+		elseif($survey->codigo_encuesta == Ecopetrol::$formulario_37){
+		    $data['nombre_usuario'] =  isset($request['pregunta_799']) ? $request['pregunta_729'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_800']) ? $request['pregunta_736'] :'';
+		}
+		elseif($survey->codigo_encuesta == Ecopetrol::$formulario_38){
+		    $data['nombre_usuario'] =  isset($request['pregunta_837']) ? $request['pregunta_729'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_838']) ? $request['pregunta_736'] :'';
+		}
+		elseif($survey->codigo_encuesta == Ecopetrol::$formulario_39){
+		    $data['nombre_usuario'] =  isset($request['pregunta_875']) ? $request['pregunta_729'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_876']) ? $request['pregunta_736'] :'';
+		}
+		elseif($survey->codigo_encuesta == Ecopetrol::$formulario_40){
+		    $data['nombre_usuario'] =  isset($request['pregunta_913']) ? $request['pregunta_729'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_914']) ? $request['pregunta_736'] :'';
+		}
+		elseif($survey->codigo_encuesta == Ecopetrol::$formulario_41){
+		    $data['nombre_usuario'] =  isset($request['pregunta_952']) ? $request['pregunta_729'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_953']) ? $request['pregunta_736'] :'';
+		}
+
 		if(!$user instanceof Usuario) {
 			// Create entity
 	   		// Validate unique url
