@@ -258,7 +258,7 @@
 									<div class="small-12 columns">
 										<div id="content-survey-list" class="content-browse-list content-data-list h-hollow-top">
 											@include('public.noresults')
-											<ul id='project-survey-list' class="tablet-block-grid-4 medium-block-grid-4 browse-list-mask">
+											<ul id='project-survey-list' class="tablet-block-grid-2 medium-block-grid-2 browse-list-mask">
 												<!-- Render survey list -->
 											</ul>
 										</div>
