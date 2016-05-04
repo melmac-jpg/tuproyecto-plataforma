@@ -663,6 +663,10 @@ form {
 			}
 		}
 	}
+
+	.chosen-search input[type=text] {
+		background-image: url('../img/chosen-sprite-png');
+	}
 }
 
 // =========================

@@ -206,9 +206,6 @@
 								<li class="tab-title  <%- tab=='integrantes' ? 'active' : '' %>">
 									<a href="#project-members" title="{{ transtp('members')}}" class="get-members-project" aria-controls="project-members">{{ transtp('members')}}</a>
 								</li>
-								<li class="tab-title  <%- tab=='documentos' ? 'active' : '' %> ">
-									<a href="#project-document" title="{{ transtp('documents')}}" class="get-documents-project">{{ transtp('documents')}}</a>
-								</li>
 							</ul>
 						</div>
 					</div>
@@ -288,24 +285,6 @@
 												<ul class="list-members-project tablet-block-grid-2">
 													{{-- Render views item of members --}}
 												</ul>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-
-							{{-- Content project documen --}}
-							<div class="content <%- tab=='documentos' ? 'active' : '' %>" id="project-document">
-								<div class="row">
-									<div class="small-12 columns">
-										<div class="panel-info with-title <%- owner ? '' : '' %>">
-											<div id="project-documents-container" class="editable-item">
-												<h5 class="title-panel text-left">
-													<i class="mdi mdi-paperclip"></i> <span class="field-text">Documentos</span>
-												</h5>
-												<section id="wrap-documents" class="">
-													{{-- Render  Documents --}}
-												</section>
 											</div>
 										</div>
 									</div>

@@ -212,7 +212,6 @@ class Convocatoria extends Model {
 			$object->registered = false;
 			$object->registered_entity = false;
 			$object->complete_survey = false;
-			$object->requirements = [];
 			if(Auth::check()) {
 				$object->type_user = Auth::user()->tipo_usuario;
 
@@ -230,7 +229,6 @@ class Convocatoria extends Model {
 							}
 							$object->registered_entity = true;
 							$object->url_encuesta = $fase->url_encuesta;
-							$object->requirements = Convocatoria::validateRequirements($object->codigo_orientacion_convocatoria, $fase->codigo_fase, $call->codigo_convocatoria);
 						}
 
 						$entitysUser = Entidad::getUserEntitys($call->codigo_convocatoria);
@@ -249,7 +247,6 @@ class Convocatoria extends Model {
 								$object->complete_survey = true;
 							}
 							$object->url_encuesta = $fase->url_encuesta;
-							$object->requirements = Convocatoria::validateRequirements($object->codigo_orientacion_convocatoria, $fase->codigo_fase, $call->codigo_convocatoria);
 						}
 					break;
 				}
@@ -259,66 +256,6 @@ class Convocatoria extends Model {
 			$object->srcparams = TuProyecto::encryptSrcParams([$call->codigo_convocatoria, Recurso::getResource('convocatoria.gestion')]);
 		}
 		return $object;
-	}
-
-	public static function validateRequirements($codigo_orientacion_convocatoria, $codigo_fase, $codigo_convocatoria)
-	{
-		$response = new \stdClass();
-		$response->success = true;
-
-		$query = RequisitoFase::query();
-		$query->join('core.requisito_convocatoria', 'requisito_fase.codigo_requisito_convocatoria', '=', 'requisito_convocatoria.codigo_requisito_convocatoria');
-		$query->select('nombre_requisito_convocatoria',  'codigo_modulo', 'codigo_registro_modulo');
-		$query->where('requisito_fase.codigo_fase', '=', $codigo_fase);
-		$requirements = $query->get();
-
-		$datas = [];
-		switch ($codigo_orientacion_convocatoria) {
-			
-			// Case 2 (User)
-			case OrientacionConvocatoria::getOrientation('user'):
-				foreach ($requirements as $requirement) {
-					$data = new \stdClass();
-					$data->name = $requirement->nombre_requisito_convocatoria;
-					$data->success = true;
-
-					switch ($requirement->codigo_modulo) {
-						// Survey
-						case Modulo::getModule('surveys'):
-							$survey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $requirement->codigo_registro_modulo)
-								->where('usuario_encuesta.codigo_estado', '=', Estado::getState('complete'))
-								->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
-
-							$source = Encuesta::find($requirement->codigo_registro_modulo);
-							$data->name = sprintf('%s - %s', $requirement->nombre_requisito_convocatoria, $source->nombre_encuesta);
-							if(!$survey instanceof UsuarioEncuesta){
-								$data->msg = Lang::get('validation.survey');
-								$data->redirect = '#';
-								$data->success = false;
-								// Global validation requirements
-								$response->success = false;
-							}
-						break;
-
-						// User
-						case Modulo::getModule('users'):
-							$user = ObligatorioUsuario::validate(Auth::user()->codigo_usuario, $codigo_fase);
-							if(!$user->success){
-								$data->redirect = '#';
-								$data->msg = $user->errors;
-								$data->success = false;
-								// Global validation requirements
-								$response->success = false;
-							}
-						break;
-					}
-
-					$datas[] = $data;
-				}
-			break;
-		}
-		$response->data = $datas;
-		return $response;
 	}
 
 	public function metatitle()
