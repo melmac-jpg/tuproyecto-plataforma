@@ -146,6 +146,7 @@ class RegistroFaseUsuario extends Model {
         }
         
         $query-> where('convocatoria.codigo_convocatoria', $program->codigo_convocatoria);
+        $query-> where('registro.codigo_estado', Estado::getState('active'));
         $query-> where('convocatoria.codigo_estado', Estado::getState('active'));
         $query->orderBy('usuario.codigo_usuario','asc');
 

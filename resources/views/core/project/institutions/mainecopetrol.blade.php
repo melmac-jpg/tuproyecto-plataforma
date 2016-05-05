@@ -302,19 +302,19 @@
 	<script type="text/template" id="project-survey-item-list-tpl">
 		<div class="item-wrap-list">
 			<div class="top-item-mask no-border">
-				<a href="<%= owner ? window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta})) : window.Misc.urlFull(Route.route('encuesta.revision', {'encuesta': url_encuesta, 'usuario': codigo_usuario})) %>" class="item-thumb">
+				<a href="<%= owner ? window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta, 'program': url_convocatoria ? url_convocatoria : ''})) : window.Misc.urlFull(Route.route('encuesta.revision', {'encuesta': url_encuesta, 'usuario': codigo_usuario})) %>" class="item-thumb">
 					<img src="<%= imagen_encuesta %>" alt="<%= nombre_encuesta %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')">
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
 				<h5 class="title-item-list">
-					<a href="<%= owner ? window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta})) : window.Misc.urlFull(Route.route('encuesta.revision', {'encuesta': url_encuesta, 'usuario': codigo_usuario})) %>" title="<%- nombre_encuesta %>" class="item-thumb">
+					<a href="<%= owner ? window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta, 'program': url_convocatoria ? url_convocatoria : ''})) : window.Misc.urlFull(Route.route('encuesta.revision', {'encuesta': url_encuesta, 'usuario': codigo_usuario})) %>" title="<%- nombre_encuesta %>" class="item-thumb">
 					<%- nombre_encuesta %>
 				</a>
 				</h5>
 				<br>
 				<% if(owner){ %>
-					<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta})) %>" class=" small sky-blue radius btn-bold btn-shadow btn-lowerc">
+					<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta, 'program': url_convocatoria ? url_convocatoria : ''})) %>" class=" small sky-blue radius btn-bold btn-shadow btn-lowerc">
 					   <i class="mdi mdi-pencil"></i>
 					   Editar
 					</a>

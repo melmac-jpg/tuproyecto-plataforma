@@ -170,7 +170,7 @@
 </script>
 {{-- cancel message --}}
 <script type="text/template" id="survey-cancel-message-tpl">
-	<p>¿Cancelar encuesta?</p>
+	<p>¿Esta seguro de cancelar postulación a esta convocatoria?</p>
 </script>
 
 {{-- --------------------- type of questions ----------------------- --}}
