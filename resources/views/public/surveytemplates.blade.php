@@ -28,7 +28,7 @@
 									</div> --}}
 									<div class="small-12 columns text-right">
 										<ul class="inline-list-items">
-											<% if(true) { %>
+											<% if(preguardado_encuesta) { %>
 												<li>
 													<a href="<%= window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': codigo_encuesta, 'program': dataFilter.program ? dataFilter.program : '' }) )%>" title="{{ transtp('programs.cancelregistration') }}" class="button xmedium secondary btn-shadow radius cancel-survey-action">{{ transtp('programs.cancelregistration') }}</a>
 												</li>
@@ -170,7 +170,7 @@
 </script>
 {{-- cancel message --}}
 <script type="text/template" id="survey-cancel-message-tpl">
-	<p>¿Cancelar encuesta?</p>
+	<p>¿Esta seguro de cancelar postulación a esta convocatoria?</p>
 </script>
 
 {{-- --------------------- type of questions ----------------------- --}}

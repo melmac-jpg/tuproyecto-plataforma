@@ -670,7 +670,7 @@ app || (app = {});
             var cancelConfirm = new window.app.ConfirmWindow({
                 parameters: {
                     template: _.template( ($('#survey-cancel-message-tpl').html() || '') ),
-                    titleConfirm: 'Cancelar encuesta',
+                    titleConfirm: 'Cancelar postulación',
                     onConfirm: function () {
                         window.Misc.redirect( window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': _this.model.get('codigo_encuesta'), 'program': _this.parameters['dataFilter'].program ? _this.parameters['dataFilter'].program : '' }) ) );
                     }
