@@ -48,6 +48,30 @@
 			}
 		}
 
+		.avatar {
+			position: relative;
+
+			&:after {
+				content: "";
+				position: absolute;
+				display: block;
+				width: 0px;
+				height: 0px;
+				border-width: 0px;
+				border-style: solid inset inset;
+				border-image: none;
+				border-color: $background-header transparent transparent;
+			}
+
+			img {
+				min-width: rem-calc(45);
+				width: rem-calc(45);
+				height: rem-calc(45);
+				@include border-radius(50%);
+				@include box-shadow(1px 1px 1px $aluminum);
+			}
+		}
+
 		// name institution
 		.institution-name {
 			font: {
@@ -61,7 +85,7 @@
 			> a {
 				letter-spacing: 1px;
 
-				&.color-like-links {
+				&.color-as-link {
 					color: $color-header-land;
 				}
 			}

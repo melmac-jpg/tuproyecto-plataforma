@@ -15,23 +15,55 @@
 			<div class="contain-top-bar sticky-top-menu">
 				<nav id="nav-header" class="top-bar" data-topbar role="navigation" {{-- data-options="sticky_on: small" --}}>
 
-					@if(Auth::guest())
-						<ul class="title-area">
-							<li class="name">
-								<ul class="right hide-for-medium-up sign-in-links singin-buttons-top-menu">
-									<li>
-										<a href="{{ URL::route('login') }}" class="button radius inst-secondary-outline color-like-links">Iniciar sesión</a>
-									</li>
+					<ul class="title-area">
+						<li class="name">
+							<ul class="right hide-for-medium-up sign-in-links singin-buttons-top-menu">
+								@if(Auth::guest())
 									<li>
 										<a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">{{ transtp('register') }}</a>
 									</li>
-								</ul>
-							</li>
-							<li class="toggle-topbar icon-bars-menu">
-								<a href="#"><i class="mdi mdi-menu"></i></a>
-							</li>
-						</ul>
-					@endif
+									<li>
+										<a href="{{ URL::route('login') }}" class="circle-outline xsmall icon-24 color-as-link"><i class="mdi mdi-login"></i></a>
+									</li>
+								@else
+									<li>
+										<div class="drop-options-md">
+											<a class="avatar" data-dropdown="drop-opt-create" data-options="align:right;is_hover:true;hover_timeout:0" aria-controls="drop-opt-create" aria-expanded="false" tabindex="-1">
+								    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
+											</a>
+											<ul id="drop-opt-create" class="drop-opt-md" data-dropdown-content aria-hidden="true">
+												<li>
+													<a href="{{ URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario]) }}" title="{{ Lang::get('app.profile') }}">
+														<label class="label radius">{{ Lang::get('app.profile') }}</label>
+														<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-account"></i></span>
+													</a>
+												</li>
+												@if (App::environment('local'))
+													@foreach( App\Usuario::getEntitysUser() as $entity)
+														<li>
+															<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="{{$entity->codigo_usuario}}">
+																<label class="label radius">{{ $entity->nombre_usuario }}</label>
+																<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-account"></i></span>
+															</a>
+														</li>
+													@endforeach
+												@endif
+												<li>
+													<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
+														<label class="label radius">{{ Lang::get('app.logout') }}</label>
+														<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-logout"></i></span>
+													</a>
+												</li>
+											</ul>
+										</div>
+									</li>
+								@endif
+							</ul>
+						</li>
+						<li class="toggle-topbar icon-bars-menu">
+							<a href="#"><i class="mdi mdi-menu"></i></a>
+						</li>
+					</ul>
 
 					{{-- navegation top menu --}}
 					<section class="top-bar-section">
@@ -74,7 +106,7 @@
 											{{-- sign-in buttons --}}
 											<ul class="right singin-buttons-top-menu inline-list-grid valign-center show-for-medium-up">
 												<li class="no-warp">
-													<a href="{{ URL::route('login') }}" class="button radius inst-secondary-outline color-like-links" data-reveal-id="modal-login">Iniciar Sesión</a>
+													<a href="{{ URL::route('login') }}" class="button radius inst-secondary-outline color-as-link" data-reveal-id="modal-login">Iniciar Sesión</a>
 												</li>
 												<li class="no-warp">
 													<a href="{{ URL::route('register') }}" class="button radius button-inst-secondary">{{ transtp('register') }}</a>
@@ -82,6 +114,37 @@
 											</ul>
 										</li>
 									@endif
+									@if (Auth::check())
+								    	<li class="has-dropdown">
+								    		<a class="avatar" data-options="align:right;is_hover:true;hover_timeout:0" data-dropdown="user-opt-menu">
+								    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
+											</a>
+											<ul id="user-opt-menu" class="notification-layer-dropdown tiny text-right" data-dropdown-content aria-autoclose="false" aria-hidden="true">
+												<li>
+													<a href="{{ URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario]) }}" title="{{ Lang::get('app.profile') }}">
+														{{ Lang::get('app.profile') }}
+														<i class="mdi mdi-account-settings-variant mdi-18 vtop"></i>
+													</a>
+												</li>
+												@if (App::environment('local'))
+													@foreach( App\Usuario::getEntitysUser() as $entity)
+														<li>
+															<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="{{$entity->codigo_usuario}}">
+																{{$entity->nombre_usuario}}
+																<i class="mdi mdi-account mdi-18 vtop"></i>
+															</a>
+														</li>
+													@endforeach
+												@endif
+												<li>
+													<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
+														{{ Lang::get('app.logout') }}
+														<i class="mdi mdi-logout mdi-18 vtop"></i>
+													</a>
+												</li>
+											</ul>
+								    	</li>
+							    	@endif
 								</ul>
 							</li>
 						</ul>

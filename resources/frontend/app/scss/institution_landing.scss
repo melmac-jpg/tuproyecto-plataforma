@@ -84,7 +84,7 @@ a{
 
 				ul li:not(.has-form):not(.icon-bars-menu) {
 					> a {
-						&:not(.button):not(.inst-logo), &.color-like-links {
+						&:not(.button):not(.inst-logo), &.color-as-link {
 							color: #{$color-header-land};
 						}
 
@@ -115,7 +115,7 @@ a{
 			li:not(.has-form) {
 				> a {
 
-					&:not(.button):not(.inst-logo):not(.color-register-land), &.color-like-links {
+					&:not(.button):not(.inst-logo):not(.color-register-land), &.color-as-link {
 						font: {
 							weight: #{$fontweight-header-land};
 						}
@@ -141,7 +141,7 @@ a{
 
 					ul li:not(.has-form):not(.icon-bars-menu) {
 						> a {
-							&:not(.button):not(.inst-logo), &.color-like-links {
+							&:not(.button):not(.inst-logo), &.color-as-link {
 								color: #{$color-header-land};
 							}
 
