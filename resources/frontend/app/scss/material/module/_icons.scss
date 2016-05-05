@@ -258,7 +258,7 @@ $material-transition-icon-delay: 0s !default;
 
 	// shadow to circle
 	&.circle-shadow {
-		@include box-shadow(2px 1px 4px $aluminum);
+		@include box-shadow(2px 1px 4px transparentize($black, .5));
 	}
 
 	&.circle-reflex-bottom {

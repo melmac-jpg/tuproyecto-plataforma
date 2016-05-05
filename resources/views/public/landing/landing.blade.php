@@ -20,10 +20,10 @@
 							<ul class="right hide-for-medium-up sign-in-links singin-buttons-top-menu">
 								@if(Auth::guest())
 									<li>
-										<a href="{{ URL::route('register') }}" class="button large radius button-inst-secondary">{{ transtp('register') }}</a>
+										<a href="{{ URL::route('register') }}" class="button tiny radius button-inst-secondary">{{ transtp('register') }}</a>
 									</li>
 									<li>
-										<a href="{{ URL::route('login') }}" title="Iniciar sesión" class="circle-outline small icon-24 color-as-link"><i class="mdi mdi-login"></i></a>
+										<a href="{{ URL::route('login') }}" title="Iniciar sesión" class="circle-outline small icon-24 icon-login-land circle-shadow"><i class="mdi mdi-login"></i></a>
 									</li>
 								@else
 									<li>
@@ -113,19 +113,9 @@
 												<li>
 													<a href="{{ URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario]) }}" title="{{ Lang::get('app.profile') }}">
 														{{ Lang::get('app.profile') }}
-														<i class="mdi mdi-account-settings-variant mdi-18 vtop"></i>
+														<i class="mdi mdi-account mdi-18 vtop"></i>
 													</a>
 												</li>
-												@if (App::environment('local'))
-													@foreach( App\Usuario::getEntitysUser() as $entity)
-														<li>
-															<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="{{$entity->codigo_usuario}}">
-																{{$entity->nombre_usuario}}
-																<i class="mdi mdi-account mdi-18 vtop"></i>
-															</a>
-														</li>
-													@endforeach
-												@endif
 												<li>
 													<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
 														{{ Lang::get('app.logout') }}
