@@ -144,123 +144,127 @@ $material-transition-icon-delay: 0s !default;
 // @param $bgcolor
 @mixin icon-circle($font-size:false, $padding: false, $color:$purple-blue, $bgcolor:$water-blue, $colors-custom:false, $sizes-custom:false, $has-transition:false) {
 
-  display: inline-block;
-  line-height: 1;
-  color: $color;
-  background-color: $bgcolor;
-  @if $padding { padding: $padding; }
-  @if $font-size { font-size: $font-size; }
-  @include border-radius(50%);
-  @include box-sizing(border-box);
+	display: inline-block;
+	line-height: 1;
+	color: $color;
+	background-color: $bgcolor;
+	@if $padding { padding: $padding; }
+	@if $font-size { font-size: $font-size; }
+	@include border-radius(50%);
+	@include box-sizing(border-box);
 
-  > i {
-    vertical-align: top;
-  }
+	> i {
+		vertical-align: top;
+	}
 
-  // colors custom
-  @if $colors-custom == true {
-    &.success{
-      color: $white;
-      background-color: $success-color;
-    }
-    &.alert{
-      color: $white;
-      background-color: $alert-color;
-    }
-    &.warning{
-      color: $white;
-      background-color: $warning-color;
-    }
-    &.info{
-      color: $white;
-      background-color: $info-color;
-    }
-    &.secondary {
-      color: $white;
-      background-color: scale-color($secondary-color, $lightness: -10%);
-    }
-    &.purple-blue {
-      color: $white;
-      background-color: $purple-blue;
-    }
-    &.sky-blue {
-      color: $white;
-      background-color: $sky-blue;
-    }
-    &.gray {
-      color: $white;
-      background-color: $base;
-    }
-    &.gray-base {
-      color: $white;
-      background-color: $gray-base;
-    }
-    &.gray-light {
-      color: $white;
-      background-color: $gray-light;
-    }
-    &.gray-dark {
-      color: $white;
-      background-color: $gray-dark;
-    }
-  }
+	// colors custom
+	@if $colors-custom == true {
+		&.white {
+			color: $color;
+			background-color: $white;
+		}
+		&.success{
+			color: $white;
+			background-color: $success-color;
+		}
+		&.alert{
+			color: $white;
+			background-color: $alert-color;
+		}
+		&.warning{
+			color: $white;
+			background-color: $warning-color;
+		}
+		&.info{
+			color: $white;
+			background-color: $info-color;
+		}
+		&.secondary {
+			color: $white;
+			background-color: scale-color($secondary-color, $lightness: -10%);
+		}
+		&.purple-blue {
+			color: $white;
+			background-color: $purple-blue;
+		}
+		&.sky-blue {
+			color: $white;
+			background-color: $sky-blue;
+		}
+		&.gray {
+			color: $white;
+			background-color: $base;
+		}
+		&.gray-base {
+			color: $white;
+			background-color: $gray-base;
+		}
+		&.gray-light {
+			color: $white;
+			background-color: $gray-light;
+		}
+		&.gray-dark {
+			color: $white;
+			background-color: $gray-dark;
+		}
+	}
 
-  // sizes custom circle
-  @if $sizes-custom == true {
-  	&.xtiny {
-      padding: rem-calc(2);
-    }
-    &.tiny {
-      padding: rem-calc(4);
-    }
-    &.xsmall {
-      padding: rem-calc(6);
-    }
-    &.small {
-      padding: rem-calc(8);
-    }
-    &.medium {
-      padding: rem-calc(10);
-    }
-    &.large {
-      padding: rem-calc(13);
-    }
-    &.xlarge {
-      padding: rem-calc(15);
-    }
+	// sizes custom circle
+	@if $sizes-custom == true {
+		&.xtiny {
+			padding: rem-calc(2);
+		}
+		&.tiny {
+			padding: rem-calc(4);
+		}
+		&.xsmall {
+			padding: rem-calc(6);
+		}
+		&.small {
+			padding: rem-calc(8);
+		}
+		&.medium {
+			padding: rem-calc(10);
+		}
+		&.large {
+			padding: rem-calc(13);
+		}
+		&.xlarge {
+			padding: rem-calc(15);
+		}
 
-    &.icon-12 { font-size: rem-calc(12); }
-    &.icon-14 { font-size: rem-calc(14); }
-    &.icon-16 { font-size: rem-calc(16); }
-    &.icon-18 { font-size: rem-calc(18); }
-    &.icon-21 { font-size: rem-calc(21); }
-    &.icon-24 { font-size: rem-calc(24); }
-    &.icon-30 { font-size: rem-calc(30); }
-    &.icon-36 { font-size: rem-calc(36); }
-    &.icon-42 { font-size: rem-calc(42); }
-    &.icon-48 { font-size: rem-calc(48); }
-  }
+		&.icon-12 { font-size: rem-calc(12); }
+		&.icon-14 { font-size: rem-calc(14); }
+		&.icon-16 { font-size: rem-calc(16); }
+		&.icon-18 { font-size: rem-calc(18); }
+		&.icon-21 { font-size: rem-calc(21); }
+		&.icon-24 { font-size: rem-calc(24); }
+		&.icon-30 { font-size: rem-calc(30); }
+		&.icon-36 { font-size: rem-calc(36); }
+		&.icon-42 { font-size: rem-calc(42); }
+		&.icon-48 { font-size: rem-calc(48); }
+	}
 
-  // vertical position for icons
-  &.vtop {
-    vertical-align: top;
-  }
-  &.vcenter {
-    vertical-align: middle;
-  }
-  &.vbottom {
-    vertical-align: bottom;
-  }
+	// vertical position for icons
+	&.vtop {
+		vertical-align: top;
+	}
+	&.vcenter {
+		vertical-align: middle;
+	}
+	&.vbottom {
+		vertical-align: bottom;
+	}
 
-  // shadow to circle
-  &.circle-shadow {
-    @include box-shadow(2px 1px 4px $aluminum);
-  }
+	// shadow to circle
+	&.circle-shadow {
+		@include box-shadow(2px 1px 4px $aluminum);
+	}
 
-  &.circle-reflex-bottom {
-  	position: relative;
-  	&:after {
-	    content: "";
+	&.circle-reflex-bottom {
+		position: relative;
+		&:after {
+			content: "";
 			position: absolute;
 			top: 100%;
 			background-color: #CACACA;
@@ -269,15 +273,15 @@ $material-transition-icon-delay: 0s !default;
 			left: 32%;
 			@include border-radius(50%);
 			@include box-shadow(10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0);
-  	}
-  }
+		}
+	}
 
-  @if $has-transition == true {
-    @include transition-property(all);
-    @include transition-duration($material-transition-icon-duration);
-    @include transition-timing-function($material-transition-icon-timing-function);
-    @include transition-delay($material-transition-icon-delay);
-  }
+	@if $has-transition == true {
+		@include transition-property(all);
+		@include transition-duration($material-transition-icon-duration);
+		@include transition-timing-function($material-transition-icon-timing-function);
+		@include transition-delay($material-transition-icon-delay);
+	}
 
 }
 
@@ -288,100 +292,101 @@ $material-transition-icon-delay: 0s !default;
 		$padding: rem-calc(6)
 	);
 
-  margin: 0;
+	margin: 0;
 }
 
 .icon-circle {
-  @include icon-circle(
-    $colors-custom: true,
-    $sizes-custom: true,
-    $has-transition: true
-  );
+	@include icon-circle(
+		$colors-custom: true,
+		$sizes-custom: true,
+		$has-transition: true
+	);
 }
 .icon-circle-o {
-  @include icon-circle(
-    $color: $iron,
-    $bgcolor: transparent,
-    $sizes-custom: true,
-    $has-transition: true
-  );
+	@include icon-circle(
+		$color: $iron,
+		$bgcolor: transparent,
+		$colors-custom: true,
+		$sizes-custom: true,
+		$has-transition: true
+	);
 }
 .md-circle {
-  @include icon-circle(
-    $color: $white,
-    $padding: rem-calc(15),
-    $colors-custom: true,
-    $sizes-custom: true
-  );
+	@include icon-circle(
+		$color: $white,
+		$padding: rem-calc(15),
+		$colors-custom: true,
+		$sizes-custom: true
+	);
 }
 
 .circle-outline {
-  @include icon-circle(
-    $color: $sky-blue,
-    $bgcolor: transparent,
-    $colors-custom: false,
-    $sizes-custom: true,
-    $has-transition: true
-  );
+	@include icon-circle(
+		$color: $sky-blue,
+		$bgcolor: transparent,
+		$colors-custom: false,
+		$sizes-custom: true,
+		$has-transition: true
+	);
 
-  border-width: 1px;
-  border-style: solid;
-  border-color: $sky-blue;
+	border-width: 1px;
+	border-style: solid;
+	border-color: $sky-blue;
 
-  &.success {
-  	color: $success-color;
-    border-color: $success-color;
-  }
-  &.alert {
-  	color: $alert-color;
-    border-color: $alert-color;
-  }
-  &.warning {
-  	color: $warning-color;
-    border-color: $warning-color;
-  }
-  &.info {
-  	color: $info-color;
-    border-color: $info-color;
-  }
-  &.secondary {
-  	color: $secondary-color;
-    border-color: $secondary-color;
-  }
-  &.purple-blue {
-  	color: $purple-blue;
-    border-color: $purple-blue;
-  }
-  &.sky-blue {
-  	color: $sky-blue;
-    border-color: $sky-blue;
-  }
-  &.gray {
-  	color: $jumbo;
-  	border-color: $jumbo;
-  }
-  &.gray-base {
-    color: $gray-base;
-    border-color: $gray-base;
-  }
-  &.gray-light {
-    color: $gray-light;
-    border-color: $gray-light;
-  }
-  &.gray-dark {
-    color: $gray-dark;
-    border-color: $gray-dark;
-  }
+	&.success {
+		color: $success-color;
+		border-color: $success-color;
+	}
+	&.alert {
+		color: $alert-color;
+		border-color: $alert-color;
+	}
+	&.warning {
+		color: $warning-color;
+		border-color: $warning-color;
+	}
+	&.info {
+		color: $info-color;
+		border-color: $info-color;
+	}
+	&.secondary {
+		color: $secondary-color;
+		border-color: $secondary-color;
+	}
+	&.purple-blue {
+		color: $purple-blue;
+		border-color: $purple-blue;
+	}
+	&.sky-blue {
+		color: $sky-blue;
+		border-color: $sky-blue;
+	}
+	&.gray {
+		color: $jumbo;
+		border-color: $jumbo;
+	}
+	&.gray-base {
+		color: $gray-base;
+		border-color: $gray-base;
+	}
+	&.gray-light {
+		color: $gray-light;
+		border-color: $gray-light;
+	}
+	&.gray-dark {
+		color: $gray-dark;
+		border-color: $gray-dark;
+	}
 }
 
 .circle-entrepreneurship {
-  @include icon-circle(
-    $font-size: rem-calc(20),
-    $color: $white,
-    $bgcolor: $color-investor,
-    $padding: rem-calc(5),
-    $colors-custom: false,
-    $sizes-custom: true,
-    $has-transition: true
-  );
+	@include icon-circle(
+		$font-size: rem-calc(20),
+		$color: $white,
+		$bgcolor: $color-investor,
+		$padding: rem-calc(5),
+		$colors-custom: false,
+		$sizes-custom: true,
+		$has-transition: true
+	);
 }

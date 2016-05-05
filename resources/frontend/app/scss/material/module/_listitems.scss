@@ -65,7 +65,7 @@ $box-shadow-browse-item: $box-shadow-item !default;
 			width: 1%;
 		}
 
-		&.no-warp {
+		&.no-warp, &.no-wrap {
 			white-space: nowrap;
 		}
 

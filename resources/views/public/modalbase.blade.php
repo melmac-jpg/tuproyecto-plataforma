@@ -32,12 +32,10 @@
 	{{-- Title modal --}}
 	<div class="title-modal-top">
 		<div class="row">
-			<div class="small-11 columns">
-				<h6 class="inner-title-modal text-left"></h6>
-			</div>
-			<div class="small-1 columns">
-				<i class="right mdi mdi-alert mdi-24"></i>
-			</div>
+			<ul class="inline-list-grid">
+				<li><h4 class="inner-title-modal text-left"></h4></li>
+				<li class="has-image"><i class="right mdi mdi-alert mdi-30"></i></li>
+			</ul>
 		</div>
 	</div>
 	{{-- Content modal --}}
@@ -48,10 +46,10 @@
 	<div class="footer-modal">
 		<div class="row">
             <div class="small-12 medium-3 medium-offset-6 columns">
-                <a href="#" class="close-reveal-modal button secondary white btn-shadow tiny expand">Cancelar</a>
+                <a href="#" class="close-reveal-modal button secondary white btn-shadow radius tiny expand">Cancelar</a>
             </div>
             <div class="small-12 medium-3 columns end">
-                <a href="#" class="button white tiny btn-shadow expand confirm-action">Confirmar</a>
+                <a href="#" class="button white tiny btn-shadow expand radius confirm-action">Confirmar</a>
             </div>
         </div>
 	</div>

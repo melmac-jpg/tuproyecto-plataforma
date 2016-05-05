@@ -43,7 +43,7 @@ class Encuesta extends Model {
    	{
    		$surveys = [];
 		$query = Encuesta::query();
-		$query->select('encuesta.codigo_encuesta','encuesta.nombre_encuesta', 'usuario.nombre_usuario','imagen_encuesta','url_encuesta','usuario_encuesta.codigo_usuario');
+		$query->select('encuesta.codigo_encuesta','encuesta.nombre_encuesta', 'usuario.nombre_usuario','imagen_encuesta','url_encuesta','usuario_encuesta.codigo_usuario', 'convocatoria.url_convocatoria');
 		$query->join('core.usuario_encuesta', 'encuesta.codigo_encuesta', '=', 'usuario_encuesta.codigo_encuesta');
 
 		// User survey
@@ -57,7 +57,16 @@ class Encuesta extends Model {
 				->where('encuesta_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 
+		$query->leftJoin('core.requisito_fase', function($join) {
+       		$join->on('encuesta.codigo_encuesta', '=', 'requisito_fase.codigo_registro_modulo')
+				->where('requisito_fase.codigo_modulo', '=', Modulo::getModule('surveys'))
+				->where('requisito_fase.codigo_estado', '=', Estado::getState('active'));
+      	});
+		$query->leftJoin('core.fase', 'requisito_fase.codigo_fase', '=', 'fase.codigo_fase');
+		$query->leftJoin('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
+
 		$query-> where('usuario_encuesta.codigo_usuario', $user);
+		$query-> where('usuario_encuesta.codigo_estado', Estado::getState('complete'));
    		$query->orderBy('encuesta.codigo_encuesta','asc');
 
 		// Get total posts
@@ -76,6 +85,7 @@ class Encuesta extends Model {
 				$datasurvey->nombre_usuario = $survey->nombre_usuario;
 				$datasurvey->imagen_encuesta = $survey->imagen_encuesta;
 				$datasurvey->url_encuesta = $survey->url_encuesta;
+				$datasurvey->url_convocatoria = $survey->url_convocatoria;
 				$datasurvey->owner = Auth::check() && in_array(Auth::user()->codigo_usuario, $survey->usuario_encuesta->usuario->getAllowedUsers() ) ? true : false;
 				$surveys[] = $datasurvey;
 			}
@@ -274,7 +284,7 @@ class Encuesta extends Model {
 		}
 
 		// Set complete user survey
-		$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)->where('usuario_encuesta.codigo_usuario', '=', $user->codigo_usuario)->first();
+		$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $user->codigo_usuario)->first();
 		if($userSurvey instanceof UsuarioEncuesta) {
 			UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
 		}else{
@@ -316,7 +326,7 @@ class Encuesta extends Model {
 		}elseif(in_array($this->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41, Ecopetrol::$formulario_42, Ecopetrol::$formulario_43, Ecopetrol::$formulario_44, Ecopetrol::$formulario_45])) {
 			// Ecopetrol nacional, regional, innovacion
 			// Set complete user survey
-			$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
+			$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
 			if($userSurvey instanceof UsuarioEncuesta) {
 				UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
 			}else{

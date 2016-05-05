@@ -648,7 +648,7 @@
             *
             */
         ,   redirect: function( url ){
-                if( url !== undefined && url != ''){
+                if( url != undefined && url != '' && this.isUrl(url) ){
                     window.location = url;
                 }else{
                     window.location.reload();
