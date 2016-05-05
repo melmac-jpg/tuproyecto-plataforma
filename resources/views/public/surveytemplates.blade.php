@@ -28,7 +28,7 @@
 									</div> --}}
 									<div class="small-12 columns text-right">
 										<ul class="inline-list-items">
-											<% if(true) { %>
+											<% if(preguardado_encuesta) { %>
 												<li>
 													<a href="<%= window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': codigo_encuesta, 'program': dataFilter.program ? dataFilter.program : '' }) )%>" title="{{ transtp('programs.cancelregistration') }}" class="button xmedium secondary btn-shadow radius cancel-survey-action">{{ transtp('programs.cancelregistration') }}</a>
 												</li>

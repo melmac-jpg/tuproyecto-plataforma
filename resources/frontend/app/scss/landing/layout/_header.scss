@@ -112,6 +112,7 @@
 			}
 		}
 
+		// section navigation
 		.top-bar-section {
 
 			li:not(.has-form) {
@@ -201,6 +202,20 @@
 						padding-left: rem-calc(15);
 					}
 				}
+			}
+		}
+
+		// dropdown options avatar
+		#drop-avatar-land {
+			top: 0px;
+			bottom: auto;
+			right: 0px;
+
+			#drop-opt-avatar-land {
+				top: 100% !important;
+				bottom: auto;
+				padding-top: 0px;
+				padding-right: rem-calc(5);
 			}
 		}
 	}
