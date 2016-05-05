@@ -28,9 +28,9 @@
 									</div> --}}
 									<div class="small-12 columns text-right">
 										<ul class="inline-list-items">
-											<% if(preguardado_encuesta) { %>
+											<% if(true) { %>
 												<li>
-													<a href="{{ URL::route('encuesta.cancelar') }}" title="Cancelar" class="button xmedium secondary btn-shadow radius">Cancelar</a>
+													<a href="<%= window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': codigo_encuesta, 'program': dataFilter.program ? dataFilter.program : '' }) )%>" title="{{ transtp('programs.cancelregistration') }}" class="button xmedium secondary btn-shadow radius cancel-survey-action">{{ transtp('programs.cancelregistration') }}</a>
 												</li>
 											<% } %>
 											<li>
@@ -44,11 +44,11 @@
 									</div>
 								</div>
 								<% if(preguardado_encuesta) { %>
-									<div class="row">
+									{{-- <div class="row">
 										<div class="small-12 tablet-4 tablet-offset-8 columns">
 											<button id="continue-after" class="button expand xmedium sky-blue btn-shadow radius btn-resetc btn-continue-after">Guardar y continuar después</button>
 										</div>
-									</div>
+									</div> --}}
 								<% } %>
 							</div>
 						</div>
@@ -168,7 +168,12 @@
 <script type="text/template" id="survey-invalid-message-tpl">
 	<p>Por favor corrige todos los campos requeridos e intenta nuevamente.</p>
 </script>
+{{-- cancel message --}}
+<script type="text/template" id="survey-cancel-message-tpl">
+	<p>¿Cancelar encuesta?</p>
+</script>
 
+{{-- --------------------- type of questions ----------------------- --}}
 {{-- open question survey --}}
 <script type="text/template" id="survey-open-question-tpl">
 	<% if(!opcional_pregunta_encuesta && tipo_campo_pregunta != window._tp.typeQuestionField['agree_terms'] && !review) { %>

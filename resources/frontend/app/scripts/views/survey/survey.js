@@ -20,10 +20,12 @@ app || (app = {});
             'click .page-prev-survey': 'onPrevPage',
             'submit #form-survey-base': 'onStore',
             'change [area-has-subquestion]': 'onCheckSub',
-            'invalid.fndtn.abide #form-survey-base': 'invalidData',
-            'click #continue-after': 'onStore'
+            'invalid.fndtn.abide #form-survey-base': 'onInvalidData',
+            'click #continue-after': 'onStore',
+            'click .cancel-survey-action': 'onCancel'
         },
         parameters: {
+            'dataFilter' : {},
             'pageSize': 10,
             'typeSurvey': 'pageable',
             'review': false
@@ -80,6 +82,7 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             attributes.review = this.parameters.review;
+            attributes.dataFilter = this.parameters.dataFilter;
 
             this.$el.html( this.template(attributes) );
 
@@ -639,7 +642,7 @@ app || (app = {});
         /**
         * validate data
         */
-        invalidData: function (e) {
+        onInvalidData: function (e) {
 
             window.Misc.showAlertBox(_.extend({}, this.configAlert,{
                 text: this.templateInvalidMsg({}),
@@ -657,6 +660,24 @@ app || (app = {});
                         easing: 'swing',
                         complete: null
                     });
+        },
+
+        onCancel: function (e) {
+            e.preventDefault();
+
+            var _this = this;
+
+            var cancelConfirm = new window.app.ConfirmWindow({
+                parameters: {
+                    template: _.template( ($('#survey-cancel-message-tpl').html() || '') ),
+                    titleConfirm: 'Cancelar encuesta',
+                    onConfirm: function () {
+                        window.Misc.redirect( window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': _this.model.get('codigo_encuesta'), 'program': _this.parameters['dataFilter'].program ? _this.parameters['dataFilter'].program : '' }) ) );
+                    }
+                }
+            });
+
+            cancelConfirm.render();
         }
     });
 
