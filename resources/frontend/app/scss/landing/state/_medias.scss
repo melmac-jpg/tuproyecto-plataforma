@@ -56,6 +56,11 @@
 						display: list-item;
 						padding: {
 							left: 0;
+							right: 0;
+						}
+
+						> a:not(.button) {
+							height: 2.8em;
 						}
 					}
 				}
@@ -298,6 +303,10 @@
 						padding: {
 							left: rem-calc(20);
 							right: rem-calc(20);
+						}
+
+						> a:not(.button) {
+							height: $topbar-height;
 						}
 					}
 				}

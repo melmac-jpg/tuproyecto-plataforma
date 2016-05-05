@@ -101,13 +101,13 @@
 		left: auto !important;
 	}
 
-	> li, > li:not(.has-form) {
+	> li:not(.has-form) {
 		@include dropdown-style;
 		float: none;
 
 		&:hover, &:focus {
 			background-color: $smoke;
-			a,
+
 			a:hover:not(.button),
 			a:focus:not(.button) {
 				background-color: $smoke;

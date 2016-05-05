@@ -98,17 +98,31 @@ a{
 
 				.top-bar-section {
 					.icon-search { color: #{$color-header-land}; }
+
+					#user-opt-menu {
+						background: #{$background-header-land};
+					}
 				}
 			}
 
 			.icon-bars-menu {
 				> a {
-					color: #{$color-barsmenu-land};
+					color: #{$color-barsmenu-land} !important;
 
 					&:hover {
-						color: scale-color($color-barsmenu-land, $lightness: 15%);
+						color: scale-color($color-barsmenu-land, $lightness: 15%) !important;
 						border: none;
 					}
+				}
+			}
+
+			.icon-login-land {
+				color: #{$color-header-land} !important;
+				border-color: #{$color-header-land};
+
+				&:hover {
+					color: #{$color-hover-header-land} !important;
+					border-color: #{$color-hover-header-land};
 				}
 			}
 
@@ -128,8 +142,20 @@ a{
 					}
 				}
 			}
-			// .top-bar-section {
-			// }
+
+			.top-bar-section {
+				#user-opt-menu {
+
+					> li:not(.has-form) {
+						&:hover, &:focus {
+
+							a:hover:not(.button), a:focus:not(.button) {
+								border-bottom: 3px solid scale-color($color-before-header-land, $lightness: -15%);
+							}
+						}
+					}
+				}
+			}
 		}
 
 		// wrapper nav
@@ -155,6 +181,10 @@ a{
 
 					.top-bar-section {
 						.icon-search { color: #{$color-header-land}; }
+
+						#user-opt-menu {
+							background: #{$background-header-land};
+						}
 					}
 				}
 			}
