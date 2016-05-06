@@ -555,6 +555,7 @@ span {
 	}
 	&.title {
 		@include label($bg: transparent);
+		white-space: normal;
 		color: $body-font-color;
 		padding: {
 			bottom: rem-calc(20);

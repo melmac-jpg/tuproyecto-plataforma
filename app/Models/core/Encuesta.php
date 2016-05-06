@@ -154,6 +154,7 @@ class Encuesta extends Model {
 				$object->paginacion_encuesta = $survey->paginacion_encuesta;
 				$object->redirect_to = $survey->redirect_encuesta ?: URL::route('home');
 				$object->preguardado_encuesta = $survey->preguardado_encuesta;
+				$object->cancelar_encuesta = $survey->cancelar_encuesta;
 
 				$query = $survey->questions();
 				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');
@@ -344,38 +345,37 @@ class Encuesta extends Model {
    	/**
 	 * Standby response resource.
 	 */
-   	public function standby(Usuario $user)
+   	public function standby(Usuario $user, $request)
 	{
-		// Set complete user survey
-		$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)->where('usuario_encuesta.codigo_usuario', '=', $user->codigo_usuario)->first();
-		if($userSurvey instanceof UsuarioEncuesta) {
-			UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->update(['codigo_estado' => Estado::getState('pending')]);
-		}else{
-			$userSurvey = new UsuarioEncuesta;
-			$userSurvey->codigo_encuesta = $this->codigo_encuesta;
-			$userSurvey->codigo_usuario = $user->codigo_usuario;
-			$userSurvey->codigo_estado = Estado::getState('pending');
-			$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
-			$userSurvey->hora_usuario_encuesta = date('H:i:s');
-			$userSurvey->save();
+		$response = new \stdClass();
+
+		UsuarioEncuesta::where('codigo_usuario', $user->codigo_usuario)->where('codigo_encuesta', $this->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
+
+		// Response ecopetrol
+		if(in_array($this->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41, Ecopetrol::$formulario_42, Ecopetrol::$formulario_43, Ecopetrol::$formulario_44, Ecopetrol::$formulario_45])) {
+			// Ecopetrol nacional, regional, innovacion
+			UsuarioEncuesta::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_encuesta', $this->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
 		}
 
-   		if(in_array($this->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41, Ecopetrol::$formulario_42, Ecopetrol::$formulario_43, Ecopetrol::$formulario_44, Ecopetrol::$formulario_45])) {
-			// Ecopetrol nacional, regional, innovacion
-			// Set complete user survey
-			$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
-			if($userSurvey instanceof UsuarioEncuesta) {
-				UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('pending')]);
-			}else{
-				$userSurvey = new UsuarioEncuesta;
-				$userSurvey->codigo_encuesta = $this->codigo_encuesta;
-				$userSurvey->codigo_usuario = Auth::user()->codigo_usuario;
-				$userSurvey->codigo_estado = Estado::getState('pending');
-				$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
-				$userSurvey->hora_usuario_encuesta = date('H:i:s');
-				$userSurvey->save();
-			}	
+		// If survey is required for program 
+		if($request->has('program')) {
+
+			$call = Convocatoria::getCall($request->program);
+			if($call instanceof Convocatoria) {
+				// Phase register
+				$fase = Fase::where('codigo_convocatoria', $call->codigo_convocatoria)
+					->where('codigo_estado', Estado::getState('active'))->where('fase_registro', true)
+					->whereRaw('CURRENT_DATE between fecha_inicio_fase and fecha_fin_fase')
+					->first();
+				if($fase instanceof Fase) {
+					RegistroFaseUsuario::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_fase', $fase->codigo_fase)->update(['codigo_estado' => Estado::getState('pending')]);
+				}
+				$response->message = '';
+				$response->redirect_to = URL::route('convocatoria.convocatoria', ['convocatoria' => $call->url_convocatoria]);	
+			}
 		}
+
+		return $response;	
    	}
 
    	/**

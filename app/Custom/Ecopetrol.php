@@ -34,6 +34,14 @@ class Ecopetrol
 		// Recuperar codigo de usuario (Proyecto)
 		$user = self::entity($survey);
 
+		// Minimum validate questions
+		$questions = $survey->questions()->where('codigo_estado', Estado::getState('active'))->where('requisito_creacion_encuesta', true)->get();
+		foreach ($questions as $questions) {
+			if( !isset($request["pregunta_$questions->codigo_pregunta_encuesta"]) || trim($request["pregunta_$questions->codigo_pregunta_encuesta"]) == '') {
+				return "Falta ingresar una respuesta para la pregunta ($questions->texto_pregunta_encuesta)";
+			}
+		}
+
 		// Prepare data entity
 		$data = [];
 		$data['imagen_usuario'] = config('tuproyecto.no_image');
@@ -48,27 +56,27 @@ class Ecopetrol
 
 		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_34){
 		    $data['nombre_usuario'] =  isset($request['pregunta_729']) ? $request['pregunta_729'] :'';
-		    $data['biografia_usuario'] =  isset($request['pregunta_736']) ? $request['pregunta_736'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_735']) ? $request['pregunta_735'] :'';
 		
 		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_37){
-		    $data['nombre_usuario'] =  isset($request['pregunta_799']) ? $request['pregunta_799'] :'';
-		    $data['biografia_usuario'] =  isset($request['pregunta_800']) ? $request['pregunta_800'] :'';
+		    $data['nombre_usuario'] =  isset($request['pregunta_794']) ? $request['pregunta_794'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_799']) ? $request['pregunta_799'] :'';
 		
 		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_38){
-		    $data['nombre_usuario'] =  isset($request['pregunta_837']) ? $request['pregunta_837'] :'';
-		    $data['biografia_usuario'] =  isset($request['pregunta_838']) ? $request['pregunta_838'] :'';
+		    $data['nombre_usuario'] =  isset($request['pregunta_832']) ? $request['pregunta_832'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_837']) ? $request['pregunta_837'] :'';
 		
 		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_39){
-		    $data['nombre_usuario'] =  isset($request['pregunta_875']) ? $request['pregunta_875'] :'';
-		    $data['biografia_usuario'] =  isset($request['pregunta_876']) ? $request['pregunta_876'] :'';
+		    $data['nombre_usuario'] =  isset($request['pregunta_870']) ? $request['pregunta_870'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_875']) ? $request['pregunta_875'] :'';
 		
 		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_40){
-		    $data['nombre_usuario'] =  isset($request['pregunta_913']) ? $request['pregunta_913'] :'';
-		    $data['biografia_usuario'] =  isset($request['pregunta_914']) ? $request['pregunta_914'] :'';
+		    $data['nombre_usuario'] =  isset($request['pregunta_908']) ? $request['pregunta_908'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_913']) ? $request['pregunta_913'] :'';
 		
 		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_41){
-		    $data['nombre_usuario'] =  isset($request['pregunta_952']) ? $request['pregunta_952'] :'';
-		    $data['biografia_usuario'] =  isset($request['pregunta_953']) ? $request['pregunta_953'] :'';
+		    $data['nombre_usuario'] =  isset($request['pregunta_947']) ? $request['pregunta_947'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_952']) ? $request['pregunta_952'] :'';
 		
 		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_42){
 		    $data['nombre_usuario'] =  isset($request['pregunta_1017']) ? $request['pregunta_1017'] :'';
