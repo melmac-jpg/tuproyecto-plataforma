@@ -29,9 +29,9 @@
 									<div class="small-12 columns text-right">
 										<ul class="inline-list-items">
 											<% if(preguardado_encuesta) { %>
-												{{-- <li>
+												<li>
 													<button id="continue-after" class="button xmedium sky-blue btn-shadow radius btn-resetc btn-continue-after">Guardar y continuar después</button>
-												</li> --}}
+												</li>
 											<% } %>
 											<% if(cancelar_encuesta) { %>
 												<li>
