@@ -29,8 +29,8 @@ class Entidad extends BaseModel {
    	public function isValid($data)
     {
         $rules = array(
-            'nombre_usuario' => 'required|max:80',
-            'biografia_usuario' => 'required|string|words:1,200'
+            'nombre_usuario' => 'required',
+            'biografia_usuario' => 'required|string'
         );
 
      	$validator = Validator::make($data, $rules);

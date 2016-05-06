@@ -536,6 +536,8 @@ app || (app = {});
 
             // if save and continue after button throws it
             if( $(e.currentTarget).hasClass('btn-continue-after') ) data['continue_after'] = true;
+            // add program data filter
+            if(this.parameters.dataFilter.program) data['program'] = this.parameters.dataFilter.program;
 
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
 
