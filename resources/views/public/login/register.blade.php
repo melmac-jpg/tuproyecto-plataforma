@@ -134,30 +134,30 @@
 									</div>
 
 									<div class="row">
-										<div class="small-4 columns">
+										<div class="small-6 medium-4 columns">
 											<label class="label single">Fecha de nacimiento</label>
 											<div class="row">
-												<div class="small-4 columns">
-													<select name="year" class="chosen-select" required data-placeholder="{{ Lang::choice('app.year', 1) }}">
+												<div class="mobile-4 columns">
+													<select name="year" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}">
 														<option value=""></option>
 														@foreach( TuProyecto::getPastYears() as $key => $value)
-															<option value="{{ $key }}" 'selected': ''> {{ $value }}</option>
+															<option value="{{ $key }}">{{ $value }}</option>
 														@endforeach
 													</select>
 												</div>
-												<div class="small-4 columns">
-													<select name="month" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.month', 1) }}">
+												<div class="mobile-4 columns">
+													<select name="month" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}">
 														<option value=""></option>
 														@foreach( TuProyecto::getMonths() as $key => $value)
-															<option value="{{ $key }}" 'selected': ''> {{ $value }}</option>
+															<option value="{{ $key }}">{{ $value }}</option>
 														@endforeach
 													</select>
 												</div>
-												<div class="small-4 columns">
-													<select name="day" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.day', 1) }}">
+												<div class="mobile-4 columns">
+													<select name="day" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}">
 														<option value=""></option>
 														@for($i = 1; $i <= 31; $i++)
-															<option value="{{ $i  }}"  'selected': ''> {{ $i }}</option>
+															<option value="{{ $i  }}">{{ $i }}</option>
 														@endfor
 													</select>
 												</div>
@@ -165,15 +165,15 @@
 											<small class="error">El formato de fecha es incorrecto (yyyy-mm-dd)</small>
 										</div>
 
-										<div class="small-4 columns end">
+										<div class="small-6 medium-4 columns end">
 											<label class="label single">Género</label>
-											<ul class="list-circles-entrepreneurship">
+											<ul class="inline-list-grid">
 												<li>
-													<input type="radio" name="genero_persona" id="genero_male" value="1" class="check-filter md-radio" required>
+													<input type="radio" name="genero_persona" id="genero_male" value="1" class="md-check md-radio" required>
 													<label for="genero_male">Hombre</label>
 												</li>
 												<li>
-													<input type="radio" name="genero_persona" id="genero_female" value="2" class="check-filter md-radio" required>
+													<input type="radio" name="genero_persona" id="genero_female" value="2" class="md-check md-radio" required>
 													<label for="genero_female">Mujer</label>
 												</li>
 											</ul>
