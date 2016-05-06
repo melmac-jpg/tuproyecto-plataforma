@@ -29,9 +29,9 @@
 									<div class="small-12 columns text-right">
 										<ul class="inline-list-items">
 											<% if(preguardado_encuesta) { %>
-												<li>
+												{{-- <li>
 													<button id="continue-after" class="button xmedium sky-blue btn-shadow radius btn-resetc btn-continue-after">Guardar y continuar después</button>
-												</li>
+												</li> --}}
 											<% } %>
 											<% if(cancelar_encuesta) { %>
 												<li>
@@ -203,7 +203,7 @@
 
 				<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['longText']) { %>
 
-					<textarea name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="maxWords<%- pregunta_padre ? '' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> data-maxlen="<%- longitud_pregunta_encuesta ? longitud_pregunta_encuesta : '200' %>"><%- respuesta %></textarea>
+					<textarea name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="maxWords<%- pregunta_padre ? '' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> data-maxlen="<%- longitud_pregunta_encuesta ? longitud_pregunta_encuesta : '200' %>" pattern="longText"><%- respuesta %></textarea>
 
 				<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['cities']) { %>
 

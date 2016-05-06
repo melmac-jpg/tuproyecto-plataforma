@@ -117,12 +117,12 @@ a{
 			}
 
 			.icon-login-land {
-				color: #{$color-header-land} !important;
-				border-color: #{$color-header-land};
+				color: #{$secondary-color} !important;
+				border-color: #{$secondary-color};
 
 				&:hover {
-					color: #{$color-hover-header-land} !important;
-					border-color: #{$color-hover-header-land};
+					color: scale-color($secondary-color, $lightness: 15%) !important;
+					border-color: scale-color($secondary-color, $lightness: 15%);
 				}
 			}
 
@@ -155,6 +155,8 @@ a{
 						}
 					}
 				}
+
+				.icon-search { color: #{$color-before-header-land}; }
 			}
 		}
 

@@ -86,6 +86,14 @@
 				@include border-radius(50%);
 				@include box-shadow(2px 2px 4px transparentize($black, .5));
 			}
+
+			&.avatar-small {
+				img {
+					min-width: rem-calc(40);
+					width: rem-calc(40);
+					height: rem-calc(40);
+				}
+			}
 		}
 
 		// name institution
