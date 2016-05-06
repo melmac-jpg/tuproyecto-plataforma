@@ -37,7 +37,8 @@
     "video.js": "5.0.0",
     "videojs-vimeo": "~1.0.2",
     "videojs-youtube": "~2.0.3",
-    "wysiwyg.js": "wysiwygjs/wysiwyg.js"
+    "wysiwyg.js": "wysiwygjs/wysiwyg.js",
+    "jQuery.dotdotdot": "^1.8.1"
   },
   "devDependencies": {}
 }

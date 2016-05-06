@@ -29,7 +29,8 @@
 
 			}
 			.description-text {
-				height: 200px;
+				height: rem-calc(185);
+				overflow: hidden;
 			}
 			.view-programs-cta {
 				margin-bottom: rem-calc(20);

@@ -35,6 +35,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/swfobject/swfobject/src/swfobject.js',
 						 	'./app/libs/froogaloop/froogaloop.js',
 						 	'./app/libs/mediaelement/build/mediaelement-and-player.js',
+						 	'./app/libs/jQuery.dotdotdot/src/jquery.dotdotdot.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						 	// './app/libs/stellar/jquery.stellar.js'
 						],
