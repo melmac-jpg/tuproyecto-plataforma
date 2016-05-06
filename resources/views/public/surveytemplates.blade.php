@@ -168,7 +168,7 @@
 </script>
 {{-- cancel message --}}
 <script type="text/template" id="survey-cancel-message-tpl">
-	<p>¿Esta seguro de cancelar postulación a esta convocatoria?</p>
+	<p>¿Está seguro de cancelar la postulación en esta convocatoria?</p>
 </script>
 
 {{-- --------------------- type of questions ----------------------- --}}
