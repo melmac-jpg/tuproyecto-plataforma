@@ -210,7 +210,7 @@ class EncuestaController extends Controller
 										$answer->codigo_usuario = $user->codigo_usuario;
 									}
 									$answer->codigo_estado = Estado::getState('active');
-									$answer->texto_respuesta_encuesta = $request->input("pregunta_$question->codigo_pregunta_encuesta");
+									$answer->texto_respuesta_encuesta = trim($request->input("pregunta_$question->codigo_pregunta_encuesta"));
 									$answer->fecha_respuesta_encuesta = date('Y-m-d');
 									$answer->hora_respuesta_encuesta = date('H:i:s');
 									$answer->save();
@@ -333,9 +333,18 @@ class EncuestaController extends Controller
 					}
 
 					// Custom actions standby insert survey
-					// if ($request->has('continue_after')) {
-						// $survey->standby($user);
-					// }
+					if ($request->has('continue_after')) {
+						$result = $survey->standby($user, $request);
+						// Overwrite redirect_to custom on standby
+						if(isset($result->redirect_to)) {
+							$response->redirect_to = $result->redirect_to;
+						}
+
+						// Overwrite message custom on standby
+						if(isset($result->message)) {
+							$response->message = $result->message;
+						}
+					}
 
 					$response->success = true;
 					$response->respuestas = $answers;
@@ -453,9 +462,8 @@ class EncuestaController extends Controller
 				if($fase instanceof Fase) {
 					RegistroFaseUsuario::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_fase', $fase->codigo_fase)->update(['codigo_estado' => Estado::getState('pending')]);
 				}
+				return redirect()->route('convocatoria.convocatoria', ['convocatoria' => $call->url_convocatoria]);
 			}
-
-			return redirect()->route('convocatoria.convocatoria', ['convocatoria' => $call->url_convocatoria]);
 		}		
 		return redirect()->route('muro.index');
 	}

@@ -30,7 +30,16 @@
 										<ul class="inline-list-items">
 											<% if(preguardado_encuesta) { %>
 												<li>
+<<<<<<< HEAD
 													<a href="<%= window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': codigo_encuesta, 'program': dataFilter.program ? dataFilter.program : '' }) )%>" title="{{ transtp('programs.cancelregistration') }}" class="button xmedium white btn-shadow radius cancel-survey-action">{{ transtp('programs.cancelregistration') }}</a>
+=======
+													<button id="continue-after" class="button xmedium sky-blue btn-shadow radius btn-resetc btn-continue-after">Guardar y continuar después</button>
+												</li>
+											<% } %>
+											<% if(cancelar_encuesta) { %>
+												<li>
+													<a href="<%= window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': codigo_encuesta, 'program': dataFilter.program ? dataFilter.program : '' }) )%>" title="{{ transtp('programs.cancelregistration') }}" class="button xmedium secondary btn-shadow radius cancel-survey-action btn-resetc">{{ transtp('programs.cancelregistration') }}</a>
+>>>>>>> 1501e30f1aa414f5b62125c5b9614620c021e333
 												</li>
 											<% } %>
 											<li>
@@ -43,13 +52,6 @@
 										</ul>
 									</div>
 								</div>
-								<% if(preguardado_encuesta) { %>
-									{{-- <div class="row">
-										<div class="small-12 tablet-4 tablet-offset-8 columns">
-											<button id="continue-after" class="button expand xmedium sky-blue btn-shadow radius btn-resetc btn-continue-after">Guardar y continuar después</button>
-										</div>
-									</div> --}}
-								<% } %>
 							</div>
 						</div>
 					</div>
@@ -170,7 +172,7 @@
 </script>
 {{-- cancel message --}}
 <script type="text/template" id="survey-cancel-message-tpl">
-	<p>¿Esta seguro de cancelar postulación a esta convocatoria?</p>
+	<p>¿Está seguro de cancelar la postulación en esta convocatoria?</p>
 </script>
 
 {{-- --------------------- type of questions ----------------------- --}}
