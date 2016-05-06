@@ -1282,7 +1282,7 @@ var app = app || {};
                 'url_simple': /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+(\/(.)*)?(\?(.)*)?/i,
                 'nickname': /^[a-zA-Z0-9\._-]{0,15}$/,
                 'singleText': /[^\s](.|[\n\r])*/i,
-                'longText': /[^\s](.[\n\r]*?)*/i,
+                'longText': /[^\s](.[\n\r]*?)*/i
             },
             validators: {
                 maxLength: function(el, required, parent) {
