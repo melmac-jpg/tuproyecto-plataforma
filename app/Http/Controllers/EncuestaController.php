@@ -435,8 +435,9 @@ class EncuestaController extends Controller
 		if(in_array($survey->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41, Ecopetrol::$formulario_42, Ecopetrol::$formulario_43, Ecopetrol::$formulario_44, Ecopetrol::$formulario_45])) {
 			// Ecopetrol nacional, regional, innovacion
 			$user = Ecopetrol::entity($survey);
-
-			UsuarioEncuesta::where('codigo_usuario', $user->codigo_usuario)->where('codigo_encuesta', $survey->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
+			if($user instanceof Usuario) {
+				UsuarioEncuesta::where('codigo_usuario', $user->codigo_usuario)->where('codigo_encuesta', $survey->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
+			}
 		}
 
 		// If survey is required for program 
