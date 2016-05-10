@@ -30,16 +30,12 @@
 										<ul class="inline-list-items">
 											<% if(preguardado_encuesta) { %>
 												<li>
-<<<<<<< HEAD
-													<a href="<%= window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': codigo_encuesta, 'program': dataFilter.program ? dataFilter.program : '' }) )%>" title="{{ transtp('programs.cancelregistration') }}" class="button xmedium white btn-shadow radius cancel-survey-action">{{ transtp('programs.cancelregistration') }}</a>
-=======
 													<button id="continue-after" class="button xmedium sky-blue btn-shadow radius btn-resetc btn-continue-after">Guardar y continuar después</button>
 												</li>
 											<% } %>
 											<% if(cancelar_encuesta) { %>
 												<li>
-													<a href="<%= window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': codigo_encuesta, 'program': dataFilter.program ? dataFilter.program : '' }) )%>" title="{{ transtp('programs.cancelregistration') }}" class="button xmedium secondary btn-shadow radius cancel-survey-action btn-resetc">{{ transtp('programs.cancelregistration') }}</a>
->>>>>>> 1501e30f1aa414f5b62125c5b9614620c021e333
+													<a href="<%= window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': codigo_encuesta, 'program': dataFilter.program ? dataFilter.program : '' }) )%>" title="{{ transtp('programs.cancelregistration') }}" class="button xmedium white btn-shadow radius cancel-survey-action btn-resetc">{{ transtp('programs.cancelregistration') }}</a>
 												</li>
 											<% } %>
 											<li>
@@ -358,7 +354,11 @@
 		<% if(!_.isNull(respuesta) && !_.isUndefined(respuesta)) { %>
 			<div class="row">
 				<div class="tablet-6 medium-5 columns end">
-					<img id="image-thumb-<%- codigo_pregunta_encuesta %>" src="<%- respuesta %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';" >
+					<% if(tipo_campo_pregunta == window._tp.typeQuestionField['image']){ %>
+						<img id="image-thumb-<%- codigo_pregunta_encuesta %>" src="<%- respuesta %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';" >
+					<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['attachment']){ %>
+						<a href="<%- respuesta %>" title=""><%- respuesta %></a>
+					<% } %>
 				</div>
 			</div>
 		<% } %>
