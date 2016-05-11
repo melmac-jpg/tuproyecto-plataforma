@@ -20,12 +20,6 @@
 							</div>
 							<div class="buttons-action-survey hidesoft">
 								<div class="row">
-									{{-- <div class="row">
-										<div class="small-12 columns">
-										</div>
-									</div>
-									<div class="small-6 tablet-2 tablet-offset-8 columns text-right">
-									</div> --}}
 									<div class="small-12 columns text-right">
 										<ul class="inline-list-items">
 											<% if(preguardado_encuesta) { %>
@@ -35,7 +29,7 @@
 											<% } %>
 											<% if(cancelar_encuesta) { %>
 												<li>
-													<a href="<%= window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': codigo_encuesta, 'program': dataFilter.program ? dataFilter.program : '' }) )%>" title="{{ transtp('programs.cancelregistration') }}" class="button xmedium secondary btn-shadow radius cancel-survey-action btn-resetc">{{ transtp('programs.cancelregistration') }}</a>
+													<a href="<%= window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': codigo_encuesta, 'program': dataFilter.program ? dataFilter.program : '' }) )%>" title="{{ transtp('programs.cancelregistration') }}" class="button xmedium white btn-shadow radius cancel-survey-action btn-resetc">{{ transtp('programs.cancelregistration') }}</a>
 												</li>
 											<% } %>
 											<li>
@@ -209,7 +203,7 @@
 
 					<div class="row">
 						<div class="tablet-6 medium-5 columns end">
-							<select name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" class="chosen-select" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-placeholder="Seleccione una ubicación" placeholder="Seleccione una ubicación">
+							<select name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" class="choice-select" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-placeholder="Seleccione una ubicación" placeholder="Seleccione una ubicación">
 								<option value=""></option>
 								@foreach( App\Ciudad::getCities() as $city)
 									<option value="{{ $city->key }}" <%- respuesta == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
@@ -285,7 +279,18 @@
 				</div>
 			</div>
 		<% } %>
-	<% }else { %>
+	<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['select']) { %>
+		<div class="row">
+			<div class="tablet-6 medium-5 columns end">
+				<select name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" data-placeholder="Selecciona tu respuesta..." placeholder="Selecciona tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? ' requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> class="choice-select" >
+					<option value=""></option>
+					<% _.each(opciones, function (option) { %>
+						<option value="<%- option.codigo_opcion_encuesta %>" <%- _.isArray(respuesta) ? (_.contains(respuesta, option.codigo_opcion_encuesta) ? 'selected' : '') : (respuesta == option.codigo_opcion_encuesta ? 'selected' : '')%> id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" ><%- option.texto_opcion_encuesta %></option>
+					<% }) %>
+				</select>
+			</div>
+		</div>
+	<% } else { %>
 		<div class="row">
 			<div class="small-12 columns">
 				<ul class="list-checked-survey no-bullet">
@@ -322,6 +327,17 @@
 				</div>
 			</div>
 		<% } %>
+	<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['select']) { %>
+		<div class="row">
+			<div class="tablet-6 medium-5 columns end">
+				<select name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" data-placeholder="Selecciona tu respuesta..." placeholder="Selecciona tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? ' requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> multiple class="choice-select" >
+					<option value=""></option>
+					<% _.each(opciones, function (option) { %>
+						<option value="<%- option.codigo_opcion_encuesta %>" <%- _.isArray(respuesta) ? (_.contains(respuesta, option.codigo_opcion_encuesta) ? 'selected' : '') : (respuesta == option.codigo_opcion_encuesta ? 'selected' : '')%> id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" ><%- option.texto_opcion_encuesta %></option>
+					<% }) %>
+				</select>
+			</div>
+		</div>
 	<% }else { %>
 		<div class="row">
 			<div class="small-12 columns">
@@ -354,7 +370,11 @@
 		<% if(!_.isNull(respuesta) && !_.isUndefined(respuesta)) { %>
 			<div class="row">
 				<div class="tablet-6 medium-5 columns end">
-					<img id="image-thumb-<%- codigo_pregunta_encuesta %>" src="<%- respuesta %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';" >
+					<% if(tipo_campo_pregunta == window._tp.typeQuestionField['image']){ %>
+						<img id="image-thumb-<%- codigo_pregunta_encuesta %>" src="<%- respuesta %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';" >
+					<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['attachment']){ %>
+						<a href="<%- respuesta %>" title=""><%- respuesta %></a>
+					<% } %>
 				</div>
 			</div>
 		<% } %>

@@ -573,8 +573,12 @@ app || (app = {});
         onCheckSub: function (e) {
             e.preventDefault();
 
-            var $checkEl = $(e.currentTarget),
-                indx = $checkEl.prop('id'),
+            var $checkEl = $(e.currentTarget);
+
+            // if field is a select
+            if($checkEl.is('select')) $checkEl = $(e.currentTarget).find(':selected');
+
+            var indx = $checkEl.prop('id'),
                 typeCheck = null,
                 isChecked = false;
 
@@ -586,12 +590,12 @@ app || (app = {});
             // type check
             if($checkEl.is(':checkbox')) {
                 typeCheck = 'checkbox';
-            }else if($checkEl.is(':radio')) {
-                typeCheck = 'radio';
+            }else if($checkEl.is(':radio') || $checkEl.is('option')) {
+                typeCheck = 'single';
             }
 
             // is checked
-            isChecked = $checkEl.is(':checked');
+            isChecked = $checkEl.is(':checked') || $checkEl.is(':selected');
 
             // render or remove sub questions
             this.renderSubQuestion(dataQuestion, typeCheck, isChecked);
@@ -617,7 +621,7 @@ app || (app = {});
             if( isChecked ) {
                 toAddQuestions = _.where(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']], {'pregunta_padre': parseInt(dataQuestion['pregunta']), 'codigo_opcion_encuesta': parseInt(dataQuestion['opcion'])});
 
-                if( typeCheck.toLowerCase() == 'radio' ){
+                if( typeCheck.toLowerCase() == 'single' ){
                     toRemoveQuestions = _.chain(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']]).filter(function (question) {
                         return question['pregunta_padre'] === parseInt(dataQuestion['pregunta']) && question['codigo_opcion_encuesta'] !== parseInt(dataQuestion['opcion']);
                     }).pluck('codigo_pregunta_encuesta').value();

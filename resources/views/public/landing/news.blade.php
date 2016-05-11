@@ -27,8 +27,8 @@
 									</a>
 								</div>
 								<div class="content-item-list news-description-land">
-									<h5 class="news-item-title bold-header landing-color-primary">{{{ TuProyecto::cutFormatString(strip_tags($article->nombre_contenido), 80) }}}</h5>
-									<p class="text-md gray-base-text">{{{ TuProyecto::cutFormatString($article->resumen_contenido) }}}</p>
+									<h5 class="news-item-title bold-header ellipsis landing-color-primary">{{{ $article->nombre_contenido }}}</h5>
+									<p class="text-md gray-base-text ellipsis">{{{ $article->resumen_contenido }}}</p>
 								</div>
 								<div class="bottom-item-list news-bottom-land">
 									<span class="gray-base-text thin-text"><em>12/04/2016</em></span>

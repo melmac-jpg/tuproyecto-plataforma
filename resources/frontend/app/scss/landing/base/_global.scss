@@ -7,10 +7,10 @@
 // Paddings
 // --------
 .block-vpadding-top {
-	padding-top: rem-calc(60);
+	padding-top: rem-calc(50);
 }
 .block-vpadding-bottom {
-	padding-bottom: rem-calc(60);
+	padding-bottom: rem-calc(50);
 }
 .block-vpadding-both {
 	@extend .block-vpadding-top;

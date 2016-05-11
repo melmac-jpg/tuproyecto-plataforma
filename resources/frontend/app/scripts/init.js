@@ -1217,9 +1217,7 @@ var app = app || {};
             var _this = this,
                 config = {
                   '.choice-select' : {language:"es", placeholder:'Seleccione una opción'},
-                  '.choice-select-nosearch': {language:"es", placeholder:'Seleccione una opción'},
                   '.choice-select-deselect'  : {language:"es", placeholder:'Seleccione una opción', allowClear: true},
-                  '.choice-select-deselect-nosearch': {language:"es", placeholder:'Seleccione una opción', allowClear: true},
                   '.choice-select-no-single' : {},
                   '.choice-select-multiple': {},
                   '.choice-select-autocomplete': {
@@ -1256,7 +1254,7 @@ var app = app || {};
                 $(selector).each(function(index, el) {
                     var $el = $(el);
 
-                    if( $el.data('select2') === undefined ){
+                    if( $el.data('select2') == undefined ){
                         $el.select2(config[selector]);
                     }
                 });

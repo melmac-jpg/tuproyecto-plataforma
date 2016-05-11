@@ -28,6 +28,7 @@ var app = app || {};
             //Initialize
             this.initLanding();
             this.initAnchor();
+            this.configEllipsis();
             this.configSlick();
             this.autoOpenModal();
             this.configScrollbar();
@@ -62,10 +63,32 @@ var app = app || {};
         },
 
         /**
+        * Trigger Ellipsis plugin config
+        */
+        configEllipsis: function () {
+            var config = {
+                '.ellipsis': {}
+            };
+
+            for (var selector in config){
+                 $(selector).each(function(index, el) {
+                    var $el = $(el);
+
+                    if( $el.data('dotdotdot') == undefined ){
+                        $el.dotdotdot(config[selector]);
+                    }else {
+                        $el.trigger("update.dot");
+                    }
+                });
+            }
+        },
+
+        /**
         * Trigger Slick plugin config
         */
         configSlick: function () {
-            var config = {
+            var _this = this,
+                config = {
                 '.slick-autoslide': {
                     dots: false,
                     slidesToShow: 5,
@@ -244,8 +267,20 @@ var app = app || {};
                 }
             };
 
-            for (var selector in config)
-                $(selector).slick(config[selector]);
+            for (var selector in config) {
+                $(selector).each(function(index, el) {
+                    var $el = $(el);
+
+                    if( !$el.hasClass('slick-initialized') ){
+                        $el.slick(config[selector]);
+                        $el.on('setPosition', function(event, slick) {
+
+                            // trigger ellipsis
+                            _this.configEllipsis();
+                        });
+                    }
+                });
+            }
         },
 
         /**
@@ -404,8 +439,8 @@ var app = app || {};
             timeout: 100,
             error_labels: false,
             patterns: {
-                'max_char_textarea': /^(.[\n\r]*?){10,}/,
-                'min_char_textarea': /^(.[\n\r]*?){10,}/,
+                'max_char_textarea': /[^\s](.[\n\r]*?){10,}/,
+                'min_char_textarea': /[^\s](.[\n\r]*?){10,}/,
                 'alpha_numeric_esp': /^[\s\wá-źÁ-Ź]+$/,
                 'alpha_dash': /^[a-zA-Z_-]+$/,
                 'alpha_num_dash': /^[a-zA-Z0-9_-]+$/,
@@ -414,7 +449,8 @@ var app = app || {};
                 'full_year': /[1-9][0-9]{3}/,
                 'url_simple': /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+(\/(.)*)?(\?(.)*)?/i,
                 'nickname': /^[a-zA-Z0-9\._-]{0,15}$/,
-                'singleText': /(.|[\n\r])*/igm
+                'singleText': /[^\s](.|[\n\r])*/i,
+                'longText': /[^\s](.[\n\r]*?)*/i
             },
             validators: {
                 maxLength: function(el, required, parent) {
