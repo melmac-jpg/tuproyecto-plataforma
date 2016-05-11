@@ -216,6 +216,24 @@
 					</div>
 				@endif
 			</div>
+
+			@if($institution->modal_registro_datos)
+				<div id="modal-base-material" class="reveal-modal-main medium clearfix" data-reveal data-openauto>
+					{{-- Content modal info register --}}
+					<div class="content-modal">
+						{!! $institution->texto_modal_registro_datos !!}
+					</div>
+					{{-- Footer modal --}}
+					<div class="footer-modal">
+						<div class="row">
+				            <div class="small-12 medium-3 medium-offset-9 columns">
+				                <a href="#" class="close-reveal-modal button white tiny btn-shadow expand radius">Aceptar</a>
+				            </div>
+				        </div>
+					</div>
+				</div>
+			@endif
+
 		</div>
 	</div>
 </div>
