@@ -4,7 +4,7 @@
 <div id="login-section" class="wrapper-signin has-bgimage">
 
 	<div class="row">
-		<div class="small-12 tablet-6 medium-4 tablet-centered columns">
+		<div class="small-12 {{ App\RegistroSesion::getLoginSocial() ? 'tablet-10 medium-9' : 'tablet-6 medium-5' }} tablet-centered columns">
 			<div class="advise-register text-center">
 				<span class="">Si no tienes una cuenta, </span>
 				<a href="{{ URL::route('register') }}" class="button tiny sky-blue btn-lowerc btn-shadow radius bold-btn">Regístrate</a>

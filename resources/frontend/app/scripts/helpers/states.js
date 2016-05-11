@@ -130,7 +130,8 @@ window._tp = {
         'image': 11,
         'image_multiple': 12,
         'attachment': 13,
-        'date': 14
+        'date': 14,
+        'select': 15
     },
 
     getInstitution: {

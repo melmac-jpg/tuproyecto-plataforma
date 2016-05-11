@@ -82,7 +82,7 @@
 </div>
 
 {{-- Modal login --}}
-<div id="modal-login" class="reveal-modal-form tiny clearfix scroll-general-v" data-reveal>
+<div id="modal-login" class="reveal-modal-form {{ App\RegistroSesion::getLoginSocial() ? 'xmedium' : 'tiny' }} clearfix scroll-general-v" data-reveal>
 	{{-- Content modal --}}
 	<div class="content-modal {{-- scroll-general-v --}}">
 		<div id="login-section" class="wrapper-signin">
@@ -94,7 +94,7 @@
 {{-- terms policy templates  --}}
 <script type="text/template" id="terms-policy-login-tpl">
 	<p class="text-info clean-bottom text-center">
-		<span class="light-text text-xsm">Valoramos tu {!! link_to_route('privacidad', 'privacidad', [], ['class' => 'sky-blue-text', 'target' => '_blank']) !!} como si fuera la nuestra. Ante cualquier duda, nuestros {!! link_to_route('terminos', 'términos de uso', [], ['class' => 'sky-blue-text', 'target' => '_blank']) !!}.</span>
+		<span class="light-text text-sm">Valoramos tu {!! link_to_route('privacidad', 'privacidad', [], ['class' => 'sky-blue-text', 'target' => '_blank']) !!} como si fuera la nuestra. Ante cualquier duda, nuestros {!! link_to_route('terminos', 'términos de uso', [], ['class' => 'sky-blue-text', 'target' => '_blank']) !!}.</span>
 	</p>
 </script>
 <script type="text/template" id="terms-policy-login-check-tpl">

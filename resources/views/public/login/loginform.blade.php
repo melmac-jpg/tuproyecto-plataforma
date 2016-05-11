@@ -1,39 +1,36 @@
-@if(App\RegistroSesion::getLoginSocial())
-	<div class="row">
-		<div class="mobile-12 columns">
+<div class="row">
+	@if(App\RegistroSesion::getLoginSocial())
+		<div class="tablet-6 columns">
 			<div class="content-social-register text-center">
-				<label class="label title text-center text-md lighter-text">Inicia sesión a través de:</label>
+				<label class="label title text-center text-md gray-base-text lighter-text">Inicia sesión a través de:</label>
 
 					<ul class="social-login mobile-block-grid-1 list-register-social text-center">
 						<li>
-							<a href="auth/facebook" class="login_facebook button small expand social-btn-facebook btn-lowerc radius btn-shadow btn-bold social-btn-register text-left">
+							<a href="auth/facebook" class="login_facebook button xmedium expand social-btn-facebook btn-lowerc radius btn-shadow social-btn-register text-left">
 								Facebook
 								<i class="right mdi mdi-facebook icon-btn"></i>
 							</a>
 						</li>
 						<li>
-							<a href="auth/linkedin" class="login_linkedin button small expand social-btn-linkedin btn-lowerc radius btn-shadow btn-bold social-btn-register text-left">
+							<a href="auth/linkedin" class="login_linkedin button xmedium expand social-btn-linkedin btn-lowerc radius btn-shadow social-btn-register text-left">
 								Linkedin
 								<i class="right mdi mdi-linkedin-box icon-btn"></i>
 							</a>
 						</li>
 						<li>
-							<a href="{{ URL::route('auth.twitter') }}" class="login_twitter button small expand btn-lowerc radius btn-shadow btn-bold social-btn-twitter social-btn-register text-left">
+							<a href="{{ URL::route('auth.twitter') }}" class="login_twitter button xmedium expand btn-lowerc radius btn-shadow social-btn-twitter social-btn-register text-left">
 								Twitter
 								<i class="right mdi mdi-twitter icon-btn"></i>
 							</a>
 						</li>
 					</ul>
 				<p class="text-info clean-bottom">
-					<span class="light-text text-xsm">(Nunca compartiremos tu información con terceros)</span>
+					<span class="light-text text-sm">(Nunca compartiremos tu información con terceros)</span>
 				</p>
 			</div>
 		</div>
-	</div>
-@endif
-
-<div class="row">
-	<div class="small-12 columns">
+	@endif
+	<div class="{{ App\RegistroSesion::getLoginSocial() ? 'tablet-6' : 'small-12' }} columns">
 		{{-- Alerts --}}
 		@if(Session::has('login_error'))
 			<div data-alert class="alert-box-tp alert" style="display:block">
@@ -45,7 +42,7 @@
 
 		<div class="content-login-inner">
 			<div class="text-center">
-				<label class="label title text-center text-md light-text">Ingresa con tu e-mail y contraseña</label>
+				<label class="label title text-center text-md gray-base-text lighter-text">Ingresa con tu e-mail y contraseña</label>
 			</div>
 			{!! Form::open(array('route' => 'auth.login','id' => 'form-login-email', 'data-abide' => '')) !!}
 				<div class="row collapse">
@@ -78,13 +75,6 @@
 				</div>
 				<div class="row">
 					<div class="small-12 columns">
-						<div id="terms-policy-login">
-							{{-- render terms policy --}}
-						</div>
-					</div>
-				</div>
-				<div class="row">
-					<div class="small-12 columns">
 						{!! Form::submit(Lang::get('app.login'), array('class' => 'button medium sky-blue expand btn-lowerc btn-shadow radius')) !!}
 					</div>
 				</div>
@@ -97,6 +87,13 @@
 				</div>
 			{!! Form::close() !!}
 		</div>
+	</div>
+</div>
 
+<div class="row">
+	<div class="small-12 columns">
+		<div id="terms-policy-login">
+			{{-- render terms policy --}}
+		</div>
 	</div>
 </div>

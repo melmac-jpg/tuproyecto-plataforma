@@ -20,12 +20,6 @@
 							</div>
 							<div class="buttons-action-survey hidesoft">
 								<div class="row">
-									{{-- <div class="row">
-										<div class="small-12 columns">
-										</div>
-									</div>
-									<div class="small-6 tablet-2 tablet-offset-8 columns text-right">
-									</div> --}}
 									<div class="small-12 columns text-right">
 										<ul class="inline-list-items">
 											<% if(preguardado_encuesta) { %>
@@ -285,7 +279,18 @@
 				</div>
 			</div>
 		<% } %>
-	<% }else { %>
+	<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['select']) { %>
+		<div class="row">
+			<div class="tablet-6 medium-5 columns end">
+				<select name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" data-placeholder="Selecciona tu respuesta..." placeholder="Selecciona tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? ' requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> class="choice-select" >
+					<option value=""></option>
+					<% _.each(opciones, function (option) { %>
+						<option value="<%- option.codigo_opcion_encuesta %>" <%- _.isArray(respuesta) ? (_.contains(respuesta, option.codigo_opcion_encuesta) ? 'selected' : '') : (respuesta == option.codigo_opcion_encuesta ? 'selected' : '')%> id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" ><%- option.texto_opcion_encuesta %></option>
+					<% }) %>
+				</select>
+			</div>
+		</div>
+	<% } else { %>
 		<div class="row">
 			<div class="small-12 columns">
 				<ul class="list-checked-survey no-bullet">
@@ -322,6 +327,17 @@
 				</div>
 			</div>
 		<% } %>
+	<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['select']) { %>
+		<div class="row">
+			<div class="tablet-6 medium-5 columns end">
+				<select name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" data-placeholder="Selecciona tu respuesta..." placeholder="Selecciona tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? ' requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> multiple class="choice-select" >
+					<option value=""></option>
+					<% _.each(opciones, function (option) { %>
+						<option value="<%- option.codigo_opcion_encuesta %>" <%- _.isArray(respuesta) ? (_.contains(respuesta, option.codigo_opcion_encuesta) ? 'selected' : '') : (respuesta == option.codigo_opcion_encuesta ? 'selected' : '')%> id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" ><%- option.texto_opcion_encuesta %></option>
+					<% }) %>
+				</select>
+			</div>
+		</div>
 	<% }else { %>
 		<div class="row">
 			<div class="small-12 columns">

@@ -87,7 +87,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/moment-duration-format/lib/moment-duration-format.js',
 						 	'./app/libs/fullcalendar/dist/fullcalendar.js',
 						 	'./app/libs/fullcalendar/dist/lang/es.js',
-						 	'./app/libs/datetimepicker/jquery.datetimepicker.js',
+						 	'./app/libs/datetimepicker/build/jquery.datetimepicker.full.js',
 						 	'./app/libs/sticky/jquery.sticky.js',
 						 	'./app/libs/perfect-scrollbar/js/perfect-scrollbar.jquery.js',
 						 	'./app/libs/alertify.js/lib/alertify.js',
@@ -539,7 +539,7 @@ module.exports = function(grunt) {
 			    		'./app/libs/alertify.js/themes/alertify.default.css',
 			    		'./app/libs/mediaelement/build/mediaelementplayer.css',
 			    		'./app/libs/imagelightbox/src/imagelightbox.css',
-			    		'./app/libs/select2/dist/css/select2.css',
+			    		'./app/libs/select2/dist/css/select2.css'
 			    	],
 			    	'../../public/css/vendor-landing.min.css': [
 			    		'./app/libs/perfect-scrollbar/css/perfect-scrollbar.css',
