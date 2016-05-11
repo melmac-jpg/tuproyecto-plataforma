@@ -926,6 +926,10 @@ ul.list-info-editing {
 			background: $select-hover-bg-color !important;
 			outline: none;
 		}
+
+		.error & {
+			border: 1px solid $alert-color;
+		}
 	}
 
 	.select2-selection {
