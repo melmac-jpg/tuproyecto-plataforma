@@ -332,7 +332,7 @@ class UsuarioController extends Controller {
 				// Login user
 				Auth::loginUsingId($user->codigo_usuario);
 			}
-			return Redirect::route('home');
+			return Redirect::route(RegistroSesion::getInstitutionHome());
 		}catch(\Exception $e){
 			DB::rollback();
 			Log::error($e->getMessage());
