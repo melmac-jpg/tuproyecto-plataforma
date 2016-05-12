@@ -9,6 +9,7 @@ app.use( express.static('../../public') );
 
 // redis brotcasting
 redis.subscribe('test-channel', function(err, count) {
+	console.log( 'subscribe::', err, count );
 });
 
 redis.on('message', function(channel, message) {
@@ -43,7 +44,7 @@ io.on('connection', function (socket) {
 	});
 });
 
-// server listening on port 8080
-server.listen(8080, function () {
-	console.log( 'Servidor corriendo en http://localhost:8080' );
+// server listening on port 3000
+server.listen(3000, function () {
+	console.log( 'Servidor corriendo en http://localhost:3000' );
 });
