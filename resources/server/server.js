@@ -1,7 +1,21 @@
 var express = require('express'),
 	app = express(),
 	server = require('http').Server(app),
-	io = require('socket.io')(server);
+	io = require('socket.io')(server),
+	Redis = require('ioredis'),
+	redis = new Redis();
+
+app.use( express.static('../../public') );
+
+// redis brotcasting
+redis.subscribe('test-channel', function(err, count) {
+});
+
+redis.on('message', function(channel, message) {
+	console.log('Message Recieved: ' + message);
+	message = JSON.parse(message);
+	io.emit(channel + ':' + message.event, message.data);
+});
 
 // test array for send messages
 var messages = [{
@@ -14,9 +28,6 @@ var messages = [{
     author: "Paco",
     text: "Genial!"
 }];
-
-console.log( __dirname );
-app.use( express.static('./') );
 
 app.get('/', function (req, res) {
 	res.status(200).send('Hello World!');

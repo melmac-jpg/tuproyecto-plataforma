@@ -2,12 +2,21 @@
 require('html5-desktop-notifications/desktop-notify');
 
 // socket.io client
+// var socket = require('socket.io-client').connect('http://localhost:8080', { 'forceNew': true });
 var socket = require('socket.io-client').connect('http://192.168.1.49:8080', { 'forceNew': true });
 var permissionLevel = notify.permissionLevel();
 
+// listen brotcasting predis
+socket.on("test-channel:App\\Events\\Friendship", function(message){
+    // increase the power everytime we load test route
+
+    console.log( 'test-channel::', message );
+    // $('#power').text(parseInt($('#power').text()) + parseInt(message.data.power));
+});
+
 socket.on('messages', function (result) {
 
-	console.log( result );
+	console.log( 'send message::', result );
 
 	if(result)
 		sendNotification();
