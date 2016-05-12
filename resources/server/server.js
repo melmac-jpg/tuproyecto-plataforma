@@ -15,7 +15,7 @@ var messages = [{
     text: "Genial!"
 }];
 
-
+console.log( __dirname );
 app.use( express.static('./') );
 
 app.get('/', function (req, res) {
@@ -33,6 +33,6 @@ io.on('connection', function (socket) {
 });
 
 // server listening on port 8080
-server.listen(80, function () {
+server.listen(8080, function () {
 	console.log( 'Servidor corriendo en http://localhost:8080' );
 });

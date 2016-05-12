@@ -2,7 +2,7 @@
 require('html5-desktop-notifications/desktop-notify');
 
 // socket.io client
-var socket = io.connect('http://192.168.1.49:8080', { 'forceNew': true });
+var socket = require('socket.io-client').connect('http://192.168.1.49:8080', { 'forceNew': true });
 var permissionLevel = notify.permissionLevel();
 
 socket.on('messages', function (result) {

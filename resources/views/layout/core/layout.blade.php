@@ -27,7 +27,7 @@
 	{!! HTML::script('js/vendor/modernizr.min.js') !!}
 </head>
 <body>
-	{{-- <button id="send-notification">Enviar notificación</button> --}}
+	<button id="send-notification">Enviar notificación</button>
 	<!--[if lt IE 7]>
 		<p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve yourhttp://open.spotify.com/track/4sFbojhVXQv7dBC9PVCcRn experience.</p>
 	<![endif]-->
@@ -132,10 +132,9 @@
 	{{-- {{ HTML::script('js/vendor/chosen.jquery.js') }} --}}
 	{!! HTML::script('js/app.min.js') !!}
 	{{-- socket.io client --}}
-	{{-- // <script src="/socket.io/socket.io.js"></script> --}}
-	{{-- {!! HTML::script('js/vendor/vendor.min.js') !!} --}}
+	{{-- <script src="/socket.io/socket.io.js"></script> --}}
 	{{-- Realtime script --}}
-	{{-- {!! HTML::script('js/realtime.app.js') !!} --}}
+	{!! HTML::script('js/realtime.app.js') !!}
 
 	{{-- Facebook SDK --}}
 	@include('public.initfacebook')
