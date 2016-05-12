@@ -14,27 +14,43 @@ Laravel is accessible, yet powerful, providing powerful tools needed for large, 
 
 Documentation for the framework can be found on the [Laravel website](http://laravel.com/docs).
 
-###Install
+### Install
 
-	composer install
+    composer install
+    
+### Requirements
+```sh
+    PHP >= 5.4.0
+```
 
-###Requirements
+### Front-end Requirements
+```sh
+Tener instalado Ruby en su ultima versión junto con su gestor de paquetes gem, installar sass con el comando por consola "gem install sass"; instalar la libreria de compass para sass con los comando "apt-get install ruby-dev", seguido "gem install compass".
+```
+### Install (front-end)
+1. Descargar Node.js junto con su gestor de paquetes(npm).
+2. Ir a la ruta del directorio "./resources/front-end" y desde consola ejecutar "npm install" (se instalaran todas las dependencias del proyecto).
+3. Installar bower de forma global, con el comando "npm isntall -g bower"
+4. Ejecutar desde la terminal en la ruta del proyecto "bower install" (se instala las dependencias para el front-end).
+5. Ejecutar desde la terminal "npm install -g grunt-cli" para instalar el administrador de tareas CLI
+6. Si desea realizar cambios a los archivos del proyecto ejecutar las tareas de Grunt.js primordialmente desde la terminal haciendo referencia a la ruta del proyecto con el comando "grunt". y modificar unicamente los archivos en el directorio "tuproyectoco-frontend/app".
 
-	PHP >= 5.4.0
+> Nota: Despues de haber instalado las dependencias de front-end con **bower** ir a la carpeta "../libs o ../bower_componets" segun la haya nombrado e ir a la carpeta del plugin **fine-uploader** y realizar lo siguiente:
+```sh
+    - Desde la terminal acceder a la carpeta con el comando "cd fine-uploader"
+    - Correr desde la ubicación de fine-uploader - "npm install"
+    - Y luego ejecutar "grunt package"
+```
 
-
-###Requirements front-end
-
-	Tener instalado Ruby en su ultima versión junto con su gestor de paquetes gem,
-	installar sass con el comando por consola "gem install sass"; 
-	instalar la libreria de compass para sass con los comando "apt-get install ruby-dev", seguido "gem install compass".
-
-###Install(front-end)
-
-	1. descargar Node.js junto con su gestor de paquetes(npm).
-	2. ir a la ruta del directorio donde se clono o descargo el proyecto desde consola y ejecutar "npm install" (se instalaran todas las dependencias del proyecto).
-	3. installar bower de forma global, con el comando "npm isntall -g bower"
-	4. ejecutar desde la terminal en la ruta del proyecto "bower install" (se instala las dependencias para el front-end).
-	5. correr el proyecto con un servidor web en el directorio "tuproyecto-frontend/dist".
-	6. ejecutar desde la terminal "npm install -g grunt-cli" para instalar el gestor de paquetes
-	7. si desea realizar cambios a los archivos del proyecto ejecutar las tareas de Grunt.js primordialmente desde la terminal haciendo referencia a la ruta del proyecto con el comando "grunt". y modificar unicamente los archivos en el directorio "tuproyectoco-frontend/app".
+### Preparación del componente para notificaciones - Realtime
+Installar la base de datos **Redis** [¿Como optimizar redis?](http://redis.io/topics/quickstart):
+```sh
+$ wget http://download.redis.io/redis-stable.tar.gz
+$ tar xvzf redis-stable.tar.gz
+$ cd redis-stable
+$ make
+```
+The binaries that are now compiled are available in the src directory. Run Redis with:
+```sh
+$ src/redis-server
+```
