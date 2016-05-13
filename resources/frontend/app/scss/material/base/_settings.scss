@@ -137,7 +137,7 @@ $font-family-sans-serif: Arial, "Helvetica Neue", Helvetica, Roboto, sans-serif;
 
 // We use these to control various global styles
 $body-bg: $bgcolor-main-wrap;//$white;
-$body-font-color: $steel;
+$body-font-color: $tuatara;
 $body-font-family: $font-family-sanfrancisco;//$font-family-sans-serif;
 $body-font-weight: 300;//$font-weight-normal;
 // $body-font-style: normal;
@@ -819,7 +819,7 @@ $include-html-label-classes: $include-html-classes;
 
 // We use these to style the label text
 $label-font-sizing: rem-calc(14);
-$label-font-weight: $font-weight-normal;
+$label-font-weight: $font-weight-lighter;
 $label-font-color: $body-font-color;
 // $label-font-color-alt: $white;
 $label-font-family: $font-family-sanfrancisco;//$font-family-frutiger-roman;

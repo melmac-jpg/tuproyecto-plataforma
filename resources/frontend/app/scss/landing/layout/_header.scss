@@ -29,6 +29,22 @@
 						color: $color-header-land;
 					}
 				}
+
+				#user-opt-menu {
+					background: $topbar-dropdown-bg;
+					@include box-shadow(0px 0px 1px $base);
+
+					> li:not(.has-form) {
+						&:hover, &:focus {
+							background-color: $smoke;
+
+							a:hover:not(.button), a:focus:not(.button) {
+								background-color: $smoke;
+								border: none;
+							}
+						}
+					}
+				}
 			}
 		}
 
@@ -48,6 +64,38 @@
 			}
 		}
 
+		.avatar {
+			position: relative;
+
+			&:after {
+				content: "";
+				position: absolute;
+				display: block;
+				width: 0px;
+				height: 0px;
+				border-width: 0px;
+				border-style: solid inset inset;
+				border-image: none;
+				border-color: $background-header transparent transparent;
+			}
+
+			img {
+				min-width: rem-calc(45);
+				width: rem-calc(45);
+				height: rem-calc(45);
+				@include border-radius(50%);
+				@include box-shadow(2px 2px 4px transparentize($black, .5));
+			}
+
+			&.avatar-small {
+				img {
+					min-width: rem-calc(45);
+					width: rem-calc(45);
+					height: rem-calc(45);
+				}
+			}
+		}
+
 		// name institution
 		.institution-name {
 			font: {
@@ -61,7 +109,7 @@
 			> a {
 				letter-spacing: 1px;
 
-				&.color-like-links {
+				&.color-as-link {
 					color: $color-header-land;
 				}
 			}
@@ -88,6 +136,7 @@
 			}
 		}
 
+		// section navigation
 		.top-bar-section {
 
 			li:not(.has-form) {
@@ -140,6 +189,23 @@
 					}
 				}
 			}
+			#user-opt-menu {
+				background: $topbar-dropdown-bg;
+				border: none;
+				@include box-shadow(none);
+
+				> li:not(.has-form) {
+					background: transparent;
+
+					&:hover, &:focus {
+
+						a:hover:not(.button), a:focus:not(.button) {
+							background-color: transparent;
+							border-bottom: 3px solid $color-hover-header-land;
+						}
+					}
+				}
+			}
 
 			// logo and search field
 			.left-nav-top-bar {
@@ -179,6 +245,20 @@
 				}
 			}
 		}
+
+		// dropdown options avatar
+		#drop-avatar-land {
+			top: 0px;
+			bottom: auto;
+			right: 0px;
+
+			#drop-opt-avatar-land {
+				top: 100% !important;
+				bottom: auto;
+				padding-top: 0px;
+				padding-right: rem-calc(5);
+			}
+		}
 	}
 
 	// wrapper nav
@@ -194,6 +274,22 @@
 					ul li > a {
 						&:hover:not(.button):not(.inst-logo) {
 							color: $color-header-land;
+						}
+					}
+
+					#user-opt-menu {
+						background: $topbar-dropdown-bg;
+						@include box-shadow(0px 0px 1px $base);
+
+						> li:not(.has-form) {
+							&:hover, &:focus {
+								background-color: $smoke;
+
+								a:hover:not(.button), a:focus:not(.button) {
+									background-color: $smoke;
+									border: none;
+								}
+							}
 						}
 					}
 				}
@@ -225,7 +321,7 @@
 			vertical-align: middle;
 
 			&:not(:first-child) {
-				padding-left: rem-calc(15);
+				padding-left: rem-calc(5);
 			}
 		}
 	}

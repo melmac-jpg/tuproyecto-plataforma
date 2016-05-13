@@ -72,7 +72,8 @@ class Convocatoria extends Model {
 		// Registro fase usuario
 		$query->join('core.registro_fase_usuario', function($join) {
        		$join->on('registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase')
-                ->where('registro_fase_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario);
+                ->where('registro_fase_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario)
+				->where('registro_fase_usuario.codigo_estado', '=', Estado::getState('active'));
       	});
 
 		// Encuesta
@@ -93,7 +94,10 @@ class Convocatoria extends Model {
 		$query->whereRaw('convocatoria.fecha_cierre_convocatoria >= now()');
 		$query->whereRaw('CURRENT_DATE between fase.fecha_inicio_fase and fase.fecha_fin_fase');
 		$query->where('requisito_fase.codigo_modulo', '=', Modulo::getModule('surveys'));
-        $query->whereNull('usuario_encuesta.hora_usuario_encuesta');
+		$query->where(function ($query) {
+			$query->whereNull('usuario_encuesta.hora_usuario_encuesta')
+				->orWhere('usuario_encuesta.codigo_estado', '!=', Estado::getState('complete'));
+		});
 
 		return $query->first();
 	}

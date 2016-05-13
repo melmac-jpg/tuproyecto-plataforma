@@ -10,11 +10,18 @@ use App\Usuario, App\Encuesta, App\UsuarioInstitucion, App\RegistroSesion, App\U
 
 class Ecopetrol
 {
-	public static $national = 32;
-
-	public static $regional = 33;
-
-	public static $innovation = 34;
+	public static $formulario_32 = 32;
+	public static $formulario_33 = 33;
+	public static $formulario_34 = 34;
+	public static $formulario_37 = 37;
+	public static $formulario_38 = 38;
+	public static $formulario_39 = 39;
+	public static $formulario_40 = 40;
+	public static $formulario_41 = 41;
+	public static $formulario_42 = 42;
+	public static $formulario_43 = 43;
+	public static $formulario_44 = 44;
+	public static $formulario_45 = 45;
 
    	/**
 	 * Custom actions create project ecopetrol.
@@ -27,23 +34,67 @@ class Ecopetrol
 		// Recuperar codigo de usuario (Proyecto)
 		$user = self::entity($survey);
 
+		// Minimum validate questions
+		$questions = $survey->questions()->where('codigo_estado', Estado::getState('active'))->where('requisito_creacion_encuesta', true)->get();
+		foreach ($questions as $questions) {
+			if( !isset($request["pregunta_$questions->codigo_pregunta_encuesta"]) || trim($request["pregunta_$questions->codigo_pregunta_encuesta"]) == '') {
+				return "Falta ingresar una respuesta para la pregunta ($questions->texto_pregunta_encuesta)";
+			}
+		}
+
 		// Prepare data entity
 		$data = [];
 		$data['imagen_usuario'] = config('tuproyecto.no_image');
 
-		if($survey->codigo_encuesta == Ecopetrol::$national){
-			$data['nombre_usuario'] =  isset($request['pregunta_662']) ? $request['pregunta_662'] :'';
-			$data['biografia_usuario'] =  isset($request['pregunta_663']) ? $request['pregunta_663'] :'';
-		
-		}elseif($survey->codigo_encuesta == Ecopetrol::$regional){
-			$data['nombre_usuario'] =  isset($request['pregunta_692']) ? $request['pregunta_692'] :'';
-			$data['biografia_usuario'] =  isset($request['pregunta_694']) ? $request['pregunta_694'] :'';
+		if($survey->codigo_encuesta == Ecopetrol::$formulario_32){
+		    $data['nombre_usuario'] =  isset($request['pregunta_662']) ? $request['pregunta_662'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_663']) ? $request['pregunta_663'] :'';
 
-		}elseif($survey->codigo_encuesta == Ecopetrol::$innovation){
-			$data['nombre_usuario'] =  isset($request['pregunta_729']) ? $request['pregunta_729'] :'';
-			$data['biografia_usuario'] =  isset($request['pregunta_736']) ? $request['pregunta_736'] :'';
-		}
+		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_33){
+		    $data['nombre_usuario'] =  isset($request['pregunta_692']) ? $request['pregunta_692'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_694']) ? $request['pregunta_694'] :'';
+
+		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_34){
+		    $data['nombre_usuario'] =  isset($request['pregunta_729']) ? $request['pregunta_729'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_735']) ? $request['pregunta_735'] :'';
 		
+		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_37){
+		    $data['nombre_usuario'] =  isset($request['pregunta_794']) ? $request['pregunta_794'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_799']) ? $request['pregunta_799'] :'';
+		
+		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_38){
+		    $data['nombre_usuario'] =  isset($request['pregunta_832']) ? $request['pregunta_832'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_837']) ? $request['pregunta_837'] :'';
+		
+		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_39){
+		    $data['nombre_usuario'] =  isset($request['pregunta_870']) ? $request['pregunta_870'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_875']) ? $request['pregunta_875'] :'';
+		
+		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_40){
+		    $data['nombre_usuario'] =  isset($request['pregunta_908']) ? $request['pregunta_908'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_913']) ? $request['pregunta_913'] :'';
+		
+		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_41){
+		    $data['nombre_usuario'] =  isset($request['pregunta_947']) ? $request['pregunta_947'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_952']) ? $request['pregunta_952'] :'';
+		
+		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_42){
+		    $data['nombre_usuario'] =  isset($request['pregunta_1017']) ? $request['pregunta_1017'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_1018']) ? $request['pregunta_1018'] :'';
+		
+		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_43){
+		    $data['nombre_usuario'] =  isset($request['pregunta_1047']) ? $request['pregunta_1047'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_1048']) ? $request['pregunta_1048'] :'';
+		
+		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_44){
+		    $data['nombre_usuario'] =  isset($request['pregunta_1077']) ? $request['pregunta_1077'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_1078']) ? $request['pregunta_1078'] :'';
+		
+		}elseif($survey->codigo_encuesta == Ecopetrol::$formulario_45){
+		    $data['nombre_usuario'] =  isset($request['pregunta_1107']) ? $request['pregunta_1107'] :'';
+		    $data['biografia_usuario'] =  isset($request['pregunta_1108']) ? $request['pregunta_1108'] :'';
+		}
+
 		if(!$user instanceof Usuario) {
 			// Create entity
 	   		// Validate unique url
@@ -89,11 +140,7 @@ class Ecopetrol
 		   			// Data Entity
 		   			$dataEntity = new DatoEntidad;
 		            $dataEntity->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
-		            if($survey->codigo_encuesta == Ecopetrol::$innovation){
-						$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('private');	
-		            }else{
-						$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('public');	
-		            }
+					$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('private');	
 					$dataEntity->codigo_estado = Estado::getState('active');
 					$dataEntity->save();
 

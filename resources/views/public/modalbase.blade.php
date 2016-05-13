@@ -32,12 +32,10 @@
 	{{-- Title modal --}}
 	<div class="title-modal-top">
 		<div class="row">
-			<div class="small-11 columns">
-				<h6 class="inner-title-modal text-left"></h6>
-			</div>
-			<div class="small-1 columns">
-				<i class="right mdi mdi-alert mdi-24"></i>
-			</div>
+			<ul class="inline-list-grid">
+				<li><h4 class="inner-title-modal text-left"></h4></li>
+				<li class="has-image"><i class="right mdi mdi-alert mdi-30"></i></li>
+			</ul>
 		</div>
 	</div>
 	{{-- Content modal --}}
@@ -48,10 +46,10 @@
 	<div class="footer-modal">
 		<div class="row">
             <div class="small-12 medium-3 medium-offset-6 columns">
-                <a href="#" class="close-reveal-modal button secondary white btn-shadow tiny expand">Cancelar</a>
+                <a href="#" class="close-reveal-modal button secondary white btn-shadow radius tiny expand">Cancelar</a>
             </div>
             <div class="small-12 medium-3 columns end">
-                <a href="#" class="button white tiny btn-shadow expand confirm-action">Confirmar</a>
+                <a href="#" class="button white tiny btn-shadow expand radius confirm-action">Confirmar</a>
             </div>
         </div>
 	</div>
@@ -84,7 +82,7 @@
 </div>
 
 {{-- Modal login --}}
-<div id="modal-login" class="reveal-modal-form tiny clearfix scroll-general-v" data-reveal>
+<div id="modal-login" class="reveal-modal-form {{ App\RegistroSesion::getLoginSocial() ? 'xmedium' : 'tiny' }} clearfix scroll-general-v" data-reveal>
 	{{-- Content modal --}}
 	<div class="content-modal {{-- scroll-general-v --}}">
 		<div id="login-section" class="wrapper-signin">
@@ -96,7 +94,7 @@
 {{-- terms policy templates  --}}
 <script type="text/template" id="terms-policy-login-tpl">
 	<p class="text-info clean-bottom text-center">
-		<span class="light-text text-xsm">Valoramos tu {!! link_to_route('privacidad', 'privacidad', [], ['class' => 'sky-blue-text', 'target' => '_blank']) !!} como si fuera la nuestra. Ante cualquier duda, nuestros {!! link_to_route('terminos', 'términos de uso', [], ['class' => 'sky-blue-text', 'target' => '_blank']) !!}.</span>
+		<span class="light-text text-sm">Valoramos tu {!! link_to_route('privacidad', 'privacidad', [], ['class' => 'sky-blue-text', 'target' => '_blank']) !!} como si fuera la nuestra. Ante cualquier duda, nuestros {!! link_to_route('terminos', 'términos de uso', [], ['class' => 'sky-blue-text', 'target' => '_blank']) !!}.</span>
 	</p>
 </script>
 <script type="text/template" id="terms-policy-login-check-tpl">

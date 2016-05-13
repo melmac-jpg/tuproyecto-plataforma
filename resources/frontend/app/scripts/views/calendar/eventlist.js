@@ -33,16 +33,16 @@ app || (app = {});
 
             var _this = this;
 
-            this.render = _.wrap(this.render, function(render) { 
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
-            }); 
+                return _this;
+            });
 
             // Events Listener
             this.listenTo(this.collection, 'add', this.addOne);
@@ -61,7 +61,7 @@ app || (app = {});
         */
         render: function () {
 
-            var attributes = {}, 
+            var attributes = {},
                 _this = this;
 
             this.$el.html( this.template(attributes) );
@@ -75,7 +75,7 @@ app || (app = {});
             this.$formFilters = this.$('#form-events-filter');
             this.$spinnerEvents = $('<div>').attr('id','spinner-load-posts');
 
-            // hide no results message 
+            // hide no results message
             if( this.collection.length )
                 this.$noResults.css('display', 'none');
         },
@@ -83,13 +83,13 @@ app || (app = {});
         /**
         * Fires before of run render function
         */
-        beforeRender: function() { 
-        }, 
+        beforeRender: function() {
+        },
 
         /**
         * Fires after of run render function
         */
-        afterRender: function() { 
+        afterRender: function() {
             this.ready();
         },
 
@@ -168,6 +168,9 @@ app || (app = {});
             if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
                 window.initComponent.chosenTrigger();
 
+            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+                window.initComponent.select2Trigger();
+
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
         },
@@ -187,7 +190,7 @@ app || (app = {});
         * load more events
         */
         onLoadMore: function (e) {
-            
+
             e.preventDefault();
 
             var _this = this;

@@ -20,10 +20,12 @@ app || (app = {});
             'click .page-prev-survey': 'onPrevPage',
             'submit #form-survey-base': 'onStore',
             'change [area-has-subquestion]': 'onCheckSub',
-            'invalid.fndtn.abide #form-survey-base': 'invalidData',
-            'click #continue-after': 'onStore'
+            'invalid.fndtn.abide #form-survey-base': 'onInvalidData',
+            'click #continue-after': 'onStore',
+            'click .cancel-survey-action': 'onCancel'
         },
         parameters: {
+            'dataFilter' : {},
             'pageSize': 10,
             'typeSurvey': 'pageable',
             'review': false
@@ -80,6 +82,7 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             attributes.review = this.parameters.review;
+            attributes.dataFilter = this.parameters.dataFilter;
 
             this.$el.html( this.template(attributes) );
 
@@ -533,6 +536,8 @@ app || (app = {});
 
             // if save and continue after button throws it
             if( $(e.currentTarget).hasClass('btn-continue-after') ) data['continue_after'] = true;
+            // add program data filter
+            if(this.parameters.dataFilter.program) data['program'] = this.parameters.dataFilter.program;
 
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
 
@@ -568,8 +573,12 @@ app || (app = {});
         onCheckSub: function (e) {
             e.preventDefault();
 
-            var $checkEl = $(e.currentTarget),
-                indx = $checkEl.prop('id'),
+            var $checkEl = $(e.currentTarget);
+
+            // if field is a select
+            if($checkEl.is('select')) $checkEl = $(e.currentTarget).find(':selected');
+
+            var indx = $checkEl.prop('id'),
                 typeCheck = null,
                 isChecked = false;
 
@@ -581,12 +590,12 @@ app || (app = {});
             // type check
             if($checkEl.is(':checkbox')) {
                 typeCheck = 'checkbox';
-            }else if($checkEl.is(':radio')) {
-                typeCheck = 'radio';
+            }else if($checkEl.is(':radio') || $checkEl.is('option')) {
+                typeCheck = 'single';
             }
 
             // is checked
-            isChecked = $checkEl.is(':checked');
+            isChecked = $checkEl.is(':checked') || $checkEl.is(':selected');
 
             // render or remove sub questions
             this.renderSubQuestion(dataQuestion, typeCheck, isChecked);
@@ -612,7 +621,7 @@ app || (app = {});
             if( isChecked ) {
                 toAddQuestions = _.where(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']], {'pregunta_padre': parseInt(dataQuestion['pregunta']), 'codigo_opcion_encuesta': parseInt(dataQuestion['opcion'])});
 
-                if( typeCheck.toLowerCase() == 'radio' ){
+                if( typeCheck.toLowerCase() == 'single' ){
                     toRemoveQuestions = _.chain(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']]).filter(function (question) {
                         return question['pregunta_padre'] === parseInt(dataQuestion['pregunta']) && question['codigo_opcion_encuesta'] !== parseInt(dataQuestion['opcion']);
                     }).pluck('codigo_pregunta_encuesta').value();
@@ -639,7 +648,7 @@ app || (app = {});
         /**
         * validate data
         */
-        invalidData: function (e) {
+        onInvalidData: function (e) {
 
             window.Misc.showAlertBox(_.extend({}, this.configAlert,{
                 text: this.templateInvalidMsg({}),
@@ -657,6 +666,24 @@ app || (app = {});
                         easing: 'swing',
                         complete: null
                     });
+        },
+
+        onCancel: function (e) {
+            e.preventDefault();
+
+            var _this = this;
+
+            var cancelConfirm = new window.app.ConfirmWindow({
+                parameters: {
+                    template: _.template( ($('#survey-cancel-message-tpl').html() || '') ),
+                    titleConfirm: 'Cancelar postulación',
+                    onConfirm: function () {
+                        window.Misc.redirect( window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': _this.model.get('codigo_encuesta'), 'program': _this.parameters['dataFilter'].program ? _this.parameters['dataFilter'].program : '' }) ) );
+                    }
+                }
+            });
+
+            cancelConfirm.render();
         }
     });
 

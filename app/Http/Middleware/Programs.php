@@ -52,11 +52,10 @@ class Programs
      */
     public function handle($request, Closure $next)
     {       
-
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
             $requirement = Convocatoria::applySteps();
             if($requirement instanceof RequisitoFase) {
-                return redirect()->route('encuesta.show', ['encuesta' => $requirement->url_encuesta]);
+                return redirect()->route('encuesta.show', ['encuesta' => $requirement->url_encuesta, 'program' => $requirement->url_convocatoria]);
             }
         }
         return $next($request);

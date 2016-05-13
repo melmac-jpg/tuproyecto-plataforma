@@ -101,13 +101,13 @@
 		left: auto !important;
 	}
 
-	> li, > li:not(.has-form) {
+	> li:not(.has-form) {
 		@include dropdown-style;
 		float: none;
 
 		&:hover, &:focus {
 			background-color: $smoke;
-			a,
+
 			a:hover:not(.button),
 			a:focus:not(.button) {
 				background-color: $smoke;
@@ -170,7 +170,7 @@
 
 // Style for plus create
 // ---------------------
-.drop-plus-create {
+.drop-plus-create, .drop-options-md {
 	position: absolute;
 	right: 0px;
 	top: rem-calc(-25);
@@ -184,7 +184,7 @@
 		font-size: rem-calc(15);
 	}
 
-	ul.drop-opt-create {
+	ul.drop-opt-create, ul.drop-opt-md {
 		list-style: outside none none;
 		margin: 0;
 		padding: rem-calc(18 7 18 0);
@@ -243,7 +243,7 @@
 			font-size: rem-calc(20);
 		}
 
-		ul.drop-opt-create {
+		ul.drop-opt-create, ul.drop-opt-md {
 			top: auto !important;
 			bottom: 100%;
 			width: rem-calc(300) !important;

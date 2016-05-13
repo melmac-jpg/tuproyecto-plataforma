@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: false
+					drop_console: true
 				},
-				beautify: true,
-				mangle: false
+				beautify: false,
+				mangle: true
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -35,6 +35,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/swfobject/swfobject/src/swfobject.js',
 						 	'./app/libs/froogaloop/froogaloop.js',
 						 	'./app/libs/mediaelement/build/mediaelement-and-player.js',
+						 	'./app/libs/jQuery.dotdotdot/src/jquery.dotdotdot.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						 	// './app/libs/stellar/jquery.stellar.js'
 						],
@@ -86,7 +87,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/moment-duration-format/lib/moment-duration-format.js',
 						 	'./app/libs/fullcalendar/dist/fullcalendar.js',
 						 	'./app/libs/fullcalendar/dist/lang/es.js',
-						 	'./app/libs/datetimepicker/jquery.datetimepicker.js',
+						 	'./app/libs/datetimepicker/build/jquery.datetimepicker.full.js',
 						 	'./app/libs/sticky/jquery.sticky.js',
 						 	'./app/libs/perfect-scrollbar/js/perfect-scrollbar.jquery.js',
 						 	'./app/libs/alertify.js/lib/alertify.js',
@@ -109,7 +110,7 @@ module.exports = function(grunt) {
 							'./app/scripts/helpers/states.js',
 							'./app/scripts/helpers/misc.js',
 							'./app/scripts/helpers/wysiwyg-config.js',
-							'./app/scripts/helpers/mep-woopranalytics.js',
+							// './app/scripts/helpers/mep-woopranalytics.js',
 							'./app/scripts/helpers/image-uploader-crop.js',
 							'./app/scripts/views/login/usersignup.js',
 							'./app/scripts/views/login/sociallogin.js',
@@ -462,6 +463,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/survey/survey.js',
 							'./app/scripts/views/survey/surveyquestion.js',
 							'./app/scripts/views/survey/surveyreview.js',
+							'./app/scripts/views/confirmwindow.js',
 							'./app/scripts/routers/routes.js',
 							'./app/scripts/init.js',
 							'./app/scripts/animated.js'
@@ -499,20 +501,20 @@ module.exports = function(grunt) {
 					'../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
+			},
+			landing: {
+				options: {
+					loadPath: [
+						'./app/libs/foundation/scss',
+						'./app/libs/fontawesome/scss',
+						'./app/libs/slick.js/slick',
+						'./app/libs/'
+					],
+				},
+				files: {
+					'../../public/css/landing.css': './app/scss/landing.scss'
+				}
 			}
-			// landing: {
-			// 	options: {
-			// 		loadPath: [
-			// 			'./app/libs/foundation/scss',
-			// 			'./app/libs/fontawesome/scss',
-			// 			'./app/libs/slick.js/slick',
-			// 			'./app/libs/'
-			// 		],
-			// 	},
-			// 	files: {
-			// 		'../../public/css/landing.css': './app/scss/landing.scss'
-			// 	}
-			// }
 		},
 
 		//Minify css files
@@ -537,7 +539,7 @@ module.exports = function(grunt) {
 			    		'./app/libs/alertify.js/themes/alertify.default.css',
 			    		'./app/libs/mediaelement/build/mediaelementplayer.css',
 			    		'./app/libs/imagelightbox/src/imagelightbox.css',
-			    		'./app/libs/select2/dist/css/select2.css',
+			    		'./app/libs/select2/dist/css/select2.css'
 			    	],
 			    	'../../public/css/vendor-landing.min.css': [
 			    		'./app/libs/perfect-scrollbar/css/perfect-scrollbar.css',

@@ -30,6 +30,7 @@
 					}
 
 					.news-item-title {
+						overflow: hidden;
 						color: $primary-color;
 						height: rem-calc(55);
 					}
@@ -46,6 +47,7 @@
 						margin: 0;
 
 						> p {
+							overflow: hidden;
 							height: rem-calc(90);
 							margin-bottom: 0;
 						}

@@ -170,13 +170,13 @@ class Curso extends Model {
 		$object->codigo_usuario = TuProyecto::encryptSrcParams([$course->codigo_usuario]);
 		$object->imagen_curso = $course->imagen_curso;
 
-		$object->nombre_curso = ucfirst(strtolower($course->nombre_curso));
-		$object->nombre_corto_curso =  ucfirst(TuProyecto::cutStrictFormatString($course->nombre_curso, 70));
+		$object->nombre_curso = strtolower($course->nombre_curso);
+		$object->nombre_corto_curso =  TuProyecto::cutStrictFormatString($course->nombre_curso, 70);
 		$object->descripcion_curso =  $course->descripcion_curso;
 		$object->contador_inscritos =  $course->contador_inscritos;
 		$object->url_curso = $course->url_curso;
 
-		$object->nombre_categoria_curso = ucfirst(strtolower($course->nombre_categoria_curso));
+		$object->nombre_categoria_curso = strtolower($course->nombre_categoria_curso);
 		$object->url_categoria_curso = $course->url_categoria_curso;
 		$object->url_externa_curso = $course->url_externa_curso;
 		$object->codigo_orientacion_curso = $course->codigo_orientacion_curso;
