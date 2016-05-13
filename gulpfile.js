@@ -1,16 +1,37 @@
-var elixir = require('laravel-elixir');
-
 /*
- |--------------------------------------------------------------------------
- | Elixir Asset Management
- |--------------------------------------------------------------------------
- |
- | Elixir provides a clean, fluent API for defining some basic Gulp tasks
- | for your Laravel application. By default, we are compiling the Sass
- | file for our application, as well as publishing vendor resources.
- |
- */
+* include dependencies
+*/
+var gulp = require('gulp'),
+	browserify = require('browserify'),
+	babelify = require('babelify'),
+	source = require('vinyl-source-stream');
 
-elixir(function(mix) {
-    mix.sass('app.scss');
+//
+gulp.task('build', function () {
+	return browserify({
+		entries: './resources/assets/notify-realtime/main.js',
+		extensions: ['js'],
+		debug: true
+	})
+	.transform( babelify )
+	.bundle()
+	.pipe( source('realtime.app.js') )
+	.pipe( gulp.dest('./public/js/') )
 });
+
+// copying
+gulp.task('copy', function () {
+	//move jQuery file to public/js/vendor/ directory
+	// gulp.src( ['./app/libs/jquery/dist/jquery.min.js'] )
+	// 	.pipe( gulp.dest('./wp-content/themes/cycasociados/js/vendor/') );
+});
+
+
+// watcher task of other tasks
+gulp.task('watch', function () {
+
+	gulp.watch(['./resources/assets/notify-realtime/**.js', './resources/server/server.js'], ['build']);
+});
+
+// Register default task
+gulp.task('default', ['build', 'watch']);
