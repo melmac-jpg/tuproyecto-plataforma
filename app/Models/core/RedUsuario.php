@@ -182,6 +182,7 @@ class RedUsuario extends Model {
 
 	   	SendEmail::notification($data);
 
+	   	event(new App\Events\Friendship( ));
    	}
 
    	public static function confirmFriendship($seg_usuario, $codigo_usuario)
