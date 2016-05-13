@@ -54,3 +54,25 @@ The binaries that are now compiled are available in the src directory. Run Redis
 ```sh
 $ src/redis-server
 ```
+Ir a raiz del proyecto "/plataforma":
+```sh
+$ cd plataforma
+```
+Instalar dependencias node para realtime:
+```sh
+$ npm install
+```
+Compilar proyecto realtime:
+```sh
+$ gulp
+```
+Abra dos ventanas de linea de comandos:
+* En la primera inicie el servidor node:
+```sh
+$ npm start
+```
+* En la segunda inicie el servidor redis:
+```sh
+$ redis-server (--port 3001)
+```
+
