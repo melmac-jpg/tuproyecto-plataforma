@@ -1,3 +1,4 @@
+// include dependencies
 var express = require('express'),
 	app = express(),
 	server = require('http').Server(app),
@@ -7,41 +8,28 @@ var express = require('express'),
 
 app.use( express.static('../../public') );
 
+// initialize attributes
+var users = {};
+
+// namespace for notifications
+var notifyio = io.of('nsp-notify');
+
 // redis brotcasting
-redis.subscribe('test-channel', function(err, count) {
-	console.log( 'subscribe::', err, count );
-});
+redis.subscribe('test-channel', function(err, count) {});
 
 redis.on('message', function(channel, message) {
 	console.log('Message Recieved: ' + message);
 	message = JSON.parse(message);
-	io.emit(channel + ':' + message.event, message.data);
-});
-
-// test array for send messages
-var messages = [{
-    author: "Carlos",
-    text: "Hola! que tal?"
-},{
-    author: "Pepe",
-    text: "Muy bien! y tu??"
-},{
-    author: "Paco",
-    text: "Genial!"
-}];
-
-app.get('/', function (req, res) {
-	res.status(200).send('Hello World!');
+	notifyio.emit(channel + ':' + message.event, message.data);
 });
 
 // listening socket connection
-io.on('connection', function (socket) {
+notifyio.on('connection', function (socket) {
 	console.log( 'Un cliente se ha conectado' );
 
-	socket.on('new-message', function (result) {
-
-		io.sockets.emit('messages', result);
-	});
+	socket.on('checkuser', function (user) {
+		users[user.id] = socket.id;
+	})
 });
 
 // server listening on port 3000

@@ -2,9 +2,19 @@
 require('html5-desktop-notifications/desktop-notify');
 
 // socket.io client
-// var socket = require('socket.io-client').connect('http://localhost:3000', { 'forceNew': true });
-var socket = require('socket.io-client').connect('http://192.168.1.49:3000', { 'forceNew': true });
-var permissionLevel = notify.permissionLevel();
+var socket = require('socket.io-client').connect('http://localhost:3000/nsp-notify', { 'forceNew': true });
+// var socket = require('socket.io-client').connect('http://192.168.1.23:3000/nsp-notify', { 'forceNew': true });
+
+// var permissionLevel = notify.permissionLevel();
+
+var userid = window.Misc.getCookie('_user_id');
+
+// listen connect client
+socket.on('connect', function () {
+	socket.emit('checkuser', {id: userid});
+});
+
+// ---------------
 
 // listen brotcasting predis
 socket.on("test-channel:App\\Events\\Friendship", function(message){
