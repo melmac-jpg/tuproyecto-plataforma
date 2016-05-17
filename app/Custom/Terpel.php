@@ -138,6 +138,12 @@ class Terpel
 					
 				DB::beginTransaction();
 				try {
+
+					// Valid answers survey		
+					$nameInstitution = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', 560)->where('respuesta_encuesta.codigo_usuario',Auth::user()->codigo_usuario)->first();
+
+					$cityInstitution = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', 562)->where('respuesta_encuesta.codigo_usuario',Auth::user()->codigo_usuario)->first();
+
 					// User
 	        		$user = new Usuario;
 	        		$user->nombre_usuario = $data['nombre_usuario'];
@@ -146,6 +152,12 @@ class Terpel
 	        		$user->tipo_usuario = Usuario::typeUser('entity');
 	        		$user->imagen_usuario = $data['imagen_usuario'];
 	        		$user->nickname_usuario = strtolower(substr(uniqid(), 0, 15));
+	        		if($nameInstitution instanceof RespuestaEncuesta) {
+	        			$user->cargo_entidad = $nameInstitution->texto_respuesta_encuesta;
+	        		}
+	        		if($cityInstitution instanceof RespuestaEncuesta) {
+	        			$user->codigo_ciudad = $cityInstitution->texto_respuesta_encuesta;
+	        		}
 	        		$user->save();
 
 					// Tags user tematicas

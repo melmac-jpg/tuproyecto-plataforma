@@ -159,7 +159,15 @@
 																<i class="mdi mdi-account-check mdi-36 vcenter"></i>
 															</li>
 															<li class="text-left">
-																<span class="text-sm gray-light-text">Eres participante en esta convocatoria</span>
+																<span class="text-sm gray-light-text">
+																	<% if(complete_survey) {%>
+																		Eres participante en esta convocatoria
+																	<% }else{%>
+																		<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta}))%>" target="_blank">	
+																			Continuar registro
+																		</a>	
+																	<% }%>	
+																</span>
 															</li>
 														</ul>
 													</div>
@@ -259,7 +267,7 @@
 					<div class="small-12 columns">
 						<div id="call-submenu-tabs" class="clearfix">
 							<ul id="call-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
-								<li class="tab-title<%- requirements.success !== false ? ' active' : '' %>">
+								<li class="tab-title active">
 									<a href="#content-description-call" title="Descripción" class="linkto- inst-color">Descripción</a>
 								</li>
 								<li class="tab-title">
@@ -275,14 +283,6 @@
 										<a href="#content-policies-call" title="Términos" class="linkto- inst-color">Políticas</a>
 									</li>
 								<% } %>
-
-								@if (Auth::check())
-									<% if(registered){%>
-										<li class="tab-title @if (Auth::check()) <%- !requirements.success ? ' active' : '' %> @endif">
-											<a href="#content-requirements-call" title="Requisitos" class="linkto- inst-color">Requisitos</a>
-										</li>
-									<% } %>
-								@endif
 
 								<% if(documentos.length) { %>
 									<li class="tab-title">
@@ -300,7 +300,7 @@
 					<div class="small-12 columns">
 						<div class="tabs-content">
 
-							<div class="content<%- requirements.success !== false ? ' active' : '' %>" id="content-description-call">
+							<div class="content active" id="content-description-call">
 								<div class="panel-content with-title">
 									<h6 class="title-panel">
 										<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-book"></i></span>
@@ -373,58 +373,6 @@
 									</div>
 								</div>
 							<% }%>
-
-							@if (Auth::check())
-								<% if(registered){%>
-									<div class="content @if (Auth::check()) <%- !requirements.success ? ' active' : '' %> @endif" id="content-requirements-call">
-										<div class="panel-content with-title">
-											<h6 class="title-panel">
-												<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-book"></i></span>
-												Requisitos de la convocatoria
-											</h6>
-
-											<div class="call-content-inner">
-												<ul class="list-requirements-call">
-													<% _.each(requirements.data, function(requirement) { %>
-														<li>
-															<% if( requirement.success ) { %>
-																<i class="fa fa-check-square check-succes"></i>
-															<% }else{ %>
-																<span class="fa-stack fa-lg check-error">
-																	<i class="fa fa fa-square fa-stack-2x"></i>
-																	<i class="fa fa-times fa-stack-1x fa-inverse"></i>
-																</span>
-															<% } %>
-
-															<a href="<%- requirement.redirect ? requirement.redirect : '#' %>" class="<%- requirement.success ? 'disabled' : '' %> <%- requirement.class ? requirement.class : '' %>" <% if(requirement.data){ %>data-project="<%- requirement.data %>"<% } %> target="_blank"><%- requirement.name %>
-																<% if( !requirement.success ){ %>
-																	<span class="sub-text">(Completar)</span>
-																<% } %>
-															</a>
-
-															<% if( !requirement.success ){ %>
-																<ul class="sub-list-content">
-																	<% if( _.isObject(requirement.msg) ){ %>
-																		<% _.each(requirement.msg, function (field) { %>
-
-																		<li><%- field[0] %></li>
-
-																		<% }); %>
-																	<% }else{ %>
-
-																		<li><%- requirement.msg %></li>
-
-																	<% } %>
-																</ul>
-															<% } %>
-														</li>
-													<% }); %>
-												</ul>
-											</div>
-										</div>
-									</div>
-								<% }%>
-							@endif
 
 							<% if(documentos.length) { %>
 								<div class="content" id="content-documents-call">

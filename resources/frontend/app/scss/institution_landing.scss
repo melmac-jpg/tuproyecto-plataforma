@@ -74,37 +74,62 @@ a{
 	* Header - topbar
 	* ----------------
 	*/
-	#header-land{
+	#header-land {
 
 		// styles for top menu
 		#nav-header {
 
-			&.expanded { background-color: $background-header-land; }
+			&.expanded {
+				background-color: #{$background-header-land};
 
-			.icon-bars-menu {
-				a{
-					color: $color-barsmenu-land;
+				ul li:not(.has-form):not(.icon-bars-menu) {
+					> a {
+						&:not(.button):not(.inst-logo), &.color-like-links {
+							color: #{$color-header-land};
+						}
+
+						&:hover:not(.button):not(.inst-logo),
+						&.active:not(.button):not(.inst-logo) {
+							color: #{$color-hover-header-land};
+							border-bottom: 3px solid #{$color-hover-header-land};
+						}
+					}
+				}
+
+				.top-bar-section {
+					.icon-search { color: #{$color-header-land}; }
 				}
 			}
 
-			.top-bar-section {
-				li:not(.has-form) {
-					> a {
+			.icon-bars-menu {
+				> a {
+					color: #{$color-barsmenu-land};
 
-						&:not(.button):not(.inst-logo):not(.color-register-land), &.color-like-links {
-							font: {
-								weight: #{$fontweight-header-land};
-							}
-							color: $color-before-header-land;
+					&:hover {
+						color: scale-color($color-barsmenu-land, $lightness: 15%);
+						border: none;
+					}
+				}
+			}
 
-							&:hover {
-								color: scale-color($color-before-header-land, $lightness: -15%);
-								border-bottom-color: scale-color($color-before-header-land, $lightness: -15%);
-							}
+			li:not(.has-form) {
+				> a {
+
+					&:not(.button):not(.inst-logo):not(.color-register-land), &.color-like-links {
+						font: {
+							weight: #{$fontweight-header-land};
+						}
+						color: $color-before-header-land;
+
+						&:hover {
+							color: scale-color($color-before-header-land, $lightness: -15%);
+							border-bottom-color: scale-color($color-before-header-land, $lightness: -15%);
 						}
 					}
 				}
 			}
+			// .top-bar-section {
+			// }
 		}
 
 		// wrapper nav
@@ -114,21 +139,21 @@ a{
 				#nav-header {
 					background-color: #{$background-header-land};
 
-					.top-bar-section {
-						ul li:not(.has-form) {
-							> a {
-								&:not(.button):not(.inst-logo), &.color-like-links {
-									color: #{$color-header-land};
-								}
+					ul li:not(.has-form):not(.icon-bars-menu) {
+						> a {
+							&:not(.button):not(.inst-logo), &.color-like-links {
+								color: #{$color-header-land};
+							}
 
-								&:hover:not(.button):not(.inst-logo),
-								&.active:not(.button):not(.inst-logo) {
-									color: #{$color-hover-header-land};
-									border-bottom: 3px solid #{$color-hover-header-land};
-								}
+							&:hover:not(.button):not(.inst-logo),
+							&.active:not(.button):not(.inst-logo) {
+								color: #{$color-hover-header-land};
+								border-bottom: 3px solid #{$color-hover-header-land};
 							}
 						}
+					}
 
+					.top-bar-section {
 						.icon-search { color: #{$color-header-land}; }
 					}
 				}
@@ -321,30 +346,19 @@ a{
 	* footer Container
 	* -----------------
 	*/
-	// #footer-land{
-	// 	.menu-bottom-land{
-	// 		@include set-color-and-bgcolor($color-sitemap, $background-sitemap);
-	// 		.menu-nav-bottom{
-	// 			ul.list-menu-bottom{
-	// 				> li{
-	// 					a{
-	// 						@include set-color-and-bgcolor($color-sitemap, false);
-	// 					}
-	// 					&:after{
-	// 						@if lightness($secondary-color) <= 75% {
-	// 							color: $secondary-color;
-	// 						}
-	// 						@else{
-	// 							color: $primary-color;
-	// 						}
-	// 					}
-	// 				}
-	// 			}
-	// 		}
-	// 	}
 
-	// 	.more-info-institution{
-	// 		@include set-color-and-bgcolor($color-footer, $background-footer);
-	// 	}
-	// }
+	#{$footer-land}{
+		.footer-sitemap-legal {
+
+		}
+		.copyright-social-footer {
+			background-color: $bg-color-footer-bottom;
+
+			.inst-copyright {
+				color: $color-footer-land;
+			}
+		}
+
+	}
+
 }

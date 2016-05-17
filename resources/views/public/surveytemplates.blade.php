@@ -20,14 +20,36 @@
 							</div>
 							<div class="buttons-action-survey hidesoft">
 								<div class="row">
-									<div class="small-12 tablet-2 tablet-offset-8 columns text-right">
-										<button type="button" class="page-prev-survey button expand xmedium white-skyblue btn-shadow radius">Anterior</button>
+									{{-- <div class="row">
+										<div class="small-12 columns">
+										</div>
 									</div>
-									<div class="small-12 tablet-2 columns text-right">
-										{{-- <button type="button" class="page-next-survey button expand xmedium sky-blue btn-shadow radius">Siguiente</button> --}}
-										<button class="page-next-survey button expand xmedium sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" >Siguiente</button>
+									<div class="small-6 tablet-2 tablet-offset-8 columns text-right">
+									</div> --}}
+									<div class="small-12 columns text-right">
+										<ul class="inline-list-items">
+											<% if(preguardado_encuesta) { %>
+												<li>
+													<a href="{{ URL::route('encuesta.cancelar') }}" title="Cancelar" class="button xmedium secondary btn-shadow radius">Cancelar</a>
+												</li>
+											<% } %>
+											<li>
+												<button type="button" class="page-prev-survey button xmedium white-skyblue btn-shadow radius">Anterior</button>
+											</li>
+											<li>
+												{{-- <button type="button" class="page-next-survey button xmedium sky-blue btn-shadow radius">Siguiente</button> --}}
+												<button class="page-next-survey button xmedium sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" >Siguiente</button>
+											</li>
+										</ul>
 									</div>
 								</div>
+								<% if(preguardado_encuesta) { %>
+									<div class="row">
+										<div class="small-12 tablet-4 tablet-offset-8 columns">
+											<button id="continue-after" class="button expand xmedium sky-blue btn-shadow radius btn-resetc btn-continue-after">Guardar y continuar después</button>
+										</div>
+									</div>
+								<% } %>
 							</div>
 						</div>
 					</div>
@@ -142,6 +164,10 @@
 		</div>
 	</div>
 </script>
+{{-- invalid data message --}}
+<script type="text/template" id="survey-invalid-message-tpl">
+	<p>Por favor corrige todos los campos requeridos e intenta nuevamente.</p>
+</script>
 
 {{-- open question survey --}}
 <script type="text/template" id="survey-open-question-tpl">
@@ -164,17 +190,17 @@
 	<% }else { %>
 		<div class="row">
 			<div class="small-12 columns">
-				<% if( !tipo_campo_pregunta || !_.contains(['longText','cities','pass_confirm','agree_terms'], _.findKey(window._tp.typeQuestionField, function(type){return type == tipo_campo_pregunta;})) ) { %>
+				<% if( !tipo_campo_pregunta || !_.contains(['longText','cities','pass_confirm','agree_terms','date','number'], _.findKey(window._tp.typeQuestionField, function(type){return type == tipo_campo_pregunta;})) ) { %>
 
 					<div class="row">
 						<div class="tablet-6 medium-5 columns end">
-							<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %><%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? 'maxLength' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? 'data-maxlen=200' : '' %> pattern="<%- _.findKey(window._tp.typeQuestionField, function (validate) { return validate == tipo_campo_pregunta; }) || '' %>" class="<%- tipo_campo_pregunta == window._tp.typeQuestionField['number'] ? 'spinner-quantity' : '' %>" >
+							<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? '' : '' %><%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? 'maxLength' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? (longitud_pregunta_encuesta ? 'data-maxlen='+longitud_pregunta_encuesta : 'data-maxlen=200') : '' %> pattern="<%- _.findKey(window._tp.typeQuestionField, function (validate) { return validate == tipo_campo_pregunta; }) || '' %>" class="" >
 						</div>
 					</div>
 
 				<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['longText']) { %>
 
-					<textarea name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="maxWords<%- pregunta_padre ? ' requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> data-maxlen="200"><%- respuesta %></textarea>
+					<textarea name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="maxWords<%- pregunta_padre ? '' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> data-maxlen="<%- longitud_pregunta_encuesta ? longitud_pregunta_encuesta : '200' %>"><%- respuesta %></textarea>
 
 				<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['cities']) { %>
 
@@ -215,6 +241,18 @@
 								</label>
 								<small class="error">Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.</small>
 							</div>
+						</div>
+					</div>
+				<% } else if(tipo_campo_pregunta == window._tp.typeQuestionField['date']) { %>
+					<div class="row">
+						<div class="tablet-3 medium-2 columns end">
+							<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> pattern="<%- _.findKey(window._tp.typeQuestionField, function (validate) { return validate == tipo_campo_pregunta; }) || '' %>" class="datepk" >
+						</div>
+					</div>
+				<% } else if(tipo_campo_pregunta == window._tp.typeQuestionField['number']) { %>
+					<div class="row">
+						<div class="tablet-3 medium-2 columns end">
+							<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> pattern="<%- _.findKey(window._tp.typeQuestionField, function (validate) { return validate == tipo_campo_pregunta; }) || '' %>" class="spinner-quantity" >
 						</div>
 					</div>
 				<% } %>
@@ -338,5 +376,65 @@
 				</div>
 			</div>
 		</div>
+	<% } else if(tipo_campo_pregunta == window._tp.typeQuestionField['attachment']) { %>
+		<div class="row">
+			<div class="small-12 columns">
+				<div class="row">
+					<div class="tablet-10 medium-9 tablet-centered columns">
+						<div id="attach-file-survey" class="uploader-attachments"></div>
+						<input type="hidden" name="pregunta_<%- codigo_pregunta_encuesta %>_validate" value="" data-abide-validator="<%- !opcional_pregunta_encuesta ? 'oneDataMinimun' : '' %>" <%- !opcional_pregunta_encuesta ? 'data-reldata=pregunta_'+ codigo_pregunta_encuesta : '' %>>
+					</div>
+				</div>
+			</div>
+		</div>
 	<% } %>
+</script>
+{{-- Template attachments file uploader --}}
+<script type="text/template" id="qq-attachments-survey-template">
+
+	<div class="qq-uploader-selector qq-uploader qq-uploader-attachments" qq-drop-area-text="Arrastra un archivo hasta aquí">
+		<div class="row">
+			<div class="small-12 tablet-4 tablet-centered columns">
+				<div id="button-upload" class="qq-upload-button-selector qq-upload-btn-file button tiny expand sky-blue btn-shadow radius">
+					<div>Selecciona un archivo</div>
+				</div>
+			</div>
+		</div>
+		<div  id="bar-progress" class="qq-total-progress-bar-container-selector qq-total-progress-bar-container">
+			<div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-total-progress-bar-selector qq-progress-bar qq-total-progress-bar"></div>
+		</div>
+		<div class="qq-upload-drop-area-selector qq-upload-drop-area" qq-hide-dropzone>
+			<span class="qq-upload-drop-area-text-selector"></span>
+		</div>
+		<span class="qq-drop-processing-selector qq-drop-processing">
+			<span>Processing dropped files...</span>
+			<span class="qq-drop-processing-spinner-selector qq-drop-processing-spinner"></span>
+		</span>
+		<div class="content-list-attachments scroll-general-v">
+			<ul class="qq-upload-list-selector qq-upload-list-attachments" aria-live="polite" aria-relevant="additions removals">
+				<li>
+					<div class="qq-progress-bar-container-selector">
+						<div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
+					</div>
+					<div class="row">
+						<div class="small-12 columns">
+							<span class="qq-upload-spinner-selector qq-upload-spinner-circle"></span>
+							<img class="qq-thumbnail-selector" qq-max-size="45" qq-server-scale>
+							<a class="preview-link" target="_blank">
+								<span class="qq-upload-file-selector qq-upload-file"></span>
+							</a>
+							<span class="qq-upload-size-selector qq-upload-size"></span>
+
+							<span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
+							<input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
+							<button class="qq-btn qq-upload-cancel-selector qq-upload-cancel">Cancelar</button>
+							<button class="qq-btn qq-upload-retry-selector qq-upload-retry">Procesar de nuevo</button>
+							<button id="clean-upload" class="qq-btn qq-upload-delete-selector qq-upload-delete">Borrar</button>
+							<span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
+						</div>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</div>
 </script>

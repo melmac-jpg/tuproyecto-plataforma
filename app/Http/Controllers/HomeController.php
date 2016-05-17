@@ -9,7 +9,7 @@ use Request, Redirect, View, Input, Response, Session, URL;
 
 use TuProyecto;
 
-use App\TerminosCondiciones, App\RegistroSesion;
+use App\TerminosCondiciones, App\RegistroSesion, App\Institucion;
 
 class HomeController extends Controller {
 
@@ -31,9 +31,18 @@ class HomeController extends Controller {
 	 */
 	public function index()
 	{
-		// Session::put('url.intended', URL::to('/').'/'.RegistroSesion::getInstitutionHome());
-		// dd(Session::all());
-		return Redirect::route('muro.index');
+		$institution = Institucion::find(RegistroSesion::getInstitution());
+		if($institution instanceof Institucion) {
+			// Compile style institution
+			Institucion::compileStyleLanding($institution);
+
+	   		// Data prepare
+	   		RegistroSesion::dataPrepare($institution);
+
+			$data = Institucion::getLandingData($institution);
+			return View::make('public.landing.landing', $data);
+		}
+		App::abort(404);
 	}
 
 	public function breadcrumb()

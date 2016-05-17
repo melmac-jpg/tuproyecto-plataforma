@@ -56,7 +56,7 @@ class Programs
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
             $requirement = Convocatoria::applySteps();
             if($requirement instanceof RequisitoFase) {
-                return redirect()->route('encuesta.show', ['encuesta' => $requirement->url_encuesta, 'program' => $requirement->url_convocatoria ]);
+                return redirect()->route('encuesta.show', ['encuesta' => $requirement->url_encuesta]);
             }
         }
         return $next($request);

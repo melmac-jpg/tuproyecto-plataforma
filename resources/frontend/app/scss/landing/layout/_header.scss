@@ -15,10 +15,22 @@
 			left: rem-calc(15);
 			right: rem-calc(15);
 		}
-		// @include box-shadow(0px 37px 39px -30px $oil inset);
+		// @include box-shadow(0px 95px 130px -100px $oil inset);
 		@include transition(all ease-out 300ms);
 
-		&.expanded { background-color: $background-header-land; }
+		&.expanded {
+			background-color: $background-header-land;
+			@include opacity(.9);
+			@include box-shadow(0px 1px 15px $oil);
+
+			.top-bar-section {
+				ul li > a {
+					&:hover:not(.button):not(.inst-logo) {
+						color: $color-header-land;
+					}
+				}
+			}
+		}
 
 		.row {
 			max-width: $row-width;
@@ -45,38 +57,38 @@
 			margin: rem-calc(0 0 0 20);
 		}
 
-		.has-dropdown {
+		li {
 			> a {
-				padding: {
-					right: rem-calc($topbar-link-padding) !important;
-				}
-				&:after{
-					right: rem-calc(-10);
-				}
+				letter-spacing: 1px;
 
-				&.avatar{
-					margin: 0px;
+				&.color-like-links {
+					color: $color-header-land;
+				}
+			}
+
+			.has-dropdown {
+				> a {
 					padding: {
-						right: 0px !important;
+						right: rem-calc($topbar-link-padding) !important;
 					}
 					&:after{
-						right: -1em;
+						right: rem-calc(-10);
+					}
+
+					&.avatar{
+						margin: 0px;
+						padding: {
+							right: 0px !important;
+						}
+						&:after{
+							right: -1em;
+						}
 					}
 				}
 			}
 		}
 
 		.top-bar-section {
-
-			li {
-				> a {
-					letter-spacing: 1px;
-
-					&.color-like-links {
-						color: $color-header-land;
-					}
-				}
-			}
 
 			li:not(.has-form) {
 				padding: 0;
@@ -158,8 +170,12 @@
 			}
 
 			ul.singin-buttons-top-menu {
-				li:not(:first-child) {
-					padding-left: rem-calc(15);
+				> li {
+					height: $topbar-height;
+
+					&:not(:first-child) {
+						padding-left: rem-calc(15);
+					}
 				}
 			}
 		}
@@ -186,11 +202,17 @@
 	}
 
 	.icon-bars-menu {
-		a{
-			color: $color-barsmenu-land;
-		}
 		left: 0px;
 		right: auto;
+
+		> a {
+			color: $color-barsmenu-land;
+
+			&:hover {
+				color: scale-color($color-barsmenu-land, $lightness: 15%);
+				border: none;
+			}
+		}
 	}
 
 	.sign-in-links {

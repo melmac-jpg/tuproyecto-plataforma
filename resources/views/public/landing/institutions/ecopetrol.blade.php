@@ -2,7 +2,6 @@
 <section id="ecopetrol-intro-section" class="block-vpadding-bottom">
 	<div class="row">
 		<div class="small-12 columns">
-
 			<div class="content-data-list">
 				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
 					<li>
@@ -61,7 +60,7 @@
 	</div>
 
 	<div class="row">
-		<div class="medium-6 large-6 columns">
+		<div class=" medium-6 large-6 columns">
 			<div class="panel-content radius text-center description-box">
 				<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/ecopetrol-icon-innovador.png" alt="ecopetrol innovador">
 				<h3 class="title-small">CATEGORÍA <em>Innovadora</em></h3>
@@ -69,7 +68,7 @@
 				<a href="http://premioalainnovacion.ecopetrol.com.co/convocatoria?category=1" class="button medium radius btn-lowerc view-programs-cta ecopetrol-bright-green-color">ver más</a>
 			</div>
 		</div>
-		<div class="medium-6 large-6 columns">
+		<div class=" medium-6 large-6 columns">
 			<div class="panel-content radius text-center description-box">
 				<img src="http://static.tuproyecto.com/images/institutions/innpulsa/ecopetrol/ecopetrol-icon-emprendedor.png" alt="ecopetrol emprendedor">
 				<h3 class="title-small">CATEGORÍA <em>Emprendedora</em></h3>

@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Collection;
 
 use TuProyecto;
 
@@ -10,7 +11,7 @@ use Auth, URL, Input;
 
 use Custom\Terpel, Custom\Ecopetrol;
 
-use App\Models, App\Entidad;
+use App\Models;
 
 class Encuesta extends Model {
 	/**
@@ -31,6 +32,12 @@ class Encuesta extends Model {
 		endswitch;
     }
 
+	public static function getFieldType($type) {
+    	switch ($type) :
+		    case 'file': return 13;
+			default: return 'Not type identified';
+		endswitch;
+    }
 
     public static function getSurveyEntity($user)
    	{
@@ -156,6 +163,8 @@ class Encuesta extends Model {
 						$item->clase_pregunta_encuesta = $question->clase_pregunta_encuesta;
 						$item->codigo_grupo_pregunta_encuesta = $question->codigo_grupo_pregunta_encuesta;
 						$item->numero_pregunta_encuesta = $question->numero_pregunta_encuesta;
+						$item->longitud_pregunta_encuesta = $question->longitud_pregunta_encuesta;
+						$item->preguardado_encuesta = $question->preguardado_encuesta;
 
 						$item->subpregunta_pregunta = $question->subpregunta_pregunta;
 						$item->pregunta_padre = $question->pregunta_padre;
@@ -189,7 +198,7 @@ class Encuesta extends Model {
 						
 						// Answers
 						$item->respuesta = [];
-						if(Auth::check()) {
+						if($arAnswers instanceof Collection) {
 							switch ($question->tipo_pregunta_encuesta) {
 								case PreguntaEncuesta::getType('open'):
 									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
@@ -315,6 +324,43 @@ class Encuesta extends Model {
 				$userSurvey->codigo_encuesta = $this->codigo_encuesta;
 				$userSurvey->codigo_usuario = Auth::user()->codigo_usuario;
 				$userSurvey->codigo_estado = Estado::getState('complete');
+				$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
+				$userSurvey->hora_usuario_encuesta = date('H:i:s');
+				$userSurvey->save();
+			}	
+		}
+   	}
+
+   	/**
+	 * Standby response resource.
+	 */
+   	public function standby(Usuario $user)
+	{
+		// Set complete user survey
+		$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)->where('usuario_encuesta.codigo_usuario', '=', $user->codigo_usuario)->first();
+		if($userSurvey instanceof UsuarioEncuesta) {
+			UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->update(['codigo_estado' => Estado::getState('pending')]);
+		}else{
+			$userSurvey = new UsuarioEncuesta;
+			$userSurvey->codigo_encuesta = $this->codigo_encuesta;
+			$userSurvey->codigo_usuario = $user->codigo_usuario;
+			$userSurvey->codigo_estado = Estado::getState('pending');
+			$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
+			$userSurvey->hora_usuario_encuesta = date('H:i:s');
+			$userSurvey->save();
+		}
+
+   		if(in_array($this->codigo_encuesta, [Ecopetrol::$national, Ecopetrol::$regional, Ecopetrol::$innovation])) {
+			// Ecopetrol nacional, regional, innovacion
+			// Set complete user survey
+			$userSurvey = UsuarioEncuesta::where('usuario_encuesta.codigo_encuesta', '=', $this->codigo_encuesta)->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
+			if($userSurvey instanceof UsuarioEncuesta) {
+				UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('pending')]);
+			}else{
+				$userSurvey = new UsuarioEncuesta;
+				$userSurvey->codigo_encuesta = $this->codigo_encuesta;
+				$userSurvey->codigo_usuario = Auth::user()->codigo_usuario;
+				$userSurvey->codigo_estado = Estado::getState('pending');
 				$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
 				$userSurvey->hora_usuario_encuesta = date('H:i:s');
 				$userSurvey->save();

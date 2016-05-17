@@ -14,11 +14,14 @@ app || (app = {});
         template: _.template( ($('#wrapper-main-survey-tpl').html() || '') ),
         templateGrouping: _.template( ($('#survey-wrapper-questions-tpl').html() || '') ),
         templateAlert: _.template( ($('#survey-alert-box-tpl').html() || '') ),
+        templateInvalidMsg: _.template( ($('#survey-invalid-message-tpl').html() || '') ),
         events: {
             // 'click .page-next-survey': 'onNextPage',
             'click .page-prev-survey': 'onPrevPage',
             'submit #form-survey-base': 'onStore',
-            'change [area-has-subquestion]': 'onCheckSub'
+            'change [area-has-subquestion]': 'onCheckSub',
+            'invalid.fndtn.abide #form-survey-base': 'invalidData',
+            'click #continue-after': 'onStore'
         },
         parameters: {
             'pageSize': 10,
@@ -136,6 +139,9 @@ app || (app = {});
 
             if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
                 window.initComponent.spinnerTrigger();
+
+            if( typeof(window.initComponent.datepickerTrigger) == 'function' && _.has($.fn, 'datetimepicker') )
+                window.initComponent.datepickerTrigger();
         },
 
         /**
@@ -222,14 +228,15 @@ app || (app = {});
                 id: 'wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
                 className: 'panel-item item-question-survey',
                 parameters: {
+                    codigo_encuesta: this.model.get('codigo_encuesta'),
                     renderTemplate: renderQuestion,
                     review: this.parameters.review
                 }
             });
 
-            if( _.isNumber(opts.index) && (this.surveyQuestions.at(opts.index - 1) instanceof Backbone.Model) ) {
+            if( _.isNumber(opts.at) && (this.surveyQuestions.at(opts.at - 1) instanceof Backbone.Model) ) {
 
-                this.surveyQuestions.at(opts.index - 1).trigger('addAfter', view.render().el);
+                this.surveyQuestions.at(opts.at - 1).trigger('addAfter', view.render().el);
             }else {
 
                 wrapperQuestion = _.findWhere( this.model.get('agrupaciones') , {codigo_grupo_pregunta_encuesta: questionModel.get('codigo_grupo_pregunta_encuesta')} );
@@ -253,6 +260,8 @@ app || (app = {});
                 }
             }
 
+            // call libraries and dependencies
+            view.ready();
             this.ready();
 
             // trigger change of checkes and radios
@@ -398,13 +407,13 @@ app || (app = {});
             if( this.parameters.typeSurvey.toLowerCase() == 'pageable' ) {
 
                 this.surveyQuestions.fullCollection = null;
-                this.surveyQuestions.setPageSize(this.parameters['pageSize'], {first:true, fetch:false, silent:false});
-                this.surveyQuestions.reset( this.showHideQuestions[window._tp.classQuestionSurvey['visible']], {silent:false} );
+                this.surveyQuestions.state.totalRecords = this.showHideQuestions[window._tp.classQuestionSurvey['visible']].length;
                 this.surveyQuestions.switchMode('client', {
                     fetch : false,
                     resetState : false,
                     models : this.showHideQuestions[window._tp.classQuestionSurvey['visible']]
                 });
+                this.surveyQuestions.setPageSize(this.parameters['pageSize'], {first:true, fetch:false});
 
                 // remove preview button if survey is on the first page
                 if( !this.surveyQuestions.hasPreviousPage() ){
@@ -512,14 +521,18 @@ app || (app = {});
         * store survey questions
         */
         onStore: function (e) {
+
             e.preventDefault();
 
             var _this = this;
 
-            var data = window.Misc.formToJson(e.target);
+            var data = window.Misc.formToJson(this.$formSurvey);
 
             // reach to the end
             if( this.surveyQuestions.state.currentPage == this.surveyQuestions.state.lastPage  ) data['ended'] = true;
+
+            // if save and continue after button throws it
+            if( $(e.currentTarget).hasClass('btn-continue-after') ) data['continue_after'] = true;
 
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
 
@@ -620,7 +633,30 @@ app || (app = {});
             // add questions
             this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt});
 
-            // console.log( this.surveyQuestions, this.surveyQuestions.state );
+            // console.log(this.surveyQuestions, this.surveyQuestions.state );
+        },
+
+        /**
+        * validate data
+        */
+        invalidData: function (e) {
+
+            window.Misc.showAlertBox(_.extend({}, this.configAlert,{
+                text: this.templateInvalidMsg({}),
+                type: 'alert'
+            }));
+
+            var $target = $(e.target).find(':input[data-invalid]:eq(0)').parents('.item-question-survey');
+
+            $target.parents().filter(function () {
+                        return ( _.contains(['fixed','relative'], $(this).css('position')) && _.contains(['auto','scroll'], $(this).css('overflow')) ) || $(this).is('body');
+                    }).animate({
+                        scrollTop: ( $target.offset().top - 85 ) +"px"
+                    }, {
+                        duration: 1000,
+                        easing: 'swing',
+                        complete: null
+                    });
         }
     });
 

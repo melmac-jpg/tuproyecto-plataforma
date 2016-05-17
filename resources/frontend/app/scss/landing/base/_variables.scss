@@ -98,6 +98,10 @@ $rnai-gold-color : #9E804F !default;
 $ecopetrol-bright-green-color : #2ece7e !default;
 $ecopetrol-medium-green-color : #1a9158 !default;
 
+// reb
+$reb-primary-color: #ee3124;
+$reb-secondary-color : #ff5757;
+
 // ==========
 // 2. Fonts
 // ==========
@@ -152,6 +156,10 @@ $color-body-land: #16275E !default;
 $background-body-land: #56D1E6 !default;
 $color-footer-land: false !default;
 $background-footer-land: false !default;
+
+$background-footer-land: $white !default;
+$color-footer-land: $aluminum  !default;
+
 
 // 7.2. Content's sections variables
 // --------------------------------

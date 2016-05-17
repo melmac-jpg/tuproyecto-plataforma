@@ -419,7 +419,7 @@
 									<span class="label-codigo-documento qq-hide">tipo de documento</span>
 								</div>
 								<div class="small-6 columns">
-									{!! Form::select('codigo_privacidad_contenido', ( ['' => ''] + App\PrivacidadContenido::getPrivaciesContent() ), App\PrivacidadContenido::getPrivacy('private'), ['class' => 'chosen-select-nosearch',
+									{!! Form::select('codigo_privacidad_contenido', ( ['' => ''] + App\PrivacidadContenido::getPrivaciesContent() ), App\PrivacidadContenido::getPrivacy('public'), ['class' => 'chosen-select-nosearch',
 											'id' => 'codigo_privacidad_contenido',
 											'data-placeholder' => 'Seleccione privacidad',
 											'required' => 'required'
@@ -487,8 +487,14 @@
 	<script type="text/template" id="info-location-project-tpl">
 		<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
 			<span class="edit-field project-top-info-item text-lg">
-				<span id="project-category-edit" class="gray-light-text field-text"><em><%- nombre_categoria_proyecto %></em><%= _.isUndefined(nombre_categoria_proyecto) ||  _.isNull(nombre_categoria_proyecto) ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
-				<span class="slah-separator">&frasl;</span>
+				@if(App\RegistroSesion::getInstitution() != App\Institucion::getInstitution('terpel'))
+					<span id="project-category-edit" class="gray-light-text field-text"><em><%- nombre_categoria_proyecto %></em><%= _.isUndefined(nombre_categoria_proyecto) ||  _.isNull(nombre_categoria_proyecto) ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
+					<span class="slah-separator">&frasl;</span>
+				@endif
+				@if(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('terpel'))
+					<span id="project-category-edit" class="gray-light-text field-text"><em><%- cargo_entidad %></em><%= _.isUndefined(cargo_entidad) ||  _.isNull(cargo_entidad) ? '<span class="edit-no-result project-top-info-item text-dmd">Institución</span>' : '' %></span>
+					<span class="slah-separator">&frasl;</span>
+				@endif		
 				<span class="gray-light-text field-text">
 					<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
 						<i class="mdi mdi-map-marker-radius mdi-21 vcenter"></i>

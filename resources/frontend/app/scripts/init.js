@@ -112,7 +112,7 @@ var app = app || {};
                 switch(typeLength){
                     case 'maxLength':
                         hasLength = textFld.length;
-                        textLen = ' Carateres';
+                        textLen = ' Caracteres';
                     break;
 
                     case 'maxWords':
@@ -121,7 +121,7 @@ var app = app || {};
                     break;
 
                     default:
-                        hasLength = textFld.length; textLen = ' Carateres';
+                        hasLength = textFld.length; textLen = ' Caracteres';
                     break;
                 }
 
@@ -348,6 +348,13 @@ var app = app || {};
                     format: 'Y-m-d H:i',
                     step: 30,
                     mask: '9999-19-39 29:59'
+                },
+                '.datepk': {
+                    lang: 'es',
+                    timepicker: false,
+                    format: 'Y-m-d',
+                    step: 30,
+                    mask: '9999-19-39'
                 }
             }
 
@@ -1274,7 +1281,7 @@ var app = app || {};
                 'full_year': /[1-9][0-9]{3}/,
                 'url_simple': /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+(\/(.)*)?(\?(.)*)?/i,
                 'nickname': /^[a-zA-Z0-9\._-]{0,15}$/,
-                'singleText': /(.|[\n\r])*/igm
+                'singleText': /(.|[\n\r])*/i
             },
             validators: {
                 maxLength: function(el, required, parent) {
@@ -1321,9 +1328,30 @@ var app = app || {};
 
                     return checked;
                 },
+                oneDataMinimun: function (el, required, parent) {
+                    var $el = $(el),
+                        quantity = 0;
+
+                    $( 'input[data-reldata="'+ $el.data('reldata') +'"]' ).each(function(index, el) {
+
+                        if( $(el).val().length && $(el).data('invalid') == undefined )
+                            quantity++;
+                    });
+
+                    // validate associated checks
+                    if( quantity ){
+                        $( 'input[data-reldata="'+ $el.data('reldata') +'"]' ).parent().removeClass('error');
+                    }else {
+                        $( 'input[data-reldata="'+ $el.data('reldata') +'"]' ).parent().addClass('error');
+                    }
+
+                    return quantity;
+                },
                 requiredOf: function(el, required, parent) {
-                    var from  = document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
-                        to    = el.value,
+                    var $el = $(el);
+
+                    var from  = $('#'+ $el.data('requiredof')).val(), //document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
+                        to    = $el.val(),
                         valid = (from.length ? !!(to.length) : true);
 
                     return valid;

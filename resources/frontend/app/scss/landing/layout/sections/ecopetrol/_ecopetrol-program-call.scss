@@ -5,7 +5,7 @@
 
 		.description-box {
 			background-color: $gray-lighter;
-			padding: rem-calc(80 50);
+			padding: rem-calc(50 50);
 			@include box-shadow(none);
 
 			&:hover {
@@ -29,7 +29,7 @@
 
 			}
 			.description-text {
-				height: 200px;
+				height: 146px;
 			}
 			.view-programs-cta {
 				margin-bottom: rem-calc(20);
