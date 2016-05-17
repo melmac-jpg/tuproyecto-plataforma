@@ -10,7 +10,7 @@ use TuProyecto;
 
 use Request, Redirect, View, Response, Auth, App, Input, DB, Lang, Session, Validator, Log, Cache;
 
-use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona;
+use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona, App\Entidad, App\DatoEntidad, App\ClaseEmprendimiento, App\PrivacidadContenido;
 
 class UsuarioController extends Controller {
 

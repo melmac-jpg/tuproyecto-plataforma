@@ -41,6 +41,41 @@ class Entidad extends BaseModel {
         return false;
     }
 
+   	/**
+	* Valid register Entity.
+	*/
+   	public function isValidRegister($data)
+    {
+        $rules = array(
+            'nombre_usuario' => 'required|max:250'
+        );
+
+     	$validator = Validator::make($data, $rules);
+        if ($validator->passes()) {
+     		return true;
+        }
+        $this->errors = $validator->errors();
+        return false;
+    }
+
+    /**
+	* Entity data validate from url.
+	*/
+	public static function validateUrl($url_entity, $contador = 0)
+	{
+		$newurl = $contador > 0 ? sprintf("%s-%d",$url_entity, $contador) : $url_entity;
+		$query = Entidad::query();
+		$query->select('entidad.*');
+		$query->whereRaw(("trim(lower(url_entidad)) = trim(lower('$newurl'))"));
+		$entity = $query->first();
+		
+		$contador ++;
+		if($entity instanceof Entidad){
+			$newurl = Entidad::validateUrl($url_entity, $contador);
+		}
+		return $newurl;	
+	}
+
     public static function getUserEntitys($call) 
    	{   	
 		$query = Entidad::query();

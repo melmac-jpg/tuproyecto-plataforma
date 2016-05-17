@@ -309,7 +309,11 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			// User
 			$user->fill($data);
 			$user->codigo_estado = Estado::getState('confirm');
-			$user->tipo_usuario = Usuario::typeUser('person');
+			if(Input::get('typeuser') == Usuario::typeUser('person')){
+				$user->tipo_usuario = Usuario::typeUser('person');
+			}elseif(Input::get('typeuser') == Usuario::typeUser('entity')){
+				$user->tipo_usuario = Usuario::typeUser('entity');
+			}
 			// Valid requiere validation confirm email
 			if(!RegistroSesion::getConfirmEmail()) {
 				$user->codigo_estado = Estado::getState('active');
@@ -317,15 +321,44 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			$user->nickname_usuario = strtolower(substr(uniqid(), 0, 15));
 			$user->save();
 			
-			$person = new Persona;
-			// Basic data validate
-			if (!$person->isValid($data)) {
-				throw new \Exception($person->errors);
+			if(Input::get('typeuser') == Usuario::typeUser('person')){
+				$person = new Persona;
+				// Basic data validate
+				if (!$person->isValid($data)) {
+					throw new \Exception($person->errors);
+				}
+				// Person
+				$person->fill($data);
+				$person->codigo_usuario = $user->codigo_usuario;
+				$person->save();
 			}
-			// Person
-			$person->fill($data);
-			$person->codigo_usuario = $user->codigo_usuario;
-			$person->save();
+			// User institution
+			$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+
+			if(Input::get('typeuser') == Usuario::typeUser('entity')){
+				$entity = new Entidad;
+				// Basic data validate
+				if (!$entity->isValidRegister($data)) {
+					throw new \Exception($entity->errors);
+				}
+				// Validate unique url
+				$seo_url = TuProyecto::seoUrl(Input::get('nombre_usuario'));
+				$url_entity = Entidad::validateUrl($seo_url);
+
+				// Entity
+				$entity->codigo_usuario = $user->codigo_usuario;
+		   		$entity->seg_codigo_usuario = $user->codigo_usuario;
+		   		$entity->codigo_clase_emprendimiento = ClaseEmprendimiento::getClass('company');
+		   		$entity->url_entidad = $url_entity;
+				$entity->save();
+
+				//Data Entity
+	   			$dataEntity = new DatoEntidad;
+	            $dataEntity->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
+				$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('public');
+				$dataEntity->codigo_estado = Estado::getState('active');
+				$dataEntity->save();
+			}
 
 			// User institution
 			UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
