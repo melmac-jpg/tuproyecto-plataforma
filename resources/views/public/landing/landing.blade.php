@@ -199,6 +199,7 @@
 			@endif
 
 			{{-- @include('public.landing.institutions.ecopetrol') --}}
+
 		</div>
 
 		{{-- Footer --}}
@@ -211,29 +212,28 @@
 						{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('sitemap')); /*--}}
 						@foreach ($parents as $parent)
 							<div class="mobile-12 tablet-6 medium-3 columns">
-								<ul>
+								<ul class="footer-site-map-nav">
 									<li>{{ $parent->nombre_item_menu }}</li>
 									{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('sitemap'), $parent->codigo_menu_institucion); /*--}}
 									@foreach ($children as $son)
-										<li><a href="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '#') : $son->ruta_menu_institucion }}" target="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $son->seccion_menu_institucion }}">{{ $son->nombre_item_menu }}</a></li>
+										<li><a href="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '#') : $son->ruta_menu_institucion }}" target="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $son->seccion_menu_institucion }}">{{ $son->nombre_item_menu }}</a>
+										</li>
 									@endforeach
 								</ul>
 							</div>
 						@endforeach
-
 						<div class="mobile-12 tablet-6 medium-3 columns">
-							<ul>
+							<ul class="footer-site-map-nav">
 								<li>Contacto</li>
 								{!! $institution->contacto_institucion !!}
 							</ul>
 						</div>
 					</div>
 				</nav>
-
 				<div class="row">
 					<div class="columns small-12">
 						<div class="footer-legal">
-							<ul>
+							<ul class="footer-legal-nav">
 								<li>{!! link_to_route('terminos', 'Términos de Uso') !!}</li>
 								<li>{!! link_to_route('privacidad', 'Políticas de Privacidad') !!}</li>
 							</ul>
@@ -257,17 +257,17 @@
 					<div class="mobile-12 tablet-4 columns mobile-text-center tablet-text-right">
 						<ul class="mobile-block-grid-3 list-footer-social list-social-footer mobile-text-center tablet-text-right">
 							<li>
-								<a href="{{{ Cookie::get('_inst_facebook', Config::get('tuproyecto.social_facebook')) }}}" target="_blank" class="icon-circle medium icon-24 gray-dark">
+								<a href="{{{ Cookie::get('_inst_facebook', Config::get('tuproyecto.social_facebook')) }}}" target="_blank" class="icon-circle medium icon-24 footer-social-icons">
 									<i class="mdi mdi-facebook"></i>
 								</a>
 							</li>
 							<li>
-								<a href="{{{ Cookie::get('_inst_twitter', Config::get('tuproyecto.social_twitter')) }}}" target="_blank" class="icon-circle medium icon-24 gray-dark">
+								<a href="{{{ Cookie::get('_inst_twitter', Config::get('tuproyecto.social_twitter')) }}}" target="_blank" class="icon-circle medium icon-24 footer-social-icons">
 									<i class="mdi mdi-twitter"></i>
 								</a>
 							</li>
 							<li>
-								<a href="{{{ Cookie::get('_inst_youtube', Config::get('tuproyecto.social_youtube')) }}}" target="_blank" class="icon-circle medium icon-24 gray-dark">
+								<a href="{{{ Cookie::get('_inst_youtube', Config::get('tuproyecto.social_youtube')) }}}" target="_blank" class="icon-circle medium icon-24 footer-social-icons">
 									<i class="mdi mdi-youtube-play"></i>
 								</a>
 							</li>

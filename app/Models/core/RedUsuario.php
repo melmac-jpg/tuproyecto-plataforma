@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
 
-use TuProyecto, DB, Input, Auth, Lang, URL, SendEmail;
+use TuProyecto, DB, Input, Auth, Lang, URL, SendEmail, Log;
 
 class RedUsuario extends Model {
 	/**
@@ -181,7 +181,6 @@ class RedUsuario extends Model {
     	$data['_to_name'] = $user->nombre_usuario;
 
 	   	SendEmail::notification($data);
-
    	}
 
    	public static function confirmFriendship($seg_usuario, $codigo_usuario)

@@ -71,7 +71,7 @@
 								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-help-circle"></i></span>
 							</a>
 						</li>
-					</ul>	
+					</ul>
 				</div>
 			</div>
 		@endif
@@ -128,9 +128,10 @@
     {!! HTML::script('js/vendor/jquery.ui.min.js') !!}
 	{{-- Libraries so: foundation, underscore, backbone --}}
 	{!! HTML::script('js/vendor/vendor.min.js') !!}
-	{{-- Chosen jQuery Plugin --}}
 	{{-- {{ HTML::script('js/vendor/chosen.jquery.js') }} --}}
 	{!! HTML::script('js/app.min.js') !!}
+	{{-- Realtime script --}}
+	{{-- {!! HTML::script('js/realtime.app.js') !!} --}}
 
 	{{-- Facebook SDK --}}
 	@include('public.initfacebook')

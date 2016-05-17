@@ -33,6 +33,7 @@ class Ciudad extends Model {
                     ->where('pais_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
                     ->where('pais_institucion.codigo_estado', '=', Estado::getState('active'));
             });
+            $query->where('ciudad.codigo_estado', '=', Estado::getState('active'));
             $query->whereNotNull('distrito_ciudad');
             $query->whereRaw("distrito_ciudad != ''");
 

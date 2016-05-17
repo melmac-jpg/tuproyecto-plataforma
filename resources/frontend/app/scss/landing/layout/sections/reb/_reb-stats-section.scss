@@ -1,0 +1,19 @@
+%reb-stats-section {
+	#reb-stats-section {
+		background-color: $gray-rain;
+		.reb-stats-icons {
+			font-size: rem-calc(64);
+			color: $reb-secondary-color;
+			padding-bottom: rem-calc(15);
+		}
+		.numbers {
+			font-size: rem-calc(64);
+			font-weight: 400;
+			color: $reb-secondary-color;
+		}
+		.stats-numbers-title {
+			font-weight: 100;
+			color: $monsoon;
+		}
+	}
+}

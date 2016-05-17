@@ -1,0 +1,28 @@
+%reb-entrepreneurship {
+	#reb-entrepreneurship {
+		background-color: $white-smoke;
+		.reb-entrepreneurship-boxes {
+			background-color: $gray-lighter;
+			position: relative;
+			&:hover {
+				background-color: $white;
+			}
+		}
+		.reb-entrepreneurship-section-title {
+			color: $base;
+			margin-bottom: rem-calc(50);
+		}
+		.reb-entrepreneurship-title {
+			padding: rem-calc(6 20 0);
+			margin-bottom: rem-calc(40);
+			text-overflow: ellipsis;
+			overflow: hidden;
+			.reb-entrepreneurship-title-anchor {
+				color: $reb-secondary-color;
+				&:hover {
+					color: $reb-primary-color
+				}
+			}
+		}
+	}
+}
