@@ -53,7 +53,7 @@
 									<li>
 										<a href="{{ URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario]) }}" title="{{ Lang::get('app.profile') }}">
 											{{ Lang::get('app.profile') }}
-											<i class="mdi mdi-account mdi-18 vtop"></i>
+											<i class="mdi mdi-account-settings-variant mdi-18 vtop"></i>
 										</a>
 									</li>
 									@if (App::environment('local'))

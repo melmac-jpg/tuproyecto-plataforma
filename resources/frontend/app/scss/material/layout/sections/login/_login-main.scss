@@ -9,9 +9,7 @@
 	}
 
 	.content-social-register {
-		padding: {
-			bottom: rem-calc(30);
-		}
+		padding: rem-calc(0 20);
 	}
 
 	.text-info {
@@ -19,10 +17,10 @@
 	}
 
 	.content-login-inner {
+		margin: rem-calc(0 20 50);
+
 		[type="submit"] {
-			margin: {
-				bottom: rem-calc(20);
-			}
+			margin: rem-calc(15 0) !important;
 		}
 	}
 

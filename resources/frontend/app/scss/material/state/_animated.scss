@@ -195,10 +195,10 @@ $material-transition-delay: 0s !default;
 // ----------------------
 
 // animated for dropdown options create plus
-ul.drop-opt-create {
+ul.drop-opt-create, ul.drop-opt-md {
 	max-height: 1px;
 	@include opacity(0);
-	@include transition-property(all);
+	@include transition-property(max-height opacity);
 	@include transition-duration(800ms);
 	@include transition-timing-function($material-transition-timing-function);
 	@include transition-delay($material-transition-delay);

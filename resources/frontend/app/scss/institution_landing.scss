@@ -84,7 +84,7 @@ a{
 
 				ul li:not(.has-form):not(.icon-bars-menu) {
 					> a {
-						&:not(.button):not(.inst-logo), &.color-like-links {
+						&:not(.button):not(.inst-logo), &.color-as-link {
 							color: #{$color-header-land};
 						}
 
@@ -98,24 +98,38 @@ a{
 
 				.top-bar-section {
 					.icon-search { color: #{$color-header-land}; }
+
+					#user-opt-menu {
+						background: #{$background-header-land};
+					}
 				}
 			}
 
 			.icon-bars-menu {
 				> a {
-					color: #{$color-barsmenu-land};
+					color: #{$color-barsmenu-land} !important;
 
 					&:hover {
-						color: scale-color($color-barsmenu-land, $lightness: 15%);
+						color: scale-color($color-barsmenu-land, $lightness: 15%) !important;
 						border: none;
 					}
+				}
+			}
+
+			.icon-login-land {
+				color: #{$secondary-color} !important;
+				border-color: #{$secondary-color};
+
+				&:hover {
+					color: scale-color($secondary-color, $lightness: 15%) !important;
+					border-color: scale-color($secondary-color, $lightness: 15%);
 				}
 			}
 
 			li:not(.has-form) {
 				> a {
 
-					&:not(.button):not(.inst-logo):not(.color-register-land), &.color-like-links {
+					&:not(.button):not(.inst-logo):not(.color-register-land), &.color-as-link {
 						font: {
 							weight: #{$fontweight-header-land};
 						}
@@ -128,8 +142,22 @@ a{
 					}
 				}
 			}
-			// .top-bar-section {
-			// }
+
+			.top-bar-section {
+				#user-opt-menu {
+
+					> li:not(.has-form) {
+						&:hover, &:focus {
+
+							a:hover:not(.button), a:focus:not(.button) {
+								border-bottom: 3px solid scale-color($color-before-header-land, $lightness: -15%);
+							}
+						}
+					}
+				}
+
+				.icon-search { color: #{$color-before-header-land}; }
+			}
 		}
 
 		// wrapper nav
@@ -141,7 +169,7 @@ a{
 
 					ul li:not(.has-form):not(.icon-bars-menu) {
 						> a {
-							&:not(.button):not(.inst-logo), &.color-like-links {
+							&:not(.button):not(.inst-logo), &.color-as-link {
 								color: #{$color-header-land};
 							}
 
@@ -155,6 +183,10 @@ a{
 
 					.top-bar-section {
 						.icon-search { color: #{$color-header-land}; }
+
+						#user-opt-menu {
+							background: #{$background-header-land};
+						}
 					}
 				}
 			}
@@ -349,16 +381,53 @@ a{
 
 	#{$footer-land}{
 		.footer-sitemap-legal {
-
+			background-color: $background-sitemap-land;
+			.footer-site-map {
+				.footer-site-map-nav {
+					li {
+						color: $color-sitemap-land;
+						&:first-child{
+							border-bottom-color: $color-icon-sitemap-land;
+						}
+						a {
+							color: $color-sitemap-land;
+							&:hover {
+								color: $color-hover-sitemap-land;
+							}
+						}
+					}
+				}
+			}
+		}
+		.footer-legal {
+			border-top-color: $color-icon-sitemap-land;
+			.footer-legal-nav {
+				li {
+					color: $color-sitemap-land;
+					a {
+						color: $color-sitemap-land;
+						&:hover {
+							color: $color-hover-sitemap-land;
+						}
+					}
+				}
+			}
 		}
 		.copyright-social-footer {
-			background-color: $bg-color-footer-bottom;
+			background-color: $background-footer-land;
 
 			.inst-copyright {
 				color: $color-footer-land;
 			}
+
+			.list-social-footer {
+				.footer-social-icons {
+					background-color: $background-icon-footer-land;
+					i {
+						color: $color-icon-footer-land;
+					}
+				}
+			}
 		}
-
 	}
-
 }

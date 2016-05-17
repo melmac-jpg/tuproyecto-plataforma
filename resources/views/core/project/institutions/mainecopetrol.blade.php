@@ -258,7 +258,7 @@
 									<div class="small-12 columns">
 										<div id="content-survey-list" class="content-browse-list content-data-list h-hollow-top">
 											@include('public.noresults')
-											<ul id='project-survey-list' class="tablet-block-grid-4 medium-block-grid-4 browse-list-mask">
+											<ul id='project-survey-list' class="tablet-block-grid-2 medium-block-grid-2 browse-list-mask">
 												<!-- Render survey list -->
 											</ul>
 										</div>
@@ -302,23 +302,16 @@
 	<script type="text/template" id="project-survey-item-list-tpl">
 		<div class="item-wrap-list">
 			<div class="top-item-mask no-border">
-				<a href="<%= owner ? window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta})) : window.Misc.urlFull(Route.route('encuesta.revision', {'encuesta': url_encuesta, 'usuario': codigo_usuario})) %>" class="item-thumb">
+				<a href="<%= window.Misc.urlFull(Route.route('encuesta.revision', {'encuesta': url_encuesta, 'usuario': codigo_usuario})) %>" class="item-thumb">
 					<img src="<%= imagen_encuesta %>" alt="<%= nombre_encuesta %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')">
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
 				<h5 class="title-item-list">
-					<a href="<%= owner ? window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta})) : window.Misc.urlFull(Route.route('encuesta.revision', {'encuesta': url_encuesta, 'usuario': codigo_usuario})) %>" title="<%- nombre_encuesta %>" class="item-thumb">
+					<a href="<%= window.Misc.urlFull(Route.route('encuesta.revision', {'encuesta': url_encuesta, 'usuario': codigo_usuario})) %>" title="<%- nombre_encuesta %>" class="item-thumb">
 					<%- nombre_encuesta %>
 				</a>
-				</h5>
-				<br>
-				<% if(owner){ %>
-					<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta})) %>" class=" small sky-blue radius btn-bold btn-shadow btn-lowerc">
-					   <i class="mdi mdi-pencil"></i>
-					   Editar
-					</a>
-				<% } %>		
+				</h5>		
 			</div>
 		</div>
 	</script>

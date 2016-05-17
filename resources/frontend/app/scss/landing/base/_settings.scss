@@ -550,7 +550,7 @@ $button-disabled-opacity: 0.6;
 
 // We use this to set the border styles for dropdowns.
 // $f-dropdown-border-style: solid;
-// $f-dropdown-border-width: 1px;
+$f-dropdown-border-width: 0px;
 // $f-dropdown-border-color: scale-color($white, $lightness: -20%);
 
 // We use these to style the triangle pip.
@@ -808,7 +808,7 @@ $include-html-label-classes: $include-html-classes;
 
 // We use these to style the label text
 $label-font-sizing: rem-calc(14);
-$label-font-weight: $font-weight-normal;
+$label-font-weight: $font-weight-lighter;
 $label-font-color: $body-font-color;
 // $label-font-color-alt: $white;
 $label-font-family: $font-family-sanfrancisco;//$font-family-frutiger-roman;
@@ -1435,7 +1435,7 @@ $topbar-link-padding: 0px; //$topbar-height / 3;
 
 // Top menu icon styles
 // $topbar-menu-link-transform: uppercase;
-$topbar-menu-link-font-size: rem-calc(55);//rem-calc(13);
+$topbar-menu-link-font-size: rem-calc(50);//rem-calc(13);
 // $topbar-menu-link-weight: $font-weight-bold;
 // $topbar-menu-link-color: $color-barsmenu-land; //$white;
 // $topbar-menu-icon-color: $color-barsmenu-land;//$white;
