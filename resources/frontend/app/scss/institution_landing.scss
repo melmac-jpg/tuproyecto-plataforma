@@ -378,30 +378,56 @@ a{
 	* footer Container
 	* -----------------
 	*/
-	// #footer-land{
-	// 	.menu-bottom-land{
-	// 		@include set-color-and-bgcolor($color-sitemap, $background-sitemap);
-	// 		.menu-nav-bottom{
-	// 			ul.list-menu-bottom{
-	// 				> li{
-	// 					a{
-	// 						@include set-color-and-bgcolor($color-sitemap, false);
-	// 					}
-	// 					&:after{
-	// 						@if lightness($secondary-color) <= 75% {
-	// 							color: $secondary-color;
-	// 						}
-	// 						@else{
-	// 							color: $primary-color;
-	// 						}
-	// 					}
-	// 				}
-	// 			}
-	// 		}
-	// 	}
 
-	// 	.more-info-institution{
-	// 		@include set-color-and-bgcolor($color-footer, $background-footer);
-	// 	}
-	// }
+	#{$footer-land}{
+		.footer-sitemap-legal {
+			background-color: $background-sitemap-land;
+			.footer-site-map {
+				.footer-site-map-nav {
+					li {
+						color: $color-sitemap-land;
+						&:first-child{
+							border-bottom-color: $color-icon-sitemap-land;
+						}
+						a {
+							color: $color-sitemap-land;
+							&:hover {
+								color: $color-hover-sitemap-land;
+							}
+						}
+					}
+				}
+			}
+		}
+		.footer-legal {
+			border-top-color: $color-icon-sitemap-land;
+			.footer-legal-nav {
+				li {
+					color: $color-sitemap-land;
+					a {
+						color: $color-sitemap-land;
+						&:hover {
+							color: $color-hover-sitemap-land;
+						}
+					}
+				}
+			}
+		}
+		.copyright-social-footer {
+			background-color: $background-footer-land;
+
+			.inst-copyright {
+				color: $color-footer-land;
+			}
+
+			.list-social-footer {
+				.footer-social-icons {
+					background-color: $background-icon-footer-land;
+					i {
+						color: $color-icon-footer-land;
+					}
+				}
+			}
+		}
+	}
 }

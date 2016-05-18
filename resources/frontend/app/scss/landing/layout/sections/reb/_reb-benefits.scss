@@ -1,0 +1,31 @@
+%reb-benefits {
+	#reb-benefits {
+		background-color: $gray-light;
+
+		.reb-benefits-title {
+			color: $charcoal;
+			font-weight: 100;
+		}
+		@media screen and (max-width: 1030px) {
+			.reb-benefits-title {
+				font-size: rem-calc(28);
+			}
+		}
+		@media screen and (max-width: 920px) {
+			.reb-benefits-title {
+				font-size: rem-calc(24);
+			}
+		}
+
+		.benefits-boxes {
+
+		}
+		.reb-benefits-icons {
+			font-size: rem-calc(64);
+			color: $reb-secondary-color;
+			padding-top: rem-calc(35);
+			padding-bottom: rem-calc(25);
+		}
+
+	}
+}
