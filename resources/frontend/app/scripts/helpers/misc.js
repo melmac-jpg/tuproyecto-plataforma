@@ -1367,13 +1367,13 @@
 
             if (seconds < 10) { seconds = "0" + seconds; }
             return minutes + ':' + seconds;
-        },
+        }
 
         /**
         * get cookies
         * @param String name
         */
-        getCookie: function (name) {
+        ,   getCookie: function (name) {
             var cookieValue = null;
 
             if (document.cookie && document.cookie != '') {
@@ -1388,6 +1388,23 @@
                 }
             }
             return cookieValue;
+        }
+
+        /**
+        * get cookies as object
+        * @param String name
+        */
+        ,   parseCookies: function (cookies) {
+            cookies || (cookies = document.cookie);
+
+            var list = {};
+
+            cookies && cookies.split(';').forEach(function( cookie ) {
+                var parts = cookie.split('=');
+                list[parts.shift().trim()] = decodeURI(parts.join('='));
+            });
+
+            return list;
         }
     };
 

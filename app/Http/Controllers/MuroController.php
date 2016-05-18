@@ -28,10 +28,6 @@ class MuroController extends Controller {
 	 */
 	public function index()
 	{
-		 // this fires the event
-    	event(new App\Events\Friendship());
-    	return "event fired";
-
 		if (Request::ajax()) {
 			return Response::json(Muro::search());
 		}

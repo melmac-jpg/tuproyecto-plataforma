@@ -1,11 +1,12 @@
-// include notify dependence
+// include notiftication dependencies for client side
+var config = require('../config/config');
 require('html5-desktop-notifications/desktop-notify');
 
 // socket.io client
-var socket = require('socket.io-client').connect('http://localhost:3000/nsp-notify', { 'forceNew': true });
-// var socket = require('socket.io-client').connect('http://192.168.1.23:3000/nsp-notify', { 'forceNew': true });
+var socket = require('socket.io-client').connect('http://localhost:'+ config.port +'/nsp-notify', { 'forceNew': true });
+// var socket = require('socket.io-client').connect('http://192.168.1.25:3000/nsp-notify', { 'forceNew': true });
 
-// var permissionLevel = notify.permissionLevel();
+var permissionLevel = notify.permissionLevel();
 
 var userid = window.Misc.getCookie('_user_id');
 
@@ -19,7 +20,10 @@ socket.on('connect', function () {
 // listen brotcasting predis
 socket.on("test-channel:App\\Events\\Friendship", function(message){
     // increase the power everytime we load test route
-    $('#power').text(parseInt($('#power').text()) + parseInt(message.data.power));
+
+    console.log( 'notificación enviada::', message );
+
+    sendNotification();
 });
 
 socket.on('messages', function (result) {
@@ -62,20 +66,11 @@ function sendNotification() {
 
 window.addEventListener('load', function() {
 
-	var btnNotify = document.getElementById('send-notification');
-
 	if( permissionLevel == notify.PERMISSION_DENIED || permissionLevel == notify.PERMISSION_DEFAULT ){
 
 		notify.requestPermission(function () {
 			console.log( 'Permitio' );
 		});
 	}
-
-	btnNotify.addEventListener('click', function (e) {
-		e.preventDefault();
-
-		socket.emit('new-message', true);
-
-	}, false);
 
 }, false);
