@@ -4,7 +4,7 @@ var mongoose = require('mongoose'),
 
 var userSchema = new Schema({
 	name: String,
-	code: { type: Number, unique: true, required: true },
+	cod: { type: Number, unique: true, required: true },
 	nickname: { type: String, unique: true, required: true },
 	avatar: String
 });
