@@ -98,6 +98,10 @@ $rnai-gold-color : #9E804F !default;
 $ecopetrol-bright-green-color : #2ece7e !default;
 $ecopetrol-medium-green-color : #1a9158 !default;
 
+// reb
+$reb-primary-color: #ee3124;
+$reb-secondary-color : #ff5757;
+
 // ==========
 // 2. Fonts
 // ==========
@@ -150,8 +154,19 @@ $color-icon-banner-land: $primary-color !default;
 $imagen-banner-land: '' !default;
 $color-body-land: #16275E !default;
 $background-body-land: #56D1E6 !default;
-$color-footer-land: false !default;
-$background-footer-land: false !default;
+
+$background-sitemap-land: $charcoal !default;
+$color-sitemap-land: $base !default;
+$color-hover-sitemap-land: $white !default;
+$color-icon-sitemap-land: $monsoon !default;
+
+
+$background-footer-land: $tuatara !default;
+$color-footer-land: $aluminum  !default;
+$background-icon-footer-land: $steel !default;
+$color-icon-footer-land: $vapor !default;
+
+
 
 // 7.2. Content's sections variables
 // --------------------------------

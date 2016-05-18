@@ -25,7 +25,7 @@ module.exports = function (io, process) {
 			},
 
 			'user-channel': function () {
-				console.log( 'channel: %s, Event:: %s', channel, message.event );
+				console.log( 'Login:: channel: %s, Event: %s', channel, message.event );
 			}
 		};
 

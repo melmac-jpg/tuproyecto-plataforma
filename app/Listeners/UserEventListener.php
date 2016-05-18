@@ -4,6 +4,8 @@ namespace App\Listeners;
 
 use Session, Cookie;
 
+use App\Events\CheckUser;
+
 use App\RegistroSesion, App\UsuarioInstitucion, App\Institucion, App\Estado, App\AceptacionTerminos, App\TerminosCondiciones;
 
 class UserEventListener
@@ -46,6 +48,9 @@ class UserEventListener
         if(in_array(TerminosCondiciones::getTypeTerms('terms'), $terms) && in_array(TerminosCondiciones::getTypeTerms('privacy'), $terms)){
             session(['_acceptance_terms' => true]);
         }
+
+        // CheckUser on Broadcast
+        event(new CheckUser());
     }
 
     /**

@@ -2,7 +2,6 @@
 <section id="ecopetrol-intro-section" class="block-vpadding-bottom">
 	<div class="row">
 		<div class="small-12 columns">
-
 			<div class="content-data-list">
 				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
 					<li>
@@ -45,7 +44,6 @@
 							</div>
 						</a>
 					</li>
-
 				</ul>
 			</div>
 
@@ -60,7 +58,6 @@
 			<h2 class="text-center ecopetrol-section-title"><i class="mdi mdi-bullhorn ecop-intro-icons vcenter ecopetrol-section-icon"></i>Categorías</h2>
 		</div>
 	</div>
-
 	<div class="row">
 		<div class="tablet-6 columns">
 			<div class="panel-content radius text-center description-box">
