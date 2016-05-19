@@ -34,10 +34,15 @@ class Contenido extends Model {
 	public static function getArticle($article)
 	{
 		$query = Contenido::query();
-		$query->select('contenido.*', 'tipo_contenido.nombre_tipo_contenido', 'url_tipo_contenido', 'nickname_usuario', 'imagen_usuario', 
+		$query->select('contenido.*', 'tipo_contenido_insti.codigo_tipo_contenido','tipo_contenido.nombre_tipo_contenido', 'url_tipo_contenido', 'nickname_usuario', 'imagen_usuario', 
 			DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario")
 		);
-		$query->join('core.tipo_contenido', 'contenido.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
+		$query->join('param.tipo_contenido_insti', function($join) {
+            $join->on('contenido.codigo_tipo_cont_institucion', '=', 'tipo_contenido_insti.codigo_tipo_cont_institucion')
+                ->where('tipo_contenido_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
+                ->where('tipo_contenido_insti.codigo_estado', '=', Estado::getState('active'));
+        });
+    	$query->join('core.tipo_contenido', 'tipo_contenido_insti.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
 
 		$query->join('seguridad.usuario', 'contenido.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
@@ -51,7 +56,13 @@ class Contenido extends Model {
 	{
 		$query = Contenido::query();
 		$query->select('contenido.codigo_contenido', 'nombre_contenido', 'imagen_contenido', 'resumen_contenido', 'url_contenido', 'tipo_contenido.nombre_tipo_contenido','url_tipo_contenido','fecha_contenido','texto_contenido','contador_like','contador_comentario','contenido.codigo_usuario');
-		$query->join('core.tipo_contenido', 'contenido.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
+
+		$query->join('param.tipo_contenido_insti', function($join) {
+            $join->on('contenido.codigo_tipo_cont_institucion', '=', 'tipo_contenido_insti.codigo_tipo_cont_institucion')
+                ->where('tipo_contenido_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
+                ->where('tipo_contenido_insti.codigo_estado', '=', Estado::getState('active'));
+        });
+    	$query->join('core.tipo_contenido', 'tipo_contenido_insti.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
 		$query->where('contenido.codigo_estado', Estado::getState('active'));
 
 		$query->join('core.contenido_institucion', function($join) {
@@ -73,7 +84,13 @@ class Contenido extends Model {
 	{
 		$query = Contenido::query();
 		$query->select('nombre_contenido', 'url_contenido', 'url_tipo_contenido');
-		$query->join('core.tipo_contenido', 'contenido.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
+		
+		$query->join('param.tipo_contenido_insti', function($join) {
+            $join->on('contenido.codigo_tipo_cont_institucion', '=', 'tipo_contenido_insti.codigo_tipo_cont_institucion')
+                ->where('tipo_contenido_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
+                ->where('tipo_contenido_insti.codigo_estado', '=', Estado::getState('active'));
+        });
+    	$query->join('core.tipo_contenido', 'tipo_contenido_insti.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
 		
 		$query->join('core.contenido_institucion', function($join) {
        		$join->on('contenido.codigo_contenido', '=', 'contenido_institucion.codigo_contenido')
@@ -82,7 +99,7 @@ class Contenido extends Model {
       	});
 
 		$query->where('contenido.codigo_estado', Estado::getState('active'));
-		$query->where('contenido.codigo_tipo_contenido', TipoContenido::getType('platform'));
+		$query->where('tipo_contenido_insti.codigo_tipo_contenido', TipoContenido::getType('platform'));
 
 		$query->orderBy('contenido.fecha_contenido','desc');
 		$query->orderBy('contenido.hora_contenido','desc');
@@ -96,13 +113,19 @@ class Contenido extends Model {
    		$total_entries = 0;
 
 		$query = Contenido::query();
-		$query->select('contenido.codigo_contenido', 'contenido.codigo_tipo_contenido', 'nombre_contenido','resumen_contenido', 'texto_contenido', 'imagen_contenido','contenido.codigo_usuario',
+		$query->select('contenido.codigo_contenido', 'tipo_contenido.codigo_tipo_contenido', 'nombre_contenido','resumen_contenido', 'texto_contenido', 'imagen_contenido','contenido.codigo_usuario',
 			'url_contenido','url_tipo_contenido','fecha_contenido', 'contador_like', 'contador_comentario', 'imagen_usuario', 'nickname_usuario',
 			DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"),
 			DB::raw('(COALESCE(contenido.contador_like, 0) + ( COALESCE(contenido.contador_comentario,0)/5 )) as important')
 		);
 
-    	$query->join('core.tipo_contenido', 'contenido.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
+    	$query->join('param.tipo_contenido_insti', function($join) {
+            $join->on('contenido.codigo_tipo_cont_institucion', '=', 'tipo_contenido_insti.codigo_tipo_cont_institucion')
+                ->where('tipo_contenido_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
+                ->where('tipo_contenido_insti.codigo_estado', '=', Estado::getState('active'));
+        });
+    	$query->join('core.tipo_contenido', 'tipo_contenido_insti.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
+    	
 		$query->join('seguridad.usuario', 'contenido.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 

@@ -1,50 +1,26 @@
+// dependencies require
 var express = require('express'),
 	app = express(),
 	server = require('http').Server(app),
-	io = require('socket.io')(server),
-	Redis = require('ioredis'),
-	redis = new Redis();
+	mongoose = require('mongoose'),
+	Misc = require('../assets/js/helpers/misc.js'),
+	config = require('../assets/config/config');
 
 app.use( express.static('../../public') );
 
-// redis brotcasting
-redis.subscribe('test-channel', function(err, count) {
-	console.log( 'subscribe::', err, count );
+// Connection to DB
+mongoose.connect('mongodb://localhost/'+ config.db.name);
+
+var db = mongoose.connection;
+db.on('error', console.error.bind(console, 'connection error:'));
+db.once('open', function() {
+  // we're connected!
 });
 
-redis.on('message', function(channel, message) {
-	console.log('Message Recieved: ' + message);
-	message = JSON.parse(message);
-	io.emit(channel + ':' + message.event, message.data);
-});
-
-// test array for send messages
-var messages = [{
-    author: "Carlos",
-    text: "Hola! que tal?"
-},{
-    author: "Pepe",
-    text: "Muy bien! y tu??"
-},{
-    author: "Paco",
-    text: "Genial!"
-}];
-
-app.get('/', function (req, res) {
-	res.status(200).send('Hello World!');
-});
-
-// listening socket connection
-io.on('connection', function (socket) {
-	console.log( 'Un cliente se ha conectado' );
-
-	socket.on('new-message', function (result) {
-
-		io.sockets.emit('messages', result);
-	});
-});
+// Import io
+require('./io')(server);
 
 // server listening on port 3000
-server.listen(3000, function () {
-	console.log( 'Servidor corriendo en http://localhost:3000' );
+server.listen(config.port, function () {
+	console.log( 'Servidor corriendo en http://localhost:'+ config.port );
 });
