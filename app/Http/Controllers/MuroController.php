@@ -5,8 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-// use App\Events\Notification;
-
 use Request, Response, View, Auth, Input, Validator, DB, App, Queue, Log, Lang, Entrust;
 
 use TuProyecto, MetaData, SendEmail;
@@ -30,23 +28,6 @@ class MuroController extends Controller {
 	 */
 	public function index()
 	{
-		// try{
-		// 	event(new Notification([
-		// 		'title' => 'Solicitud de amistad',
-		// 		'content' => 'Pedro Camargo te invito a ser su amigo.',
-		// 		'receivedBy' => '403'
-		// 	]));
-
-		// 	event(new Notification([
-		// 		'title' => 'Publicacion muro',
-		// 		'content' => 'Soporte técnico publico en tu muro.',
-		// 		'receivedBy' => '1'
-		// 	]));
-		// }catch(\Exception $e){
-		// 	Log::error( sprintf('%s %s Event: %s', 'Redis server', $e->getMessage(), 'Notification') );
-		// }
-
-
 		if (Request::ajax()) {
 			return Response::json(Muro::search());
 		}

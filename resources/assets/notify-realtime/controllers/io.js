@@ -33,14 +33,14 @@ module.exports = function (io, process, sessionStore) {
 	// listen message broatcast
 	redis.on('message', function(channel, message) {
 		// console.log('Message Recieved: ' + message);
-		// console.log( 'Login:: channel: %s, Event: %s', channel, message.event );
 
 		message = JSON.parse(message);
 
 		// strimg with channel
 		var toChannel = {
 			'notification-channel': function () {
-				notifyio.emit(channel + ':' + message.event, message.data);
+				// notifyio.emit(channel + ':' + message.event, message.data);
+				// console.log( 'Login:: channel: %s, Event: %s', channel, message.event );
 
 				getUserFromHS(hs, function (err, user) {
 					if(err) return err;
