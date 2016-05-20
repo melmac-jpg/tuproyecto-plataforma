@@ -50,7 +50,7 @@ class UserEventListener
         }
 
         // CheckUser on Broadcast
-        event(new CheckUser($user));
+        // event(new CheckUser($user));
     }
 
     /**

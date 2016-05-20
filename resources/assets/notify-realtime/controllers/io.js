@@ -40,7 +40,7 @@ module.exports = function (io, process, sessionStore) {
 		// strimg with channel
 		var toChannel = {
 			'notification-channel': function () {
-				// notifyio.emit(channel + ':' + message.event, message.data);
+				notifyio.emit(channel + ':' + message.event, message.data);
 
 				getUserFromHS(hs, function (err, user) {
 					if(err) return err;

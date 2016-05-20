@@ -5,7 +5,8 @@ var mongoose = require('mongoose'),
 
 /**
 * Save new notification
-* @param no
+* @param notify Object
+* @param done Function
 */
 exports.saveOne = function (notify, done) {
 
