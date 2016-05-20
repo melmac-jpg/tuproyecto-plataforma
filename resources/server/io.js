@@ -1,8 +1,8 @@
 // require dependencies for realtime
-var Misc = require('../assets/js/helpers/misc.js'),
-	config = require('../assets/config/config');
+var sharedsession = require("express-socket.io-session"),
+	Misc = require('../assets/js/helpers/misc.js');
 
-module.exports = function (server) {
+module.exports = function (server, config, sessionStore) {
 
 	//
 	var io = require('socket.io')(server);
@@ -10,8 +10,10 @@ module.exports = function (server) {
 	// socket authorization config
 	io.use(function (socket, next) {
 
-		if(socket.handshake.headers['cookie']) {
-			var cookies = Misc.parseCookies(socket.handshake.headers['cookie']);
+		var dataHandshake = socket.request;
+
+		if(dataHandshake.headers['cookie']) {
+			var cookies = Misc.parseCookies(dataHandshake.headers['cookie']);
 
 			return next();
 		}
@@ -19,5 +21,6 @@ module.exports = function (server) {
 		next(new Error('Authorization error'));
 	});
 
-	require('../assets/notify-realtime/controllers/io')(io, process);
+	// Import notification io controller
+	require('../assets/notify-realtime/controllers/io')(io, process, sessionStore);
 };

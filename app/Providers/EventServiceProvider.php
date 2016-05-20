@@ -36,8 +36,8 @@ class EventServiceProvider extends ServiceProvider
      */
     public function boot(DispatcherContract $events)
     {
-        parent::boot($events);   
+        parent::boot($events);
 
-        // RedUsuario::observe(new RedUsuarioObserver);    
+        RedUsuario::observe(new RedUsuarioObserver);
     }
 }

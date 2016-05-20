@@ -1,31 +1,65 @@
+//File: controllers/io.js
 // require dependencies for realtime notifications
-var Redis = require('ioredis'),
+var sharedsession = require("express-socket.io-session"),
+	Redis = require('ioredis'),
 	redis = new Redis(),
 	Misc = require('../../js/helpers/misc.js'),
-	config = require('../../config/config');
+	config = require('../../config/config'),
+	mongoose = require('mongoose'),
+	User = mongoose.model('User'),
+	notifications = require('./notifications');
 
-module.exports = function (io, process) {
+// Get user fron io handshake;
+function getUserFromHS(hs, callback) {
+	if(hs && hs.session && hs.session.user) {
+		User.findById(hs.session.user, callback);
+	} else {
+		callback(true, null);
+	}
+}
+
+module.exports = function (io, process, sessionStore) {
 
 	// initialize attributes
-	var users = {};
+	var ioUsers = {},
+		hs = null;
+
+	// namespace for notifications
+	var notifyio = io.of('nsp-notify').use( sharedsession(sessionStore, { autoSave: false }) );
 
 	// redis brotcasting
-	redis.subscribe('notification-channel', 'user-channel', function(err, count) {});
+	redis.subscribe('user-channel', 'notification-channel', function(err, count) {});
 
 	// listen message broatcast
 	redis.on('message', function(channel, message) {
 		// console.log('Message Recieved: ' + message);
+		// console.log( 'Login:: channel: %s, Event: %s', channel, message.event );
 
 		message = JSON.parse(message);
 
 		// strimg with channel
 		var toChannel = {
 			'notification-channel': function () {
-				notifyio.emit(channel + ':' + message.event, message.data);
+				// notifyio.emit(channel + ':' + message.event, message.data);
+
+				getUserFromHS(hs, function (err, user) {
+					if(err) return err;
+
+
+					var notify = message.data;
+
+					notify.deliveredBy = user;
+
+					notifications.saveOne(notify, function (err) {
+						if(err) return err;
+					});
+				});
 			},
 
 			'user-channel': function () {
-				console.log( 'Login:: channel: %s, Event: %s', channel, message.event );
+				User.saveOne( message.data, function (err, user) {
+					if(err) return new Error(err.message);
+				});
 			}
 		};
 
@@ -37,20 +71,26 @@ module.exports = function (io, process) {
 		}
 	});
 
-	// namespace for notifications
-	var notifyio = io.of('nsp-notify');
-
 	// listen socket connection
 	notifyio.on('connection', function (socket) {
-		console.log( 'Un cliente se conecto a notificaciones' );
+		console.log( 'Un cliente se conecto a notificaciones');
 
-		socket.on('checkuser', function (user) {
+		socket.on('checkuser', function (addUser) {
 
 			var cookies = Misc.parseCookies(socket.handshake.headers['cookie']);
 
-			user.id || (user.id = cookies._user_id );
+			addUser.id || (addUser.id = cookies._user_id);
 
-			users[user.id] = socket.id;
+			ioUsers[addUser.id] = socket.id;
+
+			User.findOne({cod: addUser.id}, function (err, user) {
+				if(err) return err;
+
+				socket.handshake.session.user = user.id;
+
+				hs = socket.handshake;
+			});
+
 		});
 	});
 }
