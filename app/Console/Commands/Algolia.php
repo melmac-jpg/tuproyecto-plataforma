@@ -67,11 +67,12 @@ class Algolia extends Command
                 WHERE tc.codigo_contenido = contenido.codigo_contenido) as tags")
         );
         $query->join('param.tipo_contenido_insti', function($join) {
-            $join->on('contenido.codigo_tipo_cont_institucion', '=', 'tipo_contenido_insti.codigo_tipo_cont_institucion')
-                // ->where('tipo_contenido_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
+            $join->on('contenido_institucion.codigo_tipo_cont_institucion', '=', 'tipo_contenido_insti.codigo_tipo_cont_institucion')
+                ->where('tipo_contenido_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
                 ->where('tipo_contenido_insti.codigo_estado', '=', Estado::getState('active'));
         });
         $query->join('core.tipo_contenido', 'tipo_contenido_insti.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
+        
         
         $query->whereNotIn('contenido.imagen_contenido', [
             'https://lh6.googleusercontent.com/-NtJLiTZeioY/Uk8mE2BraXI/AAAAAAAABlc/0J7qX7azPUo/w370-h206-c/sinimagenproducto.png'
