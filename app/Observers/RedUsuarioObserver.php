@@ -2,12 +2,12 @@
 
 namespace App\Observers;
 
-use App\Events\Friendship;
+use App\Events\Notification;
 
 class RedUsuarioObserver
 {
 	public function created($model)
 	{
-		event(new Friendship($model));
+		event(new Notification($model));
 	}
 }
