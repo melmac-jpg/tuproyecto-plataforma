@@ -39,37 +39,7 @@
 				@else
 
 					{{-- Default register form --}}
-					@if(App\RegistroSesion::getLoginSocial())
-						<div class="row">
-							<div class="mobile-12 tablet-11 tablet-centered columns">
-								<div class="content-social-register text-center">
-									<label class="label title text-center text-md lighter-text">Regístrate a través de:</label>
-
-									<ul class="social-login mobile-block-grid-1 tablet-block-grid-3 list-register-social text-center">
-										<li>
-											<a href="auth/facebook" class="login_facebook button small expand social-btn-facebook btn-lowerc radius btn-shadow btn-bold social-btn-register text-left">
-												Facebook
-												<i class="right mdi mdi-facebook icon-btn"></i>
-											</a>
-										</li>
-										<li>
-											<a href="auth/linkedin" class="login_linkedin button small expand social-btn-linkedin btn-lowerc radius btn-shadow btn-bold social-btn-register text-left">
-												Linkedin
-												<i class="right mdi mdi-linkedin-box icon-btn"></i>
-											</a>
-										</li>
-										<li>
-											<a href="{{ URL::route('auth.twitter') }}" class="login_twitter button small expand btn-lowerc radius btn-shadow btn-bold social-btn-twitter social-btn-register text-left">
-												Twitter
-												<i class="right mdi mdi-twitter icon-btn"></i>
-											</a>
-										</li>
-									</ul>
-								</div>
-							</div>
-						</div>
-					@endif
-
+					
 					<div class="row">
 						<div class="small-12 tablet-11 tablet-centered columns">
 							{{-- Alerts --}}
@@ -88,10 +58,7 @@
 							@endif
 
 							<div class="content-register-inner">
-								<div class="text-center">
-									<label class="label title text-center text-md lighter-text"> Crea una cuenta completando los siguientes campos:</label>
-								</div>
-								@if($institution->registro_persona  && $institution->registro_entidad )
+								@if($institution->registro_persona  && $institution->registro_entidad && $type == '')
 									<ul class="social-login mobile-block-grid-1 tablet-block-grid-2 list-register-social text-center">
 										<li>
 											<a href="{{ URL::route('register',['type'=>'person']) }}" class="button medium sky-blue expand btn-lowerc btn-shadow radius">
@@ -104,13 +71,11 @@
 											</a>
 										</li>
 									</ul>
-									@if($type == 'person')
-										@include ('public.login.logindefault')
-									@elseif($type == 'entity')
-										@include ('public.login.loginentity')
-									@endif
-								@else
+								@endif	
+								@if($institution->registro_persona && $type == 'person' || !$institution->registro_entidad &&  !$institution->registro_persona)
 									@include ('public.login.logindefault')
+								@elseif($institution->registro_entidad || $type == 'entity')
+									@include ('public.login.loginentity')
 								@endif
 							</div>
 						</div>

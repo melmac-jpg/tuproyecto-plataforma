@@ -1,4 +1,9 @@
+
 {!! Form::open(array('route' => 'usuario.store', 'id' => 'form-new-account', 'data-abide' => '')) !!}
+	@include ('public.login.registersocial')
+	<div class="text-center">
+		<label class="label title text-center text-md lighter-text"> Crea una cuenta completando los siguientes campos:</label>
+	</div>
 	<div class="row">
 		<div class="small-4 columns">
 			{!! Form::text('nombre_usuario', null, ['required' => 'required', 'placeholder' => 'Nombre']) !!}
