@@ -35,29 +35,37 @@
 			<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
 				<li>
 					<div class="text-center stages-boxes">
-						<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-feel.png">
-						<h5 class="title-large feel-color">Siente</h5>
+						<a href="blog/plataforma/siente" title="Ver más">
+							<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-feel.png">
+							<h5 class="title-large feel-color">Siente</h5>
+						</a>
 						<p class="text-paragraph-medium paragraph-hpadding-both stages-dfc-text"><em class="stages-dfc-slogans">Piensa desde tu corazón</em><br><br>Para poder avanzar es preciso que identifiques qué quieres cambiar y encontrar alternativas de solución.</p>
 					</div>
 				</li>
 				<li>
 					<div class="text-center stages-boxes">
-						<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-imagine.png">
-						<h5 class="title-large imagine-color">Imagina</h5>
+						<a href="blog/plataforma/imagina" title="Ver más">
+							<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-imagine.png">
+							<h5 class="title-large imagine-color">Imagina</h5>
+						</a>
 						<p class="text-paragraph-medium paragraph-hpadding-both stages-dfc-text"><em class="stages-dfc-slogans">Visualiza un futuro mejor</em><br><br>Usa el poder más grande que tienes, deja volar tu imaginación.</p>
 					</div>
 				</li>
 				<li>
 					<div class="text-center stages-boxes">
-						<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-do.png">
-						<h5 class="title-large do-color">Haz</h5>
+						<a href="blog/plataforma/haz" title="Ver más">
+							<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-do.png">
+							<h5 class="title-large do-color">Haz</h5>
+						</a>
 						<p class="text-paragraph-medium paragraph-hpadding-both stages-dfc-text"><em class="stages-dfc-slogans">Demuestra que todo es posible</em><br><br>Trabaja en equipo, consigue apoyo y materializa lo que pensaste.</p>
 					</div>
 				</li>
 				<li>
 					<div class="text-center stages-boxes">
-						<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-share.png">
-						<h5 class="title-large share-color">Comparte</h5>
+						<a href="blog/plataforma/comparte" title="Ver más">
+							<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-share.png">
+							<h5 class="title-large share-color">Comparte</h5>
+						</a>
 						<p class="text-paragraph-medium paragraph-hpadding-both stages-dfc-text"><em class="stages-dfc-slogans">Yo puedo, ¡Tú puedes también!</em><br><br>Inspira a otros con tu experiencia, comparte tu historia para que muchos otros digan ¡YO PUEDO!</p>
 					</div>
 				</li>
