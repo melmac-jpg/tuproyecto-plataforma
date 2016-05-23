@@ -1,13 +1,16 @@
 %news-landing {
 	#news-land {
-		padding: {
-			top: 0;
-			bottom: 0;
+		background-color: $white-smoke;
+		@extend %top-line-transition !optional;
+
+		.news-section-title {
+			font-weight: 100;
+			font-size: rem-calc(34);
 		}
 
 		ul.list-news-land {
 			overflow: hidden;
-			@include set-color-and-bgcolor($bgcolor: $white);
+			background-color: transparent;
 			margin: rem-calc(10 0 20);
 			padding: {
 				top: 0px;
@@ -20,19 +23,21 @@
 			}
 
 			li.item-news {
-				padding: rem-calc(0 10);
+				padding: rem-calc(0 14);
 
 				.news-item-land {
-					background-color: $gray-light;
-
+					background-color: $gray-lighter;
 					&:hover {
 						background-color: $white;
 					}
 
 					.news-item-title {
+						background-color: transparent;
 						overflow: hidden;
-						color: $primary-color;
-						height: rem-calc(55);
+						font-size: rem-calc(16);
+						height: rem-calc(75);
+						padding: rem-calc(6 8 0);
+						margin: 0;
 					}
 					.news-image-land {
 						background-color: transparent;
@@ -45,18 +50,24 @@
 					.news-description-land {
 						background-color: transparent;
 						margin: 0;
+						padding-bottom: 0;
 
-						> p {
-							overflow: hidden;
-							height: rem-calc(90);
-							margin-bottom: 0;
-						}
+						// > p {
+						// 	overflow: hidden;
+						// 	height: rem-calc(90);
+						// 	margin-bottom: 0;
+						// }
 					}
-					.news-bottom-land {
+					.bottom-item-list {
+						border: none;
 						background-color: transparent;
-						margin: 0;
-						border: 0;
-						padding-bottom: rem-calc(30);
+						margin: rem-calc(0 0 10 0);
+						padding-top: rem-calc(4);
+						.news-bottom-land {
+							border: 0;
+							padding: rem-calc(0 8);
+							font-size: rem-calc(12);
+						}
 					}
 				}
 			}
