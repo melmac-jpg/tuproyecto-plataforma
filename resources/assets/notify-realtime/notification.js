@@ -1,3 +1,4 @@
+// Notification main file app
 var mongoose = require('mongoose'),
 	Misc = require('../js/helpers/misc.js'),
 	cookieParser = require('cookie-parser'),
@@ -10,6 +11,7 @@ exports = module.exports = function (app, config) {
 
 	var db = mongoose.connection;
 
+	// Events handler to the connection DB
 	db.on('error', console.error.bind(console, 'connection error:'));
 	db.once('open', function() { console.log('Connected to Database'); });
 

@@ -13,7 +13,7 @@ var notification = require('../assets/notify-realtime/notification')(app, config
 // Import io notification
 require('./io')(server, config, notification.sessionStore);
 
-// server listening on port 3000
+// Server listening on port 3000
 server.listen(config.port, function () {
 	console.log( 'Servidor corriendo en http://localhost:'+ config.port );
 });

@@ -4,7 +4,7 @@ var sharedsession = require("express-socket.io-session"),
 
 module.exports = function (server, config, sessionStore) {
 
-	//
+	// Initialize io server
 	var io = require('socket.io')(server);
 
 	// socket authorization config

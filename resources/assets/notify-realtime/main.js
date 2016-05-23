@@ -1,69 +1,68 @@
-// include notiftication dependencies for client side
+// Include notiftication dependencies for client side
 var config = require('../config/config');
 require('html5-desktop-notifications/desktop-notify');
 
 // socket.io client
-var socket = require('socket.io-client').connect('http://localhost:'+ config.port +'/nsp-notify', { 'forceNew': true });
-// var socket = require('socket.io-client').connect('http://192.168.1.25:3000/nsp-notify', { 'forceNew': true });
+var ioNotify = require('socket.io-client').connect('http://localhost:'+ config.port +'/nsp-notify', { 'forceNew': true });
+// var ioNotify = require('socket.io-client').connect('http://192.168.1.25:3000/nsp-notify', { 'forceNew': true });
 
+// Initialize attributes
 var permissionLevel = notify.permissionLevel();
-
 var userid = window.Misc.getCookie('_user_id');
 
-// listen connect client
-socket.on('connect', function () {
-	socket.emit('checkuser', {id: userid});
+// Listen connect client
+ioNotify.on('connect', function () {
+	ioNotify.emit('checkuser', {id: userid});
 });
 
-// ---------------
+// ------------------
+// Send notifications
 
-// listen brotcasting predis
-socket.on("test-channel:App\\Events\\Friendship", function(message){
+// Listen predis brotcasting of laravel for notifications
+ioNotify.on("test-channel:App\\Events\\Notification", function(message){
     // increase the power everytime we load test route
 
     console.log( 'notificación enviada::', message );
 
-    sendNotification();
+    sendNotification(message);
 });
 
-socket.on('messages', function (result) {
+// Get notifications
+ioNotify.on("getNotifications", function (nots) {
 
-	console.log( 'send message::', result );
-
-	if(result)
-		sendNotification();
-
-	// render(data);
+	render(nots);
 });
 
+// Render html notification
 function render (data) {
 
 	console.log( data );
 }
 
-// listener for notification click event
-function sendNotification() {
+// Listener for notification click event
+function sendNotification(msgAttr) {
 
 	// check for notifications support
 	// you can omit the 'window' keyword
 	if( !notify.isSupported ){
 
-		window.alert( "Notifications are not supported for this Browser/OS version yet." );
+		// window.alert( "Notifications are not supported for this Browser/OS version yet." );
 		console.log("Notifications are not supported for this Browser/OS version yet.");
 
 		return false;
 	}
 
-	// throw notification
+	// To throw notification
 	if( permissionLevel == notify.PERMISSION_GRANTED ) {
 
-		notify.createNotification('Titulo de prueba', {
-			body: "Body",
-			icon: "alert.ico"
+		notify.createNotification(msgAttr.title, {
+			body: msgAttr.content,
+			icon: msgAttr.icon
 		});
 	}
 }
 
+// When load already DOM
 window.addEventListener('load', function() {
 
 	if( permissionLevel == notify.PERMISSION_DENIED || permissionLevel == notify.PERMISSION_DEFAULT ){
