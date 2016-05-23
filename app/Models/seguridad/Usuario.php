@@ -333,8 +333,10 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			if(!RegistroSesion::getConfirmEmail()) {
 				$user->codigo_estado = Estado::getState('active');
 			}
+
+			$username = TuProyecto::unwantedCharacters(Input::get('nombre_usuario'));
 			// Validate unique nickname
-			$usernickname= Usuario::validateNinckname(str_slug(str_limit(Input::get('nombre_usuario'), 16), ""));
+			$usernickname= Usuario::validateNinckname(str_slug(str_limit($username, 16), ""));
 			$user->nickname_usuario = $usernickname;
 			$user->save();
 			

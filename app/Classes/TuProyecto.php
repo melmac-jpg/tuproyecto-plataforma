@@ -118,6 +118,7 @@ class TuProyecto
 	    return $string;
 	}
 
+
 	/**
 	  * Cut string characters by words (...)
 	  * @param string $string
@@ -271,4 +272,20 @@ class TuProyecto
 			default: return;
 		}
 	}	
+	/**
+	  * Return name user string
+	  * @param string $string
+	  * @return string
+	  */
+	public static function unwantedCharacters($string)
+	{
+		$string = trim($string);
+		// Unwanted:  {UPPERCASE} ; / ? : @ & = + $ , . ! ~ * ' ( )
+	    $string = strtolower($string);
+	    // Strip accents
+		$string = strtr(utf8_decode($string), utf8_decode('àáâãäçèéêëìíîïñòóôõöùúûüýÿÀÁÂÃÄÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝ'), 'aaaaaceeeeiiiinooooouuuuyyAAAAACEEEEIIIINOOOOOUUUUY');
+	    // Strip any unwanted characters
+	    $string = preg_replace("/[^a-z0-9_\s-]/", "", $string);
+	    return $string;
+	}
 }
