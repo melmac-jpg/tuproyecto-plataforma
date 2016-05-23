@@ -310,8 +310,11 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			$user->fill($data);
 			$user->codigo_estado = Estado::getState('confirm');
 			if(Input::get('typeuser') == Usuario::typeUser('person')){
+				dd('entro person');
 				$user->tipo_usuario = Usuario::typeUser('person');
 			}elseif(Input::get('typeuser') == Usuario::typeUser('entity')){
+				dd('entro entity');
+
 				$user->tipo_usuario = Usuario::typeUser('entity');
 			}
 			// Valid requiere validation confirm email

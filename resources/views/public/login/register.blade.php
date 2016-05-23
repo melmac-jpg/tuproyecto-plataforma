@@ -58,7 +58,7 @@
 							@endif
 
 							<div class="content-register-inner">
-								@if($institution->registro_persona  && $institution->registro_entidad && $type == '')
+								@if($institution->registro_persona  && $institution->registro_entidad && empty($type))
 									<ul class="social-login mobile-block-grid-1 tablet-block-grid-2 list-register-social text-center">
 										<li>
 											<a href="{{ URL::route('register',['type'=>'person']) }}" class="button medium sky-blue expand btn-lowerc btn-shadow radius">

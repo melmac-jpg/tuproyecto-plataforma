@@ -89,7 +89,7 @@ class AuthController extends Controller {
 	public function register()
 	{
         $institution = Institucion::findOrFail(RegistroSesion::getInstitution());
-        $type = 'person';
+        $type = '';
         if(Input::has('type')){
         	$type = Input::get('type');
         }
