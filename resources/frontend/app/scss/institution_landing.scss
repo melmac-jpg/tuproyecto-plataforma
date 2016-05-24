@@ -310,22 +310,6 @@ a{
 			}
 		}
 
-		// .news-land{
-		// 	@include set-color-and-bgcolor($color-blog, $background-blog);
-		// 	.news-title{
-		// 		@include set-color-and-bgcolor($color-title-blog, $background-title-blog);
-		// 	}
-		// 	ul.list-news-land{
-		// 		li.item-news{
-		// 			.news-item-land{
-		// 				@if $background-blog {
-		// 					@include set-color-and-bgcolor(false, scale-color($background-blog, $lightness: -25% ));
-		// 				}
-		// 			}
-		// 		}
-		// 	}
-		// }
-
 		.register-wrap-land{
 			@include set-color-and-bgcolor($color-login-land, $background-login-land);
 
@@ -348,8 +332,79 @@ a{
 			}
 		}
 
+		/*
+		* News section
+		* -----------------
+		*/
+		.news-land{
+			.news-section-title {
+				color: $primary-color;
+			}
+
+			ul.list-news-land {
+				.news-item-land {
+					.news-title-anchor-land {
+						color: $steel;
+					}
+
+					&:hover {
+						.news-title-anchor-land {
+							color: $primary-color;
+						}
+					}
+				}
+			}
+		}
+
+		/*
+		* Events section
+		* -----------------
+		*/
+		.events-land{
+			.events-section-title {
+				color: $primary-color;
+			}
+
+			ul.list-events-land {
+				.events-item-land {
+					.events-title-anchor-land {
+						color: $steel;
+					}
+					.event-date-day {
+						&:after {
+							background-color: $iron;
+						}
+					}
+					&:hover {
+						.events-title-anchor-land {
+							color: $primary-color;
+						}
+						.event-date-day {
+							&:after {
+								background-color: $primary-color;
+							}
+						}
+					}
+				}
+			}
+		}
+
+
 		// slicks plugin
 		.slick-browse {
+			.slick-prev, .slick-next {
+				&:before {
+					color: $base;
+				}
+
+				&:hover {
+					&:before {
+					@include transition(all ease-out 300ms);
+					color: $primary-color;
+					}
+				}
+			}
+
 			.slick-dots {
 				> li {
 
@@ -378,7 +433,6 @@ a{
 	* footer Container
 	* -----------------
 	*/
-
 	#{$footer-land}{
 		.footer-sitemap-legal {
 			background-color: $background-sitemap-land;
