@@ -71,6 +71,12 @@ class TuProyecto
 			case 'complete':
 	    		$date_format = "%s, %s %d, %d";
 				return sprintf($date_format, substr(Lang::get("app.$day_week") ,0), substr(Lang::get("app.$month") ,0), date('d',$date), date('Y',$date));
+	    	case 'month':
+			    $date_format = "%s %s";
+				return sprintf($date_format, date('Y',$date), Lang::get("app.$month"));
+			case 'day':
+			    $date_format = "%s";
+				return sprintf($date_format, mb_substr(Lang::get("app.$day_week") ,0, 3));
 	    	default: return $date;
 	    }
   	}

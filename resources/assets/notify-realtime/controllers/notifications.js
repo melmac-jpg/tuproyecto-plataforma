@@ -1,42 +1,27 @@
 //File: controllers/notifications.js
 var mongoose = require('mongoose'),
-	Notification = mongoose.model('Notification');
+	Notification = mongoose.model('Notification'),
+	User = mongoose.model('User');
 
-// GET - Return all notifications ib the DB
-exports.fetchAll = function (req, res) {
-	Notification.find(function (err, notifications) {
+/**
+* Save new notification
+* @param notify Object
+* @param done Function
+*/
+exports.saveOne = function (notify, done) {
 
-		if(err) res.send(500, err.message);
+	// check out, whether the user that receives exist
+	User.findOne({cod: notify.receivedBy }, function (err, user) {
+		if(err) new Error(err.message);
 
-		res.status(200).jsonp(notifications);
+		if(!err && user) {
+			notify.receivedBy = user;
+		}else {
+			notify.receivedBy = parseInt(notify.receivedBy);
+		}
+
+		var notification = new Notification(notify);
+
+		notification.save(done);
 	});
-};
-
-// GET - Return a Notification with specified ID
-exports.fetchOne = function (req, res) {
-
-	Notification.findById(req.params.id, function (err, notification) {
-		if(err) return res.send(500, err.message);
-
-		res.status(200).jsonp(notification);
-	});
-};
-
-// POST - Insert a new notification in the DB
-exports.create = function (req, res) {
-
-	var notification = new Notification({
-		title: 'Notification nueva'
-	});
-
-	notification.save(function (err, notif) {
-		if(err) return res.send(500, err.message);
-
-		res.status(200).jsonp(notif);
-	});
-};
-
-// PUT - Update a register already exits
-exports.update = function (req, res) {
-
 };

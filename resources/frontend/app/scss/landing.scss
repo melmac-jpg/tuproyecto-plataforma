@@ -177,6 +177,10 @@
   @import "landing/layout/sections/ecopetrol/ecopetrol-timeline";
   @import "landing/layout/sections/ecopetrol/ecopetrol-support-organizers-companies";
 
+  // cecar
+  @import "landing/layout/sections/cecar/cecar-intro-section";
+  @import "landing/layout/sections/cecar/cecar-articles";
+  @import "landing/layout/sections/cecar/cecar-team";
 
 // states
 // -----------------------------
@@ -199,5 +203,8 @@
 	@import "landing/themes/rnai/rnai-main";
 
 	// premioecopetrol
-	@import "landing/themes/ecopetrol/ecopetrol";
+	@import "landing/themes/ecopetrol/ecopetrol-main";
+
+	// cecar
+	@import "landing/themes/cecar/cecar-main";
 

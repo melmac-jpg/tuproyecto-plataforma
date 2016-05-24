@@ -1,13 +1,17 @@
 %events-landing {
 	#events-land{
-		padding: {
-			top: 0;
-			bottom: 0;
+		background-color: $gray-lighter;
+		@extend %top-line-transition !optional;
+
+		.events-section-title {
+			font-weight: 100;
+			font-size: rem-calc(34);
 		}
 
-		ul.list-events-date {
-			@include set-color-and-bgcolor($bgcolor: $gray-cloud);
-			margin: rem-calc(0 0 20);
+		ul.list-events-land {
+			overflow: hidden;
+			background-color: transparent;
+			margin: rem-calc(10 0 20);
 			padding: {
 				top: 0px;
 				bottom: rem-calc(55);
@@ -16,43 +20,83 @@
 			// @include hide-last-items-blockgrid;
 
 			li.item-events {
-				padding: rem-calc(0 10);
+				padding: rem-calc(0 14);
 
 				.events-item-land {
-					background-color: $gray-light;
+					background-color: $white;
 
 					&:hover {
 						background-color: $white;
 					}
 
-					.event-item-title {
-				 		height: rem-calc(42);
-				 		font: {
-					 		family: $font-family-sanfrancisco;
-					 		size: rem-calc(15);
-					 		weight: 300;
-				 		}
-						text-transform: capitalize;
-				 	}
+					.events-title-land {
+						background-color: transparent;
+						overflow: hidden;
+						height: rem-calc(75);
+						padding: rem-calc(20 20 0);
+						margin: 0;
+
+						.events-title-anchor-land {
+							font: {
+								size: rem-calc(21);
+								weight: 100;
+							}
+						}
+					}
 
 				 	.event-date{
 						font: {
-							size: rem-calc(65);
-							weight: 700;
-						}
-						margin: {
-							bottom: rem-calc(5);
-						}
-						text-transform: uppercase;
-				 	}
-
-				 	.place-event {
-						color: $white;
-						font: {
-							size: rem-calc(12);
+							size: rem-calc(32);
 							weight: 300;
 						}
-						line-height: 1.3;
+						padding: rem-calc(20 20 0);
+
+						.event-date-year-month {
+							font: {
+								size: rem-calc(16);
+								weight: 200;
+							}
+							color: $base;
+						}
+
+						.event-date-day {
+							display: inline-block;
+							font: {
+								size: rem-calc(32);
+								weight: 200;
+							}
+							color: $base;
+							b {
+								color: $charcoal;
+							}
+							padding-bottom: rem-calc(10);
+							position: relative;
+							&:after {
+								content: "";
+						    display: inline-block;
+						    height: 1px;
+						    width: 72px;
+						    position: absolute;
+						    left: 0;
+						    bottom: 0;
+							}
+						}
+
+				 	}
+
+				 	.event-place {
+				 		height: rem-calc(88);
+				 		overflow: hidden;
+						padding: rem-calc(10 20 20);
+
+				 		.place {
+							color: $monsoon;
+							font: {
+								size: rem-calc(14);
+								weight: 100;
+							}
+							line-height: 1.4;
+						}
 				 	}
 				}
 			}

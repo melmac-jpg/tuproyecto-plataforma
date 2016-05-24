@@ -1,10 +1,17 @@
 //File: models/notification.js
-var mongoose = require('mongoose'),
-	Schema = mongoose.Schema;
+exports = module.exports = function (app, mongoose) {
 
+	var Schema = mongoose.Schema;
 
-var notificationSchema = new Schema({
-	title: String
-});
+	var notificationSchema = new Schema({
+		title: String,
+		content: String,
+		image: String,
+		receivedBy: {type: Schema.Types.Mixed},
+		deliveredBy: {type: Schema.Types.ObjectId, ref: 'User'},
+		read: { type: Boolean, 'default': false },
+		created: { type: Date, 'default': Date.now() }
+	});
 
-var notification = mongoose.model('Notification', notificationSchema);
+	var Notification = mongoose.model('Notification', notificationSchema);
+};

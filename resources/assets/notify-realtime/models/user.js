@@ -1,16 +1,45 @@
 //File: models/user.js
-var mongoose = require('mongoose'),
-	Schema = mongoose.Schema;
+exports = module.exports = function (app, mongoose) {
 
-var userSchema = new Schema({
-	name: String,
-	code: { type: Number, unique: true, required: true },
-	nickname: { type: String, unique: true, required: true },
-	avatar: String
-});
+	var Schema = mongoose.Schema;
 
-userSchema.statics.createOne = function (profile, done) {
-	// this.findOne();
-}
+	var userSchema = new Schema({
+		cod: { type: Number, unique: true, required: true },
+		name: String,
+		nickname: { type: String, unique: true, required: true },
+		avatar: String
+	});
 
-var User = mongoose.model('User', userSchema);
+	//
+	// Methods
+	//
+
+	/**
+	* Create or update user in DB
+	* @param attrs Object
+	* @param done Function
+	* @return void
+	*/
+	userSchema.statics.saveOne = function (attrs, done) {
+
+		this.findOne({ cod: attrs.cod }, function (err, user) {
+
+			if(err) return done(err);
+
+			if(user) {
+				user.name = attrs.name;
+				user.nickname = attrs.nickname;
+				user.avatar = attrs.avatar;
+
+				user.save(done);
+
+				return;
+			}
+
+			user = new User(attrs);
+			user.save(done);
+		});
+	}
+
+	var User = mongoose.model('User', userSchema);
+};
