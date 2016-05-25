@@ -1,5 +1,7 @@
 <?php
 
+use App\RegistroSesion;
+
 class TuProyecto
 {
 	public static function timeAgo($date = null, $time = null)
@@ -269,15 +271,43 @@ class TuProyecto
 		}
 	}
 
+	/**
+	  * Algolia function
+  	  * Return route hit
+	  * @param string $hit
+	  * @return string $route
+	  */
 	public static function getRouteSearch($hit) 
 	{ 
 		switch ($hit['type']) {
-			case 'article': return URL::route('blog.categoria.articulo', ['article' => $hit['url'], 'category' => $hit['url_category']], true);
+			case 'article': return URL::route('blog.categoria.articulo', ['article' => $hit['url'], 'category' => self::category($hit['_categories'])], true);
 			case 'forum': return URL::route('foro.categoria.tema', ['theme' => $hit['url'], 'category' => $hit['url_category']], true);
 			case 'course': return URL::route('aprende.categoria.curso', ['course' => $hit['url'], 'category' => $hit['url_category'], 'type' => 'cursos'], true);
 			default: return;
 		}
-	}	
+	}
+
+	/**
+	  * Algolia function
+  	  * Return category hit institution
+	  * @param string $categories
+	  * @return string $category institution
+	  */
+    public static function category($hit_categories)
+    {
+        if(isset($hit_categories) && !empty($hit_categories)){
+            $categories = explode(';', $hit_categories);
+            foreach ($categories as $category) {
+                $category = explode(',', $category);
+                $institution = current($category);
+                if(isset($institution) && $institution == RegistroSesion::getInstitution()) {
+                    return end($category);
+                    break;
+                }               
+            }
+        }
+    }
+
 	/**
 	  * Return name user string
 	  * @param string $string
