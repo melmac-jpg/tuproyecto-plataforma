@@ -455,9 +455,10 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$data['_subject'] = Lang::get('app.confirm.mail.subject', ['user' => $user->nombre_usuario]);
 		$data['_to'] = $user->correo_electronico;
 		$data['_to_name'] = $user->nombre_usuario;
-		$data['_url_action'] = URL::route('usuario.confirmacion',['m' => $user->correo_electronico, 'i' => $userInstitution->codigo_usuario_institucion], false);
+		$data['_url_action'] = URL::route('usuario.confirmacion',['email' => $user->correo_electronico], false);
 
 		$data['body'] = Lang::get('app.confirm.mail.body');
+
 		SendEmail::notification($data);
    	}
 
