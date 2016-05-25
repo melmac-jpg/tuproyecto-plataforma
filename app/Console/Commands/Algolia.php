@@ -41,18 +41,29 @@ class Algolia extends Command
         $this->indexBlog();
         $this->indexForum();
         $this->indexCourse();
+
+        $this->info('Articles, courses and forums were successfully synchronized!');
     }
     public function indexBlog()
     {
         // Sync content blog
         $query = Contenido::query();
-        $query->select('sync_algolia', DB::raw('contenido.codigo_contenido as id'), DB::raw('contenido.nombre_contenido as title'), DB::raw('contenido.imagen_contenido as image'), DB::raw('contenido.resumen_contenido as description'), DB::raw('contenido.url_contenido as url'), DB::raw('tipo_contenido.url_tipo_contenido as url_category'), DB::raw('contenido.contador_like as likes'), DB::raw('contenido.contador_comentario as comments'), 
+        $query->select('sync_algolia', DB::raw('contenido.codigo_contenido as id'), DB::raw('contenido.nombre_contenido as title'), DB::raw('contenido.imagen_contenido as image'), DB::raw('contenido.resumen_contenido as description'), DB::raw('contenido.url_contenido as url'), DB::raw('contenido.contador_like as likes'), DB::raw('contenido.contador_comentario as comments'), 
+            
             DB::raw("(SELECT string_agg(ci.codigo_institucion::text, ',') FROM core.contenido_institucion as ci 
             WHERE ci.codigo_contenido = contenido.codigo_contenido AND ci.codigo_estado = ".Estado::getState('active').") as instituciones"),
+            
             DB::raw("(SELECT string_agg(trim(t.texto_tag), ',') FROM core.tag_contenido as tc join core.tag as t ON tc.codigo_tag = t.codigo_tag
-                WHERE tc.codigo_contenido = contenido.codigo_contenido) as tags")
+                WHERE tc.codigo_contenido = contenido.codigo_contenido) as tags"),
+
+            DB::raw("(SELECT string_agg(cic.codigo_institucion || ',' || url_tipo_contenido, ';')
+                FROM core.contenido_institucion as cic
+                JOIN param.tipo_contenido_insti ON cic.codigo_tipo_cont_institucion = tipo_contenido_insti.codigo_tipo_cont_institucion 
+                JOIN core.tipo_contenido ON tipo_contenido_insti.codigo_tipo_contenido = tipo_contenido.codigo_tipo_contenido 
+                WHERE
+                cic.codigo_contenido = contenido.codigo_contenido AND cic.codigo_estado = ".Estado::getState('active').") as categorias"
+            )
         );
-        $query->join('core.tipo_contenido', 'contenido.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
         $query->whereNotIn('contenido.imagen_contenido', [
             'https://lh6.googleusercontent.com/-NtJLiTZeioY/Uk8mE2BraXI/AAAAAAAABlc/0J7qX7azPUo/w370-h206-c/sinimagenproducto.png'
         ]);
@@ -131,6 +142,7 @@ class Algolia extends Command
                             'participants' => $post->participants ?: 0,
                             'lang' => $lang,
                             '_institutions' => ($post->instituciones ? array_map('intval', explode(',', $post->instituciones)) : []),
+                            '_categories' => $post->categorias ? $post->categorias : '',
                             '_tags' => ($post->tags ? explode(',', $post->tags) : [])
                         ]);
                     break;
