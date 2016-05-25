@@ -210,6 +210,7 @@ class UsuarioController extends Controller {
 						// Prepare response
 						$response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));
 						$response->success = true;
+						$response->redirect = url(RegistroSesion::getInstitutionHome());
 
 						if(Input::has('checkaccount') && Input::get('checkaccount')) {
 							$userInstitution->codigo_estado = Estado::getState('active');
@@ -314,7 +315,7 @@ class UsuarioController extends Controller {
 	 */
 	public function confirmAccount()
 	{
-		$user = Usuario::getUserMail(Input::get('m'));
+		$user = Usuario::getUserMail(Input::get('email'));
 		if(!$user instanceof Usuario) {
 			App::abort(404);
 		}
@@ -332,11 +333,11 @@ class UsuarioController extends Controller {
 				// Login user
 				Auth::loginUsingId($user->codigo_usuario);
 			}
-			return Redirect::route(RegistroSesion::getInstitutionHome());
+			return redirect()->intended(RegistroSesion::getInstitutionHome());
 		}catch(\Exception $e){
 			DB::rollback();
 			Log::error($e->getMessage());
-			return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+			abort(500);
 		}
 	}
 
