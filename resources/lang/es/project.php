@@ -7,8 +7,8 @@ return array(
     'error.title' => 'Ya existe un emprendimiento con este titulo asociado, <a href=":url">Ver</a>.',
     
     //send mail Entrepreneurship
-    'mail.create.subject' => 'Haz creado un emprendimiento',
-    'mail.create.body' => '¡Felicitaciones! Haz creado tu emprendimiento.
+    'mail.create.subject' => 'Has creado un emprendimiento',
+    'mail.create.body' => '¡Felicitaciones! Has creado tu emprendimiento.
         <br/><br/>
         Recuerda que la información siempre estará disponible y podrás editarla en “Tu Cuenta”,
         haciendo click en la pestaña “Emprendimientos”.
@@ -21,9 +21,9 @@ return array(
         <a href=":url_call">Programas</a>. ',
 
     //send mail Idea
-    'mail.create.idea.subject' => 'Haz creado una idea',
+    'mail.create.idea.subject' => 'Has creado una idea',
     'mail.create.idea.body' => '
-        ¡Felicitaciones! Haz creado tu idea en la red.
+        ¡Felicitaciones! Has creado tu idea en la red.
         <br/><br/>
         Recuerda que la información siempre estará disponible y podrás editarla en “Tu Cuenta”,
         haciendo click en la pestaña “Emprendimientos”.
@@ -35,8 +35,8 @@ return array(
         Si con esta idea quieres participar en algún programa, visita la sección <a href=":url_call">Programas</a>.',
     
     //send mail Group   
-    'mail.create.group.subject' => 'Haz creado un grupo',
-    'mail.create.group.body' => '¡Felicitaciones! Haz creado un grupo.
+    'mail.create.group.subject' => 'Has creado un grupo',
+    'mail.create.group.body' => '¡Felicitaciones! Has creado un grupo.
         <br/><br/>
         Recuerda que la información siempre estará disponible y podrás editarla en “Tu Cuenta”,
         haciendo click en la pestaña “Emprendimientos”.
@@ -46,9 +46,9 @@ return array(
         Puedes compartir tu grupo en el muro de la comunidad y en otras redes. ',
 
     //send mail Company       
-    'mail.create.company.subject' => 'Haz creado una emprensa',
+    'mail.create.company.subject' => 'Has creado una emprensa',
     'mail.create.company.body' => '
-        ¡Felicitaciones! Haz creado tu empresa en la red. 
+        ¡Felicitaciones! Has creado tu empresa en la red. 
         <br/><br/>
         Recuerda que la información siempre estará disponible y podrás editarla en “Tu Cuenta”, haciendo click en la pestaña “Emprendimientos”.
         <br/><br/>
@@ -67,7 +67,7 @@ return array(
 
     'mail.group.project.subject' => 'te han invitado a ser parte del emprendimiento :entity',
     'mail.group.project.body' => 'Te han invitado a ser  parte del equipo del emprendimiento.',
-    'mail.group.project.confirm' => 'Haz clic en el siguiente enlace para confirmar.',
+    'mail.group.project.confirm' => 'Has clic en el siguiente enlace para confirmar.',
     
     'group.success' => 'Se ha enviado la invitación a :user (:mail) para ser parte de tu emprendimiento. Será oficialmente miembro de tu emprendimiento cuando acepte tu invitación.',
 

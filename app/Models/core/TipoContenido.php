@@ -42,6 +42,12 @@ class TipoContenido extends Model {
 
         return Cache::rememberForever('_blog_content_type', function() {
             $query = TipoContenido::query();
+            $query->join('param.tipo_contenido_insti', function($join) {
+                $join->on('tipo_contenido.codigo_tipo_contenido', '=', 'tipo_contenido_insti.codigo_tipo_contenido')
+                    ->where('tipo_contenido_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
+                    ->where('tipo_contenido_insti.codigo_estado', '=', Estado::getState('active'));
+            });
+            
             $query->orderby('nombre_tipo_contenido', 'asc');
             return $query->get();      
         });

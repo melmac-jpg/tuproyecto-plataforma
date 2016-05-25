@@ -295,6 +295,25 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		return $this->correo_electronico;
 	}
 
+	/**
+	* User data validate from nickname.
+	*/
+	public static function validateNinckname($nickname, $contador = 0)
+	{
+		$newnickname = $contador > 0 ? (strlen($nickname) >= 16) ? sprintf("%s%d",substr($nickname,0,-strlen($contador)),$contador) : sprintf("%s%d",$nickname, $contador) : $nickname;
+
+		$query = Usuario::query();
+		$query->select('usuario.*');
+		$query->whereRaw("trim(lower(nickname_usuario)) ilike trim(lower('$newnickname'))");
+		$user = $query->first();
+		
+		$contador ++;
+		if($user instanceof Usuario){
+			$newnickname = Usuario::validateNinckname($nickname, $contador);
+		}
+		return $newnickname;	
+	}
+
 	public static function store($data)
 	{
 		DB::beginTransaction();
@@ -314,7 +333,11 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			if(!RegistroSesion::getConfirmEmail()) {
 				$user->codigo_estado = Estado::getState('active');
 			}
-			$user->nickname_usuario = strtolower(substr(uniqid(), 0, 15));
+
+			$username = TuProyecto::unwantedCharacters(Input::get('nombre_usuario'));
+			// Validate unique nickname
+			$usernickname= Usuario::validateNinckname(str_slug(str_limit($username, 16), ""));
+			$user->nickname_usuario = $usernickname;
 			$user->save();
 			
 			$person = new Persona;
