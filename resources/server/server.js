@@ -15,5 +15,5 @@ require('./io')(server, config, notification.sessionStore);
 
 // Server listening on port 3000
 server.listen(config.port, function () {
-	console.log( 'Servidor corriendo en http://localhost:'+ config.port );
+	console.log( 'Servidor corriendo en '+ config.host +':'+ config.port );
 });

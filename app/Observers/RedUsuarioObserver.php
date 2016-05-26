@@ -14,7 +14,7 @@ class RedUsuarioObserver
 			event(new Notification([
 				'title' => 'Solicitud de amistad',
 				'content' => 'Pedro Camargo te invito a ser su amigo.',
-				'receivedBy' => '403'
+				'receivedBy' => '180'
 			]));
 
 			// event(new Notification([

@@ -73,7 +73,7 @@
 
 	@include dropdown-container (
 		$content: list,
-		$triangle: false
+		$triangle: true
 	);
 
 	&.drop-#{$opposite-direction} {
