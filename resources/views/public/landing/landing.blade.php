@@ -190,7 +190,7 @@
 						@include('public.landing.partners')
 					@elseif ($module->name == 'blog')
 						@include('public.landing.news')
-					@elseif ($module->name == 'calendario')
+					@elseif ($module->name == 'eventos')
 						@include('public.landing.events')
 					@elseif ($module->bloque_texto_modulo == true)
 						{!! (isset($parameters["text_{$module->name}"]) ? $parameters["text_{$module->name}"] : '') !!}
@@ -198,7 +198,7 @@
 				@endforeach
 			@endif
 
-			{{-- @include('public.landing.institutions.ecopetrol') --}}
+			{{-- @include('public.landing.institutions.cecar') --}}
 
 		</div>
 

@@ -175,15 +175,15 @@ var app = app || {};
                     // pauseOnDotsHover: true
                 },
                 '.slick-news': {
-                    dots: true,
+                    dots: false,
                     slidesToShow: 4,
                     slidesToScroll: 1,
-                    centerMode: true,
+                    centerMode: false,
                     infinite: true,
                     speed: 350,
                     cssEase: 'ease',
                     arrows: true,
-                    centerPadding: '150px',
+                    centerPadding: '0px',
                     adaptiveHeight: true,
                     verticalSwiping: false,
                     prevArrow: '<button type="button" class="slick-prev">Previous</button>',

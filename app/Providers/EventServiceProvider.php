@@ -38,6 +38,6 @@ class EventServiceProvider extends ServiceProvider
 	{
 		parent::boot($events);
 
-		RedUsuario::observe(new RedUsuarioObserver);
+		// RedUsuario::observe(new RedUsuarioObserver);
 	}
 }

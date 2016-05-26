@@ -170,7 +170,7 @@ app || (app = {});
                     return function () {
                         if(re.success != undefined) {
                             if( re.success ){
-                                window.location = window.Misc.urlFull( Route.route('muro.index') );
+                                window.Misc.redirect(re.redirect);
                             }else{
                                 window.Misc.showAlertBox( conf );
                             }

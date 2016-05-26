@@ -24,7 +24,8 @@ class Requirements
     protected $except = [
         'logout',
         'step/*',
-        'encuesta/*'
+        'encuesta/*',
+        'usuario/confirmacion/correo'
     ];
 
     /**

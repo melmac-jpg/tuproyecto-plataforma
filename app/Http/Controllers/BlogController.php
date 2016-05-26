@@ -113,17 +113,12 @@ class BlogController extends Controller {
 	*/
 	public function showUrl($category, $article)
 	{
-		$category = TipoContenido::getTypeContent($category);
-		if(!$category instanceof TipoContenido) {
-            App::abort(404);
-		}
-
 		$article = Contenido::getArticle($article);
 		if(!$article instanceof Contenido || $article->codigo_estado != Estado::getState('active')) {
             App::abort(404);
 		}
-		
-		if($article->codigo_tipo_contenido != $category->codigo_tipo_contenido) {
+
+		if($article->url_tipo_contenido != $category) {
             App::abort(404);
 		}
 
@@ -131,8 +126,8 @@ class BlogController extends Controller {
 			return Response::json(Contenido::buildArticle($article));
 		}
 		$data = [];	
-		$data['category'] = $category;
 		$data['article'] = $article;
+
 		return View::make('public/blog/main', $data);
 	}
 

@@ -75,4 +75,83 @@ $ npm start
 ```sh
 $ redis-server (--port 3001)
 ```
-
+### Branch
+Lista las ramas disponibles
+```sh
+$ git branch
+* master
+```
+Crea una nueva rama
+```sh
+$ git branch feature
+$ git branch
+* master
+  feature
+```
+Cambiar de rama
+```sh
+$ git checkout feature
+Switched to branch 'feature'
+```
+Crea y cambia inmediatamente a una rama
+```sh
+$ git checkout -b feature
+```
+Elimina una rama local
+```sh
+$ git branch -d feature
+```
+Elimina una rama remota
+```sh
+$ git push origin --delete feature
+```
+La opción -D elimina la rama sin importar el estatus en que se encuentre el merge, así que utilizalo con cuidado.
+```sh
+$ git branch -D feature
+```
+Renombrar la rama
+```sh
+$ git branch -m feature - feature-newregister
+```
+Lista las funciones
+```sh
+$ git branch -h
+```
+Estado actual del repositorio
+```sh
+$ git log --oneline --decorate --all --graph
+```
+### Truco git alias
+```sh
+$ git config  --global alias.lodag 'log --oneline --decorate --all --graph'
+$ git lodag
+```
+### Commits branch
+Nos cambiamos ala rama nueva
+```sh
+$ git checkout feature
+$ git add .
+$ git commit -m'primer commit branch feature'
+$ git lodag
+(Head->feature)'primer commit branch feature'  apunta al commit de la nueva rama
+```
+### Fusionar ramas con merge
+```sh
+$ git checkout master
+$ git merge feature
+/*update
+fast-forward*/ Este avance rapido ocurre cuando una rama que tiene modificaciones se fusiona con una rama que no las tiene.
+Cuando lo hace en ramas que tienes cambios lo hara con la estrategia recursiva
+```
+### Subir y bajar una rama local a un repositorio git remoto
+```sh
+Subir la rama local a la remota
+$ git checkout master
+$ git add --all
+$ git commit -m'new branch'
+$ git push -u origin feature
+Bajar la rama remota a local
+$ git fetch origin feature
+Bajar cambios
+$ git pull origin feature
+```

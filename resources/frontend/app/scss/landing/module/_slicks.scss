@@ -9,10 +9,17 @@
 
 	.slick-prev, .slick-next {
 		font-size: rem-calc(32);
-
 		&:before{
-			color: $aluminum;
+			color: $iron;
 		}
+	}
+
+	.slick-prev {
+		right: rem-calc(36);
+	}
+
+	.slick-next {
+		right: rem-calc(4);
 	}
 
 	.slick-dots {
