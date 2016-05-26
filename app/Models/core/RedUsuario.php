@@ -4,6 +4,8 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
+use App\Events\Notification;
+
 use App\Models;
 
 use TuProyecto, DB, Input, Auth, Lang, URL, SendEmail, Log;
@@ -181,6 +183,24 @@ class RedUsuario extends Model {
     	$data['_to_name'] = $user->nombre_usuario;
 
 	   	SendEmail::notification($data);
+
+	   	// try{
+	   		// Broadcasting event
+			event(new Notification([
+				'title' => 'Solicitud de amistad',
+				'content' => 'Pedro Camargo te invito a ser su amigo.',
+				'receivedBy' => $user->codigo_usuario
+			]));
+
+		// 	// event(new Notification([
+		// 	// 	'title' => 'Publicacion muro',
+		// 	// 	'content' => 'Soporte técnico publico en tu muro.',
+		// 	// 	'receivedBy' => '1'
+		// 	// ]));
+		// }catch(\Exception $e){
+		// 	Log::error( sprintf('%s %s Event: %s', 'Redis server', $e->getMessage(), 'Notification') );
+		// }
+
    	}
 
    	public static function confirmFriendship($seg_usuario, $codigo_usuario)
