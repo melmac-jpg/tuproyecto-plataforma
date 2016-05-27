@@ -2,7 +2,6 @@
 	#cecar-intro-section {
 		background-color: $gray-rain;
 		position: relative;
-		@extend %top-line-transition !optional;
 
 		.intro-boxes {
 			background-color: $gray-rain;
