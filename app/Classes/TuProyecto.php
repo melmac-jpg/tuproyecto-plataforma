@@ -1,5 +1,7 @@
 <?php
 
+use App\RegistroSesion;
+
 class TuProyecto
 {
 	public static function timeAgo($date = null, $time = null)
@@ -71,6 +73,12 @@ class TuProyecto
 			case 'complete':
 	    		$date_format = "%s, %s %d, %d";
 				return sprintf($date_format, substr(Lang::get("app.$day_week") ,0), substr(Lang::get("app.$month") ,0), date('d',$date), date('Y',$date));
+	    	case 'month':
+			    $date_format = "%s %s";
+				return sprintf($date_format, date('Y',$date), Lang::get("app.$month"));
+			case 'day':
+			    $date_format = "%s";
+				return sprintf($date_format, mb_substr(Lang::get("app.$day_week") ,0, 3));
 	    	default: return $date;
 	    }
   	}
@@ -117,6 +125,7 @@ class TuProyecto
 	    $string = preg_replace("/[\s_]/", "-", $string);
 	    return $string;
 	}
+
 
 	/**
 	  * Cut string characters by words (...)
@@ -262,13 +271,57 @@ class TuProyecto
 		}
 	}
 
+	/**
+	  * Algolia function
+  	  * Return route hit
+	  * @param string $hit
+	  * @return string $route
+	  */
 	public static function getRouteSearch($hit) 
 	{ 
 		switch ($hit['type']) {
-			case 'article': return URL::route('blog.categoria.articulo', ['article' => $hit['url'], 'category' => $hit['url_category']], true);
+			case 'article': return URL::route('blog.categoria.articulo', ['article' => $hit['url'], 'category' => self::category($hit['_categories'])], true);
 			case 'forum': return URL::route('foro.categoria.tema', ['theme' => $hit['url'], 'category' => $hit['url_category']], true);
 			case 'course': return URL::route('aprende.categoria.curso', ['course' => $hit['url'], 'category' => $hit['url_category'], 'type' => 'cursos'], true);
 			default: return;
 		}
-	}	
+	}
+
+	/**
+	  * Algolia function
+  	  * Return category hit institution
+	  * @param string $categories
+	  * @return string $category institution
+	  */
+    public static function category($hit_categories)
+    {
+        if(isset($hit_categories) && !empty($hit_categories)){
+            $categories = explode(';', $hit_categories);
+            foreach ($categories as $category) {
+                $category = explode(',', $category);
+                $institution = current($category);
+                if(isset($institution) && $institution == RegistroSesion::getInstitution()) {
+                    return end($category);
+                    break;
+                }               
+            }
+        }
+    }
+
+	/**
+	  * Return name user string
+	  * @param string $string
+	  * @return string
+	  */
+	public static function unwantedCharacters($string)
+	{
+		$string = trim($string);
+		// Unwanted:  {UPPERCASE} ; / ? : @ & = + $ , . ! ~ * ' ( )
+	    $string = strtolower($string);
+	    // Strip accents
+		$string = strtr(utf8_decode($string), utf8_decode('àáâãäçèéêëìíîïñòóôõöùúûüýÿÀÁÂÃÄÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝ'), 'aaaaaceeeeiiiinooooouuuuyyAAAAACEEEEIIIINOOOOOUUUUY');
+	    // Strip any unwanted characters
+	    $string = preg_replace("/[^a-z0-9_\s-]/", "", $string);
+	    return $string;
+	}
 }

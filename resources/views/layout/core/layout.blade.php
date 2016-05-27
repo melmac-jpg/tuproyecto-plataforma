@@ -37,9 +37,9 @@
 		@if (Auth::check() && Auth::user()->tipo_usuario == App\Usuario::typeUser('person') && App\RegistroSesion::institution()->botones_creacion)
 			<div class="full-width content-btn-create">
 				<div class="drop-plus-create">
-					<a data-dropdown="drop-opt-create" data-options="is_hover:false" aria-controls="drop-opt-create" aria-expanded="false" class="btn-plus-create md-animated-icon md-plus__icon bubbleback md-circle circle-shadow inst-bgcolor right" tabindex="-1">
+					{{-- <a data-dropdown="drop-opt-create" data-options="is_hover:false" aria-controls="drop-opt-create" aria-expanded="false" class="btn-plus-create md-animated-icon md-plus__icon bubbleback md-circle circle-shadow inst-bgcolor right" tabindex="-1">
 						<span class="md-plus__layer"></span>
-					</a>
+					</a> --}}
 					<ul id="drop-opt-create" class="drop-opt-create" data-dropdown-content aria-hidden="true">
 						<!--<li>
 							<a href="#" class="create-project" data-reveal-id="modal-create-idea">
@@ -75,6 +75,20 @@
 				</div>
 			</div>
 		@endif
+		<div class="">
+			{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); /*--}}
+			@foreach ($parents as $parent)
+				<li class="has-dropdown">
+					<a href="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($parent->ruta_menu_institucion ? url($parent->ruta_menu_institucion) : '#') : $parent->ruta_menu_institucion }}" target="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $parent->seccion_menu_institucion }}">{{ $parent->nombre_item_menu }}</a>
+					<ul class="dropdown right">
+						{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); /*--}}
+						@foreach ($children as $son)
+							<li><a href="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '#') : $son->ruta_menu_institucion }}" target="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $son->seccion_menu_institucion }}">{{ $son->nombre_item_menu }}</a></li>
+						@endforeach
+					</ul>
+				</li>
+			@endforeach
+		</div>
 	</header>
 
 	<div id="wrapper-main-all" class="off-canvas-wrap" data-offcanvas>
@@ -131,7 +145,7 @@
 	{{-- {{ HTML::script('js/vendor/chosen.jquery.js') }} --}}
 	{!! HTML::script('js/app.min.js') !!}
 	{{-- Realtime script --}}
-	{!! HTML::script('js/realtime.app.js') !!}
+	{{-- {!! HTML::script('js/realtime.app.js') !!} --}}
 
 	{{-- Facebook SDK --}}
 	@include('public.initfacebook')

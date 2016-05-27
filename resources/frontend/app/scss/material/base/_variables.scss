@@ -79,6 +79,11 @@ $deep-blue: #0E1332 !default;
 $gray-base: #727272 !default;
 $gray-light: scale_color($gray-base, $lightness: 30%) !default;
 $gray-dark: scale_color($gray-base, $lightness: -30%) !default;
+$gray-lighter: #FBFBFB !default;
+$gray-light-alt: #F7F7F7 !default;
+$gray-cloud: #F2F2F2 !default;
+$gray-rain: #EDEDED !default;
+$gray-concrete: #E5E5E5 !default;
 
 // alternative colors
 // ------------------

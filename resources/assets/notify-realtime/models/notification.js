@@ -7,9 +7,11 @@ exports = module.exports = function (app, mongoose) {
 		title: String,
 		content: String,
 		image: String,
-		receivedBy: {type: Schema.Types.Mixed},
+		receivedBy: [{type: Schema.Types.ObjectId, ref: 'User'}],
 		deliveredBy: {type: Schema.Types.ObjectId, ref: 'User'},
-		read: { type: Boolean, 'default': false },
+		// read: { type: Boolean, 'default': false },
+		readBy: [{type: Schema.Types.ObjectId, ref: 'User'}],
+		isGlobal: { type: Boolean, 'default': false },
 		created: { type: Date, 'default': Date.now() }
 	});
 

@@ -11,9 +11,9 @@
 		<div class="content-filters-sidemenu scroll-general-v">
 			<ul class="side-nav-slide">
 				<li class="divider"></li>
-				@foreach (App\TipoContenido::getTypes() as $category)
-					<li class="<%- category == '{{ $category->url_tipo_contenido }}' ? 'active' : '' %>">
-						<a href="<%= Route.route( 'blog.categoria', {'category': '{{ $category->url_tipo_contenido }}' }) %>">{{{ $category->nombre_tipo_contenido }}}</a>
+				@foreach (App\TipoContenido::getTypes() as $item)
+					<li class="<%- category == '{{ $item->url_tipo_contenido }}' ? 'active' : '' %>">
+						<a href="<%= Route.route( 'blog.categoria', {'category': '{{ $item->url_tipo_contenido }}' }) %>">{{{ $item->nombre_tipo_contenido }}}</a>
 					</li>
 				@endforeach
 			</ul>

@@ -1069,4 +1069,16 @@
 	        </dialog>
 	    </div>
 	</script>
+
+	{{-- Templates for notification --}}
+	<script type="text/template" id="count-notify-tpl">
+		<span class="quantity-value"><%- count %></span>
+	</script>
+	<script type="text/template" id="notifications-tpl">
+		<% _.each(notifications, function (notify) { %>
+			<div class="">
+				<%- notify.content %>
+			</div>
+		<% }); %>
+	</script>
 @endif

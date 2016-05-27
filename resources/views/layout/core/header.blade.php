@@ -31,23 +31,43 @@
 				<li class="right-nav-top-bar">
 					{{-- Right Nav Section --}}
 					<ul class="right right-top-menu inline-list-grid">
-						{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); /*--}}
-						@foreach ($parents as $parent)
-							<li class="has-dropdown">
-								<a href="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($parent->ruta_menu_institucion ? url($parent->ruta_menu_institucion) : '#') : $parent->ruta_menu_institucion }}" target="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $parent->seccion_menu_institucion }}">{{ $parent->nombre_item_menu }}</a>
-								<ul class="dropdown right">
-									{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); /*--}}
-									@foreach ($children as $son)
-										<li><a href="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '#') : $son->ruta_menu_institucion }}" target="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $son->seccion_menu_institucion }}">{{ $son->nombre_item_menu }}</a></li>
-									@endforeach
-								</ul>
-							</li>
-						@endforeach
+						<li class="has-dropdown">
+							<a href="#"><i class="mdi mdi-message mdi-30 vcenter gray-light"></i></a>
+							<ul class="dropdown right">
+								<li>
+									<div>
+										{{-- render notifications --}}
+									</div>
+								</li>
+							</ul>
+						</li>
+						<li class="has-dropdown">
+							<a href="#"><i class="mdi mdi-account-plus mdi-30 vcenter gray-light"></i></a>
+							<ul class="dropdown right">
+								<li>
+									<div>
+										{{-- render notifications --}}
+									</div>
+								</li>
+							</ul>
+						</li>
+						<li class="has-dropdown">
+							<a href="#"><i class="mdi mdi-bell mdi-30 vcenter gray-light"></i></a>
+							<ul class="dropdown right">
+								<li>
+									<div>
+										{{-- render notifications --}}
+									</div>
+								</li>
+							</ul>
+						</li>
 
 						@if (Auth::check())
 					    	<li class="has-dropdown">
-					    		<a class="avatar" data-options="align:right;is_hover:true;hover_timeout:0" data-dropdown="user-opt-menu">
-					    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
+					    		<a class="avatar" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="user-opt-menu">
+					    			<span class="notify-quantity">
+					    				{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
+					    			</span>
 								</a>
 								<ul id="user-opt-menu" class="notification-layer-dropdown tiny text-right" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 									<li>
@@ -87,6 +107,11 @@
 								</ul>
 					    	</li>
 				    	@endif
+				    	<li>
+				    		<a class="">
+				    			<i class="mdi mdi-menu mdi-36 gray-light vcenter"></i>
+							</a>
+				    	</li>
 					</ul>
 				</li>
 			</ul>

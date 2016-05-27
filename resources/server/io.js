@@ -22,5 +22,5 @@ module.exports = function (server, config, sessionStore) {
 	});
 
 	// Import notification io controller
-	require('../assets/notify-realtime/controllers/io')(io, process, sessionStore);
+	require('../assets/notify-realtime/controllers/io')(server, io, sessionStore);
 };

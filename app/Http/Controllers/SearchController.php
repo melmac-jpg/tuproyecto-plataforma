@@ -32,7 +32,7 @@ class SearchController extends Controller
             'numericFilters' => [ '_institutions='.RegistroSesion::getInstitution() ],
             'facetFilters' => [ $request->has('type') ? "type:$request->type" : '' ]
         ]);
-
+        
 		return view('public.search.main', [ 'answer' => $answer ]);
 	}
 

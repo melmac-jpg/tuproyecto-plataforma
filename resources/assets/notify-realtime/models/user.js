@@ -6,7 +6,7 @@ exports = module.exports = function (app, mongoose) {
 	var userSchema = new Schema({
 		cod: { type: Number, unique: true, required: true },
 		name: String,
-		nickname: { type: String, unique: true, required: true },
+		nickname: { type: String, unique: true },
 		avatar: String
 	});
 

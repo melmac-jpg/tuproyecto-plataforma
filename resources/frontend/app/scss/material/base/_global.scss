@@ -1052,3 +1052,19 @@ ul.format-countdown {
 		}
 	}
 }
+
+.notify-quantity {
+	position: relative;
+	line-height: normal;
+
+	.quantity-value {
+		position: absolute;
+		top: 0px;
+		right: -3px;
+		background-color: red;
+		color: $white;
+		line-height: 1;
+		padding: rem-calc(4);
+		@include border-radius(50%);
+	}
+}

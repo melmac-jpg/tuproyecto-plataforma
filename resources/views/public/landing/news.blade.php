@@ -23,12 +23,11 @@
 								</div>
 								<div class="content-item-list news-description-land">
 									<h5 class="news-item-title ellipsis">
-										<a class="news-title-anchor-land" href="">{{{ $article->nombre_contenido }}}</a>
+										<a class="news-title-anchor-land" href="{{ URL::route('blog.categoria.articulo', array($article->url_tipo_contenido, $article->url_contenido)) }}" title="{{ $article->nombre_contenido }}">{{{ $article->nombre_contenido }}}</a>
 									</h5>
-									{{--<p class="text-md gray-base-text ellipsis">{{{ $article->resumen_contenido }}}</p>--}}
 								</div>
 								<div class="bottom-item-list">
-									<span class="gray-base-text thin-text news-bottom-land"><em>12/04/2016</em></span>
+									<span class="gray-base-text thin-text news-bottom-land"><em>{{{ $article->fecha_contenido }}}</em></span>
 								</div>
 							</div>
 						</li>
