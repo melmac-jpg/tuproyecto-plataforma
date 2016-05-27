@@ -3,12 +3,12 @@ var config = require('../config/config');
 require('html5-desktop-notifications/desktop-notify');
 
 // socket.io client
-var ioNotify = require('socket.io-client').connect('http://localhost:'+ config.port +'/nsp-notify', { 'forceNew': true });
-// var ioNotify = require('socket.io-client').connect('http://192.168.1.25:3000/nsp-notify', { 'forceNew': true });
+var ioNotify = require('socket.io-client').connect( config.host +':'+ config.port +'/nsp-notify', { 'forceNew': true });
 
 // Initialize attributes
 var permissionLevel = notify.permissionLevel();
 var userid = window.Misc.getCookie('_user_id');
+notify.config( {autoClose:10000} );
 
 // Listen connect client
 ioNotify.on('connect', function () {
@@ -19,7 +19,7 @@ ioNotify.on('connect', function () {
 // Send notifications
 
 // Listen predis brotcasting of laravel for notifications
-ioNotify.on("test-channel:App\\Events\\Notification", function(message){
+ioNotify.on("notification-channel:App\\Events\\Notification", function(message){
     // increase the power everytime we load test route
 
     console.log( 'notificación enviada::', message );
@@ -28,15 +28,18 @@ ioNotify.on("test-channel:App\\Events\\Notification", function(message){
 });
 
 // Get notifications
-ioNotify.on("getNotifications", function (nots) {
+ioNotify.on("getNotifications", function (nots, countNot) {
 
-	render(nots);
+	render({notifications: nots, count: countNot});
 });
 
 // Render html notification
 function render (data) {
 
-	console.log( data );
+	// console.log( data );
+
+	$('.notify-quantity').append( _.template(($('#count-notify-tpl').html() || ''))(data) );
+	// $('.content-notifications').html( _.template(($('#notifications-tpl').html() || ''))(data) );
 }
 
 // Listener for notification click event
@@ -55,10 +58,12 @@ function sendNotification(msgAttr) {
 	// To throw notification
 	if( permissionLevel == notify.PERMISSION_GRANTED ) {
 
-		notify.createNotification(msgAttr.title, {
+		var notifyEl = notify.createNotification(msgAttr.title, {
 			body: msgAttr.content,
 			icon: msgAttr.icon
 		});
+
+		console.log('notification::', notifyEl );
 	}
 }
 

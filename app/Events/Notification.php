@@ -6,22 +6,29 @@ use App\Events\Event;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 
+use App\RegistroSesion;
+
 class Notification extends Event implements ShouldBroadcast
 {
     use SerializesModels;
 
     public $title;
     public $content;
+    public $institution;
+    public $type;
     public $image;
     public $receivedBy;
 
     /**
      * Create a new event instance.
-     *
+     * Type 1 - Normal, 2 - Solicitud contacto
      * @return void
      */
     public function __construct(Array $data)
     {
+        // Default values
+        $this->image = RegistroSesion::getInstitutionImg();
+
         // Set parameters required
         $this->title = $data['title'];
         $this->content = $data['content'];

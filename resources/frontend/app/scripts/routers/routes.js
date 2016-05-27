@@ -9,1150 +9,1150 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.AppRouter = new( Backbone.Router.extend({
-        routes : {
-            'foro(/)': 'getForumMain',
-            'foro/:category': 'getPostsCategory',
-            'foro/:category/:forum': 'getForum',
-            'muro(/)': 'getWallMain',
-            'mentoria/:rol/preguntas/create(?*queryString)': 'getMentoringCreateQuestion',
-            'mentoria/:rol/preguntas/:question(?*queryString)': 'getMentoringQuestion',
-            'mentoria/:rol/sesiones/:session(?*queryString)': 'getMentoringSession',
-            'mentoria(/:rol)(/:tab)(?*queryString)': 'getMentoringMain',
-            'mentoria/:rol/sesiones/calificacion/create(?*queryString)': 'getMentoringCalificationTask',
-            'mentoria/:rol/sesiones/evaluacion/create(?*queryString)': 'toMentoringEvalSession',
-            'proyecto/:proyecto(/:tab)': 'getProject',
-            'proyecto(/)(?*queryString)': 'getProjectMain',
-            'convocatoria(/)(?*queryString)': 'getCallMain',
-            'convocatoria/:convocatoria': 'getCall',
-            'convocatoria/aplicar/:nickname/:program/:stage/:project': 'getMiddlewarePrograms',
-            'usuario(/)(?*queryString)': 'getUserMain',
-            'usuario/:nickname(/:tab)(?*queryString)': 'getUser',
-            'aprende/:type/:category/:course/contenido/:theme/:clase': 'getCourseClass',
-            'aprende/:type/:category/:course/contenido': 'getCourseContent',
-            'aprende/:type/:category/:course': 'getCourse',
-            'aprende/:type/:category': 'getLearnCategory',
-            'aprende(/:type)(?*queryString)': 'getLearnMain',
-            'blog/:category/:article': 'getArticle',
-            'blog(/:category)': 'getBlogMain',
-            'marketplace/compras': 'getMarketPlaceBuyer',
-            'marketplace/ventas': 'getMarketPlaceSale',
-            'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
-            'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
-            'marketplace/ventas/create': 'getMarketPlaceSeller',
-            'marketplace/create': 'getMarketPlaceCreateProduct',
-            'marketplace/:product': 'getMarketPlaceProduct',
-            'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
-            'calendario/evento/:event': 'getEvent',
-            'calendario(/evento)': 'getCalendarMain',
-            'search(/)(?*queryString)': 'getSearchMain',
-            'grupo/:grupo(/:tab)': 'getGroup',
-            'grupo(/)(?*queryString)': 'getGroupMain',
-            'encuesta/:survey(?*queryString)': 'getSurvey',
-            'encuesta/revision/:survey/:encriptuser': 'getSurveyReview',
-            'step/perfil(?*queryString)': 'getStepProfile',
-            'register(/)': 'initRegister'
-        },
-
-        /**
-        * Constructor Method
-        */
-        initialize : function ( opts ){
-            // Initialize resources
-
-            /*Login Resources*/
-            this.socialLoginView = new app.SocialLoginView({
-                el: $('#login-section').find('.social-login'),
-                model: new app.SocialLoginModel()
-            });
-            this.socialRegisterView = new app.SocialLoginView({
-                el: $('#register-section').find('.social-login'),
-                model: new app.SocialLoginModel()
-            });
-            this.userSingUpView = new app.UserSingUpView({});
-            this.identifySwitch = new app.IdentitySwitchView();
-
-            /*Global Resources*/
-            this.sectionTitleView = new app.SectionTitleView();
-
-            this.breadcrumbModel = new app.BreadcrumbModel();
-            this.breadcrumbView = new app.BreadcrumbView( {model: this.breadcrumbModel} );
-            $( '.navegation-bc' ).html( this.breadcrumbView.render().el );
-
-            this.forumTagCloud = new app.ForumTagCloudModel();
-            this.tagCloudView = new app.TagCloudView( {model: this.forumTagCloud} );
-
-            /*Middleware Resources*/
-            this.userModel = new app.UserModel();
-            this.verifyAccount = new app.VerifyAccountView( );
-
-            this.eventModel = new app.EventModel();
-            this.eventModal = new app.EventModalView( {model: this.eventModel} );
-            $('#main-wrap').prepend( this.eventModal.render().el );
-
-            /*Forum Resources*/
-            // this.forumTitleView = new app.ForumTitleView();
-
-            this.forumCategoryList = new app.ForumCategoryList();
-            this.forumCreate = new app.ForumCreateView( {collection: this.forumCategoryList} );
-            this.forumListCategory = new app.ForumListCategoryView({
-                collection: this.forumCategoryList,
-                attributes: {
-                }
-            });
-            this.forumList = new app.ForumList();
-            this.forumResultsList = new app.ForumResultsView( {collection: this.forumList} );
-
-            /*Wall Resources*/
-            this.urlMetaDataModel = new app.UrlMetaDataModel();
-            this.previewPost = new app.PreviewPostView( {model: this.urlMetaDataModel} );
-
-            this.wallPostList = new app.WallPostList();
-            this.wallPostCreate = new app.PostCreateView( {collection: this.wallPostList} );
-
-            /*Mentoring Resources*/
-            this.metoringSwitchRoles = new app.MentoringSwitchRolesView();
-
-            this.adviceModel = new app.AdviceModel();
-            // this.mentoringView = new app.MentoringView({ model:this.adviceModel });
-
-            /*Mentoring Evaluation Resources*/
-            this.mentoringEvaluationModel = new app.MentoringEvaluationModel();
-            this.mentoringModel = new app.MentoringModel();
-            this.mentoringCalificationTaskModel = new app.MentoringCalificationTaskModel();
-
-            /*Project Resources*/
-            this.projectList = new app.ProjectList();
-            this.groupList = new app.GroupList();
-            this.projectCreateView = new app.ProjectCreateView( {model:new app.ProjectModel()} );
-            this.companyCreateView = new app.CompanyCreateView( {model:new app.ProjectModel()} );
-            this.groupCreateView = new app.GroupCreateView( {model:new app.ProjectModel()} );
-            this.ideaCreateView = new app.IdeaCreateView( {model:new app.ProjectModel()} );
-
-            /*Call Resources*/
-            this.callList = new app.CallList();
-
-            /*Course Resources*/
-            this.courseList = new app.CourseList();
-            this.courseListView = new app.CourseListView( {collection: this.courseList, attributes:{type: 'cursos'}} );
-
-            /*Blog Resources*/
-            this.blogArticleModel = new app.BlogArticleModel();
-            this.blogArticleList = new app.BlogArticlesList();
-            this.basesArticleView = new app.BasesArticleView();
-
-            /*MarketPlace Resources*/
-            this.baseMarketPlaceView = new app.BaseMarketPlaceView();
-
-            /*Calendar events Resources*/
-            this.calendarEventList = new app.EventList();
-            this.calendarEventsView = new app.EventListView( {collection: this.calendarEventList} );
-
-            /*User Resources*/
-            this.usersList = new app.UsersList();
-
-            //Events handlers
-            this.on('route', this.checkSection );
-            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup', this.buildBreadcrumb );
-            /*handlers*/
-            this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
-            this.on('route:getForumMain route:getProject route:getGroup route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
-            this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory route:getCourse route:getBlogMain route:getArticle route:getSearchMain route:getCallMain route:getProjectMain route:getGroupMain', this.filterMenu);
-        },
-
-        isOpenedMenu: false,
-
-        /**
-        * execute before a route
-        */
-        execute: function (callback, args, name) {
-            // clean menu filter
-            this.isOpenedMenu = $('.fx-col-left, .fx-col-right').hasClass('is-hide');
-            $('#side-menu-filter').html('');
-            $('.fx-col-left, .fx-col-right').addClass('is-hide');
-            // clean breadcrumb
-            // $('.navegation-bc .breadcrumbs').html('');
-
-            if (callback) callback.apply(this, args);
-        },
-
-        /**
-        * Start Backbone history
-        */
-        start: function () {
-            var config = { pushState: true };
-
-            if( document.domain.search("localhost") != '-1' )
-                config.root = '/plataforma/public/';
-
-            Backbone.history.start( config );
-
-            this.handleClick();
-        },
-
-        /**
-        * to handle the Route of the links
-        */
-        handleClick: function () {
-
-            var _this = this;
-            $( document ).on('click', 'a[href^="/"]', function (e){
-
-                var toRoute = $( e.currentTarget ).attr('href');
-                // console.log( toRoute );
-
-                //if Route begins with hash does not continue
-                if( (/^\#/).test(toRoute) )
-                    return;
-
-                //if the Route is URL does not prevent event
-                if( !window.Misc.isUrl(toRoute) ){
-                    e.preventDefault();
-                }else{
-                    return false;
-                }
-
-                _this.navigate(toRoute, {trigger: true});
-            });
-        },
-
-        /**
-        * Parse queryString to object
-        */
-        parseQueryString : function(queryString) {
-            var params = {};
-            if(queryString) {
-                _.each(
-                    _.map(decodeURI(queryString).split(/&/g),function(el,i){
-                        var aux = el.split('='), o = {};
-                        if(aux.length >= 1){
-                            var val = undefined;
-                            if(aux.length == 2)
-                                val = aux[1];
-                            o[aux[0]] = val;
-                        }
-                        return o;
-                    }),
-                    function(o){
-                        _.extend(params,o);
-                    }
-                );
-            }
-            return params;
-        },
-
-        /**
-        * get posts most recent
-        */
-        buildBreadcrumb : function () {
-            this.breadcrumbModel.fetch( {data: {'path': Backbone.history.fragment}} );
-        },
-
-        /**
-        * get filter menu
-        */
-        filterMenu : function () {
-
-            $('.fx-col-left, .fx-col-right').toggleClass('is-hide', this.isOpenedMenu);
-
-            var section = Backbone.history.fragment.split('?')[0],
-                queries = this.parseQueryString( Backbone.history.location.search.split('?')[1] );
-
-            var parameters = {
-                'section': section,
-                'dataFilter': queries,
-                'params': _.toArray(arguments)
-            };
-
-            // Instance view Filter Menu for marketplace
-            if ( this.menuFilterView instanceof Backbone.View ){
-                this.menuFilterView.stopListening();
-                this.menuFilterView.undelegateEvents();
-            }
-
-            this.menuFilterView = new app.MenuFilterView( {parameters:parameters} );
-
-            // Render view filter menu
-            this.menuFilterView.render();
-
-            $('.hide-fx-left-btn, .hide-fx-right-btn').toggleClass('on', this.isOpenedMenu);
-        },
-
-        /*
-        * Fetch Tags of model
-        */
-        fetchTags: function () {
-            this.forumTagCloud.fetch();
-        },
-
-        /**
-        * Trigger Title
-        */
-        triggerTitle: function () {
-            // this.forumTitleView.trigger('title:category', undefined);
-            this.sectionTitleView.trigger('title:subtitle', undefined);
-        },
-
-        // Routes on App
-        // --------------------
-        /**
-        * check the browser url section
-        */
-        checkSection: function (route, params) {
-
-            var section = Backbone.history.fragment.split('/')[0];
-
-            if( section != '' && ({}).toString.call(section).slice(8,-1) === 'String' ){
-
-                $('[data-section]').removeClass('active')
-                                   .filter('[data-section*="'+ section.toLowerCase() +'"]')
-                                   .addClass('active');
-
-                $('[data-section]').parents('.has-dropdown')
-                                       .find('> a').removeClass('active')
-                                   .end()
-                                   .end().filter('[data-section*="'+ section.toLowerCase() +'"]')
-                                   .parents('.has-dropdown')
-                                       .find('> a').addClass('active');
-            }
-        },
-
-        /**
-        * get themes most recent
-        */
-        getForumMain : function() {
-            this.forumListCategory.render();
-            this.forumCategoryList.fetch( {reset:true} );
-        },
-
-        /**
-        * get themes Category
-        * @param String category
-        */
-        getPostsCategory: function (category) {
-            this.forumListCategory.render();
-            this.forumCategoryList.trigger('pull', category);
-        },
-
-        /**
-        * get Theme Forum
-        * @param String category
-        * @param String forum
-        */
-        getForum: function (category, forum) {
-
-            this.modelForum = new app.ForumModel();
-
-            this.modelForum.url = function () {
-                return window.Misc.urlFull( Route.route('foro.categoria.tema', {category: category, theme: forum}) );
-            };
-
-            if ( this.forumView instanceof Backbone.View ){
-                this.forumView.stopListening();
-                this.forumView.undelegateEvents();
-            }
-
-            this.forumView = new app.ForumView( {model: this.modelForum} );
-        },
-
-        /**
-        * Init Main Wall
-        */
-        getWallMain: function () {
-            this.wallPostListView = new app.WallPostListView( {collection: this.wallPostList} );
-        },
-
-        /**
-        * Init Main Mentoring
-        * @param String rol
-        * @param String tab
-        * @param String queryString
-        */
-        getMentoringMain: function (rol, tab, queryString) {
-            rol || (rol = 'emprendedor');
-            tab || (tab = 'preguntas');
-
-            var queries = this.parseQueryString(queryString);
-            queries.v || (queries.v = 'list');
-
-            this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': tab, 'dataFilter': queries};
-            this.metoringSwitchRoles.render();
-        },
-
-        /**
-        * show view mentoring question
-        * @param String rol
-        * @param String tab
-        * @param String question
-        * @param String queryString
-        */
-        getMentoringQuestion: function (rol, question, queryString) {
-            rol || (rol = 'emprendedor');
-
-            var queries = this.parseQueryString(queryString);
-            queries.filter || (queries.filter = 'filtro');
-
-            this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': 'preguntas', 'action': question };
-            this.metoringSwitchRoles.render();
-
-            // render view question detail
-            this.adviceModel.idAttribute = 'url_asesoria';
-            this.adviceModel.set({'url_asesoria': question}, {'silent':true});
-
-            if ( this.mentoringQuestion instanceof Backbone.View ){
-                this.mentoringQuestion.stopListening();
-                this.mentoringQuestion.undelegateEvents();
-            }
-
-            this.mentoringQuestion = new app.MentoringQuestionView({ model:this.adviceModel });
-            this.adviceModel.fetch();
-        },
-
-        /**
-        * show view mentoring session
-        * @param String rol
-        * @param String tab
-        * @param String question
-        * @param String queryString
-        */
-        getMentoringSession: function (rol, session, queryString) {
-            rol || (rol = 'emprendedor');
-
-            var queries = this.parseQueryString(queryString);
-            queries.filter || (queries.filter = 'filtro');
-
-            this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': 'sesiones', 'action': session };
-            this.metoringSwitchRoles.render();
-
-            // render view session detail
-            this.adviceModel.idAttribute = 'url_mentoria';
-            this.mentoringModel.set({'url_mentoria': session}, {'silent':true});
-
-            if ( this.mentoringSessionView instanceof Backbone.View ){
-                this.mentoringSessionView.stopListening();
-                this.mentoringSessionView.undelegateEvents();
-            }
-
-            this.mentoringSessionView = new app.MentoringSessionView({ model: this.mentoringModel });
-            this.mentoringModel.fetch();
-        },
-
-        /**
-        * show create form mentoring question
-        * @param Strign rol
-        * @param Strign tab
-        * @param Strign queryString
-        */
-        getMentoringCreateQuestion: function (rol, tab, queryString) {
-            rol || (rol = 'emprendedor');
-            tab || (tab = 'preguntas');
-
-            var queries = this.parseQueryString(queryString);
-            queries.filter || (queries.filter = 'filtro');
-
-            this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': tab, 'action': 'crearPregunta' };
-            this.metoringSwitchRoles.render();
-
-            // Instance create form for mentoring questions
-            if ( this.mentoringCreateQuestion instanceof Backbone.View ){
-                this.mentoringCreateQuestion.stopListening();
-                this.mentoringCreateQuestion.undelegateEvents();
-            }
-
-            this.mentoringCreateQuestion = new app.MentoringCreateQuestionView();
-            this.mentoringCreateQuestion.render();
-        },
-
-        /**
-        * Init mentoring to evaluation session
-        */
-        toMentoringEvalSession: function (rol, queryString) {
-
-            rol || (rol = 'emprendedor');
-
-            var queries = this.parseQueryString(queryString);
-            queries.filter || (queries.filter = 'filtro');
-
-            this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': 'sesiones', 'action': 'session' };
-            this.metoringSwitchRoles.render();
-
-            this.mentoringModel.set({'url_mentoria': queries.m}, {silent: true});
-
-            if ( this.mentoringEvalSessionView instanceof Backbone.View ){
-                this.mentoringEvalSessionView.stopListening();
-                this.mentoringEvalSessionView.undelegateEvents();
-            }
-
-            this.mentoringEvalSessionView = new app.MentoringEvalSessionView( { model: this.mentoringModel} );
-            this.mentoringModel.fetch();
-
-        },
-
-        /**
-        * show view in Mentoring Calification Task
-        * @param String show
-        */
-        getMentoringCalificationTask: function (rol, queryString) {
-
-            rol || (rol = 'mentor');
-
-            var queries = this.parseQueryString(queryString);
-            queries.filter || (queries.filter = 'filtro');
-
-            this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': 'sesiones', 'action': 'session' };
-            this.metoringSwitchRoles.render();
-
-            this.mentoringModel.set({'url_mentoria': queries.m}, {silent: true});
-
-            if ( this.mentoringCalificationTaskView instanceof Backbone.View ){
-                this.mentoringCalificationTaskView.stopListening();
-                this.mentoringCalificationTaskView.undelegateEvents();
-            }
-
-            this.mentoringCalificationTaskView = new app.MentoringCalificationTaskView( { model: this.mentoringModel} );
-            this.mentoringModel.fetch();
-        },
-
-        /**
-        * Init Main Project
-        */
-        getProjectMain: function (queryString) {
-
-            var queries = this.parseQueryString(queryString);
-            queries.v || (queries.v = 'list');
-
-            var parameters = { dataFilter: queries };
-
-            if ( this.projectListView instanceof Backbone.View ){
-                this.projectListView.stopListening();
-                this.projectListView.undelegateEvents();
-            }
-
-            this.projectListView = new app.ProjectListView({ collection: this.projectList, parameters: parameters });
-            this.projectListView.render();
-            this.projectListView.trigger('getdata');
-        },
-
-        /**
-        * show view in project
-        * @param String theme
-        * @param String show
-        */
-        getProject: function (project, tab) {
-
-            tab || (tab = 'basico');
-
-            this.projectModel = new app.ProjectModel();
-            this.projectModel.idAttribute = 'url_entidad';
-            this.projectModel.set({'url_entidad': project}, {'silent':true});
-
-            if ( this.projectView instanceof Backbone.View ){
-                this.projectView.stopListening();
-                this.projectView.undelegateEvents();
-            }
-
-            this.projectView = new app.ProjectView({ model: this.projectModel, parameters: { tab: tab } });
-            this.projectModel.fetch();
-        },
-
-        /**
-        * Init Main Calls
-        */
-        getCallMain: function (queryString) {
-
-            var queries = this.parseQueryString(queryString);
-
-            var parameters = {
-                dataFilter: queries
-            };
-
-            if ( this.callListView instanceof Backbone.View ){
-                this.callListView.stopListening();
-                this.callListView.undelegateEvents();
-            }
-
-            this.callListView = new app.CallListView( {collection:this.callList} );
-
-            // Render list program
-            this.callListView.parameters = parameters;
-            this.callListView.render();
-            this.callListView.trigger('getdata');
-        },
-
-        /**
-        * show view in call
-        * @param String call
-        */
-        getCall: function (call) {
-
-            this.callModel = new app.CallModel();
-            this.callModel.idAttribute = 'url_convocatoria';
-            this.callModel.set('url_convocatoria', call, {silent:true});
-
-            if ( this.callView instanceof Backbone.View ){
-                this.callView.stopListening();
-                this.callView.undelegateEvents();
-            }
-
-            this.callView = new app.CallView({ model: this.callModel, parameters: {oldView: this.callView} });
-            this.callModel.fetch();
-
-        },
-
-        /**
-        * show view Middleware Programs
-        * @param String encrypted call
-        * @param String encrypted stage
-        * @param String encrypted entity
-        */
-        getMiddlewarePrograms: function (nickname, program, stage, entity) {
-
-            entity || (entity = null);
-
-            var parameters = {
-                nickname: nickname,
-                entity: entity
-            };
-
-            // remove events if the view exist
-            if ( this.applyProgramsView instanceof Backbone.View ){
-                this.applyProgramsView.stopListening();
-                this.applyProgramsView.undelegateEvents();
-            }
-
-            this.applyProgramsView = new app.ApplyProgramsView({parameters: parameters});
-            this.applyProgramsView.render();
-        },
-
-        /**
-        * show user profile view
-        * @param String nickname
-        */
-        getUser: function (nickname, tab, queryString) {
-
-            var queries = this.parseQueryString(queryString);
-
-            if(!window.Misc.checkSession(false) && tab != 'basico') {
-                this.navigate( Route.route('usuario.nickname.tab', {nickname: nickname, tab: 'basico'}), {trigger: true} );
-                return;
-            }
-
-            this.userProfileModel = new app.UserModel();
-            this.userProfileModel.idAttribute = 'nickname_usuario';
-            this.userProfileModel.set({'nickname_usuario': nickname}, {'silent':true});
-
-            if ( this.userProfileView instanceof Backbone.View ){
-                this.userProfileView.stopListening();
-                this.userProfileView.undelegateEvents();
-            }
-
-            tab || (tab = 'muro');
-            this.userProfileView = new app.UserProfileView( {model: this.userProfileModel, parameters: { tab: tab, 'dataFilter': queries } } );
-
-            this.userProfileModel.fetch();
-        },
-
-        /**
-        * Init Main Learn
-        */
-        getLearnMain: function (type, queryString) {
-
-            type || ( type = 'cursos' );
-
-            var queries = this.parseQueryString(queryString);
-            var parameters = {
-                dataFilter: queries,
-                type: type
-            };
-
-            $('#lecture-course').html('');
-
-            // Render view courseListView base
-            this.courseListView.parameters = parameters;
-            this.courseListView.render();
-            this.courseListView.trigger('getData', {type: type});
-        },
-
-        /**
-        * show list course by category
-        * @param String theme
-        * @param String show
-        */
-        getLearnCategory: function (type, category) {
-
-            type || ( type = 'cursos' );
-
-            // $('#lecture-course').html('');
-
-            var data = { category: category, type: type };
-            var parameters = {
-                dataFilter: data,
-                type: type
-            };
-
-            // Render view
-            this.courseListView.parameters = parameters;
-            this.courseListView.render();
-            this.courseListView.trigger('getData');
-        },
-
-        /**
-        * show view in Course
-        * @param String theme
-        * @param String show
-        */
-        getCourse: function (type, category, course) {
-            $('#lecture-course').html('');
-
-            this.courseModel = new app.CourseModel();
-            this.courseModel.idAttribute = 'url_curso';
-            this.courseModel.set({'url_curso': course}, {'silent':true});
-
-            if ( this.courseView instanceof Backbone.View ){
-                this.courseView.stopListening();
-                this.courseView.undelegateEvents();
-            }
-
-            this.courseView = new app.CourseView({ model: this.courseModel, attributes: { type: type } });
-        },
-
-        /**
-        * show view in ContentCourse
-        * @param String theme
-        * @param String show
-        */
-        getCourseContent: function (type, category, course) {
-            $('#lecture-course').html('');
-
-            if(window.Misc.checkSession(true)) {
-
-                this.courseModel = new app.CourseModel();
-                this.courseModel.idAttribute = 'url_curso';
-                this.courseModel.set( {'url_curso': course}, {'silent':true} );
-
-                if ( this.courseContentView instanceof Backbone.View ){
-                    this.courseContentView.stopListening();
-                    this.courseContentView.undelegateEvents();
-                }
-
-                this.courseContentView = new app.CourseContentView({ model: this.courseModel, attributes: { type: type } });
-
-                this.courseModel.fetch();
-            }
-        },
-
-        /**
-        * show view in CourseClass
-        * @param String theme
-        * @param String show
-        */
-        getCourseClass: function (type, category, course, theme, lecture) {
-
-            if(window.Misc.checkSession(true)) {
-
-                if ( this.courseClassView instanceof Backbone.View ){
-                    this.courseClassView.stopListening();
-                    this.courseClassView.undelegateEvents();
-                }
-
-                var parameters = {
-                    course: course,
-                    theme: theme,
-                    lecture: lecture,
-                    type: type
-                };
-
-                this.courseModel = new app.CourseModel();
-                this.courseModel.idAttribute = 'url_curso';
-                this.courseModel.set( {'url_curso': course}, {'silent':true} );
-
-                this.courseModel.fetch();
-
-                this.courseClassView = new app.CourseClassView({ model: this.courseModel, parameters: parameters });
-            }
-        },
-
-
-        /**
-        * Init Main Blog
-        */
-        getBlogMain: function (category) {
-
-            category || (category = '');
-            var data = { category: category };
-
-            this.basesArticleView.dataArticle = data;
-
-            // Render view
-            this.basesArticleView.render();
-        },
-
-        /**
-        * show view in Article
-        * @param String theme
-        * @param String show
-        */
-        getArticle: function (category, article) {
-
-            this.blogArticleModel.idAttribute = 'url_contenido';
-            this.blogArticleModel.set({'url_contenido': article}, {'silent':true});
-            this.blogArticleModel.url = function () {
-                return window.Misc.urlFull( Route.route('blog.categoria.articulo', {category: category, article: article}) );
-            };
-
-            if ( this.articleView instanceof Backbone.View ){
-                this.articleView.stopListening();
-                this.articleView.undelegateEvents();
-            }
-
-            this.articleView = new app.ArticleView({ model: this.blogArticleModel, attributes: { category: category, article: article } });
-
-            this.blogArticleModel.fetch();
-        },
-
-        /**
-        * Init Main MarketPlace
-        */
-        getMarketPlaceMain: function (queryString) {
-
-            var queries = this.parseQueryString(queryString);
-
-            var parameters = {
-                tab: 'browse',
-                action: '',
-                dataFilter: queries
-            };
-
-            // Render view marketplace base
-            this.baseMarketPlaceView.parameters = parameters;
-            this.baseMarketPlaceView.render();
-        },
-
-        /**
-        * show view in DetailProduct
-        * @param String theme
-        * @param String show
-        */
-        getMarketPlaceProduct: function (product) {
-
-            var _this = this;
-
-            this.marketPlaceModel = new app.MarketPlaceModel();
-            this.marketPlaceModel.idAttribute = 'url_producto';
-            this.marketPlaceModel.set( {'url_producto': product}, {'silent':true} );
-
-            if ( this.marketPlaceDetailView instanceof Backbone.View ){
-                this.marketPlaceDetailView.stopListening();
-                this.marketPlaceDetailView.undelegateEvents();
-            }
-
-            this.marketPlaceDetailView = new app.MarketPlaceDetailView({ model: this.marketPlaceModel });
-            this.marketPlaceModel.fetch();
-        },
-
-        /**
-        * show create form seller marketplace
-        * @param Strign queryString
-        */
-        getMarketPlaceSeller: function () {
-            var parameters = {
-                tab: 'createSeller',
-                action: '',
-                dataFilter: {}
-            };
-
-            // Render view marketplace base
-            this.baseMarketPlaceView.parameters = parameters;
-            this.baseMarketPlaceView.render();
-        },
-
-        /**
-        * show create form product marketplace
-        */
-        getMarketPlaceCreateProduct: function () {
-            var parameters = {
-                tab: 'createProduct',
-                action: '',
-                dataFilter: {}
-            };
-
-            // Render view marketplace base
-            this.baseMarketPlaceView.parameters = parameters;
-            this.baseMarketPlaceView.render();
-        },
-
-        /**
-        * show Buys form product marketplace
-        */
-        getMarketPlaceBuyer: function () {
-            var parameters = {
-                tab: 'myBuys',
-                action: '',
-                dataFilter: {}
-            };
-
-            // Render view marketplace base
-            this.baseMarketPlaceView.parameters = parameters;
-            this.baseMarketPlaceView.render();
-        },
-
-        /**
-        * show Sales form product marketplace
-        */
-        getMarketPlaceSale: function () {
-
-            var parameters = {
-                tab: 'mySales',
-                action: '',
-                dataFilter: {}
-            };
-
-            // Render view marketplace base
-            this.baseMarketPlaceView.parameters = parameters;
-            this.baseMarketPlaceView.render();
-        },
-
-        /**
-        * render marketplace base
-        * show create form product marketplace
-        */
-        getPurchaseOrder: function (queryString) {
-            var queries = this.parseQueryString(queryString);
-
-            if(!window.Misc.checkSession(false)) {
-                window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.create', queries)) );
-                return;
-            }
-
-            this.marketPlaceModel = new app.MarketPlaceModel();
-            this.marketPlaceModel.idAttribute = 'url_producto';
-            this.marketPlaceModel.set( {'url_producto': queries.product}, {'silent':true} );
-
-            if ( this.marketPlacePurchaseView instanceof Backbone.View ){
-                this.marketPlacePurchaseView.stopListening();
-                this.marketPlacePurchaseView.undelegateEvents();
-            }
-
-            this.marketPlacePurchaseView = new app.MarketPlacePurchaseView({
-                model: this.marketPlaceModel,
-                parameters: {
-                    'dataFilter': queries
-                }
-            });
-            this.marketPlaceModel.fetch();
-        },
-
-        /**
-        * render marketplace purchase evaluation
-        * show create form evaluation purchase marketplace
-        */
-        getPurchaseEvaluation: function (tab, purchase) {
-            this.purchaseModel = new app.PurchaseModel();
-            this.purchaseModel.set( {'codigo_compra': purchase}, {'silent':true} );
-
-            if ( this.purchaseEvaluationView instanceof Backbone.View ){
-                this.purchaseEvaluationView.stopListening();
-                this.purchaseEvaluationView.undelegateEvents();
-            }
-
-            this.purchaseEvaluationView = new app.MarketPlacePurchaseEvaluationView({
-                model: this.purchaseModel,
-                parameters: {
-                    'tab': tab
-                }
-            });
-            this.purchaseModel.fetch();
-        },
-
-        /**
-        * Init Main Calendar
-        */
-        getCalendarMain: function () {
-
-            var dataEvents = {
-                type: "calendar"
-            };
-
-            // Render view
-            this.calendarEventsView.render();
-
-            // Fetch data
-            this.calendarEventsView.trigger('getData', dataEvents);
-        },
-
-        /**
-        * show view in Calendar Event
-        * @param String show
-        */
-        getEvent: function (event) {
-
-            this.eventModel.set({'codigo_evento': event }, {'silent':true});
-
-            if ( this.eventView instanceof Backbone.View ){
-                this.eventView.stopListening();
-                this.eventView.undelegateEvents();
-            }
-
-            this.eventView = new app.EventView( { model: this.eventModel} );
-            this.eventModel.fetch();
-        },
-
-        /**
-        * show user profile view
-        * @param String queryString
-        */
-        getUserMain: function (queryString) {
-            var queries = this.parseQueryString(queryString);
-
-            this.userListView = new app.UserListView({
-                collection: this.usersList,
-                parameters: {
-                    'dataFilter': queries
-                }
-            });
-            this.userListView.render();
-            this.userListView.trigger('getdata');
-        },
-
-        /**
-        * show search view
-        * @param String queryString
-        */
-        getSearchMain: function (queryString) {
-            //
-        },
-
-        /**
-        * Init Main Group
-        */
-        getGroupMain: function (queryString) {
-
-            var queries = this.parseQueryString(queryString);
-            queries.v || (queries.v = 'list');
-
-            var parameters = { dataFilter: queries };
-
-            if ( this.groupListView instanceof Backbone.View ){
-                this.groupListView.stopListening();
-                this.groupListView.undelegateEvents();
-            }
-
-            this.groupListView = new app.GroupListView({ collection: this.groupList, parameters: parameters });
-            this.groupListView.render();
-            this.groupListView.trigger('getdata');
-        },
-
-        /**
-        * show view in group
-        * @param String theme
-        * @param String show
-        */
-        getGroup: function (group, tab) {
-
-            tab || (tab = 'basico');
-
-            this.groupModel = new app.GroupModel();
-            this.groupModel.idAttribute = 'url_proyecto';
-            this.groupModel.set({'url_proyecto': group},{'silent':true});
-
-            if ( this.groupView instanceof Backbone.View ){
-                this.groupView.stopListening();
-                this.groupView.undelegateEvents();
-            }
-
-            this.groupView = new app.GroupView({ model: this.groupModel, parameters: { tab: tab } });
-            this.groupModel.fetch();
-        },
-
-        /**
-        * get survey
-        * @param survey
-        */
-        getSurvey: function (survey, queryString) {
-
-            var queries = this.parseQueryString(queryString);
-
-            this.surveyModel = new app.SurveyModel();
-            this.surveyModel.idAttribute = 'url_encuesta';
-            this.surveyModel.set({'url_encuesta': survey}, {'silent':true});
-
-            if( this.surveyView instanceof Backbone.View ) {
-                this.surveyView.stopListening();
-                this.surveyView.undelegateEvents();
-            }
-
-            this.surveyView = new app.SurveyView( {model: this.surveyModel, parameters: {'dataFilter': queries} });
-
-            this.surveyModel.fetch();
-        },
-
-        /**
-        * get survey preview
-        * @param survey
-        */
-        getSurveyReview: function (survey, encriptuser) {
-
-            this.surveyModel = new app.SurveyModel();
-            this.surveyModel.idAttribute = 'url_encuesta';
-            this.surveyModel.set({'url_encuesta': survey}, {silent:true});
-
-            if( this.surveyPreview instanceof Backbone.View ) {
-                this.surveyPreview.stopListening();
-                this.surveyPreview.undelegateEvents();
-            }
-
-            this.surveyPreview = new app.SurveyReview( {model:this.surveyModel, parameters: {'pageSize': 100}} );
-
-            this.surveyModel.fetch({ data:{'codigo_usuario':encriptuser} });
-        },
-
-        /**
-        * show step user profile view
-        * @param String nickname
-        */
-        getStepProfile: function (queryString) {
-
-            var queries = this.parseQueryString(queryString);
-
-            this.userProfileModel = new app.UserModel();
-            this.userProfileModel.idAttribute = 'nickname_usuario';
-            this.userProfileModel.set({'nickname_usuario': queries.nickname}, {'silent':true});
-
-            if ( this.stepProfileView instanceof Backbone.View ){
-                this.stepProfileView.stopListening();
-                this.stepProfileView.undelegateEvents();
-            }
-
-            this.stepProfileView = new app.StepProfileView( {model: this.userProfileModel } );
-
-            this.userProfileModel.fetch();
-        },
-
-        /**
-        * initialize settings of register
-        */
-        initRegister: function () {
-
-            var modelRegisterSurvey = new app.SurveyModel();
-            modelRegisterSurvey.url = function () {
-                return window.Misc.urlFull( Route.route('encuesta.register') );
-            };
-
-            if( this.surveyView instanceof Backbone.View ) {
-                this.surveyView.stopListening();
-                this.surveyView.undelegateEvents();
-            }
-
-            this.surveyView = new app.SurveyView({
-                el: $('#register-section #survey-content'),
-                model: modelRegisterSurvey
-            });
-
-            if( $('#register-section #survey-content').length )
-                modelRegisterSurvey.fetch();
-        }
-
-    }) );
+	app.AppRouter = new( Backbone.Router.extend({
+		routes : {
+			'foro(/)': 'getForumMain',
+			'foro/:category': 'getPostsCategory',
+			'foro/:category/:forum': 'getForum',
+			'muro(/)': 'getWallMain',
+			'mentoria/:rol/preguntas/create(?*queryString)': 'getMentoringCreateQuestion',
+			'mentoria/:rol/preguntas/:question(?*queryString)': 'getMentoringQuestion',
+			'mentoria/:rol/sesiones/:session(?*queryString)': 'getMentoringSession',
+			'mentoria(/:rol)(/:tab)(?*queryString)': 'getMentoringMain',
+			'mentoria/:rol/sesiones/calificacion/create(?*queryString)': 'getMentoringCalificationTask',
+			'mentoria/:rol/sesiones/evaluacion/create(?*queryString)': 'toMentoringEvalSession',
+			'proyecto/:proyecto(/:tab)': 'getProject',
+			'proyecto(/)(?*queryString)': 'getProjectMain',
+			'convocatoria(/)(?*queryString)': 'getCallMain',
+			'convocatoria/:convocatoria': 'getCall',
+			'convocatoria/aplicar/:nickname/:program/:stage/:project': 'getMiddlewarePrograms',
+			'usuario(/)(?*queryString)': 'getUserMain',
+			'usuario/:nickname(/:tab)(?*queryString)': 'getUser',
+			'aprende/:type/:category/:course/contenido/:theme/:clase': 'getCourseClass',
+			'aprende/:type/:category/:course/contenido': 'getCourseContent',
+			'aprende/:type/:category/:course': 'getCourse',
+			'aprende/:type/:category': 'getLearnCategory',
+			'aprende(/:type)(?*queryString)': 'getLearnMain',
+			'blog/:category/:article': 'getArticle',
+			'blog(/:category)': 'getBlogMain',
+			'marketplace/compras': 'getMarketPlaceBuyer',
+			'marketplace/ventas': 'getMarketPlaceSale',
+			'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
+			'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
+			'marketplace/ventas/create': 'getMarketPlaceSeller',
+			'marketplace/create': 'getMarketPlaceCreateProduct',
+			'marketplace/:product': 'getMarketPlaceProduct',
+			'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
+			'calendario/evento/:event': 'getEvent',
+			'calendario(/evento)': 'getCalendarMain',
+			'search(/)(?*queryString)': 'getSearchMain',
+			'grupo/:grupo(/:tab)': 'getGroup',
+			'grupo(/)(?*queryString)': 'getGroupMain',
+			'encuesta/:survey(?*queryString)': 'getSurvey',
+			'encuesta/revision/:survey/:encriptuser': 'getSurveyReview',
+			'step/perfil(?*queryString)': 'getStepProfile',
+			'register(/)': 'initRegister'
+		},
+
+		/**
+		* Constructor Method
+		*/
+		initialize : function ( opts ){
+			// Initialize resources
+
+			/*Login Resources*/
+			this.socialLoginView = new app.SocialLoginView({
+				el: $('#login-section').find('.social-login'),
+				model: new app.SocialLoginModel()
+			});
+			this.socialRegisterView = new app.SocialLoginView({
+				el: $('#register-section').find('.social-login'),
+				model: new app.SocialLoginModel()
+			});
+			this.userSingUpView = new app.UserSingUpView({});
+			this.identifySwitch = new app.IdentitySwitchView();
+
+			/*Global Resources*/
+			this.sectionTitleView = new app.SectionTitleView();
+
+			this.breadcrumbModel = new app.BreadcrumbModel();
+			this.breadcrumbView = new app.BreadcrumbView( {model: this.breadcrumbModel} );
+			$( '.navegation-bc' ).html( this.breadcrumbView.render().el );
+
+			this.forumTagCloud = new app.ForumTagCloudModel();
+			this.tagCloudView = new app.TagCloudView( {model: this.forumTagCloud} );
+
+			/*Middleware Resources*/
+			this.userModel = new app.UserModel();
+			this.verifyAccount = new app.VerifyAccountView( );
+
+			this.eventModel = new app.EventModel();
+			this.eventModal = new app.EventModalView( {model: this.eventModel} );
+			$('#main-wrap').prepend( this.eventModal.render().el );
+
+			/*Forum Resources*/
+			// this.forumTitleView = new app.ForumTitleView();
+
+			this.forumCategoryList = new app.ForumCategoryList();
+			this.forumCreate = new app.ForumCreateView( {collection: this.forumCategoryList} );
+			this.forumListCategory = new app.ForumListCategoryView({
+				collection: this.forumCategoryList,
+				attributes: {
+				}
+			});
+			this.forumList = new app.ForumList();
+			this.forumResultsList = new app.ForumResultsView( {collection: this.forumList} );
+
+			/*Wall Resources*/
+			this.urlMetaDataModel = new app.UrlMetaDataModel();
+			this.previewPost = new app.PreviewPostView( {model: this.urlMetaDataModel} );
+
+			this.wallPostList = new app.WallPostList();
+			this.wallPostCreate = new app.PostCreateView( {collection: this.wallPostList} );
+
+			/*Mentoring Resources*/
+			this.metoringSwitchRoles = new app.MentoringSwitchRolesView();
+
+			this.adviceModel = new app.AdviceModel();
+			// this.mentoringView = new app.MentoringView({ model:this.adviceModel });
+
+			/*Mentoring Evaluation Resources*/
+			this.mentoringEvaluationModel = new app.MentoringEvaluationModel();
+			this.mentoringModel = new app.MentoringModel();
+			this.mentoringCalificationTaskModel = new app.MentoringCalificationTaskModel();
+
+			/*Project Resources*/
+			this.projectList = new app.ProjectList();
+			this.groupList = new app.GroupList();
+			this.projectCreateView = new app.ProjectCreateView( {model:new app.ProjectModel()} );
+			this.companyCreateView = new app.CompanyCreateView( {model:new app.ProjectModel()} );
+			this.groupCreateView = new app.GroupCreateView( {model:new app.ProjectModel()} );
+			this.ideaCreateView = new app.IdeaCreateView( {model:new app.ProjectModel()} );
+
+			/*Call Resources*/
+			this.callList = new app.CallList();
+
+			/*Course Resources*/
+			this.courseList = new app.CourseList();
+			this.courseListView = new app.CourseListView( {collection: this.courseList, attributes:{type: 'cursos'}} );
+
+			/*Blog Resources*/
+			this.blogArticleModel = new app.BlogArticleModel();
+			this.blogArticleList = new app.BlogArticlesList();
+			this.basesArticleView = new app.BasesArticleView();
+
+			/*MarketPlace Resources*/
+			this.baseMarketPlaceView = new app.BaseMarketPlaceView();
+
+			/*Calendar events Resources*/
+			this.calendarEventList = new app.EventList();
+			this.calendarEventsView = new app.EventListView( {collection: this.calendarEventList} );
+
+			/*User Resources*/
+			this.usersList = new app.UsersList();
+
+			//Events handlers
+			this.on('route', this.checkSection );
+			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup', this.buildBreadcrumb );
+			/*handlers*/
+			this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
+			this.on('route:getForumMain route:getProject route:getGroup route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
+			this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory route:getCourse route:getBlogMain route:getArticle route:getSearchMain route:getCallMain route:getProjectMain route:getGroupMain', this.filterMenu);
+		},
+
+		isOpenedMenu: false,
+
+		/**
+		* execute before a route
+		*/
+		execute: function (callback, args, name) {
+			// clean menu filter
+			this.isOpenedMenu = $('.fx-col-left, .fx-col-right').hasClass('is-hide');
+			$('#side-menu-filter').html('');
+			$('.fx-col-left, .fx-col-right').addClass('is-hide');
+			// clean breadcrumb
+			// $('.navegation-bc .breadcrumbs').html('');
+
+			if (callback) callback.apply(this, args);
+		},
+
+		/**
+		* Start Backbone history
+		*/
+		start: function () {
+			var config = { pushState: true };
+
+			if( document.domain.search("192.168.1.18") != '-1' )
+				config.root = '/plataforma/public/';
+
+			Backbone.history.start( config );
+
+			this.handleClick();
+		},
+
+		/**
+		* to handle the Route of the links
+		*/
+		handleClick: function () {
+
+			var _this = this;
+			$( document ).on('click', 'a[href^="/"]', function (e){
+
+				var toRoute = $( e.currentTarget ).attr('href');
+				// console.log( toRoute );
+
+				//if Route begins with hash does not continue
+				if( (/^\#/).test(toRoute) )
+					return;
+
+				//if the Route is URL does not prevent event
+				if( !window.Misc.isUrl(toRoute) ){
+					e.preventDefault();
+				}else{
+					return false;
+				}
+
+				_this.navigate(toRoute, {trigger: true});
+			});
+		},
+
+		/**
+		* Parse queryString to object
+		*/
+		parseQueryString : function(queryString) {
+			var params = {};
+			if(queryString) {
+				_.each(
+					_.map(decodeURI(queryString).split(/&/g),function(el,i){
+						var aux = el.split('='), o = {};
+						if(aux.length >= 1){
+							var val = undefined;
+							if(aux.length == 2)
+								val = aux[1];
+							o[aux[0]] = val;
+						}
+						return o;
+					}),
+					function(o){
+						_.extend(params,o);
+					}
+				);
+			}
+			return params;
+		},
+
+		/**
+		* get posts most recent
+		*/
+		buildBreadcrumb : function () {
+			this.breadcrumbModel.fetch( {data: {'path': Backbone.history.fragment}} );
+		},
+
+		/**
+		* get filter menu
+		*/
+		filterMenu : function () {
+
+			$('.fx-col-left, .fx-col-right').toggleClass('is-hide', this.isOpenedMenu);
+
+			var section = Backbone.history.fragment.split('?')[0],
+				queries = this.parseQueryString( Backbone.history.location.search.split('?')[1] );
+
+			var parameters = {
+				'section': section,
+				'dataFilter': queries,
+				'params': _.toArray(arguments)
+			};
+
+			// Instance view Filter Menu for marketplace
+			if ( this.menuFilterView instanceof Backbone.View ){
+				this.menuFilterView.stopListening();
+				this.menuFilterView.undelegateEvents();
+			}
+
+			this.menuFilterView = new app.MenuFilterView( {parameters:parameters} );
+
+			// Render view filter menu
+			this.menuFilterView.render();
+
+			$('.hide-fx-left-btn, .hide-fx-right-btn').toggleClass('on', this.isOpenedMenu);
+		},
+
+		/*
+		* Fetch Tags of model
+		*/
+		fetchTags: function () {
+			this.forumTagCloud.fetch();
+		},
+
+		/**
+		* Trigger Title
+		*/
+		triggerTitle: function () {
+			// this.forumTitleView.trigger('title:category', undefined);
+			this.sectionTitleView.trigger('title:subtitle', undefined);
+		},
+
+		// Routes on App
+		// --------------------
+		/**
+		* check the browser url section
+		*/
+		checkSection: function (route, params) {
+
+			var section = Backbone.history.fragment.split('/')[0];
+
+			if( section != '' && ({}).toString.call(section).slice(8,-1) === 'String' ){
+
+				$('[data-section]').removeClass('active')
+								   .filter('[data-section*="'+ section.toLowerCase() +'"]')
+								   .addClass('active');
+
+				$('[data-section]').parents('.has-dropdown')
+									   .find('> a').removeClass('active')
+								   .end()
+								   .end().filter('[data-section*="'+ section.toLowerCase() +'"]')
+								   .parents('.has-dropdown')
+									   .find('> a').addClass('active');
+			}
+		},
+
+		/**
+		* get themes most recent
+		*/
+		getForumMain : function() {
+			this.forumListCategory.render();
+			this.forumCategoryList.fetch( {reset:true} );
+		},
+
+		/**
+		* get themes Category
+		* @param String category
+		*/
+		getPostsCategory: function (category) {
+			this.forumListCategory.render();
+			this.forumCategoryList.trigger('pull', category);
+		},
+
+		/**
+		* get Theme Forum
+		* @param String category
+		* @param String forum
+		*/
+		getForum: function (category, forum) {
+
+			this.modelForum = new app.ForumModel();
+
+			this.modelForum.url = function () {
+				return window.Misc.urlFull( Route.route('foro.categoria.tema', {category: category, theme: forum}) );
+			};
+
+			if ( this.forumView instanceof Backbone.View ){
+				this.forumView.stopListening();
+				this.forumView.undelegateEvents();
+			}
+
+			this.forumView = new app.ForumView( {model: this.modelForum} );
+		},
+
+		/**
+		* Init Main Wall
+		*/
+		getWallMain: function () {
+			this.wallPostListView = new app.WallPostListView( {collection: this.wallPostList} );
+		},
+
+		/**
+		* Init Main Mentoring
+		* @param String rol
+		* @param String tab
+		* @param String queryString
+		*/
+		getMentoringMain: function (rol, tab, queryString) {
+			rol || (rol = 'emprendedor');
+			tab || (tab = 'preguntas');
+
+			var queries = this.parseQueryString(queryString);
+			queries.v || (queries.v = 'list');
+
+			this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': tab, 'dataFilter': queries};
+			this.metoringSwitchRoles.render();
+		},
+
+		/**
+		* show view mentoring question
+		* @param String rol
+		* @param String tab
+		* @param String question
+		* @param String queryString
+		*/
+		getMentoringQuestion: function (rol, question, queryString) {
+			rol || (rol = 'emprendedor');
+
+			var queries = this.parseQueryString(queryString);
+			queries.filter || (queries.filter = 'filtro');
+
+			this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': 'preguntas', 'action': question };
+			this.metoringSwitchRoles.render();
+
+			// render view question detail
+			this.adviceModel.idAttribute = 'url_asesoria';
+			this.adviceModel.set({'url_asesoria': question}, {'silent':true});
+
+			if ( this.mentoringQuestion instanceof Backbone.View ){
+				this.mentoringQuestion.stopListening();
+				this.mentoringQuestion.undelegateEvents();
+			}
+
+			this.mentoringQuestion = new app.MentoringQuestionView({ model:this.adviceModel });
+			this.adviceModel.fetch();
+		},
+
+		/**
+		* show view mentoring session
+		* @param String rol
+		* @param String tab
+		* @param String question
+		* @param String queryString
+		*/
+		getMentoringSession: function (rol, session, queryString) {
+			rol || (rol = 'emprendedor');
+
+			var queries = this.parseQueryString(queryString);
+			queries.filter || (queries.filter = 'filtro');
+
+			this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': 'sesiones', 'action': session };
+			this.metoringSwitchRoles.render();
+
+			// render view session detail
+			this.adviceModel.idAttribute = 'url_mentoria';
+			this.mentoringModel.set({'url_mentoria': session}, {'silent':true});
+
+			if ( this.mentoringSessionView instanceof Backbone.View ){
+				this.mentoringSessionView.stopListening();
+				this.mentoringSessionView.undelegateEvents();
+			}
+
+			this.mentoringSessionView = new app.MentoringSessionView({ model: this.mentoringModel });
+			this.mentoringModel.fetch();
+		},
+
+		/**
+		* show create form mentoring question
+		* @param Strign rol
+		* @param Strign tab
+		* @param Strign queryString
+		*/
+		getMentoringCreateQuestion: function (rol, tab, queryString) {
+			rol || (rol = 'emprendedor');
+			tab || (tab = 'preguntas');
+
+			var queries = this.parseQueryString(queryString);
+			queries.filter || (queries.filter = 'filtro');
+
+			this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': tab, 'action': 'crearPregunta' };
+			this.metoringSwitchRoles.render();
+
+			// Instance create form for mentoring questions
+			if ( this.mentoringCreateQuestion instanceof Backbone.View ){
+				this.mentoringCreateQuestion.stopListening();
+				this.mentoringCreateQuestion.undelegateEvents();
+			}
+
+			this.mentoringCreateQuestion = new app.MentoringCreateQuestionView();
+			this.mentoringCreateQuestion.render();
+		},
+
+		/**
+		* Init mentoring to evaluation session
+		*/
+		toMentoringEvalSession: function (rol, queryString) {
+
+			rol || (rol = 'emprendedor');
+
+			var queries = this.parseQueryString(queryString);
+			queries.filter || (queries.filter = 'filtro');
+
+			this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': 'sesiones', 'action': 'session' };
+			this.metoringSwitchRoles.render();
+
+			this.mentoringModel.set({'url_mentoria': queries.m}, {silent: true});
+
+			if ( this.mentoringEvalSessionView instanceof Backbone.View ){
+				this.mentoringEvalSessionView.stopListening();
+				this.mentoringEvalSessionView.undelegateEvents();
+			}
+
+			this.mentoringEvalSessionView = new app.MentoringEvalSessionView( { model: this.mentoringModel} );
+			this.mentoringModel.fetch();
+
+		},
+
+		/**
+		* show view in Mentoring Calification Task
+		* @param String show
+		*/
+		getMentoringCalificationTask: function (rol, queryString) {
+
+			rol || (rol = 'mentor');
+
+			var queries = this.parseQueryString(queryString);
+			queries.filter || (queries.filter = 'filtro');
+
+			this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': 'sesiones', 'action': 'session' };
+			this.metoringSwitchRoles.render();
+
+			this.mentoringModel.set({'url_mentoria': queries.m}, {silent: true});
+
+			if ( this.mentoringCalificationTaskView instanceof Backbone.View ){
+				this.mentoringCalificationTaskView.stopListening();
+				this.mentoringCalificationTaskView.undelegateEvents();
+			}
+
+			this.mentoringCalificationTaskView = new app.MentoringCalificationTaskView( { model: this.mentoringModel} );
+			this.mentoringModel.fetch();
+		},
+
+		/**
+		* Init Main Project
+		*/
+		getProjectMain: function (queryString) {
+
+			var queries = this.parseQueryString(queryString);
+			queries.v || (queries.v = 'list');
+
+			var parameters = { dataFilter: queries };
+
+			if ( this.projectListView instanceof Backbone.View ){
+				this.projectListView.stopListening();
+				this.projectListView.undelegateEvents();
+			}
+
+			this.projectListView = new app.ProjectListView({ collection: this.projectList, parameters: parameters });
+			this.projectListView.render();
+			this.projectListView.trigger('getdata');
+		},
+
+		/**
+		* show view in project
+		* @param String theme
+		* @param String show
+		*/
+		getProject: function (project, tab) {
+
+			tab || (tab = 'basico');
+
+			this.projectModel = new app.ProjectModel();
+			this.projectModel.idAttribute = 'url_entidad';
+			this.projectModel.set({'url_entidad': project}, {'silent':true});
+
+			if ( this.projectView instanceof Backbone.View ){
+				this.projectView.stopListening();
+				this.projectView.undelegateEvents();
+			}
+
+			this.projectView = new app.ProjectView({ model: this.projectModel, parameters: { tab: tab } });
+			this.projectModel.fetch();
+		},
+
+		/**
+		* Init Main Calls
+		*/
+		getCallMain: function (queryString) {
+
+			var queries = this.parseQueryString(queryString);
+
+			var parameters = {
+				dataFilter: queries
+			};
+
+			if ( this.callListView instanceof Backbone.View ){
+				this.callListView.stopListening();
+				this.callListView.undelegateEvents();
+			}
+
+			this.callListView = new app.CallListView( {collection:this.callList} );
+
+			// Render list program
+			this.callListView.parameters = parameters;
+			this.callListView.render();
+			this.callListView.trigger('getdata');
+		},
+
+		/**
+		* show view in call
+		* @param String call
+		*/
+		getCall: function (call) {
+
+			this.callModel = new app.CallModel();
+			this.callModel.idAttribute = 'url_convocatoria';
+			this.callModel.set('url_convocatoria', call, {silent:true});
+
+			if ( this.callView instanceof Backbone.View ){
+				this.callView.stopListening();
+				this.callView.undelegateEvents();
+			}
+
+			this.callView = new app.CallView({ model: this.callModel, parameters: {oldView: this.callView} });
+			this.callModel.fetch();
+
+		},
+
+		/**
+		* show view Middleware Programs
+		* @param String encrypted call
+		* @param String encrypted stage
+		* @param String encrypted entity
+		*/
+		getMiddlewarePrograms: function (nickname, program, stage, entity) {
+
+			entity || (entity = null);
+
+			var parameters = {
+				nickname: nickname,
+				entity: entity
+			};
+
+			// remove events if the view exist
+			if ( this.applyProgramsView instanceof Backbone.View ){
+				this.applyProgramsView.stopListening();
+				this.applyProgramsView.undelegateEvents();
+			}
+
+			this.applyProgramsView = new app.ApplyProgramsView({parameters: parameters});
+			this.applyProgramsView.render();
+		},
+
+		/**
+		* show user profile view
+		* @param String nickname
+		*/
+		getUser: function (nickname, tab, queryString) {
+
+			var queries = this.parseQueryString(queryString);
+
+			if(!window.Misc.checkSession(false) && tab != 'basico') {
+				this.navigate( Route.route('usuario.nickname.tab', {nickname: nickname, tab: 'basico'}), {trigger: true} );
+				return;
+			}
+
+			this.userProfileModel = new app.UserModel();
+			this.userProfileModel.idAttribute = 'nickname_usuario';
+			this.userProfileModel.set({'nickname_usuario': nickname}, {'silent':true});
+
+			if ( this.userProfileView instanceof Backbone.View ){
+				this.userProfileView.stopListening();
+				this.userProfileView.undelegateEvents();
+			}
+
+			tab || (tab = 'muro');
+			this.userProfileView = new app.UserProfileView( {model: this.userProfileModel, parameters: { tab: tab, 'dataFilter': queries } } );
+
+			this.userProfileModel.fetch();
+		},
+
+		/**
+		* Init Main Learn
+		*/
+		getLearnMain: function (type, queryString) {
+
+			type || ( type = 'cursos' );
+
+			var queries = this.parseQueryString(queryString);
+			var parameters = {
+				dataFilter: queries,
+				type: type
+			};
+
+			$('#lecture-course').html('');
+
+			// Render view courseListView base
+			this.courseListView.parameters = parameters;
+			this.courseListView.render();
+			this.courseListView.trigger('getData', {type: type});
+		},
+
+		/**
+		* show list course by category
+		* @param String theme
+		* @param String show
+		*/
+		getLearnCategory: function (type, category) {
+
+			type || ( type = 'cursos' );
+
+			// $('#lecture-course').html('');
+
+			var data = { category: category, type: type };
+			var parameters = {
+				dataFilter: data,
+				type: type
+			};
+
+			// Render view
+			this.courseListView.parameters = parameters;
+			this.courseListView.render();
+			this.courseListView.trigger('getData');
+		},
+
+		/**
+		* show view in Course
+		* @param String theme
+		* @param String show
+		*/
+		getCourse: function (type, category, course) {
+			$('#lecture-course').html('');
+
+			this.courseModel = new app.CourseModel();
+			this.courseModel.idAttribute = 'url_curso';
+			this.courseModel.set({'url_curso': course}, {'silent':true});
+
+			if ( this.courseView instanceof Backbone.View ){
+				this.courseView.stopListening();
+				this.courseView.undelegateEvents();
+			}
+
+			this.courseView = new app.CourseView({ model: this.courseModel, attributes: { type: type } });
+		},
+
+		/**
+		* show view in ContentCourse
+		* @param String theme
+		* @param String show
+		*/
+		getCourseContent: function (type, category, course) {
+			$('#lecture-course').html('');
+
+			if(window.Misc.checkSession(true)) {
+
+				this.courseModel = new app.CourseModel();
+				this.courseModel.idAttribute = 'url_curso';
+				this.courseModel.set( {'url_curso': course}, {'silent':true} );
+
+				if ( this.courseContentView instanceof Backbone.View ){
+					this.courseContentView.stopListening();
+					this.courseContentView.undelegateEvents();
+				}
+
+				this.courseContentView = new app.CourseContentView({ model: this.courseModel, attributes: { type: type } });
+
+				this.courseModel.fetch();
+			}
+		},
+
+		/**
+		* show view in CourseClass
+		* @param String theme
+		* @param String show
+		*/
+		getCourseClass: function (type, category, course, theme, lecture) {
+
+			if(window.Misc.checkSession(true)) {
+
+				if ( this.courseClassView instanceof Backbone.View ){
+					this.courseClassView.stopListening();
+					this.courseClassView.undelegateEvents();
+				}
+
+				var parameters = {
+					course: course,
+					theme: theme,
+					lecture: lecture,
+					type: type
+				};
+
+				this.courseModel = new app.CourseModel();
+				this.courseModel.idAttribute = 'url_curso';
+				this.courseModel.set( {'url_curso': course}, {'silent':true} );
+
+				this.courseModel.fetch();
+
+				this.courseClassView = new app.CourseClassView({ model: this.courseModel, parameters: parameters });
+			}
+		},
+
+
+		/**
+		* Init Main Blog
+		*/
+		getBlogMain: function (category) {
+
+			category || (category = '');
+			var data = { category: category };
+
+			this.basesArticleView.dataArticle = data;
+
+			// Render view
+			this.basesArticleView.render();
+		},
+
+		/**
+		* show view in Article
+		* @param String theme
+		* @param String show
+		*/
+		getArticle: function (category, article) {
+
+			this.blogArticleModel.idAttribute = 'url_contenido';
+			this.blogArticleModel.set({'url_contenido': article}, {'silent':true});
+			this.blogArticleModel.url = function () {
+				return window.Misc.urlFull( Route.route('blog.categoria.articulo', {category: category, article: article}) );
+			};
+
+			if ( this.articleView instanceof Backbone.View ){
+				this.articleView.stopListening();
+				this.articleView.undelegateEvents();
+			}
+
+			this.articleView = new app.ArticleView({ model: this.blogArticleModel, attributes: { category: category, article: article } });
+
+			this.blogArticleModel.fetch();
+		},
+
+		/**
+		* Init Main MarketPlace
+		*/
+		getMarketPlaceMain: function (queryString) {
+
+			var queries = this.parseQueryString(queryString);
+
+			var parameters = {
+				tab: 'browse',
+				action: '',
+				dataFilter: queries
+			};
+
+			// Render view marketplace base
+			this.baseMarketPlaceView.parameters = parameters;
+			this.baseMarketPlaceView.render();
+		},
+
+		/**
+		* show view in DetailProduct
+		* @param String theme
+		* @param String show
+		*/
+		getMarketPlaceProduct: function (product) {
+
+			var _this = this;
+
+			this.marketPlaceModel = new app.MarketPlaceModel();
+			this.marketPlaceModel.idAttribute = 'url_producto';
+			this.marketPlaceModel.set( {'url_producto': product}, {'silent':true} );
+
+			if ( this.marketPlaceDetailView instanceof Backbone.View ){
+				this.marketPlaceDetailView.stopListening();
+				this.marketPlaceDetailView.undelegateEvents();
+			}
+
+			this.marketPlaceDetailView = new app.MarketPlaceDetailView({ model: this.marketPlaceModel });
+			this.marketPlaceModel.fetch();
+		},
+
+		/**
+		* show create form seller marketplace
+		* @param Strign queryString
+		*/
+		getMarketPlaceSeller: function () {
+			var parameters = {
+				tab: 'createSeller',
+				action: '',
+				dataFilter: {}
+			};
+
+			// Render view marketplace base
+			this.baseMarketPlaceView.parameters = parameters;
+			this.baseMarketPlaceView.render();
+		},
+
+		/**
+		* show create form product marketplace
+		*/
+		getMarketPlaceCreateProduct: function () {
+			var parameters = {
+				tab: 'createProduct',
+				action: '',
+				dataFilter: {}
+			};
+
+			// Render view marketplace base
+			this.baseMarketPlaceView.parameters = parameters;
+			this.baseMarketPlaceView.render();
+		},
+
+		/**
+		* show Buys form product marketplace
+		*/
+		getMarketPlaceBuyer: function () {
+			var parameters = {
+				tab: 'myBuys',
+				action: '',
+				dataFilter: {}
+			};
+
+			// Render view marketplace base
+			this.baseMarketPlaceView.parameters = parameters;
+			this.baseMarketPlaceView.render();
+		},
+
+		/**
+		* show Sales form product marketplace
+		*/
+		getMarketPlaceSale: function () {
+
+			var parameters = {
+				tab: 'mySales',
+				action: '',
+				dataFilter: {}
+			};
+
+			// Render view marketplace base
+			this.baseMarketPlaceView.parameters = parameters;
+			this.baseMarketPlaceView.render();
+		},
+
+		/**
+		* render marketplace base
+		* show create form product marketplace
+		*/
+		getPurchaseOrder: function (queryString) {
+			var queries = this.parseQueryString(queryString);
+
+			if(!window.Misc.checkSession(false)) {
+				window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.create', queries)) );
+				return;
+			}
+
+			this.marketPlaceModel = new app.MarketPlaceModel();
+			this.marketPlaceModel.idAttribute = 'url_producto';
+			this.marketPlaceModel.set( {'url_producto': queries.product}, {'silent':true} );
+
+			if ( this.marketPlacePurchaseView instanceof Backbone.View ){
+				this.marketPlacePurchaseView.stopListening();
+				this.marketPlacePurchaseView.undelegateEvents();
+			}
+
+			this.marketPlacePurchaseView = new app.MarketPlacePurchaseView({
+				model: this.marketPlaceModel,
+				parameters: {
+					'dataFilter': queries
+				}
+			});
+			this.marketPlaceModel.fetch();
+		},
+
+		/**
+		* render marketplace purchase evaluation
+		* show create form evaluation purchase marketplace
+		*/
+		getPurchaseEvaluation: function (tab, purchase) {
+			this.purchaseModel = new app.PurchaseModel();
+			this.purchaseModel.set( {'codigo_compra': purchase}, {'silent':true} );
+
+			if ( this.purchaseEvaluationView instanceof Backbone.View ){
+				this.purchaseEvaluationView.stopListening();
+				this.purchaseEvaluationView.undelegateEvents();
+			}
+
+			this.purchaseEvaluationView = new app.MarketPlacePurchaseEvaluationView({
+				model: this.purchaseModel,
+				parameters: {
+					'tab': tab
+				}
+			});
+			this.purchaseModel.fetch();
+		},
+
+		/**
+		* Init Main Calendar
+		*/
+		getCalendarMain: function () {
+
+			var dataEvents = {
+				type: "calendar"
+			};
+
+			// Render view
+			this.calendarEventsView.render();
+
+			// Fetch data
+			this.calendarEventsView.trigger('getData', dataEvents);
+		},
+
+		/**
+		* show view in Calendar Event
+		* @param String show
+		*/
+		getEvent: function (event) {
+
+			this.eventModel.set({'codigo_evento': event }, {'silent':true});
+
+			if ( this.eventView instanceof Backbone.View ){
+				this.eventView.stopListening();
+				this.eventView.undelegateEvents();
+			}
+
+			this.eventView = new app.EventView( { model: this.eventModel} );
+			this.eventModel.fetch();
+		},
+
+		/**
+		* show user profile view
+		* @param String queryString
+		*/
+		getUserMain: function (queryString) {
+			var queries = this.parseQueryString(queryString);
+
+			this.userListView = new app.UserListView({
+				collection: this.usersList,
+				parameters: {
+					'dataFilter': queries
+				}
+			});
+			this.userListView.render();
+			this.userListView.trigger('getdata');
+		},
+
+		/**
+		* show search view
+		* @param String queryString
+		*/
+		getSearchMain: function (queryString) {
+			//
+		},
+
+		/**
+		* Init Main Group
+		*/
+		getGroupMain: function (queryString) {
+
+			var queries = this.parseQueryString(queryString);
+			queries.v || (queries.v = 'list');
+
+			var parameters = { dataFilter: queries };
+
+			if ( this.groupListView instanceof Backbone.View ){
+				this.groupListView.stopListening();
+				this.groupListView.undelegateEvents();
+			}
+
+			this.groupListView = new app.GroupListView({ collection: this.groupList, parameters: parameters });
+			this.groupListView.render();
+			this.groupListView.trigger('getdata');
+		},
+
+		/**
+		* show view in group
+		* @param String theme
+		* @param String show
+		*/
+		getGroup: function (group, tab) {
+
+			tab || (tab = 'basico');
+
+			this.groupModel = new app.GroupModel();
+			this.groupModel.idAttribute = 'url_proyecto';
+			this.groupModel.set({'url_proyecto': group},{'silent':true});
+
+			if ( this.groupView instanceof Backbone.View ){
+				this.groupView.stopListening();
+				this.groupView.undelegateEvents();
+			}
+
+			this.groupView = new app.GroupView({ model: this.groupModel, parameters: { tab: tab } });
+			this.groupModel.fetch();
+		},
+
+		/**
+		* get survey
+		* @param survey
+		*/
+		getSurvey: function (survey, queryString) {
+
+			var queries = this.parseQueryString(queryString);
+
+			this.surveyModel = new app.SurveyModel();
+			this.surveyModel.idAttribute = 'url_encuesta';
+			this.surveyModel.set({'url_encuesta': survey}, {'silent':true});
+
+			if( this.surveyView instanceof Backbone.View ) {
+				this.surveyView.stopListening();
+				this.surveyView.undelegateEvents();
+			}
+
+			this.surveyView = new app.SurveyView( {model: this.surveyModel, parameters: {'dataFilter': queries} });
+
+			this.surveyModel.fetch();
+		},
+
+		/**
+		* get survey preview
+		* @param survey
+		*/
+		getSurveyReview: function (survey, encriptuser) {
+
+			this.surveyModel = new app.SurveyModel();
+			this.surveyModel.idAttribute = 'url_encuesta';
+			this.surveyModel.set({'url_encuesta': survey}, {silent:true});
+
+			if( this.surveyPreview instanceof Backbone.View ) {
+				this.surveyPreview.stopListening();
+				this.surveyPreview.undelegateEvents();
+			}
+
+			this.surveyPreview = new app.SurveyReview( {model:this.surveyModel, parameters: {'pageSize': 100}} );
+
+			this.surveyModel.fetch({ data:{'codigo_usuario':encriptuser} });
+		},
+
+		/**
+		* show step user profile view
+		* @param String nickname
+		*/
+		getStepProfile: function (queryString) {
+
+			var queries = this.parseQueryString(queryString);
+
+			this.userProfileModel = new app.UserModel();
+			this.userProfileModel.idAttribute = 'nickname_usuario';
+			this.userProfileModel.set({'nickname_usuario': queries.nickname}, {'silent':true});
+
+			if ( this.stepProfileView instanceof Backbone.View ){
+				this.stepProfileView.stopListening();
+				this.stepProfileView.undelegateEvents();
+			}
+
+			this.stepProfileView = new app.StepProfileView( {model: this.userProfileModel } );
+
+			this.userProfileModel.fetch();
+		},
+
+		/**
+		* initialize settings of register
+		*/
+		initRegister: function () {
+
+			var modelRegisterSurvey = new app.SurveyModel();
+			modelRegisterSurvey.url = function () {
+				return window.Misc.urlFull( Route.route('encuesta.register') );
+			};
+
+			if( this.surveyView instanceof Backbone.View ) {
+				this.surveyView.stopListening();
+				this.surveyView.undelegateEvents();
+			}
+
+			this.surveyView = new app.SurveyView({
+				el: $('#register-section #survey-content'),
+				model: modelRegisterSurvey
+			});
+
+			if( $('#register-section #survey-content').length )
+				modelRegisterSurvey.fetch();
+		}
+
+	}) );
 
 })(jQuery, this, this.document);
 

@@ -3,11 +3,12 @@
 var sharedsession = require("express-socket.io-session"),
 	Redis = require('ioredis'),
 	redis = new Redis(),
+	_ = require('underscore'),
 	Misc = require('../../js/helpers/misc.js'),
 	config = require('../../config/config'),
 	mongoose = require('mongoose'),
 	User = mongoose.model('User'),
-	Notification = mongoose.model('Notification');
+	// Notification = mongoose.model('Notification'),
 	Notifications = require('./notifications');
 
 // Get user from io handshake;
@@ -22,14 +23,16 @@ function getUserFromHS(hs, callback) {
 /**
 *
 */
-module.exports = function (io, process, sessionStore) {
+module.exports = function (server, io, sessionStore) {
 
 	// Initialize attributes
 	var ioUsers = {},
-		hs = null;
+		hs = null,
+		host = null;
 
 	// Namespace for notifications
 	var notifyio = io.of('nsp-notify').use( sharedsession(sessionStore, { autoSave: false }) );
+
 
 	// Redis broadcasting
 	redis.subscribe('user-channel', 'notification-channel', function(err, count) {});
@@ -45,26 +48,40 @@ module.exports = function (io, process, sessionStore) {
 		var toChannel = {
 			'notification-channel': function () {
 
-				if( message.data.receivedBy && notifyio.connected[message.data.receivedBy] ){
-					var paramNotify = {
-						title: message.data['title'],
-						content: message.data['content'],
-						icon: message.data['image']
-					};
-					notifyio.connected[message.data.receivedBy].emit(channel + ':' + message.event, paramNotify);
-				}
-
+				// Save user notification
 				getUserFromHS(hs, function (err, user) {
-					if(err) return err;
+					if(err) { console.log('getUserFromHS', err); return err; }
 
 					var notify = message.data;
 
 					notify.deliveredBy = user;
 
 					Notifications.saveOne(notify, function (err) {
-						if(err) return err;
+					if(err) { console.log('Notifications', err); return err; }
 					});
 				});
+
+				// Emit notifications
+				if( message.data.receivedBy && notifyio.to(host).connected[ioUsers[message.data.receivedBy]] ) {
+					// console.log( 'send socket::', notifyio.to(host).connected[ioUsers[message.data.receivedBy]] );
+					var paramNotify = {
+						title: message.data['title'],
+						content: message.data['content'],
+						icon: message.data['image']
+					};
+					notifyio.to(host).connected[ioUsers[message.data.receivedBy]].emit(channel + ':' + message.event, paramNotify);
+
+					getUserFromHS( notifyio.to(host).connected[ioUsers[message.data.receivedBy]].handshake, function (err, user) {
+						if(user) {
+							// Get last 5 notification and count to all
+							Notifications.getNotsNCountOfUser(user, 5, function (notificationsUser, notifyCount) {
+
+								// Send notifications for user
+								notifyio.to(host).connected[ioUsers[user.cod]].emit('getNotifications', notificationsUser, notifyCount);
+							});
+						}
+					});
+				}
 			},
 
 			'user-channel': function () {
@@ -84,9 +101,13 @@ module.exports = function (io, process, sessionStore) {
 
 	// Listen socket connection
 	notifyio.on('connection', function (socket) {
+
+		host = socket.handshake.headers.host.split(":").shift();
+		socket.join(host);
+
 		console.log( 'Un cliente se conecto a notificaciones');
 
-		// When client was connected
+		// When client was connected 
 		socket.on('checkuser', function (addUser) {
 
 			var cookies = Misc.parseCookies(socket.handshake.headers['cookie']);
@@ -99,22 +120,19 @@ module.exports = function (io, process, sessionStore) {
 			User.findOne({cod: addUser.id}, function (err, user) {
 				if(err) return err;
 
-				socket.handshake.session.user = user.id;
+				if(user) {
 
-				hs = socket.handshake;
+					if(socket.handshake.session) socket.handshake.session.user = user.id;
 
-				// Query noptifications
-				var notificationsUser = {},
-					notifyQuery = Notification.find({ $or: [{"receivedBy": user}, {"receivedBy": user.cod}], read:false })
-													.sort({created:-1})
-													.exec(function (err, nots) {
-														if(err) return new Error(err.message);
+					hs = socket.handshake;
 
-														notificationsUser = nots;
-													});
+					// Get last 5 notification and count to all
+					Notifications.getNotsNCountOfUser(user, 5, function (notificationsUser, notifyCount) {
 
-				// Send notifications for user
-				socket.emit('getNotifications', notificationsUser);
+						// Send notifications for user
+						socket.emit('getNotifications', notificationsUser, notifyCount);
+					});
+				}
 			});
 		});
 	});
