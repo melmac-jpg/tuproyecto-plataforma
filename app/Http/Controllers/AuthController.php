@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Session, Request, Redirect, View, Auth, Input, Lang, Response, App, Log, Socialize, TuProyecto, URL;
+use Session, Request, Redirect, View, Auth, Input, Lang, Response, App, Log, Socialite, TuProyecto, URL;
 
 use App\Usuario, App\Institucion, App\UsuarioInstitucion, App\RegistroSesion, App\Estado, App\Credencial, App\TipoCredencial, App\TipoConcepto;
 
@@ -121,7 +121,7 @@ class AuthController extends Controller {
 		    // If code is provided get user data and sign in
 		    if (!empty(Input::get('oauth_token')) && !empty(Input::get('oauth_verifier')))
 		    {
-		    	$user = Socialize::with('twitter')->user();   
+		    	$user = Socialite::with('twitter')->user();   
 		        if(is_object($user) && isset($user->id)) {
 					$data['tipo_credencial'] = 'twitter';
 			        $data['credencial'] = $user->id;
@@ -130,6 +130,7 @@ class AuthController extends Controller {
 		        	$data['nickname_usuario'] = $user->nickname ?: '';
 		        	$data['imagen_usuario'] = $user->user['profile_image_url'] ?: '';
 		        	$data['biografia_usuario'] = $user->user['description'] ?: '';
+		        	$data['typeuser'] = Input::get('typeuser');
 		        
 		        	$user = $this->socialAuth($data);
 		        	if(isset($user['success']) && $user['success'] == true) {
@@ -141,7 +142,8 @@ class AuthController extends Controller {
     			App::abort(500);
 		    }
 	        // Redirect to twitter login url
-    		return Socialize::with('twitter')->redirect();
+    		return Socialite::driver('twitter')->redirect();
+
 		}catch(\Exception $e){
 			Log::error($e->getMessage());
 			return back()->withErrors(Lang::get('app.exception'));

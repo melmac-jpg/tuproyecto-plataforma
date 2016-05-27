@@ -59,6 +59,9 @@
 
 							<div class="content-register-inner">
 								@if($institution->registro_persona  && $institution->registro_entidad && empty($type))
+									<div class="text-center">
+										<label class="label title text-center text-md lighter-text"> Selecciona como deseas registrarte</label>
+									</div>
 									<ul class="social-login mobile-block-grid-1 tablet-block-grid-2 list-register-social text-center">
 										<li>
 											<a href="{{ URL::route('register',['type'=>'person']) }}" class="button medium sky-blue expand btn-lowerc btn-shadow radius">
@@ -72,10 +75,12 @@
 										</li>
 									</ul>
 								@endif	
-								@if($institution->registro_persona && $type == 'person' || !$institution->registro_entidad &&  !$institution->registro_persona)
-									@include ('public.login.logindefault')
-								@elseif($institution->registro_entidad || $type == 'entity')
+								@if($institution->registro_entidad && $type == 'entity' || !$institution->registro_persona && $institution->registro_entidad)
 									@include ('public.login.loginentity')
+								@elseif($institution->registro_persona && $type == 'person')
+									@include ('public.login.logindefault')
+								@else
+									@include ('public.login.logindefault')
 								@endif
 							</div>
 						</div>

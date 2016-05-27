@@ -18,7 +18,7 @@
 						</a>
 					</li>
 					<li>
-						<a href="{{ URL::route('auth.twitter') }}" class="login_twitter button small expand btn-lowerc radius btn-shadow btn-bold social-btn-twitter social-btn-register text-left">
+						<a href="{{ URL::route('auth.twitter', ['typeuser' => $type == 'person' || $type == "" ? 1 : 2 ]) }}" class="login_twitter button small expand btn-lowerc radius btn-shadow btn-bold social-btn-twitter social-btn-register text-left">
 							Twitter
 							<i class="right mdi mdi-twitter icon-btn"></i>
 						</a>
