@@ -926,7 +926,7 @@ a.content-close {
 	cursor: pointer;
 	text-decoration: none !important;
 	color: $aluminum;
-	z-index: 99;
+	z-index: 90;
 	@include transition(all .2s linear 0s);
 
 	&:hover{
@@ -1053,18 +1053,31 @@ ul.format-countdown {
 	}
 }
 
+// notifications
 .notify-quantity {
 	position: relative;
 	line-height: normal;
+	display: inline-block;
 
 	.quantity-value {
 		position: absolute;
-		top: 0px;
-		right: -3px;
-		background-color: red;
-		color: $white;
-		line-height: 1;
-		padding: rem-calc(4);
+    bottom: 0px;
+    right: -3px;
+    background-color: #DB0010;
+    color: $white;
+    font:{
+    	size: 11px;
+    	weight: 500;
+    }
+    line-height: 1.7em;
+    padding: 0;
+    width: 1.7em;
+    height: 1.7em;
+    text-align: center;
 		@include border-radius(50%);
 	}
+}
+
+.content-notifications {
+	width: rem-calc(400) !important;
 }

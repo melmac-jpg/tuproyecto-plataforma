@@ -1,6 +1,8 @@
 // Include notiftication dependencies for client side
-var config = require('../config/config');
 require('html5-desktop-notifications/desktop-notify');
+var config = require('../config/config'),
+	NotifyViewList = require('../../frontend/app/scripts/views/notification/notifylist'),
+	FriendshipNotifyView =  require('../../frontend/app/scripts/views/notification/friendshipnotify');
 
 // socket.io client
 var ioNotify = require('socket.io-client').connect( config.host +':'+ config.port +'/nsp-notify', { 'forceNew': true });
@@ -36,10 +38,32 @@ ioNotify.on("getNotifications", function (nots, countNot) {
 // Render html notification
 function render (data) {
 
-	// console.log( data );
+	console.log( data );
 
+	// Render notifications quantity
 	$('.notify-quantity').append( _.template(($('#count-notify-tpl').html() || ''))(data) );
-	// $('.content-notifications').html( _.template(($('#notifications-tpl').html() || ''))(data) );
+
+	// Render notifications collection
+	if( data.notifications ){
+		if ( friendshipNotifyList instanceof Backbone.View ){
+			friendshipNotifyList.stopListening();
+			friendshipNotifyList.undelegateEvents();
+		}
+
+		var friendshipNotifyList = new NotifyViewList({
+			el: $('.content-notifications'),
+			collection: new ( Backbone.PageableCollection.extend({
+				mode: 'client',
+				state: {
+		            firstPage: 1,
+		            pageSize: 15 //number of records to show by page
+		        }
+			}) )(data.notifications),
+			parameters: {
+				NotifyView : FriendshipNotifyView
+			}
+		});
+	}
 }
 
 // Listener for notification click event
@@ -73,7 +97,7 @@ window.addEventListener('load', function() {
 	if( permissionLevel == notify.PERMISSION_DENIED || permissionLevel == notify.PERMISSION_DEFAULT ){
 
 		notify.requestPermission(function () {
-			console.log( 'Permitio' );
+			console.log( 'Permitio Notificaciones' );
 		});
 	}
 

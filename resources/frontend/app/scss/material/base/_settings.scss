@@ -255,7 +255,7 @@ $h6-font-size: 1rem;
 $paragraph-font-family: $body-font-family;
 $paragraph-font-weight: 300;
 $paragraph-font-size: 1rem;
-$paragraph-line-height: 1.3;
+$paragraph-line-height: 1.5;
 // $paragraph-margin-bottom: rem-calc(20);
 $paragraph-aside-font-size: rem-calc(13);
 // $paragraph-aside-line-height: 1.35;
@@ -575,7 +575,7 @@ $f-dropdown-font-color: $charcoal;
 // $f-dropdown-font-size: rem-calc(14);
 // $f-dropdown-list-padding: rem-calc(5, 10);
 // $f-dropdown-line-height: rem-calc(18);
-// $f-dropdown-list-hover-bg: $smoke  ;
+$f-dropdown-list-hover-bg: $color-main-wrap-alt;
 // $dropdown-mobile-default-float: 0;
 
 // We use this to control the styles for when the dropdown has custom content.
@@ -1396,7 +1396,7 @@ $tooltip-font-weight: $font-weight-bold; //$font-weight-normal;
 // $include-html-top-bar-classes: $include-html-classes;
 
 // Background color for the top bar
-$topbar-bg-color: $white;//$oil;
+$topbar-bg-color: $white;
 $topbar-bg: $topbar-bg-color;
 
 // Height and margin
@@ -1411,7 +1411,7 @@ $topbar-margin-bottom: rem-calc(0);
 $topbar-dropdown-bg: $white;
 $topbar-dropdown-link-color: $steel;
 $topbar-dropdown-link-bg: $white;
-$topbar-dropdown-link-weight: 300;
+$topbar-dropdown-link-weight: $font-weight-lighter;
 $topbar-dropdown-toggle-size: 3px;
 $topbar-dropdown-toggle-color: $black;//$white;
 $topbar-dropdown-toggle-alpha: 1; //.4;
@@ -1421,7 +1421,7 @@ $topbar-link-color: $steel;
 $topbar-link-color-hover: $black;
 $topbar-link-color-active: $black;//$color-active-header;
 $topbar-link-color-active-hover: $black;
-$topbar-link-weight: 300;
+$topbar-link-weight: $font-weight-lighter;
 $topbar-link-font-size: rem-calc(16);
 $topbar-link-hover-lightness: 0%; // Darken by 10%
 $topbar-link-bg: $topbar-bg;
@@ -1430,8 +1430,8 @@ $topbar-link-bg-hover: $topbar-bg;
 $topbar-link-bg-active: $topbar-bg;
 $topbar-link-bg-active-hover: $topbar-bg;
 $topbar-link-font-family: $font-family-sanfrancisco;
-$topbar-link-text-transform: $texttransform-header;//none;
-$topbar-link-padding: 20px;//$topbar-height / 3;
+$topbar-link-text-transform: $texttransform-header;
+$topbar-link-padding: 20px;
 // $topbar-back-link-size: $h5-font-size;
 $topbar-link-dropdown-padding: 5px;
 

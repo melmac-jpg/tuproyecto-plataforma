@@ -12,7 +12,10 @@ exports = module.exports = function (app, mongoose) {
 		// read: { type: Boolean, 'default': false },
 		readBy: [{type: Schema.Types.ObjectId, ref: 'User'}],
 		isGlobal: { type: Boolean, 'default': false },
-		created: { type: Date, 'default': Date.now() }
+		created: { type: Date, 'default': Date.now() },
+		institution: { type: Number, required: true },
+		url: { type: String, required: true },
+		type: { type: Number, 'default': 1, required: true} // general = 1, friendship = 2
 	});
 
 	var Notification = mongoose.model('Notification', notificationSchema);

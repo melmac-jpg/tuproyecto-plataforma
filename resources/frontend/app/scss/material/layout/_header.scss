@@ -3,7 +3,7 @@
 * ----------------
 */
 #{$header-wrap}{
-	@include box-shadow(0px 1px 3px $base);
+	@include box-shadow( 0px 1px 3px rgba($black,.5) );
 	border-top: 4px solid #{$background-header};
 
 	#nav-header, #nav-header-side {
@@ -21,22 +21,10 @@
 		.avatar {
 			position: relative;
 
-			&:after {
-				content: "";
-				position: absolute;
-				display: block;
-				width: 0px;
-				height: 0px;
-				border-width: 0px;
-				border-style: solid inset inset;
-				border-image: none;
-				border-color: $background-header transparent transparent;
-			}
-
 			img {
-				min-width: rem-calc(40);
-				width: rem-calc(40);
-				height: rem-calc(40);
+				min-width: rem-calc(45);
+				width: rem-calc(45);
+				height: rem-calc(45);
 				@include border-radius(50%);
 				@include box-shadow(2px 2px 4px rgba($black,.5));
 			}
@@ -75,29 +63,22 @@
 			margin: rem-calc(0 0 0 20);
 		}
 
-		.has-dropdown {
-			> a{
-				padding: {
-					right: rem-calc($topbar-link-padding) !important;
-				}
+		// hamburger icon menu
+		.menu-icon-custom {
+			font-size: rem-calc(28);
+		}
 
-				&:after{
-					right: rem-calc(-10);
-				}
+		.has-dropdown {
+			> a {
 
 				&.avatar{
 					margin: 0px;
-					// padding: {
-					// 	right: 0px !important;
-					// }
-					&:after{
-						right: -1em;
-					}
 				}
 			}
 		}
 
 		.top-bar-section {
+
 			li:not(.has-form) {
 				padding: 0;
 
@@ -107,12 +88,25 @@
 					&:not(.button) {
 						height: $topbar-height;
 					}
-				}
 
-				a:hover:not(.button):not(.inst-logo),
-				a.active:not(.button):not(.inst-logo) {
-						color: $topbar-link-color-active;
-						border-bottom: 3px solid #{$background-header};
+					&.has-icon-notify {
+						color: $base;
+						font-size: rem-calc(34);
+
+						&.message-notify { font-size: rem-calc(30) }
+						&.friendship-notify { font-size: rem-calc(34) }
+						&.notification-notify { font-size: rem-calc(34) }
+					}
+
+					&:hover:not(.button):not(.inst-logo),
+					&.active:not(.button):not(.inst-logo) {
+							color: $topbar-link-color-active;
+							border-bottom: 3px solid #{$background-header};
+
+							&.has-icon-notify {
+								color: $jumbo;
+							}
+					}
 				}
 			}
 
@@ -147,7 +141,7 @@
 				width: 100%;
 			}
 
-			// left nav menu
+			// Left nav menu
 			ul.left-top-menu {
 				display: block;
 
@@ -156,11 +150,12 @@
 				}
 			}
 
-			// right nav menu
+			// Right nav menu
 			ul.right-top-menu {
-				li:not(.has-form) {
+				> li:not(.has-form) {
 					> a {
 						border: none !important;
+						padding: 0 rem-calc(15) !important;
 					}
 				}
 			}
@@ -181,7 +176,7 @@
 			text-align: center;
 			z-index: 1;
 
-			img{
+			img {
 				width: auto;
 				height: rem-calc(40);
 			}
@@ -286,5 +281,74 @@
 
 	.content-btn-create {
 		position: relative;
+	}
+}
+
+// Menu items options
+// ------------------
+#topmenu-main-options {
+	position: fixed;
+	overflow-y: auto;
+	width: 100%;
+	max-width: 100vw;
+	height: 100%;
+	max-height: 100vh;
+	z-index: 98;
+	background-color: $white;
+	padding: rem-calc(50 0 50);
+
+	.top-menu-opts {
+		img.welcome-image-menu {
+			max-width: rem-calc(105);
+			width: auto;
+			height: auto;
+			margin-top: rem-calc(30);
+		}
+	}
+
+	ul.wrapper-item-options {
+		@include redefine-padding-gb($padding: rem-calc(10 20));
+		margin: rem-calc(20 0);
+
+		> li {
+			.item-menu-opts {
+				background-color: transparent;
+				padding: rem-calc(40);
+				height: rem-calc(270);
+
+				.title-category-opts {
+					margin: rem-calc(8 0);
+					border-bottom: 1px solid $hr-border-color;
+					font: {
+						weight: 200;
+					}
+				}
+
+				&:hover, &.active {
+					background-color: $white;
+					@include border-radius($global-radius);
+					@include box-shadow( 2px 2px 15px rgba($black,.3) );
+				}
+
+				ul.list-menu-opts {
+					list-style: none none outside;
+					margin: 0;
+
+					> li {
+						> a {
+							color: $tuatara;
+							font: {
+								size: rem-calc(14);
+							}
+
+							&:hover, &:focus {
+								color: $sky-blue;
+								text-decoration: none;
+							}
+						}
+					}
+				}
+			}
+		}
 	}
 }
