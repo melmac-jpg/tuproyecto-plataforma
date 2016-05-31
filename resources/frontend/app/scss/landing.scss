@@ -145,11 +145,11 @@
   @import "material/layout/sections/login/login";
 
   // terpel
-  @import "landing/layout/sections/terpel/institution-register";
-  @import "landing/layout/sections/terpel/stages-design-for-change";
-  @import "landing/layout/sections/terpel/entrepreneurship";
-  @import "landing/layout/sections/terpel/stats-numbers";
-  @import "landing/layout/sections/terpel/institution-description";
+  @import "landing/layout/sections/terpel/terpel-institution-register";
+  @import "landing/layout/sections/terpel/terpel-stages-design-for-change";
+  @import "landing/layout/sections/terpel/terpel-entrepreneurship";
+  @import "landing/layout/sections/terpel/terpel-stats-numbers";
+  @import "landing/layout/sections/terpel/terpel-institution-description";
 
   // reb
   @import "landing/layout/sections/reb/reb-institution-description";
@@ -179,7 +179,6 @@
 
   // cecar
   @import "landing/layout/sections/cecar/cecar-intro-section";
-  @import "landing/layout/sections/cecar/cecar-articles";
   @import "landing/layout/sections/cecar/cecar-team";
 
 // states
