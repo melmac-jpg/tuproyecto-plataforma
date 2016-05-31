@@ -17,6 +17,7 @@ app || (app = {});
         templateTopDetail: _.template( ($('#info-basic-product-tpl').html() || '') ),
         templateClassification: _.template( ($('#info-classification-product-tpl').html() || '') ),
         templateDescription: _.template( ($('#info-description-product-tpl').html() || '') ),
+        templateEntity: _.template( ($('#info-entity-product-tpl').html() || '') ),
         events: {
             'submit #form-buy-product': 'onBuyProduct',
             'click .product-shared-list .show-user-likes': 'onShowUserLikes',
@@ -54,9 +55,10 @@ app || (app = {});
             this.listenTo( this.model, 'change:state_product', this.toggleEditForm );
             this.listenTo( this.model, 'change:imagen_producto', this.renderMainImage );
             this.listenTo( this.model, 'change:nombre_producto change:resumen_producto', this.renderInfoBasic );
+            this.listenTo( this.model, 'change:entidad_usuario', this.renderInfoEntity );
             this.listenTo( this.model, 'change:codigo_proyecto change:codigo_categoria_producto change:codigo_clase_producto change:precio_producto change:cantidad_producto', this.renderInfoClassification );
             this.listenTo( this.model, 'change:descripcion_producto', this.renderInfoDescription );
-            this.listenTo( this.model, 'request', this.loadSpinner );
+            // this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
             // Events Listener custome
@@ -91,6 +93,7 @@ app || (app = {});
                 this.referenceViews();
                 this.renderMainImage();
                 this.renderInfoBasic();
+                this.renderInfoEntity();
                 this.renderInfoClassification();
                 this.renderInfoDescription();
             }
@@ -279,6 +282,14 @@ app || (app = {});
         */
         renderInfoBasic: function (model, value, opts) {
             this.$('#product-infobasic-container').html( this.templateTopDetail(this.model.toJSON()) );
+            this.ready();
+        },
+
+        /**
+        * render info entity
+        */
+        renderInfoEntity: function (model, value, opts) {
+            this.$('#product-infoentity-container').html( this.templateEntity(this.model.toJSON()) );
             this.ready();
         },
 

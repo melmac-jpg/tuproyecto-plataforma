@@ -12,7 +12,16 @@
 				<textarea name="resumen_producto" rows="3" class="edit-field-text" required data-abide-validator="maxLength" data-maxlen="235" ><%- resumen_producto %></textarea>
 			</div>
 		</div>
-
+		<% if(!_.isUndefined(entidad_usuario) && !_.isNull(entidad_usuario)){ %>
+			<div class="row">
+				<select name="entidad_usuario" class="chosen-select-deselect" data-placeholder="Seleccione una empresa">
+					<option value=""></option>
+					@foreach( App\Entidad::getEntitysList() as $entity)
+						<option value="{{ $entity->key }}" <%- entidad_usuario == '{{ $entity->key }}' ? 'selected': ''%> >{{ $entity->value }}</option>
+					@endforeach
+				</select>
+			</div>	
+		<% } %>	
 		<div class="row">
 			<div class="columns tablet-3 tablet-offset-9">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
