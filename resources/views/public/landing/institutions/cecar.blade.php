@@ -5,7 +5,7 @@
 			<div class="content-data-list">
 				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-5">
 					<li>
-						<a href="blog/emprendimiento/mision-cecar">
+						<a href="blog/general/mision-cecar">
 							<div class="item-wrap-list radius text-center intro-boxes">
 								<div class="title-box">
 									<h5 class="title-small title-intro-boxes">Misión</h5>
@@ -16,7 +16,7 @@
 						</a>
 					</li>
 					<li>
-						<a href="blog/emprendimiento/objetivos-cecar">
+						<a href="blog/general/objetivos-cecar">
 							<div class="item-wrap-list radius text-center intro-boxes">
 								<div class="title-box">
 									<h5 class="title-small title-intro-boxes">Objetivos</h5>
@@ -27,7 +27,7 @@
 						</a>
 					</li>
 					<li>
-						<a href="blog/emprendimiento/contextualizacion-cecar">
+						<a href="blog/general/contextualizacion-cecar">
 							<div class="item-wrap-list radius text-center intro-boxes">
 								<div class="title-box">
 									<h5 class="title-small title-intro-boxes">Contextualización</h5>
@@ -38,7 +38,7 @@
 						</a>
 					</li>
 					<li>
-						<a href="blog/emprendimiento/estructura-cecar">
+						<a href="blog/general/estructura-cecar">
 							<div class="item-wrap-list radius text-center intro-boxes">
 								<div class="title-box">
 									<h5 class="title-small title-intro-boxes">Estructura</h5>
@@ -49,7 +49,7 @@
 						</a>
 					</li>
 					<li>
-						<a href="blog/emprendimiento/proceso-formacion-cecar">
+						<a href="blog/general/proceso-formacion-cecar">
 							<div class="item-wrap-list radius text-center intro-boxes">
 								<div class="title-box">
 									<h5 class="title-small title-intro-boxes">Proceso<br> de formación</h5>

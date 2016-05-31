@@ -488,6 +488,7 @@ module.exports = function(grunt) {
 				compass: true,
 				update: false
 			},
+
 			app: {
 				options: {
 					loadPath: [
