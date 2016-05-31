@@ -1,8 +1,9 @@
 {
 	"port": 3000,
-	"host": "localhost",
+	"host": "http://192.168.1.30",
 	"db": {
-		"name": "tuproyecto"
+		"name": "tuproyecto",
+		"host": "192.168.1.30"
 	},
 	"session": {
 		"secret": "TuProyecto",

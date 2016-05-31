@@ -1,0 +1,39 @@
+%terpel-entrepreneurship {
+	#entrepreneurship {
+		background-color: $white-smoke;
+
+		.entrepreneurship-section-title {
+			color: $terpel-purple-color;
+			margin-bottom: rem-calc(50);
+		}
+
+		.entrepreneurship-box {
+			.entrepreneurship-title {
+				height: rem-calc(56);
+				overflow: hidden;
+				margin-top: rem-calc(20);
+				margin-bottom: rem-calc(20);
+			}
+
+			.color-magenta {
+				color: $terpel-magenta-color;
+			}
+
+			.color-do {
+				color: $terpel-do-color;
+			}
+
+			.color-imagine {
+				color: $terpel-imagine-color;
+			}
+			.entrepreneurship-place {
+				color: $charcoal;
+				font-size: rem-calc(14);
+				font-weight: 200;
+				span {
+					color: $aluminum;
+				}
+			}
+		}
+	}
+}

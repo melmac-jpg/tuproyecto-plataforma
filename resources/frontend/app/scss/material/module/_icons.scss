@@ -72,7 +72,7 @@ $material-transition-icon-delay: 0s !default;
 	}
 }
 // hamburger material icon
-.md-hamburger__icon {
+.md-hamburger__icon, .md-hamburger-close__icon {
 
 	&.bubbleback {
 		&:before {
@@ -98,10 +98,10 @@ $material-transition-icon-delay: 0s !default;
 		}
 
 		&:before {
-			bottom: 200%;
+			bottom: .3em; //200%;
 		}
 		&:after {
-			top: 200%;
+			top: .3em; //200%;
 		}
 	}
 }

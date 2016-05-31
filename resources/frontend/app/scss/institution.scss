@@ -345,10 +345,13 @@ ul.list-circles-entrepreneurship {
 		}
 
 		.top-bar-section {
-			li:not(.has-form){
-				a:hover:not(.button):not(.inst-logo),
-				a.active:not(.button):not(.inst-logo) {
-					border-bottom-color: #{$background-header};
+			:not([data-dropdown-content]) {
+
+				li:not(.has-form){
+					a:hover:not(.button):not(.inst-logo),
+					a.active:not(.button):not(.inst-logo) {
+						border-bottom-color: #{$background-header};
+					}
 				}
 			}
 		}

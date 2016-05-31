@@ -14,7 +14,7 @@ class UserEventListener
      * Handle user login events.
      */
     public function onUserLogin($user) {
-        
+
         $institution = Institucion::findOrFail( RegistroSesion::getInstitution() );
 
         // Compile style institution
@@ -35,7 +35,7 @@ class UserEventListener
 
         // Acceptance terms
         $query = AceptacionTerminos::query();
-        $query->join('param.version_terminos', 'aceptacion_terminos.codigo_version_terminos', '=', 'version_terminos.codigo_version_terminos');        
+        $query->join('param.version_terminos', 'aceptacion_terminos.codigo_version_terminos', '=', 'version_terminos.codigo_version_terminos');
         $query->join('param.terminos_condiciones', function($join) {
             $join->on('version_terminos.codigo_terminos_condiciones', '=', 'terminos_condiciones.codigo_terminos_condiciones')
                 ->on('terminos_condiciones.version_actual_terminos', '=', 'version_terminos.numero_version_terminos');
@@ -50,7 +50,7 @@ class UserEventListener
         }
 
         // CheckUser on Broadcast
-        // event(new CheckUser($user));
+        event(new CheckUser($user));
     }
 
     /**
@@ -60,8 +60,8 @@ class UserEventListener
         // Remove cookie
         Cookie::queue(Cookie::forget('_user_id'));
 
-        // Flush session 
-        Session::flush();        
+        // Flush session
+        Session::flush();
     }
 
     /**

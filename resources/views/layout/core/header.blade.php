@@ -31,43 +31,61 @@
 				<li class="right-nav-top-bar">
 					{{-- Right Nav Section --}}
 					<ul class="right right-top-menu inline-list-grid">
-						{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); /*--}}
-						@foreach ($parents as $parent)
-							<li class="has-dropdown">
-								<a href="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($parent->ruta_menu_institucion ? url($parent->ruta_menu_institucion) : '#') : $parent->ruta_menu_institucion }}" target="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $parent->seccion_menu_institucion }}">{{ $parent->nombre_item_menu }}</a>
-								<ul class="dropdown right">
-									{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); /*--}}
-									@foreach ($children as $son)
-										<li><a href="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '#') : $son->ruta_menu_institucion }}" target="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $son->seccion_menu_institucion }}">{{ $son->nombre_item_menu }}</a></li>
-									@endforeach
+						<li class="has-dropdown">
+							<a href="#" class="has-icon-notify message-notify"><span class=""><i class="mdi mdi-message vcenter"></i></span></a>
+							<ul class="dropdown right">
+								<li>
+									<div>
+										{{-- render notifications --}}
+									</div>
+								</li>
+							</ul>
+						</li>
+						<li class="has-dropdown">
+							<a href="#" class="has-icon-notify friendship-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="friendship-opt-notify">
+								<span class="notify-quantity"><i class="mdi mdi-account-multiple vcenter"></i></span>
+							</a>
+							<div id="friendship-opt-notify" class="content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
+								<ul class="notifications-list">
+									{{-- Render friendship notifications --}}
 								</ul>
-							</li>
-						@endforeach
+							</div>
+						</li>
+						<li class="has-dropdown">
+							<a href="#" class="has-icon-notify notification-notify"><span class=""><i class="mdi mdi-bell vcenter"></i></span></a>
+							<ul class="dropdown right">
+								<li>
+									<div>
+										{{-- render notifications --}}
+									</div>
+								</li>
+							</ul>
+						</li>
 
 						@if (Auth::check())
 					    	<li class="has-dropdown">
-					    		<a class="avatar" data-options="align:right;is_hover:true;hover_timeout:0" data-dropdown="user-opt-menu">
+					    		<a class="avatar" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="user-opt-menu">
 					    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
 								</a>
-								<ul id="user-opt-menu" class="notification-layer-dropdown tiny text-right" data-dropdown-content aria-autoclose="false" aria-hidden="true">
+								<ul id="user-opt-menu" class="notification-layer-dropdown small radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 									<li>
 										<a href="{{ URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario]) }}" title="{{ Lang::get('app.profile') }}">
 											{{ Lang::get('app.profile') }}
-											<i class="mdi mdi-account-settings-variant mdi-18 vtop"></i>
+											<i class="mdi mdi-account-settings-variant mdi-21 vcenter right"></i>
 										</a>
 									</li>
 									@if (App::environment('local'))
 										<li>
 											<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="45399">
 												Volver a mi cuenta
-												<i class="mdi mdi-account mdi-18 vtop"></i>
+												<i class="mdi mdi-account mdi-21 vcenter right"></i>
 											</a>
 										</li>
 										@foreach( App\Usuario::getEntitysUser() as $entity)
 											<li>
 												<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="{{$entity->codigo_usuario}}">
 													{{$entity->nombre_usuario}}
-													<i class="mdi mdi-account mdi-18 vtop"></i>
+													<i class="mdi mdi-account mdi-21 vcenter right"></i>
 												</a>
 											</li>
 										@endforeach
@@ -75,18 +93,23 @@
 									<li>
 										<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
 											{{ Lang::get('user.search') }}
-											<i class="mdi mdi-account-search mdi-18 vtop"></i>
+											<i class="mdi mdi-account-search mdi-21 vcenter right"></i>
 										</a>
 									</li>
 									<li>
 										<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
 											{{ Lang::get('app.logout') }}
-											<i class="mdi mdi-logout mdi-18 vtop"></i>
+											<i class="mdi mdi-logout mdi-21 vcenter right"></i>
 										</a>
 									</li>
 								</ul>
 					    	</li>
 				    	@endif
+				    	<li>
+				    		<a href="#" class="md-animated-icon bubbleback md-hamburger-close__icon menu-icon-custom main-menu-toggle" >
+								<span class="md-hamburger__layer"></span>
+							</a>
+				    	</li>
 					</ul>
 				</li>
 			</ul>

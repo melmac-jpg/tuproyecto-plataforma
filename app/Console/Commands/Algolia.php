@@ -124,34 +124,31 @@ class Algolia extends Command
         foreach ($data as $post) 
         {
             $objectID = sprintf('%s-%s', $type, $post->id);
-            // Only sync content whit institution
-            if($post->instituciones) {
-                switch ($post->sync_algolia) {
-                    // Por Sincronizar
-                    case '1':
-                        $res = $this->index->saveObject([
-                            'objectID' => $objectID,
-                            'type' => $type,
-                            'title' => trim($post->title),
-                            'description' => trim($post->description),
-                            'image' => $post->image,
-                            'url' => trim($post->url),
-                            'url_category' => trim($post->url_category),
-                            'likes' => $post->likes ?: 0,   
-                            'comments' => $post->comments ?: 0,
-                            'participants' => $post->participants ?: 0,
-                            'lang' => $lang,
-                            '_institutions' => ($post->instituciones ? array_map('intval', explode(',', $post->instituciones)) : []),
-                            '_categories' => $post->categorias ? $post->categorias : '',
-                            '_tags' => ($post->tags ? explode(',', $post->tags) : [])
-                        ]);
-                    break;
-                    
-                    // 3 - Eliminar indice
-                    case '3':
-                        $this->index->deleteObject($objectID);
-                    break;
-                }
+            switch ($post->sync_algolia) {
+                // Por Sincronizar
+                case '1':
+                    $res = $this->index->saveObject([
+                        'objectID' => $objectID,
+                        'type' => $type,
+                        'title' => trim($post->title),
+                        'description' => trim($post->description),
+                        'image' => $post->image,
+                        'url' => trim($post->url),
+                        'url_category' => trim($post->url_category),
+                        'likes' => $post->likes ?: 0,   
+                        'comments' => $post->comments ?: 0,
+                        'participants' => $post->participants ?: 0,
+                        'lang' => $lang,
+                        '_institutions' => ($post->instituciones ? array_map('intval', explode(',', $post->instituciones)) : []),
+                        '_categories' => $post->categorias ? $post->categorias : '',
+                        '_tags' => ($post->tags ? explode(',', $post->tags) : [])
+                    ]);
+                break;
+                
+                // 3 - Eliminar indice
+                case '3':
+                    $this->index->deleteObject($objectID);
+                break;
             }
         }
     }
