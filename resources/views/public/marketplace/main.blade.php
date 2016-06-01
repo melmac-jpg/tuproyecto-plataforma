@@ -191,7 +191,7 @@
 						<p class="text-md thin-text"><%- window.Misc.maxLen(resumen_producto, 200) %>
 							<ul class="no-bullet options-bottom-item">
 								<li>
-									<span class="text-xlg dark-text bold-text">$<%- precio_producto %></span>
+									<span class="dark-text bold-text"><%- precio_producto ? '$'+precio_producto : 'Pts '+puntos_producto%></span>
 								</li>
 								<li>
 									<div class="row">
@@ -233,7 +233,7 @@
 						</li>
 					<% }else{  %>
 						<li class="text-left">
-							<span class="dark-text bold-text">$<%- precio_producto %> </span>
+							<span class="dark-text bold-text"><%- precio_producto ? '$'+precio_producto : 'Pts '+puntos_producto%></span>
 						</li>
 						<li class="text-right">
 							<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="button tiny white-skyblue btn-lowerc btn-shadow radius btn-clean-margin is-hovered">Comprar</a>
@@ -268,8 +268,23 @@
 						<ul id="product-gallery-marketplace" class="mobile-block-grid-3 tablet-block-grid-6 slick-gallery">
 							{{-- Render gallery --}}
 						</ul>
-
-						<div class="text-right">
+					</div>
+					<div class="small-6 columns">
+						<div class="info-product-detail">
+							<div id="product-infobasic-container" class="editable-item edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infobasic">
+								{{-- Render info basic --}}
+							</div>
+							<% if(!_.isUndefined(entidad_usuario) && !_.isNull(entidad_usuario)){ %>
+								<div id="product-infoentity-container">
+									{{-- Render info entity --}}
+								</div>
+							<% } %>	
+							<div id="product-infoclasification-container" class="editable-item">
+								{{-- Render info clasificacion--}}
+							</div>
+						</div>
+						<br/>
+						<div class="text-left">
 							@if ( Auth::check() )
 								<ul id="drop-liked-product" class="post-social-shared product-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
 									<li>
@@ -286,18 +301,6 @@
 									</li>
 								</ul>
 							@endif
-						</div>
-					</div>
-					<div class="small-6 columns">
-						<div class="info-product-detail">
-
-							<div id="product-infobasic-container" class="editable-item edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infobasic">
-								{{-- Render info basic --}}
-							</div>
-
-							<div id="product-infoclasification-container" class="editable-item">
-								{{-- Render info clasificacion--}}
-							</div>
 						</div>
 					</div>
 				</div>
@@ -439,6 +442,12 @@
 		<% } %>
 	</script>
 
+	{{-- Info Entity Product template --}}
+	<script type="text/template" id="info-entity-product-tpl">
+		<a href="<%= window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto': url_entidad})) %>" title="<%- nombre_entidad %>" class= "name-user text-md" target="_blank"><p class="dark-text"><%- nombre_entidad %></p>
+		</a>
+	</script>
+
 	{{-- Info Basic Product template --}}
 	<script type="text/template" id="info-basic-product-tpl">
 		<h3 class="title-detail-product-main lighter-text sky-blue">
@@ -477,7 +486,7 @@
 					</li>
 				<% } %>
 				<li>
-					<span class="dark-text bold-text text-xlg">$<%- precio_producto %></span>
+					<span class="dark-text bold-text text-xlg"><%- precio_producto ? '$'+precio_producto : 'Pts '+puntos_producto%></span>
 				</li>
 				<li>
 					<div class="row">
@@ -503,12 +512,25 @@
 					<table class="data-info-item align-top">
 						<thead>
 							<tr>
+								<% if( !_.isUndefined(url_entidad) &&  !_.isNull(url_entidad)) { %>
+									<th width="40%" class="text-left"><%-nombre_clase_emprendimiento %></th>
+								<% } %>	
 								<th width="40%" class="text-left">Vendedor</th>
 								<th width="20%" class="text-right">Número de compra</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
+								<% if( !_.isUndefined(url_entidad) &&  !_.isNull(url_entidad)) { %>
+									<td>
+										<ul class="inline-list-grid info-project-purchase align-top">
+		 									<li class="has-image">
+		 										<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_entidad }))%>" title="<%- nombre_entidad %>"><img src="<%- imagen_entidad %>" alt="<%- nombre_entidad %>" class="img-project-purchase" /></a>
+		 									</li>
+		 									<li><h6 class="clean-header sky-blue-text"><%- nombre_entidad %></h6></li>
+										</ul>
+									</td>
+								<% } %>		
 								<td class="text-center">
 									<ul class="inline-list-grid align-top info-seller-purchase text-left">
 										<li class="has-image">
@@ -604,12 +626,25 @@
 					<table class="data-info-item align-top">
 						<thead>
 							<tr>
+								<% if( !_.isUndefined(url_entidad) &&  !_.isNull(url_entidad)) { %>
+									<th width="40%" class="text-left"><%-nombre_clase_emprendimiento %></th>
+								<% } %>	
 								<th width="40%" class="text-left">Comprador</th>
-								<th width="40%" class="text-right">Número de venta</th>
+								<th width="20%" class="text-right">Número de venta</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
+								<% if( !_.isUndefined(url_entidad) &&  !_.isNull(url_entidad)) { %>
+									<td>
+										<ul class="inline-list-grid info-project-purchase align-top">
+		 									<li class="has-image">
+		 										<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_entidad }))%>" title="<%- nombre_entidad %>"><img src="<%- imagen_entidad %>" alt="<%- nombre_entidad %>" class="img-project-purchase" /></a>
+		 									</li>
+		 									<li><h6 class="clean-header sky-blue-text"><%- nombre_entidad %></h6></li>
+										</ul>
+									</td>
+								<% } %>	
 								<td class="text-center">
 									<ul class="inline-list-grid align-top info-seller-purchase text-left">
 										<li class="has-image">
@@ -656,8 +691,8 @@
 							<td width="40%">
 								<ul class="inline-list-grid info-product-purchase">
 									<li class="has-image">
-										<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>">
-											<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="img-product-purchase">
+										<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" target="_blank">
+											<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="img-product-purchase"> 
 										</a>
 									</li>
 									<li>

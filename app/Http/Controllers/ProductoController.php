@@ -8,7 +8,7 @@ use Request, Response, Redirect, View, Auth, Input, App, DB, Log, Lang, URL, std
 
 use TuProyecto;
 
-use App\Producto, App\Estado, App\ClaseProducto, App\ProductoInstitucion, App\RegistroSesion, App\Compra, App\Usuario, App\Adjunto, App\AdjuntoProducto, App\TipoAdjunto, App\PrivacidadContenido;
+use App\Producto, App\Estado, App\ClaseProducto, App\ProductoInstitucion, App\RegistroSesion, App\Compra, App\Usuario, App\Adjunto, App\AdjuntoProducto, App\TipoAdjunto, App\PrivacidadContenido, App\ProductoEntidad;
 
 class ProductoController extends Controller {
 
@@ -65,11 +65,6 @@ class ProductoController extends Controller {
 
 				// Validate unique url
 				$seo_url = TuProyecto::seoUrl(Input::get('nombre_producto'));
-				$objProduct = Producto::getProductUrl($seo_url);
-				if($objProduct instanceof Producto) {
-					// numero aleatorio para la url del producto
-					$seo_url=sprintf("%s-%s", $seo_url, TuProyecto::randomUrl());
-				}
 
 				DB::beginTransaction();
 	        	try {
@@ -77,7 +72,7 @@ class ProductoController extends Controller {
 					$product->fill($data);
 					$product->codigo_estado = Estado::getState('pending');
 					$product->codigo_usuario = Auth::user()->codigo_usuario;
-					$product->url_producto = $seo_url;
+					$product->url_producto = Producto::validateUrl($seo_url);
 		   			$product->save();
 
 		   			// Product Institution
@@ -88,6 +83,15 @@ class ProductoController extends Controller {
                     $productInstitution->fecha_producto_institucion = date('Y-m-d');
                     $productInstitution->hora_producto_institucion = date('H:i:s');
 					$productInstitution->save();
+
+					if(Input::has('entidad_usuario') && Input::get('entidad_usuario') !=""){
+						// Product Entity
+			   			$productEntity = new ProductoEntidad;
+			            $productEntity->codigo_producto = $product->codigo_producto;
+						$productEntity->codigo_estado = Estado::getState('active');
+			            $productEntity->codigo_usuario = Input::get('entidad_usuario');
+						$productEntity->save();
+					}
 
 					// Images gallery
 					$images_gallery = Input::get('images_gallery');
@@ -100,7 +104,7 @@ class ProductoController extends Controller {
 					   			$attached->direccion_adjunto = $image['direccion_adjunto'];
 					   			$attached->codigo_privacidad_contenido =  PrivacidadContenido::getPrivacy('public');
 					   			$attached->save();
-
+ 
 								// Product Attached
 								$attachedProduct = new AdjuntoProducto();
 								$attachedProduct->codigo_adjunto = $attached->codigo_adjunto;
@@ -182,7 +186,7 @@ class ProductoController extends Controller {
 
 		if (Request::ajax()) {
 
-			 // Decrypt src-params
+			// Decrypt src-params
             list($codigo_producto) = TuProyecto::decryptSrcParams($id);
             if(!$codigo_producto || !is_numeric($codigo_producto)) {
                 App::abort(403);
@@ -206,6 +210,13 @@ class ProductoController extends Controller {
 				DB::beginTransaction();
 	        	try {
 		            $product->fill($data);
+
+		            if(Input::has('entidad_usuario') && Input::get('entidad_usuario') !=""){
+						// Set entity
+						ProductoEntidad::where('codigo_producto', '=', $product->codigo_producto)
+						->update(array('codigo_usuario' => Input::get('entidad_usuario')));
+					}
+
 					switch (Input::get('state_product')) {
 					    case 'pending':
 					    	// Valid publication

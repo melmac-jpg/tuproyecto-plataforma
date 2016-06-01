@@ -47,7 +47,10 @@ app || (app = {});
             'srcparams': '',
             'contador_like': 0,
             'nombre_pais': '',
-            'url_profile': ''
+            'url_profile': '',
+            'entidad_usuario': 0,
+            'url_entidad': '',
+            'nombre_entidad': ''
         },
 
         /**
