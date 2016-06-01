@@ -73,51 +73,72 @@
 
 	@include dropdown-container (
 		$content: list,
-		$triangle: true
+		$triangle: false
 	);
 
 	&.drop-#{$opposite-direction} {
-		top: 48px !important;
-		// @include dropdown-container(list, #{$default-float});
+		@include dropdown-container(list, #{$default-float});
 	}
 
 	&.drop-#{$default-float} {
-		top: 48px !important;
-		// @include dropdown-container(list, #{$opposite-direction});
+		@include dropdown-container(list, #{$opposite-direction});
 	}
 
-	// &.drop-top {
-	// 	@include dropdown-container(list, top);
-	// }
+	&.drop-top {
+		@include dropdown-container(list, top);
+	}
 
-	right: 0px !important;
-	margin: {
-		top: rem-calc(8);
-	};
-	background-color: $white;
-	@include box-shadow(0px 0px 1px $base);
+	&.drop-bottom {
+		@include dropdown-container(list, bottom);
+
+		&:before {
+			left: auto;
+			right: $topbar-link-padding + 10px;
+		}
+		&:after {
+			left: auto;
+			right: $topbar-link-padding + 9px;
+		}
+	}
 
 	&.open {
 		left: auto !important;
 	}
 
+  &.radius {
+  	@include radius($f-dropdown-radius);
+  }
+
+  &.round {
+  	@include radius($global-rounded);
+  }
+
+	width: auto !important;
+	right: 0px !important;
+	padding: {
+  	top: $f-dropdown-content-padding / 2 !important;
+  	bottom: $f-dropdown-content-padding / 2 !important;
+  };
+	background-color: $white;
+	@include box-shadow(1px 1px 6px rgba($black, .3));
+
 	> li:not(.has-form) {
 		@include dropdown-style;
 		float: none;
+		white-space: nowrap;
 
 		&:hover, &:focus {
-			background-color: $smoke;
+			@extend %color-sky-blue;
 
-			a:hover:not(.button),
-			a:focus:not(.button) {
-				background-color: $smoke;
-				color: $black;
+			a:hover:not(.button), a:focus:not(.button) {
+				@extend %color-sky-blue;
+				background: transparent;
 				border-bottom: none !important;
 			}
 		}
 
-		a, a:not(.button) {
-			color: $steel;
+		> a, > a:not(.button) {
+			color: $monsoon;
 			padding: rem-calc(15 20);
 			text-transform: none;
 			line-height: normal;
@@ -125,8 +146,10 @@
 			font: {
 				size: rem-calc(14);
 			}
+			white-space: nowrap;
+			background: transparent;
 
-			> i {
+			i {
 				margin: {
 					left: rem-calc(5);
 				}
@@ -156,7 +179,7 @@
 		top: auto !important;
 		min-width: 100%;
 		margin: {
-			top: rem-calc(1);
+			top: 0 !important;
 		}
 
 		> li {

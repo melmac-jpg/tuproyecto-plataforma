@@ -32,7 +32,7 @@
 					{{-- Right Nav Section --}}
 					<ul class="right right-top-menu inline-list-grid">
 						<li class="has-dropdown">
-							<a href="#"><i class="mdi mdi-message mdi-30 vcenter gray-light"></i></a>
+							<a href="#" class="has-icon-notify message-notify"><span class=""><i class="mdi mdi-message vcenter"></i></span></a>
 							<ul class="dropdown right">
 								<li>
 									<div>
@@ -42,17 +42,17 @@
 							</ul>
 						</li>
 						<li class="has-dropdown">
-							<a href="#"><i class="mdi mdi-account-plus mdi-30 vcenter gray-light"></i></a>
-							<ul class="dropdown right">
-								<li>
-									<div>
-										{{-- render notifications --}}
-									</div>
-								</li>
-							</ul>
+							<a href="#" class="has-icon-notify friendship-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="friendship-opt-notify">
+								<span class="notify-quantity"><i class="mdi mdi-account-multiple vcenter"></i></span>
+							</a>
+							<div id="friendship-opt-notify" class="content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
+								<ul class="notifications-list">
+									{{-- Render friendship notifications --}}
+								</ul>
+							</div>
 						</li>
 						<li class="has-dropdown">
-							<a href="#"><i class="mdi mdi-bell mdi-30 vcenter gray-light"></i></a>
+							<a href="#" class="has-icon-notify notification-notify"><span class=""><i class="mdi mdi-bell vcenter"></i></span></a>
 							<ul class="dropdown right">
 								<li>
 									<div>
@@ -65,29 +65,27 @@
 						@if (Auth::check())
 					    	<li class="has-dropdown">
 					    		<a class="avatar" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="user-opt-menu">
-					    			<span class="notify-quantity">
-					    				{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
-					    			</span>
+					    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
 								</a>
-								<ul id="user-opt-menu" class="notification-layer-dropdown tiny text-right" data-dropdown-content aria-autoclose="false" aria-hidden="true">
+								<ul id="user-opt-menu" class="notification-layer-dropdown small radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 									<li>
 										<a href="{{ URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario]) }}" title="{{ Lang::get('app.profile') }}">
 											{{ Lang::get('app.profile') }}
-											<i class="mdi mdi-account-settings-variant mdi-18 vtop"></i>
+											<i class="mdi mdi-account-settings-variant mdi-21 vcenter right"></i>
 										</a>
 									</li>
 									@if (App::environment('local'))
 										<li>
 											<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="45399">
 												Volver a mi cuenta
-												<i class="mdi mdi-account mdi-18 vtop"></i>
+												<i class="mdi mdi-account mdi-21 vcenter right"></i>
 											</a>
 										</li>
 										@foreach( App\Usuario::getEntitysUser() as $entity)
 											<li>
 												<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="{{$entity->codigo_usuario}}">
 													{{$entity->nombre_usuario}}
-													<i class="mdi mdi-account mdi-18 vtop"></i>
+													<i class="mdi mdi-account mdi-21 vcenter right"></i>
 												</a>
 											</li>
 										@endforeach
@@ -95,21 +93,21 @@
 									<li>
 										<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
 											{{ Lang::get('user.search') }}
-											<i class="mdi mdi-account-search mdi-18 vtop"></i>
+											<i class="mdi mdi-account-search mdi-21 vcenter right"></i>
 										</a>
 									</li>
 									<li>
 										<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
 											{{ Lang::get('app.logout') }}
-											<i class="mdi mdi-logout mdi-18 vtop"></i>
+											<i class="mdi mdi-logout mdi-21 vcenter right"></i>
 										</a>
 									</li>
 								</ul>
 					    	</li>
 				    	@endif
 				    	<li>
-				    		<a class="">
-				    			<i class="mdi mdi-menu mdi-36 gray-light vcenter"></i>
+				    		<a href="#" class="md-animated-icon bubbleback md-hamburger-close__icon menu-icon-custom main-menu-toggle" >
+								<span class="md-hamburger__layer"></span>
 							</a>
 				    	</li>
 					</ul>

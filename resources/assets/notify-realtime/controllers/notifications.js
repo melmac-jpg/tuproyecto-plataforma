@@ -80,15 +80,17 @@ function getNotsNCount(user, limit, done) {
 		if(!err) notifyCount = count;
 
 		// Get notifications
-		notifyQuery.sort({created:-1}).limit(limit).exec(function (err, nots) {
-			if(err) return done(notificationsUser, notifyCount, err);
+		notifyQuery.sort({created:-1}).limit(limit)
+			.populate('receivedBy deliveredBy')
+			.exec(function (err, nots) {
+				if(err) return done(notificationsUser, notifyCount, err);
 
-			notificationsUser = nots;
+				notificationsUser = nots;
 
-		}).then(function (nots) {
+			}).then(function (nots) {
 
-			done(notificationsUser, notifyCount);
-		});
+				done(notificationsUser, notifyCount);
+			});
 	});
 
 	return ( notifyQuery.then(function () {
