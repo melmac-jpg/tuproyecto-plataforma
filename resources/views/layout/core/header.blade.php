@@ -31,38 +31,39 @@
 				<li class="right-nav-top-bar">
 					{{-- Right Nav Section --}}
 					<ul class="right right-top-menu inline-list-grid">
-						<li class="has-dropdown">
-							<a href="#" class="has-icon-notify message-notify"><span class=""><i class="mdi mdi-message vcenter"></i></span></a>
-							<ul class="dropdown right">
-								<li>
-									<div>
-										{{-- render notifications --}}
-									</div>
-								</li>
-							</ul>
-						</li>
-						<li class="has-dropdown">
-							<a href="#" class="has-icon-notify friendship-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="friendship-opt-notify">
-								<span class="notify-quantity"><i class="mdi mdi-account-multiple vcenter"></i></span>
-							</a>
-							<div id="friendship-opt-notify" class="content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
-								<ul class="notifications-list">
-									{{-- Render friendship notifications --}}
-								</ul>
-							</div>
-						</li>
-						<li class="has-dropdown">
-							<a href="#" class="has-icon-notify notification-notify"><span class=""><i class="mdi mdi-bell vcenter"></i></span></a>
-							<ul class="dropdown right">
-								<li>
-									<div>
-										{{-- render notifications --}}
-									</div>
-								</li>
-							</ul>
-						</li>
 
 						@if (Auth::check())
+							<li class="has-dropdown">
+								<a href="#" class="has-icon-notify message-notify"><span class=""><i class="mdi mdi-message vcenter"></i></span></a>
+								<ul class="dropdown right">
+									<li>
+										<div>
+											{{-- render notifications --}}
+										</div>
+									</li>
+								</ul>
+							</li>
+							<li class="has-dropdown">
+								<a href="#" class="has-icon-notify friendship-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="friendship-opt-notify">
+									<span class="notify-quantity"><i class="mdi mdi-account-multiple vcenter"></i></span>
+								</a>
+								<div id="friendship-opt-notify" class="content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
+									<ul class="notifications-list list-inner-dropdown list-separator">
+										{{-- Render friendship notifications --}}
+									</ul>
+								</div>
+							</li>
+							<li class="has-dropdown">
+								<a href="#" class="has-icon-notify notification-notify"><span class=""><i class="mdi mdi-bell vcenter"></i></span></a>
+								<ul class="dropdown right">
+									<li>
+										<div>
+											{{-- render notifications --}}
+										</div>
+									</li>
+								</ul>
+							</li>
+
 					    	<li class="has-dropdown">
 					    		<a class="avatar" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="user-opt-menu">
 					    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
@@ -106,8 +107,11 @@
 					    	</li>
 				    	@endif
 				    	<li>
-				    		<a href="#" class="md-animated-icon bubbleback md-hamburger-close__icon menu-icon-custom main-menu-toggle" >
-								<span class="md-hamburger__layer"></span>
+				    		<a href="#" class="menu-icon-custom" >
+				    			<div class="md-animated-icon bubbleback md-hamburger-close__icon main-menu-toggle">
+									<span class="md-hamburger__layer"></span>
+									<span class="text-sm reset-case-text label-icon">Menú</span>
+				    			</div>
 							</a>
 				    	</li>
 					</ul>

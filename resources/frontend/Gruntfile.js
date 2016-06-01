@@ -488,7 +488,6 @@ module.exports = function(grunt) {
 				compass: true,
 				update: false
 			},
-
 			app: {
 				options: {
 					loadPath: [
@@ -637,6 +636,7 @@ module.exports = function(grunt) {
 			cssLanding: {
 				files: [
 					'./app/scss/site/_base.scss',
+					'./app/scss/material/**/**.scss',
 					'./app/scss/landing/**/**.scss',
 					'./app/scss/institution_landing.scss',
 					'./app/scss/landing.scss'

@@ -165,7 +165,8 @@ $material-transition-delay: 0s !default;
 	0% {
 	}
 	100% {
-		background-color: transparent;
+		// background-color: transparent;
+		height: 0;
 	}
 }
 
@@ -173,8 +174,7 @@ $material-transition-delay: 0s !default;
 	0% {
 	}
 	100% {
-		@include transform( rotate(45deg) translate(.1em, .3em) );
-		background-color: $tabbar-menu-icon-color;
+		@include transform( rotate(45deg) translate(.2em, .25em) );
 	}
 }
 
@@ -182,22 +182,22 @@ $material-transition-delay: 0s !default;
 	0% {
 	}
 	100% {
-		@include transform( rotate(-45deg) translate(.1em, -0.3em) );
-		background-color: $tabbar-menu-icon-color;
+		@include transform( rotate(-45deg) translate(.2em, -0.25em) );
 	}
 }
 
 @include keyframes( md-hamburger-close__icon--slide-from ) {
 	0% {
-		background-color: $tabbar-menu-icon-color;
+		// background-color: initial;
 	}
 	100% {
+		height: initial;
 	}
 }
 
 @include keyframes( md-hamburger-close__icon--slide-before-from ) {
 	0% {
-		@include transform( rotate(45deg) translate(0px, 0px) );
+		@include transform( rotate(45deg) translate(.2em, .25em) );
 	}
 	100% {
 	}
@@ -205,7 +205,7 @@ $material-transition-delay: 0s !default;
 
 @include keyframes( md-hamburger-close__icon--slide-after-from ) {
 	0% {
-		@include transform( rotate(-45deg) translate(0px, 0px) );
+		@include transform( rotate(-45deg) translate(.2em, -0.25em) );
 	}
 	100% {
 	}
@@ -320,7 +320,7 @@ ul.drop-opt-create, ul.drop-opt-md {
 	left: auto;
 	width: 0px;
 	height: 0px;
-	@include border-radius(0px 0px 0px 150px);
+	@include border-radius(0px 0px 50px 0px);
 
 	&.show-topmenu-options {
 		width: 100%;

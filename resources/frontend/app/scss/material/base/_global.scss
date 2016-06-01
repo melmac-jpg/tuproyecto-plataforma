@@ -1053,7 +1053,8 @@ ul.format-countdown {
 	}
 }
 
-// notifications
+// Styles notifications
+// --------------------
 .notify-quantity {
 	position: relative;
 	line-height: normal;
@@ -1080,4 +1081,22 @@ ul.format-countdown {
 
 .content-notifications {
 	width: rem-calc(400) !important;
+	padding: 0 !important;
+
+	ul.notifications-list {
+		height: 100%;
+		overflow-y: auto;
+
+		> li {
+			.item-friendship-notify {
+				padding: rem-calc(15);
+
+				li {
+					&:first-child {
+						padding-right: rem-calc(10) !important;
+					}
+				}
+			}
+		}
+	}
 }
