@@ -46,6 +46,11 @@ class Notification extends Event implements ShouldBroadcast
             $this->url = $data['url'];
         }
 
+        // Set type if exist
+        if(isset($data['type'])) {
+            $this->type = $data['type'];
+        }
+
         // Set receivedBy if exist
         if(isset($data['receivedBy'])) {
             $this->receivedBy = $data['receivedBy'];
