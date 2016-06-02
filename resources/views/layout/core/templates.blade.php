@@ -1078,12 +1078,12 @@
 		<div class="item-friendship-notify">
 			<ul class="inline-list-grid valign-top">
 				<li class="has-image">
-					<a href="#" title="<%- window.Misc.strToNickname(deliveredBy.nickname) %>">
+					<a href="<%- Route.route('usuario.nickname', {nickname: deliveredBy.nickname}) %>" title="<%- window.Misc.strToNickname(deliveredBy.nickname) %>">
 						<img src="<%- deliveredBy.avatar %>" alt="<%- window.Misc.strToNickname(deliveredBy.nickname) %>" class="rounded-img size45">
 					</a>
 				</li>
 				<li>
-					<a href="#" title="" class="text-md dark-text lighter-text"><%- deliveredBy.name %></a>
+					<a href="<%- Route.route('usuario.nickname', {nickname: deliveredBy.nickname}) %>" title="<%- window.Misc.strToNickname(deliveredBy.nickname) %>" class="text-md dark-text lighter-text"><%- deliveredBy.name %></a>
 					<span class="text-md gray-base-text thin-text"><%- content %></span>
 				</li>
 			</ul>

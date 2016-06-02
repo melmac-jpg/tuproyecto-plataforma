@@ -30,6 +30,7 @@ class Notification extends Event implements ShouldBroadcast
         // Default values
         $this->institution = RegistroSesion::getInstitution();
         $this->image = RegistroSesion::getInstitutionImg();
+        $this->type = 1;
 
         // Set parameters required
         $this->title = $data['title'];
@@ -43,6 +44,11 @@ class Notification extends Event implements ShouldBroadcast
         // Set url if exist
         if(isset($data['url'])) {
             $this->url = $data['url'];
+        }
+
+        // Set type if exist
+        if(isset($data['type'])) {
+            $this->type = $data['type'];
         }
 
         // Set receivedBy if exist

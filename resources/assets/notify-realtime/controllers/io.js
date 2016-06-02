@@ -77,7 +77,7 @@ module.exports = function (server, io, sessionStore) {
 
 						if(user) {
 							// Get last 5 notification and count to all
-							Notifications.getNotsNCountOfUser(user, 5, function (notificationsUser, notifyCount) {
+							Notifications.getNotsNCountOfUser(user, 5, 'name nickname avatar -_id', function (notificationsUser, notifyCount) {
 
 								// Send notifications for user
 								notifyio.to(host).connected[ioUsers[user.cod]].emit('getNotifications', notificationsUser, notifyCount);
@@ -130,7 +130,7 @@ module.exports = function (server, io, sessionStore) {
 					hs = socket.handshake;
 
 					// Get last 5 notification and count to all
-					Notifications.getNotsNCountOfUser(user, 5, function (notificationsUser, notifyCount) {
+					Notifications.getNotsNCountOfUser(user, 5, 'name nickname avatar cod -_id', function (notificationsUser, notifyCount) {
 
 						// Send notifications for user
 						socket.emit('getNotifications', notificationsUser, notifyCount);

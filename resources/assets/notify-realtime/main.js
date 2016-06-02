@@ -41,7 +41,7 @@ function render (data) {
 	console.log( data );
 
 	// Render notifications quantity
-	$('.notify-quantity').append( _.template(($('#count-notify-tpl').html() || ''))(data) );
+	$('.notify-quantity').append( _.template(($('#count-notify-tpl').html() || ''))( {count: data.count} ) );
 
 	// Render notifications collection
 	if( data.notifications ){
