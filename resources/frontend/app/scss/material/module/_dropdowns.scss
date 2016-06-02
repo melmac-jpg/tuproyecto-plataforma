@@ -129,10 +129,10 @@
 		white-space: nowrap;
 
 		&:hover, &:focus {
-			@extend %color-sky-blue;
+			color: $sky-blue;
 
 			a:hover:not(.button), a:focus:not(.button) {
-				@extend %color-sky-blue;
+				color: $sky-blue;
 				background: transparent;
 				border-bottom: none !important;
 			}

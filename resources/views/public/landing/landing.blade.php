@@ -135,20 +135,20 @@
 											</ul>
 										</li>
 								    	<li class="has-dropdown show-for-medium-up">
-								    		<a class="avatar" data-options="align:bottom;is_hover:true;hover_timeout:0" data-dropdown="user-opt-menu">
+								    		<a class="avatar" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="user-opt-menu">
 								    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
 											</a>
 											<ul id="user-opt-menu" class="notification-layer-dropdown small radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 												<li>
 													<a href="{{ URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario]) }}" title="{{ Lang::get('app.profile') }}">
 														{{ Lang::get('app.profile') }}
-														<i class="mdi mdi-account mdi-21 vtop"></i>
+														<i class="right mdi mdi-account mdi-21 vtop"></i>
 													</a>
 												</li>
 												<li>
 													<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
 														{{ Lang::get('app.logout') }}
-														<i class="mdi mdi-logout mdi-21 vtop"></i>
+														<i class="right mdi mdi-logout mdi-21 vtop"></i>
 													</a>
 												</li>
 											</ul>

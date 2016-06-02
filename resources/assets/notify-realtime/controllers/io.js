@@ -42,7 +42,7 @@ module.exports = function (server, io, sessionStore) {
 		// console.log('Message Recieved: ' + message);
 
 		message = JSON.parse(message);
-		console.log( 'Login:: channel: %s, Event: %s', channel, message.event );
+		console.log( 'broadcast:: channel: %s, Event: %s', channel, message.event );
 
 		// Streams of channel
 		var toChannel = {

@@ -1057,8 +1057,9 @@ ul.format-countdown {
 // --------------------
 .notify-quantity {
 	position: relative;
-	line-height: normal;
+	line-height: 0;
 	display: inline-block;
+	height: auto;
 
 	.quantity-value {
 		position: absolute;
