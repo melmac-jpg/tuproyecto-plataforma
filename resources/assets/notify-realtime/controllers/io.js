@@ -104,7 +104,7 @@ module.exports = function (server, io, sessionStore) {
 		host = socket.handshake.headers.host.split(":").shift();
 		socket.join(host);
 
-		console.log( 'Un cliente se conecto a notificaciones');
+		console.log( 'Un cliente se conecto a notificaciones', host);
 
 		// When client was connected
 		socket.on('checkuser', function (addUser) {
