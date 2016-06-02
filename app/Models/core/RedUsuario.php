@@ -184,23 +184,12 @@ class RedUsuario extends Model {
 
 	   	SendEmail::notification($data);
 
-	   	// try{
-	   		// Broadcasting event
-			event(new Notification([
-				'title' => 'Solicitud de amistad',
-				'content' => 'Pedro Camargo te invito a ser su amigo.',
-				'receivedBy' => $user->codigo_usuario
-			]));
-
-		// 	// event(new Notification([
-		// 	// 	'title' => 'Publicacion muro',
-		// 	// 	'content' => 'Soporte técnico publico en tu muro.',
-		// 	// 	'receivedBy' => '1'
-		// 	// ]));
-		// }catch(\Exception $e){
-		// 	Log::error( sprintf('%s %s Event: %s', 'Redis server', $e->getMessage(), 'Notification') );
-		// }
-
+	   	// Broadcasting event
+		event(new Notification([
+			'title' => 'Solicitud de amistad',
+			'content' => 'Pedro Camargo te invito a ser su amigo.',
+			'receivedBy' => $user->codigo_usuario
+		]));
    	}
 
    	public static function confirmFriendship($seg_usuario, $codigo_usuario)

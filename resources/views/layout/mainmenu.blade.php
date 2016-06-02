@@ -4,7 +4,7 @@
 
 			<div class="top-menu-opts text-center">
 				<label class="label-single text-md lighter-text gray-base-text">Hola <span class="dark-text">Usuario</span>,</label>
-				<span class="text-md gray-base-text">Bienvenido a la <span class="sky-blue-text">Red Emprendedores Bavaria</span>.</span>
+				<span class="text-md gray-base-text">Bienvenido a <span class="sky-blue-text">{{ App\RegistroSesion::getInstitutionName() }}</span>.</span>
 				<div class="text-center">
 					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/reb-welcome-signals.svg" alt="" class="welcome-image-menu">
 				</div>

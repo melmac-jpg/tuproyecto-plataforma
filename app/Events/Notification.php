@@ -17,6 +17,7 @@ class Notification extends Event implements ShouldBroadcast
     public $institution;
     public $type;
     public $image;
+    public $url;
     public $receivedBy;
 
     /**
@@ -27,7 +28,8 @@ class Notification extends Event implements ShouldBroadcast
     public function __construct(Array $data)
     {
         // Default values
-        $this->image = RegistroSesion::getInstitutionImg();
+        $this->institution = RegistroSesion::getInstitutionImg();
+        $this->image = RegistroSesion::getInstitution();
 
         // Set parameters required
         $this->title = $data['title'];
@@ -36,6 +38,11 @@ class Notification extends Event implements ShouldBroadcast
         // Set image if exist
         if(isset($data['image'])) {
             $this->content = $data['image'];
+        }
+
+        // Set url if exist
+        if(isset($data['url'])) {
+            $this->url = $data['url'];
         }
 
         // Set receivedBy if exist

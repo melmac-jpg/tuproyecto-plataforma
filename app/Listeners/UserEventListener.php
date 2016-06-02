@@ -15,7 +15,7 @@ class UserEventListener
      */
     public function onUserLogin($user) 
     {
-        // try {
+        try {
             $institution = Institucion::findOrFail( RegistroSesion::getInstitution() );
 
             // Compile style institution
@@ -53,9 +53,9 @@ class UserEventListener
             // CheckUser on Broadcast
             event(new CheckUser($user));
             
-        // }catch(\Predis\Connection\ConnectionException $e){
-        //     Log::error( sprintf('Broadcasting server: %s, %s.', $e->getMessage(), 'onUserLogin') );
-        // }
+        }catch(\Predis\Connection\ConnectionException $e){
+            Log::error( sprintf('Broadcasting server: %s, %s.', $e->getMessage(), 'onUserLogin') );
+        }
     }
 
     /**
