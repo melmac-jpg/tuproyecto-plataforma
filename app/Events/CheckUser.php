@@ -26,7 +26,7 @@ class CheckUser extends Event implements ShouldBroadcast
     {
         $this->cod = $user->codigo_usuario;
         $this->name = $user->nombre_usuario;
-        $this->nickname = $user->nickname();
+        $this->nickname = $user->nickname_usuario;
         $this->avatar = $user->imagen_usuario;
     }
 
