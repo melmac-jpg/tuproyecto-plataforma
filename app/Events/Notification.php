@@ -30,6 +30,7 @@ class Notification extends Event implements ShouldBroadcast
         // Default values
         $this->institution = RegistroSesion::getInstitutionImg();
         $this->image = RegistroSesion::getInstitution();
+        $this->type = 1;
 
         // Set parameters required
         $this->title = $data['title'];
