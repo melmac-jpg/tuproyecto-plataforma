@@ -297,10 +297,9 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 
 	public static function store($data)
 	{
-		dd(Input::all());
 		DB::beginTransaction();
 		try {
-
+			
 			$user = new Usuario;
 			// Basic data validate
 			if (!$user->isValid($data)) {

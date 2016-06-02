@@ -121,7 +121,7 @@ class AuthController extends Controller {
 		    // If code is provided get user data and sign in
 		    if (!empty(Input::get('oauth_token')) && !empty(Input::get('oauth_verifier')))
 		    {
-		    	$user = Socialite::with('twitter')->user();   
+		    	$user = Socialite::with('twitter')->user();  
 		        if(is_object($user) && isset($user->id)) {
 					$data['tipo_credencial'] = 'twitter';
 			        $data['credencial'] = $user->id;
