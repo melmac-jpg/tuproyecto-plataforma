@@ -50,14 +50,14 @@ module.exports = function (server, io, sessionStore) {
 
 				// Save user notification
 				getUserFromHS(hs, function (err, user) {
-					if(err) return err;
+					if(err) { console.log('getUserFromHS', err); return err; }
 
 					var notify = message.data;
 
 					notify.deliveredBy = user;
 
 					Notifications.saveOne(notify, function (err) {
-						if(err) return err;
+					if(err) { console.log('Notifications', err); return err; }
 					});
 				});
 
@@ -101,12 +101,13 @@ module.exports = function (server, io, sessionStore) {
 
 	// Listen socket connection
 	notifyio.on('connection', function (socket) {
+
 		host = socket.handshake.headers.host.split(":").shift();
 		socket.join(host);
 
 		console.log( 'Un cliente se conecto a notificaciones', host);
 
-		// When client was connected
+		// When client was connected 
 		socket.on('checkuser', function (addUser) {
 
 			var cookies = Misc.parseCookies(socket.handshake.headers['cookie']);

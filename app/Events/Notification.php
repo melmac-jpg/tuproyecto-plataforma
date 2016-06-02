@@ -6,22 +6,31 @@ use App\Events\Event;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 
+use App\RegistroSesion;
+
 class Notification extends Event implements ShouldBroadcast
 {
     use SerializesModels;
 
     public $title;
     public $content;
+    public $institution;
+    public $type;
     public $image;
+    public $url;
     public $receivedBy;
 
     /**
      * Create a new event instance.
-     *
+     * Type 1 - Normal, 2 - Solicitud contacto
      * @return void
      */
     public function __construct(Array $data)
     {
+        // Default values
+        $this->institution = RegistroSesion::getInstitutionImg();
+        $this->image = RegistroSesion::getInstitution();
+
         // Set parameters required
         $this->title = $data['title'];
         $this->content = $data['content'];
@@ -29,6 +38,11 @@ class Notification extends Event implements ShouldBroadcast
         // Set image if exist
         if(isset($data['image'])) {
             $this->content = $data['image'];
+        }
+
+        // Set url if exist
+        if(isset($data['url'])) {
+            $this->url = $data['url'];
         }
 
         // Set receivedBy if exist

@@ -84,7 +84,7 @@ function sendNotification(msgAttr) {
 
 		var notifyEl = notify.createNotification(msgAttr.title, {
 			body: msgAttr.content,
-			icon: 'http://static.tuproyecto.com/images/2015/06/21051128.jpg'//msgAttr.icon
+			icon: msgAttr.icon
 		});
 
 		console.log('notification::', notifyEl );

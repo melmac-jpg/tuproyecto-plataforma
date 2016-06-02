@@ -82,7 +82,6 @@ class RedUsuarioController extends Controller {
 		//
 	}
 
-
 	/**
 	 * Show the form for editing the specified resource.
 	 *
@@ -116,37 +115,44 @@ class RedUsuarioController extends Controller {
 			}
 
 			DB::beginTransaction();
+			$state_friendship = null;
 			try {
-				$state_friendship = null;
 				switch ($request->state_friendship) {
 				    case 'invitation':
-				    	RedUsuario::invitationFriendship($user);
 				    	$state_friendship = 'waiting_answer';
+				    	RedUsuario::invitationFriendship($user);
 			        break;
 
 			        case 'pending_confirm':
 			        	if ($request->has('cancel_friendship')) {
-			        		RedUsuario::cancelFriendship($user);
 				    		$state_friendship = 'invitation';
+			        		RedUsuario::cancelFriendship($user);
 
 			        	}else{
-			        		RedUsuario::confirmFriendship($user, Auth::user()->codigo_usuario);
 				    		$state_friendship = 'friend';
+			        		RedUsuario::confirmFriendship($user, Auth::user()->codigo_usuario);
 			        	}
 		        	break;
 
 			        case 'friend':
-			        	RedUsuario::cancelFriendship($user);
 				    	$state_friendship = 'invitation';
+			        	RedUsuario::cancelFriendship($user);
 			    	break;
 
 				    case 'waiting_answer':
-			        	RedUsuario::cancelFriendship($user);
 				    	$state_friendship = 'invitation';
+			        	RedUsuario::cancelFriendship($user);
 			        break;
 				}
+				
 				// Commit Transaction
 				DB::commit();
+				return response()->json(['success' => true, 'state_friendship' => $state_friendship]);
+
+			}catch(\Predis\Connection\ConnectionException $e){
+				// Commit Transaction
+				DB::commit();
+				Log::error($e->getMessage());
 				return response()->json(['success' => true, 'state_friendship' => $state_friendship]);
 
 			}catch(\Exception $e){
