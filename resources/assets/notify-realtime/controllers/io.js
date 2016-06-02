@@ -50,14 +50,14 @@ module.exports = function (server, io, sessionStore) {
 
 				// Save user notification
 				getUserFromHS(hs, function (err, user) {
-					if(err) { console.log('getUserFromHS', err); return err; }
+					if(err) console.log('getUserFromHS', err);
 
 					var notify = message.data;
 
 					notify.deliveredBy = user;
 
 					Notifications.saveOne(notify, function (err) {
-					if(err) { console.log('Notifications', err); return err; }
+						if(err) console.log('Notification save', err);
 					});
 				});
 
@@ -67,11 +67,14 @@ module.exports = function (server, io, sessionStore) {
 					var paramNotify = {
 						title: message.data['title'],
 						content: message.data['content'],
-						icon: message.data['image']
+						icon: message.data['image'],
+
 					};
 					notifyio.to(host).connected[ioUsers[message.data.receivedBy]].emit(channel + ':' + message.event, paramNotify);
 
 					getUserFromHS( notifyio.to(host).connected[ioUsers[message.data.receivedBy]].handshake, function (err, user) {
+						if(err) console.log('getUserFromHS', err);
+
 						if(user) {
 							// Get last 5 notification and count to all
 							Notifications.getNotsNCountOfUser(user, 5, function (notificationsUser, notifyCount) {
@@ -86,7 +89,7 @@ module.exports = function (server, io, sessionStore) {
 
 			'user-channel': function () {
 				User.saveOne( message.data, function (err, user) {
-					if(err) return new Error(err.message);
+					if(err) console.log('getUserFromHS', err);
 				});
 			}
 		};
@@ -107,7 +110,7 @@ module.exports = function (server, io, sessionStore) {
 
 		console.log( 'Un cliente se conecto a notificaciones', host);
 
-		// When client was connected 
+		// When client was connected
 		socket.on('checkuser', function (addUser) {
 
 			var cookies = Misc.parseCookies(socket.handshake.headers['cookie']);
@@ -118,7 +121,7 @@ module.exports = function (server, io, sessionStore) {
 
 			// Add user id to the session handshake io
 			User.findOne({cod: addUser.id}, function (err, user) {
-				if(err) return err;
+				if(err) console.log('check user', err);
 
 				if(user) {
 

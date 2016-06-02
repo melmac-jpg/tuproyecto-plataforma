@@ -11,9 +11,11 @@ var mongoose = require('mongoose'),
 */
 exports.saveOne = function (notify, done) {
 
+	console.log( notify );
+
 	// check out, whether the user that receives to exists
 	User.findOne({cod: notify.receivedBy }, function (err, user) {
-		if(err) new Error(err.message);
+		if(err) console.log('saving notifications::', err);
 
 		if(!err && user) {
 			notify.receivedBy = user;
