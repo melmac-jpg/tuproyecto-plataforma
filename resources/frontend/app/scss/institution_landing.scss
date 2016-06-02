@@ -82,6 +82,19 @@ a{
 			&.expanded {
 				background-color: #{$background-header-land};
 
+				// hamburger icon menu
+				.menu-icon-custom {
+					.md-hamburger__layer {
+						background-color: #{$color-header-land};
+					}
+
+					&:hover {
+						.md-hamburger__layer {
+							background-color: #{$color-hover-header-land};
+						}
+					}
+				}
+
 				ul li:not(.has-form):not(.icon-bars-menu) {
 					> a {
 						&:not(.button):not(.inst-logo), &.color-as-link {
@@ -126,6 +139,19 @@ a{
 				}
 			}
 
+			// hamburger icon menu
+			.menu-icon-custom {
+				.md-hamburger__layer {
+					background-color: #{$color-before-header-land};
+				}
+
+				&:hover {
+					.md-hamburger__layer {
+						background-color: scale-color($color-before-header-land, $lightness: -15%);
+					}
+				}
+			}
+
 			li:not(.has-form) {
 				> a {
 
@@ -133,7 +159,7 @@ a{
 						font: {
 							weight: #{$fontweight-header-land};
 						}
-						color: $color-before-header-land;
+						color: #{$color-before-header-land};
 
 						&:hover {
 							color: scale-color($color-before-header-land, $lightness: -15%);
@@ -166,6 +192,19 @@ a{
 
 				#nav-header {
 					background-color: #{$background-header-land};
+
+					// hamburger icon menu
+					.menu-icon-custom {
+						.md-hamburger__layer {
+							background-color: #{$color-header-land};
+						}
+
+						&:hover {
+							.md-hamburger__layer {
+								background-color: #{$color-hover-header-land};
+							}
+						}
+					}
 
 					ul li:not(.has-form):not(.icon-bars-menu) {
 						> a {

@@ -95,10 +95,10 @@
 							<div class="item-menu-opts">
 								<i class="mdi mdi-web mdi-48 sky-blue"></i>
 								<h3 class="title-category-opts">{{ $parent->nombre_item_menu }}</h3>
-								<ul class="list-menu-opts">
+								<ul class="list-menu-opts tabs-route" data-tab data-options="is_hover:true">
 									{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); /*--}}
 									@foreach ($children as $son)
-										<li><a href="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '#') : $son->ruta_menu_institucion }}" target="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $son->seccion_menu_institucion }}">{{ $son->nombre_item_menu }}</a></li>
+										<li class="tab-title"><a href="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '#') : $son->ruta_menu_institucion }}" target="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $son->seccion_menu_institucion }}" aria-controls="opt-{{ $son->codigo_menu_institucion }}">{{ $son->nombre_item_menu }}</a></li>
 									@endforeach
 								</ul>
 								{{-- <a href="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($parent->ruta_menu_institucion ? url($parent->ruta_menu_institucion) : '#') : $parent->ruta_menu_institucion }}" target="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $parent->seccion_menu_institucion }}">{{ $parent->nombre_item_menu }}</a> --}}
@@ -106,16 +106,25 @@
 						</li>
 					@endforeach
 				</ul>
-				<div class="bottom-menu-opts">
-					<div class="row">
-						<div class="small-10-small-centered">
-							<h4 class="thin-header sky-blue-text text-center">
-								<i class="mdi mdi-clipboard-text mdi-21 vcenter"></i>
-								<span>Emprendimientos</span>
-							</h4>
-							<p class="text-md gray-base-text text-center">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ex dolore aut, fugit similique autem, ullam perferendis quo molestias aspernatur sapiente ea saepe error architecto voluptatem magni recusandae iste aperiam nulla.</p>
-						</div>
-					</div>
+				<div class="bottom-menu-opts tabs-content">
+
+					@foreach ($parents as $parent)
+						{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); /*--}}
+						@foreach ($children as $son)
+							<div id="opt-{{ $son->codigo_menu_institucion }}" class="content" aria-hidden="true">
+								<div class="row">
+									<div class="small-10 small-centered columns">
+										<h4 class="thin-header sky-blue-text text-center">
+											<i class="mdi mdi-clipboard-text mdi-21 vcenter"></i>
+											<span class="vcenter-text">Emprendimientos {{ $son->codigo_menu_institucion }}</span>
+										</h4>
+										<p class="text-md gray-base-text text-center">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ex dolore aut, fugit similique autem, ullam perferendis quo molestias aspernatur sapiente ea saepe error architecto voluptatem magni recusandae iste aperiam nulla.</p>
+									</div>
+								</div>
+							</div>
+						@endforeach
+					@endforeach
+
 				</div>
 
 			</div>
