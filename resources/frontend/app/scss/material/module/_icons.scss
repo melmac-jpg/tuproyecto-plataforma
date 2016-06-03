@@ -15,7 +15,7 @@ $material-animated-icon-prefix: "md-animated-icon" !default;
 $material-animated-icon-color: $sky-blue !default;
 $material-animated-icon-padding: rem-calc(5 8) !default;
 $material-animated-icon-size: rem-calc(30) !default;
-$material-animated-icon-duration: 400ms !default;
+$material-animated-icon-duration: 350ms !default;
 $material-animated-icon-timing-function: ease-out !default;
 $material-animated-icon-delay: 0s !default;
 $material-transition-icon-duration: 200ms !default;
@@ -32,11 +32,14 @@ $material-transition-icon-delay: 0s !default;
 	background: none;
 	cursor: pointer;
 	padding: $material-animated-icon-padding;
-	line-height: 1;
+	line-height: .8;
 	font: {
 		family: 'Roboto', sans-serif;
 		size: $material-animated-icon-size;
 	}
+	white-space: normal;
+  text-align: center;
+  vertical-align: middle;
 
 	> span {
 		display: inline-block;
@@ -50,6 +53,17 @@ $material-transition-icon-delay: 0s !default;
 		@include animation-duration($material-animated-icon-duration);
 		@include animation-timing-function($material-animated-icon-timing-function);
 		@include animation-delay($material-animated-icon-delay);
+	}
+
+	.label-icon {
+		width: auto;
+		height: auto;
+    display: inline-block;
+    background: transparent;
+    font: {
+    	size: rem-calc(14);
+    	weight: 400;
+    }
 	}
 
 	&.bubbleback {
@@ -72,7 +86,7 @@ $material-transition-icon-delay: 0s !default;
 	}
 }
 // hamburger material icon
-.md-hamburger__icon {
+.md-hamburger__icon, .md-hamburger-close__icon {
 
 	&.bubbleback {
 		&:before {
@@ -81,7 +95,7 @@ $material-transition-icon-delay: 0s !default;
 	}
 
 	.md-hamburger__layer {
-		height: .14em;
+		height: .1em;
 		background-color: $tabbar-menu-icon-color;
 
 		&:before, &:after {
@@ -90,7 +104,7 @@ $material-transition-icon-delay: 0s !default;
 			left: 0;
 			display: block;
 			width: inherit;
-			height: inherit;
+			height: .1em;
 			background: inherit;
 			@include animation-duration($material-animated-icon-duration);
 			@include animation-timing-function($material-animated-icon-timing-function);
@@ -98,10 +112,10 @@ $material-transition-icon-delay: 0s !default;
 		}
 
 		&:before {
-			bottom: 200%;
+			bottom: .27em; //200%;
 		}
 		&:after {
-			top: 200%;
+			top: .27em; //200%;
 		}
 	}
 }

@@ -190,6 +190,77 @@
 		</div>
 	</script>
 
+	<script type="text/template" id="step-profile-entity-tpl">
+		<div class="row">
+			<div class="small-12 columns">
+				<div id="confirm-profile-content" class="inner-signin panel-info">
+					<div class="row">
+						<div class="small-12 tablet-7 tablet-centered columns">
+							<div class="confirm-profile-inner">
+							{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-step-profile') ) !!}
+								<div class="text-center">
+									<h5>
+										<span class="field-text">Para continuar completa los siguientes datos.</span>
+									</h5>
+								</div>
+								</br></br>
+								<div class="row collapse">
+									<div class="tablet-4 columns">
+										<div id="step-profile-main-image" class="wrapper-image-edit image-area-drop">
+											{{-- Render image template--}}
+										</div>
+									</div>
+
+									<div class="tablet-8 columns">
+										<div class="row">
+											<div class="columns small-12">
+												<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" placeholder="Nombre" required pattern="[a-zA-Z]+">
+											</div>
+										</div>
+										<div class="row">
+											<div class="columns small-12">
+												<select name="codigo_ciudad" class="chosen-select-deselect" required data-placeholder="Seleccione una ubicación">
+													<option value=""></option>
+													@foreach( App\Ciudad::getCities() as $city)
+														<option value="{{ $city->key }}" <%- codigo_ciudad == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
+													@endforeach
+												</select>
+											</div>
+										</div>
+									</div>
+								</div>
+								</br></br>
+									@if(empty(Auth::user()->correo_electronico))
+										<div class="row collapse">
+											<div class="small-1 columns">
+												<span class="prefix" title="correo electrónico" data-tooltip aria-haspopup="true"><i class="fa fa-envelope"></i></span>
+											</div>
+											<div class="small-11 columns">
+												{!! Form::text('correo_electronico', Auth::user()->correo_electronico,
+													array(
+														'required' => 'required',
+														'placeholder' => 'Correo electrónico',
+														'pattern' => 'email'
+												)) !!}
+												<small class="error">E-mail incorrecto.</small>
+											</div>
+										</div>
+									@endif
+									
+									<div class="row collapse">
+										<div class="small-12 tablet-6 tablet-centered columns">
+											{!! Form::submit('Continuar', ['class' => 'button xmedium sky-blue expand btn-shadow radius']) !!}
+										</div>
+									</div>
+								{!! Form::close() !!}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</script>
+
 	{{-- Image Profile template --}}
 	<script type="text/template" id="main-image-profile-tpl">
 		<img src="<%- imagen_usuario %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="image-user-profile" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">

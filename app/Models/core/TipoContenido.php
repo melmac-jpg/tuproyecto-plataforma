@@ -36,12 +36,19 @@ class TipoContenido extends Model {
 
     public static function getTypes()
     {
-        if (Cache::has('_blog_content_type')) {
-            return Cache::get('_blog_content_type');    
+        $cache = sprintf('_%s_%s', 'blog_content_type', RegistroSesion::getInstitution());
+        if (Cache::has($cache)) {
+            return Cache::get($cache);    
         }
 
-        return Cache::rememberForever('_blog_content_type', function() {
+        return Cache::rememberForever($cache, function() {
             $query = TipoContenido::query();
+            $query->join('param.tipo_contenido_insti', function($join) {
+                $join->on('tipo_contenido.codigo_tipo_contenido', '=', 'tipo_contenido_insti.codigo_tipo_contenido')
+                    ->where('tipo_contenido_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
+                    ->where('tipo_contenido_insti.codigo_estado', '=', Estado::getState('active'));
+            });
+            
             $query->orderby('nombre_tipo_contenido', 'asc');
             return $query->get();      
         });

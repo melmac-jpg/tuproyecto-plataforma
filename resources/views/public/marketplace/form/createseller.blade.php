@@ -62,7 +62,7 @@
 								</div>
 	
 								<div class="small-11 columns">
-									<input type="text" name="correo_electronico" id="correo_electronico" required="required" placeholder="Correo electrónico" pattern="email" {{Auth::user()->tipo_usuario == App\Usuario::typeUser('person') ? 'readonly' : '' }}>
+									<input type="text" name="correo_electronico" id="correo_electronico" value ="{{Auth::user()->correo_electronico}}" required="required" placeholder="Correo electrónico" pattern="email" {{Auth::user()->tipo_usuario == App\Usuario::typeUser('person') ? 'readonly' : '' }} >
 									<small class="error">E-mail incorrecto.</small>
 								</div>
 							</div>

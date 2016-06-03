@@ -338,6 +338,20 @@
 	text-transform: none !important;
 }
 
+// style text vertical align
+.vtop-text {
+	display: inline;
+	vertical-align: top;
+}
+.vcenter-text {
+	display: inline;
+	vertical-align: middle;
+}
+.vbottom-text {
+	display: inline;
+	vertical-align: bottom;
+}
+
 // styles text lightness
 .light-text {
 	color: scale_color($body-font-color, $lightness: 30%) !important;

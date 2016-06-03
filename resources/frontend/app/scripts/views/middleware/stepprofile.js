@@ -13,6 +13,7 @@ app || (app = {});
 
         el: '#confirm-profile-section',
         template: _.template( ($('#step-profile-tpl').html() || '') ),
+        templateEntity: _.template( ($('#step-profile-entity-tpl').html() || '') ),
         templateMainImg: _.template( ($('#main-image-profile-tpl').html() || '') ),
         events: {
         	'submit #form-step-profile': 'onStore',
@@ -74,7 +75,12 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
 
-            this.$el.html( this.template(attributes) );
+            if(this.model.get('tipo_usuario') == window._tp.typeUser['person']){
+                this.$el.html( this.template(attributes) );
+                
+            }else if(this.model.get('tipo_usuario') == window._tp.typeUser['entity']){
+                this.$el.html( this.templateEntity(attributes) ); 
+            }
 
             // Initialize attributes
 
@@ -170,7 +176,7 @@ app || (app = {});
                     return function () {
                         if(re.success != undefined) {
                             if( re.success ){
-                                window.location = window.Misc.urlFull( Route.route('muro.index') );
+                                window.Misc.redirect(re.redirect);
                             }else{
                                 window.Misc.showAlertBox( conf );
                             }

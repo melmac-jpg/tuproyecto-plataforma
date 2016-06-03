@@ -145,14 +145,17 @@
   @import "material/layout/sections/login/login";
 
   // terpel
-  @import "landing/layout/sections/terpel/institution-register";
-  @import "landing/layout/sections/terpel/stages-design-for-change";
-  @import "landing/layout/sections/terpel/entrepreneurship";
-  @import "landing/layout/sections/terpel/stats-numbers";
-  @import "landing/layout/sections/terpel/institution-description";
+  @import "landing/layout/sections/terpel/terpel-institution-register";
+  @import "landing/layout/sections/terpel/terpel-stages-design-for-change";
+  @import "landing/layout/sections/terpel/terpel-entrepreneurship";
+  @import "landing/layout/sections/terpel/terpel-stats-numbers";
+  @import "landing/layout/sections/terpel/terpel-institution-description";
 
-  // bavaria
+  // reb
   @import "landing/layout/sections/reb/reb-institution-description";
+  @import "landing/layout/sections/reb/reb-stats-section";
+  @import "landing/layout/sections/reb/reb-entrepreneurship";
+  @import "landing/layout/sections/reb/reb-benefits";
 
   // hilandoempresa
   @import "landing/layout/sections/hilandoempresa/hilandoempresa-institution-description";
@@ -174,6 +177,9 @@
   @import "landing/layout/sections/ecopetrol/ecopetrol-timeline";
   @import "landing/layout/sections/ecopetrol/ecopetrol-support-organizers-companies";
 
+  // cecar
+  @import "landing/layout/sections/cecar/cecar-intro-section";
+  @import "landing/layout/sections/cecar/cecar-team";
 
 // states
 // -----------------------------
@@ -196,5 +202,8 @@
 	@import "landing/themes/rnai/rnai-main";
 
 	// premioecopetrol
-	@import "landing/themes/ecopetrol/ecopetrol";
+	@import "landing/themes/ecopetrol/ecopetrol-main";
+
+	// cecar
+	@import "landing/themes/cecar/cecar-main";
 

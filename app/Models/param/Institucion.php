@@ -93,8 +93,8 @@ class Institucion extends Model {
 					case 'blog':
 						$articles = Contenido::getLastArticles(true);
 						break;
-					case 'calendario':
-						$events = Evento::getEvents(4);
+					case 'eventos':
+						$events = Evento::getEvents(10);
 						break;
 				}
 			}
@@ -163,7 +163,7 @@ class Institucion extends Model {
 			}
 			$sass_params .= ';';
 		}
-		
+
         $string_sass = $sass_params.file_get_contents(base_path().'/resources/frontend/app/scss/institution_landing.scss');
         $string_css = $scss_compiler->compile($string_sass);
 		$file = public_path().'/css/institution/'.$institution->slug_institucion.'_landing.css';

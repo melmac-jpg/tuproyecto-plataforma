@@ -1,71 +1,104 @@
-// include notify dependence
+// Include notiftication dependencies for client side
 require('html5-desktop-notifications/desktop-notify');
+var config = require('../config/config'),
+	NotifyViewList = require('../../frontend/app/scripts/views/notification/notifylist'),
+	FriendshipNotifyView =  require('../../frontend/app/scripts/views/notification/friendshipnotify');
 
 // socket.io client
-// var socket = require('socket.io-client').connect('http://localhost:3000', { 'forceNew': true });
-var socket = require('socket.io-client').connect('http://192.168.1.49:3000', { 'forceNew': true });
+var ioNotify = require('socket.io-client').connect( config.host +':'+ config.port +'/nsp-notify', { 'forceNew': true });
+
+// Initialize attributes
 var permissionLevel = notify.permissionLevel();
+var userid = window.Misc.getCookie('_user_id');
+notify.config( {autoClose:10000} );
 
-// listen brotcasting predis
-socket.on("test-channel:App\\Events\\Friendship", function(message){
+// Listen connect client
+ioNotify.on('connect', function () {
+	ioNotify.emit('checkuser', {id: userid});
+});
+
+// ------------------
+// Send notifications
+
+// Listen predis brotcasting of laravel for notifications
+ioNotify.on("notification-channel:App\\Events\\Notification", function(message){
     // increase the power everytime we load test route
-    $('#power').text(parseInt($('#power').text()) + parseInt(message.data.power));
+
+    console.log( 'notificación enviada::', message );
+
+    sendNotification(message);
 });
 
-socket.on('messages', function (result) {
+// Get notifications
+ioNotify.on("getNotifications", function (nots, countNot) {
 
-	console.log( 'send message::', result );
-
-	if(result)
-		sendNotification();
-
-	// render(data);
+	render({notifications: nots, count: countNot});
 });
 
+// Render html notification
 function render (data) {
 
 	console.log( data );
+
+	// Render notifications quantity
+	$('.notify-quantity').append( _.template(($('#count-notify-tpl').html() || ''))(data) );
+
+	// Render notifications collection
+	if( data.notifications ){
+		if ( friendshipNotifyList instanceof Backbone.View ){
+			friendshipNotifyList.stopListening();
+			friendshipNotifyList.undelegateEvents();
+		}
+
+		var friendshipNotifyList = new NotifyViewList({
+			el: $('.content-notifications'),
+			collection: new ( Backbone.PageableCollection.extend({
+				mode: 'client',
+				state: {
+		            firstPage: 1,
+		            pageSize: 15 //number of records to show by page
+		        }
+			}) )(data.notifications),
+			parameters: {
+				NotifyView : FriendshipNotifyView
+			}
+		});
+	}
 }
 
-// listener for notification click event
-function sendNotification() {
+// Listener for notification click event
+function sendNotification(msgAttr) {
 
 	// check for notifications support
 	// you can omit the 'window' keyword
 	if( !notify.isSupported ){
 
-		window.alert( "Notifications are not supported for this Browser/OS version yet." );
+		// window.alert( "Notifications are not supported for this Browser/OS version yet." );
 		console.log("Notifications are not supported for this Browser/OS version yet.");
 
 		return false;
 	}
 
-	// throw notification
+	// To throw notification
 	if( permissionLevel == notify.PERMISSION_GRANTED ) {
 
-		notify.createNotification('Titulo de prueba', {
-			body: "Body",
-			icon: "alert.ico"
+		var notifyEl = notify.createNotification(msgAttr.title, {
+			body: msgAttr.content,
+			icon: msgAttr.icon
 		});
+
+		console.log('notification::', notifyEl );
 	}
 }
 
+// When load already DOM
 window.addEventListener('load', function() {
-
-	var btnNotify = document.getElementById('send-notification');
 
 	if( permissionLevel == notify.PERMISSION_DENIED || permissionLevel == notify.PERMISSION_DEFAULT ){
 
 		notify.requestPermission(function () {
-			console.log( 'Permitio' );
+			console.log( 'Permitio Notificaciones' );
 		});
 	}
-
-	btnNotify.addEventListener('click', function (e) {
-		e.preventDefault();
-
-		socket.emit('new-message', true);
-
-	}, false);
 
 }, false);

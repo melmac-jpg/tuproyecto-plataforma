@@ -5,7 +5,7 @@
 #{$footer-land}{
 	position: relative;
 	bottom: 0px;
-	z-index: 98;
+	z-index: 90;
 	background: $white;
 
 	.footer-sitemap-legal {
@@ -13,23 +13,23 @@
 		background-color: $charcoal;
 		.footer-site-map {
 			padding-bottom: rem-calc(30);
-			ul {
+			.footer-site-map-nav {
 				li {
 					list-style: none;
 					font-size: rem-calc(14);
 					color: $iron;
-					font-weight: 100;
-					padding-bottom: rem-calc(10);
+					font-weight: 200;
+					// padding-bottom: rem-calc(10);
 					padding-top: 0;
 					&:first-child{
 						color: $smoke;
-						font-weight: 300;
+						font-weight: 400;
 						padding-bottom: rem-calc(8);
 						border-bottom: 1px solid $monsoon;
 						margin-bottom: rem-calc(10);
 					}
 					a {
-						font-weight: 100;
+						font-weight: 200;
 						color: $iron;
 						&:hover {
 							color: $white;
@@ -42,7 +42,7 @@
 		.footer-legal {
 			padding: rem-calc(30 0 35);
 			border-top: 1px solid $monsoon;
-			ul {
+			.footer-legal-nav {
 				li {
 					font-size: rem-calc(11);
 					font-weight: 200;
@@ -93,7 +93,7 @@
 				}
 			}
 		}
-		ul.list-social-footer {			
+		ul.list-social-footer {
 			@include redefine-padding-gb( rem-calc(0 20 0) );
 			display: inline-block;
 

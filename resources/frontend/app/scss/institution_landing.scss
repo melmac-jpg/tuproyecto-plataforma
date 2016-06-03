@@ -82,6 +82,19 @@ a{
 			&.expanded {
 				background-color: #{$background-header-land};
 
+				// hamburger icon menu
+				.menu-icon-custom {
+					.md-hamburger__layer {
+						background-color: #{$color-header-land};
+					}
+
+					&:hover {
+						.md-hamburger__layer {
+							background-color: #{$color-hover-header-land};
+						}
+					}
+				}
+
 				ul li:not(.has-form):not(.icon-bars-menu) {
 					> a {
 						&:not(.button):not(.inst-logo), &.color-as-link {
@@ -126,6 +139,19 @@ a{
 				}
 			}
 
+			// hamburger icon menu
+			.menu-icon-custom {
+				.md-hamburger__layer {
+					background-color: #{$color-before-header-land};
+				}
+
+				&:hover {
+					.md-hamburger__layer {
+						background-color: scale-color($color-before-header-land, $lightness: -15%);
+					}
+				}
+			}
+
 			li:not(.has-form) {
 				> a {
 
@@ -133,7 +159,7 @@ a{
 						font: {
 							weight: #{$fontweight-header-land};
 						}
-						color: $color-before-header-land;
+						color: #{$color-before-header-land};
 
 						&:hover {
 							color: scale-color($color-before-header-land, $lightness: -15%);
@@ -166,6 +192,19 @@ a{
 
 				#nav-header {
 					background-color: #{$background-header-land};
+
+					// hamburger icon menu
+					.menu-icon-custom {
+						.md-hamburger__layer {
+							background-color: #{$color-header-land};
+						}
+
+						&:hover {
+							.md-hamburger__layer {
+								background-color: #{$color-hover-header-land};
+							}
+						}
+					}
 
 					ul li:not(.has-form):not(.icon-bars-menu) {
 						> a {
@@ -310,22 +349,6 @@ a{
 			}
 		}
 
-		// .news-land{
-		// 	@include set-color-and-bgcolor($color-blog, $background-blog);
-		// 	.news-title{
-		// 		@include set-color-and-bgcolor($color-title-blog, $background-title-blog);
-		// 	}
-		// 	ul.list-news-land{
-		// 		li.item-news{
-		// 			.news-item-land{
-		// 				@if $background-blog {
-		// 					@include set-color-and-bgcolor(false, scale-color($background-blog, $lightness: -25% ));
-		// 				}
-		// 			}
-		// 		}
-		// 	}
-		// }
-
 		.register-wrap-land{
 			@include set-color-and-bgcolor($color-login-land, $background-login-land);
 
@@ -348,8 +371,79 @@ a{
 			}
 		}
 
+		/*
+		* News section
+		* -----------------
+		*/
+		.news-land{
+			.news-section-title {
+				color: $primary-color;
+			}
+
+			ul.list-news-land {
+				.news-item-land {
+					.news-title-anchor-land {
+						color: $steel;
+					}
+
+					&:hover {
+						.news-title-anchor-land {
+							color: $primary-color;
+						}
+					}
+				}
+			}
+		}
+
+		/*
+		* Events section
+		* -----------------
+		*/
+		.events-land{
+			.events-section-title {
+				color: $primary-color;
+			}
+
+			ul.list-events-land {
+				.events-item-land {
+					.events-title-anchor-land {
+						color: $steel;
+					}
+					.event-date-day {
+						&:after {
+							background-color: $iron;
+						}
+					}
+					&:hover {
+						.events-title-anchor-land {
+							color: $primary-color;
+						}
+						.event-date-day {
+							&:after {
+								background-color: $primary-color;
+							}
+						}
+					}
+				}
+			}
+		}
+
+
 		// slicks plugin
 		.slick-browse {
+			.slick-prev, .slick-next {
+				&:before {
+					color: $base;
+				}
+
+				&:hover {
+					&:before {
+					@include transition(all ease-out 300ms);
+					color: $primary-color;
+					}
+				}
+			}
+
 			.slick-dots {
 				> li {
 
@@ -378,30 +472,55 @@ a{
 	* footer Container
 	* -----------------
 	*/
-	// #footer-land{
-	// 	.menu-bottom-land{
-	// 		@include set-color-and-bgcolor($color-sitemap, $background-sitemap);
-	// 		.menu-nav-bottom{
-	// 			ul.list-menu-bottom{
-	// 				> li{
-	// 					a{
-	// 						@include set-color-and-bgcolor($color-sitemap, false);
-	// 					}
-	// 					&:after{
-	// 						@if lightness($secondary-color) <= 75% {
-	// 							color: $secondary-color;
-	// 						}
-	// 						@else{
-	// 							color: $primary-color;
-	// 						}
-	// 					}
-	// 				}
-	// 			}
-	// 		}
-	// 	}
+	#{$footer-land}{
+		.footer-sitemap-legal {
+			background-color: $background-sitemap-land;
+			.footer-site-map {
+				.footer-site-map-nav {
+					li {
+						color: $color-sitemap-land;
+						&:first-child{
+							border-bottom-color: $color-icon-sitemap-land;
+						}
+						a {
+							color: $color-sitemap-land;
+							&:hover {
+								color: $color-hover-sitemap-land;
+							}
+						}
+					}
+				}
+			}
+		}
+		.footer-legal {
+			border-top-color: $color-icon-sitemap-land;
+			.footer-legal-nav {
+				li {
+					color: $color-sitemap-land;
+					a {
+						color: $color-sitemap-land;
+						&:hover {
+							color: $color-hover-sitemap-land;
+						}
+					}
+				}
+			}
+		}
+		.copyright-social-footer {
+			background-color: $background-footer-land;
 
-	// 	.more-info-institution{
-	// 		@include set-color-and-bgcolor($color-footer, $background-footer);
-	// 	}
-	// }
+			.inst-copyright {
+				color: $color-footer-land;
+			}
+
+			.list-social-footer {
+				.footer-social-icons {
+					background-color: $background-icon-footer-land;
+					i {
+						color: $color-icon-footer-land;
+					}
+				}
+			}
+		}
+	}
 }

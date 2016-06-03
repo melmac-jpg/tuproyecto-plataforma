@@ -17,7 +17,7 @@ trim_trailing_whitespace = true
 charset = utf-8
 
 # Indentation override for all JS under lib directory
-[resources/frontend/app/scripts/**/**.js]
+[resources/frontend/app/scripts/**/**.js, resources/assets/**.js]
 indent_style = space
 indent_size = 4
 

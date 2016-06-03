@@ -1,0 +1,20 @@
+{
+	"port": 3000,
+	"host": "http://192.168.1.24",
+	"db": {
+		"name": "tuproyecto",
+		"host": "192.168.1.24"
+	},
+	"session": {
+		"secret": "TuProyecto",
+		"key": "tp"
+	},
+	"cookie": {
+		"secret": "TuProyecto"
+	},
+	"secure": false,
+	"loginsecure": false,
+	"key": "",
+	"cert": "",
+	"sentry": "dsn"
+}

@@ -1069,4 +1069,24 @@
 	        </dialog>
 	    </div>
 	</script>
+
+	{{-- Templates for notification --}}
+	<script type="text/template" id="count-notify-tpl">
+		<span class="quantity-value"><%- count %></span>
+	</script>
+	<script type="text/template" id="item-notification-tpl">
+		<div class="item-friendship-notify">
+			<ul class="inline-list-grid valign-top">
+				<li class="has-image">
+					<a href="#" title="<%- window.Misc.strToNickname(deliveredBy.nickname) %>">
+						<img src="<%- deliveredBy.avatar %>" alt="<%- window.Misc.strToNickname(deliveredBy.nickname) %>" class="rounded-img size45">
+					</a>
+				</li>
+				<li>
+					<a href="#" title="" class="text-md dark-text lighter-text"><%- deliveredBy.name %></a>
+					<span class="text-md gray-base-text thin-text"><%- content %></span>
+				</li>
+			</ul>
+		</div>
+	</script>
 @endif

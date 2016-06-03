@@ -127,6 +127,90 @@ $material-transition-delay: 0s !default;
 	}
 }
 
+// animated for hamburger icon close
+// ---------------------------------
+.md-hamburger-close__icon {
+	&.active, &.open {
+		.md-hamburger__layer {
+				@include animation-name( md-hamburger-close__icon--slide );
+				@include animation-fill-mode(forwards);
+			&:before {
+				@include animation-name( md-hamburger-close__icon--slide-before );
+				@include animation-fill-mode(forwards);
+			}
+
+			&:after {
+				@include animation-name( md-hamburger-close__icon--slide-after );
+				@include animation-fill-mode(forwards);
+			}
+		}
+	}
+
+	&.no-active {
+		.md-hamburger__layer {
+			@include animation-name( md-hamburger-close__icon--slide-from );
+
+			&:before {
+				@include animation-name( md-hamburger-close__icon--slide-before-from );
+			}
+
+			&:after {
+				@include animation-name( md-hamburger-close__icon--slide-after-from );
+			}
+		}
+	}
+}
+
+@include keyframes( md-hamburger-close__icon--slide ) {
+	0% {
+	}
+	100% {
+		// background-color: transparent;
+		height: 0;
+	}
+}
+
+@include keyframes( md-hamburger-close__icon--slide-before ) {
+	0% {
+	}
+	100% {
+		@include transform( rotate(45deg) translate(.2em, .25em) );
+	}
+}
+
+@include keyframes( md-hamburger-close__icon--slide-after ) {
+	0% {
+	}
+	100% {
+		@include transform( rotate(-45deg) translate(.2em, -0.25em) );
+	}
+}
+
+@include keyframes( md-hamburger-close__icon--slide-from ) {
+	0% {
+		// background-color: initial;
+	}
+	100% {
+		height: initial;
+	}
+}
+
+@include keyframes( md-hamburger-close__icon--slide-before-from ) {
+	0% {
+		@include transform( rotate(45deg) translate(.2em, .25em) );
+	}
+	100% {
+	}
+}
+
+@include keyframes( md-hamburger-close__icon--slide-after-from ) {
+	0% {
+		@include transform( rotate(-45deg) translate(.2em, -0.25em) );
+	}
+	100% {
+	}
+}
+
 // animated for plus icon
 // ----------------------
 .md-plus__icon {
@@ -227,3 +311,20 @@ ul.drop-opt-create, ul.drop-opt-md {
 // ----------------------
 // 05. slide box animated
 // ----------------------
+#topmenu-main-options {
+	@include transition-property(all);
+	@include transition-duration($material-transition-duration);
+	@include transition-timing-function($material-transition-timing-function);
+	@include transition-delay(100ms);
+	right: 0px;
+	left: auto;
+	width: 0px;
+	height: 0px;
+	@include border-radius(0px 0px 0px 50px);
+
+	&.show-topmenu-options {
+		width: 100%;
+		height: 100%;
+		@include border-radius(0px);
+	}
+}
