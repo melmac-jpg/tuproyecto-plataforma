@@ -45,23 +45,44 @@
 							</li>
 							<li class="has-dropdown">
 								<a href="#" class="has-icon-notify friendship-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="friendship-opt-notify">
-									<span class="notify-quantity"><i class="mdi mdi-account-multiple vcenter"></i></span>
+									<span class="friendship-notify-quantity notify-quantity"><i class="mdi mdi-account-multiple vcenter"></i></span>
 								</a>
 								<div id="friendship-opt-notify" class="content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
-									<ul class="notifications-list list-inner-dropdown list-separator">
+									<ul class="notifications-list list-inner-dropdown list-separator scroll-general-v">
 										{{-- Render friendship notifications --}}
+									</ul>
+									<ul class="inline-list-grid list-inner-dropdown">
+										<li>
+											<div class="clearfix">
+												<a href="#" class="text-sm gray-base-text thin-text right">Ver todas</a>
+											</div>
+										</li>
 									</ul>
 								</div>
 							</li>
 							<li class="has-dropdown">
-								<a href="#" class="has-icon-notify notification-notify"><span class=""><i class="mdi mdi-bell vcenter"></i></span></a>
-								<ul class="dropdown right">
-									<li>
-										<div>
-											{{-- render notifications --}}
-										</div>
-									</li>
-								</ul>
+								<a href="#" class="has-icon-notify notification-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="notification-opt-notify">
+									<span class="general-notify-quantity notify-quantity"><i class="mdi mdi-bell vcenter"></i></span>
+								</a>
+								<div id="notification-opt-notify" class="content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
+									<ul class="options-top-notificication list-inner-dropdown">
+										<li>
+											<div class="clearfix">
+												<a href="#" class="text-sm gray-base-text thin-text right">Ver todas</a>
+											</div>
+										</li>
+									</ul>
+									<ul class="notifications-list list-inner-dropdown list-separator scroll-general-v">
+										{{-- Render general notifications --}}
+									</ul>
+									<ul class="options-bottom-notificication list-inner-dropdown">
+										<li>
+											<div class="clearfix">
+												<a href="#" class="text-sm gray-base-text thin-text right">Ver todas</a>
+											</div>
+										</li>
+									</ul>
+								</div>
 							</li>
 
 					    	<li class="has-dropdown">

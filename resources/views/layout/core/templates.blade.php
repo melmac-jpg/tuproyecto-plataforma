@@ -1074,7 +1074,7 @@
 	<script type="text/template" id="count-notify-tpl">
 		<span class="quantity-value"><%- count %></span>
 	</script>
-	<script type="text/template" id="item-notification-tpl">
+	<script type="text/template" id="friendship-notification-tpl">
 		<div class="item-friendship-notify">
 			<ul class="inline-list-grid valign-top">
 				<li class="has-image">
@@ -1083,8 +1083,23 @@
 					</a>
 				</li>
 				<li>
-					<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {nickname: deliveredBy.nickname})) %>" title="<%- window.Misc.strToNickname(deliveredBy.nickname) %>" class="text-md dark-text lighter-text"><%- deliveredBy.name %></a>
-					<span class="text-md gray-base-text thin-text"><%- content %></span>
+					<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {nickname: deliveredBy.nickname})) %>" title="<%- window.Misc.strToNickname(deliveredBy.nickname) %>" class="text-md dark-text normal-text"><%- deliveredBy.name %></a>
+					<span class="text-xmd gray-base-text lighter-text"><%- content %></span>
+				</li>
+			</ul>
+		</div>
+	</script>
+	<script type="text/template" id="general-notification-tpl">
+		<div class="item-notify">
+			<ul class="inline-list-grid valign-top">
+				<li class="has-image">
+					<a href="<%- url %>" title="<%- title %>">
+						<img src="<%- image %>" alt="<%- title %>" class="size70">
+					</a>
+				</li>
+				<li>
+					<div class="text-md gray-base-text thin-text"><%- content %></div>
+					<span class="text-sm gray-base-text thin-text"><%- window.moment(created).fromNow() %></span>
 				</li>
 			</ul>
 		</div>

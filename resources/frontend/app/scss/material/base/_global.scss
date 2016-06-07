@@ -1082,10 +1082,14 @@ ul.format-countdown {
 
 .content-notifications {
 	width: rem-calc(400) !important;
-	padding: 0 !important;
+	padding: rem-calc(25 0 30) !important;
+	@include box-sizing(content-box);
 
 	ul.notifications-list {
-		height: 100%;
+		display: block;
+		position: relative;
+		height: 100% !important;
+		max-height: inherit;
 		overflow-y: auto;
 
 		> li {
@@ -1099,5 +1103,25 @@ ul.format-countdown {
 				}
 			}
 		}
+	}
+
+	.options-top-notificication, .options-bottom-notificication {
+		position: absolute;
+		width: 100%;
+		height: rem-calc(25);
+		margin: 0;
+
+		li {
+			list-style: outside none none;
+			width: 100%;
+			line-height: rem-calc(25);
+		}
+	}
+
+	.options-top-notificication {
+		top: 0px;
+	}
+	.options-bottom-notificication {
+		bottom: 0px;
 	}
 }

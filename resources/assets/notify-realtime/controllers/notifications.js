@@ -53,7 +53,7 @@ exports.getNotsNCountOfUser = function (user, options, done) {
 	var defaults = {
 			limit : 0,
 			fields : null,
-			wheres : null
+			where : null
 		},
 		settings = _.extend({}, defaults, _.isObject(options) ? options : {});
 
@@ -80,7 +80,7 @@ function getNotsNCount(user, settings, done) {
 		notifyQuery = Notification.find({
 			$or: [{"receivedBy": user}, {isGlobal:true}],
 			readBy: { $nin: [user] }
-		});
+		}).where(settings.where);
 
 	// Get notifications quantity
 	_.clone(notifyQuery).count(function (err, count) {
@@ -88,7 +88,7 @@ function getNotsNCount(user, settings, done) {
 		if(!err) notifyCount = count;
 
 		// Get notifications
-		notifyQuery.sort({created:-1}).limit(settings.limit)
+		notifyQuery.sort( {created:-1} ).limit(settings.limit)
 			.populate('receivedBy deliveredBy', settings.fields)
 			.exec(function (err, nots) {
 				if(err) return done(notificationsUser, notifyCount, err);

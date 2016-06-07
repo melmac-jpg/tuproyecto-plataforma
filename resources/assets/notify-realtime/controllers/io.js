@@ -30,7 +30,7 @@ module.exports = function (server, io, sessionStore) {
 		host = null;
 
 	// Namespace for notifications and share session with io sockets
-	var notifyio = io.of('/nsp-notify').use( sharedsession(sessionStore, { autoSave: true }) );
+	var notifyio = io.of('/nsp-notify').use( sharedsession(sessionStore, { autoSave: false }) );
 
 	// Redis broadcasting
 	redis.subscribe('user-channel', 'notification-channel', function(err, count) {});
@@ -50,12 +50,13 @@ module.exports = function (server, io, sessionStore) {
 				getUserFromHS(hs, function (err, user) {
 					if(err) console.log('getUserFromHS', err);
 
+					message.data.receivedBy = 180;
 					var notify = message.data;
 
 					notify.deliveredBy = user;
 
 					Notifications.saveOne(_.clone(notify), function (err) {
-						if(err) console.log('Notification save', err);
+						if(err) console.log('Notification save::', err);
 
 						// Emit notifications
 						if( message.data.receivedBy && notifyio.to(host).connected[ioUsers[message.data.receivedBy]] ) {
@@ -63,20 +64,27 @@ module.exports = function (server, io, sessionStore) {
 							var paramNotify = {
 								title: message.data['title'],
 								content: message.data['content'],
-								icon: notify.deliveredBy.avatar,
-
+								icon: notify.type == 2 ? notify.deliveredBy.avatar : message.data['image']
 							};
 							notifyio.to(host).connected[ioUsers[message.data.receivedBy]].emit(channel + ':' + message.event, paramNotify);
 
 							getUserFromHS( notifyio.to(host).connected[ioUsers[message.data.receivedBy]].handshake, function (err, user) {
 								if(err) console.log('getUserFromHS', err);
 
-								if(user) {
-									// Get last 5 notification and count to all
-									Notifications.getNotsNCountOfUser(user, {limit:5, fields:'name nickname avatar cod -_id'}, function (notificationsUser, notifyCount) {
+								if(user) {;
+
+									// Get last 5 general notifications and count them
+									Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{type:1, 'institution':hs.session['inst_id']} }, function (notificationsUser, notifyCount) {
 
 										// Send notifications for user
-										notifyio.to(host).connected[ioUsers[user.cod]].emit('getNotifications', notificationsUser, notifyCount);
+										notifyio.to(host).connected[ioUsers[user.cod]].emit('sendNotifications', notificationsUser, notifyCount, 1);
+									});
+
+									// Get last 5 friendship notifications and count them
+									Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{type:2, 'institution':hs.session['inst_id']} }, function (notificationsUser, notifyCount) {
+
+										// Send notifications for user
+										notifyio.to(host).connected[ioUsers[user.cod]].emit('sendNotifications', notificationsUser, notifyCount, 2);
 									});
 								}
 							});
@@ -117,6 +125,11 @@ module.exports = function (server, io, sessionStore) {
 
 			ioUsers[addUser.id] = socket.id;
 
+			//
+			if(socket.handshake.session) {
+				socket.handshake.session['inst_id'] = cookies._inst_id;
+			}
+
 			// Add user id to the session handshake io
 			User.findOne({cod: addUser.id}, function (err, user) {
 				if(err) console.log('check user::', err);
@@ -124,7 +137,8 @@ module.exports = function (server, io, sessionStore) {
 				if(user) {
 
 					if(socket.handshake.session) {
-						socket.handshake.session.user = user.id;
+
+						socket.handshake.session['user'] = user.id;
 						socket.handshake.session.save(function(err){
 						 	console.log( 'Error session save::', err );
 						});
@@ -132,14 +146,30 @@ module.exports = function (server, io, sessionStore) {
 
 					hs = socket.handshake;
 
-					// Get last 5 notification and count to all
-					Notifications.getNotsNCountOfUser(user, {limit:5, fields:'name nickname avatar cod -_id'}, function (notificationsUser, notifyCount) {
+					// Get last 5 general notifications and count them
+					Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{type:1, 'institution':socket.handshake.session['inst_id']} }, function (notificationsUser, notifyCount) {
 
 						// Send notifications for user
-						socket.emit('getNotifications', notificationsUser, notifyCount);
+						socket.emit('sendNotifications', notificationsUser, notifyCount, 1);
+					});
+
+					// Get last 5 friendship notifications and count them
+					Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{type:2, 'institution':socket.handshake.session['inst_id']} }, function (notificationsUser, notifyCount) {
+
+						// Send notifications for user
+						socket.emit('sendNotifications', notificationsUser, notifyCount, 2);
 					});
 				}
 			});
+		});
+
+		// When client was disconnected
+		socket.on('disconnect', function() {
+
+			// if session is enabled, its disabled
+			if(socket.handshake.session) {
+				socket.handshake.session.destroy();
+			}
 		});
 	});
 }
