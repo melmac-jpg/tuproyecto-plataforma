@@ -59,8 +59,6 @@ window.app || (window.app = {});
         render: function () {
             var attributes = this.model.toJSON();
 
-            console.log( attributes );
-
             this.$el.html( this.template(attributes) ).fadeIn('fast');
 
             // Initialize renference to elements

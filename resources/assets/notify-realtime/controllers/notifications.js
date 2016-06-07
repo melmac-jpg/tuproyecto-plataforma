@@ -46,28 +46,34 @@ exports.saveOne = function (notify, done) {
 * @param limit Number
 * @param done Function
 */
-exports.getNotsNCountOfUser = function (user, limit, fields, done) {
-	limit || (limit = 0);
+exports.getNotsNCountOfUser = function (user, options, done) {
+
+	if( typeof arguments[1] === 'function' ) done = arguments[1];
+
+	var defaults = {
+			limit : 0,
+			fields : null,
+			wheres : null
+		},
+		settings = _.extend({}, defaults, _.isObject(options) ? options : {});
 
 	if(!user) return;
 
 	if(user instanceof mongoose.Document) {
 
-		return getNotsNCount(user, limit, fields, done);
+		return getNotsNCount(user, settings, done);
 	}else {
 		var queryOne = User.findOne({cod: parseInt(user)}, function (err, user) {
 			if(err) err;
 		});
 
 		return ( queryOne.then(function (user) {
-			return getNotsNCount(user, limit, fields, done);
+			return getNotsNCount(user, settings, done);
 		}) );
 	}
 
 };
-function getNotsNCount(user, limit, fields, done) {
-	fields || (fields = null);
-
+function getNotsNCount(user, settings, done) {
 	// Query notifications
 	var notificationsUser = {},
 		notifyCount = 0,
@@ -82,8 +88,8 @@ function getNotsNCount(user, limit, fields, done) {
 		if(!err) notifyCount = count;
 
 		// Get notifications
-		notifyQuery.sort({created:-1}).limit(limit)
-			.populate('receivedBy deliveredBy', fields)
+		notifyQuery.sort({created:-1}).limit(settings.limit)
+			.populate('receivedBy deliveredBy', settings.fields)
 			.exec(function (err, nots) {
 				if(err) return done(notificationsUser, notifyCount, err);
 
