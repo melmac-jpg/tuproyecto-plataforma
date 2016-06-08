@@ -45,17 +45,15 @@
 							</li>
 							<li class="has-dropdown">
 								<a href="#" class="has-icon-notify friendship-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="friendship-opt-notify">
-									<span class="friendship-notify-quantity notify-quantity"><i class="mdi mdi-account-multiple vcenter"></i></span>
+									<span class="friendship-notify-quantity notify-quantity"><i class="mdi mdi-account-plus vcenter"></i></span>
 								</a>
 								<div id="friendship-opt-notify" class="content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 									<ul class="notifications-list list-inner-dropdown list-separator scroll-general-v">
 										{{-- Render friendship notifications --}}
 									</ul>
-									<ul class="inline-list-grid list-inner-dropdown">
-										<li>
-											<div class="clearfix">
-												<a href="#" class="text-sm gray-base-text thin-text right">Ver todas</a>
-											</div>
+									<ul class="settings-bottom-notificication list-inner-dropdown">
+										<li class="text-right">
+											<a href="#" class="text-sm gray-base-text thin-text">Ver todas</a>
 										</li>
 									</ul>
 								</div>
@@ -65,7 +63,7 @@
 									<span class="general-notify-quantity notify-quantity"><i class="mdi mdi-bell vcenter"></i></span>
 								</a>
 								<div id="notification-opt-notify" class="content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
-									<ul class="options-top-notificication list-inner-dropdown">
+									<ul class="settings-top-notificication list-inner-dropdown">
 										<li>
 											<div class="clearfix">
 												<a href="#" class="text-sm gray-base-text thin-text right">Ver todas</a>
@@ -75,7 +73,7 @@
 									<ul class="notifications-list list-inner-dropdown list-separator scroll-general-v">
 										{{-- Render general notifications --}}
 									</ul>
-									<ul class="options-bottom-notificication list-inner-dropdown">
+									<ul class="settings-bottom-notificication list-inner-dropdown">
 										<li>
 											<div class="clearfix">
 												<a href="#" class="text-sm gray-base-text thin-text right">Ver todas</a>
@@ -92,36 +90,46 @@
 								<ul id="user-opt-menu" class="notification-layer-dropdown small radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 									<li>
 										<a href="{{ URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario]) }}" title="{{ Lang::get('app.profile') }}">
-											{{ Lang::get('app.profile') }}
-											<i class="mdi mdi-account-settings-variant mdi-21 vcenter right"></i>
+											<ul class="inline-list-grid valign-center">
+												<li>{{ Lang::get('app.profile') }}</li>
+												<li class="has-image text-right"><i class="mdi mdi-account-settings-variant mdi-21 vcenter"></i></li>
+											</ul>
 										</a>
 									</li>
 									@if (App::environment('local'))
 										<li>
 											<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="45399">
-												Volver a mi cuenta
-												<i class="mdi mdi-account mdi-21 vcenter right"></i>
+												<ul class="inline-list-grid valign-center">
+													<li>Volver a mi cuenta</li>
+													<li class="has-image text-right"><i class="mdi mdi-account mdi-21 vcenter"></i></li>
+												</ul>
 											</a>
 										</li>
 										@foreach( App\Usuario::getEntitysUser() as $entity)
 											<li>
 												<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="{{$entity->codigo_usuario}}">
-													{{$entity->nombre_usuario}}
-													<i class="mdi mdi-account mdi-21 vcenter right"></i>
+													<ul class="inline-list-grid valign-center">
+														<li>{{$entity->nombre_usuario}}</li>
+														<li class="has-image text-right"><i class="mdi mdi-account mdi-21 vcenter"></i></li>
+													</ul>
 												</a>
 											</li>
 										@endforeach
 									@endif
 									<li>
 										<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
-											{{ Lang::get('user.search') }}
-											<i class="mdi mdi-account-search mdi-21 vcenter right"></i>
+											<ul class="inline-list-grid valign-center">
+												<li>{{ Lang::get('user.search') }}</li>
+												<li class="has-image text-right"><i class="mdi mdi-account-search mdi-21 vcenter"></i></li>
+											</ul>
 										</a>
 									</li>
 									<li>
 										<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
-											{{ Lang::get('app.logout') }}
-											<i class="mdi mdi-logout mdi-21 vcenter right"></i>
+											<ul class="inline-list-grid valign-center">
+												<li>{{ Lang::get('app.logout') }}</li>
+												<li class="has-image text-right"><i class="mdi mdi-logout mdi-21 vcenter"></i></li>
+											</ul>
 										</a>
 									</li>
 								</ul>

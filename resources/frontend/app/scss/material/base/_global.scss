@@ -1105,23 +1105,37 @@ ul.format-countdown {
 		}
 	}
 
-	.options-top-notificication, .options-bottom-notificication {
+	.settings-top-notificication, .settings-bottom-notificication {
 		position: absolute;
 		width: 100%;
-		height: rem-calc(25);
 		margin: 0;
+		padding: rem-calc(0 10);
 
 		li {
 			list-style: outside none none;
 			width: 100%;
-			line-height: rem-calc(25);
+			a {
+				display: inline-block;
+			}
 		}
 	}
 
-	.options-top-notificication {
+	.settings-top-notificication {
 		top: 0px;
+		height: rem-calc(25) !important;
+
+		li {
+			height: 100%;
+			line-height: rem-calc(25);
+		}
 	}
-	.options-bottom-notificication {
+	.settings-bottom-notificication {
 		bottom: 0px;
+		height: rem-calc(30) !important;
+
+		li {
+			height: 100%;
+			line-height: rem-calc(30);
+		}
 	}
 }

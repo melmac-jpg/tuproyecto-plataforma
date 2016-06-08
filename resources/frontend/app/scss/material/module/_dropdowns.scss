@@ -93,11 +93,11 @@
 
 		&:before {
 			left: auto;
-			right: $topbar-link-padding + 10px;
+			right: $topbar-link-padding + 1px;
 		}
 		&:after {
 			left: auto;
-			right: $topbar-link-padding + 9px;
+			right: $topbar-link-padding;
 		}
 	}
 
@@ -121,7 +121,7 @@
   	bottom: $f-dropdown-content-padding / 2 !important;
   };
 	background-color: $white;
-	@include box-shadow(1px 1px 6px rgba($black, .3));
+	@include box-shadow(1px 1px 10px rgba($black, .4));
 
 	> li:not(.has-form) {
 		@include dropdown-style;
@@ -135,6 +135,14 @@
 				color: $sky-blue;
 				background: transparent;
 				border-bottom: none !important;
+
+				ul {
+					&, li {
+						font: inherit;
+						color: inherit;
+						background: inherit;
+					}
+				}
 			}
 		}
 
@@ -153,6 +161,14 @@
 			i {
 				margin: {
 					left: rem-calc(5);
+				}
+			}
+
+			ul {
+				&, li {
+					font: inherit;
+					color: inherit;
+					background: inherit;
 				}
 			}
 		}
