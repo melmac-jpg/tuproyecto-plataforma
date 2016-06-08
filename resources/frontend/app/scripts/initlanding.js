@@ -414,8 +414,6 @@ var app = app || {};
         	$('[data-tab].tabs-route').off('toggled');
             $('[data-tab].tabs-route').on('toggled', function(event, tab) {
 
-            	console.log( 'tab', event, tab );
-
                 var $elTab = $(event.currentTarget),
                     refTab = $elTab.find('dd.active a, .tab-title.active a').attr('aria-controls');
 

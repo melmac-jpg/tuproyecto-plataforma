@@ -21,7 +21,7 @@
 		&.expanded {
 			background-color: $background-header-land;
 			@include opacity(.9);
-			@include box-shadow(0px 1px 15px $oil);
+			@include box-shadow( 0px 1px 15px rgba($black, .5) );
 
 			.top-bar-section {
 				ul li > a {
@@ -171,7 +171,7 @@
 						font-size: rem-calc(34);
 
 						&.message-notify { font-size: rem-calc(30) }
-						&.friendship-notify { font-size: rem-calc(34) }
+						&.friendship-notify { font-size: rem-calc(35) }
 						&.notification-notify { font-size: rem-calc(34) }
 					}
 				}
@@ -285,7 +285,7 @@
 			#nav-header {
 				background-color: $background-header-land;
 				@include opacity(.9);
-				@include box-shadow(0px 1px 15px $oil);
+				@include box-shadow( 0px 1px 15px rgba($black, .5) );
 
 				.top-bar-section {
 					ul li > a {

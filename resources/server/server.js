@@ -2,10 +2,13 @@
 var express = require('express'),
 	app = express(),
 	server = require('http').Server(app),
-	Misc = require('../assets/js/helpers/misc.js'),
 	config = require('../assets/config/config');
 
 app.use( express.static('../../public') );
+
+app.get('*', function (req, res) {
+ 	res.send('Hello World!');
+});
 
 // Get notification application
 var notification = require('../assets/notify-realtime/notification')(app, config);

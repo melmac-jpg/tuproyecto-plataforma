@@ -95,7 +95,7 @@ a{
 					}
 				}
 
-				ul li:not(.has-form):not(.icon-bars-menu) {
+				ul > li:not(.has-form):not(.icon-bars-menu) {
 					> a {
 						&:not(.button):not(.inst-logo), &.color-as-link {
 							color: #{$color-header-land};
@@ -114,6 +114,12 @@ a{
 
 					#user-opt-menu {
 						background: #{$background-header-land};
+
+						&.drop-bottom {
+							&:before {
+								border-color: transparent transparent #{$background-header-land} transparent;
+							}
+						}
 					}
 				}
 			}
@@ -174,7 +180,6 @@ a{
 
 					> li:not(.has-form) {
 						&:hover, &:focus {
-
 							a:hover:not(.button), a:focus:not(.button) {
 								border-bottom: 3px solid scale-color($color-before-header-land, $lightness: -15%);
 							}
@@ -206,7 +211,7 @@ a{
 						}
 					}
 
-					ul li:not(.has-form):not(.icon-bars-menu) {
+					ul > li:not(.has-form):not(.icon-bars-menu) {
 						> a {
 							&:not(.button):not(.inst-logo), &.color-as-link {
 								color: #{$color-header-land};
@@ -225,6 +230,12 @@ a{
 
 						#user-opt-menu {
 							background: #{$background-header-land};
+
+							&.drop-bottom {
+								&:before {
+									border-color: transparent transparent #{$background-header-land} transparent;
+								}
+							}
 						}
 					}
 				}

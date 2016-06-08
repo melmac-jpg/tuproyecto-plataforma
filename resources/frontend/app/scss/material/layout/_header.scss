@@ -91,11 +91,11 @@
 
 					&.has-icon-notify {
 						color: $base;
-						font-size: rem-calc(34);
+						font-size: rem-calc(30);
 
-						&.message-notify { font-size: rem-calc(30) }
-						&.friendship-notify { font-size: rem-calc(34) }
-						&.notification-notify { font-size: rem-calc(34) }
+						// &.message-notify { font-size: rem-calc(30) }
+						// &.friendship-notify { font-size: rem-calc(35) }
+						// &.notification-notify { font-size: rem-calc(34) }
 					}
 
 					&:hover:not(.button):not(.inst-logo),
@@ -299,10 +299,22 @@
 
 	.top-menu-opts {
 		img.welcome-image-menu {
-			max-width: rem-calc(105);
+			min-width: rem-calc(55);
 			width: auto;
 			height: auto;
-			margin-top: rem-calc(30);
+			margin-right: rem-calc(25);
+		}
+	}
+
+	.bottom-menu-opts {
+		.content {
+			padding: rem-calc(35 20);
+			background: $sky-blue;
+			border-radius: $global-radius;
+		}
+
+		* {
+			color: $white;
 		}
 	}
 
@@ -313,14 +325,18 @@
 		> li {
 			.item-menu-opts {
 				background-color: transparent;
-				padding: rem-calc(40);
-				height: rem-calc(270);
+				padding: rem-calc(20);
+				height: rem-calc(205);
 
 				.title-category-opts {
-					margin: rem-calc(8 0);
+					margin: rem-calc(0 0 15);
 					border-bottom: 1px solid $hr-border-color;
 					font: {
 						weight: 200;
+					}
+
+					li {
+						font-size: inherit;
 					}
 				}
 
@@ -338,7 +354,7 @@
 						> a {
 							color: $tuatara;
 							font: {
-								size: rem-calc(14);
+								size: rem-calc(15);
 							}
 
 							&:hover, &:focus {

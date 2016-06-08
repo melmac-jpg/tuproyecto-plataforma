@@ -28,14 +28,14 @@ class Notification extends Event implements ShouldBroadcast
     public function __construct(Array $data)
     {
         // Default values
-        $this->institution = RegistroSesion::getInstitutionImg();
-        $this->image = RegistroSesion::getInstitution();
+        $this->institution = RegistroSesion::getInstitution();
+        $this->image = RegistroSesion::getInstitutionImg();
         $this->type = 1;
 
         // Set parameters required
         $this->title = $data['title'];
         $this->content = $data['content'];
-        
+
         // Set image if exist
         if(isset($data['image'])) {
             $this->content = $data['image'];
