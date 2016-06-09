@@ -412,6 +412,11 @@ Route::resource('enlaconversa', 'EnLaConversaController', ['only' => ['index']])
 Route::get('laconversa', ['as' => 'laconversa', 'uses' => 'EnLaConversaController@index']);
 
 /*
+| NotificacionesController
+*/
+Route::resource('notificaciones', 'NotificacionesController', ['only' => ['index']]);
+
+/*
 | HomeController
 */
 Route::get('breadcrumb', ['as' => 'breadcrumb', 'uses' => 'HomeController@breadcrumb']);
@@ -433,3 +438,4 @@ Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 | Auth Landing
 */
 Route::get('{slug}', ['as' => 'landing', 'uses' => 'AuthController@show']);
+
