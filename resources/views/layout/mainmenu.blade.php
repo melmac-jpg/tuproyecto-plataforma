@@ -39,7 +39,7 @@
 				@foreach ($parents as $parent)
 					{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); /*--}}
 					@foreach ($children as $son)
-						<div id="opt-{{ $son->codigo_menu_institucion }}" class="content">
+						<div id="opt-{{ $son->codigo_menu_institucion }}" class="content inst-bgcolor-secondary landing-bgcolor-secondary">
 							<div class="row">
 								<div class="small-10 small-centered columns">
 									<h4 class="thin-header text-center">

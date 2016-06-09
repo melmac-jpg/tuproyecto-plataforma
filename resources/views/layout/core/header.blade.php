@@ -87,12 +87,12 @@
 					    		<a class="avatar" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="user-opt-menu">
 					    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
 								</a>
-								<ul id="user-opt-menu" class="notification-layer-dropdown small radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
+								<ul id="user-opt-menu" class="notification-layer-dropdown gutter-side small radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 									<li>
 										<a href="{{ URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario]) }}" title="{{ Lang::get('app.profile') }}">
 											<ul class="inline-list-grid valign-center">
 												<li>{{ Lang::get('app.profile') }}</li>
-												<li class="has-image text-right"><i class="mdi mdi-account-settings-variant mdi-21 vcenter"></i></li>
+												<li class="has-image text-right"><i class="mdi mdi-account-settings-variant mdi-24 vcenter"></i></li>
 											</ul>
 										</a>
 									</li>
@@ -101,7 +101,7 @@
 											<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="45399">
 												<ul class="inline-list-grid valign-center">
 													<li>Volver a mi cuenta</li>
-													<li class="has-image text-right"><i class="mdi mdi-account mdi-21 vcenter"></i></li>
+													<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
 												</ul>
 											</a>
 										</li>
@@ -110,7 +110,7 @@
 												<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="{{$entity->codigo_usuario}}">
 													<ul class="inline-list-grid valign-center">
 														<li>{{$entity->nombre_usuario}}</li>
-														<li class="has-image text-right"><i class="mdi mdi-account mdi-21 vcenter"></i></li>
+														<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
 													</ul>
 												</a>
 											</li>
@@ -120,15 +120,24 @@
 										<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
 											<ul class="inline-list-grid valign-center">
 												<li>{{ Lang::get('user.search') }}</li>
-												<li class="has-image text-right"><i class="mdi mdi-account-search mdi-21 vcenter"></i></li>
+												<li class="has-image text-right"><i class="mdi mdi-account-search mdi-24 vcenter"></i></li>
 											</ul>
 										</a>
 									</li>
+									<li class="divider"></li>
+									<li><em class="text-sm gray-base-text thin-text">Acciones</em></li>
+									<li>
+										<a href="#" class="create-project" data-reveal-id="modal-create-project">{{Lang::get('project.new.project')}}</a>
+									</li>
+									<li>
+										<a href="#" class="" data-reveal-id="modal-create-group">{{Lang::get('project.new.group')}}</a>
+									</li>
+									<li class="divider"></li>
 									<li>
 										<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
 											<ul class="inline-list-grid valign-center">
 												<li>{{ Lang::get('app.logout') }}</li>
-												<li class="has-image text-right"><i class="mdi mdi-logout mdi-21 vcenter"></i></li>
+												<li class="has-image text-right"><i class="mdi mdi-logout mdi-24 vcenter"></i></li>
 											</ul>
 										</a>
 									</li>

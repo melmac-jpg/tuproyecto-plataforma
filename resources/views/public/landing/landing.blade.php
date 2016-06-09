@@ -84,14 +84,6 @@
 								<ul class="right-top-menu inline-list-grid">
 									@if(Auth::guest())
 										<li>
-								    		<a href="#" class="menu-icon-custom" >
-								    			<div class="md-animated-icon bubbleback md-hamburger-close__icon main-menu-toggle">
-													<span class="md-hamburger__layer"></span>
-													<span class="text-sm reset-case-text label-icon">Menú</span>
-								    			</div>
-											</a>
-								    	</li>
-										<li>
 											{{-- sign-in buttons --}}
 											<ul class="right singin-buttons-top-menu inline-list-grid valign-center show-for-medium-up">
 												<li class="no-warp">
@@ -102,6 +94,14 @@
 												</li>
 											</ul>
 										</li>
+										<li>
+								    		<a href="#" class="menu-icon-custom" >
+								    			<div class="md-animated-icon bubbleback md-hamburger-close__icon main-menu-toggle">
+													<span class="md-hamburger__layer"></span>
+													<span class="text-sm reset-case-text label-icon">Menú</span>
+								    			</div>
+											</a>
+								    	</li>
 									@endif
 									@if (Auth::check())
 										<li class="has-dropdown">
@@ -138,17 +138,21 @@
 								    		<a class="avatar" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="user-opt-menu">
 								    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
 											</a>
-											<ul id="user-opt-menu" class="notification-layer-dropdown small radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
+											<ul id="user-opt-menu" class="notification-layer-dropdown gutter-side small radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 												<li>
 													<a href="{{ URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario]) }}" title="{{ Lang::get('app.profile') }}">
-														{{ Lang::get('app.profile') }}
-														<i class="right mdi mdi-account mdi-21 vtop"></i>
+														<ul class="inline-list-grid valign-center">
+															<li>{{ Lang::get('app.profile') }}</li>
+															<li class="has-image text-right"><i class="mdi mdi-account mdi-21 vcenter"></i></li>
+														</ul>
 													</a>
 												</li>
 												<li>
 													<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
-														{{ Lang::get('app.logout') }}
-														<i class="right mdi mdi-logout mdi-21 vtop"></i>
+														<ul class="inline-list-grid valign-center">
+															<li>{{ Lang::get('app.logout') }}</li>
+															<li class="has-image text-right"><i class="mdi mdi-logout mdi-21 vcenter"></i></li>
+														</ul>
 													</a>
 												</li>
 											</ul>

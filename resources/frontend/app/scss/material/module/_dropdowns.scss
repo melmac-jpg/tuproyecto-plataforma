@@ -148,7 +148,7 @@
 
 		> a, > a:not(.button) {
 			color: $monsoon;
-			padding: rem-calc(15 20);
+			padding: rem-calc(15 $topbar-link-padding);
 			text-transform: none;
 			line-height: normal;
 			height: auto !important;
@@ -169,6 +169,24 @@
 					font: inherit;
 					color: inherit;
 					background: inherit;
+				}
+			}
+		}
+	}
+
+	&.gutter-side {
+
+		> li {
+			padding: rem-calc(0 $topbar-link-padding) !important;
+
+			&:hover, :focus {
+				cursor: default;
+			}
+
+			> a {
+				padding: {
+					left: 0 !important;
+					right: 0 !important;
 				}
 			}
 		}

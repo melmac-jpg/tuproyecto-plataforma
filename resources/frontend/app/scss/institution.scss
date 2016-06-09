@@ -1,67 +1,18 @@
-//Default Variables
-$color-header: #FFF !default;
-$background-header: #000 !default;
-$color-active-header: #FFF500 !default;
-$color-body: #FFF !default;
-$background-body: #000 !default;
+@import "material/base/css3-mixins";
+@import "material/base/mixins";
+/* Application components */
+// bases
+// -----------------------------
+@import "material/base/variables";
+@import "material/base/vselectors";
+@import "material/base/colors";
+// modules
+// -----------------------------
+@import "material/module/inst-modules";
+
+// custome variables
 $roles: () !default;
 $color-roles: () !default;
-
-/**
-* Global
-*/
-%inst-color-body{
-	color: #{$color-body};
-	* {
-		color: #{$color-body};
-	}
-}
-%inst-bgcolor-body{
-	background-color: #{$background-body};
-	// *{
-	// 	background-color: #{$background-body};
-	// }
-}
-%inst-color-body-invert{
-	color: #{$background-body};
-	* {
-		color: #{$background-body};
-	}
-}
-%inst-bgcolor-body-invert{
-	background-color: #{$color-body};
-	// *{
-	// 	background-color: #{$background-body};
-	// }
-}
-%inst-color-body-active{
-	color: #{$color-active-header};
-	* {
-		color: #{$color-active-header};
-	}
-}
-%inst-bgcolor-body-active{
-	background-color: #{$color-active-header};
-}
-
-.inst-color{
-	@extend %inst-color-body;
-}
-.inst-bgcolor{
-	@extend %inst-bgcolor-body;
-}
-.inst-color-invert{
-	@extend %inst-color-body-invert;
-}
-.inst-bgcolor-invert{
-	@extend %inst-bgcolor-body-invert;
-}
-.inst-color-active{
-	@extend %inst-color-body-active;
-}
-.inst-bgcolor-active{
-	@extend %inst-bgcolor-body-active;
-}
 
 // ======================
 // forms overwrite styles
@@ -326,7 +277,7 @@ ul.list-circles-entrepreneurship {
 /*
 * Header - topbar
 */
-#header-wrap{
+#{$header-wrap} {
 
 	border-top-color: #{$background-header};
 
@@ -336,7 +287,7 @@ ul.list-circles-entrepreneurship {
 		}
 	}
 
-	#nav-header{
+	#nav-header {
 
 		.avatar{
 			&:after{
@@ -358,12 +309,28 @@ ul.list-circles-entrepreneurship {
 	}
 }
 
+// Menu items options
+// ------------------
+#{$topmenu-main} {
+	ul.wrapper-item-options {
+		ul.list-menu-opts {
+			> li {
+				> a {
+					&:hover, &:focus {
+							color: #{$secondary-color};
+					}
+				}
+			}
+		}
+	}
+}
+
 /*
 * Main Container
 */
-#main-wrap{
+#{$main-wrap} {
 
-	.created-by{
+	.created-by {
 		color: #{$background-body} !important;
 	}
 
@@ -373,7 +340,7 @@ ul.list-circles-entrepreneurship {
 		}
 	}
 
-	#foro-wrapper{
+	#foro-wrapper {
 
 		#container-forum-detail{
 			.main-forum-detail{
@@ -384,7 +351,7 @@ ul.list-circles-entrepreneurship {
 		}
 	}
 
-	#wall-wrapper{
+	#wall-wrapper {
 		.wrap-wysiwyg-postwall{
 			.wysiwyg-toolbar{
 				.wysiwyg-toolbar-icon{

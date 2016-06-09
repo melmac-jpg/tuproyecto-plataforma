@@ -65,7 +65,9 @@
 
 		// hamburger icon menu
 		.menu-icon-custom {
-			font-size: rem-calc(28);
+			font-size: rem-calc(26);
+
+			.md-animated-icon { font-size: inherit; }
 		}
 
 		.has-dropdown {
@@ -286,7 +288,7 @@
 
 // Menu items options
 // ------------------
-#topmenu-main-options {
+#{$topmenu-main} {
 	position: fixed;
 	overflow-y: auto;
 	width: 100%;
@@ -296,6 +298,7 @@
 	z-index: 98;
 	background-color: $white;
 	padding: rem-calc(50 0 110);
+	background-color: transparentize($white, .05);
 
 	.top-menu-opts {
 		img.welcome-image-menu {
@@ -324,9 +327,10 @@
 
 		> li {
 			.item-menu-opts {
-				background-color: transparent;
+				background-color: $white;
 				padding: rem-calc(20);
 				height: rem-calc(205);
+				@include border-radius($global-radius);
 
 				.title-category-opts {
 					margin: rem-calc(0 0 15);
@@ -342,7 +346,6 @@
 
 				&:hover, &.active {
 					background-color: $white;
-					@include border-radius($global-radius);
 					@include box-shadow( 2px 2px 15px rgba($black,.3) );
 				}
 

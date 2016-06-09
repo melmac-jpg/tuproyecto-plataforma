@@ -39,7 +39,7 @@ $black       : #000000;
 // We use these as default colors throughout
 // -----------------------------------------
 $primary-color: $black !default;
-$secondary-color: #E1E1E1 !default;
+$secondary-color: #3199D3 !default; //#E1E1E1 !default;
 $alert-color: #EB3F3F;
 $success-color: #5EB741;
 $warning-color: #E2AC00;
@@ -68,6 +68,7 @@ $secondary-bg-color: $secondary-color !default;
 
 // base colors
 // -----------
+$sky-blue: $secondary-color !default;
 $gray-lighter: #FBFBFB;
 $gray-light: #F7F7F7;
 $gray-cloud: #F2F2F2;
@@ -125,6 +126,7 @@ $text-large: 17px !default;
 // ----------------------------------
 $wrapper-land: '#wrapper-land' !default;
 $header-land: '#header-land' !default;
+$topmenu-main: '#topmenu-main-options' !default;
 $banner-land-top: '#banner-land-top' !default;
 $main-land: '#main-land' !default;
 $footer-land: '#footer-land' !default;

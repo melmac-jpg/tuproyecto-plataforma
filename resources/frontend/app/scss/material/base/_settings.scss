@@ -485,7 +485,7 @@ $button-bg-hover: scale-color($button-bg-color, $lightness: $button-function-fac
 $sky-blue-button-bg-hover: scale-color($sky-blue, $lightness: $button-function-factor);
 $sky-blue-button-border-color: $sky-blue-button-bg-hover;
 $purple-blue-button-bg-hover: scale-color($purple-blue, $lightness: $button-function-factor);
-$purple-blue-button-border-color: $sky-blue-button-bg-hover;
+$purple-blue-button-border-color: $purple-blue-button-bg-hover;
 
 // We use this to set the default radius used throughout the core.
 // $button-radius: $global-radius;
@@ -1460,8 +1460,8 @@ $topbar-link-dropdown-padding: 5px;
 // $topbar-media-query: $medium-up;
 
 // Divider Styles
-// $topbar-divider-border-bottom: solid 1px  scale-color($topbar-bg-color, $lightness: 13%);
-// $topbar-divider-border-top: solid 1px scale-color($topbar-bg-color, $lightness: -50%);
+$topbar-divider-border-bottom: solid 1px  scale-color($topbar-bg-color, $lightness: 13%);
+$topbar-divider-border-top: solid 1px scale-color($topbar-bg-color, $lightness: -15%);
 
 // Sticky Class
 // $topbar-sticky-class: ".sticky";
