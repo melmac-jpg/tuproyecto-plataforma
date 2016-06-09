@@ -14,8 +14,8 @@ exports = module.exports = function (app, mongoose) {
 		isGlobal: { type: Boolean, 'default': false },
 		created: { type: Date, 'default': Date.now() },
 		institution: { type: Number, required: true },
-		url: { type: String, required: true },
-		type: { type: Number, 'default': 1, required: true} // general = 1, friendship = 2
+		url: { type: String },
+		type: { type: Number, 'default': 1, required: true } // general = 1, friendship = 2
 	});
 
 	var Notification = mongoose.model('Notification', notificationSchema);

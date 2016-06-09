@@ -13,7 +13,7 @@ exports.saveOne = function (notify, done) {
 
 	// check out, whether the user that receives to exists
 	User.findOne({cod: notify.receivedBy }, function (err, user) {
-		if(err) new Error(err.message);
+		if(err) console.log('saving notifications::', err);
 
 		if(!err && user) {
 			notify.receivedBy = user;
@@ -46,33 +46,41 @@ exports.saveOne = function (notify, done) {
 * @param limit Number
 * @param done Function
 */
-exports.getNotsNCountOfUser = function (user, limit, done) {
-	limit || (limit = 0);
+exports.getNotsNCountOfUser = function (user, options, done) {
+
+	if( typeof arguments[1] === 'function' ) done = arguments[1];
+
+	var defaults = {
+			limit : 0,
+			fields : null,
+			where : null
+		},
+		settings = _.extend({}, defaults, _.isObject(options) ? options : {});
 
 	if(!user) return;
 
 	if(user instanceof mongoose.Document) {
 
-		return getNotsNCount(user, limit, done);
+		return getNotsNCount(user, settings, done);
 	}else {
 		var queryOne = User.findOne({cod: parseInt(user)}, function (err, user) {
 			if(err) err;
 		});
 
 		return ( queryOne.then(function (user) {
-			return getNotsNCount(user, limit, done);
+			return getNotsNCount(user, settings, done);
 		}) );
 	}
 
 };
-function getNotsNCount(user, limit, done) {
+function getNotsNCount(user, settings, done) {
 	// Query notifications
 	var notificationsUser = {},
 		notifyCount = 0,
 		notifyQuery = Notification.find({
 			$or: [{"receivedBy": user}, {isGlobal:true}],
 			readBy: { $nin: [user] }
-		});
+		}).where(settings.where);
 
 	// Get notifications quantity
 	_.clone(notifyQuery).count(function (err, count) {
@@ -80,8 +88,8 @@ function getNotsNCount(user, limit, done) {
 		if(!err) notifyCount = count;
 
 		// Get notifications
-		notifyQuery.sort({created:-1}).limit(limit)
-			.populate('receivedBy deliveredBy')
+		notifyQuery.sort( {created:-1} ).limit(settings.limit)
+			.populate('receivedBy deliveredBy', settings.fields)
 			.exec(function (err, nots) {
 				if(err) return done(notificationsUser, notifyCount, err);
 

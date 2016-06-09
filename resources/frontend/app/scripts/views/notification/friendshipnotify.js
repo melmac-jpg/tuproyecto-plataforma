@@ -23,7 +23,7 @@ window.app || (window.app = {});
 	window.app.FriendshipNotifyView = Backbone.View.extend({
 		tagName: 'li',
         className: '',
-        template: _.template( ($('#item-notification-tpl').html() || '') ),
+        template: _.template( ($('#friendship-notification-tpl').html() || '') ),
         events: {
 
         },
@@ -58,8 +58,6 @@ window.app || (window.app = {});
         */
         render: function () {
             var attributes = this.model.toJSON();
-
-            console.log( attributes );
 
             this.$el.html( this.template(attributes) ).fadeIn('fast');
 

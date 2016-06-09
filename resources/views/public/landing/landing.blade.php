@@ -81,17 +81,16 @@
 								</ul>
 							</li>
 							<li class="right-nav-top-bar">
-								<ul class="inline-list-grid">
-									<li>
-										{{-- Nav Section --}}
-										{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('landing')); /*--}}
-										<ul class="right right-top-menu inline-list-grid">
-											@foreach ($parents as $parent)
-												<li><a href="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($parent->ruta_menu_institucion ? url($parent->ruta_menu_institucion) : '#') : $parent->ruta_menu_institucion }}" target="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $parent->seccion_menu_institucion }}">{{ $parent->nombre_item_menu }}</a></li>
-											@endforeach
-										</ul>
-									</li>
+								<ul class="right-top-menu inline-list-grid">
 									@if(Auth::guest())
+										<li>
+								    		<a href="#" class="menu-icon-custom" >
+								    			<div class="md-animated-icon bubbleback md-hamburger-close__icon main-menu-toggle">
+													<span class="md-hamburger__layer"></span>
+													<span class="text-sm reset-case-text label-icon">Menú</span>
+								    			</div>
+											</a>
+								    	</li>
 										<li>
 											{{-- sign-in buttons --}}
 											<ul class="right singin-buttons-top-menu inline-list-grid valign-center show-for-medium-up">
@@ -105,24 +104,62 @@
 										</li>
 									@endif
 									@if (Auth::check())
+										<li class="has-dropdown">
+											<a href="#" class="has-icon-notify message-notify"><span class=""><i class="mdi mdi-message vcenter"></i></span></a>
+											<ul class="dropdown right">
+												<li>
+													<div>
+														{{-- render notifications --}}
+													</div>
+												</li>
+											</ul>
+										</li>
+										<li class="has-dropdown">
+											<a href="#" class="has-icon-notify friendship-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="friendship-opt-notify">
+												<span class="notify-quantity"><i class="mdi mdi-account-multiple vcenter"></i></span>
+											</a>
+											<div id="friendship-opt-notify" class="content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
+												<ul class="notifications-list list-inner-dropdown list-separator">
+													{{-- Render friendship notifications --}}
+												</ul>
+											</div>
+										</li>
+										<li class="has-dropdown">
+											<a href="#" class="has-icon-notify notification-notify"><span class=""><i class="mdi mdi-bell vcenter"></i></span></a>
+											<ul class="dropdown right">
+												<li>
+													<div>
+														{{-- render notifications --}}
+													</div>
+												</li>
+											</ul>
+										</li>
 								    	<li class="has-dropdown show-for-medium-up">
-								    		<a class="avatar" data-options="align:right;is_hover:true;hover_timeout:0" data-dropdown="user-opt-menu">
+								    		<a class="avatar" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="user-opt-menu">
 								    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
 											</a>
-											<ul id="user-opt-menu" class="notification-layer-dropdown tiny text-right" data-dropdown-content aria-autoclose="false" aria-hidden="true">
+											<ul id="user-opt-menu" class="notification-layer-dropdown small radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 												<li>
 													<a href="{{ URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario]) }}" title="{{ Lang::get('app.profile') }}">
 														{{ Lang::get('app.profile') }}
-														<i class="mdi mdi-account mdi-18 vtop"></i>
+														<i class="right mdi mdi-account mdi-21 vtop"></i>
 													</a>
 												</li>
 												<li>
 													<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
 														{{ Lang::get('app.logout') }}
-														<i class="mdi mdi-logout mdi-18 vtop"></i>
+														<i class="right mdi mdi-logout mdi-21 vtop"></i>
 													</a>
 												</li>
 											</ul>
+								    	</li>
+								    	<li>
+								    		<a href="#" class="menu-icon-custom" >
+								    			<div class="md-animated-icon bubbleback md-hamburger-close__icon main-menu-toggle">
+													<span class="md-hamburger__layer"></span>
+													<span class="text-sm reset-case-text label-icon">Menú</span>
+								    			</div>
+											</a>
 								    	</li>
 							    	@endif
 								</ul>
@@ -133,6 +170,8 @@
 			</div>
 
 		</header>
+		{{-- Main menu options --}}
+		@include('layout.mainmenu')
 
 		<div id="banner-land-top">
 			<figure class="content-image-banner">{{-- {!! HTML::image( (isset($parameters['imagen_banner']) ? $parameters['imagen_banner'] : Config::get('tuproyecto.logo')), 'Logo') !!} --}}</figure>

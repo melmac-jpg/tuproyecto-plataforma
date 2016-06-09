@@ -1053,11 +1053,13 @@ ul.format-countdown {
 	}
 }
 
-// notifications
+// Styles notifications
+// --------------------
 .notify-quantity {
 	position: relative;
-	line-height: normal;
+	line-height: 0;
 	display: inline-block;
+	height: auto;
 
 	.quantity-value {
 		position: absolute;
@@ -1080,4 +1082,60 @@ ul.format-countdown {
 
 .content-notifications {
 	width: rem-calc(400) !important;
+	padding: rem-calc(25 0 30) !important;
+	@include box-sizing(content-box);
+
+	ul.notifications-list {
+		display: block;
+		position: relative;
+		height: 100% !important;
+		max-height: inherit;
+		overflow-y: auto;
+
+		> li {
+			.item-friendship-notify {
+				padding: rem-calc(15);
+
+				li {
+					&:first-child {
+						padding-right: rem-calc(10) !important;
+					}
+				}
+			}
+		}
+	}
+
+	.settings-top-notificication, .settings-bottom-notificication {
+		position: absolute;
+		width: 100%;
+		margin: 0;
+		padding: rem-calc(0 10);
+
+		li {
+			list-style: outside none none;
+			width: 100%;
+			a {
+				display: inline-block;
+			}
+		}
+	}
+
+	.settings-top-notificication {
+		top: 0px;
+		height: rem-calc(25) !important;
+
+		li {
+			height: 100%;
+			line-height: rem-calc(25);
+		}
+	}
+	.settings-bottom-notificication {
+		bottom: 0px;
+		height: rem-calc(30) !important;
+
+		li {
+			height: 100%;
+			line-height: rem-calc(30);
+		}
+	}
 }

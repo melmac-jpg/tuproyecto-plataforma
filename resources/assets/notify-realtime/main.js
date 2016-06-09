@@ -2,7 +2,8 @@
 require('html5-desktop-notifications/desktop-notify');
 var config = require('../config/config'),
 	NotifyViewList = require('../../frontend/app/scripts/views/notification/notifylist'),
-	FriendshipNotifyView =  require('../../frontend/app/scripts/views/notification/friendshipnotify');
+	FriendshipNotifyView =  require('../../frontend/app/scripts/views/notification/friendshipnotify'),
+	GeneralNotifyView =  require('../../frontend/app/scripts/views/notification/generalnotify');
 
 // socket.io client
 var ioNotify = require('socket.io-client').connect( config.host +':'+ config.port +'/nsp-notify', { 'forceNew': true });
@@ -30,18 +31,29 @@ ioNotify.on("notification-channel:App\\Events\\Notification", function(message){
 });
 
 // Get notifications
-ioNotify.on("getNotifications", function (nots, countNot) {
+ioNotify.on("sendNotifications", function (nots, countNot, typeNot) {
 
-	render({notifications: nots, count: countNot});
+	switch(typeNot) {
+		case 1: renderGeneralNotify({notifications: nots, count: countNot});
+			break;
+		case 2: renderFriendshipNotify({notifications: nots, count: countNot});
+			break;
+		default : renderGeneralNotify({notifications: nots, count: countNot});
+	}
 });
 
-// Render html notification
-function render (data) {
+/**
+* Render friendship notifications
+* @param data Object
+*/
+function renderFriendshipNotify (data) {
 
-	console.log( data );
+	console.log( 'renderFriendshipNotify::', data );
 
 	// Render notifications quantity
-	$('.notify-quantity').append( _.template(($('#count-notify-tpl').html() || ''))(data) );
+	if( data.count ) {
+		$('.friendship-notify-quantity').append( _.template(($('#count-notify-tpl').html() || ''))( {count: data.count} ) );
+	}
 
 	// Render notifications collection
 	if( data.notifications ){
@@ -51,7 +63,7 @@ function render (data) {
 		}
 
 		var friendshipNotifyList = new NotifyViewList({
-			el: $('.content-notifications'),
+			el: $('#friendship-opt-notify'),
 			collection: new ( Backbone.PageableCollection.extend({
 				mode: 'client',
 				state: {
@@ -61,6 +73,41 @@ function render (data) {
 			}) )(data.notifications),
 			parameters: {
 				NotifyView : FriendshipNotifyView
+			}
+		});
+	}
+}
+
+/**
+* Render general notifications
+* @param data Object
+*/
+function renderGeneralNotify (data) {
+	console.log( 'renderGeneralNotify::', data );
+
+	// Render notifications quantity
+	if( data.count ) {
+		$('.general-notify-quantity').append( _.template(($('#count-notify-tpl').html() || ''))( {count: data.count} ) );
+	}
+
+	// Render notifications collection
+	if( data.notifications ){
+		if ( generalNotifyList instanceof Backbone.View ){
+			generalNotifyList.stopListening();
+			generalNotifyList.undelegateEvents();
+		}
+
+		var generalNotifyList = new NotifyViewList({
+			el: $('#notification-opt-notify'),
+			collection: new ( Backbone.PageableCollection.extend({
+				mode: 'client',
+				state: {
+		            firstPage: 1,
+		            pageSize: 15 //number of records to show by page
+		        }
+			}) )(data.notifications),
+			parameters: {
+				NotifyView : GeneralNotifyView
 			}
 		});
 	}
@@ -84,7 +131,7 @@ function sendNotification(msgAttr) {
 
 		var notifyEl = notify.createNotification(msgAttr.title, {
 			body: msgAttr.content,
-			icon: 'http://static.tuproyecto.com/images/2015/06/21051128.jpg'//msgAttr.icon
+			icon: msgAttr.icon
 		});
 
 		console.log('notification::', notifyEl );

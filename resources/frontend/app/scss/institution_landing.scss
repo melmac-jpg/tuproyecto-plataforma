@@ -82,7 +82,20 @@ a{
 			&.expanded {
 				background-color: #{$background-header-land};
 
-				ul li:not(.has-form):not(.icon-bars-menu) {
+				// hamburger icon menu
+				.menu-icon-custom {
+					.md-hamburger__layer {
+						background-color: #{$color-header-land};
+					}
+
+					&:hover {
+						.md-hamburger__layer {
+							background-color: #{$color-hover-header-land};
+						}
+					}
+				}
+
+				ul > li:not(.has-form):not(.icon-bars-menu) {
 					> a {
 						&:not(.button):not(.inst-logo), &.color-as-link {
 							color: #{$color-header-land};
@@ -101,6 +114,12 @@ a{
 
 					#user-opt-menu {
 						background: #{$background-header-land};
+
+						&.drop-bottom {
+							&:before {
+								border-color: transparent transparent #{$background-header-land} transparent;
+							}
+						}
 					}
 				}
 			}
@@ -126,6 +145,19 @@ a{
 				}
 			}
 
+			// hamburger icon menu
+			.menu-icon-custom {
+				.md-hamburger__layer {
+					background-color: #{$color-before-header-land};
+				}
+
+				&:hover {
+					.md-hamburger__layer {
+						background-color: scale-color($color-before-header-land, $lightness: -15%);
+					}
+				}
+			}
+
 			li:not(.has-form) {
 				> a {
 
@@ -133,7 +165,7 @@ a{
 						font: {
 							weight: #{$fontweight-header-land};
 						}
-						color: $color-before-header-land;
+						color: #{$color-before-header-land};
 
 						&:hover {
 							color: scale-color($color-before-header-land, $lightness: -15%);
@@ -148,7 +180,6 @@ a{
 
 					> li:not(.has-form) {
 						&:hover, &:focus {
-
 							a:hover:not(.button), a:focus:not(.button) {
 								border-bottom: 3px solid scale-color($color-before-header-land, $lightness: -15%);
 							}
@@ -167,7 +198,20 @@ a{
 				#nav-header {
 					background-color: #{$background-header-land};
 
-					ul li:not(.has-form):not(.icon-bars-menu) {
+					// hamburger icon menu
+					.menu-icon-custom {
+						.md-hamburger__layer {
+							background-color: #{$color-header-land};
+						}
+
+						&:hover {
+							.md-hamburger__layer {
+								background-color: #{$color-hover-header-land};
+							}
+						}
+					}
+
+					ul > li:not(.has-form):not(.icon-bars-menu) {
 						> a {
 							&:not(.button):not(.inst-logo), &.color-as-link {
 								color: #{$color-header-land};
@@ -186,6 +230,12 @@ a{
 
 						#user-opt-menu {
 							background: #{$background-header-land};
+
+							&.drop-bottom {
+								&:before {
+									border-color: transparent transparent #{$background-header-land} transparent;
+								}
+							}
 						}
 					}
 				}
