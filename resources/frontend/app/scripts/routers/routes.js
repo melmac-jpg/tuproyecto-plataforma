@@ -154,7 +154,6 @@ app || (app = {});
 
 			/*Notification Resources*/
 			this.notificationList = new app.NotificationList();
-			this.notificationListView = new app.NotificationListView( {collection: this.notificationList} );
 
 			//Events handlers
 			this.on('route', this.checkSection );
@@ -1162,10 +1161,16 @@ app || (app = {});
 		*/
 		getNotificationMain: function () {
 
+			if ( this.notificationListView instanceof Backbone.View ){
+				this.notificationListView.stopListening();
+				this.notificationListView.undelegateEvents();
+			}
+
 			// Render view notificationListView base
-			this.notificationListView.parameters = '';
+			this.notificationListView = new app.NotificationListView( {collection: this.notificationList} );
 			this.notificationListView.render();
-			this.notificationListView.trigger('getData', {type: 'cursos'});
+			this.notificationListView.trigger('getdata');
+
 		}
 
 	}) );
