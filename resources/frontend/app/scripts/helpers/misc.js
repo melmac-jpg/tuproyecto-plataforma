@@ -711,7 +711,7 @@
         }
 
         /**
-        * validate the urls
+        * validate the urls 
         */
         , isUrl : function( str ){
 
