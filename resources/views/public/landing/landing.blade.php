@@ -17,7 +17,7 @@
 
 					<ul class="title-area">
 						<li class="name">
-							<ul class="right hide-for-medium-up sign-in-links singin-buttons-top-menu">
+							<ul class="right inline-list-items hide-for-medium-up sign-in-links singin-buttons-top-menu">
 								@if(Auth::guest())
 									<li>
 										<a href="{{ URL::route('register') }}" class="button large radius button-inst-secondary">Regístrate</a>
@@ -27,6 +27,59 @@
 									</li>
 								@else
 									<li>
+										<ul class="notifications-items inline-list-items right">
+											{{-- <li class="has-dropdown">
+												<a href="#" class="has-icon-notify message-notify"><span class=""><i class="mdi mdi-message vcenter"></i></span></a>
+												<ul class="dropdown right">
+													<li>
+														<div>
+															render notifications
+														</div>
+													</li>
+												</ul>
+											</li> --}}
+											<li class="has-dropdown">
+												<a href="#" class="has-icon-notify friendship-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="friendship-opt-notify">
+													<span class="friendship-notify-quantity notify-quantity"><i class="mdi mdi-account-plus vcenter"></i></span>
+												</a>
+												<div id="friendship-opt-notify" class="friendship-opt-notify content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
+													<ul class="notifications-list list-inner-dropdown list-separator scroll-general-v">
+														{{-- Render friendship notifications --}}
+													</ul>
+													<ul class="settings-bottom-notificication list-inner-dropdown">
+														<li class="text-right">
+															<a href="#" class="text-sm gray-base-text thin-text">Ver todas</a>
+														</li>
+													</ul>
+												</div>
+											</li>
+											<li class="has-dropdown">
+												<a href="#" class="has-icon-notify notification-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="notification-opt-notify">
+													<span class="general-notify-quantity notify-quantity"><i class="mdi mdi-bell vcenter"></i></span>
+												</a>
+												<div id="notification-opt-notify" class="notification-opt-notify content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
+													<ul class="settings-top-notificication list-inner-dropdown">
+														<li>
+															<div class="clearfix">
+																<a href="#" class="text-sm gray-base-text thin-text right">Ver todas</a>
+															</div>
+														</li>
+													</ul>
+													<ul class="notifications-list list-inner-dropdown list-separator scroll-general-v">
+														{{-- Render general notifications --}}
+													</ul>
+													<ul class="settings-bottom-notificication list-inner-dropdown">
+														<li>
+															<div class="clearfix">
+																<a href="#" class="text-sm gray-base-text thin-text right">Ver todas</a>
+															</div>
+														</li>
+													</ul>
+												</div>
+											</li>
+										</ul>
+									</li>
+									<li class="content-opt-avatar-land">
 										<div id="drop-avatar-land" class="drop-options-md">
 											<a class="avatar avatar-small" data-dropdown="drop-opt-avatar-land" data-options="align:right;is_hover:false;hover_timeout:0" aria-controls="drop-opt-avatar-land" aria-expanded="false" tabindex="-1">
 								    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
@@ -81,11 +134,11 @@
 								</ul>
 							</li>
 							<li class="right-nav-top-bar">
-								<ul class="right-top-menu inline-list-grid">
+								<ul class="right-top-menu inline-list-grid show-for-medium-up">
 									@if(Auth::guest())
 										<li>
 											{{-- sign-in buttons --}}
-											<ul class="right singin-buttons-top-menu inline-list-grid valign-center show-for-medium-up">
+											<ul class="right singin-buttons-top-menu inline-list-grid valign-center">
 												<li class="no-warp">
 													<a href="{{ URL::route('login') }}" class="button radius inst-secondary-outline color-as-link" data-reveal-id="modal-login">Iniciar Sesión</a>
 												</li>
@@ -95,7 +148,7 @@
 											</ul>
 										</li>
 										<li>
-								    		<a href="#" class="menu-icon-custom" >
+								    		<a href="#" class="menu-icon-custom">
 								    			<div class="md-animated-icon bubbleback md-hamburger-close__icon main-menu-toggle">
 													<span class="md-hamburger__layer"></span>
 													<span class="text-sm reset-case-text label-icon">Menú</span>
@@ -104,37 +157,56 @@
 								    	</li>
 									@endif
 									@if (Auth::check())
-										<li class="has-dropdown">
+										{{-- <li class="has-dropdown">
 											<a href="#" class="has-icon-notify message-notify"><span class=""><i class="mdi mdi-message vcenter"></i></span></a>
 											<ul class="dropdown right">
 												<li>
 													<div>
-														{{-- render notifications --}}
+														render notifications
 													</div>
 												</li>
 											</ul>
-										</li>
+										</li> --}}
 										<li class="has-dropdown">
 											<a href="#" class="has-icon-notify friendship-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="friendship-opt-notify">
-												<span class="notify-quantity"><i class="mdi mdi-account-multiple vcenter"></i></span>
+												<span class="friendship-notify-quantity notify-quantity"><i class="mdi mdi-account-plus vcenter"></i></span>
 											</a>
-											<div id="friendship-opt-notify" class="content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
-												<ul class="notifications-list list-inner-dropdown list-separator">
+											<div id="friendship-opt-notify" class="friendship-opt-notify content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
+												<ul class="notifications-list list-inner-dropdown list-separator scroll-general-v">
 													{{-- Render friendship notifications --}}
+												</ul>
+												<ul class="settings-bottom-notificication list-inner-dropdown">
+													<li class="text-right">
+														<a href="#" class="text-sm gray-base-text thin-text">Ver todas</a>
+													</li>
 												</ul>
 											</div>
 										</li>
 										<li class="has-dropdown">
-											<a href="#" class="has-icon-notify notification-notify"><span class=""><i class="mdi mdi-bell vcenter"></i></span></a>
-											<ul class="dropdown right">
-												<li>
-													<div>
-														{{-- render notifications --}}
-													</div>
-												</li>
-											</ul>
+											<a href="#" class="has-icon-notify notification-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="notification-opt-notify">
+												<span class="general-notify-quantity notify-quantity"><i class="mdi mdi-bell vcenter"></i></span>
+											</a>
+											<div id="notification-opt-notify" class="notification-opt-notify content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
+												<ul class="settings-top-notificication list-inner-dropdown">
+													<li>
+														<div class="clearfix">
+															<a href="#" class="text-sm gray-base-text thin-text right">Ver todas</a>
+														</div>
+													</li>
+												</ul>
+												<ul class="notifications-list list-inner-dropdown list-separator scroll-general-v">
+													{{-- Render general notifications --}}
+												</ul>
+												<ul class="settings-bottom-notificication list-inner-dropdown">
+													<li>
+														<div class="clearfix">
+															<a href="#" class="text-sm gray-base-text thin-text right">Ver todas</a>
+														</div>
+													</li>
+												</ul>
+											</div>
 										</li>
-								    	<li class="has-dropdown show-for-medium-up">
+								    	<li class="has-dropdown">
 								    		<a class="avatar" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="user-opt-menu">
 								    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
 											</a>
@@ -166,6 +238,26 @@
 											</a>
 								    	</li>
 							    	@endif
+								</ul>
+
+								<ul class="right-top-menu inline-list-grid hide-for-medium-up off-canvas-list">
+									{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); /*--}}
+									@foreach ($parents as $parent)
+										<li>
+											<label>
+												<ul class="inline-list-grid valign-center">
+													<li>{{ $parent->nombre_item_menu }}</li>
+													<li class="has-image">
+														<li class="has-image text-right"><i class="mdi mdi-web mdi-30 gray-base"></i></li>
+													</li>
+												</ul>
+											</label>
+										</li>
+										{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); /*--}}
+										@foreach ($children as $son)
+											<li><a href="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '#') : $son->ruta_menu_institucion }}" target="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $son->seccion_menu_institucion }}">{{ $son->nombre_item_menu }}</a></li>
+										@endforeach
+									@endforeach
 								</ul>
 							</li>
 						</ul>

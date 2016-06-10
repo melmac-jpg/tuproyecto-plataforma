@@ -1088,9 +1088,9 @@ ul.format-countdown {
 	@media #{$mobile-only}, #{$small-only} {
 		position: fixed !important;
 		width: 100% !important;
-		min-width: auto !important;
-		height: 100% !important;
-		max-height: none !important;
+		min-width: 100% !important;
+		height: 80% !important;
+		max-height: 100% !important;
 
 		&.open {
 			right: 0px !important;

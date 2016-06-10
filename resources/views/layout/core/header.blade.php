@@ -312,6 +312,7 @@
 <aside id="left-side-menu" class="left-off-canvas-menu sticky-side-menu scroll-general-v">
 	<ul class="off-canvas-list">
 		{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); /*--}}
+		<li><a href="{{ route('home') }}">{{ trans('app.home') }}</a></li>
 		@foreach ($parents as $parent)
 			<li>
 				<label>
