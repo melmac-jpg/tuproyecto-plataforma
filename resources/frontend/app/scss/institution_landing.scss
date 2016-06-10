@@ -246,11 +246,13 @@ a{
 	// ------------------
 	#{$topmenu-main} {
 		ul.wrapper-item-options {
-			ul.list-menu-opts {
-				> li {
-					> a {
-						&:hover, &:focus {
-								color: #{$secondary-color};
+			> li {
+				ul.list-menu-opts {
+					> li {
+						> a {
+							&:hover, &:focus {
+									color: #{$secondary-color};
+							}
 						}
 					}
 				}

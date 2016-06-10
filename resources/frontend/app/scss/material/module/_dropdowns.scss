@@ -146,6 +146,11 @@
 			}
 		}
 
+		.title-category-opts {
+			display: block;
+			padding: rem-calc(15 $topbar-link-padding 0);
+		}
+
 		> a, > a:not(.button) {
 			color: $monsoon;
 			padding: rem-calc(15 $topbar-link-padding);
@@ -184,6 +189,13 @@
 			}
 
 			> a {
+				padding: {
+					left: 0 !important;
+					right: 0 !important;
+				}
+			}
+
+			.title-category-opts {
 				padding: {
 					left: 0 !important;
 					right: 0 !important;

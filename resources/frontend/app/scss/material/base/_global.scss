@@ -1085,6 +1085,23 @@ ul.format-countdown {
 	padding: rem-calc(25 0 30) !important;
 	@include box-sizing(content-box);
 
+	@media #{$mobile-only}, #{$small-only} {
+		position: fixed !important;
+		width: 100% !important;
+		min-width: auto !important;
+		height: 100% !important;
+		max-height: none !important;
+
+		&.open {
+			right: 0px !important;
+			left: auto !important;
+		}
+
+		&:before, &:after {
+			border: none !important;
+		}
+	}
+
 	ul.notifications-list {
 		display: block;
 		position: relative;
@@ -1093,6 +1110,9 @@ ul.format-countdown {
 		overflow-y: auto;
 
 		> li {
+			list-style: outside none none;
+    	padding: 0px;
+
 			.item-friendship-notify {
 				padding: rem-calc(15);
 

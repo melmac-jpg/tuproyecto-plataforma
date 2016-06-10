@@ -1,5 +1,5 @@
 <div id="topmenu-main-options" class="">
-	<div class="row">
+	<div class="row md-wrapper">
 		<div class="small-12 columns">
 
 			<div class="top-menu-opts">
@@ -36,10 +36,21 @@
 			</ul>
 			<div class="bottom-menu-opts tabs-content">
 
+				<div class="content active">
+					<div class="row">
+						<div class="small-10 small-centered columns">
+							<h4 class="thin-header gray-base-text text-center">
+								<i class="mdi mdi-settings mdi-21 vcenter"></i>
+								<span class="gray-base-text vcenter-text">Elige una opción del menú de arriba</span>
+							</h4>
+							{{-- <p class="text-md text-center">Elige una opción</p> --}}
+						</div>
+					</div>
+				</div>
 				@foreach ($parents as $parent)
 					{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); /*--}}
 					@foreach ($children as $son)
-						<div id="opt-{{ $son->codigo_menu_institucion }}" class="content inst-bgcolor-secondary landing-bgcolor-secondary">
+						<div id="opt-{{ $son->codigo_menu_institucion }}" class="content option-description inst-bgcolor-secondary landing-bgcolor-secondary">
 							<div class="row">
 								<div class="small-10 small-centered columns">
 									<h4 class="thin-header text-center">

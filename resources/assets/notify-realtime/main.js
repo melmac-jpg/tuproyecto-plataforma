@@ -57,24 +57,28 @@ function renderFriendshipNotify (data) {
 
 	// Render notifications collection
 	if( data.notifications ){
-		if ( friendshipNotifyList instanceof Backbone.View ){
-			friendshipNotifyList.stopListening();
-			friendshipNotifyList.undelegateEvents();
-		}
 
-		var friendshipNotifyList = new NotifyViewList({
-			el: $('#friendship-opt-notify'),
-			collection: new ( Backbone.PageableCollection.extend({
-				mode: 'client',
-				state: {
-		            firstPage: 1,
-		            pageSize: 15 //number of records to show by page
-		        }
-			}) )(data.notifications),
-			parameters: {
-				NotifyView : FriendshipNotifyView
+		$('.friendship-opt-notify').each(function(index, el) {
+			if ( friendshipNotifyList instanceof Backbone.View ){
+				friendshipNotifyList.stopListening();
+				friendshipNotifyList.undelegateEvents();
 			}
+
+			var friendshipNotifyList = new NotifyViewList({
+				el: el,
+				collection: new ( Backbone.PageableCollection.extend({
+					mode: 'client',
+					state: {
+			            firstPage: 1,
+			            pageSize: 15 //number of records to show by page
+			        }
+				}) )(data.notifications),
+				parameters: {
+					NotifyView : FriendshipNotifyView
+				}
+			});
 		});
+
 	}
 }
 
@@ -92,23 +96,26 @@ function renderGeneralNotify (data) {
 
 	// Render notifications collection
 	if( data.notifications ){
-		if ( generalNotifyList instanceof Backbone.View ){
-			generalNotifyList.stopListening();
-			generalNotifyList.undelegateEvents();
-		}
 
-		var generalNotifyList = new NotifyViewList({
-			el: $('#notification-opt-notify'),
-			collection: new ( Backbone.PageableCollection.extend({
-				mode: 'client',
-				state: {
-		            firstPage: 1,
-		            pageSize: 15 //number of records to show by page
-		        }
-			}) )(data.notifications),
-			parameters: {
-				NotifyView : GeneralNotifyView
+		$('.notification-opt-notify').each(function(index, el) {
+			if ( generalNotifyList instanceof Backbone.View ){
+				generalNotifyList.stopListening();
+				generalNotifyList.undelegateEvents();
 			}
+
+			var generalNotifyList = new NotifyViewList({
+				el: el,
+				collection: new ( Backbone.PageableCollection.extend({
+					mode: 'client',
+					state: {
+			            firstPage: 1,
+			            pageSize: 15 //number of records to show by page
+			        }
+				}) )(data.notifications),
+				parameters: {
+					NotifyView : GeneralNotifyView
+				}
+			});
 		});
 	}
 }

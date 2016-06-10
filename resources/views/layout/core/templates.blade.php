@@ -1084,7 +1084,7 @@
 				</li>
 				<li>
 					<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {nickname: deliveredBy.nickname})) %>" title="<%- window.Misc.strToNickname(deliveredBy.nickname) %>" class="text-md dark-text normal-text"><%- deliveredBy.name %></a>
-					<span class="text-xmd gray-base-text lighter-text"><%- content %></span>
+					<div class="text-xmd gray-base-text lighter-text"><%- content %></div>
 				</li>
 			</ul>
 		</div>
