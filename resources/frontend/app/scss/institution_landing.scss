@@ -240,6 +240,15 @@ a{
 				}
 			}
 		}
+
+		// Responsive menu
+		ul.off-canvas-list {
+			> li {
+				label {
+			    background: scale-color($background-header-land, $lightness: -5%);
+				}
+			}
+		}
 	}
 
 	// Menu items options

@@ -393,10 +393,14 @@
 	}
 
 	.bottom-menu-opts {
-		.option-description {
+
+		.content {
 			padding: rem-calc(35 20);
-			background: $sky-blue;
+			background: $gray-light-alt;
 			border-radius: $global-radius;
+		}
+		.option-description {
+			background: $sky-blue;
 		}
 
 		* {
