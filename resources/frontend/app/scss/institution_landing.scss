@@ -245,7 +245,13 @@ a{
 		ul.off-canvas-list {
 			> li {
 				label {
-			    background: scale-color($background-header-land, $lightness: -5%);
+					$bg-label : scale-color($background-header-land, $lightness: -5%);
+			    background: $bg-label;
+			    color: if( lightness($bg-label) > 70%, $tuatara, $gainsboro );
+
+			    i {
+			    	color: if( lightness($bg-label) > 70%, $tuatara, $gainsboro );
+			    }
 				}
 			}
 		}

@@ -43,7 +43,7 @@
 									</li>
 								</ul>
 							</li> --}}
-							<li class="has-dropdown">
+							<!-- <li class="has-dropdown">
 								<a href="#" class="has-icon-notify friendship-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="friendship-opt-notify">
 									<span class="friendship-notify-quantity notify-quantity"><i class="mdi mdi-account-plus vcenter"></i></span>
 								</a>
@@ -81,7 +81,7 @@
 										</li>
 									</ul>
 								</div>
-							</li>
+							</li> -->
 
 					    	<li class="has-dropdown">
 					    		<a class="avatar" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="user-opt-menu">
@@ -96,7 +96,7 @@
 											</ul>
 										</a>
 									</li>
-									@if (App::environment('local'))
+									{{-- @if (App::environment('local'))
 										<li>
 											<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="45399">
 												<ul class="inline-list-grid valign-center">
@@ -115,7 +115,7 @@
 												</a>
 											</li>
 										@endforeach
-									@endif
+									@endif --}}
 									<li>
 										<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
 											<ul class="inline-list-grid valign-center">
@@ -124,14 +124,14 @@
 											</ul>
 										</a>
 									</li>
-									<li class=""><hr class="no-margin"></li>
+									{{-- <li class=""><hr class="no-margin"></li>
 									<li><em class="title-category-opts text-sm gray-light-text thin-text">Acciones</em></li>
 									<li>
 										<a href="#" class="create-project" data-reveal-id="modal-create-project">{{Lang::get('project.new.project')}}</a>
 									</li>
 									<li>
 										<a href="#" class="" data-reveal-id="modal-create-group">{{Lang::get('project.new.group')}}</a>
-									</li>
+									</li> --}}
 									<li class=""><hr class="no-margin"></li>
 									<li>
 										<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
@@ -198,7 +198,7 @@
 							</li>
 						</ul>
 					</li> --}}
-					<li class="has-dropdown">
+					<!-- <li class="has-dropdown">
 						<a href="#" class="has-icon-notify friendship-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="friendship-opt-notify">
 							<span class="friendship-notify-quantity notify-quantity"><i class="mdi mdi-account-plus vcenter"></i></span>
 						</a>
@@ -236,7 +236,7 @@
 								</li>
 							</ul>
 						</div>
-					</li>
+					</li> -->
 				</ul>
 			</li>
 		</ul>
@@ -258,7 +258,7 @@
 								</ul>
 							</a>
 						</li>
-						@if (App::environment('local'))
+						{{-- @if (App::environment('local'))
 							<li>
 								<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="45399">
 									<ul class="inline-list-grid valign-center">
@@ -277,7 +277,7 @@
 									</a>
 								</li>
 							@endforeach
-						@endif
+						@endif --}}
 						<li>
 							<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
 								<ul class="inline-list-grid valign-center">
@@ -286,14 +286,14 @@
 								</ul>
 							</a>
 						</li>
-						<li class="divider"><hr class="no-margin"></li>
+						{{-- <li class="divider"><hr class="no-margin"></li>
 						<li><em class="title-category-opts text-sm gray-light-text thin-text">Acciones</em></li>
 						<li>
 							<a href="#" class="create-project" data-reveal-id="modal-create-project">{{Lang::get('project.new.project')}}</a>
 						</li>
 						<li>
 							<a href="#" class="" data-reveal-id="modal-create-group">{{Lang::get('project.new.group')}}</a>
-						</li>
+						</li> --}}
 						<li class="divider"><hr class="no-margin"></li>
 						<li>
 							<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">

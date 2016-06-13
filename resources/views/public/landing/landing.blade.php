@@ -26,7 +26,7 @@
 										<a href="{{ URL::route('login') }}" title="Iniciar sesión" class="circle-outline small icon-24 icon-login-land circle-shadow"><i class="mdi mdi-login"></i></a>
 									</li>
 								@else
-									<li>
+									<!-- <li>
 										<ul class="notifications-items inline-list-items right">
 											{{-- <li class="has-dropdown">
 												<a href="#" class="has-icon-notify message-notify"><span class=""><i class="mdi mdi-message vcenter"></i></span></a>
@@ -78,7 +78,7 @@
 												</div>
 											</li>
 										</ul>
-									</li>
+									</li> -->
 									<li class="content-opt-avatar-land">
 										<div id="drop-avatar-land" class="drop-options-md">
 											<a class="avatar avatar-small" data-dropdown="drop-opt-avatar-land" data-options="align:right;is_hover:false;hover_timeout:0" aria-controls="drop-opt-avatar-land" aria-expanded="false" tabindex="-1">
@@ -89,6 +89,12 @@
 													<a href="{{ URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario]) }}" title="{{ Lang::get('app.profile') }}">
 														<label class="label radius">{{ Lang::get('app.profile') }}</label>
 														<span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-account"></i></span>
+													</a>
+												</li>
+												<li>
+													<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
+														<label class="label radius">{{ Lang::get('user.search') }}</label>
+														<span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-account-search"></i></span>
 													</a>
 												</li>
 												<li>
@@ -167,7 +173,7 @@
 												</li>
 											</ul>
 										</li> --}}
-										<li class="has-dropdown">
+										<!-- <li class="has-dropdown">
 											<a href="#" class="has-icon-notify friendship-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="friendship-opt-notify">
 												<span class="friendship-notify-quantity notify-quantity"><i class="mdi mdi-account-plus vcenter"></i></span>
 											</a>
@@ -205,7 +211,7 @@
 													</li>
 												</ul>
 											</div>
-										</li>
+										</li> -->
 								    	<li class="has-dropdown">
 								    		<a class="avatar" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="user-opt-menu">
 								    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
@@ -219,6 +225,15 @@
 														</ul>
 													</a>
 												</li>
+												<li>
+													<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
+														<ul class="inline-list-grid valign-center">
+															<li>{{ Lang::get('user.search') }}</li>
+															<li class="has-image text-right"><i class="mdi mdi-account-search mdi-24 vcenter"></i></li>
+														</ul>
+													</a>
+												</li>
+												<li class="divider"><hr class="no-margin"></li>
 												<li>
 													<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
 														<ul class="inline-list-grid valign-center">
@@ -240,7 +255,7 @@
 							    	@endif
 								</ul>
 
-								<ul class="right-top-menu inline-list-grid hide-for-medium-up off-canvas-list">
+								<ul class="right-top-menu off-canvas-list inline-list-grid hide-for-medium-up scroll-general-v">
 									{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); /*--}}
 									@foreach ($parents as $parent)
 										<li>
