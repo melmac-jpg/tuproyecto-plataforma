@@ -133,7 +133,7 @@
 	{{-- {{ HTML::script('js/vendor/chosen.jquery.js') }} --}}
 	{!! HTML::script('js/app.min.js') !!}
 	{{-- Realtime script --}}
-	{!! HTML::script('js/realtime.app.js') !!}
+	{{-- {!! HTML::script('js/realtime.app.js') !!} --}}
 
 	{{-- Facebook SDK --}}
 	@include('public.initfacebook')
