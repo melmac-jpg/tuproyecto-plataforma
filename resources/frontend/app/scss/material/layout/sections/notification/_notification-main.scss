@@ -1,0 +1,37 @@
+%notification-main {
+
+	#content-notification-list {
+		ul.browse-list-notification {
+			width: 100%;
+
+			> li {
+				list-style: outside none none;
+				padding: 0;
+
+				.item-notification-list {
+					background-color: $white;
+					padding: rem-calc(15);
+
+					ul.card-info-notify {
+
+						> li {
+							&:not(:last-child) {
+								padding-right: rem-calc(10);
+							}
+						}
+					}
+
+					ul.sub-items-notification {
+						> li {
+							&:not(:first-of-type) {
+					      margin: {
+					        left: rem-calc(5);
+					      }
+					    }
+						}
+					}
+				}
+			}
+		}
+	}
+}

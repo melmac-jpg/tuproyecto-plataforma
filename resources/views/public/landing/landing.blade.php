@@ -26,7 +26,7 @@
 										<a href="{{ URL::route('login') }}" title="Iniciar sesión" class="circle-outline small icon-24 icon-login-land circle-shadow"><i class="mdi mdi-login"></i></a>
 									</li>
 								@else
-									<!-- <li>
+									<li>
 										<ul class="notifications-items inline-list-items right">
 											{{-- <li class="has-dropdown">
 												<a href="#" class="has-icon-notify message-notify"><span class=""><i class="mdi mdi-message vcenter"></i></span></a>
@@ -78,7 +78,7 @@
 												</div>
 											</li>
 										</ul>
-									</li> -->
+									</li>
 									<li class="content-opt-avatar-land">
 										<div id="drop-avatar-land" class="drop-options-md">
 											<a class="avatar avatar-small" data-dropdown="drop-opt-avatar-land" data-options="align:right;is_hover:false;hover_timeout:0" aria-controls="drop-opt-avatar-land" aria-expanded="false" tabindex="-1">
@@ -173,7 +173,7 @@
 												</li>
 											</ul>
 										</li> --}}
-										<!-- <li class="has-dropdown">
+										<li class="has-dropdown">
 											<a href="#" class="has-icon-notify friendship-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="friendship-opt-notify">
 												<span class="friendship-notify-quantity notify-quantity"><i class="mdi mdi-account-plus vcenter"></i></span>
 											</a>
@@ -211,7 +211,7 @@
 													</li>
 												</ul>
 											</div>
-										</li> -->
+										</li>
 								    	<li class="has-dropdown">
 								    		<a class="avatar" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="user-opt-menu">
 								    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
