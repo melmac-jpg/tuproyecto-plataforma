@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Models\mongodb;
 
 use Illuminate\Database\Eloquent\Model;
 
@@ -14,8 +14,4 @@ class Notificaciones extends Model
 	protected $table = 'seguridad.usuario';
 
 	protected $primaryKey = 'codigo_usuario';
-
-	public $timestamps = false;
-
-	public $errors;
 }
