@@ -1094,12 +1094,12 @@
 			<ul class="inline-list-grid valign-top">
 				<li class="has-image">
 					<a href="<%- url %>" title="<%- title %>">
-						<img src="<%- image %>" alt="<%- title %>" class="size70">
+						<img src="<%- image %>" alt="<%- title %>" class="rounded-img size45">
 					</a>
 				</li>
 				<li>
-					<div class="text-md gray-base-text thin-text"><%- content %></div>
-					<span class="text-sm gray-base-text thin-text"><%- window.moment(created).fromNow() %></span>
+					<div class="text-md gray-base-text lighter-text"><%- content %></div>
+					<span class="text-sm gray-light-text thin-text"><%- window.moment(created).fromNow() %></span>
 				</li>
 			</ul>
 		</div>
