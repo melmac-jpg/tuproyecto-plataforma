@@ -1,0 +1,122 @@
+/**
+* Class NotifyList extends of Backbone View
+* @author TuProyecto || Desarrollador : @krobing
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+window.app || (window.app = {});
+
+(function (factory) {
+	if (typeof define === 'function' && define.amd) {
+		// AMD. Register as an anonymous module.
+		define(['jquery', 'underscore', 'backbone'], factory);
+	} else if (typeof module === 'object' && module.exports) {
+		// Node/CommonJS
+		exports = module.exports = factory(jQuery, window._, window.Backbone);
+	} else {
+		// Browser globals
+		factory(jQuery, window._, window.Backbone);
+	}
+}(function ($, _, Backbone) {
+
+	window.app.NotifyViewList = Backbone.View.extend({
+		el: '.container-notifications',
+		events: {
+
+		},
+		parameters: {
+			'NotifyView': window.app.FriendshipNotifyView
+		},
+
+		/**
+        * Constructor Method
+        */
+        initialize : function(opts){
+        	_.bindAll(this, 'beforeRender', 'render', 'afterRender');
+
+        	// Extend parameters options
+        	if(opts != undefined && _.isObject(opts.parameters) )
+        		this.parameters = _.extend({}, this.parameters, opts.parameters);
+
+        	//Init Attributes
+            this.$noResults = this.$('.no-results-filter');
+            this.$wrapperData = this.$('.notifications-list');
+
+        	var _this = this;
+            this.render = _.wrap(this.render, function(render) {
+
+                _this.trigger('beforeRender');
+
+                render();
+
+                _this.trigger('afterRender');
+
+                return _this;
+            });
+
+        	// Events Listener
+        	this.listenTo(this.collection, 'add', this.addOne);
+            this.listenTo(this.collection, 'reset', this.addAll);
+
+        	this.on('beforeRender', this.beforeRender);
+            this.on('afterRender', this.afterRender);
+
+            this.collection.getFirstPage();
+        },
+
+        /*
+        * Render View Element
+        */
+        render: function(){
+        	//
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        beforeRender: function () {
+            // code goes here
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        afterRender: function () {
+            this.ready();
+        },
+
+        /**
+        * fires libraries js
+        */
+        ready: function () {
+
+        },
+
+        /**
+        * Render view notification by model
+        * @param Object question Model instance
+        */
+        addOne: function (notificationModel) {
+
+        	var view = new this.parameters.NotifyView({
+        		model: notificationModel
+        	});
+
+        	this.$wrapperData.append( view.render().el );
+        },
+
+        /**
+        * Render all view question of the collection
+        */
+        addAll: function () {
+
+            $(window).scrollTop(0);
+            this.$wrapperData.html('');
+
+            this.collection.forEach( this.addOne, this );
+        }
+	});
+
+	return window.app.NotifyViewList;
+}));

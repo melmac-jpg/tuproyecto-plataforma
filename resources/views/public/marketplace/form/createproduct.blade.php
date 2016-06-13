@@ -1,7 +1,20 @@
+{{--*/ //dd(App\Entidad::getEntitysList()); /*--}}
 @if (Auth::check())
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-create-product')) !!}
 		<div class="row">
-			<div class="tablet-12 columns">
+			<div class="tablet-6 columns">
+				<label for="nombre_producto">
+					Seleccione una empresa
+				</label>
+				<select name="entidad_usuario" class="chosen-select-deselect" data-placeholder="Seleccione una empresa">
+					<option value=""></option>
+					@foreach( App\Entidad::getEntitysList() as $entity)
+						<option value="{{ $entity->key }}">{{ $entity->value }}
+						</option>
+					@endforeach
+				</select>
+			</div>
+			<div class="tablet-6 columns">
 				<label for="nombre_producto">
 					<span class="required-star">*</span>
 					Nombre
@@ -11,13 +24,19 @@
 		</div>
 
 		<div class="row">
-			<div class="tablet-3 columns">
+			<div class="tablet-2 columns">
+				<label for="puntos_producto">
+					Puntos
+				</label>
+				<input type="text" name="puntos_producto" value="" placeholder="Puntos del producto" pattern="number_positive" class="spinner-quantity">
+			</div>
+			<div class="tablet-2 columns">
 				<label for="precio_producto">
 					Precio
 				</label>
 				<input type="text" name="precio_producto" value="" placeholder="Precio del producto" pattern="number_positive" class="spinner-currency">
 			</div>
-			<div class="tablet-3 columns">
+			<div class="tablet-2 columns">
 				<label for="cantidad_producto">
 					Unidades
 				</label>

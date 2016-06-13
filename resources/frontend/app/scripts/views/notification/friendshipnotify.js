@@ -1,0 +1,78 @@
+/**
+* Class FriendshipNotifyView extends of Backbone View
+* @author TuProyecto || Desarrollador : @krobing
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+window.app || (window.app = {});
+
+(function (factory) {
+	if (typeof define === 'function' && define.amd) {
+		// AMD. Register as an anonymous module.
+		define(['jquery', 'underscore', 'backbone'], factory);
+	} else if (typeof module === 'object' && module.exports) {
+		// Node/CommonJS
+		exports = module.exports = factory(jQuery, window._, window.Backbone);
+	} else {
+		// Browser globals
+		factory(jQuery, window._, window.Backbone);
+	}
+}(function ($, _, Backbone) {
+
+	window.app.FriendshipNotifyView = Backbone.View.extend({
+		tagName: 'li',
+        className: '',
+        template: _.template( ($('#friendship-notification-tpl').html() || '') ),
+        events: {
+
+        },
+        parameters: {
+
+        },
+
+        /**
+        * Constructor Method
+        */
+        initialize : function(opts){
+
+            // Extend parameters options
+        	if(opts != undefined && _.isObject(opts.parameters) )
+        		this.parameters = _.extend({}, this.parameters, opts.parameters);
+
+            //Init Attributes
+            this.configAlert = {
+                'wrapper': '#main-wrap',
+                'closeTime': 6000,
+                'speedOpen': 500,
+                'speedClose': 500
+            };
+
+            // Events Listener
+            this.listenTo( this.model, "change", this.render );
+            this.listenTo( this.model, 'destroy', this.remove );
+        },
+
+        /**
+        * Render View Element
+        */
+        render: function () {
+            var attributes = this.model.toJSON();
+
+            this.$el.html( this.template(attributes) ).fadeIn('fast');
+
+            // Initialize renference to elements
+
+            // overwrite model id attribute
+            // if( this.model.attributes.codigo_pregunta_encuesta ) {
+
+            //     this.model.idAttribute = 'codigo_pregunta_encuesta';
+            //     this.model.set( {'codigo_pregunta_encuesta': this.model.get('codigo_pregunta_encuesta')}, {'silent':false} );
+            // }
+
+            return this;
+        }
+	});
+
+	return window.app.FriendshipNotifyView;
+}));

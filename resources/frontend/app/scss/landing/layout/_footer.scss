@@ -5,7 +5,7 @@
 #{$footer-land}{
 	position: relative;
 	bottom: 0px;
-	z-index: 98;
+	z-index: 90;
 	background: $white;
 
 	.footer-sitemap-legal {
@@ -19,7 +19,7 @@
 					font-size: rem-calc(14);
 					color: $iron;
 					font-weight: 200;
-					padding-bottom: rem-calc(10);
+					// padding-bottom: rem-calc(10);
 					padding-top: 0;
 					&:first-child{
 						color: $smoke;

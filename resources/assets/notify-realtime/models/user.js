@@ -1,3 +1,5 @@
+var passportLocalMongoose = require('passport-local-mongoose');
+
 //File: models/user.js
 exports = module.exports = function (app, mongoose) {
 
@@ -6,8 +8,10 @@ exports = module.exports = function (app, mongoose) {
 	var userSchema = new Schema({
 		cod: { type: Number, unique: true, required: true },
 		name: String,
-		nickname: { type: String, unique: true, required: true },
-		avatar: String
+		nickname: { type: String, unique: true },
+		avatar: String,
+		username: String,
+		password: String
 	});
 
 	//
@@ -41,5 +45,9 @@ exports = module.exports = function (app, mongoose) {
 		});
 	}
 
+	userSchema.plugin(passportLocalMongoose);
+
 	var User = mongoose.model('User', userSchema);
+
+	return User;
 };

@@ -30,6 +30,7 @@
             // this.dropdownsMotion();
             this.configOffCanvas();
             this.focusTo();
+            this.toggleMainMenu();
         },
 
         /**
@@ -149,6 +150,33 @@
                     $('#'+$el.data('focuses')).focus();
                 }
             })
+        },
+
+        /**
+		* toggle main menu
+        */
+        toggleMainMenu: function () {
+        	$(document).off('click', '.main-menu-toggle');
+        	$(document).on('click', '.main-menu-toggle', function (event) {
+        		event.preventDefault();
+
+        		var $toggleMenu = $(this),
+        			$topMenuOpts = $('#topmenu-main-options');
+
+        		if( $toggleMenu.hasClass('active') ) {
+
+        			$toggleMenu.removeClass('active');
+        			$toggleMenu.addClass('no-active');
+        			$topMenuOpts.removeClass('show-topmenu-options');
+        			$('body').css('overflow', 'auto');
+
+        		}else {
+        			$toggleMenu.addClass('active');
+        			$toggleMenu.removeClass('no-active');
+        			$topMenuOpts.addClass('show-topmenu-options');
+        			$('body').css('overflow', 'hidden');
+        		}
+        	});
         }
     };
 

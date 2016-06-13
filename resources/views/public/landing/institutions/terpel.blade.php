@@ -35,7 +35,7 @@
 			<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
 				<li>
 					<div class="text-center stages-boxes">
-						<a href="blog/plataforma/siente" title="Ver más">
+						<a href="blog/general/siente" title="Ver más">
 							<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-feel.png">
 							<h5 class="title-large feel-color">Siente</h5>
 						</a>
@@ -44,7 +44,7 @@
 				</li>
 				<li>
 					<div class="text-center stages-boxes">
-						<a href="blog/plataforma/imagina" title="Ver más">
+						<a href="blog/general/imagina" title="Ver más">
 							<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-imagine.png">
 							<h5 class="title-large imagine-color">Imagina</h5>
 						</a>
@@ -53,7 +53,7 @@
 				</li>
 				<li>
 					<div class="text-center stages-boxes">
-						<a href="blog/plataforma/haz" title="Ver más">
+						<a href="blog/general/haz" title="Ver más">
 							<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-do.png">
 							<h5 class="title-large do-color">Haz</h5>
 						</a>
@@ -62,7 +62,7 @@
 				</li>
 				<li>
 					<div class="text-center stages-boxes">
-						<a href="blog/plataforma/comparte" title="Ver más">
+						<a href="blog/general/comparte" title="Ver más">
 							<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-share.png">
 							<h5 class="title-large share-color">Comparte</h5>
 						</a>
@@ -76,36 +76,39 @@
 <!-- proyectos destacados -->
 <section id="entrepreneurship" class="block-vpadding-both">
 	<div class="title-section-land text-center">
-		<h2 class="title-medium entrepreneurship-title">Proyectos destacados</h2>
+		<h2 class="title-medium entrepreneurship-section-title">Proyectos destacados</h2>
 	</div>
 	<div class="row">
 		<div class="small-12 columns">
 			<ul class="mobile-block-grid-1 tablet-block-grid-3 medium-block-grid-3">
 				<li>
-					<div class="text-left">
+					<div class="text-left entrepreneurship-box">
 						<div class="flex-video widescreen vimeo">
 							<iframe width="380" height="220" src="https://www.youtube.com/embed/wDLFI1ZjUrw?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
 						</div>
-						<h4 class="entrepreneurship-1-title title-small">2013 - Cuando la palabra vive.</h4>
-						<p class="text-paragraph-medium">Los niños de la IE Bilingüe Inga Mocoa identificaron que su comunidad estaba perdiendo su identidad cultural y desarrollaron un nuevo modelo pedagógico propio de la cultura Inga para recuperarla, trabajando con el apoyo de los ancianos, las Mamas y Taitas.</p>
+						<h4 class="entrepreneurship-title color-magenta title-small">2013 - Cuando la palabra vive.</h4>
+						<h6 class="entrepreneurship-place">Mocoa, <span>Putumayo</span></h6> 
+						<p class="text-paragraph-medium paragraph-hpadding-right">Los niños de la IE Bilingüe Inga Mocoa identificaron que su comunidad estaba perdiendo su identidad cultural y desarrollaron un nuevo modelo pedagógico propio de la cultura Inga para recuperarla, trabajando con el apoyo de los ancianos, las Mamas y Taitas.</p>
 					</div>
 				</li>
 				<li>
-					<div class="text-left">
+					<div class="text-left entrepreneurship-box">
 						<div class="flex-video widescreen vimeo">
 							<iframe width="380" height="220" src="https://www.youtube.com/embed/Lc94nYDZ4CA?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
 						</div>
-						<h4 class="entrepreneurship-2-title title-small">2014 - Cigabiónica.</h4>
-						<p class="text-paragraph-medium">Los niños de la IE Hojas Anchas diseñaron y fabricaron un avión con materiales reciclados para reforestar las zonas montañosas cercanas, afectadas por la minería de oro a cielo abierto, logrando recuperar en 4 meses parte del paisaje cultural cafetero.</p>
+						<h4 class="entrepreneurship-title color-do title-small">2014 - Cigabiónica.</h4>
+						<h6 class="entrepreneurship-place">Supía, <span>Caldas</span></h6>
+						<p class="text-paragraph-medium paragraph-hpadding-right">Los niños de la IE Hojas Anchas diseñaron y fabricaron un avión con materiales reciclados para reforestar las zonas montañosas cercanas, afectadas por la minería de oro a cielo abierto, logrando recuperar en 4 meses parte del paisaje cultural cafetero.</p>
 					</div>
 				</li>
 				<li>
-					<div class="text-left">
+					<div class="text-left entrepreneurship-box">
 						<div class="flex-video widescreen vimeo">
-							<iframe width="380" height="220" src="https://www.youtube.com/embed/p5Vy2qwg504?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+							<iframe width="380" height="220" src="https://www.youtube.com/embed/p5Vy2qwg504?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe> 
 						</div>
-						<h4 class="entrepreneurship-3-title title-small">2015 - Utilización de residuos de la industria cafetera.</h4>
-						<p class="text-paragraph-medium">Los niños de la IE El Naranjal crearon leños ecológicos no contaminantes, con el fin de disminuir el impacto negativo de los residuos del procesamiento del café en el medio ambiente y además reemplazar la madera y el carbón para la combustión.</p>
+						<h4 class="entrepreneurship-title color-imagine title-small">2015 - Utilización de residuos de la industria cafetera.</h4>
+						<h6 class="entrepreneurship-place">Vereda El Naranjal Quimbaya, <span>Quindío</span></h6>
+						<p class="text-paragraph-medium paragraph-hpadding-right">Los niños de la IE El Naranjal crearon leños ecológicos no contaminantes, con el fin de disminuir el impacto negativo de los residuos del procesamiento del café en el medio ambiente y además reemplazar la madera y el carbón para la combustión.</p>
 					</div>
 				</li>
 			</ul>
