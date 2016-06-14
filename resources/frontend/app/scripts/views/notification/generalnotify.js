@@ -25,7 +25,7 @@ window.app || (window.app = {});
         className: '',
         template: _.template( ($('#general-notification-tpl').html() || '') ),
         events: {
-
+        	'click .toNotifyLink': 'onToLink'
         },
         parameters: {
 
@@ -71,6 +71,15 @@ window.app || (window.app = {});
             // }
 
             return this;
+        },
+
+        /**
+		* go to notification link
+        */
+        onToLink: function (e) {
+        	e.preventDefault();
+
+        	this.model.save({}, {patch:true});
         }
 	});
 

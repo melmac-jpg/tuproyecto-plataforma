@@ -1091,17 +1091,20 @@
 	</script>
 	<script type="text/template" id="general-notification-tpl">
 		<div class="item-notify">
-			<ul class="inline-list-grid valign-top">
-				<li class="has-image">
-					<a href="<%- url %>" title="<%- title %>">
+			<a href="<%- url %>" title="<%- title %>" class="toNotifyLink">
+				<ul class="card-info-notify inline-list-grid valign-top">
+					<li class="has-image">
 						<img src="<%- image %>" alt="<%- title %>" class="rounded-img size45">
-					</a>
-				</li>
-				<li>
-					<div class="text-md gray-base-text lighter-text"><%- content %></div>
-					<span class="text-sm gray-light-text thin-text"><%- window.moment(created).fromNow() %></span>
-				</li>
-			</ul>
+					</li>
+					<li>
+						<div class="text-md gray-base-text lighter-text"><%- content %></div>
+						<ul class="sub-items-notification inline-list-items">
+							<li><i class="mdi mdi-clipboard-text mdi-18 sky-blue vcenter"></i></li>
+							<li><span class="text-sm gray-light-text thin-text"><%- window.moment(created).fromNow() %></span></li>
+						</ul>
+					</li>
+				</ul>
+			</a>
 		</div>
 	</script>
 @endif
