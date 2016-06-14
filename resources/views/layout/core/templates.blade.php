@@ -1072,7 +1072,7 @@
 
 	{{-- Templates for notification --}}
 	<script type="text/template" id="count-notify-tpl">
-		<span class="quantity-value"><%- count %></span>
+		<span class="quantity-value label round"><%- count %></span>
 	</script>
 	<script type="text/template" id="friendship-notification-tpl">
 		<div class="item-friendship-notify">

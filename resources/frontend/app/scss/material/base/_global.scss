@@ -1067,16 +1067,11 @@ ul.format-countdown {
     right: -9px;
     background-color: #DB0010;
     color: $white;
+    padding: rem-calc(3 6);
     font:{
-    	size: 11px;
+    	size: 10px;
     	weight: 500;
     }
-    line-height: 1.7em;
-    padding: 0;
-    width: 1.7em;
-    height: 1.7em;
-    text-align: center;
-		@include border-radius(50%);
 	}
 }
 
