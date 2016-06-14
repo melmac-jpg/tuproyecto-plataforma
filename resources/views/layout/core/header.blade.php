@@ -43,7 +43,7 @@
 									</li>
 								</ul>
 							</li> --}}
-							<li class="has-dropdown">
+							<!-- <li class="has-dropdown">
 								<a href="#" class="has-icon-notify friendship-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="friendship-opt-notify">
 									<span class="friendship-notify-quantity notify-quantity"><i class="mdi mdi-account-plus vcenter"></i></span>
 								</a>
@@ -81,7 +81,7 @@
 										</li>
 									</ul>
 								</div>
-							</li>
+							</li> -->
 
 					    	<li class="has-dropdown">
 					    		<a class="avatar" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="user-opt-menu">
@@ -198,7 +198,7 @@
 							</li>
 						</ul>
 					</li> --}}
-					<li class="has-dropdown">
+					<!-- <li class="has-dropdown">
 						<a href="#" class="has-icon-notify friendship-notify" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="friendship-opt-notify">
 							<span class="friendship-notify-quantity notify-quantity"><i class="mdi mdi-account-plus vcenter"></i></span>
 						</a>
@@ -236,7 +236,7 @@
 								</li>
 							</ul>
 						</div>
-					</li>
+					</li> -->
 				</ul>
 			</li>
 		</ul>

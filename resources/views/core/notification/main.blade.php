@@ -22,7 +22,7 @@
 
 	{{-- item Notification list --}}
 	<script type="text/template" id="notification-item-list-tpl">
-		<div class="item-notification-list">
+		<div class="item-notify">
 			<ul class="card-info-notify inline-list-grid valign-top">
 				<li class="has-image">
 					<a href="<%- 'url' %>" title="<%- 'title' %>">

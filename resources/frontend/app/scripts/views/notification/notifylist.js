@@ -30,92 +30,95 @@ window.app || (window.app = {});
 		},
 
 		/**
-        * Constructor Method
-        */
-        initialize : function(opts){
-        	_.bindAll(this, 'beforeRender', 'render', 'afterRender');
+		* Constructor Method
+		*/
+		initialize : function(opts){
+			_.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
-        	// Extend parameters options
-        	if(opts != undefined && _.isObject(opts.parameters) )
-        		this.parameters = _.extend({}, this.parameters, opts.parameters);
+			// Extend parameters options
+			if(opts != undefined && _.isObject(opts.parameters) )
+				this.parameters = _.extend({}, this.parameters, opts.parameters);
 
-        	//Init Attributes
-            this.$noResults = this.$('.no-results-filter');
-            this.$wrapperData = this.$('.notifications-list');
+			//Init Attributes
+			this.$noResults = this.$('.no-results-filter');
+			this.$wrapperData = this.$('.notifications-list');
 
-        	var _this = this;
-            this.render = _.wrap(this.render, function(render) {
+			var _this = this;
+			this.render = _.wrap(this.render, function(render) {
 
-                _this.trigger('beforeRender');
+				_this.trigger('beforeRender');
 
-                render();
+				render();
 
-                _this.trigger('afterRender');
+				_this.trigger('afterRender');
 
-                return _this;
-            });
+				return _this;
+			});
 
-        	// Events Listener
-        	this.listenTo(this.collection, 'add', this.addOne);
-            this.listenTo(this.collection, 'reset', this.addAll);
+			// Events Listener
+			this.listenTo(this.collection, 'add', this.addOne);
+			this.listenTo(this.collection, 'reset', this.addAll);
 
-        	this.on('beforeRender', this.beforeRender);
-            this.on('afterRender', this.afterRender);
+			this.on('beforeRender', this.beforeRender);
+			this.on('afterRender', this.afterRender);
 
-            this.collection.getFirstPage();
-        },
+			this.collection.fullCollection = null;
+			this.collection.switchMode('client', {fetch:false, resetState:true, models: this.collection.models} );
 
-        /*
-        * Render View Element
-        */
-        render: function(){
-        	//
-        },
+			this.collection.getFirstPage();
+		},
 
-        /**
-        * Fires before of run render function
-        */
-        beforeRender: function () {
-            // code goes here
-        },
+		/*
+		* Render View Element
+		*/
+		render: function(){
+			//
+		},
 
-        /**
-        * Fires before of run render function
-        */
-        afterRender: function () {
-            this.ready();
-        },
+		/**
+		* Fires before of run render function
+		*/
+		beforeRender: function () {
+			// code goes here
+		},
 
-        /**
-        * fires libraries js
-        */
-        ready: function () {
+		/**
+		* Fires before of run render function
+		*/
+		afterRender: function () {
+			this.ready();
+		},
 
-        },
+		/**
+		* fires libraries js
+		*/
+		ready: function () {
 
-        /**
-        * Render view notification by model
-        * @param Object question Model instance
-        */
-        addOne: function (notificationModel) {
+		},
 
-        	var view = new this.parameters.NotifyView({
-        		model: notificationModel
-        	});
+		/**
+		* Render view notification by model
+		* @param Object question Model instance
+		*/
+		addOne: function (notificationModel) {
 
-        	this.$wrapperData.append( view.render().el );
-        },
+			var view = new this.parameters.NotifyView({
+				model: notificationModel
+			});
 
-        /**
-        * Render all view question of the collection
-        */
-        addAll: function () {
+			this.$wrapperData.append( view.render().el );
+		},
 
-            $(window).scrollTop(0);
-            this.$wrapperData.html('');
+		/**
+		* Render all view question of the collection
+		*/
+		addAll: function () {
 
-            this.collection.forEach( this.addOne, this );
-        }
+			$(window).scrollTop(0);
+			this.$wrapperData.html('');
+
+			this.collection.forEach( this.addOne, this );
+		}
 	});
 
 	return window.app.NotifyViewList;

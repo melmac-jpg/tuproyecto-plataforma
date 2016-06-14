@@ -5,6 +5,7 @@ var sharedsession = require("express-socket.io-session"),
 	redis = new Redis(),
 	_ = require('underscore'),
 	Misc = require('../../js/helpers/misc.js'),
+	laroute = require('../../../frontend/app/scripts/helpers/routes.min.js'),
 	config = require('../../config/config'),
 	mongoose = require('mongoose'),
 	User = mongoose.model('User'),
@@ -64,7 +65,9 @@ module.exports = function (server, io, sessionStore) {
 							var paramNotify = {
 								title: message.data['title'],
 								content: message.data['content'],
-								icon: notify.type == 2 ? notify.deliveredBy.avatar : message.data['image']
+								icon: notify.type == 2 ? notify.deliveredBy.avatar : message.data['image'],
+								url: notify.type == 2 ? laroute.route('usuario.nickname', {nickname: notify.deliveredBy.nickname})
+														: message.data['url']
 							};
 							notifyio.to(host).connected[ioUsers[message.data.receivedBy]].emit(channel + ':' + message.event, paramNotify);
 
