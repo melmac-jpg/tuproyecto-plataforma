@@ -50,7 +50,7 @@ module.exports = function (server, io, sessionStore) {
 				getUserFromHS(hs, function (err, user) {
 					if(err) console.log('getUserFromHS', err);
 
-					message.data.receivedBy = 180;
+					message.data.receivedBy = 403;
 					var notify = message.data;
 
 					notify.deliveredBy = user;
