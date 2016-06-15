@@ -115,7 +115,7 @@ window.app || (window.app = {});
 		addAll: function () {
 			var hasMore = this.collection['fullCollection'].length >= this.collection.state.pageSize;
 
-			this.$('.settings-bottom-notificication').toggleClass( 'hidesoft', !hasMore );
+			// this.$('.settings-bottom-notificication').toggleClass( 'hidesoft', !hasMore );
 			this.$el.toggleClass('hidesoft', !(!!this.collection.length) );
 
 			$(window).scrollTop(0);

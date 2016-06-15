@@ -1109,6 +1109,36 @@ ul.format-countdown {
 			list-style: outside none none;
     	padding: 0px;
 
+
+			.content-close {
+				top: 50%;
+				margin-top: rem-calc(-11);
+				font: {
+					weight: $font-weight-lighter;
+				}
+				@include opacity(0);
+			}
+
+    	&:hover, &.without-read {
+				background-color: $gray-light-alt;
+
+				.content-close {
+					@include opacity(1);
+				}
+
+				.item-friendship-notify, .item-notify {
+					background-color: $gray-light-alt;
+
+					ul {
+						&, li {
+							font: inherit;
+							color: inherit;
+							background: inherit;
+						}
+					}
+				}
+			}
+
 			.item-friendship-notify {
 				position: relative;
 				padding: rem-calc(15);
@@ -1152,18 +1182,6 @@ ul.format-countdown {
 					&:hover, &:focus {
 						text-decoration: none;
 					}
-				}
-			}
-
-			.content-close {
-				top: 50%;
-				margin-top: rem-calc(-11);
-				@include opacity(0);
-			}
-
-			&:hover {
-				.content-close {
-					@include opacity(1);
 				}
 			}
 		}

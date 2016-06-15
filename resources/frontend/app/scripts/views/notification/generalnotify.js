@@ -74,13 +74,22 @@ window.app || (window.app = {});
 			return this;
 		},
 
+		/*
+        * Remove View Element
+        */
+        remove: function(){
+
+            var _this = this;
+            this.$el.fadeOut('normal', function (){
+                _this.$el.remove();
+            });
+        },
+
 		/**
 		* go to notification link
 		*/
 		onToLink: function (e) {
-			// e.preventDefault();
-
-			console.log( this.model );
+			e.preventDefault();
 
 			this.model.save({}, {patch:true, wait:true});
 		},
