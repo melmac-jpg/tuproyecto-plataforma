@@ -116,8 +116,37 @@ class NotificacionesController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
-        // 
+        if($request->ajax()) { 
+            try
+            {                
+                $notification = Notificacion::find($id);
+                if(!$notification instanceof Notificacion) {
+                    abort(404);
+                }
+
+                $user = Usuario::where('cod', Auth::user()->codigo_usuario)->first();
+                if(!$user instanceof Usuario) {
+                    abort(404);
+                }
+
+                if($notification->isGlobal) {
+                    $notification->push('deletedBy', new ObjectID($user->_id));
+
+                }else{
+                    if(in_array(new ObjectID($user->_id), $notification->receivedBy)) {
+                        $notification->delete();
+                    }
+                }
+
+                return response()->json(['success' => true]);
+
+            }catch(\Exception $e){
+                Log::error($e->getMessage());
+                return response()->json(['success' => false]);
+            }   
+        }
+        abort(404);
     }
 }
