@@ -8,7 +8,7 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use MongoDB\BSON\ObjectID;
 
-use Auth;
+use Auth, Log;
 
 use App\Models\mongodb\Notificacion, App\Models\mongodb\Usuario;
 
@@ -86,18 +86,28 @@ class NotificacionesController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $notification = Notificacion::find($id);
-        if(!$notification instanceof Notificacion) {
-            abort(404);
-        }
+        if($request->ajax()) {
+            try
+            {
+                $notification = Notificacion::find($id);
+                if(!$notification instanceof Notificacion) {
+                    abort(404);
+                }
 
-        $user = Usuario::where('cod', Auth::user()->codigo_usuario)->first();
-        if(!$user instanceof Usuario) {
-            abort(404);
-        }
+                $user = Usuario::where('cod', Auth::user()->codigo_usuario)->first();
+                if(!$user instanceof Usuario) {
+                    abort(404);
+                }
 
-        $notification->push('readBy', new ObjectID($user->_id));
-        return response()->json($notification->_id);
+                $notification->push('readBy', new ObjectID($user->_id));
+                return response()->json(['success' => true]);
+
+            }catch(\Exception $e){
+                Log::error($e->getMessage());
+                return response()->json(['success' => false]);
+            }
+        }
+        abort(404);
     }
 
     /**
