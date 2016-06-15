@@ -8,7 +8,7 @@ use Auth, Input;
 
 use App\RegistroSesion;
 
-class Notificaciones extends Model
+class Notificacion extends Model
 {
     protected $connection = 'mongodb';
    	/**
@@ -17,6 +17,8 @@ class Notificaciones extends Model
 	 * @var string
 	 */
     protected $collection = 'notifications';
+
+    protected $dates = ['created'];
 
     public static function getNotifications()
     {
