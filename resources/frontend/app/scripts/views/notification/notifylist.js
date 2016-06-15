@@ -66,6 +66,10 @@ window.app || (window.app = {});
 			this.collection.switchMode('client', {fetch:false, resetState:true, models: this.collection.models} );
 
 			this.collection.getFirstPage();
+
+			// hide no results message
+            if( this.collection.length )
+                this.$noResults.css('display', 'none');
 		},
 
 		/*
@@ -113,10 +117,14 @@ window.app || (window.app = {});
 		* Render all view question of the collection
 		*/
 		addAll: function () {
+
+			if( !this.collection.length )
+                this.$noResults.fadeIn('fast');
+
 			var hasMore = this.collection['fullCollection'].length >= this.collection.state.pageSize;
 
 			// this.$('.settings-bottom-notificication').toggleClass( 'hidesoft', !hasMore );
-			this.$el.toggleClass('hidesoft', !(!!this.collection.length) );
+			// this.$el.toggleClass('hidesoft', !(!!this.collection.length) );
 
 			$(window).scrollTop(0);
 			this.$wrapperData.html('');

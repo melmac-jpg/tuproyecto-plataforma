@@ -51,9 +51,9 @@
 									<ul class="notifications-list list-inner-dropdown list-separator scroll-general-v">
 										{{-- Render friendship notifications --}}
 									</ul>
-									<ul class="settings-bottom-notificication list-inner-dropdown hidesoft">
+									<ul class="settings-bottom-notificication list-inner-dropdown">
 										<li class="text-right">
-											<a href="#" class="text-sm gray-base-text thin-text">Ver todas</a>
+											<a href="" class="text-sm gray-base-text thin-text">Ver todas</a>
 										</li>
 									</ul>
 								</div>
@@ -63,17 +63,18 @@
 									<span class="general-notify-quantity notify-quantity"><i class="mdi mdi-bell vcenter"></i></span>
 								</a>
 								<div id="notification-opt-notify" class="notification-opt-notify content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
-									<ul class="settings-top-notificication list-inner-dropdown hidesoft">
+									{{-- <ul class="settings-top-notificication list-inner-dropdown">
 										<li>
 											<div class="clearfix">
 												<a href="#" class="text-sm gray-base-text thin-text right">Ver todas</a>
 											</div>
 										</li>
-									</ul>
+									</ul> --}}
 									<ul class="notifications-list list-inner-dropdown list-separator scroll-general-v">
 										{{-- Render general notifications --}}
 									</ul>
-									<ul class="settings-bottom-notificication list-inner-dropdown hidesoft">
+									@include('public.noresults', ['message' => '<span class="text-md">No tiene notificaciones</span>'])
+									<ul class="settings-bottom-notificication list-inner-dropdown">
 										<li>
 											<div class="clearfix">
 												<a href="#" class="text-sm gray-base-text thin-text right">Ver todas</a>

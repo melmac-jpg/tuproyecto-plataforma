@@ -52,6 +52,8 @@ window.app || (window.app = {});
 			// Events Listener
 			this.listenTo( this.model, "change", this.render );
 			this.listenTo( this.model, 'destroy', this.remove );
+			this.listenTo( this.model, 'request', this.loadSpinner);
+			// this.listenTo( this.model, 'sync', this.responseServer);
 		},
 
 		/**
@@ -82,6 +84,25 @@ window.app || (window.app = {});
             var _this = this;
             this.$el.fadeOut('normal', function (){
                 _this.$el.remove();
+            });
+        },
+
+        /**
+        * Load spinner on the request
+        */
+        loadSpinner: function () {
+
+            window.Misc.setSpinner( this.$el );
+        },
+
+        /**
+        * response of the server
+        */
+        responseServer: function ( target, resp, opts ) {
+
+            window.Misc.removeSpinner({
+                'wrap': this.$el,
+                'direct': false
             });
         },
 

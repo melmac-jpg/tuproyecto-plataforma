@@ -29,6 +29,7 @@ app || (app = {});
             if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = $.extend({},this.parameters, opts.parameters);
 
+            // Initialize attributes
             this.configAlert = {
                 'wrapper': this.$el,
                 'closeTime': 7000,
@@ -102,6 +103,9 @@ app || (app = {});
                 });
             });
 
+            // hide no results message
+            if( this.collection.length )
+                this.$noResults.css('display', 'none');
         },
 
         /**
@@ -161,20 +165,24 @@ app || (app = {});
         */
         loadSpinner: function ( target, xhr, opts ) {
 
-            this.$noResults.css('display', 'none');
+            if( ! target instanceof Backbone.Model ){
 
-            if( target instanceof Backbone.Collection ){
-                this.$spinnerProduct.appendTo( this.$wrapperData.parent() );
-            }else{
-                this.$spinnerProduct.prependTo( this.$wrapperData.parent() );
+	            if( target instanceof Backbone.Collection ){
+	                this.$spinnerProduct.appendTo( this.$wrapperData.parent() );
+	            }else{
+	                this.$spinnerProduct.prependTo( this.$wrapperData.parent() );
+	            }
+            	window.Misc.setSpinner( this.$spinnerProduct );
             }
-            window.Misc.setSpinner( this.$spinnerProduct );
         },
 
         /**
         * response of the server
         */
         responseServer: function ( target, resp, opts ) {
+
+        	if( !target.length )
+                this.$noResults.fadeIn('fast');
 
             window.Misc.removeSpinner({
                 'wrap': this.$el,
