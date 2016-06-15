@@ -26,7 +26,7 @@ window.app || (window.app = {});
 		template: _.template( ($('#general-notification-tpl').html() || '') ),
 		events: {
 			'click .toNotifyLink': 'onToLink',
-			'click .remove-notify': 'onRemove'
+			'click .remove-notify': 'onHide'
 		},
 		parameters: {
 
@@ -78,30 +78,22 @@ window.app || (window.app = {});
 		* go to notification link
 		*/
 		onToLink: function (e) {
-			e.preventDefault();
+			// e.preventDefault();
 
 			console.log( this.model );
 
-			this.model.save({}, {patch:true});
+			this.model.save({}, {patch:true, wait:true});
 		},
 
 		/**
 		* remove notification
 		*/
-		onRemove: function (e) {
+		onHide: function (e) {
 			e.preventDefault();
 
-			var removeConfirm = new window.app.ConfirmWindow({
-                parameters: {
-                    // template: _.template( ($('#survey-cancel-message-tpl').html() || '') ),
-                    titleConfirm: '¿Quitar notificación?',
-                    onConfirm: function () {
-                        window.Misc.redirect( window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': _this.model.get('codigo_encuesta'), 'program': _this.parameters['dataFilter'].program ? _this.parameters['dataFilter'].program : '' }) ) );
-                    }
-                }
-            });
+			var _this = this;
 
-            removeConfirm.render();
+			this.model.destroy( {wait:true} );
 		}
 	});
 

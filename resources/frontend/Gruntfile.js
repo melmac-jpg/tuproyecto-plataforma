@@ -466,10 +466,9 @@ module.exports = function(grunt) {
 							'./app/scripts/views/survey/surveyquestion.js',
 							'./app/scripts/views/survey/surveyreview.js',
 							'./app/scripts/views/confirmwindow.js',
-							'./app/scripts/views/notification/notificationlist.js',
 							'./app/scripts/views/notification/friendshipnotify.js',
 							'./app/scripts/views/notification/generalnotify.js',
-							// './app/scripts/views/notification/notificationitem.js',
+							'./app/scripts/views/notification/notificationlist.js',
 							'./app/scripts/routers/routes.js',
 							'./app/scripts/init.js',
 							'./app/scripts/animated.js'

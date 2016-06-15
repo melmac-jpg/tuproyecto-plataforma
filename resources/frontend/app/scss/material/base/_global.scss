@@ -1129,7 +1129,7 @@ ul.format-countdown {
 
 					> li {
 						&:not(:last-child) {
-							padding-right: rem-calc(10);
+							padding-right: rem-calc(10) !important;
 						}
 					}
 				}

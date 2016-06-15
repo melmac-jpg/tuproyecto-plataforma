@@ -113,6 +113,10 @@ window.app || (window.app = {});
 		* Render all view question of the collection
 		*/
 		addAll: function () {
+			var hasMore = this.collection['fullCollection'].length >= this.collection.state.pageSize;
+
+			this.$('.settings-bottom-notificication').toggleClass( 'hidesoft', !hasMore );
+			this.$el.toggleClass('hidesoft', !(!!this.collection.length) );
 
 			$(window).scrollTop(0);
 			this.$wrapperData.html('');

@@ -79,7 +79,8 @@ function getNotsNCount(user, settings, done) {
 		notifyCount = 0,
 		notifyQuery = Notification.find({
 			$or: [{"receivedBy": user}, {isGlobal:true}],
-			readBy: { $nin: [user] }
+			deletedBy: { $nin: [user] }
+			// readBy: { $nin: [user] }
 		}).where(settings.where);
 
 	// Get notifications quantity
