@@ -414,7 +414,7 @@ Route::get('laconversa', ['as' => 'laconversa', 'uses' => 'EnLaConversaControlle
 /*
 | NotificacionesController
 */
-Route::resource('notificaciones', 'NotificacionesController', ['only' => ['index']]);
+Route::resource('notificaciones', 'NotificacionesController', ['only' => ['index', 'update', 'destroy']]);
 
 /*
 | HomeController

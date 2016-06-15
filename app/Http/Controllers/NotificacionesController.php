@@ -6,8 +6,11 @@ use Illuminate\Http\Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use MongoDB\BSON\ObjectID;
 
-use App\Models\mongodb\Notificaciones;
+use Auth, Log;
+
+use App\Models\mongodb\Notificacion, App\Models\mongodb\Usuario;
 
 class NotificacionesController extends Controller
 {
@@ -25,15 +28,8 @@ class NotificacionesController extends Controller
      */
     public function index(Request $request)
     {
-        // $x = Notificaciones::getNotifications();
-        // foreach ($x->items as $item) {
-        //     echo $item->created;
-        //     echo '<br>';
-        // }
-        // dd('TODO Ok');
-
         if($request->ajax()) {
-            return response()->json(Notificaciones::getNotifications());
+            return response()->json(Notificacion::getNotifications());
         }
         return view('core.notification.main');
     }
@@ -90,7 +86,28 @@ class NotificacionesController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        if($request->ajax()) {
+            try
+            {
+                $notification = Notificacion::find($id);
+                if(!$notification instanceof Notificacion) {
+                    abort(404);
+                }
+
+                $user = Usuario::where('cod', Auth::user()->codigo_usuario)->first();
+                if(!$user instanceof Usuario) {
+                    abort(404);
+                }
+
+                $notification->push('readBy', new ObjectID($user->_id));
+                return response()->json(['success' => true]);
+
+            }catch(\Exception $e){
+                Log::error($e->getMessage());
+                return response()->json(['success' => false]);
+            }
+        }
+        abort(404);
     }
 
     /**
@@ -101,6 +118,6 @@ class NotificacionesController extends Controller
      */
     public function destroy($id)
     {
-        //
+        // 
     }
 }
