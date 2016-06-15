@@ -58,7 +58,6 @@ app || (app = {});
             this.listenTo(this.collection, 'request', this.loadSpinner);
             this.listenTo(this.collection, 'sync', this.responseServer);
             this.on( 'getdata', this.getFirstData );
-
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
 
@@ -142,7 +141,7 @@ app || (app = {});
         */
         addOne: function (notificationModel) {
 
-            var view = new app.NotificationItemView({
+            var view = new app.GeneralNotifyView({
                 model: notificationModel,
                 parameters: { dataFilter: this.parameters.dataFilter }
             });
@@ -164,7 +163,7 @@ app || (app = {});
 
             this.$noResults.css('display', 'none');
 
-            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
+            if( target instanceof Backbone.Collection ){
                 this.$spinnerProduct.appendTo( this.$wrapperData.parent() );
             }else{
                 this.$spinnerProduct.prependTo( this.$wrapperData.parent() );

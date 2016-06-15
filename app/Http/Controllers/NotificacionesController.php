@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use App\Usuario;
+use App\Models\mongodb\Notificaciones;
 
 class NotificacionesController extends Controller
 {
@@ -25,8 +25,15 @@ class NotificacionesController extends Controller
      */
     public function index(Request $request)
     {
+        // $x = Notificaciones::getNotifications();
+        // foreach ($x->items as $item) {
+        //     echo $item->created;
+        //     echo '<br>';
+        // }
+        // dd('TODO Ok');
+
         if($request->ajax()) {
-            return response()->json(Usuario::getDataUsers());
+            return response()->json(Notificaciones::getNotifications());
         }
         return view('core.notification.main');
     }

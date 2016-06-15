@@ -917,11 +917,12 @@ ul.list-user-likes {
 // -------------------------------
 a.content-close {
 	position: absolute;
-	top: 2px;
+	top: 4px;
 	right: 13px;
+	line-height: 1;
 	font:{
-		weight: bold;
-		size: rem-calc(21);
+		weight: $font-weight-bold;
+		size: rem-calc(22);
 	}
 	cursor: pointer;
 	text-decoration: none !important;
@@ -1109,12 +1110,60 @@ ul.format-countdown {
     	padding: 0px;
 
 			.item-friendship-notify {
+				position: relative;
 				padding: rem-calc(15);
 
 				li {
 					&:first-child {
 						padding-right: rem-calc(10) !important;
 					}
+				}
+			}
+
+			.item-notify {
+				position: relative;
+				background-color: $white;
+				padding: rem-calc(15);
+
+				ul.card-info-notify {
+
+					> li {
+						&:not(:last-child) {
+							padding-right: rem-calc(10);
+						}
+					}
+				}
+
+				ul.sub-items-notification {
+					> li {
+						&:not(:first-of-type) {
+				      margin: {
+				        left: rem-calc(5);
+				      }
+				    }
+					}
+				}
+
+				.wrapper-link-notify {
+					display: block;
+					padding: 0;
+					margin: 0;
+
+					&:hover, &:focus {
+						text-decoration: none;
+					}
+				}
+			}
+
+			.content-close {
+				top: 50%;
+				margin-top: rem-calc(-11);
+				@include opacity(0);
+			}
+
+			&:hover {
+				.content-close {
+					@include opacity(1);
 				}
 			}
 		}

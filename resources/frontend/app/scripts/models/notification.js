@@ -16,7 +16,10 @@ app || (app = {});
         },
         idAttribute: '_id',
         defaults: {
-            'nombre_usuario': ''
+            'title': '',
+            'content': '',
+            'image': '',
+            'created': ''
         },
 
         /**
