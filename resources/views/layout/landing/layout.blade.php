@@ -33,6 +33,11 @@
 		{{-- Libraries so: underscore, backbone --}}
 		{!! HTML::script('js/vendor/vendor-landing.min.js') !!}
 		{!! HTML::script('js/landing.min.js') !!}
+
+		@if (Auth::check())
+			{{-- Realtime script --}}
+			{!! HTML::script('js/realtime.app.js') !!}
+		@endif
 		{{-- <script src="//localhost:35729/livereload.js"></script> --}}
 
 		{{-- Facebook SDK --}}

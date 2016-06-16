@@ -7,6 +7,7 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 
 use App\RegistroSesion;
+use App\Models\mongodb\Notificacion as MDBNotificacion;
 
 class Notification extends Event implements ShouldBroadcast
 {
@@ -22,7 +23,7 @@ class Notification extends Event implements ShouldBroadcast
 
     /**
      * Create a new event instance.
-     * Type 1 - Normal, 2 - Solicitud contacto
+     * Type 1 - General, 2 - Solicitud contacto
      * @return void
      */
     public function __construct(Array $data)
@@ -30,7 +31,7 @@ class Notification extends Event implements ShouldBroadcast
         // Default values
         $this->institution = RegistroSesion::getInstitution();
         $this->image = RegistroSesion::getInstitutionImg();
-        $this->type = 1;
+        $this->type = MDBNotificacion::getType('general');
 
         // Set parameters required
         $this->title = $data['title'];

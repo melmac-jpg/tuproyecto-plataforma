@@ -1122,10 +1122,6 @@ ul.format-countdown {
     	&:hover, &.without-read {
 				background-color: $gray-light-alt;
 
-				.content-close {
-					@include opacity(1);
-				}
-
 				.item-friendship-notify, .item-notify {
 					background-color: $gray-light-alt;
 
@@ -1140,6 +1136,11 @@ ul.format-countdown {
 							background: inherit;
 						}
 					}
+				}
+			}
+			&:hover {
+				.content-close {
+					@include opacity(1);
 				}
 			}
 

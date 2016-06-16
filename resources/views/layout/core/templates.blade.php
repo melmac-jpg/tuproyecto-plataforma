@@ -1087,6 +1087,7 @@
 					<div class="text-xmd gray-base-text lighter-text"><%- content %></div>
 				</li>
 			</ul>
+			<a href="#" title="Quitar notificación" class="remove-notify content-close">&times;</a>
 		</div>
 	</script>
 	<script type="text/template" id="general-notification-tpl">

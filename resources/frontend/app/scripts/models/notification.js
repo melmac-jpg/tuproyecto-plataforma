@@ -5,39 +5,51 @@
 */
 
 //Global App Backbone
-app || (app = {});
+window.app || (window.app = {});
 
-(function (window, document, undefined) {
+(function (factory) {
+	if (typeof define === 'function' && define.amd) {
+		// AMD. Register as an anonymous module.
+		define(['jquery', 'underscore', 'backbone'], factory);
+	} else if (typeof module === 'object' && module.exports) {
+		// Node/CommonJS
+		exports = module.exports = factory(jQuery, window._, window.Backbone);
+	} else {
+		// Browser globals
+		factory(jQuery, window._, window.Backbone);
+	}
+}(function ($, _, Backbone) {
 
-     app.NotificationModel = Backbone.Model.extend({
+	window.app.NotificationModel = Backbone.Model.extend({
 
-        urlRoot: function () {
-            return window.Misc.urlFull( Route.route('notificaciones.index') );
-        },
-        idAttribute: '_id',
-        defaults: {
-            'title': '',
-            'content': '',
-            'image': '',
-            'created': ''
-        },
+		urlRoot: function () {
+		    return window.Misc.urlFull( Route.route('notificaciones.index') );
+		},
+		idAttribute: '_id',
+		defaults: {
+		    'title': '',
+		    'content': '',
+		    'image': '',
+		    'created': ''
+		},
 
-        /**
-        * Constructor Method
-        * @param Object attrs, model attributes
-        * @param Object opts, model Options
-        */
-        initialize: function(attrs, opts){
-            //
-        },
+		/**
+		* Constructor Method
+		* @param Object attrs, model attributes
+		* @param Object opts, model Options
+		*/
+		initialize: function(attrs, opts){
+		    //
+		},
 
-        /**
-        * validate attributes model in the change
-        * @param Object. modified attributes model
-        */
-        validate: function (attrs) {
+		/**
+		* validate attributes model in the change
+		* @param Object. modified attributes model
+		*/
+		validate: function (attrs) {
 
-        }
-    });
+		}
+	});
 
-})(this, this.document);
+	return window.app.NotificationModel;
+}));

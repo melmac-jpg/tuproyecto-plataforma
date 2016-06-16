@@ -5,6 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 
 use App\Events\Notification;
+use App\Models\mongodb\Notificacion as MDBNotificacion;
 
 use App\Models;
 
@@ -186,10 +187,10 @@ class RedUsuario extends Model {
 
 	   	// Broadcasting event
 		event(new Notification([
-			'title' => 'Solicitud de amistad',
-			'content' => 'Pedro Camargo te invito a ser su amigo.',
+			'title' => trans('user.notification.title'),
+			'content' => trans('user.notification.content', ['user' => Auth::user()->getName()]),
 			'receivedBy' => $user->codigo_usuario,
-			'type' => 2,
+			'type' => MDBNotificacion::getType('friendship')
 		]));
    	}
 

@@ -25,7 +25,8 @@ window.app || (window.app = {});
 		className: 'without-read',
 		template: _.template( ($('#friendship-notification-tpl').html() || '') ),
 		events: {
-			'click .toNotifyLink': 'onToLink'
+			'click .toNotifyLink': 'onToLink',
+			'click .remove-notify': 'onHide'
 		},
 		parameters: {
 

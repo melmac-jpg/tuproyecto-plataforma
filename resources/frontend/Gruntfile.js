@@ -29,6 +29,7 @@ module.exports = function(grunt) {
 							'./app/libs/foundation/js/foundation.js',
 						 	'./app/libs/underscore/underscore.js',
 						 	'./app/libs/backbone/backbone.js',
+						 	'./app/libs/backbone.paginator/lib/backbone.paginator.js',
 						 	'./app/libs/slick.js/slick/slick.js',
 						 	'./app/libs/perfect-scrollbar/js/perfect-scrollbar.jquery.js',
 						 	'./app/libs/sticky/jquery.sticky.js',
@@ -40,6 +41,7 @@ module.exports = function(grunt) {
 						 	// './app/libs/stellar/jquery.stellar.js'
 						],
 						'../../public/js/landing.min.js': [
+							'./app/scripts/helpers/states.js',
 							'./app/scripts/helpers/misc.js',
 							'./app/scripts/models/sociallogin.js',
 							'./app/scripts/views/login/usersignup.js',
@@ -506,20 +508,20 @@ module.exports = function(grunt) {
 					'../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
+			},
+			landing: {
+				options: {
+					loadPath: [
+						'./app/libs/foundation/scss',
+						'./app/libs/fontawesome/scss',
+						'./app/libs/slick.js/slick',
+						'./app/libs/'
+					],
+				},
+				files: {
+					'../../public/css/landing.css': './app/scss/landing.scss'
+				}
 			}
-			// landing: {
-			// 	options: {
-			// 		loadPath: [
-			// 			'./app/libs/foundation/scss',
-			// 			'./app/libs/fontawesome/scss',
-			// 			'./app/libs/slick.js/slick',
-			// 			'./app/libs/'
-			// 		],
-			// 	},
-			// 	files: {
-			// 		'../../public/css/landing.css': './app/scss/landing.scss'
-			// 	}
-			// }
 		},
 
 		//Minify css files

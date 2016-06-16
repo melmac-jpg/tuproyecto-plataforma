@@ -506,6 +506,21 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		
    	}
 
+   	public function getName()
+   	{
+   		$name = $this->attributes['nombre_usuario'];
+   		if($this->attributes['tipo_usuario'] == $this->typeUser('person')) {
+   			$person = $this->persona;
+   			if($person->primer_apellido_persona){
+				return sprintf('%s %s', $name, $person->primer_apellido_persona);	
+   			}
+   			if($person->segundo_apellido_persona){
+				return sprintf('%s %s', $name, $person->segundo_apellido_persona);	
+   			}
+   		}
+   		return $name;
+   	}
+
    	public function getProfileUrl()
    	{
    		switch ($this->attributes['tipo_usuario']) {
@@ -519,6 +534,10 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 	/**
 	 * Defining Relations
 	*/
+	public function persona()
+    {
+        return $this->hasOne('App\Persona', 'codigo_usuario', 'codigo_usuario');
+   	}
 
 	public function entidad()
     {
