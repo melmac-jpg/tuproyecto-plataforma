@@ -1406,6 +1406,21 @@
 
             return list;
         }
+
+        /**
+        * formatear moneda
+        * @param { Object | String } currency
+        * @return { String } currency formate
+        *
+        */
+        ,   formatCurrency: function( number ){ 
+
+                var value = number;
+                Globalize.currency("en-US");
+                var num = this.globalize.parseFloat(value);
+                if(isNaN(num)) console.log('Parsing failed');
+                console.log(this.globalize.format(num, "n2"));
+            }
     };
 
     window.Misc = new Misc();

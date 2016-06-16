@@ -24,7 +24,7 @@ class Producto extends BaseModel {
 
    	public $timestamps = false;
 
-   	protected $fillable = ['nombre_producto','descripcion_producto','codigo_categoria_producto','precio_producto', 'codigo_iva_producto', 'codigo_clase_producto', 'resumen_producto','cantidad_producto','imagen_producto', 'puntos_producto'];
+   	protected $fillable = ['nombre_producto','descripcion_producto','codigo_categoria_prod_insti','precio_producto', 'codigo_iva_producto', 'codigo_clase_producto', 'resumen_producto','cantidad_producto','imagen_producto', 'puntos_producto', 'domicilio_producto'];
 
 	protected $nullable = ['codigo_iva_producto','precio_producto','cantidad_producto'];
 
@@ -86,11 +86,10 @@ class Producto extends BaseModel {
    	{
    		$products = [];
 		$query = Producto::query();
-		$query->select('producto.codigo_categoria_producto','producto.codigo_producto', 'nombre_producto', DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'descripcion_producto', 'url_producto','nombre_categoria_producto', 'producto.contador_like','precio_producto','producto.codigo_clase_producto','nombre_categoria_producto','producto.codigo_iva_producto','valor_iva_producto','nombre_ciudad','nombre_pais','rol_usuario_institucion','profesion_usuario','nickname_usuario','imagen_usuario', 'resumen_producto','nombre_clase_producto','puntos_producto','clase_producto.manejo_unidades','producto.codigo_usuario',
+		$query->select('producto.codigo_categoria_prod_insti','producto.domicilio_producto','producto.codigo_producto', 'nombre_producto', DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'descripcion_producto', 'url_producto','nombre_categoria_producto', 'producto.contador_like','precio_producto','producto.codigo_clase_producto','nombre_categoria_producto','producto.codigo_iva_producto','valor_iva_producto','nombre_ciudad','nombre_pais','rol_usuario_institucion','profesion_usuario','nickname_usuario','imagen_usuario', 'resumen_producto','nombre_clase_producto','puntos_producto','clase_producto.manejo_unidades','producto.codigo_usuario',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Producto::$raw_product, 'as state_product')) : DB::raw('\'\' as state_product')), DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"));
 
     	$query->join('core.clase_producto', 'producto.codigo_clase_producto', '=', 'clase_producto.codigo_clase_producto');
-    	$query->join('core.categoria_producto', 'producto.codigo_categoria_producto', '=', 'categoria_producto.codigo_categoria_producto');
 
 		$query->leftJoin('core.iva_producto', 'producto.codigo_iva_producto', '=', 'iva_producto.codigo_iva_producto');
 
@@ -112,6 +111,14 @@ class Producto extends BaseModel {
 			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
         });
+
+        $query->join('core.categoria_producto_insti', function($join) {
+            $join->on('producto.codigo_categoria_prod_insti', '=', 'categoria_producto_insti.codigo_categoria_prod_insti')
+                ->where('categoria_producto_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
+                ->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
+        });
+        $query->join('core.categoria_producto', 'categoria_producto_insti.codigo_categoria_producto', '=', 'categoria_producto.codigo_categoria_producto');
+        
 
 		switch (Input::get('type')) {
 		    case 'trending':
@@ -148,6 +155,9 @@ class Producto extends BaseModel {
            			$query->where('producto.codigo_estado', '=', Estado::getState('active'));
 				}
     		break;
+    		case 'owner':
+					$query->where('producto.codigo_usuario', Auth::user()->codigo_usuario);
+	        break;
 		    default:
 	    		$query->where(function($query)
 	        	{
@@ -160,7 +170,7 @@ class Producto extends BaseModel {
 		}
 
 		if(Input::has('category')){
-			$query->where('producto.codigo_categoria_producto', Input::get('category'));
+			$query->where('categoria_producto_insti.codigo_categoria_prod_insti', Input::get('category'));
 		}
 		if(Input::has('class_product')){
 			$query->where('producto.codigo_clase_producto', Input::get('class_product'));
@@ -194,7 +204,7 @@ class Producto extends BaseModel {
 	public static function getProductUrl($product)
 	{
 		$query = Producto::query();
-		$query->select('producto.codigo_categoria_producto','producto.codigo_producto', 'nombre_producto', DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'descripcion_producto', 'url_producto','nombre_categoria_producto', 'producto.contador_like','precio_producto', 'cantidad_producto', 'producto.codigo_clase_producto','nombre_categoria_producto', 'producto.codigo_iva_producto','valor_iva_producto', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"),'nombre_ciudad','nombre_pais','rol_usuario_institucion','usuario.profesion_usuario','usuario.nickname_usuario','usuario.imagen_usuario','resumen_producto','nombre_clase_producto','puntos_producto','clase_producto.manejo_unidades','producto.codigo_usuario','producto.codigo_estado','url_entidad', 'entity.nombre_usuario as nombre_entidad', 'producto_entidad.codigo_usuario as entidad_usuario',
+		$query->select('producto.codigo_categoria_prod_insti','producto.domicilio_producto','producto.codigo_producto', 'nombre_producto', DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'descripcion_producto', 'url_producto','nombre_categoria_producto', 'producto.contador_like','precio_producto', 'cantidad_producto', 'producto.codigo_clase_producto','nombre_categoria_producto', 'producto.codigo_iva_producto','valor_iva_producto', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"),'nombre_ciudad','nombre_pais','rol_usuario_institucion','usuario.profesion_usuario','usuario.nickname_usuario','usuario.imagen_usuario','resumen_producto','nombre_clase_producto','puntos_producto','clase_producto.manejo_unidades','producto.codigo_usuario','producto.codigo_estado','url_entidad', 'entity.nombre_usuario as nombre_entidad', 'producto_entidad.codigo_usuario as entidad_usuario',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Producto::$raw_product, 'as state_product')) : DB::raw('\'\' as state_product')));
 
 		$query->leftJoin('core.producto_entidad', 'producto.codigo_producto', '=', 'producto_entidad.codigo_producto');
@@ -202,8 +212,14 @@ class Producto extends BaseModel {
 		$query->leftJoin('seguridad.usuario as entity', 'entidad.codigo_usuario', '=', 'entity.codigo_usuario');
 
 		$query->join('core.clase_producto', 'producto.codigo_clase_producto', '=', 'clase_producto.codigo_clase_producto');
-    	$query->join('core.categoria_producto', 'producto.codigo_categoria_producto', '=', 'categoria_producto.codigo_categoria_producto');
     	$query->leftJoin('core.iva_producto', 'producto.codigo_iva_producto', '=', 'iva_producto.codigo_iva_producto');
+
+        $query->join('core.categoria_producto_insti', function($join) {
+            $join->on('producto.codigo_categoria_prod_insti', '=', 'categoria_producto_insti.codigo_categoria_prod_insti')
+                ->where('categoria_producto_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
+                ->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
+        });
+        $query->join('core.categoria_producto', 'categoria_producto_insti.codigo_categoria_producto', '=', 'categoria_producto.codigo_categoria_producto');
 
     	// User Product
 		$query->join('seguridad.usuario', 'producto.codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -223,6 +239,7 @@ class Producto extends BaseModel {
 			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
         });
+
 
 		$query->whereRaw("trim(lower(url_producto)) = trim(lower('$product'))");
 		return $query->first();
@@ -250,14 +267,15 @@ class Producto extends BaseModel {
 		$object->nombre_categoria_producto= $product->nombre_categoria_producto;
 		$object->valor_iva_producto= $product->valor_iva_producto;
 
-		$object->codigo_categoria_producto = $product->codigo_categoria_producto;
+		$object->codigo_categoria_prod_insti = $product->codigo_categoria_prod_insti;
 		$object->codigo_iva_producto = $product->codigo_iva_producto;
 		$object->state_product = $product->state_product;
 		$object->resumen_producto = $product->resumen_producto;
 		$object->nombre_clase_producto = $product->nombre_clase_producto;
 		$object->codigo_clase_producto = $product->codigo_clase_producto;
 		$object->codigo_estado = $product->codigo_estado;
-
+		$object->domicilio_producto = $product->domicilio_producto;
+	
 		// Data user seller
 		$object->nombre_usuario = $product->nombre_usuario;
 		$object->imagen_usuario = $product->imagen_usuario;
@@ -297,10 +315,10 @@ class Producto extends BaseModel {
 	 * Defining Relations
 	*/
 
-	public function categoria()
-    {
-        return $this->hasOne('CategoriaProducto','codigo_categoria_producto','codigo_categoria_producto');
-    }
+	// public function categoria()
+ //    {
+ //        return $this->hasOne('CategoriaProducto','codigo_categoria_producto','codigo_categoria_producto');
+ //    }
 
     public function productoInstitucion()
     {

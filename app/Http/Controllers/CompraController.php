@@ -7,9 +7,9 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Auth, Lang, Log, DB, TuProyecto;
+use Auth, Lang, Log, DB, TuProyecto, Input;
 
-use App\Producto, App\ClaseProducto, App\Compra, App\DetalleCompra, App\Estado;
+use App\Producto, App\ClaseProducto, App\Compra, App\DetalleCompra, App\Estado, App\DetalleVoucher;
 
 class CompraController extends Controller
 {
@@ -230,4 +230,43 @@ class CompraController extends Controller
     {
         //
     }
+
+    /**
+     * validate Saldo Voucher.
+     *
+     * @param  int  $purchase
+     */
+    public function validateVoucher(Request $request)
+    {
+        if ($request->ajax()) {
+            // Decrypt id
+            list($codigo_compra) = TuProyecto::decryptSrcParams(Input::get('purchase'));
+            if(!$codigo_compra || !is_numeric($codigo_compra)) {
+                abort(403);
+            }
+
+            $purchase = Compra::getPurchase($codigo_compra);
+            if(!$purchase instanceof Compra) {
+                abort(404);  
+            }
+
+            $saldoVoucher = DetalleVoucher::getDetailVoucher();
+            if(!$saldoVoucher instanceof DetalleVoucher) {
+                abort(404);  
+            }
+            // Prepare response
+            $response = new \stdClass();
+
+            if($saldoVoucher->total_voucher < $purchase->valor_total_compra){
+                $total = $saldoVoucher->total_voucher;
+                $response->errors= sprintf("%s %s", "no te alcanza, tu  saldo en voucher es de ", $total);
+                $response->success = false;
+            }else{
+                $response->success = true;
+            }
+            return response()->json($response);
+        }    
+        abort(404);  
+    }
+
 }

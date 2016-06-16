@@ -137,5 +137,9 @@ window._tp = {
     getInstitution: {
         'terpel': 37,
         'ecopetrol': 53
+    },
+
+    getTypePayment: {
+        'voucher': 2
     }
 };
