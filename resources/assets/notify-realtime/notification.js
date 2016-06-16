@@ -25,7 +25,7 @@ exports = module.exports = function (app, config) {
 		resave: true,
 		saveUninitialized: false,
 		cookie: {
-			httpOnly: false,
+			httpOnly: true,
 			maxAge: Date.now() + (24 * 60 * 60 * 1000) // millisecond
 		},
 		store: memoryStore });

@@ -1078,7 +1078,7 @@ ul.format-countdown {
 
 .content-notifications {
 	width: rem-calc(400) !important;
-	padding: rem-calc(25 0 30) !important;
+	padding: rem-calc(30 0 30) !important;
 	@include box-sizing(content-box);
 
 	@media #{$mobile-only}, #{$small-only} {
@@ -1128,6 +1128,10 @@ ul.format-countdown {
 
 				.item-friendship-notify, .item-notify {
 					background-color: $gray-light-alt;
+
+					a {
+						background: inherit;
+					}
 
 					ul {
 						&, li {
@@ -1196,28 +1200,44 @@ ul.format-countdown {
 		li {
 			list-style: outside none none;
 			width: 100%;
+			line-height: 1;
+
 			a {
 				display: inline-block;
+				padding: 0 !important;
+				height: auto !important;
+    		text-transform: none;
+
+				&:hover {
+					text-decoration: underline !important;
+					border-bottom: none !important;
+				}
 			}
 		}
 	}
 
 	.settings-top-notificication {
 		top: 0px;
-		height: rem-calc(25) !important;
+		height: rem-calc(30) !important;
+		border-bottom: 1px solid $hr-border-color;
 
 		li {
 			height: 100%;
-			line-height: rem-calc(25);
+			a {
+				line-height: rem-calc(29) !important;
+			}
 		}
 	}
 	.settings-bottom-notificication {
 		bottom: 0px;
 		height: rem-calc(30) !important;
+		// border-top: 1px solid $hr-border-color;
 
 		li {
 			height: 100%;
-			line-height: rem-calc(30);
+			a {
+				line-height: rem-calc(29) !important;
+			}
 		}
 	}
 }
