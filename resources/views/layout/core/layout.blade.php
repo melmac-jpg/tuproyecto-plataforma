@@ -79,7 +79,7 @@
 	{{-- Main menu options --}}
 	@include('layout.mainmenu')
 
-	<div id="wrapper-main-all" class="off-canvas-wrap show-for-tablet-up" data-offcanvas>
+	<div id="wrapper-main-all" class="off-canvas-wrap" data-offcanvas>
 		<div id="wrapper-inner-all" class="inner-wrap">
 
 			{{-- Main Content Site --}}

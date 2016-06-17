@@ -172,21 +172,10 @@ class ConfirmarCompraController extends Controller
 
                 if($purchase->codigo_tipo_pago == TipoPago::getTypePayment('voucher')){
 
-                    $saldoVoucher = DetalleVoucher::getDetailVoucher();
-                    if(!$saldoVoucher instanceof DetalleVoucher) {
-                        abort(404);  
-                    }
-
-                    // if($saldoVoucher->total_voucher < $purchase->valor_total_compra){
-                    //     $total = $saldoVoucher->total_voucher;
-                    //     return response()->json(['success' => false, 'errors' => sprintf("%s %s", "no te alcanza, tu  saldo en voucher es de ", $total)]);
-                    // }
-
                     $saldo = $purchase->validateVoucher();
 
-                    DB::commit();
-                    dd($saldo);
-
+                    // DB::commit();
+                    // dd($saldo);
                 }
 
                 // Mail notification

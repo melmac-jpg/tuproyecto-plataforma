@@ -183,9 +183,9 @@
 	@extend %survey-main !optional;
 
 	/**
-	* ==================
+	* ===================
 	* Styles for entities
-	* ==================
+	* ===================
 	*/
 	#project-wrapper {
 		@extend %entities-main !optional;
@@ -193,6 +193,19 @@
 		#project-content {
 			@extend %entities-browse !optional;
 			@extend %entities-detail !optional;
+		}
+	}
+
+	/**
+	* ========================
+	* Styles for notifications
+	* ========================
+	*/
+	#notification-wrapper {
+		@extend %notification-main !optional;
+
+		#notification-content {
+
 		}
 	}
 }

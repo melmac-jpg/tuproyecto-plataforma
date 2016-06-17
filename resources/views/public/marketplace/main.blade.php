@@ -506,7 +506,6 @@
 				</li>
 				<li>
 					<span class="dark-text bold-text text-xlg"><%- precio_producto > 0 ? '$'+precio_producto : ''%>
-					<%= window.Misc.formatCurrency( 352.017 ) %>
 					<div id="dateee"></div>
 					</span>
 					<span class="dark-text bold-text text-xlg"><%- puntos_producto > 0 ? 'Pts'+puntos_producto : ''%></span>

@@ -917,11 +917,12 @@ ul.list-user-likes {
 // -------------------------------
 a.content-close {
 	position: absolute;
-	top: 2px;
+	top: 4px;
 	right: 13px;
+	line-height: 1;
 	font:{
-		weight: bold;
-		size: rem-calc(21);
+		weight: $font-weight-bold;
+		size: rem-calc(22);
 	}
 	cursor: pointer;
 	text-decoration: none !important;
@@ -1063,20 +1064,15 @@ ul.format-countdown {
 
 	.quantity-value {
 		position: absolute;
-    bottom: 0px;
-    right: -3px;
+    bottom: -3px;
+    right: -9px;
     background-color: #DB0010;
     color: $white;
+    padding: rem-calc(3 6);
     font:{
-    	size: 11px;
+    	size: 10px;
     	weight: 500;
     }
-    line-height: 1.7em;
-    padding: 0;
-    width: 1.7em;
-    height: 1.7em;
-    text-align: center;
-		@include border-radius(50%);
 	}
 }
 
@@ -1084,6 +1080,23 @@ ul.format-countdown {
 	width: rem-calc(400) !important;
 	padding: rem-calc(25 0 30) !important;
 	@include box-sizing(content-box);
+
+	@media #{$mobile-only}, #{$small-only} {
+		position: fixed !important;
+		width: 100% !important;
+		min-width: 100% !important;
+		height: 80% !important;
+		max-height: 100% !important;
+
+		&.open {
+			right: 0px !important;
+			left: auto !important;
+		}
+
+		&:before, &:after {
+			border: none !important;
+		}
+	}
 
 	ul.notifications-list {
 		display: block;
@@ -1093,12 +1106,81 @@ ul.format-countdown {
 		overflow-y: auto;
 
 		> li {
+			list-style: outside none none;
+    	padding: 0px;
+
+
+			.content-close {
+				top: 50%;
+				margin-top: rem-calc(-11);
+				font: {
+					weight: $font-weight-lighter;
+				}
+				@include opacity(0);
+			}
+
+    	&:hover, &.without-read {
+				background-color: $gray-light-alt;
+
+				.content-close {
+					@include opacity(1);
+				}
+
+				.item-friendship-notify, .item-notify {
+					background-color: $gray-light-alt;
+
+					ul {
+						&, li {
+							font: inherit;
+							color: inherit;
+							background: inherit;
+						}
+					}
+				}
+			}
+
 			.item-friendship-notify {
+				position: relative;
 				padding: rem-calc(15);
 
 				li {
 					&:first-child {
 						padding-right: rem-calc(10) !important;
+					}
+				}
+			}
+
+			.item-notify {
+				position: relative;
+				background-color: $white;
+				padding: rem-calc(15);
+
+				ul.card-info-notify {
+
+					> li {
+						&:not(:last-child) {
+							padding-right: rem-calc(10) !important;
+						}
+					}
+				}
+
+				ul.sub-items-notification {
+					> li {
+						&:not(:first-of-type) {
+				      margin: {
+				        left: rem-calc(5);
+				      }
+				    }
+					}
+				}
+
+				.wrapper-link-notify {
+					display: block;
+					padding: 0;
+					margin: 0;
+
+					&:hover, &:focus {
+						text-decoration: none;
 					}
 				}
 			}

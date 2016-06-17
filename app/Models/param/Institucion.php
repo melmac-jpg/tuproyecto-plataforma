@@ -174,8 +174,9 @@ class Institucion extends Model {
 	{
         $scss_compiler = new scssc();
         $scss_compiler->setFormatter('scss_formatter_compressed');
+        $scss_compiler->setImportPaths(base_path().'/resources/frontend/app/scss/');
 
-		$sass_params = NULL;		
+		$sass_params = NULL;
 		$query = $institution->parametros();
 		$query->join('param.parametro', 'parametro_institucion.codigo_parametro', '=', 'parametro.codigo_parametro');
 		$query->where('param.parametro_institucion.codigo_estado', Estado::getState('active'));

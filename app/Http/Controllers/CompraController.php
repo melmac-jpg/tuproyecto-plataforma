@@ -250,20 +250,17 @@ class CompraController extends Controller
                 abort(404);  
             }
 
-            $saldoVoucher = DetalleVoucher::getDetailVoucher();
-            if(!$saldoVoucher instanceof DetalleVoucher) {
-                abort(404);  
-            }
+            $totalVoucher = DetalleVoucher::getBalanceVoucher();
+
             // Prepare response
             $response = new \stdClass();
+            $response->success = true;
 
-            if($saldoVoucher->total_voucher < $purchase->valor_total_compra){
-                $total = $saldoVoucher->total_voucher;
-                $response->errors= sprintf("%s %s", "no te alcanza, tu  saldo en voucher es de ", $total);
+            if($totalVoucher < $purchase->valor_total_compra){
+                $response->errors= sprintf("%s %s", "no te alcanza, tu  saldo en voucher es de ", $totalVoucher);
                 $response->success = false;
-            }else{
-                $response->success = true;
             }
+            
             return response()->json($response);
         }    
         abort(404);  

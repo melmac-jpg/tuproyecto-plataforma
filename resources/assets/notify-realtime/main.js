@@ -1,17 +1,21 @@
 // Include notiftication dependencies for client side
-require('html5-desktop-notifications/desktop-notify');
+require('notification-polyfill/notification');
 var config = require('../config/config'),
 	NotifyViewList = require('../../frontend/app/scripts/views/notification/notifylist'),
 	FriendshipNotifyView =  require('../../frontend/app/scripts/views/notification/friendshipnotify'),
-	GeneralNotifyView =  require('../../frontend/app/scripts/views/notification/generalnotify');
+	GeneralNotifyView =  require('../../frontend/app/scripts/views/notification/generalnotify'),
+	NotificationList = require('../../frontend/app/scripts/collections/notifications');
 
 // socket.io client
 var ioNotify = require('socket.io-client').connect( config.host +':'+ config.port +'/nsp-notify', { 'forceNew': true });
 
 // Initialize attributes
-var permissionLevel = notify.permissionLevel();
+var PERMISSION_GRANTED = 'granted',
+	PERMISSION_DENIED = 'denied',
+	PERMISSION_UNKNOWN = 'unknown',
+	permissionLevel = Notification.permission;
+
 var userid = window.Misc.getCookie('_user_id');
-notify.config( {autoClose:10000} );
 
 // Listen connect client
 ioNotify.on('connect', function () {
@@ -34,9 +38,9 @@ ioNotify.on("notification-channel:App\\Events\\Notification", function(message){
 ioNotify.on("sendNotifications", function (nots, countNot, typeNot) {
 
 	switch(typeNot) {
-		case 1: renderGeneralNotify({notifications: nots, count: countNot});
+		case window._tp.typeNotify['general']: renderGeneralNotify({notifications: nots, count: countNot});
 			break;
-		case 2: renderFriendshipNotify({notifications: nots, count: countNot});
+		case window._tp.typeNotify['friendship']: renderFriendshipNotify({notifications: nots, count: countNot});
 			break;
 		default : renderGeneralNotify({notifications: nots, count: countNot});
 	}
@@ -57,24 +61,22 @@ function renderFriendshipNotify (data) {
 
 	// Render notifications collection
 	if( data.notifications ){
-		if ( friendshipNotifyList instanceof Backbone.View ){
-			friendshipNotifyList.stopListening();
-			friendshipNotifyList.undelegateEvents();
-		}
 
-		var friendshipNotifyList = new NotifyViewList({
-			el: $('#friendship-opt-notify'),
-			collection: new ( Backbone.PageableCollection.extend({
-				mode: 'client',
-				state: {
-		            firstPage: 1,
-		            pageSize: 15 //number of records to show by page
-		        }
-			}) )(data.notifications),
-			parameters: {
-				NotifyView : FriendshipNotifyView
+		$('.friendship-opt-notify').each(function(index, el) {
+			if ( friendshipNotifyList instanceof Backbone.View ){
+				friendshipNotifyList.stopListening();
+				friendshipNotifyList.undelegateEvents();
 			}
+
+			var friendshipNotifyList = new NotifyViewList({
+				el: el,
+				collection: new NotificationList(data.notifications),
+				parameters: {
+					NotifyView : FriendshipNotifyView
+				}
+			});
 		});
+
 	}
 }
 
@@ -92,23 +94,20 @@ function renderGeneralNotify (data) {
 
 	// Render notifications collection
 	if( data.notifications ){
-		if ( generalNotifyList instanceof Backbone.View ){
-			generalNotifyList.stopListening();
-			generalNotifyList.undelegateEvents();
-		}
 
-		var generalNotifyList = new NotifyViewList({
-			el: $('#notification-opt-notify'),
-			collection: new ( Backbone.PageableCollection.extend({
-				mode: 'client',
-				state: {
-		            firstPage: 1,
-		            pageSize: 15 //number of records to show by page
-		        }
-			}) )(data.notifications),
-			parameters: {
-				NotifyView : GeneralNotifyView
+		$('.notification-opt-notify').each(function(index, el) {
+			if ( generalNotifyList instanceof Backbone.View ){
+				generalNotifyList.stopListening();
+				generalNotifyList.undelegateEvents();
 			}
+
+			var generalNotifyList = new NotifyViewList({
+				el: el,
+				collection: new NotificationList(data.notifications),
+				parameters: {
+					NotifyView : GeneralNotifyView
+				}
+			});
 		});
 	}
 }
@@ -118,7 +117,7 @@ function sendNotification(msgAttr) {
 
 	// check for notifications support
 	// you can omit the 'window' keyword
-	if( !notify.isSupported ){
+	if( permissionLevel === PERMISSION_UNKNOWN ){
 
 		// window.alert( "Notifications are not supported for this Browser/OS version yet." );
 		console.log("Notifications are not supported for this Browser/OS version yet.");
@@ -127,23 +126,33 @@ function sendNotification(msgAttr) {
 	}
 
 	// To throw notification
-	if( permissionLevel == notify.PERMISSION_GRANTED ) {
+	if( permissionLevel === PERMISSION_GRANTED ) {
 
-		var notifyEl = notify.createNotification(msgAttr.title, {
+		var notifyEl = new Notification(msgAttr.title, {
 			body: msgAttr.content,
 			icon: msgAttr.icon
 		});
 
-		console.log('notification::', notifyEl );
+		notifyEl.onshow = function () {
+
+			window.setTimeout( function () { notifyEl.close(); }, 10000 );
+		}
+
+		notifyEl.onclick = function () {
+
+			if( msgAttr.url ) window.Misc.redirect( window.Misc.urlFull(msgAttr.url) );
+
+			notifyEl.close();
+		}
 	}
 }
 
 // When load already DOM
 window.addEventListener('load', function() {
 
-	if( permissionLevel == notify.PERMISSION_DENIED || permissionLevel == notify.PERMISSION_DEFAULT ){
+	if( permissionLevel !== PERMISSION_GRANTED ){
 
-		notify.requestPermission(function () {
+		Notification.requestPermission(function (result) {
 			console.log( 'Permitio Notificaciones' );
 		});
 	}

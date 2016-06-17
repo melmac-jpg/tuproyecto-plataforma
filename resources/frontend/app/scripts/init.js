@@ -52,6 +52,7 @@ var app = app || {};
 			this.spinnerTrigger();
 			this.initLightBox();
 			this.select2Trigger();
+			this.formatCurrency();
 
 			$(window).stellar();
 
@@ -1072,6 +1073,26 @@ var app = app || {};
 				});
 			}
 		},
+
+		/**
+        * init formatCurrency
+        */
+        formatCurrency: function(){ 
+
+        	// $.get( "cldr/supplemental/likelySubtags.json", Cldr.load );
+   //      	Cldr.load({	
+			//   supplemental: {
+			//     likelySubtags: {
+			//       ...
+			//     }
+			//   }
+			// });
+
+        	// Globalize.locale("es");
+        	// var formatter = Globalize.currencyFormatter( "USD", { style: "code" })( 69900 );
+        	// console.log( 'formatter', formatter );
+
+        },
 
 		/**
 		* init lightbox

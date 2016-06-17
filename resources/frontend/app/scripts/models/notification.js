@@ -14,9 +14,12 @@ app || (app = {});
         urlRoot: function () {
             return window.Misc.urlFull( Route.route('notificaciones.index') );
         },
-        idAttribute: 'codigo_usuario',
+        idAttribute: '_id',
         defaults: {
-            'nombre_usuario': ''
+            'title': '',
+            'content': '',
+            'image': '',
+            'created': ''
         },
 
         /**
@@ -33,7 +36,7 @@ app || (app = {});
         * @param Object. modified attributes model
         */
         validate: function (attrs) {
-            
+
         }
     });
 

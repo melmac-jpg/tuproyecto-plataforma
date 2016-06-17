@@ -164,11 +164,11 @@ class Compra extends Model
 		$query = DetalleVoucher::query();
 		$query->select('codigo_detalle_voucher','saldo_detalle_voucher');
 		$query->where('detalle_voucher.codigo_usuario', '=', Auth::user()->codigo_usuario);
-		$query->where('detalle_voucher.codigo_estado', '!=', Estado::getState('inactive'));
+		$query->where('detalle_voucher.saldo_detalle_voucher', '>', 0);
 		$query->orderBy('detalle_voucher.codigo_detalle_voucher', 'asc');
 		$balanceuser = $query->first();
 
-		if($balanceuser instanceof DetalleVoucher){
+		if($balanceuser instanceof DetalleVoucher) {
 			if($balanceInitial < $this->attributes['valor_total_compra']){
 	       		$balanceInitial += $balanceuser->saldo_detalle_voucher;
 				if($balanceInitial < $this->attributes['valor_total_compra']){
@@ -177,17 +177,11 @@ class Compra extends Model
 					$balance = $balanceInitial - $this->attributes['valor_total_compra'];
 				}
 
-				if($balance > 0){
-					$state = Estado::getState('active');
-				}else{
-					$state = Estado::getState('inactive');
-				}
-
 				$balanceconsumption = $balanceuser->saldo_detalle_voucher - $balance ;
 	    		
 	    		// Set balance 
 	            DetalleVoucher::where('codigo_detalle_voucher', '=', $balanceuser->codigo_detalle_voucher)
-	            ->update(['saldo_detalle_voucher' => $balance, 'codigo_estado' => $state]);
+	            ->update(['saldo_detalle_voucher' => $balance]);
 	            
 	            $consumptionVoucher = new ConsumoVoucher();
 	        	$consumptionVoucher->codigo_compra = $this->attributes['codigo_compra'];

@@ -22,56 +22,109 @@ window.app || (window.app = {});
 
 	window.app.GeneralNotifyView = Backbone.View.extend({
 		tagName: 'li',
-        className: '',
-        template: _.template( ($('#general-notification-tpl').html() || '') ),
-        events: {
+		className: '',
+		template: _.template( ($('#general-notification-tpl').html() || '') ),
+		events: {
+			'click .toNotifyLink': 'onToLink',
+			'click .remove-notify': 'onHide'
+		},
+		parameters: {
 
-        },
-        parameters: {
+		},
 
+		/**
+		* Constructor Method
+		*/
+		initialize : function(opts){
+
+			// Extend parameters options
+			if(opts != undefined && _.isObject(opts.parameters) )
+				this.parameters = _.extend({}, this.parameters, opts.parameters);
+
+			//Init Attributes
+			this.configAlert = {
+				'wrapper': '#main-wrap',
+				'closeTime': 6000,
+				'speedOpen': 500,
+				'speedClose': 500
+			};
+
+			// Events Listener
+			this.listenTo( this.model, "change", this.render );
+			this.listenTo( this.model, 'destroy', this.remove );
+			this.listenTo( this.model, 'request', this.loadSpinner);
+			// this.listenTo( this.model, 'sync', this.responseServer);
+		},
+
+		/**
+		* Render View Element
+		*/
+		render: function () {
+			var attributes = this.model.toJSON();
+
+			this.$el.html( this.template(attributes) ).fadeIn('fast');
+
+			// Initialize renference to elements
+
+			// overwrite model id attribute
+			// if( this.model.attributes.codigo_pregunta_encuesta ) {
+
+			//     this.model.idAttribute = 'codigo_pregunta_encuesta';
+			//     this.model.set( {'codigo_pregunta_encuesta': this.model.get('codigo_pregunta_encuesta')}, {'silent':false} );
+			// }
+
+			return this;
+		},
+
+		/*
+        * Remove View Element
+        */
+        remove: function(){
+
+            var _this = this;
+            this.$el.fadeOut('normal', function (){
+                _this.$el.remove();
+            });
         },
 
         /**
-        * Constructor Method
+        * Load spinner on the request
         */
-        initialize : function(opts){
+        loadSpinner: function () {
 
-            // Extend parameters options
-        	if(opts != undefined && _.isObject(opts.parameters) )
-        		this.parameters = _.extend({}, this.parameters, opts.parameters);
-
-            //Init Attributes
-            this.configAlert = {
-                'wrapper': '#main-wrap',
-                'closeTime': 6000,
-                'speedOpen': 500,
-                'speedClose': 500
-            };
-
-            // Events Listener
-            this.listenTo( this.model, "change", this.render );
-            this.listenTo( this.model, 'destroy', this.remove );
+            window.Misc.setSpinner( this.$el );
         },
 
         /**
-        * Render View Element
+        * response of the server
         */
-        render: function () {
-            var attributes = this.model.toJSON();
+        responseServer: function ( target, resp, opts ) {
 
-            this.$el.html( this.template(attributes) ).fadeIn('fast');
+            window.Misc.removeSpinner({
+                'wrap': this.$el,
+                'direct': false
+            });
+        },
 
-            // Initialize renference to elements
+		/**
+		* go to notification link
+		*/
+		onToLink: function (e) {
+			e.preventDefault();
 
-            // overwrite model id attribute
-            // if( this.model.attributes.codigo_pregunta_encuesta ) {
+			this.model.save({}, {patch:true, wait:true});
+		},
 
-            //     this.model.idAttribute = 'codigo_pregunta_encuesta';
-            //     this.model.set( {'codigo_pregunta_encuesta': this.model.get('codigo_pregunta_encuesta')}, {'silent':false} );
-            // }
+		/**
+		* remove notification
+		*/
+		onHide: function (e) {
+			e.preventDefault();
 
-            return this;
-        }
+			var _this = this;
+
+			this.model.destroy( {wait:true} );
+		}
 	});
 
 	return window.app.GeneralNotifyView;

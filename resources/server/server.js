@@ -6,9 +6,9 @@ var express = require('express'),
 
 app.use( express.static('../../public') );
 
-app.get('*', function (req, res) {
- 	res.send('Hello World!');
-});
+// app.get('*', function (req, res) {
+//  	res.send('Hello World!');
+// });
 
 // Get notification application
 var notification = require('../assets/notify-realtime/notification')(app, config);
