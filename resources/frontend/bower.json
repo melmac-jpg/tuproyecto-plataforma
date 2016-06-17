@@ -35,7 +35,8 @@
     "sticky": "~1.0.1",
     "swfobject": "*",
     "underscore": "~1.8.3",
-    "wysiwyg.js": "wysiwygjs/wysiwyg.js"
+    "wysiwyg.js": "wysiwygjs/wysiwyg.js",
+    "cldr-data": "~29.0.0"
   },
   "devDependencies": {}
 }

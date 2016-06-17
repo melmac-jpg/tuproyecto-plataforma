@@ -100,11 +100,15 @@ module.exports = function(grunt) {
 						 	'./app/libs/HTML5-Desktop-Notifications/desktop-notify.js',
 						 	'./app/libs/select2/dist/js/select2.js',
 						 	'./app/libs/select2/dist/js/i18n/es.js',
-						 	// './app/libs/globalize/dist/globalize.js',
-						 	// './app/libs/globalize/dist/globalize/message.js',
-						 	// './app/libs/globalize/dist/globalize/number.js',
-						 	// './app/libs/globalize/dist/globalize/plural.js',
-						 	// './app/libs/globalize/dist/globalize/currency.js',
+						 	'./app/libs/cldrjs/dist/cldr.js',
+						 	'./app/libs/cldrjs/dist/cldr/event.js',
+						 	'./app/libs/cldrjs/dist/cldr/supplemental.js',
+						 	'./app/libs/cldrjs/dist/cldr/unresolved.js',
+						 	'./app/libs/globalize/dist/globalize.js',
+						 	'./app/libs/globalize/dist/globalize/message.js',
+						 	'./app/libs/globalize/dist/globalize/number.js',
+						 	'./app/libs/globalize/dist/globalize/plural.js',
+						 	'./app/libs/globalize/dist/globalize/currency.js',
 						 	'./app/scripts/helpers/events-priority.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						],
@@ -444,6 +448,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/marketplace/productgalleryimage.js',
 							'./app/scripts/views/marketplace/productgallery.js',
 							'./app/scripts/views/marketplace/marketplacepurchaseactions.js',
+							'./app/scripts/views/marketplace/marketplacepayment.js',
 							'./app/scripts/views/calendar/eventitem.js',
 							'./app/scripts/views/calendar/eventlist.js',
 							'./app/scripts/views/calendar/event.js',
@@ -508,20 +513,20 @@ module.exports = function(grunt) {
 					'../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
-			},
-			landing: {
-				options: {
-					loadPath: [
-						'./app/libs/foundation/scss',
-						'./app/libs/fontawesome/scss',
-						'./app/libs/slick.js/slick',
-						'./app/libs/'
-					],
-				},
-				files: {
-					'../../public/css/landing.css': './app/scss/landing.scss'
-				}
 			}
+			// landing: {
+			// 	options: {
+			// 		loadPath: [
+			// 			'./app/libs/foundation/scss',
+			// 			'./app/libs/fontawesome/scss',
+			// 			'./app/libs/slick.js/slick',
+			// 			'./app/libs/'
+			// 		],
+			// 	},
+			// 	files: {
+			// 		'../../public/css/landing.css': './app/scss/landing.scss'
+			// 	}
+			// }
 		},
 
 		//Minify css files

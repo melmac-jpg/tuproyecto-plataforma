@@ -7,9 +7,9 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use TuProyecto, DB, Log, Auth, Lang, URL, SendEmail;
+use TuProyecto, DB, Log, Auth, Lang, URL, SendEmail, Input;
 
-use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago, App\Usuario, App\Estado, App\RegistroSession;
+use App\Producto, App\Compra, App\TipoEnvio, App\TipoPago, App\Usuario, App\Estado, App\RegistroSession, App\DetalleVoucher, App\ConsumoVoucher;
 
 class ConfirmarCompraController extends Controller
 {
@@ -170,6 +170,14 @@ class ConfirmarCompraController extends Controller
                 $purchase->codigo_estado = Estado::getState('confirm');
                 $purchase->save();
 
+                if($purchase->codigo_tipo_pago == TipoPago::getTypePayment('voucher')){
+
+                    $saldo = $purchase->validateVoucher();
+
+                    // DB::commit();
+                    // dd($saldo);
+                }
+
                 // Mail notification
                 $data = [];
                 $data['_subject'] = Lang::get('purchase.confirm.sale.subject', ['product' => $product->nombre_producto]);
@@ -194,7 +202,7 @@ class ConfirmarCompraController extends Controller
                 SendEmail::notification($data);
 
                 DB::commit();
-                return redirect()->route( 'marketplace.compras.success', ['purchase' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])] );
+                // return redirect()->route( 'marketplace.compras.success', ['purchase' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])] );
             }catch(\Exception $e){
                 DB::rollback();
                 Log::error($e->getMessage());

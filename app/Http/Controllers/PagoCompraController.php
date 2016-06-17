@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto, Log, Auth;
 
-use App\Producto, App\Compra;
+use App\Producto, App\Compra, App\TipoPago, App\DetalleVoucher, App\TipoPagoInstitucion, App\RegistroSesion;
 
 class PagoCompraController extends Controller
 {   
@@ -97,7 +97,20 @@ class PagoCompraController extends Controller
             abort(404);
         }
 
-        return view('public/marketplace/purchase/purchase', ['action' => 'payment', 'purchase' => $purchase, 'product' => $product]);
+        $typePayment = TipoPagoInstitucion::where('codigo_tipo_pago', '=', TipoPago::getTypePayment('voucher'))->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first();
+
+        if($typePayment instanceof TipoPagoInstitucion) {
+            $totalvoucher = DetalleVoucher::getBalanceVoucher(); 
+            if($totalvoucher > 0){
+                $data['totalvoucher'] = $totalvoucher;
+            }
+        }
+
+        $data['action'] = 'payment';
+        $data['purchase'] = $purchase;
+        $data['product'] = $product;
+
+        return view('public/marketplace/purchase/purchase')->with($data);
     }
 
     /**

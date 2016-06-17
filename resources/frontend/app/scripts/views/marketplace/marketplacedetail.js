@@ -56,7 +56,7 @@ app || (app = {});
             this.listenTo( this.model, 'change:imagen_producto', this.renderMainImage );
             this.listenTo( this.model, 'change:nombre_producto change:resumen_producto', this.renderInfoBasic );
             this.listenTo( this.model, 'change:entidad_usuario', this.renderInfoEntity );
-            this.listenTo( this.model, 'change:codigo_proyecto change:codigo_categoria_producto change:codigo_clase_producto change:precio_producto change:cantidad_producto', this.renderInfoClassification );
+            this.listenTo( this.model, 'change:codigo_proyecto change:codigo_categoria_prod_insti change:codigo_clase_producto change:precio_producto change:cantidad_producto change:domicilio_producto', this.renderInfoClassification );
             this.listenTo( this.model, 'change:descripcion_producto', this.renderInfoDescription );
             // this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
