@@ -63,6 +63,7 @@ module.exports = function (server, io, sessionStore) {
 
 		// Streams of channel
 		var toChannel = {
+			// Store user notification
 			'notification-channel': function () {
 				// Save user notification
 				getUserFromHS(hs, function (err, user) {
@@ -112,7 +113,7 @@ module.exports = function (server, io, sessionStore) {
 					});
 				});
 			},
-
+			// Save new user in mongodb
 			'user-channel': function () {
 				User.saveOne( message.data, function (err, user) {
 					if(err) console.log('user-channel', err);

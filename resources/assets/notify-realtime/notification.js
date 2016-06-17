@@ -18,15 +18,19 @@ exports = module.exports = function (app, config) {
 	connection.once('open', function() { console.log('Connected to Database'); });
 
 	// Session configuration
-	var memoryStore = new MongoStore({ mongooseConnection: connection });
+	var memoryStore = new MongoStore({
+		mongooseConnection: connection,
+		touchAfter: 24 * 3600,
+		ttl: 2 * 24 * 60 * 60 // = 2 days. Default
+	});
 	var sessionStore = session({
 		key: config.session['key'],
 		secret: config.session['secret'],
-		resave: true,
+		resave: false,
 		saveUninitialized: false,
 		cookie: {
 			httpOnly: true,
-			maxAge: Date.now() + (24 * 60 * 60 * 1000) // millisecond
+			maxAge: 2 * 24 * 60 * 60 * 1000 // millisecond
 		},
 		store: memoryStore });
 

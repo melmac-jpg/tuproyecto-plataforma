@@ -1,6 +1,6 @@
 /**
 * Class NotificationModel of Backbone Model
-* @author TuProyecto || Desarrollador : @xindykatalina
+* @author TuProyecto || Desarrollador : @xindykatalina & @krobing
 * @link http://TuProyecto.com
 */
 
