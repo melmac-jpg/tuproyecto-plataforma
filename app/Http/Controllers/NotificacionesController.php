@@ -28,6 +28,7 @@ class NotificacionesController extends Controller
      */
     public function index(Request $request)
     {
+        dd(Notificacion::getNotifications());
         if($request->ajax()) {
             return response()->json(Notificacion::getNotifications());
         }

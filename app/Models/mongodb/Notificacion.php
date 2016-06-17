@@ -37,12 +37,14 @@ class Notificacion extends Model
 		// $query->where('type', self::getType('general'));
 		$query->whereIn('receivedBy', [new ObjectID($user->_id)]);
 		$query->whereRaw(['deletedBy' => ['$nin' => [new ObjectID($user->_id)] ]]);
+		
+		$query->whereRaw(['deletedBy' => ['$nin' => [new ObjectID($user->_id)] ]]);
 
 		// Get count posts
 		$total_entries = $query->count();
 
 		// Get notifications
-		$query->select('title', 'content', 'url', 'image', 'created');
+		$query->select('title', 'content', 'url', 'image', 'created', 'readBy');
 
 		// $query->orderBy('name', 'desc');
 		$data = $query->skip(intval(Input::get('offset')))->take(intval(Input::get('limit')))->get();
