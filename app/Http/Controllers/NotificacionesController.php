@@ -99,7 +99,7 @@ class NotificacionesController extends Controller
                     abort(404);
                 }
 
-                $notification->push('readBy', new ObjectID($user->_id));
+                $notification->push('readBy', new ObjectID($user->_id), true);
                 return response()->json(['success' => true]);
 
             }catch(\Exception $e){
@@ -132,7 +132,7 @@ class NotificacionesController extends Controller
                 }
 
                 if($notification->isGlobal) {
-                    $notification->push('deletedBy', new ObjectID($user->_id));
+                    $notification->push('deletedBy', new ObjectID($user->_id), true);
 
                 }else{
                     if(in_array(new ObjectID($user->_id), $notification->receivedBy)) {
