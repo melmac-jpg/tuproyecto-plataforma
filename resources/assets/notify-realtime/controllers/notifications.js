@@ -80,8 +80,7 @@ function getNotsNCount(user, settings, done) {
 		notifyQuery = Notification.find({
 			$or: [{"receivedBy": user}, {isGlobal:true}],
 			deletedBy: { $nin: [user] }
-			// readBy: { $nin: [user] }
-		}).where(settings.where);
+		}, 'title content image deliveredBy isGlobal created readBy institution url type').where(settings.where);
 
 	// Get notifications quantity
 	_.clone(notifyQuery).count(function (err, count) {
@@ -91,6 +90,12 @@ function getNotsNCount(user, settings, done) {
 		// Get notifications
 		notifyQuery.sort( {created:-1} ).limit(settings.limit)
 			.populate('receivedBy deliveredBy', settings.fields)
+			.populate({
+				path: 'readBy',
+				match: { '_id': user._id },
+				select: 'cod _id',
+				options: { limit: 1 }
+			})
 			.exec(function (err, nots) {
 				if(err) return done(notificationsUser, notifyCount, err);
 

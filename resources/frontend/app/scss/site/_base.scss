@@ -1863,22 +1863,15 @@ form{
 // Error Message Style
 .no-results-filter{
 
-	@include alert( $bgcolor-alert-primary );
+	@include alert( transparent );
 	@include box-shadow( 0px 0px 4px #BABABA inset );
-	// @include box-shadow( 0px 2px 4px -1px scale-color($black, $lightness: 55%) );
 
 	&.hidesoft{
 		display: none;
 	}
 
 	width: 100%;
-	padding: {
-		top: 19px;
-		right: 0;
-		bottom: 1px;
-		left: 0;
-	}
-	border-bottom: 2px solid scale-color($bgcolor-alert-primary, $lightness: -15%);
+	padding: rem-calc(19 0);
 	font: {
 		family: $font-family-sanfrancisco;
 		style: italic;
@@ -1888,7 +1881,9 @@ form{
 	text-align: center;
 	color: $steel;
 
-	p{
+	p {
+		margin-bottom: 0;
+
 		font: {
 			family: inherit;
 			weight: inherit;

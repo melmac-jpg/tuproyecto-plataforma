@@ -1,3 +1,4 @@
+
 // parameterization file
 // --------------------
 
@@ -148,6 +149,10 @@
 		    typeNotify: {
 		    	'general': 1,
 		    	'friendship': 2
+		    },
+
+		    getTypePayment: {
+		        'voucher': 2
 		    }
 		};
 

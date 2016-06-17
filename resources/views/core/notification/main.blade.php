@@ -9,10 +9,10 @@
 				<div class="small-12 columns">
 
 					<div id="content-notification-list" class="content-notifications">
-						@include('public.noresults')
 						<ul class="list-separator browse-list-notification notifications-list h-hollow-both">
 							<!-- Render notifications list -->
 						</ul>
+						@include('public.noresults', ['message' => '<span class="text-lg">No tiene notificaciones</span>'])
 					</div>
 
 				</div>

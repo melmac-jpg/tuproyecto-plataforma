@@ -63,16 +63,17 @@ module.exports = function (server, io, sessionStore) {
 
 		// Streams of channel
 		var toChannel = {
+			// Store user notification
 			'notification-channel': function () {
-
 				// Save user notification
 				getUserFromHS(hs, function (err, user) {
 					if(err) console.log('getUserFromHS', err);
 
-					message.data.receivedBy = 403;
+					message.data.receivedBy = 180;
 					var notify = message.data;
 
 					notify.deliveredBy = user;
+
 
 					Notifications.saveOne(_.clone(notify), function (err) {
 						if(err) console.log('Notification save::', err);
@@ -112,10 +113,10 @@ module.exports = function (server, io, sessionStore) {
 					});
 				});
 			},
-
+			// Save new user in mongodb
 			'user-channel': function () {
 				User.saveOne( message.data, function (err, user) {
-					if(err) console.log('getUserFromHS', err);
+					if(err) console.log('user-channel', err);
 				});
 			}
 		};

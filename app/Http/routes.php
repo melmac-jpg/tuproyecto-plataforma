@@ -362,6 +362,7 @@ Route::group(['prefix' => 'marketplace'], function()
 		Route::resource('payment', 'PagoCompraController', ['only' => ['edit', 'update']]);
 		Route::resource('confirm', 'ConfirmarCompraController', ['only' => ['edit', 'update']]);
 		Route::get('success/{purchase}', ['as' => 'marketplace.compras.success', 'uses' => 'ConfirmarCompraController@success']);
+		Route::get('validatevoucher/{purchase}', ['as' => 'marketplace.compras.validatevoucher', 'uses' => 'CompraController@validateVoucher']);
 	});
 	Route::resource('compras', 'CompraController', ['only' => ['index', 'create', 'store', 'update', 'show']]);
 

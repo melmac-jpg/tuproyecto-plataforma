@@ -22,7 +22,7 @@ window.app || (window.app = {});
 
 	window.app.GeneralNotifyView = Backbone.View.extend({
 		tagName: 'li',
-		className: '',
+		className: 'without-read',
 		template: _.template( ($('#general-notification-tpl').html() || '') ),
 		events: {
 			'click .toNotifyLink': 'onToLink',
@@ -63,6 +63,8 @@ window.app || (window.app = {});
 			var attributes = this.model.toJSON();
 
 			this.$el.html( this.template(attributes) ).fadeIn('fast');
+
+			if( this.model.attributes.readBy ) this.$el.toggleClass('without-read', !(!!this.model.get('readBy').length) );
 
 			// Initialize renference to elements
 
@@ -110,9 +112,14 @@ window.app || (window.app = {});
 		* go to notification link
 		*/
 		onToLink: function (e) {
-			e.preventDefault();
+			// e.preventDefault();
 
-			this.model.save({}, {patch:true, wait:true});
+			if( this.model.attributes.readBy && !this.model.get('readBy').length ){
+				this.model.save({}, {patch:true, wait:true, success: function (model, resp, opts) {
+
+					// window.Misc.redirect( $toLink.attr('href') );
+				}});
+			}
 		},
 
 		/**
