@@ -25,6 +25,7 @@ var app = app || {};
 		* Constructor or Initialize Method
 		*/
 		initialize: function () {
+			this.formatCurrency();
 			this.initApp();
 			this.disabledButton();
 			this.controlToolNav();
@@ -52,7 +53,6 @@ var app = app || {};
 			this.spinnerTrigger();
 			this.initLightBox();
 			this.select2Trigger();
-			this.formatCurrency();
 
 			$(window).stellar();
 
@@ -1038,7 +1038,7 @@ var app = app || {};
 					start: 1000,
 					min: 0,
 					numberFormat: "C",
-					culture: 'en-US'
+					culture: 'es-CO'
 				},
 				'.spinner-quantity': {
 					step: 1,
@@ -1077,21 +1077,33 @@ var app = app || {};
 		/**
         * init formatCurrency
         */
-        formatCurrency: function(){ 
+        formatCurrency: function(){
 
-        	// $.get( "cldr/supplemental/likelySubtags.json", Cldr.load );
-   //      	Cldr.load({	
-			//   supplemental: {
-			//     likelySubtags: {
-			//       ...
-			//     }
-			//   }
-			// });
+			// Use $.getJSON instead of $.get if your server is not configured to return the
+			// right MIME type for .json files.
+			$.when(
+				$.getJSON( window.Misc.urlFull("cldr/supplemental/likelySubtags.json") ),
+				$.getJSON( window.Misc.urlFull("cldr/main/es-CO/numbers.json") ),
+				$.getJSON( window.Misc.urlFull("cldr/supplemental/numberingSystems.json") ),
+				$.getJSON( window.Misc.urlFull("cldr/supplemental/plurals.json") ),
+				$.getJSON( window.Misc.urlFull("cldr/supplemental/ordinals.json") ),
+				$.getJSON( window.Misc.urlFull("cldr/main/es-CO/currencies.json") ),
+				$.getJSON( window.Misc.urlFull("cldr/supplemental/currencyData.json") )
+			).then(function() {
 
-        	// Globalize.locale("es");
-        	// var formatter = Globalize.currencyFormatter( "USD", { style: "code" })( 69900 );
-        	// console.log( 'formatter', formatter );
+				// Normalize $.get results, we only need the JSON, not the request statuses.
+				return [].slice.apply( arguments, [ 0 ] ).map(function( result ) {
+					return result[ 0 ];
+				});
 
+			}).then( Globalize.load ).then(function() {
+
+				// Your code goes here.
+
+	        	Globalize.locale("es-CO");
+	        	// var formatter = Globalize.formatCurrency(69900.00, "COP");
+	        	// console.log( 'formatter', formatter );
+			});
         },
 
 		/**

@@ -48,12 +48,21 @@
 									<span class="friendship-notify-quantity notify-quantity"><i class="mdi mdi-account-plus vcenter"></i></span>
 								</a>
 								<div id="friendship-opt-notify" class="friendship-opt-notify content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
+									<ul class="settings-top-notificication">
+										<li class="text-left">
+											<a href="{{ route('usuario.index') }}" class="text-sm gray-base-text thin-text">
+												<i class="mdi mdi-magnify mdi-21 vcenter icon-btn"></i>
+												<span>Buscar contactos</span>
+											</a>
+										</li>
+									</ul>
 									<ul class="notifications-list list-inner-dropdown list-separator scroll-general-v">
 										{{-- Render friendship notifications --}}
 									</ul>
-									<ul class="settings-bottom-notificication list-inner-dropdown">
+									@include('public.noresults', ['message' => '<span class="text-md">No tienes solicitudes pendientes</span>'])
+									<ul class="settings-bottom-notificication">
 										<li class="text-right">
-											<a href="" class="text-sm gray-base-text thin-text">Ver todas</a>
+											<a href="{{ route('usuario.index') }}" class="text-sm gray-base-text thin-text">Ver todas</a>
 										</li>
 									</ul>
 								</div>
@@ -63,7 +72,7 @@
 									<span class="general-notify-quantity notify-quantity"><i class="mdi mdi-bell vcenter"></i></span>
 								</a>
 								<div id="notification-opt-notify" class="notification-opt-notify content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
-									{{-- <ul class="settings-top-notificication list-inner-dropdown">
+									{{-- <ul class="settings-top-notificication">
 										<li>
 											<div class="clearfix">
 												<a href="#" class="text-sm gray-base-text thin-text right">Ver todas</a>
@@ -73,12 +82,10 @@
 									<ul class="notifications-list list-inner-dropdown list-separator scroll-general-v">
 										{{-- Render general notifications --}}
 									</ul>
-									@include('public.noresults', ['message' => '<span class="text-md">No tiene notificaciones</span>'])
-									<ul class="settings-bottom-notificication list-inner-dropdown">
-										<li>
-											<div class="clearfix">
-												<a href="#" class="text-sm gray-base-text thin-text right">Ver todas</a>
-											</div>
+									@include('public.noresults', ['message' => '<span class="text-md">No tienes notificaciones</span>'])
+									<ul class="settings-bottom-notificication">
+										<li class="text-right">
+											<a href="{{ route('notificaciones.index') }}" class="text-sm gray-base-text thin-text">Ver todas</a>
 										</li>
 									</ul>
 								</div>
@@ -204,12 +211,21 @@
 							<span class="friendship-notify-quantity notify-quantity"><i class="mdi mdi-account-plus vcenter"></i></span>
 						</a>
 						<div id="friendship-opt-notify" class="friendship-opt-notify content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
+							<ul class="settings-top-notificication">
+								<li class="text-left">
+									<a href="{{ route('usuario.index') }}" class="text-sm gray-base-text thin-text">
+										<i class="mdi mdi-magnify mdi-21 vcenter icon-btn"></i>
+										<span>Buscar contactos</span>
+									</a>
+								</li>
+							</ul>
+							@include('public.noresults', ['message' => '<span class="text-md">No tienes solicitudes pendientes</span>'])
 							<ul class="notifications-list list-inner-dropdown list-separator scroll-general-v">
 								{{-- Render friendship notifications --}}
 							</ul>
-							<ul class="settings-bottom-notificication list-inner-dropdown">
+							<ul class="settings-bottom-notificication">
 								<li class="text-right">
-									<a href="#" class="text-sm gray-base-text thin-text">Ver todas</a>
+									<a href="{{ route('usuario.index') }}" class="text-sm gray-base-text thin-text">Ver todas</a>
 								</li>
 							</ul>
 						</div>
@@ -219,21 +235,20 @@
 							<span class="general-notify-quantity notify-quantity"><i class="mdi mdi-bell vcenter"></i></span>
 						</a>
 						<div id="notification-opt-notify" class="notification-opt-notify content-notifications notification-layer-dropdown content medium radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
-							<ul class="settings-top-notificication list-inner-dropdown">
+							{{-- <ul class="settings-top-notificication">
 								<li>
 									<div class="clearfix">
 										<a href="#" class="text-sm gray-base-text thin-text right">Ver todas</a>
 									</div>
 								</li>
-							</ul>
+							</ul> --}}
+							@include('public.noresults', ['message' => '<span class="text-md">No tienes notificaciones</span>'])
 							<ul class="notifications-list list-inner-dropdown list-separator scroll-general-v">
 								{{-- Render general notifications --}}
 							</ul>
-							<ul class="settings-bottom-notificication list-inner-dropdown">
-								<li>
-									<div class="clearfix">
-										<a href="#" class="text-sm gray-base-text thin-text right">Ver todas</a>
-									</div>
+							<ul class="settings-bottom-notificication">
+								<li class="text-right">
+									<a href="{{ route('notificaciones.index') }}" class="text-sm gray-base-text thin-text">Ver todas</a>
 								</li>
 							</ul>
 						</div>
@@ -247,7 +262,7 @@
 		@if (Auth::check())
 			<ul class="inline-list-grid menu-nav-user">
 				<li>
-					<a href="#" data-options="align:right" data-dropdown="user-opt" class="avatar">
+					<a href="#" data-options="align:bottom" data-dropdown="user-opt" class="avatar">
 						{!! HTML::image(Auth::user()->imagen_usuario) !!}
 					</a>
 					<ul id="user-opt" class="notification-layer-dropdown gutter-side small" data-dropdown-content aria-autoclose="false" aria-hidden="true">

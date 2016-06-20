@@ -165,14 +165,15 @@ app || (app = {});
         */
         loadSpinner: function ( target, xhr, opts ) {
 
-            if( ! target instanceof Backbone.Model ){
+        	// hide no results message
+            if( this.collection.length )
+                this.$noResults.css('display', 'none');
 
-	            if( target instanceof Backbone.Collection ){
-	                this.$spinnerProduct.appendTo( this.$wrapperData.parent() );
-	            }else{
-	                this.$spinnerProduct.prependTo( this.$wrapperData.parent() );
-	            }
-            	window.Misc.setSpinner( this.$spinnerProduct );
+            if( target instanceof Backbone.Collection ){
+                this.$spinnerProduct.appendTo( this.$wrapperData.parent() );
+        		window.Misc.setSpinner( this.$spinnerProduct );
+            }else{
+                this.$spinnerProduct.prependTo( this.$wrapperData.parent() );
             }
         },
 

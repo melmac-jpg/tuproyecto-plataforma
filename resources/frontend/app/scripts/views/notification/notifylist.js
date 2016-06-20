@@ -68,8 +68,10 @@ window.app || (window.app = {});
 			this.collection.getFirstPage();
 
 			// hide no results message
-            if( this.collection.length )
+            if( this.collection.length ){
                 this.$noResults.css('display', 'none');
+                this.$noResults.toggleClass('hidesoft', !(!!this.collection.length));
+            }
 		},
 
 		/*
@@ -118,8 +120,10 @@ window.app || (window.app = {});
 		*/
 		addAll: function () {
 
-			if( !this.collection.length )
+			if( !this.collection.length ){
                 this.$noResults.fadeIn('fast');
+                this.$noResults.toggleClass('hidesoft', !(!!this.collection.length));
+            }
 
 			var hasMore = this.collection['fullCollection'].length >= this.collection.state.pageSize;
 

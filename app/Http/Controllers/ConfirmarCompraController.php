@@ -174,12 +174,11 @@ class ConfirmarCompraController extends Controller
                 if($purchase->codigo_tipo_pago == TipoPago::getTypePayment('voucher')){
                     $saldo = $purchase->validateVoucher();
 
-
-                    $data = ['_conerror' => Lang::get('app.valid.purchase')];
-
+                    // $dataerror = Session::flash('_conerror', Lang::get('app.valid.purchase'));
+                     $dataerror = Session::put('_conerror', Lang::get('app.valid.purchase'));
                     // $request->session()->flash('_conerror','Hey, You have a message to read');
-                    Session::flash('confirm_error', 'prueba error'); 
-                    return Redirect::route('marketplace.compras.confirm.edit', ['confirm' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])])->with($data)->withInput();
+                    // Session::flash('confirm_error', 'prueba error'); 
+                    return Redirect::route('marketplace.compras.confirm.edit', ['confirm' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])])->with($dataerror)->withInput();
                 }
 
                 // Mail notification
