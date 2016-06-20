@@ -30,25 +30,60 @@ class Notificacion extends Model
 
     public static function getNotifications()
     {
+    	// Get user
         $user = Usuario::where('cod', Auth::user()->codigo_usuario)->first();
-
-    	$query = self::query();
-		$query->where('institution', RegistroSesion::getInstitution());
-		// $query->where('type', self::getType('general'));
-		$query->whereIn('receivedBy', [new ObjectID($user->_id)]);
-		$query->whereRaw(['deletedBy' => ['$nin' => [new ObjectID($user->_id)] ]]);
-		
-		$query->whereRaw(['deletedBy' => ['$nin' => [new ObjectID($user->_id)] ]]);
+	   	
+		// Get notifications	   	
+	   	$data = Notificacion::raw(function($collection) use ($user)
+		{
+		    return $collection->aggregate([
+   				[ '$match' => ['institution' => ['$eq' => RegistroSesion::getInstitution()]] ],
+				[ '$match' => ['receivedBy' => ['$in' => [new ObjectID($user->_id)]]] ],
+				[ '$match' => ['deletedBy' => ['$nin' => [new ObjectID($user->_id)]]] ],
+				[ '$match' => ['type' => ['$eq' => Notificacion::getType('general')]] ],
+	 			[ '$skip' => intval(Input::get('offset')) ],
+	 			[ '$limit' => intval(Input::get('limit')) ],
+			   	[
+			   		'$project' => [
+						'_id' => 1,
+						'title' => 1,
+						'content' => 1,
+						'image' => 1,
+						'url' => 1,
+						'created' => 1,
+						'read' => [
+			                '$anyElementTrue' => 
+			                [
+			                    [
+			                        '$ifNull' => 
+			                        [ 
+			                      		[
+			                                '$map' => 
+		                            		[
+			                                    'input' => '$readBy',
+			                                    'as' => 'el',
+			                                    'in' => [ '$eq' => [ '$$el', new ObjectID($user->_id)] ]
+		                             	   ]
+			                            ],
+			                        	[false]
+			                        ]
+			                    ]
+			                ]  
+						]
+					]
+				]
+		   	]);
+		});
 
 		// Get count posts
+    	$query = self::query();
+		$query->where('institution', RegistroSesion::getInstitution());
+		$query->where('type', self::getType('general'));
+		$query->whereIn('receivedBy', [new ObjectID($user->_id)]);
+		$query->whereRaw(['deletedBy' => ['$nin' => [new ObjectID($user->_id)] ]]);
 		$total_entries = $query->count();
 
-		// Get notifications
-		$query->select('title', 'content', 'url', 'image', 'created', 'readBy');
-
-		// $query->orderBy('name', 'desc');
-		$data = $query->skip(intval(Input::get('offset')))->take(intval(Input::get('limit')))->get();
-
+		// Prepare response
 		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $data;
