@@ -219,10 +219,10 @@
 									</a>
 								</li>
 							</ul>
+							@include('public.noresults', ['message' => '<span class="text-md">No tienes solicitudes pendientes</span>'])
 							<ul class="notifications-list list-inner-dropdown list-separator scroll-general-v">
 								{{-- Render friendship notifications --}}
 							</ul>
-							@include('public.noresults', ['message' => '<span class="text-md">No tienes solicitudes pendientes</span>'])
 							<ul class="settings-bottom-notificication">
 								<li class="text-right">
 									<a href="{{ route('usuario.index') }}" class="text-sm gray-base-text thin-text">Ver todas</a>
@@ -242,10 +242,10 @@
 									</div>
 								</li>
 							</ul> --}}
+							@include('public.noresults', ['message' => '<span class="text-md">No tienes notificaciones</span>'])
 							<ul class="notifications-list list-inner-dropdown list-separator scroll-general-v">
 								{{-- Render general notifications --}}
 							</ul>
-							@include('public.noresults', ['message' => '<span class="text-md">No tienes notificaciones</span>'])
 							<ul class="settings-bottom-notificication">
 								<li class="text-right">
 									<a href="{{ route('notificaciones.index') }}" class="text-sm gray-base-text thin-text">Ver todas</a>
@@ -262,7 +262,7 @@
 		@if (Auth::check())
 			<ul class="inline-list-grid menu-nav-user">
 				<li>
-					<a href="#" data-options="align:right" data-dropdown="user-opt" class="avatar">
+					<a href="#" data-options="align:bottom" data-dropdown="user-opt" class="avatar">
 						{!! HTML::image(Auth::user()->imagen_usuario) !!}
 					</a>
 					<ul id="user-opt" class="notification-layer-dropdown gutter-side small" data-dropdown-content aria-autoclose="false" aria-hidden="true">

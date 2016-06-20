@@ -30,6 +30,7 @@ var app = app || {};
 			this.controlToolNav();
 			this.initConfigForm();
 			this.chosenTrigger();
+			this.formatCurrency();
 			this.tagCloudTrigger();
 			this.datepickerTrigger();
 			this.configSlick();
@@ -52,7 +53,6 @@ var app = app || {};
 			this.spinnerTrigger();
 			this.initLightBox();
 			this.select2Trigger();
-			this.formatCurrency();
 
 			$(window).stellar();
 
