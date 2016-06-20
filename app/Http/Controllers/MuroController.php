@@ -18,7 +18,7 @@ class MuroController extends Controller {
      */
     public function __construct()
     {
-    	
+
     }
 
 	/**
@@ -28,10 +28,6 @@ class MuroController extends Controller {
 	 */
 	public function index()
 	{
-		 // this fires the event
-    	event(new App\Events\Friendship());
-    	return "event fired";
-
 		if (Request::ajax()) {
 			return Response::json(Muro::search());
 		}
@@ -60,7 +56,7 @@ class MuroController extends Controller {
 	{
 		if (Request::ajax()) {
 	        if(Auth::user()->codigo_estado != Estado::getState('active')){
-				App::abort(403);	
+				App::abort(403);
 			}
 
 			$data = Input::all();
@@ -82,7 +78,7 @@ class MuroController extends Controller {
 						list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
 						if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 							App::abort(403);
-						}	
+						}
 						if(Auth::user()->codigo_usuario !== $codigo_usuario) {
 				   			$muro->codigo_modulo = Modulo::getModule('users');
 				   			$muro->codigo_recurso_modulo = $codigo_usuario;

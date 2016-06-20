@@ -13,11 +13,11 @@
 // function return a icon name of material icon
 // @param $name icon name
 // @return String
-@function mdi($name) {
-	
-	@if function-exists('char') {
-		@return char( nth($hexes, index($names, $name)) );
-	} @else {
-		@return '';
-	}
-}
+// @function mdi($name) {
+
+// 	@if function-exists('char') {
+// 		@return char( nth($hexes, index($names, $name)) );
+// 	} @else {
+// 		@return '';
+// 	}
+// }

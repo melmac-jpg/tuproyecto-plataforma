@@ -295,6 +295,25 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		return $this->correo_electronico;
 	}
 
+	/**
+	* User data validate from nickname.
+	*/
+	public static function validateNinckname($nickname, $contador = 0)
+	{
+		$newnickname = $contador > 0 ? (strlen($nickname) >= 16) ? sprintf("%s%d",substr($nickname,0,-strlen($contador)),$contador) : sprintf("%s%d",$nickname, $contador) : $nickname;
+
+		$query = Usuario::query();
+		$query->select('usuario.*');
+		$query->whereRaw("trim(lower(nickname_usuario)) ilike trim(lower('$newnickname'))");
+		$user = $query->first();
+		
+		$contador ++;
+		if($user instanceof Usuario){
+			$newnickname = Usuario::validateNinckname($nickname, $contador);
+		}
+		return $newnickname;	
+	}
+
 	public static function store($data)
 	{
 		DB::beginTransaction();
@@ -317,7 +336,11 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			if(!RegistroSesion::getConfirmEmail()) {
 				$user->codigo_estado = Estado::getState('active');
 			}
-			$user->nickname_usuario = strtolower(substr(uniqid(), 0, 15));
+
+			$username = TuProyecto::unwantedCharacters(Input::get('nombre_usuario'));
+			// Validate unique nickname
+			$usernickname= Usuario::validateNinckname(str_slug(str_limit($username, 16), ""));
+			$user->nickname_usuario = $usernickname;
 			$user->save();
 			
 			if(Input::get('typeuser') == Usuario::typeUser('person')){
@@ -464,9 +487,10 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$data['_subject'] = Lang::get('app.confirm.mail.subject', ['user' => $user->nombre_usuario]);
 		$data['_to'] = $user->correo_electronico;
 		$data['_to_name'] = $user->nombre_usuario;
-		$data['_url_action'] = URL::route('usuario.confirmacion',['m' => $user->correo_electronico, 'i' => $userInstitution->codigo_usuario_institucion], false);
+		$data['_url_action'] = URL::route('usuario.confirmacion',['email' => $user->correo_electronico], false);
 
 		$data['body'] = Lang::get('app.confirm.mail.body');
+
 		SendEmail::notification($data);
    	}
 
@@ -514,6 +538,21 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		
    	}
 
+   	public function getName()
+   	{
+   		$name = $this->attributes['nombre_usuario'];
+   		if($this->attributes['tipo_usuario'] == $this->typeUser('person')) {
+   			$person = $this->persona;
+   			if($person->primer_apellido_persona){
+				return sprintf('%s %s', $name, $person->primer_apellido_persona);	
+   			}
+   			if($person->segundo_apellido_persona){
+				return sprintf('%s %s', $name, $person->segundo_apellido_persona);	
+   			}
+   		}
+   		return $name;
+   	}
+
    	public function getProfileUrl()
    	{
    		switch ($this->attributes['tipo_usuario']) {
@@ -527,6 +566,10 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 	/**
 	 * Defining Relations
 	*/
+	public function persona()
+    {
+        return $this->hasOne('App\Persona', 'codigo_usuario', 'codigo_usuario');
+   	}
 
 	public function entidad()
     {

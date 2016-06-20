@@ -39,7 +39,7 @@
 				@else
 
 					{{-- Default register form --}}
-					
+
 					<div class="row">
 						<div class="small-12 tablet-11 tablet-centered columns">
 							{{-- Alerts --}}
@@ -62,26 +62,34 @@
 									<div class="text-center">
 										<label class="label title text-center text-md lighter-text"> Selecciona como deseas registrarte</label>
 									</div>
-									<ul class="social-login mobile-block-grid-1 tablet-block-grid-2 list-register-social text-center">
-										<li>
-											<a href="{{ URL::route('register',['type'=>'person']) }}" class="button medium sky-blue expand btn-lowerc btn-shadow radius">
+									<ul class="tabs-sub-nav tabs-route" data-tab data-tab-init="is_hover:false">
+										<li class="tab-title">
+											<a href="{{ URL::route('register',['type'=>'person']) }}" class="" aria-controls="content-logindefault">
 												Persona
 											</a>
 										</li>
-										<li>
-											<a href="{{ URL::route('register',['type'=>'entity']) }}" class="button medium sky-blue expand btn-lowerc btn-shadow radius">
+										<li class="tab-title">
+											<a href="{{ URL::route('register',['type'=>'entity']) }}" class="" aria-controls="content-loginentity">
 												Entidad
 											</a>
 										</li>
 									</ul>
-								@endif	
-								@if($institution->registro_entidad && $type == 'entity' || !$institution->registro_persona && $institution->registro_entidad)
-									@include ('public.login.loginentity')
-								@elseif($institution->registro_persona && $type == 'person')
-									@include ('public.login.logindefault')
-								@else
-									@include ('public.login.logindefault')
 								@endif
+								<div class="tabs-content">
+									@if($institution->registro_entidad && $type == 'entity' || !$institution->registro_persona && $institution->registro_entidad)
+										<section class="content" id="content-loginentity">
+											@include ('public.login.loginentity')
+										</section>
+									@elseif($institution->registro_persona && $type == 'person')
+										<section class="content" id="content-logindefault">
+											@include ('public.login.logindefault')
+										</section>
+									@else
+										<section class="content" id="content-logindefault">
+											@include ('public.login.logindefault')
+										</section>
+									@endif
+								</div>
 							</div>
 						</div>
 					</div>

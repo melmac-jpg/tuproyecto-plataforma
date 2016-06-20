@@ -3,7 +3,7 @@
 @if(isset($article))
 	@section('title_site'){{{ trim($article->nombre_contenido) }}}@stop
 	@section('meta_type'){{ 'article' }}@stop
-	@section('meta_url'){{ URL::route('blog.categoria.articulo', ['category' => $category->url_tipo_contenido, 'article' => $article->url_contenido]) }}@stop
+	@section('meta_url'){{ URL::route('blog.categoria.articulo', ['category' => $article->url_tipo_contenido, 'article' => $article->url_contenido]) }}@stop
 	@section('meta_title'){{{ trim($article->nombre_contenido) }}}@stop
 	@section('meta_description'){{{ trim($article->resumen_contenido) }}}@stop
 	@section('meta_image'){{{ $article->imagen_contenido ? $article->imagen_contenido : Config::get('tuproyecto.image_project') }}}@stop

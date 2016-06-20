@@ -183,6 +183,14 @@ app || (app = {});
                     if( typeof window.initComponent.initConfigForm == 'function' ) {
                         window.initComponent.initConfigForm();
                     }
+
+                    // reload plugins
+                    if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
+                        window.initComponent.spinnerTrigger();
+
+                        // validate product quantity
+                        this.$('#quantity-buy').spinner('option', 'max', this.model.get('cantidad_producto') );
+                    }
                 }
             }
         }

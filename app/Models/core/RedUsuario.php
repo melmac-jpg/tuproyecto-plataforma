@@ -4,9 +4,12 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
+use App\Events\Notification;
+use App\Models\mongodb\Notificacion as MDBNotificacion;
+
 use App\Models;
 
-use TuProyecto, DB, Input, Auth, Lang, URL, SendEmail;
+use TuProyecto, DB, Input, Auth, Lang, URL, SendEmail, Log;
 
 class RedUsuario extends Model {
 	/**
@@ -25,21 +28,21 @@ class RedUsuario extends Model {
 	 *
 	 * @var string
 	 */
-	public static $raw_friendship = '(CASE 
+	public static $raw_friendship = '(CASE
 			WHEN (COALESCE(invitation.codigo_estado, 0) = 8 and COALESCE(answer.codigo_estado, 0) = 8) THEN \'friend\'
 			WHEN (COALESCE(invitation.codigo_estado, 0) = 8 and (answer.codigo_estado is null or COALESCE(answer.codigo_estado, 0) = 13)) THEN \'waiting_answer\'
 			WHEN ((COALESCE(invitation.codigo_estado, 0) = 13 or invitation.codigo_estado is null) and COALESCE(answer.codigo_estado, 0) = 8) THEN \'pending_confirm\'
-			WHEN ( (invitation.codigo_estado is null or COALESCE(invitation.codigo_estado, 0) = 13) and (answer.codigo_estado is null or COALESCE(answer.codigo_estado, 0) = 13) or (COALESCE(invitation.codigo_estado, 0) = 13 or COALESCE(answer.codigo_estado, 0) = 13) ) THEN \'invitation\' 
+			WHEN ( (invitation.codigo_estado is null or COALESCE(invitation.codigo_estado, 0) = 13) and (answer.codigo_estado is null or COALESCE(answer.codigo_estado, 0) = 13) or (COALESCE(invitation.codigo_estado, 0) = 13 or COALESCE(answer.codigo_estado, 0) = 13) ) THEN \'invitation\'
 		END)';
 
 	public static function getNetworkUsers($user)
    	{
 		$networkUsers = [];
 		$query = Usuario::query();
-		$query->select( DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"),  'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', DB::raw('COALESCE(invitation.codigo_usuario, answer.seg_codigo_usuario) as codigo_usuario'), 
+		$query->select( DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"),  'imagen_usuario', 'nickname_usuario', 'profesion_usuario', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', DB::raw('COALESCE(invitation.codigo_usuario, answer.seg_codigo_usuario) as codigo_usuario'),
 			DB::raw('COALESCE(invitation.seg_codigo_usuario, answer.codigo_usuario) as seg_codigo_usuario'),
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship'))
-		);	
+		);
 
 		// City / Country
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
@@ -66,11 +69,11 @@ class RedUsuario extends Model {
 				->where('answer.seg_codigo_usuario', '=', $user)
 				->where('answer.codigo_institucion', '=', RegistroSesion::getInstitution());
         });
-        
+
 		$query->where('usuario.codigo_usuario', '!=', $user);
 
 		$friendship = Input::has('friendship') ? Input::get('friendship') : 'friend';
-		if ($friendship) {	
+		if ($friendship) {
 			switch ($friendship) {
 
 		        case 'friend':
@@ -82,9 +85,9 @@ class RedUsuario extends Model {
                			$query->whereRaw(sprintf('%s = \'pending_confirm\'', RedUsuario::$raw_friendship ))
 			        		->orwhereRaw(sprintf('%s = \'waiting_answer\'', RedUsuario::$raw_friendship ));
           			 });
-			    break;    
+			    break;
 			}
-		}	
+		}
 
 		// Filters
 		if(Input::has('city')) {
@@ -95,14 +98,14 @@ class RedUsuario extends Model {
  			$query->whereRaw("trim(usuario_institucion.rol_usuario_institucion) != ''");
 			$query->whereNotNull('usuario_institucion.rol_usuario_institucion');
 			$query->whereRaw("rol_to_array(usuario_institucion.rol_usuario_institucion)::integer[] @> ARRAY['".Input::get('rol')."']::integer[] = true");
-	    } 
+	    }
 
 	    if(Input::has('username')) {
 			$query->whereRaw("nombre_usuario ilike '%".Input::get('username')."%'");
  		}
 
 
-		// Get count posts 
+		// Get count posts
 		$total_entries = $query->count();
 
 		// Orders
@@ -168,7 +171,7 @@ class RedUsuario extends Model {
 	    $data['_subject'] = Lang::get('user.mail.network.user.subject', ['user' => Auth::user()->nombre_usuario]);
 	    $data['_template'] = 'emails.user.confirmusernetwork';
 	    $data['confirm'] = Lang::get('user.mail.network.user.confirm');
-	    
+
 	    $data['_url_user_action'] = URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario], false);
 	    $data['_name_user_action'] = Auth::user()->nombre_usuario;
 	    $data['_image_user_action'] = Auth::user()->imagen_usuario;
@@ -182,6 +185,13 @@ class RedUsuario extends Model {
 
 	   	SendEmail::notification($data);
 
+	   	// Broadcasting event
+		event(new Notification([
+			'title' => trans('user.notification.title'),
+			'content' => trans('user.notification.content', ['user' => Auth::user()->getName()]),
+			'receivedBy' => $user->codigo_usuario,
+			'type' => MDBNotificacion::getType('friendship')
+		]));
    	}
 
    	public static function confirmFriendship($seg_usuario, $codigo_usuario)
@@ -190,7 +200,7 @@ class RedUsuario extends Model {
         if(!$seg_user instanceof Usuario) {
 			App::abort(403);
 		}
-		
+
 		$user = Usuario::find($codigo_usuario);
         if(!$user instanceof Usuario) {
 			App::abort(403);
@@ -202,7 +212,7 @@ class RedUsuario extends Model {
 			$answer_user = RedUsuario::where('codigo_usuario', $user->codigo_usuario)->where('seg_codigo_usuario', $seg_user->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->first();
 			if($answer_user instanceof RedUsuario) {
 				DB::statement("UPDATE core.red_usuario SET codigo_estado = ".Estado::getState('active')."
-					WHERE 	( (codigo_usuario = {$user->codigo_usuario} AND seg_codigo_usuario = {$seg_user->codigo_usuario}) OR 
+					WHERE 	( (codigo_usuario = {$user->codigo_usuario} AND seg_codigo_usuario = {$seg_user->codigo_usuario}) OR
 							(codigo_usuario = {$seg_user->codigo_usuario} AND seg_codigo_usuario = {$user->codigo_usuario}) )
 					AND codigo_institucion = ".RegistroSesion::getInstitution());
 			}else{
@@ -225,7 +235,7 @@ class RedUsuario extends Model {
    	public static function cancelFriendship($user){
    		// Set removed network
 		DB::statement("UPDATE core.red_usuario SET codigo_estado = ".Estado::getState('removed')."
-			WHERE ( (codigo_usuario = ".Auth::user()->codigo_usuario." AND seg_codigo_usuario = {$user->codigo_usuario}) OR 
+			WHERE ( (codigo_usuario = ".Auth::user()->codigo_usuario." AND seg_codigo_usuario = {$user->codigo_usuario}) OR
 				  (codigo_usuario = {$user->codigo_usuario} AND seg_codigo_usuario = ".Auth::user()->codigo_usuario.") )
 			AND codigo_institucion = ".RegistroSesion::getInstitution());
    	}

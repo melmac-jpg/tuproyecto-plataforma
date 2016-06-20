@@ -33,7 +33,6 @@ class AppServiceProvider extends ServiceProvider
                         'callback_uri' => route('auth.twitter', ['typeuser' =>  $app['request']->typeuser])
                     ])
                 );
-
             }
         );
 

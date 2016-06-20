@@ -42,8 +42,11 @@ class Menu extends Model {
 
         return Cache::rememberForever($cache, function() use($type) {
             $query = MenuInstitucion::query();
-            $query->select('menu_institucion.codigo_menu_institucion', 'nombre_item_menu', 'tipo_menu_institucion', 'ruta_menu_institucion', 'seccion_menu_institucion', 'tipo_enlace_menu_institucion' ,'par_codigo_menu_institucion as menu_padre');
+            $query->select('menu_institucion.codigo_menu_institucion', 'tipo_menu_institucion', 'tipo_enlace_menu_institucion', 'par_codigo_menu_institucion as menu_padre', 'icono_menu_item', DB::raw('COALESCE(nombre_menu_institucion, nombre_menu_item) as nombre_item_menu'), DB::raw('COALESCE(ruta_menu_institucion, url_menu_item) as ruta_menu_institucion'), DB::raw('COALESCE(descripcion_menu_institucion, descripcion_menu_item) as descripcion_menu_item'));
+
+            $query->join('param.item_menu', 'menu_institucion.codigo_item_menu', '=', 'item_menu.codigo_item_menu');
             $query->join('param.menu', 'menu_institucion.codigo_menu', '=', 'menu.codigo_menu');
+
             $query->leftJoin('param.submenu_institucion', 'menu_institucion.codigo_menu_institucion', '=', 'submenu_institucion.codigo_menu_institucion');
 
     		$query->where('menu_institucion.codigo_estado', Estado::getState('active'));

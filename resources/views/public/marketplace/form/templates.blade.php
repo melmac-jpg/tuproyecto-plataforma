@@ -12,7 +12,16 @@
 				<textarea name="resumen_producto" rows="3" class="edit-field-text" required data-abide-validator="maxLength" data-maxlen="235" ><%- resumen_producto %></textarea>
 			</div>
 		</div>
-
+		<% if(!_.isUndefined(entidad_usuario) && !_.isNull(entidad_usuario)){ %>
+			<div class="row">
+				<select name="entidad_usuario" class="chosen-select-deselect" data-placeholder="Seleccione una empresa">
+					<option value=""></option>
+					@foreach( App\Entidad::getEntitysList() as $entity)
+						<option value="{{ $entity->key }}" <%- entidad_usuario == '{{ $entity->key }}' ? 'selected': ''%> >{{ $entity->value }}</option>
+					@endforeach
+				</select>
+			</div>	
+		<% } %>	
 		<div class="row">
 			<div class="columns tablet-3 tablet-offset-9">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
@@ -26,10 +35,10 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-infoclassification-product') ) !!}
 		<div class="row">		
 			<div class="columns small-12">
-				<select name="codigo_categoria_producto" class="chosen-select-deselect" required data-placeholder="Seleccione una categoria">
+				<select name="codigo_categoria_prod_insti" class="chosen-select-deselect" required data-placeholder="Seleccione una categoria">
 					<option value=""></option>
 					@foreach( App\CategoriaProducto::getCategories() as $key => $value)
-						<option value="{{ $key }}" <%- codigo_categoria_producto == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+						<option value="{{ $key }}" <%- codigo_categoria_prod_insti == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 					@endforeach
 				</select>
 			</div>
@@ -46,12 +55,19 @@
 		</div>
 		<div class="row">
 			<div class="columns small-12">
-				<input type="text" name="precio_producto" value="<%- precio_producto %>" placeholder="Precio del producto" pattern="number" required>
+				<input type="text" name="precio_producto" value="<%- precio_producto %>" placeholder="Precio del producto" pattern="number_positive" class="spinner-currency" required>
 			</div>
 		</div>
 		<div class="row">
 			<div class="columns small-12">
-				<input type="text" name="cantidad_producto" value="<%- cantidad_producto %>" placeholder="Cantidad del producto" pattern="number" required>
+				<input type="text" name="cantidad_producto" id="quantity-buy" value="<%- cantidad_producto %>" class="spinner-quantity no-change" required pattern="greater_than_zero" />
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="columns small-12">
+				<input type="checkbox" name="domicilio_producto" id="domicilio_producto" placeholder="envío domicilio" <%- domicilio_producto == true ? 'checked' : '' %> >
+				<span>Envío Domicilio</span>
 			</div>
 		</div>
 

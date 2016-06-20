@@ -39,7 +39,9 @@ app || (app = {});
             'nombre_producto': '',
             'resumen_producto': '',
             'evaluation_purchase': false,
-            'url_profile': ''
+            'url_profile': '',
+            'nombre_entidad': '',
+            'imagen_entidad': ''
         }
     });
 

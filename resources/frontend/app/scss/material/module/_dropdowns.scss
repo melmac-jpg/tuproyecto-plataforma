@@ -77,59 +77,150 @@
 	);
 
 	&.drop-#{$opposite-direction} {
-		top: 48px !important;
-		// @include dropdown-container(list, #{$default-float});
+		@include dropdown-container(list, #{$default-float});
 	}
 
 	&.drop-#{$default-float} {
-		top: 48px !important;
-		// @include dropdown-container(list, #{$opposite-direction});
+		@include dropdown-container(list, #{$opposite-direction});
 	}
 
-	// &.drop-top {
-	// 	@include dropdown-container(list, top);
-	// }
+	&.drop-top {
+		@include dropdown-container(list, top);
+	}
 
-	right: 0px !important;
-	margin: {
-		top: rem-calc(8);
-	};
-	background-color: $white;
-	@include box-shadow(0px 0px 1px $base);
+	&.drop-bottom {
+		@include dropdown-container(list, bottom);
+
+		&:before {
+			left: auto;
+			right: $topbar-link-padding + 1px;
+		}
+		&:after {
+			left: auto;
+			right: $topbar-link-padding;
+		}
+	}
 
 	&.open {
 		left: auto !important;
 	}
 
+  &.radius {
+  	@include radius($f-dropdown-radius);
+  }
+
+  &.round {
+  	@include radius($global-rounded);
+  }
+
+	width: auto !important;
+	max-height: rem-calc(520) !important;
+	right: 0px !important;
+	padding: {
+  	top: $f-dropdown-content-padding / 2 !important;
+  	bottom: $f-dropdown-content-padding / 2 !important;
+  };
+	background-color: $white;
+	@include box-shadow(1px 1px 10px rgba($black, .4));
+
 	> li:not(.has-form) {
 		@include dropdown-style;
 		float: none;
+		white-space: nowrap;
 
 		&:hover, &:focus {
-			background-color: $smoke;
+			color: $sky-blue;
 
-			a:hover:not(.button),
-			a:focus:not(.button) {
-				background-color: $smoke;
-				color: $black;
+			a:hover:not(.button), a:focus:not(.button) {
+				color: $sky-blue;
+				background: transparent;
 				border-bottom: none !important;
+
+				ul {
+					&, li {
+						font: inherit;
+						color: inherit;
+						background: inherit;
+					}
+				}
 			}
 		}
 
-		a, a:not(.button) {
-			color: $steel;
-			padding: rem-calc(15 20);
+		.title-category-opts {
+			display: block;
+			padding: rem-calc(15 $topbar-link-padding 0);
+		}
+
+		> a, > a:not(.button) {
+			color: $monsoon;
+			padding: rem-calc(15 $topbar-link-padding);
 			text-transform: none;
 			line-height: normal;
 			height: auto !important;
 			font: {
 				size: rem-calc(14);
 			}
+			white-space: nowrap;
+			background: transparent;
 
-			> i {
+			i {
 				margin: {
 					left: rem-calc(5);
 				}
+			}
+
+			ul {
+				&, li {
+					font: inherit;
+					color: inherit;
+					background: inherit;
+				}
+			}
+		}
+	}
+
+	&.gutter-side {
+
+		> li {
+			padding: rem-calc(0 $topbar-link-padding) !important;
+
+			&:hover, :focus {
+				cursor: default;
+			}
+
+			> a {
+				padding: {
+					left: 0 !important;
+					right: 0 !important;
+				}
+			}
+
+			.title-category-opts {
+				padding: {
+					left: 0 !important;
+					right: 0 !important;
+				}
+			}
+		}
+	}
+
+	.list-inner-dropdown {
+		li:not(.has-form) {
+			&:hover, &:focus {
+				color: initial;
+
+				a:hover:not(.button), a:focus:not(.button) {
+					color: initial;
+					background: transparent;
+					border-bottom: none !important;
+				}
+			}
+
+			a:not(.button) {
+				line-height: initial !important;
+				padding: 0px !important;
+				height: auto !important;
+				text-transform: none !important;
 			}
 		}
 	}
@@ -156,7 +247,7 @@
 		top: auto !important;
 		min-width: 100%;
 		margin: {
-			top: rem-calc(1);
+			top: 0 !important;
 		}
 
 		> li {

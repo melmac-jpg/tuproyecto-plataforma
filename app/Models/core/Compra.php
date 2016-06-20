@@ -67,7 +67,7 @@ class Compra extends Model
    	{
    		$buys = [];
 		$query = Compra::query();
-		$query->select('usuario.codigo_usuario','compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','imagen_usuario', 'nickname_usuario',DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"),'telefono_usuario','movil_usuario','correo_electronico','nombre_ciudad','nombre_pais','url_producto', 'imagen_producto','nombre_producto','valor_total_puntos','nombre_tipo_pago','nombre_tipo_envio','compra.unidad_producto','resumen_producto', DB::raw('(CASE WHEN codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase'),  
+		$query->select('usuario.codigo_usuario','compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','usuario.imagen_usuario', 'usuario.nickname_usuario',DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"),'usuario.telefono_usuario','usuario.movil_usuario','usuario.correo_electronico','nombre_ciudad','nombre_pais','url_producto', 'imagen_producto','nombre_producto','valor_total_puntos','nombre_tipo_pago','nombre_tipo_envio','compra.unidad_producto','resumen_producto', DB::raw('(CASE WHEN codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase'),  'entity.nombre_usuario as nombre_entidad', 'entidad.url_entidad', 'entity.imagen_usuario as imagen_entidad','clase_emprendimiento.nombre_clase_emprendimiento',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')));
 
 		$query->join('core.estado', 'compra.codigo_estado', '=', 'estado.codigo_estado');
@@ -106,6 +106,11 @@ class Compra extends Model
 					// 
 			break;			
 		}
+
+		$query->leftJoin('core.producto_entidad', 'producto.codigo_producto', '=', 'producto_entidad.codigo_producto');
+		$query->leftJoin('core.entidad', 'producto_entidad.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->leftJoin('seguridad.usuario as entity', 'entidad.codigo_usuario', '=', 'entity.codigo_usuario');
+		$query->leftJoin('core.clase_emprendimiento', 'entidad.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
 
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
@@ -150,6 +155,49 @@ class Compra extends Model
 		return $query->first();
 	}
 
+
+	/**
+	* User data validate from detalle voucher.
+	*/
+	public function validateVoucher($balanceInitial = 0)
+	{
+		$query = DetalleVoucher::query();
+		$query->select('codigo_detalle_voucher','saldo_detalle_voucher');
+		$query->where('detalle_voucher.codigo_usuario', '=', Auth::user()->codigo_usuario);
+		$query->where('detalle_voucher.saldo_detalle_voucher', '>', 0);
+		$query->orderBy('detalle_voucher.codigo_detalle_voucher', 'asc');
+		$balanceuser = $query->first();
+
+		if($balanceuser instanceof DetalleVoucher) {
+			if($balanceInitial < $this->attributes['valor_total_compra']){
+	       		$balanceInitial += $balanceuser->saldo_detalle_voucher;
+				if($balanceInitial < $this->attributes['valor_total_compra']){
+					$balance = 0;
+				}else{
+					$balance = $balanceInitial - $this->attributes['valor_total_compra'];
+				}
+
+				$balanceconsumption = $balanceuser->saldo_detalle_voucher - $balance ;
+	    		
+	    		// Set balance 
+	            DetalleVoucher::where('codigo_detalle_voucher', '=', $balanceuser->codigo_detalle_voucher)
+	            ->update(['saldo_detalle_voucher' => $balance]);
+	            
+	            $consumptionVoucher = new ConsumoVoucher();
+	        	$consumptionVoucher->codigo_compra = $this->attributes['codigo_compra'];
+	            $consumptionVoucher->codigo_estado = Estado::getState('active');
+	            $consumptionVoucher->codigo_detalle_voucher = $balanceuser->codigo_detalle_voucher;
+	            $consumptionVoucher->valor_consumo_voucher = $balanceconsumption;
+	            $consumptionVoucher->fecha_consumo_voucher = date('Y-m-d H:m:s');
+	            $consumptionVoucher->save();
+
+	        	$balanceInitial = Compra::validateVoucher($balanceInitial);
+	        }
+        }
+
+        return $balanceInitial;
+    }
+
    	/**
 	* Build  Buys User.
 	*/
@@ -184,6 +232,10 @@ class Compra extends Model
 		$object->imagen_producto = $purchase->imagen_producto;
 		$object->evaluation_purchase = $purchase->evaluation_purchase;
 		$object->url_profile = $purchase->purchaser->getProfileUrl();
+		$object->nombre_entidad = $purchase->nombre_entidad;
+		$object->url_entidad = $purchase->url_entidad;
+		$object->imagen_entidad = $purchase->imagen_entidad;
+		$object->nombre_clase_emprendimiento = $purchase->nombre_clase_emprendimiento;
 
 		return $object;
    	}

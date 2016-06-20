@@ -27,7 +27,7 @@ app || (app = {});
             'privacidad_producto': '',
             'nombre_privacidad_producto': '',
             'nombre_categoria_producto': '',
-            'codigo_categoria_producto': 0,
+            'codigo_categoria_prod_insti': 0,
             'valor_iva_producto': 0,
             'nickname_usuario': '',
             'imagen_usuario': '',
@@ -47,7 +47,10 @@ app || (app = {});
             'srcparams': '',
             'contador_like': 0,
             'nombre_pais': '',
-            'url_profile': ''
+            'url_profile': '',
+            'entidad_usuario': 0,
+            'url_entidad': '',
+            'nombre_entidad': ''
         },
 
         /**
