@@ -71,5 +71,6 @@ return [
 
     'terms' => 'Términos',
     'terms.title' => 'Términos de Uso y Políticas de Privacidad',
-    'terms.description' => 'Estos Términos y Condiciones han sido diseñados para facilitar al usuario la comprensión de la forma debida en que puede hacer uso del Portal.'
+    'terms.description' => 'Estos Términos y Condiciones han sido diseñados para facilitar al usuario la comprensión de la forma debida en que puede hacer uso del Portal.',
+    'valid.purchase' => 'no te alcanza.'
 ];

@@ -4,8 +4,6 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use App\Models;
-
 use TuProyecto;
 
 use Validator, URL, Lang, SendEmail, DB;
@@ -100,23 +98,25 @@ class ComentarioContenido extends Model {
 
 		$article = Contenido::find($data['codigo_contenido']);
 		if(!$article instanceof Contenido) {
-			throw new Exception("Article not found");
+			abort(404);
 		}
-		$category = TipoContenido::find($article->codigo_tipo_contenido);
-		if(!$category instanceof TipoContenido) {
-            App::abort(404);
+
+		$category = Contenido::getArticle($article->url_contenido);
+		if(!$category instanceof Contenido) {
+            abort(404);
 		}
 
 		$commentarticle = ComentarioContenido::where('codigo_contenido', $article->codigo_contenido)->where('codigo_comentario', $data['codigo_comentario'])->first();
 
 		if(!$commentarticle instanceof ComentarioContenido) {
-			throw new Exception("ComentarioContenido not found");
+			abort(404);
 		}
 
 		$comment = Comentario::find($commentarticle->codigo_comentario);
 		if(!$comment instanceof Comentario) {
-			throw new Exception("Comentario not found");
+			abort(404);
 		}
+
 		// Mail notification
 		$data = array();
 		$data['_template'] = 'emails.blog.notification';

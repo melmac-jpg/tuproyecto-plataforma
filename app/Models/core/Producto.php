@@ -315,11 +315,6 @@ class Producto extends BaseModel {
 	 * Defining Relations
 	*/
 
-	// public function categoria()
- //    {
- //        return $this->hasOne('CategoriaProducto','codigo_categoria_producto','codigo_categoria_producto');
- //    }
-
     public function productoInstitucion()
     {
         return $this->hasOne('App\ProductoInstitucion','codigo_producto','codigo_producto');
