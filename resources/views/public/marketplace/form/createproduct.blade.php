@@ -26,19 +26,19 @@
 				<label for="puntos_producto" class="title-product-purchase sky-blue-text">
 					Puntos
 				</label>
-				<input type="text" name="puntos_producto" value="" placeholder="Puntos del producto" pattern="number_positive" class="spinner-quantity">
+				<input type="text" name="puntos_producto" value="" placeholder="Puntos del producto" class="spinner-quantity">
 			</div>
 			<div class="tablet-2 columns">
 				<label for="precio_producto" class="title-product-purchase sky-blue-text">
 					Precio
 				</label>
-				<input type="text" name="precio_producto" value="" placeholder="Precio del producto" pattern="number_positive" class="spinner-currency">
+				<input type="text" name="precio_producto" value="" placeholder="Precio del producto" class="spinner-currency">
 			</div>
 			<div class="tablet-2 columns">
 				<label for="cantidad_producto" class="title-product-purchase sky-blue-text">
 					Unidades
 				</label>
-				<input type="text" name="cantidad_producto" value="" placeholder="Unidades del producto" pattern="number_positive" class="spinner-quantity no-change">
+				<input type="text" name="cantidad_producto" value="" placeholder="Unidades del producto" class="spinner-quantity">
 			</div>
 			<div class="tablet-2 columns">
 				<label for="codigo_categoria_prod_insti" class="title-product-purchase sky-blue-text">
@@ -70,7 +70,7 @@
 				</label>
 				<div class="small-12 tablet-4 tablet-centered columns">
 					{!! Form::checkbox('domicilio_producto', 'true', false, ['id' => 'domicilio_producto']) !!}
-				</div>	
+				</div>
 			</div>
 		</div>
 

@@ -612,7 +612,6 @@ module.exports = function(grunt) {
 					// move cldr data JSON for
 					{expand: true, cwd: './app/libs/cldr-data/', src: [
 						'main/es-CO/**',
-						'main/es-MX/**',
 						'segments/es/**',
 						'supplemental/likelySubtags.json',
 						'supplemental/currencyData.json',

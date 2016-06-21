@@ -101,7 +101,7 @@ app || (app = {});
         * Fires before of run render function
         */
         beforeRender: function() {
-  
+
         },
 
         /**
@@ -132,7 +132,7 @@ app || (app = {});
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
 
-            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
+            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'sspinner') )
                 window.initComponent.spinnerTrigger();
 
             if( typeof(window.initComponent.initLightBox) == 'function' && _.has($.fn, 'imageLightbox') )
