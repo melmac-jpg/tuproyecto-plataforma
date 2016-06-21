@@ -40,7 +40,7 @@ class Notificacion extends Model
    				[ '$match' => ['institution' => ['$eq' => RegistroSesion::getInstitution()]] ],
 				[ '$match' => ['receivedBy' => ['$in' => [new ObjectID($user->_id)]]] ],
 				[ '$match' => ['deletedBy' => ['$nin' => [new ObjectID($user->_id)]]] ],
-				[ '$match' => ['type' => ['$eq' => Notificacion::getType('general')]] ],
+				// [ '$match' => ['type' => ['$eq' => Notificacion::getType('general')]] ],
 	 			[ '$skip' => intval(Input::get('offset')) ],
 	 			[ '$limit' => intval(Input::get('limit')) ],
 			   	[
@@ -51,7 +51,7 @@ class Notificacion extends Model
 						'image' => 1,
 						'url' => 1,
 						'created' => 1,
-						'read' => [
+						'readBy' => [
 			                '$anyElementTrue' => 
 			                [
 			                    [
@@ -78,9 +78,9 @@ class Notificacion extends Model
 		// Get count posts
     	$query = self::query();
 		$query->where('institution', RegistroSesion::getInstitution());
-		$query->where('type', self::getType('general'));
 		$query->whereIn('receivedBy', [new ObjectID($user->_id)]);
 		$query->whereRaw(['deletedBy' => ['$nin' => [new ObjectID($user->_id)] ]]);
+		// $query->where('type', self::getType('general'));
 		$total_entries = $query->count();
 
 		// Prepare response

@@ -103,9 +103,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/cldrjs/dist/cldr.js',
 						 	'./app/libs/cldrjs/dist/cldr/event.js',
 						 	'./app/libs/cldrjs/dist/cldr/supplemental.js',
-						 	'./app/libs/cldrjs/dist/cldr/unresolved.js',
 						 	'./app/libs/globalize/dist/globalize.js',
-						 	'./app/libs/globalize/dist/globalize/message.js',
 						 	'./app/libs/globalize/dist/globalize/number.js',
 						 	'./app/libs/globalize/dist/globalize/plural.js',
 						 	'./app/libs/globalize/dist/globalize/currency.js',
@@ -607,6 +605,21 @@ module.exports = function(grunt) {
 				files: [
 					// move template directories to public/js
 					// {expand: true, cwd: './app/scripts/', src: ['templates/**.js'], dest: '../../public/js/'}
+				]
+			},
+			cldr: {
+				files: [
+					// move cldr data JSON for
+					{expand: true, cwd: './app/libs/cldr-data/', src: [
+						'main/es-CO/**',
+						'segments/es/**',
+						'supplemental/likelySubtags.json',
+						'supplemental/currencyData.json',
+						'supplemental/numberingSystems.json',
+						'supplemental/plurals.json',
+						'supplemental/ordinals.json'
+					],
+					dest: '../../public/cldr/'}
 				]
 			}
 		},
