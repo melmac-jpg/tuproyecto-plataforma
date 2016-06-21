@@ -1011,10 +1011,20 @@ var app = app || {};
 			$('[data-tab].tabs-route').on('toggled', function(event, tab) {
 
 				var $elTab = $(event.currentTarget),
-					refTab = $elTab.find('dd.active a, .tab-title.active a').attr('aria-controls');
+					$linkActive = $elTab.find('dd.active a, .tab-title.active a'),
+					refTab = $linkActive.attr('aria-controls');
 
-				$('#'+refTab).addClass('active')
-							 .siblings('.content').removeClass('active');
+				// if is url to go that
+				if( window.Misc.isUrl($linkActive.attr('href')) ) {
+
+					window.Misc.redirect($linkActive.attr('href'));
+
+				}else {
+
+					$('#'+refTab).addClass('active')
+								 .siblings('.content').removeClass('active');
+				}
+
 			});
 
 			$(document).on('click', '.tabs-content .content > .close', function (event) {
