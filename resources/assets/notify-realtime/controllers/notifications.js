@@ -77,35 +77,41 @@ function getNotsNCount(user, settings, done) {
 	// Query notifications
 	var notificationsUser = {},
 		notifyCount = 0,
-		notifyQuery = Notification.find({
-			$or: [{"receivedBy": user}, {isGlobal:true}],
-			deletedBy: { $nin: [user] }
-		}, 'title content image deliveredBy isGlobal created readBy institution url type').where(settings.where);
+		notifyQuery = Notification.aggregate(
+			{ $match: { $or: [{"receivedBy": user}, {isGlobal:true}], deletedBy: { $nin: [user] } } }
+		).append([{ $match: settings.where} ]).exec(function (err, nots) {
+			console.log( err );
+		});
+
+		// notifyQuery = Notification.find({
+		// 	$or: [{"receivedBy": user}, {isGlobal:true}],
+		// 	deletedBy: { $nin: [user] }
+		// }, 'title content image deliveredBy isGlobal created readBy institution url type').where(settings.where);
 
 	// Get notifications quantity
-	_.clone(notifyQuery).count(function (err, count) {
+	// _.clone(notifyQuery).count(function (err, count) {
 
-		if(!err) notifyCount = count;
+	// 	if(!err) notifyCount = count;
 
-		// Get notifications
-		notifyQuery.sort( {created:-1} ).limit(settings.limit)
-			.populate('receivedBy deliveredBy', settings.fields)
-			.populate({
-				path: 'readBy',
-				match: { '_id': user._id },
-				select: 'cod _id',
-				options: { limit: 1 }
-			})
-			.exec(function (err, nots) {
-				if(err) return done(notificationsUser, notifyCount, err);
+	// 	// Get notifications
+	// 	notifyQuery.sort( {created:-1} ).limit(settings.limit)
+	// 		.populate('receivedBy deliveredBy', settings.fields)
+	// 		.populate({
+	// 			path: 'readBy',
+	// 			match: { '_id': user._id },
+	// 			select: 'cod _id',
+	// 			options: { limit: 1 }
+	// 		})
+	// 		.exec(function (err, nots) {
+	// 			if(err) return done(notificationsUser, notifyCount, err);
 
-				notificationsUser = nots;
+	// 			notificationsUser = nots;
 
-			}).then(function (nots) {
+	// 		}).then(function (nots) {
 
-				done(notificationsUser, notifyCount);
-			});
-	});
+	// 			done(notificationsUser, notifyCount);
+	// 		});
+	// });
 
 	return ( notifyQuery.then(function () {
 		return [notificationsUser, notifyCount];
