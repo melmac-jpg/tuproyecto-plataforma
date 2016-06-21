@@ -76,18 +76,33 @@ exports.getNotsNCountOfUser = function (user, options, done) {
 function getNotsNCount(user, settings, done) {
 	// Query notifications
 	var notificationsUser = {},
-		notifyCount = 0,
-		notifyQuery = Notification.aggregate(
-			{ $match: { $or: [{"receivedBy": user}, {isGlobal:true}], deletedBy: { $nin: [user] } } }
-		).append([{ $match: settings.where} ]).exec(function (err, nots) {
-			console.log( err );
-		});
-
+		notifyCount = 0;
 		// notifyQuery = Notification.find({
 		// 	$or: [{"receivedBy": user}, {isGlobal:true}],
 		// 	deletedBy: { $nin: [user] }
 		// }, 'title content image deliveredBy isGlobal created readBy institution url type').where(settings.where);
+	
+	// var x = Notification.aggregate({ $project: { _id: 1, title: 1 } }).exec();
 
+	// db.notifications.aggregate([ {$project: { _id: 1, title: 1, content: 1, image: 1, url: 1, created: 1, read: { $anyElementTrue: [ {'$ifNull': [{ "$map": { "input": "$readBy", "as": "el", "in": { "$eq": [ "$$el", ObjectId("57473094a0b8440e4f0353ae")] }} }, [false]]} ] } } } ]).pretty()
+
+    	Notification.aggregate([ 
+			{ $match: { $or: [{"receivedBy": new mongoose.Types.ObjectId(user.id)}, {isGlobal:true}], deletedBy: { $nin: [new mongoose.Types.ObjectId(user.id)] } } },
+	   		{ 
+	   			$project: { _id: 1, title: 1, content: 1, image: 1, url: 1, created: 1, read: { 
+		   			$anyElementTrue: [ {$ifNull: [{ $map: { "input": "$readBy", "as": "el", "in": { $eq: [ "$$el", new mongoose.Types.ObjectId(user.id)] }} }, [false]]} ]	 
+		   			}	 
+	   			}  
+	   		}	 
+	    ], function (err, nots) {
+	        if (err) {
+	            console.log(err);
+	            return;
+	        } 
+	        console.log(nots);
+	    }); 
+
+		return [notificationsUser, notifyCount];
 	// Get notifications quantity
 	// _.clone(notifyQuery).count(function (err, count) {
 
@@ -113,7 +128,7 @@ function getNotsNCount(user, settings, done) {
 	// 		});
 	// });
 
-	return ( notifyQuery.then(function () {
-		return [notificationsUser, notifyCount];
-	}) );
+	// return ( notifyQuery.then(function () {
+	// 	return [notificationsUser, notifyCount];
+	// }) );
 }

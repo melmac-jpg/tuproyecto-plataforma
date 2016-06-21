@@ -51,7 +51,7 @@ class Notificacion extends Model
 						'image' => 1,
 						'url' => 1,
 						'created' => 1,
-						'readBy' => [
+						'read' => [
 			                '$anyElementTrue' => 
 			                [
 			                    [
