@@ -1,12 +1,3 @@
-{{--*/ var_dump(Session::all()); /*--}}
-{{-- Alerts --}}
-{{-- @if(Session::has('_conerror')) --}}
-	<div data-alert class="alert-box-tp alert" style="display:block">
-		<i class="icon-alert"></i>
-		<span>{!! Session::get('_conerror') !!}</span>
-		<a href="#" class="close">&times;</a>
-	</div>
-{{--  @endif --}}
 <div class="row">
 	<div class="small-10 small-centered columns">
 		<div class="wrap-icon-confirm-purchase text-center">
