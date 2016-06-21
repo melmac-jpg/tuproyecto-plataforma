@@ -130,14 +130,14 @@ app || (app = {});
             }
 
             // reload plugins
-            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
+            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'sspinner') ){
                 window.initComponent.spinnerTrigger();
 
                 // validate product quantity
-                this.$('#quantity-buy').spinner('option', 'max', this.model.get('cantidad_producto') );
+                this.$('#quantity-buy').sspinner('option', 'max', this.model.get('cantidad_producto') );
 
-                // if( parseInt(this.model.get('cantidad_producto')) <= 0 )
-                //     this.$('#quantity-buy').spinner('option', 'disabled', true );
+                if( parseInt(this.model.get('cantidad_producto')) <= 0 )
+                    this.$('#quantity-buy').spinner('option', 'disabled', true );
             }
 
             if( typeof(window.initComponent.configSlick) == 'function' && _.has($.fn, 'slick') )

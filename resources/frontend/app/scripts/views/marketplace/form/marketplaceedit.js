@@ -185,11 +185,8 @@ app || (app = {});
                     }
 
                     // reload plugins
-                    if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
+                    if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'sspinner') ){
                         window.initComponent.spinnerTrigger();
-
-                        // validate product quantity
-                        this.$('#quantity-buy').spinner('option', 'max', this.model.get('cantidad_producto') );
                     }
                 }
             }

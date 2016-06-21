@@ -166,6 +166,8 @@ app || (app = {});
             data.descripcion_producto = data.descripcion_producto.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
             data.descripcion_producto = window.Misc.urlWrapLink( data.descripcion_producto );
 
+            data.precio_producto = Globalize.numberFormatter({ minimumFractionDigits: 0, maximumFractionDigits: 10 })( Globalize.numberParser()(data.precio_producto) );
+
             this.model.save( data, {patch:true, wait:true} );
         },
 

@@ -505,7 +505,7 @@
 					<span class="dark-text"><%- domicilio_producto ? 'Si':'No' %></span>
 				</li>
 				<li>
-					<span class="dark-text bold-text text-xlg"><%- precio_producto > 0 ? Globalize.formatCurrency(precio_producto, 'USD') : ''%>
+					<span class="dark-text bold-text text-xlg"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%>
 					<div id="dateee"></div>
 					</span>
 					<span class="dark-text bold-text text-xlg"><%- puntos_producto > 0 ? 'Pts'+puntos_producto : ''%></span>
