@@ -128,7 +128,7 @@ $alert-color: #f9cd74;//#f04124;
 // $body-bg: $white;
 $body-font-color: $steel;
 $body-font-family: $font-family-sanfrancisco;//$font-family-sans-serif;
-// $body-font-weight: $font-weight-normal;
+$body-font-weight: 300;//$font-weight-normal;
 // $body-font-style: normal;
 
 // We use this to control font-smoothing
@@ -242,7 +242,7 @@ $h6-font-size: 1rem;
 
 // We use these to style paragraphs
 $paragraph-font-family: $body-font-family;
-// $paragraph-font-weight: $font-weight-normal;
+$paragraph-font-weight: 300; //$font-weight-normal;
 // $paragraph-font-size: 1rem;
 $paragraph-line-height: 1.5;
 // $paragraph-margin-bottom: rem-calc(20);

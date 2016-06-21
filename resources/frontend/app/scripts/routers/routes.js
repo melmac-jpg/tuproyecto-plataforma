@@ -35,6 +35,7 @@ app || (app = {});
 			'aprende(/:type)(?*queryString)': 'getLearnMain',
 			'blog/:category/:article': 'getArticle',
 			'blog(/:category)': 'getBlogMain',
+			'marketplace/compras/payment/:payment/edit': 'getPayment',
 			'marketplace/compras': 'getMarketPlaceBuyer',
 			'marketplace/ventas': 'getMarketPlaceSale',
 			'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
@@ -51,7 +52,8 @@ app || (app = {});
 			'encuesta/:survey(?*queryString)': 'getSurvey',
 			'encuesta/revision/:survey/:encriptuser': 'getSurveyReview',
 			'step/perfil(?*queryString)': 'getStepProfile',
-			'register(/)': 'initRegister'
+			'register(/)': 'initRegister',
+			'notificaciones(/)': 'getNotificationMain'
 		},
 
 		/**
@@ -151,9 +153,12 @@ app || (app = {});
 			/*User Resources*/
 			this.usersList = new app.UsersList();
 
+			/*Notification Resources*/
+			this.notificationList = new app.NotificationList();
+
 			//Events handlers
 			this.on('route', this.checkSection );
-			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup', this.buildBreadcrumb );
+			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain', this.buildBreadcrumb );
 			/*handlers*/
 			this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
 			this.on('route:getForumMain route:getProject route:getGroup route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
@@ -1150,6 +1155,33 @@ app || (app = {});
 
 			if( $('#register-section #survey-content').length )
 				modelRegisterSurvey.fetch();
+		},
+
+		/**
+		* Init Main Notification
+		*/
+		getNotificationMain: function () {
+
+			if ( this.notificationListView instanceof Backbone.View ){
+				this.notificationListView.stopListening();
+				this.notificationListView.undelegateEvents();
+			}
+
+			// Render view notificationListView base
+			this.notificationListView = new app.NotificationListView( {collection: this.notificationList} );
+			this.notificationListView.render();
+			this.notificationListView.trigger('getdata');
+
+		},
+
+		/**
+		* Init Main Payment
+		*/
+		getPayment: function (payment) {
+
+			var parameters = { 'purchase': payment };
+			this.marketplacePaymentView = new app.MarketplacePaymentView( {parameters:parameters} );
+			this.marketplacePaymentView.render();
 		}
 
 	}) );

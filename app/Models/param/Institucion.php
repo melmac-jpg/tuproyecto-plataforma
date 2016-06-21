@@ -174,12 +174,23 @@ class Institucion extends Model {
 	{
         $scss_compiler = new scssc();
         $scss_compiler->setFormatter('scss_formatter_compressed');
+        $scss_compiler->setImportPaths(base_path().'/resources/frontend/app/scss/');
 
 		$sass_params = NULL;
-		$params = $institution->parametros()
-			->join('param.parametro', 'parametro_institucion.codigo_parametro', '=', 'parametro.codigo_parametro')
-			->where('param.parametro_institucion.codigo_estado', Estado::getState('active'))
-			->where('parametro.codigo_clase_parametro', ClaseParametro::getClass('platform'))->get();
+		$query = $institution->parametros();
+		$query->join('param.parametro', 'parametro_institucion.codigo_parametro', '=', 'parametro.codigo_parametro');
+		$query->where('param.parametro_institucion.codigo_estado', Estado::getState('active'));
+		$query->where(function($query)
+        {
+			$query->where('parametro.codigo_clase_parametro', ClaseParametro::getClass('platform'));
+			$query->orWhere(function($query)
+        	{
+				$query->where('parametro.codigo_clase_parametro', ClaseParametro::getClass('landing'));
+				$query->where('parametro.codigo_tipo_parametro', TipoParametro::getType('color'));
+        	});
+        });
+		$params = $query->get();
+
 		foreach($params as $param) {
 			$sass_params .= '$'.trim($param->parametro->nombre_parametro).': ';
 			if(TipoParametro::getType('image_logo_header') == $param->parametro->codigo_tipo_parametro){

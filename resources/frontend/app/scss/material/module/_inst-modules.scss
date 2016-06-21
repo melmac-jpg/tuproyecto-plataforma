@@ -1,0 +1,31 @@
+// Customize style modules for institutions
+// ----------------------------------------
+
+//
+
+// Table of Contents
+// 01. icons
+// 02. buttons
+
+// 01. icons
+// ---------
+.#{$mdi-css-prefix},
+	.#{$icon-css-prefix} {
+
+	&.sky-blue {
+		color: #{$secondary-color};
+	}
+}
+
+// 02. buttons
+// -----------
+button, .button {
+	&.sky-blue {
+		background-color: #{$secondary-bg-color};
+		border-color: scale-color($secondary-bg-color, $lightness: -15%);
+
+		&:hover, &:focus {
+			background-color: scale-color($secondary-bg-color, $lightness: -15%);
+		}
+	}
+}

@@ -65,12 +65,13 @@
 
 		// hamburger icon menu
 		.menu-icon-custom {
-			font-size: rem-calc(28);
+			font-size: rem-calc(26);
+
+			.md-animated-icon { font-size: inherit; }
 		}
 
 		.has-dropdown {
 			> a {
-
 				&.avatar{
 					margin: 0px;
 				}
@@ -91,11 +92,11 @@
 
 					&.has-icon-notify {
 						color: $base;
-						font-size: rem-calc(34);
+						font-size: rem-calc(30);
 
-						&.message-notify { font-size: rem-calc(30) }
-						&.friendship-notify { font-size: rem-calc(34) }
-						&.notification-notify { font-size: rem-calc(34) }
+						// &.message-notify { font-size: rem-calc(30) }
+						// &.friendship-notify { font-size: rem-calc(35) }
+						// &.notification-notify { font-size: rem-calc(34) }
 					}
 
 					&:hover:not(.button):not(.inst-logo),
@@ -164,6 +165,10 @@
 
 	// tab menu for off canvas menu
 	#nav-header-side {
+		.tab-bar-section {
+			text-align: left;
+		}
+
 		.institution-name {
 			font: {
 				size: rem-calc(18);
@@ -178,19 +183,82 @@
 
 			img {
 				width: auto;
-				height: rem-calc(40);
+				height: rem-calc(45);
+				max-width: rem-calc(150);
 			}
 		}
 
+		.notification-layer-dropdown {
+			margin-top: 0;
+
+			&:before {
+				left: auto;
+				right: 13px;
+			}
+			&:after {
+				left: auto;
+				right: 12px;
+			}
+		}
+
+		// Settings section
+		ul.settings-nav-menu {
+			height: $tabbar-height;
+
+			> li {
+				position: relative;
+			}
+		}
+
+		// Notifications items
+		ul.notifications-items {
+			height: $tabbar-height;
+
+			> li {
+				position: relative;
+				margin: 0;
+
+				> a {
+					display: block;
+					padding: rem-calc(0 10);
+					height: $tabbar-height;
+					line-height: $tabbar-height;
+
+					&.has-icon-notify {
+						color: $base;
+						font-size: rem-calc(24);
+
+						// &.message-notify { font-size: rem-calc(30) }
+						// &.friendship-notify { font-size: rem-calc(35) }
+						// &.notification-notify { font-size: rem-calc(34) }
+					}
+
+					&:hover, &.active {
+						&.has-icon-notify {
+							color: $jumbo;
+						}
+					}
+				}
+			}
+		}
+
+		// User menu
 		ul.menu-nav-user {
 			list-style: outside none none;
-			margin: rem-calc(13 13 0 0);
+			height: $tabbar-height;
 
 			> li {
 				&:first-child {
 					margin: {
 						left: 0;
 					}
+				}
+
+				> a {
+					display: block;
+					height: $tabbar-height;
+					line-height: $tabbar-height;
+					text-align: center;
 				}
 			}
 
@@ -201,6 +269,12 @@
 					height: rem-calc(35);
 				}
 			}
+
+			#user-opt {
+				height: auto;
+				min-height: 100vh;
+				overflow: auto;
+			}
 		}
 
 		.menu-icon-custom {
@@ -210,7 +284,7 @@
 			line-height: $tabbar-height;
 			text-align: center;
 			font: {
-				size: rem-calc(28);
+				size: rem-calc(29);
 			}
 		}
 
@@ -257,9 +331,20 @@
 			border-top: $off-canvas-link-border-bottom;
 
 			> li {
+
+				label {
+					li {
+						font-size: $off-canvas-label-font-size;
+					}
+				}
+
 				a {
+					font: {
+						size: rem-calc(15);
+						weight: 200;
+					}
 					&:hover, a:focus {
-						color: $topbar-link-color-active;
+						color: $sky-blue;
 						text-decoration: none;
 					}
 					&.active:not(.button):not(.inst-logo) {
@@ -286,7 +371,7 @@
 
 // Menu items options
 // ------------------
-#topmenu-main-options {
+#{$topmenu-main} {
 	position: fixed;
 	overflow-y: auto;
 	width: 100%;
@@ -296,13 +381,30 @@
 	z-index: 98;
 	background-color: $white;
 	padding: rem-calc(50 0 110);
+	background-color: transparentize($white, .05);
 
 	.top-menu-opts {
 		img.welcome-image-menu {
-			max-width: rem-calc(105);
+			min-width: rem-calc(55);
 			width: auto;
 			height: auto;
-			margin-top: rem-calc(30);
+			margin-right: rem-calc(25);
+		}
+	}
+
+	.bottom-menu-opts {
+
+		.content {
+			padding: rem-calc(35 20);
+			background: $gray-light-alt;
+			border-radius: $global-radius;
+		}
+		.option-description {
+			background: $sky-blue;
+		}
+
+		* {
+			color: $white;
 		}
 	}
 
@@ -312,21 +414,25 @@
 
 		> li {
 			.item-menu-opts {
-				background-color: transparent;
-				padding: rem-calc(40);
-				height: rem-calc(270);
+				background-color: $white;
+				padding: rem-calc(20);
+				height: rem-calc(205);
+				@include border-radius($global-radius);
 
 				.title-category-opts {
-					margin: rem-calc(8 0);
+					margin: rem-calc(0 0 15);
 					border-bottom: 1px solid $hr-border-color;
 					font: {
 						weight: 200;
+					}
+
+					li {
+						font-size: inherit;
 					}
 				}
 
 				&:hover, &.active {
 					background-color: $white;
-					@include border-radius($global-radius);
 					@include box-shadow( 2px 2px 15px rgba($black,.3) );
 				}
 
@@ -338,7 +444,7 @@
 						> a {
 							color: $tuatara;
 							font: {
-								size: rem-calc(14);
+								size: rem-calc(15);
 							}
 
 							&:hover, &:focus {

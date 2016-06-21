@@ -19,9 +19,9 @@
 		@include transition(all ease-out 300ms);
 
 		&.expanded {
-			background-color: $background-header-land;
-			@include opacity(.9);
-			@include box-shadow(0px 1px 15px $oil);
+			background-color: transparentize($background-header-land, .1);
+			// @include opacity(.9);
+			@include box-shadow( 0px 1px 15px rgba($black, .5) );
 
 			.top-bar-section {
 				ul li > a {
@@ -30,9 +30,9 @@
 					}
 				}
 
-				#user-opt-menu {
-					background: $topbar-dropdown-bg;
-					@include box-shadow(0px 0px 1px $base);
+				#user-opt-menu, [data-dropdown-content], .dropdown {
+					background: transparentize($background-header-land, .1);
+					// @include box-shadow(0px 0px 1px $base);
 
 					> li:not(.has-form) {
 						&:hover, &:focus {
@@ -107,7 +107,9 @@
 
 		// hamburger icon menu
 		.menu-icon-custom {
-			font-size: rem-calc(28);
+			font-size: rem-calc(26);
+
+			.md-animated-icon { font-size: inherit; }
 		}
 
 		li {
@@ -168,11 +170,11 @@
 
 					&.has-icon-notify {
 						color: $base;
-						font-size: rem-calc(34);
+						font-size: rem-calc(30);
 
-						&.message-notify { font-size: rem-calc(30) }
-						&.friendship-notify { font-size: rem-calc(34) }
-						&.notification-notify { font-size: rem-calc(34) }
+						// &.message-notify { font-size: rem-calc(30) }
+						// &.friendship-notify { font-size: rem-calc(35) }
+						// &.notification-notify { font-size: rem-calc(34) }
 					}
 				}
 			}
@@ -203,7 +205,7 @@
 					}
 				}
 			}
-			#user-opt-menu {
+			#user-opt-menu, [data-dropdown-content], .dropdown {
 				background: $topbar-dropdown-bg;
 				border: none;
 				@include box-shadow(none);
@@ -250,6 +252,10 @@
 					}
 				}
 				.icon-search { color: $white; }
+
+				@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+					padding: 0;
+				}
 			}
 
 			ul.singin-buttons-top-menu {
@@ -283,9 +289,9 @@
 		&.sticky-menu-limit {
 
 			#nav-header {
-				background-color: $background-header-land;
-				@include opacity(.9);
-				@include box-shadow(0px 1px 15px $oil);
+				background-color: transparentize($background-header-land, .1);
+				// @include opacity(.9);
+				@include box-shadow( 0px 1px 15px rgba($black, .5) );
 
 				.top-bar-section {
 					ul li > a {
@@ -294,9 +300,9 @@
 						}
 					}
 
-					#user-opt-menu {
-						background: $topbar-dropdown-bg;
-						@include box-shadow(0px 0px 1px $base);
+					#user-opt-menu, [data-dropdown-content], .dropdown {
+						background: transparentize($background-header-land, .1);
+						// @include box-shadow(0px 0px 1px $base);
 
 						> li:not(.has-form) {
 							&:hover, &:focus {
@@ -328,7 +334,7 @@
 		}
 	}
 
-	.sign-in-links {
+	ul.sign-in-links {
 		list-style: outside none none;
 		line-height: $topbar-height;
 		margin: 0;
@@ -340,13 +346,83 @@
 			&:not(:first-child) {
 				padding-left: rem-calc(5);
 			}
+
+			&.content-opt-avatar-land {
+				width: rem-calc(45);
+			}
+		}
+
+		// Notifications items
+		ul.notifications-items {
+			height: $tabbar-height;
+
+			> li {
+				position: relative;
+				margin: 0;
+
+				> a {
+					display: block;
+					padding: rem-calc(0 10);
+					height: $tabbar-height;
+					line-height: $tabbar-height;
+
+					&.has-icon-notify {
+						color: $base;
+						font-size: rem-calc(24);
+
+						// &.message-notify { font-size: rem-calc(30) }
+						// &.friendship-notify { font-size: rem-calc(35) }
+						// &.notification-notify { font-size: rem-calc(34) }
+					}
+
+					&:hover, &.active {
+						&.has-icon-notify {
+							color: $jumbo;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	// Responsive menu
+	ul.off-canvas-list {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		overflow-y: auto;
+		max-height: 60vh;
+
+		> li {
+
+			label {
+				display: block;
+		    padding: rem-calc(8 15);
+		    color: $gray-base;
+		    text-transform: uppercase;
+		    font-size: rem-calc(15);
+		    font-weight: 200;
+		    background: scale-color($background-header-land, $lightness: -5%);
+		    border-top: 0px solid #5e5e5e;
+		    border-bottom: none;
+		    margin: 0;
+
+				li {
+					font-size: rem-calc(15);
+				}
+			}
+
+			a {
+				text-transform: none;
+				line-height: 2.8em;
+			}
 		}
 	}
 }
 
 // Menu items options
 // ------------------
-#topmenu-main-options {
+#{$topmenu-main} {
 	position: fixed;
 	overflow-y: auto;
 	width: 100%;
@@ -357,13 +433,30 @@
 	background-color: $white;
 	padding: rem-calc(50 0 110);
 	margin-top: $topbar-height;
+	background-color: transparentize($white, .05);
 
 	.top-menu-opts {
 		img.welcome-image-menu {
-			max-width: rem-calc(105);
+			min-width: rem-calc(55);
 			width: auto;
 			height: auto;
-			margin-top: rem-calc(30);
+			margin-right: rem-calc(25);
+		}
+	}
+
+	.bottom-menu-opts {
+
+		.content {
+			padding: rem-calc(35 20);
+			background: $gray-light-alt;
+			border-radius: $global-radius;
+		}
+		.option-description {
+			background: $sky-blue;
+		}
+
+		* {
+			color: $white;
 		}
 	}
 
@@ -373,21 +466,25 @@
 
 		> li {
 			.item-menu-opts {
-				background-color: transparent;
-				padding: rem-calc(40);
-				height: rem-calc(270);
+				background-color: $white;
+				padding: rem-calc(20);
+				height: rem-calc(205);
+				@include border-radius($global-radius);
 
 				.title-category-opts {
-					margin: rem-calc(8 0);
+					margin: rem-calc(0 0 15);
 					border-bottom: 1px solid $hr-border-color;
 					font: {
 						weight: 200;
+					}
+
+					li {
+						font-size: inherit;
 					}
 				}
 
 				&:hover, &.active {
 					background-color: $white;
-					@include border-radius($global-radius);
 					@include box-shadow( 2px 2px 15px rgba($black,.3) );
 				}
 

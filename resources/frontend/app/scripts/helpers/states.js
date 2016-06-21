@@ -1,141 +1,177 @@
-window._tp = {
 
-    getState: {
-        'progress': 1,
-        'review': 2,
-        'cancelled': 3,
-        'live': 4,
-        'correction': 5,
-        'confirm': 6,
-        'confirmed': 7,
-        'active': 8,
-        'inactive': 9,
-        'feedback': 10,
-        'complete': 11,
-        'qualified': 12,
-        'removed': 13,
-        'pending': 14,
-        'evaluated': 15,
-        'closed': 16
-    },
+// parameterization file
+// --------------------
 
-	typeEvent: {
-        'mentoring': 1,
-        'call': 2,
-        'meeting': 3
-	},
+(function () {
 
-    thumbs: {
-        'avatar': function () {
-            return 'http://static.tuproyecto.com/images/svg/no-user-image.svg';
-        },
-        'global': function () {
-            return 'http://static.tuproyecto.com/images/svg/no-image.svg';
-        }
-    },
+	var _tp = (function () {
 
-    product: {
-        'class' : {
-            'product': 1,
-            'reward': 2
-        }
-    },
+		return {
+		    getState: {
+		        'progress': 1,
+		        'review': 2,
+		        'cancelled': 3,
+		        'live': 4,
+		        'correction': 5,
+		        'confirm': 6,
+		        'confirmed': 7,
+		        'active': 8,
+		        'inactive': 9,
+		        'feedback': 10,
+		        'complete': 11,
+		        'qualified': 12,
+		        'removed': 13,
+		        'pending': 14,
+		        'evaluated': 15,
+		        'closed': 16
+		    },
 
-    getClassEntrepreneurship: {
-        'idea': 1,
-        'entrepreneurship': 2,
-        'group': 3,
-        'company': 4
-    },
+			typeEvent: {
+		        'mentoring': 1,
+		        'call': 2,
+		        'meeting': 3
+			},
 
-    getTypeAttached: {
-        'pdf': 1,
-        'youtube': 2,
-        'flash': 3,
-        'vimeo': 4,
-        'html': 5
-    },
+		    thumbs: {
+		        'avatar': function () {
+		            return 'http://static.tuproyecto.com/images/svg/no-user-image.svg';
+		        },
+		        'global': function () {
+		            return 'http://static.tuproyecto.com/images/svg/no-image.svg';
+		        }
+		    },
 
-    typePart: {
-        'seller': 1,
-        'purchaser': 2
-    },
+		    product: {
+		        'class' : {
+		            'product': 1,
+		            'reward': 2
+		        }
+		    },
 
-    typeUser: {
-        'person': 1,
-        'entity': 2
-    },
+		    getClassEntrepreneurship: {
+		        'idea': 1,
+		        'entrepreneurship': 2,
+		        'group': 3,
+		        'company': 4
+		    },
 
-    typeProgram: {
-        'internal': 1,
-        'external': 2
-    },
+		    getTypeAttached: {
+		        'pdf': 1,
+		        'youtube': 2,
+		        'flash': 3,
+		        'vimeo': 4,
+		        'html': 5
+		    },
 
-    orientationProgram: {
-        'entity': 1,
-        'user': 2
-    },
+		    typePart: {
+		        'seller': 1,
+		        'purchaser': 2
+		    },
 
-    getOrientationSpace: {
-        'user': 1,
-        'project': 2
-    },
+		    typeUser: {
+		        'person': 1,
+		        'entity': 2
+		    },
 
-    inDocs: [
-        'pdf',
-        'doc',
-        'docx',
-        'xls',
-        'xlsx',
-        'ppt',
-        'pptx'
-    ],
+		    typeProgram: {
+		        'internal': 1,
+		        'external': 2
+		    },
 
-    inVideos: [
-        'swf',
-        'flash',
-        'youtube',
-        'vimeo',
-        'html',
-        'mp4',
-        'webm',
-        'ogg',
-        '3gp',
-        'flv'
-    ],
+		    orientationProgram: {
+		        'entity': 1,
+		        'user': 2
+		    },
 
-    typeQuestionSurvey: {
-        'open': 1,
-        'single': 2,
-        'multiple': 3,
-        'upload': 4
-    },
+		    getOrientationSpace: {
+		        'user': 1,
+		        'project': 2
+		    },
 
-    classQuestionSurvey: {
-        'visible': 1,
-        'hidden': 2
-    },
+		    inDocs: [
+		        'pdf',
+		        'doc',
+		        'docx',
+		        'xls',
+		        'xlsx',
+		        'ppt',
+		        'pptx'
+		    ],
 
-    typeQuestionField: {
-        'singleText': 1,
-        'longText': 2,
-        'number': 3,
-        'full_year': 4,
-        'cities': 5,
-        'pass_confirm': 6,
-        'agree_terms': 7,
-        'email': 8,
-        'url': 9,
-        'url_simple': 10,
-        'image': 11,
-        'image_multiple': 12,
-        'attachment': 13,
-        'date': 14,
-        'select': 15
-    },
+		    inVideos: [
+		        'swf',
+		        'flash',
+		        'youtube',
+		        'vimeo',
+		        'html',
+		        'mp4',
+		        'webm',
+		        'ogg',
+		        '3gp',
+		        'flv'
+		    ],
 
-    getInstitution: {
-        'terpel': 37,
-        'ecopetrol': 53
-    }
-};
+		    typeQuestionSurvey: {
+		        'open': 1,
+		        'single': 2,
+		        'multiple': 3,
+		        'upload': 4
+		    },
+
+		    classQuestionSurvey: {
+		        'visible': 1,
+		        'hidden': 2
+		    },
+
+		    typeQuestionField: {
+		        'singleText': 1,
+		        'longText': 2,
+		        'number': 3,
+		        'full_year': 4,
+		        'cities': 5,
+		        'pass_confirm': 6,
+		        'agree_terms': 7,
+		        'email': 8,
+		        'url': 9,
+		        'url_simple': 10,
+		        'image': 11,
+		        'image_multiple': 12,
+		        'attachment': 13,
+		        'date': 14,
+		        'select': 15
+		    },
+
+		    getInstitution: {
+		        'terpel': 37,
+		        'ecopetrol': 53
+		    },
+
+		    typeNotify: {
+		    	'general': 1,
+		    	'friendship': 2
+		    },
+
+		    getTypePayment: {
+		        'voucher': 2
+		    }
+		};
+
+	}).call(this);
+
+
+	/**
+	* Expose the class either via AMD, CommonJS or the global object
+	*/
+	if (typeof define === 'function' && define.amd) {
+		define(function () {
+		    return _tp;
+		});
+	}
+	else if (typeof module === 'object' && module.exports){
+		module.exports = _tp;
+	}
+	else {
+		window._tp = _tp;
+	}
+
+}).call(this);
