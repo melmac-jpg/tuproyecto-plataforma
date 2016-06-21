@@ -60,7 +60,7 @@
 							<div class="content-register-inner">
 								@if($institution->registro_persona  && $institution->registro_entidad)
 									<div class="text-center">
-										<label class="label title text-center text-md lighter-text"> Selecciona como deseas registrarte</label>
+										<label class="label title text-center text-md lighter-text">Selecciona como deseas registrarte</label>
 									</div>
 									<ul class="tabs-sub-nav tabs-route" data-tab data-tab-init="is_hover:false">
 										<li class="tab-title">

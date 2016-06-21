@@ -135,7 +135,7 @@
 
 	@if (Auth::check())
 		{{-- Realtime script --}}
-		{!! HTML::script('js/realtime.app.js') !!}
+		{{-- {!! HTML::script('js/realtime.app.js') !!} --}}
 	@endif
 
 	{{-- Facebook SDK --}}

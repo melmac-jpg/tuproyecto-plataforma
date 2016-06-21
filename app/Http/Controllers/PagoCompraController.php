@@ -101,9 +101,7 @@ class PagoCompraController extends Controller
 
         if($typePayment instanceof TipoPagoInstitucion) {
             $totalvoucher = DetalleVoucher::getBalanceVoucher(); 
-            if($totalvoucher > 0){
-                $data['totalvoucher'] = $totalvoucher;
-            }
+            $data['totalvoucher'] = $totalvoucher;
         }
 
         $data['action'] = 'payment';
