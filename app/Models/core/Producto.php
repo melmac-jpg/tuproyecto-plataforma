@@ -259,7 +259,7 @@ class Producto extends BaseModel {
 		$object->descripcion_producto =  $product->descripcion_producto;
 		$object->contador_like =  $product->contador_like;
 		$object->url_producto = $product->url_producto;
-		$object->precio_producto = $product->precio_producto;
+		$object->precio_producto = doubleval($product->precio_producto);
 		$object->puntos_producto = $product->puntos_producto;
 		$object->cantidad_producto = $product->cantidad_producto?:0;
 		$object->manejo_unidades = $product->manejo_unidades;
@@ -314,11 +314,6 @@ class Producto extends BaseModel {
    	/**
 	 * Defining Relations
 	*/
-
-	// public function categoria()
- //    {
- //        return $this->hasOne('CategoriaProducto','codigo_categoria_producto','codigo_categoria_producto');
- //    }
 
     public function productoInstitucion()
     {

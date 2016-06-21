@@ -505,7 +505,7 @@
 					<span class="dark-text"><%- domicilio_producto ? 'Si':'No' %></span>
 				</li>
 				<li>
-					<span class="dark-text bold-text text-xlg"><%- precio_producto > 0 ? '$'+precio_producto : ''%>
+					<span class="dark-text bold-text text-xlg"><%- precio_producto > 0 ? Globalize.formatCurrency(precio_producto, 'USD') : ''%>
 					<div id="dateee"></div>
 					</span>
 					<span class="dark-text bold-text text-xlg"><%- puntos_producto > 0 ? 'Pts'+puntos_producto : ''%></span>
@@ -861,7 +861,7 @@
 																				<span class="text-md">{{ Auth::user()->correo_electronico }}</span>
 																			</li>
 																			<li>
-																				<span class="text-xlg dark-text bold-text"><%- precio_producto > 0 ? '$'+precio_producto : ''%></span>
+																				<span class="text-xlg dark-text bold-text"><%- precio_producto > 0 ? Globalize.formatCurrency(precio_producto,'COP') : ''%></span>
 																				<span class="text-xlg dark-text bold-text"><%- puntos_producto > 0 ? 'Pts'+puntos_producto : ''%></span>
 																			</li>
 																		</ul>

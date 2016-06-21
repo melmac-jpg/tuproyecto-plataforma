@@ -56,18 +56,18 @@ module.exports = function(grunt) {
 				files: {
 					 '../../public/js/vendor/modernizr.min.js': ['./app/libs/foundation/js/vendor/modernizr.js'],
 					 '../../public/js/vendor/jquery.ui.min.js' : [
-					 		'./app/libs/jquery.ui/ui/core.js',
-					 		'./app/libs/jquery.ui/ui/widget.js',
-					 		'./app/libs/jquery.ui/ui/menu.js',
-					 		'./app/libs/jquery.ui/ui/button.js',
-					 		'./app/libs/jquery.ui/ui/mouse.js',
-					 		'./app/libs/jquery.ui/ui/draggable.js',
-						 	'./app/libs/jquery.ui/ui/resizable.js',
-					 		'./app/libs/jquery.ui/ui/position.js',
-					 		'./app/libs/jquery.ui/ui/effect.js',
-					 		'./app/libs/jquery.ui/ui/autocomplete.js',
-						 	'./app/libs/jquery.ui/ui/dialog.js',
-						 	'./app/libs/jquery.ui/ui/spinner.js'
+					 		'./app/libs/jquery-ui/ui/core.js',
+					 		'./app/libs/jquery-ui/ui/widget.js',
+					 		'./app/libs/jquery-ui/ui/menu.js',
+					 		'./app/libs/jquery-ui/ui/button.js',
+					 		'./app/libs/jquery-ui/ui/mouse.js',
+					 		'./app/libs/jquery-ui/ui/draggable.js',
+						 	'./app/libs/jquery-ui/ui/resizable.js',
+					 		'./app/libs/jquery-ui/ui/position.js',
+					 		'./app/libs/jquery-ui/ui/effect.js',
+					 		'./app/libs/jquery-ui/ui/autocomplete.js',
+						 	'./app/libs/jquery-ui/ui/dialog.js',
+						 	'./app/libs/jquery-ui/ui/spinner.js'
 						],
 					 '../../public/js/vendor/vendor.min.js': [
 						 	'./app/libs/foundation/js/foundation.js',
@@ -532,7 +532,7 @@ module.exports = function(grunt) {
 			target: {
 			  files: {
 			    '../../public/css/jquery.ui.min.css': [
-			    		'./app/libs/jquery.ui/themes/base/all.css'
+			    		'./app/libs/jquery-ui/themes/base/all.css'
 			    	],
 			    '../../public/css/vendor.min.css': [
 			    		'./app/libs/chosen/chosen.min.css',
@@ -597,8 +597,8 @@ module.exports = function(grunt) {
   				//move mediaelement images to public/img/mediaelement
   				{expand: true, cwd: './app/libs/mediaelement/build/', src: ['*.png','*.svg'], dest: '../../public/img/mediaelement/', filter: 'isFile'},
 
-  				//move jQuery ui images to public/img/jquery.ui/ directory
-  				{expand: true, cwd: './app/libs/jquery.ui/themes/base/images/', src: ['**.png'], dest: '../../public/img/jquery.ui/', filter: 'isFile'}
+  				//move jQuery ui images to public/img/jquery-ui/ directory
+  				{expand: true, cwd: './app/libs/jquery-ui/themes/base/images/', src: ['**.png'], dest: '../../public/img/jquery.ui/', filter: 'isFile'}
 				]
 			},
 			js: {
@@ -612,6 +612,7 @@ module.exports = function(grunt) {
 					// move cldr data JSON for
 					{expand: true, cwd: './app/libs/cldr-data/', src: [
 						'main/es-CO/**',
+						'main/es-MX/**',
 						'segments/es/**',
 						'supplemental/likelySubtags.json',
 						'supplemental/currencyData.json',
