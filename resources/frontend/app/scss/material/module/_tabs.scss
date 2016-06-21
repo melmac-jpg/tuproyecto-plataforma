@@ -117,3 +117,43 @@ $tabs-menu-height: rem-calc(50) !default;
 		}
 	}
 }
+
+.content-tabs-choice {
+	padding: rem-calc(35 0 0);
+	background-color: $secondary-bg-color;
+
+	.tabs-title {
+		padding: 0;
+		margin: rem-calc(0 0 25)
+	}
+}
+.tabs-choice {
+	@extend .tabs !optional;
+	background-color: $secondary-bg-color;
+	display: table;
+	width: 100%;
+	@include box-sizing(border-box);
+
+	dd, .tab-title {
+		display: table-cell;
+		vertical-align: top;
+		float: none;
+
+		> a {
+			background: transparent;
+			color: rgba($white, .8);
+			border-bottom: 5px solid transparent;
+			font: {
+				size: rem-calc(16);
+				weight: 300;
+			}
+		}
+
+		&:hover, &.active {
+			> a {
+				color: $white;
+				border-bottom: 5px solid $white;
+			}
+		}
+	}
+}

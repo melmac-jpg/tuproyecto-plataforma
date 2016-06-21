@@ -22,8 +22,10 @@
 	}
 
 	#register-content {
+		padding: rem-calc(0 0 40);
 
 		.content-register-inner {
+			padding: rem-calc(40 100 0);
 
 			.terms-content {
 				padding: rem-calc(30 0);

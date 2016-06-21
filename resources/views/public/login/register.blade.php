@@ -38,59 +38,60 @@
 					@include('public.surveytemplates')
 				@else
 
+					{{-- Alerts --}}
+					@if($errors->any())
+						<div data-alert class="alert-box-tp alert" style="display:block">
+							<i class="icon-alert"></i>
+							<span>
+								<ul>
+								@foreach ($errors->all() as $error)
+									<li>{{ $error }}</li>
+								@endforeach
+								</ul>
+							</span>
+							<a href="#" class="close">&times;</a>
+						</div>
+					@endif
+
 					{{-- Default register form --}}
-
-					<div class="row">
-						<div class="small-12 tablet-11 tablet-centered columns">
-							{{-- Alerts --}}
-							@if($errors->any())
-								<div data-alert class="alert-box-tp alert" style="display:block">
-									<i class="icon-alert"></i>
-									<span>
-										<ul>
-										@foreach ($errors->all() as $error)
-											<li>{{ $error }}</li>
-										@endforeach
-										</ul>
-									</span>
-									<a href="#" class="close">&times;</a>
-								</div>
-							@endif
-
-							<div class="content-register-inner">
-								@if($institution->registro_persona  && $institution->registro_entidad)
+					<div class="content-tabs-choice">
+						@if($institution->registro_persona  && $institution->registro_entidad)
+							<div class="row">
+								<div class="small-12 tablet-10 medium-9 tablet-centered columns">
 									<div class="text-center">
-										<label class="label title text-center text-md lighter-text">Selecciona como deseas registrarte</label>
+										<label class="label title tabs-title text-center text-md white-text thin-text">Selecciona comó deseas registrarte:</label>
 									</div>
-									<ul class="tabs-sub-nav tabs-route" data-tab data-tab-init="is_hover:false">
-										<li class="tab-title">
+									<ul class="tabs-choice tabs-route" data-tab data-tab-init="is_hover:false">
+										<li class="tab-title {{ $type == 'person' || !$type ? 'active' : '' }}">
 											<a href="{{ URL::route('register',['type'=>'person']) }}" class="" aria-controls="content-logindefault">
+												<i class="icon-tab mdi mdi-account mdi-24 vtop"></i>
 												Persona
 											</a>
 										</li>
-										<li class="tab-title">
+										<li class="tab-title {{ $type == 'entity' ? 'active' : '' }}">
 											<a href="{{ URL::route('register',['type'=>'entity']) }}" class="" aria-controls="content-loginentity">
+												<i class="icon-tab mdi mdi-city mdi-24 vtop"></i>
 												Entidad
 											</a>
 										</li>
 									</ul>
-								@endif
-								<div class="tabs-content">
-									@if($institution->registro_entidad && $type == 'entity' || !$institution->registro_persona && $institution->registro_entidad)
-										<section class="content" id="content-loginentity">
-											@include ('public.login.loginentity')
-										</section>
-									@elseif($institution->registro_persona && $type == 'person')
-										<section class="content" id="content-logindefault">
-											@include ('public.login.logindefault')
-										</section>
-									@else
-										<section class="content" id="content-logindefault">
-											@include ('public.login.logindefault')
-										</section>
-									@endif
 								</div>
 							</div>
+						@endif
+					</div>
+
+					<div class="content-register-inner">
+
+						<div class="tabs-content">
+							@if($institution->registro_entidad && $type == 'entity' || !$institution->registro_persona && $institution->registro_entidad)
+								<section class="content active" id="content-loginentity">
+									@include ('public.login.loginentity')
+								</section>
+							@else
+								<section class="content active" id="content-logindefault">
+									@include ('public.login.logindefault')
+								</section>
+							@endif
 						</div>
 					</div>
 				@endif
