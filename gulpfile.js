@@ -13,7 +13,7 @@ gulp.task('build', function () {
 	return browserify({
 		entries: ['./resources/assets/notify-realtime/main.js'],
 		extensions: ['js'],
-		debug: true
+		debug: false
 	})
 	.transform( babelify )
 	.bundle()
