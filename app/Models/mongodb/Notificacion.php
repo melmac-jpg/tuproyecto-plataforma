@@ -32,15 +32,15 @@ class Notificacion extends Model
     {
     	// Get user
         $user = Usuario::where('cod', Auth::user()->codigo_usuario)->first();
-	   	
-		// Get notifications	   	
+
+		// Get notifications
 	   	$data = Notificacion::raw(function($collection) use ($user)
 		{
 		    return $collection->aggregate([
    				[ '$match' => ['institution' => ['$eq' => RegistroSesion::getInstitution()]] ],
 				[ '$match' => ['receivedBy' => ['$in' => [new ObjectID($user->_id)]]] ],
 				[ '$match' => ['deletedBy' => ['$nin' => [new ObjectID($user->_id)]]] ],
-				// [ '$match' => ['type' => ['$eq' => Notificacion::getType('general')]] ],
+				[ '$match' => ['type' => ['$eq' => Notificacion::getType('general')]] ],
 	 			[ '$skip' => intval(Input::get('offset')) ],
 	 			[ '$limit' => intval(Input::get('limit')) ],
 			   	[
@@ -52,13 +52,13 @@ class Notificacion extends Model
 						'url' => 1,
 						'created' => 1,
 						'read' => [
-			                '$anyElementTrue' => 
+			                '$anyElementTrue' =>
 			                [
 			                    [
-			                        '$ifNull' => 
-			                        [ 
+			                        '$ifNull' =>
+			                        [
 			                      		[
-			                                '$map' => 
+			                                '$map' =>
 		                            		[
 			                                    'input' => '$readBy',
 			                                    'as' => 'el',
@@ -68,7 +68,7 @@ class Notificacion extends Model
 			                        	[false]
 			                        ]
 			                    ]
-			                ]  
+			                ]
 						]
 					]
 				]
@@ -80,7 +80,7 @@ class Notificacion extends Model
 		$query->where('institution', RegistroSesion::getInstitution());
 		$query->whereIn('receivedBy', [new ObjectID($user->_id)]);
 		$query->whereRaw(['deletedBy' => ['$nin' => [new ObjectID($user->_id)] ]]);
-		// $query->where('type', self::getType('general'));
+		$query->where('type', self::getType('general'));
 		$total_entries = $query->count();
 
 		// Prepare response

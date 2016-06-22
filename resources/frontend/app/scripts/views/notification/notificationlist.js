@@ -149,6 +149,7 @@ app || (app = {});
                 model: notificationModel,
                 parameters: { dataFilter: this.parameters.dataFilter }
             });
+
             this.$wrapperData.append( view.render().el );
         },
 

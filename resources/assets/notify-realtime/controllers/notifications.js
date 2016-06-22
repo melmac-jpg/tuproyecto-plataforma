@@ -76,59 +76,60 @@ exports.getNotsNCountOfUser = function (user, options, done) {
 function getNotsNCount(user, settings, done) {
 	// Query notifications
 	var notificationsUser = {},
-		notifyCount = 0;
-		// notifyQuery = Notification.find({
-		// 	$or: [{"receivedBy": user}, {isGlobal:true}],
-		// 	deletedBy: { $nin: [user] }
-		// }, 'title content image deliveredBy isGlobal created readBy institution url type').where(settings.where);
-	
-	// var x = Notification.aggregate({ $project: { _id: 1, title: 1 } }).exec();
+		notifyCount = 0,
+		notifyQuery = Notification.find({
+			$or: [{"receivedBy": user}, {isGlobal:true}],
+			deletedBy: { $nin: [user] }
+		}, 'title content image deliveredBy isGlobal created readBy institution url type').where(settings.where);
 
-	// db.notifications.aggregate([ {$project: { _id: 1, title: 1, content: 1, image: 1, url: 1, created: 1, read: { $anyElementTrue: [ {'$ifNull': [{ "$map": { "input": "$readBy", "as": "el", "in": { "$eq": [ "$$el", ObjectId("57473094a0b8440e4f0353ae")] }} }, [false]]} ] } } } ]).pretty()
 
-    	Notification.aggregate([ 
-			{ $match: { $or: [{"receivedBy": new mongoose.Types.ObjectId(user.id)}, {isGlobal:true}], deletedBy: { $nin: [new mongoose.Types.ObjectId(user.id)] } } },
-	   		{ 
-	   			$project: { _id: 1, title: 1, content: 1, image: 1, url: 1, created: 1, read: { 
-		   			$anyElementTrue: [ {$ifNull: [{ $map: { "input": "$readBy", "as": "el", "in": { $eq: [ "$$el", new mongoose.Types.ObjectId(user.id)] }} }, [false]]} ]	 
-		   			}	 
-	   			}  
-	   		}	 
-	    ], function (err, nots) {
-	        if (err) {
-	            console.log(err);
-	            return;
-	        } 
-	        console.log(nots);
-	    }); 
+   //  	Notification.aggregate([
+			// { $match: { $or: [{"receivedBy": mongoose.Types.ObjectId(user.id)}, {isGlobal:true}], deletedBy: { $nin: [mongoose.Types.ObjectId(user.id)] } } },
+	  //  		{
+	  //  			$project: { _id: 1, title: 1, content: 1, image: 1, url: 1, created: 1, deliveredBy: 1, read: {
+		 //   			$anyElementTrue: [ {$ifNull: [{ $map: { "input": "$readBy", "as": "el", "in": { $eq: [ "$$el", mongoose.Types.ObjectId(user.id)] }} }, [false]]} ]
+		 //   			}
+	  //  			}
+	  //  		}
+	  //   ]).exe(function (err, nots) {
+	  //       if (err) {
+	  //           console.log(err);
+	  //           return;
+	  //       }
+	  //       console.log(nots);
+	  //   });
 
-		return [notificationsUser, notifyCount];
+		// return [notificationsUser, notifyCount];
+
 	// Get notifications quantity
-	// _.clone(notifyQuery).count(function (err, count) {
+	_.clone(notifyQuery).count(function (err, count) {
 
-	// 	if(!err) notifyCount = count;
+		if(!err) {
+			notifyCount = count;
 
-	// 	// Get notifications
-	// 	notifyQuery.sort( {created:-1} ).limit(settings.limit)
-	// 		.populate('receivedBy deliveredBy', settings.fields)
-	// 		.populate({
-	// 			path: 'readBy',
-	// 			match: { '_id': user._id },
-	// 			select: 'cod _id',
-	// 			options: { limit: 1 }
-	// 		})
-	// 		.exec(function (err, nots) {
-	// 			if(err) return done(notificationsUser, notifyCount, err);
+		}else { console.log( 'Count notification::', err); }
 
-	// 			notificationsUser = nots;
+		// Get notifications
+		notifyQuery.sort( {created:-1} ).limit(settings.limit)
+			.populate('receivedBy deliveredBy', settings.fields)
+			.populate({
+				path: 'readBy',
+				match: { '_id': user._id },
+				select: 'cod _id',
+				options: { limit: 1 }
+			})
+			.exec(function (err, nots) {
+				if(err) return done(notificationsUser, notifyCount, err);
 
-	// 		}).then(function (nots) {
+				notificationsUser = nots;
 
-	// 			done(notificationsUser, notifyCount);
-	// 		});
-	// });
+			}).then(function (nots) {
 
-	// return ( notifyQuery.then(function () {
-	// 	return [notificationsUser, notifyCount];
-	// }) );
+				done(notificationsUser, notifyCount);
+			});
+	});
+
+	return ( notifyQuery.then(function () {
+		return [notificationsUser, notifyCount];
+	}) );
 }

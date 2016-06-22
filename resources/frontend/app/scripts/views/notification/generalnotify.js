@@ -65,6 +65,7 @@ window.app || (window.app = {});
 			this.$el.html( this.template(attributes) ).fadeIn('fast');
 
 			if( this.model.attributes.readBy ) this.$el.toggleClass('without-read', !(!!this.model.get('readBy').length) );
+			if( this.model.attributes.read ) this.$el.toggleClass('without-read', !this.model.get('read') );
 
 			// Initialize renference to elements
 
@@ -114,7 +115,7 @@ window.app || (window.app = {});
 		onToLink: function (e) {
 			// e.preventDefault();
 
-			if( this.model.attributes.readBy && !this.model.get('readBy').length ){
+			if( (this.model.attributes.readBy && !this.model.get('readBy').length) || !this.model.get('read') ){
 				this.model.save({}, {patch:true, wait:true, success: function (model, resp, opts) {
 
 					// window.Misc.redirect( $toLink.attr('href') );
