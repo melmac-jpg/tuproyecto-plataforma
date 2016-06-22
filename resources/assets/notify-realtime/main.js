@@ -1,10 +1,10 @@
 // Include notiftication dependencies for client side
 require('notification-polyfill/notification');
 var config = require('../config/config'),
-	NotifyViewList = require('../../frontend/app/scripts/views/notification/notifylist'),
 	FriendshipNotifyView =  require('../../frontend/app/scripts/views/notification/friendshipnotify'),
 	GeneralNotifyView =  require('../../frontend/app/scripts/views/notification/generalnotify'),
-	NotificationModel = require('../../frontend/app/scripts/models/notification'),
+	NotifyViewList = require('../../frontend/app/scripts/views/notification/notifylist'),
+	// NotificationModel = require('../../frontend/app/scripts/models/notification'),
 	NotificationList = require('../../frontend/app/scripts/collections/notifications');
 
 // socket.io client
@@ -44,6 +44,7 @@ ioNotify.on("sendNotifications", function (nots, countNot, typeNot) {
 		case window._tp.typeNotify['friendship']: renderFriendshipNotify({notifications: nots, count: countNot});
 			break;
 		default : renderGeneralNotify({notifications: nots, count: countNot});
+			break;
 	}
 });
 

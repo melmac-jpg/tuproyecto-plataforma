@@ -2,8 +2,10 @@
 * include dependencies
 */
 var gulp = require('gulp'),
+	uglify = require('gulp-uglify'),
 	browserify = require('browserify'),
 	babelify = require('babelify'),
+	buffer = require('vinyl-buffer'),
 	source = require('vinyl-source-stream');
 
 //
@@ -16,6 +18,14 @@ gulp.task('build', function () {
 	.transform( babelify )
 	.bundle()
 	.pipe( source('realtime.app.js') )
+	.pipe( buffer() )
+	.pipe( uglify({
+		compress: {
+			drop_console: true
+		},
+		mangle: true,
+		beautify: false
+	}) )
 	.pipe( gulp.dest('./public/js/') )
 });
 
@@ -30,7 +40,7 @@ gulp.task('copy', function () {
 // watcher task of other tasks
 gulp.task('watch', function () {
 
-	gulp.watch(['./resources/assets/notify-realtime/**.js', './resources/server/server.js'], ['build']);
+	gulp.watch(['./resources/assets/notify-realtime/**.js', './resources/server/**.js', './gulpfile.js'], ['build']);
 });
 
 // Register default task
