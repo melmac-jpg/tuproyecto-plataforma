@@ -1106,6 +1106,8 @@ var app = app || {};
 				// Your code goes here.
 
 	        	Globalize.locale( locale );
+	        	window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 10 });
+
 	        	// var formatter = Globalize.formatCurrency(69900.60, "COP", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 	        	// console.log( 'formatter', formatter, Globalize.numberParser()(formatter) );
 
@@ -1115,8 +1117,9 @@ var app = app || {};
 					_parse: function( val ) {
 						if ( typeof val === "string" && val !== "" ) {
 							val = window.Globalize && this.options.numberFormat ?
-									Globalize(this.options.culture).numberParser({ maximumFractionDigits : 10 })(val) : +val;
+									Globalize(this.options.culture).numberParser()(val) : +val;
 						}
+
 						return val === "" || isNaN( val ) ? null : val;
 					},
 

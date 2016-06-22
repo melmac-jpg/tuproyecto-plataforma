@@ -55,7 +55,7 @@
 		</div>
 		<div class="row">
 			<div class="columns small-12">
-				<input type="text" name="precio_producto" value="<%- precio_producto %>" placeholder="Precio del producto" pattern="number_positive" class="spinner-currency" required>
+				<input type="text" id="precio_producto"  name="precio_producto" value="<%- precio_producto %>" placeholder="Precio del producto" class="spinner-currency" required>
 			</div>
 		</div>
 		<div class="row">

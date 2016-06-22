@@ -55,7 +55,7 @@ app || (app = {});
                     _this.loadSpinner();
                         $.ajax({
                             type: "GET",
-                            url: window.Misc.urlFull( Route.route('marketplace.compras.validatevoucher') ),
+                            url: window.Misc.urlFull( Route.route('marketplace.compras.validvoucher') ),
                             data: {purchase: _this.parameters.purchase},
                             dataType: "json",
                             success: function (data ) {

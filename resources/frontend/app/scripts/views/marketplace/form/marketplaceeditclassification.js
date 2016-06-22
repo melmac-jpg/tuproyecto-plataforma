@@ -47,13 +47,13 @@ app || (app = {});
 
             return this;
         },
-
+ 
         onEditForm: function (e) {
-            e.preventDefault();
+            e.preventDefault(); 
 
             var data = window.Misc.formToJson( e.target );
-
-            this.model.save(data, {patch:true, wait:true});
+            data.precio_producto = Globalize.numberParser()(data.precio_producto);
+            this.model.save(data, {patch:true, wait:true}); 
         },
 
         /**

@@ -4,7 +4,7 @@ var config = require('../config/config'),
 	FriendshipNotifyView =  require('../../frontend/app/scripts/views/notification/friendshipnotify'),
 	GeneralNotifyView =  require('../../frontend/app/scripts/views/notification/generalnotify'),
 	NotifyViewList = require('../../frontend/app/scripts/views/notification/notifylist'),
-	// NotificationModel = require('../../frontend/app/scripts/models/notification'),
+	NotificationModel = require('../../frontend/app/scripts/models/notification'),
 	NotificationList = require('../../frontend/app/scripts/collections/notifications');
 
 // socket.io client
