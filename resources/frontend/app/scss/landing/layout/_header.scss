@@ -317,7 +317,7 @@
 
 		// Notifications items
 		ul.notifications-items {
-			height: $tabbar-height;
+			height: $topbar-height;
 
 			> li {
 				position: relative;
@@ -326,8 +326,8 @@
 				> a {
 					display: block;
 					padding: rem-calc(0 10);
-					height: $tabbar-height;
-					line-height: $tabbar-height;
+					height: $topbar-height;
+					line-height: $topbar-height;
 
 					&.has-icon-notify {
 						color: $base;
