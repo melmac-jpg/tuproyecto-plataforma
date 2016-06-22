@@ -1,5 +1,6 @@
 
-
+// parameterization file
+// --------------------
 
 (function () {
 
@@ -143,6 +144,15 @@
 		    getInstitution: {
 		        'terpel': 37,
 		        'ecopetrol': 53
+		    },
+
+		    typeNotify: {
+		    	'general': 1,
+		    	'friendship': 2
+		    },
+
+		    getTypePayment: {
+		        'voucher': 2
 		    }
 		};
 
@@ -163,4 +173,5 @@
 	else {
 		window._tp = _tp;
 	}
+
 }).call(this);

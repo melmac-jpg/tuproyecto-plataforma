@@ -35,10 +35,10 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-infoclassification-product') ) !!}
 		<div class="row">		
 			<div class="columns small-12">
-				<select name="codigo_categoria_producto" class="chosen-select-deselect" required data-placeholder="Seleccione una categoria">
+				<select name="codigo_categoria_prod_insti" class="chosen-select-deselect" required data-placeholder="Seleccione una categoria">
 					<option value=""></option>
 					@foreach( App\CategoriaProducto::getCategories() as $key => $value)
-						<option value="{{ $key }}" <%- codigo_categoria_producto == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+						<option value="{{ $key }}" <%- codigo_categoria_prod_insti == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 					@endforeach
 				</select>
 			</div>
@@ -55,12 +55,19 @@
 		</div>
 		<div class="row">
 			<div class="columns small-12">
-				<input type="text" name="precio_producto" value="<%- precio_producto %>" placeholder="Precio del producto" pattern="number" required>
+				<input type="text" id="precio_producto"  name="precio_producto" value="<%- precio_producto %>" placeholder="Precio del producto" class="spinner-currency" required>
 			</div>
 		</div>
 		<div class="row">
 			<div class="columns small-12">
-				<input type="text" name="cantidad_producto" value="<%- cantidad_producto %>" placeholder="Cantidad del producto" pattern="number" required>
+				<input type="text" name="cantidad_producto" id="quantity-buy" value="<%- cantidad_producto %>" class="spinner-quantity no-change" required pattern="greater_than_zero" />
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="columns small-12">
+				<input type="checkbox" name="domicilio_producto" id="domicilio_producto" placeholder="envío domicilio" <%- domicilio_producto == true ? 'checked' : '' %> >
+				<span>Envío Domicilio</span>
 			</div>
 		</div>
 

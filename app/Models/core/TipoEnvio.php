@@ -26,4 +26,12 @@ class TipoEnvio extends Model
             return $query->get();      
         });
     }
+
+    public static function getTypeShipping($shipping) {
+        switch ($shipping) :
+            case 'agreement': return 1;
+            case 'shippingdomicile': return 2;
+            default: return 'Not shipping identified';
+        endswitch;
+    }
 }

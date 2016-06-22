@@ -35,6 +35,7 @@ app || (app = {});
 			'aprende(/:type)(?*queryString)': 'getLearnMain',
 			'blog/:category/:article': 'getArticle',
 			'blog(/:category)': 'getBlogMain',
+			'marketplace/compras/payment/:payment/edit': 'getPayment',
 			'marketplace/compras': 'getMarketPlaceBuyer',
 			'marketplace/ventas': 'getMarketPlaceSale',
 			'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
@@ -1171,6 +1172,16 @@ app || (app = {});
 			this.notificationListView.render();
 			this.notificationListView.trigger('getdata');
 
+		},
+
+		/**
+		* Init Main Payment
+		*/
+		getPayment: function (payment) {
+
+			var parameters = { 'purchase': payment };
+			this.marketplacePaymentView = new app.MarketplacePaymentView( {parameters:parameters} );
+			this.marketplacePaymentView.render();
 		}
 
 	}) );

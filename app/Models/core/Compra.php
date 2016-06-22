@@ -155,6 +155,49 @@ class Compra extends Model
 		return $query->first();
 	}
 
+
+	/**
+	* valid consume vouchers.
+	*/
+	public function consumeVoucher($balanceInitial = 0)
+	{
+		$query = DetalleVoucher::query();
+		$query->select('codigo_detalle_voucher','saldo_detalle_voucher');
+		$query->where('detalle_voucher.codigo_usuario', '=', Auth::user()->codigo_usuario);
+		$query->where('detalle_voucher.saldo_detalle_voucher', '>', 0);
+		$query->orderBy('detalle_voucher.codigo_detalle_voucher', 'asc');
+		$balanceuser = $query->first();
+
+		if($balanceuser instanceof DetalleVoucher) {
+			if($balanceInitial < $this->attributes['valor_total_compra']){
+	       		$balanceInitial += $balanceuser->saldo_detalle_voucher;
+				if($balanceInitial < $this->attributes['valor_total_compra']){
+					$balance = 0;
+				}else{
+					$balance = $balanceInitial - $this->attributes['valor_total_compra'];
+				}
+
+				$balanceconsumption = $balanceuser->saldo_detalle_voucher - $balance ;
+	    		
+	    		// Set balance 
+	            DetalleVoucher::where('codigo_detalle_voucher', '=', $balanceuser->codigo_detalle_voucher)
+	            ->update(['saldo_detalle_voucher' => $balance]);
+
+	            $consumeVoucher = new ConsumoVoucher();
+	        	$consumeVoucher->codigo_compra = $this->attributes['codigo_compra'];
+	            $consumeVoucher->codigo_estado = Estado::getState('active');
+	            $consumeVoucher->codigo_detalle_voucher = $balanceuser->codigo_detalle_voucher;
+	            $consumeVoucher->valor_consumo_voucher = $balanceconsumption;
+	            $consumeVoucher->fecha_consumo_voucher = date('Y-m-d H:m:s');
+	            $consumeVoucher->save();
+
+	        	$balanceInitial = Compra::consumeVoucher($balanceInitial);
+	        }
+        }
+
+        return $balanceInitial;
+    }
+
    	/**
 	* Build  Buys User.
 	*/

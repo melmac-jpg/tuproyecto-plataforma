@@ -300,18 +300,22 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 	*/
 	public static function validateNinckname($nickname, $contador = 0)
 	{
-		$newnickname = $contador > 0 ? (strlen($nickname) >= 16) ? sprintf("%s%d",substr($nickname,0,-strlen($contador)),$contador) : sprintf("%s%d",$nickname, $contador) : $nickname;
+		if(isset($nickname) && !empty($nickname)){
 
-		$query = Usuario::query();
-		$query->select('usuario.*');
-		$query->whereRaw("trim(lower(nickname_usuario)) ilike trim(lower('$newnickname'))");
-		$user = $query->first();
-		
-		$contador ++;
-		if($user instanceof Usuario){
-			$newnickname = Usuario::validateNinckname($nickname, $contador);
+			$newnickname = $contador > 0 ? (strlen($nickname) >= 16) ? sprintf("%s%d",substr($nickname,0,-strlen($contador)),$contador) : sprintf("%s%d",$nickname, $contador) : $nickname;
+
+			$query = Usuario::query();
+			$query->select('usuario.*');
+			$query->whereRaw("trim(lower(nickname_usuario)) ilike trim(lower('$newnickname'))");
+			$user = $query->first();
+			
+			$contador ++;
+			if($user instanceof Usuario){
+				$newnickname = Usuario::validateNinckname($nickname, $contador);
+			}
+			return $newnickname;
 		}
-		return $newnickname;	
+		return str_random(16);	
 	}
 
 	public static function store($data)
@@ -334,12 +338,12 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 				$user->codigo_estado = Estado::getState('active');
 			}
 
-			$username = TuProyecto::unwantedCharacters(Input::get('nombre_usuario'));
+			$username = TuProyecto::unwantedCharacters($data['nombre_usuario']);
 			// Validate unique nickname
 			$usernickname= Usuario::validateNinckname(str_slug(str_limit($username, 16), ""));
 			$user->nickname_usuario = $usernickname;
 			$user->save();
-			
+
 			$person = new Persona;
 			// Basic data validate
 			if (!$person->isValid($data)) {
@@ -506,6 +510,21 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		
    	}
 
+   	public function getName()
+   	{
+   		$name = $this->attributes['nombre_usuario'];
+   		if($this->attributes['tipo_usuario'] == $this->typeUser('person')) {
+   			$person = $this->persona;
+   			if($person->primer_apellido_persona){
+				return sprintf('%s %s', $name, $person->primer_apellido_persona);	
+   			}
+   			if($person->segundo_apellido_persona){
+				return sprintf('%s %s', $name, $person->segundo_apellido_persona);	
+   			}
+   		}
+   		return $name;
+   	}
+
    	public function getProfileUrl()
    	{
    		switch ($this->attributes['tipo_usuario']) {
@@ -519,6 +538,10 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 	/**
 	 * Defining Relations
 	*/
+	public function persona()
+    {
+        return $this->hasOne('App\Persona', 'codigo_usuario', 'codigo_usuario');
+   	}
 
 	public function entidad()
     {

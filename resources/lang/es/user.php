@@ -1,6 +1,6 @@
 <?php
 
-return array(
+return [
     'user' => 'Usuario|Usuarios',
     'unauth.comment' => '¿Quieres saber más sobre este usuario?',
 
@@ -22,7 +22,11 @@ return array(
 
     'cancel.account.confirm' => 'Recuerda: Una vez cancelada la cuenta no la puedes recuperar.',
 
-    'confirm.remove.comment.discussion' => 'Recuerda: Una vez eliminado el mensaje no lo puedes recuperar.'
+    'confirm.remove.comment.discussion' => 'Recuerda: Una vez eliminado el mensaje no lo puedes recuperar.',
 
-);
+    'notification' => [
+        'title' => 'Solicitud de contacto',
+        'content' => ':user quiere conectarse contigo.'
+    ]
+];
 

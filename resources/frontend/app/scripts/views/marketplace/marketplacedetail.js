@@ -56,7 +56,7 @@ app || (app = {});
             this.listenTo( this.model, 'change:imagen_producto', this.renderMainImage );
             this.listenTo( this.model, 'change:nombre_producto change:resumen_producto', this.renderInfoBasic );
             this.listenTo( this.model, 'change:entidad_usuario', this.renderInfoEntity );
-            this.listenTo( this.model, 'change:codigo_proyecto change:codigo_categoria_producto change:codigo_clase_producto change:precio_producto change:cantidad_producto', this.renderInfoClassification );
+            this.listenTo( this.model, 'change:codigo_proyecto change:codigo_categoria_prod_insti change:codigo_clase_producto change:precio_producto change:cantidad_producto change:domicilio_producto', this.renderInfoClassification );
             this.listenTo( this.model, 'change:descripcion_producto', this.renderInfoDescription );
             // this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
@@ -130,14 +130,14 @@ app || (app = {});
             }
 
             // reload plugins
-            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') ){
+            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'sspinner') ){
                 window.initComponent.spinnerTrigger();
 
                 // validate product quantity
-                this.$('#quantity-buy').spinner('option', 'max', this.model.get('cantidad_producto') );
+                this.$('#quantity-buy').sspinner('option', 'max', this.model.get('cantidad_producto') );
 
-                // if( parseInt(this.model.get('cantidad_producto')) <= 0 )
-                //     this.$('#quantity-buy').spinner('option', 'disabled', true );
+                if( parseInt(this.model.get('cantidad_producto')) <= 0 )
+                    this.$('#quantity-buy').spinner('option', 'disabled', true );
             }
 
             if( typeof(window.initComponent.configSlick) == 'function' && _.has($.fn, 'slick') )

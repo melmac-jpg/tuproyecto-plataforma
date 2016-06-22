@@ -132,8 +132,11 @@
 	{!! HTML::script('js/vendor/vendor.min.js') !!}
 	{{-- {{ HTML::script('js/vendor/chosen.jquery.js') }} --}}
 	{!! HTML::script('js/app.min.js') !!}
-	{{-- Realtime script --}}
-	{{-- {!! HTML::script('js/realtime.app.js') !!} --}}
+
+	@if (Auth::check())
+		{{-- Realtime script --}}
+		{!! HTML::script('js/realtime.app.js') !!}
+	@endif
 
 	{{-- Facebook SDK --}}
 	@include('public.initfacebook')

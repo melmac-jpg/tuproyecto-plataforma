@@ -1,9 +1,10 @@
 // Include notiftication dependencies for client side
 require('notification-polyfill/notification');
 var config = require('../config/config'),
-	NotifyViewList = require('../../frontend/app/scripts/views/notification/notifylist'),
 	FriendshipNotifyView =  require('../../frontend/app/scripts/views/notification/friendshipnotify'),
 	GeneralNotifyView =  require('../../frontend/app/scripts/views/notification/generalnotify'),
+	NotifyViewList = require('../../frontend/app/scripts/views/notification/notifylist'),
+	NotificationModel = require('../../frontend/app/scripts/models/notification'),
 	NotificationList = require('../../frontend/app/scripts/collections/notifications');
 
 // socket.io client
@@ -38,11 +39,12 @@ ioNotify.on("notification-channel:App\\Events\\Notification", function(message){
 ioNotify.on("sendNotifications", function (nots, countNot, typeNot) {
 
 	switch(typeNot) {
-		case 1: renderGeneralNotify({notifications: nots, count: countNot});
+		case window._tp.typeNotify['general']: renderGeneralNotify({notifications: nots, count: countNot});
 			break;
-		case 2: renderFriendshipNotify({notifications: nots, count: countNot});
+		case window._tp.typeNotify['friendship']: renderFriendshipNotify({notifications: nots, count: countNot});
 			break;
 		default : renderGeneralNotify({notifications: nots, count: countNot});
+			break;
 	}
 });
 
@@ -130,30 +132,20 @@ function sendNotification(msgAttr) {
 
 		var notifyEl = new Notification(msgAttr.title, {
 			body: msgAttr.content,
-			icon: msgAttr.icon,
-			onShow: function () {
-				// body...
-			}
+			icon: msgAttr.icon
 		});
 
-		console.log('notification::', notifyEl);
+		notifyEl.onshow = function () {
+
+			window.setTimeout( function () { notifyEl.close(); }, 10000 );
+		}
 
 		notifyEl.onclick = function () {
-			console.log( 'clicked', msgAttr.url );
 
 			if( msgAttr.url ) window.Misc.redirect( window.Misc.urlFull(msgAttr.url) );
 
 			notifyEl.close();
 		}
-
-		// notifyEl.removeEventListener('click');
-		// notifyEl.addEventListener('click', function (event) {
-		// 	event.preventDefault();
-
-		// 	console.log( 'clicked', msgAttr.url );
-		// 	window.Misc.redirect( window.Misc.urlFull(msgAttr.url) );
-
-		// }, false);
 	}
 }
 

@@ -29,6 +29,7 @@ app || (app = {});
             if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = $.extend({},this.parameters, opts.parameters);
 
+            // Initialize attributes
             this.configAlert = {
                 'wrapper': this.$el,
                 'closeTime': 7000,
@@ -58,7 +59,6 @@ app || (app = {});
             this.listenTo(this.collection, 'request', this.loadSpinner);
             this.listenTo(this.collection, 'sync', this.responseServer);
             this.on( 'getdata', this.getFirstData );
-
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
 
@@ -103,6 +103,9 @@ app || (app = {});
                 });
             });
 
+            // hide no results message
+            if( this.collection.length )
+                this.$noResults.css('display', 'none');
         },
 
         /**
@@ -142,10 +145,11 @@ app || (app = {});
         */
         addOne: function (notificationModel) {
 
-            var view = new app.NotificationItemView({
+            var view = new app.GeneralNotifyView({
                 model: notificationModel,
                 parameters: { dataFilter: this.parameters.dataFilter }
             });
+
             this.$wrapperData.append( view.render().el );
         },
 
@@ -162,20 +166,25 @@ app || (app = {});
         */
         loadSpinner: function ( target, xhr, opts ) {
 
-            this.$noResults.css('display', 'none');
+        	// hide no results message
+            if( this.collection.length )
+                this.$noResults.css('display', 'none');
 
-            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
+            if( target instanceof Backbone.Collection ){
                 this.$spinnerProduct.appendTo( this.$wrapperData.parent() );
+        		window.Misc.setSpinner( this.$spinnerProduct );
             }else{
                 this.$spinnerProduct.prependTo( this.$wrapperData.parent() );
             }
-            window.Misc.setSpinner( this.$spinnerProduct );
         },
 
         /**
         * response of the server
         */
         responseServer: function ( target, resp, opts ) {
+
+        	if( !target.length )
+                this.$noResults.fadeIn('fast');
 
             window.Misc.removeSpinner({
                 'wrap': this.$el,

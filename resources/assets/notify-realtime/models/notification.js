@@ -11,6 +11,7 @@ exports = module.exports = function (app, mongoose) {
 		deliveredBy: {type: Schema.Types.ObjectId, ref: 'User'},
 		// read: { type: Boolean, 'default': false },
 		readBy: [{type: Schema.Types.ObjectId, ref: 'User'}],
+		deletedBy: [{type: Schema.Types.ObjectId, ref: 'User'}],
 		isGlobal: { type: Boolean, 'default': false },
 		created: { type: Date, 'default': Date.now() },
 		institution: { type: Number, required: true },

@@ -59,7 +59,7 @@ class ProductoController extends Controller {
 	{
 		if (Request::ajax()) {
 		 	$data = Input::all();
-
+		 	
 			$product = new Producto;
 			if ($product->isValid($data)) {
 
@@ -183,7 +183,6 @@ class ProductoController extends Controller {
 	 */
 	public function update($id)
 	{
-
 		if (Request::ajax()) {
 
 			// Decrypt src-params
@@ -210,6 +209,12 @@ class ProductoController extends Controller {
 				DB::beginTransaction();
 	        	try {
 		            $product->fill($data);
+		            
+		            if(Input::has('domicilio_producto')){
+		            	$product->domicilio_producto = true;
+		            }else{
+		            	$product->domicilio_producto = false;
+		            }
 
 		            if(Input::has('entidad_usuario') && Input::get('entidad_usuario') !=""){
 						// Set entity
