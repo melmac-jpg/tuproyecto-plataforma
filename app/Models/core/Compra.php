@@ -157,9 +157,9 @@ class Compra extends Model
 
 
 	/**
-	* User data validate from detalle voucher.
+	* valid consume vouchers.
 	*/
-	public function validateVoucher($balanceInitial = 0)
+	public function consumeVoucher($balanceInitial = 0)
 	{
 		$query = DetalleVoucher::query();
 		$query->select('codigo_detalle_voucher','saldo_detalle_voucher');
@@ -168,43 +168,32 @@ class Compra extends Model
 		$query->orderBy('detalle_voucher.codigo_detalle_voucher', 'asc');
 		$balanceuser = $query->first();
 
-		// $totalVoucher = DetalleVoucher::getBalanceVoucher();
-
-  //       // Prepare response
-  //       $response = new \stdClass();
-  //       $response->success = true;
-
-  //       if($totalVoucher < $purchase->valor_total_compra){
-  //           $response->errors= sprintf("%s %s", "no te alcanza, tu  saldo en voucher es de ", $totalVoucher);
-  //           $response->success = false;
-  //       }
-
-			if($balanceuser instanceof DetalleVoucher) {
+		if($balanceuser instanceof DetalleVoucher) {
+			if($balanceInitial < $this->attributes['valor_total_compra']){
+	       		$balanceInitial += $balanceuser->saldo_detalle_voucher;
 				if($balanceInitial < $this->attributes['valor_total_compra']){
-		       		$balanceInitial += $balanceuser->saldo_detalle_voucher;
-					if($balanceInitial < $this->attributes['valor_total_compra']){
-						$balance = 0;
-					}else{
-						$balance = $balanceInitial - $this->attributes['valor_total_compra'];
-					}
+					$balance = 0;
+				}else{
+					$balance = $balanceInitial - $this->attributes['valor_total_compra'];
+				}
 
-					$balanceconsumption = $balanceuser->saldo_detalle_voucher - $balance ;
-		    		
-		    		// Set balance 
-		            DetalleVoucher::where('codigo_detalle_voucher', '=', $balanceuser->codigo_detalle_voucher)
-		            ->update(['saldo_detalle_voucher' => $balance]);
+				$balanceconsumption = $balanceuser->saldo_detalle_voucher - $balance ;
+	    		
+	    		// Set balance 
+	            DetalleVoucher::where('codigo_detalle_voucher', '=', $balanceuser->codigo_detalle_voucher)
+	            ->update(['saldo_detalle_voucher' => $balance]);
 
-		            $consumptionVoucher = new ConsumoVoucher();
-		        	$consumptionVoucher->codigo_compra = $this->attributes['codigo_compra'];
-		            $consumptionVoucher->codigo_estado = Estado::getState('active');
-		            $consumptionVoucher->codigo_detalle_voucher = $balanceuser->codigo_detalle_voucher;
-		            $consumptionVoucher->valor_consumo_voucher = $balanceconsumption;
-		            $consumptionVoucher->fecha_consumo_voucher = date('Y-m-d H:m:s');
-		            $consumptionVoucher->save();
+	            $consumeVoucher = new ConsumoVoucher();
+	        	$consumeVoucher->codigo_compra = $this->attributes['codigo_compra'];
+	            $consumeVoucher->codigo_estado = Estado::getState('active');
+	            $consumeVoucher->codigo_detalle_voucher = $balanceuser->codigo_detalle_voucher;
+	            $consumeVoucher->valor_consumo_voucher = $balanceconsumption;
+	            $consumeVoucher->fecha_consumo_voucher = date('Y-m-d H:m:s');
+	            $consumeVoucher->save();
 
-		        	$balanceInitial = Compra::validateVoucher($balanceInitial);
-		        }
+	        	$balanceInitial = Compra::consumeVoucher($balanceInitial);
 	        }
+        }
 
         return $balanceInitial;
     }

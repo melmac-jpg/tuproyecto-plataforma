@@ -48,7 +48,7 @@
 										<div class="bottom-item-list no-border">
 											<ul class="no-bullet options-bottom-item">
 												<li>
-													<span class="text-xlg dark-text bold-text">${{ $purchase->valor_total_compra }}</span>
+													<span class="text-xlg dark-text bold-text">$ {{ $purchase->valor_total_compra }}</span>
 												</li>
 											</ul>
 										</div>

@@ -1,12 +1,3 @@
-{{--*/ var_dump(Session::all()); /*--}}
-{{-- Alerts --}}
-{{-- @if(Session::has('_conerror')) --}}
-	<div data-alert class="alert-box-tp alert" style="display:block">
-		<i class="icon-alert"></i>
-		<span>{!! Session::get('_conerror') !!}</span>
-		<a href="#" class="close">&times;</a>
-	</div>
-{{--  @endif --}}
 <div class="row">
 	<div class="small-10 small-centered columns">
 		<div class="wrap-icon-confirm-purchase text-center">
@@ -67,9 +58,9 @@
 					</h5>
 					<table class="table-content">
 						<tr>
-							<td class="text-left dark-text bold-text">${{ $purchase->valor_total_compra }}</td>
+							<td class="text-left dark-text bold-text">$ {{ $purchase->valor_total_compra }}</td>
 							<td class="text-center dark-text bold-text">{{ $purchase->unidad_producto > 0 ? "$purchase->unidad_producto": ''}}</td>
-							<td class="text-right dark-text bold-text">${{ $purchase->unidad_producto > 0 ? ($purchase->unidad_producto * $purchase->valor_total_compra): $purchase->valor_total_compra}}</td>
+							<td class="text-right dark-text bold-text">$ {{ $purchase->unidad_producto > 0 ? ($purchase->unidad_producto * $purchase->valor_total_compra): $purchase->valor_total_compra}}</td>
 						</tr>
 						<tr>
 							<th class="text-left light-text">Unidad</th>
