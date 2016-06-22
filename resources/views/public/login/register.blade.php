@@ -59,9 +59,9 @@
 							<div class="row">
 								<div class="small-12 tablet-10 medium-9 tablet-centered columns">
 									<div class="text-center">
-										<label class="label title tabs-title text-center text-md white-text thin-text">Selecciona comó deseas registrarte:</label>
+										<label class="label title tabs-title text-center text-md white-text thin-text">Selecciona como deseas registrarte:</label>
 									</div>
-									<ul class="tabs-choice tabs-route" data-tab data-tab-init="is_hover:false">
+									<ul class="tabs-choice-register tabs-choice tabs-route" data-tab data-tab-init="is_hover:false">
 										<li class="tab-title {{ $type == 'person' || !$type ? 'active' : '' }}">
 											<a href="{{ URL::route('register',['type'=>'person']) }}" class="" aria-controls="content-logindefault">
 												<i class="icon-tab mdi mdi-account mdi-24 vtop"></i>

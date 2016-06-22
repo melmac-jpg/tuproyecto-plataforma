@@ -119,8 +119,9 @@ $tabs-menu-height: rem-calc(50) !default;
 }
 
 .content-tabs-choice {
-	padding: rem-calc(35 0 0);
+	padding: rem-calc(35 70 0);
 	background-color: $secondary-bg-color;
+	@include box-shadow(0px 2px 10px rgba($black, .5));
 
 	.tabs-title {
 		padding: 0;
