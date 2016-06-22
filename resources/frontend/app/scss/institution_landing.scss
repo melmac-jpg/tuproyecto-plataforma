@@ -110,16 +110,6 @@ a{
 
 				.top-bar-section {
 					.icon-search { color: #{$color-header-land}; }
-
-					#user-opt-menu, [data-dropdown-content], .dropdown {
-						background: transparentize($background-header-land, .1);
-
-						&.drop-bottom {
-							&:before {
-								border-color: transparent transparent transparentize($background-header-land, .1) transparent;
-							}
-						}
-					}
 				}
 			}
 
@@ -175,12 +165,19 @@ a{
 			}
 
 			.top-bar-section {
+
 				#user-opt-menu, [data-dropdown-content], .dropdown {
 
 					> li:not(.has-form) {
+
+						a:not(.button) {
+							color: $jumbo;
+						}
+
 						&:hover, &:focus {
+
 							a:hover:not(.button), a:focus:not(.button) {
-								border-bottom: 3px solid scale-color($color-before-header-land, $lightness: -15%);
+								color: $color-hover-header-land;
 							}
 						}
 					}
@@ -226,16 +223,6 @@ a{
 
 					.top-bar-section {
 						.icon-search { color: #{$color-header-land}; }
-
-						#user-opt-menu, [data-dropdown-content], .dropdown, [data-dropdown-content], .dropdown {
-							background: transparentize($background-header-land, .1);
-
-							&.drop-bottom {
-								&:before {
-									border-color: transparent transparent transparentize($background-header-land, .1) transparent;
-								}
-							}
-						}
 					}
 				}
 			}
