@@ -179,7 +179,6 @@ app || (app = {});
             $formReset[0].reset();
             $formReset.find('[class*=chosen-select]')
                       .trigger("chosen:updated");
-            $formReset.find('.view-input').attr('readonly', false);
 
         },
 
@@ -199,7 +198,7 @@ app || (app = {});
 
             this.validateEmail(sendData, function (respState, respAlert, resp) {
 
-                window.Misc.removeSpinner({
+                window.Misc.removeSpinner({ 
                     'wrap': _this.$formEdit,
                     'direct': true
                 });
@@ -208,12 +207,9 @@ app || (app = {});
                     _this.$formEdit.find('#nombre_usuario').val(resp.labelname);
                     _this.$formEdit.find('#primer_apellido_persona').val(resp.labellastname);
 
-                    _this.$formEdit.find('.view-input').attr('readonly', true);
-
                 }else{
 
                     _this.$formEdit.find('.view-input').val('');
-                    _this.$formEdit.find('.view-input').attr('readonly', false);
                 }
 
             });

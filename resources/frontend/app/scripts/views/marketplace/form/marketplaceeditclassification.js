@@ -52,9 +52,7 @@ app || (app = {});
             e.preventDefault(); 
 
             var data = window.Misc.formToJson( e.target );
-            // console.log( 'precio 1',data.precio_producto );
-            data.precio_producto = Globalize.numberFormatter({ minimumFractionDigits: 0, maximumFractionDigits: 10 })( Globalize.numberParser()(data.precio_producto) );
-            // console.log( 'precio 2',data.precio_producto );
+            data.precio_producto = Globalize.numberParser()(data.precio_producto);
             this.model.save(data, {patch:true, wait:true}); 
         },
 

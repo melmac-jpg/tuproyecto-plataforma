@@ -157,9 +157,9 @@ class Compra extends Model
 
 
 	/**
-	* User data validate from detalle voucher.
+	* valid consume vouchers.
 	*/
-	public function validateVoucher($balanceInitial = 0)
+	public function consumeVoucher($balanceInitial = 0)
 	{
 		$query = DetalleVoucher::query();
 		$query->select('codigo_detalle_voucher','saldo_detalle_voucher');
@@ -183,15 +183,15 @@ class Compra extends Model
 	            DetalleVoucher::where('codigo_detalle_voucher', '=', $balanceuser->codigo_detalle_voucher)
 	            ->update(['saldo_detalle_voucher' => $balance]);
 
-	            $consumptionVoucher = new ConsumoVoucher();
-	        	$consumptionVoucher->codigo_compra = $this->attributes['codigo_compra'];
-	            $consumptionVoucher->codigo_estado = Estado::getState('active');
-	            $consumptionVoucher->codigo_detalle_voucher = $balanceuser->codigo_detalle_voucher;
-	            $consumptionVoucher->valor_consumo_voucher = $balanceconsumption;
-	            $consumptionVoucher->fecha_consumo_voucher = date('Y-m-d H:m:s');
-	            $consumptionVoucher->save();
+	            $consumeVoucher = new ConsumoVoucher();
+	        	$consumeVoucher->codigo_compra = $this->attributes['codigo_compra'];
+	            $consumeVoucher->codigo_estado = Estado::getState('active');
+	            $consumeVoucher->codigo_detalle_voucher = $balanceuser->codigo_detalle_voucher;
+	            $consumeVoucher->valor_consumo_voucher = $balanceconsumption;
+	            $consumeVoucher->fecha_consumo_voucher = date('Y-m-d H:m:s');
+	            $consumeVoucher->save();
 
-	        	$balanceInitial = Compra::validateVoucher($balanceInitial);
+	        	$balanceInitial = Compra::consumeVoucher($balanceInitial);
 	        }
         }
 

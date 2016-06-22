@@ -232,11 +232,11 @@ class CompraController extends Controller
     }
 
     /**
-     * validate Saldo Voucher.
+     * valid Balance Voucher.
      *
      * @param  int  $purchase
      */
-    public function validateVoucher(Request $request)
+    public function validVoucher(Request $request)
     {
         if ($request->ajax()) {
             // Decrypt id
@@ -257,7 +257,7 @@ class CompraController extends Controller
             $response->success = true;
 
             if($totalVoucher < $purchase->valor_total_compra){
-                $response->errors= sprintf("%s %s", "no te alcanza, tu  saldo en voucher es de ", $totalVoucher);
+                $response->errors= Lang::get('purchase.voucher.insufficient');
                 $response->success = false;
             }
             

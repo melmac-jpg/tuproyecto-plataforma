@@ -173,11 +173,13 @@ class ConfirmarCompraController extends Controller
 
                 if($purchase->codigo_tipo_pago == TipoPago::getTypePayment('voucher')){
 
+                    // Valid balance user vouchers
                     $totalVoucher = DetalleVoucher::getBalanceVoucher();
                     if($totalVoucher < $purchase->valor_total_compra){
-                        return redirect()->route('marketplace.compras.confirm.edit', ['confirm' => $id])->withErrors(sprintf("%s %s", "no te alcanza, tu  saldo en voucher es de ", $totalVoucher), 'purchase');
+                        return redirect()->route('marketplace.compras.confirm.edit', ['confirm' => $id])->withErrors(Lang::get('purchase.voucher.insufficient'), 'purchase');
                     }
-                    $purchase->validateVoucher();
+                    // Recursive function valid vouchers
+                    $purchase->consumeVoucher();
                 }
 
                 // Mail notification
