@@ -148,9 +148,7 @@ module.exports = function (server, io, sessionStore) {
 			ioUsers[addUser.id] = socket.id;
 
 			console.log( 'socket.cookies', cookies);
-			console.log( 'socket.handshake', socket.handshake);
 
-			//
 			if(socket.handshake.session) {
 				socket.handshake.session['inst_id'] = cookies._inst_id;
 			}
@@ -161,7 +159,6 @@ module.exports = function (server, io, sessionStore) {
 
 				if(user) {
 
-					console.log( 'socket.handshake user', socket.handshake, user );
 					if(socket.handshake.session) {
 						socket.handshake.session['user'] = user.id;
 						socket.handshake.session.save(function(err){
