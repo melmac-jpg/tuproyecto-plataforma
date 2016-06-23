@@ -93,37 +93,35 @@ class ComentarioContenido extends Model {
     /**
 	 * Job Queue notification mail.
 	 */
-   	public function notification($job, $getData)
+   	public function notification($job, $data)
    	{
-		$category = Contenido::getArticle($getData['article']['url_contenido']);
+		$article = Contenido::find($data['codigo_contenido']);
+		if(!$article instanceof Contenido) {
+			abort(404);
+		}
+		$category = Contenido::getArticle($article->url_contenido);
 		if(!$category instanceof Contenido) {
             abort(404);
 		}
-
-		$commentarticle = ComentarioContenido::where('codigo_contenido', $getData['article']['codigo_contenido'])->where('codigo_comentario', $getData['codigo_comentario'])->first();
-
+		$commentarticle = ComentarioContenido::where('codigo_contenido', $article->codigo_contenido)->where('codigo_comentario', $data['codigo_comentario'])->first();
 		if(!$commentarticle instanceof ComentarioContenido) {
 			abort(404);
 		}
-
 		$comment = Comentario::find($commentarticle->codigo_comentario);
 		if(!$comment instanceof Comentario) {
 			abort(404);
 		}
-
 		// Mail notification
-		$data = [];
+		$data = array();
 		$data['_template'] = 'emails.blog.notification';
 		// Data Template
 		$data['comment'] = $comment->texto_comentario;
 		$data['_url_user_action'] = URL::route('usuario.nickname', ['nickname' => $comment->usuario->nickname_usuario], false);
-		$data['url_contenido'] = URL::route('blog.categoria.articulo', ['category'=>$category->url_tipo_contenido, 'article'=>$getData['article']['url_contenido']], false);
+		$data['url_contenido'] = URL::route('blog.categoria.articulo', ['category'=>$category->url_tipo_contenido, 'article'=>$article->url_contenido], false);
 		$data['_name_user_action'] = $comment->usuario->nickname_usuario;
-
 		$data['_subject'] = Lang::get('blog.mail.comment.subject', array('user' => $comment->usuario->nombre_usuario));
-		$data['_to'] = $getData['article']->usuario->correo_electronico;
-		$data['_to_name'] = $getData['article']->usuario->nombre_usuario;
-
+		$data['_to'] = $article->usuario->correo_electronico;
+		$data['_to_name'] = $article->usuario->nombre_usuario;
 		SendEmail::notification($data);
 		// Delete Job
 		$job->delete();

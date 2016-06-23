@@ -98,7 +98,7 @@ class ComentarioContenidoController extends Controller {
 		   			$comentarioContenido->save();
 
 		   			// Mail notification
-					Queue::push('App\ComentarioContenido@notification', ['codigo_contenido' => $comentarioContenido->codigo_contenido, 'codigo_comentario' => $comentarioContenido->codigo_comentario, 'article' => $article]);
+					Queue::push('App\ComentarioContenido@notification', ['codigo_contenido' => $comentarioContenido->codigo_contenido, 'codigo_comentario' => $comentarioContenido->codigo_comentario]);
 					
 		   			// Prepare response
 					$response = ComentarioContenido::buildComment(ComentarioContenido::getComment($comentarioContenido->codigo_contenido, $comentarioContenido->codigo_comentario));
