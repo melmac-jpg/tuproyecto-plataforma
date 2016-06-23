@@ -29,8 +29,8 @@ app || (app = {});
         initialize : function(opts){
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'readyPlayer');
             // extends parameters
-            if( _.isObject(opts.parameters) ) {
-                _.extend( this.parameters, opts.parameters );
+            if( opts !== undefined && _.isObject(opts.parameters) ) {
+                this.parameters = _.extend({}, this.parameters, opts.parameters );
             }
 
             // Init Attributes
@@ -52,7 +52,7 @@ app || (app = {});
             });
 
             // Events Listener
-            this.listenTo(this.courseThemeList, 'changeVideo', this.changeVideo);
+            this.listenTo( this.courseThemeList, 'changeVideo', this.changeVideo );
             this.listenTo( this.model, "change", this.render );
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );

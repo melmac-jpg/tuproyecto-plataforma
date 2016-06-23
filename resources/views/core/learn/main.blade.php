@@ -255,8 +255,8 @@
 			<div class="row">
 				<div class="tablet-6 columns">
 					<div class="panel-info panel-progress-course">
-						<div id="progress-course" class="progress-tooltip small-12 sky-blue radius" data-value-progress="<%= porcentaje_progreso %>">
-							<span class="meter has-tip tip-top radius" style="width: <%= porcentaje_progreso %>%" data-tooltip aria-haspopup="false" title="<%= porcentaje_progreso %>% Completado" data-options="disable_for_touch:true;touch_close_text:;append_to:#progress-course>.meter"></span>
+						<div id="progress-course" class="progress-tooltip small-12 sky-blue radius" data-value-progress="<%- porcentaje_progreso %>">
+							<span class="meter has-tip tip-top radius" style="width: <%= porcentaje_progreso %>%" data-tooltip aria-haspopup="true" title="<%= porcentaje_progreso %>% Completado" data-options="disable_for_touch:true;append_to:#progress-course>.meter"></span>
 						</div>
 					</div>
 					<div class="content-themes-course">

@@ -9,188 +9,186 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.CourseContentView = Backbone.View.extend({
+	app.CourseContentView = Backbone.View.extend({
 
-        el: '#course-content',
-        template: _.template( ($('#course-contentcourse-tpl').html() || '') ),
-        events: {
-            'click .on-unsubscribe-course': 'onUnsubscribe'
-        },
+		el: '#course-content',
+		template: _.template( ($('#course-contentcourse-tpl').html() || '') ),
+		events: {
+			'click .on-unsubscribe-course': 'onUnsubscribe'
+		},
 
-        /**
-        * Constructor Method
-        */
-        initialize : function(){
+		/**
+		* Constructor Method
+		*/
+		initialize: function(){
+			_.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+			this.registrationcourseModel = new app.RegistrationCourseModel();
 
-            this.registrationcourseModel = new app.RegistrationCourseModel();
+			// Init Attributes
+			this.courseThemeList = new app.CourseThemeList();
+			this.discussionPostList = new app.DiscussionPostList();
+			this.registrationCourseList = new app.RegistrationCourseList();
 
-            // Init Attributes 
-            this.courseThemeList = new app.CourseThemeList();
-            this.discussionPostList = new app.DiscussionPostList();
-            this.registrationCourseList = new app.RegistrationCourseList();
-            
+			var _this = this;
+			this.render = _.wrap(this.render, function(render) {
 
-            var _this = this;
-            this.render = _.wrap(this.render, function(render) {
+				_this.trigger('beforeRender');
 
-                _this.trigger('beforeRender');
+				render();
 
-                render(); 
+				_this.trigger('afterRender');
 
-                _this.trigger('afterRender');
+				return _this;
+			});
 
-                return _this; 
-            });
+			 this.configAlert = {
+				'wrapper': this.$el,
+				'closeTime': 7000,
+				'speedOpen': 500,
+				'speedClose': 500
+			};
 
-             this.configAlert = {
-                'wrapper': this.$el,
-                'closeTime': 7000,
-                'speedOpen': 500,
-                'speedClose': 500
-            };
+			// Events Listener
+			this.listenTo( this.model, 'change', this.render );
+			this.listenTo( this.model, 'request', this.loadSpinner );
+			this.listenTo( this.model, 'sync', this.responseServer );
+			this.on( 'beforeRender', this.beforeRender );
+			this.on( 'afterRender', this.afterRender );
 
-            // Events Listener
-            this.listenTo( this.model, 'change', this.render );
-            this.listenTo( this.model, 'request', this.loadSpinner );
-            this.listenTo( this.model, 'sync', this.responseServer );
-            this.on( 'beforeRender', this.beforeRender );
-            this.on( 'afterRender', this.afterRender );
+			this.listenTo( this.registrationcourseModel, 'change', this.render );
+			this.listenTo( this.registrationcourseModel, 'destroy', this.removeRegistration );
+		},
 
-            this.listenTo( this.registrationcourseModel, 'change', this.render );
-            this.listenTo( this.registrationcourseModel, 'destroy', this.removeRegistration );
-        },
+		/*
+		* Render View Element
+		*/
+		render: function(){
+			var attributes = this.model.toJSON(),
+				_this = this;
 
-        /*
-        * Render View Element
-        */
-        render: function(){
-            var attributes = this.model.toJSON(),
-                _this = this;
+			if( _.isObject(this.attributes) && this.attributes.type !== undefined ){
+				attributes.type = this.attributes.type;
+			}
+			this.$el.html( this.template(attributes) );
 
-            if( _.isObject(this.attributes) && this.attributes.type !== undefined ){
-                attributes.type = this.attributes.type;
-            }
-            this.$el.html( this.template(attributes) );
+			//Init Attributes
+			this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+			this.$wrapperUserRegistration = this.$('#side-course-students');
 
-            //Init Attributes
-            this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
-            this.$wrapperUserRegistration = this.$('#side-course-students');
+			// init reference to sections
+			this.referenceToSections();
 
-            // init reference to sections
-            this.referenceToSections();
+			this.courseThemeList.fetch( {data: {'course': this.model.get('url_curso'), 'content': true}, reset:true} );
 
-            this.courseThemeList.fetch( {data: {'course': this.model.get('url_curso'), 'content': true}, reset:true} );
+			return this;
+		},
 
-            return this;
-        },
+		/**
+		* instance to sections
+		*/
+		referenceToSections: function () {
+			// instance of themes view
+			this.courseThemeListView = new app.CourseThemeListView({
+				el: this.$('.content-themes-course'),
+				collection: this.courseThemeList,
+				attributes: {
+					'type': this.attributes.type,
+					'viewTheme': 'CourseThemeItemView'
+				}
+			});
 
-        /**
-        * instance to sections
-        */
-        referenceToSections: function () {
-            // instance of themes view
-            this.courseThemeListView = new app.CourseThemeListView({
-                el: this.$('.content-themes-course'),
-                collection: this.courseThemeList, 
-                attributes: {
-                    'type': this.attributes.type, 
-                    'viewTheme': 'CourseThemeItemView',
-                } 
-            });
+			// instance of discussion view
+			this.discussionListView = new app.DiscussionListView({
+				el: this.$wrapperDiscussion,
+				collection: this.discussionPostList,
+				parameters: {
+					'course': this.model.get('url_curso'),
+					'viewDiscussion': 'DiscussionPostView',
+					'viewDiscussionComment': 'DiscussionCommentView'
+				}
+			});
 
-            // instance of discussion view
-            this.discussionListView = new app.DiscussionListView({
-                el: this.$wrapperDiscussion,
-                collection: this.discussionPostList,
-                parameters: {
-                    'course': this.model.get('url_curso'),
-                    'viewDiscussion': 'DiscussionPostView',
-                    'viewDiscussionComment': 'DiscussionCommentView'
-                }
-            });
+			// instance of user registration course view
+			this.userRegistrationListView = new app.UserRegistrationListView({
+				el: this.$wrapperUserRegistration,
+				collection: this.registrationCourseList,
+				parameters: {
+					'course': this.model.get('url_curso')
+				}
+			});
 
-            // instance of user registration course view
-            this.userRegistrationListView = new app.UserRegistrationListView({
-                el: this.$wrapperUserRegistration,
-                collection: this.registrationCourseList,
-                parameters: {
-                    'course': this.model.get('url_curso')
-                }
-            });
+			this.confirmUnsubscribe = new app.CourseUnsubscribeConfirmView({
+				model:this.registrationcourseModel,
+				parameters: {
+				   'titleConfirm' : '¿Estás seguro que quieres abandonar este curso?',
+				   'inscripcion' : this.model.get('inscripcion'),
+				   'course' : this.model.get('url_curso')
+				}
+			});
+		},
 
-            this.confirmUnsubscribe = new app.CourseUnsubscribeConfirmView({
-                model:this.registrationcourseModel,
-                parameters: {
-                   'titleConfirm' : '¿Estás seguro que quieres abandonar este curso?',
-                   'inscripcion' : this.model.get('inscripcion'),
-                   'course' : this.model.get('url_curso')
-                }
-            });
-        },
+		/**
+		* Fires before of run render function
+		*/
+		beforeRender: function() {
+		},
 
-        /**
-        * Fires before of run render function
-        */
-        beforeRender: function() { 
-        }, 
+		/**
+		* Fires after of run render function
+		*/
+		afterRender: function() {
+			this.ready();
+		},
 
-        /**
-        * Fires after of run render function
-        */
-        afterRender: function() { 
-            this.ready();
-        },
+		/**
+		* fires libraries js and functions
+		*/
+		ready: function () {
+			// trigger libraries
+			if(_.has($.fn, 'foundation')) {
+				this.$el.foundation('abide');
+				$(document).foundation('tab', 'reflow');
+				$(document).foundation('tooltip', 'reflow');
+			}
+		},
 
-        /**
-        * fires libraries js and functions
-        */
-        ready: function () {
-            // trigger libraries
-            if(_.has($.fn, 'foundation')) {
-                this.$el.foundation('abide');
-                $(document).foundation('tab', 'reflow');
-                $(document).foundation('tooltip', 'reflow');
-            }
-        },
+		/**
+		* destroy event
+		*/
+		onUnsubscribe: function (e) {
+			e.preventDefault();
 
-        /**
-        * destroy event
-        */
-        onUnsubscribe: function (e) {
-            e.preventDefault();
+			this.registrationcourseModel.set('codigo_usuario', this.model.get('codigo_usuario'), {silent:true});
 
-            this.registrationcourseModel.set('codigo_usuario', this.model.get('codigo_usuario'), {silent:true});
+			this.confirmUnsubscribe.render();
+		},
 
-            this.confirmUnsubscribe.render();
-        },
+		/**
+		* Load spinner on the request
+		*/
+		loadSpinner: function () {
+			window.Misc.setSpinner( this.$el );
+		},
 
-        /**
-        * Load spinner on the request
-        */
-        loadSpinner: function () {
-            window.Misc.setSpinner( this.$el );
-        },
+		/**
+		* response of the server
+		*/
+		responseServer: function ( model, resp, opts ) {
+			window.Misc.removeSpinner({
+				'wrap': this.$el,
+				'direct': true
+			});
+		},
 
-        /**
-        * response of the server
-        */
-        responseServer: function ( model, resp, opts ) {
-            window.Misc.removeSpinner({
-                'wrap': this.$el,
-                'direct': true
-            });
-        },
-
-        /**
-        * Event for register course
-        */
-        removeRegistration: function (model, opts) {
-            // Redirect to Content Course
-            url = Route.route('aprende.categoria.curso' , { 'type': this.attributes.type, 'category': this.model.get('url_categoria_curso'), 'course': this.model.get('url_curso') }) ;
-            Backbone.history.navigate(url, { trigger:true });
-        }
+		/**
+		* Event for register course
+		*/
+		removeRegistration: function (model, opts) {
+			// Redirect to Content Course
+			url = Route.route('aprende.categoria.curso' , { 'type': this.attributes.type, 'category': this.model.get('url_categoria_curso'), 'course': this.model.get('url_curso') }) ;
+			Backbone.history.navigate(url, { trigger:true });
+		}
 
    });
 

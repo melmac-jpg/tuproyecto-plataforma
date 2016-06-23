@@ -756,7 +756,7 @@ app || (app = {});
 			if(window.Misc.checkSession(true)) {
 
 				if ( this.courseClassView instanceof Backbone.View ){
-					this.courseClassView.stopListening();
+					// this.courseClassView.stopListening();
 					this.courseClassView.undelegateEvents();
 				}
 
@@ -771,9 +771,9 @@ app || (app = {});
 				this.courseModel.idAttribute = 'url_curso';
 				this.courseModel.set( {'url_curso': course}, {'silent':true} );
 
-				this.courseModel.fetch();
-
 				this.courseClassView = new app.CourseClassView({ model: this.courseModel, parameters: parameters });
+
+				this.courseModel.fetch();
 			}
 		},
 
