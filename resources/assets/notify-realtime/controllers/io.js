@@ -160,7 +160,7 @@ module.exports = function (server, io, sessionStore) {
 
 				if(user) {
 
-					console.log( 'socket.handshake', socket.handshake, user );
+					console.log( 'socket.handshake user', socket.handshake, user );
 					if(socket.handshake.session) {
 						socket.handshake.session['user'] = user.id;
 						socket.handshake.session.save(function(err){
