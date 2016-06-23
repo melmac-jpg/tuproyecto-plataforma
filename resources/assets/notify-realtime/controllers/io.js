@@ -159,7 +159,7 @@ module.exports = function (server, io, sessionStore) {
 				if(user) {
 
 					if(socket.handshake.session) {
-
+						console.log( 'socket.handshake', socket.handshake, user );
 						socket.handshake.session['user'] = user.id;
 						socket.handshake.session.save(function(err){
 						 	if(err) console.log( 'Error session save::', err );
