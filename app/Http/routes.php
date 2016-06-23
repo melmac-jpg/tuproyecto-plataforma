@@ -432,7 +432,16 @@ Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 {	
 	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
 	Route::get('confirmar', ['as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm']);
-	Route::get('perfil', ['as' => 'step.perfil', 'uses' => 'AuthController@userProfile']);
+	// Route::get('perfil', ['as' => 'step.perfil', 'uses' => 'AuthController@userProfile']);
+});
+
+/*
+| Middlewares
+*/
+Route::group(['prefix' => 'confirmar', 'middleware' => 'auth'], function()
+{	
+	Route::get('persona', ['as' => 'confirmar.persona', 'uses' => 'UsuarioController@confirm']);
+	Route::get('entidad', ['as' => 'confirmar.entidad', 'uses' => 'AuthController@userProfile']);
 });
 
 /*

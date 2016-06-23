@@ -377,7 +377,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			// User institution
 			$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 
-			if(Input::get('typeuser') == Usuario::typeUser('entity')){
+			if(Input::get('typeuser') == Usuario::typeUser('entity')){			
 				$entity = new Entidad;
 				// Basic data validate
 				if (!$entity->isValidRegister($data)) {
@@ -400,13 +400,6 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('public');
 				$dataEntity->codigo_estado = Estado::getState('active');
 				$dataEntity->save();
-			}
-
-			$person = new Persona;
-			// Basic data validate
-			if (!$person->isValid($data)) {
-				throw new \Exception($person->errors);
-
 			}
 
 			// User institution
