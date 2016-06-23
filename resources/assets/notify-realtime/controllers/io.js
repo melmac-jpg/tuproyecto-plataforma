@@ -147,6 +147,8 @@ module.exports = function (server, io, sessionStore) {
 
 			ioUsers[addUser.id] = socket.id;
 
+			console.log( 'socket.handshake', cookies, socket.handshake);
+
 			//
 			if(socket.handshake.session) {
 				socket.handshake.session['inst_id'] = cookies._inst_id;
