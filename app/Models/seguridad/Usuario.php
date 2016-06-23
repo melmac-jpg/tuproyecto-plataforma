@@ -18,7 +18,7 @@ use Cookie, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL,Log;
 
 use App\Models;
 
-class Usuario extends Model implements AuthenticatableContract, CanResetPasswordContract {
+class Usuario extends BaseModel implements AuthenticatableContract, CanResetPasswordContract {
 	use Authenticatable, CanResetPassword, EntrustUserTrait;
 
 	/**
@@ -41,7 +41,9 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 	 */
 	protected $hidden = ['password', 'remember_token'];
 
-	protected $fillable = ['correo_electronico', 'nombre_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'password', 'biografia_usuario', 'imagen_usuario', 'fecha_nacimiento_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'linkedin_usuario', 'identificacion_usuario'];
+	protected $fillable = ['correo_electronico', 'nombre_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'password', 'biografia_usuario', 'imagen_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'linkedin_usuario', 'identificacion_usuario'];
+
+	protected $nullable = ['fecha_nacimiento_usuario'];
 
  	/**
 	 * Marital status
@@ -78,6 +80,20 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			'correo_electronico' => 'email|unique:pgsql.seguridad.usuario,correo_electronico,'.$this->codigo_usuario.',codigo_usuario',
 			'nickname_usuario' => 'max:15|unique:pgsql.seguridad.usuario,nickname_usuario,'.$this->codigo_usuario.',codigo_usuario',
 			'fecha_nacimiento_usuario' => 'date_format:Y-m-d'
+		);
+
+		$validator = Validator::make($data, $rules);
+		if ($validator->passes()) {
+			return true;
+		}
+		$this->errors = $validator->errors();
+		return false;
+	}
+
+	public function isValidEntity($data)
+	{
+		$rules = array(
+			'nombre_usuario' => 'required|max:250'
 		);
 
 		$validator = Validator::make($data, $rules);
@@ -237,7 +253,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
 
-		$query->join('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+		$query->leftjoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
 		// User institution
 		$query->join('core.usuario_institucion', function($join) {
@@ -361,7 +377,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 			// User institution
 			$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 
-			if(Input::get('typeuser') == Usuario::typeUser('entity')){
+			if(Input::get('typeuser') == Usuario::typeUser('entity')){			
 				$entity = new Entidad;
 				// Basic data validate
 				if (!$entity->isValidRegister($data)) {
@@ -384,13 +400,6 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 				$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('public');
 				$dataEntity->codigo_estado = Estado::getState('active');
 				$dataEntity->save();
-			}
-
-			$person = new Persona;
-			// Basic data validate
-			if (!$person->isValid($data)) {
-				throw new \Exception($person->errors);
-
 			}
 
 			// User institution
@@ -462,6 +471,7 @@ class Usuario extends Model implements AuthenticatableContract, CanResetPassword
 
 		$object->contador_gamification = $user->contador_gamification;
 		$object->posicion_gamification = $user->posicion_gamification;
+		$object->tipo_usuario = $user->tipo_usuario;
 
 		$object->srcparams = TuProyecto::encryptSrcParams([$user->codigo_usuario]);
 		return $object;

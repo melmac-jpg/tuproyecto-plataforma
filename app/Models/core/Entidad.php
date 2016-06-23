@@ -94,10 +94,11 @@ class Entidad extends BaseModel {
 				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
       		});
             $query->where('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
-            $query->orderby('entidad.codigo_usuario','asc');
-            return $query->get();
 
-        // });
+            $query->orderby('entidad.codigo_usuario','asc'); 
+            return $query->get();  
+
+        // }); 
     }
 
     public static function getUserEntitys($call)
