@@ -23,8 +23,8 @@ gulp.task('build', function () {
 		compress: {
 			drop_console: true
 		},
-		mangle: true,
-		beautify: false
+		beautify: false,
+		mangle: true
 	}) )
 	.pipe( gulp.dest('./public/js/') )
 });
