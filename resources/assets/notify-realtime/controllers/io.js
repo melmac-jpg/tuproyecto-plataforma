@@ -18,6 +18,7 @@ var sharedsession = require("express-socket.io-session"),
 * @param Function callback
 */
 function getUserFromHS(hs, callback) {
+	console.log( 'handshake', hs );
 	if(hs && hs.session && hs.session.user) {
 		User.findById(hs.session.user, callback);
 	} else {

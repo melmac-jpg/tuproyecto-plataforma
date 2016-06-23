@@ -10,8 +10,6 @@ var mongoose = require('mongoose'),
 exports = module.exports = function (app, config) {
 	// Connection to DB
 	mongoose.connect('mongodb://'+ (config.db.username && config.db.password ? config.db.username +':'+ config.db.password +'@' : '')+ config.db.host +'/'+ config.db.name);
-
-	console.log('mongodb://'+ (config.db.username && config.db.password ? config.db.username +':'+ config.db.password +'@' : '')+ config.db.host +'/'+ config.db.name)
 	
 	var connection = mongoose.connection;
 
