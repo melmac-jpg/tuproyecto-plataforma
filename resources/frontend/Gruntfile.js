@@ -452,6 +452,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/calendar/event.js',
 							'./app/scripts/views/middleware/verifyaccount.js',
 							'./app/scripts/views/middleware/stepprofile.js',
+							'./app/scripts/views/middleware/confirmprofileentity.js',
 							'./app/scripts/views/middleware/programs/applyprograms.js',
 							'./app/scripts/views/middleware/programs/requirementuserprofile.js',
 							'./app/scripts/views/middleware/programs/requirementproject.js',

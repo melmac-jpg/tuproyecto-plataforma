@@ -105,6 +105,10 @@ $breakpoint-grid-queries:
 			}
 		}
 
+		&:not(.collapse) {
+			min-width: 101% !important;
+		}
+
 		&.valign-top {
 			> .columns, [class*="column"] + [class*="column"]:last-child {
 				vertical-align: top;

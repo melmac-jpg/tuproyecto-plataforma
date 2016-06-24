@@ -223,6 +223,7 @@
 	@extend %pending-institution !optional;
 	@extend %confirm-form !optional;
 	@extend %pending-profile !optional;
+	@extend %pending-profile-entity !optional;
 	@extend %remind-form !optional;
 	@extend %reset-form !optional;
 	@extend %deactivation-account-form !optional;

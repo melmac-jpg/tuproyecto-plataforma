@@ -51,7 +51,8 @@ app || (app = {});
 			'grupo(/)(?*queryString)': 'getGroupMain',
 			'encuesta/:survey(?*queryString)': 'getSurvey',
 			'encuesta/revision/:survey/:encriptuser': 'getSurveyReview',
-			'step/perfil(?*queryString)': 'getStepProfile',
+			'confirmar/persona/:user': 'getStepProfile',
+			'confirmar/entidad/:user': 'getConfirmProfileEntity',
 			'register(/)': 'initRegister',
 			'notificaciones(/)': 'getNotificationMain'
 		},
@@ -1115,13 +1116,12 @@ app || (app = {});
 		* show step user profile view
 		* @param String nickname
 		*/
-		getStepProfile: function (queryString) {
+		getStepProfile: function (user) {
 
-			var queries = this.parseQueryString(queryString);
 
 			this.userProfileModel = new app.UserModel();
-			this.userProfileModel.idAttribute = 'nickname_usuario';
-			this.userProfileModel.set({'nickname_usuario': queries.nickname}, {'silent':true});
+			this.userProfileModel.idAttribute = 'codigo_usuario';
+			this.userProfileModel.set({'codigo_usuario': user}, {'silent':true});
 
 			if ( this.stepProfileView instanceof Backbone.View ){
 				this.stepProfileView.stopListening();
@@ -1130,7 +1130,27 @@ app || (app = {});
 
 			this.stepProfileView = new app.StepProfileView( {model: this.userProfileModel } );
 
-			this.userProfileModel.fetch();
+			this.userProfileModel.fetch({data: {type:'encrypt'}});
+		},
+
+		/**
+		* show user profile entity view
+		* @param String id
+		*/
+		getConfirmProfileEntity: function (user) {
+
+			this.userProfileModel = new app.UserModel();
+			this.userProfileModel.idAttribute = 'codigo_usuario';
+			this.userProfileModel.set({'codigo_usuario': user}, {'silent':true});
+
+			if ( this.confirmProfileEntityView instanceof Backbone.View ){
+				this.confirmProfileEntityView.stopListening();
+				this.confirmProfileEntityView.undelegateEvents();
+			}
+
+			this.confirmProfileEntityView = new app.ConfirmProfileEntityView( {model: this.userProfileModel } );
+
+			this.userProfileModel.fetch({data: {type:'encrypt'}});
 		},
 
 		/**

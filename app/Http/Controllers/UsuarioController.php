@@ -395,9 +395,23 @@ class UsuarioController extends Controller {
 	 * @param  String  $nickname
 	 * @return Response
 	 */
-	public function showUrl($nickname, $tab = null)
+	public function showUrl($id, $tab = null)
 	{
-		$user = Usuario::getDataUser($nickname);
+		// Type encrypt params
+		switch (Input::has('type')) {
+		    case 'encrypt':
+				// Decrypt src-params
+				list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
+				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+					App::abort(403);
+		 		}
+		 		$user = Usuario::find($codigo_usuario);
+		        break;
+		    default:
+				$user = Usuario::getDataUser($id);
+				break;	
+		}
+		
 		if(!$user instanceof Usuario) {
             App::abort(404);
 		}
