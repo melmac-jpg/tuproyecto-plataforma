@@ -40,7 +40,7 @@ gulp.task('copy', function () {
 // watcher task of other tasks
 gulp.task('watch', function () {
 
-	gulp.watch(['./resources/assets/notify-realtime/**.js', './resources/server/**.js', './gulpfile.js'], ['build']);
+	gulp.watch(['./resources/assets/notify-realtime/**.js', './resources/assets/config/config.json', './resources/server/**.js', './gulpfile.js'], ['build']);
 });
 
 // Register default task
