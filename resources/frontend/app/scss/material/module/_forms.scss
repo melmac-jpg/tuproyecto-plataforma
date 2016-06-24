@@ -614,6 +614,13 @@ ul.list-info-editing {
 	@include transition-delay(0s);
 	@include transition-duration(0s);
 
+	&.icon-circle {
+		width: auto;
+		height: auto;
+    left: 50%;
+    bottom: 6px;
+	}
+
 	&:hover{
 		background-color: transparentize($black, .3);
 	}
