@@ -181,6 +181,11 @@
   @import "landing/layout/sections/cecar/cecar-intro-section";
   @import "landing/layout/sections/cecar/cecar-team";
 
+  //andifuturo
+  @import "landing/layout/sections/andifuturo/andifuturo-ourgoals-section";
+  @import "landing/layout/sections/andifuturo/andifuturo-strategy-section";
+  @import "landing/layout/sections/andifuturo/andifuturo-characteristics-section";
+
 // states
 // -----------------------------
 	@import "material/state/animated";
@@ -206,4 +211,7 @@
 
 	// cecar
 	@import "landing/themes/cecar/cecar-main";
+
+	// andifuturo
+	@import "landing/themes/andifuturo/andifuturo-main";
 
