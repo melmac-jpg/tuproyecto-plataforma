@@ -126,12 +126,12 @@
 									</div>
 								@endif
 
-								<div class="row">
+								<div class="row collapse">
 									<div class="small-1 columns">
 										<span class="prefix" title="Fecha de nacimiento" data-tooltip aria-haspopup="true"><i class="mdi mdi-cake"></i></span>
 									</div>
 									<div class="small-11 columns">
-										<div class="row collapse">
+										<div class="row">
 
 											<div class="small-4 columns">
 												<select name="year" class="chosen-select" required data-placeholder="{{ Lang::choice('app.year', 1) }}">
@@ -174,7 +174,7 @@
 
 								<div class="row">
 									<div class="small-12 tablet-4 medium-3 tablet-centered columns">
-										{!! Form::submit('Continuar', ['class' => 'button xmedium sky-blue expand btn-shadow radius']) !!}
+										{!! Form::submit('Continuar', ['class' => 'button small sky-blue expand btn-shadow radius']) !!}
 									</div>
 								</div>
 							</div>
@@ -351,7 +351,7 @@
 
 								<div class="row collapse">
 									<div class="small-12 tablet-6 tablet-centered columns">
-										{!! Form::submit('Continuar', ['class' => 'button xmedium sky-blue expand btn-shadow radius']) !!}
+										{!! Form::submit('Continuar', ['class' => 'button small sky-blue expand btn-shadow radius']) !!}
 									</div>
 								</div>
 								{!! Form::close() !!}
