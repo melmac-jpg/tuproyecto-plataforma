@@ -19,7 +19,8 @@ app || (app = {});
         events: {
         	'submit #form-step-profile': 'onStore',
             'click #change-image-step-profile': 'onChangeImage',
-            'change .choice-filter-class': 'onChangeClass'
+            'change .choice-filter-class': 'onChangeClass',
+            'blur #email': 'onValidateEmail'
         },
         parameters: {
            //
@@ -39,6 +40,7 @@ app || (app = {});
 
             //Init Attribute
             this.$modalImageCrop = $('#modal-image-step-profile');
+            this.$fldEmail = this.$('#email:not([data-reveal] input)');
 
             this.configAlert = {
                 'wrapper': this.$el,
@@ -80,6 +82,9 @@ app || (app = {});
             var attributes = this.model.toJSON();
 
             this.$el.html( this.templateEntity(attributes) );
+
+            // Initialize references
+            this.$formEdit = this.$('#form-step-profile-entity');
 
             // Initialize attributes
 
@@ -388,6 +393,105 @@ app || (app = {});
 
             _this.$('#class-complementary-container').html( _this.templateClassComplementary({'typeclass': parseInt($(e.currentTarget).val()) }) );
 
+        },
+
+        /**
+        * validate email new user contact
+        */
+        onValidateEmail: function (e) {
+
+            var _this = this,
+                email = (e !== undefined && e.type != 'opened' && $(e.currentTarget).length) ? 
+                            $(e.currentTarget).val() : 
+                                (!this.$fldEmail.length && e !== undefined ) ? 
+                                        this.$('#email').val() : this.$fldEmail.val(),
+                sendData = {
+                    'email': email
+                };
+
+            this.validateEmail(sendData, function (respState, respAlert, resp) {
+
+                window.Misc.removeSpinner({
+                    'wrap': _this.$formEdit,
+                    'direct': true
+                });
+                
+                if( respState ){
+                    _this.$formEdit.find('#nombre_usuario').val(resp.labelname);
+                    _this.$formEdit.find('#primer_apellido_persona').val(resp.labellastname);
+
+                    // _this.$formEdit.find('.view-input').attr('readonly', true);
+
+                }else{
+
+                    // _this.$formEdit.find('.view-input').val('');
+                    // _this.$formEdit.find('.view-input').attr('readonly', false);
+                }
+
+            });
+        },
+
+        /**
+        * validate E-mail of the team project
+        * @param String email
+        * @return Array | [Boolean, Object]
+        */
+        validateEmail: function (sendData, callback) {
+
+            var _this = this,
+                respReturn = true,
+                configAlert = this.configAlert,
+                _data = {
+                    'email': ''
+                };
+
+            if( _.isObject(sendData) )
+                _.extend(_data, sendData);
+
+
+            if( window.Misc.isEmail(_data['email']) ) {
+
+                window.Misc.setSpinner( _this.$formEdit);
+                $.get(document.url + Route.route('usuario.valid.email'), _data, function (resp) {
+
+                    if( resp.success !== undefined ){
+
+                        var type = resp.success ? 'success' : 'alert',
+                            text = resp.success ? 
+                                   (resp.message !== undefined ? resp.message : '')
+                                   : resp.errors;
+
+                        if( _.isObject(resp.errors) ){
+
+                            var listError = '<ul>';
+
+                            $.each(resp.errors, function(field, item) {
+                                 listError += '<li>'+ item[0] +'</li>';
+                            });
+                            listError += '</ul>';
+
+                            text = listError;
+                        }
+                        
+                        var conf = {
+                            'text': text,
+                            'type': type
+                        };
+
+                        _.extend(configAlert, conf);
+
+                        if (!resp.success) {
+
+                            respReturn = false;
+
+                        }
+                    }
+
+                    if( typeof callback == 'function' ){
+                        callback.call(null, respReturn, configAlert, resp);
+                    }
+                });
+            }
         }
 
    });
