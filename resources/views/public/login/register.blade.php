@@ -54,14 +54,14 @@
 					@endif
 
 					{{-- Default register form --}}
-					<div class="content-tabs-choice">
+					<div id="content-tabs-register" class="content-tabs-choice">
 						@if($institution->registro_persona  && $institution->registro_entidad)
 							<div class="row">
-								<div class="small-12 tablet-10 medium-9 tablet-centered columns">
-									<div class="text-center">
-										<label class="label title tabs-title text-center text-md white-text thin-text">Selecciona comó deseas registrarte:</label>
-									</div>
-									<ul class="tabs-choice tabs-route" data-tab data-tab-init="is_hover:false">
+								<div class="small-12 tablet-11 tablet-centered columns">
+
+									<label class="label title tabs-title text-center text-md white-text thin-text">Selecciona como deseas registrarte:</label>
+
+									<ul class="tabs-choice-register tabs-choice tabs-route" data-tab data-tab-init="is_hover:false">
 										<li class="tab-title {{ $type == 'person' || !$type ? 'active' : '' }}">
 											<a href="{{ URL::route('register',['type'=>'person']) }}" class="" aria-controls="content-logindefault">
 												<i class="icon-tab mdi mdi-account mdi-24 vtop"></i>
@@ -75,6 +75,8 @@
 											</a>
 										</li>
 									</ul>
+									<span class="circle-icon-tabs hide-for-mobile-only"><i class="mdi mdi-lock"></i></span>
+
 								</div>
 							</div>
 						@endif
@@ -82,17 +84,22 @@
 
 					<div class="content-register-inner">
 
-						<div class="tabs-content">
-							@if($institution->registro_entidad && $type == 'entity' || !$institution->registro_persona && $institution->registro_entidad)
-								<section class="content active" id="content-loginentity">
-									@include ('public.login.loginentity')
-								</section>
-							@else
-								<section class="content active" id="content-logindefault">
-									@include ('public.login.logindefault')
-								</section>
-							@endif
+						<div class="row">
+							<div class="small-12 tablet-11 tablet-centered columns">
+								<div class="tabs-content">
+									@if($institution->registro_entidad && $type == 'entity' || !$institution->registro_persona && $institution->registro_entidad)
+										<section class="content active" id="content-loginentity">
+											@include ('public.login.loginentity')
+										</section>
+									@else
+										<section class="content active" id="content-logindefault">
+											@include ('public.login.logindefault')
+										</section>
+									@endif
+								</div>
+							</div>
 						</div>
+
 					</div>
 				@endif
 			</div>
