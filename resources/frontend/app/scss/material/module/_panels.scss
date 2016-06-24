@@ -151,7 +151,7 @@
 	padding: rem-calc(45 25);
 	background-color: $secondary-bg-color;
 	width: 100%;
-	@include box-shadow(0px 2px 8px rgba($black, .4));
+	@include box-shadow(0px 2px 6px rgba($black, .4));
 	border-bottom: 8px solid $gray-cloud;
 
 	.hpanel-title {

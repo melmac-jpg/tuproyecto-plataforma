@@ -61,14 +61,14 @@
 				<div id="confirm-profile-content" class="inner-signin panel-info">
 					{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-step-profile') ) !!}
 					{{-- header panel --}}
-					<div class="header-confirm-prolie content-header-panel">
+					<div class="header-confirm-profile content-header-panel">
 						<div id="step-profile-main-image" class="wrapper-image-edit image-area-drop confirm-profile-circle">
 							{{-- Render image template--}}
 						</div>
 
 						<div class="hpanel-title">
-							<h6 class="white-text">Registro persona</h6>
-							<p class="clean-bottom text-sm thin-text white-text">Para finalizar tu registro completa los campos.</p>
+							<h5 class="bold-header white-text">Registro persona</h5>
+							<p class="clean-bottom text-xmd thin-text white-text">Para finalizar tu registro completa los campos.</p>
 						</div>
 					</div>
 
@@ -126,12 +126,12 @@
 									</div>
 								@endif
 
-								<div class="row">
+								<div class="row collapse">
 									<div class="small-1 columns">
 										<span class="prefix" title="Fecha de nacimiento" data-tooltip aria-haspopup="true"><i class="mdi mdi-cake"></i></span>
 									</div>
 									<div class="small-11 columns">
-										<div class="row collapse">
+										<div class="row">
 
 											<div class="small-4 columns">
 												<select name="year" class="chosen-select" required data-placeholder="{{ Lang::choice('app.year', 1) }}">
@@ -174,7 +174,7 @@
 
 								<div class="row">
 									<div class="small-12 tablet-4 medium-3 tablet-centered columns">
-										{!! Form::submit('Continuar', ['class' => 'button xmedium sky-blue expand btn-shadow radius']) !!}
+										{!! Form::submit('Continuar', ['class' => 'button small sky-blue expand btn-shadow radius']) !!}
 									</div>
 								</div>
 							</div>
@@ -185,5 +185,19 @@
 			</div>
 		</div>
 	</script>
+
+	{{-- Image Profile template --}}
+	<script type="text/template" id="main-image-profile-tpl">
+		<img src="<%- imagen_usuario %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="image-user-profile" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+		<% if(owner){ %>
+			<button id="change-image-step-profile" class="edit-photo change-photo icon-circle white xsmall icon-21 circle-shadow">
+				<div class="edit-photo-content">
+					<i class="mdi mdi-pencil gray-light"></i>
+				</div>
+			</button>
+		<% } %>
+		<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>">
+	</script>
+
 </section>
 @stop
