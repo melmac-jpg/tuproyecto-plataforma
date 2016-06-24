@@ -5,6 +5,8 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Contracts\Auth\Guard;
 
+use TuProyecto, Auth;
+
 use App\Estado, App\RegistroSesion; 
 
 class Confirm
@@ -24,7 +26,8 @@ class Confirm
     protected $except = [
         'logout',
         'step/*',
-        'usuario/confirmacion/correo'
+        'usuario/confirmacion/correo',
+        'confirmar/*'
     ];
 
     /**
@@ -52,7 +55,7 @@ class Confirm
                 return redirect()->route('step.confirmar');
             }
             if (session('_user_status') == Estado::getState('pending')) {
-                return redirect()->route('step.perfil', ['nickname' => $this->auth->user()->nickname_usuario]);
+                return redirect()->route( $this->auth->user()->tipo_usuario == $this->auth->user()->typeUser('person') ? 'confirmar.persona' : 'confirmar.entidad' , ['id-user' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])]);
             }
         }
         return $next($request);

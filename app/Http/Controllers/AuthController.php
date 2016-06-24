@@ -18,7 +18,7 @@ class AuthController extends Controller {
      */
     public function __construct()
     {
-        $this->middleware('guest', ['except' => ['logOut', 'userProfile', 'IdentitySwitch']]);
+        $this->middleware('guest', ['except' => ['logOut', 'profileEntity', 'IdentitySwitch', 'profilePerson']]);
     }
 
 	/*
@@ -256,17 +256,27 @@ class AuthController extends Controller {
 	 *
 	 * @return Response
 	 */
-	public function userProfile()
+	public function profilePerson()
 	{	
-		if(!Input::has('nickname')) {
-			return Redirect::route('step.perfil', ['nickname' => Auth::user()->nickname_usuario]);
-		}
-
 		$data = [];
 		$data['userInstitution'] = UsuarioInstitucion::getUserInstitution(Auth::user()->codigo_usuario);
 		$data['birthdate'] = Auth::user()->getDateBirth();
 
 		return View::make('core/middleware/pendingprofile', $data);
+	}
+
+	/**
+	 * Return view .
+	 *
+	 * @return Response
+	 */
+	public function profileEntity()
+	{	
+		
+		$data = [];
+		$data['userInstitution'] = UsuarioInstitucion::getUserInstitution(Auth::user()->codigo_usuario);
+
+		return View::make('core/middleware/pendingprofileentity', $data);
 	}
 
 	/**
