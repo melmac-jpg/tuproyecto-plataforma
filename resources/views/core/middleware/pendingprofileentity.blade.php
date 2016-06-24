@@ -131,20 +131,9 @@
 									</div>
 
 									<div class="tablet-6 columns">
-										<div class="panel-info with-title editable">
-											<div id="user-interests-container" class="editable-item">
-												<h5 class="title-panel text-left">
-													<span class="field-text">Sectores de interés</span>
-													<button class="edit-field-button right edit-field" data-edit-template="interests"><i class="mdi mdi-pencil"></i></button>
-												</h5>
-												<div class="field-editing content-form-editing">
-													{{-- Render template edit form--}}
-												</div>
-												<ul class="list-info-profile list-interests-profile disc text-md">
-													{{-- Render views item of reason --}}
-												</ul>
-											</div>
-										</div>
+										<h5>
+											<span class="field-text">Sectores de interes</span>
+										</h5>
 									</div>
 								</div>
 
