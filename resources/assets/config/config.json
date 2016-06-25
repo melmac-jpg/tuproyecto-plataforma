@@ -1,6 +1,6 @@
 {
 	"port": 3001,
-	"host": "http://redemprendedoresbavaria.net",
+	"host": "http://tuproyecto.com",
 	"db": {
 		"name": "tuproyecto",
 		"host": "localhost",
