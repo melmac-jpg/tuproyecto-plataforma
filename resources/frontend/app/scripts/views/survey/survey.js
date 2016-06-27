@@ -140,7 +140,7 @@ app || (app = {});
             if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
                 window.initComponent.chosenTrigger();
 
-            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
+            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'sspinner') )
                 window.initComponent.spinnerTrigger();
 
             if( typeof(window.initComponent.datepickerTrigger) == 'function' && _.has($.fn, 'datetimepicker') )
