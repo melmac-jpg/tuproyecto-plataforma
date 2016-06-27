@@ -32,13 +32,12 @@ class Notificacion extends Model
     {
     	// Get user
         $user = Usuario::where('cod', Auth::user()->codigo_usuario)->first();
-
 		// Get notifications
 	   	$data = Notificacion::raw(function($collection) use ($user)
 		{
 		    return $collection->aggregate([
-   				[ '$match' => ['institution' => ['$eq' => RegistroSesion::getInstitution()]] ],
-				[ '$match' => ['receivedBy' => ['$in' => [new ObjectID($user->_id)]]] ],
+   				[ '$match' => ['institution' => ['$eq' => RegistroSesion::getInstitution()]] ],				
+				[ '$match' => ['$or' => [ ['receivedBy' => ['$in' => [new ObjectID($user->_id)]]], ['isGlobal' => ['$eq' => true]] ] ] ],
 				[ '$match' => ['deletedBy' => ['$nin' => [new ObjectID($user->_id)]]] ],
 				[ '$match' => ['type' => ['$eq' => Notificacion::getType('general')]] ],
 	 			[ '$skip' => intval(Input::get('offset')) ],
