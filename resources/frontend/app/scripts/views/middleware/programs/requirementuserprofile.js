@@ -105,7 +105,7 @@ app || (app = {});
             }
 
             // reload plugins
-            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
+            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'sspinner') )
                 window.initComponent.spinnerTrigger();
 
             if( typeof(window.initComponent.configSticky) == 'function' && _.has($.fn, 'sticky') )
