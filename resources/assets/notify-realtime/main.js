@@ -4,11 +4,11 @@ var config = require('../config/config'),
 	FriendshipNotifyView =  require('../../frontend/app/scripts/views/notification/friendshipnotify'),
 	GeneralNotifyView =  require('../../frontend/app/scripts/views/notification/generalnotify'),
 	NotifyViewList = require('../../frontend/app/scripts/views/notification/notifylist'),
-	// NotificationModel = require('../../frontend/app/scripts/models/notification'),
+	NotificationModel = require('../../frontend/app/scripts/models/notification'),
 	NotificationList = require('../../frontend/app/scripts/collections/notifications');
 
 // socket.io client
-var ioNotify = require('socket.io-client').connect( config.host +':'+ config.port +'/nsp-notify', { 'forceNew': true });
+var ioNotify = require('socket.io-client').connect( window.location.host +':'+ config.port +'/nsp-notify', { 'forceNew': true });
 
 // Initialize attributes
 var PERMISSION_GRANTED = 'granted',

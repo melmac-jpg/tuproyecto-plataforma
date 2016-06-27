@@ -29,14 +29,14 @@ app || (app = {});
             _.bindAll(this, 'onLoadMore');
 
             // Extend options parameters
-            if( _.isObject(opts.parameters) ){
-                _.extend(this.parameters, opts.parameters);
+            if( opts !== undefined && _.isObject(opts.parameters) ){
+                this.parameters = _.extend({}, this.parameters, opts.parameters);
             }
 
             //Init Attributes
             this.$postsWrap = this.$('#discussion-posts-wrap');
             this.$textDiscussion = this.$('#texto_discucion');
-            
+
             this.$wysiwygDiscussion = this.$('.wysiwyg-single');
             this.$noResults = this.$('.no-results-filter');
             this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
@@ -53,10 +53,19 @@ app || (app = {});
             this.listenTo( this.collection, 'all', this.render);
             this.on('getdata', this.getFirstData);
 
+            $( window ).off("scroll", this.onLoadMore);
             $( window ).on("scroll", this.onLoadMore);
 
             this.trigger('getdata');
             this.wysiwygTrigger();
+        },
+
+        /**
+        * get reset data
+        *
+        */
+        getFirstData: function  () {
+            this.collection.getFirstPage( {reset:true, data: this.dataFilter} );
         },
 
         /*
@@ -74,9 +83,9 @@ app || (app = {});
         addOne: function (discussionModel) {
 
             var view = new app[this.parameters['viewDiscussion']]({
-                model: discussionModel,  
+                model: discussionModel,
                 parameters: {
-                'viewDiscussionComment': this.parameters['viewDiscussionComment']
+                	'viewDiscussionComment': this.parameters['viewDiscussionComment']
                 }
             });
             this.$postsWrap.prepend( view.render().el );
@@ -86,7 +95,7 @@ app || (app = {});
         * Render all view comment of the collection
         */
         addAll: function () {
-            
+
             this.$postsWrap.html('');
             this.collection.forEach( this.addOne, this );
         },
@@ -155,18 +164,10 @@ app || (app = {});
         },
 
         /**
-        * get reset data
-        *
-        */
-        getFirstData: function  () {
-            this.collection.getFirstPage( {reset:true, data: this.dataFilter} );
-        },
-
-        /**
         * load more posts
         */
         onLoadMore: function (e) {
-            
+
             e.preventDefault();
             var _this = this;
 
@@ -193,7 +194,9 @@ app || (app = {});
         */
         wysiwygTrigger:  function () {
 
-            this.$wysiwygDiscussion.wysiwyg({
+        	this.$wysiwygDiscussion.each(function(index, element) {
+
+        		$(element).wysiwyg({
                     classes: 'some-more-classes',
                     toolbar: 'bottom-selection',
                     dropfileclick: 'Drop image or click',
@@ -393,7 +396,7 @@ app || (app = {});
                     // }
                 })
                 .change(function(e){
-                    var currentEditor = $(e.target).data('wysiwyg').wysiwygeditor.getElement();
+                    var currentEditor = $(e.target).data('wysiwygjs').wysiwygeditor.getElement();
                     var linksEditor = $( currentEditor ).find('a');
 
                     linksEditor.each(function(index, el) {
@@ -408,6 +411,7 @@ app || (app = {});
                         });
                     });
                 });
+        	});
         }
    });
 

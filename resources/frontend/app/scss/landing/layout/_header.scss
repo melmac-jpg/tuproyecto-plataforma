@@ -29,22 +29,6 @@
 						color: $color-header-land;
 					}
 				}
-
-				#user-opt-menu, [data-dropdown-content], .dropdown {
-					background: transparentize($background-header-land, .1);
-					// @include box-shadow(0px 0px 1px $base);
-
-					> li:not(.has-form) {
-						&:hover, &:focus {
-							background-color: $smoke;
-
-							a:hover:not(.button), a:focus:not(.button) {
-								background-color: $smoke;
-								border: none;
-							}
-						}
-					}
-				}
 			}
 		}
 
@@ -171,10 +155,6 @@
 					&.has-icon-notify {
 						color: $base;
 						font-size: rem-calc(30);
-
-						// &.message-notify { font-size: rem-calc(30) }
-						// &.friendship-notify { font-size: rem-calc(35) }
-						// &.notification-notify { font-size: rem-calc(34) }
 					}
 				}
 			}
@@ -206,18 +186,17 @@
 				}
 			}
 			#user-opt-menu, [data-dropdown-content], .dropdown {
-				background: $topbar-dropdown-bg;
-				border: none;
-				@include box-shadow(none);
 
 				> li:not(.has-form) {
-					background: transparent;
+
+					a:not(.button) {
+						color: $jumbo;
+					}
 
 					&:hover, &:focus {
 
 						a:hover:not(.button), a:focus:not(.button) {
-							background-color: transparent;
-							border-bottom: 3px solid $color-hover-header-land;
+							color: $color-hover-header-land;
 						}
 					}
 				}
@@ -299,22 +278,6 @@
 							color: $color-header-land;
 						}
 					}
-
-					#user-opt-menu, [data-dropdown-content], .dropdown {
-						background: transparentize($background-header-land, .1);
-						// @include box-shadow(0px 0px 1px $base);
-
-						> li:not(.has-form) {
-							&:hover, &:focus {
-								background-color: $smoke;
-
-								a:hover:not(.button), a:focus:not(.button) {
-									background-color: $smoke;
-									border: none;
-								}
-							}
-						}
-					}
 				}
 			}
 		}
@@ -354,7 +317,7 @@
 
 		// Notifications items
 		ul.notifications-items {
-			height: $tabbar-height;
+			height: $topbar-height;
 
 			> li {
 				position: relative;
@@ -363,8 +326,8 @@
 				> a {
 					display: block;
 					padding: rem-calc(0 10);
-					height: $tabbar-height;
-					line-height: $tabbar-height;
+					height: $topbar-height;
+					line-height: $topbar-height;
 
 					&.has-icon-notify {
 						color: $base;

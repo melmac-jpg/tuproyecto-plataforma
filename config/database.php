@@ -93,7 +93,7 @@ return [
 		    'username' => env('MDB_USERNAME'),
 		    'password' => env('MDB_PASSWORD'),
 		    'options' => [
-		        'database' => 'admin'
+		        'database' => 'tuproyecto'
 		    ]
 		]
 
