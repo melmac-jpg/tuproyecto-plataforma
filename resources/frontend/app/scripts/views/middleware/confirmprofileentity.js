@@ -17,7 +17,7 @@ app || (app = {});
         templateDetailClass: _.template( ($('#detail-class-tpl').html() || '') ),
         templateClassComplementary: _.template( ($('#info-class-complementary-tpl').html() || '') ),
         events: {
-        	'submit #form-step-profile': 'onStore',
+        	'submit #form-step-profile-entity': 'onStore',
             'click #change-image-step-profile': 'onChangeImage',
             'change .choice-filter-class': 'onChangeClass',
             'blur #email': 'onValidateEmail'
@@ -36,7 +36,7 @@ app || (app = {});
             if( opts.parameters !== undefined && _.isObject(opts.parameters) )
                 _.extend(this.parameters, opts.parameters);
 
-            // this.interestsList = new app.UserInterestsList();
+            this.interestsList = new app.UserInterestsList();
 
             //Init Attribute
             this.$modalImageCrop = $('#modal-image-step-profile');
@@ -96,6 +96,7 @@ app || (app = {});
 
                 // reference to views
                 this.renderMainImage();
+                this.referenceViews();
             }
 
         },
@@ -135,6 +136,30 @@ app || (app = {});
 
             if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
                 window.initComponent.select2Trigger();
+
+        },
+
+        /**
+        * reference to views
+        */
+        referenceViews: function () {
+
+            this.projectEditInterests = new app.ProfileEditInterests( {
+                el: '#profile-interests-container',
+                model: this.model,
+                collection: this.interestsList,
+                parameters: {
+                    'interests': this.interestsList,
+                    'codigo_usuario': this.model.get('codigo_usuario')
+                }
+            } );
+            this.projectEditInterests.render();
+
+            // Interests
+            this.interestsList.fetch({
+                data: {codigo_usuario: this.model.get('codigo_usuario')},
+                reset: true
+            });
 
         },
 
@@ -217,10 +242,14 @@ app || (app = {});
                 uploaderImg: $('#uploader-image-step-profile'),
                 templateImgUploader: 'qq-img-uploader-template',
                 configImg: {
-                    maxWidthImg : 240 * 5,
-	                maxHeightImg : 240 * 5,
-	                minWidthImg : 240,
-	                minHeightImg : 240
+                 //    maxWidthImg : 240 * 5,
+	                // maxHeightImg : 240 * 5,
+	                // minWidthImg : 240,
+	                // minHeightImg : 240
+                    maxWidthImg : 770 * 4,
+                    maxHeightImg : 460 * 4,
+                    minWidthImg : 770,
+                    minHeightImg : 460
                 },
                 uploadding: {
                     inputName: 'file',
@@ -378,7 +407,12 @@ app || (app = {});
              e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );
-            _.extend( data, {'checkaccount': true, 'view': 'rol','fecha_nacimiento_usuario': [data.year, data.month, data.day].join('-')} );
+            _.extend( data, {
+                'checkaccount': true, 
+                'view': 'rol',
+                'fecha_nacimiento_usuario': [data.year, data.month, data.day].join('-'),
+                '_token': $('meta[name="csrf-token"]').attr('content') 
+            } );
 
             this.model.save( data, {patch: true, wait: true} );
         },
@@ -386,8 +420,7 @@ app || (app = {});
         onChangeClass: function (e) {
             e.preventDefault();
 
-            var _this = this;       
-            // _this.loadSpinner();
+            var _this = this;
 
             _this.$('#class-detail-container').html( _this.templateDetailClass({'typeclass': parseInt($(e.currentTarget).val()) }) );
 
@@ -417,7 +450,7 @@ app || (app = {});
                 });
                 
                 if( respState ){
-                    _this.$formEdit.find('#nombre_usuario').val(resp.labelname);
+                    _this.$formEdit.find('#nombre_usuario_contacto').val(resp.labelname);
                     _this.$formEdit.find('#primer_apellido_persona').val(resp.labellastname);
 
                     // _this.$formEdit.find('.view-input').attr('readonly', true);

@@ -1109,4 +1109,36 @@
 			<a href="#" title="Quitar notificación" class="remove-notify content-close">&times;</a>
 		</div>
 	</script>
+
+	<script type="text/template" id="add-entity-interests-form-tpl">
+
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-profile-interests') ) !!}
+		<div class="row">
+			<div class="tablet-12 tablet-centered columns">
+				{!! Form::select('codigo_sector_interes', ['' => ''] + App\SectorInteres::getInterests(), null, [
+					'class'=> 'chosen-select',
+					'id'=> 'codigo_sector_interes',
+					'data-placeholder' => 'Seleccione sector de interés'])
+				!!}
+			</div>
+		</div>
+		<div class="row">
+			<div class="tablet-12 tablet-centered columns">
+				<div class="row">
+					<div class="tablet-3 tablet-offset-6 columns"></div>
+					<div class="tablet-3 columns">
+						<button id="add-entity-interests" class="button tiny expand sky-blue btn-shadow radius">Agregar</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	{!! Form::close() !!}
+
+	</script>
+
+	<script type="text/template" id="interest-item-profile-tpl">
+		<em><%- nombre_sector_interes %></em>
+		<a href="#" title="Borrar" class="remove-interest">&#215;</a>
+	</script>
+
 @endif

@@ -59,7 +59,7 @@
 		<div class="row">
 			<div class="small-12 tablet-10 tablet-centered columns">
 				<div id="confirm-profile-content" class="inner-signin panel-info">
-					{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-step-profile') ) !!}
+					{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-step-profile-entity') ) !!}
 					{{-- header panel --}}
 					<div class="header-confirm-profile content-header-panel">
 
@@ -134,15 +134,25 @@
 										<label for="precio_producto" class="title-profile-entity-field sky-blue-text">
 											Información adicional
 										</label>
-										<textarea placeholder="Describe tu entidad en x palabras" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="4" pattern="max_char_textarea"></textarea>
+										<textarea placeholder="Describe tu entidad en x palabras" required="required" name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="max_char_textarea"></textarea>
 									</div>
 								</div>
 
 								<div class="row">
 									<div class="small-12 columns">
-										<label for="precio_producto" class="title-profile-entity-field sky-blue-text">
-											Sector económico
+										<label for="codigo_sector_interes" class="title-profile-entity-field sky-blue-text">
+											Sector interés
 										</label>
+										<div id="profile-interests-container">
+											<div class="select-interest-entity">
+												{{-- Render template edit form--}}
+											</div>
+											<div class="content-data-list content-interests-list">
+												<ul class="list-info-editing list-interests-profile disc text-md">
+													{{-- Render views item of interests --}}
+												</ul>
+											</div>
+										</div>
 									</div>
 								</div>
 
@@ -155,26 +165,21 @@
 											<li>
 												<div class="row">
 													<div class="small-12 columns">
-														{!! Form::text('correo_electronico', null, [
-													'id' => 'fld-email-register',
-													'required' => 'required',
-													'pattern' => 'email',
-													'placeholder' => 'E-mail'
-												]) !!}
+														<input type="text" id="email" name="email" placeholder="E-mail" required pattern="email">
 													</div>
 												</div>
 											</li>
 											<li>
 												<div class="row">
 													<div class="small-12 columns">
-														{!! Form::text('nombre_usuario', null, ['required' => 'required', 'placeholder' => 'Nombre']) !!}
+														<input type="text" id="nombre_usuario_contacto" name="nombre_usuario_contacto" placeholder="Nombre" required maxlength="200" class="view-input">
 													</div>
 												</div>
 											</li>
 											<li>
 												<div class="row">
 													<div class="small-12 columns">
-														{!! Form::text('primer_apellido_persona', null, ['required' => 'required', 'placeholder' => 'Primer apellido']) !!}
+														<input type="text" id="primer_apellido_persona" name="primer_apellido_persona" placeholder="Apellido" required maxlength="200" class="view-input">
 													</div>
 												</div>
 											</li>
@@ -271,7 +276,7 @@
 		<div class="row">
 			<% if(typeclass == window._tp.getClassEntrepreneurship['company'] ){ %>
 				<div class="tablet-6 columns">
-					<input type="text" name="nombre_usuario" value="" placeholder="Nit" required >
+					<input type="text" name="identificacion_usuario" id="identificacion_usuario" placeholder="Nit" required >
 				</div>
 			<% } %>
 			<% if(typeclass == window._tp.getClassEntrepreneurship['group'] || typeclass == window._tp.getClassEntrepreneurship['company']){ %>
@@ -292,4 +297,7 @@
 	</script>
 
 </section>
+
+
+
 @stop

@@ -150,6 +150,7 @@ class UsuarioController extends Controller {
 	 */
 	public function update($id)
 	{
+		dd('update',Input::all());
 		if (Request::ajax()) {
 			// Decrypt src-params
 			list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
@@ -237,6 +238,35 @@ class UsuarioController extends Controller {
 									break;	
 							}
 						}
+
+						if($user->tipo_usuario == Usuario::typeUser('entity')){
+
+
+							$exitEmail = Usuario::getUserMail(Input::get('email'));
+
+							if(!$exitEmail instanceof Usuario){
+								//User
+				        		$user = new Usuario;
+				        		$user->codigo_estado = Estado::getState('active');
+				        		$user->nombre_usuario = Input::get('nombre_usuario_contacto');
+				        		$user->biografia_usuario = Input::get('biografia_usuario');
+				        		$user->tipo_usuario = Usuario::typeUser('entity');
+				        		$user->imagen_usuario = Config::get('tuproyecto.no_image');
+
+								$username = TuProyecto::unwantedCharacters($data['nombre_usuario_contacto']);
+								// Validate unique nickname
+								$usernickname= Usuario::validateNinckname(str_slug(str_limit($username, 16), ""));
+
+								$user->nickname_usuario = $usernickname;
+					   			$user->save();
+
+								$person = new Persona;
+								// Person
+								$person->fill($data);
+								$person->codigo_usuario = $user->codigo_usuario;
+								$person->save();
+							}
+				   		}	
 
 						// Commit Transaction
 						DB::commit();
