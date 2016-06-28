@@ -83,6 +83,8 @@ class EncuestaController extends Controller
 
 		if ($request->ajax()) {
 
+			$visibilidad = false;
+
 			// Decrypt src-params
 			if($request->has('codigo_usuario')) {
 				list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
@@ -115,8 +117,13 @@ class EncuestaController extends Controller
 				$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
 				$answers = $query->get();
 			}
+			
+			
+			if( !Auth::check() ) {
+				$visibilidad = true;
+			}
 
-			return response()->json(Encuesta::buildSurvey($survey, $answers));
+			return response()->json(Encuesta::buildSurvey($survey, $answers, $visibilidad));
 		}
 
 		return view('core.survey.main');
