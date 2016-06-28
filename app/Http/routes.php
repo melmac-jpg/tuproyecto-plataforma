@@ -441,7 +441,12 @@ Route::group(['prefix' => 'confirmar', 'middleware' => 'auth'], function()
 {	
 	Route::get('persona/{user}', ['as' => 'confirmar.persona', 'uses' => 'AuthController@profilePerson']);
 	Route::get('entidad/{user}', ['as' => 'confirmar.entidad', 'uses' => 'AuthController@profileEntity']);
+	/*
+	| Category Class Space
+	*/
+	Route::get('claseespacio', ['as' => 'confirmar.clase.espacio', 'uses' => 'ProyectoController@categoryClassSpace']);
 });
+
 
 /*
 | Auth Landing

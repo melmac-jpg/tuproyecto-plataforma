@@ -8,7 +8,7 @@ use Request, Response, View, Auth, Input, App, DB, Log, Lang, URL;
 
 use TuProyecto, SendEmail, Config;
 
-use App\ModeloNegocio, App\Estado, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagUsuario, App\Entidad, App\Usuario, App\UsuarioInstitucion, App\Rol, App\DatoEntidad, App\Grupo, App\Institucion;
+use App\ModeloNegocio, App\Estado, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagUsuario, App\Entidad, App\Usuario, App\UsuarioInstitucion, App\Rol, App\DatoEntidad, App\Grupo, App\Institucion, App\CategoriaClaseEspacio;
 
 class ProyectoController extends Controller {
 
@@ -402,5 +402,49 @@ class ProyectoController extends Controller {
 			return View::make('core/project/institutions/mainecopetrol', $data);
 		}
 		return View::make('core/project/main', $data);
+	}
+
+	/**
+	 * Category Clss Space
+	 *
+	 * @return Response
+	 */
+	public function categoryClassSpace()
+	{
+		if (Request::ajax()) {
+			try {
+				if(Input::has('typeclass'))
+				{
+					$response = new \stdClass();
+					$response->success = true;
+					$options = [];
+
+					$category = ClaseEmprendimiento::find(Input::get('typeclass'));
+					$classspace = CategoriaClaseEspacio::where('codigo_clase_emprendimiento', $category->codigo_clase_emprendimiento)->get();
+
+					if($classspace->count() > 0) {
+						foreach ($classspace as $choice) {
+							$choiceItem = new \stdClass();
+							$choiceItem->codigo_categoria_clase_espacio = $choice->codigo_categoria_clase_espacio;
+							$choiceItem->nombre_categoria_clase_espacio = $choice->nombre_categoria_clase_espacio;
+
+							$options[] = $choiceItem;
+						}
+					}else{
+						$response->success = false;
+						$response->errors = Lang::get('app.exception');
+					}
+
+					$response->opciones = $options;
+
+					return Response::json($response);
+				}
+				return Response::json(['success' => false, 'errors' => 'typeclass no valido']);
+			}catch(\Exception $e){
+				Log::error($e->getMessage());
+				return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+			}
+		}
+    	App::abort(404);
 	}
 }

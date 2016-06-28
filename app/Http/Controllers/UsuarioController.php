@@ -8,9 +8,9 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, Redirect, View, Response, Auth, App, Input, DB, Lang, Session, Validator, Log, Cache;
+use Request, Redirect, View, Response, Auth, App, Input, DB, Lang, Session, Validator, Log, Cache, Config;
 
-use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona, App\Entidad, App\DatoEntidad, App\ClaseEmprendimiento, App\PrivacidadContenido;
+use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona, App\Entidad, App\DatoEntidad, App\ClaseEmprendimiento, App\PrivacidadContenido, App\Rol;
 
 class UsuarioController extends Controller {
 
@@ -150,7 +150,7 @@ class UsuarioController extends Controller {
 	 */
 	public function update($id)
 	{
-		dd('update',Input::all());
+
 		if (Request::ajax()) {
 			// Decrypt src-params
 			list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
@@ -211,10 +211,29 @@ class UsuarioController extends Controller {
 						}
 			   			$user->save();
 
-			   			if($user->tipo_usuario == Usuario::typeUser('person')){
-							$person->fill($data);
+						if($user->tipo_usuario == Usuario::typeUser('entity')){
+
+							$exitEmail = Usuario::getUserMail(Input::get('email'));
+
+							if(!$exitEmail instanceof Usuario){
+
+								// Add new user contact
+				            	$data = [];
+				            	$data['nombre_usuario'] = Input::get('nombre_usuario_contacto');
+				            	$data['primer_apellido_persona'] = Input::get('primer_apellido_persona');
+				            	$data['segundo_apellido_persona']= Input::get('segundo_apellido_persona');
+				            	$data['genero_personagenero_persona']= Input::get('genero_persona');
+				            	$data['correo_electronico'] = Input::get('email');
+
+				            	$usercontact = Usuario::store($data);
+				            	
+								// Entidad::where('seg_codigo_usuario', '=', $user->codigo_usuario)->where('codigo_estado', '=', Estado::getState('active'))
+								// ->update(['codigo_clase_empre_insti' => Input::get('codigo_clase_emprendimiento')]);
+							}
+				   		}else{
+				   			$person->fill($data);
 							$person->save();
-						}
+				   		}
 
 						// Prepare response
 						$response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));
@@ -238,35 +257,6 @@ class UsuarioController extends Controller {
 									break;	
 							}
 						}
-
-						if($user->tipo_usuario == Usuario::typeUser('entity')){
-
-
-							$exitEmail = Usuario::getUserMail(Input::get('email'));
-
-							if(!$exitEmail instanceof Usuario){
-								//User
-				        		$user = new Usuario;
-				        		$user->codigo_estado = Estado::getState('active');
-				        		$user->nombre_usuario = Input::get('nombre_usuario_contacto');
-				        		$user->biografia_usuario = Input::get('biografia_usuario');
-				        		$user->tipo_usuario = Usuario::typeUser('entity');
-				        		$user->imagen_usuario = Config::get('tuproyecto.no_image');
-
-								$username = TuProyecto::unwantedCharacters($data['nombre_usuario_contacto']);
-								// Validate unique nickname
-								$usernickname= Usuario::validateNinckname(str_slug(str_limit($username, 16), ""));
-
-								$user->nickname_usuario = $usernickname;
-					   			$user->save();
-
-								$person = new Persona;
-								// Person
-								$person->fill($data);
-								$person->codigo_usuario = $user->codigo_usuario;
-								$person->save();
-							}
-				   		}	
 
 						// Commit Transaction
 						DB::commit();

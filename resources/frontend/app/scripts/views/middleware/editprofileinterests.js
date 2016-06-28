@@ -140,11 +140,10 @@ app || (app = {});
         */
         clearForm: function ($formReset) {
 
-        	console.log( '$formReset', $formReset );
 
-            $formReset[0].reset();
-            $formReset.find('[class*=chosen-select]')
-                      .trigger("chosen:updated");
+            // $formReset[0].reset();
+            // $formReset.find('[class*=chosen-select]')
+            //           .trigger("chosen:updated");
         }
     });
 

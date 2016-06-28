@@ -279,25 +279,18 @@
 					<input type="text" name="identificacion_usuario" id="identificacion_usuario" placeholder="Nit" required >
 				</div>
 			<% } %>
-			<% if(typeclass == window._tp.getClassEntrepreneurship['group'] || typeclass == window._tp.getClassEntrepreneurship['company']){ %>
-				<div class="tablet-6 columns">
-					<select id="codigo_categoria_clase_emprendimiento" name="codigo_categoria_clase_emprendimiento" class="choice-select-deselect" required data-placeholder="Seleccione una categoria">
-						<option value=""></option>
-						@foreach( App\CategoriaClaseEspacio::listCategoryClassSpace() as $value)
-							<% if(typeclass == '{{ $value->codigo_clase_emprendimiento }}' ){ %>
-								<option value="{{ $value->codigo_categoria_clase_emprendimiento }}">
-									{{ $value->nombre_categoria_clase_espacio }}
-								</option>
-							<% } %>
-						@endforeach
-					</select>
-				</div>
-			<% } %>
+			<div class="tablet-6 columns">
+				<select name="pregunta" id="pregunta" data-placeholder="Selecciona tu respuesta..." placeholder="Selecciona tu respuesta..." required class="choice-select" >
+					<option value=""></option>
+					<% _.each(opciones, function (option) { %>
+						<option value="<%- option.codigo_categoria_clase_espacio %>" id="<%- option.codigo_categoria_clase_espacio %>" ><%- option.nombre_categoria_clase_espacio %>
+						</option>
+					<% }) %>
+				</select>
+			</div>
 		</div>
 	</script>
 
 </section>
-
-
 
 @stop

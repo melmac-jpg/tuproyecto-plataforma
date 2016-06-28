@@ -347,10 +347,10 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			// User
 			$user->fill($data);
 			$user->codigo_estado = Estado::getState('confirm');
-			if(Input::get('typeuser') == Usuario::typeUser('person')){
-				$user->tipo_usuario = Usuario::typeUser('person');
-			}elseif(Input::get('typeuser') == Usuario::typeUser('entity')){
+			if(isset($data['typeuser']) && $data['typeuser'] == Usuario::typeUser('entity')){
 				$user->tipo_usuario = Usuario::typeUser('entity');
+			}else{
+				$user->tipo_usuario = Usuario::typeUser('person');
 			}
 			// Valid requiere validation confirm email
 			if(!RegistroSesion::getConfirmEmail()) {
@@ -363,28 +363,18 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			$user->nickname_usuario = $usernickname;
 			$user->save();
 
-			if(Input::get('typeuser') == Usuario::typeUser('person')){
-				$person = new Persona;
-				// Basic data validate
-				if (!$person->isValid($data)) {
-					throw new \Exception($person->errors);
-				}
-				// Person
-				$person->fill($data);
-				$person->codigo_usuario = $user->codigo_usuario;
-				$person->save();
-			}
 			// User institution
 			$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 
-			if(Input::get('typeuser') == Usuario::typeUser('entity')){			
+			if(isset($data['typeuser']) && $data['typeuser'] == Usuario::typeUser('entity')){
+				
 				$entity = new Entidad;
 				// Basic data validate
 				if (!$entity->isValidRegister($data)) {
 					throw new \Exception($entity->errors);
 				}
 				// Validate unique url
-				$seo_url = TuProyecto::seoUrl(Input::get('nombre_usuario'));
+				$seo_url = TuProyecto::seoUrl($data['nombre_usuario']);
 				$url_entity = Entidad::validateUrl($seo_url);
 
 				// Entity
@@ -400,6 +390,18 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('public');
 				$dataEntity->codigo_estado = Estado::getState('active');
 				$dataEntity->save();
+
+			}else{
+
+				$person = new Persona;
+				// Basic data validate
+				if (!$person->isValid($data)) {
+					throw new \Exception($person->errors);
+				}
+				// Person
+				$person->fill($data);
+				$person->codigo_usuario = $user->codigo_usuario;
+				$person->save();
 			}
 
 			// User institution

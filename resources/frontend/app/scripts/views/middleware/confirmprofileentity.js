@@ -134,8 +134,12 @@ app || (app = {});
             if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
                 window.initComponent.chosenTrigger();
 
-            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+            if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') )
                 window.initComponent.select2Trigger();
+
+            if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
+                window.initComponent.chosenTrigger();
+
 
         },
 
@@ -424,8 +428,83 @@ app || (app = {});
 
             _this.$('#class-detail-container').html( _this.templateDetailClass({'typeclass': parseInt($(e.currentTarget).val()) }) );
 
-            _this.$('#class-complementary-container').html( _this.templateClassComplementary({'typeclass': parseInt($(e.currentTarget).val()) }) );
+            var sendData = {
+                'typeclass': parseInt($(e.currentTarget).val())
+            };
 
+            this.validateClass(sendData, function (respState, respAlert, resp) {
+
+                window.Misc.removeSpinner({
+                    'wrap': _this.$formEdit,
+                    'direct': true
+                });
+                if( respState ){
+
+                    _this.$('#class-complementary-container').html( _this.templateClassComplementary({'typeclass': parseInt($(e.currentTarget).val()), 'opciones': resp.opciones  }) );
+                }
+
+            });
+
+        },
+
+        /**
+        * validate E-mail of the team project
+        * @param String email
+        * @return Array | [Boolean, Object]
+        */
+        validateClass: function (sendData, callback) {
+
+
+            var _this = this,
+                respReturn = true,
+                configAlert = this.configAlert,
+                _data = {
+                    'typeclass': ''
+                };
+
+            if( _.isObject(sendData) )
+                _.extend(_data, sendData);
+
+            // window.Misc.setSpinner( _this.$formEdit);
+            $.get(document.url + Route.route('confirmar.clase.espacio'), _data, function (resp) {
+
+                if( resp.success !== undefined ){
+
+                    var type = resp.success ? 'success' : 'alert',
+                        text = resp.success ? 
+                               (resp.message !== undefined ? resp.message : '')
+                               : resp.errors;
+
+                    if( _.isObject(resp.errors) ){
+
+                        var listError = '<ul>';
+
+                        $.each(resp.errors, function(field, item) {
+                             listError += '<li>'+ item[0] +'</li>';
+                        });
+                        listError += '</ul>';
+
+                        text = listError;
+                    }
+                    
+                    var conf = {
+                        'text': text,
+                        'type': type
+                    };
+
+                    _.extend(configAlert, conf);
+
+                    if (!resp.success) {
+
+                        respReturn = false;
+
+                    }
+                }
+
+                if( typeof callback == 'function' ){
+                    callback.call(null, respReturn, configAlert, resp);
+                }
+            });
         },
 
         /**
