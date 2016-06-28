@@ -37,8 +37,10 @@ module.exports = function(grunt) {
 						 	'./app/libs/froogaloop/froogaloop.js',
 						 	'./app/libs/mediaelement/build/mediaelement-and-player.js',
 						 	'./app/libs/jQuery.dotdotdot/src/jquery.dotdotdot.js',
-						 	'./app/scripts/helpers/routes.min.js'
-						 	// './app/libs/stellar/jquery.stellar.js'
+						 	'./app/scripts/helpers/routes.min.js',
+						 	'./app/libs/moment/moment.js',
+						 	'./app/libs/moment/locale/es.js',
+						 	'./app/libs/moment-duration-format/lib/moment-duration-format.js'
 						],
 						'../../public/js/landing.min.js': [
 							'./app/scripts/helpers/states.js',
