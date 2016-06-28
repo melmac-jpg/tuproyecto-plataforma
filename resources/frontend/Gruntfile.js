@@ -454,6 +454,9 @@ module.exports = function(grunt) {
 							'./app/scripts/views/calendar/event.js',
 							'./app/scripts/views/middleware/verifyaccount.js',
 							'./app/scripts/views/middleware/stepprofile.js',
+							'./app/scripts/views/middleware/confirmprofileentity.js',
+							'./app/scripts/views/middleware/editprofileinterests.js',
+							'./app/scripts/views/middleware/profileinterestsitem.js',
 							'./app/scripts/views/middleware/programs/applyprograms.js',
 							'./app/scripts/views/middleware/programs/requirementuserprofile.js',
 							'./app/scripts/views/middleware/programs/requirementproject.js',
@@ -513,20 +516,20 @@ module.exports = function(grunt) {
 					'../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
-			},
-			landing: {
-				options: {
-					loadPath: [
-						'./app/libs/foundation/scss',
-						'./app/libs/fontawesome/scss',
-						'./app/libs/slick.js/slick',
-						'./app/libs/'
-					],
-				},
-				files: {
-					'../../public/css/landing.css': './app/scss/landing.scss'
-				}
 			}
+			// landing: {
+			// 	options: {
+			// 		loadPath: [
+			// 			'./app/libs/foundation/scss',
+			// 			'./app/libs/fontawesome/scss',
+			// 			'./app/libs/slick.js/slick',
+			// 			'./app/libs/'
+			// 		],
+			// 	},
+			// 	files: {
+			// 		'../../public/css/landing.css': './app/scss/landing.scss'
+			// 	}
+			// }
 		},
 
 		//Minify css files

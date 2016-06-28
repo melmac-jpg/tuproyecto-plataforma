@@ -8,9 +8,9 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, Redirect, View, Response, Auth, App, Input, DB, Lang, Session, Validator, Log, Cache;
+use Request, Redirect, View, Response, Auth, App, Input, DB, Lang, Session, Validator, Log, Cache, Config;
 
-use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona;
+use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona, App\Entidad, App\DatoEntidad, App\ClaseEmprendimiento, App\PrivacidadContenido, App\Rol;
 
 class UsuarioController extends Controller {
 
@@ -150,6 +150,7 @@ class UsuarioController extends Controller {
 	 */
 	public function update($id)
 	{
+
 		if (Request::ajax()) {
 			// Decrypt src-params
 			list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
@@ -162,13 +163,19 @@ class UsuarioController extends Controller {
     			App::abort(404);
 			}
 
-			$person = Persona::where('codigo_usuario', $user->codigo_usuario)->first();
-			if(!$person instanceof Persona) {
-    			App::abort(404);
+			$data = Input::all();
+
+			if($user->tipo_usuario == Usuario::typeUser('person')){
+				$person = Persona::where('codigo_usuario', $user->codigo_usuario)->first();
+				if(!$person instanceof Persona) {
+	    			App::abort(404);
+				}
+				$validateUser = $user->isValidUpdate($data);
+			}else{
+				$validateUser = $user->isValidEntity($data);
 			}
 
-			$data = Input::all();
-			if ($user->isValidUpdate($data)) {
+			if ($validateUser) {
 
 				// Validate user update
 				if(Auth::user()->codigo_usuario === $user->codigo_usuario) {
@@ -204,8 +211,29 @@ class UsuarioController extends Controller {
 						}
 			   			$user->save();
 
-						$person->fill($data);
-						$person->save();
+						if($user->tipo_usuario == Usuario::typeUser('entity')){
+
+							$exitEmail = Usuario::getUserMail(Input::get('email'));
+
+							if(!$exitEmail instanceof Usuario){
+
+								// Add new user contact
+				            	$data = [];
+				            	$data['nombre_usuario'] = Input::get('nombre_usuario_contacto');
+				            	$data['primer_apellido_persona'] = Input::get('primer_apellido_persona');
+				            	$data['segundo_apellido_persona']= Input::get('segundo_apellido_persona');
+				            	$data['genero_personagenero_persona']= Input::get('genero_persona');
+				            	$data['correo_electronico'] = Input::get('email');
+
+				            	$usercontact = Usuario::store($data);
+				            	
+								// Entidad::where('seg_codigo_usuario', '=', $user->codigo_usuario)->where('codigo_estado', '=', Estado::getState('active'))
+								// ->update(['codigo_clase_empre_insti' => Input::get('codigo_clase_emprendimiento')]);
+							}
+				   		}else{
+				   			$person->fill($data);
+							$person->save();
+				   		}
 
 						// Prepare response
 						$response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));
@@ -387,9 +415,23 @@ class UsuarioController extends Controller {
 	 * @param  String  $nickname
 	 * @return Response
 	 */
-	public function showUrl($nickname, $tab = null)
+	public function showUrl($id, $tab = null)
 	{
-		$user = Usuario::getDataUser($nickname);
+		// Type encrypt params
+		switch (Input::has('type')) {
+		    case 'encrypt':
+				// Decrypt src-params
+				list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
+				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+					App::abort(403);
+		 		}
+		 		$user = Usuario::find($codigo_usuario);
+		        break;
+		    default:
+				$user = Usuario::getDataUser($id);
+				break;	
+		}
+		
 		if(!$user instanceof Usuario) {
             App::abort(404);
 		}
