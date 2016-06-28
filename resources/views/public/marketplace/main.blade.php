@@ -106,7 +106,7 @@
 				<div class="row">
 					<div class="small-12 columns">
 						<p class="text-md clean-bottom text-center">
-							Aún no eres un vendedor. <a href="<%- Route.route('marketplace.ventas.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Sé un vendedor</a> Crea productos para publicarlos.
+							Aún no eres un proveedor. <a href="<%- Route.route('marketplace.ventas.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Sé un proveedor</a> Crea productos para publicarlos.
 						</p>
 					</div>
 				</div>
@@ -191,12 +191,13 @@
 						<p class="text-md thin-text"><%- window.Misc.maxLen(resumen_producto, 200) %>
 							<ul class="no-bullet options-bottom-item">
 								<li>
-									<span class="text-xlg dark-text bold-text">$<%- precio_producto %></span>
+									<span class="dark-text bold-text"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
+									<span class="dark-text bold-text"><%- puntos_producto > 0 ? 'Pts'+puntos_producto : ''%></span>
 								</li>
 								<li>
 									<div class="row">
 										<div class="mobile-4 columns end">
-											<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="button expand small sky-blue btn-lowerc btn-bold btn-shadow radius">Comprar</a>
+											<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="button expand small sky-blue btn-lowerc btn-bold btn-shadow radius">Adquirir</a>
 										</div>
 									</div>
 								</li>
@@ -233,10 +234,11 @@
 						</li>
 					<% }else{  %>
 						<li class="text-left">
-							<span class="dark-text bold-text">$<%- precio_producto %> </span>
+							<span class="dark-text bold-text"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
+							<span class="dark-text bold-text"><%- puntos_producto > 0 ? 'Pts'+puntos_producto : ''%></span>
 						</li>
 						<li class="text-right">
-							<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="button tiny white-skyblue btn-lowerc btn-shadow radius btn-clean-margin is-hovered">Comprar</a>
+							<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="button tiny white-skyblue btn-lowerc btn-shadow radius btn-clean-margin is-hovered">Adquirir</a>
 						</li>
 					<% } %>
 				</ul>
@@ -268,8 +270,23 @@
 						<ul id="product-gallery-marketplace" class="mobile-block-grid-3 tablet-block-grid-6 slick-gallery">
 							{{-- Render gallery --}}
 						</ul>
-
-						<div class="text-right">
+					</div>
+					<div class="small-6 columns">
+						<div class="info-product-detail">
+							<div id="product-infobasic-container" class="editable-item edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infobasic">
+								{{-- Render info basic --}}
+							</div>
+							<% if(!_.isUndefined(entidad_usuario) && !_.isNull(entidad_usuario)){ %>
+								<div id="product-infoentity-container">
+									{{-- Render info entity --}}
+								</div>
+							<% } %>	
+							<div id="product-infoclasification-container" class="editable-item">
+								{{-- Render info clasificacion--}}
+							</div>
+						</div>
+						<br/>
+						<div class="text-left">
 							@if ( Auth::check() )
 								<ul id="drop-liked-product" class="post-social-shared product-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
 									<li>
@@ -286,18 +303,6 @@
 									</li>
 								</ul>
 							@endif
-						</div>
-					</div>
-					<div class="small-6 columns">
-						<div class="info-product-detail">
-
-							<div id="product-infobasic-container" class="editable-item edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infobasic">
-								{{-- Render info basic --}}
-							</div>
-
-							<div id="product-infoclasification-container" class="editable-item">
-								{{-- Render info clasificacion--}}
-							</div>
 						</div>
 					</div>
 				</div>
@@ -324,7 +329,7 @@
 								<div id="container-sections-mentoring">
 									<div class="row valign-middle">
 										<div class="small-12 columns">
-											<span class="light-text text-sm">Sobre el vendedor</span>
+											<span class="light-text text-sm">Sobre el proveedor</span>
 											</br></br>
 											<ul class="inline-list-grid filter-result-user-card align-top no-bullet">
 												<li class="has-image">
@@ -439,6 +444,25 @@
 		<% } %>
 	</script>
 
+	{{-- Image main Product Create template --}}
+	<script type="text/template" id="main-image-product-create-tpl">
+		<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+		<button id="change-image-product" class="edit-photo change-photo small">
+			<div class="edit-photo-content">
+				<i class="mdi mdi-camera mdi-24 vcenter"></i>
+				<span>Añadir una Imagen</span>
+				<span class="editing-photo-message">Elegir una Imagen</span>
+			</div>
+		</button>
+		<input type="hidden" id="imagen_producto" name="imagen_producto" value="<%- imagen_producto %>">
+	</script>
+
+	{{-- Info Entity Product template --}}
+	<script type="text/template" id="info-entity-product-tpl">
+		<a href="<%= window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto': url_entidad})) %>" title="<%- nombre_entidad %>" class= "name-user text-md" target="_blank"><p class="dark-text"><%- nombre_entidad %></p>
+		</a>
+	</script>
+
 	{{-- Info Basic Product template --}}
 	<script type="text/template" id="info-basic-product-tpl">
 		<h3 class="title-detail-product-main lighter-text sky-blue">
@@ -477,12 +501,19 @@
 					</li>
 				<% } %>
 				<li>
-					<span class="dark-text bold-text text-xlg">$<%- precio_producto %></span>
+					<em class="text-md light-text">Envío Domicilio: </em>
+					<span class="dark-text"><%- domicilio_producto ? 'Si':'No' %></span>
+				</li>
+				<li>
+					<span class="dark-text bold-text text-xlg"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%>
+					<div id="dateee"></div>
+					</span>
+					<span class="dark-text bold-text text-xlg"><%- puntos_producto > 0 ? 'Pts'+puntos_producto : ''%></span>
 				</li>
 				<li>
 					<div class="row">
 						<div class="small-6 columns end">
-							{!! Form::submit('Comprar', ['class' => 'button small expand sky-blue btn-shadow btn-lowerc radius']) !!}
+							{!! Form::submit('Aquirir', ['class' => 'button small expand sky-blue btn-shadow btn-lowerc radius']) !!}
 						</div>
 					</div>
 				</li>
@@ -503,12 +534,25 @@
 					<table class="data-info-item align-top">
 						<thead>
 							<tr>
-								<th width="40%" class="text-left">Vendedor</th>
+								<% if( !_.isUndefined(url_entidad) &&  !_.isNull(url_entidad)) { %>
+									<th width="40%" class="text-left"><%-nombre_clase_emprendimiento %></th>
+								<% } %>	
+								<th width="40%" class="text-left">proveedor</th>
 								<th width="20%" class="text-right">Número de compra</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
+								<% if( !_.isUndefined(url_entidad) &&  !_.isNull(url_entidad)) { %>
+									<td>
+										<ul class="inline-list-grid info-project-purchase align-top">
+		 									<li class="has-image">
+		 										<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_entidad }))%>" title="<%- nombre_entidad %>"><img src="<%- imagen_entidad %>" alt="<%- nombre_entidad %>" class="img-project-purchase" /></a>
+		 									</li>
+		 									<li><h6 class="clean-header sky-blue-text"><%- nombre_entidad %></h6></li>
+										</ul>
+									</td>
+								<% } %>		
 								<td class="text-center">
 									<ul class="inline-list-grid align-top info-seller-purchase text-left">
 										<li class="has-image">
@@ -604,12 +648,25 @@
 					<table class="data-info-item align-top">
 						<thead>
 							<tr>
+								<% if( !_.isUndefined(url_entidad) &&  !_.isNull(url_entidad)) { %>
+									<th width="40%" class="text-left"><%-nombre_clase_emprendimiento %></th>
+								<% } %>	
 								<th width="40%" class="text-left">Comprador</th>
-								<th width="40%" class="text-right">Número de venta</th>
+								<th width="20%" class="text-right">Número de venta</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
+								<% if( !_.isUndefined(url_entidad) &&  !_.isNull(url_entidad)) { %>
+									<td>
+										<ul class="inline-list-grid info-project-purchase align-top">
+		 									<li class="has-image">
+		 										<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_entidad }))%>" title="<%- nombre_entidad %>"><img src="<%- imagen_entidad %>" alt="<%- nombre_entidad %>" class="img-project-purchase" /></a>
+		 									</li>
+		 									<li><h6 class="clean-header sky-blue-text"><%- nombre_entidad %></h6></li>
+										</ul>
+									</td>
+								<% } %>	
 								<td class="text-center">
 									<ul class="inline-list-grid align-top info-seller-purchase text-left">
 										<li class="has-image">
@@ -656,8 +713,8 @@
 							<td width="40%">
 								<ul class="inline-list-grid info-product-purchase">
 									<li class="has-image">
-										<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>">
-											<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="img-product-purchase">
+										<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" target="_blank">
+											<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="img-product-purchase"> 
 										</a>
 									</li>
 									<li>
@@ -804,7 +861,8 @@
 																				<span class="text-md">{{ Auth::user()->correo_electronico }}</span>
 																			</li>
 																			<li>
-																				<span class="text-xlg dark-text bold-text">$<%- precio_producto %></span>
+																				<span class="text-xlg dark-text bold-text"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
+																				<span class="text-xlg dark-text bold-text"><%- puntos_producto > 0 ? 'Pts'+puntos_producto : ''%></span>
 																			</li>
 																		</ul>
 																	</div>

@@ -1,14 +1,23 @@
 // Include notiftication dependencies for client side
-var config = require('../config/config');
-require('html5-desktop-notifications/desktop-notify');
+require('notification-polyfill/notification');
+var config = require('../config/config'),
+	FriendshipNotifyView =  require('../../frontend/app/scripts/views/notification/friendshipnotify'),
+	GeneralNotifyView =  require('../../frontend/app/scripts/views/notification/generalnotify'),
+	NotifyViewList = require('../../frontend/app/scripts/views/notification/notifylist'),
+	NotificationModel = require('../../frontend/app/scripts/models/notification'),
+	NotificationList = require('../../frontend/app/scripts/collections/notifications');
 
 // socket.io client
-var ioNotify = require('socket.io-client').connect( config.host +':'+ config.port +'/nsp-notify', { 'forceNew': true });
+console.log( window.location.host );
+var ioNotify = require('socket.io-client').connect( window.location.host +':'+ config.port +'/nsp-notify', { 'forceNew': true });
 
 // Initialize attributes
-var permissionLevel = notify.permissionLevel();
+var PERMISSION_GRANTED = 'granted',
+	PERMISSION_DENIED = 'denied',
+	PERMISSION_UNKNOWN = 'unknown',
+	permissionLevel = Notification.permission;
+
 var userid = window.Misc.getCookie('_user_id');
-notify.config( {autoClose:10000} );
 
 // Listen connect client
 ioNotify.on('connect', function () {
@@ -28,18 +37,82 @@ ioNotify.on("notification-channel:App\\Events\\Notification", function(message){
 });
 
 // Get notifications
-ioNotify.on("getNotifications", function (nots, countNot) {
+ioNotify.on("sendNotifications", function (nots, countNot, typeNot) {
 
-	render({notifications: nots, count: countNot});
+	switch(typeNot) {
+		case window._tp.typeNotify['general']: renderGeneralNotify({notifications: nots, count: countNot});
+			break;
+		case window._tp.typeNotify['friendship']: renderFriendshipNotify({notifications: nots, count: countNot});
+			break;
+		default : renderGeneralNotify({notifications: nots, count: countNot});
+			break;
+	}
 });
 
-// Render html notification
-function render (data) {
+/**
+* Render friendship notifications
+* @param data Object
+*/
+function renderFriendshipNotify (data) {
 
-	// console.log( data );
+	console.log( 'renderFriendshipNotify::', data );
 
-	$('.notify-quantity').append( _.template(($('#count-notify-tpl').html() || ''))(data) );
-	// $('.content-notifications').html( _.template(($('#notifications-tpl').html() || ''))(data) );
+	// Render notifications quantity
+	if( data.count ) {
+		$('.friendship-notify-quantity').append( _.template(($('#count-notify-tpl').html() || ''))( {count: data.count} ) );
+	}
+
+	// Render notifications collection
+	if( data.notifications ){
+
+		$('.friendship-opt-notify').each(function(index, el) {
+			if ( friendshipNotifyList instanceof Backbone.View ){
+				friendshipNotifyList.stopListening();
+				friendshipNotifyList.undelegateEvents();
+			}
+
+			var friendshipNotifyList = new NotifyViewList({
+				el: el,
+				collection: new NotificationList(data.notifications),
+				parameters: {
+					NotifyView : FriendshipNotifyView
+				}
+			});
+		});
+
+	}
+}
+
+/**
+* Render general notifications
+* @param data Object
+*/
+function renderGeneralNotify (data) {
+	console.log( 'renderGeneralNotify::', data );
+
+	// Render notifications quantity
+	if( data.count ) {
+		$('.general-notify-quantity').append( _.template(($('#count-notify-tpl').html() || ''))( {count: data.count} ) );
+	}
+
+	// Render notifications collection
+	if( data.notifications ){
+
+		$('.notification-opt-notify').each(function(index, el) {
+			if ( generalNotifyList instanceof Backbone.View ){
+				generalNotifyList.stopListening();
+				generalNotifyList.undelegateEvents();
+			}
+
+			var generalNotifyList = new NotifyViewList({
+				el: el,
+				collection: new NotificationList(data.notifications),
+				parameters: {
+					NotifyView : GeneralNotifyView
+				}
+			});
+		});
+	}
 }
 
 // Listener for notification click event
@@ -47,7 +120,7 @@ function sendNotification(msgAttr) {
 
 	// check for notifications support
 	// you can omit the 'window' keyword
-	if( !notify.isSupported ){
+	if( permissionLevel === PERMISSION_UNKNOWN ){
 
 		// window.alert( "Notifications are not supported for this Browser/OS version yet." );
 		console.log("Notifications are not supported for this Browser/OS version yet.");
@@ -56,24 +129,34 @@ function sendNotification(msgAttr) {
 	}
 
 	// To throw notification
-	if( permissionLevel == notify.PERMISSION_GRANTED ) {
+	if( permissionLevel === PERMISSION_GRANTED ) {
 
-		var notifyEl = notify.createNotification(msgAttr.title, {
+		var notifyEl = new Notification(msgAttr.title, {
 			body: msgAttr.content,
-			icon: 'http://static.tuproyecto.com/images/2015/06/21051128.jpg'//msgAttr.icon
+			icon: msgAttr.icon
 		});
 
-		console.log('notification::', notifyEl );
+		notifyEl.onshow = function () {
+
+			window.setTimeout( function () { notifyEl.close(); }, 10000 );
+		}
+
+		notifyEl.onclick = function () {
+
+			if( msgAttr.url ) window.Misc.redirect( window.Misc.urlFull(msgAttr.url) );
+
+			notifyEl.close();
+		}
 	}
 }
 
 // When load already DOM
 window.addEventListener('load', function() {
 
-	if( permissionLevel == notify.PERMISSION_DENIED || permissionLevel == notify.PERMISSION_DEFAULT ){
+	if( permissionLevel !== PERMISSION_GRANTED ){
 
-		notify.requestPermission(function () {
-			console.log( 'Permitio' );
+		Notification.requestPermission(function (result) {
+			console.log( 'Permitio Notificaciones' );
 		});
 	}
 

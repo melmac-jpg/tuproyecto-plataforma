@@ -39,7 +39,7 @@ $black       : #000000;
 // We use these as default colors throughout
 // -----------------------------------------
 $primary-color: $black !default;
-$secondary-color: #E1E1E1 !default;
+$secondary-color: #3199D3 !default; //#E1E1E1 !default;
 $alert-color: #EB3F3F;
 $success-color: #5EB741;
 $warning-color: #E2AC00;
@@ -68,6 +68,7 @@ $secondary-bg-color: $secondary-color !default;
 
 // base colors
 // -----------
+$sky-blue: $secondary-color !default;
 $gray-lighter: #FBFBFB;
 $gray-light: #F7F7F7;
 $gray-cloud: #F2F2F2;
@@ -104,6 +105,10 @@ $cecar-bright-green-color: #00bc50;
 // andifuturo
 $andifuturo-bright-blue-color: #278fdc;
 
+// innpulsa
+$innpulsa-bright-blue-color: #2c9bff;
+$innpulsa-bright-green-color: #27cc7a;
+
 // ==========
 // 2. Fonts
 // ==========
@@ -127,6 +132,7 @@ $text-large: 17px !default;
 // ----------------------------------
 $wrapper-land: '#wrapper-land' !default;
 $header-land: '#header-land' !default;
+$topmenu-main: '#topmenu-main-options' !default;
 $banner-land-top: '#banner-land-top' !default;
 $main-land: '#main-land' !default;
 $footer-land: '#footer-land' !default;
@@ -154,7 +160,7 @@ $fontweight-banner-land: 100 !default;
 $fontfamily-banner-land: $font-family-sanfrancisco !default;
 $color-icon-banner-land: $primary-color !default;
 $imagen-banner-land: '' !default;
-$color-body-land: #16275E !default;
+$color-body-land: $black !default;
 $background-body-land: #56D1E6 !default;
 
 $background-sitemap-land: $charcoal !default;

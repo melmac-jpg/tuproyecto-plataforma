@@ -183,6 +183,11 @@ app || (app = {});
                     if( typeof window.initComponent.initConfigForm == 'function' ) {
                         window.initComponent.initConfigForm();
                     }
+
+                    // reload plugins
+                    if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'sspinner') ){
+                        window.initComponent.spinnerTrigger();
+                    }
                 }
             }
         }

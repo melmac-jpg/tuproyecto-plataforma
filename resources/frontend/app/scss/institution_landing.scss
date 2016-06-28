@@ -8,9 +8,8 @@
 @import "landing/base/colors";
 // modules
 // -----------------------------
+@import "material/module/inst-modules";
 @import "landing/module/inst-buttons";
-
-
 
 // ----------------
 // Structure styles
@@ -68,21 +67,34 @@ a{
 	@include gradient-inst-land;
 }
 
-#wrapper-land{
+#{$wrapper-land} {
 
 	/*
 	* Header - topbar
 	* ----------------
 	*/
-	#header-land {
+	#{$header-land} {
 
 		// styles for top menu
 		#nav-header {
 
 			&.expanded {
-				background-color: #{$background-header-land};
+				background-color: transparentize($background-header-land, .1);
 
-				ul li:not(.has-form):not(.icon-bars-menu) {
+				// hamburger icon menu
+				.menu-icon-custom {
+					.md-hamburger__layer {
+						background-color: #{$color-header-land};
+					}
+
+					&:hover {
+						.md-hamburger__layer {
+							background-color: #{$color-hover-header-land};
+						}
+					}
+				}
+
+				ul > li:not(.has-form):not(.icon-bars-menu) {
 					> a {
 						&:not(.button):not(.inst-logo), &.color-as-link {
 							color: #{$color-header-land};
@@ -98,10 +110,6 @@ a{
 
 				.top-bar-section {
 					.icon-search { color: #{$color-header-land}; }
-
-					#user-opt-menu {
-						background: #{$background-header-land};
-					}
 				}
 			}
 
@@ -126,6 +134,19 @@ a{
 				}
 			}
 
+			// hamburger icon menu
+			.menu-icon-custom {
+				.md-hamburger__layer {
+					background-color: #{$color-before-header-land};
+				}
+
+				&:hover {
+					.md-hamburger__layer {
+						background-color: scale-color($color-before-header-land, $lightness: -15%);
+					}
+				}
+			}
+
 			li:not(.has-form) {
 				> a {
 
@@ -133,7 +154,7 @@ a{
 						font: {
 							weight: #{$fontweight-header-land};
 						}
-						color: $color-before-header-land;
+						color: #{$color-before-header-land};
 
 						&:hover {
 							color: scale-color($color-before-header-land, $lightness: -15%);
@@ -144,13 +165,19 @@ a{
 			}
 
 			.top-bar-section {
-				#user-opt-menu {
+
+				#user-opt-menu, [data-dropdown-content], .dropdown {
 
 					> li:not(.has-form) {
+
+						a:not(.button) {
+							color: $jumbo;
+						}
+
 						&:hover, &:focus {
 
 							a:hover:not(.button), a:focus:not(.button) {
-								border-bottom: 3px solid scale-color($color-before-header-land, $lightness: -15%);
+								color: $color-hover-header-land;
 							}
 						}
 					}
@@ -165,9 +192,22 @@ a{
 			&.sticky-menu-limit {
 
 				#nav-header {
-					background-color: #{$background-header-land};
+					background-color: transparentize($background-header-land, .1);
 
-					ul li:not(.has-form):not(.icon-bars-menu) {
+					// hamburger icon menu
+					.menu-icon-custom {
+						.md-hamburger__layer {
+							background-color: #{$color-header-land};
+						}
+
+						&:hover {
+							.md-hamburger__layer {
+								background-color: #{$color-hover-header-land};
+							}
+						}
+					}
+
+					ul > li:not(.has-form):not(.icon-bars-menu) {
 						> a {
 							&:not(.button):not(.inst-logo), &.color-as-link {
 								color: #{$color-header-land};
@@ -183,9 +223,38 @@ a{
 
 					.top-bar-section {
 						.icon-search { color: #{$color-header-land}; }
+					}
+				}
+			}
+		}
 
-						#user-opt-menu {
-							background: #{$background-header-land};
+		// Responsive menu
+		ul.off-canvas-list {
+			> li {
+				label {
+					$bg-label : scale-color($background-header-land, $lightness: -5%);
+			    background: $bg-label;
+			    color: if( lightness($bg-label) > 70%, $tuatara, $gainsboro );
+
+			    i {
+			    	color: if( lightness($bg-label) > 70%, $tuatara, $gainsboro );
+			    }
+				}
+			}
+		}
+	}
+
+	// Menu items options
+	// ------------------
+	#{$topmenu-main} {
+		ul.wrapper-item-options {
+			> li {
+				ul.list-menu-opts {
+					> li {
+						> a {
+							&:hover, &:focus {
+									color: #{$secondary-color};
+							}
 						}
 					}
 				}
@@ -197,7 +266,7 @@ a{
 	* Banner landing
 	* ---------------
 	*/
-	#banner-land-top{
+	#{$banner-land-top} {
 
 		// banner background image
 		.content-image-banner {
@@ -240,7 +309,7 @@ a{
 	* Main Content
 	* -------------
 	*/
-	#main-land{
+	#{$main-land} {
 
 		.statistic-count{
 			@include set-color-and-bgcolor($color-cifras-land, $background-cifras-land);

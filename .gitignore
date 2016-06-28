@@ -3,6 +3,7 @@
 /node_modules
 Homestead.yaml
 Homestead.json
+*.rdb
 .env
 .phpintel
 

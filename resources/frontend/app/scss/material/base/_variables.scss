@@ -35,8 +35,8 @@ $black       : #000000;
 
 // We use these as default colors throughout
 // -----------------------------------------
-$primary-color: $black;
-$secondary-color: #E1E1E1;
+$primary-color: $black !default;
+$secondary-color: #3199D3 !default;//#E1E1E1;
 $alert-color: #EB3F3F;
 $success-color: #5EB741;
 $warning-color: #E2AC00;
@@ -73,7 +73,7 @@ $light-yellow: #FBD57F !default;
 $light-blue: #EEF3F6 !default;
 $water-blue: #D6E3E5 !default;
 $light-purple-blue: #646F93 !default;
-$sky-blue: #3199D3 !default;
+$sky-blue: $secondary-color !default;
 $purple-blue: #2A3670 !default;
 $deep-blue: #0E1332 !default;
 $gray-base: #727272 !default;
@@ -161,6 +161,7 @@ $box-shadow-item: 1px 1px 5px $iron !default;
 // --------------------------
 $wrapper-all: '#wrapper-main-all' !default;
 $header-wrap: '#header-wrap' !default;
+$topmenu-main: '#topmenu-main-options' !default;
 $main-wrap:   '#main-wrap' !default;
 $footer-wrap: '#footer-wrap' !default;
 
@@ -179,6 +180,6 @@ $background-header:    $black !default;
 $font-weight-header:   500 !default;
 $color-active-header:  #FFF500 !default;
 $letterspacing-header: .3px !default;
-$texttransform-header:  uppercase !default;
+$texttransform-header: uppercase !default;
 $color-body:           $white !default;
 $background-body:      $black !default;

@@ -5,9 +5,9 @@ namespace App\Providers;
 use Illuminate\Contracts\Events\Dispatcher as DispatcherContract;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 
-use App\Observers\RedUsuarioObserver;
+use App\Observers\LikeObserver;
 
-use App\RedUsuario;
+use App\Like;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -38,6 +38,6 @@ class EventServiceProvider extends ServiceProvider
 	{
 		parent::boot($events);
 
-		// RedUsuario::observe(new RedUsuarioObserver);
+		Like::observe(new LikeObserver);
 	}
 }

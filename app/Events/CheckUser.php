@@ -25,8 +25,8 @@ class CheckUser extends Event implements ShouldBroadcast
     public function __construct(Usuario $user)
     {
         $this->cod = $user->codigo_usuario;
-        $this->name = $user->nombre_usuario;
-        $this->nickname = $user->nickname();
+        $this->name = $user->getName();
+        $this->nickname = $user->nickname_usuario;
         $this->avatar = $user->imagen_usuario;
     }
 

@@ -1,0 +1,32 @@
+.wrapper-innpulsa {
+
+	/**
+	* =========================
+	* General styles
+	* =========================
+	*/
+
+	// section header titles
+	.innpulsa-section-header {
+		padding: rem-calc(40 0 30);
+	}
+	.innpulsa-section-title {
+		color: $innpulsa-bright-blue-color;
+		font-size: rem-calc(36);
+		font-weight: 100;
+		.innpulsa-section-icon {
+			font-size: rem-calc(48);
+			padding-right: rem-calc(20);
+			padding-bottom: rem-calc(3);
+		}
+	}
+
+
+	/**
+	* =========================
+	* Sections styles
+	* =========================
+	*/
+	@extend %innpulsa-program-call-section !optional;
+
+}

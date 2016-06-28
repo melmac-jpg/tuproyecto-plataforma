@@ -3,6 +3,7 @@
 // =====================
 
 // a. color and background-color custom
+// ------------------------------------
 .box-bgcolor {
 	@extend %box-bgcolor;
 }
@@ -25,22 +26,23 @@
 	@extend %inst-bgcolor-body-active;
 }
 
-// landing customize color
-.landing-color-primary{
-	@extend %landing-color-primary;
+// Institution customize color
+.inst-color-primary{
+	@extend %inst-color-primary;
 }
-.landing-bgcolor-primary{
-	@extend %landing-bgcolor-primary;
+.inst-bgcolor-primary{
+	@extend %inst-bgcolor-primary;
 }
-.landing-color-secondary{
-	@extend %landing-color-secondary;
+.inst-color-secondary{
+	@extend %inst-color-secondary;
 }
-.landing-bgcolor-secondary{
-	@extend %landing-bgcolor-secondary;
+.inst-bgcolor-secondary{
+	@extend %inst-bgcolor-secondary;
 }
 
 
-// colors text custom
+// b. colors text custom
+// ---------------------
 .white-text {
 	@extend %color-white;
 }
@@ -69,10 +71,6 @@
 	@extend %color-sky-blue;
 }
 
-.success-text {
-	@extend %color-success;
-}
-
 .gray-base-text {
 	@extend %color-gray-base;
 }
@@ -83,4 +81,10 @@
 
 .gray-dark-text {
 	@extend %color-gray-dark;
+}
+
+// c. background colors box
+// ------------------------
+.sky-blue-bg {
+	@extend %bgcolor-sky-blue;
 }

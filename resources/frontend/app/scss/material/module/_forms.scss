@@ -658,6 +658,11 @@ ul.list-info-editing {
 			@include box-shadow(none);
 		}
 	}
+
+	.spinner-currency {
+		text-align: right;
+    padding-right: $form-spacing + rem-calc(10);
+	}
 }
 
 // =======================

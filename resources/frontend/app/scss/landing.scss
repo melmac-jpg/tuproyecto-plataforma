@@ -81,6 +81,7 @@
 
 /* MaterialDesignIcons.com */
 	@import "mdi/scss/variables";
+	@import "mdi/scss/functions";
 	@import "mdi/scss/path";
 	@import "mdi/scss/core";
 	@import "mdi/scss/icons";
@@ -113,6 +114,7 @@
 	@import "material/module/grid";
 	@import "material/module/type";
 	@import "material/module/buttons";
+	@import "material/module/images";
 	@import "material/module/modals";
 	@import "material/module/panels";
 	@import "material/module/tables";
@@ -186,6 +188,9 @@
   @import "landing/layout/sections/andifuturo/andifuturo-strategy-section";
   @import "landing/layout/sections/andifuturo/andifuturo-characteristics-section";
 
+  //innpulsa
+  @import "landing/layout/sections/innpulsa/innpulsa-program-call-section";
+
 // states
 // -----------------------------
 	@import "material/state/animated";
@@ -214,4 +219,8 @@
 
 	// andifuturo
 	@import "landing/themes/andifuturo/andifuturo-main";
+
+	//innpulsa
+	@import "landing/themes/innpulsa/innpulsa-main";
+
 

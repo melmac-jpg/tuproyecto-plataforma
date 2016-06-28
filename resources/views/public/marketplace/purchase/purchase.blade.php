@@ -7,9 +7,17 @@
 			<div class="small-12 columns">
 
 				<div class="panel-purchase-marketplace panel-content">
+					{{-- Alerts --}}
+					@if($errors->purchase->first())
+						<div data-alert class="alert-box-tp alert" style="display:block">
+							<i class="icon-alert"></i>
+							<span>{{ $errors->purchase->first() }}</span>
+							<a href="#" class="close">&times;</a>
+						</div>
+					@endif	
 					<div id="purchase-submenu-tabs">
 						{{-- submenu navigation purchase --}}
-						<ul id="purchase-tabs-filter" class="tabs-sub-nav tabs-route inline-list-grid" data-tab data-tab-init="is_hover:false">
+						<ul id="purchase-tabs-filter" class="tabs-sub-nav tabs-route inline-list-grid" data-tab-init="is_hover:false">
 							<li class="tab-title payment {{ in_array($action, ['shipping','payment','confirm']) ? 'active' : '' }}">
 								<a href="{{ route('marketplace.compras.shipping.edit', ['shipping' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]) }}" title="Envío" aria-controls="shipping-purchase">Envío</a>
 							</li>

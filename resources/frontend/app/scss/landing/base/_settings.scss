@@ -128,7 +128,7 @@ $alert-color: #f9cd74;//#f04124;
 // $body-bg: $white;
 $body-font-color: $steel;
 $body-font-family: $font-family-sanfrancisco;//$font-family-sans-serif;
-// $body-font-weight: $font-weight-normal;
+$body-font-weight: 300;//$font-weight-normal;
 // $body-font-style: normal;
 
 // We use this to control font-smoothing
@@ -208,7 +208,7 @@ $header-font-family: $font-family-sanfrancisco;
 $header-font-weight: $font-weight-header;//$font-weight-normal;
 // $header-font-style: normal;
 $header-font-color: $color-body-land;
-// $header-line-height: 1.4;
+$header-line-height: 1.3;
 $header-top-margin: 0;
 // $header-bottom-margin: .5rem;
 // $header-text-rendering: optimizeLegibility;
@@ -242,9 +242,9 @@ $h6-font-size: 1rem;
 
 // We use these to style paragraphs
 $paragraph-font-family: $body-font-family;
-// $paragraph-font-weight: $font-weight-normal;
+$paragraph-font-weight: 300; //$font-weight-normal;
 // $paragraph-font-size: 1rem;
-$paragraph-line-height: 1.2;
+$paragraph-line-height: 1.5;
 // $paragraph-margin-bottom: rem-calc(20);
 // $paragraph-aside-font-size: rem-calc(14);
 // $paragraph-aside-line-height: 1.35;
@@ -529,12 +529,12 @@ $button-disabled-opacity: 0.6;
 // $include-html-dropdown-classes: $include-html-classes;
 
 // We use these to controls height and width styles.
-// $f-dropdown-max-width: 200px;
+$f-dropdown-max-width: 500px;
 // $f-dropdown-height: auto;
 // $f-dropdown-max-height: none;
 
 // Used for bottom position
-// $f-dropdown-margin-top: 2px;
+$f-dropdown-margin-top: 10px;
 
 // Used for right position
 // $f-dropdown-margin-left: $f-dropdown-margin-top;
@@ -554,9 +554,9 @@ $f-dropdown-border-width: 0px;
 // $f-dropdown-border-color: scale-color($white, $lightness: -20%);
 
 // We use these to style the triangle pip.
-// $f-dropdown-triangle-size: 6px;
+$f-dropdown-triangle-size: 8px;
 // $f-dropdown-triangle-color: $white;
-// $f-dropdown-triangle-side-offset: 10px;
+$f-dropdown-triangle-side-offset: 8px;
 
 // We use these to control styles for the list elements.
 // $f-dropdown-list-style: none;
@@ -564,7 +564,7 @@ $f-dropdown-border-width: 0px;
 // $f-dropdown-font-size: rem-calc(14);
 // $f-dropdown-list-padding: rem-calc(5, 10);
 // $f-dropdown-line-height: rem-calc(18);
-// $f-dropdown-list-hover-bg: $smoke  ;
+$f-dropdown-list-hover-bg: $gray-light;
 // $dropdown-mobile-default-float: 0;
 
 // We use this to control the styles for when the dropdown has custom content.
@@ -869,7 +869,7 @@ $tabbar-header-weight: 500;//$font-weight-bold;
 // $off-canvas-back-hover-border-bottom: none;
 
 // Off Canvas Menu Icon Variables
-// $tabbar-menu-icon-color: $white;
+$tabbar-menu-icon-color: $iron;
 // $tabbar-menu-icon-hover: scale-color($tabbar-menu-icon-color, $lightness: -30%);
 
 // $tabbar-menu-icon-text-indent: rem-calc(35);
@@ -1420,9 +1420,9 @@ $topbar-link-bg-active: transparent;
 $topbar-link-bg-active-hover: $topbar-link-bg-hover;
 $topbar-link-font-family: $font-family-sanfrancisco;
 $topbar-link-text-transform: uppercase;
-$topbar-link-padding: 0px; //$topbar-height / 3;
+$topbar-link-padding: 15px; //$topbar-height / 3;
 // $topbar-back-link-size: $h5-font-size;
-// $topbar-link-dropdown-padding: 20px;
+$topbar-link-dropdown-padding: 5px;
 
 // $topbar-button-font-size: 0.75rem;
 // $topbar-button-top: 7px;
@@ -1454,7 +1454,7 @@ $topbar-menu-icon-color-toggled: scale-color($color-barsmenu-land, $lightness: -
 
 // Sticky Class
 // $topbar-sticky-class: ".sticky";
-// $topbar-arrows: true; //Set false to remove the triangle icon from the menu item
+$topbar-arrows: false; //Set false to remove the triangle icon from the menu item
 
 // 36. Visibility Classes
 // - - - - - - - - - - - - - - - - - - - - - - - - -

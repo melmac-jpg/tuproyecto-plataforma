@@ -18,10 +18,15 @@
 			@foreach(App\TipoPago::getTypes() as $type)
 				<div class="row">
 					<div class="small-12 columns text-center">
-						<input name="payment-type" id="payment-type-{{ $type->codigo_tipo_pago }}" type="radio" value="{{ $type->codigo_tipo_pago }}" {{ session("payment_$purchase->codigo_compra") == $type->codigo_tipo_pago ? 'checked' : ''  }}>
+						<input name="payment-type" id="payment-type-{{ $type->codigo_tipo_pago }}" type="radio" class= "payment" value="{{ $type->codigo_tipo_pago }}" {{ session("payment_$purchase->codigo_compra") == $type->codigo_tipo_pago ? 'checked' : ''  }}>
 						<label for="payment-type-{{ $type->codigo_tipo_pago }}" class="label single">
 							<span class="text-md dark-text lighter-text">{{ $type->nombre_tipo_pago }} <span class="light-text">{{ $type->descripcion_tipo_pago ? '('.$type->descripcion_tipo_pago.')' : '' }}</span></span>
 						</label>
+						@if($type->codigo_tipo_pago == App\TipoPago::getTypePayment('voucher'))
+							@if(isset($totalvoucher))
+								{{ $totalvoucher}}
+							@endif
+						@endif	
 					</div>
 				</div>
 			@endforeach
@@ -43,7 +48,7 @@
 										<div class="bottom-item-list no-border">
 											<ul class="no-bullet options-bottom-item">
 												<li>
-													<span class="text-xlg dark-text bold-text">${{ $purchase->valor_total_compra }}</span>
+													<span class="text-xlg dark-text bold-text">$ {{ $purchase->valor_total_compra }}</span>
 												</li>
 											</ul>
 										</div>

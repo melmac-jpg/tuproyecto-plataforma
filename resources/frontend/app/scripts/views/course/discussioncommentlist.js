@@ -18,7 +18,7 @@ app || (app = {});
         parameters: {
             viewDiscussionComment: '',
             dataFilter: {
-                codigo_discucion: '',
+                codigo_discucion: ''
            }
         },
 

@@ -33,8 +33,10 @@ class RegistroSesion extends Model {
 			Cookie::queue(Cookie::forever('_inst_twitter', $social_links->twitter ? $social_links->twitter : Config::get('tuproyecto.social_twitter')));
 			Cookie::queue(Cookie::forever('_inst_youtube', $social_links->youtube ? $social_links->youtube : Config::get('tuproyecto.social_youtube')));
 		}	
-		// Auth user only used commetchat
+
+		// Auth user used Commetchat and Broadcast events
 		if(Auth::check()) {
+			Cookie::queue(Cookie::forever('_inst_id', $institution->codigo_institucion));
 			Cookie::queue(Cookie::forever('_user_id', Auth::user()->codigo_usuario));
 		}
 		

@@ -4,6 +4,9 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
+use App\Events\Notification;
+use App\Models\mongodb\Notificacion as MDBNotificacion;
+
 use App\Models;
 
 use TuProyecto, DB, Input, Auth, Lang, URL, SendEmail, Log;
@@ -181,6 +184,14 @@ class RedUsuario extends Model {
     	$data['_to_name'] = $user->nombre_usuario;
 
 	   	SendEmail::notification($data);
+
+	   	// Broadcasting event
+		event(new Notification([
+			'title' => trans('user.notification.title'),
+			'content' => trans('user.notification.content', ['user' => Auth::user()->getName()]),
+			'receivedBy' => $user->codigo_usuario,
+			'type' => MDBNotificacion::getType('friendship')
+		]));
    	}
 
    	public static function confirmFriendship($seg_usuario, $codigo_usuario)

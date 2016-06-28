@@ -56,7 +56,7 @@ app || (app = {});
         addOne: function (courseThemeModel) {
             var view = new app[this.attributes.viewTheme]({
                 model: courseThemeModel,
-                attributes: (_.isObject(this.attributes) && this.attributes.type !== undefined) ? {type: this.attributes.type} : {}
+                attributes: (_.isObject(this.attributes) && this.attributes.type != undefined) ? {type: this.attributes.type} : {}
             });
 
             this.$themeCourseData.append( view.render().el );

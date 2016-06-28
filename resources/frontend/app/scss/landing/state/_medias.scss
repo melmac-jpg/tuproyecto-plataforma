@@ -20,7 +20,7 @@
 
 	/*
 	* Header - topbar
-	* ----------------
+	* ---------------
 	*/
 	#{$header-land}{
 		// top menu
@@ -300,10 +300,11 @@
 					@include base-list-grid;
 
 					> li {
-						padding: {
-							left: rem-calc(20);
-							right: rem-calc(20);
-						}
+						padding: 0 !important;
+						// padding: {
+						// 	left: rem-calc(20);
+						// 	right: rem-calc(20);
+						// }
 
 						> a:not(.button) {
 							height: $topbar-height;

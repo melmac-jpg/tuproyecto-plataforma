@@ -320,6 +320,9 @@
 		weight: 300 !important;
 	}
 }
+.normal-text {
+	font-weight: $font-weight-normal !important;
+}
 .bold-text {
 	font-weight: $font-weight-bold !important;
 }
@@ -336,6 +339,20 @@
 }
 .reset-case-text {
 	text-transform: none !important;
+}
+
+// style text vertical align
+.vtop-text {
+	display: inline;
+	vertical-align: top;
+}
+.vcenter-text {
+	display: inline;
+	vertical-align: middle;
+}
+.vbottom-text {
+	display: inline;
+	vertical-align: bottom;
 }
 
 // styles text lightness

@@ -75,21 +75,9 @@
 				</div>
 			</div>
 		@endif
-		<div class="">
-			{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); /*--}}
-			@foreach ($parents as $parent)
-				<li class="has-dropdown">
-					<a href="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($parent->ruta_menu_institucion ? url($parent->ruta_menu_institucion) : '#') : $parent->ruta_menu_institucion }}" target="{{ $parent->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $parent->seccion_menu_institucion }}">{{ $parent->nombre_item_menu }}</a>
-					<ul class="dropdown right">
-						{{--*/ $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); /*--}}
-						@foreach ($children as $son)
-							<li><a href="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '#') : $son->ruta_menu_institucion }}" target="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $son->seccion_menu_institucion }}">{{ $son->nombre_item_menu }}</a></li>
-						@endforeach
-					</ul>
-				</li>
-			@endforeach
-		</div>
 	</header>
+	{{-- Main menu options --}}
+	@include('layout.mainmenu')
 
 	<div id="wrapper-main-all" class="off-canvas-wrap" data-offcanvas>
 		<div id="wrapper-inner-all" class="inner-wrap">
@@ -144,8 +132,11 @@
 	{!! HTML::script('js/vendor/vendor.min.js') !!}
 	{{-- {{ HTML::script('js/vendor/chosen.jquery.js') }} --}}
 	{!! HTML::script('js/app.min.js') !!}
-	{{-- Realtime script --}}
-	{{-- {!! HTML::script('js/realtime.app.js') !!} --}}
+
+	@if (Auth::check())
+		{{-- Realtime script --}}
+		{!! HTML::script('js/realtime.app.js') !!}
+	@endif
 
 	{{-- Facebook SDK --}}
 	@include('public.initfacebook')

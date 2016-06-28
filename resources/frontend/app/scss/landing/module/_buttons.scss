@@ -24,6 +24,13 @@ $ecopetrol-bright-green-button-bg : $ecopetrol-bright-green-color;
 $ecopetrol-bright-green-button-bg-hover : scale-color($ecopetrol-bright-green-button-bg, $lightness:$ecopetrol-button-function-factor);
 $ecopetrol-bright-green-border-color : scale-color($ecopetrol-bright-green-button-bg, $lightness: -1 * $ecopetrol-button-function-factor);
 
+// innpulsa
+$innpulsa-button-border-width : 3px;
+$innpulsa-button-function-factor : 15%;
+$innpulsa-bright-blue-button-bg : $innpulsa-bright-blue-color;
+$innpulsa-bright-blue-button-bg-hover : scale-color($innpulsa-bright-blue-button-bg, $lightness:$innpulsa-button-function-factor);
+$innpulsa-bright-blue-border-color : scale-color($innpulsa-bright-blue-button-bg, $lightness: -1 * $innpulsa-button-function-factor);
+
 
 //
 // button styles
@@ -61,5 +68,18 @@ button, .button {
 		font-size: rem-calc(25);
 		font-weight: 100;
 		padding: rem-calc(10 50);
+	}
+}
+
+// innpulsa
+button, .button {
+	&.innpulsa-bright-blue-color {
+		@include button-style($bg:$innpulsa-bright-blue-button-bg, $bg-hover:$innpulsa-bright-blue-button-bg-hover, $border-color:$innpulsa-bright-blue-border-color);
+		border-top: none;
+		border-left: none;
+		border-right: none;
+		font-size: rem-calc(16);
+		font-weight: 100;
+		padding: rem-calc(8 40);
 	}
 }

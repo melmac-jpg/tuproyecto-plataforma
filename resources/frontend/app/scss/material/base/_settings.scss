@@ -255,7 +255,7 @@ $h6-font-size: 1rem;
 $paragraph-font-family: $body-font-family;
 $paragraph-font-weight: 300;
 $paragraph-font-size: 1rem;
-$paragraph-line-height: 1.3;
+$paragraph-line-height: 1.5;
 // $paragraph-margin-bottom: rem-calc(20);
 $paragraph-aside-font-size: rem-calc(13);
 // $paragraph-aside-line-height: 1.35;
@@ -485,7 +485,7 @@ $button-bg-hover: scale-color($button-bg-color, $lightness: $button-function-fac
 $sky-blue-button-bg-hover: scale-color($sky-blue, $lightness: $button-function-factor);
 $sky-blue-button-border-color: $sky-blue-button-bg-hover;
 $purple-blue-button-bg-hover: scale-color($purple-blue, $lightness: $button-function-factor);
-$purple-blue-button-border-color: $sky-blue-button-bg-hover;
+$purple-blue-button-border-color: $purple-blue-button-bg-hover;
 
 // We use this to set the default radius used throughout the core.
 // $button-radius: $global-radius;
@@ -575,7 +575,7 @@ $f-dropdown-font-color: $charcoal;
 // $f-dropdown-font-size: rem-calc(14);
 // $f-dropdown-list-padding: rem-calc(5, 10);
 // $f-dropdown-line-height: rem-calc(18);
-// $f-dropdown-list-hover-bg: $smoke  ;
+$f-dropdown-list-hover-bg: $color-main-wrap-alt;
 // $dropdown-mobile-default-float: 0;
 
 // We use this to control the styles for when the dropdown has custom content.
@@ -841,7 +841,7 @@ $tabbar-bg: $white;
 $tabbar-height: rem-calc(55);
 // $tabbar-icon-width: $tabbar-height;
 // $tabbar-line-height: $tabbar-height;
-$tabbar-color: $steel;
+$tabbar-color: $gray-base;
 $tabbar-middle-padding: 0;//0 rem-calc(10);
 
 // Off Canvas Divider Styles
@@ -857,21 +857,21 @@ $tabbar-header-weight: 600;
 // Off Canvas Menu Variables
 // $off-canvas-width: rem-calc(250);
 $off-canvas-bg: $tabbar-bg;
-$off-canvas-bg-hover: $smoke;//scale-color($tabbar-bg, $lightness: -20%);
+$off-canvas-bg-hover: $gray-light-alt;//scale-color($tabbar-bg, $lightness: -20%);
 
 // Off Canvas Menu List Variables
-// $off-canvas-label-padding: 0.3rem rem-calc(15);
-// $off-canvas-label-color: $aluminum;
+$off-canvas-label-padding: rem-calc(8px) rem-calc(15);
+$off-canvas-label-color: $black;
 // $off-canvas-label-text-transform: uppercase;
-// $off-canvas-label-font-size: rem-calc(12);
-// $off-canvas-label-font-weight: $font-weight-bold;
-// $off-canvas-label-bg: $tuatara;
-// $off-canvas-label-border-top: 1px solid scale-color($tuatara, $lightness: 14%);
+$off-canvas-label-font-size: rem-calc(15);
+$off-canvas-label-font-weight: 200;
+$off-canvas-label-bg: $gray-light-alt;
+$off-canvas-label-border-top: 0px solid scale-color($tuatara, $lightness: 14%);
 // $off-canvas-label-border-bottom: none;
 // $off-canvas-label-margin:0;
 $off-canvas-link-padding: rem-calc(15, 20);
 $off-canvas-link-color: $steel;
-$off-canvas-link-border-bottom: 1px solid $iron;
+$off-canvas-link-border-bottom: 0px solid $hr-border-color;
 // $off-canvas-back-bg: $tuatara;
 // $off-canvas-back-border-top: $off-canvas-label-border-top;
 // $off-canvas-back-border-bottom: $off-canvas-label-border-bottom;
@@ -1396,7 +1396,7 @@ $tooltip-font-weight: $font-weight-bold; //$font-weight-normal;
 // $include-html-top-bar-classes: $include-html-classes;
 
 // Background color for the top bar
-$topbar-bg-color: $white;//$oil;
+$topbar-bg-color: $white;
 $topbar-bg: $topbar-bg-color;
 
 // Height and margin
@@ -1411,7 +1411,7 @@ $topbar-margin-bottom: rem-calc(0);
 $topbar-dropdown-bg: $white;
 $topbar-dropdown-link-color: $steel;
 $topbar-dropdown-link-bg: $white;
-$topbar-dropdown-link-weight: 300;
+$topbar-dropdown-link-weight: $font-weight-lighter;
 $topbar-dropdown-toggle-size: 3px;
 $topbar-dropdown-toggle-color: $black;//$white;
 $topbar-dropdown-toggle-alpha: 1; //.4;
@@ -1421,7 +1421,7 @@ $topbar-link-color: $steel;
 $topbar-link-color-hover: $black;
 $topbar-link-color-active: $black;//$color-active-header;
 $topbar-link-color-active-hover: $black;
-$topbar-link-weight: 300;
+$topbar-link-weight: $font-weight-lighter;
 $topbar-link-font-size: rem-calc(16);
 $topbar-link-hover-lightness: 0%; // Darken by 10%
 $topbar-link-bg: $topbar-bg;
@@ -1430,8 +1430,8 @@ $topbar-link-bg-hover: $topbar-bg;
 $topbar-link-bg-active: $topbar-bg;
 $topbar-link-bg-active-hover: $topbar-bg;
 $topbar-link-font-family: $font-family-sanfrancisco;
-$topbar-link-text-transform: $texttransform-header;//none;
-$topbar-link-padding: 20px;//$topbar-height / 3;
+$topbar-link-text-transform: $texttransform-header;
+$topbar-link-padding: 20px;
 // $topbar-back-link-size: $h5-font-size;
 $topbar-link-dropdown-padding: 5px;
 
@@ -1460,8 +1460,8 @@ $topbar-link-dropdown-padding: 5px;
 // $topbar-media-query: $medium-up;
 
 // Divider Styles
-// $topbar-divider-border-bottom: solid 1px  scale-color($topbar-bg-color, $lightness: 13%);
-// $topbar-divider-border-top: solid 1px scale-color($topbar-bg-color, $lightness: -50%);
+$topbar-divider-border-bottom: solid 1px  scale-color($topbar-bg-color, $lightness: 13%);
+$topbar-divider-border-top: solid 1px scale-color($topbar-bg-color, $lightness: -15%);
 
 // Sticky Class
 // $topbar-sticky-class: ".sticky";
