@@ -25,7 +25,10 @@ class Confirm
      */
     protected $except = [
         'logout',
-        'step/*',
+        'terminos',
+        'privacidad',
+        'step/terminos',
+        'step/confirmar',
         'usuario/confirmacion/correo',
         'confirmar/*'
     ];
@@ -51,9 +54,6 @@ class Confirm
     public function handle($request, Closure $next)
     {
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
-            if ($this->auth->user()->codigo_estado == Estado::getState('confirm') || (empty($this->auth->user()->correo_electronico) && RegistroSesion::getConfirmEmail()) ) {
-                return redirect()->route('step.confirmar');
-            }
             if (session('_user_status') == Estado::getState('pending')) {
                 return redirect()->route( $this->auth->user()->tipo_usuario == $this->auth->user()->typeUser('person') ? 'confirmar.persona' : 'confirmar.entidad' , ['id-user' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])]);
             }

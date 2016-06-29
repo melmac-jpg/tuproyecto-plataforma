@@ -29,7 +29,13 @@ class Programs
      */
     protected $except = [
         'logout',
-        'encuesta/*',
+        'terminos',
+        'privacidad',
+        'step/terminos',
+        'step/confirmar',
+        'usuario/confirmacion/correo',
+        'confirmar/*',
+        'encuesta/*'
     ];
 
     /**
