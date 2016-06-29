@@ -16,6 +16,8 @@ app || (app = {});
         templateMainImg: _.template( ($('#main-image-profile-tpl').html() || '') ),
         templateDetailClass: _.template( ($('#detail-class-tpl').html() || '') ),
         templateClassComplementary: _.template( ($('#info-class-complementary-tpl').html() || '') ),
+        templateNewContact: _.template( ($('#info-new-contact-tpl').html() || '') ),
+        templateExistContact: _.template( ($('#info-exist-contact-tpl').html() || '') ),
         events: {
         	'submit #form-step-profile-entity': 'onStore',
             'click #change-image-step-profile': 'onChangeImage',
@@ -97,6 +99,7 @@ app || (app = {});
                 // reference to views
                 this.renderMainImage();
                 this.referenceViews();
+                this.renderInfoBasic();
             }
 
         },
@@ -148,8 +151,10 @@ app || (app = {});
         */
         referenceViews: function () {
 
+            this.interestscontainer = this.$('#profile-interests-container');
+
             this.projectEditInterests = new app.ProfileEditInterests( {
-                el: '#profile-interests-container',
+                el: this.interestscontainer,
                 model: this.model,
                 collection: this.interestsList,
                 parameters: {
@@ -164,6 +169,8 @@ app || (app = {});
                 data: {codigo_usuario: this.model.get('codigo_usuario')},
                 reset: true
             });
+
+            this.ready();
 
         },
 
@@ -246,10 +253,6 @@ app || (app = {});
                 uploaderImg: $('#uploader-image-step-profile'),
                 templateImgUploader: 'qq-img-uploader-template',
                 configImg: {
-                 //    maxWidthImg : 240 * 5,
-	                // maxHeightImg : 240 * 5,
-	                // minWidthImg : 240,
-	                // minHeightImg : 240
                     maxWidthImg : 770 * 4,
                     maxHeightImg : 460 * 4,
                     minWidthImg : 770,
@@ -411,10 +414,12 @@ app || (app = {});
              e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );
+            if(!_.isUndefined(data.year) && !_.isNull(data.year)){
+                data.fecha_nacimiento_usuario = [data.year, data.month, data.day].join('-');
+            }
             _.extend( data, {
                 'checkaccount': true, 
                 'view': 'rol',
-                'fecha_nacimiento_usuario': [data.year, data.month, data.day].join('-'),
                 '_token': $('meta[name="csrf-token"]').attr('content') 
             } );
 
@@ -426,10 +431,9 @@ app || (app = {});
 
             var _this = this;
 
-            _this.$('#class-detail-container').html( _this.templateDetailClass({'typeclass': parseInt($(e.currentTarget).val()) }) );
 
             var sendData = {
-                'typeclass': parseInt($(e.currentTarget).val())
+                'classInstitution': parseInt($(e.currentTarget).val())
             };
 
             this.validateClass(sendData, function (respState, respAlert, resp) {
@@ -439,9 +443,12 @@ app || (app = {});
                     'direct': true
                 });
                 if( respState ){
+                    _this.$('#class-detail-container').html( _this.templateDetailClass({'typeclass': parseInt(resp.typeclass) }) );
 
-                    _this.$('#class-complementary-container').html( _this.templateClassComplementary({'typeclass': parseInt($(e.currentTarget).val()), 'opciones': resp.opciones  }) );
+                    _this.$('#class-complementary-container').html( _this.templateClassComplementary({'typeclass': parseInt(resp.typeclass), 'opciones': resp.opciones  }) );
                 }
+
+                _this.ready();
 
             });
 
@@ -454,19 +461,18 @@ app || (app = {});
         */
         validateClass: function (sendData, callback) {
 
-
             var _this = this,
                 respReturn = true,
                 configAlert = this.configAlert,
                 _data = {
-                    'typeclass': ''
+                    'classInstitution': ''
                 };
 
             if( _.isObject(sendData) )
                 _.extend(_data, sendData);
 
-            // window.Misc.setSpinner( _this.$formEdit);
-            $.get(document.url + Route.route('confirmar.clase.espacio'), _data, function (resp) {
+            window.Misc.setSpinner( _this.$formEdit);
+            $.get(document.url + Route.route('proyecto.clase.espacio'), _data, function (resp) {
 
                 if( resp.success !== undefined ){
 
@@ -507,6 +513,12 @@ app || (app = {});
             });
         },
 
+
+        renderInfoBasic: function (model, value, opts) {
+            this.$('#contact-entity-container').html( this.templateNewContact() );
+            this.ready(); 
+        },
+
         /**
         * validate email new user contact
         */
@@ -529,16 +541,18 @@ app || (app = {});
                 });
                 
                 if( respState ){
-                    _this.$formEdit.find('#nombre_usuario_contacto').val(resp.labelname);
-                    _this.$formEdit.find('#primer_apellido_persona').val(resp.labellastname);
 
-                    // _this.$formEdit.find('.view-input').attr('readonly', true);
+                    var data = { 'name': resp.labelname, 'labellastname': resp.labellastname };
+
+                    _this.$('#contact-entity-container').html( _this.templateExistContact({'data': data}));
+                    _this.$formEdit.find('#email').val(email);
 
                 }else{
+                    _this.$('#contact-entity-container').html( _this.templateNewContact() );
+                    _this.$formEdit.find('#email').val(email);
 
-                    // _this.$formEdit.find('.view-input').val('');
-                    // _this.$formEdit.find('.view-input').attr('readonly', false);
                 }
+                _this.ready();
 
             });
         },
@@ -548,7 +562,7 @@ app || (app = {});
         * @param String email
         * @return Array | [Boolean, Object]
         */
-        validateEmail: function (sendData, callback) {
+        validateEmail: function (sendData, callback) { 
 
             var _this = this,
                 respReturn = true,
@@ -604,6 +618,7 @@ app || (app = {});
                     }
                 });
             }
+            _this.$('#contact-entity-container').html( _this.templateNewContact() );
         }
 
    });

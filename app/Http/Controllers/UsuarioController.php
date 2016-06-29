@@ -150,7 +150,6 @@ class UsuarioController extends Controller {
 	 */
 	public function update($id)
 	{
-
 		if (Request::ajax()) {
 			// Decrypt src-params
 			list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
@@ -222,14 +221,22 @@ class UsuarioController extends Controller {
 				            	$data['nombre_usuario'] = Input::get('nombre_usuario_contacto');
 				            	$data['primer_apellido_persona'] = Input::get('primer_apellido_persona');
 				            	$data['segundo_apellido_persona']= Input::get('segundo_apellido_persona');
-				            	$data['genero_personagenero_persona']= Input::get('genero_persona');
+				            	$data['genero_persona']= Input::get('genero_persona');
 				            	$data['correo_electronico'] = Input::get('email');
 
 				            	$usercontact = Usuario::store($data);
-				            	
-								// Entidad::where('seg_codigo_usuario', '=', $user->codigo_usuario)->where('codigo_estado', '=', Estado::getState('active'))
-								// ->update(['codigo_clase_empre_insti' => Input::get('codigo_clase_emprendimiento')]);
+
+				            	$newcontact = $usercontact->codigo_usuario;
+							}else{
+								$newcontact = $exitEmail->codigo_usuario;
 							}
+
+			            	Entidad::where('seg_codigo_usuario', '=', $user->codigo_usuario)
+							->update(['seg_codigo_usuario' => $newcontact ]);
+			            	
+							Entidad::where('codigo_usuario', '=', $user->codigo_usuario)
+							->update(['codigo_clase_empre_insti' => Input::get('codigo_clase_empre_insti'), 'codigo_categoria_clase_espacio' => Input::get('codigo_categoria_clase_espacio') ]);
+							
 				   		}else{
 				   			$person->fill($data);
 							$person->save();
