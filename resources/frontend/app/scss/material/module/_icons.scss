@@ -158,6 +158,8 @@ $material-transition-icon-delay: 0s !default;
 // @param $bgcolor
 @mixin icon-circle($font-size:false, $padding: false, $color:$purple-blue, $bgcolor:$water-blue, $colors-custom:false, $sizes-custom:false, $has-transition:false) {
 
+	width: auto;
+	height: auto;
 	display: inline-block;
 	line-height: 1;
 	color: $color;

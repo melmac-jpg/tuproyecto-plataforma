@@ -35,5 +35,18 @@ class CategoriaClaseEspacio extends Model {
         });
     }
 
+    public static function listCategoryClassSpace()
+    {
+        $cache = sprintf('_%s', '_category_class_space');
+        if (Cache::has($cache)) {
+            return Cache::get($cache);    
+        }
+
+        return Cache::rememberForever($cache, function(){
+            $query = CategoriaClaseEspacio::query();
+            $query->orderby('nombre_categoria_clase_espacio', 'asc');
+            return $query->get();
+        });
+    }
 
 }

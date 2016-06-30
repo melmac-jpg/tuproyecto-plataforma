@@ -358,13 +358,15 @@
 						@include('public.landing.news')
 					@elseif ($module->name == 'eventos')
 						@include('public.landing.events')
+					@elseif ($module->name == 'convocatorias')
+						@include('public.landing.programs')
 					@elseif ($module->bloque_texto_modulo == true)
 						{!! (isset($parameters["text_{$module->name}"]) ? $parameters["text_{$module->name}"] : '') !!}
 					@endif
 				@endforeach
 			@endif
 
-			@include('public.landing.institutions.innpulsa')
+			{{-- @include('public.landing.institutions.innpulsa') --}}
 
 		</div>
 

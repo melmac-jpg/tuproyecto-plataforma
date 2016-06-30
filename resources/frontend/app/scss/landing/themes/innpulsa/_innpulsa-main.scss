@@ -5,28 +5,43 @@
 	* General styles
 	* =========================
 	*/
+	// Transitions
+	%top-line-transition {
+		position: relative;
 
-	// section header titles
-	.innpulsa-section-header {
-		padding: rem-calc(40 0 30);
-	}
-	.innpulsa-section-title {
-		color: $innpulsa-bright-blue-color;
-		font-size: rem-calc(36);
-		font-weight: 100;
-		.innpulsa-section-icon {
-			font-size: rem-calc(48);
-			padding-right: rem-calc(20);
-			padding-bottom: rem-calc(3);
+		&:before {
+			content: '';
+			background-color: $innpulsa-bright-blue-color;
+			width: 0;
+			height: 1px;
+			position: absolute;
+			top: 0;
+			left: 0;
+			@include transition(width 1000ms ease);
+		}
+
+		&:hover {
+			&:before {
+				width: 100%;
+			}
 		}
 	}
-
 
 	/**
 	* =========================
 	* Sections styles
 	* =========================
 	*/
-	@extend %innpulsa-program-call-section !optional;
+
+	#news-land {
+
+		@extend %top-line-transition !optional;
+
+		&:hover {
+			&:before {
+				width: 0;
+			}
+		}
+	}
 
 }

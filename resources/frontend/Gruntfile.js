@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -37,8 +37,10 @@ module.exports = function(grunt) {
 						 	'./app/libs/froogaloop/froogaloop.js',
 						 	'./app/libs/mediaelement/build/mediaelement-and-player.js',
 						 	'./app/libs/jQuery.dotdotdot/src/jquery.dotdotdot.js',
-						 	'./app/scripts/helpers/routes.min.js'
-						 	// './app/libs/stellar/jquery.stellar.js'
+						 	'./app/scripts/helpers/routes.min.js',
+						 	'./app/libs/moment/moment.js',
+						 	'./app/libs/moment/locale/es.js',
+						 	'./app/libs/moment-duration-format/lib/moment-duration-format.js'
 						],
 						'../../public/js/landing.min.js': [
 							'./app/scripts/helpers/states.js',
@@ -114,7 +116,7 @@ module.exports = function(grunt) {
 							'./app/scripts/helpers/states.js',
 							'./app/scripts/helpers/misc.js',
 							'./app/scripts/helpers/wysiwyg-config.js',
-							// './app/scripts/helpers/mep-woopranalytics.js',
+							'./app/scripts/helpers/mep-woopranalytics.js',
 							'./app/scripts/helpers/image-uploader-crop.js',
 							'./app/scripts/views/login/usersignup.js',
 							'./app/scripts/views/login/sociallogin.js',
@@ -452,6 +454,9 @@ module.exports = function(grunt) {
 							'./app/scripts/views/calendar/event.js',
 							'./app/scripts/views/middleware/verifyaccount.js',
 							'./app/scripts/views/middleware/stepprofile.js',
+							'./app/scripts/views/middleware/confirmprofileentity.js',
+							'./app/scripts/views/middleware/editprofileinterests.js',
+							'./app/scripts/views/middleware/profileinterestsitem.js',
 							'./app/scripts/views/middleware/programs/applyprograms.js',
 							'./app/scripts/views/middleware/programs/requirementuserprofile.js',
 							'./app/scripts/views/middleware/programs/requirementproject.js',

@@ -40,7 +40,6 @@ class Convocatoria extends Model {
 		$query->whereRaw('convocatoria.fecha_cierre_convocatoria >= now()');
 		$query->orderBy('convocatoria.fecha_creacion_convocatoria','desc');
 		$query->orderBy('convocatoria.hora_creacion_convocatoria','desc');
-
 		return $query->get();
 	}
 

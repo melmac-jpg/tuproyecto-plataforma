@@ -8,7 +8,6 @@ var config = require('../config/config'),
 	NotificationList = require('../../frontend/app/scripts/collections/notifications');
 
 // socket.io client
-console.log( window.location.host );
 var ioNotify = require('socket.io-client').connect( window.location.host +':'+ config.port +'/nsp-notify', { 'forceNew': true });
 
 // Initialize attributes

@@ -52,7 +52,8 @@ app || (app = {});
             'owner': false,
             'state_friendship': '',
             'srcparams': '',
-            'codigo_concepto_institucion': 0
+            'codigo_concepto_institucion': 0,
+            'tipo_usuario': 0
         },
 
         /**

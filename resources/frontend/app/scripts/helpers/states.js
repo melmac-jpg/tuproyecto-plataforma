@@ -52,7 +52,8 @@
 		        'idea': 1,
 		        'entrepreneurship': 2,
 		        'group': 3,
-		        'company': 4
+		        'company': 4,
+		        'grouptwo': 5
 		    },
 
 		    getTypeAttached: {

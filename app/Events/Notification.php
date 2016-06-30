@@ -6,6 +6,8 @@ use App\Events\Event;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 
+use Auth;
+
 use App\RegistroSesion;
 use App\Models\mongodb\Notificacion as MDBNotificacion;
 
@@ -20,6 +22,7 @@ class Notification extends Event implements ShouldBroadcast
     public $image;
     public $url;
     public $receivedBy;
+    public $deliveredBy;
 
     /**
      * Create a new event instance.
@@ -32,6 +35,7 @@ class Notification extends Event implements ShouldBroadcast
         $this->institution = RegistroSesion::getInstitution();
         $this->image = RegistroSesion::getInstitutionImg();
         $this->type = MDBNotificacion::getType('general');
+        $this->deliveredBy = Auth::user()->codigo_usuario;
 
         // Set parameters required
         $this->title = $data['title'];
