@@ -20,6 +20,7 @@ class Kernel extends HttpKernel
         \App\Http\Middleware\VerifyCsrfToken::class,
         \App\Http\Middleware\Institution::class,
         \App\Http\Middleware\Terms::class,
+        \App\Http\Middleware\Email::class,
         \App\Http\Middleware\Confirm::class,
         \App\Http\Middleware\Requirements::class,
         \App\Http\Middleware\Programs::class,

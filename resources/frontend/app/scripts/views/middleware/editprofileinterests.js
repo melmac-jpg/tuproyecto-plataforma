@@ -12,10 +12,9 @@ app || (app = {});
     app.ProfileEditInterests = Backbone.View.extend({
 
         tagName: 'div',
-        // className: 'edit-form',
         template: _.template( ($('#add-entity-interests-form-tpl').html() || '') ),
         events: {
-            'click #add-entity-interests': 'onEditForm'
+            'change .choice-filter-interests': 'onEditForm'
         }, 
         parameters: {
             codigo_usuario: ''
@@ -25,6 +24,8 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
+
+             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
         	 // Extend options parameters
             if( _.isObject(opts.parameters) ){
@@ -36,11 +37,27 @@ app || (app = {});
             this.$fieldEditing = this.$('.select-interest-entity'); 
             this.$wrapperData = this.$('.list-interests-profile');
 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
+
+                _this.trigger('beforeRender');
+
+                render();
+
+                _this.trigger('afterRender');
+
+                return _this;
+            });
+
             // Events Listener
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
             this.listenTo( this.collection, 'request', this.loadSpinner );
             this.listenTo( this.collection, 'sync', this.responseServer );
+
+            // Events Listener custome
+            this.on( 'beforeRender', this.beforeRender );
+            this.on( 'afterRender', this.afterRender );
         },
 
         /*
@@ -61,24 +78,65 @@ app || (app = {});
         },
 
         /**
+        * Fires before of run render function
+        */
+        beforeRender: function () {
+            //
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        afterRender: function () {
+
+            this.ready();
+        },
+
+        /**
+        * fires libraries js
+        */
+        ready: function () {
+            var _this = this;
+
+            // trigger libraries
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+            }
+
+            // reload plugins
+            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
+                window.initComponent.chosenTrigger();
+
+            if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') )
+                window.initComponent.select2Trigger();
+
+            if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
+                window.initComponent.chosenTrigger();
+
+
+        },
+
+        /**
         * update project fields
         */
         onEditForm: function (e) {
             e.preventDefault();
-            data = {
-        	    'codigo_sector_interes': this.$('#codigo_sector_interes').find('option:selected').val(),
-            	'codigo_usuario': this.parameters['codigo_usuario'], 
-        		'_token': $('meta[name="csrf-token"]').attr('content') 
-        	}
-            if( _.isUndefined(this.collection.findWhere( {'codigo_sector_interes': parseInt(data['codigo_sector_interes']) } )) ){
 
+            data = {
+                'codigo_sector_interes': this.$('#codigo_sector_interes').find('option:selected').val(),
+                'codigo_usuario': this.parameters['codigo_usuario'], 
+                '_token': $('meta[name="csrf-token"]').attr('content') 
+            }
+            if( _.isUndefined(this.collection.findWhere( {'codigo_sector_interes': parseInt(data['codigo_sector_interes']) } )) ){
+                
+                this.loadSpinnerAdd();
                 this.collection.create(data, {patch:true, wait:true});
                 this.$formEdit.find('#add-entity-interests').addClass('disabled');
 
                 return;
             }
 
-            this.clearForm( this.$formEdit );
+            this.render();
         },
 
         /**
@@ -115,6 +173,14 @@ app || (app = {});
         },
 
         /**
+        * Load spinner on the request
+        */
+        loadSpinnerAdd: function ( target, xhr, opts ) {
+
+            window.Misc.setSpinner( this.$wrapperData );
+        },
+
+        /**
         * response of server
         */
         responseServer: function ( target, resp, opts ) {
@@ -128,22 +194,8 @@ app || (app = {});
             });
 
             if( this.$formEdit ){
-                this.$formEdit.find('#add-entity-interests').removeClass('disabled');
-
-                this.clearForm( this.$formEdit );
+                this.render();
             }
-        },
-
-        /**
-        * clean form
-        * @param Object | jQuery $formReset
-        */
-        clearForm: function ($formReset) {
-
-
-            // $formReset[0].reset();
-            // $formReset.find('[class*=chosen-select]')
-            //           .trigger("chosen:updated");
         }
     });
 

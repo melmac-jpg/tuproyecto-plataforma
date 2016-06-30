@@ -225,6 +225,11 @@ Route::resource('foro', 'ForoController', ['only' => ['index', 'store']]);
 */
 Route::group(['prefix' => 'proyecto'], function()
 {
+	/*
+	| Category Class Space
+	*/
+	Route::get('claseespacio', ['as' => 'proyecto.clase.espacio', 'uses' => 'CategoriaClaseEspacioController@categoryClassSpace']);
+
 	Route::resource('intereses', 'SectorInteresProyectoController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('patrocinador', 'PatrocinadorEntidadController', ['only' => ['index', 'update', 'destroy']]);
 
@@ -441,10 +446,6 @@ Route::group(['prefix' => 'confirmar', 'middleware' => 'auth'], function()
 {	
 	Route::get('persona/{user}', ['as' => 'confirmar.persona', 'uses' => 'AuthController@profilePerson']);
 	Route::get('entidad/{user}', ['as' => 'confirmar.entidad', 'uses' => 'AuthController@profileEntity']);
-	/*
-	| Category Class Space
-	*/
-	Route::get('claseespacio', ['as' => 'confirmar.clase.espacio', 'uses' => 'ProyectoController@categoryClassSpace']);
 });
 
 

@@ -21,9 +21,9 @@ class Terms
      */
     protected $except = [
         'logout',
-        'step/*',
         'terminos',
-        'privacidad'
+        'privacidad',
+        'step/terminos'
     ];
 
     /**

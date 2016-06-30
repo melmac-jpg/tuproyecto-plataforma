@@ -97,10 +97,10 @@
 												<label for="precio_producto" class="title-profile-entity-field sky-blue-text">
 													Tipo de entidad
 												</label>
-												<select id="codigo_clase_emprendimiento" name="codigo_clase_emprendimiento" class="chosen-select-deselect choice-filter-class" required data-placeholder="Seleccione una clase">
+												<select id="codigo_clase_empre_insti" name="codigo_clase_empre_insti" class="chosen-select-deselect choice-filter-class" required data-placeholder="Seleccione una clase">
 													<option value=""></option>
 													@foreach( App\ClaseEmprendimiento::getClasses() as $value)
-														<option value="{{ $value->codigo_clase_emprendimiento }}">
+														<option value="{{ $value->codigo_clase_empre_insti }}">
 															{{ $value->nombre_clase_emprendimiento }}
 														</option>
 													@endforeach
@@ -158,80 +158,9 @@
 
 								<div class="row">
 									<div class="small-12 columns">
-										<label for="precio_producto" class="title-profile-entity-field sky-blue-text">
-											Contacto principal
-										</label>
-										<ul class="mobile-block-grid-1 tablet-block-grid-2">
-											<li>
-												<div class="row">
-													<div class="small-12 columns">
-														<input type="text" id="email" name="email" placeholder="E-mail" required pattern="email">
-													</div>
-												</div>
-											</li>
-											<li>
-												<div class="row">
-													<div class="small-12 columns">
-														<input type="text" id="nombre_usuario_contacto" name="nombre_usuario_contacto" placeholder="Nombre" required maxlength="200" class="view-input">
-													</div>
-												</div>
-											</li>
-											<li>
-												<div class="row">
-													<div class="small-12 columns">
-														<input type="text" id="primer_apellido_persona" name="primer_apellido_persona" placeholder="Apellido" required maxlength="200" class="view-input">
-													</div>
-												</div>
-											</li>
-											<li>
-												<div class="row">
-													<div class="small-12 columns">
-														{!! Form::text('segundo_apellido_persona', null, ['placeholder' => 'Segundo apellido']) !!}
-													</div>
-												</div>
-											</li>
-											<li>
-												<div class="row">
-													<div class="mobile-4 columns">
-														<select name="year" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}">
-															<option value=""></option>
-															@foreach( TuProyecto::getPastYears() as $key => $value)
-																<option value="{{ $key }}">{{ $value }}</option>
-															@endforeach
-														</select>
-													</div>
-													<div class="mobile-4 columns">
-														<select name="month" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}">
-															<option value=""></option>
-															@foreach( TuProyecto::getMonths() as $key => $value)
-																<option value="{{ $key }}">{{ $value }}</option>
-															@endforeach
-														</select>
-													</div>
-													<div class="mobile-4 columns">
-														<select name="day" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}">
-															<option value=""></option>
-															@for($i = 1; $i <= 31; $i++)
-																<option value="{{ $i  }}">{{ $i }}</option>
-															@endfor
-														</select>
-													</div>
-												</div>
-											</li>
-											<li>
-												<ul class="inline-list-grid">
-													<li>
-														<input type="radio" name="genero_persona" id="genero_male" value="1" class="md-check md-radio" required>
-														<label for="genero_male">Hombre</label>
-													</li>
-													<li>
-														<input type="radio" name="genero_persona" id="genero_female" value="2" class="md-check md-radio" required>
-														<label for="genero_female">Mujer</label>
-													</li>
-												</ul>
-											</li>
-										</ul>
-
+										<div id="contact-entity-container">
+											{{-- Render info contact entity --}}
+										</div>
 									</div>
 								</div>
 
@@ -280,15 +209,119 @@
 				</div>
 			<% } %>
 			<div class="tablet-6 columns">
-				<select name="pregunta" id="pregunta" data-placeholder="Selecciona tu respuesta..." placeholder="Selecciona tu respuesta..." required class="choice-select" >
-					<option value=""></option>
-					<% _.each(opciones, function (option) { %>
-						<option value="<%- option.codigo_categoria_clase_espacio %>" id="<%- option.codigo_categoria_clase_espacio %>" ><%- option.nombre_categoria_clase_espacio %>
-						</option>
-					<% }) %>
-				</select>
+				<% if(_.isArray(opciones) && opciones.length){ %>
+					<select name="codigo_categoria_clase_espacio" id="codigo_categoria_clase_espacio" data-placeholder="Selecciona" placeholder="Selecciona" required class="choice-select" >
+						<option value=""></option>
+							<% _.each(opciones, function (option) { %>
+								<option value="<%- option.codigo_categoria_clase_espacio %>" id="<%- option.codigo_categoria_clase_espacio %>" ><%- option.nombre_categoria_clase_espacio %>
+								</option>
+							<% }) %>
+					</select>
+				<% } %>	
 			</div>
 		</div>
+	</script>
+
+	{{-- Info new contact template --}}
+	<script type="text/template" id="info-new-contact-tpl">
+		
+		<label for="precio_producto" class="title-profile-entity-field sky-blue-text">
+			Contacto principal
+		</label>
+		<ul class="mobile-block-grid-1 tablet-block-grid-2">
+			<li>
+				<div class="row">
+					<div class="small-12 columns">
+						<input type="text" id="email" name="email" placeholder="E-mail" required pattern="email">
+					</div>
+				</div>
+			</li>
+			<li>
+				<div class="row">
+					<div class="small-12 columns">
+						<input type="text" id="nombre_usuario_contacto" name="nombre_usuario_contacto" placeholder="Nombre" required maxlength="200" class="view-input">
+					</div>
+				</div>
+			</li>
+			<li>
+				<div class="row">
+					<div class="small-12 columns">
+						<input type="text" id="primer_apellido_persona" name="primer_apellido_persona" placeholder="Apellido" required maxlength="200" class="view-input">
+					</div>
+				</div>
+			</li>
+			<li>
+				<div class="row">
+					<div class="small-12 columns">
+						{!! Form::text('segundo_apellido_persona', null, ['placeholder' => 'Segundo apellido']) !!}
+					</div>
+				</div>
+			</li>
+			<li>
+				<div class="row">
+					<div class="mobile-4 columns">
+						<select name="year" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}">
+							<option value=""></option>
+							@foreach( TuProyecto::getPastYears() as $key => $value)
+								<option value="{{ $key }}">{{ $value }}</option>
+							@endforeach
+						</select>
+					</div>
+					<div class="mobile-4 columns">
+						<select name="month" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}">
+							<option value=""></option>
+							@foreach( TuProyecto::getMonths() as $key => $value)
+								<option value="{{ $key }}">{{ $value }}</option>
+							@endforeach
+						</select>
+					</div>
+					<div class="mobile-4 columns">
+						<select name="day" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}">
+							<option value=""></option>
+							@for($i = 1; $i <= 31; $i++)
+								<option value="{{ $i  }}">{{ $i }}</option>
+							@endfor
+						</select>
+					</div>
+				</div>
+			</li>
+			<li>
+				<ul class="inline-list-grid">
+					<li>
+						<input type="radio" name="genero_persona" id="genero_male" value="1" class="md-check md-radio" required>
+						<label for="genero_male">Hombre</label>
+					</li>
+					<li>
+						<input type="radio" name="genero_persona" id="genero_female" value="2" class="md-check md-radio" required>
+						<label for="genero_female">Mujer</label>
+					</li>
+				</ul>
+			</li>
+		</ul>
+	</script>
+
+	{{-- Info exist contact template --}}
+	<script type="text/template" id="info-exist-contact-tpl">
+		
+		<label for="precio_producto" class="title-profile-entity-field sky-blue-text">
+			Contacto Existe
+		</label>
+		<ul class="mobile-block-grid-1 tablet-block-grid-2">
+			<li>
+				<div class="row">
+					<div class="small-12 columns">
+						<input type="text" id="email" name="email" placeholder="E-mail" required pattern="email">
+					</div>
+				</div>
+			</li>
+			<li>
+				<div class="row">
+					<div class="small-12 columns">
+						<h5><span class="text-location light-text field-text"><%- data.name %> <%- data.labellastname %></span></h5>
+					</div>
+				</div>
+			</li>
+		</ul>
 	</script>
 
 </section>
