@@ -55,9 +55,7 @@
 							<div class="flex-video widescreen vimeo">
 								<iframe width="380" height="220" src="https://www.youtube.com/embed/nM7gps3En6o?list=PLD4SwgmgcxlIZg9u-gqlnAF1O9YAOEx5i" frameborder="0" allowfullscreen></iframe>
 							</div>
-							<h3 class="feature-videos-title title-small paragraph-hpadding-both">
-								<a class="feature-videos-title-anchor" href="">Hilando Empresa 2014</a>
-							</h3>
+							<h3 class="feature-videos-title title-small paragraph-hpadding-both">Hilando Empresa 2014</h3>
 						</div>
 					</li>
 
@@ -66,9 +64,7 @@
 							<div class="flex-video widescreen vimeo">
 								<iframe width="380" height="220" src="https://www.youtube.com/embed/G9XzYqXfqbA" frameborder="0" allowfullscreen></iframe>
 							</div>
-							<h3 class="feature-videos-title title-small paragraph-hpadding-both">
-								<a class="feature-videos-title-anchor" href="">Hilando Empresa 2015</a>
-							</h3>
+							<h3 class="feature-videos-title title-small paragraph-hpadding-both">Hilando Empresa 2015</h3>
 						</div>
 					</li>
 
@@ -77,9 +73,7 @@
 							<div class="flex-video widescreen vimeo">
 								<iframe width="380" height="220" src="https://www.youtube.com/embed/129N9JrfDno?list=PLD4SwgmgcxlIZg9u-gqlnAF1O9YAOEx5i" frameborder="0" allowfullscreen></iframe>
 							</div>
-							<h3 class="feature-videos-title title-small paragraph-hpadding-both">
-								<a class="feature-videos-title-anchor" href="">Ganador Hilando Empresa 2015</a>
-							</h3>
+							<h3 class="feature-videos-title title-small paragraph-hpadding-both">Ganador Hilando Empresa 2015</h3>
 						</div>
 					</li>
 
@@ -88,9 +82,7 @@
 							<div class="flex-video widescreen vimeo">
 								<iframe width="380" height="220" src="https://www.youtube.com/embed/sexC-4mFgmI" frameborder="0" allowfullscreen></iframe>
 							</div>
-							<h3 class="feature-videos-title title-small paragraph-hpadding-both">
-								<a class="feature-videos-title-anchor" href="">Mentores Lafayette</a>
-							</h3>
+							<h3 class="feature-videos-title title-small paragraph-hpadding-both">Mentores Lafayette</h3>
 						</div>
 					</li>
 

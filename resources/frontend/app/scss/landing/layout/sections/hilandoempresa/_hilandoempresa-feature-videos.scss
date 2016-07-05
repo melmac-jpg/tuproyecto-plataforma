@@ -22,13 +22,8 @@
 			.feature-videos-title {
 				margin-bottom: rem-calc(20);
 				overflow: hidden;
-				height: 83px;
-				.feature-videos-title-anchor {
-					color: $steel;
-					&:hover {
-						color: $lafayette-dark-red-color;
-					}
-				}
+				height: 54px;
+				color: $lafayette-dark-red-color;
 			}
 		}
 	}
