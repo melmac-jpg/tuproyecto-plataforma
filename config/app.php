@@ -152,11 +152,7 @@ return [
 		Lord\Laroute\LarouteServiceProvider::class,
 		Aws\Laravel\AwsServiceProvider::class,
 		Zizaco\Entrust\EntrustServiceProvider::class,
-<<<<<<< HEAD
-		// Jenssegers\Mongodb\MongodbServiceProvider::class,
-=======
-		//Jenssegers\Mongodb\MongodbServiceProvider::class,
->>>>>>> c4ca25f2d4052c62630d9e6c5fb769d1c6e5cbce
+ 		//Jenssegers\Mongodb\MongodbServiceProvider::class,
 	],
 
 	/*
