@@ -8,6 +8,7 @@
 	// Transitions
 	%top-line-transition {
 		position: relative;
+
 		&:before {
 			content: '';
 			background-color: $cecar-bright-green-color;

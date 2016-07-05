@@ -108,6 +108,7 @@
 	@import "landing/base/typography";
 	@import "landing/base/vselectors";
 	@import "material/base/utilities";
+
 // modules
 // -----------------------------
 	@import "material/module/icons";
@@ -136,6 +137,8 @@
   @import "landing/layout/sections/general";
   @import "landing/layout/sections/news-land";
   @import "landing/layout/sections/events-land";
+  @import "landing/layout/sections/programs-land";
+  @import "landing/layout/sections/partners-land";
 
   @import "landing/layout/header";
   @import "landing/layout/banner-top";
@@ -183,6 +186,11 @@
   @import "landing/layout/sections/cecar/cecar-intro-section";
   @import "landing/layout/sections/cecar/cecar-team";
 
+  // andifuturo
+  @import "landing/layout/sections/andifuturo/andifuturo-ourgoals-section";
+  @import "landing/layout/sections/andifuturo/andifuturo-strategy-section";
+  @import "landing/layout/sections/andifuturo/andifuturo-characteristics-section";
+
 // states
 // -----------------------------
 	@import "material/state/animated";
@@ -208,4 +216,11 @@
 
 	// cecar
 	@import "landing/themes/cecar/cecar-main";
+
+	// andifuturo
+	@import "landing/themes/andifuturo/andifuturo-main";
+
+	//innpulsa
+	@import "landing/themes/innpulsa/innpulsa-main";
+
 
