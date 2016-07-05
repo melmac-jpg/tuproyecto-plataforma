@@ -64,7 +64,7 @@
 					<li>
 						<div class="item-wrap-list radius text-left feature-videos-boxes">
 							<div class="flex-video widescreen vimeo">
-								<iframe width="380" height="220" src="https://www.youtube.com/embed/Lc94nYDZ4CA?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+								<iframe width="380" height="220" src="https://www.youtube.com/embed/G9XzYqXfqbA" frameborder="0" allowfullscreen></iframe>
 							</div>
 							<h3 class="feature-videos-title title-small paragraph-hpadding-both">
 								<a class="feature-videos-title-anchor" href="">Hilando Empresa 2015</a>
@@ -86,10 +86,10 @@
 					<li>
 						<div class="item-wrap-list radius text-left feature-videos-boxes">
 							<div class="flex-video widescreen vimeo">
-								<iframe width="380" height="220" src="https://www.youtube.com/embed/p5Vy2qwg504?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+								<iframe width="380" height="220" src="https://www.youtube.com/embed/sexC-4mFgmI" frameborder="0" allowfullscreen></iframe>
 							</div>
 							<h3 class="feature-videos-title title-small paragraph-hpadding-both">
-								<a class="feature-videos-title-anchor" href="">2015 - Utilización de residuos de la industria cafetera.</a>
+								<a class="feature-videos-title-anchor" href="">Mentores Lafayette</a>
 							</h3>
 						</div>
 					</li>
