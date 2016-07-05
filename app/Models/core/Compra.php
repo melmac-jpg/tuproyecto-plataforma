@@ -67,7 +67,7 @@ class Compra extends Model
    	{
    		$buys = [];
 		$query = Compra::query();
-		$query->select('usuario.codigo_usuario','compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','usuario.imagen_usuario', 'usuario.nickname_usuario',DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"),'usuario.telefono_usuario','usuario.movil_usuario','usuario.correo_electronico','nombre_ciudad','nombre_pais','url_producto', 'imagen_producto','nombre_producto','valor_total_puntos','nombre_tipo_pago','nombre_tipo_envio','compra.unidad_producto','resumen_producto', DB::raw('(CASE WHEN codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase'),  'entity.nombre_usuario as nombre_entidad', 'entidad.url_entidad', 'entity.imagen_usuario as imagen_entidad','clase_emprendimiento.nombre_clase_emprendimiento',
+		$query->select('usuario.codigo_usuario','compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','usuario.imagen_usuario', 'usuario.nickname_usuario',DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"),'usuario.telefono_usuario','usuario.movil_usuario','usuario.correo_electronico','nombre_ciudad','nombre_pais','url_producto', 'imagen_producto','nombre_producto','valor_total_puntos','nombre_tipo_pago','nombre_tipo_envio','compra.unidad_producto','resumen_producto', DB::raw('(CASE WHEN codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase'),  'entity.nombre_usuario as nombre_entidad', 'entity.nickname_usuario as nickname_entidad', 'entity.imagen_usuario as imagen_entidad','clase_emprendimiento.nombre_clase_emprendimiento',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')));
 
 		$query->join('core.estado', 'compra.codigo_estado', '=', 'estado.codigo_estado');
@@ -233,7 +233,7 @@ class Compra extends Model
 		$object->evaluation_purchase = $purchase->evaluation_purchase;
 		$object->url_profile = $purchase->purchaser->getProfileUrl();
 		$object->nombre_entidad = $purchase->nombre_entidad;
-		$object->url_entidad = $purchase->url_entidad;
+		$object->nickname_entidad = $purchase->nickname_entidad;
 		$object->imagen_entidad = $purchase->imagen_entidad;
 		$object->nombre_clase_emprendimiento = $purchase->nombre_clase_emprendimiento;
 

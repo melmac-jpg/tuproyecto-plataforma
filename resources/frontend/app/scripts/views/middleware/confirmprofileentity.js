@@ -619,6 +619,7 @@ app || (app = {});
                 });
             }
             _this.$('#contact-entity-container').html( _this.templateNewContact() );
+            _this.ready();
         }
 
    });

@@ -60,7 +60,7 @@ class GrupoUsuario extends Model {
    		$users = [];
    		if(Input::has('codigo_usuario')) {
 			$query = GrupoUsuario::query();
-			$query->select('grupo_usuario.codigo_usuario as owner','grupo_usuario.codigo_usuario as codigo_usuario','grupo_usuario.codigo_rol_usuario_grupo_insti','administracion_grupo_usuario','fecha_hora_grupo_usuario','imagen_usuario','nombre_usuario','nombre_rol_usuario_grupo','nombre_ciudad','nombre_pais','url_entidad', 'grupo_usuario.seg_codigo_usuario');
+			$query->select('grupo_usuario.codigo_usuario as owner','grupo_usuario.codigo_usuario as codigo_usuario','grupo_usuario.codigo_rol_usuario_grupo_insti','administracion_grupo_usuario','fecha_hora_grupo_usuario','imagen_usuario','nombre_usuario','nombre_rol_usuario_grupo','nombre_ciudad','nombre_pais','nickname_usuario', 'grupo_usuario.seg_codigo_usuario');
 
 			$query->join('core.entidad', 'grupo_usuario.codigo_usuario', '=', 'entidad.codigo_usuario');	
 			$query->join('seguridad.usuario', 'grupo_usuario.seg_codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -111,7 +111,7 @@ class GrupoUsuario extends Model {
 		$object->nombre_rol_usuario_grupo = $userTeam->nombre_rol_usuario_grupo;
 		$object->nombre_ciudad = $userTeam->nombre_ciudad;
 		$object->nombre_pais = $userTeam->nombre_pais;
-		$object->url_entidad = $userTeam->url_entidad;
+		$object->nickname_usuario = $userTeam->nickname_usuario;
 		
 		$object->codigo_usuario = TuProyecto::encryptSrcParams([$userTeam->codigo_usuario]);
 		$object->seg_codigo_usuario = $userTeam->seg_codigo_usuario;

@@ -58,24 +58,6 @@ class Entidad extends BaseModel {
         return false;
     }
 
-    /**
-	* Entity data validate from url.
-	*/
-	public static function validateUrl($url_entity, $contador = 0)
-	{
-		$newurl = $contador > 0 ? sprintf("%s-%d",$url_entity, $contador) : $url_entity;
-		$query = Entidad::query();
-		$query->select('entidad.*');
-		$query->whereRaw(("trim(lower(url_entidad)) = trim(lower('$newurl'))"));
-		$entity = $query->first();
-
-		$contador ++;
-		if($entity instanceof Entidad){
-			$newurl = Entidad::validateUrl($url_entity, $contador);
-		}
-		return $newurl;
-	}
-
     public static function getEntitysList()
     {
         // $cache = sprintf('_%s_%s', '_entitys_institucion_', RegistroSesion::getInstitution());
@@ -144,7 +126,7 @@ class Entidad extends BaseModel {
    	{
    		$entitys = [];
 		$query = Entidad::query();
-		$query->select('entidad.codigo_entidad','entidad.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'url_entidad', 'contador_comentario', 'contador_like',
+		$query->select('entidad.codigo_entidad','entidad.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'nickname_usuario', 'contador_comentario', 'contador_like',
 			DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario','identificacion_usuario','descripcion_entidad', 'entidad.codigo_usuario');
 
 		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -228,7 +210,7 @@ class Entidad extends BaseModel {
 			foreach ($data as $entity) {
 				$entidad = new \stdClass();
 				$entidad->codigo_entidad = $entity->codigo_entidad;
-				$entidad->url_entidad = $entity->url_entidad;
+				$entidad->nickname_usuario = $entity->nickname_usuario;
 				$entidad->nombre_usuario = $entity->nombre_usuario;
 				$entidad->imagen_usuario = $entity->imagen_usuario;
 				$entidad->codigo_clase_emprendimiento = $entity->codigo_clase_emprendimiento;
@@ -255,7 +237,7 @@ class Entidad extends BaseModel {
     /**
 	* Entity data detail from url.
 	*/
-	public static function getEntityUrl($entity)
+	public static function getEntityUrl($nickname)
 	{
 		$query = Entidad::query();
 		$query->select('entidad.*', 'nombre_ciudad', 'nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'nombre_categoria_proyecto', 'usuario.nombre_usuario', 'usuario.imagen_usuario','biografia_usuario','facebook_usuario','twitter_usuario','linkedin_usuario', 'pagina_web_usuario', 'identificacion_usuario','dato_entidad.codigo_etapa_proyecto','dato_entidad.codigo_categoria_proyecto','dato_entidad.codigo_privacidad_contenido','descripcion_entidad','usuario.codigo_ciudad','nombre_ciudad','nombre_clase_emprendimiento','entidad.codigo_clase_emprendimiento', 'cargo_entidad');
@@ -275,7 +257,7 @@ class Entidad extends BaseModel {
 		$query->join('core.clase_emprendimiento', 'entidad.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
 		$query->leftjoin('core.categoria_proyecto', 'dato_entidad.codigo_categoria_proyecto', '=', 'categoria_proyecto.codigo_categoria_proyecto');
 		$query->leftjoin('core.privacidad_contenido', 'dato_entidad.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
-		$query->whereRaw(("trim(lower(url_entidad)) = trim(lower('$entity'))"));
+		$query->whereRaw("trim(lower(nickname_usuario)) = trim(lower('$nickname'))");
 		return $query->first();
 	}
 
@@ -304,7 +286,7 @@ class Entidad extends BaseModel {
 		$object->video_entidad = $entity->video_entidad;
 		$object->nombre_usuario = ucfirst(strtolower($entity->nombre_usuario));
 		$object->biografia_usuario = ucfirst(strtolower($entity->biografia_usuario));
-		$object->url_entidad = $entity->url_entidad;
+		$object->nickname_usuario = $entity->nickname_usuario;
 		$object->identificacion_usuario = $entity->identificacion_usuario;
 		$object->codigo_categoria_clase_espacio = $entity->codigo_categoria_clase_espacio;
 		$object->nombre_privacidad_contenido = $entity->nombre_privacidad_contenido;

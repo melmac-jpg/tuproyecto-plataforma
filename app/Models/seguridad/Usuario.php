@@ -373,15 +373,11 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				if (!$entity->isValidRegister($data)) {
 					throw new \Exception($entity->errors);
 				}
-				// Validate unique url
-				$seo_url = TuProyecto::seoUrl($data['nombre_usuario']);
-				$url_entity = Entidad::validateUrl($seo_url);
 
 				// Entity
 				$entity->codigo_usuario = $user->codigo_usuario;
 		   		$entity->seg_codigo_usuario = $user->codigo_usuario;
 		   		$entity->codigo_clase_emprendimiento = ClaseEmprendimiento::getClass('company');
-		   		$entity->url_entidad = $url_entity;
 				$entity->save();
 
 				//Data Entity
@@ -582,7 +578,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	    	case $this->typeUser('person'):
 				return URL::route('usuario.nickname', ['nickname' => $this->attributes['nickname_usuario']], false);
 			case $this->typeUser('entity'):
-	    		return URL::route('proyecto.proyecto', ['proyecto' => $this->entidad->url_entidad], false);
+	    		return URL::route('proyecto.proyecto', ['proyecto' => $this->attributes['nickname_usuario']], false);
 	    }
    	}
 

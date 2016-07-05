@@ -155,13 +155,13 @@ app || (app = {});
                     
                 break;
                 case window._tp.getClassEntrepreneurship['entrepreneurship']:
-                     window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_entidad'), tab: 'basico'}) );
+                     window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'basico'}) );
                 break;
                 case window._tp.getClassEntrepreneurship['group']:
                      //Init Attributes Group;
                 break;
                 case window._tp.getClassEntrepreneurship['company']:
-                    window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_entidad'), tab: 'basico'}) );
+                    window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'basico'}) );
                 break;
             }
         },

@@ -73,7 +73,6 @@ app || (app = {});
 				model: new app.SocialLoginModel()
 			});
 			this.userSingUpView = new app.UserSingUpView({});
-			this.identifySwitch = new app.IdentitySwitchView();
 
 			/*Global Resources*/
 			this.sectionTitleView = new app.SectionTitleView();
@@ -549,8 +548,8 @@ app || (app = {});
 			tab || (tab = 'basico');
 
 			this.projectModel = new app.ProjectModel();
-			this.projectModel.idAttribute = 'url_entidad';
-			this.projectModel.set({'url_entidad': project}, {'silent':true});
+			this.projectModel.idAttribute = 'url_nickname';
+			this.projectModel.set({'url_nickname': project}, {'silent':true});
 
 			if ( this.projectView instanceof Backbone.View ){
 				this.projectView.stopListening();

@@ -174,7 +174,7 @@ app || (app = {});
                                     _this.stageUserModel.save( data, {patch: true, wait:true} );
 
                                 }else{
-                                    window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_entidad'), tab: 'basico'}) );
+                                    window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_nickname'), tab: 'basico'}) );
                                 } 
                                           
                             }else{

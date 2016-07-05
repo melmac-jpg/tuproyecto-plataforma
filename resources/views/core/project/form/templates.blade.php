@@ -250,14 +250,14 @@
 		<div class="small-9 columns">
 			<ul class="inline-list-grid pending-user-card align-top no-bullet">
 				<li class="has-image">
-					<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': url_entidad}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+					<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
 						<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" class="rounded-img size45">
 					</a>
 				</li>
 				<li>
 					<ul class="no-bullet">
 						<li>
-							<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': url_entidad }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
+							<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
 								<%- nombre_usuario %>
 							</a>
 						</li>

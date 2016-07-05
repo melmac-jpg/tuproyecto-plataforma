@@ -105,7 +105,7 @@ class ComentarioMuro extends Model {
 		// Data Template
 		$data['owner'] = false;
 		$data['comment'] = $comment->texto_comentario;
-		$data['_url_user_action'] = URL::route('usuario.nickname', array('nickname' => $comment->usuario->nickname_usuario), false);
+		$data['_url_user_action'] = $comment->usuario->getProfileUrl();
 		$data['_name_user_action'] = $comment->usuario->nombre_usuario;
 
 		foreach ($participants as $partaker) {

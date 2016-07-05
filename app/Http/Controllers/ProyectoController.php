@@ -68,7 +68,7 @@ class ProyectoController extends Controller {
 				$seo_url = TuProyecto::seoUrl(Input::get('nombre_usuario'));
 				$objEntity = Entidad::getEntityUrl($seo_url);
 				if($objEntity instanceof Entidad) {
-					$project_url = URL::route('proyecto.proyecto', array('project' => $objEntity->url_entidad));
+					$project_url = URL::route('proyecto.proyecto', array('project' => $objEntity->nickname_usuario));
 					return Response::json(array('success' => false, 'errors' => Lang::get('project.error.title', array('url' => $project_url))));
 				}
 
@@ -82,7 +82,10 @@ class ProyectoController extends Controller {
 	        		$user->biografia_usuario = Input::get('biografia_usuario');
 	        		$user->tipo_usuario = Usuario::typeUser('entity');
 	        		$user->imagen_usuario = Config::get('tuproyecto.no_image');
-	        		$user->nickname_usuario = strtolower(substr(uniqid(), 0, 15));
+	        		$username = TuProyecto::unwantedCharacters(Input::get('nombre_usuario'));
+					// Validate unique nickname
+					$usernickname= Usuario::validateNinckname(str_slug(str_limit($username, 16), ""));
+	        		$user->nickname_usuario = $usernickname;
 	        		if(Input::has('identificacion_usuario') && Input::get('identificacion_usuario')!=0){
 	        			$user->identificacion_usuario = Input::get('identificacion_usuario');
 	        		}
@@ -103,7 +106,6 @@ class ProyectoController extends Controller {
 					$entity->fill($data);
 		   			$entity->codigo_usuario = $user->codigo_usuario;
 		   			$entity->seg_codigo_usuario = Auth::user()->codigo_usuario;
-		   			$entity->url_entidad = $seo_url;
 		   			if(Input::has('codigo_categoria_clase_espacio') && Input::get('codigo_categoria_clase_espacio')!=0){
 	        			$entity->codigo_categoria_clase_espacio = Input::get('codigo_categoria_clase_espacio');
 	        		}
@@ -153,9 +155,9 @@ class ProyectoController extends Controller {
 
 					// Data Template
 				    $data['nombre_proyecto'] = $entity->usuario->nombre_usuario;
-				    $data['url_proyecto'] = URL::route('proyecto.proyecto', array('proyecto' => $entity->url_entidad), false);
+				    $data['url_proyecto'] = URL::route('proyecto.proyecto', array('proyecto' => $user->nickname_usuario), false);
 
-				    $data['_url_user_action'] = URL::route('usuario.nickname', array('nickname' => $entity ->usuario->nickname_usuario), false);
+				    $data['_url_user_action'] = $entity->usuario->getProfileUrl();
 				    $data['_name_user_action'] = $entity->usuario->nombre_usuario;
 
 				    $data['_to'] = Auth::user()->correo_electronico;
@@ -164,7 +166,7 @@ class ProyectoController extends Controller {
 				    SendEmail::notification($data);
 
 		   			// Prepare response
-                    $response = Entidad::buildEntity(Entidad::getEntityUrl($entity->url_entidad));
+                    $response = Entidad::buildEntity(Entidad::getEntityUrl($user->nickname_usuario));
 					$response->success = true;
 
 					// Commit Transaction
@@ -240,7 +242,7 @@ class ProyectoController extends Controller {
 	            App::abort(404);
 			}
 
-			$entity = Entidad::getEntityUrl($dataentity->url_entidad);
+			$entity = Entidad::getEntityUrl($datauser->nickname_usuario);
 			if(!$entity instanceof Entidad) {
 	            App::abort(404);
 			}
@@ -313,7 +315,7 @@ class ProyectoController extends Controller {
 					}
 
 					// Prepare response
-					$response = Entidad::buildEntity(Entidad::getEntityUrl($entity->url_entidad));
+					$response = Entidad::buildEntity(Entidad::getEntityUrl($datauser->nickname_usuario));
 					$response->success = true;
 
 					DB::commit();
@@ -383,18 +385,18 @@ class ProyectoController extends Controller {
 	* @param  String  $project
 	* @return Response
 	*/
-	public function showUrl($entity, $tab = null)
+	public function showUrl($nickname, $tab = null)
 	{
-		$entity = Entidad::getEntityUrl($entity);
-		if(!$entity instanceof Entidad) {
+		$nickname = Entidad::getEntityUrl($nickname);
+		if(!$nickname instanceof Entidad) {
             App::abort(404);
 		}
 		if (Request::ajax()) {
-			return Response::json(Entidad::buildEntity($entity));
+			return Response::json(Entidad::buildEntity($nickname));
 		}
 
 		$data = [];
-		$data['entity'] = $entity;
+		$data['entity'] = $nickname;
 
 		if(RegistroSesion::getInstitution() == Institucion::getInstitution('terpel')){
 			return View::make('core/project/institutions/mainterpel', $data);

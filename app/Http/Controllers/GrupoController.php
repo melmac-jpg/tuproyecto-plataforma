@@ -105,7 +105,7 @@ class GrupoController extends Controller
                 abort(404);
             }
 
-            $entity = Entidad::getEntityUrl($dataentity->url_entidad);
+            $entity = Entidad::getEntityUrl($datauser->nickname_usuario);
             if(!$entity instanceof Entidad) {
                 abort(404);
             }
@@ -177,7 +177,7 @@ class GrupoController extends Controller
                     }
 
                     // Prepare response
-                    $response = Entidad::buildEntity(Entidad::getEntityUrl($entity->url_entidad));
+                    $response = Entidad::buildEntity(Entidad::getEntityUrl($datauser->nickname_usuario));
                     $response->success = true;
 
                     DB::commit();

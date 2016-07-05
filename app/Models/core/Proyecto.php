@@ -318,7 +318,7 @@ class Proyecto extends BaseModel {
 	    $data['nombre_proyecto'] = $project->nombre_proyecto;
 	    $data['url_proyecto'] = URL::route('proyecto.proyecto', array('proyecto' => $project->url_proyecto), false);
 
-	    $data['_url_user_action'] = URL::route('usuario.nickname', array('nickname' => $project ->usuario->nickname_usuario), false);
+	    $data['_url_user_action'] = $project->usuario->getProfileUrl();
 	    $data['_name_user_action'] = $project->usuario->nombre_usuario;
 
 	    $data['_to'] = $project->usuario->correo_electronico;

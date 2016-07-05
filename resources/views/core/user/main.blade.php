@@ -651,7 +651,7 @@
 		<div class="row collapse col-equal-height">
 			<div class="mobile-3 columns">
 				<div class="picture-item-piece">
-					<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_entidad }))%>" title="<%= nombre_usuario %>">
+					<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': nickname_usuario }))%>" title="<%= nombre_usuario %>">
 						<img src="<%- imagen_usuario ? imagen_usuario : 'http://static.tuproyecto.com/images/svg/no-image.svg' %>" alt="<%- nombre_usuario %>"  title="<%- nombre_usuario %>" />
 					</a>
 				</div>
@@ -660,7 +660,7 @@
 			<div class="mobile-9 columns">
 				<div class="content-item-piece">
 					<h5 class="title-item-piece thin-header">
-						<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_entidad }))%>"><%- nombre_usuario %></a>
+						<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': nickname_usuario }))%>"><%- nombre_usuario %></a>
 					</h5>
 					<div class="description-piece-content">
 						<p class="block-text-xmedium"><%- window.Misc.maxLen(biografia_usuario, 285) %></p>

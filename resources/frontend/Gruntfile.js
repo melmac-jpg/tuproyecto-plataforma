@@ -368,7 +368,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/user/usermessagelist.js',
 							'./app/scripts/views/user/usermessageitem.js',
 							'./app/scripts/views/user/confirmremovediscussion.js',
-							'./app/scripts/views/user/identityswitch.js',
 							'./app/scripts/views/user/userproductlist.js',
 							'./app/scripts/views/user/userproductitem.js',
 							'./app/scripts/views/user/form/editprofile.js',

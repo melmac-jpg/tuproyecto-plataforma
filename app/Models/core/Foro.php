@@ -154,6 +154,7 @@ class Foro extends Model {
 				$forum->nickname = $post->usuario->nickname();
 				$forum->time_ago = TuProyecto::timeAgo($post->fecha_apertura_foro, $post->hora_apertura_foro);
 				$forum->comments_num = $post->contador_comentario;
+				$forum->url_profile = $post->usuario->getProfileUrl();
 
 				$lastComment = $post->respuestas()->where('core.respuesta_foro.codigo_estado', Estado::getState('active'))->first();
 				if($lastComment instanceof RespuestaForo){
