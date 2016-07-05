@@ -368,7 +368,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/user/usermessagelist.js',
 							'./app/scripts/views/user/usermessageitem.js',
 							'./app/scripts/views/user/confirmremovediscussion.js',
-							'./app/scripts/views/user/identityswitch.js',
 							'./app/scripts/views/user/userproductlist.js',
 							'./app/scripts/views/user/userproductitem.js',
 							'./app/scripts/views/user/form/editprofile.js',
@@ -503,20 +502,20 @@ module.exports = function(grunt) {
 				compass: true,
 				update: false
 			},
-			// app: {
-			// 	options: {
-			// 		loadPath: [
-			// 			'./app/libs/foundation/scss',
-			// 			'./app/libs/fontawesome/scss',
-			// 			'./app/libs/slick.js/slick',
-			// 			'./app/libs/'
-			// 		],
-			// 	},
-			// 	files: {
-			// 		'../../public/css/app.css': './app/scss/app.scss',
-			// 		'../../public/css/application.css': './app/scss/application.scss'
-			// 	}
-			// },
+			app: {
+				options: {
+					loadPath: [
+						'./app/libs/foundation/scss',
+						'./app/libs/fontawesome/scss',
+						'./app/libs/slick.js/slick',
+						'./app/libs/'
+					],
+				},
+				files: {
+					'../../public/css/app.css': './app/scss/app.scss',
+					'../../public/css/application.css': './app/scss/application.scss'
+				}
+			},
 			landing: {
 				options: {
 					loadPath: [

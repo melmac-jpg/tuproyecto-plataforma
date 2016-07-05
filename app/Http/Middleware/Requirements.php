@@ -23,6 +23,7 @@ class Requirements
      */
     protected $except = [
         'logout',
+        'auth/identityswitch',
         'terminos',
         'privacidad',
         'step/terminos',

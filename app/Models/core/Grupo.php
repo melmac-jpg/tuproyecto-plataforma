@@ -29,7 +29,7 @@ class Grupo extends Model {
    	{
    		$groups = [];
 		$query = Grupo::query();
-		$query->select('entidad.codigo_entidad','entidad.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'url_entidad', 'contador_comentario', 'contador_like',
+		$query->select('entidad.codigo_entidad','entidad.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'usuario.nickname_usuario as url_nickname', 'contador_comentario', 'contador_like',
 			DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario as owner', 'identificacion_usuario', 'descripcion_entidad');
 
 		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -115,7 +115,7 @@ class Grupo extends Model {
 			foreach ($data as $entity) {
 				$proyecto = new \stdClass();
 				$proyecto->codigo_entidad = $entity->codigo_entidad;
-				$proyecto->url_entidad = $entity->url_entidad;
+				$proyecto->url_nickname = $entity->url_nickname;
 				$proyecto->nombre_usuario = $entity->nombre_usuario;
 				$proyecto->imagen_usuario = $entity->imagen_usuario;
 				$proyecto->codigo_clase_emprendimiento = $entity->codigo_clase_emprendimiento;
@@ -173,7 +173,7 @@ class Grupo extends Model {
 
 		$query->leftjoin('core.privacidad_contenido', 'dato_entidad.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
 
-		$query->whereRaw(("trim(lower(url_entidad)) = trim(lower('$entity'))"));
+		$query->whereRaw("trim(lower(nickname_usuario)) = trim(lower('$nickname'))");
 		return $query->first();
 	}
 
@@ -192,7 +192,7 @@ class Grupo extends Model {
 		$object->video_entidad = $entity->video_entidad;
 		$object->nombre_usuario = ucfirst(strtolower($entity->nombre_usuario));
 		$object->biografia_usuario = ucfirst(strtolower($entity->biografia_usuario));
-		$object->url_entidad = $entity->url_entidad;
+		$object->url_nickname = $entity->url_nickname;
 		$object->identificacion_usuario = $entity->identificacion_usuario;
 		$object->codigo_categoria_clase_espacio = $entity->codigo_categoria_clase_espacio;
 		$object->nombre_privacidad_contenido = $entity->nombre_privacidad_contenido;

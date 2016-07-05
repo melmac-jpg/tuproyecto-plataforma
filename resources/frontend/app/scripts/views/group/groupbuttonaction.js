@@ -19,7 +19,7 @@ app || (app = {});
         parameters: {
             'owner': '',
             'statejoin': '',
-            'url_entidad': '',
+            'url_nickname': '',
             'codigo_usuario': '',
             'wrapperTeamGroup': '',
             'collectiongroup': ''
@@ -59,7 +59,7 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
 
-            attributes.url_entidad = this.parameters['url_entidad'];
+            attributes.url_nickname = this.parameters['url_nickname'];
             attributes.nombre_categoria_clase_espacio = this.parameters['nombre_categoria_clase_espacio'];
             attributes.owner = this.parameters['owner'];
 

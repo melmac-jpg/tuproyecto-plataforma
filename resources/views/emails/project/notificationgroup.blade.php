@@ -2,7 +2,7 @@
 
 @section('content')
 	<p>
-		<span>{{{ Lang::get('project.mail.group.project.body') }}} <a href="{{{ $_inst_url.$url_entidad }}}" target="_blank">{{{$nombre_usuario}}}</a></span>
+		<span>{{{ Lang::get('project.mail.group.project.body') }}} <a href="{{{ $_inst_url.$url_nickname }}}" target="_blank">{{{$nombre_usuario}}}</a></span>
 		<br/><span>{!! $invitation !!}</span>	
 		<br/><span>{{{ $rol }}}</span>
 		<br/><span>{{{ $confirm }}}</span>

@@ -170,7 +170,7 @@ class RespuestaForo extends Model {
 		$data['owner'] = false;
 		$data['titulo_foro'] = $forum->titulo_foro;
 		$data['url_foro'] = URL::route('foro.categoria.tema', array('category' => $forum->categoria->url_categoria_foro, 'theme' => $forum->url_foro), false);
-		$data['_url_user_action'] = URL::route('usuario.nickname', array('nickname' => $answer->usuario->nickname_usuario), false);
+		$data['_url_user_action'] = $answer->usuario->getProfileUrl();
 		$data['_name_user_action'] = $answer->usuario->nombre_usuario;
 
 		foreach ($participants as $partaker) {

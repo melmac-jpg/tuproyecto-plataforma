@@ -122,7 +122,7 @@ app || (app = {});
 
             if( resp.success ){
                 
-                window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_entidad'), tab: 'basico'}) );
+                window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'basico'}) );
             }
         }
     });
