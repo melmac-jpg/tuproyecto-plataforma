@@ -104,3 +104,6 @@
 		</a>
 	</li>
 </ul>
+{{-- Contact landing --}}
+<li>Lafayette <br>Bogotá, Colombia<br>Calle 15 72-95 <br>Línea gratuita Nacional: 01-8000-11-8000 <br>hilandoempresa@lafayette.com</li>
+
