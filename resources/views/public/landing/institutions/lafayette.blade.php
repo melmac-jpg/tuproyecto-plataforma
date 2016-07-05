@@ -1,8 +1,5 @@
 {{-- stats --}}
 <section id="stats-numbers" class="block-vpadding-both">
-	<div class="title-section-land text-center">
-		<h2 class="title-medium stats-numbers-section-title">Diseña el Cambio en Colombia</h2>
-	</div>
 	<div class="row">
 		<div class="small-12 columns">
 			<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
@@ -94,3 +91,12 @@
 
 	</div>
 </section>
+{{-- Buttons register --}}
+<ul class="actions-register-apply mobile-block-grid-1 tablet-block-grid-1 text-center">
+	<li>
+		<a href="http://www.surveygizmo.com/s3/2663146/pre-inscripcion-hilando-2016" class="button large sky-blue radius btn-shadow btn-lowerc">
+			<i class="mdi mdi-lightbulb mdi-24 vtop btn-icon"></i>
+			Soy Empresario
+		</a>
+	</li>
+</ul>
