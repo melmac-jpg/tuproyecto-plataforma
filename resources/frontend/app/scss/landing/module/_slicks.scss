@@ -1,11 +1,11 @@
 // @author TuProyecto.co
 // @frontend @krobing
-// Styles for slicks
+// Styles for slick carousel
 // ----------------------------
 
 // Styles for slick browse
 .slick-browse {
-	padding-bottom: rem-calc(55);
+
 
 	.slick-prev, .slick-next {
 		font-size: rem-calc(32);
@@ -41,4 +41,8 @@
 			padding: rem-calc(10 0);
 		}
 	}
+}
+
+.slick-slider {
+	margin-bottom: 0;
 }

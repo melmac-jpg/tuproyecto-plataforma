@@ -204,7 +204,7 @@ class Producto extends BaseModel {
 	public static function getProductUrl($product)
 	{
 		$query = Producto::query();
-		$query->select('producto.codigo_categoria_prod_insti','producto.domicilio_producto','producto.codigo_producto', 'nombre_producto', DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'descripcion_producto', 'url_producto','nombre_categoria_producto', 'producto.contador_like','precio_producto', 'cantidad_producto', 'producto.codigo_clase_producto','nombre_categoria_producto', 'producto.codigo_iva_producto','valor_iva_producto', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"),'nombre_ciudad','nombre_pais','rol_usuario_institucion','usuario.profesion_usuario','usuario.nickname_usuario','usuario.imagen_usuario','resumen_producto','nombre_clase_producto','puntos_producto','clase_producto.manejo_unidades','producto.codigo_usuario','producto.codigo_estado','url_entidad', 'entity.nombre_usuario as nombre_entidad', 'producto_entidad.codigo_usuario as entidad_usuario',
+		$query->select('producto.codigo_categoria_prod_insti','producto.domicilio_producto','producto.codigo_producto', 'nombre_producto', DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'descripcion_producto', 'url_producto','nombre_categoria_producto', 'producto.contador_like','precio_producto', 'cantidad_producto', 'producto.codigo_clase_producto','nombre_categoria_producto', 'producto.codigo_iva_producto','valor_iva_producto', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"),'nombre_ciudad','nombre_pais','rol_usuario_institucion','usuario.profesion_usuario','usuario.nickname_usuario','usuario.imagen_usuario','resumen_producto','nombre_clase_producto','puntos_producto','clase_producto.manejo_unidades','producto.codigo_usuario','producto.codigo_estado','entity.nickname_usuario as nickname_entidad', 'entity.nombre_usuario as nombre_entidad', 'producto_entidad.codigo_usuario as entidad_usuario',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Producto::$raw_product, 'as state_product')) : DB::raw('\'\' as state_product')));
 
 		$query->leftJoin('core.producto_entidad', 'producto.codigo_producto', '=', 'producto_entidad.codigo_producto');
@@ -284,9 +284,10 @@ class Producto extends BaseModel {
 		$object->nombre_ciudad = $product->nombre_ciudad;
 		$object->nombre_pais = $product->nombre_pais;
 		$object->rol_usuario_institucion = $product->rol_usuario_institucion;
-		$object->url_entidad = $product->url_entidad;
+		$object->nickname_entidad = $product->nickname_entidad;
 		$object->nombre_entidad = $product->nombre_entidad;
 		$object->entidad_usuario = $product->entidad_usuario;
+		$object->url_profile = $product->usuario->getProfileUrl();
 		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $product->codigo_usuario) ? true : false;
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$product->codigo_producto, Recurso::getResource('producto.gestion')]);

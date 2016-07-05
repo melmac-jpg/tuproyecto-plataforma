@@ -542,7 +542,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_entidad'), tab: 'basico'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'basico'}), {trigger: false} );
             }
 
             this.parameters.tab = 'basico';
@@ -552,7 +552,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_entidad'), tab: 'integrantes'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'integrantes'}), {trigger: false} );
             }
 
             this.parameters.tab = 'integrantes';
@@ -566,7 +566,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_entidad'), tab: 'productos'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'productos'}), {trigger: false} );
             }
 
             this.parameters.tab = 'productos';
@@ -580,7 +580,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_entidad'), tab: 'discusiones'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'discusiones'}), {trigger: false} );
             }
 
             this.parameters.tab = 'discusiones';
@@ -594,7 +594,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_entidad'), tab: 'convocatorias'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'convocatorias'}), {trigger: false} );
             }
 
             this.parameters.tab = 'convocatorias';
@@ -605,7 +605,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_entidad'), tab: 'documentos'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'documentos'}), {trigger: false} );
             }
 
             this.parameters.tab = 'documentos';
@@ -619,7 +619,7 @@ app || (app = {});
 
            // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_entidad'), tab: 'encuestas'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'encuestas'}), {trigger: false} );
             }
 
             this.parameters.tab = 'encuestas';

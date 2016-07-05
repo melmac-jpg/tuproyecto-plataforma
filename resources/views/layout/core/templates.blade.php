@@ -954,12 +954,12 @@
 	{{-- section Buttons Privacy --}}
 	<script type="text/template" id="buttons-privacy-project-tpl">
 		<li>
-			<a class="action-state-drop text-md gray-light-text" data-dropdown="drop-opts-privacy-<%- url_entidad %>" aria-controls="drop-opts-privacy-<%- url_entidad %>">
+			<a class="action-state-drop text-md gray-light-text" data-dropdown="drop-opts-privacy-<%- nickname_usuario %>" aria-controls="drop-opts-privacy-<%- nickname_usuario %>">
 				<i class="<%- icono_privacidad_contenido %> mdi-21 icon-drop icon-left"></i>
 				<span class="bold-text"><%- nombre_privacidad_contenido %></span>
 				<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
 			</a>
-			<ul id="drop-opts-privacy-<%- url_entidad %>" data-dropdown-content class="friendship-dropdown items-wrap items-checked small radius" aria-hidden="true">
+			<ul id="drop-opts-privacy-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown items-wrap items-checked small radius" aria-hidden="true">
 				@foreach( App\PrivacidadContenido::getPrivacyContent() as $privacy)
 					<li class="<%- codigo_privacidad_contenido == '{{ $privacy->codigo_privacidad_contenido }}' ? 'active' : '' %>" >
 						<a href="#" class="edit-privacy" id="{{ $privacy->codigo_privacidad_contenido}}" title="{{ $privacy->nombre_privacidad_contenido }}">
@@ -988,11 +988,11 @@
 				<li>
 					<div class="row">
 						<div class="small-12 columns">
-							<a class="button xmedium expand sky-blue radius btn-bold btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-review-<%- url_entidad %>" aria-controls="drop-opts-review-<%- url_entidad %>" data-options="is_hover:true;">Haces parte de este <%- nombre_categoria_clase_espacio %>
+							<a class="button xmedium expand sky-blue radius btn-bold btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-review-<%- nickname_usuario %>" aria-controls="drop-opts-review-<%- nickname_usuario %>" data-options="is_hover:true;">Haces parte de este <%- nombre_categoria_clase_espacio %>
 							</a>
 						</div>
 					</div>
-					<ul id="drop-opts-review-<%- url_entidad %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+					<ul id="drop-opts-review-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li>
 							<a href="#" class="cancel-request-group">Abandonar <%- nombre_categoria_clase_espacio %></a>
 						</li>

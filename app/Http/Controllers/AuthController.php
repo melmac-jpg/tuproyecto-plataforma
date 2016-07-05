@@ -18,7 +18,7 @@ class AuthController extends Controller {
      */
     public function __construct()
     {
-        $this->middleware('guest', ['except' => ['logOut', 'profileEntity', 'IdentitySwitch', 'profilePerson']]);
+        $this->middleware('guest', ['except' => ['logOut', 'profileEntity', 'identitySwitch', 'profilePerson']]);
     }
 
 	/*
@@ -284,26 +284,17 @@ class AuthController extends Controller {
 	 *
 	 * @return Response
 	 */
-	public function IdentitySwitch()
+	public function identitySwitch()
 	{
-		if (Request::ajax()) {
-			try {
-				// Decrypt src-params
-                // list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams'));
-                // if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-                //     App::abort(403);
-                // }
-                
-				Auth::loginUsingId(Input::get('srcparams'));
-		         
-				return Response::json(['success' => true]);
+		// Decrypt src-params
+        list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams'));
+        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+            App::abort(403);
+        }
 
-			}catch(\Exception $e){
-				Log::error($e->getMessage());
-				return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
-			}
-		}
-    	App::abort(404);
+        session(['_user_owner' => Auth::user()->codigo_usuario]);
+		Auth::loginUsingId($codigo_usuario);
+		return redirect(RegistroSesion::getInstitutionHome());
 	}
 
 }

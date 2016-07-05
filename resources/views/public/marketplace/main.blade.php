@@ -340,7 +340,7 @@
 												<li>
 													<ul class="no-bullet">
 														<li>
-															<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
+															<a href="<%= window.Misc.urlFull( url_profile  ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
 																<%- nombre_usuario %>
 															</a>
 														</li>
@@ -349,7 +349,7 @@
 																<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
 																	<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
 																<% } %>
-																<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
+																<a href="<%= window.Misc.urlFull( url_profile ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
 																</a>
 															</span>
 														</li>
@@ -459,7 +459,7 @@
 
 	{{-- Info Entity Product template --}}
 	<script type="text/template" id="info-entity-product-tpl">
-		<a href="<%= window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto': url_entidad})) %>" title="<%- nombre_entidad %>" class= "name-user text-md" target="_blank"><p class="dark-text"><%- nombre_entidad %></p>
+		<a href="<%= window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto': nickname_entidad})) %>" title="<%- nombre_entidad %>" class= "name-user text-md" target="_blank"><p class="dark-text"><%- nombre_entidad %></p>
 		</a>
 	</script>
 
@@ -534,7 +534,7 @@
 					<table class="data-info-item align-top">
 						<thead>
 							<tr>
-								<% if( !_.isUndefined(url_entidad) &&  !_.isNull(url_entidad)) { %>
+								<% if( !_.isUndefined(nickname_entidad) &&  !_.isNull(nickname_entidad)) { %>
 									<th width="40%" class="text-left"><%-nombre_clase_emprendimiento %></th>
 								<% } %>	
 								<th width="40%" class="text-left">proveedor</th>
@@ -543,11 +543,11 @@
 						</thead>
 						<tbody>
 							<tr>
-								<% if( !_.isUndefined(url_entidad) &&  !_.isNull(url_entidad)) { %>
+								<% if( !_.isUndefined(nickname_entidad) &&  !_.isNull(nickname_entidad)) { %>
 									<td>
 										<ul class="inline-list-grid info-project-purchase align-top">
 		 									<li class="has-image">
-		 										<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_entidad }))%>" title="<%- nombre_entidad %>"><img src="<%- imagen_entidad %>" alt="<%- nombre_entidad %>" class="img-project-purchase" /></a>
+		 										<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': nickname_entidad }))%>" title="<%- nombre_entidad %>"><img src="<%- imagen_entidad %>" alt="<%- nombre_entidad %>" class="img-project-purchase" /></a>
 		 									</li>
 		 									<li><h6 class="clean-header sky-blue-text"><%- nombre_entidad %></h6></li>
 										</ul>
@@ -648,7 +648,7 @@
 					<table class="data-info-item align-top">
 						<thead>
 							<tr>
-								<% if( !_.isUndefined(url_entidad) &&  !_.isNull(url_entidad)) { %>
+								<% if( !_.isUndefined(nickname_entidad) &&  !_.isNull(nickname_entidad)) { %>
 									<th width="40%" class="text-left"><%-nombre_clase_emprendimiento %></th>
 								<% } %>	
 								<th width="40%" class="text-left">Comprador</th>
@@ -657,11 +657,11 @@
 						</thead>
 						<tbody>
 							<tr>
-								<% if( !_.isUndefined(url_entidad) &&  !_.isNull(url_entidad)) { %>
+								<% if( !_.isUndefined(nickname_entidad) &&  !_.isNull(nickname_entidad)) { %>
 									<td>
 										<ul class="inline-list-grid info-project-purchase align-top">
 		 									<li class="has-image">
-		 										<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': url_entidad }))%>" title="<%- nombre_entidad %>"><img src="<%- imagen_entidad %>" alt="<%- nombre_entidad %>" class="img-project-purchase" /></a>
+		 										<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': nickname_entidad }))%>" title="<%- nombre_entidad %>"><img src="<%- imagen_entidad %>" alt="<%- nombre_entidad %>" class="img-project-purchase" /></a>
 		 									</li>
 		 									<li><h6 class="clean-header sky-blue-text"><%- nombre_entidad %></h6></li>
 										</ul>

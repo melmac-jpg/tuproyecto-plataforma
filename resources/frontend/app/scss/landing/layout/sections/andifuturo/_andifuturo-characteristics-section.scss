@@ -1,0 +1,44 @@
+%andifuturo-characteristics-section {
+	#andifuturo-characteristics-section {
+		background-color: $gray-cloud;
+		position: relative;
+
+		.andifuturo-section-title {
+			color: $andifuturo-bright-blue-color;
+			font-weight: 100;
+		}
+
+		.intro-boxes {
+			background-color: transparent;
+			padding-top: rem-calc(10);
+			padding-bottom: rem-calc(10);
+
+			.description-box {
+				height: 138px;
+				text-align:center;
+  			width:100%;
+
+				.title-intro-boxes {
+					font-weight: 100;
+				}
+			}
+
+			.andifuturo-intro-icons {
+				font-size: rem-calc(86);
+				color: $andifuturo-bright-blue-color;
+				margin-bottom: rem-calc(20);
+			}
+
+			.view-more-cta {
+				color: $aluminum;
+				display: block;
+				font-weight: 200;
+				margin-top: rem-calc(0);
+			}
+		}
+
+		.text-paragraph-medium {
+			height: rem-calc(96);
+		}
+	}
+}

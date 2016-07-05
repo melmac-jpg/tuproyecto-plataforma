@@ -1,0 +1,22 @@
+.wrapper-andifuturo {
+
+	/**
+	* =========================
+	* General styles
+	* =========================
+	*/
+
+	// Paddings
+
+
+
+	/**
+	* =========================
+	* Sections styles
+	* =========================
+	*/
+	@extend %andifuturo-ourgoals-section !optional;
+	@extend %andifuturo-strategy-section !optional;
+	@extend %andifuturo-characteristics-section !optional;
+
+}

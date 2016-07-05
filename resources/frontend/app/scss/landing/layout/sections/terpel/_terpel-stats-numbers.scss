@@ -2,21 +2,27 @@
 
 	#stats-numbers {
 		background-color: $white;
+
 		.stats-numbers-title {
 			color: $base;
 		}
+
 		.numbers-departamentos, .terpel-stats-icons-do {
 			color: $terpel-do-color;
 		}
+
 		.numbers-instituciones-educativas, .terpel-stats-icons-feel {
 			color: $terpel-feel-color;
 		}
+
 		.numbers-profesores, .terpel-stats-icons-imagine {
 			color: $terpel-imagine-color;
 		}
+
 		.numbers-kids, .terpel-stats-icons-share {
 			color: $terpel-share-color;
 		}
+
 		.terpel-stats-icons-do,
 		.terpel-stats-icons-feel,
 		.terpel-stats-icons-imagine,
@@ -26,10 +32,12 @@
 			// padding-top: rem-calc(35);
 			// padding-bottom: rem-calc(25);
 		}
+
 		label {
 			font-size: rem-calc(60);
 			font-weight: bold;
 		}
+
 		.stats-numbers-title {
 			color: $base;
 			font-weight: 300;

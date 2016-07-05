@@ -203,7 +203,7 @@ class Muro extends Model {
 				throw new Exception("Usuario not found");
 			}
 			
-			$data['_url_user_action'] = URL::route('usuario.nickname', array('nickname' => $wall->usuario->nickname_usuario), false);
+			$data['_url_user_action'] = $wall->usuario->getProfileUrl();
 
 			$data['_subject'] = Lang::get('wall.mail.individual.subject', array('user' => $wall->usuario->nombre_usuario));
 			$data['_to'] = $user->correo_electronico;

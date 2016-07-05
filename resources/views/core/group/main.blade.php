@@ -88,13 +88,13 @@
 	<script type="text/template" id="group-item-list-tpl">
 		<div class="item-wrap-list">
 			<div class="top-item-mask no-border">
-				<a href="<%= Route.route('grupo.grupo', {'grupo': url_entidad}) %>" title="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb">
+				<a href="<%= Route.route('grupo.grupo', {'grupo': nickname_usuario}) %>" title="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb">
 					<img src="<%= imagen_usuario %>" alt="<%= nombre_usuario %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
 				<h5 class="title-item-list">
-					<a href="<%= Route.route('grupo.grupo', {'grupo': url_entidad}) %>" title="<%- nombre_usuario %>">
+					<a href="<%= Route.route('grupo.grupo', {'grupo': nickname_usuario}) %>" title="<%- nombre_usuario %>">
 						<%- nombre_usuario %>
 					</a>
 				</h5>
@@ -122,7 +122,7 @@
 			<div class="row collapse col-equal-height">
 				<div class="mobile-3 columns">
 					<div class="top-item-list no-border">
-						<a href="<%= Route.route('grupo.grupo', {'grupo': url_entidad}) %>" title="<%- nombre_usuario %>" class="item-thumb">
+						<a href="<%= Route.route('grupo.grupo', {'grupo': nickname_usuario}) %>" title="<%- nombre_usuario %>" class="item-thumb">
 							<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';"/>
 						</a>
 					</div>
@@ -130,7 +130,7 @@
 				<div class="mobile-9 columns">
 					<div class="content-item-list">
 						<h5 class="dark-text bold-header is-hovered">
-							<a href="<%= Route.route('grupo.grupo', {'grupo': url_entidad}) %>" title="<%- nombre_usuario %>" class="dark-text is-hovered"><%- nombre_usuario %></a>
+							<a href="<%= Route.route('grupo.grupo', {'grupo': nickname_usuario}) %>" title="<%- nombre_usuario %>" class="dark-text is-hovered"><%- nombre_usuario %></a>
 						</h5>
 						<p class="description-project-item text-md light-text"><%- window.Misc.maxLen(biografia_usuario, 450) %></p>
 						<div class="">

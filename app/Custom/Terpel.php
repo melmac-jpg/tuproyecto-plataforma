@@ -125,14 +125,6 @@ class Terpel
 
 		if(!$user instanceof Usuario) {
 			// Create entity
-	   		// Validate unique url
-			$seo_url = TuProyecto::seoUrl($data['nombre_usuario']);
-			$objEntity = Entidad::getEntityUrl($seo_url);
-			if($objEntity instanceof Entidad) {
-				$project_url = URL::route('proyecto.proyecto', ['project' => $objEntity->url_entidad]);
-				return trans('project.error.title', ['url' => $project_url]);
-			}
-			// Create entity
 			$entity = new Entidad;
 			if ($entity->isValid($data)) {
 					
@@ -151,7 +143,10 @@ class Terpel
 	        		$user->codigo_estado = Estado::getState('active');
 	        		$user->tipo_usuario = Usuario::typeUser('entity');
 	        		$user->imagen_usuario = $data['imagen_usuario'];
-	        		$user->nickname_usuario = strtolower(substr(uniqid(), 0, 15));
+	        		$username = TuProyecto::unwantedCharacters($data['nombre_usuario']);
+					// Validate unique nickname
+					$usernickname= Usuario::validateNinckname(str_slug(str_limit($username, 16), ""));
+	        		$user->nickname_usuario = $usernickname;
 	        		if($nameInstitution instanceof RespuestaEncuesta) {
 	        			$user->cargo_entidad = $nameInstitution->texto_respuesta_encuesta;
 	        		}
@@ -188,7 +183,6 @@ class Terpel
 		   			$entity->codigo_usuario = $user->codigo_usuario;
 		   			$entity->seg_codigo_usuario = Auth::user()->codigo_usuario;
 		   			$entity->codigo_clase_emprendimiento = ClaseEmprendimiento::getClass('entrepreneurship');
-		   			$entity->url_entidad = $seo_url;
 		   			$entity->save();
 			   		
 		   			// Data Entity

@@ -86,7 +86,7 @@ class GrupoUsuarioController extends Controller {
 
 				    // Data Template
 				    $data['nombre_usuario'] = $user->nombre_usuario;
-				    $data['url_entidad'] = URL::route('proyecto.proyecto', ['proyecto' => $entity->url_entidad], false);
+				    $data['url_nickname'] = URL::route('proyecto.proyecto', ['proyecto' => $user->nickname_usuario], false);
 				    $data['confirm'] = Lang::get('project.mail.group.project.confirm');
 			        $data['invitation'] = Input::has('mensaje_invitacion') ? Input::get('mensaje_invitacion'): '';
 
@@ -258,7 +258,7 @@ class GrupoUsuarioController extends Controller {
 			}
 
         	Auth::loginUsingId($member->seg_codigo_usuario);
-			return Redirect::route('proyecto.proyecto', $entity->url_entidad);
+			return Redirect::route('proyecto.proyecto', $user->nickname_usuario);
 
 		}catch(\Exception $e){
     		Log::error($e->getMessage());

@@ -117,7 +117,7 @@ class Retroalimentacion extends Model {
         $data['descripcion_asesoria'] = $mentoring->descripcion_asesoria;
         $data['url_asesoria'] = URL::route('mentoria.{rol?}.preguntas.show', ['rol' => $answer->codigo_usuario == $mentoring->codigo_usuario ? 'emprendedor' : 'mentor', 'preguntas' => sprintf("%s-%s", 'pregunta', $mentoring->codigo_asesoria)], false);
 
-        $data['_url_user_action'] = URL::route('usuario.nickname', array('nickname' => $answer->usuario->nickname_usuario), false);
+        $data['_url_user_action'] = $answer->usuario->getProfileUrl();
         $data['_name_user_action'] = $answer->usuario->nombre_usuario;
 
         foreach ($participants as $partaker) {

@@ -405,7 +405,7 @@ class Encuesta extends Model {
 				return $response;
 			}
 
-			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);				
+			$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);				
 
 		}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
 
@@ -433,7 +433,7 @@ class Encuesta extends Model {
 			}
 
 			$response->data = $result;
-			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);	
+			$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);	
 		
 		}elseif(in_array($this->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41, Ecopetrol::$formulario_42, Ecopetrol::$formulario_43, Ecopetrol::$formulario_44, Ecopetrol::$formulario_45])){
 			
@@ -445,7 +445,7 @@ class Encuesta extends Model {
 			}
 
 			$response->data = $result;
-			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);	
+			$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);	
 		}
 	
 		$response->success = true;

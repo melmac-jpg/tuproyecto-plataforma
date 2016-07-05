@@ -45,7 +45,7 @@ Route::group(['prefix' => 'auth'], function()
 	/*
 	| Used to start session with identy user switch
 	*/
-	Route::post('identityswitch', ['as' => 'auth.identityswitch', 'uses' => 'AuthController@IdentitySwitch']);
+	Route::get('identityswitch', ['as' => 'auth.identityswitch', 'uses' => 'AuthController@identitySwitch']);
 });
 Route::get('login', ['as' => 'login', 'uses' => 'AuthController@login']);
 Route::get('register', ['as' => 'register', 'uses' => 'AuthController@register']);

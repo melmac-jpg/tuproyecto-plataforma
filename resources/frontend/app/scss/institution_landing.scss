@@ -403,11 +403,13 @@ a{
 
 		/*
 		* News section
-		* -----------------
+		* ------------
 		*/
 		.news-land{
+			background-color: $background-blog-land;
+
 			.news-section-title {
-				color: $primary-color;
+				color: $secondary-color;
 			}
 
 			ul.list-news-land {
@@ -418,7 +420,7 @@ a{
 
 					&:hover {
 						.news-title-anchor-land {
-							color: $primary-color;
+							color: $secondary-color;
 						}
 					}
 				}
@@ -427,11 +429,11 @@ a{
 
 		/*
 		* Events section
-		* -----------------
+		* --------------
 		*/
 		.events-land{
 			.events-section-title {
-				color: $primary-color;
+				color: $secondary-color;
 			}
 
 			ul.list-events-land {
@@ -446,16 +448,47 @@ a{
 					}
 					&:hover {
 						.events-title-anchor-land {
-							color: $primary-color;
+							color: $secondary-color;
 						}
 						.event-date-day {
 							&:after {
-								background-color: $primary-color;
+								background-color: $secondary-color;
 							}
 						}
 					}
 				}
 			}
+		}
+
+		/*
+		* Programs section
+		* ----------------
+		*/
+		.programs-land {
+			.programs-section-title {
+				color: $secondary-color;
+			}
+			.programs-call-category-title {
+				&:after {
+					background-color: $secondary-color;
+				}
+			}
+			.programs-title {
+				.programs-title-anchor-land {
+					color: $secondary-color;
+				}
+			}
+		}
+
+		/*
+		* Programs section
+		* ----------------
+		*/
+		.partners-logos {
+			.partners-section-title {
+				color: $secondary-color;
+			}
+
 		}
 
 
@@ -469,7 +502,7 @@ a{
 				&:hover {
 					&:before {
 					@include transition(all ease-out 300ms);
-					color: $primary-color;
+					color: $secondary-color;
 					}
 				}
 			}
@@ -481,7 +514,7 @@ a{
 
 						&:hover {
 							&:before {
-								color: #{$primary-color};
+								color: #{$secondary-color};
 							}
 						}
 					}
@@ -489,7 +522,7 @@ a{
 					&.slick-active {
 						button {
 							&:before {
-								color: #{$primary-color};
+								color: #{$secondary-color};
 							}
 						}
 					}
@@ -500,7 +533,7 @@ a{
 
 	/*
 	* footer Container
-	* -----------------
+	* ----------------
 	*/
 	#{$footer-land}{
 		.footer-sitemap-legal {

@@ -116,7 +116,7 @@ class ComentarioContenido extends Model {
 		$data['_template'] = 'emails.blog.notification';
 		// Data Template
 		$data['comment'] = $comment->texto_comentario;
-		$data['_url_user_action'] = URL::route('usuario.nickname', ['nickname' => $comment->usuario->nickname_usuario], false);
+		$data['_url_user_action'] = $comment->usuario->getProfileUrl();
 		$data['url_contenido'] = URL::route('blog.categoria.articulo', ['category'=>$category->url_tipo_contenido, 'article'=>$article->url_contenido], false);
 		$data['_name_user_action'] = $comment->usuario->nickname_usuario;
 		$data['_subject'] = Lang::get('blog.mail.comment.subject', array('user' => $comment->usuario->nombre_usuario));

@@ -125,14 +125,14 @@
 			    <td><i class="fa fa-unlock"></i></td>
 			    <td>
 			        <a href="<%= Route.route( 'foro.categoria.tema', {'category': url_categoria_foro, 'theme': post.url_foro } ) %>"><%- post.titulo_foro %></a>
-			        <p>Creado por - <a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': post.nickname_usuario }) ) %>" class="created-by"><%= post.nickname %></a> -
+			        <p>Creado por - <a href="<%= window.Misc.urlFull( post.url_profile ) %>" class="created-by"><%= post.nickname %></a> -
 			        <span class="light-text"><%= post.time_ago %></span></p>
 			    </td>
 			    <td><%= post.comments_num %></td>
 			    <td>
 			        <% if( post.comments_num > 0 ){ %>
 			            <p><%= post.comment_date_time %><br/>
-			            por <a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': post.comment_nickname_usuario }) ) %>" class="created-by"><%= post.comment_nickname %></a></p>
+			            por <a href="<%= window.Misc.urlFull( post.url_profile ) %>" class="created-by"><%= post.comment_nickname %></a></p>
 			        <% }else{ %>
 			            <p>No Registra</p>
 			        <% } %>
@@ -340,7 +340,7 @@
 	<script type="text/template" id="forum-theme-result">
 		<td width="70%" class="text-left">
 			<a href="<%= Route.route( 'foro.categoria.tema', {'category': url_categoria_foro, 'theme': url_foro } ) %>"><%- titulo_foro %></a>
-	        <p>Creado por - <a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" class="created-by"><%= nickname %></a> -
+	        <p>Creado por - <a href="<%= window.Misc.urlFull( url_profile ) %>" class="created-by"><%= nickname %></a> -
 	        <span class="light-text"><%= time_ago %></span></p>
 		</td>
 		<td width="30%" class="text-left">
