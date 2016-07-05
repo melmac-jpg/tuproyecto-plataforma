@@ -390,7 +390,6 @@
 			@endif
 
 			{{-- @include('public.landing.institutions.lafayette') --}}
-
 		</div>
 
 		{{-- Footer --}}
