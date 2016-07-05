@@ -37,8 +37,12 @@
 </section>
 {{-- videos --}}
 <section id="feature-videos" class="block-vpadding-both">
-	<div class="title-section-land text-center">
-		<h2 class="title-medium feature-videos-section-title">Videos destacados</h2>
+	<div class="row">
+		<div class="small-12 columns">
+			<div class="text-left">
+				<h2 class="feature-videos-section-title">Videos destacados</h2>
+			</div>
+		</div>
 	</div>
 	<div class="row">
 		<div class="small-12 columns">

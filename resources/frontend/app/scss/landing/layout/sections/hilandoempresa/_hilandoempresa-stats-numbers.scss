@@ -4,9 +4,10 @@
 		background-color: $gray-rain;
 
 		.stats-numbers-section-title {
-			padding: rem-calc(30 0);
-			color: $lafayette-dark-red-color;
+			color: $lafayette-bright-red-color;
 			font-weight: 100;
+			font-size: rem-calc(34);
+			margin-bottom: rem-calc(10);
 		}
 
 		.hilandoempresa-stats-icons {
