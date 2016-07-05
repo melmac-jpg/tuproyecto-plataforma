@@ -1,0 +1,29 @@
+%hilandoempresa-stats-numbers {
+
+	#stats-numbers {
+		background-color: $gray-light;
+
+		.stats-numbers-section-title {
+			padding: rem-calc(30 0);
+			color: $lafayette-dark-red-color;
+			font-weight: 100;
+		}
+
+		.hilandoempresa-stats-icons {
+			font-size: rem-calc(64);
+			color: $lafayette-dark-red-color;
+			// padding-top: rem-calc(35);
+			// padding-bottom: rem-calc(25);
+		}
+
+		.stats-numbers {
+			font-size: rem-calc(60);
+			font-weight: bold;
+		}
+
+		.stats-numbers-title {
+			color: $base;
+			font-weight: 300;
+		}
+	}
+}

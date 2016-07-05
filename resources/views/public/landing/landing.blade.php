@@ -366,7 +366,7 @@
 				@endforeach
 			@endif
 
-			{{-- @include('public.landing.institutions.innpulsa') --}}
+			@include('public.landing.institutions.lafayette')
 
 		</div>
 
