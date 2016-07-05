@@ -389,7 +389,7 @@
 				@endforeach
 			@endif
 
-			@include('public.landing.institutions.lafayette')
+			{{-- @include('public.landing.institutions.lafayette') --}}
 
 		</div>
 

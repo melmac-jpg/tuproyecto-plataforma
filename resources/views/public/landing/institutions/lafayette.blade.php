@@ -1,8 +1,5 @@
 {{-- stats --}}
 <section id="stats-numbers" class="block-vpadding-both">
-	<div class="title-section-land text-center">
-		<h2 class="title-medium stats-numbers-section-title">Diseña el Cambio en Colombia</h2>
-	</div>
 	<div class="row">
 		<div class="small-12 columns">
 			<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
