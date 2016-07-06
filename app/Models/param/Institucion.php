@@ -43,6 +43,8 @@ class Institucion extends Model {
 			return 'premioecopetrol';
 		}elseif (strpos(Request::getHost(), 'innpulsa') !== false) {
 			return 'innpulsa';
+		}elseif (strpos(Request::getHost(), 'redcoo') !== false) {
+			return 'redcoo';
 		}
 		return 'tuproyecto';
 	}

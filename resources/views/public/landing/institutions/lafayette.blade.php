@@ -95,3 +95,15 @@
 
 	</div>
 </section>
+{{-- Buttons register --}}
+<ul class="actions-register-apply mobile-block-grid-1 tablet-block-grid-1 text-center">
+	<li>
+		<a href="http://www.surveygizmo.com/s3/2663146/pre-inscripcion-hilando-2016" class="button large sky-blue radius btn-shadow btn-lowerc">
+			<i class="mdi mdi-lightbulb mdi-24 vtop btn-icon"></i>
+			Soy Empresario
+		</a>
+	</li>
+</ul>
+{{-- Contact landing --}}
+<li>Lafayette <br>Bogotá, Colombia<br>Calle 15 72-95 <br>Línea gratuita Nacional: 01-8000-11-8000 <br>hilandoempresa@lafayette.com</li>
+

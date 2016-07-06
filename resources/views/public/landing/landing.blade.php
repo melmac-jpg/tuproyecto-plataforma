@@ -389,7 +389,8 @@
 				@endforeach
 			@endif
 
-			@include('public.landing.institutions.coomeva')
+			{{-- @include('public.landing.institutions.lafayette') --}}
+
 		</div>
 
 		{{-- Footer --}}
