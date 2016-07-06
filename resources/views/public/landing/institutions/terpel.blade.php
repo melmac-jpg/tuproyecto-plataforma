@@ -80,7 +80,7 @@
 	</div>
 	<div class="row">
 		<div class="small-12 columns">
-			<ul class="mobile-block-grid-1 tablet-block-grid-4 medium-block-grid-4">
+			<ul class="mobile-block-grid-1 tablet-block-grid-2 small-block-grid-2 medium-block-grid-4">
 				<li>
 					<div class="text-left entrepreneurship-box">
 						<div class="flex-video widescreen vimeo">
