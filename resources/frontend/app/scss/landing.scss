@@ -192,6 +192,9 @@
   @import "landing/layout/sections/andifuturo/andifuturo-strategy-section";
   @import "landing/layout/sections/andifuturo/andifuturo-characteristics-section";
 
+  // coomeva
+  @import "landing/layout/sections/coomeva/coomeva-stats-numbers";
+
 // states
 // -----------------------------
 	@import "material/state/animated";
@@ -223,5 +226,8 @@
 
 	//innpulsa
 	@import "landing/themes/innpulsa/innpulsa-main";
+
+	// coomeva
+	@import "landing/themes/coomeva/coomeva-main";
 
 
