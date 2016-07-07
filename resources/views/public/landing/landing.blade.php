@@ -388,9 +388,6 @@
 					@endif
 				@endforeach
 			@endif
-
-			@include('public.landing.institutions.terpel')
-
 		</div>
 
 		{{-- Footer --}}

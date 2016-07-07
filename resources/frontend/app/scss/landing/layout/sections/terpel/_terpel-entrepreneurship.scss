@@ -37,8 +37,9 @@
 				font-weight: 200;
 				position: relative;
 				display: inline-block;
-				height: 60px;
 				margin-bottom: rem-calc(19);
+				padding-bottom: rem-calc(19);
+
 				span {
 					color: $charcoal;
 				}

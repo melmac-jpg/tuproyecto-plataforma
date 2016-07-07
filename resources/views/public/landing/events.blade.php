@@ -33,7 +33,7 @@
 										</div>
 									</div>
 									<div class="event-place">
-										<span class="place">{{{ $event->lugar_evento }}}</span
+										<p class="place">{{{ $event->lugar_evento }}}</p
 										>
 									</div>
 								</div>
