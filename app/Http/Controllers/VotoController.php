@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 use TuProyecto;
 use DB, Log, Auth, Lang, SendEmail, URL;
 
-use App\Usuario, App\Estado, App\Like, App\PuntoUsuario, App\Entidad;
+use App\Usuario, App\Estado, App\Like, App\PuntoUsuario, App\Entidad, App\Recurso;
 
 class VotoController extends Controller
 {
@@ -54,11 +54,31 @@ class VotoController extends Controller
         if ($request->ajax()) {
             DB::beginTransaction();
             try {
+
+                // Decrypt src-params
+                list($codigo_recurso_modulo, $id_recurso) = TuProyecto::decryptSrcParams($request->input('srcparams'));
+                if(!$codigo_recurso_modulo || !is_numeric($codigo_recurso_modulo)) {
+                    throw new Exception(Lang::get('app.exception.srcparams',['field' => 'codigo_recurso_modulo']));
+                }
+                if(!$id_recurso || !is_numeric($id_recurso)) {
+                    throw new Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso']));
+                }
+
+                if($id_recurso === Recurso::getResource('proyectos.gestion')){
+                    // Vote Entity
+                    $objResource = Entidad::find($codigo_recurso_modulo);
+                    if(!$objResource instanceof Entidad) {
+                        throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource entity']));
+                    }
+                    $dataUser = Usuario::find($objResource->codigo_usuario);
+                }
+
                 // Mail notification
                 $data = [];
-                $data['_subject'] = Lang::get('vote.mail.subject');
+                $data['_subject'] = Lang::get('vote.mail.subject', ['project' => $dataUser->nombre_usuario]);
                 $data['_template'] = 'emails.vote.confirmvote';
                 $data['_to'] = $request->input('email');
+                $data['_name_project'] = $dataUser->nombre_usuario;
                 $data['_url_confirm'] = URL::route('voto.confirmar',['srcparams' => $request->input('srcparams'), 'email' => $request->input('email'),'n' => $request->input('nombre_usuario'),'ln' => $request->input('primer_apellido_persona')], false);
                 $data['_to_name'] = sprintf('%s %s', $request->input('nombre_usuario'),$request->input('primer_apellido_persona'));
 
@@ -151,9 +171,13 @@ class VotoController extends Controller
                         throw new Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso']));
                     }
 
-                    $entity = Entidad::find($codigo_recurso_modulo);
-                    if($entity instanceof Entidad){
-                        $dataUser = Usuario::find($entity->codigo_usuario);
+                    if($id_recurso === Recurso::getResource('proyectos.gestion')){
+                        // Voto Proyecto
+                        $objResource = Entidad::find($codigo_recurso_modulo);
+                        if(!$objResource instanceof Entidad) {
+                            throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource entity']));
+                        }
+                        $dataUser = Usuario::find($objResource->codigo_usuario);
                     }
 
                     $query = Like::query();

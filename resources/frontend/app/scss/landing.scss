@@ -164,7 +164,8 @@
 
   // hilandoempresa
   @import "landing/layout/sections/hilandoempresa/hilandoempresa-institution-description";
-  @import "landing/layout/sections/hilandoempresa/hilandoempresa-institution-register";
+  @import "landing/layout/sections/hilandoempresa/hilandoempresa-stats-numbers";
+  @import "landing/layout/sections/hilandoempresa/hilandoempresa-feature-videos";
 
   // rnai
   @import "landing/layout/sections/rnai/_rnai-temporal-section";
@@ -190,6 +191,9 @@
   @import "landing/layout/sections/andifuturo/andifuturo-ourgoals-section";
   @import "landing/layout/sections/andifuturo/andifuturo-strategy-section";
   @import "landing/layout/sections/andifuturo/andifuturo-characteristics-section";
+
+  // coomeva
+  @import "landing/layout/sections/coomeva/coomeva-stats-numbers";
 
 // states
 // -----------------------------
@@ -222,5 +226,8 @@
 
 	//innpulsa
 	@import "landing/themes/innpulsa/innpulsa-main";
+
+	// coomeva
+	@import "landing/themes/coomeva/coomeva-main";
 
 

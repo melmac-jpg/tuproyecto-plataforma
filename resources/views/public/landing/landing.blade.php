@@ -243,7 +243,7 @@
 												</li>
 
 												@if (App::environment('local'))
-													@if(Auth::user()->tipo_usuario ==  App\Usuario::typeUser('entity') && !empty(session('_user_owner')))		
+													@if(Auth::user()->tipo_usuario ==  App\Usuario::typeUser('entity') && !empty(session('_user_owner')))
 														<li>
 															<a href="{{ URL::route('auth.identityswitch', ['srcparams' => TuProyecto::encryptSrcParams([session('_user_owner')])]) }}" title="{{ Lang::get('app.profile') }}">
 																<ul class="inline-list-grid valign-center">
@@ -252,7 +252,7 @@
 																</ul>
 															</a>
 														</li>
-													@endif		
+													@endif
 													@foreach( App\Usuario::getEntitysUser() as $entity)
 														<li>
 															<a href="{{ URL::route('auth.identityswitch', ['srcparams' => TuProyecto::encryptSrcParams([$entity->codigo_usuario])]) }}" title="{{ Lang::get('app.profile') }}">
@@ -388,9 +388,6 @@
 					@endif
 				@endforeach
 			@endif
-
-			{{-- @include('public.landing.institutions.innpulsa') --}}
-
 		</div>
 
 		{{-- Footer --}}
