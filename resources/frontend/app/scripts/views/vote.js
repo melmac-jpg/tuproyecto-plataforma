@@ -151,12 +151,14 @@ app || (app = {});
                 //complete proccess
                 if( resp.success !== undefined ){
                     if( resp.success ){
-                        _this.clearForm( _this.$formEdit );
+                        _this.$el.foundation('reveal','close');
+                        window.Misc.showAlertBox( _this.configAlert );
+                    }else{
+                        window.Misc.showAlertBox( _this.configAlert );
                     }
+                    _this.clearForm( _this.$formEdit );
+                    _this.$formEdit.find(':submit').removeClass('disabled');
                 }
-                _this.$formEdit.find(':submit').removeClass('disabled');
-                _this.$el.foundation('reveal','close');
-                window.Misc.showAlertBox( _this.configAlert );
             } 
         },
 

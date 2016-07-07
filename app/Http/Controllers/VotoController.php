@@ -73,6 +73,21 @@ class VotoController extends Controller
                     $dataUser = Usuario::find($objResource->codigo_usuario);
                 }
 
+                $user = Usuario::getUserMail($request->input('email'));
+                if($user instanceof Usuario){
+                    $query = Like::query();
+                    $query->where('like.codigo_recurso_modulo', $codigo_recurso_modulo);
+                    $query->where('like.id_recurso', $id_recurso);
+                    $query->where('like.codigo_usuario', $user->codigo_usuario);
+                    $query->where('like.codigo_estado', Estado::getState('active'));
+                    $like = $query->first();
+
+                    if($like instanceof Like) {
+                        // Return exists email
+                       return response()->json(array('success' => false, 'requestPost' => true, 'errors' => Lang::get('vote.mail.exists', ['mail' => $request->input('email')])));
+                    }
+                }
+
                 // Mail notification
                 $data = [];
                 $data['_subject'] = Lang::get('vote.mail.subject', ['project' => $dataUser->nombre_usuario]);

@@ -78,7 +78,7 @@
 					<li>
 						<ul class="social-box-icons">
 							<li>
-								<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+								<a href="#" class="data-post-share TPlikelink no-text-like vote-system" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 									<i class="mdi mdi-thumb-up-outline sky-blue mdi-16 icon-btn"></i>
 								</a>
 								<span class="text-xmd light-text">A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
@@ -113,7 +113,7 @@
 								<li>
 									<ul class="social-box-icons">
 										<li>
-											<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+											<a href="#" class="data-post-share TPlikelink no-text-like vote-system" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 												<i class="mdi mdi-thumb-up-outline sky-blue mdi-18"></i>
 											</a>
 										</li>
