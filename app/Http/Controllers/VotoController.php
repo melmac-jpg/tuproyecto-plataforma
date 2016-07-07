@@ -173,6 +173,7 @@ class VotoController extends Controller
                         $data['nombre_usuario'] = $request->input('n');
                         $data['primer_apellido_persona'] = $request->input('ln');
                         $data['correo_electronico'] = $request->input('email');
+                        $data['codigo_clase_usuario'] = Usuario::classUser('contact');
 
                         $user = Usuario::store($data);
                     }
