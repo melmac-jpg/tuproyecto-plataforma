@@ -84,7 +84,7 @@
 				<li>
 					<div class="text-left entrepreneurship-box">
 						<div class="flex-video widescreen vimeo">
-							<iframe width="380" height="220" src="https://www.youtube.com/embed/-wgTERdDs_c?list=PL_GT60ZRSCRl-yQKfUmisZVSpofQfSWFJ" frameborder="0" allowfullscreen></iframe>
+							<iframe width="380" height="220" src="https://www.youtube.com/embed/-wgTERdDs_c?rel=0&showinfo=0&amp;controls=0" frameborder="0" allowfullscreen></iframe>
 						</div>
 						<h4 class="entrepreneurship-title color-magenta title-small">2012 - La fórmula química de la felicidad</h4>
 						<h6 class="entrepreneurship-place-institution-name"><span>Institución Educativa Simón Bolívar</span><br>
