@@ -19,7 +19,7 @@ class UsuarioController extends Controller {
      */
     public function __construct()
     {
-        $this->middleware('auth', ['except' => ['deactivation', 'store', 'showUrl', 'confirmAccount']]);
+        $this->middleware('auth', ['except' => ['deactivation', 'store', 'showUrl', 'confirmAccount', 'verifyEmail']]);
         $this->middleware('intended', ['only' => ['showUrl']]);
     }
 

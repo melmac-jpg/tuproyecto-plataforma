@@ -1128,3 +1128,43 @@
 	</script>
 
 @endif
+
+@if (!Auth::check())
+	
+	<script type="text/template" id="vote-form-tpl">
+		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-vote-user')) !!}
+			<div class="row">
+				<div class="small-12 columns text-center">
+					<dl class="definition-info-participation">
+						<dd>
+							<p class="thin-text text-center">Por favor ingresa tus datos para votar por tu proyecto favorito.</p>
+						</dd>
+					</dl>
+				</div>
+			</div>
+			</br>
+			<div class="row">
+				<div class="small-12 columns">
+					<input type="text" id="email" name="email" placeholder="E-mail" required pattern="email">
+				</div>
+			</div>
+			<div class="row">
+				<div class="small-12 columns">
+					<input type="text" name="nombre_usuario" id="nombre_usuario" placeholder="Nombre" required pattern="[a-zA-Z]+">
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="small-12 columns">
+					<input type="text" id="primer_apellido_persona" name="primer_apellido_persona" placeholder="Apellido" required maxlength="200" class="view-input">
+				</div>
+			</div>
+			<div class="row">
+				<div class="columns tablet-5  tablet-centered">
+					{!! Form::submit('Votar', array('class' => 'button tiny sky-blue btn-shadow radius expand')) !!}
+				</div>
+			</div>
+		{!! Form::close() !!}
+	</script>
+	
+@endif

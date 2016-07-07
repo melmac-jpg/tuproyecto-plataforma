@@ -181,12 +181,14 @@
 																	<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 																</li>
 															</ul>
-															<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
+															<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like vote-system" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500" >
 																<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
 																<span class="data-count-likes text-md"><%- contador_like %></span>
 															</a>
 														</li>
-														
+													</ul>
+													<ul class="left social-box-icons project-top-info-item">
+														<li> <em class="text-md light-text"> &nbsp; Vota por tu proyecto favorito.</em> </li>						
 													</ul>
 													<% if(owner){ %>
 														<ul class="no-bullet right">

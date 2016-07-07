@@ -61,7 +61,7 @@
 
 									<label class="label title tabs-title text-center text-md white-text thin-text">Selecciona como deseas registrarte:</label>
 
-									<ul class="tabs-choice-register tabs-choice tabs-route" data-tab data-tab-init="is_hover:false">
+									<ul class="tabs-choice-register tabs-choice tabs-route tabs-redirect" data-tab data-tab-init="is_hover:false">
 										<li class="tab-title {{ $type == 'person' || !$type ? 'active' : '' }}">
 											<a href="{{ URL::route('register',['type'=>'person']) }}" class="" aria-controls="content-logindefault">
 												<i class="icon-tab mdi mdi-account mdi-24 vtop"></i>

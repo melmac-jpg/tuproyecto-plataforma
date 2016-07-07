@@ -406,6 +406,15 @@ Route::group(['prefix' => 'encuesta'], function()
 Route::resource('encuesta', 'EncuestaController', ['only' => ['index', 'show', 'update']]);
 
 /*
+| Prefix Vote
+*/
+Route::group(['prefix' => 'voto'], function()
+{
+	Route::get('confirmar/{srcparams}', ['as' => 'voto.confirmar', 'uses' => 'VotoController@confirmVote']);
+	Route::resource('voto', 'VotoController', ['only' => ['store']]);
+});
+
+/*
 | Prefix Search
 */
 Route::resource('search', 'SearchController', ['only' => ['index']]);
