@@ -196,6 +196,12 @@
   // coomeva
   @import "landing/layout/sections/coomeva/coomeva-stats-numbers";
 
+  // mapacine
+  @import "landing/layout/sections/mapacine/mapacine-institution-description";
+  @import "landing/layout/sections/mapacine/mapacine-functionalities";
+  @import "landing/layout/sections/mapacine/mapacine-courses";
+  @import "landing/layout/sections/mapacine/mapacine-team";
+
 // states
 // -----------------------------
 	@import "material/state/animated";
@@ -231,4 +237,6 @@
 	// coomeva
 	@import "landing/themes/coomeva/coomeva-main";
 
+ // mapacine
+	@import "landing/themes/mapacine/mapacine-main";
 
