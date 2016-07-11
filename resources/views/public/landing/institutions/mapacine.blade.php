@@ -122,13 +122,13 @@
         </div>
     </div>
 	<div class="row">
-		<div class="small-12 columns">
+		<div class="small-8 small-centered columns">
 			<div class="content-data-list">
 				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-3">
 
 					<li>
 						<div class="text-center mapacine-team-member-box">
-							<img class="mapacine-team-member-img" src="http://static.tuproyecto.com/images/institutions/mapacine/mapacine-team-piedad-buelvas.png">
+							<img class="mapacine-team-member-img" src="http://static.tuproyecto.com/images/institutions/mapacine/mapacine-team-elisa-fevrier.png">
 							<h5 class="mapacine-team-member-name">Mariel García Spooner</h5>
 							<label class="mapacine-team-member-country">Panamá - Costa Rica</label>
 							<p class="mapacine-team-member-description">Descripción breve</p>
@@ -136,7 +136,7 @@
 					</li>
 					<li>
 						<div class="text-center mapacine-team-member-box">
-							<img class="mapacine-team-member-img" src="http://static.tuproyecto.com/images/institutions/mapacine/mapacine-team-jose-mejia.png">
+							<img class="mapacine-team-member-img" src="http://static.tuproyecto.com/images/institutions/mapacine/mapacine-team-elisa-fevrier.png">
 							<h5 class="mapacine-team-member-name">Elisa Puerto Aubel</h5>
 							<label class="mapacine-team-member-country">España - Francia</label>
 							<p class="mapacine-team-member-description">Descripción breve</p>
@@ -144,7 +144,7 @@
 					</li>
 					<li>
 						<div class="text-center mapacine-team-member-box">
-							<img class="mapacine-team-member-img" src="http://static.tuproyecto.com/images/institutions/mapacine/mapacine-team-hernando-puentes.png">
+							<img class="mapacine-team-member-img" src="http://static.tuproyecto.com/images/institutions/mapacine/mapacine-team-elisa-fevrier.png">
 							<h5 class="mapacine-team-member-name">Patricia Renjifo</h5>
 							<label class="mapacine-team-member-country">Colombia</label>
 							<p class="mapacine-team-member-description">Descripción breve</p>

@@ -23,14 +23,14 @@
 			}
 
 			.mapacine-team-member-img {
-				margin-bottom: rem-calc(20);
+				margin: rem-calc(10 0 20);
 			}
 
 			.mapacine-team-member-name {
 				color: $mapacine-bright-red-color;
 				font-size: rem-calc(18);
 				font-weight: 200;
-				margin-bottom: rem-calc(20);
+				margin-bottom: rem-calc(15);
 			}
 
 			.mapacine-team-member-country {
@@ -38,13 +38,14 @@
 				font-size: rem-calc(14);
 				font-weight: 100;
 				font-style: italic;
-				margin-bottom: rem-calc(20);
+				margin-bottom: rem-calc(15);
 			}
 
 			.mapacine-team-member-description {
 				color: $charcoal;
 				font-size: rem-calc(14);
 				font-weight: 200;
+				margin-bottom: rem-calc(10);
 
 			}
 		}
