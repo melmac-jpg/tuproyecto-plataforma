@@ -283,6 +283,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/mentoringavailability.js',
 							'./app/scripts/views/mentoring/confirmremovementoring.js',
 							'./app/scripts/views/like.js',
+							'./app/scripts/views/vote.js',
 							'./app/scripts/views/userlikes.js',
 							'./app/scripts/views/userlikeslist.js',
 							'./app/scripts/views/project/project.js',
@@ -502,20 +503,20 @@ module.exports = function(grunt) {
 				compass: true,
 				update: false
 			},
-			// app: {
-			// 	options: {
-			// 		loadPath: [
-			// 			'./app/libs/foundation/scss',
-			// 			'./app/libs/fontawesome/scss',
-			// 			'./app/libs/slick.js/slick',
-			// 			'./app/libs/'
-			// 		],
-			// 	},
-			// 	files: {
-			// 		'../../public/css/app.css': './app/scss/app.scss',
-			// 		'../../public/css/application.css': './app/scss/application.scss'
-			// 	}
-			// },
+			app: {
+				options: {
+					loadPath: [
+						'./app/libs/foundation/scss',
+						'./app/libs/fontawesome/scss',
+						'./app/libs/slick.js/slick',
+						'./app/libs/'
+					],
+				},
+				files: {
+					'../../public/css/app.css': './app/scss/app.scss',
+					'../../public/css/application.css': './app/scss/application.scss'
+				}
+			},
 			landing: {
 				options: {
 					loadPath: [

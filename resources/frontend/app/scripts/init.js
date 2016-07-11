@@ -1015,12 +1015,10 @@ var app = app || {};
 					refTab = $linkActive.attr('aria-controls');
 
 				// if is url to go that
-				if( window.Misc.isUrl($linkActive.attr('href')) ) {
-
-					window.Misc.redirect($linkActive.attr('href'));
+				if( window.Misc.isUrl($linkActive.attr('href')) && $elTab.hasClass('tabs-redirect') ) {
+					window.Misc.redirect($linkActive.attr('href')); 
 
 				}else {
-
 					$('#'+refTab).addClass('active')
 								 .siblings('.content').removeClass('active');
 				}
