@@ -8,7 +8,7 @@ var config = require('../config/config'),
 	NotificationList = require('../../frontend/app/scripts/collections/notifications');
 
 // socket.io client
-var ioNotify = require('socket.io-client').connect( config.host +':'+ config.port +'/nsp-notify', { 'forceNew': true });
+var ioNotify = require('socket.io-client').connect( window.location.host +':'+ config.port +'/nsp-notify', { 'forceNew': true });
 
 // Initialize attributes
 var PERMISSION_GRANTED = 'granted',
