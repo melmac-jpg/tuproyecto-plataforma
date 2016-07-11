@@ -1483,11 +1483,11 @@ var app = app || {};
 
 					// change arrow direction
 					if( offsetTop < $(targetEl).offset().top ) {
-						// $dropdown.removeClass('drop-left drop-right drop-bottom')
-						// 		 .addClass('drop-top');
+						$dropdown.removeClass('drop-left drop-right drop-bottom')
+								 .addClass('drop-top');
 					}else {
-						// $dropdown.removeClass('drop-left drop-right drop-top')
-						// 		 .addClass('drop-bottom');
+						$dropdown.removeClass('drop-left drop-right drop-top')
+								 .addClass('drop-bottom');
 					}
 				}else {
 					// change arrow direction
