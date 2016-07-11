@@ -135,7 +135,7 @@ class Encuesta extends Model {
 			->first();
    	}
 
-   	public static function buildSurvey(Encuesta $survey, $arAnswers = null)
+   	public static function buildSurvey(Encuesta $survey, $arAnswers = null, $visibilidad = false)
    	{  
    		$object = new \stdClass();
 		$object->codigo_encuesta = TuProyecto::encryptSrcParams([$survey->codigo_encuesta]);
@@ -160,6 +160,10 @@ class Encuesta extends Model {
 				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
 				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc')->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
+				if($visibilidad) {
+					$query->where('pregunta_encuesta.visibilidad_pregunta_encuesta', true);	
+				}
+
 				$arQuestions = $query->get();
 
 				if($arQuestions->count() > 0) {
@@ -401,7 +405,7 @@ class Encuesta extends Model {
 				return $response;
 			}
 
-			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);				
+			$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);				
 
 		}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
 
@@ -429,7 +433,7 @@ class Encuesta extends Model {
 			}
 
 			$response->data = $result;
-			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);	
+			$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);	
 		
 		}elseif(in_array($this->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41, Ecopetrol::$formulario_42, Ecopetrol::$formulario_43, Ecopetrol::$formulario_44, Ecopetrol::$formulario_45])){
 			
@@ -441,7 +445,7 @@ class Encuesta extends Model {
 			}
 
 			$response->data = $result;
-			$response->redirect_to = URL::route('proyecto.proyecto', [$result->url_entidad]);	
+			$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);	
 		}
 	
 		$response->success = true;

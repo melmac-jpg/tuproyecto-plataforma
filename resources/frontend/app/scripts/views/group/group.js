@@ -233,7 +233,7 @@ app || (app = {});
                     'codigo_usuario': this.model.get('codigo_usuario'),
                     'owner': this.model.get('owner'),
                     'statejoin': this.model.get('statejoin'),
-                    'url_entidad': this.model.get('url_entidad'),
+                    'url_nickname': this.model.get('url_nickname'),
                     'nombre_categoria_clase_espacio':  this.model.get('nombre_categoria_clase_espacio'),
                     'wrapperTeamGroup': this.$wrapperTeamGroup,
                     'collectiongroup': this.projectTeamList
@@ -337,7 +337,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('grupo.grupo.tab', {grupo: this.model.get('url_entidad'), tab: 'basico'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('grupo.grupo.tab', {grupo: this.model.get('url_nickname'), tab: 'basico'}), {trigger: false} );
             }
 
             this.parameters.tab = 'basico';
@@ -350,7 +350,7 @@ app || (app = {});
        
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('grupo.grupo.tab', {grupo: this.model.get('url_entidad'), tab: 'integrantes'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('grupo.grupo.tab', {grupo: this.model.get('url_nickname'), tab: 'integrantes'}), {trigger: false} );
             }
 
             this.parameters.tab = 'integrantes';
@@ -364,7 +364,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('grupo.grupo.tab', {grupo: this.model.get('url_entidad'), tab: 'discusiones'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('grupo.grupo.tab', {grupo: this.model.get('url_nickname'), tab: 'discusiones'}), {trigger: false} );
             }
 
             this.parameters.tab = 'discusiones';

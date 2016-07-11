@@ -954,12 +954,12 @@
 	{{-- section Buttons Privacy --}}
 	<script type="text/template" id="buttons-privacy-project-tpl">
 		<li>
-			<a class="action-state-drop text-md gray-light-text" data-dropdown="drop-opts-privacy-<%- url_entidad %>" aria-controls="drop-opts-privacy-<%- url_entidad %>">
+			<a class="action-state-drop text-md gray-light-text" data-dropdown="drop-opts-privacy-<%- nickname_usuario %>" aria-controls="drop-opts-privacy-<%- nickname_usuario %>">
 				<i class="<%- icono_privacidad_contenido %> mdi-21 icon-drop icon-left"></i>
 				<span class="bold-text"><%- nombre_privacidad_contenido %></span>
 				<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
 			</a>
-			<ul id="drop-opts-privacy-<%- url_entidad %>" data-dropdown-content class="friendship-dropdown items-wrap items-checked small radius" aria-hidden="true">
+			<ul id="drop-opts-privacy-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown items-wrap items-checked small radius" aria-hidden="true">
 				@foreach( App\PrivacidadContenido::getPrivacyContent() as $privacy)
 					<li class="<%- codigo_privacidad_contenido == '{{ $privacy->codigo_privacidad_contenido }}' ? 'active' : '' %>" >
 						<a href="#" class="edit-privacy" id="{{ $privacy->codigo_privacidad_contenido}}" title="{{ $privacy->nombre_privacidad_contenido }}">
@@ -988,11 +988,11 @@
 				<li>
 					<div class="row">
 						<div class="small-12 columns">
-							<a class="button xmedium expand sky-blue radius btn-bold btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-review-<%- url_entidad %>" aria-controls="drop-opts-review-<%- url_entidad %>" data-options="is_hover:true;">Haces parte de este <%- nombre_categoria_clase_espacio %>
+							<a class="button xmedium expand sky-blue radius btn-bold btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-review-<%- nickname_usuario %>" aria-controls="drop-opts-review-<%- nickname_usuario %>" data-options="is_hover:true;">Haces parte de este <%- nombre_categoria_clase_espacio %>
 							</a>
 						</div>
 					</div>
-					<ul id="drop-opts-review-<%- url_entidad %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+					<ul id="drop-opts-review-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li>
 							<a href="#" class="cancel-request-group">Abandonar <%- nombre_categoria_clase_espacio %></a>
 						</li>
@@ -1095,10 +1095,10 @@
 			<a href="<%- url %>" title="<%- title %>" class="wrapper-link-notify toNotifyLink">
 				<ul class="card-info-notify inline-list-grid valign-top">
 					<li class="has-image">
-						<img src="<%- image %>" alt="<%- title %>" class="rounded-img size50">
+						<img src="<%- image %>" alt="<%- title %>" class="image-item-notify">
 					</li>
 					<li>
-						<div class="text-md gray-base-text lighter-text"><%- content %></div>
+						<div class="description-item-notify text-md gray-base-text lighter-text"><%- content %></div>
 						<ul class="sub-items-notification inline-list-items">
 							<li><i class="mdi mdi-clipboard-text mdi-18 sky-blue vcenter"></i></li>
 							<li><span class="text-sm gray-light-text thin-text"><%- window.moment(created).fromNow() %></span></li>
@@ -1109,4 +1109,62 @@
 			<a href="#" title="Quitar notificación" class="remove-notify content-close">&times;</a>
 		</div>
 	</script>
+
+	<script type="text/template" id="add-entity-interests-form-tpl">
+		<div class="row">
+			<div class="tablet-12 tablet-centered columns">
+				{!! Form::select('codigo_sector_interes', ['' => ''] + App\SectorInteres::getInterests(), null, [
+					'class'=> 'choice-select choice-filter-interests',
+					'id'=> 'codigo_sector_interes',
+					'data-placeholder' => 'Seleccione sector de interés'])
+				!!}
+			</div>
+		</div>
+	</script>
+
+	<script type="text/template" id="interest-item-profile-tpl">
+		<em><%- nombre_sector_interes %></em>
+		<a href="#" title="Borrar" class="remove-interest">&#215;</a>
+	</script>
+
+@endif
+
+@if (!Auth::check())
+
+	<script type="text/template" id="vote-form-tpl">
+		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-vote-user')) !!}
+			<div class="row">
+				<div class="small-12 columns text-center">
+					<dl class="definition-info-participation">
+						<dd>
+							<p class="thin-text text-center">Por favor ingresa tus datos para votar por tu proyecto favorito.</p>
+						</dd>
+					</dl>
+				</div>
+			</div>
+			</br>
+			<div class="row">
+				<div class="small-12 columns">
+					<input type="text" id="email" name="email" placeholder="E-mail" required pattern="email">
+				</div>
+			</div>
+			<div class="row">
+				<div class="small-12 columns">
+					<input type="text" name="nombre_usuario" id="nombre_usuario" placeholder="Nombre" required pattern="[a-zA-Z]+">
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="small-12 columns">
+					<input type="text" id="primer_apellido_persona" name="primer_apellido_persona" placeholder="Apellido" required maxlength="200" class="view-input">
+				</div>
+			</div>
+			<div class="row">
+				<div class="columns tablet-5  tablet-centered">
+					{!! Form::submit('Votar', array('class' => 'button tiny sky-blue btn-shadow radius expand')) !!}
+				</div>
+			</div>
+		{!! Form::close() !!}
+	</script>
+
 @endif

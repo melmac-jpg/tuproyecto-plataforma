@@ -41,6 +41,10 @@ class Institucion extends Model {
 			return 'mentor';
 		}elseif (strpos(Request::getHost(), 'premioalainnovacion') !== false) {
 			return 'premioecopetrol';
+		}elseif (strpos(Request::getHost(), 'innpulsa') !== false) {
+			return 'innpulsa';
+		}elseif (strpos(Request::getHost(), 'redcoo') !== false) {
+			return 'redcoo';
 		}
 		return 'tuproyecto';
 	}
@@ -96,6 +100,9 @@ class Institucion extends Model {
 					case 'eventos':
 						$events = Evento::getEvents(10);
 						break;
+					case 'convocatorias':
+						$programs = Convocatoria::getOpenCalls();
+						break;
 				}
 			}
 		}
@@ -111,6 +118,7 @@ class Institucion extends Model {
 			'articles' => isset($articles) ? $articles :[],
 			'partners' => isset($partners) ? $partners :[],
 			'advantage' => isset($advantage) ? $advantage :[],
+			'programs' => isset($programs) ? $programs :[],
 			'events' => isset($events) ? $events :[]
 		];
 	}

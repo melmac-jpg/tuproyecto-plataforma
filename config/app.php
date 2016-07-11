@@ -1,7 +1,6 @@
 <?php
 
 return [
-
 	/*
 	|--------------------------------------------------------------------------
 	| Application Debug Mode
@@ -153,7 +152,7 @@ return [
 		Lord\Laroute\LarouteServiceProvider::class,
 		Aws\Laravel\AwsServiceProvider::class,
 		Zizaco\Entrust\EntrustServiceProvider::class,
-		Jenssegers\Mongodb\MongodbServiceProvider::class,
+ 		Jenssegers\Mongodb\MongodbServiceProvider::class,
 	],
 
 	/*
@@ -211,5 +210,4 @@ return [
 		'AWS'       => Aws\Laravel\AwsFacade::class,
 		'Entrust'   => Zizaco\Entrust\EntrustFacade::class
 	],
-
 ];

@@ -19,7 +19,8 @@ app || (app = {});
             'nombre_categoria_foro': '',
             'url_categoria_foro': '',
             'posts_num': 0,
-            'posts': []
+            'posts': [], 
+            'url_profile': ''
         },
 
         /**

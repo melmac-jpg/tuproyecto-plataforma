@@ -21,7 +21,7 @@ gulp.task('build', function () {
 	.pipe( buffer() )
 	.pipe( uglify({
 		compress: {
-			drop_console: false
+			drop_console: true
 		},
 		beautify: true,
 		mangle: false

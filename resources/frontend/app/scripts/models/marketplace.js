@@ -29,7 +29,7 @@ app || (app = {});
             'nombre_categoria_producto': '',
             'codigo_categoria_prod_insti': 0,
             'valor_iva_producto': 0,
-            'nickname_usuario': '',
+            'nickname_usuario': '', 
             'imagen_usuario': '',
             'nombre_usuario': '',
             'nombre_ciudad': '',
@@ -49,8 +49,8 @@ app || (app = {});
             'nombre_pais': '',
             'url_profile': '',
             'entidad_usuario': 0,
-            'url_entidad': '',
-            'nombre_entidad': ''
+            'nombre_entidad': '',
+            'nickname_entidad': ''
         },
 
         /**

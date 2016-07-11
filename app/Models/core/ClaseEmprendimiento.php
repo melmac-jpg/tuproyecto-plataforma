@@ -28,15 +28,21 @@ class ClaseEmprendimiento extends Model {
 
     public static function getClasses()
     {
-        $cache = sprintf('_%s', 'classes_project');
+        $cache = sprintf('_%s_%s', 'classes_project', RegistroSesion::getInstitution());
         if (Cache::has($cache)) {
             return Cache::get($cache);    
         }
 
         return Cache::rememberForever($cache, function() {
             $query = ClaseEmprendimiento::query();
-            $query->orderby('nombre_clase_emprendimiento','asc');
-        	return $query->get();
+            $query->join('core.clase_emprendimiento_insti', function($join) {
+                $join->on('clase_emprendimiento.codigo_clase_emprendimiento', '=', 'clase_emprendimiento_insti.codigo_clase_emprendimiento')
+                    ->where('clase_emprendimiento_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
+                    ->where('clase_emprendimiento_insti.codigo_estado', '=', Estado::getState('active'));
+            });
+            
+            $query->orderby('nombre_clase_emprendimiento', 'asc');
+            return $query->get();      
         });
     }
 }

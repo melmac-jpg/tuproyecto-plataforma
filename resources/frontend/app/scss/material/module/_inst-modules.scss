@@ -6,6 +6,8 @@
 // Table of Contents
 // 01. icons
 // 02. buttons
+// 03. tabs
+// 04. panels
 
 // 01. icons
 // ---------
@@ -28,4 +30,20 @@ button, .button {
 			background-color: scale-color($secondary-bg-color, $lightness: -15%);
 		}
 	}
+}
+
+// 03. tabs
+// --------
+.content-tabs-choice {
+	background-color: #{$secondary-bg-color};
+}
+.tabs-choice {
+	background-color: #{$secondary-bg-color};
+}
+
+// 04. panels
+// ----------
+// header panel
+.content-header-panel {
+	background-color: #{$secondary-bg-color};
 }

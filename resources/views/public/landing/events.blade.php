@@ -10,7 +10,7 @@
 		</div>
 	@endif
 
-	<div class="row collapse">
+	<div class="row">
 		<div class="mobile-12 columns">
 			<div class="content-data-list">
 				<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-5 large-block-grid-6 slick-news slick-browse browse-list-mask list-events-land">
@@ -33,7 +33,7 @@
 										</div>
 									</div>
 									<div class="event-place">
-										<span class="place">{{{ $event->lugar_evento }}}</span
+										<p class="place">{{{ $event->lugar_evento }}}</p
 										>
 									</div>
 								</div>

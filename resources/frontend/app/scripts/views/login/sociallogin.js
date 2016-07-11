@@ -50,7 +50,7 @@ app || (app = {});
             var $checkTerms = null;
 
             $checkTerms = $(this.el).parents('.wrapper-signin').find('#aceptacion_terminos, #aceptacion_terminos_login');
-            
+
             if( $checkTerms.is(":checkbox") ) {
                 if( !$checkTerms.is(':checked') ) {
                     $checkTerms.attr('data-invalid', '').parent().addClass('error');
@@ -116,7 +116,7 @@ app || (app = {});
         onLoginTwitter: function (e) {
             e.preventDefault();
 
-            if(this.validateTerms()) {    
+            if(this.validateTerms()) { 
                 window.location = $(e.currentTarget).attr('href');         
             }
         },
@@ -125,6 +125,7 @@ app || (app = {});
         * Event build data facebook
         */
         buildDataFacebook: function (data, credencial) {
+
             var obj = {};
             obj.tipo_credencial = credencial;
             obj.credencial = data.id;
@@ -133,6 +134,7 @@ app || (app = {});
             obj.primer_apellido_persona =  data.last_name || '';
             obj.imagen_usuario = 'http://graph.facebook.com/'+data.id+'/picture?type=large';
             obj.biografia_usuario =  '';
+            obj.typeuser = $(this.el).parents('.wrapper-signin').find('#typeuser').val();
             this.sendUser(obj);
         },
 
@@ -149,6 +151,7 @@ app || (app = {});
             obj.primer_apellido_persona =  data.lastName || '';
             obj.imagen_usuario = data.pictureUrl || '';
             obj.biografia_usuario =  data.summary || '';
+            obj.typeuser = $(this.el).parents('.wrapper-signin').find('#typeuser').val();
             this.sendUser(obj);
         },
 

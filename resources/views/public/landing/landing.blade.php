@@ -94,7 +94,7 @@
 											</a>
 											<ul id="drop-opt-avatar-land" class="drop-opt-md" data-dropdown-content aria-hidden="true">
 												<li>
-													<a href="{{ URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario]) }}" title="{{ Lang::get('app.profile') }}">
+													<a href="{{ url(Auth::user()->getProfileUrl()) }}" title="{{ Lang::get('app.profile') }}">
 														<label class="label radius">{{ Lang::get('app.profile') }}</label>
 														<span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-account"></i></span>
 													</a>
@@ -234,13 +234,36 @@
 											</a>
 											<ul id="user-opt-menu" class="notification-layer-dropdown gutter-side small radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 												<li>
-													<a href="{{ URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario]) }}" title="{{ Lang::get('app.profile') }}">
+													<a href="{{ url(Auth::user()->getProfileUrl()) }}" title="{{ Lang::get('app.profile') }}">
 														<ul class="inline-list-grid valign-center">
-															<li>{{ Lang::get('app.profile') }}</li>
+															<li>{{ Lang::get('app.profile') }} </li>
 															<li class="has-image text-right"><i class="mdi mdi-account mdi-21 vcenter"></i></li>
 														</ul>
 													</a>
 												</li>
+
+												@if (App::environment('local'))
+													@if(Auth::user()->tipo_usuario ==  App\Usuario::typeUser('entity') && !empty(session('_user_owner')))
+														<li>
+															<a href="{{ URL::route('auth.identityswitch', ['srcparams' => TuProyecto::encryptSrcParams([session('_user_owner')])]) }}" title="{{ Lang::get('app.profile') }}">
+																<ul class="inline-list-grid valign-center">
+																	<li>Volver a mi cuenta</li>
+																	<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
+																</ul>
+															</a>
+														</li>
+													@endif
+													@foreach( App\Usuario::getEntitysUser() as $entity)
+														<li>
+															<a href="{{ URL::route('auth.identityswitch', ['srcparams' => TuProyecto::encryptSrcParams([$entity->codigo_usuario])]) }}" title="{{ Lang::get('app.profile') }}">
+																<ul class="inline-list-grid valign-center">
+																	<li>{{$entity->nombre_usuario}}</li>
+																	<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
+																</ul>
+															</a>
+														</li>
+													@endforeach
+												@endif
 												<li>
 													<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
 														<ul class="inline-list-grid valign-center">
@@ -271,6 +294,7 @@
 							    	@endif
 								</ul>
 
+								{{-- Show for mobiles device only --}}
 								<ul class="right-top-menu off-canvas-list inline-list-grid hide-for-medium-up scroll-general-v">
 									{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); /*--}}
 									@foreach ($parents as $parent)
@@ -358,14 +382,13 @@
 						@include('public.landing.news')
 					@elseif ($module->name == 'eventos')
 						@include('public.landing.events')
+					@elseif ($module->name == 'convocatorias')
+						@include('public.landing.programs')
 					@elseif ($module->bloque_texto_modulo == true)
 						{!! (isset($parameters["text_{$module->name}"]) ? $parameters["text_{$module->name}"] : '') !!}
 					@endif
 				@endforeach
 			@endif
-
-			{{-- @include('public.landing.institutions.terpel') --}}
-
 		</div>
 
 		{{-- Footer --}}

@@ -19,12 +19,14 @@
 
 	/**
 	* =========================
-	* Styles generals
+	* General styles
 	* =========================
 	*/
 	@extend %general-land !optional;
 	@extend %news-landing !optional;
 	@extend %events-landing !optional;
+	@extend %programs-landing !optional;
+	@extend %partners-landing !optional;
 }
 
 /**

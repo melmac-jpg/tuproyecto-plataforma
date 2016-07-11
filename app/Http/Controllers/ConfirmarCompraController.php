@@ -189,7 +189,7 @@ class ConfirmarCompraController extends Controller
                 
                 // Data Template
                 $data['_name_user_action'] = $purchase->purchaser->nombre_usuario;
-                $data['_url_user_action'] = URL::route('usuario.nickname',['nickname' =>$purchase->purchaser->nickname_usuario], false);
+                $data['_url_user_action'] = $purchase->purchaser->getProfileUrl();
                 $data['_to'] = $purchase->seller->correo_electronico;
                 $data['_to_name'] = $purchase->seller->nombre_usuario;
                 $data['_url_product'] = URL::route('marketplace.show',['marketplace' =>$purchase->url_producto], false);

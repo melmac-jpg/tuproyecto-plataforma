@@ -125,8 +125,8 @@ app || (app = {});
                     '#requirement_4' : function() {
 
                         _this.projectModel = new app.ProjectModel();
-                        _this.projectModel.idAttribute = 'url_entidad';
-                        _this.projectModel.set({'url_entidad': _this.parameters['entity']}, {'silent':true});
+                        _this.projectModel.idAttribute = 'url_nickname';
+                        _this.projectModel.set({'url_nickname': _this.parameters['entity']}, {'silent':true});
 
                         if ( _this.requirementProjectView instanceof Backbone.View ){
                             _this.requirementProjectView.stopListening();

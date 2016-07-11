@@ -1,5 +1,6 @@
 %events-landing {
-	#events-land{
+
+	#events-land {
 		background-color: $gray-lighter;
 		@extend %top-line-transition !optional;
 
@@ -11,16 +12,16 @@
 		ul.list-events-land {
 			overflow: hidden;
 			background-color: transparent;
-			margin: rem-calc(10 0 20);
-			padding: {
-				top: 0px;
-				bottom: rem-calc(55);
+			padding-bottom: rem-calc(45);
+
+		 // @include redefine-padding-gb( rem-calc(0 15 15), rem-calc(5), rem-calc(5));
+
+		 	.slick-list {
+				padding-left: 0 !important;
 			}
-			// @include redefine-padding-gb( rem-calc(0 6 6), 0px, 0px);
-			// @include hide-last-items-blockgrid;
 
 			li.item-events {
-				padding: rem-calc(0 14);
+				padding: rem-calc(0 13);
 
 				.events-item-land {
 					background-color: $white;
@@ -66,11 +67,13 @@
 								weight: 200;
 							}
 							color: $base;
+
 							b {
 								color: $charcoal;
 							}
 							padding-bottom: rem-calc(10);
 							position: relative;
+
 							&:after {
 								content: "";
 						    display: inline-block;
@@ -95,7 +98,7 @@
 								size: rem-calc(14);
 								weight: 100;
 							}
-							line-height: 1.4;
+							line-height: 1.5;
 						}
 				 	}
 				}

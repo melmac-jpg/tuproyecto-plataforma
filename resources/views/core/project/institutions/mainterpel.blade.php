@@ -16,7 +16,7 @@
 						<li>
 							<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
 							<label for="type-owner">
-								{{ transtp('myprojects') }} 
+								{{ transtp('myprojects') }}
 								<i class="right mdi mdi-clipboard-text mdi-18"></i>
 							</label>
 						</li>
@@ -62,13 +62,13 @@
 	<script type="text/template" id="project-item-list-tpl">
 		<div class="item-mask-list">
 			<div class="top-item-mask no-border">
-				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_entidad}) %>" title="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb">
+				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb">
 					<img src="<%= imagen_usuario %>" alt="<%= nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')">
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
 				<h5 class="title-item-list is-hovered">
-					<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_entidad}) %>" title="<%- nombre_usuario %>">
+					<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>">
 						<%- nombre_usuario %>
 					</a>
 				</h5>
@@ -78,12 +78,12 @@
 					<li>
 						<ul class="social-box-icons">
 							<li>
-								<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+								<a href="#" class="data-post-share TPlikelink no-text-like vote-system" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 									<i class="mdi mdi-thumb-up-outline sky-blue mdi-16 icon-btn"></i>
 								</a>
 								<span class="text-xmd light-text">A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 							</li>
-							
+
 						</ul>
 					</li>
 				</ul>
@@ -97,7 +97,7 @@
 			<div class="row collapse col-equal-height">
 				<div class="tablet-3 columns">
 					<div class="top-item-list no-border">
-						<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_entidad}) %>" title="<%- nombre_usuario %>" class="item-thumb">
+						<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" class="item-thumb">
 							<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" />
 						</a>
 					</div>
@@ -105,7 +105,7 @@
 				<div class="tablet-9 columns">
 					<div class="content-item-list">
 						<h5 class="dark-text bold-header is-hovered">
-							<a href="<%= Route.route('proyecto.proyecto', {'proyecto': url_entidad}) %>" title="<%- nombre_usuario %>" class="dark-text is-hovered"><%- nombre_usuario %></a>
+							<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" class="dark-text is-hovered"><%- nombre_usuario %></a>
 						</h5>
 						<p class="description-project-item text-md gray-base-text"><%- window.Misc.maxLen(biografia_usuario, 450) %></p>
 						<div class="bottom-item-list">
@@ -113,7 +113,7 @@
 								<li>
 									<ul class="social-box-icons">
 										<li>
-											<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+											<a href="#" class="data-post-share TPlikelink no-text-like vote-system" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 												<i class="mdi mdi-thumb-up-outline sky-blue mdi-18"></i>
 											</a>
 										</li>
@@ -181,12 +181,14 @@
 																	<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 																</li>
 															</ul>
-															<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
+															<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like vote-system" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500" >
 																<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
 																<span class="data-count-likes text-md"><%- contador_like %></span>
 															</a>
 														</li>
-														
+														<li>
+															<em class="text-md light-text">Vota por tu proyecto favorito.</em>
+														</li>
 													</ul>
 													<% if(owner){ %>
 														<ul class="no-bullet right">
@@ -197,7 +199,7 @@
 																</a>
 															</li>
 														</ul>
-													<% } %>		
+													<% } %>
 												</div>
 											</div>
 										</div>
@@ -250,7 +252,7 @@
 													'urlvideo' => 'https://www.youtube.com/watch?v=BlXP9CKRjgI',
 													'playerid' => 'playerwall',
 													'title' => 'Cómo subir un video en youtube'
-												)) 
+												))
 												<a href="#" class="small sky-blue radius btn-bold btn-shadow btn-lowerc" data-reveal-id="videoModal">
 													   <i class="mdi mdi-youtube-play"></i>
 														Cómo subir un video en youtube
@@ -258,7 +260,7 @@
 											</li>
 										</ul>
 									</div>
-								<% } %>	
+								<% } %>
 							</div>
 						</aside>
 					</div>

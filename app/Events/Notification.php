@@ -15,27 +15,27 @@ class Notification extends Event implements ShouldBroadcast
 {
 	use SerializesModels;
 
-	public $title;
-	public $content;
-	public $institution;
-	public $type;
-	public $image;
-	public $url;
-	public $receivedBy;
-	public $deliveredBy;
+    public $title;
+    public $content;
+    public $institution;
+    public $type;
+    public $image;
+    public $url;
+    public $receivedBy;
+    public $deliveredBy;
 
-	/**
-	 * Create a new event instance.
-	 * Type 1 - General, 2 - Solicitud contacto
-	 * @return void
-	 */
-	public function __construct(Array $data)
-	{
-		// Default values
-		$this->institution = RegistroSesion::getInstitution();
-		$this->image = RegistroSesion::getInstitutionImg();
-		$this->type = MDBNotificacion::getType('general');
-		$this->deliveredBy = Auth::user()->codigo_usuario;
+    /**
+     * Create a new event instance.
+     * Type 1 - General, 2 - Solicitud contacto
+     * @return void
+     */
+    public function __construct(Array $data)
+    {
+        // Default values
+        $this->institution = RegistroSesion::getInstitution();
+        $this->image = RegistroSesion::getInstitutionImg();
+        $this->type = MDBNotificacion::getType('general');
+        $this->deliveredBy = Auth::user()->codigo_usuario;
 
 		// Set parameters required
 		$this->title = $data['title'];

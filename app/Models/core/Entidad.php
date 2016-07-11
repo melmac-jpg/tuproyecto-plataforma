@@ -20,7 +20,7 @@ class Entidad extends BaseModel {
    	protected $primaryKey = 'codigo_entidad';
 
    	protected $fillable = ['codigo_clase_emprendimiento', 'video_entidad', 'descripcion_entidad'];
-	
+
 	public $timestamps = false;
 
    	/**
@@ -41,32 +41,50 @@ class Entidad extends BaseModel {
         return false;
     }
 
+   	/**
+	* Valid register Entity.
+	*/
+   	public function isValidRegister($data)
+    {
+        $rules = array(
+            'nombre_usuario' => 'required|max:250'
+        );
+
+     	$validator = Validator::make($data, $rules);
+        if ($validator->passes()) {
+     		return true;
+        }
+        $this->errors = $validator->errors();
+        return false;
+    }
+
     public static function getEntitysList()
     {
         // $cache = sprintf('_%s_%s', '_entitys_institucion_', RegistroSesion::getInstitution());
         // if (Cache::has($cache)) {
-        //     return Cache::get($cache);    
+        //     return Cache::get($cache);
         // }
 
         // return Cache::rememberForever($cache, function() {
             $query = Entidad::query();
             $query->select('entidad.codigo_usuario as key', DB::raw("trim(nombre_usuario) as value"));
 			$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
-           
+
           	$query->join('core.usuario_institucion', function($join) {
        			$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
       		});
             $query->where('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
+
             $query->orderby('entidad.codigo_usuario','asc'); 
             return $query->get();  
 
         // }); 
     }
 
-    public static function getUserEntitys($call) 
-   	{   	
+    public static function getUserEntitys($call)
+   	{
 		$query = Entidad::query();
 		$query->select('nombre_usuario','usuario.codigo_usuario');
 		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -90,7 +108,7 @@ class Entidad extends BaseModel {
 		$query->where('usuario.codigo_estado', '=', Estado::getState('active'));
 		$query->where('usuario.tipo_usuario',Usuario::typeUser('entity'));
 
-		$entitysUser = $query->get(); 
+		$entitysUser = $query->get();
 
 		$entitys = [];
 		foreach ($entitysUser as $user) {
@@ -101,14 +119,14 @@ class Entidad extends BaseModel {
 		}
 
 		return $entitys;
-		
+
    	}
 
     public static function getEntitys()
    	{
    		$entitys = [];
 		$query = Entidad::query();
-		$query->select('entidad.codigo_entidad','entidad.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'url_entidad', 'contador_comentario', 'contador_like',
+		$query->select('entidad.codigo_entidad','entidad.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'nickname_usuario', 'contador_comentario', 'contador_like',
 			DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario','identificacion_usuario','descripcion_entidad', 'entidad.codigo_usuario');
 
 		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -150,11 +168,11 @@ class Entidad extends BaseModel {
 		        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 		            App::abort(403);
 		        }
-		  
+
 		        $query->where('entidad.seg_codigo_usuario', '=', $codigo_usuario);
 		    	$query->where('dato_entidad.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
     		break;
-    		
+
     		default:
 				$query->whereNotIn('usuario.imagen_usuario', [
 					'https://lh5.googleusercontent.com/-NzhKr_iafRU/VG5tNVnWJbI/AAAAAAAAKPk/I4uuQCQPJT4/w770-h343-no/proyecto_desarrollo.png',
@@ -171,11 +189,11 @@ class Entidad extends BaseModel {
 		if(Input::has('category')){
 			$query->where('dato_entidad.codigo_categoria_proyecto', Input::get('category'));
 		}
-		
+
 		if(Input::has('grade')) {
 			$query->where('clase_emprendimiento.url_clase_emprendimiento', '=', Input::get('grade'));
 		}
-		
+
    		$query->orderByRaw('important desc');
    		$query->orderBy('entidad.contador_like','desc');
    		$query->orderBy('entidad.contador_comentario','desc');
@@ -192,14 +210,14 @@ class Entidad extends BaseModel {
 			foreach ($data as $entity) {
 				$entidad = new \stdClass();
 				$entidad->codigo_entidad = $entity->codigo_entidad;
-				$entidad->url_entidad = $entity->url_entidad;
+				$entidad->nickname_usuario = $entity->nickname_usuario;
 				$entidad->nombre_usuario = $entity->nombre_usuario;
 				$entidad->imagen_usuario = $entity->imagen_usuario;
 				$entidad->codigo_clase_emprendimiento = $entity->codigo_clase_emprendimiento;
 				$entidad->nombre_clase_emprendimiento = $entity->nombre_clase_emprendimiento;
 				$entidad->identificacion_usuario = $entity->identificacion_usuario;
 				$entidad->biografia_usuario = $entity->biografia_usuario;
-				
+
 				$entidad->contador_comentario = $entity->contador_comentario;
 				$entidad->contador_like = $entity->contador_like;
 
@@ -209,7 +227,7 @@ class Entidad extends BaseModel {
 				$entidad->srcparams = TuProyecto::encryptSrcParams([$entity->codigo_entidad, Recurso::getResource('proyectos.gestion')]);
 				$entitys[] = $entidad;
 			}
-		} 
+		}
 		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $entitys;
@@ -219,7 +237,7 @@ class Entidad extends BaseModel {
     /**
 	* Entity data detail from url.
 	*/
-	public static function getEntityUrl($entity)
+	public static function getEntityUrl($nickname)
 	{
 		$query = Entidad::query();
 		$query->select('entidad.*', 'nombre_ciudad', 'nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'nombre_categoria_proyecto', 'usuario.nombre_usuario', 'usuario.imagen_usuario','biografia_usuario','facebook_usuario','twitter_usuario','linkedin_usuario', 'pagina_web_usuario', 'identificacion_usuario','dato_entidad.codigo_etapa_proyecto','dato_entidad.codigo_categoria_proyecto','dato_entidad.codigo_privacidad_contenido','descripcion_entidad','usuario.codigo_ciudad','nombre_ciudad','nombre_clase_emprendimiento','entidad.codigo_clase_emprendimiento', 'cargo_entidad');
@@ -239,7 +257,7 @@ class Entidad extends BaseModel {
 		$query->join('core.clase_emprendimiento', 'entidad.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
 		$query->leftjoin('core.categoria_proyecto', 'dato_entidad.codigo_categoria_proyecto', '=', 'categoria_proyecto.codigo_categoria_proyecto');
 		$query->leftjoin('core.privacidad_contenido', 'dato_entidad.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
-		$query->whereRaw(("trim(lower(url_entidad)) = trim(lower('$entity'))"));
+		$query->whereRaw("trim(lower(nickname_usuario)) = trim(lower('$nickname'))");
 		return $query->first();
 	}
 
@@ -268,7 +286,7 @@ class Entidad extends BaseModel {
 		$object->video_entidad = $entity->video_entidad;
 		$object->nombre_usuario = ucfirst(strtolower($entity->nombre_usuario));
 		$object->biografia_usuario = ucfirst(strtolower($entity->biografia_usuario));
-		$object->url_entidad = $entity->url_entidad;
+		$object->nickname_usuario = $entity->nickname_usuario;
 		$object->identificacion_usuario = $entity->identificacion_usuario;
 		$object->codigo_categoria_clase_espacio = $entity->codigo_categoria_clase_espacio;
 		$object->nombre_privacidad_contenido = $entity->nombre_privacidad_contenido;

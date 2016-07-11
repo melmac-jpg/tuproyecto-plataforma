@@ -108,6 +108,7 @@
 	@import "landing/base/typography";
 	@import "landing/base/vselectors";
 	@import "material/base/utilities";
+
 // modules
 // -----------------------------
 	@import "material/module/icons";
@@ -136,6 +137,8 @@
   @import "landing/layout/sections/general";
   @import "landing/layout/sections/news-land";
   @import "landing/layout/sections/events-land";
+  @import "landing/layout/sections/programs-land";
+  @import "landing/layout/sections/partners-land";
 
   @import "landing/layout/header";
   @import "landing/layout/banner-top";
@@ -147,6 +150,7 @@
   @import "material/layout/sections/login/login";
 
   // terpel
+  @import "landing/layout/sections/terpel/terpel-banner";
   @import "landing/layout/sections/terpel/terpel-institution-register";
   @import "landing/layout/sections/terpel/terpel-stages-design-for-change";
   @import "landing/layout/sections/terpel/terpel-entrepreneurship";
@@ -161,7 +165,8 @@
 
   // hilandoempresa
   @import "landing/layout/sections/hilandoempresa/hilandoempresa-institution-description";
-  @import "landing/layout/sections/hilandoempresa/hilandoempresa-institution-register";
+  @import "landing/layout/sections/hilandoempresa/hilandoempresa-stats-numbers";
+  @import "landing/layout/sections/hilandoempresa/hilandoempresa-feature-videos";
 
   // rnai
   @import "landing/layout/sections/rnai/_rnai-temporal-section";
@@ -182,6 +187,14 @@
   // cecar
   @import "landing/layout/sections/cecar/cecar-intro-section";
   @import "landing/layout/sections/cecar/cecar-team";
+
+  // andifuturo
+  @import "landing/layout/sections/andifuturo/andifuturo-ourgoals-section";
+  @import "landing/layout/sections/andifuturo/andifuturo-strategy-section";
+  @import "landing/layout/sections/andifuturo/andifuturo-characteristics-section";
+
+  // coomeva
+  @import "landing/layout/sections/coomeva/coomeva-stats-numbers";
 
 // states
 // -----------------------------
@@ -208,4 +221,14 @@
 
 	// cecar
 	@import "landing/themes/cecar/cecar-main";
+
+	// andifuturo
+	@import "landing/themes/andifuturo/andifuturo-main";
+
+	//innpulsa
+	@import "landing/themes/innpulsa/innpulsa-main";
+
+	// coomeva
+	@import "landing/themes/coomeva/coomeva-main";
+
 

@@ -1,7 +1,11 @@
-<section class="partners-logos">
+<section id="partners-land" class="partners-logos block-vpadding-both">
 	@if(isset($parameters['title_aliados']))
-		<div class="partner-title strip-title-white text-center landing-color-primary">
-			<h2>{{{ $parameters['title_aliados'] }}}</h2>
+		<div class="row">
+			<div class="small-12 columns">
+				<div class="strip-title-white">
+					<h2 class="text-left partners-section-title">{{{ $parameters['title_aliados'] }}}</h2>
+				</div>
+			</div>
 		</div>
 	@endif
 	<div class="md-wrapper">

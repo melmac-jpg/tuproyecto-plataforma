@@ -97,25 +97,27 @@
 								</a>
 								<ul id="user-opt-menu" class="notification-layer-dropdown gutter-side small radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 									<li>
-										<a href="{{ URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario]) }}" title="{{ Lang::get('app.profile') }}">
+										<a href="{{ url(Auth::user()->getProfileUrl()) }}" title="{{ Lang::get('app.profile') }}">
 											<ul class="inline-list-grid valign-center">
 												<li>{{ Lang::get('app.profile') }}</li>
 												<li class="has-image text-right"><i class="mdi mdi-account-settings-variant mdi-24 vcenter"></i></li>
 											</ul>
 										</a>
 									</li>
-									{{-- @if (App::environment('local'))
-										<li>
-											<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="45399">
-												<ul class="inline-list-grid valign-center">
-													<li>Volver a mi cuenta</li>
-													<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
-												</ul>
-											</a>
-										</li>
+									@if (App::environment('local'))
+										@if(Auth::user()->tipo_usuario ==  App\Usuario::typeUser('entity') && !empty(session('_user_owner')))	
+											<li>
+												<a href="{{ URL::route('auth.identityswitch', ['srcparams' => TuProyecto::encryptSrcParams([session('_user_owner')])]) }}" title="{{ Lang::get('app.profile') }}">
+													<ul class="inline-list-grid valign-center">
+														<li>Volver a mi cuenta</li>
+														<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
+													</ul>
+												</a>
+											</li>
+										@endif		
 										@foreach( App\Usuario::getEntitysUser() as $entity)
 											<li>
-												<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="{{$entity->codigo_usuario}}">
+												<a href="{{ URL::route('auth.identityswitch', ['srcparams' => TuProyecto::encryptSrcParams([$entity->codigo_usuario])]) }}" title="{{ Lang::get('app.profile') }}">
 													<ul class="inline-list-grid valign-center">
 														<li>{{$entity->nombre_usuario}}</li>
 														<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
@@ -123,7 +125,7 @@
 												</a>
 											</li>
 										@endforeach
-									@endif --}}
+									@endif
 									<li>
 										<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
 											<ul class="inline-list-grid valign-center">
@@ -267,7 +269,7 @@
 					</a>
 					<ul id="user-opt" class="notification-layer-dropdown gutter-side small" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 						<li>
-							<a href="{{ URL::route('usuario.nickname', ['nickname' => Auth::user()->nickname_usuario]) }}" title="{{ Lang::get('app.profile') }}">
+							<a href="{{ url(Auth::user()->getProfileUrl()) }}">
 								<ul class="inline-list-grid valign-center">
 									<li>{{ Lang::get('app.profile') }}</li>
 									<li class="has-image text-right"><i class="mdi mdi-account-settings-variant mdi-24 vcenter"></i></li>
@@ -275,24 +277,26 @@
 							</a>
 						</li>
 						{{-- @if (App::environment('local'))
-							<li>
-								<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="45399">
-									<ul class="inline-list-grid valign-center">
-										<li>Volver a mi cuenta</li>
-										<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
-									</ul>
-								</a>
-							</li>
-							@foreach( App\Usuario::getEntitysUser() as $entity)
-								<li>
-									<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="{{$entity->codigo_usuario}}">
-										<ul class="inline-list-grid valign-center">
-											<li>{{$entity->nombre_usuario}}</li>
-											<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
-										</ul>
-									</a>
-								</li>
-							@endforeach
+								@if(Auth::user()->tipo_usuario ==  App\Usuario::typeUser('entity') )	
+									<li>
+										<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="{{ TuProyecto::encryptSrcParams([session('_user_first')])}}">
+											<ul class="inline-list-grid valign-center">
+												<li>Volver a mi cuenta</li>
+												<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
+											</ul>
+										</a>
+									</li>
+								@endif		
+								@foreach( App\Usuario::getEntitysUser() as $entity)
+									<li>
+										<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="{{ TuProyecto::encryptSrcParams([$entity->codigo_usuario])}}">
+											<ul class="inline-list-grid valign-center">
+												<li>{{$entity->nombre_usuario}}</li>
+												<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
+											</ul>
+										</a>
+									</li>
+								@endforeach
 						@endif --}}
 						<li>
 							<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">

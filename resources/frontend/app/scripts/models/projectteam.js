@@ -27,7 +27,7 @@ app || (app = {});
             'nombre_pais': '',
             'owner': false,
             'ownerlist':false,
-            'url_entidad': '',
+            'nickname_usuario': '',
             'statejoin': ''  
         },
 

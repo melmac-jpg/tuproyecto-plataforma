@@ -45,7 +45,7 @@ Route::group(['prefix' => 'auth'], function()
 	/*
 	| Used to start session with identy user switch
 	*/
-	Route::post('identityswitch', ['as' => 'auth.identityswitch', 'uses' => 'AuthController@IdentitySwitch']);
+	Route::get('identityswitch', ['as' => 'auth.identityswitch', 'uses' => 'AuthController@identitySwitch']);
 });
 Route::get('login', ['as' => 'login', 'uses' => 'AuthController@login']);
 Route::get('register', ['as' => 'register', 'uses' => 'AuthController@register']);
@@ -225,6 +225,11 @@ Route::resource('foro', 'ForoController', ['only' => ['index', 'store']]);
 */
 Route::group(['prefix' => 'proyecto'], function()
 {
+	/*
+	| Category Class Space
+	*/
+	Route::get('claseespacio', ['as' => 'proyecto.clase.espacio', 'uses' => 'CategoriaClaseEspacioController@categoryClassSpace']);
+
 	Route::resource('intereses', 'SectorInteresProyectoController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('patrocinador', 'PatrocinadorEntidadController', ['only' => ['index', 'update', 'destroy']]);
 
@@ -401,6 +406,15 @@ Route::group(['prefix' => 'encuesta'], function()
 Route::resource('encuesta', 'EncuestaController', ['only' => ['index', 'show', 'update']]);
 
 /*
+| Prefix Vote
+*/
+Route::group(['prefix' => 'voto'], function()
+{
+	Route::get('confirmar/{srcparams}', ['as' => 'voto.confirmar', 'uses' => 'VotoController@confirmVote']);
+	Route::resource('voto', 'VotoController', ['only' => ['store']]);
+});
+
+/*
 | Prefix Search
 */
 Route::resource('search', 'SearchController', ['only' => ['index']]);
@@ -432,8 +446,17 @@ Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 {	
 	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
 	Route::get('confirmar', ['as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm']);
-	Route::get('perfil', ['as' => 'step.perfil', 'uses' => 'AuthController@userProfile']);
 });
+
+/*
+| Middlewares person and entity
+*/
+Route::group(['prefix' => 'confirmar', 'middleware' => 'auth'], function()
+{	
+	Route::get('persona/{user}', ['as' => 'confirmar.persona', 'uses' => 'AuthController@profilePerson']);
+	Route::get('entidad/{user}', ['as' => 'confirmar.entidad', 'uses' => 'AuthController@profileEntity']);
+});
+
 
 /*
 | Auth Landing

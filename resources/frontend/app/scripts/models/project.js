@@ -17,7 +17,8 @@ app || (app = {});
         idAttribute: 'codigo_entidad',
         defaults: {
             'id_entidad': 0,
-            'url_entidad': '',
+            'url_nickname': '',
+            'nickname_usuario': '',
             'nombre_usuario': '',
             'biografia_usuario': '',
             'descripcion_entidad': null,

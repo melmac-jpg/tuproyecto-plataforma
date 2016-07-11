@@ -37,8 +37,10 @@ module.exports = function(grunt) {
 						 	'./app/libs/froogaloop/froogaloop.js',
 						 	'./app/libs/mediaelement/build/mediaelement-and-player.js',
 						 	'./app/libs/jQuery.dotdotdot/src/jquery.dotdotdot.js',
-						 	'./app/scripts/helpers/routes.min.js'
-						 	// './app/libs/stellar/jquery.stellar.js'
+						 	'./app/scripts/helpers/routes.min.js',
+						 	'./app/libs/moment/moment.js',
+						 	'./app/libs/moment/locale/es.js',
+						 	'./app/libs/moment-duration-format/lib/moment-duration-format.js'
 						],
 						'../../public/js/landing.min.js': [
 							'./app/scripts/helpers/states.js',
@@ -107,6 +109,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/globalize/dist/globalize/number.js',
 						 	'./app/libs/globalize/dist/globalize/plural.js',
 						 	'./app/libs/globalize/dist/globalize/currency.js',
+						 	'./app/libs/jQuery.dotdotdot/src/jquery.dotdotdot.js',
 						 	'./app/scripts/helpers/events-priority.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						],
@@ -281,6 +284,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/mentoringavailability.js',
 							'./app/scripts/views/mentoring/confirmremovementoring.js',
 							'./app/scripts/views/like.js',
+							'./app/scripts/views/vote.js',
 							'./app/scripts/views/userlikes.js',
 							'./app/scripts/views/userlikeslist.js',
 							'./app/scripts/views/project/project.js',
@@ -366,7 +370,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/user/usermessagelist.js',
 							'./app/scripts/views/user/usermessageitem.js',
 							'./app/scripts/views/user/confirmremovediscussion.js',
-							'./app/scripts/views/user/identityswitch.js',
 							'./app/scripts/views/user/userproductlist.js',
 							'./app/scripts/views/user/userproductitem.js',
 							'./app/scripts/views/user/form/editprofile.js',
@@ -452,6 +455,9 @@ module.exports = function(grunt) {
 							'./app/scripts/views/calendar/event.js',
 							'./app/scripts/views/middleware/verifyaccount.js',
 							'./app/scripts/views/middleware/stepprofile.js',
+							'./app/scripts/views/middleware/confirmprofileentity.js',
+							'./app/scripts/views/middleware/editprofileinterests.js',
+							'./app/scripts/views/middleware/profileinterestsitem.js',
 							'./app/scripts/views/middleware/programs/applyprograms.js',
 							'./app/scripts/views/middleware/programs/requirementuserprofile.js',
 							'./app/scripts/views/middleware/programs/requirementproject.js',
