@@ -116,7 +116,7 @@ class MuroController extends Controller {
 					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 				}
 			}
-			return Response::json(array('success' => false, 'errors' => $muro->errors));
+			return Response::json(['success' => false, 'errors' => $muro->errors]);
 		}
     	App::abort(404);
 	}

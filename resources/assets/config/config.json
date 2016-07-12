@@ -3,9 +3,9 @@
 	"host": "http://tuproyecto.com",
 	"db": {
 		"name": "tuproyecto",
-		"host": "192.168.1.34",
-		"username": "",
-		"password": ""
+		"host": "localhost",
+		"username": "tuproyecto",
+		"password": "mongoTupr0y3ct0"
 	},
 	"session": {
 		"secret": "TuProyecto",

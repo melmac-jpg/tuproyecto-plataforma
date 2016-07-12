@@ -1,9 +1,9 @@
 {
   "supplemental": {
     "version": {
-      "_number": "$Revision: 11966 $",
+      "_cldrVersion": "28",
       "_unicodeVersion": "8.0.0",
-      "_cldrVersion": "29"
+      "_number": "$Revision: 11966 $"
     },
     "numberingSystems": {
       "ahom": {
@@ -19,12 +19,12 @@
         "_type": "numeric"
       },
       "armn": {
-        "_rules": "armenian-upper",
-        "_type": "algorithmic"
+        "_type": "algorithmic",
+        "_rules": "armenian-upper"
       },
       "armnlow": {
-        "_rules": "armenian-lower",
-        "_type": "algorithmic"
+        "_type": "algorithmic",
+        "_rules": "armenian-lower"
       },
       "bali": {
         "_digits": "᭐᭑᭒᭓᭔᭕᭖᭗᭘᭙",
@@ -47,32 +47,32 @@
         "_type": "numeric"
       },
       "cyrl": {
-        "_rules": "cyrillic-lower",
-        "_type": "algorithmic"
+        "_type": "algorithmic",
+        "_rules": "cyrillic-lower"
       },
       "deva": {
         "_digits": "०१२३४५६७८९",
         "_type": "numeric"
       },
       "ethi": {
-        "_rules": "ethiopic",
-        "_type": "algorithmic"
+        "_type": "algorithmic",
+        "_rules": "ethiopic"
       },
       "fullwide": {
         "_digits": "０１２３４５６７８９",
         "_type": "numeric"
       },
       "geor": {
-        "_rules": "georgian",
-        "_type": "algorithmic"
+        "_type": "algorithmic",
+        "_rules": "georgian"
       },
       "grek": {
-        "_rules": "greek-upper",
-        "_type": "algorithmic"
+        "_type": "algorithmic",
+        "_rules": "greek-upper"
       },
       "greklow": {
-        "_rules": "greek-lower",
-        "_type": "algorithmic"
+        "_type": "algorithmic",
+        "_rules": "greek-lower"
       },
       "gujr": {
         "_digits": "૦૧૨૩૪૫૬૭૮૯",
@@ -83,32 +83,32 @@
         "_type": "numeric"
       },
       "hanidays": {
-        "_rules": "zh/SpelloutRules/spellout-numbering-days",
-        "_type": "algorithmic"
+        "_type": "algorithmic",
+        "_rules": "zh/SpelloutRules/spellout-numbering-days"
       },
       "hanidec": {
         "_digits": "〇一二三四五六七八九",
         "_type": "numeric"
       },
       "hans": {
-        "_rules": "zh/SpelloutRules/spellout-cardinal",
-        "_type": "algorithmic"
+        "_type": "algorithmic",
+        "_rules": "zh/SpelloutRules/spellout-cardinal"
       },
       "hansfin": {
-        "_rules": "zh/SpelloutRules/spellout-cardinal-financial",
-        "_type": "algorithmic"
+        "_type": "algorithmic",
+        "_rules": "zh/SpelloutRules/spellout-cardinal-financial"
       },
       "hant": {
-        "_rules": "zh_Hant/SpelloutRules/spellout-cardinal",
-        "_type": "algorithmic"
+        "_type": "algorithmic",
+        "_rules": "zh_Hant/SpelloutRules/spellout-cardinal"
       },
       "hantfin": {
-        "_rules": "zh_Hant/SpelloutRules/spellout-cardinal-financial",
-        "_type": "algorithmic"
+        "_type": "algorithmic",
+        "_rules": "zh_Hant/SpelloutRules/spellout-cardinal-financial"
       },
       "hebr": {
-        "_rules": "hebrew",
-        "_type": "algorithmic"
+        "_type": "algorithmic",
+        "_rules": "hebrew"
       },
       "hmng": {
         "_digits": "𖭐𖭑𖭒𖭓𖭔𖭕𖭖𖭗𖭘𖭙",
@@ -119,12 +119,12 @@
         "_type": "numeric"
       },
       "jpan": {
-        "_rules": "ja/SpelloutRules/spellout-cardinal",
-        "_type": "algorithmic"
+        "_type": "algorithmic",
+        "_rules": "ja/SpelloutRules/spellout-cardinal"
       },
       "jpanfin": {
-        "_rules": "ja/SpelloutRules/spellout-cardinal-financial",
-        "_type": "algorithmic"
+        "_type": "algorithmic",
+        "_rules": "ja/SpelloutRules/spellout-cardinal-financial"
       },
       "kali": {
         "_digits": "꤀꤁꤂꤃꤄꤅꤆꤇꤈꤉",
@@ -231,12 +231,12 @@
         "_type": "numeric"
       },
       "roman": {
-        "_rules": "roman-upper",
-        "_type": "algorithmic"
+        "_type": "algorithmic",
+        "_rules": "roman-upper"
       },
       "romanlow": {
-        "_rules": "roman-lower",
-        "_type": "algorithmic"
+        "_type": "algorithmic",
+        "_rules": "roman-lower"
       },
       "saur": {
         "_digits": "꣐꣑꣒꣓꣔꣕꣖꣗꣘꣙",
@@ -271,8 +271,8 @@
         "_type": "numeric"
       },
       "taml": {
-        "_rules": "tamil",
-        "_type": "algorithmic"
+        "_type": "algorithmic",
+        "_rules": "tamil"
       },
       "tamldec": {
         "_digits": "௦௧௨௩௪௫௬௭௮௯",

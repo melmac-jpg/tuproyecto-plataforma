@@ -15,11 +15,6 @@
 {{-- funcionalidades --}}
 <section id="mapacine-functionalities" class="block-vpadding-both">
 	<div class="row">
-        <div class="small-12 columns">
-            <h2 class="text-center mapacine-section-title">funcionalidades</h2>
-        </div>
-    </div>
-	<div class="row">
 		<div class="small-12 columns">
 			<div class="content-data-list">
 				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
@@ -86,28 +81,28 @@
 				<li>
 					<div class="text-left courses-box">
 						<div class="flex-video widescreen vimeo">
-							<iframe width="380" height="220" src="https://www.youtube.com/embed/-wgTERdDs_c?list=PL_GT60ZRSCRl-yQKfUmisZVSpofQfSWFJ" frameborder="0" allowfullscreen></iframe>
+							<iframe width="380" height="220" src="https://www.youtube.com/embed/nHt5G1nyON4?list=PLH6rrGZjBbJi9f2qkLNh029C1CheGfSIV" frameborder="0" allowfullscreen></iframe>
 						</div>
-						<h4 class="title-small courses-title paragraph-hpadding-right">Introducción a la producción</h4>
-						<p class="text-paragraph-medium paragraph-hpadding-right">Descripción breve</p>
+						<h4 class="title-small courses-title paragraph-hpadding-right">Producción para proyectos Audiovisuales</h4>
+						<p class="text-paragraph-medium paragraph-hpadding-right">Este Taller da una perspectiva completa del proceso de producción audiovisual y te ayudará a desarrollar tus proyectos audiovisuales desde la fase 0: la idea,hasta tener un plan para distribuirlo. ¡Próximamente!</p>
 					</div>
 				</li>
 				<li>
 					<div class="text-left courses-box">
 						<div class="flex-video widescreen vimeo">
-							<iframe width="380" height="220" src="https://www.youtube.com/embed/Lc94nYDZ4CA?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+							<iframe width="380" height="220" src="https://www.youtube.com/embed/kSdnSRHWAZM?list=PLH6rrGZjBbJiEeTqHKtIwPtTFhW8u3K2G" frameborder="0" allowfullscreen></iframe>
 						</div>
 						<h4 class="title-small courses-title paragraph-hpadding-right">Guíon de cine</h4>
-						<p class="text-paragraph-medium paragraph-hpadding-right">Descripción breve</p>
+						<p class="text-paragraph-medium paragraph-hpadding-right">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum viverra suscipit odio a sollicitudin. Ut aliquet facilisis mattis. Cras at justo nec felis consectetur iaculis at a eros.</p>
 					</div>
 				</li>
 				<li>
 					<div class="text-left courses-box">
 						<div class="flex-video widescreen vimeo">
-							<iframe width="380" height="220" src="https://www.youtube.com/embed/p5Vy2qwg504?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+							<img src="http://placehold.it/380x220?text=Video+pendiente">
 						</div>
 						<h4 class="title-small courses-title paragraph-hpadding-right">Derechos de autor</h4>
-						<p class="text-paragraph-medium paragraph-hpadding-right">Descripción breve</p>
+						<p class="text-paragraph-medium paragraph-hpadding-right">Nunc vulputate vehicula nulla quis commodo. Vestibulum aliquet nibh id neque vehicula rhoncus. Quisque vel orci molestie nisl sagittis vehicula eu ut dui. Phasellus ut facilisis nisl, nec sollicitudin augue. </p>
 					</div>
 				</li>
 			</ul>
@@ -128,10 +123,10 @@
 
 					<li>
 						<div class="text-center mapacine-team-member-box">
-							<img class="mapacine-team-member-img" src="http://static.tuproyecto.com/images/institutions/mapacine/mapacine-team-elisa-fevrier.png">
+							<img class="mapacine-team-member-img" src="http://static.tuproyecto.com/images/institutions/mapacine/mapacine-team-mariel-garcia-spooner.png">
 							<h5 class="mapacine-team-member-name">Mariel García Spooner</h5>
 							<label class="mapacine-team-member-country">Panamá - Costa Rica</label>
-							<p class="mapacine-team-member-description">Descripción breve</p>
+							<p class="mapacine-team-member-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum viverra suscipit odio a sollicitudin.</p>
 						</div>
 					</li>
 					<li>
@@ -139,15 +134,15 @@
 							<img class="mapacine-team-member-img" src="http://static.tuproyecto.com/images/institutions/mapacine/mapacine-team-elisa-fevrier.png">
 							<h5 class="mapacine-team-member-name">Elisa Puerto Aubel</h5>
 							<label class="mapacine-team-member-country">España - Francia</label>
-							<p class="mapacine-team-member-description">Descripción breve</p>
+							<p class="mapacine-team-member-description">Nunc vulputate vehicula nulla quis commodo. Vestibulum aliquet nibh id neque vehicula rhoncus. Quisque vel orci molestie nisl sagittis vehicula eu ut dui.</p>
 						</div>
 					</li>
 					<li>
 						<div class="text-center mapacine-team-member-box">
-							<img class="mapacine-team-member-img" src="http://static.tuproyecto.com/images/institutions/mapacine/mapacine-team-elisa-fevrier.png">
+							<img class="mapacine-team-member-img" src="http://static.tuproyecto.com/images/institutions/mapacine/mapacine-team-patricia-renjifo.png">
 							<h5 class="mapacine-team-member-name">Patricia Renjifo</h5>
 							<label class="mapacine-team-member-country">Colombia</label>
-							<p class="mapacine-team-member-description">Descripción breve</p>
+							<p class="mapacine-team-member-description">Donec augue felis, gravida nec accumsan nec, feugiat eget mauris. Fusce dictum ac enim eget eleifend. Sed fringilla ac turpis sed molestie. </p>
 						</div>
 					</li>
 				</ul>
