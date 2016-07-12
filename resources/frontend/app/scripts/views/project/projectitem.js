@@ -49,16 +49,16 @@ app || (app = {});
                 'speedClose': 500
             };
 
-            var _this = this; 
-            this.render = _.wrap(this.render, function(render) { 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
+                return _this;
             });
 
             //Init Attributes
@@ -80,15 +80,12 @@ app || (app = {});
             var attributes = this.model.toJSON();
 
             attributes.dataFilter = this.parameters['dataFilter'];
-            
+
             this.$el.html( this.template(attributes) );
 
             // reference to elements
             this.$countLikes = this.$('.data-count-likes');
             this.$likeLink = this.$('.data-post-share.TPlikelink');
-
-            if( _.has($.fn, 'foundation') )
-                $(document).foundation('dropdown', 'reflow');
 
              //to render like link for post
             this.likeLinkView = new window.app.LikeView({
@@ -122,6 +119,10 @@ app || (app = {});
                 this.$el.foundation('abide');
                 $(document).foundation('dropdown', 'reflow');
             }
+
+            // trigger functions
+            if( _.has($.fn, 'dotdotdot') && typeof window.initComponent.configEllipsis == 'function' )
+                window.initComponent.configEllipsis();
         },
 
         /**
@@ -148,11 +149,11 @@ app || (app = {});
             e.preventDefault();
 
             var clase = this.model.get('codigo_clase_emprendimiento');
-           
+
              switch (clase) {
                 case window._tp.getClassEntrepreneurship['idea']:
                     //Init Attributes Idea
-                    
+
                 break;
                 case window._tp.getClassEntrepreneurship['entrepreneurship']:
                      window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'basico'}) );
@@ -206,7 +207,7 @@ app || (app = {});
 
                 text = listError;
             }
-             
+
             var config = {
                 'text': text,
                 'type': type
@@ -228,7 +229,7 @@ app || (app = {});
                     }
                 })(this.configAlert, resp, this)
             });
-        }    
+        }
     });
 
 })(jQuery, this, this.document);

@@ -16,7 +16,7 @@
 						<li>
 							<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
 							<label for="type-owner">
-								{{ transtp('myprojects') }} 
+								{{ transtp('myprojects') }}
 								<i class="right mdi mdi-clipboard-text mdi-18"></i>
 							</label>
 						</li>
@@ -139,7 +139,7 @@
 						<h5 class="dark-text bold-header is-hovered">
 							<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" class="dark-text is-hovered"><%- nombre_usuario %></a>
 						</h5>
-						<p class="description-project-item text-md gray-base-text"><%- window.Misc.maxLen(biografia_usuario, 450) %></p>
+						<p class="description-project-item text-md gray-base-text ellipsis"><%- window.Misc.maxLen(biografia_usuario, 450) %></p>
 						<div class="bottom-item-list">
 							<ul class="inline-list-grid align-center">
 								<li>

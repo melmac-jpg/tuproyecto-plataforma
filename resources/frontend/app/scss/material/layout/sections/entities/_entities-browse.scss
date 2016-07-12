@@ -8,13 +8,19 @@
 
 			.content-item-list {
 				padding: {
-					bottom: rem-calc(5);
+					bottom: rem-calc(47);
 				}
 
 				.description-program-item {
 					margin: {
 						bottom: rem-calc(10);
 					}
+				}
+
+				.description-project-item {
+					margin-bottom: 0;
+					overflow: hidden;
+					height: rem-calc(75);
 				}
 			}
 

@@ -21,10 +21,10 @@ gulp.task('build', function () {
 	.pipe( buffer() )
 	.pipe( uglify({
 		compress: {
-			drop_console: true
+			drop_console: false
 		},
-		beautify: false,
-		mangle: true
+		beautify: true,
+		mangle: false
 	}) )
 	.pipe( gulp.dest('./public/js/') )
 });

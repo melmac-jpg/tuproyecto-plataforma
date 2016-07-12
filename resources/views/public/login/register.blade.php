@@ -54,33 +54,33 @@
 					@endif
 
 					{{-- Default register form --}}
+					@if($institution->registro_persona  && $institution->registro_entidad)
 					<div id="content-tabs-register" class="content-tabs-choice">
-						@if($institution->registro_persona  && $institution->registro_entidad)
-							<div class="row">
-								<div class="small-12 tablet-11 tablet-centered columns">
+						<div class="row">
+							<div class="small-12 tablet-11 tablet-centered columns">
 
-									<label class="label title tabs-title text-center text-md white-text thin-text">Selecciona como deseas registrarte:</label>
+								<label class="label title tabs-title text-center text-md white-text thin-text">Selecciona como deseas registrarte:</label>
 
-									<ul class="tabs-choice-register tabs-choice tabs-route tabs-redirect" data-tab data-tab-init="is_hover:false">
-										<li class="tab-title {{ $type == 'person' || !$type ? 'active' : '' }}">
-											<a href="{{ URL::route('register',['type'=>'person']) }}" class="" aria-controls="content-logindefault">
-												<i class="icon-tab mdi mdi-account mdi-24 vtop"></i>
-												Persona
-											</a>
-										</li>
-										<li class="tab-title {{ $type == 'entity' ? 'active' : '' }}">
-											<a href="{{ URL::route('register',['type'=>'entity']) }}" class="" aria-controls="content-loginentity">
-												<i class="icon-tab mdi mdi-city mdi-24 vtop"></i>
-												Entidad
-											</a>
-										</li>
-									</ul>
-									<span class="circle-icon-tabs hide-for-mobile-only"><i class="mdi mdi-lock"></i></span>
+								<ul class="tabs-choice-register tabs-choice tabs-route tabs-redirect" data-tab data-tab-init="is_hover:false">
+									<li class="tab-title {{ $type == 'person' || !$type ? 'active' : '' }}">
+										<a href="{{ URL::route('register',['type'=>'person']) }}" class="" aria-controls="content-logindefault">
+											<i class="icon-tab mdi mdi-account mdi-24 vtop"></i>
+											Persona
+										</a>
+									</li>
+									<li class="tab-title {{ $type == 'entity' ? 'active' : '' }}">
+										<a href="{{ URL::route('register',['type'=>'entity']) }}" class="" aria-controls="content-loginentity">
+											<i class="icon-tab mdi mdi-city mdi-24 vtop"></i>
+											Entidad
+										</a>
+									</li>
+								</ul>
+								<span class="circle-icon-tabs hide-for-mobile-only"><i class="mdi mdi-lock"></i></span>
 
-								</div>
 							</div>
-						@endif
+						</div>
 					</div>
+					@endif
 
 					<div class="content-register-inner">
 
