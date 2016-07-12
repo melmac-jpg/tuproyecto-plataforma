@@ -15,11 +15,6 @@
 {{-- funcionalidades --}}
 <section id="mapacine-functionalities" class="block-vpadding-both">
 	<div class="row">
-        <div class="small-12 columns">
-            <h2 class="text-center mapacine-section-title">funcionalidades</h2>
-        </div>
-    </div>
-	<div class="row">
 		<div class="small-12 columns">
 			<div class="content-data-list">
 				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
