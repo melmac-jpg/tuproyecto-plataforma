@@ -35,6 +35,35 @@
 						</div>
 					</li>
 				@endforeach
+				{{-- <li>
+					<div class="item-menu-opts">
+						<h4 class="title-category-opts">
+							<ul class="inline-list-grid valign-center">
+								<li>Acciones</li>
+								<li class="has-image text-right"><i class="mdi mdi-run mdi-36 sky-blue"></i></li>
+							</ul>
+						</h4>
+
+						@if(Auth::user()->can('create-post'))
+							<ul class="list-menu-opts tabs-route" data-tab data-options="is_hover:true">
+								<li class="tab-title"><a href="#" data-section="" aria-controls="opt-create-project" data-reveal-id="modal-create-project">Crear emprendimiento</a></li>
+							</ul>
+						@endif
+
+						<ul class="list-menu-opts tabs-route" data-tab data-options="is_hover:true">
+							<li class="tab-title"><a href="#" data-section="" aria-controls="opt-create-project" data-reveal-id="modal-create-group">Crear grupo</a></li>
+						</ul>
+
+						<ul class="list-menu-opts tabs-route" data-tab data-options="is_hover:true">
+							<li class="tab-title"><a href="#" data-section="" aria-controls="opt-create-project" data-reveal-id="modal-create-company">Crear empresa</a></li>
+						</ul>
+
+						<a href="#" class="create-project" data-reveal-id="modal-create-project">
+							<label class="label radius">{{Lang::get('project.new.project')}}</label>
+							<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-clipboard-text"></i></span>
+						</a>
+					</div>
+				</li> --}}
 			</ul>
 			<div class="bottom-menu-opts tabs-content">
 
@@ -64,6 +93,18 @@
 							</div>
 						</div>
 					@endforeach
+
+					{{-- <div id="opt-{{ $son->codigo_menu_institucion }}" class="content option-description inst-bgcolor-secondary landing-bgcolor-secondary">
+						<div class="row">
+							<div class="small-10 small-centered columns">
+								<h4 class="thin-header text-center">
+									<i class="{{ $son->icono_menu_item ?: 'mdi mdi-clipboard-text' }} mdi-21 vcenter"></i>
+									<span class="vcenter-text">{{ $son->nombre_item_menu }}</span>
+								</h4>
+								<p class="text-md text-center">{{ $son->descripcion_menu_item }}</p>
+							</div>
+						</div>
+					</div> --}}
 				@endforeach
 
 			</div>

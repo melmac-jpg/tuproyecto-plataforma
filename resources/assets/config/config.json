@@ -3,7 +3,7 @@
 	"host": "http://tuproyecto.com",
 	"db": {
 		"name": "tuproyecto",
-		"host": "192.168.1.34",
+		"host": "localhost",
 		"username": "",
 		"password": ""
 	},
