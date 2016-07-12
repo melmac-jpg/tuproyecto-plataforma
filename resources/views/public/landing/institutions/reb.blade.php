@@ -6,14 +6,14 @@
 					<div class="text-center">
 						<label class="numbers">404</label>
 						<i class="mdi mdi-cash-multiple reb-stats-icons vtop"></i>
-						<h5 class="title-small stats-numbers-title">Proyectos apoyados con capital</h5>
+						<h5 class="title-small stats-numbers-title">Emprendimientos apoyados con capital semilla</h5>
 					</div>
 				</li>
 				<li>
 					<div class="text-center">
-						<label class="numbers">01K</label>
+						<label class="numbers">12K</label>
 						<i class="mdi mdi-tie reb-stats-icons vtop"></i>
-						<h5 class="title-small stats-numbers-title">Mentores</h5>
+						<h5 class="title-small stats-numbers-title">Más de 12k usuarios activos</h5>
 					</div>
 				</li>
 				<li>
@@ -25,9 +25,9 @@
 				</li>
 				<li>
 					<div class="text-center">
-						<label class="numbers">13K</label>
-						<i class="mdi mdi-presentation reb-stats-icons vtop"></i>
-						<h5 class="title-small stats-numbers-title">Emprendedores capacitados</h5>
+						{{-- <label class="numbers">13K</label> --}}
+						{{-- <i class="mdi mdi-presentation reb-stats-icons vtop"></i> --}}
+						<h5 class="title-small stats-numbers-title">Una amplia red de mentores</h5>
 					</div>
 				</li>
 			</ul>
