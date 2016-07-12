@@ -8,6 +8,7 @@
 // 02. buttons
 // 03. tabs
 // 04. panels
+// 05. list items
 
 // 01. icons
 // ---------
@@ -46,4 +47,33 @@ button, .button {
 // header panel
 .content-header-panel {
 	background-color: #{$secondary-bg-color};
+}
+
+// 05. list items
+// --------------
+
+// ===========================
+// Styles for list and content
+// ===========================
+.content-data-list {
+
+	ul {
+		.item-wrap-list {
+
+			&:hover, &:active, &.active {
+
+				.is-hovered {
+					&:not(.button):not(button){
+						color: #{$secondary-color} !important;
+					}
+
+					&button, &.button {
+						// color: $sky-blue;
+						color: $white;
+						background-color: #{$secondary-bg-color} !important;
+					}
+				}
+			}
+		}
+	}
 }

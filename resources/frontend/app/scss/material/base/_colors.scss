@@ -7,36 +7,36 @@
 .box-bgcolor {
 	@extend %box-bgcolor;
 }
-.inst-color{
+.inst-color {
 	@extend %inst-color-body;
 }
-.inst-bgcolor{
+.inst-bgcolor {
 	@extend %inst-bgcolor-body;
 }
-.inst-color-invert{
+.inst-color-invert {
 	@extend %inst-color-body-invert;
 }
-.inst-bgcolor-invert{
+.inst-bgcolor-invert {
 	@extend %inst-bgcolor-body-invert;
 }
-.inst-color-active{
+.inst-color-active {
 	@extend %inst-color-body-active;
 }
-.inst-bgcolor-active{
+.inst-bgcolor-active {
 	@extend %inst-bgcolor-body-active;
 }
 
 // Institution customize color
-.inst-color-primary{
+.inst-color-primary {
 	@extend %inst-color-primary;
 }
-.inst-bgcolor-primary{
+.inst-bgcolor-primary {
 	@extend %inst-bgcolor-primary;
 }
-.inst-color-secondary{
+.inst-color-secondary {
 	@extend %inst-color-secondary;
 }
-.inst-bgcolor-secondary{
+.inst-bgcolor-secondary {
 	@extend %inst-bgcolor-secondary;
 }
 

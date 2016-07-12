@@ -730,6 +730,7 @@ ul.post-social-shared {
 
 	&.extend {
 		width: 100%;
+		@include base-list-grid;
 	}
 
 	> li{
@@ -744,9 +745,9 @@ ul.post-social-shared {
 			}
 		}
 
-		color: $purple-blue;
+		color: $gray-base;
 		font: {
-			weight: normal;
+			weight: 300;
 			size: rem-calc(13);
 		}
 
