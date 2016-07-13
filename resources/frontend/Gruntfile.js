@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -418,6 +418,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/blog/mostviewedarticlelist.js',
 							'./app/scripts/views/blog/mostviewedarticleitem.js',
 							'./app/scripts/views/blog/articlebase.js',
+							'./app/scripts/views/blog/mostviewedinternalarticle.js',
 							'./app/scripts/views/marketplace/marketplacebase.js',
 							'./app/scripts/views/marketplace/marketplacebrowse.js',
 							'./app/scripts/views/marketplace/marketplacedetail.js',

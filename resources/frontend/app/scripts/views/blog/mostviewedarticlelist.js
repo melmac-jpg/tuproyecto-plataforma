@@ -16,15 +16,18 @@ app || (app = {});
 
         },
 		parameters: {
-            'category': null
-        },
-        dataFilter: {
-			'typeData': 'mostViewed'
+            'category': '',
+            'mostView': ''
         },
         /**
         * Constructor Method
         */
-        initialize: function(){
+        initialize: function(opts){
+
+            // Extend options parameters
+            if( opts !== undefined && _.isObject(opts.parameters) ){
+                this.parameters = _.extend({}, this.parameters, opts.parameters);
+            }
 
             var _this = this;
 
@@ -67,7 +70,7 @@ app || (app = {});
         */
         getFirstData: function  () {
 
-            this.collection.fetch( {reset:true, data: this.dataFilter} );
+            this.collection.fetch( {reset:true, data: {'typeData':'mostViewed', 'category': this.parameters['category']}} );
         },
 
         /**
@@ -76,7 +79,7 @@ app || (app = {});
         */
         addOne: function (blogArticleModel) {
 
-            var view = new app.MostViewedArticleItemView({
+            var view = new app[this.parameters['mostView']]({
                 model: blogArticleModel
             });
 
