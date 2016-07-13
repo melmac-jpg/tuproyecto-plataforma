@@ -257,24 +257,30 @@
 
 					{{-- Comment Section --}}
 					<div class="article-comments">
-
 						<div class="row">
 							<div class="small-10 small-offset-1 columns">
 								@if (Auth::check())
-									<div id="comment-article-form">
-										{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-article') ) !!}
-											<div class="textarea-post wysiwyg-article-comment clearfix">
-												<textarea placeholder="Deja tu comentario" required="required" name="texto_comentario" cols="50" rows="3" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
-												<small class="error">El campo esta vacío o tiene muy pocos caracteres</small>
-												<button class="right button tiny purple-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+								<section id="mentoring-wrapper">
+									<section id="mentoring-content" class="mentoring-content">
+										<div id="container-sections-mentoring">
+											<div class="content active" id="wrapper-posts-discussion">
+												{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-article') ) !!}
+													<div class="textarea-post-discussion clearfix">
+														<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
+														<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+														<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+													</div>
+													<input type="hidden" name="codigo_contenido" value="<%= codigo_contenido %>" />
+												{!! Form::close() !!}
+												@include('public.noresults', ['message' => 'No hay discusiones'])
+												<section id="discussion-posts-wrap" class="">
+													{{-- Render Tasks template --}}
+												</section>
 											</div>
-											<input type="hidden" name="codigo_contenido" value="<%= codigo_contenido %>" />
-										{!! Form::close() !!}
-									</div>
-								@endif
-								<section id="container-article-comments" class="wrapper-comments-list">
-									{{-- Render commnets template --}}
+										</div>
+									</<section>
 								</section>
+								@endif
 							</div>
 						</div>
 
