@@ -1095,10 +1095,10 @@
 			<a href="<%- url %>" title="<%- title %>" class="wrapper-link-notify toNotifyLink">
 				<ul class="card-info-notify inline-list-grid valign-top">
 					<li class="has-image">
-						<img src="<%- image %>" alt="<%- title %>" class="rounded-img size50">
+						<img src="<%- image %>" alt="<%- title %>" class="image-item-notify">
 					</li>
 					<li>
-						<div class="text-md gray-base-text lighter-text"><%- content %></div>
+						<div class="description-item-notify text-md gray-base-text lighter-text"><%- content %></div>
 						<ul class="sub-items-notification inline-list-items">
 							<li><i class="mdi mdi-clipboard-text mdi-18 sky-blue vcenter"></i></li>
 							<li><span class="text-sm gray-light-text thin-text"><%- window.moment(created).fromNow() %></span></li>
@@ -1130,7 +1130,7 @@
 @endif
 
 @if (!Auth::check())
-	
+
 	<script type="text/template" id="vote-form-tpl">
 		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-vote-user')) !!}
 			<div class="row">
@@ -1166,5 +1166,5 @@
 			</div>
 		{!! Form::close() !!}
 	</script>
-	
+
 @endif

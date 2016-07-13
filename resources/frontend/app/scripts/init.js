@@ -53,6 +53,7 @@ var app = app || {};
 			// this.spinnerTrigger();
 			this.initLightBox();
 			this.select2Trigger();
+			this.configEllipsis();
 
 			$(window).stellar();
 
@@ -1016,7 +1017,7 @@ var app = app || {};
 
 				// if is url to go that
 				if( window.Misc.isUrl($linkActive.attr('href')) && $elTab.hasClass('tabs-redirect') ) {
-					window.Misc.redirect($linkActive.attr('href')); 
+					window.Misc.redirect($linkActive.attr('href'));
 
 				}else {
 					$('#'+refTab).addClass('active')
@@ -1342,6 +1343,27 @@ var app = app || {};
 					}
 				});
 			}
+		},
+
+		/**
+		* Trigger Ellipsis plugin config
+		*/
+		configEllipsis: function () {
+			var config = {
+				'.ellipsis': {}
+			};
+
+			for (var selector in config){
+				 $(selector).each(function(index, el) {
+					var $el = $(el);
+
+					if( $el.data('dotdotdot') == undefined ){
+						$el.dotdotdot(config[selector]);
+					}else {
+						$el.trigger("update.dot");
+					}
+				});
+			}
 		}
 	};
 
@@ -1448,13 +1470,13 @@ var app = app || {};
 			opened: function() {
 				// Reposition dropdown using jquery.ui position
 				var $dropdown = $(this),
-					gutterTop = $dropdown.css('margin-top'),
+					targetEl = Foundation.libs.dropdown.S(this).data('target'),
+					gutterTop = $dropdown.hasClass('drop-top') ? parseFloat($dropdown.css('margin-top')) - $(targetEl).height() : parseFloat($dropdown.css('margin-top')),
 					gutterLeft = $dropdown.css('margin-left'),
 					offsetTop = $dropdown.offset().top,
 					offsetLeft = $dropdown.offset().left,
-					targetEl = Foundation.libs.dropdown.S(this).data('target'),
 					posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',
-					posAtVertical = $dropdown.hasClass('drop-right') ? 'top' : 'bottom';
+					posAtVertical = $dropdown.hasClass('drop-right') || $dropdown.hasClass('drop-top') ? 'top' : 'bottom';
 
 				// redefine dropdown arrow
 				if( !$dropdown.hasClass('drop-right') && !$dropdown.hasClass('drop-left') ){

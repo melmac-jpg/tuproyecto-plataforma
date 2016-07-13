@@ -294,6 +294,7 @@
 							    	@endif
 								</ul>
 
+								{{-- Show for mobiles device only --}}
 								<ul class="right-top-menu off-canvas-list inline-list-grid hide-for-medium-up scroll-general-v">
 									{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); /*--}}
 									@foreach ($parents as $parent)
@@ -388,6 +389,9 @@
 					@endif
 				@endforeach
 			@endif
+
+			{{-- @include('public.landing.institutions.mapacine') --}}
+
 		</div>
 
 		{{-- Footer --}}

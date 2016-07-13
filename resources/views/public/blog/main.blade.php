@@ -21,7 +21,6 @@
 	</script>
 	{{-- Section Blogs --}}
 	<script type="text/template" id="blog-list-tpl">
-		<hr class="no-margin" />
 
 		<div id="content-article-main">
 
@@ -35,16 +34,10 @@
 
 			<div class="row">
 				<div class="small-12 columns">
-					<hr />
-				</div>
-			</div>
-
-			<div class="row">
-				<div class="small-12 columns">
 					<div class="">
 						<div class="row">
 
-							<div class="small-8 columns">
+							<div class="tablet-8 columns">
 								<div id="content-articles-list" class="content-data-list content-articles-list">
 									@include('public.noresults')
 									<ul id='article-list' class="small-block-grid-1 medium-block-grid-2 browse-list-card browse-list-articles">
@@ -53,9 +46,9 @@
 								</div>
 							</div>
 
-							<div class="small-4 columns">
+							<div class="tablet-4 columns">
 								<aside class="data-aside data-aside-right">
-									<div id="content-mostviewed-list" class="content-data-list content-mostviewed-list inner-data-side sticky-aside scroll-aside">
+									<div id="content-mostviewed-list" class="content-data-list content-mostviewed-list sticky-aside scroll-aside">
 										<div class="title-section-block">
 											<h6 class="inner-title-section">Artículos más vistos</h6>
 										</div>
@@ -79,65 +72,63 @@
 
 	{{-- last article blog element --}}
 	<script type="text/template" id="last-article-blog-tpl">
-		<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" title="<%- nombre_contenido %>" class="image-last-article">
-			<img src="<%- imagen_contenido %>" alt="<%- nombre_contenido %>">
-		</a>
+		<div class="row col-equal-height valign-top">
 
-		<div class="mask-last-article">
-			<ul class="card-user-detail article-author-details">
-				<li>
-					<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>">
-						<img class="author-image" src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>">
-					</a>
-				</li>
-				<li>
-					<ul class="">
-						<li>
-							<strong class="text-lg dark-text"><%- nombre_usuario %></strong>
-						</li>
-						<li>
-							<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nickname_usuario %>"><em><%- window.Misc.strToNickname(nickname_usuario) %></em></a>
-						</li>
-					</ul>
-				</li>
-			</ul>
-		</div>
-
-		<div class="detail-last-article">
-			<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" ><h3 class="thin-header text-right"><%- nombre_contenido %></h3></a>
-
-			<div class="info-author-last-article text-right">
-				<em class="dark-text"><%- nombre_usuario %></em>
+			<div class="mobile-12 tablet-7 columns">
+				<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" title="<%- nombre_contenido %>" class="image-last-article">
+					<img src="<%- imagen_contenido %>" alt="<%- nombre_contenido %>">
+				</a>
 			</div>
 
-			<ul class="no-bullet text-right">
-				<li><em class="article-published light-text text-sm"><%- fecha_contenido %></em></li>
-			</ul>
+			<div class="mobile-12 tablet-5 columns">
+				<div class="detail-last-article">
+					<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" ><h3 class="dark-text"><%- nombre_contenido %></h3></a>
+
+					<p class="last-article-resumen thin-text ellipsis"><%- resumen_contenido %></p>
+
+					<div class="mask-last-article">
+						<ul class="article-author-details">
+							<li>
+								<span class="thin-text gray-base-text text-md">Por <a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nickname_usuario %>" class="inst-color-secondary bold-text"><%- nombre_usuario %></a></span>
+							</li>
+							<li>
+								<ul class="post-social-shared extend inline-list-grid">
+									<li class="vtop">
+										<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+									</li>
+									<li class="vbottom text-right"><em class="article-published light-text gray-light-text text-sm"><%- window.moment(fecha_contenido).format('L') %></em></li>
+								</ul>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
 		</div>
 	</script>
 
 	{{-- item Blog list --}}
 	<script type="text/template" id="article-item-list-tpl">
-		<div class="item-card-list">
+		<div class="item-wrap-list radius">
 			<div class="top-item-card">
 				<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" class="card-thumb">
 					<img src="<%= imagen_contenido %>" alt=""/>
 				</a>
 			</div>
 			<div class="content-item-card text-left">
-				<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>"><h5 class="title-item-card"><%- nombre_corto_contenido %></h5></a>
+				<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" class="is-hovered"><h5 class="title-item-card ellipsis is-hovered"><%- nombre_contenido %></h5></a>
 			</div>
 			<div class="bottom-item-card">
 				<ul class="no-bullet">
 					<li>
-						<a href="<%= window.Misc.urlFull( url_profile ) %>" ><em class="light-text"><%- nombre_usuario %></em></a>
+						<a href="<%= window.Misc.urlFull( url_profile ) %>" class="dark-text bold-text text-md" ><%- nombre_usuario %></a>
 					</li>
 				</ul>
 				<ul class="post-social-shared extend clearfix">
 					<li class="left">
 						<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 					</li>
-					<li class="right"><em class="light-text"><%- fecha_contenido %></em></li>
+					<li class="right"><em class="light-text gray-light-text text-sm"><%- window.moment(fecha_contenido).format('L') %></em></li>
 				</ul>
 			</div>
 		</div>
@@ -145,9 +136,9 @@
 
 	{{-- item Most Viewed Blog list --}}
 	<script type="text/template" id="most-viewed-article-item-list-tpl">
-		<div class="item-data-list">
-			<div class="row collapse">
-				<div class="small-4 columns">
+		<div class="item-wrap-list radius">
+			<div class="row col-equal-height valign-top collapse">
+				<div class="mobile-4 columns">
 					<div class="picture-item-data">
 						<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" class="data-thumbnail">
 							<img src="<%= imagen_contenido %>" alt=""/>
@@ -155,10 +146,13 @@
 					</div>
 				</div>
 
-				<div class="small-8 columns">
+				<div class="mobile-8 columns">
 					<div class="content-item-data">
-						<p class="block-text-small"><%- nombre_contenido %></p>
+						<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" class="data-thumbnail is-hovered">
+							<p class="block-text-xsmall bold-text gray-base-text ellipsis is-hovered"><%- nombre_contenido %></p>
+						</a>
 					</div>
+					<em class="article-published light-text gray-light-text text-sm"><%- window.moment(fecha_contenido).fromNow() %></em>
 				</div>
 			</div>
 		</div>

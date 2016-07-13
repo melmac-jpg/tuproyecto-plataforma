@@ -1,3 +1,4 @@
+@if(isset($partners) && count($partners) > 0)
 <section id="partners-land" class="partners-logos block-vpadding-both">
 	@if(isset($parameters['title_aliados']))
 		<div class="row">
@@ -26,3 +27,4 @@
 		</ul>
 	</div>
 </section>
+@endif

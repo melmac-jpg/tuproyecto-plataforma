@@ -730,6 +730,7 @@ ul.post-social-shared {
 
 	&.extend {
 		width: 100%;
+		@include base-list-grid;
 	}
 
 	> li{
@@ -744,9 +745,9 @@ ul.post-social-shared {
 			}
 		}
 
-		color: $purple-blue;
+		color: $gray-base;
 		font: {
-			weight: normal;
+			weight: 300;
 			size: rem-calc(13);
 		}
 
@@ -810,7 +811,9 @@ ul.social-box-icons {
 		}
 
 		.data-count-likes {
-			vertical-align: text-bottom;
+	    display: inline;
+			vertical-align: baseline;
+	    line-height: 1;
 		}
 
 		&.wrap-icon {
@@ -1121,7 +1124,6 @@ ul.format-countdown {
 			list-style: outside none none;
     	padding: 0px;
 
-
 			.content-close {
 				top: 50%;
 				margin-top: rem-calc(-11);
@@ -1142,7 +1144,7 @@ ul.format-countdown {
 					}
 
 					ul {
-						&, li {
+						li {
 							font: inherit;
 							color: inherit;
 							background: inherit;
@@ -1172,12 +1174,27 @@ ul.format-countdown {
 				background-color: $white;
 				padding: rem-calc(15);
 
+				.description-item-notify {
+					line-height: normal;
+					margin-bottom: rem-calc(3);
+
+					p {
+						margin-bottom: 0;
+					}
+				}
+
 				ul.card-info-notify {
 
 					> li {
 						&:not(:last-child) {
 							padding-right: rem-calc(10) !important;
 						}
+					}
+
+					.image-item-notify {
+						width: 100%;
+						height: auto;
+						min-width: rem-calc(50);
 					}
 				}
 

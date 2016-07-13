@@ -30,7 +30,7 @@ ioNotify.on('connect', function () {
 ioNotify.on("notification-channel:App\\Events\\Notification", function(message){
     // increase the power everytime we load test route
 
-    console.log( 'notificación enviada::', message );
+    // console.log( 'notificación enviada::', message );
 
     sendNotification(message);
 });
@@ -53,7 +53,6 @@ ioNotify.on("sendNotifications", function (nots, countNot, typeNot) {
 * @param data Object
 */
 function renderFriendshipNotify (data) {
-
 	console.log( 'renderFriendshipNotify::', data );
 
 	// Render notifications quantity

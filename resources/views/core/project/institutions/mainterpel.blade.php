@@ -16,7 +16,7 @@
 						<li>
 							<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
 							<label for="type-owner">
-								{{ transtp('myprojects') }} 
+								{{ transtp('myprojects') }}
 								<i class="right mdi mdi-clipboard-text mdi-18"></i>
 							</label>
 						</li>
@@ -83,7 +83,7 @@
 								</a>
 								<span class="text-xmd light-text">A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 							</li>
-							
+
 						</ul>
 					</li>
 				</ul>
@@ -107,7 +107,7 @@
 						<h5 class="dark-text bold-header is-hovered">
 							<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" class="dark-text is-hovered"><%- nombre_usuario %></a>
 						</h5>
-						<p class="description-project-item text-md gray-base-text"><%- window.Misc.maxLen(biografia_usuario, 450) %></p>
+						<p class="description-project-item text-md gray-base-text ellipsis"><%- window.Misc.maxLen(biografia_usuario, 450) %></p>
 						<div class="bottom-item-list">
 							<ul class="inline-list-grid align-center">
 								<li>
@@ -186,9 +186,9 @@
 																<span class="data-count-likes text-md"><%- contador_like %></span>
 															</a>
 														</li>
-													</ul>
-													<ul class="left social-box-icons project-top-info-item">
-														<li> <em class="text-md light-text"> &nbsp; Vota por tu proyecto favorito.</em> </li>						
+														<li>
+															<em class="text-md light-text">Vota por tu proyecto favorito.</em>
+														</li>
 													</ul>
 													<% if(owner){ %>
 														<ul class="no-bullet right">
@@ -199,7 +199,7 @@
 																</a>
 															</li>
 														</ul>
-													<% } %>		
+													<% } %>
 												</div>
 											</div>
 										</div>
@@ -252,7 +252,7 @@
 													'urlvideo' => 'https://www.youtube.com/watch?v=BlXP9CKRjgI',
 													'playerid' => 'playerwall',
 													'title' => 'Cómo subir un video en youtube'
-												)) 
+												))
 												<a href="#" class="small sky-blue radius btn-bold btn-shadow btn-lowerc" data-reveal-id="videoModal">
 													   <i class="mdi mdi-youtube-play"></i>
 														Cómo subir un video en youtube
@@ -260,7 +260,7 @@
 											</li>
 										</ul>
 									</div>
-								<% } %>	
+								<% } %>
 							</div>
 						</aside>
 					</div>

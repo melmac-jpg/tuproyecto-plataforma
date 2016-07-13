@@ -109,6 +109,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/globalize/dist/globalize/number.js',
 						 	'./app/libs/globalize/dist/globalize/plural.js',
 						 	'./app/libs/globalize/dist/globalize/currency.js',
+						 	'./app/libs/jQuery.dotdotdot/src/jquery.dotdotdot.js',
 						 	'./app/scripts/helpers/events-priority.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						],

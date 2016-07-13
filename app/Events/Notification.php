@@ -13,7 +13,7 @@ use App\Models\mongodb\Notificacion as MDBNotificacion;
 
 class Notification extends Event implements ShouldBroadcast
 {
-    use SerializesModels;
+	use SerializesModels;
 
     public $title;
     public $content;
@@ -37,38 +37,38 @@ class Notification extends Event implements ShouldBroadcast
         $this->type = MDBNotificacion::getType('general');
         $this->deliveredBy = Auth::user()->codigo_usuario;
 
-        // Set parameters required
-        $this->title = $data['title'];
-        $this->content = $data['content'];
+		// Set parameters required
+		$this->title = $data['title'];
+		$this->content = $data['content'];
 
-        // Set image if exist
-        if(isset($data['image'])) {
-            $this->content = $data['image'];
-        }
+		// Set image if exist
+		if(isset($data['image'])) {
+			$this->content = $data['image'];
+		}
 
-        // Set url if exist
-        if(isset($data['url'])) {
-            $this->url = $data['url'];
-        }
+		// Set url if exist
+		if(isset($data['url'])) {
+			$this->url = $data['url'];
+		}
 
-        // Set type if exist
-        if(isset($data['type'])) {
-            $this->type = $data['type'];
-        }
+		// Set type if exist
+		if(isset($data['type'])) {
+			$this->type = $data['type'];
+		}
 
-        // Set receivedBy if exist
-        if(isset($data['receivedBy'])) {
-            $this->receivedBy = $data['receivedBy'];
-        }
-    }
+		// Set receivedBy if exist
+		if(isset($data['receivedBy'])) {
+			$this->receivedBy = $data['receivedBy'];
+		}
+	}
 
-    /**
-     * Get the channels the event should be broadcast on.
-     *
-     * @return array
-     */
-    public function broadcastOn()
-    {
-        return ['notification-channel'];
-    }
+	/**
+	 * Get the channels the event should be broadcast on.
+	 *
+	 * @return array
+	 */
+	public function broadcastOn()
+	{
+		return ['notification-channel'];
+	}
 }

@@ -45,6 +45,8 @@ class Institucion extends Model {
 			return 'innpulsa';
 		}elseif (strpos(Request::getHost(), 'redcoo') !== false) {
 			return 'redcoo';
+		}elseif (strpos(Request::getHost(), 'mapacine') !== false) {
+			return 'mapacine';
 		}
 		return 'tuproyecto';
 	}
