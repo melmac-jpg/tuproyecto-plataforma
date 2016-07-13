@@ -58,10 +58,6 @@ app || (app = {});
                 $(window).scrollTop(0);
             }
 
-            if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
-                $(document).foundation('tab', 'reflow');
-            }
             //set wysiwyg
             this.wysiwygTrigger();
 
@@ -81,7 +77,14 @@ app || (app = {});
                 this.likeLinkView.$countLikes = this.$countLikes;
             }
 
-            // to fire plugins
+            // Trigger plugins
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+                $(document).foundation('tab', 'reflow');
+                $(document).foundation('dropdown', 'reflow');
+            }
+
+            // Run functions plugins
             if( typeof window.initComponent.configSticky == 'function' )
                 window.initComponent.configSticky();
 

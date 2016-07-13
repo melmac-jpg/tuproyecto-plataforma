@@ -4,4 +4,17 @@
 	.article-published {
 		display: inline-block;
 	}
+
+	ul.article-author-details {
+		list-style: outside none none;
+		margin: 0;
+		width: 100%;
+
+		> li {
+
+			&:first-of-type {
+				margin-bottom: rem-calc(8);
+			}
+		}
+	}
 }

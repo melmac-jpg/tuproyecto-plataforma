@@ -161,123 +161,113 @@
 	{{-- Section Detail Article --}}
 	<script type="text/template" id="article-detail-tpl">
 
-		<div class="article-detail-content">
+		<div id="article-detail-content" class="article-detail-content">
 			<div class="row">
 
 				<div class="small-8 columns">
-					<div class="article-header">
+					<div id="inner-article-detail">
 
-						<div class="row">
-							<div class="small-12 columns">
-								<figure class="article-main-image">
-									<img src="<%- imagen_contenido %>" alt="<%- nombre_contenido %>"  title="<%- nombre_contenido %>" />
-								</figure>
+						<div class="article-header">
+							<div class="row">
+								<div class="small-12 columns">
+									<figure class="article-main-image">
+										<img src="<%- imagen_contenido %>" alt="<%- nombre_contenido %>"  title="<%- nombre_contenido %>" />
+									</figure>
 
-								<div class="row collapse">
-									<div class="small-8 columns">
-										<div class="mask-article-header">
-											<h2 class="article-title bold-header"><%- nombre_contenido %></h2>
-
-											<em class="article-published light-text text-sm"><%- fecha_contenido %></em>
+									<div class="row">
+										<div class="small-8 columns">
+											<div class="mask-article-header">
+												<h3 class="article-title bold-header"><%- nombre_contenido %></h3>
+											</div>
+										</div>
+										<div class="small-4 columns">
+											<ul class="right article-icons-shared social-box-icons">
+												<li>
+													<ul id="drop-shared-social-article" class="friendship-dropdown items-wrap radius" data-dropdown-content aria-hidden="true">
+														<li class="text-center">
+															<label class="label single">Compartir en redes:</label>
+															<ul class="inline-list-grid align-top">
+																<li class="text-center">
+																	<div class="fb-share-button" data-href="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-layout="box_count"></div>
+																</li>
+																<li class="text-center">
+																	<script type="IN/Share" data-url="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-counter="top"><%= "<"+"/script>" %>
+																</li>
+																<li class="text-center">
+																	<a href="https://twitter.com/share" class="twitter-share-button" data-counturl="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-count="vertical"></a>
+																</li>
+															</ul>
+														</li>
+													</ul>
+													<a href="#" title="Compartir" data-dropdown="drop-shared-social-article" aria-controls="drop-shared-social-article" data-options="align:bottom;is_hover:true;hover_timeout:500">
+														<i class="mdi mdi-share-variant mdi-21"></i>
+													</a>
+												</li>
+												<li>
+													<ul id="drop-liked-article" class="post-social-shared article-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+														<li class="left">
+															<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+														</li>
+													</ul>
+													<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-article" aria-controls="drop-liked-article" data-options="align:top;is_hover:true;hover_timeout:500">
+														<i class="mdi mdi-thumb-up-outline mdi-21"></i>
+														<span class="data-count-likes text-xmd"><%- contador_like %></span>
+													</a>
+												</li>
+											</ul>
 										</div>
 									</div>
 								</div>
 							</div>
 						</div>
 
-					</div>
-
-					<div class="article-detail-info">
-
-						<div class="row valign-middle">
-							<div class="small-8 columns">
-								<ul class="card-user-detail article-author-details">
-									<li>
-										<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>">
-											<img class="author-image" src="<%- imagen_usuario %>" alt="<%- nickname_usuario %>">
-										</a>
-									</li>
-									<li>
-										<ul class="">
-											<li>
-												<strong class="text-lg dark-text"><%- nombre_usuario %></strong>
-											</li>
-											<li>
-												<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- 'nickname_usuario' %>"><em><%= window.Misc.strToNickname(nickname_usuario) %></em></a>
-											</li>
-										</ul>
-									</li>
-								</ul>
-							</div>
-							<div class="small-4 columns text-right">
-								@if (Auth::check())
-									<ul class="post-social-shared article-shared-list clearfix">
-										<li class="left">
-											<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+						<div class="article-detail-info">
+							<div class="row">
+								<div class="small-8 columns">
+									<ul class="article-author-details">
+										<li>
+											<span class="thin-text gray-base-text text-md">Por: <a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nickname_usuario %>" class="inst-color-secondary bold-text"><%- nombre_usuario %></a></span>
 										</li>
 									</ul>
-									<ul class="social-box-icons">
-										<li class="wrap-icon radius">
-											<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
-												<i class="icon icon-like"></i>
-												<span class="data-count-likes"><%- contador_like %></span>
-											</a>
-										</li>
-									</ul>
-								@endif
+								</div>
+								<div class="small-4 columns text-right">
+									<em class="article-published light-text gray-light-text text-sm"><%- window.moment(fecha_contenido).format('dddd, DD [de] MMMM [de] YYYY ') %></em>
+								</div>
 							</div>
 						</div>
 
-					</div>
-
-					<hr class="no-margin" />
-
-					<div class="article-content">
-						<div class="row">
-							<div class="small-12 tablet-1 show-for-tablet-up columns">
-								<ul class="no-bullet v-share-buttons sticky-social-btns">
-									<li class="text-center">
-										<div class="fb-share-button" data-href="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-layout="box_count"></div>
-									</li>
-									<li class="text-center">
-										<script type="IN/Share" data-url="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-counter="top"><%= "<"+"/script>" %>
-									</li>
-									<li class="text-center">
-										<a href="https://twitter.com/share" class="twitter-share-button" data-counturl="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-count="vertical"></a>
-									</li>
-								</ul>
-							</div>
-							<div class="small-12 tablet-10 columns end">
-								<%= texto_contenido %>
-							</div>
-						</div>
-					</div>
-
-					<hr class="no-margin" />
-
-					{{-- Comment Section --}}
-					<div class="article-comments">
-
-						<div class="row">
-							<div class="small-10 small-offset-1 columns">
-								@if (Auth::check())
-									<div id="comment-article-form">
-										{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-article') ) !!}
-											<div class="textarea-post wysiwyg-article-comment clearfix">
-												<textarea placeholder="Deja tu comentario" required="required" name="texto_comentario" cols="50" rows="3" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
-												<small class="error">El campo esta vacío o tiene muy pocos caracteres</small>
-												<button class="right button tiny purple-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-											</div>
-											<input type="hidden" name="codigo_contenido" value="<%= codigo_contenido %>" />
-										{!! Form::close() !!}
-									</div>
-								@endif
-								<section id="container-article-comments" class="wrapper-comments-list">
-									{{-- Render commnets template --}}
-								</section>
+						<div class="article-content">
+							<div class="row">
+								<div class="small-12 columns">
+									<div class="text-article-content"><%= texto_contenido %></div>
+								</div>
 							</div>
 						</div>
 
+						{{-- Comment Section --}}
+						<div class="article-comments">
+
+							<div class="row">
+								<div class="small-10 small-offset-1 columns">
+									@if (Auth::check())
+										<div id="comment-article-form">
+											{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-article') ) !!}
+												<div class="textarea-post wysiwyg-article-comment clearfix">
+													<textarea placeholder="Deja tu comentario" required="required" name="texto_comentario" cols="50" rows="3" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
+													<small class="error">El campo esta vacío o tiene muy pocos caracteres</small>
+													<button class="right button tiny purple-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+												</div>
+												<input type="hidden" name="codigo_contenido" value="<%= codigo_contenido %>" />
+											{!! Form::close() !!}
+										</div>
+									@endif
+									<section id="container-article-comments" class="wrapper-comments-list">
+										{{-- Render commnets template --}}
+									</section>
+								</div>
+							</div>
+
+						</div>
 					</div>
 				</div>
 

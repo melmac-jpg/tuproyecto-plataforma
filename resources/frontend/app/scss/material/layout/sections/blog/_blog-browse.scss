@@ -32,19 +32,6 @@
 				left: 0px;
 				bottom: 0px;
 				padding: rem-calc(0 25 25 10);
-
-				ul.article-author-details {
-					list-style: outside none none;
-					margin: 0;
-					width: 100%;
-
-					> li {
-
-						&:first-of-type {
-							margin-bottom: rem-calc(8);
-						}
-					}
-				}
 			}
 
 			.detail-last-article {

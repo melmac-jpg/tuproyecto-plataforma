@@ -4,34 +4,43 @@
 
 	.article-detail-content {
 
+		#inner-article-detail {
+			@include box-shadow($box-shadow-item);
+			@include border-radius($global-radius);
+		}
+
 		.article-header {
 			position: relative;
+			background-color: $white;
 
 			.mask-article-header {
-				position: absolute;
 				width: 100%;
-				left: 0px;
-				bottom: 0px;
-				z-index: 1;
-				padding: rem-calc(10 20 15);
-				margin: rem-calc(20);
-				background-color: $white;
-				@include opacity(.9);
+				padding: rem-calc(20 0 20 30);
 			}
 		}
-		
+
 		.article-main-image {
 			position: relative;
 			width: 100%;
-			height: rem-calc(480);
+			height: auto;
+			min-height: rem-calc(150);
 			margin: 0px;
 			overflow: hidden;
-			@include box-shadow(0px 1px 3px $base);
 
 			img {
 				width: 100%;
 				height: auto;
-				min-height: 100%;
+				@include side-radius(top);
+			}
+		}
+
+		ul.article-icons-shared {
+			margin: rem-calc(20 30 20 0);
+
+			> li {
+				&:not(:first-child) {
+					margin-left: rem-calc(12);
+				}
 			}
 		}
 
@@ -42,17 +51,12 @@
 		}
 
 		.article-detail-info {
-			padding: rem-calc(15 0);
-
-			.article-published {
-				position: absolute;
-				right: 0px;
-				bottom: rem-calc(5);
-			}
+			padding: rem-calc(20 30);
+			background-color: $white;
 		}
 
 		.article-content {
-			padding: rem-calc(20 0);
+			padding: rem-calc(20 30);
 			background-color: $white;
 		}
 
