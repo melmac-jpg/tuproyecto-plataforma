@@ -418,6 +418,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/blog/mostviewedarticlelist.js',
 							'./app/scripts/views/blog/mostviewedarticleitem.js',
 							'./app/scripts/views/blog/articlebase.js',
+							'./app/scripts/views/blog/mostviewedinternalarticle.js',
 							'./app/scripts/views/marketplace/marketplacebase.js',
 							'./app/scripts/views/marketplace/marketplacebrowse.js',
 							'./app/scripts/views/marketplace/marketplacedetail.js',

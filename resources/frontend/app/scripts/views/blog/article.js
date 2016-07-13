@@ -24,6 +24,7 @@ app || (app = {});
         initialize : function() {
             //Init Attribute
             this.commentsList = new app.BlogArticleCommentList();
+            this.mostViewedArticlesList = new app.MostViewedArticlesList();
             this.likeList = new window.app.LikeList();
             this.$modalBase = $('#modal-base-material');
             // Events Listener
@@ -49,13 +50,14 @@ app || (app = {});
             //Initialize Reference to elements
             this.$likeLink = this.$('.data-post-share.TPlikelink');
             this.$countLikes = this.$('.data-count-likes');
+            this.$wrapperMostviewed = this.$('#content-mostviewed-list');
 
              // overwrite attribute id of the model
             if( this.model.changed.codigo_contenido ){
                 this.model.idAttribute = 'codigo_contenido';
                 this.model.set({'codigo_contenido':this.model.get('codigo_contenido')}, {'silent':true});
 
-                $(window).scrollTop(0);
+               $(window).scrollTop(0);
             }
 
             //set wysiwyg
@@ -90,6 +92,18 @@ app || (app = {});
 
             // reload social share buttons
             window.Misc.renderSocialBtns();
+
+            // intance of most view
+            this.mostViewedArticleListView = new app.MostViewedArticleListView( {
+                el: this.$wrapperMostviewed,
+                collection: this.mostViewedArticlesList,
+                parameters: {
+                    'mostView': 'MostViewInternalArticleView',
+                    'category': this.model.get('url_tipo_contenido')
+                }
+            } );
+            this.mostViewedArticleListView.render();
+            this.mostViewedArticleListView.trigger('getdata');
 
             return this;
         },

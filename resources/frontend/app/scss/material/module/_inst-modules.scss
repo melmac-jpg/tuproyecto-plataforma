@@ -4,11 +4,19 @@
 //
 
 // Table of Contents
+// a. utilities
 // 01. icons
 // 02. buttons
 // 03. tabs
 // 04. panels
 // 05. list items
+
+// a. utilities
+hr {
+	&.sky-blue {
+		border-color: #{$secondary-bg-color};
+	}
+}
 
 // 01. icons
 // ---------

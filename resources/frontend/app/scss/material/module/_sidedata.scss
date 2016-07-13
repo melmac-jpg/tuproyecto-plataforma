@@ -7,6 +7,10 @@
 		top: rem-calc(12);
 	}
 
+	&.no-spacing-top {
+		padding-top: 0;
+	}
+
 	.title-section, .title-section-block {
 		padding: {
 			bottom: rem-calc(10);

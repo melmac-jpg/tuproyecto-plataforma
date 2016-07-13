@@ -62,41 +62,5 @@
 		.content-articles-list {
 			min-height: rem-calc(680);
 		}
-
-		.content-mostviewed-list {
-			height: auto;
-			max-height: 85%;
-			padding: {
-				right: rem-calc(5);
-			}
-
-			ul.browse-list-most-viewed-articles {
-
-				> li {
-					border: none;
-
-					&:first-of-type {
-						padding-top: 0;
-					}
-
-					.item-data-list, .item-wrap-list {
-						// @include box-shadow($box-shadow-item);
-
-						.content-item-data {
-							> p {
-								overflow: hidden;
-								height: rem-calc(54);
-							}
-						}
-					}
-
-					.article-published {
-						position: absolute;
-						left: rem-calc(15);
-						bottom: rem-calc(10);
-					}
-				}
-			}
-		}
 	}
 }

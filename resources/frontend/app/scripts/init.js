@@ -1471,8 +1471,8 @@ var app = app || {};
 				// Reposition dropdown using jquery.ui position
 				var $dropdown = $(this),
 					targetEl = Foundation.libs.dropdown.S(this).data('target'),
-					gutterTop = $dropdown.hasClass('drop-top') ? parseFloat($dropdown.css('margin-top')) - $(targetEl).height() : parseFloat($dropdown.css('margin-top')),
-					gutterLeft = $dropdown.css('margin-left'),
+					gutterTop = $dropdown.hasClass('drop-top') ? parseFloat($dropdown.css('margin-top')) - $dropdown.outerHeight() : parseFloat($dropdown.css('margin-top')),
+					gutterLeft = $dropdown.hasClass('drop-left') ? parseFloat($dropdown.css('margin-left')) - $dropdown.outerWidth() : parseFloat($dropdown.css('margin-left')),
 					offsetTop = $dropdown.offset().top,
 					offsetLeft = $dropdown.offset().left,
 					posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',

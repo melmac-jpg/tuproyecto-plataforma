@@ -50,7 +50,7 @@
 								<aside class="data-aside data-aside-right">
 									<div id="content-mostviewed-list" class="content-data-list content-mostviewed-list sticky-aside scroll-aside">
 										<div class="title-section-block">
-											<h6 class="inner-title-section">Artículos más vistos</h6>
+											<h6 class="inner-title-section">Artículos recomendados</h6>
 										</div>
 										<div class="content">
 											@include('public.noresults')
@@ -175,17 +175,17 @@
 									</figure>
 
 									<div class="row">
-										<div class="small-8 columns">
+										<div class="small-10 columns">
 											<div class="mask-article-header">
 												<h3 class="article-title bold-header"><%- nombre_contenido %></h3>
 											</div>
 										</div>
-										<div class="small-4 columns">
+										<div class="small-2 columns">
 											<ul class="right article-icons-shared social-box-icons">
 												<li>
-													<ul id="drop-shared-social-article" class="friendship-dropdown items-wrap radius" data-dropdown-content aria-hidden="true">
+													<ul id="drop-shared-social-article" class="friendship-dropdown no-arrow items-wrap radius" data-dropdown-content aria-hidden="true">
 														<li class="text-center">
-															<label class="label single">Compartir en redes:</label>
+															<label class="label single gray-base-text">Compartir en redes:</label>
 															<ul class="inline-list-grid align-top">
 																<li class="text-center">
 																	<div class="fb-share-button" data-href="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-layout="box_count"></div>
@@ -234,6 +234,13 @@
 									<em class="article-published light-text gray-light-text text-sm"><%- window.moment(fecha_contenido).format('dddd, DD [de] MMMM [de] YYYY ') %></em>
 								</div>
 							</div>
+
+						</div>
+
+						<div class="row collapse">
+							<div class="small-1 columns">
+								<hr class="no-margin sky-blue pull-border-side" width="30px">
+							</div>
 						</div>
 
 						<div class="article-content">
@@ -244,11 +251,17 @@
 							</div>
 						</div>
 
+						<div class="row collapse">
+							<div class="small-1 columns">
+								<hr class="no-margin gray-base pull-border-side" width="60px">
+							</div>
+						</div>
+
 						{{-- Comment Section --}}
 						<div class="article-comments">
 
 							<div class="row">
-								<div class="small-10 small-offset-1 columns">
+								<div class="small-12 columns">
 									@if (Auth::check())
 										<div id="comment-article-form">
 											{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-article') ) !!}
@@ -272,10 +285,10 @@
 				</div>
 
 				<div class="small-4 columns">
-					<aside class="data-aside data-aside-right">
+					<aside class="data-aside no-spacing-top data-aside-right">
 						<div id="content-mostviewed-list" class="content-data-list content-mostviewed-list sticky-aside scroll-aside">
 							<div class="title-section-block">
-								<h6 class="inner-title-section">Artículos más vistos</h6>
+								<h6 class="inner-title-section">Artículos recomendados</h6>
 							</div>
 							<div class="content">
 								@include('public.noresults')
@@ -356,6 +369,30 @@
 		</div>
 		@endif
 
+	</script>
+
+	{{-- item Most Viewed Internal Blog list --}}
+	<script type="text/template" id="most-viewed-article-internal-item-list-tpl">
+		<div class="item-wrap-list radius">
+			<div class="row col-equal-height valign-top collapse">
+				<div class="mobile-4 columns">
+					<div class="picture-item-data">
+						<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" class="data-thumbnail">
+							<img src="<%= imagen_contenido %>" alt=""/>
+						</a>
+					</div>
+				</div>
+
+				<div class="mobile-8 columns">
+					<div class="content-item-data">
+						<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" class="data-thumbnail is-hovered">
+							<p class="block-text-xsmall bold-text gray-base-text ellipsis is-hovered"><%- nombre_contenido %></p>
+						</a>
+					</div>
+					<em class="article-published light-text gray-light-text text-sm"><%- window.moment(fecha_contenido).fromNow() %></em>
+				</div>
+			</div>
+		</div>
 	</script>
 
 @stop

@@ -51,10 +51,16 @@ app || (app = {});
             this.blogArticleListView.trigger('getdata');
 
             // Intance and get Data of Most Viewed Article list view
-            this.mostViewedArticleListView = new app.MostViewedArticleListView( {collection: this.mostViewedArticlesList} );
+            this.mostViewedArticleListView = new app.MostViewedArticleListView({
+                collection: this.mostViewedArticlesList,
+                parameters: {
+                    'mostView': 'MostViewedArticleItemView',
+                    'category': this.dataArticle.category
+                }
+            } );
             _.extend( this.blogArticleListView.dataFilter, this.dataArticle );
             this.mostViewedArticleListView.render();
-            this.mostViewedArticleListView.trigger('getdata');
+            this.mostViewedArticleListView.trigger('getdata'); 
 
         },
 
