@@ -773,7 +773,8 @@ ul.social-box-icons {
 		}
 
 		a {
-			color: $purple-blue;
+			display: inline-block;
+			color: $gray-base;
 			font: {
 				size: rem-calc(12);
 			}
@@ -936,7 +937,7 @@ a.content-close {
 	right: 13px;
 	line-height: 1;
 	font:{
-		weight: $font-weight-bold;
+		weight: 300;
 		size: rem-calc(22);
 	}
 	cursor: pointer;

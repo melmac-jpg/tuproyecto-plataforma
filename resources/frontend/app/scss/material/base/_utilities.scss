@@ -17,6 +17,41 @@ hr {
 	&.no-margin {
 		margin: 0;
 	}
+
+	// customize color for icons
+	&.success{
+    border-color: $success-color;
+  }
+  &.alert{
+    border-color: $alert-color;
+  }
+  &.warning{
+    border-color: $warning-color;
+  }
+  &.info{
+    border-color: $info-color;
+  }
+  &.secondary {
+    border-color: scale-color($secondary-color, $lightness: -20%);
+  }
+	&.light-purple-blue {
+		border-color: $light-purple-blue;
+	}
+	&.purple-blue {
+		border-color: $purple-blue;
+	}
+  &.sky-blue {
+    border-color: $sky-blue;
+  }
+  &.gray-base {
+    border-color: $gray-base;
+  }
+  &.gray-light {
+    border-color: $gray-light;
+  }
+  &.gray-dark {
+    border-color: $gray-dark;
+  }
 }
 
 .vertical-separator {

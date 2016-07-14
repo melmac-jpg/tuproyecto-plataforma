@@ -564,7 +564,7 @@ span {
 .label {
 	&.single {
 		@include label($bg: transparent);
-		color: scale_color($body-font-color, $lightness: 40%);
+		color: $gray-light;
 		padding: {
 			left: 0px;
 		}

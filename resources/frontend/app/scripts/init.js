@@ -25,8 +25,8 @@ var app = app || {};
 		* Constructor or Initialize Method
 		*/
 		initialize: function () {
-			this.formatCurrency();
 			this.initApp();
+			this.formatCurrency();
 			this.disabledButton();
 			this.controlToolNav();
 			this.initConfigForm();
@@ -54,6 +54,7 @@ var app = app || {};
 			this.initLightBox();
 			this.select2Trigger();
 			this.configEllipsis();
+			this.openSocialWindow();
 
 			$(window).stellar();
 
@@ -71,6 +72,9 @@ var app = app || {};
 							return monthsShortDot[m.month()];
 						}
 					},
+					weekdays : 'Domingo_Lunes_Martes_Miércoles_Jueves_Viernes_Sábado'.split('_'),
+			        weekdaysShort : 'Dom._Lun._Mar._Mié._Jue._Vie._Sáb.'.split('_'),
+			        weekdaysMin : 'Do_Lu_Ma_Mi_Ju_Vi_Sá'.split('_')
 				});
 			}
 		},
@@ -1364,6 +1368,29 @@ var app = app || {};
 					}
 				});
 			}
+		},
+
+		/**
+		* Delegate event for open social window
+		*/
+		openSocialWindow: function () {
+
+			$(document).on('click', '.tp_facebook_share, .tp_twitter_share, .tp_linkedin_share', function(a) {
+				if (a.preventDefault(), "mobile" == jQuery(this).data("facebook")) FB.ui({
+					method: "share",
+					mobile_iframe: !0,
+					href: jQuery(this).data("href")
+				}, function(a) {});
+				else if ("email" == jQuery(this).data("site") || "print" == jQuery(this).data("site") || "pinterest" == jQuery(this).data("site")) window.location.href = jQuery(this).attr("href");
+				else {
+					var b = 575,
+					  c = 520,
+					  d = (jQuery(window).width() - b) / 2,
+					  e = (jQuery(window).height() - c) / 2,
+					  f = "status=1,width=" + b + ",height=" + c + ",top=" + e + ",left=" + d;
+					window.open(jQuery(this).attr("href"), "share", f)
+				}
+			});
 		}
 	};
 
@@ -1471,8 +1498,8 @@ var app = app || {};
 				// Reposition dropdown using jquery.ui position
 				var $dropdown = $(this),
 					targetEl = Foundation.libs.dropdown.S(this).data('target'),
-					gutterTop = $dropdown.hasClass('drop-top') ? parseFloat($dropdown.css('margin-top')) - $(targetEl).height() : parseFloat($dropdown.css('margin-top')),
-					gutterLeft = $dropdown.css('margin-left'),
+					gutterTop = $dropdown.hasClass('drop-top') ? parseFloat($dropdown.css('margin-top')) - $dropdown.outerHeight() : parseFloat($dropdown.css('margin-top')),
+					gutterLeft = $dropdown.hasClass('drop-left') ? parseFloat($dropdown.css('margin-left')) - $dropdown.outerWidth() : parseFloat($dropdown.css('margin-left')),
 					offsetTop = $dropdown.offset().top,
 					offsetLeft = $dropdown.offset().left,
 					posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',

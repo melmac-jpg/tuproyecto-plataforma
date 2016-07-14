@@ -163,10 +163,10 @@
 																	<% if(complete_survey) {%>
 																		Eres participante en esta convocatoria
 																	<% }else{%>
-																		<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta}))%>" target="_blank">	
+																		<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta}))%>" target="_blank">
 																			Continuar registro
-																		</a>	
-																	<% }%>	
+																		</a>
+																	<% }%>
 																</span>
 															</li>
 														</ul>
@@ -177,7 +177,7 @@
 											{{-- Button apply --}}
 											<% if( (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && opened && !registered) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.user && !registered && opened && type_user == window._tp.typeUser.person) ) { %>
 												<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !registered && !registered_entity  )) ? 'tablet-6': 'tablet-4' %> columns">
-													<a href="#" id="link-join-call" class="button sky-blue medium expand radius btn-shadow">{{ transtp('programs.apply') }}</a>
+													<a href="#" id="link-join-call" class="button sky-blue xmedium expand radius btn-shadow">{{ transtp('programs.apply') }}</a>
 												</div>
 											<% }else if(!registered) { %>
 												<div class="tablet-6 columns">
@@ -607,7 +607,7 @@
 		{{-- form apply to user --}}
 		{{--*/ /*--}}
 			<script type="text/template" id="call-apply-user-tpl">
-					
+
 			<div class="program-participation">
 				<div class="row">
 					<div class="small-12 columns">
@@ -637,7 +637,7 @@
 								                            </li>
 								                        <% }); %>
 													</ul>
-												</div>	
+												</div>
 											</div>
 
 											<div class="row">
@@ -666,9 +666,9 @@
 												</div>
 											</div>
 											</br></br>
-										@endif	
+										@endif
 									<% } %>
-											
+
 										<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
 										<label for="aceptacion_terminos" class="label-terms dark-text text-md">
 											Acepto los <span class="sky-blue-text bold-text">términos y políticas para esta convocatoria</span>
@@ -688,8 +688,8 @@
 					</div>
 				{!! Form::close() !!}
 
-			</div>	
+			</div>
 		</script>
 	@endif
-	
+
 @stop

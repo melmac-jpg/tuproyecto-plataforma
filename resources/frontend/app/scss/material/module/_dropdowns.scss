@@ -3,6 +3,11 @@
 // Styles for dropdowns
 // ------------------
 
+//
+// Variables
+//
+$drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
+
 // Styles for dropdown base
 // ------------------------
 .md-dropdown {
@@ -24,7 +29,7 @@
   }
   width: auto !important;
 
-  @include box-shadow(0px 1px 15px $tuatara);
+  @include box-shadow($drop-box-shadow);
 
   &.radius {
   	@include radius($f-dropdown-radius);
@@ -121,7 +126,7 @@
   	bottom: $f-dropdown-content-padding / 2 !important;
   };
 	background-color: $white;
-	@include box-shadow(1px 1px 10px rgba($black, .4));
+	@include box-shadow(1px 1px 15px rgba($black, .4));
 
 	> li:not(.has-form) {
 		@include dropdown-style;
@@ -380,6 +385,7 @@
   &.drop-top {
     @include dropdown-container(list, top);
   }
+
   width: auto !important;
   // right: auto !important;
   padding: {
@@ -387,7 +393,7 @@
   	bottom: $f-dropdown-content-padding / 2;
   };
 
-  @include box-shadow(0px 0px 14px $iron);
+  @include box-shadow($drop-box-shadow);
 
   &.radius {
   	@include radius($f-dropdown-radius);
@@ -397,16 +403,16 @@
   	@include radius($global-rounded);
   }
 
-	li {
+	> li {
 		@include dropdown-style;
 
 		&:hover, &.active {
-			a {
+			> a {
 				@extend %color-sky-blue;
 			}
 		}
 
-		a {
+		> a {
 			color: $jumbo;
 			padding: rem-calc(10 20);
 
@@ -427,7 +433,7 @@
 	&.items-checked {
 		> li {
 			&.active {
-				a {
+				> a {
 					position: relative;
 
 					&:before {

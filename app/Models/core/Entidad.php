@@ -122,6 +122,30 @@ class Entidad extends BaseModel {
 
    	}
 
+   	public static function getLastEntitys()
+   	{
+		$query = Entidad::query();
+		$query->select('imagen_usuario', 'nombre_usuario', 'nickname_usuario', 'video_entidad');
+
+		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->join('core.usuario_institucion', function($join) {
+       		$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+
+		$query->whereNotIn('usuario.imagen_usuario', [
+			'https://lh5.googleusercontent.com/-NzhKr_iafRU/VG5tNVnWJbI/AAAAAAAAKPk/I4uuQCQPJT4/w770-h343-no/proyecto_desarrollo.png',
+			'https://lh5.googleusercontent.com/-smTUYpMTfv4/UjH44X0eqvI/AAAAAAAABLs/tC3E7y7UbZ0/s444/noimagen.jpg',
+			'http://tuproyecto.com/img/no-project.png',
+			'http://static.tuproyecto.com/images/svg/no-image.svg'
+		]);
+    	$query->whereNotNull('usuario.imagen_usuario');
+    	$query->whereNotNull('entidad.video_entidad');
+
+		return $query->take(10)->get();
+   	}
+
     public static function getEntitys()
    	{
    		$entitys = [];
