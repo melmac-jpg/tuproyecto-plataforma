@@ -144,45 +144,6 @@ ul.list-circles-entrepreneurship {
 	}
 }
 
-// ===============
-// Global styles
-// ===============
-// Styles for social shared
-// ------------------------
-ul.post-social-shared {
-	> li{
-		span {
-			a {
-				color: #{$secondary-color};
-			}
-		}
-	}
-}
-// Styles for social icon
-// ----------------------
-ul.social-box-icons {
-	> li {
-		a {
-			&:hover, &.ilike {
-				color: #{$secondary-color};
-
-				span {
-					color: #{$secondary-color};
-				}
-			}
-		}
-
-		span {
-			a {
-				color: #{$secondary-color};
-				&:hover {
-					text-decoration: underline;
-				}
-			}
-		}
-	}
-}
-
 .chosen-container{
 	ul.chosen-results{
 		li{

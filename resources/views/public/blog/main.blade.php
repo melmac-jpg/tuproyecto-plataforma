@@ -164,7 +164,7 @@
 		<div id="article-detail-content" class="article-detail-content">
 			<div class="row">
 
-				<div class="small-8 columns">
+				<div class="tablet-8 columns">
 					<div id="inner-article-detail">
 
 						<div class="article-header">
@@ -175,12 +175,12 @@
 									</figure>
 
 									<div class="row">
-										<div class="small-10 columns">
+										<div class="tablet-10 columns">
 											<div class="mask-article-header">
 												<h3 class="article-title bold-header"><%- nombre_contenido %></h3>
 											</div>
 										</div>
-										<div class="small-2 columns">
+										<div class="tablet-2 columns">
 											<ul class="right article-icons-shared social-box-icons">
 												<li>
 													<ul id="drop-shared-social-article" class="friendship-dropdown no-arrow items-wrap radius" data-dropdown-content aria-hidden="true">
@@ -188,13 +188,22 @@
 															<label class="label single gray-base-text">Compartir en redes:</label>
 															<ul class="inline-list-grid align-top">
 																<li class="text-center">
-																	<div class="fb-share-button" data-href="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-layout="box_count"></div>
+																	<a href="http://www.facebook.com/share.php?u=<%- window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>&title=<%- nombre_contenido %>" title="Compartir en facebook" class="tp_facebook_share">
+																		<i class="mdi mdi-facebook mdi-21 facebook"></i>
+																	</a>
+																	{{-- <div class="fb-share-button" data-href="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-layout="box_count"></div> --}}
 																</li>
 																<li class="text-center">
-																	<script type="IN/Share" data-url="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-counter="top"><%= "<"+"/script>" %>
+																	<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>&title=<%- nombre_contenido %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
+																		<i class="mdi mdi-linkedin mdi-21 linkedin"></i>
+																	</a>
+																	{{-- <script type="IN/Share" data-url="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-counter="top"><%= "<"+"/script>" %> --}}
 																</li>
 																<li class="text-center">
-																	<a href="https://twitter.com/share" class="twitter-share-button" data-counturl="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-count="vertical"></a>
+																	<a href="http://twitter.com/intent/tweet?status=<%- nombre_contenido %>+<%- window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" title="Compartir en twitter" class="">
+																		<i class="mdi mdi-twitter mdi-21 twitter"></i>
+																	</a>
+																	{{-- <a href="https://twitter.com/share" class="twitter-share-button" data-counturl="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-count="vertical"></a> --}}
 																</li>
 															</ul>
 														</li>
@@ -253,38 +262,38 @@
 
 						<div class="row collapse">
 							<div class="small-1 columns">
-								<hr class="no-margin gray-base pull-border-side" width="60px">
+								<hr class="no-margin gray-base pull-border-side" width="80px">
 							</div>
 						</div>
 
 						{{-- Comment Section --}}
 						<div class="article-comments">
-
 							<div class="row">
 								<div class="small-12 columns">
 									@if (Auth::check())
-										<div id="comment-article-form">
-											{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-comment-article') ) !!}
-												<div class="textarea-post wysiwyg-article-comment clearfix">
-													<textarea placeholder="Deja tu comentario" required="required" name="texto_comentario" cols="50" rows="3" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
-													<small class="error">El campo esta vacío o tiene muy pocos caracteres</small>
-													<button class="right button tiny purple-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-												</div>
-												<input type="hidden" name="codigo_contenido" value="<%= codigo_contenido %>" />
-											{!! Form::close() !!}
-										</div>
+									<div class="content active" id="wrapper-posts-discussion">
+										{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-article') ) !!}
+											<div class="textarea-post-discussion clearfix">
+												<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
+												<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+												<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+											</div>
+											<input type="hidden" name="codigo_contenido" value="<%= codigo_contenido %>" />
+										{!! Form::close() !!}
+										@include('public.noresults', ['message' => 'No hay discusiones'])
+										<section id="discussion-posts-wrap" class="">
+											{{-- Render Tasks template --}}
+										</section>
+									</div>
 									@endif
-									<section id="container-article-comments" class="wrapper-comments-list">
-										{{-- Render commnets template --}}
-									</section>
 								</div>
 							</div>
-
 						</div>
 					</div>
+
 				</div>
 
-				<div class="small-4 columns">
+				<div class="tablet-4 columns">
 					<aside class="data-aside no-spacing-top data-aside-right">
 						<div id="content-mostviewed-list" class="content-data-list content-mostviewed-list sticky-aside scroll-aside">
 							<div class="title-section-block">

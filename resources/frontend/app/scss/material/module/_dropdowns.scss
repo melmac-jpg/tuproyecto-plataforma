@@ -403,16 +403,16 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
   	@include radius($global-rounded);
   }
 
-	li {
+	> li {
 		@include dropdown-style;
 
 		&:hover, &.active {
-			a {
+			> a {
 				@extend %color-sky-blue;
 			}
 		}
 
-		a {
+		> a {
 			color: $jumbo;
 			padding: rem-calc(10 20);
 
@@ -433,7 +433,7 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
 	&.items-checked {
 		> li {
 			&.active {
-				a {
+				> a {
 					position: relative;
 
 					&:before {
