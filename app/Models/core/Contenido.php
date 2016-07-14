@@ -229,32 +229,6 @@ class Contenido extends Model {
 		}
    	}
 
-   	/**
-	* Article Comments.
-	*/
-
-   	public function getComments()
-   	{
-   		$comments = $this->comentarios()
-   			->select('comentario_contenido.codigo_contenido','comentario_contenido.codigo_comentario','comentario.texto_comentario','comentario.fecha_comentario','comentario.hora_comentario','comentario.contador_like','usuario.imagen_usuario','usuario.nickname_usuario','comentario.codigo_usuario',
-				DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario")
-			)
-   			->join('core.comentario', 'comentario_contenido.codigo_comentario', '=', 'comentario.codigo_comentario')
-			->join('seguridad.usuario', 'comentario.codigo_usuario', '=', 'usuario.codigo_usuario')
-			->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario')
-   			->where('comentario_contenido.codigo_estado', Estado::getState('active'))
-   			->orderBy('comentario.fecha_comentario','asc')
-   			->orderBy('comentario.hora_comentario','asc')
-   			->get();
-		$data = array();
-		if(count($comments) > 0) {
-			foreach ($comments as $comment) {
-				$data[] = ComentarioContenido::buildComment($comment);
-			}
-		}
-		return $data;
-   	}
-
 	/**
 	 * Build Article.
 	 */
@@ -303,10 +277,5 @@ class Contenido extends Model {
     public function categoria()
     {
         return $this->hasOne('App\TipoContenido','codigo_tipo_contenido','codigo_tipo_contenido');
-    }
-
-    public function comentarios()
-    {
-        return $this->hasMany('App\ComentarioContenido','codigo_contenido','codigo_contenido');
     }
 }
