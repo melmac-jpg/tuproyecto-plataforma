@@ -390,7 +390,7 @@
 				@endforeach
 			@endif
 
-			@include('public.landing.institutions.cecar')
+			{{-- @include('public.landing.institutions.cecar') --}}
 
 		</div>
 
