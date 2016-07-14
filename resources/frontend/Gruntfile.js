@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -148,7 +148,7 @@ module.exports = function(grunt) {
 							'./app/scripts/models/courseattachment.js',
 							'./app/scripts/models/registrationcourse.js',
 							'./app/scripts/models/blogarticle.js',
-							'./app/scripts/models/blogarticlecomment.js',
+							'./app/scripts/models/discussionblog.js',
 							'./app/scripts/models/mentoringevaluation.js',
 							'./app/scripts/models/projectteam.js',
 							'./app/scripts/models/mentoringtask.js',
@@ -197,7 +197,7 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/courseattachments.js',
 							'./app/scripts/collections/blogarticles.js',
 							'./app/scripts/collections/coursethemeattachments.js',
-							'./app/scripts/collections/blogarticlecomments.js',
+							'./app/scripts/collections/discussionblogs.js',
 							'./app/scripts/collections/events.js',
 							'./app/scripts/collections/projectteams.js',
 							'./app/scripts/collections/mostviewedarticles.js',
@@ -413,11 +413,14 @@ module.exports = function(grunt) {
 							'./app/scripts/views/blog/articleitem.js',
 							'./app/scripts/views/blog/articlelist.js',
 							'./app/scripts/views/blog/article.js',
-							'./app/scripts/views/blog/articlecomment.js',
-							'./app/scripts/views/blog/articlecommentlist.js',
 							'./app/scripts/views/blog/mostviewedarticlelist.js',
 							'./app/scripts/views/blog/mostviewedarticleitem.js',
 							'./app/scripts/views/blog/articlebase.js',
+							'./app/scripts/views/blog/mostviewedinternalarticle.js',
+							'./app/scripts/views/blog/articlediscussioncommentitem.js',
+							'./app/scripts/views/blog/articlediscussioncommentlist.js',
+							'./app/scripts/views/blog/articlediscussionitem.js',
+							'./app/scripts/views/blog/articlediscussionlist.js',
 							'./app/scripts/views/marketplace/marketplacebase.js',
 							'./app/scripts/views/marketplace/marketplacebrowse.js',
 							'./app/scripts/views/marketplace/marketplacedetail.js',

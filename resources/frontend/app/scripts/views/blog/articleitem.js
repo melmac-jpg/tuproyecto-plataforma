@@ -32,9 +32,13 @@ app || (app = {});
         * Render View Element
         */
         render: function(){
-            
+
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
+
+            // Trigger plugins function
+            if( typeof window.initComponent.configEllipsis == 'function' && _.has($.fn, 'dotdotdot') )
+                window.initComponent.configEllipsis();
 
             return this;
         },
