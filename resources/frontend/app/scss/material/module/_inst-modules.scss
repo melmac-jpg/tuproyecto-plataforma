@@ -4,11 +4,64 @@
 //
 
 // Table of Contents
+// a. utilities
+// b. globals
 // 01. icons
 // 02. buttons
 // 03. tabs
 // 04. panels
 // 05. list items
+// 06. Posts
+
+// a. utilities
+// ------------
+hr {
+	&.sky-blue {
+		border-color: #{$secondary-bg-color};
+	}
+}
+
+// b. globals
+// ----------
+
+// ===============
+// Global styles
+// ===============
+// Styles for social shared
+// ------------------------
+ul.post-social-shared {
+	> li{
+		span {
+			a {
+				color: #{$secondary-color};
+			}
+		}
+	}
+}
+// Styles for social icon
+// ----------------------
+ul.social-box-icons {
+	> li {
+		a {
+			&:hover, &.ilike {
+				color: #{$secondary-color};
+
+				span {
+					color: #{$secondary-color};
+				}
+			}
+		}
+
+		span {
+			a {
+				color: #{$secondary-color};
+				&:hover {
+					text-decoration: underline;
+				}
+			}
+		}
+	}
+}
 
 // 01. icons
 // ---------
@@ -74,6 +127,44 @@ button, .button {
 					}
 				}
 			}
+		}
+	}
+}
+
+// 06. Posts
+// ----------
+
+// ===================
+// Styles post general
+// ===================
+.wall-post-box, .comment-post-box {
+	// box footer wall's post
+	.post-footer-box {
+
+		ul.footer-box-icons {
+			@extend ul.social-box-icons;
+		}
+	}
+}
+
+// ======================
+// Styles post discussion
+// ======================
+.discussion-post-box {
+
+	.post-footer-box {
+
+		ul.footer-box-icons {
+			@extend ul.social-box-icons;
+		}
+	}
+
+	// box comments wall's post
+	.post-comments-box {
+		.user-comment {
+			.comment-icons-list {
+      	@extend ul.social-box-icons;
+      }
 		}
 	}
 }

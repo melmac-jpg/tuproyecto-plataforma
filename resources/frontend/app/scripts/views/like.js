@@ -118,9 +118,7 @@ app || (app = {});
         * I Like or Unlike event
         */
         onILike: function (e) {
-            // console.log( this.$el.data() );
             e.preventDefault();
-            // e.stopPropagation();
 
             if( window.Misc.checkSession(false) ) {
                 var data = {},
