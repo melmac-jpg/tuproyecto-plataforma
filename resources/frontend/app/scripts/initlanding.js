@@ -272,7 +272,7 @@ var app = app || {};
 					// pauseOnDotsHover: true
 				},
 				'.slick-events': {
-					dots: true,
+					dots: false,
 					slidesToShow: 6,
 					slidesToScroll: 1,
 					centerMode: false,
@@ -315,7 +315,7 @@ var app = app || {};
 					// pauseOnDotsHover: true
 				},
 				'.slick-feature-projects': {
-					dots: true,
+					dots: false,
 					slidesToShow: 3,
 					slidesToScroll: 1,
 					centerMode: false,

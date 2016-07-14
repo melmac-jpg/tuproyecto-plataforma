@@ -17,19 +17,20 @@
 			}
 
 			.feature-project-title-box {
-				margin-bottom: rem-calc(50);
+				margin-bottom: rem-calc(25);
+				padding: rem-calc(0 20);
+				text-overflow: ellipsis;
+				overflow: hidden;
+				height: 60px;
 
 				.feature-project-title {
-					color: $base;
-					padding: rem-calc(6 20 0);
-					margin-bottom: rem-calc(40);
-					text-overflow: ellipsis;
-					overflow: hidden;
-
+					color: $steel;
+					font-weight: 200;
+					font-size: rem-calc(18);
 
 					&:hover {
-
-						}
+						color: $secondary-color;
+					}
 				}
 			}
 		}

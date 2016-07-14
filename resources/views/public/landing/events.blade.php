@@ -16,7 +16,7 @@
 				<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-5 large-block-grid-6 slick-news slick-browse browse-list-mask list-events-land">
 					@if(isset($events))
 						@foreach ($events as $event)
-							<li class="item-events">
+							<li class="item-events item-carousel">
 								<div class="item-wrap-list radius events-item-land">
 									<h5 class="events-title-land">
 										<a class="events-title-anchor-land" href="{{ URL::route('calendario.evento.show', $event->url_evento) }}" title="{{ $event->nombre_evento }}">{{{ $event->nombre_evento }}}</a>

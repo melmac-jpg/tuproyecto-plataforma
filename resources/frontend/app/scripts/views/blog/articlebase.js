@@ -37,7 +37,7 @@ app || (app = {});
         */
         render: function () {
 
-        	this.$el.html( this.template({}) ); 
+        	this.$el.html( this.template({}) );
 
         	// Initialize Attributes
         	this.$articlesList = this.$('#article-list');
@@ -51,10 +51,16 @@ app || (app = {});
             this.blogArticleListView.trigger('getdata');
 
             // Intance and get Data of Most Viewed Article list view
-            this.mostViewedArticleListView = new app.MostViewedArticleListView( {collection: this.mostViewedArticlesList} );
+            this.mostViewedArticleListView = new app.MostViewedArticleListView({
+                collection: this.mostViewedArticlesList,
+                parameters: {
+                    'mostView': 'MostViewedArticleItemView',
+                    'category': this.dataArticle.category
+                }
+            } );
             _.extend( this.blogArticleListView.dataFilter, this.dataArticle );
             this.mostViewedArticleListView.render();
-            this.mostViewedArticleListView.trigger('getdata');
+            this.mostViewedArticleListView.trigger('getdata'); 
 
         },
 
@@ -65,10 +71,29 @@ app || (app = {});
         renderLastArticle: function (collection) {
 
             if ( this.blogArticleList.length > 0 ) {
-                
-                var lastArticle = this.blogArticleList.first();
+
+                var lastArticle = this.blogArticleList.first(),
+                	viewUserLikes = null,
+                	$modalBase = $('#modal-base-material');
 
                 this.$lastArticle.html( this.templateLastArticle(lastArticle.toJSON()) );
+
+                this.$lastArticle.off('click', '.show-user-likes');
+                this.$lastArticle.on('click', '.show-user-likes', function (e) {
+
+		            e.preventDefault();
+
+		            // to render view user likes
+		            viewUserLikes = new window.app.UserLikesListView({
+		                parameters: {
+		                    'data-srcparams': lastArticle.get('srcparams')
+		                }
+		            });
+		            $modalBase.find('.content-modal').html( viewUserLikes.render().el );
+		            $modalBase.find('.content-modal').append( viewUserLikes.$wrapViewMore );
+
+		            $modalBase.foundation('reveal','open');
+		        });
             }
         }
     });

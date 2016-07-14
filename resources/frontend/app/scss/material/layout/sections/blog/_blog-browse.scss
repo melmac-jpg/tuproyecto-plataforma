@@ -6,60 +6,68 @@
 
 		.last-article-blog {
 			position: relative;
-			z-index: 1;
-			height: rem-calc(480);
+			min-height: rem-calc(150);
 			overflow: hidden;
 			margin: {
 				bottom: rem-calc(10);
 			}
 			background-color: $white;
-			@include side-radius(bottom);
-			@include box-shadow(0px 1px 3px $iron);
+			z-index: 1;
+			@include side-radius(right);
+			@include box-shadow($box-shadow-item);
 
 			.image-last-article{
-				position: absolute;
-				display: inline-block;
-				left: 0px;
-				top: 0px;
 				width: 100%;
 				height: 100%;
 
 				img {
 					width: 100%;
 					height: auto;
-					min-height: 100%;
 				}
 			}
 
 			.mask-last-article {
 				width: 100%;
-				
-				.article-author-details {
-					position: absolute;
-					left: 0px;
-					bottom: 0px;
-					margin: rem-calc(15);
+				position: absolute;
+				left: 0px;
+				bottom: 0px;
+				padding: rem-calc(0 25 25 10);
+
+				ul.article-author-details {
+					list-style: outside none none;
+					margin: 0;
+					width: 100%;
+
+					> li {
+
+						&:first-of-type {
+							margin-bottom: rem-calc(8);
+						}
+					}
 				}
 			}
 
-
-
 			.detail-last-article {
 				position: absolute;
-				right: 0px;
-				top: 0px;
-				width: rem-calc(325);
+				top: 0;
+				left: 0;
+				width: 100%;
 				height: 100%;
-				padding: rem-calc(20 30);
+				padding: rem-calc(15 25 25 10);
 				background-color: $white;
-				@include opacity(.9);
 
 				.info-author-last-article {
 					padding: rem-calc(7 0);
 					margin: rem-calc(10 0);
 					border-top: 1px solid;
-					border-bottom: 1px solid; 
+					border-bottom: 1px solid;
 					border-color: $hr-border-color;
+				}
+
+				.last-article-resumen {
+					position: relative;
+					overflow: hidden;
+					height: rem-calc(150);
 				}
 			}
 		}
@@ -71,6 +79,37 @@
 		.content-mostviewed-list {
 			height: auto;
 			max-height: 85%;
+			padding: {
+				right: rem-calc(5);
+			}
+
+			ul.browse-list-most-viewed-articles {
+
+				> li {
+					border: none;
+
+					&:first-of-type {
+						padding-top: 0;
+					}
+
+					.item-data-list, .item-wrap-list {
+						// @include box-shadow($box-shadow-item);
+
+						.content-item-data {
+							> p {
+								overflow: hidden;
+								height: rem-calc(54);
+							}
+						}
+					}
+
+					.article-published {
+						position: absolute;
+						left: rem-calc(15);
+						bottom: rem-calc(10);
+					}
+				}
+			}
 		}
 	}
 }

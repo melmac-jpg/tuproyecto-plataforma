@@ -448,15 +448,18 @@ a{
 					.events-title-anchor-land {
 						color: $steel;
 					}
+
 					.event-date-day {
 						&:after {
 							background-color: $iron;
 						}
 					}
+
 					&:hover {
 						.events-title-anchor-land {
 							color: $secondary-color;
 						}
+
 						.event-date-day {
 							&:after {
 								background-color: $secondary-color;
@@ -475,11 +478,13 @@ a{
 			.programs-section-title {
 				color: $secondary-color;
 			}
+
 			.programs-call-category-title {
 				&:after {
 					background-color: $secondary-color;
 				}
 			}
+
 			.programs-title {
 				.programs-title-anchor-land {
 					color: $secondary-color;
@@ -495,8 +500,30 @@ a{
 			.partners-section-title {
 				color: $secondary-color;
 			}
+		}
+
+		/*
+		* Projects section
+		* --------------
+		*/
+
+		.projects-land {
+			ul.list-projects-land {
+				.feature-project-boxes {
+					.feature-project-title {
+						color: $steel;
+					}
+
+					&:hover {
+						.feature-project-title {
+							color: $secondary-color;
+						}
+					}
+				}
+			}
 
 		}
+
 
 
 		// slicks plugin

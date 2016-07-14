@@ -45,6 +45,8 @@ class Institucion extends Model {
 			return 'innpulsa';
 		}elseif (strpos(Request::getHost(), 'redcoo') !== false) {
 			return 'redcoo';
+		}elseif (strpos(Request::getHost(), 'mapacine') !== false) {
+			return 'mapacine';
 		}
 		return 'tuproyecto';
 	}
@@ -85,8 +87,8 @@ class Institucion extends Model {
 					case 'cifras':
 						$stadistics = MetricaInstitucion::getStadistics();
 						break;
-					case 'proyectos':
-						$projects = Proyecto::getLastProjects($institution->codigo_institucion, $institution->privacidad_institucion);
+					case 'entidades':
+						$entities = Entidad::getLastEntitys();
 						break;
 					case 'beneficios':
 						$advantage = Beneficio::getAdvantage();
@@ -114,7 +116,7 @@ class Institucion extends Model {
 			'parameters' => $parameters,
 			'parameters_institution' => $parameters_institution,
 			'stadistics' => isset($stadistics) ? $stadistics :[],
-			'projects' => isset($projects) ? $projects :[],
+			'entities' => isset($entities) ? $entities :[],
 			'articles' => isset($articles) ? $articles :[],
 			'partners' => isset($partners) ? $partners :[],
 			'advantage' => isset($advantage) ? $advantage :[],

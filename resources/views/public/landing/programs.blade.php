@@ -46,7 +46,7 @@
 
 					{{-- @foreach ($programs as $program) --}}
 
-						<li class="item-programs">
+						<li class="item-programs item-carousel">
 
 							<div class="item-wrap-list radius programs-item-land text-center clearfix">
 								<h5 class="text-left programs-call-category-title">Mentalidad y cultura</h5>
@@ -60,7 +60,7 @@
 
 						</li>
 
-						<li class="item-programs">
+						<li class="item-programs item-carousel">
 
 							<div class="item-wrap-list radius programs-item-land text-center clearfix">
 								<h5 class="text-left programs-call-category-title">Mentalidad y cultura</h5>
@@ -74,7 +74,7 @@
 
 						</li>
 
-						<li class="item-programs">
+						<li class="item-programs item-carousel">
 
 							<div class="item-wrap-list radius programs-item-land text-center clearfix">
 								<h5 class="text-left programs-call-category-title">Mentalidad y cultura</h5>
@@ -88,7 +88,7 @@
 
 						</li>
 
-						<li class="item-programs">
+						<li class="item-programs item-carousel">
 
 							<div class="item-wrap-list radius programs-item-land text-center clearfix">
 								<h5 class="text-left programs-call-category-title">Mentalidad y cultura</h5>
@@ -102,7 +102,7 @@
 
 						</li>
 
-						<li class="item-programs">
+						<li class="item-programs item-carousel">
 
 							<div class="item-wrap-list radius programs-item-land text-center clearfix">
 								<h5 class="text-left programs-call-category-title">Mentalidad y cultura</h5>

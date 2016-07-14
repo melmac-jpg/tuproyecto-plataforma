@@ -259,7 +259,7 @@ $material-transition-delay: 0s !default;
 				@include transition(box-shadow 250ms ease-out);
 
 				&:hover {
-					@include box-shadow(1px 5px 10px scale-color($iron, $lightness: -15%));
+					@include box-shadow(2px 5px 10px rgba($black, .3));
 				}
 			}
 		}
@@ -268,7 +268,7 @@ $material-transition-delay: 0s !default;
 			@include transition(box-shadow 250ms ease-out);
 
 			&:hover {
-				@include box-shadow(1px 5px 10px scale-color($iron, $lightness: -15%));
+				@include box-shadow(2px 5px 10px rgba($black, .3));
 			}
 		}
 	}

@@ -16,17 +16,20 @@ app || (app = {});
 
         },
 		parameters: {
-            'category': null
-        },
-        dataFilter: {
-			'typeData': 'mostViewed'
+            'category': '',
+            'mostView': ''
         },
         /**
         * Constructor Method
-        */  
-        initialize: function(){
+        */
+        initialize: function(opts){
 
-            var _this = this; 
+            // Extend options parameters
+            if( opts !== undefined && _.isObject(opts.parameters) ){
+                this.parameters = _.extend({}, this.parameters, opts.parameters);
+            }
+
+            var _this = this;
 
             // Events Listener
             this.listenTo( this.collection, 'add', this.addOne );
@@ -41,21 +44,21 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
-            
+
             //Init Attributes
             this.$noResults = this.$('.no-results-filter');
             this.$wrapperData = this.$('#most-viewed-articles');
             this.$spinnerBlogs = $('<div>').attr('id','spinner-load-posts');
 
-            // hide no results message 
+            // hide no results message
             if( this.collection.length )
                 this.$noResults.css('display', 'none');
 
             // to fire plugins
-            if( typeof window.initComponent.configSticky == 'function' )
+            if( typeof window.initComponent.configSticky == 'function' && _.has($.fn, 'sticky') )
                 window.initComponent.configSticky();
 
-            if( typeof window.initComponent.configScrollbar == 'function' )
+            if( typeof window.initComponent.configScrollbar == 'function' && _.has($.fn, 'perfectScrollbar') )
                 window.initComponent.configScrollbar();
 
             return this;
@@ -67,7 +70,7 @@ app || (app = {});
         */
         getFirstData: function  () {
 
-            this.collection.fetch( {reset:true, data: this.dataFilter} );
+            this.collection.fetch( {reset:true, data: {'typeData':'mostViewed', 'category': this.parameters['category']}} );
         },
 
         /**
@@ -76,7 +79,7 @@ app || (app = {});
         */
         addOne: function (blogArticleModel) {
 
-            var view = new app.MostViewedArticleItemView({
+            var view = new app[this.parameters['mostView']]({
                 model: blogArticleModel
             });
 

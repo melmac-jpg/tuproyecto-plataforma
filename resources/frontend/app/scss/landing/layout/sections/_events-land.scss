@@ -7,16 +7,8 @@
 		ul.list-events-land {
 			overflow: hidden;
 			background-color: transparent;
-			padding-bottom: rem-calc(45);
-
-		 // @include redefine-padding-gb( rem-calc(0 15 15), rem-calc(5), rem-calc(5));
-
-		 	.slick-list {
-				padding-left: 0 !important;
-			}
 
 			li.item-events {
-				padding: rem-calc(0 13);
 
 				.events-item-land {
 					background-color: $white;

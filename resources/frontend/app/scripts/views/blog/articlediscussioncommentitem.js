@@ -1,6 +1,6 @@
 /**
-* Class ArticleCommentView extend of Backbone View
-* @author TuProyecto || Desarrolladora : @xindykatalina
+* Class ArticleDiscussionCommentItemView of Backbone View
+* @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
 */
 
@@ -9,13 +9,13 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.ArticleCommentView = Backbone.View.extend({
+    app.ArticleDiscussionCommentItemView = Backbone.View.extend({
 
         tagName: 'article',
-        className: 'comment-post-box',
-        template: _.template( ($('#article-comment-tpl').html() || '') ),
+        className: 'user-comment',
+        template: _.template( ($('#comment-discussion-tpl').html() || '') ),
         events: {
-            'click .comment-shared-list .show-user-likes': 'onShowUserLikes'
+            'click .comment-icons-list .show-user-likes': 'onShowUserLikes'
         },
 
         /**
@@ -23,9 +23,9 @@ app || (app = {});
         */
         initialize : function(){
             //Init Attributes
-            this.$commentForm = $('#comment-article-form');
             this.likeList = new window.app.LikeList();
-            this.$modalBase = $('#modal-base-material');
+            this.$modalBase = $('#modal-base-tp');
+
             this.configAlert = {
                 'wrapper': '#main-wrap',
                 'closeTime': 6000,
@@ -43,26 +43,28 @@ app || (app = {});
         /*
         * Render View Element
         */
-        render: function(){
+        render: function () {
             var attributes = this.model.toJSON();
-            this.$el.html( this.template(attributes) )
-                    .fadeIn('slow');
+            this.$el.html( this.template(attributes) );
 
             //Initialize Reference to elements
-            this.$likeLink = this.$('.data-post-share.TPlikelink');
+            this.$likeLink = this.$('.TPlikelink');
             this.$countLikes = this.$('.data-count-likes');
+            this.$containerMore = this.$('.container-more');
 
-            if(window.Misc.checkSession(false)) {
-                //to render like link for post
-                this.likeLinkView = new window.app.LikeView({
-                    el: this.$likeLink,
-                    collection: this.likeList,
-                    attributes: {
-                        'data-srcparams': this.model.get('srcparams')
-                    }
-                });
-                this.likeLinkView.$countLikes = this.$countLikes;
-            }       
+            // link show more
+            window.Misc.showMore({'container': this.$containerMore, 'maxlen': 150});
+            
+            //to render like link for post
+            this.likeLinkView = new window.app.LikeView({
+                el: this.$likeLink,
+                collection: this.likeList,
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
+            this.likeLinkView.$countLikes = this.$countLikes;
+
             return this;
         },
 
@@ -70,8 +72,9 @@ app || (app = {});
         * Remove View Element
         */
         remove: function(){
-            this.$el.fadeOut('slow', function (){
-                $(this).remove();
+            var _this = this;
+            this.$el.fadeOut('normal', function (){
+                _this.$el.remove();
             });
         },
 
@@ -79,20 +82,23 @@ app || (app = {});
         * Load spinner on the request
         */
         loadSpinner: function () {
-            window.Misc.setSpinner( this.$commentForm );
+
             window.Misc.setSpinner( this.$el );
         },
 
         /**
         * response of the server
         */
-        responseServer: function ( model, resp, opts ) {
-            // response success or error
+        responseServer: function (model, resp, opts) {
 
-            var text = resp.success ? '' : resp.errors,
+            var $formComment = this.$el.parents('.discussion-comments-box').find('.form-comment-discussion');
+            
+            // response success or error
+            var text = !resp.success ? resp.errors: '',
                 type = resp.success ? 'success' : 'alert';
 
-            if( _.isObject( resp.errors ) ){
+
+            if( _.isObject(resp.errors) ){
 
                 var listError = '<ul>';
 
@@ -112,19 +118,23 @@ app || (app = {});
 
             //complete proccess
             window.Misc.removeSpinner({
-                'wrap': '#blog-content',
-                'direct': false,
-                'callback': (function (conf, re, _this) {
+                'wrap': this.$el,
+                'direct': true,
+                'callback': (function (conf, re, $formReset) {
                     return function () {
+
+                        if( !re.success )
+                            window.Misc.showAlertBox( conf );
+
                         if( re.success ){
-                            $( '#form-comment-article [name="texto_comentario"]' ).val('')
-                                .end().find( '.wysiwyg-editor' ).html('');
-                            return;
+                            $formReset[0].reset();
+
+                            $formReset.find(':submit').removeClass('disabled');
+                            $formReset.find('.chosen-select')
+                                      .trigger("chosen:updated");
                         }
-                        _this.remove();
-                        window.Misc.showAlertBox( conf );
                     }
-                })(this.configAlert, resp, this)
+                })(this.configAlert, resp, $formComment)
             });
         },
 
@@ -136,7 +146,7 @@ app || (app = {});
 
             // to render view user likes
             this.viewUserLikes = new window.app.UserLikesListView({
-                parameters: {
+                attributes: {
                     'data-srcparams': this.model.get('srcparams')
                 }
             });
@@ -145,6 +155,6 @@ app || (app = {});
 
             this.$modalBase.foundation('reveal','open');
         }
-   });
+    });
 
 })(jQuery, this, this.document);
