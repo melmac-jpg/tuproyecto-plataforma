@@ -372,7 +372,7 @@
 				@foreach ($modules as $module)
 					@if ($module->name == 'cifras')
 						@include('public.landing.statistics')
-					@elseif ($module->name == 'proyectos')
+					@elseif ($module->name == 'entidades')
 						@include('public.landing.projects')
 					@elseif ($module->name == 'beneficios')
 						@include('public.landing.advantage')
