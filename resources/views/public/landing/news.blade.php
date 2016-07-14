@@ -1,9 +1,9 @@
 @if(isset($articles) && count($articles) > 0)
-<section id="news-land" class="news-land block-vpadding-both">
+<section id="news-land" class="section-land news-land block-vpadding-both">
 	@if(isset($parameters['title_blog']) && $parameters['title_blog'])
 		<div class="row">
 	        <div class="small-12 columns">
-	            <h2 class="text-left news-section-title">
+	            <h2 class="text-left title-section-land">
 	            	{{{ isset($parameters['title_blog']) ? $parameters['title_blog'] : '' }}}
 	           	</h2>
 	        </div>

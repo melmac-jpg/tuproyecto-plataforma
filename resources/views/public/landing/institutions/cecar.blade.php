@@ -65,12 +65,103 @@
 		</div>
 	</div>
 </section>
-
-<!-- cecar team -->
-<section id="cecar-team" class="block-vpadding-both">
+{{-- feature projects --}}
+<section id="feature-projects" class="section-land news-land block-vpadding-both">
 	<div class="row">
         <div class="small-12 columns">
-            <h2 class="text-left team-section-title">Nuestro equipo</h2>
+            <h2 class="text-left title-section-land">Proyectos destacados</h2>
+        </div>
+    </div>
+
+	<div class="row">
+		<div class="small-12 columns">
+
+			<div class="content-data-list">
+
+				<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-5 large-block-grid-6 slick-feature-projects slick-browse browse-list-mask list-events-land">
+
+					<li class="item-events">
+						<div class="item-wrap-list radius text-left feature-project-boxes">
+
+							<div class="flex-video widescreen vimeo">
+								<iframe width="380" height="220" src="https://www.youtube.com/embed/Pumtwj3Tm9w" frameborder="0" allowfullscreen></iframe>
+							</div>
+
+							<h3 class="feature-project-title-box title-small">
+								<a class="feature-project-title" href="">Sun Energy</a>
+							</h3>
+							<a class="feature-project-project-details" href="">Ver proyecto</a>
+
+						</div>
+					</li>
+					<li>
+						<div class="item-wrap-list radius text-left feature-project-boxes">
+
+							<div class="flex-video widescreen vimeo">
+								<iframe width="380" height="220" src="https://www.youtube.com/embed/QGjZkplvKsM" frameborder="0" allowfullscreen></iframe>
+							</div>
+
+							<h3 class="feature-project-title-box title-small">
+								<a class="feature-project-title" href="">Smart House</a>
+							</h3>
+							<a class="feature-project-project-details" href="">Ver proyecto</a>
+
+						</div>
+					</li>
+					<li>
+						<div class="item-wrap-list radius text-left feature-project-boxes">
+
+							<div class="flex-video widescreen vimeo">
+								<iframe width="380" height="220" src="https://www.youtube.com/embed/_uek8puJ1WU" frameborder="0" allowfullscreen></iframe>
+							</div>
+
+							<h3 class="feature-project-title-box title-small">
+								<a class="feature-project-title" href="">School Apps</a>
+							</h3>
+							<a class="feature-project-project-details" href="">Ver proyecto</a>
+
+						</div>
+					</li>
+					<li>
+						<div class="item-wrap-list radius text-left feature-project-boxes">
+
+							<div class="flex-video widescreen vimeo">
+								<iframe width="380" height="220" src="https://www.youtube.com/embed/47ucKADyAOo" frameborder="0" allowfullscreen></iframe>
+							</div>
+
+							<h3 class="feature-project-title-box title-small">
+								<a class="feature-project-title" href="">La Mejor Cosecha</a>
+							</h3>
+							<a class="feature-project-project-details" href="">Ver proyecto</a>
+
+						</div>
+					</li>
+					<li>
+						<div class="item-wrap-list radius text-left feature-project-boxes">
+
+							<div class="flex-video widescreen vimeo">
+								<iframe width="380" height="220" src="https://www.youtube.com/embed/1dEO9aWnqgo" frameborder="0" allowfullscreen></iframe>
+							</div>
+
+							<h3 class="feature-project-title-box title-small">
+								<a class="feature-project-title" href="">HRO Ingeniería</a>
+							</h3>
+							<a class="feature-project-project-details" href="">Ver proyecto</a>
+
+						</div>
+					</li>
+
+
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+{{-- cecar team --}}
+<section id="cecar-team" class="section-land block-vpadding-both">
+	<div class="row">
+        <div class="small-12 columns">
+            <h2 class="text-left title-section-land">Nuestro equipo</h2>
         </div>
     </div>
 	<div class="row">

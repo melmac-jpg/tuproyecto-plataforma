@@ -3,11 +3,6 @@
 		background-color: $white-smoke;
 		@extend %top-line-transition !optional;
 
-		.news-section-title {
-			font-weight: 100;
-			font-size: rem-calc(34);
-		}
-
 		ul.list-news-land {
 			overflow: hidden;
 			background-color: transparent;

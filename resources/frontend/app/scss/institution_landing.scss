@@ -311,6 +311,13 @@ a{
 	*/
 	#{$main-land} {
 
+		.section-land {
+
+			.title-section-land {
+				color: $secondary-color;
+			}
+		}
+
 		.statistic-count{
 			@include set-color-and-bgcolor($color-cifras-land, $background-cifras-land);
 
@@ -481,7 +488,7 @@ a{
 		}
 
 		/*
-		* Programs section
+		* Partners section
 		* ----------------
 		*/
 		.partners-logos {

@@ -4,11 +4,6 @@
 		background-color: $gray-cloud;
 		@extend %top-line-transition !optional;
 
-		.programs-section-title {
-			font-weight: 100;
-			font-size: rem-calc(34);
-		}
-
 		ul.list-programs-land {
 			overflow: hidden;
 			background-color: transparent;

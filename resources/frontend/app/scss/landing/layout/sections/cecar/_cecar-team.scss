@@ -4,13 +4,6 @@
 		background-color: $gray-light;
 		@extend %top-line-transition !optional;
 
-		.team-section-title {
-			font-weight: 100;
-			font-size: rem-calc(34);
-			color: $cecar-bright-green-color;
-			margin-bottom: rem-calc(10);
-		}
-
 		.cecar-team-member-box {
 			padding: rem-calc(20);
 			@include box-shadow(none);

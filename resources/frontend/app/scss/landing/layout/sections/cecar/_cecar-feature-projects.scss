@@ -1,0 +1,38 @@
+%cecar-feature-projects {
+
+	#feature-projects {
+		background-color: $white-smoke;
+
+		.feature-project-boxes {
+			background-color: $gray-lighter;
+			position: relative;
+			&:hover {
+				background-color: $white;
+			}
+
+			.flex-video {
+				iframe {
+					border-radius: 3px 3px 0 0;
+				}
+			}
+
+			.feature-project-title-box {
+				margin-bottom: rem-calc(50);
+
+				.feature-project-title {
+					color: $base;
+					padding: rem-calc(6 20 0);
+					margin-bottom: rem-calc(40);
+					text-overflow: ellipsis;
+					overflow: hidden;
+
+
+					&:hover {
+
+						}
+				}
+			}
+		}
+	}
+}
+

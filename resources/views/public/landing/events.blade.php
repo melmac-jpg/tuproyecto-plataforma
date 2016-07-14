@@ -1,10 +1,10 @@
 @if(isset($events) && count($events) > 0)
-<section id="events-land" class="events-land block-vpadding-both">
+<section id="events-land" class="section-land events-land block-vpadding-both">
 	@if(isset($parameters['title_eventos']))
 		<div class="row">
-			<div class="small-12 columns events-section-title">
+			<div class="small-12 columns">
 				<div class="strip-title-white">
-					<h2 class="text-left events-section-title">{{{ $parameters['title_eventos'] }}}</h2>
+					<h2 class="text-left title-section-land">{{{ $parameters['title_eventos'] }}}</h2>
 				</div>
 			</div>
 		</div>
