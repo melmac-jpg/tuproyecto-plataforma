@@ -47,7 +47,7 @@ class SendEmail {
 	        	$message->to($data['_to'], $data['_to_name']);
 			});
 		}catch(\Exception $e){
-			Log::error($e->getMessage());
+			Log::error(sprintf('%s%s', 'SendEmail function notification:', $e->getMessage()));
 		}
 	}
 
