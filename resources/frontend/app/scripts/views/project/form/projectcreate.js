@@ -27,7 +27,9 @@ app || (app = {});
             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
             //Init Attributes
-            this.$formCreate = this.$('#form-create-entity');        
+            this.stageUserModel = new app.CallStageUserModel();
+            this.$formCreate = this.$('#form-create-entity'); 
+            this.$modalCreateProject = $('#modal-base-create-entity');        
 
             this.configAlert = {
                 'wrapper': this.$formCreate,
@@ -53,6 +55,7 @@ app || (app = {});
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
+            this.listenTo( this.stageUserModel, 'sync', this.responseServerProject );
 
             // Events Listener custome
             this.on( 'beforeRender', this.beforeRender );
@@ -131,7 +134,7 @@ app || (app = {});
             this.model.resetAttrs({silent:true});
 
             this.model.save( data, {patch: true, wait:true} );
-            this.$formCreate.find(':submit').addClass('disabled'); 
+            // this.$formCreate.find(':submit').addClass('disabled'); 
         },
 
         onChangeClass: function (e) {
@@ -328,19 +331,17 @@ app || (app = {});
 
                         if( re.success !== undefined ){
                             if( re.success ){
-                                console.log( 'success true', re.success );
                                 $formReset[0].reset();
                                 $formReset.find('.chosen-select')
-                                          .trigger("chosen:updated");
+                                          .trigger("chosen:updated");       
+                                if($formReset.data('type')){
+                                    var data = { 'codigo_convocatoria': $formReset.data('call'), 'entity': re.codigo_usuario }
 
-                                // if($formReset.data('type')){
-                                //     var data = { 'codigo_convocatoria': $formReset.data('call'), 'entity': re.codigo_usuario }
+                                    _this.stageUserModel.save( data, {patch: true, wait:true} );
 
-                                //     _this.stageUserModel.save( data, {patch: true, wait:true} );
-
-                                // }else{
+                                }else{
                                     window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_nickname'), tab: 'basico'}) );
-                                // }          
+                                }          
                                 
                             }else{
                                 window.Misc.showAlertBox( conf );

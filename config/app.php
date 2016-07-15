@@ -205,7 +205,7 @@ return [
 		'Form'      => Illuminate\Html\FormFacade::class,
 		'HTML'      => Illuminate\Html\HtmlFacade::class,
 
-		'Socialize' => Laravel\Socialite\Facades\Socialite::class,
+		'Socialite' => Laravel\Socialite\Facades\Socialite::class,
 		'Image'     => Intervention\Image\Facades\Image::class,
 		'AWS'       => Aws\Laravel\AwsFacade::class,
 		'Entrust'   => Zizaco\Entrust\EntrustFacade::class

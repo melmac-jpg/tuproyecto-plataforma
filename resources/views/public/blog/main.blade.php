@@ -208,7 +208,7 @@
 															</ul>
 														</li>
 													</ul>
-													<a href="#" title="Compartir" data-dropdown="drop-shared-social-article" aria-controls="drop-shared-social-article" data-options="align:bottom;is_hover:true;hover_timeout:500">
+													<a title="Compartir" data-dropdown="drop-shared-social-article" aria-controls="drop-shared-social-article" data-options="align:bottom;is_hover:true;hover_timeout:500">
 														<i class="mdi mdi-share-variant mdi-21"></i>
 													</a>
 												</li>
@@ -218,7 +218,7 @@
 															<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 														</li>
 													</ul>
-													<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-article" aria-controls="drop-liked-article" data-options="align:top;is_hover:true;hover_timeout:500">
+													<a class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-article" aria-controls="drop-liked-article" data-options="align:top;is_hover:true;hover_timeout:500">
 														<i class="mdi mdi-thumb-up-outline mdi-21"></i>
 														<span class="data-count-likes text-xmd"><%- contador_like %></span>
 													</a>
@@ -270,22 +270,22 @@
 						<div class="article-comments">
 							<div class="row">
 								<div class="small-12 columns">
-									@if (Auth::check())
 									<div class="content active" id="wrapper-posts-discussion">
-										{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-article') ) !!}
-											<div class="textarea-post-discussion clearfix">
-												<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
-												<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
-												<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-											</div>
-											<input type="hidden" name="codigo_contenido" value="<%= codigo_contenido %>" />
-										{!! Form::close() !!}
+										@if (Auth::check())
+											{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-article') ) !!}
+												<div class="textarea-post-discussion clearfix">
+													<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
+													<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+													<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+												</div>
+												<input type="hidden" name="codigo_contenido" value="<%= codigo_contenido %>" />
+											{!! Form::close() !!}
+										@endif
 										@include('public.noresults', ['message' => 'No hay discusiones'])
 										<section id="discussion-posts-wrap" class="">
 											{{-- Render Tasks template --}}
 										</section>
 									</div>
-									@endif
 								</div>
 							</div>
 						</div>

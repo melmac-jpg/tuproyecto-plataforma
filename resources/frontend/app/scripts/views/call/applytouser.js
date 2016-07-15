@@ -40,8 +40,7 @@ app || (app = {});
                 'speedClose': 500
             };
 
-            this.$modalCreateEntity = $('#modal-create-project');
-            this.$modalCreateCompany = $('#modal-create-company');
+            this.$modalCreateEntity = $('#modal-base-create-entity');
             this.$modalBase = $('#modal-base-tp');
 
             var _this = this; 
@@ -95,20 +94,11 @@ app || (app = {});
                 stuffToDo = {
                     'project' : function() {
 
-                        _this.$modalCreateEntity.find('#form-create-project').attr( {
+                        _this.$modalCreateEntity.find('#form-create-entity').attr( {
                             'data-type': "call", 
                             'data-call': _this.codigo_convocatoria
                         });
                         _this.$modalCreateEntity.foundation('reveal', 'open'); 
-                    },
-
-                    'company' : function() {
-
-                        _this.$modalCreateCompany.find('#form-create-company').attr( {
-                            'data-type': "call", 
-                            'data-call': _this.codigo_convocatoria
-                        });
-                        _this.$modalCreateCompany.foundation('reveal', 'open');
                     },
 
                     'default' : function() {

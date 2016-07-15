@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 
 use Request, Response, View, Auth, Input, App, DB, Log, Lang, URL;
 
-use TuProyecto, SendEmail, Config;
+use TuProyecto, SendEmail, Config, Queue;
 
 use App\ModeloNegocio, App\Estado, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagUsuario, App\Entidad, App\Usuario, App\UsuarioInstitucion, App\Rol, App\DatoEntidad, App\Grupo, App\Institucion, App\ClaseEmprendimientoInstitucion;
 
@@ -59,7 +59,6 @@ class ProyectoController extends Controller {
 
 	public function store()
 	{
-		// return Response::json(array('success' => false, 'errors' => 'muestra errors'));
 		if (Request::ajax()) {
 			$data = Input::all();
 			$entity = new Entidad;
@@ -114,58 +113,33 @@ class ProyectoController extends Controller {
 		            $dataEntity->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
 					$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('public');
 					$dataEntity->codigo_estado = Estado::getState('active');
+					if(Input::has('codigo_categoria_proyecto') && Input::get('codigo_categoria_proyecto')!=0){
+						$dataEntity->codigo_categoria_proyecto = Input::get('codigo_categoria_proyecto');
+	        		}
 
 					$classEntrepreneurship = ClaseEmprendimientoInstitucion::find($entity->codigo_clase_empre_insti);
-
 					if(!$classEntrepreneurship instanceof ClaseEmprendimientoInstitucion) {
 			            App::abort(404);
 					}
 
-					// Mail notification
-				    $data = [];
-
 		   			switch ($classEntrepreneurship->codigo_clase_emprendimiento) {
-					    case ClaseEmprendimiento::getClass('idea'):
-					    	$data['_subject'] = Lang::get('project.mail.create.idea.subject');
-					    	$data['_template'] = 'emails.project.createidea';
-					        break;
-
 					    case ClaseEmprendimiento::getClass('entrepreneurship'):
-				            $dataEntity->codigo_etapa_proyecto = Input::get('codigo_etapa_proyecto');
-					    	$data['_subject'] = Lang::get('project.mail.create.subject');
-					    	$data['_template'] = 'emails.project.create';
-
-					        break;
-
-					    case ClaseEmprendimiento::getClass('group'):
-					    	$data['_subject'] = Lang::get('project.mail.create.group.subject');
-					    	$data['_template'] = 'emails.project.creategroup';
+					    		if(Input::has('codigo_etapa_proyecto')){
+				            		$dataEntity->codigo_etapa_proyecto = Input::get('codigo_etapa_proyecto');
+				            	}
 					        break;
 
 					    case ClaseEmprendimiento::getClass('company'):
-							$dataEntity->codigo_etapa_proyecto = Input::get('codigo_etapa_proyecto');
-							$data['_subject'] = Lang::get('project.mail.create.company.subject');
-							$data['_template'] = 'emails.project.createcompany';
-
+					    		if(Input::has('codigo_etapa_proyecto')){
+									$dataEntity->codigo_etapa_proyecto = Input::get('codigo_etapa_proyecto');
+								}
 					        break;
 					}
 
 					$dataEntity->save();
 
-					// cola
-					// Queue::push('App\Entidad@notification',['codigo_contenido' => $model->codigo_contenido, 'codigo_discucion' => $model->codigo_discucion]);
-
-					// Data Template
-				    $data['nombre_proyecto'] = $entity->usuario->nombre_usuario;
-				    $data['url_proyecto'] = URL::route('proyecto.proyecto', array('proyecto' => $user->nickname_usuario), false);
-
-				    $data['_url_user_action'] = $entity->usuario->getProfileUrl();
-				    $data['_name_user_action'] = $entity->usuario->nombre_usuario;
-
-				    $data['_to'] = Auth::user()->correo_electronico;
-				    $data['_to_name'] = Auth::user()->nombre_usuario;
-
-				    SendEmail::notification($data);
+					// Queue email
+					Queue::push('App\Entidad@notification',['codigo_entidad' => $entity->codigo_entidad,'codigo_institucion' => $userInstitution->codigo_institucion]);
 
 		   			// Prepare response
                     $response = Entidad::buildEntity(Entidad::getEntityUrl($user->nickname_usuario));
@@ -177,7 +151,7 @@ class ProyectoController extends Controller {
 
 				}catch(\Exception $e){
 				    DB::rollback();
-					Log::error($e->getMessage());
+					Log::error(sprintf('%s:%s', 'ProyectoController store', $e->getMessage()));
 					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 				}
 			}
