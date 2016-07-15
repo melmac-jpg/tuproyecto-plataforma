@@ -120,7 +120,7 @@ class DiscusionContenido extends Model
    		try
    		{
 	   		//Data article
-	   		$article = Contenido::select('contenido.*','url_contenido', 'url_tipo_contenido', 'correo_electronico', 'nombre_usuario')
+	   		$article = Contenido::select('contenido.*','url_contenido', 'url_tipo_contenido', 'correo_electronico', 'nombre_usuario', 'contenido_institucion.codigo_institucion as institucion')
 	   			->where('contenido.codigo_contenido', $data['codigo_contenido'] )
 				->join('core.contenido_institucion', function($join) use($data) {
 	       			$join->on('contenido.codigo_contenido', '=', 'contenido_institucion.codigo_contenido')
@@ -153,13 +153,14 @@ class DiscusionContenido extends Model
 			$data['_name_user_action'] = $discussion->usuario->nickname_usuario;
 			$data['_to'] = $article->correo_electronico;
 			$data['_to_name'] = $article->nombre_usuario;
+			$data['_inst'] = $article->institucion;
 			SendEmail::notification($data);
 			
 			// Delete Job
 			$job->delete();
 
 		}catch(\Exception $e){
-			Log::error(sprintf('%s%s', 'SendEmail notification DiscusionContenido:', $e->getMessage()));
+			Log::error(sprintf('%s%s', 'SendEmail notification DiscusionContenido: ', $e->getMessage()));
         }
 	}
 
