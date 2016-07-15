@@ -128,7 +128,7 @@ class DiscusionContenido extends Model
 	      	})
 	      	->join('param.tipo_contenido_insti', function($join) use($data) {
             	$join->on('contenido_institucion.codigo_tipo_cont_institucion', '=', 'tipo_contenido_insti.codigo_tipo_cont_institucion')
-	                ->where('tipo_contenido_insti.codigo_institucion', '=', $data['codigo_institucion']))
+	                ->where('tipo_contenido_insti.codigo_institucion', '=', $data['codigo_institucion'])
 	                ->where('tipo_contenido_insti.codigo_estado', '=', Estado::getState('active'));
         	})
         	->join('core.tipo_contenido', 'tipo_contenido_insti.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido')
