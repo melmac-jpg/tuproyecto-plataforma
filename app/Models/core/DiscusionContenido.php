@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use Validator, TuProyecto, DB, Input, Auth, Lang, SendEmail, URL;
+use Validator, TuProyecto, DB, Input, Auth, Lang, SendEmail, URL, Log;
 
 class DiscusionContenido extends Model
 {
@@ -117,17 +117,18 @@ class DiscusionContenido extends Model
 	 */
    	public function notification($job, $data)
    	{
+   		Log::critical("Institucion mail blog -> {$data['codigo_institucion']}");
    		//Data article
    		$article = Contenido::select('contenido.*','url_contenido','url_tipo_contenido')
    			->where('contenido.codigo_contenido', $data['codigo_contenido'] )
-			->join('core.contenido_institucion', function($join) {
+			->join('core.contenido_institucion', function($join) use($data) {
        			$join->on('contenido.codigo_contenido', '=', 'contenido_institucion.codigo_contenido')
-					->where('contenido_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+					->where('contenido_institucion.codigo_institucion', '=', $data['codigo_institucion'])
 					->where('contenido_institucion.codigo_estado', '=', Estado::getState('active'));
 	      	})
-	      	->join('param.tipo_contenido_insti', function($join) {
+	      	->join('param.tipo_contenido_insti', function($join) use($data) {
             	$join->on('contenido_institucion.codigo_tipo_cont_institucion', '=', 'tipo_contenido_insti.codigo_tipo_cont_institucion')
-	                ->where('tipo_contenido_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
+	                ->where('tipo_contenido_insti.codigo_institucion', '=', $data['codigo_institucion']))
 	                ->where('tipo_contenido_insti.codigo_estado', '=', Estado::getState('active'));
         	})
         	->join('core.tipo_contenido', 'tipo_contenido_insti.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido')
