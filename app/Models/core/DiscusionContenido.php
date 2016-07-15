@@ -142,36 +142,24 @@ class DiscusionContenido extends Model
 				throw new \Exception("Error recuperando discusion, notification discusion contenido. {$data['codigo_discucion']}");
 			}
 
-			Log::info("Discusion -> {$data['codigo_discucion']}");
-			Log::info("Contenido -> {$data['codigo_contenido']}");
-			Log::info("Institucion -> {$data['codigo_institucion']}");
-			Log::info("discussion->usuario->nombre_usuario -> {$discussion->usuario->nombre_usuario}");
-			Log::info("discussion->texto_discucion -> {$discussion->texto_discucion}");
-			Log::info("discussion->usuario->getProfileUrl -> ".$discussion->usuario->getProfileUrl());
-			Log::info("article->url_tipo_contenido -> {$article->url_tipo_contenido}");
-			Log::info("article->url_contenido -> {$article->url_contenido}");
-			Log::info("discussion->usuario->nickname_usuario -> {$discussion->usuario->nickname_usuario}");
-			Log::info("article->correo_electronico -> {$article->correo_electronico}");
-			Log::info("article->nombre_usuario -> {$article->nombre_usuario}");
-
 		 	// Mail notification
-			// $data = [];
-			// $data['_template'] = 'emails.blog.notification';
-			// $data['_subject'] = Lang::get('blog.mail.comment.subject',['user' => $discussion->usuario->nombre_usuario]);
-			// // Data Template
-			// $data['comment'] = $discussion->texto_discucion;
-			// $data['_url_user_action'] = $discussion->usuario->getProfileUrl();
-			// $data['url_contenido'] = URL::route('blog.categoria.articulo', ['category' => $article->url_tipo_contenido, 'article' => $article->url_contenido], false);
-			// $data['_name_user_action'] = $discussion->usuario->nickname_usuario;
-			// $data['_to'] = $article->correo_electronico;
-			// $data['_to_name'] = $article->nombre_usuario;
-			// SendEmail::notification($data);
+			$data = [];
+			$data['_template'] = 'emails.blog.notification';
+			$data['_subject'] = Lang::get('blog.mail.comment.subject',['user' => $discussion->usuario->nombre_usuario]);
+			// Data Template
+			$data['comment'] = $discussion->texto_discucion;
+			$data['_url_user_action'] = $discussion->usuario->getProfileUrl();
+			$data['url_contenido'] = URL::route('blog.categoria.articulo', ['category' => $article->url_tipo_contenido, 'article' => $article->url_contenido], false);
+			$data['_name_user_action'] = $discussion->usuario->nickname_usuario;
+			$data['_to'] = $article->correo_electronico;
+			$data['_to_name'] = $article->nombre_usuario;
+			SendEmail::notification($data);
 			
 			// Delete Job
 			$job->delete();
 
 		}catch(\Exception $e){
-            Log::error($e->getMessage());
+			Log::error(sprintf('%s%s', 'SendEmail notification DiscusionContenido:', $e->getMessage()));
         }
 	}
 
