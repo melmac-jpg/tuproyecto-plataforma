@@ -11,19 +11,23 @@ app || (app = {});
 
     app.ProjectCreateView = Backbone.View.extend({
 
-        el: '#content-project-creating',
+        el: '#content-modal-create-entity',
+        templateFormCompany: _.template( ($('#form-create-company-tpl').html() || '') ),
+        templateFormEntrepreneurship: _.template( ($('#form-create-entrepreneurship-tpl').html() || '') ),
+        templateFormGroup: _.template( ($('#form-create-group-tpl').html() || '') ),
         events: {
-            'submit #form-create-project': 'onStore'
+            'change .choice-filter-class': 'onChangeClass',
+            'submit #form-create-entity': 'onStore'
         },
 
         /**
         * Constructor Method
         */
         initialize: function () {
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+
             //Init Attributes
-            this.stageUserModel = new app.CallStageUserModel();
-            this.$formCreate = this.$('#form-create-project');
-            this.$modalCreateProject = $('#modal-create-project');            
+            this.$formCreate = this.$('#form-create-entity');        
 
             this.configAlert = {
                 'wrapper': this.$formCreate,
@@ -32,11 +36,28 @@ app || (app = {});
                 'speedClose': 500
             };
 
+
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
+
+                _this.trigger('beforeRender');
+
+                render();
+
+                _this.trigger('afterRender');
+
+                return _this;
+            });
+
             //Events Listener
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
-            this.listenTo( this.stageUserModel, 'sync', this.responseServerProject );
+
+            // Events Listener custome
+            this.on( 'beforeRender', this.beforeRender );
+            this.on( 'afterRender', this.afterRender );
+
         },
 
         /*
@@ -44,8 +65,60 @@ app || (app = {});
         */
         render: function(){
             //Init Attributes
+             // trigger libraries
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+            }
+
+            // reload plugins
+            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
+                window.initComponent.chosenTrigger();
+
+            if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') )
+                window.initComponent.select2Trigger();
+
+            if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
+                window.initComponent.chosenTrigger();
             
             return this;
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        beforeRender: function () {
+            //
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        afterRender: function () {
+            this.ready();
+        },
+
+        /**
+        * fires libraries js
+        */
+        ready: function () {
+            var _this = this;
+
+            // trigger libraries
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+            }
+
+            // reload plugins
+            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
+                window.initComponent.chosenTrigger();
+
+            if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') )
+                window.initComponent.select2Trigger();
+
+            if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
+                window.initComponent.chosenTrigger();
+
+
         },
 
         /**
@@ -55,11 +128,106 @@ app || (app = {});
             e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );
-
             this.model.resetAttrs({silent:true});
 
             this.model.save( data, {patch: true, wait:true} );
-            this.$formCreate.find(':submit').addClass('disabled');
+            this.$formCreate.find(':submit').addClass('disabled'); 
+        },
+
+        onChangeClass: function (e) {
+            e.preventDefault();
+
+            var _this = this; 
+
+            var sendData = {
+                'classInstitution': parseInt($(e.currentTarget).val())
+            };
+
+            this.validateClass(sendData, function (respState, respAlert, resp) {
+
+                window.Misc.removeSpinner({
+                    'wrap': _this.$formCreate,
+                    'direct': true
+                });
+                if( respState ){
+                    switch( parseInt(resp.typeclass) ) {
+                        case window._tp.getClassEntrepreneurship['company']:
+                                _this.$('#class-complementary-container').html( _this.templateFormCompany({'opciones': resp.opciones, 'typeclass': parseInt(resp.typeclass) }) );
+                            break;
+                        case window._tp.getClassEntrepreneurship['entrepreneurship']:
+                                _this.$('#class-complementary-container').html( _this.templateFormEntrepreneurship({'typeclass': parseInt(resp.typeclass)}) );
+                            break;
+                        case window._tp.getClassEntrepreneurship['group']:
+                                _this.$('#class-complementary-container').html( _this.templateFormGroup({'opciones': resp.opciones, 'typeclass': parseInt(resp.typeclass) }) );
+                            break;        
+
+                        default:
+                            $('#form-purchase-payment').find(':submit').removeClass('disabled');
+                        break;     
+                    }
+                }
+
+                _this.ready();
+            });
+        },
+
+        /**
+        * validate classInstitution of the team entity
+        * @param String classInstitution
+        * @return Array | [Boolean, Object]
+        */
+        validateClass: function (sendData, callback) {
+
+            var _this = this,
+                respReturn = true,
+                configAlert = this.configAlert,
+                _data = {
+                    'classInstitution': ''
+                };
+
+            if( _.isObject(sendData) )
+                _.extend(_data, sendData);
+
+            window.Misc.setSpinner( _this.$formCreate);
+            $.get(document.url + Route.route('proyecto.clase.espacio'), _data, function (resp) {
+
+                if( resp.success !== undefined ){
+
+                    var type = resp.success ? 'success' : 'alert',
+                        text = resp.success ? 
+                               (resp.message !== undefined ? resp.message : '')
+                               : resp.errors;
+
+                    if( _.isObject(resp.errors) ){
+
+                        var listError = '<ul>';
+
+                        $.each(resp.errors, function(field, item) {
+                             listError += '<li>'+ item[0] +'</li>';
+                        });
+                        listError += '</ul>';
+
+                        text = listError;
+                    }
+                    
+                    var conf = {
+                        'text': text,
+                        'type': type
+                    };
+
+                    _.extend(configAlert, conf);
+
+                    if (!resp.success) {
+
+                        respReturn = false;
+
+                    }
+                }
+
+                if( typeof callback == 'function' ){
+                    callback.call(null, respReturn, configAlert, resp);
+                }
+            });
         },
 
         /**
@@ -125,7 +293,6 @@ app || (app = {});
         * response of the server
         */
         responseServer: function ( model, resp, opts ) {
-
             // response success or error
             var type = resp.success ? 'success' : 'alert',
                 text = resp.success ? 
@@ -161,18 +328,19 @@ app || (app = {});
 
                         if( re.success !== undefined ){
                             if( re.success ){
+                                console.log( 'success true', re.success );
                                 $formReset[0].reset();
                                 $formReset.find('.chosen-select')
                                           .trigger("chosen:updated");
 
-                                if($formReset.data('type')){
-                                    var data = { 'codigo_convocatoria': $formReset.data('call'), 'entity': re.codigo_usuario }
+                                // if($formReset.data('type')){
+                                //     var data = { 'codigo_convocatoria': $formReset.data('call'), 'entity': re.codigo_usuario }
 
-                                    _this.stageUserModel.save( data, {patch: true, wait:true} );
+                                //     _this.stageUserModel.save( data, {patch: true, wait:true} );
 
-                                }else{
+                                // }else{
                                     window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_nickname'), tab: 'basico'}) );
-                                }          
+                                // }          
                                 
                             }else{
                                 window.Misc.showAlertBox( conf );

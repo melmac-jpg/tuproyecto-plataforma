@@ -8,7 +8,7 @@ use Request, Response, View, Auth, Input, App, DB, Log, Lang, URL;
 
 use TuProyecto, SendEmail, Config;
 
-use App\ModeloNegocio, App\Estado, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagUsuario, App\Entidad, App\Usuario, App\UsuarioInstitucion, App\Rol, App\DatoEntidad, App\Grupo, App\Institucion;
+use App\ModeloNegocio, App\Estado, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagUsuario, App\Entidad, App\Usuario, App\UsuarioInstitucion, App\Rol, App\DatoEntidad, App\Grupo, App\Institucion, App\ClaseEmprendimientoInstitucion;
 
 class ProyectoController extends Controller {
 
@@ -59,22 +59,14 @@ class ProyectoController extends Controller {
 
 	public function store()
 	{
+		// return Response::json(array('success' => false, 'errors' => 'muestra errors'));
 		if (Request::ajax()) {
 			$data = Input::all();
 			$entity = new Entidad;
 			if ($entity->isValid($data)) {
 
-		   		// Validate unique url
-				$seo_url = TuProyecto::seoUrl(Input::get('nombre_usuario'));
-				$objEntity = Entidad::getEntityUrl($seo_url);
-				if($objEntity instanceof Entidad) {
-					$project_url = URL::route('proyecto.proyecto', array('project' => $objEntity->nickname_usuario));
-					return Response::json(array('success' => false, 'errors' => Lang::get('project.error.title', array('url' => $project_url))));
-				}
-
 				DB::beginTransaction();
 	        	try {
-
 	        		//User
 	        		$user = new Usuario;
 	        		$user->codigo_estado = Estado::getState('active');
@@ -106,6 +98,7 @@ class ProyectoController extends Controller {
 					$entity->fill($data);
 		   			$entity->codigo_usuario = $user->codigo_usuario;
 		   			$entity->seg_codigo_usuario = Auth::user()->codigo_usuario;
+		   			$entity->codigo_clase_empre_insti = Input::get('codigo_clase_empre_insti');
 		   			if(Input::has('codigo_categoria_clase_espacio') && Input::get('codigo_categoria_clase_espacio')!=0){
 	        			$entity->codigo_categoria_clase_espacio = Input::get('codigo_categoria_clase_espacio');
 	        		}
@@ -122,10 +115,16 @@ class ProyectoController extends Controller {
 					$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('public');
 					$dataEntity->codigo_estado = Estado::getState('active');
 
+					$classEntrepreneurship = ClaseEmprendimientoInstitucion::find($entity->codigo_clase_empre_insti);
+
+					if(!$classEntrepreneurship instanceof ClaseEmprendimientoInstitucion) {
+			            App::abort(404);
+					}
+
 					// Mail notification
 				    $data = [];
 
-		   			switch ($entity->codigo_clase_emprendimiento) {
+		   			switch ($classEntrepreneurship->codigo_clase_emprendimiento) {
 					    case ClaseEmprendimiento::getClass('idea'):
 					    	$data['_subject'] = Lang::get('project.mail.create.idea.subject');
 					    	$data['_template'] = 'emails.project.createidea';
@@ -152,6 +151,9 @@ class ProyectoController extends Controller {
 					}
 
 					$dataEntity->save();
+
+					// cola
+					// Queue::push('App\Entidad@notification',['codigo_contenido' => $model->codigo_contenido, 'codigo_discucion' => $model->codigo_discucion]);
 
 					// Data Template
 				    $data['nombre_proyecto'] = $entity->usuario->nombre_usuario;
