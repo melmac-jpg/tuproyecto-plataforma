@@ -117,42 +117,50 @@ class DiscusionContenido extends Model
 	 */
    	public function notification($job, $data)
    	{
-   		Log::critical("Institucion mail blog -> {$data['codigo_institucion']}");
-   		//Data article
-   		$article = Contenido::select('contenido.*','url_contenido','url_tipo_contenido')
-   			->where('contenido.codigo_contenido', $data['codigo_contenido'] )
-			->join('core.contenido_institucion', function($join) use($data) {
-       			$join->on('contenido.codigo_contenido', '=', 'contenido_institucion.codigo_contenido')
-					->where('contenido_institucion.codigo_institucion', '=', $data['codigo_institucion'])
-					->where('contenido_institucion.codigo_estado', '=', Estado::getState('active'));
-	      	})
-	      	->join('param.tipo_contenido_insti', function($join) use($data) {
-            	$join->on('contenido_institucion.codigo_tipo_cont_institucion', '=', 'tipo_contenido_insti.codigo_tipo_cont_institucion')
-	                ->where('tipo_contenido_insti.codigo_institucion', '=', $data['codigo_institucion'])
-	                ->where('tipo_contenido_insti.codigo_estado', '=', Estado::getState('active'));
-        	})
-        	->join('core.tipo_contenido', 'tipo_contenido_insti.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido')
-			->first();
+   		try
+   		{
+	   		//Data article
+	   		$article = Contenido::select('contenido.*','url_contenido','url_tipo_contenido', 'correo_electronico', 'nombre_usuario')
+	   			->where('contenido.codigo_contenido', $data['codigo_contenido'] )
+				->join('core.contenido_institucion', function($join) use($data) {
+	       			$join->on('contenido.codigo_contenido', '=', 'contenido_institucion.codigo_contenido')
+						->where('contenido_institucion.codigo_institucion', '=', $data['codigo_institucion'])
+						->where('contenido_institucion.codigo_estado', '=', Estado::getState('active'));
+		      	})
+		      	->join('param.tipo_contenido_insti', function($join) use($data) {
+	            	$join->on('contenido_institucion.codigo_tipo_cont_institucion', '=', 'tipo_contenido_insti.codigo_tipo_cont_institucion')
+		                ->where('tipo_contenido_insti.codigo_institucion', '=', $data['codigo_institucion'])
+		                ->where('tipo_contenido_insti.codigo_estado', '=', Estado::getState('active'));
+	        	})
+	        	->join('core.tipo_contenido', 'tipo_contenido_insti.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido')
+	        	->join('seguridad.usuario', 'contenido.codigo_usuario', '=', 'usuario.codigo_usuario')
+				->first();
 
-		// Data discussion
-		$discussion = Discusion::find($data['codigo_discucion']);
-		if(!$discussion instanceof Discusion) {
-			abort(404);
-		}
-		 // Mail notification
-		$data = [];
-		$data['_template'] = 'emails.blog.notification';
-		$data['_subject'] = Lang::get('blog.mail.comment.subject',['user' => $discussion->usuario->nombre_usuario]);
-		// Data Template
-		$data['comment'] = $discussion->texto_discucion;
-		$data['_url_user_action'] = $discussion->usuario->getProfileUrl();
-		$data['url_contenido'] = URL::route('blog.categoria.articulo', ['category'=>$article->url_tipo_contenido, 'article'=>$article->url_contenido], false);
-		$data['_name_user_action'] = $discussion->usuario->nickname_usuario;
-		$data['_to'] = $article->usuario->correo_electronico;
-		$data['_to_name'] = $article->usuario->nombre_usuario;
-		SendEmail::notification($data);
-		// Delete Job
-		$job->delete();
+			// Data discussion
+			$discussion = Discusion::find($data['codigo_discucion']);
+			if(!$discussion instanceof Discusion) {
+				throw new \Exception("Error recuperando discusion, notification discusion contenido. {$data['codigo_discucion']}");
+			}
+
+			 // Mail notification
+			$data = [];
+			$data['_template'] = 'emails.blog.notification';
+			$data['_subject'] = Lang::get('blog.mail.comment.subject',['user' => $discussion->usuario->nombre_usuario]);
+			// Data Template
+			$data['comment'] = $discussion->texto_discucion;
+			$data['_url_user_action'] = $discussion->usuario->getProfileUrl();
+			$data['url_contenido'] = URL::route('blog.categoria.articulo', ['category'=>$article->url_tipo_contenido, 'article'=>$article->url_contenido], false);
+			$data['_name_user_action'] = $discussion->usuario->nickname_usuario;
+			$data['_to'] = $article->correo_electronico;
+			$data['_to_name'] = $article->nombre_usuario;
+			SendEmail::notification($data);
+			
+			// Delete Job
+			$job->delete();
+
+		}catch(\Exception $e){
+            Log::error($e->getMessage());
+        }
 	}
 
 }
