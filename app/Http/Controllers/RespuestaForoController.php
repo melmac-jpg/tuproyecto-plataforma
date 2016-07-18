@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 
 use DB, Request, Response, Input, Lang, Log, App, Queue, Auth;
 
-use App\Foro, App\Estado, App\RespuestaForo, App\PuntoUsuario;
+use App\Foro, App\Estado, App\RespuestaForo, App\PuntoUsuario, App\RegistroSesion;
 
 class RespuestaForoController extends Controller {
 
@@ -71,7 +71,7 @@ class RespuestaForoController extends Controller {
 				$response->success = true;
 
 	   			// Mail notification
-				Queue::push('App\RespuestaForo@notification', array('codigo_respuesta_foro' => $respuestaForo->codigo_respuesta_foro));
+				Queue::push('App\RespuestaForo@notification', ['codigo_respuesta_foro' => $respuestaForo->codigo_respuesta_foro, 'codigo_institucion' => RegistroSesion::getInstitution()]);
 
 				// Commit Transaction
 				DB::commit();

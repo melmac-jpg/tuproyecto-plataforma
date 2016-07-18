@@ -136,9 +136,9 @@ class RespuestaForo extends Model {
    	/**
 	 * Job Queue notification mail.
 	 */
-   	public function notification($job, $data)
+   	public function notification($job, $parameters)
    	{
-		$answer = RespuestaForo::find($data['codigo_respuesta_foro']);
+		$answer = RespuestaForo::find($parameters['codigo_respuesta_foro']);
 		if(!$answer instanceof RespuestaForo) {
 			throw new Exception("RespuestaForo not found");
 		}
@@ -151,25 +151,30 @@ class RespuestaForo extends Model {
 		$participants = Foro::select(DB::raw('DISTINCT(respuesta_foro.codigo_usuario) as codigo_usuario'), 'nombre_usuario', 'usuario_institucion.codigo_institucion', 'correo_electronico')
 			->join('core.respuesta_foro', 'foro.codigo_foro', '=', 'respuesta_foro.codigo_foro')
    			->join('seguridad.usuario', 'seguridad.usuario.codigo_usuario', '=', 'respuesta_foro.codigo_usuario')
-
-   			->join('core.usuario_institucion', function($join) {
+   			->join('core.usuario_institucion', function($join) use($parameters) {
 	       		$join->on('usuario.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
-					->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+					->where('usuario_institucion.codigo_institucion', '=', $parameters['codigo_institucion'])
 					->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
 	      	})
-
-   			->whereNotIn('respuesta_foro.codigo_usuario', [$answer->codigo_usuario,$forum->codigo_usuario])
+   			->join('core.foro_institucion', function($join) use($parameters) {
+       			$join->on('foro.codigo_foro', '=', 'foro_institucion.codigo_foro')
+					->where('foro_institucion.codigo_institucion', '=', $parameters['codigo_institucion'])
+					->where('foro_institucion.codigo_estado', '=', Estado::getState('active'));
+	      	})
+   			->whereNotIn('respuesta_foro.codigo_usuario', [$answer->codigo_usuario, $forum->codigo_usuario])
    			->where('foro.codigo_foro', $answer->codigo_foro)
 			->get();
 
 		// Mail notification
-		$data = array();
+		$data = [];
 		$data['_subject'] = Lang::get('forum.mail.subject');
 		$data['_template'] = 'emails.forum.notification';
+		$data['_inst'] = $parameters['codigo_institucion'];
+
 		// Data Template
 		$data['owner'] = false;
 		$data['titulo_foro'] = $forum->titulo_foro;
-		$data['url_foro'] = URL::route('foro.categoria.tema', array('category' => $forum->categoria->url_categoria_foro, 'theme' => $forum->url_foro), false);
+		$data['url_foro'] = URL::route('foro.categoria.tema', ['category' => $forum->categoria->url_categoria_foro, 'theme' => $forum->url_foro], false);
 		$data['_url_user_action'] = $answer->usuario->getProfileUrl();
 		$data['_name_user_action'] = $answer->usuario->nombre_usuario;
 
