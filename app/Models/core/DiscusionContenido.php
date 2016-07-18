@@ -160,7 +160,7 @@ class DiscusionContenido extends Model
 			$job->delete();
 
 		}catch(\Exception $e){
-			Log::error(sprintf('%s%s', 'SendEmail notification DiscusionContenido: ', $e->getMessage()));
+			Log::error(sprintf('%s:%s', 'DiscusionContenido notification', $e->getMessage()));
         }
 	}
 

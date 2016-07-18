@@ -33,7 +33,7 @@ class SendEmail {
 		// Prepare data institution
 		$institution = Institucion::find(RegistroSesion::getInstitution());
 		if(!$institution instanceof Institucion) {
-			if(isset($data['_inst']) || trim($data['_inst']) != '') {
+			if(isset($data['_inst']) && trim($data['_inst']) != '') {
 				$institution = Institucion::find($data['_inst']);				
 			}
 		}
