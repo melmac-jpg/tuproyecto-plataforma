@@ -1,3 +1,4 @@
+
 <div id="modal-base-tp" class="reveal-modal-main tiny clearfix" data-reveal>
 	{{-- Title modal --}}
 	<div class="title-modal-top">
@@ -53,6 +54,59 @@
             </div>
         </div>
 	</div>
+</div>
+
+{{-- Modal base create entity --}}
+<div id="modal-base-create-entity" class="reveal-modal-main reveal-modal-form small clearfix" data-reveal>
+	{{-- Title modal --}}
+	<div class="title-modal-top">
+		<h6 class="inner-title-modal text-center">Registre su entidad</h6>
+	</div>
+	{{-- Content modal --}}
+	<div class="content-modal">
+		<div id='content-modal-create-entity'>
+			<div class="row">
+				<div class="small-12 columns">
+					<div class="confirm-profile-inner">
+						{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-create-entity')) !!}
+							<div class="row">
+								<div class="tablet-12 columns">
+									<div class="row">
+										<div class="small-12 columns">
+											<select id="codigo_clase_empre_insti" name="codigo_clase_empre_insti" class="chosen-select choice-filter-class" required data-placeholder="Seleccione una clase">
+												<option value=""></option>
+												@foreach( App\ClaseEmprendimiento::getClasses() as $value)
+													<option value="{{ $value->codigo_clase_empre_insti }}">
+														{{ $value->nombre_clase_emprendimiento }}
+													</option>
+												@endforeach
+											</select>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="small-12 columns">
+									<div id="class-complementary-container">
+										{{-- Render info complementary --}}
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="small-12 tablet-4 medium-3 tablet-centered columns">
+									{!! Form::submit('Crear', ['class' => 'button small sky-blue expand btn-shadow radius']) !!}
+								</div>
+							</div>
+						{!! Form::close() !!}	
+					</div>
+				</div>
+			</div>
+			{{-- Render Template js --}}
+		</div>
+	</div>	
+	{{-- Footer modal --}}
+	<div class="footer-modal hidesoft"></div>
+	<a class="close content-close close-reveal-modal">&#215;</a>
 </div>
 
 <div id="modal-base-material" class="reveal-modal-main tiny clearfix" data-reveal>

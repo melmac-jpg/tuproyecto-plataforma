@@ -163,5 +163,4 @@ class DiscusionContenido extends Model
 			Log::error(sprintf('%s:%s', 'DiscusionContenido notification', $e->getMessage()));
         }
 	}
-
 }

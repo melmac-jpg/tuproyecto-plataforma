@@ -113,10 +113,6 @@
 			{{-- Modal create project --}}
 			{{-- Templates Js --}}
 			@include('core.project.form.templates')
-			@include('core.project.form.createproject')
-			@include('core.project.form.createcompany')
-			@include('core.project.form.creategroup')
-			@include('core.project.form.createidea')
 		@endif
 
 	</div>

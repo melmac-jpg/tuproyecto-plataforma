@@ -648,16 +648,10 @@
 														</dd>
 														<dd>
 															<div class="row">
-																<div class="tablet-6 columns text-center">
+																<div class="tablet-12 columns text-center">
 																	<a href="#" id="project" class="create-form text-md sky-blue-text">
 																		<i class="mdi mdi-file-document mdi-18 vcenter"></i>
-																		<span>Crear emprendimiento</span>
-																	</a>
-																</div>
-																<div class="tablet-6 columns text-center">
-																	<a href="#" id="company" class="create-form text-md sky-blue-text">
-																		<i class="mdi mdi-briefcase mdi-18 vcenter"></i>
-																		<span>Crear empresa</span>
+																		<span>Crear entidad</span>
 																	</a>
 																</div>
 															</div>

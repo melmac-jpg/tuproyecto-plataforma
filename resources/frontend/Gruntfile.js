@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -308,9 +308,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/project/projectsurveyitem.js',
 							'./app/scripts/views/project/form/projectcreate.js',
 							'./app/scripts/views/project/form/projectstepbase.js',
-							'./app/scripts/views/project/form/companycreate.js',
-							'./app/scripts/views/project/form/groupcreate.js',
-							'./app/scripts/views/project/form/ideacreate.js',
 							'./app/scripts/views/project/form/editproject.js',
 							'./app/scripts/views/project/form/projecteditname.js',
 							'./app/scripts/views/project/form/projecteditlocation.js',
