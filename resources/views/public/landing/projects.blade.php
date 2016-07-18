@@ -1,4 +1,4 @@
-@if(isset($entities) && count($entities) > 0)
+{{-- @if(isset($entities) && count($entities) > 0)
 <div class="business-images">
 	<ul class="mobile-block-grid-2 tablet-block-grid-3 large-block-grid-4 slick-autoslide list-images-business">
 		@foreach ($entities as $entity)
@@ -28,4 +28,37 @@
 		@endforeach
 	</ul>
 </div>
+@endif --}}
+
+{{-- feature projects --}}
+@if(isset($entities) && count($entities) > 0)
+<section id="projects-land" class="section-land projects-land block-vpadding-both">
+{{-- 	@if(isset($parameters['title_eventos'])) --}}
+		<div class="row">
+	        <div class="small-12 columns">
+	            <h2 class="text-left title-section-land">Proyectos destacados</h2>
+	        </div>
+	    </div>
+	{{-- @endif --}}
+	<div class="row">
+		<div class="small-12 columns">
+			<div class="content-data-list">
+				<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-5 large-block-grid-6 slick-feature-projects slick-browse browse-list-mask list-projects-land">
+					@foreach ($entities as $entity)
+						<li class="item-projects item-carousel">
+							<div class="item-wrap-list radius text-left feature-project-boxes">
+								<div class="flex-video widescreen vimeo">
+									<iframe width="380" height="220" src="{{ $entity->video_entidad }}" frameborder="0" allowfullscreen></iframe>
+								</div>
+								<h3 class="feature-project-title-box">
+									<a class="feature-project-title" href="#">{{{ $entity->nombre_usuario }}}</a>
+								</h3>
+							</div>
+						</li>
+					@endforeach
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
 @endif

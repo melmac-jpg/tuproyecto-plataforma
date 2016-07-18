@@ -138,6 +138,7 @@ var app = app || {};
 			// Render Materialize field form
 			Materialize.updateTextFields();
 			$('select').material_select();
+			$('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength]').characterCounter();
 		},
 
 		/**
@@ -148,7 +149,7 @@ var app = app || {};
 				config = {
 					'.chosen-select': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' '},
 					'.chosen-select-nosearch': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', disable_search: true},
-					'.chosen-select-deselect'  : {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', allow_single_deselect: true},
+					'.chosen-select-deselect': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', allow_single_deselect: true},
 					'.chosen-select-deselect-nosearch': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', allow_single_deselect: true, disable_search: true},
 					'.chosen-select-no-single': {disable_search_threshold:10},
 					'.chosen-select-multiple': {
@@ -159,21 +160,23 @@ var app = app || {};
 				};
 
 			// chosen events listener
-			// $(document).off('chosen:ready', 'select[data-chosenopts]', this.getItemsChosen);
-			// $(document).on('chosen:ready', 'select[data-chosenopts]', this.getItemsChosen);
-			// $(document).on('chosen:ready', 'select[class*=chosen-select]', function (event, params) {
-			// 	var chosen = params.chosen,
-			// 		$chosenResults = chosen.search_results;
+			$(document).off('chosen:ready', 'select[data-chosenopts]', this.getItemsChosen);
+			$(document).on('chosen:ready', 'select[data-chosenopts]', this.getItemsChosen);
+			$(document).on('chosen:ready', 'select[class*=chosen-select]', function (event, params) {
+				var chosen = params.chosen,
+					$chosenResults = chosen.search_results;
 
-			// 	$chosenResults.addClass('scroll-chosen');
-			// 	_this.configScrollbar();
-			// });
+				$chosenResults.addClass('scroll-chosen');
+				_this.configScrollbar();
+			});
 
 			// Instance selects to chosen plugin
 			for (var selector in config) {
 
 				$(selector).each(function(index, el) {
 					var $el = $(el);
+
+					console.log( 'chosen::', $el, $el.data('chosen'));
 
 					if( $el.data('chosen') == undefined ){
 						$el.chosen(config[selector]);
@@ -1450,11 +1453,13 @@ var app = app || {};
 				maxLength: function(el, required, parent) {
 					var $el = $(el),
 						textFld = $el.val(),
-						maxLength = parseInt( $el.data('maxlen') ),
+						maxLength = parseInt( $el.data('maxlen') ) || parseInt( $el.attr('length') ),
 						$counter = $el.next('span.count-field-char').length ? $el.next('span.count-field-char') : $('<span>').addClass('count-field-char');
 
-					$counter.text( maxLength-textFld.length +' Caracteres' );
-					$counter.insertAfter($el);
+					if( $el.data('maxlen') != undefined ) {
+						$counter.text( maxLength-textFld.length +' Caracteres' );
+						$counter.insertAfter($el);
+					}
 
 					return  textFld.length > maxLength ? false : true;
 				},

@@ -25,13 +25,13 @@
 </section>
 @endif --}}
 {{-- @if(isset($programs) && count($programs) > 0) --}}
-<section id="programs-land" class="programs-land block-vpadding-both">
+<section id="programs-land" class="section-land programs-land block-vpadding-both">
 	{{-- @if(isset($parameters['title_eventos'])) --}}
 		<div class="row">
 			<div class="small-12 columns">
 
 				<div class="strip-title-white">
-					<h2 class="text-left programs-section-title">Convocatorias</h2>
+					<h2 class="text-left title-section-land">Convocatorias</h2>
 				</div>
 
 			</div>
@@ -46,7 +46,7 @@
 
 					{{-- @foreach ($programs as $program) --}}
 
-						<li class="item-programs">
+						<li class="item-programs item-carousel">
 
 							<div class="item-wrap-list radius programs-item-land text-center clearfix">
 								<h5 class="text-left programs-call-category-title">Mentalidad y cultura</h5>
@@ -60,7 +60,7 @@
 
 						</li>
 
-						<li class="item-programs">
+						<li class="item-programs item-carousel">
 
 							<div class="item-wrap-list radius programs-item-land text-center clearfix">
 								<h5 class="text-left programs-call-category-title">Mentalidad y cultura</h5>
@@ -74,7 +74,7 @@
 
 						</li>
 
-						<li class="item-programs">
+						<li class="item-programs item-carousel">
 
 							<div class="item-wrap-list radius programs-item-land text-center clearfix">
 								<h5 class="text-left programs-call-category-title">Mentalidad y cultura</h5>
@@ -88,7 +88,7 @@
 
 						</li>
 
-						<li class="item-programs">
+						<li class="item-programs item-carousel">
 
 							<div class="item-wrap-list radius programs-item-land text-center clearfix">
 								<h5 class="text-left programs-call-category-title">Mentalidad y cultura</h5>
@@ -102,7 +102,7 @@
 
 						</li>
 
-						<li class="item-programs">
+						<li class="item-programs item-carousel">
 
 							<div class="item-wrap-list radius programs-item-land text-center clearfix">
 								<h5 class="text-left programs-call-category-title">Mentalidad y cultura</h5>

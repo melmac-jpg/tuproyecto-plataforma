@@ -1,4 +1,4 @@
-<!-- cecar introducción -->
+<!-- cecar intro -->
 <section id="cecar-intro-section" class="block-vpadding-both">
 	<div class="row">
 		<div class="small-12 columns">
@@ -65,12 +65,11 @@
 		</div>
 	</div>
 </section>
-
-<!-- cecar team -->
-<section id="cecar-team" class="block-vpadding-both">
+{{-- cecar team --}}
+<section id="cecar-team" class="section-land block-vpadding-both">
 	<div class="row">
         <div class="small-12 columns">
-            <h2 class="text-left team-section-title">Nuestro equipo</h2>
+            <h2 class="text-left title-section-land">Nuestro equipo</h2>
         </div>
     </div>
 	<div class="row">
@@ -82,16 +81,16 @@
 						<div class="text-left cecar-team-member-box">
 							<img class="cecar-team-member-img" src="http://static.tuproyecto.com/images/institutions/cecar/cecar-team-piedad-buelvas.png">
 							<h5 class="cecar-team-member-name">Piedad Buelvas Martínez</h5>
-							<label class="cecar-team-member-profession">Coord. Incubación y Centro emprendimiento</label>
-							<p class="cecar-team-member-description">Administradora de Empresas, Especialista Gerencia de Mercadeo, incubación, sencibilización, formador de emprendedores.</p>
+							<label class="cecar-team-member-profession">Coord. Centro Emprendimiento y Desarrollo</label>
+							<p class="cecar-team-member-description">Administradora de Empresas, Especialista Gerencia de Mercadeo, incubación, sensibilización, formador de emprendedores.</p>
 						</div>
 					</li>
 					<li>
 						<div class="text-left cecar-team-member-box">
 							<img class="cecar-team-member-img" src="http://static.tuproyecto.com/images/institutions/cecar/cecar-team-jose-mejia.png">
 							<h5 class="cecar-team-member-name">José Mejía Castilla</h5>
-							<label class="cecar-team-member-profession">Tutor y formador en espíritu emprendedor</label>
-							<p class="cecar-team-member-description">Ingeniero Industrial, especialista en administración financiera, tutor planes de negocio, formador de emprendedores.</p>
+							<label class="cecar-team-member-profession">Tutor y Formador en espíritu emprendedor</label>
+							<p class="cecar-team-member-description">Ingeniero Industrial, Especialista en Administración Financiera, tutor planes de negocio, formador de emprendedores.</p>
 						</div>
 					</li>
 					<li>
@@ -99,15 +98,15 @@
 							<img class="cecar-team-member-img" src="http://static.tuproyecto.com/images/institutions/cecar/cecar-team-hernando-puentes.png">
 							<h5 class="cecar-team-member-name">Hernando Puentes Lozano</h5>
 							<label class="cecar-team-member-profession">Coord. CEDE – Seccional Montería</label>
-							<p class="cecar-team-member-description">Administrador de empresas , especialista en emprendimiento, contaduría publica, tutor de plan de negocio.</p>
+							<p class="cecar-team-member-description">Administrador de Empresas, Especialista en Emprendimiento, Contaduría Pública, tutor de plan de negocio.</p>
 						</div>
 					</li>
 					<li>
 						<div class="text-left cecar-team-member-box">
 							<img class="cecar-team-member-img" src="http://static.tuproyecto.com/images/institutions/cecar/cecar-team-nestor-bravo.png">
 							<h5 class="cecar-team-member-name">Nestor Bravo Chadid</h5>
-							<label class="cecar-team-member-profession">Cargo</label>
-							<p class="cecar-team-member-description">Estudios</p>
+							<label class="cecar-team-member-profession">Administrador de Empresas.</label>
+							<p class="cecar-team-member-description">Habilidades en manejo comercial y de personal. Experiencia en el área de mercadeo, asesoría en proyectos productivos en el sector publico y privado. Tutor y formador de emprendimiento</p>
 						</div>
 					</li>
 				</ul>

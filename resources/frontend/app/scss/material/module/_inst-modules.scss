@@ -184,10 +184,6 @@ button, .button {
 // forms overwrite styles
 // ======================
 form {
-	label{
-		color: #{$secondary-color};
-	}
-
 	ul.list-stages-check {
 		> li{
 			input[type="radio"] {
@@ -317,15 +313,20 @@ textarea.materialize-textarea {
 
 // Radio buttons
 // ------------
-[type="radio"]:not(:checked) + label:before,
-[type="radio"]:not(:checked) + label:after {
-	border-color: #{$secondary-color};
+[type="radio"]:not(:checked) + label:hover, [type="radio"].with-gap:checked + label {
+	color: #{$secondary-color};
+
+	&:before, &:after {
+		border-color: #{$secondary-color};
+	}
 }
 
-[type="radio"]:checked + label:after,
-[type="radio"].with-gap:checked + label:before,
-[type="radio"].with-gap:checked + label:after {
-	border-color: #{$secondary-color};
+[type="radio"]:checked + label {
+	color: #{$secondary-color};
+
+	&:after {
+		border-color: #{$secondary-color};
+	}
 }
 
 [type="radio"]:checked + label:after,
@@ -338,6 +339,10 @@ textarea.materialize-textarea {
 [type="checkbox"] {
 
 	/* checkbox aspect */
+	+ label:hover {
+		color: #{$secondary-color};
+	}
+
 	+ label:before,
 	&:not(.filled-in) + label:after {
 		border-color: #{$secondary-color};
@@ -353,7 +358,7 @@ textarea.materialize-textarea {
 
 // Filled in Style
 [type="checkbox"].filled-in {
-	&:not(:checked) + label:after {
+	&:not(:checked) + label:hover:after {
 		border-color: #{$secondary-color};
 	}
 

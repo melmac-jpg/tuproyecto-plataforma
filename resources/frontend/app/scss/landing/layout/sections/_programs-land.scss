@@ -4,21 +4,9 @@
 		background-color: $gray-cloud;
 		@extend %top-line-transition !optional;
 
-		.programs-section-title {
-			font-weight: 100;
-			font-size: rem-calc(34);
-		}
-
 		ul.list-programs-land {
 			overflow: hidden;
 			background-color: transparent;
-			padding-bottom: rem-calc(45);
-
-			// @include redefine-padding-gb( rem-calc(0 15 15), rem-calc(5), rem-calc(5));
-
-			.slick-list {
-				padding-left: 0 !important;
-			}
 
 			li.item-programs {
 				padding: rem-calc(0 13);

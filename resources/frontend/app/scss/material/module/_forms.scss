@@ -109,18 +109,6 @@
 		.check-error{
 			@extend .check-error;
 		}
-		.count-field-char{
-			position: absolute;
-			right: rem-calc(15);
-			top: auto; //95%;
-			bottom: rem-calc(10);
-			font: {
-				family: $font-family-sanfrancisco;
-				size: rem-calc(12);
-				weight: 200;
-			}
-			color: $form-color-alter;
-		}
 
 		input, textarea, select{
 			@include input-placeholder {
@@ -409,8 +397,8 @@ form {
 		background: $input-bg-color;
 	}
 
+	// styles for labels
 	label {
-		color: $secondary-color;
 
 		&.label-terms {
 			margin: 0px;
@@ -421,6 +409,21 @@ form {
 		}
 	}
 
+	// styles for counter characters or wrods
+	.count-field-char {
+		position: absolute;
+		right: rem-calc(15);
+		top: auto;
+		bottom: 0;
+		font: {
+			family: $font-family-sanfrancisco;
+			size: rem-calc(12);
+			weight: 200;
+		}
+		color: $oil;
+	}
+
+	// style for fields
 	input, textarea, select {
 
 		@include input-placeholder {
@@ -455,6 +458,10 @@ form {
 	}
 
 	input[type="radio"], input[type="checkbox"] {
+
+		+ label {
+			color: $radio-empty-color;
+		}
 
 		// button check
 		&.check-btn {
@@ -805,16 +812,17 @@ form {
 			display: inline-block;
 			vertical-align: middle;
 			background: transparent;
-			background-color: $bgcolor-main-wrap;
-			border: none;
-			border-color: transparent;
+			background-color: transparent;
+			// border: none;
+			// border-color: transparent;
 			margin: 0px;
 			padding: rem-calc(18 0);
 	    width: 1px;
 	    height: 70%;
 	    clip: rect(0px, 0px, auto, 0px);
 			z-index: 99;
-			@include box-shadow( none );
+			// @include box-shadow( none );
+			@include box-sizing(border-box);
 			@include transition(all 200ms linear);
 			@include radius($global-radius);
 
@@ -1097,8 +1105,8 @@ ul.list-info-editing {
 	.ui-spinner-input {
 		margin-bottom: 0px;
     border: none;
-		height: $input-height / 1.5;
-		line-height: $input-height / 1.5;
+		height: $input-height / 1.3;
+		line-height: $input-height / 1.3;
 	}
 
 	&.error {

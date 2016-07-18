@@ -54,7 +54,7 @@
 	<div class="row">
 		<div class="small-12 tablet-4 tablet-centered columns">
 			{!! Form::hidden('typeuser',App\Usuario::typeUser('entity'),array("id"=>"typeuser")) !!}
-			{!! Form::submit('Registrarse', ['class' => 'button medium sky-blue expand btn-lowerc btn-shadow radius']) !!}
+			{!! Form::submit('Registrarse', ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius']) !!}
 		</div>
 	</div>
 {!! Form::close() !!}

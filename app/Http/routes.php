@@ -328,8 +328,6 @@ Route::group(['prefix' => 'discusion'], function()
 Route::group(['prefix' => 'blog'], function()
 {
 	Route::resource('discusion', 'DiscusionContenidoController', ['only' => ['index','store','destroy']]);
-
-	Route::resource('comentario', 'ComentarioContenidoController', ['only' => ['index','store']]);
 	Route::get('{category}', array('as' => 'blog.categoria', 'uses' => 'BlogController@filterCategory'));
 	Route::get('{category}/{article}', array('as' => 'blog.categoria.articulo', 'uses' => 'BlogController@showUrl'));
 });

@@ -14,28 +14,6 @@
 // ----------------
 // Structure styles
 // ----------------
-form {
-	input[type="text"],
-	input[type="password"],
-	input[type="date"],
-	input[type="datetime"],
-	input[type="datetime-local"],
-	input[type="month"],
-	input[type="week"],
-	input[type="email"],
-	input[type="number"],
-	input[type="search"],
-	input[type="tel"],
-	input[type="time"],
-	input[type="url"],
-	input[type="color"], textarea{
-		border-color: scale-color($primary-color, $lightness: -20%);
-		&:focus{
-			border-color: scale-color($primary-color, $lightness: -30%);
-		}
-	}
-}
-
 a{
 	color: #{$primary-color};
 	&.read-more{
@@ -311,6 +289,13 @@ a{
 	*/
 	#{$main-land} {
 
+		.section-land {
+
+			.title-section-land {
+				color: $secondary-color;
+			}
+		}
+
 		.statistic-count{
 			@include set-color-and-bgcolor($color-cifras-land, $background-cifras-land);
 
@@ -441,15 +426,18 @@ a{
 					.events-title-anchor-land {
 						color: $steel;
 					}
+
 					.event-date-day {
 						&:after {
 							background-color: $iron;
 						}
 					}
+
 					&:hover {
 						.events-title-anchor-land {
 							color: $secondary-color;
 						}
+
 						.event-date-day {
 							&:after {
 								background-color: $secondary-color;
@@ -468,11 +456,13 @@ a{
 			.programs-section-title {
 				color: $secondary-color;
 			}
+
 			.programs-call-category-title {
 				&:after {
 					background-color: $secondary-color;
 				}
 			}
+
 			.programs-title {
 				.programs-title-anchor-land {
 					color: $secondary-color;
@@ -481,15 +471,37 @@ a{
 		}
 
 		/*
-		* Programs section
+		* Partners section
 		* ----------------
 		*/
 		.partners-logos {
 			.partners-section-title {
 				color: $secondary-color;
 			}
+		}
+
+		/*
+		* Projects section
+		* --------------
+		*/
+
+		.projects-land {
+			ul.list-projects-land {
+				.feature-project-boxes {
+					.feature-project-title {
+						color: $steel;
+					}
+
+					&:hover {
+						.feature-project-title {
+							color: $secondary-color;
+						}
+					}
+				}
+			}
 
 		}
+
 
 
 		// slicks plugin

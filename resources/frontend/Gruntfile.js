@@ -81,13 +81,14 @@ module.exports = function(grunt) {
 						 	'./app/libs/Materialize/js/global.js',
 						 	'./app/libs/Materialize/js/animation.js',
 						 	'./app/libs/Materialize/js/dropdown.js',
+						 	'./app/libs/Materialize/js/character_counter.js',
 						 	'./app/libs/Materialize/js/forms.js',
 						 	'./app/libs/foundation/js/foundation.js',
 						 	'./app/libs/underscore/underscore.js',
 						 	'./app/libs/backbone/backbone.js',
 						 	'./app/libs/backbone.paginator/lib/backbone.paginator.js',
 						 	'./app/libs/jquery.tagsinput/src/jquery.tagsinput.js',
-						 	'./app/libs/chosen/chosen.jquery.min.js',
+						 	'./app/libs/chosen/chosen.jquery.js',
 						 	'./app/libs/wysiwyg.js/src/wysiwyg.js',
 						 	'./app/libs/wysiwyg.js/src/wysiwyg-editor.js',
 						 	'./app/libs/jqcloud2/dist/jqcloud.js',
@@ -318,9 +319,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/project/projectsurveyitem.js',
 							'./app/scripts/views/project/form/projectcreate.js',
 							'./app/scripts/views/project/form/projectstepbase.js',
-							'./app/scripts/views/project/form/companycreate.js',
-							'./app/scripts/views/project/form/groupcreate.js',
-							'./app/scripts/views/project/form/ideacreate.js',
 							'./app/scripts/views/project/form/editproject.js',
 							'./app/scripts/views/project/form/projecteditname.js',
 							'./app/scripts/views/project/form/projecteditlocation.js',
@@ -536,6 +534,7 @@ module.exports = function(grunt) {
 			// 	options: {
 			// 		loadPath: [
 			// 			'./app/libs/foundation/scss',
+			// 			'./app/libs/Materialize/sass',
 			// 			'./app/libs/fontawesome/scss',
 			// 			'./app/libs/slick.js/slick',
 			// 			'./app/libs/'
@@ -555,7 +554,7 @@ module.exports = function(grunt) {
 			    		'./app/libs/jquery-ui/themes/base/all.css'
 			    	],
 			    '../../public/css/vendor.min.css': [
-			    		'./app/libs/chosen/chosen.min.css',
+			    		'./app/libs/chosen/chosen.css',
 			    		'./app/libs/wysiwyg.js/src/wysiwyg-editor.css',
 			    		'./app/libs/jqcloud2/dist/jqcloud.css',
 			    		'./app/libs/foundation-datepicker/stylesheets/foundation-datepicker.css',

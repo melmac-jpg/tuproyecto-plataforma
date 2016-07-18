@@ -70,18 +70,15 @@ app || (app = {});
 				}
 			});
 
-			if(window.Misc.checkSession(false)) {
-
-				//to render like link for post
-				this.likeLinkView = new window.app.LikeView({
-					el: this.$likeLink,
-					collection: this.likeList,
-					attributes: {
-						'data-srcparams': this.model.get('srcparams')
-					}
-				});
-				this.likeLinkView.$countLikes = this.$countLikes;
-			}
+			//to render like link for post
+			this.likeLinkView = new window.app.LikeView({
+				el: this.$likeLink,
+				collection: this.likeList,
+				attributes: {
+					'data-srcparams': this.model.get('srcparams')
+				}
+			});
+			this.likeLinkView.$countLikes = this.$countLikes;
 
 			// Trigger plugins
 			if( _.has($.fn, 'foundation') ){

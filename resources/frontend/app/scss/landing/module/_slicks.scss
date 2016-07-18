@@ -5,6 +5,11 @@
 
 // Styles for slick browse
 .slick-browse {
+	padding-bottom: rem-calc(45) !important;
+
+	.item-carousel {
+		padding: rem-calc(0 13);
+	}
 
 
 	.slick-prev, .slick-next {
@@ -35,7 +40,8 @@
 	}
 
 	.slick-list {
-		// overflow: visible;
+		padding-left: 0 !important;
+
 
 		.slick-track {
 			padding: rem-calc(10 0);

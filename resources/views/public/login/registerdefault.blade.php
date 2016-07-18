@@ -121,7 +121,7 @@
 		<div class="small-12 tablet-4 tablet-centered columns">
  			<input type="hidden" name="outer_field" value="success" />
 			{!! Form::hidden('typeuser',App\Usuario::typeUser('person'),array("id"=>"typeuser")) !!}
-			{!! Form::submit('Registrarse', ['class' => 'button medium sky-blue expand btn-lowerc btn-shadow radius']) !!}
+			{!! Form::submit('Registrarse', ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius']) !!}
 		</div>
 	</div>
 	<input type="hidden" id="fecha_nacimiento_usuario" name="fecha_nacimiento_usuario" value="">

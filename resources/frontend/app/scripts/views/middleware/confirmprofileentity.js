@@ -455,8 +455,8 @@ app || (app = {});
         },
 
         /**
-        * validate E-mail of the team project
-        * @param String email
+        * validate classInstitution of the team entity
+        * @param String classInstitution
         * @return Array | [Boolean, Object]
         */
         validateClass: function (sendData, callback) {

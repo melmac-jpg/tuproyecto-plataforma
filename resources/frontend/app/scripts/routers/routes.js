@@ -127,9 +127,9 @@ app || (app = {});
 			this.projectList = new app.ProjectList();
 			this.groupList = new app.GroupList();
 			this.projectCreateView = new app.ProjectCreateView( {model:new app.ProjectModel()} );
-			this.companyCreateView = new app.CompanyCreateView( {model:new app.ProjectModel()} );
-			this.groupCreateView = new app.GroupCreateView( {model:new app.ProjectModel()} );
-			this.ideaCreateView = new app.IdeaCreateView( {model:new app.ProjectModel()} );
+			// this.companyCreateView = new app.CompanyCreateView( {model:new app.ProjectModel()} );
+			// this.groupCreateView = new app.GroupCreateView( {model:new app.ProjectModel()} );
+			// this.ideaCreateView = new app.IdeaCreateView( {model:new app.ProjectModel()} );
 
 			/*Call Resources*/
 			this.callList = new app.CallList();

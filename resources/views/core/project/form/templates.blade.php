@@ -26,7 +26,7 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-location') ) !!}
 		<div class="row">
 			<div class="columns small-12">
-				<select name="codigo_categoria_proyecto" class="chosen-select" required data-placeholder="Seleccione una categoria">
+				<select name="codigo_categoria_proyecto" class="choice-select" required data-placeholder="Seleccione una categoria">
 					<option value=""></option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $category)
 						<option value="{{ $category->key }}" <%- codigo_categoria_proyecto == '{{ $category->key }}' ? 'selected': ''%> >{{ $category->value }}</option>
@@ -37,7 +37,7 @@
 
 		<div class="row">
 			<div class="columns small-12">
-				<select name="codigo_ciudad" class="chosen-select" required data-placeholder="Seleccione una ubicación">
+				<select name="codigo_ciudad" class="choice-select" required data-placeholder="Seleccione una ubicación">
 					<option value=""></option>
 					@foreach( App\Ciudad::getCities() as $city)
 						<option value="{{ $city->key }}" <%- codigo_ciudad == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
@@ -148,7 +148,7 @@
 		<div class="row">
 			<div class="tablet-12 tablet-centered columns">
 				{!! Form::select('codigo_sector_interes', ['' => ''] + App\SectorInteres::getInterests(), null, [
-					'class'=> 'chosen-select',
+					'class'=> 'choice-select',
 					'data-placeholder' => 'Seleccione sector de interés',
 					'required' => 'required'])
 				!!}
@@ -187,7 +187,7 @@
 							<input type="text" id="email" name="email" placeholder="E-mail" required pattern="email">
 						</div>
 						<div class="columns small-4">
-							<select name="codigo_rol_usuario_grupo_insti" class="chosen-select-deselect" required data-placeholder="Seleccione un rol">
+							<select name="codigo_rol_usuario_grupo_insti" class="choice-select-deselect" required data-placeholder="Seleccione un rol">
 								<option value=""></option>
 								@foreach( App\RolUsuarioGrupo::getUserGroupRol() as $roleuser)
 									<option value="{{ $roleuser->key }}">{{ $roleuser->value }}</option>
@@ -286,7 +286,7 @@
 		<div class="row">
 			<div class="tablet-12 tablet-centered columns">
 				{!! Form::select('codigo_patrocinador', ['' => ''] + App\Patrocinador::getSponsors(), null, [
-					'class'=> 'chosen-select',
+					'class'=> 'choice-select',
 					'data-placeholder' => 'Seleccione un patrocinador',
 					'required' => 'required'])
 				!!}
@@ -409,7 +409,7 @@
 						<div class="tablet-4 columns">
 							<div class="row">
 								<div class="small-6 columns">
-									{!! Form::select('codigo_documento', ( ['' => ''] + App\Documento::getDocuments() ), null, ['class' => 'chosen-select-nosearch qq-hide',
+									{!! Form::select('codigo_documento', ( ['' => ''] + App\Documento::getDocuments() ), null, ['class' => 'choice-select qq-hide',
 											'id' => 'codigo_documento',
 											'data-placeholder' => 'Seleccione tipo',
 											'required' => 'required'
@@ -418,7 +418,7 @@
 									<span class="label-codigo-documento qq-hide">tipo de documento</span>
 								</div>
 								<div class="small-6 columns">
-									{!! Form::select('codigo_privacidad_contenido', ( ['' => ''] + App\PrivacidadContenido::getPrivaciesContent() ), App\PrivacidadContenido::getPrivacy('public'), ['class' => 'chosen-select-nosearch',
+									{!! Form::select('codigo_privacidad_contenido', ( ['' => ''] + App\PrivacidadContenido::getPrivaciesContent() ), App\PrivacidadContenido::getPrivacy('public'), ['class' => 'choice-select',
 											'id' => 'codigo_privacidad_contenido',
 											'data-placeholder' => 'Seleccione privacidad',
 											'required' => 'required'
@@ -493,7 +493,7 @@
 				@if(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('terpel'))
 					<span id="project-category-edit" class="gray-light-text field-text"><em><%- cargo_entidad %></em><%= _.isUndefined(cargo_entidad) ||  _.isNull(cargo_entidad) ? '<span class="edit-no-result project-top-info-item text-dmd">Institución</span>' : '' %></span>
 					<span class="slah-separator">&frasl;</span>
-				@endif		
+				@endif
 				<span class="gray-light-text field-text">
 					<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
 						<i class="mdi mdi-map-marker-radius mdi-21 vcenter"></i>

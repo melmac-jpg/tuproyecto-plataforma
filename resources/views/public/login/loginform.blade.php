@@ -62,7 +62,8 @@
 					<div class="small-12 columns input-field">
 						<i class="mdi mdi-lock prefix"></i>
 						{!! Form::password('password', [
-							'required' => 'required'
+							'required' => 'required',
+							'class' => 'validate'
 						])
 						!!}
 						<label for="password" data-error="Campo obligatorio.">Contraseña</label>
@@ -70,7 +71,7 @@
 				</div>
 				<div class="row">
 					<div class="small-12 columns">
-						{!! Form::submit(Lang::get('app.login'), array('class' => 'button medium sky-blue expand btn-lowerc btn-shadow radius')) !!}
+						{!! Form::submit(Lang::get('app.login'), array('class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius')) !!}
 					</div>
 				</div>
 				<div class="row">

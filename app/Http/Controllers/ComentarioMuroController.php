@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 
 use Request, Response, Input, DB, Auth, Queue, Log, Lang, App;
 
-use App\Muro, App\Comentario, App\ComentarioMuro, App\Estado;
+use App\Muro, App\Comentario, App\ComentarioMuro, App\Estado, App\RegistroSesion;
 
 class ComentarioMuroController extends Controller {
 
@@ -76,7 +76,7 @@ class ComentarioMuroController extends Controller {
 	   				// PuntoUsuario::gamification('muro.comentario.participar', Estado::getState('active'), Auth::user()->codigo_usuario, $comentarioMuro->codigo_muro, $comentarioMuro->codigo_comentario);
 
 		   			// Mail notification
-					Queue::push('App\ComentarioMuro@notification',['codigo_muro' => $comentarioMuro->codigo_muro, 'codigo_comentario' => $comentarioMuro->codigo_comentario]);
+					Queue::push('App\ComentarioMuro@notification',['codigo_muro' => $comentarioMuro->codigo_muro, 'codigo_comentario' => $comentarioMuro->codigo_comentario, 'codigo_institucion' => RegistroSesion::getInstitution()]);
 
 		   			// Prepare response
 					$response = ComentarioMuro::buildComment(ComentarioMuro::getComment($comentarioMuro->codigo_muro, $comentarioMuro->codigo_comentario));
