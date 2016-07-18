@@ -22,6 +22,13 @@ class Terpel
 
 	public static $comparte = 25;
 
+    public static function getClassEntrepreneurship($class) {
+        switch ($class) :
+            case 'entrepreneurship': return 3;
+            default: return 'Not class identified';
+        endswitch;
+    }
+
    	/**
 	 * Custom actions insert register terpel.
 	 * 
@@ -182,7 +189,7 @@ class Terpel
 		   			// Entity
 		   			$entity->codigo_usuario = $user->codigo_usuario;
 		   			$entity->seg_codigo_usuario = Auth::user()->codigo_usuario;
-		   			$entity->codigo_clase_emprendimiento = ClaseEmprendimiento::getClass('entrepreneurship');
+		   			$entity->codigo_clase_empre_insti = self::getClassEntrepreneurship('entrepreneurship');
 		   			$entity->save();
 			   		
 		   			// Data Entity

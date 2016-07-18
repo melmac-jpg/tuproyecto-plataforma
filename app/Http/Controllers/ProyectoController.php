@@ -28,7 +28,7 @@ class ProyectoController extends Controller {
 	 */
 	public function index()
 	{
-		if(Request::ajax()){
+		if(Request::ajax()) {
 			return Response::json(Entidad::getEntitys());
 		}
 		if(RegistroSesion::getInstitution() == Institucion::getInstitution('terpel')){
