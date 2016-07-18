@@ -45,32 +45,27 @@
 				<label class="label title text-center text-md gray-base-text lighter-text">Ingresa con tu e-mail y contraseña</label>
 			</div>
 			{!! Form::open(array('route' => 'auth.login','id' => 'form-login-email', 'data-abide' => '')) !!}
-				<div class="row collapse">
-					<div class="small-2 columns">
-				      <span class="prefix"><i class="fa fa-envelope"></i></span>
-				    </div>
-					<div class="small-10 columns">
+				<div class="row">
+					<div class="small-12 columns input-field">
+						<i class="mdi mdi-email prefix"></i>
 						{!! Form::text('correo_electronico', Input::old('correo_electronico'), [
 							'id' => 'correo_electronico',
 							'required' => 'required',
-							'placeholder' => 'E-mail',
+							'class' => 'validate',
 							'pattern' => 'email'
 						])
 						!!}
-						<small class="error">E-mail incorrecto.</small>
+						<label for="correo_electronico" data-error="E-mail incorrecto.">E-mail</label>
 					</div>
 				</div>
-				<div class="row collapse">
-					<div class="small-2 columns">
-				      <span class="prefix"><i class="fa fa-key"></i></span>
-				    </div>
-					<div class="small-10 columns">
+				<div class="row">
+					<div class="small-12 columns input-field">
+						<i class="mdi mdi-lock prefix"></i>
 						{!! Form::password('password', [
-							'required' => 'required',
-							'placeholder' => 'Contraseña'
+							'required' => 'required'
 						])
 						!!}
-						<small class="error">Campo obligatorio.</small>
+						<label for="password" data-error="Campo obligatorio.">Contraseña</label>
 					</div>
 				</div>
 				<div class="row">

@@ -26,6 +26,11 @@ module.exports = function(grunt) {
 			landing: {
 				files: {
 						'../../public/js/vendor/vendor-landing.min.js': [
+							'./app/libs/Materialize/js/initial.js',
+						 	'./app/libs/Materialize/js/global.js',
+						 	'./app/libs/Materialize/js/animation.js',
+						 	'./app/libs/Materialize/js/dropdown.js',
+						 	'./app/libs/Materialize/js/forms.js',
 							'./app/libs/foundation/js/foundation.js',
 						 	'./app/libs/underscore/underscore.js',
 						 	'./app/libs/backbone/backbone.js',
@@ -72,6 +77,11 @@ module.exports = function(grunt) {
 						 	'./app/libs/jquery-ui/ui/spinner.js'
 						],
 					 '../../public/js/vendor/vendor.min.js': [
+						 	'./app/libs/Materialize/js/initial.js',
+						 	'./app/libs/Materialize/js/global.js',
+						 	'./app/libs/Materialize/js/animation.js',
+						 	'./app/libs/Materialize/js/dropdown.js',
+						 	'./app/libs/Materialize/js/forms.js',
 						 	'./app/libs/foundation/js/foundation.js',
 						 	'./app/libs/underscore/underscore.js',
 						 	'./app/libs/backbone/backbone.js',
@@ -511,6 +521,7 @@ module.exports = function(grunt) {
 				options: {
 					loadPath: [
 						'./app/libs/foundation/scss',
+						'./app/libs/Materialize/sass',
 						'./app/libs/fontawesome/scss',
 						'./app/libs/slick.js/slick',
 						'./app/libs/'

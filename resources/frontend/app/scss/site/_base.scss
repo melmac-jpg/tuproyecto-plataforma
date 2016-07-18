@@ -388,7 +388,7 @@ $mobile-only:	"#{$screen} and (min-width:#{lower-bound($mobile-range)}) and (max
 	// }
 }
 %box-bgcolor{
-	background-color: #{$light-blue};
+	background-color: color('light-blue', 'lighten-5');
 }
 
 //	color and background-color custom

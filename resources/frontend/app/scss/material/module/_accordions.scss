@@ -25,7 +25,7 @@
 			padding: rem-calc(0 0 2);
 
 			&:not(:last-of-type) {
-				border-bottom: 2px solid $light-blue;
+				border-bottom: 2px solid color('light-blue', 'lighten-5');
 			}
 
 			.link-to-theme-video, .link-attached-theme {
@@ -69,7 +69,7 @@
 			> a {
 	      color: $sky-blue;
 	    }
-		} 
+		}
 	}
 
 	.content-theme {
@@ -95,7 +95,7 @@
 			$font-color: $gray-base,
 			$font-size: rem-calc(14)
 		);
-		
+
 		&:not(:last-of-type) {
 			border-bottom: 1px solid $hr-border-color	;
 		}
@@ -209,7 +209,7 @@
 					content: counter(pos-theme)'.';
 			    margin-right: 5px;
 			    color: scale-color($gray-base, $lightness: 30%);
-				}	
+				}
 			}
 
 			&.active {

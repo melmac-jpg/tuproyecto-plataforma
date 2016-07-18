@@ -65,7 +65,7 @@
 	// }
 }
 %box-bgcolor {
-	background-color: #{$light-blue};
+	background-color: color('light-blue', 'lighten-5');
 }
 
 // b. List variable selectors

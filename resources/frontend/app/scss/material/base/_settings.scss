@@ -639,7 +639,7 @@ $f-dropdown-content-padding: rem-calc(20);
 // 11. Forms
 // - - - - - - - - - - - - - - - - - - - - - - - - -
 
-// $include-html-form-classes: $include-html-classes;
+$include-html-form-classes: false; //$include-html-classes;
 
 // We use this to set the base for lots of form spacing and positioning styles
 $form-spacing: rem-calc(16);
@@ -1303,7 +1303,7 @@ $sub-nav-item-divider-margin: rem-calc(0);
 
 // These control the background color for the table and even rows
 $table-bg: $white;
-$table-even-row-bg: $light-blue;
+$table-even-row-bg: color('light-blue', 'lighten-5');
 
 // These control the table cell border style
 // $table-border-style: solid;

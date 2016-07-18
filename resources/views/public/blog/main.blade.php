@@ -208,7 +208,7 @@
 															</ul>
 														</li>
 													</ul>
-													<a href="#" title="Compartir" data-dropdown="drop-shared-social-article" aria-controls="drop-shared-social-article" data-options="align:bottom;is_hover:true;hover_timeout:500">
+													<a title="Compartir" data-dropdown="drop-shared-social-article" aria-controls="drop-shared-social-article" data-options="align:bottom;is_hover:true;hover_timeout:500">
 														<i class="mdi mdi-share-variant mdi-21"></i>
 													</a>
 												</li>
@@ -218,7 +218,7 @@
 															<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 														</li>
 													</ul>
-													<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-article" aria-controls="drop-liked-article" data-options="align:top;is_hover:true;hover_timeout:500">
+													<a class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-article" aria-controls="drop-liked-article" data-options="align:top;is_hover:true;hover_timeout:500">
 														<i class="mdi mdi-thumb-up-outline mdi-21"></i>
 														<span class="data-count-likes text-xmd"><%- contador_like %></span>
 													</a>
