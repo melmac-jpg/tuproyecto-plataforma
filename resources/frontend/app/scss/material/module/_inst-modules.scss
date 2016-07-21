@@ -14,6 +14,7 @@
 // 06. Posts
 // 07. Forms
 // 08. Dropdowns
+// 09. Sub navegation
 
 //
 // Variables
@@ -408,6 +409,23 @@ textarea.materialize-textarea {
 
 		& > a, & > span {
 			color: #{$secondary-color};
+		}
+	}
+}
+
+// 09. Sub navegation
+// ------------------
+.views-sub-nav {
+
+	> li, > dd {
+		button, .button {
+			background-color: #{$secondary-bg-color};
+		}
+
+		&.active {
+			> a {
+				color: #{$secondary-color};
+			}
 		}
 	}
 }
