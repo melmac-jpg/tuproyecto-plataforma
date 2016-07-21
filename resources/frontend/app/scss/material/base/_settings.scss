@@ -657,7 +657,7 @@ $input-font-color: $oil !important;
 $input-font-size: rem-calc(14);
 $input-bg-color: $white;
 $input-focus-bg-color: scale-color($white, $lightness: -2%);
-$input-border-color: #D0D0D0;
+// $input-border-color: #D0D0D0;
 $input-focus-border-color: scale-color(#D0D0D0, $lightness: -10%);
 $input-border-style: solid;
 $input-border-width: 1px;
@@ -1162,7 +1162,7 @@ $side-nav-padding: rem-calc(0 0 14);
 // We use these to control list styles.
 // $side-nav-list-type: none;
 // $side-nav-list-position: inside;
-// $side-nav-list-margin: rem-calc(0 0 7 0);
+$side-nav-list-margin: rem-calc(0 0 10 0);
 
 // We use these to control link styles.
 $side-nav-link-color: $body-font-color;

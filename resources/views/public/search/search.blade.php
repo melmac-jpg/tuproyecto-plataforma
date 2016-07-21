@@ -32,12 +32,12 @@
 					<div class="row">
 						<div class="small-12 columns">
 							{!! Form::open(['route' => 'search.index', 'method' => 'get']) !!}
-								<div class="row collapse">
+								<div class="row col-equal-height">
 									<div class="mobile-10 columns">
 										<input type="text" id="search" name="search" value="{{ request('search', '') }}" placeholder="Buscar articulos, cursos o foros..."/>
 									</div>
-									<div class="mobile-2 columns">
-										{!! Form::submit('Buscar', array('class' => 'postfix button sky-blue small radius postfix')) !!}
+									<div class="mobile-2 columns vcenter">
+										{!! Form::submit('Buscar', array('class' => 'postfix button expand sky-blue small radius postfix')) !!}
 									</div>
 									<input type="hidden" name="type" value="{{ request('type', '') }}">
 								</div>

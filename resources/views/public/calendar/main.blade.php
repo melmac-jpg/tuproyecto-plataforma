@@ -13,16 +13,16 @@
 						{!! Form::open(array('route' => null, 'id' => 'form-events-filter')) !!}
 							<div class="row">
 								<div class="small-3 columns">
-									{!! Form::select("year",['' => ''] + TuProyecto::getYears(),null, ['class'=>'choice-select-deselect choice-filter-events', 'id'=>'filter-events-year', 'data-placeholder' => Lang::choice('app.year', 1)] )!!}
+									{!! Form::select("year",['' => ''] + TuProyecto::getYears(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-year', 'data-placeholder' => Lang::choice('app.year', 1)] )!!}
 								</div>
 								<div class="small-3 columns">
-									{!! Form::select("month",['' => ''] + TuProyecto::getMonths(),null, ['class'=>'choice-select-deselect choice-filter-events', 'id'=>'filter-events-month', 'data-placeholder' => Lang::choice('app.month', 1)] )!!}
+									{!! Form::select("month",['' => ''] + TuProyecto::getMonths(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-month', 'data-placeholder' => Lang::choice('app.month', 1)] )!!}
 								</div>
 								<div class="small-3 columns">
-									{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'choice-select-deselect choice-filter-events', 'id'=>'filter-events-city', 'data-placeholder' => "Seleccione una ciudad"] )!!}
+									{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-city', 'data-placeholder' => "Seleccione una ciudad"] )!!}
 								</div>
 								<div class="small-3 columns">
-									{!! Form::select("category",['' => ''] + App\TipoEvento::getTypes(),null, ['class'=>'choice-select-deselect choice-filter-events', 'id'=>'filter-events-category', 'data-placeholder' => "Seleccione una categoria"] )!!}
+									{!! Form::select("category",['' => ''] + App\TipoEvento::getTypes(),null, ['class'=>'browser-default choice-select-deselect choice-filter-events', 'id'=>'filter-events-category', 'data-placeholder' => "Seleccione una categoria"] )!!}
 								</div>
 							</div>
 						{!! Form::close() !!}

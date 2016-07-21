@@ -3,17 +3,20 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-name') ) !!}
 
 		<div class="row">
-			<div class="columns small-12">
-				<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" placeholder="Nombre" required>
+			<div class="columns small-12 input-field">
+				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required class="validate">
+				<label for="nombre_usuario">Nombre</label>
 			</div>
 		</div>
 
 		<div class="row">
-			<div class="columns small-6">
-				<input type="text" name="primer_apellido_persona" value="<%- primer_apellido_persona %>" placeholder="Primer apellido" required>
+			<div class="columns small-6 input-field">
+				<input type="text" name="primer_apellido_persona" id="primer_apellido_persona" value="<%- primer_apellido_persona %>" required class="validate">
+				<label for="primer_apellido_persona">Primer apellido</label>
 			</div>
-			<div class="columns small-6">
-				<input type="text" name="segundo_apellido_persona" value="<%- segundo_apellido_persona %>" placeholder="Segundo apellido">
+			<div class="columns small-6 input-field">
+				<input type="text" name="segundo_apellido_persona" id="segundo_apellido_persona" value="<%- segundo_apellido_persona %>">
+				<label for="segundo_apellido_persona">Segundo apellido</label>
 			</div>
 		</div>
 
@@ -29,20 +32,23 @@
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-location') ) !!}
 		<div class="row">
-			<div class="columns small-12">
-				<input type="text" name="profesion_usuario" value="<%- profesion_usuario %>" placeholder="Titulo profesional" required>
+			<div class="columns small-12 input-field">
+				<input type="text" name="profesion_usuario" id="profesion_usuario" value="<%- profesion_usuario %>" required class="validate">
+				<label for="profesion_usuario">Titulo profesional</label>
 			</div>
 		</div>
 
 		<div class="row">
-			<div class="columns small-12">
-				<input type="text" name="nickname_usuario" value="<%- nickname_usuario %>" placeholder="Nickname" pattern="nickname" required>
+			<div class="columns small-12 input-field">
+				<input type="text" name="nickname_usuario" id="nickname_usuario" value="<%- nickname_usuario %>" pattern="nickname" required class="validate">
+				<label for="nickname_usuario">Nickname</label>
 			</div>
 		</div>
 
 		<div class="row">
 			<div class="columns small-6">
-				<select name="codigo_ciudad" class="chosen-single chosen-single-with-deselect" required data-placeholder="Seleccione una ubicación">
+				<label>Ubicación:</label>
+				<select name="codigo_ciudad" class="browser-default choice-select chosen-single chosen-single-with-deselect" required data-placeholder="Selecciona una ubicación">
 					<option value=""></option>
 					@foreach( App\Ciudad::getCities() as $city)
 						<option value="{{ $city->key }}" <%- codigo_ciudad == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
@@ -62,11 +68,11 @@
 <script type="text/template" id="edit-user-biography-form-tpl">
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-biography') ) !!}
-		<div class="row col-equal-height valign-bottom">
-			<div class="small-9 tablet-10 columns">
-				<textarea name="biografia_usuario" rows="3" class="edit-field-text" required data-abide-validator="maxLength" data-maxlen="235" ><%- biografia_usuario %></textarea>
+		<div class="row col-equal-height">
+			<div class="mobile-9 small-9 tablet-10 columns">
+				<textarea name="biografia_usuario" id="biografia_usuario" rows="3" class="edit-field-text" required data-abide-validator="maxLength" length="235" ><%- biografia_usuario %></textarea>
 			</div>
-			<div class="small-3 tablet-2 columns">
+			<div class="mobile-3 small-3 tablet-2 columns vbottom">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
@@ -78,87 +84,99 @@
 
 	{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-edit-user-basic-data'] ) !!}
 		<div class="row">
-			<div class="columns small-6">
-				<input type="text" name="pagina_web_usuario" value="<%- pagina_web_usuario %>" placeholder="Página web" pattern="url">
+			<div class="small-6 columns input-field">
+				<input type="text" name="pagina_web_usuario" id="pagina_web_usuario" value="<%- pagina_web_usuario %>" pattern="url" class="validate">
+				<label for="pagina_web_usuario">Página web</label>
 			</div>
-			<div class="columns small-6">
+			<div class="small-6 columns">
 				<div class="row">
-					<div class="small-4 columns">
-						<select name="year" class="chosen-select" required data-placeholder="{{ Lang::choice('app.year', 1) }}">
-							<option value=""></option>
+					<div class="small-4 columns input-field">
+						<select name="year" class="" required data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}">
+							<option value="" disabled selected>{{ Lang::choice('app.year', 1) }}</option>
 							@foreach( TuProyecto::getPastYears() as $key => $value)
 								<option value="{{ $key }}" <%- window.moment(fecha_nacimiento_usuario).format('YYYY') == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 							@endforeach
 						</select>
+						<label>{{ Lang::choice('app.year', 1) }}:</label>
 					</div>
-					<div class="small-5 columns">
-						<select name="month" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.month', 1) }}">
-							<option value=""></option>
+					<div class="small-5 columns input-field">
+						<select name="month" class="" required data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}">
+							<option value="" disabled selected>{{ Lang::choice('app.month', 1) }}</option>
 							@foreach( TuProyecto::getMonths() as $key => $value)
 								<option value="{{ $key }}" <%- window.moment(fecha_nacimiento_usuario).format('M')  == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 							@endforeach
 						</select>
+						<label>{{ Lang::choice('app.month', 1) }}:</label>
 					</div>
-					<div class="small-3 columns">
-						<select name="day" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.day', 1) }}">
-							<option value=""></option>
+					<div class="small-3 columns input-field">
+						<select name="day" class="" required data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}">
+							<option value="" disabled selected>{{ Lang::choice('app.day', 1) }}</option>
 							@for($i = 1; $i <= 31; $i++)
 								<option value="{{ $i  }}" <%- window.moment(fecha_nacimiento_usuario).format('D') == '{{ $i }}' ? 'selected': ''%> >{{ $i }}</option>
 							@endfor
 						</select>
+						<label>{{ Lang::choice('app.day', 1) }}:</label>
 					</div>
 				</div>
 			</div>
 		</div>
 
 		<div class="row">
-			<div class="columns small-6">
-				<em><%- correo_electronico %></em>
+			<div class="small-6 columns input-field">
+				<input disabled type="text" name="correo_electronico" id="correo_electronico" value="<%- correo_electronico %>">
+				<label for="correo_electronico">E-mail:</label>
 			</div>
-			<div class="columns small-4">
-				<input type="text" name="direccion_usuario" value="<%- direccion_usuario %>" placeholder="Dirección domicilio">
+			<div class="small-4 columns input-field">
+				<input type="text" name="direccion_usuario" id="direccion_usuario" value="<%- direccion_usuario %>">
+				<label for="direccion_usuario">Dirección domicilio</label>
 			</div>
-			<div class="columns small-2">
-				<input type="text" name="barrio_usuario" value="<%- barrio_usuario %>" placeholder="Barrio">
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="columns small-6">
-				<input type="text" name="movil_usuario" value="<%- movil_usuario %>" placeholder="Celular">
-			</div>
-			<div class="columns small-6">
-				<input type="text" name="telefono_usuario" value="<%- telefono_usuario %>" placeholder="Teléfono Fijo">
+			<div class="small-2 columns input-field">
+				<input type="text" name="barrio_usuario" id="barrio_usuario" value="<%- barrio_usuario %>">
+				<label for="barrio_usuario">Barrio</label>
 			</div>
 		</div>
 
 		<div class="row">
-			<div class="columns small-6">
-				<select name="genero_persona" class="chosen-select-nosearch" required data-placeholder="Seleccione genero">
-					<option value=""></option>
+			<div class="small-6 columns input-field">
+				<input type="text" name="movil_usuario" id="movil_usuario" value="<%- movil_usuario %>">
+				<label for="movil_usuario">Celular</label>
+			</div>
+			<div class="small-6 columns input-field">
+				<input type="text" name="telefono_usuario" id="telefono_usuario" value="<%- telefono_usuario %>">
+				<label for="telefono_usuario">Teléfono Fijo</label>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="small-6 columns input-field">
+				<select name="genero_persona" class="" required data-placeholder="Seleccione genero" placeholder="Seleccione genero">
+					<option value="" disabled selected>Seleccione genero</option>
 					@foreach( App\Usuario::$gender as $key => $value)
 						<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 					@endforeach
 				</select>
+				<label>Genero:</label>
 			</div>
-			<div class="columns small-6">
-				<select name="estado_civil_persona" class="chosen-select-nosearch" required data-placeholder="Seleccione estado civil">
-					<option value=""></option>
+			<div class="small-6 columns input-field">
+				<select name="estado_civil_persona" class="" required data-placeholder="Seleccione estado civil" placeholder="Seleccione estado civil">
+					<option value="" disabled selected>Seleccione estado civil</option>
 					@foreach( App\Usuario::$maritalStatus as $key => $value)
 						<option value="{{ $key }}" <%- estado_civil_persona == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 					@endforeach
 				</select>
+				<label>Estado civil:</label>
 			</div>
 		</div>
 
 		<div class="row">
-			<div class="columns small-6">
-				<input type="text" name="identificacion_usuario" value="<%- identificacion_usuario %>" placeholder="Número de identificación">
+			<div class="small-6 columns input-field">
+				<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- identificacion_usuario %>">
+				<label for="identificacion_usuario">Número de identificación</label>
 			</div>
 		</div>
 
 		<div class="row">
-			<div class="columns tablet-3 tablet-offset-9">
+			<div class="tablet-3 tablet-offset-9 columns">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
@@ -170,35 +188,26 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-socials') ) !!}
 
 		<div class="row">
-			<div class="small-2 columns">
-				<span class="prefix prefix-icon">
-					<i class="mdi mdi-twitter mdi-24"></i>
-				</span>
-			</div>
-			<div class="small-10 columns">
-				<input type="text" name="twitter_usuario" value="<%- twitter_usuario %>" placeholder="https://twitter.com" pattern="url">
+			<div class="small-12 columns input-field">
+				<i class="mdi mdi-twitter prefix"></i>
+				<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" placeholder="https://twitter.com" pattern="url">
+				<label for="twitter_usuario" data-error="La url no es valida.">Twitter:</label>
 			</div>
 		</div>
 
 		<div class="row">
-			<div class="small-2 columns">
-				<span class="prefix prefix-icon">
-					<i class="mdi mdi-facebook mdi-24"></i>
-				</span>
-			</div>
-			<div class="small-10 columns">
-				<input type="text" name="facebook_usuario" value="<%- facebook_usuario %>" placeholder="https://www.facebook.com" pattern="url">
+			<div class="small-12 columns input-field">
+				<i class="mdi mdi-facebook prefix"></i>
+				<input type="text" name="facebook_usuario" id="facebook_usuario" value="<%- facebook_usuario %>" placeholder="https://www.facebook.com" pattern="url">
+				<label for="facebook_usuario" data-error="La url no es valida.">Facebook:</label>
 			</div>
 		</div>
 
 		<div class="row">
-			<div class="small-2 columns">
-				<span class="prefix prefix-icon">
-					<i class="mdi mdi-linkedin mdi-24"></i>
-				</span>
-			</div>
-			<div class="small-10 columns">
-				<input type="text" name="linkedin_usuario" value="<%- linkedin_usuario %>" placeholder="https://linkedin.com" pattern="url">
+			<div class="small-12 columns input-field">
+				<i class="mdi mdi-linkedin prefix"></i>
+				<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" placeholder="https://linkedin.com" pattern="url">
+				<label for="linkedin_usuario" data-error="La url no es valida.">Linkedin:</label>
 			</div>
 		</div>
 
@@ -240,11 +249,11 @@
 <script type="text/template" id="edit-user-experience-form-tpl">
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-experience') ) !!}
-		<div class="row col-equal-height valign-bottom">
-			<div class="small-9 tablet-10 columns">
+		<div class="row col-equal-height">
+			<div class="mobile-9 small-9 tablet-10 columns">
 				<textarea name="experiencia_usuario" rows="3" class="edit-field-text" required><%- experiencia_usuario %></textarea>
 			</div>
-			<div class="small-3 tablet-2 columns">
+			<div class="mobile-3 small-3 tablet-2 columns vbottom">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
@@ -256,12 +265,14 @@
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-reasons') ) !!}
 		<div class="row">
-			<div class="tablet-8 tablet-centered columns">
-				{!! Form::select('codigo_razon_registro', ['' => ''] + App\RazonRegistro::getReasons(), null, [
-					'class'=> 'chosen-select',
-					'data-placeholder' => 'Seleccione un razón',
-					'required' => 'required'])
-				!!}
+			<div class="tablet-8 tablet-centered columns input-field">
+				<select name="codigo_razon_registro" data-placeholder="Selecciona una razón" placeholder="Selecciona una razón" required>
+					<option value="" disabled selected>Selecciona una razón</option>
+					@foreach( App\RazonRegistro::getReasons() as $key => $value)
+						<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+					@endforeach
+				</select>
+				<label>Razones:</label>
 			</div>
 		</div>
 		<div class="row">
@@ -284,18 +295,21 @@
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-education') ) !!}
 		<div class="row">
-			<div class="tablet-4 columns">
-				{!! Form::select('codigo_nivel_educacion', ['' => ''] + App\NivelEducacion::getLevels(), null, [
-					'class'=> 'chosen-select',
-					'data-placeholder' => 'Seleccione nivel educación',
-					'required' => 'required'])
-				!!}
+			<div class="tablet-5 columns input-field">
+				<select name="codigo_nivel_educacion" data-placeholder="Seleccione nivel de educación" placeholder="Seleccione nivel de educación" required>
+					<option value="" disabled selected>Seleccione nivel educación</option>
+					@foreach( App\NivelEducacion::getLevels() as $key => $value)
+						<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+					@endforeach
+				</select>
+				<label>Nivel educación:</label>
 			</div>
-			<div class="tablet-8  columns">
+			<div class="tablet-7 columns input-field">
 				{!! Form::text('nombre_nivel_educacion', null, [
-					'placeholder' => 'Disciplina académica',
-					'required' => 'required']
+					'required' => 'required',
+					'class' => 'validate']
 				) !!}
+				<label for="nombre_nivel_educacion">Disciplina académica</label>
 			</div>
 		</div>
 		<div class="row">
@@ -319,11 +333,13 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-specialities') ) !!}
 		<div class="row">
 			<div class="tablet-12 tablet-centered columns">
-				{!! Form::select('codigo_especialidad', ['' => ''] + App\Especialidad::getSpecialties(), null, [
-					'class'=> 'chosen-select',
-					'data-placeholder' => 'Seleccione una especialidad',
-					'required' => 'required'])
-				!!}
+				<label>Especialidades:</label>
+				<select name="codigo_especialidad" class="browser-default choice-select" required data-placeholder="Seleccione una especialidad" placeholder="Seleccione una especialidad">
+					<option></option>
+					@foreach( App\Especialidad::getSpecialties() as $key => $value)
+						<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+					@endforeach
+				</select>
 			</div>
 		</div>
 		<div class="row">
@@ -347,11 +363,13 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-interests') ) !!}
 		<div class="row">
 			<div class="tablet-12 tablet-centered columns">
-				{!! Form::select('codigo_sector_interes', ['' => ''] + App\SectorInteres::getInterests(), null, [
-					'class'=> 'chosen-select',
-					'data-placeholder' => 'Seleccione sector de interés',
-					'required' => 'required'])
-				!!}
+				<label>Sectores de interés:</label>
+				<select name="codigo_sector_interes" class="browser-default choice-select" required data-placeholder="Seleccione sector de interés" placeholder="Seleccione sector de interés">
+					<option></option>
+					@foreach( App\SectorInteres::getInterests() as $key => $value)
+						<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+					@endforeach
+				</select>
 			</div>
 		</div>
 		<div class="row">

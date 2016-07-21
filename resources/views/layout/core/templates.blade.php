@@ -166,11 +166,11 @@
 														<li>
 															<div class="comment-post-field textarea-post-discussion">
 																{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-discussion') ) !!}
-																	<div class="row collapse">
-																		<div class="small-10 columns">
-																			<textarea name="texto_comentario_discucion" placeholder="Escribe un comentario" rows="1" class="comment-discussion" required="required" autofocus></textarea>
+																	<div class="row collapse col-equal-height">
+																		<div class="mobile-9 small-10 columns">
+																			<textarea name="texto_comentario_discucion" placeholder="Escribe un comentario" rows="1" class="comment-discussion materialize-textarea" required autofocus></textarea>
 																		</div>
-																		<div class="small-2 columns">
+																		<div class="mobile-3 small-2 columns vbottom">
 																			<button class="right button expand tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
 																		</div>
 																	</div>
@@ -1171,7 +1171,7 @@
 										</option>
 									<% }) %>
 							</select>
-						<% } %>	
+						<% } %>
 					</div>
 					<div class="tablet-6 columns">
 						<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="chosen-select-deselect" required data-placeholder="Seleccione una categoria">
@@ -1242,7 +1242,7 @@
 					<div class="tablet-6 columns">
 						<input type="text" name="nombre_usuario" value="" placeholder="Nombre de la entidad" required pattern="[a-zA-Z]+">
 					</div>
-				</div>	
+				</div>
 				<div class="row">
 					<div class="tablet-12 columns">
 						<textarea placeholder="Describe tu emprendimiento en x palabras" required="required" name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="max_char_textarea"></textarea>
@@ -1275,7 +1275,7 @@
 										</option>
 									<% }) %>
 							</select>
-						<% } %>	
+						<% } %>
 					</div>
 				</div>
 				<div class="row">

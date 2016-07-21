@@ -865,26 +865,30 @@
 						{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
 							<div class="row">
 								<div class="small-12 columns">
-									<select name="city" class="chosen-select-deselect change-choice" data-placeholder="Seleccione una ciudad">
+									<label>Ciudad:</label>
+									<select name="city" class="browser-default choice-select change-choice" data-placeholder="Seleccione una ciudad" placeholder="Seleccione una ciudad">
 										<option value=""></option>
 										@foreach( App\Ciudad::getCitiesList() as $key => $value)
 											<option value="{{ $key }}" <%- dataFilter.city == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
 										@endforeach
 									</select>
 								</div>
-								<div class="small-12 columns">
-									<select name="rol" class="chosen-select-deselect change-choice" data-placeholder="Seleccione un rol">
-										<option value=""></option>
+								<div class="small-12 columns input-field">
+									<select name="rol" class="change-choice" data-placeholder="Seleccione un rol" placeholder="Seleccione un rol">
+										<option value="" disabled selected>Seleccione un rol</option>
 										@foreach(App\RolInstitucion::getRoles() as $rol)
 											<option value="{{ $rol->id }}" <%- dataFilter.rol == '{{ $rol->id }}' ? 'selected': ''%>>{{ $rol->title }}</option>
 										@endforeach
 									</select>
+									<label>Rol del usuario:</label>
 								</div>
-								<div class="small-12 columns">
-									<input type="text" name="user" value="<%- dataFilter.user %>" placeholder="Escribe un nombre" class="keyup-search" pattern="^(.){2,}[^\s]*">
+								<div class="small-12 columns input-field">
+									<input type="text" name="user" id="user" value="<%- dataFilter.user %>" placeholder="Escribe un nombre" class="keyup-search" pattern="^(.){2,}[^\s]*">
+									<label for="user">Nombre de usuario:</label>
 								</div>
-								<div class="small-12 columns">
-									<input type="text" name="nickname" value="<%- dataFilter.nickname %>" placeholder="Escribe un nickname" class="keyup-search" pattern="^(.){2,}[^\s]*">
+								<div class="small-12 columns input-field">
+									<input type="text" name="nickname" id="nickname" value="<%- dataFilter.nickname %>" placeholder="Escribe un nickname" class="keyup-search" pattern="^(.){2,}[^\s]*">
+									<label for="nickname">Nickname de usuario:</label>
 								</div>
 							</div>
 						{!! Form::close() !!}

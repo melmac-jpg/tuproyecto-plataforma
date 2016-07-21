@@ -15,7 +15,7 @@
 					<li class="divider"></li>
 					@if(Auth::check())
 						<li>
-							<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
+							<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filled-in" <%- type == 'owner' ? 'checked' : '' %> >
 							<label for="type-owner">
 								Mis productos
 								<i class="right mdi mdi-shopping mdi-18"></i>
@@ -24,23 +24,23 @@
 					@endif
 					<li><span class="title-side-nav text-sm">Filtrar por categoría</span></li>
 					<li>
-						<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
+						<input type="radio" name="category" id="category-all" value="" class="check-filter with-gap" <%- category == '' ? 'checked' : '' %> >
 						<label for="category-all">Todos</label>
 					</li>
 					@foreach( App\CategoriaProducto::getCategories() as $key => $value)
 						<li>
-							<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- category == '{{ $key }}' ? 'checked' : '' %> >
+							<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter with-gap" <%- category == '{{ $key }}' ? 'checked' : '' %> >
 							<label for="category-{{ $key }}">{{ $value }}</label>
 						</li>
 					@endforeach
 					<li><span class="title-side-nav text-sm">Filtrar por tipo de producto</span></li>
 					<li>
-						<input type="radio" name="class_product" id="class_product_all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
+						<input type="radio" name="class_product" id="class_product_all" value="" class="check-filter with-gap" <%- category == '' ? 'checked' : '' %> >
 						<label for="class_product_all" class="gray-base-text">Todos</label>
 					</li>
 					@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
 						<li>
-							<input type="radio" name="class_product" id="class_product_{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- class_product == '{{ $key }}' ? 'checked' : '' %>>
+							<input type="radio" name="class_product" id="class_product_{{ $key }}" value="{{ $key }}" class="check-filter with-gap" <%- class_product == '{{ $key }}' ? 'checked' : '' %>>
 							<label for="class_product_{{ $key }}" class="gray-base-text">{{ $value }}</label>
 						</li>
 					@endforeach
@@ -280,7 +280,7 @@
 								<div id="product-infoentity-container">
 									{{-- Render info entity --}}
 								</div>
-							<% } %>	
+							<% } %>
 							<div id="product-infoclasification-container" class="editable-item">
 								{{-- Render info clasificacion--}}
 							</div>
@@ -536,7 +536,7 @@
 							<tr>
 								<% if( !_.isUndefined(nickname_entidad) &&  !_.isNull(nickname_entidad)) { %>
 									<th width="40%" class="text-left"><%-nombre_clase_emprendimiento %></th>
-								<% } %>	
+								<% } %>
 								<th width="40%" class="text-left">proveedor</th>
 								<th width="20%" class="text-right">Número de compra</th>
 							</tr>
@@ -552,7 +552,7 @@
 		 									<li><h6 class="clean-header sky-blue-text"><%- nombre_entidad %></h6></li>
 										</ul>
 									</td>
-								<% } %>		
+								<% } %>
 								<td class="text-center">
 									<ul class="inline-list-grid align-top info-seller-purchase text-left">
 										<li class="has-image">
@@ -650,7 +650,7 @@
 							<tr>
 								<% if( !_.isUndefined(nickname_entidad) &&  !_.isNull(nickname_entidad)) { %>
 									<th width="40%" class="text-left"><%-nombre_clase_emprendimiento %></th>
-								<% } %>	
+								<% } %>
 								<th width="40%" class="text-left">Comprador</th>
 								<th width="20%" class="text-right">Número de venta</th>
 							</tr>
@@ -666,7 +666,7 @@
 		 									<li><h6 class="clean-header sky-blue-text"><%- nombre_entidad %></h6></li>
 										</ul>
 									</td>
-								<% } %>	
+								<% } %>
 								<td class="text-center">
 									<ul class="inline-list-grid align-top info-seller-purchase text-left">
 										<li class="has-image">
@@ -714,7 +714,7 @@
 								<ul class="inline-list-grid info-product-purchase">
 									<li class="has-image">
 										<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" target="_blank">
-											<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="img-product-purchase"> 
+											<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="img-product-purchase">
 										</a>
 									</li>
 									<li>

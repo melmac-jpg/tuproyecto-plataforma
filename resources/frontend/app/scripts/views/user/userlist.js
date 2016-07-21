@@ -33,7 +33,7 @@ app || (app = {});
             }
 
             //Init Attributes
-            
+
             // Events Listeners
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
@@ -73,7 +73,7 @@ app || (app = {});
                     parameters: {
                         'nameForm': '#form-conctacts-filter',
                         'callBackFilter': function (newDataFilter) {
-                            
+
                             app.AppRouter.navigate( Route.route('usuario.index', newDataFilter), {trigger: false, replace: true} );
                             _this.trigger('getdata', newDataFilter, true);
                         },
@@ -84,8 +84,12 @@ app || (app = {});
                 });
             });
 
+            // Trigger plugins
             if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
                 window.initComponent.chosenTrigger();
+
+            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+                window.initComponent.select2Trigger();
 
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();

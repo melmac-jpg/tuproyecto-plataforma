@@ -54,7 +54,7 @@ app || (app = {});
 
             // link show more
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 150});
-            
+
             //to render like link for post
             this.likeLinkView = new window.app.LikeView({
                 el: this.$likeLink,
@@ -92,7 +92,7 @@ app || (app = {});
         responseServer: function (model, resp, opts) {
 
             var $formComment = this.$el.parents('.discussion-comments-box').find('.form-comment-discussion');
-            
+
             // response success or error
             var text = !resp.success ? resp.errors: '',
                 type = resp.success ? 'success' : 'alert';
@@ -109,7 +109,7 @@ app || (app = {});
 
                 text = listError;
             }
-             
+
             var config = {
                 'text': text,
                 'type': type

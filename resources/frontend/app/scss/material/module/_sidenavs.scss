@@ -40,18 +40,30 @@
 	height: 100%;
 
 	> li {
+		padding: rem-calc(0 10);
+
 		&.active {
-			background-color: $sky-blue;
+			a {
+				background-color: $sky-blue;
+			}
 		}
 
 		a {
 			&:hover, &:focus {
+				background-color: $sky-blue;
 				text-decoration: none;
 			}
 		}
 
 		label {
 			width: 100% !important;
+			display: table;
+
+			> i {
+				display: table-cell;
+				float: none !important;
+				vertical-align: middle;
+			}
 		}
 	}
 }

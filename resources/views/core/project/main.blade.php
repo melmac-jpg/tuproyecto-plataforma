@@ -14,7 +14,7 @@
 					<li class="divider"></li>
 					@if(Auth::check())
 						<li>
-							<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
+							<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filled-in" <%- type == 'owner' ? 'checked' : '' %> >
 							<label for="type-owner">
 								{{ transtp('myprojects') }}
 								<i class="right mdi mdi-clipboard-text mdi-18"></i>
@@ -22,7 +22,7 @@
 						</li>
 					@endif
 					{{-- <li>
-						<input type="checkbox" name="type" id="type-trending" value="trending" class="check-filter filter-check" <%- type == 'trending' ? 'checked' : '' %> >
+						<input type="checkbox" name="type" id="type-trending" value="trending" class="check-filter filled-in" <%- type == 'trending' ? 'checked' : '' %> >
 						<label for="type-trending">
 							Destacados
 							<i class="right mdi mdi-star mdi-18"></i>
@@ -31,25 +31,25 @@
 
 					<li><span class="title-side-nav text-sm">Filtrar por Categoria</span></li>
 					<li>
-						<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
+						<input type="radio" name="category" id="category-all" value="" class="check-filter with-gap" <%- category == '' ? 'checked' : '' %> >
 						<label for="category-all">Todos</label>
 					</li>
 					@foreach( App\CategoriaProyecto::getCategories() as $key => $value)
 						<li>
-							<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- category == '{{ $key }}' ? 'checked' : '' %> >
+							<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter with-gap" <%- category == '{{ $key }}' ? 'checked' : '' %> >
 							<label for="category-{{ $key }}">{{ $value }}</label>
 						</li>
 					@endforeach
 
 					<li><span class="title-side-nav text-sm">Filtrar por tipo</span></li>
 					<li>
-						<input type="radio" name="grade" id="grade-all" value="" class="check-filter filter-radio" <%- grade == '' ? 'checked' : '' %> >
+						<input type="radio" name="grade" id="grade-all" value="" class="check-filter with-gap" <%- grade == '' ? 'checked' : '' %> >
 						<label for="grade-all">Todas</label>
 					</li>
 					@foreach( App\ClaseEmprendimiento::getClasses() as $value)
 						{{-- @if(in_array($value->codigo_clase_emprendimiento, [App\ClaseEmprendimiento::getClass('entrepreneurship'), App\ClaseEmprendimiento::getClass('company'), App\ClaseEmprendimiento::getClass('idea')])) --}}
 							<li>
-								<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->url_clase_emprendimiento }}" class="check-filter filter-radio" <%- grade == '{{ $value->url_clase_emprendimiento }}' ? 'checked' : '' %> >
+								<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->url_clase_emprendimiento }}" class="check-filter with-gap" <%- grade == '{{ $value->url_clase_emprendimiento }}' ? 'checked' : '' %> >
 								<label for="grade-{{ $value->codigo_clase_emprendimiento }}">{{ $value->nombre_clase_emprendimiento }}</label>
 							</li>
 						{{-- @endif	--}}

@@ -147,12 +147,12 @@ var app = app || {};
 		chosenTrigger: function () {
 			var _this = this,
 				config = {
-					'.chosen-select': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' '},
-					'.chosen-select-nosearch': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', disable_search: true},
-					'.chosen-select-deselect': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', allow_single_deselect: true},
-					'.chosen-select-deselect-nosearch': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', allow_single_deselect: true, disable_search: true},
-					'.chosen-select-no-single': {disable_search_threshold:10},
-					'.chosen-select-multiple': {
+					'select.chosen-select': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' '},
+					'select.chosen-select-nosearch': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', disable_search: true},
+					'select.chosen-select-deselect': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', allow_single_deselect: true},
+					'select.chosen-select-deselect-nosearch': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', allow_single_deselect: true, disable_search: true},
+					'select.chosen-select-no-single': {disable_search_threshold:10},
+					'select.chosen-select-multiple': {
 						max_selected_options: 6,
 						display_selected_options: false,
 						no_results_text:'¡No se encontrarón resultados! de:'
@@ -175,8 +175,6 @@ var app = app || {};
 
 				$(selector).each(function(index, el) {
 					var $el = $(el);
-
-					console.log( 'chosen::', $el, $el.data('chosen'));
 
 					if( $el.data('chosen') == undefined ){
 						$el.chosen(config[selector]);
@@ -722,9 +720,9 @@ var app = app || {};
 				_this.validateFields($invalid_fields);
 			})
 			.on('keydown.fndtn.abide', function (e) {
-				// $invalid_fields = $(this).filter('[aria-invalid]:not([type="submit"])');
+				$invalid_fields = $(this).filter('[aria-invalid]:not([type="submit"])');
 
-				// _this.validateFields($invalid_fields);
+				_this.validateFields($invalid_fields);
 			});
 		},
 
