@@ -138,7 +138,7 @@ var app = app || {};
 			// Render Materialize field form
 			Materialize.updateTextFields();
 			$('select').material_select();
-			$('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength]').characterCounter();
+			$('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
 		},
 
 		/**

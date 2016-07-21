@@ -46,6 +46,12 @@ ul.post-social-shared {
 				color: #{$secondary-color};
 			}
 		}
+
+		.button, button {
+			&:hover, &:focus {
+				color: #{$secondary-color};
+			}
+		}
 	}
 }
 // Styles for social icon
@@ -68,6 +74,12 @@ ul.social-box-icons {
 				&:hover {
 					text-decoration: underline;
 				}
+			}
+		}
+
+		.button, button {
+			&:hover, &:focus {
+				color: #{$secondary-color};
 			}
 		}
 	}

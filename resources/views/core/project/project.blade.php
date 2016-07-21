@@ -39,7 +39,7 @@
 				<div class="row">
 					<div class="tablet-6 columns">
 						<label class="label-terms">Ajustar la imagen</label>
-						<div id="uploader-image-project" class="uploader-img-project"></div>
+						<div id="uploader-image-project" class="uploader-img-project uploader-image"></div>
 					</div>
 					<div class="tablet-6 columns">
 						<label class="label-terms">Vista previa</label>
