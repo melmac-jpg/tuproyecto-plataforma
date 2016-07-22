@@ -449,7 +449,7 @@ a{
 						color: $steel;
 					}
 
-					.event-date-day {
+					.event-date-month-year {
 						&:after {
 							background-color: $iron;
 						}
@@ -460,7 +460,7 @@ a{
 							color: $secondary-color;
 						}
 
-						.event-date-day {
+						.event-date-month-year {
 							&:after {
 								background-color: $secondary-color;
 							}
@@ -521,7 +521,19 @@ a{
 					}
 				}
 			}
+		}
 
+		/*
+		* Team section
+		* --------------
+		*/
+
+		.team-land {
+			.team-member-box {
+				.team-member-name {
+					color: $secondary-color;
+				}
+			}
 		}
 
 
