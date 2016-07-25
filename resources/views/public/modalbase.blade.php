@@ -66,7 +66,7 @@
 		</h6>
 	</div>
 	{{-- Content modal --}}
-	<div class="content-modal">
+	<div class="content-modal scroll-general-v">
 		<div id='content-modal-create-entity'>
 			<div class="row">
 				<div class="small-12 columns">
@@ -92,7 +92,7 @@
 							</div>
 						</div>
 						<div class="row">
-							<div class="small-12 tablet-4 medium-3 tablet-centered columns input-field">
+							<div class="small-12 tablet-4 medium-3 tablet-centered columns input-field save-section">
 								{!! Form::submit('Crear', ['class' => 'button small sky-blue expand btn-shadow radius']) !!}
 							</div>
 						</div>

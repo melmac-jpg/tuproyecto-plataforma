@@ -54,7 +54,9 @@
 						@endif --}}
 
 						<ul class="list-menu-opts tabs-route" data-options="is_hover:true">
-							<li class="tab-title"><a href="#" data-section="" aria-controls="opt-create-project" data-reveal-id="modal-base-create-entity">Crear entidad</a></li>
+							<li class="tab-title">
+								<a href="#" aria-controls="opt-create-project" class="create-entity">Crear entidad</a>
+							</li>
 						</ul>
 
 						{{-- <ul class="list-menu-opts tabs-route" data-tab data-options="is_hover:true">

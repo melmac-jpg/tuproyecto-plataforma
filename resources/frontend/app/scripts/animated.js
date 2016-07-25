@@ -168,13 +168,13 @@
 					$toggleMenu.removeClass('active');
 					$toggleMenu.addClass('no-active');
 					$topMenuOpts.removeClass('show-topmenu-options');
-					// $('body').css('overflow', 'auto');
+					$('body').css('overflow', 'auto');
 
 				}else {
 					$toggleMenu.addClass('active');
 					$toggleMenu.removeClass('no-active');
 					$topMenuOpts.addClass('show-topmenu-options');
-					// $('body').css('overflow', 'hidden');
+					$('body').css('overflow', 'hidden');
 				}
 			});
 		}

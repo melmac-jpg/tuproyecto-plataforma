@@ -193,7 +193,7 @@
 	}
 
 	// Style modal create project
-	&#modal-create-project{
+	&#modal-create-project {
 		top: rem-calc(70);
 
 		.content-modal {
@@ -227,6 +227,17 @@
 		.content-modal {
 			height: 100%;
 			overflow-y: auto;
+		}
+	}
+
+	&#modal-base-create-entity {
+		position: fixed;
+		top: $topbar-height + rem-calc(10) !important;
+
+		.content-modal {
+			overflow-y: auto;
+			height: auto;
+			max-height: rem-calc(550);
 		}
 	}
 }
