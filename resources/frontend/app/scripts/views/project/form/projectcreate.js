@@ -24,7 +24,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function () {
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalCreate');
 
             //Init Attributes
             this.stageUserModel = new app.CallStageUserModel();
@@ -61,6 +61,9 @@ app || (app = {});
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
 
+            // link to create entity
+            $('.create-entity').off();
+            $('.create-entity').on('click', this.openModalCreate);
         },
 
         /*
@@ -103,6 +106,9 @@ app || (app = {});
 
             if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
                 window.initComponent.select2Trigger();
+
+            if( typeof window.initComponent.configScrollbar == 'function' && _.has($.fn, 'perfectScrollbar') )
+                window.initComponent.configScrollbar();
 
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
@@ -334,6 +340,15 @@ app || (app = {});
                     };
                 })(this.configAlert, resp, this, this.$formCreate)
             });
+        },
+
+        /**
+		* on open modal create
+        */
+        openModalCreate: function (e) {
+        	e.preventDefault();
+
+        	this.$modalCreateProject.foundation('reveal', 'open');
         }
     });
 

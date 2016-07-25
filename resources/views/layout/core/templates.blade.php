@@ -1199,8 +1199,8 @@
 		</div>
 
 		<div class="row">
-			<div class="small-12 columns input-field">
-				<input name="entidad_apoyo_emprendimiento" id="entidad_apoyo_emprendimiento" type="checkbox" value="true">
+			<div class="small-12 columns">
+				<input name="entidad_apoyo_emprendimiento" id="entidad_apoyo_emprendimiento" type="checkbox" value="true" class="filled-in">
 				<label for="entidad_apoyo_emprendimiento" class="thin-text">Mi empresa es una entidad de apoyo al emprendimiento</label>
 			</div>
 		</div>

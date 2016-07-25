@@ -790,9 +790,9 @@ var app = app || {};
 				var $modal = $(this);
 				$modal.foundation('reveal', {bg_class:'reveal-modal-bgform', bg:$('.reveal-modal-bgform')});
 
-				// if( $modal.hasClass('full') ){
-				// 	$('body').css('overflow', 'hidden');
-				// }
+				if( $modal.hasClass('full') ){
+					$('body').css('overflow', 'hidden');
+				}
 			});
 
 			$(document).on('closed.fndtn.reveal', '[data-reveal].reveal-modal-form', function (event) {
@@ -803,7 +803,7 @@ var app = app || {};
 				$('.reveal-modal-bgform').css('display', 'none');
 				$modal.foundation('reveal', {bg_class:'reveal-modal-bg', bg:$('.reveal-modal-bg')});
 
-				// $('body').css('overflow', 'auto');
+				$('body').css('overflow', 'auto');
 			});
 		},
 
