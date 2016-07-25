@@ -27,6 +27,26 @@ class Rol extends EntrustRole {
     }
 
     /**
+    * Checks if the role has a permission by its name.
+    *
+    * @param numeric $roleId|string $permissionName - Role ID and permission name.
+    *
+    * @return bool
+    */
+    public static function hasPermission($roleId, $permissionName)
+    {
+        $role = self::findOrFail($roleId);
+        $role_permissions = $role->perms()->get();
+        
+        foreach ($role_permissions as $permission) {
+            if ($permission->name == $permissionName) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Many-to-Many relations with the permission model.
      * Named "perms" for backwards compatibility. Also because "perms" is short and sweet.
      *

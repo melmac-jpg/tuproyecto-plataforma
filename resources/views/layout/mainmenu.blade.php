@@ -44,6 +44,9 @@
 							</ul>
 						</h4>
 
+						<? 
+							dd(App\Rol::hasPermission(20, 'edit_post'));
+						?>
 						{{-- @if(Auth::user()->can('create-post'))
 							<ul class="list-menu-opts tabs-route" data-tab data-options="is_hover:true">
 								<li class="tab-title"><a href="#" data-section="" aria-controls="opt-create-project" data-reveal-id="modal-create-project">Crear emprendimiento</a></li>
