@@ -68,20 +68,6 @@ app || (app = {});
         */
         render: function(){
             //Init Attributes
-             // trigger libraries
-            if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
-            }
-
-            // reload plugins
-            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
-                window.initComponent.chosenTrigger();
-
-            if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') )
-                window.initComponent.select2Trigger();
-
-            if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
-                window.initComponent.chosenTrigger();
 
             return this;
         },
@@ -108,7 +94,7 @@ app || (app = {});
 
             // trigger libraries
             if( _.has($.fn, 'foundation') ){
-            	this.$el.foundation('abide');
+            	this.$formCreate.foundation('abide');
             }
 
             // reload plugins
@@ -118,10 +104,8 @@ app || (app = {});
             if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
                 window.initComponent.select2Trigger();
 
-            if( typeof window.initComponent.initConfigForm == 'function' ){
-            	console.log( 'initConfigForm' );
+            if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
-            }
         },
 
         /**
