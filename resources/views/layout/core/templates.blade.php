@@ -1129,175 +1129,190 @@
 
 	{{-- Templates for create company --}}
 	<script type="text/template" id="form-create-company-tpl">
+
 		<div class="row">
-			<div class="tablet-12 columns">
-				<div class="row">
-					<div class="tablet-6 columns">
-						<div id="class-detail-container" class="light-text">
-							@foreach( App\ClaseEmprendimiento::getClasses() as $value)
-								<% if(typeclass == '{{ $value->codigo_clase_emprendimiento }}' ){ %>
-									{{ $value->descripcion_clase_emprendimiento }}
-								<% } %>
-							@endforeach
-						</div>
-					</div>
-					<div class="tablet-6 columns">
-						<small class="description-field-form text-left">¿Tu empresa es una entidad de apoyo al emprendimiento? &nbsp <input name="entidad_apoyo_emprendimiento" id="entidad_apoyo_emprendimiento" type="checkbox" value="true"></small>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="row">
-			<div class="tablet-12 columns">
-				<div class="row">
-					<div class="tablet-6 columns">
-						<input type="text" name="identificacion_usuario" id="identificacion_usuario" placeholder="Nit" required >
-					</div>
-					<div class="tablet-6 columns">
-						<input type="text" name="nombre_usuario" value="" placeholder="Nombre de la entidad" required pattern="[a-zA-Z]+">
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="row">
-			<div class="tablet-12 columns">
-				<div class="row">
-					<div class="tablet-6 columns">
-						<% if(_.isArray(opciones) && opciones.length){ %>
-							<select name="codigo_categoria_clase_espacio" id="codigo_categoria_clase_espacio" data-placeholder="Selecciona una clase" placeholder="Selecciona" required class="choice-select" >
-								<option value=""></option>
-									<% _.each(opciones, function (option) { %>
-										<option value="<%- option.codigo_categoria_clase_espacio %>" id="<%- option.codigo_categoria_clase_espacio %>" ><%- option.nombre_categoria_clase_espacio %>
-										</option>
-									<% }) %>
-							</select>
+			<div class="small-12 columns">
+				<div class="class-detail-container">
+					@foreach( App\ClaseEmprendimiento::getClasses() as $value)
+						<% if(typeclass == '{{ $value->codigo_clase_emprendimiento }}' ){ %>
+							<p class="text-sm gray-light-text">{{ $value->descripcion_clase_emprendimiento }}</p>
 						<% } %>
-					</div>
-					<div class="tablet-6 columns">
-						<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="chosen-select-deselect" required data-placeholder="Seleccione una categoria">
-							<option value=""></option>
-							@foreach( App\CategoriaProyecto::getCategoriesList() as $value)
-								<option value="{{ $value->key }}">
-									{{ $value->value }}
-								</option>
-							@endforeach
-						</select>
-					</div>
+					@endforeach
 				</div>
 			</div>
 		</div>
+
 		<div class="row">
-			<div class="tablet-6 columns">
-				<textarea placeholder="Describe tu entidad en x palabras" required="required" name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="max_char_textarea"></textarea>
+			<div class="small-12 columns input-field">
+				<input type="text" name="nombre_usuario" id="nombre_usuario" value="" required pattern="[a-zA-Z]+" class="validate" length="200">
+				<label for="nombre_usuario">Nombre de la entidad</label>
 			</div>
-			<div class="tablet-6 columns">
-				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="chosen-select-deselect" required data-placeholder="Seleccione una etapa">
-					<option value=""></option>
+		</div>
+
+		<div class="row">
+			<div class="tablet-6 columns input-field">
+				<input type="text" name="identificacion_usuario" id="identificacion_usuario" required class="validate" >
+				<label for="identificacion_usuario">Nit</label>
+			</div>
+			<div class="tablet-6 columns input-field">
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" required data-placeholder="Elige una categoría" placeholder="Elige una categoría">
+					<option value="" disabled selected>Elige una categoría</option>
+					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
+						<option value="{{ $value->key }}">{{ $value->value }}</option>
+					@endforeach
+				</select>
+				<label>Categoría:</label>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="tablet-6 columns input-field">
+				<% if(_.isArray(opciones) && opciones.length){ %>
+					<select name="codigo_categoria_clase_espacio" id="codigo_categoria_clase_espacio" data-placeholder="Elige tipo de empresa" placeholder="Elige tipo de empresa" required>
+						<option value="" disabled selected>Elige tipo de empresa</option>
+							<% _.each(opciones, function (option) { %>
+								<option value="<%- option.codigo_categoria_clase_espacio %>" id="<%- option.codigo_categoria_clase_espacio %>" ><%- option.nombre_categoria_clase_espacio %>
+								</option>
+							<% }) %>
+					</select>
+					<label>Tipo de empresa:</label>
+				<% } %>
+			</div>
+			<div class="tablet-6 columns input-field">
+				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="Elige una etapa" placeholder="Elige una etapa">
+					<option value="" disabled selected>Elige una etapa</option>
 					@foreach( App\EtapaProyecto::getStages() as $value)
 						<option value="{{ $value->codigo_etapa_proyecto }}">
 							{{ $value->nombre_etapa_proyecto }}
 						</option>
 					@endforeach
 				</select>
+				<label>Etapa:</label>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="small-12 columns input-field">
+				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+				<label for="biografia_usuario">Describe tu empresa</label>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="small-12 columns input-field">
+				<input name="entidad_apoyo_emprendimiento" id="entidad_apoyo_emprendimiento" type="checkbox" value="true">
+				<label for="entidad_apoyo_emprendimiento" class="thin-text">Mi empresa es una entidad de apoyo al emprendimiento</label>
 			</div>
 		</div>
 	</script>
 
 	{{-- Templates for create entrepreneurship --}}
 	<script type="text/template" id="form-create-entrepreneurship-tpl">
+
 		<div class="row">
-			<div class="tablet-12 columns">
-				<div class="row">
-					<div class="tablet-6 columns">
-						<div id="class-detail-container" class="light-text">
-							@foreach( App\ClaseEmprendimiento::getClasses() as $value)
-								<% if(typeclass == '{{ $value->codigo_clase_emprendimiento }}' ){ %>
-									{{ $value->descripcion_clase_emprendimiento }}
-								<% } %>
-							@endforeach
-						</div>
-					</div>
-					<div class="tablet-6 columns">
-						<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="chosen-select-deselect" required data-placeholder="Seleccione una etapa">
-							<option value=""></option>
-							@foreach( App\EtapaProyecto::getStages() as $value)
-								<option value="{{ $value->codigo_etapa_proyecto }}">
-									{{ $value->nombre_etapa_proyecto }}
-								</option>
-							@endforeach
-						</select>
-					</div>
-				</div>
-				<div class="row">
-					<div class="tablet-6 columns">
-						<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="chosen-select-deselect" required data-placeholder="Seleccione una categoria">
-							<option value=""></option>
-							@foreach( App\CategoriaProyecto::getCategoriesList() as $value)
-								<option value="{{ $value->key }}">
-									{{ $value->value }}
-								</option>
-							@endforeach
-						</select>
-					</div>
-					<div class="tablet-6 columns">
-						<input type="text" name="nombre_usuario" value="" placeholder="Nombre de la entidad" required pattern="[a-zA-Z]+">
-					</div>
-				</div>
-				<div class="row">
-					<div class="tablet-12 columns">
-						<textarea placeholder="Describe tu emprendimiento en x palabras" required="required" name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="max_char_textarea"></textarea>
-					</div>
+			<div class="small-12 columns">
+				<div class="class-detail-container">
+					@foreach( App\ClaseEmprendimiento::getClasses() as $value)
+						<% if(typeclass == '{{ $value->codigo_clase_emprendimiento }}' ){ %>
+							<p class="text-sm gray-light-text">{{ $value->descripcion_clase_emprendimiento }}</p>
+						<% } %>
+					@endforeach
 				</div>
 			</div>
 		</div>
+
+		<div class="row">
+			<div class="tablet-6 columns input-field">
+				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="Elige una etapa" placeholder="Elige una etapa">
+					<option value="" disabled selected>Elige una etapa</option>
+					@foreach( App\EtapaProyecto::getStages() as $value)
+						<option value="{{ $value->codigo_etapa_proyecto }}">
+							{{ $value->nombre_etapa_proyecto }}
+						</option>
+					@endforeach
+				</select>
+				<label>Etapa:</label>
+			</div>
+			<div class="tablet-6 columns input-field">
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" required data-placeholder="Elige una categoría" placeholder="Elige una categoría">
+					<option value="" disabled selected>Elige una categoría</option>
+					@foreach( App\CategoriaProyecto::getCategoriesList() as $value)
+						<option value="{{ $value->key }}">
+							{{ $value->value }}
+						</option>
+					@endforeach
+				</select>
+				<label>Categoría:</label>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="small-12 columns input-field">
+				<input type="text" name="nombre_usuario" id="nombre_usuario" value="" required pattern="[a-zA-Z]+" class="validate" length="200">
+				<label for="nombre_usuario">Nombre de la entidad</label>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="small-12 columns input-field">
+				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+				<label for="biografia_usuario">Describe tu emprendimiento</label>
+			</div>
+		</div>
+
 	</script>
 
 	{{-- Templates for create group --}}
 	<script type="text/template" id="form-create-group-tpl">
 		<div class="row">
-			<div class="tablet-12 columns">
-				<div class="row">
-					<div class="tablet-6 columns">
-						<div id="class-detail-container" class="light-text">
-							@foreach( App\ClaseEmprendimiento::getClasses() as $value)
-								<% if(typeclass == '{{ $value->codigo_clase_emprendimiento }}' ){ %>
-									{{ $value->descripcion_clase_emprendimiento }}
-								<% } %>
-							@endforeach
-						</div>
-					</div>
-					<div class="tablet-6 columns">
-						<% if(_.isArray(opciones) && opciones.length){ %>
-							<select name="codigo_categoria_clase_espacio" id="codigo_categoria_clase_espacio" data-placeholder="Selecciona una clase" placeholder="Selecciona" required class="choice-select" >
-								<option value=""></option>
-									<% _.each(opciones, function (option) { %>
-										<option value="<%- option.codigo_categoria_clase_espacio %>" id="<%- option.codigo_categoria_clase_espacio %>" ><%- option.nombre_categoria_clase_espacio %>
-										</option>
-									<% }) %>
-							</select>
+			<div class="small-12 columns">
+				<div class="class-detail-container">
+					@foreach( App\ClaseEmprendimiento::getClasses() as $value)
+						<% if(typeclass == '{{ $value->codigo_clase_emprendimiento }}' ){ %>
+							<p class="text-sm gray-light-text">{{ $value->descripcion_clase_emprendimiento }}</p>
 						<% } %>
-					</div>
+					@endforeach
 				</div>
-				<div class="row">
-					<div class="tablet-6 columns">
-						<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="chosen-select-deselect" required data-placeholder="Seleccione una categoria">
-							<option value=""></option>
-							@foreach( App\CategoriaProyecto::getCategoriesList() as $value)
-								<option value="{{ $value->key }}">
-									{{ $value->value }}
-								</option>
-							@endforeach
-						</select>
-					</div>
-					<div class="tablet-6 columns">
-						<input type="text" name="nombre_usuario" value="" placeholder="Nombre de la entidad" required pattern="[a-zA-Z]+">
-					</div>
-				</div>
-				<div class="row">
-					<div class="tablet-12 columns">
-						<textarea placeholder="Describe tu grupo en x palabras" required="required" name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="max_char_textarea"></textarea>
-					</div>
-				</div>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="tablet-6 columns input-field">
+				<% if(_.isArray(opciones) && opciones.length){ %>
+					<select name="codigo_categoria_clase_espacio" id="codigo_categoria_clase_espacio" data-placeholder="Elige tipo de grupo" placeholder="Elige tipo de grupo" required >
+						<option value="" disabled selected>Elige tipo de grupo</option>
+						<% _.each(opciones, function (option) { %>
+							<option value="<%- option.codigo_categoria_clase_espacio %>" id="<%- option.codigo_categoria_clase_espacio %>" ><%- option.nombre_categoria_clase_espacio %>
+							</option>
+						<% }) %>
+					</select>
+					<label>Tipo de grupo:</label>
+				<% } %>
+			</div>
+			<div class="tablet-6 columns input-field">
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" required data-placeholder="Elige una categoría" placeholder="Elige una categoría">
+					<option value="" disabled selected>Elige una categoría</option>
+					@foreach( App\CategoriaProyecto::getCategoriesList() as $value)
+						<option value="{{ $value->key }}">
+							{{ $value->value }}
+						</option>
+					@endforeach
+				</select>
+				<label>Categoría:</label>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="small-12 columns input-field">
+				<input type="text" name="nombre_usuario" id="nombre_usuario" value="" required pattern="[a-zA-Z]+" class="validate" length="200">
+				<label for="nombre_usuario">Nombre de la entidad</label>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="small-12 columns input-field">
+				<textarea required="required" name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="max_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+				<label for="biografia_usuario">Describe tu grupo</label>
 			</div>
 		</div>
 	</script>

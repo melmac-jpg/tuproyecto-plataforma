@@ -28,8 +28,8 @@ app || (app = {});
 
             //Init Attributes
             this.stageUserModel = new app.CallStageUserModel();
-            this.$formCreate = this.$('#form-create-entity'); 
-            this.$modalCreateProject = $('#modal-base-create-entity');        
+            this.$formCreate = this.$('#form-create-entity');
+            this.$modalCreateProject = $('#modal-base-create-entity');
 
             this.configAlert = {
                 'wrapper': this.$formCreate,
@@ -68,21 +68,7 @@ app || (app = {});
         */
         render: function(){
             //Init Attributes
-             // trigger libraries
-            if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
-            }
 
-            // reload plugins
-            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
-                window.initComponent.chosenTrigger();
-
-            if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') )
-                window.initComponent.select2Trigger();
-
-            if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
-                window.initComponent.chosenTrigger();
-            
             return this;
         },
 
@@ -108,20 +94,18 @@ app || (app = {});
 
             // trigger libraries
             if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
+            	this.$formCreate.foundation('abide');
             }
 
             // reload plugins
-            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
+            if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') )
                 window.initComponent.chosenTrigger();
 
-            if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') )
+            if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
                 window.initComponent.select2Trigger();
 
-            if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
-                window.initComponent.chosenTrigger();
-
-
+            if( typeof window.initComponent.initConfigForm == 'function' )
+                window.initComponent.initConfigForm();
         },
 
         /**
@@ -134,13 +118,13 @@ app || (app = {});
             this.model.resetAttrs({silent:true});
 
             this.model.save( data, {patch: true, wait:true} );
-            // this.$formCreate.find(':submit').addClass('disabled'); 
+            // this.$formCreate.find(':submit').addClass('disabled');
         },
 
         onChangeClass: function (e) {
             e.preventDefault();
 
-            var _this = this; 
+            var _this = this;
 
             var sendData = {
                 'classInstitution': parseInt($(e.currentTarget).val())
@@ -162,15 +146,15 @@ app || (app = {});
                             break;
                         case window._tp.getClassEntrepreneurship['group']:
                                 _this.$('#class-complementary-container').html( _this.templateFormGroup({'opciones': resp.opciones, 'typeclass': parseInt(resp.typeclass) }) );
-                            break;        
+                            break;
 
                         default:
+                        	_this.$('#class-complementary-container').html('');
                             $('#form-purchase-payment').find(':submit').removeClass('disabled');
-                        break;     
+                        break;
                     }
+                	_this.ready();
                 }
-
-                _this.ready();
             });
         },
 
@@ -197,7 +181,7 @@ app || (app = {});
                 if( resp.success !== undefined ){
 
                     var type = resp.success ? 'success' : 'alert',
-                        text = resp.success ? 
+                        text = resp.success ?
                                (resp.message !== undefined ? resp.message : '')
                                : resp.errors;
 
@@ -212,7 +196,7 @@ app || (app = {});
 
                         text = listError;
                     }
-                    
+
                     var conf = {
                         'text': text,
                         'type': type
@@ -237,7 +221,7 @@ app || (app = {});
         * Load spinner on the request
         */
         loadSpinner: function (model, xhr, opts) {
-            
+
             window.Misc.setSpinner( this.$el );
         },
 
@@ -261,7 +245,7 @@ app || (app = {});
 
                 text = listError;
             }
-             
+
             // close modal
             this.$modalCreateProject.foundation('reveal', 'close');
 
@@ -270,7 +254,7 @@ app || (app = {});
                 'wrap': '#main-wrap',
                 'closeTime': 8000,
                 'speedOpen': 500,
-                'speedClose': 500,                
+                'speedClose': 500,
                 'text': text,
                 'type': type
             };
@@ -298,7 +282,7 @@ app || (app = {});
         responseServer: function ( model, resp, opts ) {
             // response success or error
             var type = resp.success ? 'success' : 'alert',
-                text = resp.success ? 
+                text = resp.success ?
                     (resp.message !== undefined ? resp.message : 'El proyecto se creo.')
                     : resp.errors;
 
@@ -314,7 +298,7 @@ app || (app = {});
 
                 text = listError;
             }
-             
+
             var config = {
                 'text': text,
                 'type': type
@@ -333,7 +317,7 @@ app || (app = {});
                             if( re.success ){
                                 $formReset[0].reset();
                                 $formReset.find('.chosen-select')
-                                          .trigger("chosen:updated");       
+                                          .trigger("chosen:updated");
                                 if($formReset.data('type')){
                                     var data = { 'codigo_convocatoria': $formReset.data('call'), 'entity': re.codigo_usuario }
 
@@ -341,8 +325,8 @@ app || (app = {});
 
                                 }else{
                                     window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_nickname'), tab: 'basico'}) );
-                                }          
-                                
+                                }
+
                             }else{
                                 window.Misc.showAlertBox( conf );
                             }
@@ -352,5 +336,5 @@ app || (app = {});
             });
         }
     });
-    
+
 })(jQuery, this, this.document);

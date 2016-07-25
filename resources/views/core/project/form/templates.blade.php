@@ -12,10 +12,10 @@
 				<label for="nombre_usuario">Nombre</label>
 			</div>
 		</div>
-		<input type="hidden" id="tags_usuario" name="tags_usuario" class="edit-field-text" value="" placeholder="Nombre">
+		<input type="hidden" id="tags_usuario" name="tags_usuario" class="edit-field-text" value="" placeholder="Nombre" length="200">
 
 		<div class="row">
-			<div class="tablet-4 tablet-offset-8 columns">
+			<div class="tablet-4 tablet-offset-8 columns input-field">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>

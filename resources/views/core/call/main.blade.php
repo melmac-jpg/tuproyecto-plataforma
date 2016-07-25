@@ -333,9 +333,9 @@
 										<div id="wrapper-program-discussion" class="panel-content">
 											@if(Auth::check())
 												{!! Form::open(['action' => null, 'data-abide' => '', 'id' => 'form-discussion-program']) !!}
-													<div class="textarea-post-discussion clearfix">
-														<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
-														<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+													<div class="textarea-post-discussion clearfix input-field">
+														<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="materialize-textarea"></textarea>
+														<label for="texto_discucion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
 														<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
 													</div>
 													<input type="hidden" name="codigo_convocatoria" value="<%= codigo_convocatoria %>" />
