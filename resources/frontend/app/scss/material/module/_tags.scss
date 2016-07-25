@@ -49,15 +49,21 @@ div.tagsinput {
 		}
 		color: $input-font-color;
 		width: rem-calc(170);
-		margin:0px;
-		border:1px solid transparent;
-		padding:5px;
+		height: auto;
+		margin: 0px;
+		border: 1px solid transparent;
+		padding: 5px;
 		background: transparent;
-		outline:0px;
+		outline: 0px;
 		margin: {
 			right: rem-calc(5);
 		}
 		// margin-bottom:5px;
+
+		&:hover, &:focus {
+			border: none;
+			@include box-shadow(none);
+		}
 	}
 	[data-default]{
 		padding: rem-calc(3);

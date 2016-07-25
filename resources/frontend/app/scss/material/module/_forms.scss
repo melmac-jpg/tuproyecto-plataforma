@@ -27,33 +27,6 @@
 			@include hover-link();
 		}
 
-		small {
-			display: inline-block;
-			font: {
-				family: $font-family-sanfrancisco;
-				size: rem-calc(14);
-				weight: 200;
-			}
-			line-height: 1;
-			color: $form-small-text;
-
-			&.description-field-form{
-				vertical-align: super;
-				margin: {
-					bottom: rem-calc(15);
-				}
-				width: 100%;
-				min-height: rem-calc(36);
-				line-height: 1.2;
-			}
-			&.text-info-form{
-				font: {
-					size: rem-calc(12);
-				}
-				line-height: 4;
-			}
-		}
-
 		.prefix, .postfix {
 			&.prefix-icon, &.postfix-icon{
 				background: transparent;
@@ -76,41 +49,14 @@
 			}
 		}
 
-		.strip-bottom {
-			border-bottom: 1px solid $background-body;
-		}
-
-		.info-description {
-			font: {
-				size: rem-calc(12.5);
-				weight: 200;
-			}
-			color: scale-color($form-small-text, $lightness: 30%) !important;
-		}
-		.spacing-text{
-			display: inline-block;
-			width: 100%;
-			padding: rem-calc(10 0);
-		}
-		.required-star{
-			color: $form-color-alter;
-		}
-		.check-uncheck{
-			margin: {
-				left: rem-calc(5);
-			}
-			font-size: rem-calc(20);
-			color: $gainsboro;
-		}
-
-		.check-succes{
+		.check-succes {
 			@extend .check-succes;
 		}
-		.check-error{
+		.check-error {
 			@extend .check-error;
 		}
 
-		input, textarea, select{
+		input, textarea, select {
 			@include input-placeholder {
 				font:{
 					size: $input-placeholder-font-size;
@@ -124,7 +70,7 @@
 				margin-bottom: #{$form-spacing + rem-calc(10)}; //with character counter
 			}
 		}
-		textarea{
+		textarea {
 			width: 100%;
 			height: auto;
 		}
@@ -144,7 +90,7 @@
 			}
 		}
 
-		&[data-abide]{
+		&[data-abide] {
 			.error{
 				input, textarea, select {
 					border-color: $alert-color;
@@ -375,7 +321,7 @@
 		}
 	}
 }
-
+// Materialize form style
 .check-succes {
 	margin: {
 		left: rem-calc(5);
@@ -407,6 +353,61 @@ form {
 				size: rem-calc(13);
 			}
 		}
+	}
+
+	small {
+		display: inline-block;
+		font: {
+			family: $font-family-sanfrancisco;
+			size: rem-calc(14);
+			weight: 200;
+		}
+		line-height: 1;
+		color: $form-small-text;
+
+		&.description-field-form{
+			vertical-align: super;
+			margin: {
+				bottom: rem-calc(15);
+			}
+			width: 100%;
+			min-height: rem-calc(36);
+			line-height: 1.2;
+		}
+
+		&.text-info-form{
+			font: {
+				size: rem-calc(12);
+			}
+			line-height: 4;
+		}
+	}
+
+	.strip-bottom {
+		border-bottom: 1px solid $background-body;
+	}
+
+	.info-description {
+		font: {
+			size: rem-calc(12.5);
+			weight: 200;
+		}
+		color: scale-color($form-small-text, $lightness: 30%) !important;
+	}
+	.spacing-text {
+		display: inline-block;
+		width: 100%;
+		padding: rem-calc(10 0);
+	}
+	.required-star {
+		color: $color-alt-form;
+	}
+	.check-uncheck {
+		margin: {
+			left: rem-calc(5);
+		}
+		font-size: rem-calc(20);
+		color: $gainsboro;
 	}
 
 	// styles for counter characters or wrods
@@ -1383,6 +1384,12 @@ ul.list-info-editing {
 .select2-container {
 	width: 100% !important;
 
+	& + label {
+    position: absolute;
+    top: -14px;
+    font-size: $label-font-size;
+  }
+
 	&.select2 {
 		margin: $input-margin;
 		border: none;
@@ -1399,28 +1406,6 @@ ul.list-info-editing {
 
 		.error & {
 			border: 1px solid $alert-color;
-		}
-
-		&.select2-container--open {
-			@include box-shadow(0px 1px 3px rgba($black,.3));
-			background-color: $dropdown-bg-color;
-			border: none;
-
-			.select2-selection__rendered {
-	      color: $dropdown-color;
-	      line-height: 22px;
-	      padding: (($dropdown-item-height - 22) / 2) 16px;
-				min-height: $dropdown-item-height;
-				font: {
-					weight: 300;
-					size: rem-calc($rem-base);
-				}
-				color: rgba($black, .3) !important;
-			}
-
-			.select2-selection__arrow {
-				display: none;
-			}
 		}
 	}
 
@@ -1446,13 +1431,9 @@ ul.list-info-editing {
 			font: inherit;
 
 			.select2-selection__placeholder {
-				text-transform: $input-placeholder-text-transform;
-				color: $input-placeholder-color;
-				font: {
-					family: $input-font-family;
-					weight: $input-placeholder-font-weight;
-					size: $input-placeholder-font-size !important;
-				}
+				text-transform: inherit;
+				color: inherit;
+				font: inherit;
 			}
 		}
 
@@ -1460,7 +1441,7 @@ ul.list-info-editing {
 			color: $black;
 			height: $input-height;
 
-			> b { color: $black; }
+			> b { border-color: $black transparent transparent; }
 		}
 	}
 
@@ -1523,23 +1504,41 @@ ul.list-info-editing {
 	}
 
 	&.select2-container--open {
+		background-color: $dropdown-bg-color;
 
 		&.select2-container--below {
-			@include box-shadow(0px 3px 3px rgba($black, .3));
+			border: none;
+			@include box-shadow(0px 2px 5px rgba($black, .2));
 		}
 		&.select2-container--above {
-			@include box-shadow(0px -3px 3px rgba($black, .3));
+			@include box-shadow(0px -2px 5px rgba($black, .2));
 		}
 
 		.select2-dropdown {
 			@include opacity(1);
 
 			&.select2-dropdown--below {
-				@include box-shadow(0px 3px 3px rgba($black, .3));
+				@include box-shadow(0px 3px 3px rgba($black, .2));
 			}
 			&.select2-dropdown--above {
-				@include box-shadow(0px -3px 3px rgba($black, .3));
+				@include box-shadow(0px -3px 3px rgba($black, .2));
 			}
+		}
+
+		.select2-selection__rendered {
+      color: $dropdown-color;
+      line-height: 22px;
+      padding: (($dropdown-item-height - 22) / 2) 16px;
+			min-height: $dropdown-item-height;
+			font: {
+				weight: 300;
+				size: rem-calc($rem-base);
+			}
+			color: rgba($black, .3) !important;
+		}
+
+		.select2-selection__arrow {
+			display: none;
 		}
 	}
 }

@@ -427,28 +427,22 @@
 								<div class="row">
 									<div class="small-12 columns">
 										<div class="product-img-main">
-											<section id="mentoring-wrapper">
-												<section id="mentoring-content" class="mentoring-content">
-													<div id="container-sections-mentoring">
-														<div class="content active" id="wrapper-posts-discussion">
-															@if(Auth::check())
-																{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-project') ) !!}
-																	<div class="textarea-post-discussion clearfix">
-																		<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
-																		<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
-																		<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-																	</div>
-																	<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
-																{!! Form::close() !!}
-															@endif
-															@include('public.noresults', ['message' => 'No hay discusiones'])
-															<section id="discussion-posts-wrap" class="">
-																{{-- Render Tasks template --}}
-															</section>
+											<div class="panel-content" id="wrapper-posts-discussion">
+												@if(Auth::check())
+													{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-project') ) !!}
+														<div class="textarea-post-discussion clearfix">
+															<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
+															<label for="texto_discucion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+															<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
 														</div>
-													</div>
-												</<section>
-											</section>
+														<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
+													{!! Form::close() !!}
+												@endif
+												@include('public.noresults', ['message' => 'No hay discusiones'])
+												<section id="discussion-posts-wrap" class="">
+													{{-- Render Tasks template --}}
+												</section>
+											</div>
 										</div>
 									</div>
 								</div>

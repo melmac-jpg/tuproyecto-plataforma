@@ -92,12 +92,12 @@ app || (app = {});
                 $(document).foundation('tab', 'reflow');
                 $(document).foundation('dropdown', 'reflow');
             }
-            
+
             if( $(this.el).attr('id') == 'project-content' ){
                 this.swicthEditForm('interests');
                 this.swicthEditForm('members');
                 this.swicthEditForm('sponsors');
-            }    
+            }
         },
 
         /**
@@ -265,8 +265,13 @@ app || (app = {});
                         this[this.editForms[nameForm].nameView].$el.foundation('abide');
                     }
 
+                    // fire plugins
                     if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') ) {
                         window.initComponent.chosenTrigger();
+                    }
+
+                    if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') ) {
+                        window.initComponent.select2Trigger();
                     }
 
                     if( typeof window.initComponent.initConfigForm == 'function' ) {

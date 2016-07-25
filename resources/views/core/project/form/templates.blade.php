@@ -7,15 +7,15 @@
 <script type="text/template" id="edit-project-name-form-tpl">
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-name') ) !!}
 		<div class="row">
-			<div class="columns small-12">
-				<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" placeholder="Nombre" required>
+			<div class="small-12 columns input-field">
+				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required class="validate">
+				<label for="nombre_usuario">Nombre</label>
 			</div>
 		</div>
-
 		<input type="hidden" id="tags_usuario" name="tags_usuario" class="edit-field-text" value="" placeholder="Nombre">
 
 		<div class="row">
-			<div class="columns tablet-4 tablet-offset-8">
+			<div class="tablet-4 tablet-offset-8 columns">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
@@ -25,24 +25,26 @@
 <script type="text/template" id="edit-project-location-form-tpl">
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-location') ) !!}
 		<div class="row">
-			<div class="columns small-12">
-				<select name="codigo_categoria_proyecto" class="choice-select" required data-placeholder="Seleccione una categoria">
-					<option value=""></option>
+			<div class="small-12 columns input-field">
+				<select name="codigo_categoria_proyecto" required data-placeholder="Seleccione una categoria" placeholder="Seleccione una categoria">
+					<option value="" disabled selected>Seleccione una categoria</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $category)
 						<option value="{{ $category->key }}" <%- codigo_categoria_proyecto == '{{ $category->key }}' ? 'selected': ''%> >{{ $category->value }}</option>
 					@endforeach
 				</select>
+				<label>Categorias:</label>
 			</div>
 		</div>
 
 		<div class="row">
-			<div class="columns small-12">
-				<select name="codigo_ciudad" class="choice-select" required data-placeholder="Seleccione una ubicación">
+			<div class="small-12 columns input-field">
+				<select name="codigo_ciudad" class="browser-default choice-select" required data-placeholder="Seleccione una ubicación" placeholder="Seleccione una ubicación">
 					<option value=""></option>
 					@foreach( App\Ciudad::getCities() as $city)
 						<option value="{{ $city->key }}" <%- codigo_ciudad == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
 					@endforeach
 				</select>
+				<label>Ciudad:</label>
 			</div>
 		</div>
 
@@ -56,11 +58,11 @@
 
 <script type="text/template" id="edit-project-tags-form-tpl">
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-tags') ) !!}
-		<div class="row col-equal-height valign-bottom">
-			<div class="tablet-7 columns">
+		<div class="row col-equal-height">
+			<div class="mobile-7 tablet-7 columns">
 				<input type="text" id="tags_usuario" name="tags_usuario" class="edit-field-text" value="" placeholder="Nombre">
 			</div>
-			<div class="tablet-5 columns">
+			<div class="mobile-5 tablet-5 columns vbottom">
 				<div class="row">
 					<div class="tablet-6 columns">
 						<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
@@ -85,9 +87,9 @@
 					<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 				</div>
 			</div>
-			<div class="small-6 columns">
-				<small class="description-field-form text-left strip-bottom">Vídeo de Youtube</small>
-				<input type="text" name="video_entidad" id="video-project-txt" placeholder="Introduce una URL de un vídeo en Youtube" value="<%- video_entidad %>">
+			<div class="small-6 columns input-field">
+				<input type="text" name="video_entidad" id="video-project-txt" value="<%- video_entidad %>" placeholder="Introduce una URL de un vídeo de youtube">
+				<label for="video-project-txt">Vídeo de Youtube:</label>
 			</div>
 		</div>
 		<div class="row">
@@ -102,35 +104,26 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-socials') ) !!}
 
 		<div class="row">
-			<div class="small-2 columns">
-				<span class="prefix prefix-icon">
-					<i class="mdi mdi-twitter mdi-24"></i>
-				</span>
-			</div>
-			<div class="small-10 columns">
-				<input type="text" name="twitter_usuario" value="<%- twitter_usuario %>" placeholder="https://twitter.com" pattern="url">
+			<div class="small-12 columns input-field">
+				<i class="mdi mdi-twitter prefix"></i>
+				<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" placeholder="https://twitter.com" pattern="url">
+				<label for="twitter_usuario" data-error="La url no es valida.">Twitter:</label>
 			</div>
 		</div>
 
 		<div class="row">
-			<div class="small-2 columns">
-				<span class="prefix prefix-icon">
-					<i class="mdi mdi-facebook mdi-24"></i>
-				</span>
-			</div>
-			<div class="small-10 columns">
-				<input type="text" name="facebook_usuario" value="<%- facebook_usuario %>" placeholder="https://www.facebook.com" pattern="url">
+			<div class="small-12 columns input-field">
+				<i class="mdi mdi-facebook prefix"></i>
+				<input type="text" name="facebook_usuario" id="facebook_usuario" value="<%- facebook_usuario %>" placeholder="https://www.facebook.com" pattern="url">
+				<label for="facebook_usuario" data-error="La url no es valida.">Facebook:</label>
 			</div>
 		</div>
 
 		<div class="row">
-			<div class="small-2 columns">
-				<span class="prefix prefix-icon">
-					<i class="mdi mdi-linkedin mdi-24"></i>
-				</span>
-			</div>
-			<div class="small-10 columns">
-				<input type="text" name="linkedin_usuario" value="<%- linkedin_usuario %>" placeholder="https://linkedin.com" pattern="url">
+			<div class="small-12 columns input-field">
+				<i class="mdi mdi-linkedin prefix"></i>
+				<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" placeholder="https://linkedin.com" pattern="url">
+				<label for="linkedin_usuario" data-error="La url no es valida.">Linkedin:</label>
 			</div>
 		</div>
 
@@ -146,12 +139,14 @@
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-interests') ) !!}
 		<div class="row">
-			<div class="tablet-12 tablet-centered columns">
+			<div class="tablet-12 tablet-centered columns input-field">
 				{!! Form::select('codigo_sector_interes', ['' => ''] + App\SectorInteres::getInterests(), null, [
-					'class'=> 'choice-select',
-					'data-placeholder' => 'Seleccione sector de interés',
+					'class'=> 'browser-default choice-select',
+					'data-placeholder' => 'Selecciona un sector de interés',
+					'placeholder' => 'Selecciona un sector de interés',
 					'required' => 'required'])
 				!!}
+				<label for="">Sectores de interés:</label>
 			</div>
 		</div>
 		<div class="row">
@@ -176,46 +171,50 @@
 		<div class="row">
 			<div class="tablet-12 tablet-centered columns">
 				<div class="row">
-					<div class="row">
-						<div class="small-12 columns">
-							<span class="field-text">Invita una persona</span>
-						</div>
+					<div class="small-12 columns">
+						<h5 class="field-text">Invita a una persona</h5>
 					</div>
-					</br>
-					<div class="row">
-						<div class="small-8 columns">
-							<input type="text" id="email" name="email" placeholder="E-mail" required pattern="email">
-						</div>
-						<div class="columns small-4">
-							<select name="codigo_rol_usuario_grupo_insti" class="choice-select-deselect" required data-placeholder="Seleccione un rol">
-								<option value=""></option>
-								@foreach( App\RolUsuarioGrupo::getUserGroupRol() as $roleuser)
-									<option value="{{ $roleuser->key }}">{{ $roleuser->value }}</option>
-								@endforeach
-							</select>
-						</div>
+				</div>
+				<div class="row">
+					<div class="small-8 columns input-field">
+						<input type="text" id="email" name="email" required pattern="email" class="validate">
+						<label for="email" data-error="E-mail incorrecto">E-mail</label>
 					</div>
+					<div class="small-4 columns input-field">
+						<select name="codigo_rol_usuario_grupo_insti" required data-placeholder="Selecciona un rol" placeholder="Selecciona un rol">
+							<option value="" disabled selected>Selecciona un rol</option>
+							@foreach( App\RolUsuarioGrupo::getUserGroupRol() as $roleuser)
+								<option value="{{ $roleuser->key }}">{{ $roleuser->value }}</option>
+							@endforeach
+						</select>
+						<label>Roles:</label>
+					</div>
+				</div>
 
-					<div class="row">
-						<div class="small-12 medium-6 columns">
-							<input type="text" id="nombre_usuario" name="nombre_usuario" placeholder="Nombre" required maxlength="200" class="view-input">
-						</div>
-						<div class="small-12 medium-6 columns">
-							<input type="text" id="primer_apellido_persona" name="primer_apellido_persona" placeholder="Apellido" required maxlength="200" class="view-input">
-						</div>
-						<input type="hidden" name="segundo_apellido_persona" placeholder="Apellido">
+				<div class="row">
+					<div class="small-12 medium-6 columns input-field">
+						<input type="text" id="nombre_usuario" name="nombre_usuario" required maxlength="200" length="200" class="view-input validate">
+						<label for="nombre_usuario">Nombre</label>
 					</div>
-
-					<div class="row">
-						<div class="small-12 columns">
-							<textarea name="mensaje_invitacion" placeholder="Mensaje" rows="2" data-abide-validator="maxLength" data-maxlen="200"></textarea>
-						</div>
+					<div class="small-12 medium-6 columns input-field">
+						<input type="text" id="primer_apellido_persona" name="primer_apellido_persona" required maxlength="200" length="200" class="view-input validate">
+						<label for="primer_apellido_persona">Apellido</label>
 					</div>
+					<input type="hidden" name="segundo_apellido_persona" placeholder="Apellido">
+				</div>
 
-					<div class="tablet-3 tablet-offset-6 columns">
+				<div class="row">
+					<div class="small-12 columns input-field">
+						<textarea name="mensaje_invitacion" id="mensaje_invitacion" rows="2" data-abide-validator="maxLength" length="200" class="materialize-textarea validate"></textarea>
+						<label for="mensaje_invitacion">Mensaje de invitación</label>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="tablet-3 tablet-offset-6 columns input-field">
 						<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
 					</div>
-					<div class="tablet-3 columns">
+					<div class="tablet-3 columns input-field">
 						{!! Form::submit('Invitar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 					</div>
 				</div>
@@ -228,10 +227,10 @@
 <script type="text/template" id="edit-project-description-form-tpl">
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-description') ) !!}
 		<div class="row col-equal-height valign-bottom">
-			<div class="small-9 tablet-10 columns">
-				<textarea name="descripcion_entidad" rows="3" class="edit-field-text wysiwyg-single" required><%= descripcion_entidad %></textarea>
+			<div class="mobile-9 tablet-10 columns input-field">
+				<textarea name="descripcion_entidad" rows="3" class="materialize-textarea edit-field-text wysiwyg-single" required><%= descripcion_entidad %></textarea>
 			</div>
-			<div class="small-3 tablet-2 columns">
+			<div class="mobile-3 tablet-2 columns">
 				<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
@@ -284,12 +283,14 @@
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-sponsors') ) !!}
 		<div class="row">
-			<div class="tablet-12 tablet-centered columns">
+			<div class="tablet-12 tablet-centered columns input-field">
 				{!! Form::select('codigo_patrocinador', ['' => ''] + App\Patrocinador::getSponsors(), null, [
-					'class'=> 'choice-select',
-					'data-placeholder' => 'Seleccione un patrocinador',
+					'class'=> 'browser-default choice-select',
+					'data-placeholder' => 'Selecciona un patrocinador',
+					'placeholder' => 'Selecciona un patrocinador',
 					'required' => 'required'])
 				!!}
+				<label>Patrocinadores:</label>
 			</div>
 		</div>
 		<div class="row">
@@ -324,10 +325,10 @@
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-summary') ) !!}
 		<div class="row col-equal-height valign-bottom">
-			<div class="small-10 columns">
+			<div class="mobile-9 tablet-10 columns">
 				<textarea name="biografia_usuario" rows="3" placeholder="Ingresa un resumen" class="edit-field-text" required data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 			</div>
-			<div class="small-2 columns">
+			<div class="mobile-3 tablet-2 columns">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
