@@ -1133,11 +1133,11 @@ $reveal-default-width: 60%;//80%;
 $reveal-box-shadow: 0 7px 15px rgba($black,.4);
 
 // We use these to style the reveal close button
-$reveal-close-font-size: rem-calc(40);
+$reveal-close-font-size: rem-calc(35);
 $reveal-close-top: 0;//rem-calc(8);
 // $reveal-close-side: rem-calc(11);
 // $reveal-close-color: $base;
-$reveal-close-weight: $font-weight-lighter;//$font-weight-bold;
+$reveal-close-weight: 100;
 
 // We use this to set the default radius used throughout the core.
 // $reveal-radius: $global-radius;

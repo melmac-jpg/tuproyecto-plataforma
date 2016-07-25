@@ -42,7 +42,7 @@
 	// modal close button
 	.#{$close-reveal-modal-class} {
 		@include reveal-close(
-			$color: $base
+			$color: $white
 		);
 		@include transition(all .2s linear 0s);
 
@@ -50,20 +50,29 @@
 			text-decoration: none;
 		}
 		&:hover{
-			@include text-shadow(0px 0px 3px $base);
+			@include text-shadow(0px 0px 3px rgba($black, .3));
 		}
 	}
 
 	@at-root .title-modal-top {
-		width: 100%;
-		padding: rem-calc(30 15);
-		border-bottom: 1px solid $hr-border-color;
-    background-color: $white;
+		// width: 100%;
+		// padding: rem-calc(30 15);
+		// border-bottom: 1px solid $hr-border-color;
+    // background-color: $secondary-color;
     @include border-top-radius($reveal-radius);
+    @extend .content-header-panel;
+
+    .icon-title-modal {
+			vertical-align: middle;
+			margin-right: rem-calc(10);
+    }
 
 		.inner-title-modal {
       margin: 0;
-      color: $monsoon;
+      color: $white;
+      font: {
+      	weight: $font-weight-bold;
+      }
 		}
 	}
 	@at-root .content-modal {
@@ -157,7 +166,7 @@
 
 	.#{$close-reveal-modal-class}{
 		@include reveal-close(
-			$color: $base
+			$color: $white
 		);
 		top: rem-calc(3);
 
@@ -165,7 +174,7 @@
 			text-decoration: none;
 		}
 		&:hover{
-			@include text-shadow(0px 0px 3px $base);
+			@include text-shadow(0px 0px 3px rgba($black, .3));
 		}
 	}
 
@@ -173,7 +182,7 @@
 		@extend .title-modal-top;
 
     .inner-title-modal {
-      color: $monsoon;
+      color: $white;
     }
 	}
 	.content-modal {

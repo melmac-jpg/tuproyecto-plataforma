@@ -35,14 +35,14 @@
 						</div>
 					</li>
 				@endforeach
-				{{-- <li>
+				<li>
 					<div class="item-menu-opts">
 						<h4 class="title-category-opts">
 							<ul class="inline-list-grid valign-center">
 								<li>Acciones</li>
 								<li class="has-image text-right"><i class="mdi mdi-run mdi-36 sky-blue"></i></li>
 							</ul>
-						</h4> --}}
+						</h4>
 
 						{{-- @if(Auth::user()->can('create-post'))
 							<ul class="list-menu-opts tabs-route" data-tab data-options="is_hover:true">
@@ -50,9 +50,9 @@
 							</ul>
 						@endif --}}
 
-						{{-- <ul class="list-menu-opts tabs-route" data-options="is_hover:true">
+						<ul class="list-menu-opts tabs-route" data-options="is_hover:true">
 							<li class="tab-title"><a href="#" data-section="" aria-controls="opt-create-project" data-reveal-id="modal-base-create-entity">Crear entidad</a></li>
-						</ul> --}}
+						</ul>
 
 						{{-- <ul class="list-menu-opts tabs-route" data-tab data-options="is_hover:true">
 							<li class="tab-title"><a href="#" data-section="" aria-controls="opt-create-project" data-reveal-id="modal-create-company">Crear empresa</a></li>
@@ -62,8 +62,8 @@
 							<label class="label radius">{{Lang::get('project.new.project')}}</label>
 							<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-clipboard-text"></i></span>
 						</a> --}}
-					{{-- </div>
-				</li> --}}
+					</div>
+				</li>
 			</ul>
 			<div class="bottom-menu-opts tabs-content">
 
