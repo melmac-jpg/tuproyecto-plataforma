@@ -34,6 +34,14 @@ hr {
 // b. Globals
 // ----------
 
+a {
+	color: #{$secondary-color};
+
+	&:hover {
+		color: inherit;
+	}
+}
+
 // ===============
 // Global styles
 // ===============
@@ -43,7 +51,7 @@ ul.post-social-shared {
 	> li{
 		span {
 			a {
-				color: #{$secondary-color};
+				color: #{$secondary-color} !important;
 			}
 		}
 
@@ -150,6 +158,24 @@ button, .button {
 				}
 			}
 		}
+
+		// styles for piece browse list
+  	&.browse-list-piece {
+  		.item-piece-list, .item-wrap-list {
+
+  			&:hover {
+	        .list-icons-browse {
+	          .item-icon {
+	            color: #{$secondary-color};
+
+	            &:hover {
+	              background-color: #{$secondary-bg-color};
+	            }
+	          }
+	        }
+	      }
+  		}
+  	}
 	}
 }
 
@@ -394,6 +420,7 @@ textarea.materialize-textarea {
 }
 
 // select2 select plugin
+// ---------------------
 .select2-container {
 
 	.select2-dropdown {
@@ -412,6 +439,21 @@ textarea.materialize-textarea {
 		}
 	}
 }
+// editable container
+// ------------------
+.editable {
+
+	&:hover, &:focus {
+		.edit-field-button {
+			color: #{$secondary-color};
+			border-color: #{$secondary-color};
+
+			&:hover, &:focus {
+				background-color: #{$secondary-bg-color};
+			}
+		}
+	}
+}
 
 // 08. Dropdowns
 // -------------
@@ -421,6 +463,30 @@ textarea.materialize-textarea {
 
 		& > a, & > span {
 			color: #{$secondary-color};
+		}
+	}
+}
+
+.friendship-dropdown {
+	> li {
+
+		&:hover, &.active {
+			> a {
+				color: #{$secondary-color} !important;
+				* {
+					color: inherit;
+				}
+			}
+		}
+
+		> a {
+			&:hover, &:focus {
+				color: #{$secondary-color} !important;
+
+				* {
+					color: inherit;
+				}
+			}
 		}
 	}
 }

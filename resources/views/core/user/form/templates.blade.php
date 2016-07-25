@@ -46,14 +46,14 @@
 		</div>
 
 		<div class="row">
-			<div class="columns small-6">
-				<label>Ubicación:</label>
+			<div class="columns small-6 input-field">
 				<select name="codigo_ciudad" class="browser-default choice-select chosen-single chosen-single-with-deselect" required data-placeholder="Selecciona una ubicación">
 					<option value=""></option>
 					@foreach( App\Ciudad::getCities() as $city)
 						<option value="{{ $city->key }}" <%- codigo_ciudad == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
 					@endforeach
 				</select>
+				<label>Ubicación:</label>
 			</div>
 		</div>
 
@@ -332,14 +332,14 @@
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-specialities') ) !!}
 		<div class="row">
-			<div class="tablet-12 tablet-centered columns">
-				<label>Especialidades:</label>
+			<div class="tablet-12 tablet-centered columns input-field">
 				<select name="codigo_especialidad" class="browser-default choice-select" required data-placeholder="Seleccione una especialidad" placeholder="Seleccione una especialidad">
 					<option></option>
 					@foreach( App\Especialidad::getSpecialties() as $key => $value)
 						<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 					@endforeach
 				</select>
+				<label>Especialidades:</label>
 			</div>
 		</div>
 		<div class="row">
@@ -362,14 +362,14 @@
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-interests') ) !!}
 		<div class="row">
-			<div class="tablet-12 tablet-centered columns">
-				<label>Sectores de interés:</label>
+			<div class="tablet-12 tablet-centered columns input-field">
 				<select name="codigo_sector_interes" class="browser-default choice-select" required data-placeholder="Seleccione sector de interés" placeholder="Seleccione sector de interés">
 					<option></option>
 					@foreach( App\SectorInteres::getInterests() as $key => $value)
 						<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 					@endforeach
 				</select>
+				<label>Sectores de interés:</label>
 			</div>
 		</div>
 		<div class="row">

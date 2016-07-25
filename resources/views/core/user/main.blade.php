@@ -51,7 +51,7 @@
 										<% if( (!_.isUndefined(profesion_usuario) && !_.isNull(profesion_usuario) ) || owner) { %>
 											<div id="user-sector-container" class="editable-item">
 												<span class="sector-user-profile edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="location">
-													<span class="field-text"><%- profesion_usuario %></span>
+													<span class="field-text inst-color-secondary"><%- profesion_usuario %></span>
 													<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 												</span>
 											</div>
@@ -480,25 +480,28 @@
 											<div class="section-events-filter">
 												{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
 													<div class="row">
-														<div class="small-4 columns">
-															{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'chosen-select-deselect choice-filter-contacts', 'id'=>'filter-contacts-city', 'data-placeholder' => "Seleccione una ciudad"] )!!}
+														<div class="small-4 columns input-field">
+															{!! Form::select("city",['' => ''] + App\Ciudad::getCitiesList(),null, ['class'=>'browser-default choice-select-deselect choice-filter-contacts', 'id'=>'filter-contacts-city', 'data-placeholder' => "Selecciona una ciudad", 'placeholder' => "Selecciona una ciudad"] )!!}
+															<label>Ciudad:</label>
 														</div>
-														<div class="small-4 columns">
-															<select name="rol" id="filter-contacts-rol" class="chosen-select-deselect choice-filter-contacts" data-placeholder="Seleccione un rol">
-																<option value=""></option>
+														<div class="small-4 columns input-field">
+															<select name="rol" id="filter-contacts-rol" class="browser-default choice-select-deselect choice-filter-contacts" data-placeholder="Selecciona un rol">
+																<option value="" disabled selected>Selecciona un rol</option>
 																@foreach(App\RolInstitucion::getRoles() as $rol)
 																	<option value="{{ $rol->id }}">{{ $rol->title }}</option>
 																@endforeach
 															</select>
+															<label>Roles:</label>
 														</div>
-														<div class="small-4 columns">
+														<div class="small-4 columns input-field">
 															{!! Form::text('username', null,
 																array(
-																	'placeholder' => 'Escribe un nombre',
 																	'id' => 'username',
-																	'pattern' => '^(.){2,}[^\s]*'
+																	'pattern' => '^(.){2,}[^\s]*',
+																	'class' => 'validate'
 																))
 															!!}
+															<label for="username">Escribe un nombre</label>
 														</div>
 													</div>
 												{!! Form::close() !!}

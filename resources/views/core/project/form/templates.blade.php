@@ -37,14 +37,14 @@
 		</div>
 
 		<div class="row">
-			<div class="small-12 columns">
-				<label>Ciudad:</label>
+			<div class="small-12 columns input-field">
 				<select name="codigo_ciudad" class="browser-default choice-select" required data-placeholder="Seleccione una ubicación" placeholder="Seleccione una ubicación">
 					<option value=""></option>
 					@foreach( App\Ciudad::getCities() as $city)
 						<option value="{{ $city->key }}" <%- codigo_ciudad == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
 					@endforeach
 				</select>
+				<label>Ciudad:</label>
 			</div>
 		</div>
 
@@ -139,14 +139,14 @@
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-interests') ) !!}
 		<div class="row">
-			<div class="tablet-12 tablet-centered columns">
-				<label for="">Sectores de interés</label>
+			<div class="tablet-12 tablet-centered columns input-field">
 				{!! Form::select('codigo_sector_interes', ['' => ''] + App\SectorInteres::getInterests(), null, [
 					'class'=> 'browser-default choice-select',
 					'data-placeholder' => 'Selecciona un sector de interés',
 					'placeholder' => 'Selecciona un sector de interés',
 					'required' => 'required'])
 				!!}
+				<label for="">Sectores de interés:</label>
 			</div>
 		</div>
 		<div class="row">
@@ -283,14 +283,14 @@
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-sponsors') ) !!}
 		<div class="row">
-			<div class="tablet-12 tablet-centered columns">
-				<label>Patrocinadores:</label>
+			<div class="tablet-12 tablet-centered columns input-field">
 				{!! Form::select('codigo_patrocinador', ['' => ''] + App\Patrocinador::getSponsors(), null, [
 					'class'=> 'browser-default choice-select',
 					'data-placeholder' => 'Selecciona un patrocinador',
 					'placeholder' => 'Selecciona un patrocinador',
 					'required' => 'required'])
 				!!}
+				<label>Patrocinadores:</label>
 			</div>
 		</div>
 		<div class="row">
