@@ -845,13 +845,13 @@ form {
 				width: 100%;
 				clip: rect(0px, auto, auto, 0px);
 				padding: {
-					left: rem-calc(15);
-					right: rem-calc(50);
+					right: rem-calc(15);
+					left: rem-calc(50);
 				}
 
 				& ~ .btn-search {
-					left: auto;
-					right: rem-calc(10);
+					left: rem-calc(10);
+					right: auto;
 				}
 			}
 		}
