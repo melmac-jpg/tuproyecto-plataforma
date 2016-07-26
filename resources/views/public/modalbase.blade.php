@@ -65,10 +65,10 @@
 			Registro de entidad
 		</h6>
 	</div>
-	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-create-entity')) !!}
-		{{-- Content modal --}}
-		<div class="content-modal scroll-general-v">
-			<div id='content-modal-create-entity'>
+	<div id='content-modal-create-entity'>
+		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-create-entity')) !!}
+			{{-- Content modal --}}
+			<div class="content-modal scroll-general-v">
 				<div class="row">
 					<div class="small-12 columns">
 
@@ -97,16 +97,16 @@
 				</div>
 				{{-- Render Template js --}}
 			</div>
-		</div>
-		{{-- Footer modal --}}
-		<div class="footer-modal">
-			<div class="row">
-				<div class="small-12 tablet-4 medium-3 tablet-centered columns">
-					{!! Form::submit('Crear', ['class' => 'button small sky-blue expand btn-shadow radius']) !!}
+			{{-- Footer modal --}}
+			<div class="footer-modal">
+				<div class="row">
+					<div class="small-12 tablet-4 medium-3 tablet-centered columns">
+						{!! Form::submit('Crear', ['class' => 'button small sky-blue expand btn-shadow radius']) !!}
+					</div>
 				</div>
 			</div>
-		</div>
-	{!! Form::close() !!}
+		{!! Form::close() !!}
+	</div>
 	<a class="close content-close close-reveal-modal">&#215;</a>
 </div>
 

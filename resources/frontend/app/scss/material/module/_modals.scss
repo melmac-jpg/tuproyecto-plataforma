@@ -247,6 +247,11 @@
 			padding: rem-calc(30 30);
 			@include box-sizing(border-box);
 		}
+
+		.content-modal-create-entity {
+			position: static !important;
+			> form { position: static !important; }
+		}
 	}
 }
 

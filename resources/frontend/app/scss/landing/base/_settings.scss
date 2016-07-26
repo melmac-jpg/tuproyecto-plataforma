@@ -631,23 +631,23 @@ $f-dropdown-list-hover-bg: $gray-light;
 $include-html-form-classes: false; //$include-html-classes;
 
 // We use this to set the base for lots of form spacing and positioning styles
-// $form-spacing: rem-calc(16);
+$form-spacing: rem-calc(16);
 
 // We use these to style the labels in different ways
 $form-label-pointer: default;//pointer;
-$form-label-font-size: rem-calc(12);//rem-calc(14);
-// $form-label-font-weight: $font-weight-normal;
-$form-label-line-height: 1.4;
-// $form-label-font-color: scale-color($black, $lightness: 30%);
-$form-label-small-transform: uppercase;//capitalize;
-// $form-label-bottom-margin: 0;
-$input-font-family: $font-family-frutiger-roman;
-$input-font-color: rgba(0,0,0,0.75) !important;
-$input-font-size: rem-calc(14); //rem-calc(14);
+$form-label-font-size: rem-calc(22);//rem-calc(14);
+$form-label-font-weight: 200;//$font-weight-normal;
+$form-label-line-height: 1.4;//1.5;
+$form-label-font-color: scale-color($black, $lightness: 20%);
+$form-label-small-transform: capitalize;
+$form-label-bottom-margin: rem-calc(12); //0;
+$input-font-family: $font-family-sanfrancisco;
+$input-font-color: $oil !important;
+$input-font-size: rem-calc(14);
 $input-bg-color: $white;
-// $input-focus-bg-color: scale-color($white, $lightness: -2%);
-$input-border-color: scale-color($white, $lightness: -20%);
-$input-focus-border-color: scale-color($white, $lightness: -30%);
+$input-focus-bg-color: scale-color($white, $lightness: -2%);
+// $input-border-color: #D0D0D0;
+$input-focus-border-color: scale-color(#D0D0D0, $lightness: -10%);
 $input-border-style: solid;
 $input-border-width: 1px;
 $input-border-radius: 0px;//$global-radius;
@@ -683,10 +683,10 @@ $input-prefix-border-size: 0px;
 $input-error-message-padding: rem-calc(1 9 1);//rem-calc(6 9 9);
 $input-error-message-top: 0px;//-1px;
 // $input-error-message-font-size: rem-calc(12);
-$input-error-message-font-weight: 600;//$font-weight-normal;
+$input-error-message-font-weight: 300;//$font-weight-normal;
 $input-error-message-font-style: italic;
 $input-error-message-font-color: #0E525E;//$white;
-// $input-error-message-font-color-alt: $oil;
+$input-error-message-font-color-alt: scale-color(#0E525E, $lightness: -88%) ;//$oil;
 
 // We use this to style the glowing effect of inputs when focused
 $input-include-glowing-effect: false;
@@ -694,13 +694,13 @@ $input-include-glowing-effect: false;
 // $glowing-effect-color: $input-focus-border-color;
 
 // Select variables
-$select-bg-color: $input-bg-color;//$ghost;
-$select-hover-bg-color: $select-bg-color;//scale-color($select-bg-color, $lightness: -3%);
+$select-bg-color: $input-bg-color;
+$select-hover-bg-color: $select-bg-color;
 
-$input-placeholder-color: scale-color($black, $lightness: 50%) !default;
-$input-placeholder-font-size: rem-calc(11) !default;
-$input-placeholder-text-transform: uppercase !default;
-$input-placeholder-font-weight: normal !default;
+$input-placeholder-color: scale-color($color-alt-form, $lightness: -8%) !default;
+$input-placeholder-font-size: rem-calc(14) !default;
+$input-placeholder-text-transform: none !default;
+$input-placeholder-font-weight: 200 !default;
 
 // 12. Icon Bar
 // - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -1115,18 +1115,18 @@ $panel-bg: $white;
 
 // We use these to control the style of the modal itself.
 // $reveal-modal-bg: $white;
-$reveal-position-top: rem-calc(50);
+$reveal-position-top: rem-calc(100);
 $reveal-default-width: 60%;//80%;
 // $reveal-max-width: $row-width;
 // $reveal-modal-padding: rem-calc(20);
-// $reveal-box-shadow: 0 0 10px rgba($black,.4);
+$reveal-box-shadow: 0 7px 15px rgba($black,.4);
 
 // We use these to style the reveal close button
-$reveal-close-font-size: rem-calc(40);
-// $reveal-close-top: rem-calc(8);
+$reveal-close-font-size: rem-calc(35);
+$reveal-close-top: 0;//rem-calc(8);
 // $reveal-close-side: rem-calc(11);
 // $reveal-close-color: $base;
-// $reveal-close-weight: $font-weight-bold;
+$reveal-close-weight: 100;
 
 // We use this to set the default radius used throughout the core.
 // $reveal-radius: $global-radius;
