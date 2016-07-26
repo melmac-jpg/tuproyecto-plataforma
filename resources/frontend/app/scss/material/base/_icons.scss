@@ -58,6 +58,10 @@
 	}
 
 	// customize color for icons
+	&.white {
+    color: $white;
+    background-color: transparent !important;
+  }
 	&.success{
     color: $success-color;
   }
