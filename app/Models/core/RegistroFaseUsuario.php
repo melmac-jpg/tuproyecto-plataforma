@@ -57,7 +57,15 @@ class RegistroFaseUsuario extends Model {
             });
             $query->where('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
             
-            $query->whereIn('entidad.codigo_clase_emprendimiento', [ClaseEmprendimiento::getClass('entrepreneurship'), ClaseEmprendimiento::getClass('company')]);
+            $query->join('core.clase_emprendimiento_insti', function($join) {
+                $join->on('entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti')
+                    ->where('clase_emprendimiento_insti.codigo_institucion', '=',RegistroSesion::getInstitution())
+                    ->where('clase_emprendimiento_insti.codigo_estado', '=', Estado::getState('active'));
+            });
+
+            $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+
+            $query->whereIn('clase_emprendimiento.codigo_clase_emprendimiento', [ClaseEmprendimiento::getClass('entrepreneurship'), ClaseEmprendimiento::getClass('company')]);
 
         }elseif($typeuser == Usuario::typeUser('person')){
             $query->join('seguridad.usuario', 'registro_fase_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');    

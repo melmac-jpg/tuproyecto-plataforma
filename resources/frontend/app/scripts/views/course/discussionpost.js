@@ -74,7 +74,7 @@ app || (app = {});
             this.$containerMore = this.$('.container-more');
             this.$likeLink = this.$('.post-footer-box .TPlikelink');
             this.$countLikes = this.$('.post-footer-box .data-count-likes');
-            
+
             // link show more
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 260});
 
@@ -100,6 +100,15 @@ app || (app = {});
                 }
             });
             this.likeLinkView.$countLikes = this.$countLikes;
+
+            // Trigger libraries
+            if( _.has($.fn, 'foundation') ){
+                this.$formComment.foundation('abide');
+            }
+
+            // Fire plugins
+            if( typeof(window.initComponent.initConfigForm) == 'function' )
+                window.initComponent.initConfigForm();
 
             return this;
         },
@@ -184,7 +193,7 @@ app || (app = {});
                 'callback': (function (conf, re, $wrap) {
                     return function () {
                         $wrap.find('#spinner-load-posts').remove();
-                        
+
                         if( !re.success )
                             window.Misc.showAlertBox( conf );
 

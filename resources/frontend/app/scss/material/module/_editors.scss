@@ -49,29 +49,36 @@ $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
 		$left-spacing: nth($padding, 4);
 	}
 
-	&.error{
-		margin: {
-			bottom: $separator * 2;
-		}
-	}
-
-	& span, & small {
+	@if $include-html-form-classes {
 		&.error{
-			position: absolute;
-			top: 101%;
-			left: 0px;
-			width: 100%;
+			margin: {
+				bottom: $separator * 2;
+			}
+		}
+
+		& span, & small {
+			&.error{
+				position: absolute;
+				top: 101%;
+				left: 0px;
+				width: 100%;
+			}
 		}
 	}
 
-	textarea{
+
+	textarea {
 		resize: none;
 		border-color: transparent;
 		border: none;
 		@include box-shadow( none );
 		margin: 0px;
-		min-height: rem-calc(36);
 		padding: rem-calc(0 5 0 0);
+		border-bottom: 1px solid $hr-border-color;
+
+		&:not(.materialize-textarea) {
+			min-height: rem-calc(36);
+		}
 
 		&[aria-invalid*="true"]{
       margin: {
@@ -87,7 +94,7 @@ $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
 	.button, button {
 		position: absolute;
 		right: 0px;
-		bottom: 0px;
+		bottom: 10px;
 		margin: {
 			top: $top-spacing / 2;
 			right: $right-spacing;
@@ -111,13 +118,12 @@ $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
 .textarea-post-discussion {
 
 	@include editor-post(
-		$padding: rem-calc(15 0 10),
+		$padding: rem-calc(15 0 0),
 		$separator: rem-calc(15),
 		$bgcolor: $white
 	);
 
 	@include box-shadow(none);
-	border-bottom: 1px solid $hr-border-color;
 }
 
 .textarea-post-message {
@@ -168,6 +174,7 @@ $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
 .wysiwyg-container {
 	border: none;
 	@include border-radius(0px);
+	border-bottom: 1px solid $hr-border-color;
 
 	.wysiwyg-editor {
 		font: {

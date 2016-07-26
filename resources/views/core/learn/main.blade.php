@@ -295,8 +295,7 @@
 							<div class="content active" id="wrapper-posts-discussion">
 								{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-course') ) !!}
 									<div class="textarea-post-discussion clearfix">
-										<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
-										<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+										<textarea placeholder="Comenta aquí" required name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="wysiwyg-single materialize-textarea validate"></textarea>
 										<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
 									</div>
 									<input type="hidden" name="codigo_curso" value="<%= codigo_curso %>" />
@@ -465,9 +464,9 @@
 					<div class="content" id="side-course-notes">
 						{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-note-course') ) !!}
 							<div class="wrap-field-comment clearfix">
-								<textarea placeholder="Escribe una nueva nota aquí" required="required" name="texto_nota_usuario" id="texto_nota_usuario" cols="50" rows="2" pattern="max_char_textarea">
+								<textarea placeholder="Escribe una nueva nota aquí" required="required" name="texto_nota_usuario" id="texto_nota_usuario" cols="50" rows="2" pattern="max_char_textarea" class="validate">
 								</textarea>
-								<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+								<label data-error="El campo esta vació o tiene muy pocos caracteres"></label>
 								{{-- <button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Guardar</button> --}}
 							</div>
 							<input type="hidden" name="codigo_curso" value="<%= codigo_curso %>" />
@@ -481,7 +480,6 @@
 							<div class="textarea-post-discussion clearfix">
 								<textarea placeholder="Comenta sobre el curso" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="3" pattern="max_char_textarea" class="wysiwyg-single">
 								</textarea>
-								<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
 								<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
 							</div>
 							<input type="hidden" name="codigo_curso" value="<%= codigo_curso %>" />

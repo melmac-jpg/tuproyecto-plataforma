@@ -134,6 +134,11 @@ var app = app || {};
 				$elCounter.text( (maxLength-hasLength) + textLen );
 				$elCounter.insertAfter($el);
 			});
+
+			// Render Materialize field form
+			Materialize.updateTextFields();
+			$('select').material_select();
+			$('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
 		},
 
 		/**
@@ -142,12 +147,12 @@ var app = app || {};
 		chosenTrigger: function () {
 			var _this = this,
 				config = {
-				  '.chosen-select' : {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' '},
-				  '.chosen-select-nosearch': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', disable_search: true},
-				  '.chosen-select-deselect'  : {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', allow_single_deselect: true},
-				  '.chosen-select-deselect-nosearch': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', allow_single_deselect: true, disable_search: true},
-				  '.chosen-select-no-single' : {disable_search_threshold:10},
-				  '.chosen-select-multiple': {
+					'select.chosen-select': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' '},
+					'select.chosen-select-nosearch': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', disable_search: true},
+					'select.chosen-select-deselect': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', allow_single_deselect: true},
+					'select.chosen-select-deselect-nosearch': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', allow_single_deselect: true, disable_search: true},
+					'select.chosen-select-no-single': {disable_search_threshold:10},
+					'select.chosen-select-multiple': {
 						max_selected_options: 6,
 						display_selected_options: false,
 						no_results_text:'¡No se encontrarón resultados! de:'
@@ -166,12 +171,12 @@ var app = app || {};
 			});
 
 			// Instance selects to chosen plugin
-			for (var selector in config){
+			for (var selector in config) {
 
 				$(selector).each(function(index, el) {
 					var $el = $(el);
 
-					if( $el.data('chosen') === undefined ){
+					if( $el.data('chosen') == undefined ){
 						$el.chosen(config[selector]);
 					}
 				});
@@ -700,23 +705,51 @@ var app = app || {};
 		*/
 		validateFormWithEditor: function () {
 
+			var _this = this;
+
 			$(document).on('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]', function (e) {
 
 				var $invalid_fields = $(this).find('[aria-invalid]:not([type="submit"])');
-				// var $invalid_fields = $(this).find('[aria-invalid]');
-				var _return = true;
 
-				$invalid_fields.each(function(index, el) {
+				return _this.validateFields($invalid_fields);
+			})
+			.on('blur.fndtn.abide change.fndtn.abide', 'input, textarea, select', function (e) {
 
-					var $fieldValid = $(el);
-					var switchClass = window.Misc.strToBool( $fieldValid.attr('aria-invalid') );
-					$fieldValid.parents('.textarea-post').toggleClass('error', switchClass);
+				$invalid_fields = $(this).filter('[aria-invalid]:not([type="submit"])');
 
-					if( !switchClass ) _return = switchClass;
-				});
+				_this.validateFields($invalid_fields);
+			})
+			.on('keydown.fndtn.abide', function (e) {
+				$invalid_fields = $(this).filter('[aria-invalid]:not([type="submit"])');
 
-				return _return;
+				_this.validateFields($invalid_fields);
 			});
+		},
+
+		/**
+		* validate fields
+		*/
+		validateFields: function ($invalid_fields) {
+
+			if( !$invalid_fields || !$invalid_fields.length )
+				return;
+
+			var _return = true;
+
+			$invalid_fields.each(function(index, el) {
+
+				var $fieldValid = $(el);
+				var switchClass = window.Misc.strToBool( $fieldValid.attr('aria-invalid') );
+				$fieldValid.parents('.textarea-post').toggleClass('error', switchClass);
+
+
+				$fieldValid.toggleClass('valid', !switchClass);
+				$fieldValid.toggleClass('invalid', switchClass);
+
+				if( !switchClass ) _return = switchClass;
+			});
+
+			return _return;
 		},
 
 		/**
@@ -1418,11 +1451,13 @@ var app = app || {};
 				maxLength: function(el, required, parent) {
 					var $el = $(el),
 						textFld = $el.val(),
-						maxLength = parseInt( $el.data('maxlen') ),
+						maxLength = parseInt( $el.data('maxlen') ) || parseInt( $el.attr('length') ),
 						$counter = $el.next('span.count-field-char').length ? $el.next('span.count-field-char') : $('<span>').addClass('count-field-char');
 
-					$counter.text( maxLength-textFld.length +' Caracteres' );
-					$counter.insertAfter($el);
+					if( $el.data('maxlen') != undefined ) {
+						$counter.text( maxLength-textFld.length +' Caracteres' );
+						$counter.insertAfter($el);
+					}
 
 					return  textFld.length > maxLength ? false : true;
 				},

@@ -89,11 +89,11 @@
 								<div class="tabs-content">
 									@if($institution->registro_entidad && $type == 'entity' || !$institution->registro_persona && $institution->registro_entidad)
 										<section class="content active" id="content-loginentity">
-											@include ('public.login.loginentity')
+											@include ('public.login.registerentity')
 										</section>
 									@else
 										<section class="content active" id="content-logindefault">
-											@include ('public.login.logindefault')
+											@include ('public.login.registerdefault')
 										</section>
 									@endif
 								</div>

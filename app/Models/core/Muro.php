@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use DB, Input, Auth, Validator, URL, Lang;
+use DB, Input, Auth, Validator, URL, Lang, Log;
 
 use TuProyecto, SendEmail;
 
@@ -186,36 +186,43 @@ class Muro extends Model {
    	/**
 	 * Job Queue notification mail.
 	 */
-   	public function notification($job, $data)
+   	public function notification($job, $parameters)
    	{
-		$wall = Muro::find($data['codigo_muro']);
-		if(!$wall instanceof Muro) {
-			throw new Exception("Muro not found");
-		}
-
-		if($wall->codigo_modulo === Modulo::getModule('users')) {
-			// Mail notification
-			$data = [];
-			$data['_template'] = 'emails.wall.individual';
-	
-			$user = Usuario::find($wall->codigo_recurso_modulo);
-			if(!$user instanceof Usuario) {
-				throw new Exception("Usuario not found");
+   		try
+   		{
+			$wall = Muro::find($parameters['codigo_muro']);
+			if(!$wall instanceof Muro) {
+				throw new Exception("Muro not found");
 			}
-			
-			$data['_url_user_action'] = $wall->usuario->getProfileUrl();
 
-			$data['_subject'] = Lang::get('wall.mail.individual.subject', array('user' => $wall->usuario->nombre_usuario));
-			$data['_to'] = $user->correo_electronico;
-			$data['_to_name'] = $user->nombre_usuario;
+			if($wall->codigo_modulo === Modulo::getModule('users')) {
+				// Mail notification
+				$data = [];
+				$data['_template'] = 'emails.wall.individual';
+				$data['_inst'] = $parameters['codigo_institucion'];
 
-			$data['comment'] = $wall->texto_muro;
-			$data['url_wall'] = URL::route('usuario.nickname', array('nickname' => $user->nickname_usuario), false);
-			SendEmail::notification($data);	
-		}
+				$user = Usuario::find($wall->codigo_recurso_modulo);
+				if(!$user instanceof Usuario) {
+					throw new Exception("Usuario not found");
+				}
+				
+				$data['_url_user_action'] = $wall->usuario->getProfileUrl();
 
-		// Delete Job
-		$job->delete();
+				$data['_subject'] = Lang::get('wall.mail.individual.subject', array('user' => $wall->usuario->nombre_usuario));
+				$data['_to'] = $user->correo_electronico;
+				$data['_to_name'] = $user->nombre_usuario;
+
+				$data['comment'] = $wall->texto_muro;
+				$data['url_wall'] = URL::route('usuario.nickname', array('nickname' => $user->nickname_usuario), false);
+				SendEmail::notification($data);	
+			}
+
+			// Delete Job
+			$job->delete();
+
+		}catch(\Exception $e){
+			Log::error(sprintf('%s:%s', 'Muro notification', $e->getMessage()));
+        }
 	}
 
    	/**

@@ -274,8 +274,8 @@
 										@if (Auth::check())
 											{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-article') ) !!}
 												<div class="textarea-post-discussion clearfix">
-													<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
-													<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+													<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
+													<label for="texto_discucion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
 													<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
 												</div>
 												<input type="hidden" name="codigo_contenido" value="<%= codigo_contenido %>" />

@@ -12,26 +12,26 @@
 			<ul class="side-nav-slide">
 				<li class="divider"></li>
 				<li>
-					<input type="radio" name="type" id="type-all" value="" class="check-filter filter-radio"  <%- type == '' ? 'checked' : '' %>>
+					<input type="radio" name="type" id="type-all" value="" class="check-filter with-gap"  <%- type == '' ? 'checked' : '' %>>
 					<label for="type-all">{{ Lang::choice('app.all', 0) }}</label>
 				</li>
 				<li>
-					<input type="radio" name="type" id="type-internal" value="1" class="check-filter filter-radio" <%- type == '1' ? 'checked' : '' %> >
+					<input type="radio" name="type" id="type-internal" value="1" class="check-filter with-gap" <%- type == '1' ? 'checked' : '' %> >
 					<label for="type-internal">{{ Lang::choice('app.internal', 0) }}</label>
 				</li>
 				<li>
-					<input type="radio" name="type" id="type-external" value="2" class="check-filter filter-radio" <%- type == '2' ? 'checked' : '' %> >
+					<input type="radio" name="type" id="type-external" value="2" class="check-filter with-gap" <%- type == '2' ? 'checked' : '' %> >
 					<label for="type-external">{{ Lang::choice('app.external', 0) }}</label>
 				</li>
 
 				<li><span class="title-side-nav text-sm">Filtrar por Categoria</span></li>
 				<li>
-					<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
+					<input type="radio" name="category" id="category-all" value="" class="check-filter with-gap" <%- category == '' ? 'checked' : '' %> >
 					<label for="category-all">Todos</label>
 				</li>
 				@foreach( App\CategoriaProcesoInstitucion::getCategoriesProcess() as $value)
 					<li>
-						<input type="radio" name="category" id="category-{{ $value->codigo_categoria_proceso }}" value="{{ $value->codigo_categoria_proceso }}" class="check-filter filter-radio" <%- category == '{{ $value->codigo_categoria_proceso }}' ? 'checked' : '' %> >
+						<input type="radio" name="category" id="category-{{ $value->codigo_categoria_proceso }}" value="{{ $value->codigo_categoria_proceso }}" class="check-filter with-gap" <%- category == '{{ $value->codigo_categoria_proceso }}' ? 'checked' : '' %> >
 						<label for="category-{{ $value->codigo_categoria_proceso }}">{{ $value->nombre_categoria_proceso }}</label>
 					</li>
 				@endforeach
@@ -648,16 +648,10 @@
 														</dd>
 														<dd>
 															<div class="row">
-																<div class="tablet-6 columns text-center">
+																<div class="tablet-12 columns text-center">
 																	<a href="#" id="project" class="create-form text-md sky-blue-text">
 																		<i class="mdi mdi-file-document mdi-18 vcenter"></i>
-																		<span>Crear emprendimiento</span>
-																	</a>
-																</div>
-																<div class="tablet-6 columns text-center">
-																	<a href="#" id="company" class="create-form text-md sky-blue-text">
-																		<i class="mdi mdi-briefcase mdi-18 vcenter"></i>
-																		<span>Crear empresa</span>
+																		<span>Crear entidad</span>
 																	</a>
 																</div>
 															</div>

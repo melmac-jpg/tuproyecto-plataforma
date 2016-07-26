@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use Validator, DB, URL, Lang;
+use Validator, DB, URL, Lang, Log;
 
 use TuProyecto, SendEmail;
 
@@ -75,57 +75,70 @@ class ComentarioMuro extends Model {
    	/**
 	 * Job Queue notification mail.
 	 */
-   	public function notification($job, $data)
+   	public function notification($job, $parameters)
    	{
-		$wall = Muro::find($data['codigo_muro']);
-		if(!$wall instanceof Muro) {
-			throw new Exception("Muro not found");
-		}
+   		try
+   		{
+			$wall = Muro::find($parameters['codigo_muro']);
+			if(!$wall instanceof Muro) {
+				throw new Exception("Muro not found");
+			}
 
-		$commentwall = ComentarioMuro::where('codigo_muro', $wall->codigo_muro)->where('codigo_comentario', $data['codigo_comentario'])->first();
-		if(!$commentwall instanceof ComentarioMuro) {
-			throw new Exception("ComentarioMuro not found");
-		}
+			$commentwall = ComentarioMuro::where('codigo_muro', $wall->codigo_muro)->where('codigo_comentario', $parameters['codigo_comentario'])->first();
+			if(!$commentwall instanceof ComentarioMuro) {
+				throw new Exception("ComentarioMuro not found");
+			}
 
-		$comment = Comentario::find($commentwall->codigo_comentario);
-		if(!$comment instanceof Comentario) {
-			throw new Exception("Comentario not found");
-		}
+			$comment = Comentario::find($commentwall->codigo_comentario);
+			if(!$comment instanceof Comentario) {
+				throw new Exception("Comentario not found");
+			}
 
-		$participants = ComentarioMuro::select(DB::raw('DISTINCT(comentario.codigo_usuario) as codigo_usuario'), 'nombre_usuario', 'codigo_institucion', 'correo_electronico')
-			->join('core.comentario', 'comentario_muro.codigo_comentario', '=', 'comentario.codigo_comentario')
-   			->join('seguridad.usuario', 'seguridad.usuario.codigo_usuario', '=', 'comentario.codigo_usuario')
-			->where('comentario_muro.codigo_muro', $commentwall->codigo_muro)
-   			->whereNotIn('comentario.codigo_usuario', [$comment->codigo_usuario,$wall->codigo_usuario])
-			->get();
+			$participants = ComentarioMuro::select(DB::raw('DISTINCT(comentario.codigo_usuario) as codigo_usuario'), 'nombre_usuario', 'muro_institucion.codigo_institucion', 'correo_electronico')
+	   			->join('core.muro', 'comentario_muro.codigo_muro', '=', 'muro.codigo_muro')
+	   			->join('core.muro_institucion', function($join) use($parameters) {
+	       			$join->on('muro.codigo_muro', '=', 'muro_institucion.codigo_muro')
+						->where('muro_institucion.codigo_institucion', '=', $parameters['codigo_institucion'])
+						->where('muro_institucion.codigo_estado', '=', Estado::getState('active'));
+		      	})
+				->join('core.comentario', 'comentario_muro.codigo_comentario', '=', 'comentario.codigo_comentario')
+	   			->join('seguridad.usuario', 'seguridad.usuario.codigo_usuario', '=', 'comentario.codigo_usuario')
+				->where('comentario_muro.codigo_muro', $commentwall->codigo_muro)
+	   			->whereNotIn('comentario.codigo_usuario', [$comment->codigo_usuario,$wall->codigo_usuario])
+				->get();
 
-		// Mail notification
-		$data = array();
-		$data['_template'] = 'emails.wall.notification';
-		// Data Template
-		$data['owner'] = false;
-		$data['comment'] = $comment->texto_comentario;
-		$data['_url_user_action'] = $comment->usuario->getProfileUrl();
-		$data['_name_user_action'] = $comment->usuario->nombre_usuario;
+			// Mail notification
+			$data = [];
+			$data['_template'] = 'emails.wall.notification';
+			$data['_inst'] = $parameters['codigo_institucion'];
+			// Data Template
+			$data['owner'] = false;
+			$data['comment'] = $comment->texto_comentario;
+			$data['_url_user_action'] = $comment->usuario->getProfileUrl();
+			$data['_name_user_action'] = $comment->usuario->nombre_usuario;
 
-		foreach ($participants as $partaker) {
-			$data['_subject'] = Lang::get('wall.mail.subject', array('user' => $comment->usuario->nombre_usuario, 'owner' => $wall->usuario->nombre_usuario));
-			$data['_to'] = $partaker->correo_electronico;
-			$data['_to_name'] = $partaker->nombre_usuario;
-			// Send Mail Notification
-			SendEmail::notification($data);
-		}
+			foreach ($participants as $partaker) {
+				$data['_subject'] = Lang::get('wall.mail.subject', array('user' => $comment->usuario->nombre_usuario, 'owner' => $wall->usuario->nombre_usuario));
+				$data['_to'] = $partaker->correo_electronico;
+				$data['_to_name'] = $partaker->nombre_usuario;
+				// Send Mail Notification
+				SendEmail::notification($data);
+			}
 
-		if($comment->codigo_usuario != $wall->codigo_usuario) {
-			// Send Mail Owner post wall
-			$data['owner'] = true;
-			$data['_subject'] = Lang::get('wall.mail.subject.owner', array('user' => $comment->usuario->nombre_usuario));
-			$data['_to'] = $wall->usuario->correo_electronico;
-			$data['_to_name'] = $wall->usuario->nombre_usuario;
-			SendEmail::notification($data);	
-		}
-		// Delete Job
-		$job->delete();
+			if($comment->codigo_usuario != $wall->codigo_usuario) {
+				// Send Mail Owner post wall
+				$data['owner'] = true;
+				$data['_subject'] = Lang::get('wall.mail.subject.owner', array('user' => $comment->usuario->nombre_usuario));
+				$data['_to'] = $wall->usuario->correo_electronico;
+				$data['_to_name'] = $wall->usuario->nombre_usuario;
+				SendEmail::notification($data);	
+			}
+			// Delete Job
+			$job->delete();
+
+		}catch(\Exception $e){
+			Log::error(sprintf('%s:%s', 'ComentarioMuro notification', $e->getMessage()));
+        }
 	}
 
 	/**

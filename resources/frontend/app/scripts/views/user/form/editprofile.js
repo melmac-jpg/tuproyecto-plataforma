@@ -46,17 +46,17 @@ app || (app = {});
                 'interests': {'nameView': 'userEditInterests', 'nameClassView': 'UserEditInterests', 'renderTo': false}
             };
 
-            var _this = this; 
+            var _this = this;
 
-            this.render = _.wrap(this.render, function(render) { 
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
+                return _this;
             });
 
             // Events Listener
@@ -75,7 +75,7 @@ app || (app = {});
             //     this.delegateEvents({
             //         'click .edit-field': 'onOpenEditForm'
             //     });
-            // }    
+            // }
 
             $(this.el).off('click', '.edit-field');
             this.delegateEvents({
@@ -89,7 +89,7 @@ app || (app = {});
         * Fires before of run render function
         */
         beforeRender: function () {
-            
+
         },
 
         /**
@@ -101,7 +101,7 @@ app || (app = {});
                 $(document).foundation('tab', 'reflow');
                 $(document).foundation('dropdown', 'reflow');
             }
-            
+
             this.swicthEditForm('reasons');
             this.swicthEditForm('education');
             this.swicthEditForm('specialities');
@@ -141,7 +141,7 @@ app || (app = {});
                         parameters: {
                             'dropdown': _this.editForms['name'].renderTo
                         }
-                    });                        
+                    });
                 },
 
                 'location' : function() {
@@ -159,11 +159,11 @@ app || (app = {});
                 'socials' : function() {
                     _this.renderViewToEdit('socials');
                 },
-                
+
                 'rol' : function() {
                     _this.renderViewToEdit('rol');
                 },
-                
+
                 'basic' : function() {
                     _this.renderViewToEdit('basic', {
                         parameters: {
@@ -214,9 +214,9 @@ app || (app = {});
 
                     _this.renderViewToEdit('interests', params);
                 },
-                
+
                 'default' : function() {
-                    // 
+                    //
                 }
             };
 
@@ -265,11 +265,16 @@ app || (app = {});
                         this[this.editForms[nameForm].nameView].$el.foundation('abide');
                     }
 
+                    // fire functions
                     if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') ) {
                         window.initComponent.chosenTrigger();
                     }
 
-                    if( typeof window.initComponent.chosenTrigger == 'function' ) {
+                    if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') ) {
+                        window.initComponent.select2Trigger();
+                    }
+
+                    if( typeof window.initComponent.initConfigForm == 'function' ) {
                         window.initComponent.initConfigForm();
                     }
                 }

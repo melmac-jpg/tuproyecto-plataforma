@@ -14,6 +14,45 @@
 @import "landing/base/variables";
 @import "landing/base/settings"; //Settings for Foundation Framework
 
+/* Materialize 0.97.6 */
+//
+// Include Materialize components require
+	// Mixins
+	// @import "components/prefixer";
+	@import "components/mixins";
+	@import "components/color";
+
+	// Variables;
+	@import "components/variables";
+
+	// components
+	@import "components/global";
+	// @import "components/icons-material-design";
+	// @import "components/grid";
+	// @import "components/navbar";
+	// @import "components/roboto";
+	@import "components/typography";
+	// @import "components/cards";
+	// @import "components/toast";
+	// @import "components/tabs";
+	// @import "components/tooltip";
+	// @import "components/buttons";
+	@import "components/dropdown";
+	// @import "components/waves";
+	// @import "components/modal";
+	// @import "components/collapsible";
+	// @import "components/chips";
+	// @import "components/materialbox";
+	@import "components/forms/forms";
+	@import "components/table_of_contents";
+	// @import "components/sideNav";
+	@import "components/preloader";
+	// @import "components/slider";
+	// @import "components/carousel";
+	// @import "components/date_picker/default";
+	// @import "components/date_picker/default.date";
+	// @import "components/date_picker/default.time";
+
 /* Foundation 5 */
 // @import "foundation"; // Foundation 5 by Zurb
 
@@ -205,6 +244,9 @@
   @import "landing/layout/sections/mapacine/mapacine-courses";
   @import "landing/layout/sections/mapacine/mapacine-team";
 
+  // leanstrategy
+  @import "landing/layout/sections/leanstrategy/leanstrategy-intro-section";
+
 // states
 // -----------------------------
 	@import "material/state/animated";
@@ -240,6 +282,9 @@
 	// coomeva
 	@import "landing/themes/coomeva/coomeva-main";
 
- // mapacine
+ 	// mapacine
 	@import "landing/themes/mapacine/mapacine-main";
+
+	// leanstrategy
+	@import "landing/themes/leanstrategy/leanstrategy-main";
 

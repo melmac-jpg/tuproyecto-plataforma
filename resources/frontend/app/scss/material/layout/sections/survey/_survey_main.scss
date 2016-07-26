@@ -63,6 +63,8 @@
 
 					.list-checked-survey {
 						> li {
+							margin-bottom: rem-calc(7);
+
 							.option-check-survey {
 								+ label {
 									padding: {

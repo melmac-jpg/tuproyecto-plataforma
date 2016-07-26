@@ -23,6 +23,13 @@ class Ecopetrol
 	public static $formulario_44 = 44;
 	public static $formulario_45 = 45;
 
+    public static function getClassEntrepreneurship($class) {
+        switch ($class) :
+            case 'entrepreneurship': return 4;
+            default: return 'Not class identified';
+        endswitch;
+    }
+
    	/**
 	 * Custom actions create project ecopetrol.
 	 * 
@@ -128,7 +135,7 @@ class Ecopetrol
 		   			// Entity
 		   			$entity->codigo_usuario = $user->codigo_usuario;
 		   			$entity->seg_codigo_usuario = Auth::user()->codigo_usuario;
-		   			$entity->codigo_clase_emprendimiento = ClaseEmprendimiento::getClass('entrepreneurship');
+		   			$entity->codigo_clase_empre_insti = self::getClassEntrepreneurship('entrepreneurship');
 		   			$entity->save();
 			   		
 		   			// Data Entity

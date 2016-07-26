@@ -2,6 +2,7 @@
 // a. Override Foundation Variables
 // b. Override Fontawesome & Material design icons Variables
 // c. Custom Application Variables
+// d. Override Materialize variables
 // 1. Colors
 // 2. Fonts
 // 3. Alert Boxes
@@ -109,6 +110,16 @@ $color-investor:  #727272 !default;
 $color-entrepreneur:  #FF9100 !default;
 $color-mentor:  #40BFFF !default;
 
+// ==================================
+// d. Override Materialize variables
+// ==================================
+$dropdown-hover-bg-color: $gray-light-alt;
+$placeholder-text-color: $iron;
+$input-success-color: initial;
+$radio-empty-color: $gray-base;
+// $input-border-color: $tuatara;
+
+
 // ==========
 // 2. Fonts
 // ==========
@@ -151,7 +162,6 @@ $form-small-text: #7F8080 !default;
 // 6. box, panel & block
 // =====================
 $box-shadow-item: 1px 1px 8px rgba($black, .3) !default;
-
 
 // =================================
 // Institutions variables custom

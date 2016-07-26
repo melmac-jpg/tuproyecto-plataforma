@@ -14,7 +14,7 @@
 					<li class="divider"></li>
 					@if(Auth::check())
 						<li>
-							<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
+							<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filled-in" <%- type == 'owner' ? 'checked' : '' %> >
 							<label for="type-owner">
 								{{ transtp('myprojects') }}
 								<i class="right mdi mdi-clipboard-text mdi-18"></i>
@@ -22,7 +22,7 @@
 						</li>
 					@endif
 					{{-- <li>
-						<input type="checkbox" name="type" id="type-trending" value="trending" class="check-filter filter-check" <%- type == 'trending' ? 'checked' : '' %> >
+						<input type="checkbox" name="type" id="type-trending" value="trending" class="check-filter filled-in" <%- type == 'trending' ? 'checked' : '' %> >
 						<label for="type-trending">
 							Destacados
 							<i class="right mdi mdi-star mdi-18"></i>
@@ -31,25 +31,25 @@
 
 					<li><span class="title-side-nav text-sm">Filtrar por Categoria</span></li>
 					<li>
-						<input type="radio" name="category" id="category-all" value="" class="check-filter filter-radio" <%- category == '' ? 'checked' : '' %> >
+						<input type="radio" name="category" id="category-all" value="" class="check-filter with-gap" <%- category == '' ? 'checked' : '' %> >
 						<label for="category-all">Todos</label>
 					</li>
 					@foreach( App\CategoriaProyecto::getCategories() as $key => $value)
 						<li>
-							<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter filter-radio" <%- category == '{{ $key }}' ? 'checked' : '' %> >
+							<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter with-gap" <%- category == '{{ $key }}' ? 'checked' : '' %> >
 							<label for="category-{{ $key }}">{{ $value }}</label>
 						</li>
 					@endforeach
 
 					<li><span class="title-side-nav text-sm">Filtrar por tipo</span></li>
 					<li>
-						<input type="radio" name="grade" id="grade-all" value="" class="check-filter filter-radio" <%- grade == '' ? 'checked' : '' %> >
+						<input type="radio" name="grade" id="grade-all" value="" class="check-filter with-gap" <%- grade == '' ? 'checked' : '' %> >
 						<label for="grade-all">Todas</label>
 					</li>
 					@foreach( App\ClaseEmprendimiento::getClasses() as $value)
 						{{-- @if(in_array($value->codigo_clase_emprendimiento, [App\ClaseEmprendimiento::getClass('entrepreneurship'), App\ClaseEmprendimiento::getClass('company'), App\ClaseEmprendimiento::getClass('idea')])) --}}
 							<li>
-								<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->url_clase_emprendimiento }}" class="check-filter filter-radio" <%- grade == '{{ $value->url_clase_emprendimiento }}' ? 'checked' : '' %> >
+								<input type="radio" name="grade" id="grade-{{ $value->codigo_clase_emprendimiento }}" value="{{ $value->url_clase_emprendimiento }}" class="check-filter with-gap" <%- grade == '{{ $value->url_clase_emprendimiento }}' ? 'checked' : '' %> >
 								<label for="grade-{{ $value->codigo_clase_emprendimiento }}">{{ $value->nombre_clase_emprendimiento }}</label>
 							</li>
 						{{-- @endif	--}}
@@ -427,28 +427,22 @@
 								<div class="row">
 									<div class="small-12 columns">
 										<div class="product-img-main">
-											<section id="mentoring-wrapper">
-												<section id="mentoring-content" class="mentoring-content">
-													<div id="container-sections-mentoring">
-														<div class="content active" id="wrapper-posts-discussion">
-															@if(Auth::check())
-																{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-project') ) !!}
-																	<div class="textarea-post-discussion clearfix">
-																		<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea"></textarea>
-																		<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
-																		<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-																	</div>
-																	<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
-																{!! Form::close() !!}
-															@endif
-															@include('public.noresults', ['message' => 'No hay discusiones'])
-															<section id="discussion-posts-wrap" class="">
-																{{-- Render Tasks template --}}
-															</section>
+											<div class="panel-content" id="wrapper-posts-discussion">
+												@if(Auth::check())
+													{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-project') ) !!}
+														<div class="textarea-post-discussion clearfix">
+															<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
+															<label for="texto_discucion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+															<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
 														</div>
-													</div>
-												</<section>
-											</section>
+														<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
+													{!! Form::close() !!}
+												@endif
+												@include('public.noresults', ['message' => 'No hay discusiones'])
+												<section id="discussion-posts-wrap" class="">
+													{{-- Render Tasks template --}}
+												</section>
+											</div>
 										</div>
 									</div>
 								</div>

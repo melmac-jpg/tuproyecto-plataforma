@@ -104,7 +104,7 @@ class MuroController extends Controller {
 
 		   			// Mail notification
 		   			if($muro->codigo_modulo === Modulo::getModule('users') && Auth::user()->codigo_usuario !== $codigo_usuario) {
-						Queue::push('App\Muro@notification', ['codigo_muro' => $muro->codigo_muro]);
+						Queue::push('App\Muro@notification', ['codigo_muro' => $muro->codigo_muro, 'codigo_institucion' => RegistroSesion::getInstitution()]);
 		   			}
 
 					// Commit Transaction

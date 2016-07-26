@@ -22,48 +22,43 @@
 				{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-seller') ) !!}
 					<div class="row">
 						<div class="tablet-4 columns">
-							<div class="row collapse">
-								<div class="mobile-1 columns">
-									<span class="prefix" title="Teléfono" data-tooltip aria-haspopup="true"><i class="mdi mdi-phone"></i></span>
-								</div>
-								<div class="mobile-11 columns">
+							<div class="row">
+								<div class="mobile-12 columns input-field">
+									<span data-tooltip aria-haspopup="true" class="radius prefix" title="Teléfono"><i class="mdi mdi-phone"></i></span>
 									{!! Form::text('telefono_usuario', Auth::user()->telefono_usuario, array(
 										'required' => 'required',
-										'placeholder' => 'Teléfono',
+										'class' => 'validate',
 										'pattern' => '^[-+]?\d+$',
 										'maxlength' => '15'
 									)) !!}
-									<small class="error">El Teléfono no debe contener espacios, ni caracteres raros, solo valor numerico</small>
+									<label for="telefono_usuario" data-error="El Teléfono no debe contener espacios, ni caracteres raros, solo valor numérico">Teléfono</label>
 								</div>
 							</div>
 						</div>
 
 						<div class="tablet-4 columns">
-							<div class="row collapse">
-								<div class="mobile-1 columns">
-									<span class="prefix" title="Movil" data-tooltip aria-haspopup="true"><i class="mdi mdi-cellphone"></i></span>
-								</div>
-								<div class="mobile-11 columns">
+							<div class="row">
+								<div class="mobile-12 columns input-field">
+									<span class="radius prefix" title="Movil" data-tooltip aria-haspopup="true"><i class="mdi mdi-cellphone"></i></span>
 									{!! Form::text('movil_usuario', Auth::user()->movil_usuario, array(
 										'required' => 'required',
-										'placeholder' => 'Celular',
+										'class' => 'validate',
 										'pattern' => '^[-+]?\d+$',
 										'maxlength' => '15'
 									)) !!}
-									<small class="error">El movil no debe contener espacios, ni caracteres raros, solo valor numerico</small>
+									<label for="movil_usuario" data-error="El móvil no debe contener espacios, ni caracteres raros, solo valor numérico">Celular</label>
 								</div>
 							</div>
 						</div>
 
 						<div class="tablet-4 columns">
-							<div class="row collapse">
-								<div class="small-1 columns">
-									<span class="prefix" title="correo electrónico" data-tooltip aria-haspopup="true"><i class="fa fa-envelope"></i></span>
-								</div>
-	
-								<div class="small-11 columns">
-									<input type="text" name="correo_electronico" id="correo_electronico" value ="{{Auth::user()->correo_electronico}}" required="required" placeholder="Correo electrónico" pattern="email" {{Auth::user()->tipo_usuario == App\Usuario::typeUser('person') ? 'readonly' : '' }} >
-									<small class="error">E-mail incorrecto.</small>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<span class="radius prefix" title="correo electrónico" data-tooltip aria-haspopup="true"><i class="fa fa-envelope"></i></span>
+
+									<input type="text" name="correo_electronico" id="correo_electronico" value="{{Auth::user()->correo_electronico}}" required="required" class="validate" pattern="email" {{ Auth::user()->tipo_usuario == App\Usuario::typeUser('person') ? 'readonly' : '' }} >
+
+									<label for="correo_electronico" data-error="E-mail incorrecto.">Correo electrónico</label>
 								</div>
 							</div>
 						</div>
@@ -71,14 +66,13 @@
 					<br>
 					<div class="row">
 						<div class="small-12 columns">
-							<div id="terms-content" class="terms-content text-center">
+							<div id="terms-content" class="terms-content text-center input-field">
 								{!! Form::checkbox('aceptacion_terminos', 'yes', false, ['required' => 'required', 'id' => 'aceptacion_terminos']) !!}
-								<label for="aceptacion_terminos" class="label-terms dark-text">
+								<label for="aceptacion_terminos" class="label-terms dark-text" data-error="Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.">
 									Acepto los
 									{!! link_to_route('politica-ventas', ' Términos y Políticas de Ventas', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} de
 									<span class="bold-text dark-text">{{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.</span>
 								</label>
-								<small class="error">Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.</small>
 							</div>
 						</div>
 					</div>

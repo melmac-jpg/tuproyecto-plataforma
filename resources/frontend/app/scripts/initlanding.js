@@ -27,6 +27,7 @@ var app = app || {};
 		initialize: function () {
 			//Initialize
 			this.initLanding();
+			this.initConfigForm();
 			this.initAnchor();
 			this.configEllipsis();
 			this.configSlick();
@@ -35,6 +36,7 @@ var app = app || {};
 			this.configSticky();
 			this.initModalVideo();
 			this.initTabs();
+			this.validateFormWithEditor();
 			// this.initVideoPlayer();
 			// this.startParallaxScroll();
 		},
@@ -541,6 +543,68 @@ var app = app || {};
 			});
 		},
 
+		/*
+		* initialize form validate
+		*/
+		initConfigForm: function () {
+
+			// Render Materialize field form
+			Materialize.updateTextFields();
+			$('select').material_select();
+		},
+
+		/**
+		* to validate forms with Editor
+		*/
+		validateFormWithEditor: function () {
+
+			var _this = this;
+
+			$(document).on('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]', function (e) {
+
+				var $invalid_fields = $(this).find('[aria-invalid]:not([type="submit"])');
+
+				return _this.validateFields($invalid_fields);
+			})
+			.on('blur.fndtn.abide change.fndtn.abide', 'input, textarea, select', function (e) {
+
+				$invalid_fields = $(this).filter('[aria-invalid]:not([type="submit"])');
+
+				_this.validateFields($invalid_fields);
+			})
+			.on('keydown.fndtn.abide', function (e) {
+				// $invalid_fields = $(this).filter('[aria-invalid]:not([type="submit"])');
+
+				// _this.validateFields($invalid_fields);
+			});
+		},
+
+		/**
+		* validate fields
+		*/
+		validateFields: function ($invalid_fields) {
+
+			if( !$invalid_fields || !$invalid_fields.length )
+				return;
+
+			var _return = true;
+
+			$invalid_fields.each(function(index, el) {
+
+				var $fieldValid = $(el);
+				var switchClass = window.Misc.strToBool( $fieldValid.attr('aria-invalid') );
+				$fieldValid.parents('.textarea-post').toggleClass('error', switchClass);
+
+
+				$fieldValid.toggleClass('valid', !switchClass);
+				$fieldValid.toggleClass('invalid', switchClass);
+
+				if( !switchClass ) _return = switchClass;
+			});
+
+			return _return;
+		},
+
 		/**
 		* Parallax scrolling
 		*/
@@ -614,26 +678,51 @@ var app = app || {};
 
 					return checked;
 				},
+				oneDataMinimun: function (el, required, parent) {
+					var $el = $(el),
+						quantity = 0;
+
+					$( 'input[data-reldata="'+ $el.data('reldata') +'"]' ).each(function(index, el) {
+
+						if( $(el).val().length && $(el).data('invalid') == undefined )
+							quantity++;
+					});
+
+					// validate associated checks
+					if( quantity ){
+						$( 'input[data-reldata="'+ $el.data('reldata') +'"]' ).parent().removeClass('error');
+					}else {
+						$( 'input[data-reldata="'+ $el.data('reldata') +'"]' ).parent().addClass('error');
+					}
+
+					return quantity;
+				},
 				requiredOf: function(el, required, parent) {
-					var from  = document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
-						to    = el.value,
+					var $el = $(el);
+
+					var from  = $('#'+ $el.data('requiredof')).val(), //document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
+						to    = $el.val(),
 						valid = (from.length ? !!(to.length) : true);
 
 					return valid;
 				}
 			}
 		},
+		accordion: {
+			multi_expand: false,
+			toggleable: true
+		},
 		dropdown: {
 			opened: function() {
 				// Reposition dropdown using jquery.ui position
 				var $dropdown = $(this),
-					gutterTop = $dropdown.css('margin-top'),
-					gutterLeft = $dropdown.css('margin-left'),
+					targetEl = Foundation.libs.dropdown.S(this).data('target'),
+					gutterTop = $dropdown.hasClass('drop-top') ? parseFloat($dropdown.css('margin-top')) - $dropdown.outerHeight() : parseFloat($dropdown.css('margin-top')),
+					gutterLeft = $dropdown.hasClass('drop-left') ? parseFloat($dropdown.css('margin-left')) - $dropdown.outerWidth() : parseFloat($dropdown.css('margin-left')),
 					offsetTop = $dropdown.offset().top,
 					offsetLeft = $dropdown.offset().left,
-					targetEl = Foundation.libs.dropdown.S(this).data('target'),
 					posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',
-					posAtVertical = $dropdown.hasClass('drop-right') ? 'top' : 'bottom';
+					posAtVertical = $dropdown.hasClass('drop-right') || $dropdown.hasClass('drop-top') ? 'top' : 'bottom';
 
 				// redefine dropdown arrow
 				if( !$dropdown.hasClass('drop-right') && !$dropdown.hasClass('drop-left') ){
