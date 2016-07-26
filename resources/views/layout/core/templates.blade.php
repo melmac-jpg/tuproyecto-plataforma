@@ -1171,8 +1171,7 @@
 					<select name="codigo_categoria_clase_espacio" id="codigo_categoria_clase_espacio" data-placeholder="Elige tipo de empresa" placeholder="Elige tipo de empresa" required>
 						<option value="" disabled selected>Elige tipo de empresa</option>
 							<% _.each(opciones, function (option) { %>
-								<option value="<%- option.codigo_categoria_clase_espacio %>" id="<%- option.codigo_categoria_clase_espacio %>" ><%- option.nombre_categoria_clase_espacio %>
-								</option>
+								<option value="<%- option.codigo_categoria_clase_espacio %>" id="<%- option.codigo_categoria_clase_espacio %>" ><%- option.nombre_categoria_clase_espacio %></option>
 							<% }) %>
 					</select>
 					<label>Tipo de empresa:</label>
@@ -1182,9 +1181,7 @@
 				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="Elige una etapa" placeholder="Elige una etapa">
 					<option value="" disabled selected>Elige una etapa</option>
 					@foreach( App\EtapaProyecto::getStages() as $value)
-						<option value="{{ $value->codigo_etapa_proyecto }}">
-							{{ $value->nombre_etapa_proyecto }}
-						</option>
+						<option value="{{ $value->codigo_etapa_proyecto }}">{{ $value->nombre_etapa_proyecto }}</option>
 					@endforeach
 				</select>
 				<label>Etapa:</label>
@@ -1226,9 +1223,7 @@
 				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="Elige una etapa" placeholder="Elige una etapa">
 					<option value="" disabled selected>Elige una etapa</option>
 					@foreach( App\EtapaProyecto::getStages() as $value)
-						<option value="{{ $value->codigo_etapa_proyecto }}">
-							{{ $value->nombre_etapa_proyecto }}
-						</option>
+						<option value="{{ $value->codigo_etapa_proyecto }}">{{ $value->nombre_etapa_proyecto }}</option>
 					@endforeach
 				</select>
 				<label>Etapa:</label>
@@ -1237,9 +1232,7 @@
 				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" required data-placeholder="Elige una categoría" placeholder="Elige una categoría">
 					<option value="" disabled selected>Elige una categoría</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value)
-						<option value="{{ $value->key }}">
-							{{ $value->value }}
-						</option>
+						<option value="{{ $value->key }}">{{ $value->value }}</option>
 					@endforeach
 				</select>
 				<label>Categoría:</label>
@@ -1282,8 +1275,7 @@
 					<select name="codigo_categoria_clase_espacio" id="codigo_categoria_clase_espacio" data-placeholder="Elige tipo de grupo" placeholder="Elige tipo de grupo" required >
 						<option value="" disabled selected>Elige tipo de grupo</option>
 						<% _.each(opciones, function (option) { %>
-							<option value="<%- option.codigo_categoria_clase_espacio %>" id="<%- option.codigo_categoria_clase_espacio %>" ><%- option.nombre_categoria_clase_espacio %>
-							</option>
+							<option value="<%- option.codigo_categoria_clase_espacio %>" id="<%- option.codigo_categoria_clase_espacio %>" ><%- option.nombre_categoria_clase_espacio %></option>
 						<% }) %>
 					</select>
 					<label>Tipo de grupo:</label>
@@ -1293,9 +1285,7 @@
 				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" required data-placeholder="Elige una categoría" placeholder="Elige una categoría">
 					<option value="" disabled selected>Elige una categoría</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value)
-						<option value="{{ $value->key }}">
-							{{ $value->value }}
-						</option>
+						<option value="{{ $value->key }}">{{ $value->value }}</option>
 					@endforeach
 				</select>
 				<label>Categoría:</label>

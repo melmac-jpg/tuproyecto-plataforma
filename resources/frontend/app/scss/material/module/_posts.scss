@@ -153,6 +153,7 @@
 		}
 
 		.text-description-post {
+			word-break: break-all;
 			@extend .text-xmd;
 			a {
 				@extend a;
@@ -532,6 +533,7 @@
 				.text-description-comment {
 	        display: block;
 					line-height: 1.3;
+					word-break: break-all;
 					@extend .text-xmd;
 					a {
 						@extend a;

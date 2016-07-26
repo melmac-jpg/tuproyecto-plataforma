@@ -35,7 +35,7 @@
 		<div class="row">
 			<ul class="inline-list-grid">
 				<li><h4 class="inner-title-modal text-left"></h4></li>
-				<li class="has-image"><i class="right mdi mdi-alert mdi-30"></i></li>
+				<li class="has-image"><i class="right mdi mdi-alert white mdi-30"></i></li>
 			</ul>
 		</div>
 	</div>
@@ -65,12 +65,13 @@
 			Registro de entidad
 		</h6>
 	</div>
-	{{-- Content modal --}}
-	<div class="content-modal scroll-general-v">
-		<div id='content-modal-create-entity'>
-			<div class="row">
-				<div class="small-12 columns">
-					{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-create-entity')) !!}
+	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-create-entity')) !!}
+		{{-- Content modal --}}
+		<div class="content-modal scroll-general-v">
+			<div id='content-modal-create-entity'>
+				<div class="row">
+					<div class="small-12 columns">
+
 						<div class="row">
 							<div class="small-12 columns input-field">
 								<select id="codigo_clase_empre_insti" name="codigo_clase_empre_insti" class="browser-default choice-select choice-filter-class" required data-placeholder="Selecciona una tipo de entidad" placeholder="Selecciona una tipo de entidad">
@@ -91,19 +92,21 @@
 								</div>
 							</div>
 						</div>
-						<div class="row">
-							<div class="small-12 tablet-4 medium-3 tablet-centered columns input-field save-section">
-								{!! Form::submit('Crear', ['class' => 'button small sky-blue expand btn-shadow radius']) !!}
-							</div>
-						</div>
-					{!! Form::close() !!}
+					</div>
+
+				</div>
+				{{-- Render Template js --}}
+			</div>
+		</div>
+		{{-- Footer modal --}}
+		<div class="footer-modal">
+			<div class="row">
+				<div class="small-12 tablet-4 medium-3 tablet-centered columns">
+					{!! Form::submit('Crear', ['class' => 'button small sky-blue expand btn-shadow radius']) !!}
 				</div>
 			</div>
-			{{-- Render Template js --}}
 		</div>
-	</div>
-	{{-- Footer modal --}}
-	<div class="footer-modal hidesoft"></div>
+	{!! Form::close() !!}
 	<a class="close content-close close-reveal-modal">&#215;</a>
 </div>
 
