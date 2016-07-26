@@ -29,18 +29,19 @@ class Rol extends EntrustRole {
     /**
     * Checks if the role has a permission by its name.
     *
-    * @param numeric $roleId|string $permissionName - Role ID and permission name.
+    * @param string $roleName| string $permissionName - Role name and permission name.
     *
     * @return bool
     */
-    public static function hasPermission($roleId, $permissionName)
+    public static function hasPermission($roleName, $permissionName)
     {
-        $role = self::findOrFail($roleId);
-        $role_permissions = $role->perms()->get();
-        
-        foreach ($role_permissions as $permission) {
-            if ($permission->name == $permissionName) {
-                return true;
+        $role = self::where('name', $roleName)->first();
+        if($role instanceof Rol) {
+            $role_permissions = $role->perms()->get();
+            foreach ($role_permissions as $permission) {
+                if ($permission->name == $permissionName) {
+                    return true;
+                }
             }
         }
         return false;

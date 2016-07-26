@@ -272,6 +272,18 @@ class Institucion extends Model {
 	   		->lists('valor_red_social_institucion', 'nombre_red_social');
 	}
 
+    /**
+    * Checks if the role institution has a permission by its name.
+    *
+    * @param string $permissionName - Permission name.
+    *
+    * @return bool
+    */
+    public static function hasPermission($permissionName)
+    {
+        return Rol::hasPermission(RegistroSesion::getInstitution(), $permissionName);
+    }
+
 	/**
 	 * Defining Relations
 	*/
