@@ -30,6 +30,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/Materialize/js/global.js',
 						 	'./app/libs/Materialize/js/animation.js',
 						 	'./app/libs/Materialize/js/dropdown.js',
+						 	'./app/libs/Materialize/js/character_counter.js',
 						 	'./app/libs/Materialize/js/forms.js',
 							'./app/libs/foundation/js/foundation.js',
 						 	'./app/libs/underscore/underscore.js',
@@ -45,14 +46,20 @@ module.exports = function(grunt) {
 						 	'./app/scripts/helpers/routes.min.js',
 						 	'./app/libs/moment/moment.js',
 						 	'./app/libs/moment/locale/es.js',
-						 	'./app/libs/moment-duration-format/lib/moment-duration-format.js'
+						 	'./app/libs/moment-duration-format/lib/moment-duration-format.js',
+						 	'./app/libs/chosen/chosen.jquery.js',
+							'./app/libs/select2/dist/js/select2.js',
+						 	'./app/libs/select2/dist/js/i18n/es.js'
 						],
 						'../../public/js/landing.min.js': [
 							'./app/scripts/helpers/states.js',
 							'./app/scripts/helpers/misc.js',
 							'./app/scripts/models/sociallogin.js',
+							'./app/scripts/models/callstageuser.js',
+							'./app/scripts/models/project.js',
 							'./app/scripts/views/login/usersignup.js',
 							'./app/scripts/views/login/sociallogin.js',
+							'./app/scripts/views/project/form/projectcreate.js',
 							'./app/scripts/routers/routeslanding.js',
 							'./app/scripts/initlanding.js',
 							'./app/scripts/animated.js'
@@ -572,7 +579,9 @@ module.exports = function(grunt) {
 			    	],
 			    	'../../public/css/vendor-landing.min.css': [
 			    		'./app/libs/perfect-scrollbar/css/perfect-scrollbar.css',
-			    		'./app/libs/mediaelement/build/mediaelementplayer.css'
+			    		'./app/libs/mediaelement/build/mediaelementplayer.css',
+			    		'./app/libs/chosen/chosen.css',
+			    		'./app/libs/select2/dist/css/select2.css'
 			    	]
 			  }
 			}
