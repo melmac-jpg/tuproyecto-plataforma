@@ -28,6 +28,7 @@ app || (app = {});
 
 			//Init Attributes
 			this.stageUserModel = new app.CallStageUserModel();
+			this.$modalLogin = $('#modal-login');
 			this.$formCreate = this.$('#form-create-entity');
 			this.$modalCreateProject = $('#modal-base-create-entity');
 
@@ -348,7 +349,12 @@ app || (app = {});
 		openModalCreate: function (e) {
 			e.preventDefault();
 
-			this.$modalCreateProject.foundation('reveal', 'open');
+			if( window.Misc.checkSession(false) ) {
+				this.$modalCreateProject.foundation('reveal', 'open');
+
+			}else{
+				this.$modalLogin.foundation('reveal','open');
+			}
 		}
 	});
 
