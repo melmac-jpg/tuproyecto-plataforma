@@ -33,13 +33,13 @@
 {{-- feature projects --}}
 @if(isset($entities) && count($entities) > 0)
 <section id="projects-land" class="section-land projects-land block-vpadding-both">
-{{-- 	@if(isset($parameters['title_eventos'])) --}}
+	@if(isset($parameters['title_entidades']))
 		<div class="row">
 	        <div class="small-12 columns">
-	            <h2 class="text-left title-section-land">Proyectos destacados</h2>
+	            <h2 class="text-left title-section-land">{{ $parameters['title_entidades'] }}</h2>
 	        </div>
 	    </div>
-	{{-- @endif --}}
+	@endif
 	<div class="row">
 		<div class="small-12 columns">
 			<div class="content-data-list">
