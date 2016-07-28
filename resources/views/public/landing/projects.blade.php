@@ -51,7 +51,7 @@
 									<iframe width="380" height="220" src="{{ $entity->video_entidad }}" frameborder="0" allowfullscreen></iframe>
 								</div>
 								<h3 class="feature-project-title-box">
-									<a class="feature-project-title" href="#">{{{ $entity->nombre_usuario }}}</a>
+									<a class="feature-project-title" href="{{ URL::route('proyecto.proyecto', $entity->nickname_usuario) }}">{{{ $entity->nombre_usuario }}}</a>
 								</h3>
 							</div>
 						</li>
