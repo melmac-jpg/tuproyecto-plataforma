@@ -126,6 +126,7 @@ ul.inline-list-items {
 	> li {
 		display: inline-block;
 		vertical-align: middle;
+		float: none !important;
 
 		&:not(:first-of-type) {
       margin: {
@@ -144,6 +145,7 @@ ul.list-icons-browse {
 	> li {
 		display: inline-block;
 		vertical-align: top;
+		float: none !important;
 
     &:not(:first-child) {
       margin: {

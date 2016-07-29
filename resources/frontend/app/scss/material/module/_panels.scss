@@ -6,9 +6,9 @@
 // panel for info
 // --------------
 .panel-info {
-	@include panel( $padding: rem-calc(20) );
+	@include panel( $padding: rem-calc(30) );
 	border: 0px;
-	@include box-shadow(2px 2px 6px $jumbo);
+	@include box-shadow(2px 2px 6px rgba($black, .3));
 	position: relative;
 
 	&.with-title {
@@ -49,9 +49,9 @@
 // panel for content
 // -----------------
 .panel-content {
-	@include panel( $padding: rem-calc(20) );
+	@include panel( $padding: rem-calc(30) );
 	border: 0px;
-	@include box-shadow(2px 2px 6px $jumbo);
+	@include box-shadow(2px 2px 6px rgba($black, .3));
 	position: relative;
 
 	&.with-title {
@@ -78,6 +78,8 @@
 
 		.icon-title {
 			margin-right: rem-calc(10);
+			background-color: $iron;
+			color: $white;
 		}
 	}
 }
@@ -85,7 +87,7 @@
 // panel for detail
 // ----------------
 .panel-detail {
-	@include panel( $bg: $bgcolor-main-wrap, $padding: rem-calc(20) );
+	@include panel( $bg: $gray-lighter, $padding: rem-calc(30) );
 	border: 0px;
 	position: relative;
 
@@ -129,7 +131,7 @@
 	&.round { @include border-radius($global-rounded); }
 
 	.panel-item {
-		@include panel( $bg: $white, $padding: rem-calc(20) );
+		@include panel( $bg: $white, $padding: rem-calc(30) );
 		border: 0;
 		border-top: 3px solid transparent;
 		position: relative;

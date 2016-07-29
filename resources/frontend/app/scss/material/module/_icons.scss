@@ -158,6 +158,7 @@ $material-transition-icon-delay: 0s !default;
 // @param $bgcolor
 @mixin icon-circle($font-size:false, $padding: false, $color:$purple-blue, $bgcolor:$water-blue, $colors-custom:false, $sizes-custom:false, $has-transition:false) {
 
+	min-width: 1em;
 	width: auto;
 	height: auto;
 	display: inline-block;
@@ -167,7 +168,7 @@ $material-transition-icon-delay: 0s !default;
 	@if $padding { padding: $padding; }
 	@if $font-size { font-size: $font-size; }
 	@include border-radius(50%);
-	@include box-sizing(border-box);
+	@include box-sizing(content-box);
 
 	> i {
 		vertical-align: top;
@@ -179,19 +180,19 @@ $material-transition-icon-delay: 0s !default;
 			color: $color;
 			background-color: $white;
 		}
-		&.success{
+		&.success {
 			color: $white;
 			background-color: $success-color;
 		}
-		&.alert{
+		&.alert {
 			color: $white;
 			background-color: $alert-color;
 		}
-		&.warning{
+		&.warning {
 			color: $white;
 			background-color: $warning-color;
 		}
-		&.info{
+		&.info {
 			color: $white;
 			background-color: $info-color;
 		}
