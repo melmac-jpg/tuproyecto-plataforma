@@ -6,7 +6,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL;
 
-use App\Encuesta, App\Usuario;
+use App\Encuesta, App\Usuario, App\UsuarioEncuesta;
 
 class Rnai
 {
