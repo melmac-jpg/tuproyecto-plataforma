@@ -12,7 +12,7 @@
 									<%- nombre_encuesta %>
 								</h4>
 								<% if(descripcion_encuesta) { %>
-									<p class="gray-dark-text description-survey"><%- descripcion_encuesta %></p>
+									<div class="gray-dark-text description-survey"><%= descripcion_encuesta %></div>
 								<% } %>
 							</div>
 							<div id="content-asked-questions" class="content-panels">
