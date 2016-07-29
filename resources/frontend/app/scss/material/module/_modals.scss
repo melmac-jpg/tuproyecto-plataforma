@@ -222,11 +222,12 @@
 		}
 	}
 
+
 	&#modal-base-create-entity {
 		position: fixed;
 		height: 80%;
 		overflow: hidden;
-		top: $topbar-height + rem-calc(10) !important;
+		top: #{$topbar-height + rem-calc(10)} !important;
 
 		.content-modal {
 			position: absolute;
@@ -237,7 +238,7 @@
 			height: auto;
 			padding-bottom: 0;
 		}
-
+		
 		.footer-modal {
 			position: absolute;
 			bottom: 0px;
@@ -248,7 +249,7 @@
 			@include box-sizing(border-box);
 		}
 
-		.content-modal-create-entity {
+		#content-modal-create-entity {
 			position: static !important;
 			> form { position: static !important; }
 		}
