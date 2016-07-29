@@ -7,7 +7,7 @@ var app = app || {};
 
 (function ($, window, document, undefined) {
 
-	var InitLanding = function(){
+	var InitComponent = function(){
 		var csrf = window.Misc.getCsrf();
 
 		//Init Attributes
@@ -19,7 +19,7 @@ var app = app || {};
 		});
 	}
 
-	InitLanding.prototype = {
+	InitComponent.prototype = {
 
 		/**
 		* Constructor or Initialize Method
@@ -31,12 +31,15 @@ var app = app || {};
 			this.initAnchor();
 			this.configEllipsis();
 			this.configSlick();
+			this.initModalForm();
 			this.autoOpenModal();
 			this.configScrollbar();
 			this.configSticky();
 			this.initModalVideo();
 			this.initTabs();
 			this.validateFormWithEditor();
+			this.chosenTrigger();
+			this.select2Trigger();
 			// this.initVideoPlayer();
 			// this.startParallaxScroll();
 		},
@@ -548,9 +551,40 @@ var app = app || {};
 		*/
 		initConfigForm: function () {
 
+			// Show maxLength
+			$('[data-maxlen]').each(function(index, el) {
+				var $el = $(el),
+					textFld = $el.val(),
+					maxLength = parseInt( $el.data('maxlen') ),
+					typeLength = $el.data('abide-validator'),
+					hasLength = 0,
+					textLen = '',
+					$elCounter = $el.next('span.count-field-char').length ? $el.next('span.count-field-char') : $('<span>').addClass('count-field-char');
+
+				switch(typeLength){
+					case 'maxLength':
+						hasLength = textFld.length;
+						textLen = ' Caracteres';
+					break;
+
+					case 'maxWords':
+						hasLength = textFld.length ? window.Misc.trim(textFld.replace(/\s{2,}|\t/g,' ')).split(' ').length : 0;
+						textLen = ' Palabras';
+					break;
+
+					default:
+						hasLength = textFld.length; textLen = ' Caracteres';
+					break;
+				}
+
+				$elCounter.text( (maxLength-hasLength) + textLen );
+				$elCounter.insertAfter($el);
+			});
+
 			// Render Materialize field form
 			Materialize.updateTextFields();
 			$('select').material_select();
+			$('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
 		},
 
 		/**
@@ -573,9 +607,9 @@ var app = app || {};
 				_this.validateFields($invalid_fields);
 			})
 			.on('keydown.fndtn.abide', function (e) {
-				// $invalid_fields = $(this).filter('[aria-invalid]:not([type="submit"])');
+				$invalid_fields = $(this).filter('[aria-invalid]:not([type="submit"])');
 
-				// _this.validateFields($invalid_fields);
+				_this.validateFields($invalid_fields);
 			});
 		},
 
@@ -603,6 +637,130 @@ var app = app || {};
 			});
 
 			return _return;
+		},
+
+		/**
+		* Init settings forms modal
+		*/
+		initModalForm: function  () {
+			$(document).on('open.fndtn.reveal', '[data-reveal].reveal-modal-form', function (event) {
+
+				if(event.namespace != 'fndtn.reveal') return;
+
+				var $modal = $(this);
+				$modal.foundation('reveal', {bg_class:'reveal-modal-bgform', bg:$('.reveal-modal-bgform')});
+
+				if( $modal.hasClass('full') ){
+					$('body').css('overflow', 'hidden');
+				}
+			});
+
+			$(document).on('closed.fndtn.reveal', '[data-reveal].reveal-modal-form', function (event) {
+
+				if(event.namespace != 'fndtn.reveal') return;
+
+				var $modal = $(this);
+				$('.reveal-modal-bgform').css('display', 'none');
+				$modal.foundation('reveal', {bg_class:'reveal-modal-bg', bg:$('.reveal-modal-bg')});
+
+				if( $modal.hasClass('full') ){
+					$('body').css('overflow', 'auto');
+				}
+			});
+		},
+
+		/**
+		* Trigger chosen plugin config
+		*/
+		chosenTrigger: function () {
+			var _this = this,
+				config = {
+					'select.chosen-select': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' '},
+					'select.chosen-select-nosearch': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', disable_search: true},
+					'select.chosen-select-deselect': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', allow_single_deselect: true},
+					'select.chosen-select-deselect-nosearch': {width:'100%', no_results_text:"No se encontrarón resultados", placeholder_text_single:' ', allow_single_deselect: true, disable_search: true},
+					'select.chosen-select-no-single': {disable_search_threshold:10},
+					'select.chosen-select-multiple': {
+						max_selected_options: 6,
+						display_selected_options: false,
+						no_results_text:'¡No se encontrarón resultados! de:'
+					}
+				};
+
+			// chosen events listener
+			$(document).off('chosen:ready', 'select[data-chosenopts]', this.getItemsChosen);
+			$(document).on('chosen:ready', 'select[data-chosenopts]', this.getItemsChosen);
+			$(document).on('chosen:ready', 'select[class*=chosen-select]', function (event, params) {
+				var chosen = params.chosen,
+					$chosenResults = chosen.search_results;
+
+				$chosenResults.addClass('scroll-chosen');
+				_this.configScrollbar();
+			});
+
+			// Instance selects to chosen plugin
+			for (var selector in config) {
+
+				$(selector).each(function(index, el) {
+					var $el = $(el);
+
+					if( $el.data('chosen') == undefined ){
+						$el.chosen(config[selector]);
+					}
+				});
+			}
+
+		},
+
+		/**
+		* init select2 plugin
+		*/
+		select2Trigger: function () {
+			var _this = this,
+				config = {
+				  '.choice-select' : {language:"es", placeholder:'Seleccione una opción'},
+				  '.choice-select-deselect'  : {language:"es", placeholder:'Seleccione una opción', allowClear: true},
+				  '.choice-select-no-single' : {},
+				  '.choice-select-multiple': {},
+				  '.choice-select-autocomplete': {
+					language: "es",
+					placeholder:'Seleccione una opción',
+					ajax: {
+						delay: 250,
+						data: function (params) {
+							return {
+								q: params.term,
+								page: params.page
+							};
+						},
+						processResults: function (data, params) {
+							params.page = params.page || 1;
+
+							return {
+								results: data.items,
+								pagination: {
+									more: (params.page * 30) < data.total_count
+								}
+							};
+						},
+						escapeMarkup: function (markup) { return markup; },
+						cache: true,
+						minimumInputLength: 1
+					}
+				  }
+				};
+
+			// Instance selects to choice plugin
+			for (var selector in config){
+
+				$(selector).each(function(index, el) {
+					var $el = $(el);
+
+					if( $el.data('select2') == undefined ){
+						$el.select2(config[selector]);
+					}
+				});
+			}
 		},
 
 		/**
@@ -637,11 +795,13 @@ var app = app || {};
 				maxLength: function(el, required, parent) {
 					var $el = $(el),
 						textFld = $el.val(),
-						maxLength = parseInt( $el.data('maxlen') ),
+						maxLength = parseInt( $el.data('maxlen') ) || parseInt( $el.attr('length') ),
 						$counter = $el.next('span.count-field-char').length ? $el.next('span.count-field-char') : $('<span>').addClass('count-field-char');
 
-					$counter.text( maxLength-textFld.length +' Caracteres' );
-					$counter.insertAfter($el);
+					if( $el.data('maxlen') != undefined ) {
+						$counter.text( maxLength-textFld.length +' Caracteres' );
+						$counter.insertAfter($el);
+					}
 
 					return  textFld.length > maxLength ? false : true;
 				},
@@ -765,8 +925,8 @@ var app = app || {};
 	//Init App Components
 	//-----------------------
 	$(function() {
-		window.initLanding = new InitLanding();
-		window.initLanding.initialize();
+		window.initComponent = new InitComponent();
+		window.initComponent.initialize();
 	});
 
 })(jQuery, this, this.document);

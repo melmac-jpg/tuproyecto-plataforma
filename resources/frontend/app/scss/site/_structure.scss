@@ -598,7 +598,7 @@
 		} //  post content box end
 
 		.post-footer-box {
-			background-color: color('light-blue', 'lighten-5');
+			background-color: $lighter-blue;
 			border-top: 2px solid $white;
 			padding: {
 				top: rem-calc(4);
@@ -660,7 +660,7 @@
 		} //  post footer box end
 
 		.post-comments-box {
-			background-color: color('light-blue', 'lighten-5');
+			background-color: $lighter-blue;
 			border-top: 2px solid $white;
 			padding: {
 				top: rem-calc(16);

@@ -153,6 +153,7 @@
 		}
 
 		.text-description-post {
+			word-break: break-all;
 			@extend .text-xmd;
 			a {
 				@extend a;
@@ -169,7 +170,7 @@
 
   // box footer wall's post
 	.post-footer-box {
-		background-color: color('light-blue', 'lighten-5');
+		background-color: $lighter-blue;
 		border-top: 2px solid $white;
 		padding: rem-calc(4 15);
 
@@ -180,7 +181,7 @@
 
   // box comments wall's post
 	.post-comments-box {
-		background-color: color('light-blue', 'lighten-5');
+		background-color: $lighter-blue;
 		border-top: 2px solid $white;
 		padding: rem-calc(16 20 10 20);
 
@@ -532,6 +533,7 @@
 				.text-description-comment {
 	        display: block;
 					line-height: 1.3;
+					word-break: break-all;
 					@extend .text-xmd;
 					a {
 						@extend a;

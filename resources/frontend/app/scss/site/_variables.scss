@@ -58,6 +58,7 @@ $mdi-font-path:       "fonts";
 // 1. Colors
 // ---------
 $light-yellow: #FBD57F !default;
+$lighter-blue: #EEF3F6 !default;
 $light-blue: #EEF3F6 !default;
 $water-blue: #D6E3E5 !default;
 $light-purple-blue: #646F93 !default;
@@ -93,8 +94,8 @@ $bgcolor-alert-primary: #F9CD74 !default;
 //images
 $sprite-tuproyecto: image-url('sprite-css-tuproyecto-tmp.png') !default;
 
-/* 
-* Institutions variables for custom 
+/*
+* Institutions variables for custom
 */
 //Variables selector content
 $wrapper-all: '#wrapper-main-all' !default;
@@ -102,7 +103,7 @@ $header-wrap: '#header-wrap' !default;
 $main-wrap:   '#main-wrap' !default;
 $footer-wrap: '#footer-wrap' !default;
 
-//Variables selector content landing 
+//Variables selector content landing
 $wrapper-land: '#wrapper-land' !default;
 $header-land: '#header-land' !default;
 $banner-land-top: '#banner-land-top' !default;
@@ -112,7 +113,7 @@ $footer-land: '#footer-land' !default;
 //Instituciones
 $color-header:         $white !default;
 $background-header:    $black !default;
-$font-weight-header:   600 !default; 
+$font-weight-header:   600 !default;
 $color-active-header:  #FFF500 !default;
 $letterspacing-header: .3px !default;
 $color-body:           $white !default;

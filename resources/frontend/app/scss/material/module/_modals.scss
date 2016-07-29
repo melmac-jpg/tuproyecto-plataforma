@@ -42,7 +42,7 @@
 	// modal close button
 	.#{$close-reveal-modal-class} {
 		@include reveal-close(
-			$color: $base
+			$color: $white
 		);
 		@include transition(all .2s linear 0s);
 
@@ -50,20 +50,25 @@
 			text-decoration: none;
 		}
 		&:hover{
-			@include text-shadow(0px 0px 3px $base);
+			@include text-shadow(0px 0px 3px rgba($black, .3));
 		}
 	}
 
 	@at-root .title-modal-top {
-		width: 100%;
-		padding: rem-calc(30 15);
-		border-bottom: 1px solid $hr-border-color;
-    background-color: $white;
     @include border-top-radius($reveal-radius);
+    @extend .content-header-panel;
+
+    .icon-title-modal {
+			vertical-align: middle;
+			margin-right: rem-calc(10);
+    }
 
 		.inner-title-modal {
       margin: 0;
-      color: $monsoon;
+      color: $white;
+      font: {
+      	weight: $font-weight-bold;
+      }
 		}
 	}
 	@at-root .content-modal {
@@ -157,7 +162,7 @@
 
 	.#{$close-reveal-modal-class}{
 		@include reveal-close(
-			$color: $base
+			$color: $white
 		);
 		top: rem-calc(3);
 
@@ -165,16 +170,12 @@
 			text-decoration: none;
 		}
 		&:hover{
-			@include text-shadow(0px 0px 3px $base);
+			@include text-shadow(0px 0px 3px rgba($black, .3));
 		}
 	}
 
 	.title-modal-top {
 		@extend .title-modal-top;
-
-    .inner-title-modal {
-      color: $monsoon;
-    }
 	}
 	.content-modal {
 		@extend .content-modal;
@@ -184,7 +185,7 @@
 	}
 
 	// Style modal create project
-	&#modal-create-project{
+	&#modal-create-project {
 		top: rem-calc(70);
 
 		.content-modal {
@@ -218,6 +219,39 @@
 		.content-modal {
 			height: 100%;
 			overflow-y: auto;
+		}
+	}
+
+
+	&#modal-base-create-entity {
+		position: fixed;
+		height: 80%;
+		overflow: hidden;
+		top: #{$topbar-height + rem-calc(10)} !important;
+
+		.content-modal {
+			position: absolute;
+			top: rem-calc(120);
+			bottom: rem-calc(90);
+			left: 0px;
+			overflow-y: auto;
+			height: auto;
+			padding-bottom: 0;
+		}
+		
+		.footer-modal {
+			position: absolute;
+			bottom: 0px;
+			left: 0px;
+			height: rem-calc(90);
+			overflow: hidden;
+			padding: rem-calc(30 30);
+			@include box-sizing(border-box);
+		}
+
+		#content-modal-create-entity {
+			position: static !important;
+			> form { position: static !important; }
 		}
 	}
 }

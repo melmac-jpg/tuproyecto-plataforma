@@ -23,8 +23,11 @@ app || (app = {});
             this.socialLoginView = new app.SocialLoginView({
                 el: $('#login-section').find('.social-login'),
                 model: new app.SocialLoginModel()
-            });            
+            });
             this.userSingUpView = new app.UserSingUpView( {} );
+
+            /*Project Resources*/
+            this.projectCreateView = new app.ProjectCreateView( {model:new app.ProjectModel()} );
         },
 
         /**

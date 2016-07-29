@@ -98,7 +98,7 @@ class FaseUsuarioController extends Controller {
 						}
 					}	
 
-			        break;
+		        break;
 
 			    case OrientacionConvocatoria::getOrientation('user'):
 		            
@@ -107,7 +107,7 @@ class FaseUsuarioController extends Controller {
 						App::abort(404);
 					}
 
-			        break;
+		        break;
 			}
 
 			DB::beginTransaction();
@@ -124,7 +124,7 @@ class FaseUsuarioController extends Controller {
 
 				// Register
 				$registro_fase = RegistroFaseUsuario::where('codigo_usuario', $userCall->codigo_usuario)->where('codigo_fase', $fase->codigo_fase)->first();
-	      		if(!$registro_fase instanceof RegistroFaseUsuario){
+	      		if(!$registro_fase instanceof RegistroFaseUsuario) {  
 	      			$registro_fase = new RegistroFaseUsuario;
 		            $registro_fase->codigo_fase = $fase->codigo_fase;
 		            $registro_fase->codigo_usuario = $userCall->codigo_usuario;
