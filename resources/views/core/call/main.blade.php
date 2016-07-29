@@ -166,23 +166,23 @@
 															<ul id="drop-shared-social-article" class="friendship-dropdown no-arrow items-wrap radius" data-dropdown-content aria-hidden="true">
 																<li class="text-center">
 																	<label class="label single gray-base-text">Compartir en redes:</label>
-																	{{-- <ul class="inline-list-grid align-top">
+																	<ul class="inline-list-grid align-top">
 																		<li class="text-center">
-																			<a href="http://www.facebook.com/share.php?u=<%- window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>&title=<%- nombre_contenido %>" title="Compartir en facebook" class="tp_facebook_share">
+																			<a href="http://www.facebook.com/share.php?u=<%- window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) ) %>&title=<%- nombre_convocatoria %>" title="Compartir en facebook" class="tp_facebook_share">
 																				<i class="mdi mdi-facebook mdi-21 facebook"></i>
 																			</a>
 																		</li>
 																		<li class="text-center">
-																			<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>&title=<%- nombre_contenido %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
+																			<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) ) %>&title=<%- nombre_convocatoria %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
 																				<i class="mdi mdi-linkedin mdi-21 linkedin"></i>
 																			</a>
 																		</li>
 																		<li class="text-center">
-																			<a href="http://twitter.com/intent/tweet?status=<%- nombre_contenido %>+<%- window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" title="Compartir en twitter" class="">
+																			<a href="http://twitter.com/intent/tweet?status=<%- nombre_convocatoria %>+<%- window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) ) %>" title="Compartir en twitter" class="">
 																				<i class="mdi mdi-twitter mdi-21 twitter"></i>
 																			</a>
 																		</li>
-																	</ul> --}}
+																	</ul>
 																</li>
 															</ul>
 															<a title="Compartir" data-dropdown="drop-shared-social-article" aria-controls="drop-shared-social-article" data-options="align:bottom;is_hover:false;hover_timeout:500">
