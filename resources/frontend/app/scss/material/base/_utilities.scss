@@ -69,6 +69,12 @@ hr {
 		size: inherit;
 	}
 }
+.vdivider {
+	width: 1px;
+	height: 100%;
+  overflow: hidden;
+  background-color: $hr-border-color;
+}
 
 // Styles for hollow horizontal separator
 // ------------------------------------------

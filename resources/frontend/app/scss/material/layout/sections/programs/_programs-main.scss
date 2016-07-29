@@ -11,10 +11,12 @@
 
 			.content-item-list {
 				padding: {
-					bottom: rem-calc(20);
+					bottom: rem-calc(47);
 				}
 
 				.description-program-item {
+					overflow: hidden;
+					height: rem-calc(44);
 					margin: {
 						bottom: rem-calc(10);
 					}
@@ -29,6 +31,38 @@
 				border-top: none;
 			}
 		}
+	}
+
+	.stage-label-content {
+    display: inline-block;
+    position: absolute;
+    top: rem-calc(-28);
+    left: auto;
+    right: auto;
+    font: {
+    	size: rem-calc(100);
+    	weight: 700;
+    }
+    line-height: normal;
+    padding: 0;
+
+    color: $gray-base;
+
+    > sup {
+			font: {
+				size: .65em;
+			}
+			color: $iron;
+    }
+
+    > span {
+	    position: relative;
+	    left: -1em;
+	    font: {
+	    	size: .35em;
+	    	weight: $font-weight-normal;
+	    }
+    }
 	}
 }
 

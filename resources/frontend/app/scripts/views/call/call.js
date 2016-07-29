@@ -9,274 +9,285 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.CallView = Backbone.View.extend({
+	app.CallView = Backbone.View.extend({
 
-        el: '#calls-content',
-        template: _.template( ($('#call-detail-tpl').html() || '') ),
-        templateCountdown: _.template( ($('#countdown-program-detail-tpl').html() || '') ),
-        events: {
-            'click #link-join-call': 'onToJoin',
-            'click .program-shared-list .show-user-likes': 'onShowUserLikes',
-            'click .show-participants-program': 'onShowParticipantsProgram'
-        },
-        parameters: {
-            oldView: null
-        },
+		el: '#calls-content',
+		template: _.template( ($('#call-detail-tpl').html() || '') ),
+		templateCountdown: _.template( ($('#countdown-program-detail-tpl').html() || '') ),
+		events: {
+			'click #link-join-call': 'onToJoin',
+			'click .program-shared-list .show-user-likes': 'onShowUserLikes',
+			'click .show-participants-program': 'onShowParticipantsProgram'
+		},
+		parameters: {
+			oldView: null
+		},
 
-        /**
-        * Constructor Method
-        */
-        initialize : function(opts) {
+		/**
+		* Constructor Method
+		*/
+		initialize : function(opts) {
 
-            if( opts !== undefined && _.isObject(opts.parameters) )
-                this.parameters = $.extend({}, this.parameters, opts.parameters);
+			if( opts !== undefined && _.isObject(opts.parameters) )
+				this.parameters = $.extend({}, this.parameters, opts.parameters);
 
-            if( this.parameters.oldView instanceof Backbone.View )
-                this.stopCountdown( this.parameters.oldView.intervalCount );
+			if( this.parameters.oldView instanceof Backbone.View )
+				this.stopCountdown( this.parameters.oldView.intervalCount );
 
-            // Init Attributes
-            this.stageUserModel = new app.CallStageUserModel();
-            this.likeList = new app.LikeList();
-            this.discussionProgramList = new app.DiscussionProgramList();
-            this.faqProgramList = new app.FaqProgramList();
+			// Init Attributes
+			this.stageUserModel = new app.CallStageUserModel();
+			this.likeList = new app.LikeList();
+			this.discussionProgramList = new app.DiscussionProgramList();
+			this.faqProgramList = new app.FaqProgramList();
 
 
-            this.$modalBase = $('#modal-base-tp');
-            this.$modalBase.addClass('not-fixed')
-                           .find('.content-modal')
-                                .addClass('reset-content');
+			this.$modalBase = $('#modal-base-tp');
+			this.$modalBase.addClass('not-fixed');
 
-            this.$modalBaseMaterial = $('#modal-base-material');
-            this.configAlert = {
-                'wrapper': this.$el,
-                'closeTime': 8000,
-                'speedOpen': 500,
-                'speedClose': 500
-            };
+			this.$modalBaseMaterial = $('#modal-base-material');
+			this.configAlert = {
+				'wrapper': this.$el,
+				'closeTime': 8000,
+				'speedOpen': 500,
+				'speedClose': 500
+			};
 
-            // Events Listener
-            this.listenTo( this.model, 'change', this.render );
-            this.listenTo( this.model, 'request', this.loadSpinner );
-            this.listenTo( this.model, 'sync', this.responseServer );
-        },
+			// Events Listener
+			this.listenTo( this.model, 'change', this.render );
+			this.listenTo( this.model, 'request', this.loadSpinner );
+			this.listenTo( this.model, 'sync', this.responseServer );
+		},
 
-        /*
-        * Render View Element
-        */
-        render: function() {
+		/*
+		* Render View Element
+		*/
+		render: function() {
 
-            var attributes = this.model.toJSON();
-            this.$el.html( this.template(attributes) );
+			var attributes = this.model.toJSON();
+			this.$el.html( this.template(attributes) );
 
-            // Initialize attributes
-            this.$wrapperDiscussion = this.$('#wrapper-program-discussion');
-            this.$wrapperFaq = this.$('#faq-programs');
-            this.$modalLogin = $('#modal-login');
+			// Initialize attributes
+			this.$wrapperDiscussion = this.$('#wrapper-program-discussion');
+			this.$wrapperFaq = this.$('#faq-programs');
+			this.$modalLogin = $('#modal-login');
 
-            this.$likeLink = this.$('.data-post-share.TPlikelink');
-            this.$countLikes = this.$('.data-count-likes');
+			this.$likeLink = this.$('.data-post-share.TPlikelink');
+			this.$countLikes = this.$('.data-count-likes');
 
-             // redefine id attribute model
-            if( this.model.changed.codigo_convocatoria !== undefined ) {
-                // Overwrite id attribute of the model
-                this.model.idAttribute = 'codigo_convocatoria';
-                this.model.set({'codigo_convocatoria': this.model.get('codigo_convocatoria')},{'silent':true});
-                 // reference to views
-                this.referenceViews();
-            }
+			 // redefine id attribute model
+			if( this.model.changed.codigo_convocatoria !== undefined ) {
+				// Overwrite id attribute of the model
+				this.model.idAttribute = 'codigo_convocatoria';
+				this.model.set({'codigo_convocatoria': this.model.get('codigo_convocatoria')},{'silent':true});
+				 // reference to views
+				this.referenceViews();
 
-            if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
-                $(document).foundation('tab', 'reflow');
-                $(document).foundation('dropdown', 'reflow');
-            }
+				$(window).scrollTop(0);
+			}
 
-            // Change modal title
-            this.$modalBase.find('.inner-title-modal').html( this.$('#link-join-call').attr('area-title') );
-            this.$modalBaseMaterial.find('.content-modal').addClass('scroll-user-likes');
+			if( _.has($.fn, 'foundation') ){
+				this.$el.foundation('abide');
+				$(document).foundation('tab', 'reflow');
+				$(document).foundation('dropdown', 'reflow');
+			}
 
-            if( typeof window.initComponent.configScrollbar == 'function' )
-                window.initComponent.configScrollbar();
+			// Change modal title
+			this.$modalBase.find('.inner-title-modal').html( this.$('#link-join-call').attr('area-title') );
+			this.$modalBaseMaterial.find('.content-modal').addClass('scroll-user-likes');
 
-            // set countdown
-            this.setCountdown();
+			if( typeof window.initComponent.configScrollbar == 'function' )
+				window.initComponent.configScrollbar();
 
-            return this;
-        },
+			// set countdown
+			this.setCountdown();
 
-        /**
-        * set closing countdown
-        */
-        setCountdown: function () {
-            // Set countdown closed program
+			return this;
+		},
 
-            // Countdown close program
-            var closingDate = window.moment([this.model.get('fecha_cierre_registro'), '23:59:59'].join(' '), "YYYY-MM-DD HH:mm:ss"),
-                currentDate = window.moment(),
-                diff = closingDate.diff( currentDate ),
-                duration = window.moment.duration( diff ),
-                interval = 1000;
+		/**
+		* set closing countdown
+		*/
+		setCountdown: function () {
+			// Set countdown closed program
 
-            if( !closingDate.isValid() || !this.model.get('opened') ){
-                this.$('.countdown-program-closing').html('');
-                duration = false;
-            }else {
-                this.$('.countdown-program-closing').html( this.templateCountdown({countdown:duration}) );
-            }
+			// Countdown close program
+			var closingDate = window.moment([this.model.get('fecha_cierre_registro'), '23:59:59'].join(' '), "YYYY-MM-DD HH:mm:ss"),
+				currentDate = window.moment(),
+				diff = closingDate.diff( currentDate ),
+				duration = window.moment.duration( diff ),
+				interval = 1000;
 
-            this.intervalCount = setInterval(function() {
+			if( !closingDate.isValid() || !this.model.get('opened') ){
 
-                if( !window.moment.isDuration(duration) || duration.asMilliseconds() <= 0 ){
-                    this.stopCountdown(this.intervalCount);
-                    return;
-                }
+				// overwrite time
+				_.extend(duration, {
+					days: function () { return 0; },
+					hours: function () { return 0; },
+					minutes: function () { return 0; },
+					seconds: function () { return 0; }
+				});
 
-                duration = window.moment.duration(duration - interval, 'milliseconds');
+			    this.$('.countdown-program-closing').addClass('closed')
+			    									.html( this.templateCountdown({countdown:duration}) );
+			    duration = false;
+			}else {
+				this.$('.countdown-program-closing').removeClass('closed')
+													.html( this.templateCountdown({countdown:duration}) );
+			}
 
-                this.$('.countdown-program-closing').html( this.templateCountdown({countdown:duration}) );
+			this.intervalCount = setInterval(function() {
 
-            }.bind(this), interval);
-        },
+				if( !window.moment.isDuration(duration) || duration.asMilliseconds() <= 0 ){
+					this.stopCountdown(this.intervalCount);
+					return;
+				}
 
-        /**
-        * stop closing countdown
-        */
-        stopCountdown: function (countdown) {
-            clearInterval(countdown);
-        },
+				duration = window.moment.duration(duration - interval, 'milliseconds');
 
-        /**
-        * Load spinner on the request
-        */
-        loadSpinner: function () {
-            window.Misc.setSpinner( this.$el );
-        },
+				this.$('.countdown-program-closing').html( this.templateCountdown({countdown:duration}) );
 
-        /**
-        * response of the server
-        */
-        responseServer: function ( model, resp, opts ) {
-            window.Misc.removeSpinner({
-                'wrap': this.$el,
-                'direct': true
-            });
-        },
+			}.bind(this), interval);
+		},
 
-        /**
-        * show user likes
-        */
-        onShowUserLikes: function (e) {
-            e.preventDefault();
+		/**
+		* stop closing countdown
+		*/
+		stopCountdown: function (countdown) {
+			clearInterval(countdown);
+		},
 
-            // to render view user likes
-            this.viewUserLikes = new window.app.UserLikesListView({
-                attributes: {
-                    'data-srcparams': this.model.get('srcparams')
-                }
-            });
+		/**
+		* Load spinner on the request
+		*/
+		loadSpinner: function () {
+			window.Misc.setSpinner( this.$el );
+		},
 
-            this.$modalBase.find('.inner-title-modal').html( 'Personas a las que les gusta esto' );
-            this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
-            this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
+		/**
+		* response of the server
+		*/
+		responseServer: function ( model, resp, opts ) {
+			window.Misc.removeSpinner({
+				'wrap': this.$el,
+				'direct': true
+			});
+		},
 
-            this.$modalBase.foundation('reveal','open');
-        },
+		/**
+		* show user likes
+		*/
+		onShowUserLikes: function (e) {
+			e.preventDefault();
 
-        /**
-        * show participants Program
-        */
-        onShowParticipantsProgram: function (e) {
+			// to render view user likes
+			this.viewUserLikes = new window.app.UserLikesListView({
+				attributes: {
+					'data-srcparams': this.model.get('srcparams')
+				}
+			});
 
-            e.preventDefault();
+			this.$modalBase.find('.inner-title-modal').html( 'Personas a las que les gusta esto' );
+			this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
+			this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
 
-            if ( this.participantsProgramUserListView instanceof Backbone.View ){
-                 this.participantsProgramUserListView.stopListening();
-                 this.participantsProgramUserListView.undelegateEvents();
+			this.$modalBase.foundation('reveal','open');
+		},
 
-            }
-            // to render view participants user
-            this.participantsProgramUserListView = new window.app.ParticipantsProgramUserListView({
-                parameters: {
-                    'program': this.model.get('url_convocatoria')
-                }
-            });
+		/**
+		* show participants Program
+		*/
+		onShowParticipantsProgram: function (e) {
 
-            this.$modalBaseMaterial.addClass('small');
-            this.$modalBaseMaterial.find('.inner-title-modal').html( 'Participantes en esta Convocatoria' );
-            this.$modalBaseMaterial.find('.content-modal').html( this.participantsProgramUserListView.render().el );
-            this.$modalBaseMaterial.find('.content-modal').append( this.participantsProgramUserListView.$wrapViewMore );
+			e.preventDefault();
 
-            this.$modalBaseMaterial.foundation('reveal','open');
-        },
+			if ( this.participantsProgramUserListView instanceof Backbone.View ){
+				 this.participantsProgramUserListView.stopListening();
+				 this.participantsProgramUserListView.undelegateEvents();
 
-        /**
-        * Event join to call
-        */
-        onToJoin: function (e) {
+			}
+			// to render view participants user
+			this.participantsProgramUserListView = new window.app.ParticipantsProgramUserListView({
+				parameters: {
+					'program': this.model.get('url_convocatoria')
+				}
+			});
 
-            e.preventDefault();
+			this.$modalBaseMaterial.addClass('small');
+			this.$modalBaseMaterial.find('.inner-title-modal').html( 'Participantes en esta Convocatoria' );
+			this.$modalBaseMaterial.find('.content-modal').html( this.participantsProgramUserListView.render().el );
+			this.$modalBaseMaterial.find('.content-modal').append( this.participantsProgramUserListView.$wrapViewMore );
 
-            if( window.Misc.checkSession(false) ) {
-                var applyToUser = new app.ApplyToUserView( {
-                    model:this.stageUserModel,
-                    parameters: {
-                        'codigo_convocatoria': this.model.get('codigo_convocatoria'),
-                        'orientacion': this.model.get('codigo_orientacion_convocatoria'),
-                        'userentitys':this.model.get('userentitys')
-                    }
+			this.$modalBaseMaterial.foundation('reveal','open');
+		},
 
-                } );
-                applyToUser.codigo_convocatoria = this.model.get('codigo_convocatoria');
-                applyToUser.codigo_orientacion_convocatoria = this.model.get('codigo_orientacion_convocatoria');
-                this.$modalBase.addClass('small');
-                this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
+		/**
+		* Event join to call
+		*/
+		onToJoin: function (e) {
 
-                this.$modalBase.find('.content-modal').html( applyToUser.render().el );
-                applyToUser.ready()
+			e.preventDefault();
 
-                this.$modalBase.foundation('reveal', 'open');
-            }else{
-                this.$modalLogin.foundation('reveal','open');
-            }
+			if( window.Misc.checkSession(false) ) {
+				var applyToUser = new app.ApplyToUserView( {
+					model:this.stageUserModel,
+					parameters: {
+						'codigo_convocatoria': this.model.get('codigo_convocatoria'),
+						'orientacion': this.model.get('codigo_orientacion_convocatoria'),
+						'userentitys':this.model.get('userentitys')
+					}
 
-        },
+				} );
+				applyToUser.codigo_convocatoria = this.model.get('codigo_convocatoria');
+				applyToUser.codigo_orientacion_convocatoria = this.model.get('codigo_orientacion_convocatoria');
+				this.$modalBase.addClass('small');
+				this.$modalBase.find('.inner-title-modal').html( '¡Participa en esta convocatoria!' );
 
-        /**
-        * reference to views
-        */
-        referenceViews: function () {
+				this.$modalBase.find('.content-modal').html( applyToUser.render().el );
+				applyToUser.ready()
 
-            // instance of discussion view
-            this.discussionListView = new app.DiscussionProgramListView({
-                el: this.$wrapperDiscussion,
-                collection: this.discussionProgramList,
-                parameters: {
-                    'program': this.model.get('url_convocatoria')
-                }
-            });
+				this.$modalBase.foundation('reveal', 'open');
+			}else{
+				this.$modalLogin.foundation('reveal','open');
+			}
 
-            // intance of faqProgram view
-            this.faqProgramListView = new app.FaqProgramListView({
-                el: this.$wrapperFaq,
-                collection: this.faqProgramList,
-                parameters: {
-                    'program': this.model.get('url_convocatoria')
-                }
-            });
+		},
 
-            if( this.model.get('tipo_convocatoria') === window._tp.typeProgram.internal) {
-                // likes
-                this.likeLinkView = new window.app.LikeView({
-                    el: this.$likeLink,
-                    collection: this.likeList,
-                    attributes: {
-                        'data-srcparams': this.model.get('srcparams')
-                    }
-                });
+		/**
+		* reference to views
+		*/
+		referenceViews: function () {
 
-                this.likeLinkView.$countLikes = this.$countLikes;
-            }
-        }
+			// instance of discussion view
+			this.discussionListView = new app.DiscussionProgramListView({
+				el: this.$wrapperDiscussion,
+				collection: this.discussionProgramList,
+				parameters: {
+					'program': this.model.get('url_convocatoria')
+				}
+			});
+
+			// intance of faqProgram view
+			this.faqProgramListView = new app.FaqProgramListView({
+				el: this.$wrapperFaq,
+				collection: this.faqProgramList,
+				parameters: {
+					'program': this.model.get('url_convocatoria')
+				}
+			});
+
+			if( this.model.get('tipo_convocatoria') === window._tp.typeProgram.internal) {
+				// likes
+				this.likeLinkView = new window.app.LikeView({
+					el: this.$likeLink,
+					collection: this.likeList,
+					attributes: {
+						'data-srcparams': this.model.get('srcparams')
+					}
+				});
+
+				this.likeLinkView.$countLikes = this.$countLikes;
+			}
+		}
    });
 
 })(jQuery, this, this.document);

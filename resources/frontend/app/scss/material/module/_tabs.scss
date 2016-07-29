@@ -27,6 +27,7 @@ $tabs-menu-height: rem-calc(50) !default;
       	font: {
       		weight: $font-weight-bold;
       	}
+    		border-bottom: 4px solid transparent;
 
         &:hover{
           text-decoration: none;
@@ -64,10 +65,12 @@ $tabs-menu-height: rem-calc(50) !default;
 			font: {
 				weight: $font-weight-bold;
 			}
+			border-width: 2px;
 		}
 	}
 }
 
+// tabs side menu
 .tabs-sidemenu {
 	@extend .tabs !optional;
 	display: table;
