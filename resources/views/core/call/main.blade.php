@@ -88,7 +88,7 @@
 										<ul class="inline-list-grid align-center state-program-info">
 											<% if( opened ) { %>
 												<li class="has-image">
-													<i class="mdi mdi-bullhorn vcenter mdi-21 success-text"></i>
+													<i class="mdi mdi-bullhorn vcenter mdi-24 success-text"></i>
 												</li>
 												<li class="no-warp">
 													<label class="label single dark-text text-ms bold-text">Convocatoria <span class="success-text">abierta</span></label>
@@ -163,7 +163,7 @@
 												<div class="mobile-12 tablet-3 columns">
 													<ul class="right text-right program-icons-shared social-box-icons">
 														<li>
-															<ul id="drop-shared-social-article" class="friendship-dropdown no-arrow items-wrap radius" data-dropdown-content aria-hidden="true">
+															<ul id="drop-shared-social-program" class="drop-shared-social-program friendship-dropdown no-arrow items-wrap radius" data-dropdown-content aria-hidden="true">
 																<li class="text-center">
 																	<label class="label single gray-base-text">Compartir en redes:</label>
 																	<ul class="inline-list-grid align-top">
@@ -185,7 +185,7 @@
 																	</ul>
 																</li>
 															</ul>
-															<a title="Compartir" data-dropdown="drop-shared-social-article" aria-controls="drop-shared-social-article" data-options="align:bottom;is_hover:false;hover_timeout:500">
+															<a title="Compartir" data-dropdown="drop-shared-social-program" aria-controls="drop-shared-social-program" data-options="align:bottom;is_hover:false;hover_timeout:500">
 																<i class="mdi mdi-share-variant mdi-21"></i>
 															</a>
 														</li>
@@ -392,8 +392,11 @@
 
 							<% if(documentos.length) { %>
 								<div class="content" id="content-documents-call">
-									<div class="call-content-inner">
-										<h3 class="title-course-main bold-header h-hollow-bottom">Documentos de la convocatoria</h3>
+									<div class="panel-content radius with-title">
+										<h6 class="title-panel" class="title-course-main bold-header h-hollow-bottom">
+											<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-file-multiple"></i></span>
+											Documentos de la convocatoria
+										</h6>
 										<ul class="list-content-tabs">
 											<% _.each(documentos, function(documento) { %>
 												<li>

@@ -424,5 +424,15 @@
 				}
 			}
 		}
+
+		// drop shared social
+		.drop-shared-social-program {
+			> li {
+				padding: {
+					left: rem-calc(20);
+					right: rem-calc(20);
+				}
+			}
+		}
 	}
 }

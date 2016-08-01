@@ -208,7 +208,7 @@
 															</ul>
 														</li>
 													</ul>
-													<a title="Compartir" data-dropdown="drop-shared-social-article" aria-controls="drop-shared-social-article" data-options="align:bottom;is_hover:true;hover_timeout:500">
+													<a title="Compartir" data-dropdown="drop-shared-social-article" aria-controls="drop-shared-social-article" data-options="align:bottom;is_hover:false;hover_timeout:500">
 														<i class="mdi mdi-share-variant mdi-21"></i>
 													</a>
 												</li>

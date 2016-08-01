@@ -39,6 +39,38 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
   	@include radius($global-rounded);
   }
 
+	// invert arrow vertical
+  &.arrow-inverted-left {
+
+		&:not(.drop-#{$opposite-direction}):not(.drop-#{$default-float}) {
+
+	  	&:before {
+		  	left: auto !important;
+		  	right: $f-dropdown-triangle-side-offset !important;
+	  	}
+	  	&:after {
+	  		left: auto !important;
+	  		right: $f-dropdown-triangle-side-offset - 1 !important;
+	  	}
+		}
+  }
+
+	// invert arrow horizontal
+  &.arrow-inverted-top {
+
+  	&.drop-#{$opposite-direction}, &.drop-#{$default-float} {
+
+	  	&:before {
+		  	top: auto;
+		  	bottom: $f-dropdown-triangle-side-offset !important;
+	  	}
+	  	&:after {
+	  		top: auto;
+		  	bottom: $f-dropdown-triangle-side-offset - 1 !important;
+	  	}
+  	}
+  }
+
   // Sizes
   &.tiny    { max-width: 200px; }
   &.small   { max-width: 300px; }
@@ -401,6 +433,38 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
 
   &.round {
   	@include radius($global-rounded);
+  }
+
+	// invert arrow vertical
+  &.arrow-inverted-left {
+
+  	&:not(.drop-#{$opposite-direction}):not(.drop-#{$default-float}) {
+
+	  	&:before {
+		  	left: auto !important;
+		  	right: $f-dropdown-triangle-side-offset !important;
+	  	}
+	  	&:after {
+	  		left: auto !important;
+	  		right: $f-dropdown-triangle-side-offset - 1 !important;
+	  	}
+		}
+  }
+
+	// invert arrow horizontal
+  &.arrow-inverted-top {
+
+  	&.drop-#{$opposite-direction}, &.drop-#{$default-float} {
+
+	  	&:before {
+		  	top: auto;
+		  	bottom: $f-dropdown-triangle-side-offset !important;
+	  	}
+	  	&:after {
+	  		top: auto;
+		  	bottom: $f-dropdown-triangle-side-offset - 1 !important;
+	  	}
+  	}
   }
 
 	> li {
