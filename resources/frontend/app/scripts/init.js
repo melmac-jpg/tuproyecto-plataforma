@@ -1563,6 +1563,18 @@ var app = app || {};
 					}
 				}
 
+				// invert arrow
+				if( offsetLeft < $(targetEl).offset().left ) {
+					$dropdown.addClass('arrow-inverted-left');
+				}else {
+					$dropdown.removeClass('arrow-inverted-left');
+				}
+				if( offsetTop < $(targetEl).offset().top ) {
+					$dropdown.addClass('arrow-inverted-top');
+				}else {
+					$dropdown.removeClass('arrow-inverted-top');
+				}
+
 				// set new position of the dropdown
 				$dropdown.position({
 					of: targetEl || $dropdown.offsetParent(),
