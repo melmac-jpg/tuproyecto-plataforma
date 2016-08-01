@@ -154,12 +154,11 @@
 </script>
 <script type="text/template" id="terms-policy-login-check-tpl">
 	<div id="terms-content" class="terms-content text-center">
-		<label for="aceptacion_terminos_login" class="label-terms dark-text">
-			{!! Form::checkbox('aceptacion_terminos', 'yes', false, ['required' => 'required', 'id' => 'aceptacion_terminos_login']) !!}
+		<label for="aceptacion_terminos_login" class="label-terms dark-text" data-error="Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{ ucwords( App\RegistroSesion::getInstitutionName() ) }}.">
+			{!! Form::checkbox('aceptacion_terminos', 'yes', false, ['required' => 'required', 'id' => 'aceptacion_terminos_login', 'class' => 'validate']) !!}
 			Acepto los {!! link_to_route('terminos', 'Términos de Uso', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} y
 			{!! link_to_route('privacidad', 'Políticas de Privacidad', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} de
 			<span class="bold-text dark-text">{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}.</span>
-			<small class="error">Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{ ucwords( App\RegistroSesion::getInstitutionName() ) }}.</small>
 		</label>
 	</div>
 </script>
