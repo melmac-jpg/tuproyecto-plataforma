@@ -80,7 +80,7 @@
 	@at-root .footer-modal {
 		width: 100%;
 		height: auto;
-		padding: rem-calc(0 30 30);
+		padding: rem-calc(30 30 30);
 
 		ul.share-modal-btns {
 			> li{
@@ -238,7 +238,7 @@
 			height: auto;
 			padding-bottom: 0;
 		}
-		
+
 		.footer-modal {
 			position: absolute;
 			bottom: 0px;

@@ -78,8 +78,11 @@
 
 		.icon-title {
 			margin-right: rem-calc(10);
-			background-color: $iron;
 			color: $white;
+
+			&:not(i){
+				background-color: $iron;
+			}
 		}
 	}
 }
