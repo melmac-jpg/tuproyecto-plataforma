@@ -345,8 +345,8 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	public static function store($data)
 	{
 		DB::beginTransaction();
-		try {
-
+		try
+		{
 			$user = new Usuario;
 			// Basic data validate
 			if (!$user->isValid($data)) {
@@ -374,8 +374,8 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			// User institution
 			$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 
-			if(isset($data['typeuser']) && $data['typeuser'] == Usuario::typeUser('entity')){
-
+			if(isset($data['typeuser']) && $data['typeuser'] == Usuario::typeUser('entity'))
+			{
 				$entity = new Entidad;
 				// Basic data validate
 				if (!$entity->isValidRegister($data)) {
@@ -396,7 +396,6 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				$dataEntity->save();
 
 			}else{
-
 				$person = new Persona;
 				// Basic data validate
 				if (!$person->isValid($data)) {
