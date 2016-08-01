@@ -107,8 +107,8 @@ class Convocatoria extends Model {
 		$query = Convocatoria::query();
 		$query->select('convocatoria.*', DB::raw('(CASE WHEN convocatoria.codigo_institucion != convocatoria_institucion.codigo_institucion THEN '.Convocatoria::getCallType('external').' ELSE convocatoria.tipo_convocatoria END) as tipo_convocatoria'));
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
-		
-		
+
+
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
 		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
@@ -263,8 +263,7 @@ class Convocatoria extends Model {
 
 	public function metatitle()
 	{
-		$meta_title = "%s / %s";
-		return sprintf($meta_title, Lang::choice('call.call',1), $this->attributes['nombre_convocatoria']);
+		return sprintf('%s / %s', Lang::choice('call.call',1), $this->attributes['nombre_convocatoria']);
 	}
 
 	public function fase_registro()
