@@ -25,7 +25,7 @@ app || (app = {});
 			'proyecto(/)(?*queryString)': 'getProjectMain',
 			'convocatoria(/)(?*queryString)': 'getCallMain',
 			'convocatoria/:convocatoria': 'getCall',
-			'convocatoria/aplicar/:nickname/:program/:stage/:project': 'getMiddlewarePrograms',
+			'convocatoria/:convocatoria/aplicar/:step(?*queryString)': 'applyToProgram',
 			'usuario(/)(?*queryString)': 'getUserMain',
 			'usuario/:nickname(/:tab)(?*queryString)': 'getUser',
 			'aprende/:type/:category/:course/contenido/:theme/:clase': 'getCourseClass',
@@ -605,31 +605,6 @@ app || (app = {});
 		},
 
 		/**
-		* show view Middleware Programs
-		* @param String encrypted call
-		* @param String encrypted stage
-		* @param String encrypted entity
-		*/
-		getMiddlewarePrograms: function (nickname, program, stage, entity) {
-
-			entity || (entity = null);
-
-			var parameters = {
-				nickname: nickname,
-				entity: entity
-			};
-
-			// remove events if the view exist
-			if ( this.applyProgramsView instanceof Backbone.View ){
-				this.applyProgramsView.stopListening();
-				this.applyProgramsView.undelegateEvents();
-			}
-
-			this.applyProgramsView = new app.ApplyProgramsView({parameters: parameters});
-			this.applyProgramsView.render();
-		},
-
-		/**
 		* show user profile view
 		* @param String nickname
 		*/
@@ -1201,6 +1176,30 @@ app || (app = {});
 			var parameters = { 'purchase': payment };
 			this.marketplacePaymentView = new app.MarketplacePaymentView( {parameters:parameters} );
 			this.marketplacePaymentView.render();
+		},
+
+		/**
+		* apply to program
+		*/
+		applyToProgram: function (convocatoria, step, queryString) {
+			console.log( 'convocatoria aplica' );
+
+			var queries = this.parseQueryString(queryString);
+
+			var parameters = {
+				convocatoria: convocatoria,
+				step: step,
+				dataFilter: queries
+			};
+
+			if( this.applyProgramView instanceof Backbone.View ) {
+				this.applyProgramView.stopListening();
+				this.applyProgramView.undelegateEvents();
+			}
+
+			// instance and render apply program view
+			this.applyProgramView = new app.ApplyProgramView( {parameters: parameters} );
+			this.applyProgramView.render();
 		}
 
 	}) );

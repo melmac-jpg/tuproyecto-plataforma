@@ -145,8 +145,4 @@
 		{!! Form::close() !!}
 		<a class="close content-close close-reveal-modal">&#215;</a>
 	</div>
-
-	{{-- Templates edit forms --}}
-	@include('core.user.form.templates')
-	@include('core.project.form.templates')
 @stop

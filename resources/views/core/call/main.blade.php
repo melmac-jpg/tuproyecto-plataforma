@@ -38,6 +38,7 @@
 			</ul>
 		{!! Form::close() !!}
 	</script>
+	{{-- countdown template --}}
 	<script type="text/template" id="countdown-program-detail-tpl">
 		<ul class="format-countdown inline-list-items">
 			<li>
@@ -61,6 +62,7 @@
 			</li>
 		</ul>
 	</script>
+	{{-- program detail --}}
 	<script type="text/template" id="call-detail-tpl">
 
 		<div id="content-program-detail">
@@ -625,8 +627,7 @@
 		</script>
 
 		{{-- form apply to user --}}
-		{{--*/ /*--}}
-			<script type="text/template" id="call-apply-user-tpl">
+		<script type="text/template" id="call-apply-user-tpl">
 
 			<div class="program-participation">
 				<div class="row">
@@ -704,6 +705,7 @@
 
 			</div>
 		</script>
+		{{-- Templates apply program --}}
+		@include('core.call.apply.templates')
 	@endif
-
 @stop
