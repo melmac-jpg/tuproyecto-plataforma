@@ -215,45 +215,46 @@ class Convocatoria extends Model {
 			$object->registered = false;
 			$object->registered_entity = false;
 			$object->complete_survey = false;
-			if(Auth::check()) {
-				$object->type_user = Auth::user()->tipo_usuario;
 
-				switch ($object->codigo_orientacion_convocatoria) {
+			// if(Auth::check()) {
+			// 	$object->type_user = Auth::user()->tipo_usuario;
 
-					// Case 1 (Entity)
-					case OrientacionConvocatoria::getOrientation('entity'):
+			// 	switch ($object->codigo_orientacion_convocatoria) {
 
-						$fase = RegistroFaseUsuario::verifyRegisterUser($call, Usuario::typeUser('entity'));
+			// 		// Case 1 (Entity)
+			// 		case OrientacionConvocatoria::getOrientation('entity'):
 
-						if($fase instanceof RegistroFaseUsuario){
-							$object->registered = true;
-							if($fase->state_survey == Estado::getState('complete')){
-								$object->complete_survey = true;
-							}
-							$object->registered_entity = true;
-							$object->url_encuesta = $fase->url_encuesta;
-						}
+			// 			$fase = RegistroFaseUsuario::verifyRegisterUser($call, Usuario::typeUser('entity'));
 
-						$entitysUser = Entidad::getUserEntitys($call->codigo_convocatoria);
-						if(is_array($entitysUser) && count($entitysUser)){
-							$object->userentitys = $entitysUser;
-						}
+			// 			if($fase instanceof RegistroFaseUsuario){
+			// 				$object->registered = true;
+			// 				if($fase->state_survey == Estado::getState('complete')){
+			// 					$object->complete_survey = true;
+			// 				}
+			// 				$object->registered_entity = true;
+			// 				$object->url_encuesta = $fase->url_encuesta;
+			// 			}
 
-					break;
+			// 			$entitysUser = Entidad::getUserEntitys($call->codigo_convocatoria);
+			// 			if(is_array($entitysUser) && count($entitysUser)){
+			// 				$object->userentitys = $entitysUser;
+			// 			}
 
-					// Case 2 (User)
-					case OrientacionConvocatoria::getOrientation('user'):
-						$fase = RegistroFaseUsuario::verifyRegisterUser($call, Usuario::typeUser('person'));
-						if($fase instanceof RegistroFaseUsuario){
-							$object->registered = true;
-							if($fase->state_survey == Estado::getState('complete')){
-								$object->complete_survey = true;
-							}
-							$object->url_encuesta = $fase->url_encuesta;
-						}
-					break;
-				}
-			}
+			// 		break;
+
+			// 		// Case 2 (User)
+			// 		case OrientacionConvocatoria::getOrientation('user'):
+			// 			$fase = RegistroFaseUsuario::verifyRegisterUser($call, Usuario::typeUser('person'));
+			// 			if($fase instanceof RegistroFaseUsuario){
+			// 				$object->registered = true;
+			// 				if($fase->state_survey == Estado::getState('complete')){
+			// 					$object->complete_survey = true;
+			// 				}
+			// 				$object->url_encuesta = $fase->url_encuesta;
+			// 			}
+			// 		break;
+			// 	}
+			// }
 
 			// Secure srcparams
 			$object->srcparams = TuProyecto::encryptSrcParams([$call->codigo_convocatoria, Recurso::getResource('convocatoria.gestion')]);

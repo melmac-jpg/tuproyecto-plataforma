@@ -108,7 +108,9 @@
 										<div class="program-info-detail">
 											<div class="row col-equal-height valign-bottom">
 												<div class="mobile-6 tablet-5 columns">
-													<div class="row collapse">
+													<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-shadow btn-clean-margin">{{ transtp('programs.apply') }}</a>
+
+													<!-- <div class="row collapse">
 														{{-- Other messages --}}
 														<% if( registered  || registered_entity) { %>
 															<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !opened || type_user === window._tp.typeUser.entity)) ? 'tablet-12' : 'tablet-6' %> columns">
@@ -152,7 +154,7 @@
 																</div>
 															</div>
 														<% } %>
-													</div>
+													</div> -->
 												</div>
 												<div class="mobile-6 tablet-4 columns">
 													<div class="btn-participants-program no-bullet">
