@@ -39,16 +39,33 @@
 						}
 						padding: rem-calc(20 20 0);
 
-						.event-date-year-month {
-							font: {
-								size: rem-calc(16);
-								weight: 200;
+						.event-date-month-year {
+							padding-bottom: rem-calc(20);
+							position: relative;
+							line-height: 1;
+
+							.event-date-month,
+							.event-date-year {
+								display: inline-block;
+								font: {
+									size: rem-calc(16);
+									weight: 200;
+								}
+								color: $base;
 							}
-							color: $base;
+
+							&:after {
+								content: "";
+						    display: inline-block;
+						    height: 1px;
+						    width: 45px;
+						    position: absolute;
+						    left: 0;
+						    bottom: 0;
+							}
 						}
 
 						.event-date-day {
-							display: inline-block;
 							font: {
 								size: rem-calc(32);
 								weight: 200;
@@ -58,26 +75,14 @@
 							b {
 								color: $charcoal;
 							}
-							padding-bottom: rem-calc(10);
-							position: relative;
-
-							&:after {
-								content: "";
-						    display: inline-block;
-						    height: 1px;
-						    width: 72px;
-						    position: absolute;
-						    left: 0;
-						    bottom: 0;
-							}
 						}
 
 				 	}
 
 				 	.event-place {
-				 		height: rem-calc(88);
+				 		height: rem-calc(103);
 				 		overflow: hidden;
-						padding: rem-calc(10 20 20);
+						padding: rem-calc(20 20 20);
 
 				 		.place {
 							color: $monsoon;
@@ -86,6 +91,7 @@
 								weight: 100;
 							}
 							line-height: 1.5;
+							margin-bottom: 0;
 						}
 				 	}
 				}

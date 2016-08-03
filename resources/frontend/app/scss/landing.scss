@@ -179,6 +179,7 @@
   @import "landing/layout/sections/programs-land";
   @import "landing/layout/sections/partners-land";
   @import "landing/layout/sections/projects-land";
+  @import "landing/layout/sections/team-land";
 
   @import "landing/layout/header";
   @import "landing/layout/banner-top";
@@ -243,6 +244,12 @@
   @import "landing/layout/sections/mapacine/mapacine-courses";
   @import "landing/layout/sections/mapacine/mapacine-team";
 
+  // leanstrategy
+  @import "landing/layout/sections/leanstrategy/leanstrategy-intro-section";
+
+  // unisabana
+  @import "landing/layout/sections/unisabana/unisabana-intro-section";
+
 // states
 // -----------------------------
 	@import "material/state/animated";
@@ -278,6 +285,12 @@
 	// coomeva
 	@import "landing/themes/coomeva/coomeva-main";
 
- // mapacine
+ 	// mapacine
 	@import "landing/themes/mapacine/mapacine-main";
+
+	// leanstrategy
+	@import "landing/themes/leanstrategy/leanstrategy-main";
+
+	// unisabana
+	@import "landing/themes/unisabana/unisabana-main";
 
