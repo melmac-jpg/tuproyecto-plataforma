@@ -36,9 +36,29 @@
 						{{-- Render  --}}
 					</section>
 				</div>
-			</div>
+			</div
 		</div>
 
+	</div>
+
+	<div id="modal-base-terms-program" class="reveal-modal-main xmedium clearfix is-fixed content-scroll" data-reveal>
+		{{-- Title modal --}}
+		<div class="title-modal-top">
+			<h3 class="inner-title-modal text-center">Terminos convocatoria</h3>
+		</div>
+		{{-- Content modal --}}
+		<div class="content-modal scroll-general-v">
+			<div class="text-md gray-dark-text"><%= terminos_convocatoria %></div>
+		</div>
+		{{-- Footer modal --}}
+		<div class="footer-modal">
+			<div class="row">
+	            <div class="tablet-3 tablet-offset-9 columns">
+	                <a href="#" class="close-reveal-modal button sky-blue medium btn-shadow expand radius">Continuar</a>
+	            </div>
+	        </div>
+		</div>
+		<a class="close content-close close-reveal-modal">&#215;</a>
 	</div>
 </script>
 
@@ -67,13 +87,13 @@
 			<p>Praesent varius, sapien vitae bibendum faucibus, nisi velit facilisis justo, vitae molestie mauris purus ultricies nisi. Morbi sagittis, nibh quis vestibulum ornare, arcu neque tincidunt sem, id fringilla risus justo eget metus.></p>
 		</div>
 
-		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-survey-base')) !!}
+		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-terms-apply-program')) !!}
 			<div class="row">
 				<div class="small-12 columns">
 					<div id="terms-content" class="terms-content text-left">
-						<input type="checkbox" name="terminos_convocatoria" id="terminos_convocatoria" value="yes" required class="validate" >
-						<label for="terminos_convocatoria" class="label-terms dark-text" data-error="Debes aceptar los Términos para continuar">
-							Acepto los {!! link_to_route('terminos', 'Términos de Uso', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} de esta convocatoria
+						<input type="checkbox" name="terminos-convocatoria" id="terminos-convocatoria" value="yes" required class="validate" >
+						<label for="terminos-convocatoria" class="label-terms dark-text" data-error="Debes aceptar los Términos para continuar">
+							Acepto los <a href="" title="Términos" class="sky-blue-text bold-text" data-reveal-id="modal-base-terms-program">Términos de Uso</a> de esta convocatoria
 						</label>
 					</div>
 				</div>
@@ -83,7 +103,7 @@
 				<div class="small-12 columns save-section text-right">
 					<ul class="inline-list-items">
 						<li>
-							<button type="button" class="button xmedium white btn-shadow radius">Cancelar</button>
+							<a href="<%- Route.route('convocatoria.convocatoria', {'convocatoria': url_convocatoria}) %>" class="button xmedium white btn-shadow radius">Cancelar</a>
 						</li>
 						<li>
 							<button class="page-next-apply-program button xmedium sky-blue btn-shadow radius" type="submit" >Continuar</button>

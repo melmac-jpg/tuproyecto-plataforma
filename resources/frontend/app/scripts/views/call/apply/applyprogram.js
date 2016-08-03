@@ -13,7 +13,7 @@ app || (app = {});
 		el: '#calls-content',
 		template: _.template( ($('#wrapper-apply-program-tpl').html() || '') ),
 		events: {
-
+			'submit #form-terms-apply-program': 'onTermAgree'
 		},
 		parameters: {
 			url_convocatoria: '',
@@ -48,9 +48,15 @@ app || (app = {});
 				return _this;
 			});
 
+			// Events Listener
+			this.listenTo( this.programModel, 'change', this.render );
+			this.listenTo( this.programModel, 'request', this.loadSpinner );
+			this.listenTo( this.model, 'sync', this.responseServer );
+
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
+			this.on( 'getdata', this.getFirstData );
 		},
 
 		/*
@@ -58,7 +64,7 @@ app || (app = {});
 		*/
 		render: function () {
 
-			var attributes = {};
+			var attributes = this.programModel.toJSON();
 			attributes['url_convocatoria'] = this.parameters.url_convocatoria;
 			attributes['step'] = this.parameters.step;
 
@@ -75,7 +81,6 @@ app || (app = {});
 		*/
 		beforeRender: function () {
 
-			this.programModel.fetch();
 		},
 
 		/**
@@ -90,6 +95,25 @@ app || (app = {});
 
 			this.ready();
 		},
+
+		/**
+        * get reset data
+        * @param dataFilter Object
+        * @param replace Boolean
+        */
+        getFirstData: function  (dataFilter, replace) {
+
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
+
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+
+            this.programModel.fetch( {data:_.clone(this.parameters.dataFilter)} );
+        },
 
 		/**
 		* fires libraries js
@@ -141,6 +165,24 @@ app || (app = {});
 			});
 		},
 
+
+		/**
+		* Load spinner on the request
+		*/
+		loadSpinner: function () {
+			window.Misc.setSpinner( this.$el );
+		},
+
+		/**
+		* response of the server
+		*/
+		responseServer: function ( model, resp, opts ) {
+			window.Misc.removeSpinner({
+				'wrap': this.$el,
+				'direct': true
+			});
+		},
+
 		/**
 		* render step apply program
 		* @param String step
@@ -180,14 +222,23 @@ app || (app = {});
         getTerms: function () {
             this.applyTermsView.render();
             // this.mentoringQuestions.trigger('getData');
+
+            this.parameters.step = 'terminos';
         },
 
         /**
         * get results of mentoring questions
         */
-        getEntity: function () {
+        getEntity: function (triggerRoute) {
+
+        	triggerRoute || (triggerRoute = false);
+
             this.applyEntityView.render();
             // this.mentoringQuestions.trigger('getData');
+
+            app.AppRouter.navigate( Route.route('convocatoria.aplicar', {convocatoria: this.programModel.get('url_convocatoria'), step: 'entidad'}), {trigger: triggerRoute} );
+
+            this.parameters.step = 'entidad';
         },
 
         /**
@@ -196,6 +247,18 @@ app || (app = {});
         getForm: function () {
             this.applyFormView.render();
             // this.mentoringQuestions.trigger('getData');
+
+            this.parameters.step = 'formulario';
+        },
+
+        /**
+		* on agree terms
+        */
+        onTermAgree: function (e) {
+        	e.preventDefault();
+
+        	// go to next step (basic data)
+        	this.getEntity(true);
         }
 	});
 

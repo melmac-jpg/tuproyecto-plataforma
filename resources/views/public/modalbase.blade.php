@@ -1,8 +1,21 @@
-
 <div id="modal-base-tp" class="reveal-modal-main tiny clearfix" data-reveal>
 	{{-- Title modal --}}
 	<div class="title-modal-top">
 		<h4 class="inner-title-modal text-center">Personas a quienes les gusta esto</h4>
+	</div>
+	{{-- Content modal --}}
+	<div class="content-modal">
+		{{-- Render Template js --}}
+	</div>
+	{{-- Footer modal --}}
+	<div class="footer-modal hidesoft"></div>
+	<a class="close content-close close-reveal-modal">&#215;</a>
+</div>
+
+<div id="modal-base-material" class="reveal-modal-main tiny clearfix" data-reveal>
+	{{-- Title modal --}}
+	<div class="title-modal-top">
+		<h4 class="inner-title-modal text-center">Personas a las que les gusta esto</h4>
 	</div>
 	{{-- Content modal --}}
 	<div class="content-modal">
@@ -107,20 +120,6 @@
 			</div>
 		{!! Form::close() !!}
 	</div>
-	<a class="close content-close close-reveal-modal">&#215;</a>
-</div>
-
-<div id="modal-base-material" class="reveal-modal-main tiny clearfix" data-reveal>
-	{{-- Title modal --}}
-	<div class="title-modal-top">
-		<h4 class="inner-title-modal text-center">Personas a las que les gusta esto</h4>
-	</div>
-	{{-- Content modal --}}
-	<div class="content-modal">
-		{{-- Render Template js --}}
-	</div>
-	{{-- Footer modal --}}
-	<div class="footer-modal hidesoft"></div>
 	<a class="close content-close close-reveal-modal">&#215;</a>
 </div>
 
