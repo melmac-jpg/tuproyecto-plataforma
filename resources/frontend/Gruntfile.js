@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -351,6 +351,10 @@ module.exports = function(grunt) {
 							'./app/scripts/views/call/faqprogramitem.js',
 							'./app/scripts/views/call/participantsprogramuserlist.js',
 							'./app/scripts/views/call/participantsprogramusertitem.js',
+							'./app/scripts/views/call/apply/applyprogram.js',
+							'./app/scripts/views/call/apply/applytermsprogram.js',
+							'./app/scripts/views/call/apply/applyentityprogram.js',
+							'./app/scripts/views/call/apply/applyformprogram.js',
 							'./app/scripts/views/user/profile.js',
 							'./app/scripts/views/user/userprojectlist.js',
 							'./app/scripts/views/user/userteamitem.js',
@@ -476,9 +480,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/middleware/confirmprofileentity.js',
 							'./app/scripts/views/middleware/editprofileinterests.js',
 							'./app/scripts/views/middleware/profileinterestsitem.js',
-							'./app/scripts/views/middleware/programs/applyprograms.js',
-							'./app/scripts/views/middleware/programs/requirementuserprofile.js',
-							'./app/scripts/views/middleware/programs/requirementproject.js',
 							'./app/scripts/views/filterdata.js',
 							'./app/scripts/views/group/groupbuttonaction.js',
 							'./app/scripts/views/group/groupitem.js',
@@ -536,21 +537,21 @@ module.exports = function(grunt) {
 					'../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
-			},
-			landing: {
-				options: {
-					loadPath: [
-						'./app/libs/foundation/scss',
-						'./app/libs/Materialize/sass',
-						'./app/libs/fontawesome/scss',
-						'./app/libs/slick.js/slick',
-						'./app/libs/'
-					],
-				},
-				files: {
-					'../../public/css/landing.css': './app/scss/landing.scss'
-				}
 			}
+			// landing: {
+			// 	options: {
+			// 		loadPath: [
+			// 			'./app/libs/foundation/scss',
+			// 			'./app/libs/Materialize/sass',
+			// 			'./app/libs/fontawesome/scss',
+			// 			'./app/libs/slick.js/slick',
+			// 			'./app/libs/'
+			// 		],
+			// 	},
+			// 	files: {
+			// 		'../../public/css/landing.css': './app/scss/landing.scss'
+			// 	}
+			// }
 		},
 
 		//Minify css files

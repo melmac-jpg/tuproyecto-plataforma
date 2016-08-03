@@ -1059,8 +1059,10 @@ var app = app || {};
 					window.Misc.redirect($linkActive.attr('href'));
 
 				}else {
-					$('#'+refTab).addClass('active')
-								 .siblings('.content').removeClass('active');
+					if( refTab != '' ) {
+						$('#'+refTab).addClass('active')
+									 .siblings('.content').removeClass('active');
+					}
 				}
 
 			});
@@ -1151,7 +1153,6 @@ var app = app || {};
 
 			}).then( Globalize.load ).then(function() {
 
-				// Your code goes here.
 
 	        	Globalize.locale( locale );
 	        	window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 10 });
@@ -1562,6 +1563,18 @@ var app = app || {};
 						$dropdown.removeClass('drop-left drop-right drop-top')
 								 .addClass('drop-right');
 					}
+				}
+
+				// invert arrow
+				if( offsetLeft < $(targetEl).offset().left ) {
+					$dropdown.addClass('arrow-inverted-left');
+				}else {
+					$dropdown.removeClass('arrow-inverted-left');
+				}
+				if( offsetTop < $(targetEl).offset().top ) {
+					$dropdown.addClass('arrow-inverted-top');
+				}else {
+					$dropdown.removeClass('arrow-inverted-top');
 				}
 
 				// set new position of the dropdown

@@ -999,7 +999,7 @@ $panel-bg: $white;
 // $panel-padding: rem-calc(20);
 
 // We use these to set default font colors
-$panel-font-color: $body-font-color;
+$panel-font-color: inherit;// $body-font-color;
 // $panel-font-color-alt: $white;
 
 // $panel-header-adjust: true;

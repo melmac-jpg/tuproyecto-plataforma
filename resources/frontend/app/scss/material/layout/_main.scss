@@ -164,6 +164,7 @@
 
 		#calls-content {
 			@extend %programs-detail !optional;
+			@extend %programs-apply-main !optional;
 		}
 	}
 

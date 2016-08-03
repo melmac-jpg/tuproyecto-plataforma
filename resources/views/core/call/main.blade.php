@@ -38,161 +38,175 @@
 			</ul>
 		{!! Form::close() !!}
 	</script>
+	{{-- countdown template --}}
 	<script type="text/template" id="countdown-program-detail-tpl">
 		<ul class="format-countdown inline-list-items">
 			<li>
-				<span class="heavy-text digit-date"><%- countdown.format('DD') %></span>
-				<span class="text-sm light-text">días</span>
+				<span class="bold-text digit-date"><%- window.moment.duration(countdown.days(), 'days').format('DD') %></span>
+				<span class="text-lg light-text gray-light-text">d</span>
 			</li>
-			<li><span class="heavy-text light-text">:</span></li>
+			<li class="vdivider"></li>
 			<li>
-				<span class="heavy-text digit-date"><%- window.moment.duration(countdown.hours(), 'hours').format('hh') %></span>
-				<span class="text-sm light-text">hor</span>
+				<span class="bold-text digit-date"><%- window.moment.duration(countdown.hours(), 'hours').format('hh') %></span>
+				<span class="text-lg light-text gray-light-text">h</span>
 			</li>
-			<li><span class="heavy-text light-text">:</span></li>
+			<li class="vdivider"></li>
 			<li>
-				<span class="heavy-text digit-date"><%- window.moment.duration(countdown.minutes(), 'minutes').format('mm') %></span>
-				<span class="text-sm light-text">min</span>
+				<span class="bold-text digit-date"><%- window.moment.duration(countdown.minutes(), 'minutes').format('mm') %></span>
+				<span class="text-lg light-text gray-light-text">m</span>
 			</li>
-			<li><span class="heavy-text light-text">:</span></li>
+			<li class="vdivider"></li>
 			<li>
-				<span class="heavy-text digit-date"><%- window.moment.duration(countdown.seconds(), 'seconds').format('ss') %></span>
-				<span class="text-sm light-text">seg</span>
+				<span class="bold-text digit-date"><%- window.moment.duration(countdown.seconds(), 'seconds').format('ss') %></span>
+				<span class="text-lg light-text gray-light-text">s</span>
 			</li>
 		</ul>
 	</script>
+	{{-- program detail --}}
 	<script type="text/template" id="call-detail-tpl">
+
 		<div id="content-program-detail">
 
-			<hr class="no-margin">
 			<div class="top-program-detail">
-				<div id="content-img-call">
-					<div class="row">
-						<div class="small-12 columns">
-							<figure class="program-main-image">
-								<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
-							</figure>
-							<div class="row">
-								<div class="small-8 columns">
-									<div class="mask-program-header">
-										<ul class="inline-list-grid align-top">
-											<li class="has-image">
-												<i class="icon-program mdi mdi-bullhorn vtop gray-light"></i>
-											</li>
-											<li>
-												<h3 class="program-title dark-text"><%- nombre_convocatoria %></h3>
-												<span class="dark-text text-xlg"><%- resumen_convocatoria %></span>
-											</li>
-										</ul>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-
 				<div class="row">
 					<div class="small-12 columns">
-						<div class="row collapse">
-							<div class="tablet-2 medium-1 columns">
-								<ul class="left program-icons-shared social-box-icons">
-									<li>
-										<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
-											<li>
-												<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-											</li>
-										</ul>
-										<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
-											<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
-											<span class="data-count-likes text-md"><%- contador_like %></span>
-										</a>
-									</li>
-								</ul>
+						<div id="content-img-call">
+							<div class="countdown-program-closing">
+								{{-- Render coundown --}}
 							</div>
-							<div class="tablet-10 medium-11 columns">
-								<div class="row collapse">
-									<div class="medium-5 columns">
-										<ul class="right inline-list-grid align-center state-program-info">
+
+							<div class="row collapse col-equal-height valign-top">
+								<div class="mobile-12 small-6 columns">
+									<figure class="program-main-image">
+										<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
+									</figure>
+								</div>
+
+								<div class="mobile-12 small-6 columns">
+									<div class="mask-program-header">
+										<h4 class="program-title dark-text thin-header"><%- nombre_convocatoria %></h4>
+										<p class="lighter-text gray-base-text text-md"><%- resumen_convocatoria %></p>
+
+										<ul class="inline-list-grid align-center state-program-info">
 											<% if( opened ) { %>
 												<li class="has-image">
-													<i class="mdi mdi-bullhorn mdi-48 success-text"></i>
+													<i class="mdi mdi-bullhorn vcenter mdi-24 success-text"></i>
 												</li>
 												<li class="no-warp">
-													<span class="dark-text bold-text">Convocatoria <span class="success-text">abierta</span></span><br>
-													<span class="text-md gray-base-text">Esta convocatoria se cierra en:</span>
+													<label class="label single dark-text text-ms bold-text">Convocatoria <span class="success-text">abierta</span></label>
+													{{-- <p class="clean-bottom text-sm gray-base-text">Esta convocatoria se cierra en:</p> --}}
 												</li>
 											<% }else{ %>
 												<li class="has-image">
-													<i class="mdi mdi-block-helper mdi-30"></i>
+													<i class="mdi mdi-block-helper mdi-18"></i>
 												</li>
 												<li class="no-warp">
-													<span class="dark-text bold-text">Convocatoria cerrada</span><br>
-													<span class="text-md gray-base-text">Esta convocatoria se encuentra cerrada.</span>
+													<label class="label single dark-text text-sm bold-text">Convocatoria cerrada</label>
+													<p class="clean-bottom text-sm gray-base-text">Esta convocatoria se encuentra cerrada.</p>
 												</li>
 											<% } %>
-											<li class="no-warp">
-												<div class="countdown-program-closing">
-													{{-- Render coundown --}}
-												</div>
-											</li>
 										</ul>
-									</div>
-									<div class="medium-7 columns text-right">
-										<div class="row">
-											<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !registered && !registered_entity || type_user === window._tp.typeUser.entity) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !opened)) ? 'tablet-6': 'tablet-4' %> columns">
-												<a href="#" class="button white-skyblue xtiny expand radius btn-shadow btn-resetc show-participants-program btn-participants-program" title="Participantes">
-													<ul class="inline-list-grid align-center">
-														<li><i class="mdi mdi-account-multiple mdi-30 vcenter"></i></li>
-														<li>
-															<span class="bold-text gray-light-text count-participants"><%- contador_inscritos %></span>
-														</li>
-														<li class="text-left"><span class="text-xsm thin-text">Participantes Inscritos</span></li>
-													</ul>
-												</a>
-											</div>
-											{{-- Other messages --}}
-											<% if( registered  || registered_entity) { %>
-												<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !opened || type_user === window._tp.typeUser.entity)) ? 'tablet-6' : 'tablet-4' %> columns">
-													<div class="notice-outline-tp success radius">
-														<ul class="inline-list-grid align-center">
-															<li class="has-image">
-																<i class="mdi mdi-account-check mdi-36 vcenter"></i>
-															</li>
-															<li class="text-left">
-																<span class="text-sm gray-light-text">
-																	<% if(complete_survey) {%>
-																		Eres participante en esta convocatoria
-																	<% }else{%>
-																		<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta}))%>" target="_blank">
-																			Continuar registro
-																		</a>
-																	<% }%>
-																</span>
-															</li>
-														</ul>
-													</div>
-												</div>
-											<% } %>
 
-											{{-- Button apply --}}
-											<% if( (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && opened && !registered) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.user && !registered && opened && type_user == window._tp.typeUser.person) ) { %>
-												<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !registered && !registered_entity  )) ? 'tablet-6': 'tablet-4' %> columns">
-													<a href="#" id="link-join-call" class="button sky-blue xmedium expand radius btn-shadow">{{ transtp('programs.apply') }}</a>
+										<div class="program-info-detail">
+											<div class="row col-equal-height valign-bottom">
+												<div class="mobile-6 tablet-5 columns">
+													<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-shadow btn-clean-margin">{{ transtp('programs.apply') }}</a>
+
+													<!-- <div class="row collapse">
+														{{-- Other messages --}}
+														<% if( registered  || registered_entity) { %>
+															<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !opened || type_user === window._tp.typeUser.entity)) ? 'tablet-12' : 'tablet-6' %> columns">
+																<div class="notice-outline-tp success radius">
+																	<ul class="inline-list-grid align-center">
+																		<li class="has-image">
+																			<i class="mdi mdi-account-check mdi-36 vcenter"></i>
+																		</li>
+																		<li class="text-left">
+																			<span class="text-sm gray-light-text">
+																				<% if(complete_survey) {%>
+																					Eres participante en esta convocatoria
+																				<% }else{%>
+																					<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta}))%>" target="_blank">
+																						Continuar registro
+																					</a>
+																				<% }%>
+																			</span>
+																		</li>
+																	</ul>
+																</div>
+															</div>
+														<% } %>
+
+														{{-- Button apply --}}
+														<% if( (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && opened && !registered) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.user && !registered && opened && type_user == window._tp.typeUser.person) ) { %>
+															<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !registered && !registered_entity  )) ? 'tablet-12': 'tablet-6' %> columns">
+																<a href="#" id="link-join-call" class="button sky-blue medium expand radius btn-shadow btn-clean-margin">{{ transtp('programs.apply') }}</a>
+															</div>
+														<% }else if(!registered) { %>
+															<div class="tablet-12 columns">
+																<div class="notice-outline-tp gray-light radius">
+																	<ul class="inline-list-grid align-center">
+																		<li class="has-image">
+																			<i class="mdi mdi-account-remove mdi-36 vcenter"></i>
+																		</li>
+																		<li class="text-left">
+																			<span class="text-sm thin-text gray-light-text">No puedes participar en esta convocatoria</span>
+																		</li>
+																	</ul>
+																</div>
+															</div>
+														<% } %>
+													</div> -->
 												</div>
-											<% }else if(!registered) { %>
-												<div class="tablet-6 columns">
-													<div class="notice-outline-tp gray-light radius">
-														<ul class="inline-list-grid align-center">
-															<li class="has-image">
-																<i class="mdi mdi-account-remove mdi-36 vcenter"></i>
-															</li>
-															<li class="text-left">
-																<span class="text-sm thin-text gray-light-text">No puedes participar en esta convocatoria</span>
-															</li>
-														</ul>
+												<div class="mobile-6 tablet-4 columns">
+													<div class="btn-participants-program no-bullet">
+														<span class="count-participants bold-text gray-light-text"><%- contador_inscritos %></span>
+														<a href="#" class="show-participants-program" title="Participantes"><span class="text-participants text-sm thin-text inst-color-secondary">Participantes Inscritos</span></a>
 													</div>
 												</div>
-											<% } %>
+												<div class="mobile-12 tablet-3 columns">
+													<ul class="right text-right program-icons-shared social-box-icons">
+														<li>
+															<ul id="drop-shared-social-program" class="drop-shared-social-program friendship-dropdown no-arrow items-wrap radius" data-dropdown-content aria-hidden="true">
+																<li class="text-center">
+																	<label class="label single gray-base-text">Compartir en redes:</label>
+																	<ul class="inline-list-grid align-top">
+																		<li class="text-center">
+																			<a href="http://www.facebook.com/share.php?u=<%- window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) ) %>&title=<%- nombre_convocatoria %>" title="Compartir en facebook" class="tp_facebook_share">
+																				<i class="mdi mdi-facebook mdi-21 facebook"></i>
+																			</a>
+																		</li>
+																		<li class="text-center">
+																			<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) ) %>&title=<%- nombre_convocatoria %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
+																				<i class="mdi mdi-linkedin mdi-21 linkedin"></i>
+																			</a>
+																		</li>
+																		<li class="text-center">
+																			<a href="http://twitter.com/intent/tweet?status=<%- nombre_convocatoria %>+<%- window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) ) %>" title="Compartir en twitter" class="">
+																				<i class="mdi mdi-twitter mdi-21 twitter"></i>
+																			</a>
+																		</li>
+																	</ul>
+																</li>
+															</ul>
+															<a title="Compartir" data-dropdown="drop-shared-social-program" aria-controls="drop-shared-social-program" data-options="align:bottom;is_hover:false;hover_timeout:500">
+																<i class="mdi mdi-share-variant mdi-21"></i>
+															</a>
+														</li>
+														<li>
+															<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+																<li>
+																	<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+																</li>
+															</ul>
+															<a class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500">
+																<i class="mdi mdi-thumb-up-outline mdi-21"></i>
+																<span class="data-count-likes text-xmd"><%- contador_like %></span>
+															</a>
+														</li>
+													</ul>
+												</div>
+											</div>
 										</div>
 									</div>
 								</div>
@@ -201,7 +215,7 @@
 					</div>
 				</div>
 
-				<div id="content-stages-call" class="program-schedule panel-content">
+				<div id="content-stages-call" class="program-schedule">
 					<div class="row">
 						<div class="small-12 columns">
 		                    <ul class="list-program-stages inline-list-grid tabs" data-tab>
@@ -214,10 +228,10 @@
 												diffStageNext = window.moment( (fases[index+1] ? fases[index+1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days');
 											%>
 			                                <div class="item-program-stage <%- ( diffStagePrev < 0 && diffStageNext >= 0 && diffStage >= 0) ? 'current' : (diffStage <= 0 ? 'finalized' : '') %>">
-			                                    <label class="label single text-lg"><%- fase.nombre_fase %></label>
 			                                    <div class="progress progress-stage">
 			                                    	<span class="meter meter-progress-stage"></span>
 			                                    </div>
+			                                    <label class="label single text-lg"><%- fase.nombre_fase %></label>
 			                                    <span class="date-program">Cierra el <%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('D [de] MMMM') %><br><span><%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('YYYY') %></span></span>
 			                                </div>
 		                            	</a>
@@ -227,46 +241,52 @@
 						</div>
 					</div>
 
-					<div class="row">
-						<div class="small-12 columns">
-							<div class="tabs-content">
-								<% _.each(fases, function(fase, index) { %>
-									<%
-									var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment(), 'days'),
-										diffStagePrev = window.moment( (fases[index-1] ? fases[index-1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days'),
-										diffStageNext = window.moment( (fases[index+1] ? fases[index+1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days');
-									%>
-									<div class="content" id="tab-stage-<%- index %>">
-										<div class="panel-detail with-title">
-											<h5 class="thin-header title-panel">
-												<span class="icon-title icon-circle xtiny icon-21 sky-blue"><i class="mdi mdi-check"></i></span>
-												<span class="sky-blue-text"><%- fase.nombre_fase %></span>
-												<% if( diffStagePrev < 0 && diffStageNext >= 0 && diffStage >= 0 ) { %>
-													<span class="gray-base-text">(etapa actual)</span>
-												<% } %>
+					<div class="program-schedule-contents tabs-content">
+						<% _.each(fases, function(fase, index) { %>
+							<%
+							var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment(), 'days'),
+								diffStagePrev = window.moment( (fases[index-1] ? fases[index-1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days'),
+								diffStageNext = window.moment( (fases[index+1] ? fases[index+1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days');
+							%>
+							<div class="content panel-detail" id="tab-stage-<%- index %>">
+								<div class="row">
+									<div class="small-12 columns">
+										<div class="row">
+											<div class="small-2 columns">
+												<label class="label single stage-label-content"><%- index+1 %><sup>a</sup><span class="inst-color-secondary">fase</span></label>
+											</div>
+											<div class="small-10 columns">
+												<h5 class="thin-header dark-text">
+													<p class="sky-blue-text"><%- fase.nombre_fase %></p>
+													<% if( diffStagePrev < 0 && diffStageNext >= 0 && diffStage >= 0 ) { %>
+														<span class="gray-light-text text-lg">(etapa actual)</span>
+													<% } %>
 													<span class="dark-text">&minus;</span>
-													<span class="gray-light-text"><%- window.moment(fase.fecha_inicio_fase, 'YYYY-MM-DD').format('LL') %> a <%- window.moment(fase.fecha_fin_fase, 'YYYY-MM-DD').format('LL') %></span>
-												<a href="#" class="close content-close">&times;</a>
-											</h5>
-											<div class="scroll-general-v">
-												<div class="text-md description-stage"><%= fase.descripcion_fase %></div>
+													<span><%- window.moment(fase.fecha_inicio_fase, 'YYYY-MM-DD').format('LL') %> a <%- window.moment(fase.fecha_fin_fase, 'YYYY-MM-DD').format('LL') %></span>
+												</h5>
+												<div class="scroll-general-v">
+													<div class="text-md description-stage"><%= fase.descripcion_fase %></div>
+												</div>
 											</div>
 										</div>
 									</div>
-								<% }); %>
+								</div>
+								<a href="#" class="close content-close">&times;</a>
 							</div>
-						</div>
+						<% }); %>
 					</div>
 				</div>
 
 			</div>
+
+			<hr class="no-margin">
 
 			{{-- submenu navigation program --}}
 			<div id="call-submenu-nav">
 				<div class="row">
 					<div class="small-12 columns">
 						<div id="call-submenu-tabs" class="clearfix">
-							<ul id="call-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
+							<ul id="call-tabs-filter" class="tabs-sub-nav tabs tabs-route inline-list-items text-center" data-tab>
 								<li class="tab-title active">
 									<a href="#content-description-call" title="Descripción" class="linkto- inst-color">Descripción</a>
 								</li>
@@ -301,7 +321,7 @@
 						<div class="tabs-content">
 
 							<div class="content active" id="content-description-call">
-								<div class="panel-content with-title">
+								<div class="panel-content radius with-title">
 									<h6 class="title-panel">
 										<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-book"></i></span>
 										Descripción de la convocatoria
@@ -313,7 +333,7 @@
 							<div class="content" id="content-discussion-call">
 								<div class="row">
 									<div class="small-6 columns">
-										<div class="panel-content with-title">
+										<div class="panel-content radius with-title">
 											<div id="user-basic-container" class="editable-item clearfix">
 												<h6 class="title-panel text-left">
 													<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-help"></i></span>
@@ -330,7 +350,7 @@
 										</div>
 									</div>
 									<div class="small-6 columns">
-										<div id="wrapper-program-discussion" class="panel-content">
+										<div id="wrapper-program-discussion" class="panel-content radius">
 											@if(Auth::check())
 												{!! Form::open(['action' => null, 'data-abide' => '', 'id' => 'form-discussion-program']) !!}
 													<div class="textarea-post-discussion clearfix input-field">
@@ -352,7 +372,7 @@
 
 							<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
 								<div class="content" id="content-terms-call">
-									<div class="panel-content with-title">
+									<div class="panel-content radius with-title">
 										<h6 class="title-panel">
 											<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-book"></i></span>
 											Términos de la convocatoria
@@ -364,7 +384,7 @@
 
 							<% if (!_.isUndefined(politicas_convocatoria) && !_.isNull(politicas_convocatoria)) { %>
 								<div class="content" id="content-policies-call">
-									<div class="panel-content with-title">
+									<div class="panel-content radius with-title">
 										<h6 class="title-panel">
 											<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-book"></i></span>
 											Políticas de la convocatoria
@@ -376,8 +396,11 @@
 
 							<% if(documentos.length) { %>
 								<div class="content" id="content-documents-call">
-									<div class="call-content-inner">
-										<h3 class="title-course-main bold-header h-hollow-bottom">Documentos de la convocatoria</h3>
+									<div class="panel-content radius with-title">
+										<h6 class="title-panel" class="title-course-main bold-header h-hollow-bottom">
+											<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-file-multiple"></i></span>
+											Documentos de la convocatoria
+										</h6>
 										<ul class="list-content-tabs">
 											<% _.each(documentos, function(documento) { %>
 												<li>
@@ -396,6 +419,7 @@
 					</div>
 				</div>
 			</div>
+
 		</div>
 
 	</script>
@@ -432,7 +456,7 @@
 						<h5 class="dark-text bold-header is-hovered">
 							<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>"><%- nombre_convocatoria %></a>
 						</h5>
-						<p class="description-program-item text-md light-text"><%- resumen_convocatoria %></p>
+						<p class="description-program-item text-md light-text ellipsis"><%- resumen_convocatoria %></p>
 
 						<span class="text-xmd light-text thin-text">
 							<% if(tipo_convocatoria === window._tp.typeProgram.internal) { %>
@@ -465,10 +489,10 @@
 											<li><span class="text-xmd gray-light-text">&bull;</span></li>
 											<li>
 												<span class="text-sm">
-													<span class="gray-light-text bold-text is-hovered">
+													<span class="gray-light-text is-hovered">
 														<a href="#" class="show-participants-program-list" title="Participantes">
-															<i class="mdi mdi-account-multiple mdi-24 vtop secondary is-hovered"></i>
-															<span class="gray-light-text bold-text is-hovered"><%- contador_inscritos %> participantes </span>
+															<i class="mdi mdi-account-multiple mdi-24 vbottom gray-light is-hovered"></i>
+															<span class="gray-base-text is-hovered"><%- contador_inscritos %> participantes </span>
 														</a>
 													</span>
 												</span>
@@ -543,147 +567,7 @@
 	</script>
 
 	@if (Auth::check())
-		{{-- form apply to project --}}
-		<script type="text/template" id="call-apply-project-tpl">
-			<div class="program-participation">
-
-				<div class="row">
-					<div class="small-12 columns">
-						<div class="wrap-icon-program text-center">
-							<span class="program-circle circle-reflex-bottom">
-								<i class="mdi mdi-bullhorn"></i>
-							</span>
-						</div>
-					</div>
-				</div>
-
-				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-project')) !!}
-					<div class="row">
-						<div class="small-12 columns text-center">
-							<dl class="definition-info-participation">
-								<dd>
-									<p class="thin-text text-center">Para participar en esta convocatoria debes elegir un emprendimiento o una empresa creados anteriormente. Si no has creado ninguno de los dos, puedes hacerlo aquí:</p>
-								</dd>
-								<dd>
-									<div class="row">
-										<div class="tablet-6 columns text-center">
-											<a href="#" id="project" class="create-form text-md sky-blue-text">
-												<i class="mdi mdi-file-document mdi-18 vcenter"></i>
-												<span>Crear emprendimiento</span>
-											</a>
-										</div>
-										<div class="tablet-6 columns text-center">
-											<a href="#" id="company" class="create-form text-md sky-blue-text">
-												<i class="mdi mdi-briefcase mdi-18 vcenter"></i>
-												<span>Crear empresa</span>
-											</a>
-										</div>
-									</div>
-								</dd>
-								<dd>
-									<div class="terms-content">
-										<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
-										<label for="aceptacion_terminos" class="label-terms dark-text text-md">
-											Acepto los <span class="sky-blue-text bold-text">términos y políticas para esta convocatoria</span>
-										</label>
-										<small class="error">Para poder participar en esta convocatoria, debes aceptar los términos y políticas de la misma.</small>
-									</div>
-								</dd>
-								<dd>
-									<div class="row">
-										<div class="small-12 columns">
-											{!! Form::submit('Participar', ['class' => 'button medium expand sky-blue btn-shadow radius']) !!}
-										</div>
-									</div>
-								</dd>
-							</dl>
-						</div>
-					</div>
-				{!! Form::close() !!}
-
-			</div>
-		</script>
-
-		{{-- form apply to user --}}
-		{{--*/ /*--}}
-			<script type="text/template" id="call-apply-user-tpl">
-
-			<div class="program-participation">
-				<div class="row">
-					<div class="small-12 columns">
-						<div class="wrap-icon-program text-center">
-							<span class="program-circle circle-reflex-bottom">
-								<i class="mdi mdi-bullhorn"></i>
-							</span>
-						</div>
-					</div>
-				</div>
-				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-call-apply-user')) !!}
-					<div class="row">
-						<div class="small-12 columns text-center">
-							<dl class="definition-info-participation">
-								<div class="terms-content">
-
-									<% if(codigo_orientacion_convocatoria == window._tp.orientationProgram.entity) { %>
-										@if(Auth::user()->tipo_usuario == App\Usuario::typeUser('person'))
-											<div class="row">
-												<div class="small-11 tablet-10 small-centered columns">
-													<ul class="no-bullet">
-														 <% _.each(userentitys, function(entity) { %>
-								                            <li>
-								                            	<input type="radio" name="entity" id="entity-<%-entity.codigo_usuario %>" value="<%-entity.codigo_usuario %>" class="check-filter filter-radio" required>
-																<label for="entity-<%-entity.codigo_usuario %>" class="label-terms dark-text text-md"><%-entity.nombre_usuario %>
-																</label>
-								                            </li>
-								                        <% }); %>
-													</ul>
-												</div>
-											</div>
-
-											<div class="row">
-												<div class="small-12 columns text-center">
-													<dl class="definition-info-participation">
-														<dd>
-															<p class="thin-text text-center">Para participar en esta convocatoria debes elegir un emprendimiento o una empresa creados anteriormente. Si no has creado ninguno de los dos, puedes hacerlo aquí:</p>
-														</dd>
-														<dd>
-															<div class="row">
-																<div class="tablet-12 columns text-center">
-																	<a href="#" id="project" class="create-form text-md sky-blue-text">
-																		<i class="mdi mdi-file-document mdi-18 vcenter"></i>
-																		<span>Crear entidad</span>
-																	</a>
-																</div>
-															</div>
-														</dd>
-													</dl>
-												</div>
-											</div>
-											</br></br>
-										@endif
-									<% } %>
-
-										<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="yes" required >
-										<label for="aceptacion_terminos" class="label-terms dark-text text-md">
-											Acepto los <span class="sky-blue-text bold-text">términos y políticas para esta convocatoria</span>
-										</label>
-										<small class="error">Para poder participar en esta convocatoria, debes aceptar los términos y políticas de la misma.
-										</small>
-								</div>
-								<dd>
-									<div class="row">
-										<div class="small-12 columns">
-											{!! Form::submit('Participar', ['class' => 'button medium expand sky-blue btn-shadow radius']) !!}
-										</div>
-									</div>
-								</dd>
-							</dl>
-						</div>
-					</div>
-				{!! Form::close() !!}
-
-			</div>
-		</script>
+		{{-- Templates apply program --}}
+		@include('core.call.apply.templates')
 	@endif
-
 @stop

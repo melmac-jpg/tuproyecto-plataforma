@@ -3,7 +3,7 @@
 @if(isset($call))
 	@section('meta_url'){{ URL::route('convocatoria.convocatoria', ['convocatoria' => $call->url_convocatoria]) }}@stop
 	@section('meta_title'){{{ $call->metatitle() }}}@stop
-	@section('meta_description'){{{ $call->descripcion_convocatoria ? TuProyecto::cutFormatString($call->descripcion_convocatoria, 140) : $call->nombre_convocatoria }}}@stop
+	@section('meta_description'){!! $call->resumen_convocatoria ? $call->resumen_convocatoria : $call->nombre_convocatoria !!} @stop
 	@section('meta_image'){{{ $call->imagen_convocatoria ? $call->imagen_convocatoria : Config::get('tuproyecto.image_project') }}}@stop
 @else
 	@section('meta_url'){{ Request::url() }}@stop
@@ -145,8 +145,4 @@
 		{!! Form::close() !!}
 		<a class="close content-close close-reveal-modal">&#215;</a>
 	</div>
-
-	{{-- Templates edit forms --}}
-	@include('core.user.form.templates')
-	@include('core.project.form.templates')
 @stop

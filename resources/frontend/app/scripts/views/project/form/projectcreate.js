@@ -1,5 +1,5 @@
 /**
-* Class ProjectCreateView extend of Backbone View
+* Class ProjectCreateView extends of Backbone View
 * @author TuProyecto || Desarrollador : @krobing
 * @link http://TuProyecto.com
 */

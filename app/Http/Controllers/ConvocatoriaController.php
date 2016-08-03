@@ -25,15 +25,15 @@ class ConvocatoriaController extends Controller {
 
 	/**
 	 * Display a listing of the resource.
-	 * 
+	 *
 	 * @return Response
 	 */
 	public function index()
 	{
 		if(Request::ajax()){
 			return Response::json(Convocatoria::getCalls());
-		}		
-		return View::make('core/call/main');	
+		}
+		return View::make('core/call/main');
 	}
 
 
@@ -115,34 +115,14 @@ class ConvocatoriaController extends Controller {
 	 * @param  string encrypted  $codigo_fase
 	 * @return Response
 	 */
-	public function apply($nickname_usuario, $codigo_convocatoria, $codigo_fase, $url_entidad = null)
+	public function apply($call, $step)
 	{
-		$user = Usuario::getUser($nickname_usuario);
-		if(!$user instanceof Usuario) {
-			abort(404);
+		$call = Convocatoria::getCall($call);
+		if(!$call instanceof Convocatoria) {
+            App::abort(404);
 		}
 
-		// if(Auth::user()->codigo_usuario != $user->codigo_usuario) {
-		// 	abort(403);
-		// }
-
-		list($codigo_convocatoria) = TuProyecto::decryptSrcParams($codigo_convocatoria);
-        if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
-            abort(403);
-        }
-		$program = Convocatoria::find($codigo_convocatoria);
-		if(!$program instanceof Convocatoria) {
-			abort(404);
-		}
-
-		if($program->codigo_orientacion_convocatoria == OrientacionConvocatoria::getOrientation('entity')) {
-			$entity = Entidad::getEntityUrl($url_entidad);
-			if(!$entity instanceof Entidad) {
-				abort(404);
-			}
-		}
-
-		return view('core.middleware.programs', ['program' => $program]);
+		return view('core.call.main');
 	}
 
 

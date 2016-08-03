@@ -129,7 +129,7 @@
 	{{-- {{ HTML::script('js/vendor/chosen.jquery.js') }} --}}
 	{!! HTML::script('js/app.min.js') !!}
 
-	@if (Auth::check())
+	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}
 		{!! HTML::script('js/realtime.app.js') !!}
 	@endif

@@ -12,7 +12,7 @@
 									<%- nombre_encuesta %>
 								</h4>
 								<% if(descripcion_encuesta) { %>
-									<p class="gray-dark-text description-survey"><%- descripcion_encuesta %></p>
+									<div class="gray-dark-text description-survey"><%= descripcion_encuesta %></div>
 								<% } %>
 							</div>
 							<div id="content-asked-questions" class="content-panels">
@@ -233,7 +233,7 @@
 
 					<div class="row">
 						<div class="small-12 columns">
-							<div id="terms-content" class="terms-content text-center input-field">
+							<div id="terms-content" class="terms-content text-center">
 								<input type="checkbox" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="yes" <%- !opcional_pregunta_encuesta ? 'required' : '' %> class="validate" >
 								<label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" class="label-terms dark-text" data-error="Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.">
 									Acepto los {!! link_to_route('terminos', 'Términos de Uso', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} y

@@ -657,15 +657,29 @@ app || (app = {});
 
             var $target = $(e.target).find(':input[data-invalid]:eq(0)').parents('.item-question-survey');
 
-            $target.parents().filter(function () {
+            var $parentScroll = $target.parents().filter(function () {
                         return ( _.contains(['fixed','relative'], $(this).css('position')) && _.contains(['auto','scroll'], $(this).css('overflow')) ) || $(this).is('body');
-                    }).animate({
-                        scrollTop: ( $target.offset().top - 85 ) +"px"
-                    }, {
-                        duration: 1000,
-                        easing: 'swing',
-                        complete: null
-                    });
+                    }).eq(0);
+
+            if( $parentScroll.is('body') ) {
+
+            	$parentScroll.animate({
+                    scrollTop: ( $target.offset().top - 85 ) + 'px'
+                }, {
+                    duration: 1000,
+                    easing: 'swing',
+                    complete: null
+                });
+
+            }else {
+            	$parentScroll.animate({
+                    scrollTop: '+=' + ( $target.offset().top - 85 ) + 'px'
+                }, {
+                    duration: 1000,
+                    easing: 'swing',
+                    complete: null
+                });
+            }
         },
 
         onCancel: function (e) {

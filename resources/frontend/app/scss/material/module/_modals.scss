@@ -80,7 +80,7 @@
 	@at-root .footer-modal {
 		width: 100%;
 		height: auto;
-		padding: rem-calc(0 30 30);
+		padding: rem-calc(30 30 30);
 
 		ul.share-modal-btns {
 			> li{
@@ -109,7 +109,7 @@
 			height: rem-calc(400);
 			overflow-x: hidden;
 
-			&.reset-content{
+			&.reset-content {
 				height: auto;
 				overflow: visible;
 			}
@@ -121,7 +121,7 @@
 .reveal-modal-bgform {
 	@include reveal-bg;
 	background: rgba($white, .9) !important;
-	top: $topbar-height;
+	// top: $topbar-height;
 }
 // Styles for forms reveal modal
 //----------------------
@@ -238,7 +238,7 @@
 			height: auto;
 			padding-bottom: 0;
 		}
-		
+
 		.footer-modal {
 			position: absolute;
 			bottom: 0px;

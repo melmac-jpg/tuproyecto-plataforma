@@ -9,7 +9,7 @@ use TuProyecto;
 
 use Auth, URL, Input;
 
-use Custom\Terpel, Custom\Ecopetrol;
+use Custom\Terpel, Custom\Ecopetrol, Custom\Rnai;
 
 use App\Models;
 
@@ -121,7 +121,7 @@ class Encuesta extends Model {
 	 * Get register survey session institution.
 	 *
 	 * @return Encuesta
-	 */ 	
+	 */
    	public static function getSurveyRegister()
    	{
    		return Encuesta::join('core.encuesta_institucion', function($join) {
@@ -136,14 +136,14 @@ class Encuesta extends Model {
    	}
 
    	public static function buildSurvey(Encuesta $survey, $arAnswers = null, $visibilidad = false)
-   	{  
+   	{
    		$object = new \stdClass();
 		$object->codigo_encuesta = TuProyecto::encryptSrcParams([$survey->codigo_encuesta]);
 		$object->url_encuesta = $survey->url_encuesta;
 		$object->nombre_encuesta = $survey->nombre_encuesta;
 		$object->descripcion_encuesta = $survey->descripcion_encuesta;
 		$object->clase_encuesta = $survey->clase_encuesta;
-		
+
 		switch ($survey->clase_encuesta) {
 
 			case Encuesta::getClass('internal'):
@@ -161,13 +161,13 @@ class Encuesta extends Model {
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
 				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc')->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
 				if($visibilidad) {
-					$query->where('pregunta_encuesta.visibilidad_pregunta_encuesta', true);	
+					$query->where('pregunta_encuesta.visibilidad_pregunta_encuesta', true);
 				}
 
 				$arQuestions = $query->get();
 
 				if($arQuestions->count() > 0) {
-					
+
 					$questions = [];
 					foreach ($arQuestions as $question) {
 						$item = new \stdClass();
@@ -210,7 +210,7 @@ class Encuesta extends Model {
 
 							$item->upload_config = $config;
 						}
-						
+
 						// Answers
 						$item->respuesta = [];
 						if($arAnswers instanceof Collection) {
@@ -252,7 +252,7 @@ class Encuesta extends Model {
 				}
 			break;
 		}
-		
+
 		return $object;
    	}
 
@@ -306,7 +306,7 @@ class Encuesta extends Model {
 		if(in_array($this->codigo_encuesta, [Terpel::$register])) {
 			// Register terpel
 			Auth::loginUsingId($user->codigo_usuario);
-		
+
 		}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
 			// Terpel siente, imagina, haz, comparte
 			// Check middleware requirements
@@ -342,7 +342,7 @@ class Encuesta extends Model {
 				$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
 				$userSurvey->hora_usuario_encuesta = date('H:i:s');
 				$userSurvey->save();
-			}	
+			}
 		}
    	}
 
@@ -361,7 +361,7 @@ class Encuesta extends Model {
 			UsuarioEncuesta::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_encuesta', $this->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
 		}
 
-		// If survey is required for program 
+		// If survey is required for program
 		if($request->has('program')) {
 
 			$call = Convocatoria::getCall($request->program);
@@ -375,18 +375,18 @@ class Encuesta extends Model {
 					RegistroFaseUsuario::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_fase', $fase->codigo_fase)->update(['codigo_estado' => Estado::getState('pending')]);
 				}
 				$response->message = '';
-				$response->redirect_to = URL::route('convocatoria.convocatoria', ['convocatoria' => $call->url_convocatoria]);	
+				$response->redirect_to = URL::route('convocatoria.convocatoria', ['convocatoria' => $call->url_convocatoria]);
 			}
 		}
 
-		return $response;	
+		return $response;
    	}
 
    	/**
 	 * Custom actions before insert.
 	 */
    	public function before($request)
-	{	
+	{
 		$response = new \stdClass();
 		$response->success = false;
 
@@ -396,7 +396,7 @@ class Encuesta extends Model {
 			if(!$response->data instanceof Usuario){
 				return $response;
 			}
-		
+
 		}elseif(in_array($this->codigo_encuesta, [Terpel::$project])) {
 			// Terpel crear proyecto
 			$result = Terpel::project($this, $request);
@@ -405,7 +405,7 @@ class Encuesta extends Model {
 				return $response;
 			}
 
-			$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);				
+			$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);
 
 		}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
 
@@ -414,7 +414,7 @@ class Encuesta extends Model {
 			if(!$result instanceof Usuario){
 				return $response;
 			}
-			
+
 			// Valid survey haz
 			if($this->codigo_encuesta == Terpel::$haz) {
 				$valid = Terpel::haz($this, $request);
@@ -424,7 +424,7 @@ class Encuesta extends Model {
 				}
 			}
 
-			// If firts instert show message, else redirect 
+			// If firts instert show message, else redirect
 			if($this->codigo_encuesta == Terpel::$comparte) {
 				$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $result->codigo_usuario)->first();
 				if($userSurvey instanceof UsuarioEncuesta) {
@@ -433,10 +433,10 @@ class Encuesta extends Model {
 			}
 
 			$response->data = $result;
-			$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);	
-		
+			$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);
+
 		}elseif(in_array($this->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41, Ecopetrol::$formulario_42, Ecopetrol::$formulario_43, Ecopetrol::$formulario_44, Ecopetrol::$formulario_45])){
-			
+
 			// Ecopetrol create project
 			$result = Ecopetrol::project($this, $request);
 			if(!$result instanceof Usuario){
@@ -445,9 +445,16 @@ class Encuesta extends Model {
 			}
 
 			$response->data = $result;
-			$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);	
+			$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);
+
+		}elseif(in_array($this->codigo_encuesta, [Rnai::$register])) {
+			// RNAI registro
+			$response->data = Rnai::register($this, $request);
+			if(!$response->data instanceof Usuario){
+				return $response;
+			}
 		}
-	
+
 		$response->success = true;
 		return $response;
    	}
