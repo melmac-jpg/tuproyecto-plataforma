@@ -218,7 +218,7 @@
 		@include('layout.mainmenu')
 
 		<div id="banner-land-top">
-			<figure class="content-image-banner">{{-- {!! HTML::image( (isset($parameters['imagen_banner']) ? $parameters['imagen_banner'] : Config::get('tuproyecto.logo')), 'Logo') !!} --}}</figure>
+			<figure class="content-image-banner"></figure>
 			<div class="content-banner">
 				<div class="row">
 					<div class="small-11 small-centered columns">

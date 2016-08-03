@@ -57,7 +57,7 @@
 </div>
 
 {{-- Modal base create entity --}}
-<div id="modal-base-create-entity" class="reveal-modal-form small clearfix" data-reveal>
+<div id="modal-base-create-entity" class="reveal-modal-form large clearfix" data-reveal>
 	{{-- Title modal --}}
 	<div class="title-modal-top">
 		<h6 class="inner-title-modal text-left">
