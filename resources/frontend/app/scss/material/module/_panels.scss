@@ -60,6 +60,18 @@
 		}
 	}
 
+	&.with-header {
+		.content-header-panel {
+			position: relative;
+			top: rem-calc(-30);
+			left: rem-calc(-30);
+			@include box-sizing(content-box);
+			padding: {
+				right: rem-calc(30);
+			}
+		}
+	}
+
 	&.radius { @include border-radius($global-radius); }
 	&.round { @include border-radius($global-rounded); }
 
@@ -153,14 +165,26 @@
 .content-header-panel {
 	display: block;
 	position: relative;
-	padding: rem-calc(45 25);
+	padding: rem-calc(45 30);
 	background-color: $secondary-bg-color;
 	width: 100%;
-	@include box-shadow(0px 1px 6px rgba($black, .3));
-	border-bottom: 8px solid $gray-cloud;
+	border-bottom: 10px solid $gray-cloud;
+	z-index: 1;
+
+	&:not(.no-shadow) {
+		@include box-shadow(0px 1px 6px rgba($black, .3));
+	}
 
 	.hpanel-title {
 		padding: 0;
+	}
+
+	&.radius-top {
+		@include side-radius(top);
+	}
+
+	&.radius-bottom {
+		@include side-radius(bottom);
 	}
 
 	.circle-icon-hpanel {
@@ -174,23 +198,26 @@
 			$has-transition: false
 		);
 		position: absolute;
-		right: rem-calc(20);
-		bottom: rem-calc(-20);
-		border: 7px solid transparent;
+		right: rem-calc(30);
+		bottom: rem-calc(-30);
 		@include box-shadow(0px 0px 0px 1px $white, 0px 4px 10px rgba($black, .2));
 		@include background-clip(padding-box);
 
-		&:after {
-			content: '';
-	    position: absolute;
-	    width: 100%;
-	    height: 100%;
-	    top: 0px;
-	    left: 0px;
-	    bottom: 0px;
-	    background-color: transparent;
-	    border-radius: 50%;
-	    @include box-shadow(0px 4px 20px rgba($black, .3));
+		&:not(.no-border) {
+			border: 7px solid transparent;
+
+			&:after {
+				content: '';
+		    position: absolute;
+		    width: 100%;
+		    height: 100%;
+		    top: 0px;
+		    left: 0px;
+		    bottom: 0px;
+		    background-color: transparent;
+		    border-radius: 50%;
+		    @include box-shadow(0px 4px 20px rgba($black, .3));
+			}
 		}
 
 		@media #{$mobile-only}, #{$small-only} {

@@ -3,31 +3,137 @@
 <script type="text/template" id="wrapper-apply-program-tpl">
 	<div id="content-apply-program">
 
-		<ul class="list-program-stages inline-list-grid tabs tabs-route" data-tab>
-			<li class="tab-title">
-				<a href="" title="" aria-controls="apply-terms-program">Terminos</a>
-			</li>
-			<li class="tab-title">
-				<a href="" title="" aria-controls="apply-entity-program">Proyecto</a>
-			</li>
-			<li class="tab-title">
-				<a href="" title="" aria-controls="apply-survey-program">Encuesta</a>
-			</li>
-		</ul>
+		<div class="row">
+			<div class="small-12 columns">
 
-		<div class="tabs-content">
-			<section class="content" id="apply-terms-program">
-				terminos
-			</section>
+				<div class="content-progress-apply-program panel-info radius">
+					<ul class="list-program-apply inline-list-grid tabs tabs-route" data-tab data-tab-init="is_hover:false">
+						<li class="tab-title">
+							<a href="#" title="" aria-controls="">Selección convocatoria</a>
+						</li>
+						<li class="tab-title <%- step == 'terminos' ? 'active': '' %>">
+							<a href="<%- Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'}) %>" title="" aria-controls="apply-terms-program">Aceptación de términos</a>
+						</li>
+						<li class="tab-title <%- step == 'entidad' ? 'active': '' %>">
+							<a href="<%- Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'entidad'}) %>" title="" aria-controls="apply-entity-program">Datos básicos</a>
+						</li>
+						<li class="tab-title <%- step == 'formulario' ? 'active': '' %>">
+							<a href="<%- Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'formulario'}) %>" title="" aria-controls="apply-survey-program">Información complementaria</a>
+						</li>
+					</ul>
+				</div>
 
-			<section class="content" id="apply-entity-program">
-				entidad
-			</section>
+				<div class="tabs-content">
+					<section class="content <%- step == 'terminos' ? 'active': '' %>" id="apply-terms-program">
+						{{-- Render Terms --}}
+					</section>
 
-			<section class="content" id="apply-survey-program">
-				encuesta
-			</section>
+					<section class="content <%- step == 'entidad' ? 'active': '' %>" id="apply-entity-program">
+						{{-- Render Entity --}}
+					</section>
+
+					<section class="content <%- step == 'formulario' ? 'active': '' %>" id="apply-survey-program">
+						{{-- Render  --}}
+					</section>
+				</div>
+			</div>
 		</div>
 
+	</div>
+</script>
+
+<script type="text/template" id="terms-apply-program-tpl">
+	<div class="content-step-apply-program panel-content with-header radius">
+		{{-- header panel --}}
+		<div class="header-panel-program content-header-panel no-shadow radius-top">
+			<div id="step-profile-main-image" class="wrapper-image-edit image-area-drop confirm-profile-circle">
+				{{-- Render image template--}}
+			</div>
+
+			<div class="hpanel-title">
+				<h3 class="white-text thin-header"><%- nombre_convocatoria %></h3>
+			</div>
+
+			<span class="circle-icon-hpanel no-border">
+				<i class="mdi mdi-book-open-page-variant"></i>
+			</span>
+		</div>
+
+		<div class="gray-dark-text">
+			<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+
+			<p>Etiam ut ex egestas, blandit arcu ut, molestie ligula. Suspendisse accumsan elementum turpis in blandit. Duis fringilla eros posuere ex rhoncus, et venenatis risus imperdiet. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Etiam risus orci, fringilla sit amet pulvinar quis, gravida vitae ipsum.</p>
+
+			<p>Praesent varius, sapien vitae bibendum faucibus, nisi velit facilisis justo, vitae molestie mauris purus ultricies nisi. Morbi sagittis, nibh quis vestibulum ornare, arcu neque tincidunt sem, id fringilla risus justo eget metus.></p>
+		</div>
+
+		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-survey-base')) !!}
+			<div class="row">
+				<div class="small-12 columns">
+					<div id="terms-content" class="terms-content text-left">
+						<input type="checkbox" name="terminos_convocatoria" id="terminos_convocatoria" value="yes" required class="validate" >
+						<label for="terminos_convocatoria" class="label-terms dark-text" data-error="Debes aceptar los Términos para continuar">
+							Acepto los {!! link_to_route('terminos', 'Términos de Uso', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} de esta convocatoria
+						</label>
+					</div>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="small-12 columns save-section text-right">
+					<ul class="inline-list-items">
+						<li>
+							<button type="button" class="button xmedium white btn-shadow radius">Cancelar</button>
+						</li>
+						<li>
+							<button class="page-next-apply-program button xmedium sky-blue btn-shadow radius" type="submit" >Continuar</button>
+						</li>
+					</ul>
+				</div>
+			</div>
+		{!! Form::close() !!}
+	</div>
+</script>
+
+<script type="text/template" id="entity-apply-program-tpl">
+	<div class="content-step-apply-program panel-content with-header radius">
+		{{-- header panel --}}
+		<div class="header-panel-program content-header-panel no-shadow radius-top">
+			<div id="step-profile-main-image" class="wrapper-image-edit image-area-drop confirm-profile-circle">
+				{{-- Render image template--}}
+			</div>
+
+			<div class="hpanel-title">
+				<h3 class="white-text">Elige tu Proyecto, Grupo o Empresa</h3>
+			</div>
+
+			<span class="circle-icon-hpanel no-border">
+				<i class="mdi mdi-file-check"></i>
+			</span>
+		</div>
+
+	</div>
+
+	<div class="content-step-apply-program panel-content radius">
+
+	</div>
+</script>
+
+<script type="text/template" id="survey-apply-program-tpl">
+	<div class="content-step-apply-program panel-content with-header radius">
+		{{-- header panel --}}
+		<div class="header-panel-program content-header-panel no-shadow radius-top">
+			<div id="step-profile-main-image" class="wrapper-image-edit image-area-drop confirm-profile-circle">
+				{{-- Render image template--}}
+			</div>
+
+			<div class="hpanel-title">
+				<h3 class="white-text">In hac habitasse platea dictumst.</h3>
+			</div>
+
+			<span class="circle-icon-hpanel no-border">
+				<i class="mdi mdi-file-check"></i>
+			</span>
+		</div>
 	</div>
 </script>

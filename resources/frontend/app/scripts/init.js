@@ -1059,8 +1059,10 @@ var app = app || {};
 					window.Misc.redirect($linkActive.attr('href'));
 
 				}else {
-					$('#'+refTab).addClass('active')
-								 .siblings('.content').removeClass('active');
+					if( refTab != '' ) {
+						$('#'+refTab).addClass('active')
+									 .siblings('.content').removeClass('active');
+					}
 				}
 
 			});

@@ -1,0 +1,31 @@
+// Styles for programs apply main
+// ------------------------------
+%programs-apply-main {
+
+	#content-apply-program {
+
+		.content-progress-apply-program {
+			margin-bottom: rem-calc(30);
+		}
+
+		.content-step-apply-program {
+			padding: rem-calc(50 80);
+
+			.header-panel-program {
+				top: rem-calc(-50);
+				left: rem-calc(-80);
+				padding: rem-calc(35 80);
+
+				.hpanel-title {
+					#{headers(all)} {
+						margin-right: rem-calc(95);
+					}
+				}
+
+				.circle-icon-hpanel {
+					right: rem-calc(80);
+				}
+			}
+		}
+	}
+}

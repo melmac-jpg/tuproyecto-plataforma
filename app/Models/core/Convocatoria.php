@@ -107,8 +107,8 @@ class Convocatoria extends Model {
 		$query = Convocatoria::query();
 		$query->select('convocatoria.*', DB::raw('(CASE WHEN convocatoria.codigo_institucion != convocatoria_institucion.codigo_institucion THEN '.Convocatoria::getCallType('external').' ELSE convocatoria.tipo_convocatoria END) as tipo_convocatoria'));
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
-		
-		
+
+
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
 		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
@@ -215,45 +215,46 @@ class Convocatoria extends Model {
 			$object->registered = false;
 			$object->registered_entity = false;
 			$object->complete_survey = false;
-			if(Auth::check()) {
-				$object->type_user = Auth::user()->tipo_usuario;
 
-				switch ($object->codigo_orientacion_convocatoria) {
+			// if(Auth::check()) {
+			// 	$object->type_user = Auth::user()->tipo_usuario;
 
-					// Case 1 (Entity)
-					case OrientacionConvocatoria::getOrientation('entity'):
+			// 	switch ($object->codigo_orientacion_convocatoria) {
 
-						$fase = RegistroFaseUsuario::verifyRegisterUser($call, Usuario::typeUser('entity'));
+			// 		// Case 1 (Entity)
+			// 		case OrientacionConvocatoria::getOrientation('entity'):
 
-						if($fase instanceof RegistroFaseUsuario){
-							$object->registered = true;
-							if($fase->state_survey == Estado::getState('complete')){
-								$object->complete_survey = true;
-							}
-							$object->registered_entity = true;
-							$object->url_encuesta = $fase->url_encuesta;
-						}
+			// 			$fase = RegistroFaseUsuario::verifyRegisterUser($call, Usuario::typeUser('entity'));
 
-						$entitysUser = Entidad::getUserEntitys($call->codigo_convocatoria);
-						if(is_array($entitysUser) && count($entitysUser)){
-							$object->userentitys = $entitysUser;
-						}
+			// 			if($fase instanceof RegistroFaseUsuario){
+			// 				$object->registered = true;
+			// 				if($fase->state_survey == Estado::getState('complete')){
+			// 					$object->complete_survey = true;
+			// 				}
+			// 				$object->registered_entity = true;
+			// 				$object->url_encuesta = $fase->url_encuesta;
+			// 			}
 
-					break;
+			// 			$entitysUser = Entidad::getUserEntitys($call->codigo_convocatoria);
+			// 			if(is_array($entitysUser) && count($entitysUser)){
+			// 				$object->userentitys = $entitysUser;
+			// 			}
 
-					// Case 2 (User)
-					case OrientacionConvocatoria::getOrientation('user'):
-						$fase = RegistroFaseUsuario::verifyRegisterUser($call, Usuario::typeUser('person'));
-						if($fase instanceof RegistroFaseUsuario){
-							$object->registered = true;
-							if($fase->state_survey == Estado::getState('complete')){
-								$object->complete_survey = true;
-							}
-							$object->url_encuesta = $fase->url_encuesta;
-						}
-					break;
-				}
-			}
+			// 		break;
+
+			// 		// Case 2 (User)
+			// 		case OrientacionConvocatoria::getOrientation('user'):
+			// 			$fase = RegistroFaseUsuario::verifyRegisterUser($call, Usuario::typeUser('person'));
+			// 			if($fase instanceof RegistroFaseUsuario){
+			// 				$object->registered = true;
+			// 				if($fase->state_survey == Estado::getState('complete')){
+			// 					$object->complete_survey = true;
+			// 				}
+			// 				$object->url_encuesta = $fase->url_encuesta;
+			// 			}
+			// 		break;
+			// 	}
+			// }
 
 			// Secure srcparams
 			$object->srcparams = TuProyecto::encryptSrcParams([$call->codigo_convocatoria, Recurso::getResource('convocatoria.gestion')]);
@@ -263,8 +264,7 @@ class Convocatoria extends Model {
 
 	public function metatitle()
 	{
-		$meta_title = "%s / %s";
-		return sprintf($meta_title, Lang::choice('call.call',1), $this->attributes['nombre_convocatoria']);
+		return sprintf('%s / %s', Lang::choice('call.call',1), $this->attributes['nombre_convocatoria']);
 	}
 
 	public function fase_registro()
