@@ -19,19 +19,19 @@
 							</a>
 						</li>
 						<li class="tab-title <%- step == 'terminos' ? 'active': '' %>">
-							<a href="<%- Route.route('convocatoria.aplicar', {convocatoria: url_convocatoria, step: 'terminos'}) %>" title="" aria-controls="apply-terms-program">
+							<a href="#apply-terms-program" title="" aria-controls="apply-terms-program" class="get-apply-terms-program">
 								<div class="bullet"></div>
 								<label class="text-phase">Aceptación de términos</label>
 							</a>
 						</li>
 						<li class="tab-title <%- step == 'entidad' ? 'active': '' %>">
-							<a href="<%- Route.route('convocatoria.aplicar', {convocatoria: url_convocatoria, step: 'entidad'}) %>" title="" aria-controls="apply-entity-program">
+							<a href="#apply-entity-program" title="" aria-controls="apply-entity-program" class="get-apply-entity-program">
 								<div class="bullet"></div>
 								<label class="text-phase">Datos básicos</label>
 							</a>
 						</li>
 						<li class="tab-title <%- step == 'formulario' ? 'active': '' %>">
-							<a href="<%- Route.route('convocatoria.aplicar', {convocatoria: url_convocatoria, step: 'formulario'}) %>" title="" aria-controls="apply-survey-program">
+							<a href="#apply-survey-program" title="" aria-controls="apply-survey-program" class="get-apply-survey-program">
 								<div class="bullet"></div>
 								<label class="text-phase">Información complementaria</label>
 							</a>

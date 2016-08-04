@@ -1047,7 +1047,7 @@ var app = app || {};
 		* init tab config
 		*/
 		initTabs: function () {
-			$('[data-tab].tabs-route').off('toggled');
+			$('[data-tab].tabs-route, [data-tab].tabs-progress-bar').off('toggled');
 			$('[data-tab].tabs-route').on('toggled', function(event, tab) {
 
 				var $elTab = $(event.currentTarget),
@@ -1068,6 +1068,7 @@ var app = app || {};
 
 			});
 
+			// event close tabs
 			$(document).on('click', '.tabs-content .content > .close', function (event) {
 				event.preventDefault();
 
@@ -1076,6 +1077,29 @@ var app = app || {};
 
 				$('[aria-controls="'+ idContent +'"]').attr('aria-selected', false)
 														 .parent().removeClass('active');
+			});
+
+			//
+			$('[data-tab].tabs-progress-bar').on('toggled', function (event, tab) {
+
+				var $elTab = $(event.currentTarget),
+					$tabChildren = $elTab.find('dd, .tab-title'),
+					$barProgress = $elTab.find('.bar__fill');
+
+				// var percentageBar = (100 / $tabChildren.length) * ( $tabChildren.index($tabChildren.filter('.active')) );
+				var percentageBar =  ($tabChildren.index($tabChildren.filter('.active'))) / ($tabChildren.length - 1) * 100;
+				$barProgress.css({'width': percentageBar + '%' });
+			});
+
+			$('[data-tab].tabs-progress-bar').load(function (event, tab) {
+
+				var $elTab = $(event.currentTarget),
+					$tabChildren = $elTab.find('dd, .tab-title'),
+					$barProgress = $elTab.find('.bar__fill');
+
+				// var percentageBar = (100 / $tabChildren.length) * ( $tabChildren.index($tabChildren.filter('.active')) );
+				var percentageBar =  ($tabChildren.index($tabChildren.filter('.active'))) / ($tabChildren.length - 1) * 100;
+				$barProgress.css({'width': percentageBar + '%' });
 			});
 		},
 

@@ -13,6 +13,9 @@ app || (app = {});
 		el: '#calls-content',
 		template: _.template( ($('#wrapper-apply-program-tpl').html() || '') ),
 		events: {
+			'click .get-apply-terms-program': 'onGetTerms',
+			'click .get-apply-entity-program': 'onGetEntity',
+			'click .get-apply-survey-program': 'onGetForm',
 			'submit #form-terms-apply-program': 'onTermAgree'
 		},
 		parameters: {
@@ -136,6 +139,9 @@ app || (app = {});
 
 			if( typeof window.initComponent.initConfigForm == 'function' )
 				window.initComponent.initConfigForm();
+
+			if( typeof window.initComponent.initTabs == 'function' )
+				window.initComponent.initTabs();
 		},
 
 		/**
@@ -212,6 +218,35 @@ app || (app = {});
                 this.isDefault = true;
             }
 		},
+
+		// ---------------
+		// Handlers events
+		// ---------------
+
+		/**
+		*
+		*/
+		onGetTerms: function (e) {
+
+			this.getTerms(false);
+		},
+
+		/**
+		*
+		*/
+		onGetEntity: function (e) {
+
+			this.getEntity(false);
+		},
+
+		/**
+		*
+		*/
+		onGetForm: function (e) {
+
+			this.getForm(false);
+		},
+
 		// ----------------------------------------------------------//
 		//-------------Get apply program steps content---------------//
 		// ----------------------------------------------------------//

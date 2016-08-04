@@ -230,29 +230,33 @@ $tabs-menu-height: rem-calc(50) !default;
 	    display: block;
 	    background: #BD8044;
 	    height: 100%;
+	    @include transition(0.3s ease);
 	  }
 	}
 
 	dd, .tab-title {
 		position: relative;
 	  color: #AC9585;
-	  cursor: pointer;
 
-	  &:before {
-	    content: '';
-	    position: absolute;
-	    top: 50%;
-	    left: 50%;
-	    width: 120px;
-	    height: 120px;
-	    @include border-radius(100%);
-	    @include translate(-50%, -50%);
+	  > a {
+	  	display: block;
+	  	cursor: pointer;
 
-	    .show-radius & {
-	      background: rgba(#000, 0.1);
-	    }
+	  	&:before {
+		    content: '';
+		    position: absolute;
+		    top: 50%;
+		    left: 50%;
+		    width: 120px;
+		    height: 120px;
+		    @include border-radius(100%);
+		    @include translate(-50%, -50%);
+
+		    .show-radius & {
+		      background: rgba(#000, 0.1);
+		    }
+		  }
 	  }
-
 
     .bullet {
     	background: #FFFFFF;
