@@ -1197,17 +1197,17 @@
 				</select>
 				<label>Sector:</label>
 			</div>
+
 			<div class="tablet-4 columns input-field">
-				<% if(_.isArray(opciones) && opciones.length){ %>
-					<select name="codigo_categoria_clase_espacio" id="codigo_categoria_clase_espacio" data-placeholder="Elige tipo de empresa" placeholder="Elige tipo de empresa" required>
-						<option value="" disabled selected>Elige tipo de empresa</option>
-							<% _.each(opciones, function (option) { %>
-								<option value="<%- option.codigo_categoria_clase_espacio %>" id="<%- option.codigo_categoria_clase_espacio %>" ><%- option.nombre_categoria_clase_espacio %></option>
-							<% }) %>
-					</select>
-					<label>Tipo de empresa:</label>
-				<% } %>
+				<select id="codigo_categoria_clase_espacio" name="codigo_categoria_clase_espacio" class="" required data-placeholder="Elige tipo de empresa" placeholder="Elige tipo de empresa">
+					<option value="" disabled selected>Elige tipo de empresa</option>
+					@foreach( App\CategoriaClaseEspacio::getCategoryClassSpace(App\ClaseEmprendimiento::getClass('company')) as $value)
+						<option value="{{ $value->codigo_categoria_clase_espacio }}">{{ $value->nombre_categoria_clase_espacio }}</option>
+					@endforeach
+				</select>
+				<label>Tipo de empresa:</label>
 			</div>
+
 			<div class="tablet-4 columns input-field">
 				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="Elige una etapa" placeholder="Elige una etapa">
 					<option value="" disabled selected>Elige una etapa</option>
@@ -1288,15 +1288,13 @@
 				<label for="nombre_usuario">Nombre</label>
 			</div>
 			<div class="tablet-4 columns input-field">
-				<% if(_.isArray(opciones) && opciones.length){ %>
-					<select name="codigo_categoria_clase_espacio" id="codigo_categoria_clase_espacio" data-placeholder="Elige tipo de grupo" placeholder="Elige tipo de grupo" required >
-						<option value="" disabled selected>Elige tipo de grupo</option>
-						<% _.each(opciones, function (option) { %>
-							<option value="<%- option.codigo_categoria_clase_espacio %>" id="<%- option.codigo_categoria_clase_espacio %>" ><%- option.nombre_categoria_clase_espacio %></option>
-						<% }) %>
-					</select>
-					<label>Tipo de grupo:</label>
-				<% } %>
+				<select id="codigo_categoria_clase_espacio" name="codigo_categoria_clase_espacio" class="" required data-placeholder="Elige tipo de grupo" placeholder="Elige tipo de grupo">
+					<option value="" disabled selected>Elige tipo de grupo</option>
+					@foreach( App\CategoriaClaseEspacio::getCategoryClassSpace(App\ClaseEmprendimiento::getClass('group')) as $value)
+						<option value="{{ $value->codigo_categoria_clase_espacio }}">{{ $value->nombre_categoria_clase_espacio }}</option>
+					@endforeach
+				</select>
+				<label>Tipo de grupo:</label>
 			</div>
 			<div class="tablet-4 columns input-field">
 				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" required data-placeholder="Elige una categoría" placeholder="Elige una categoría">

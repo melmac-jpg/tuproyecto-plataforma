@@ -128,29 +128,25 @@ app || (app = {});
 
 		onChangeClass: function (e) {
 			e.preventDefault();
-
 			var _this = this;
 
-			var sendData = {
-				'classInstitution': parseInt($(e.currentTarget).val())
-			};
-
-			this.validateClass(sendData, function (respState, respAlert, resp) {
+			this.validateClass($(e.currentTarget).val(), function (respState, respAlert, resp) {
 
 				window.Misc.removeSpinner({
 					'wrap': _this.$('#class-complementary-container'),
 					'direct': true
 				});
+
 				if( respState ){
-					switch( parseInt(resp.typeclass) ) {
+					switch( parseInt(resp.codigo_clase_emprendimiento) ) {
 						case window._tp.getClassEntrepreneurship['company']:
-								_this.$('#class-complementary-container').html( _this.templateFormCompany({'opciones': resp.opciones, 'typeclass': parseInt(resp.typeclass) }) );
+								_this.$('#class-complementary-container').html( _this.templateFormCompany() );
 							break;
 						case window._tp.getClassEntrepreneurship['entrepreneurship']:
-								_this.$('#class-complementary-container').html( _this.templateFormEntrepreneurship({'typeclass': parseInt(resp.typeclass)}) );
+								_this.$('#class-complementary-container').html( _this.templateFormEntrepreneurship() );
 							break;
 						case window._tp.getClassEntrepreneurship['group']:
-								_this.$('#class-complementary-container').html( _this.templateFormGroup({'opciones': resp.opciones, 'typeclass': parseInt(resp.typeclass) }) );
+								_this.$('#class-complementary-container').html( _this.templateFormGroup() );
 							break;
 
 						default:
@@ -168,20 +164,14 @@ app || (app = {});
 		* @param String classInstitution
 		* @return Array | [Boolean, Object]
 		*/
-		validateClass: function (sendData, callback) {
+		validateClass: function (classEntity, callback) {
 
 			var _this = this,
 				respReturn = true,
-				configAlert = this.configAlert,
-				_data = {
-					'classInstitution': ''
-				};
-
-			if( _.isObject(sendData) )
-				_.extend(_data, sendData);
-
+				configAlert = this.configAlert;
 			window.Misc.setSpinner( _this.$('#class-complementary-container') );
-			$.get(document.url + Route.route('proyecto.clase.espacio'), _data, function (resp) {
+
+			$.get( window.Misc.urlFull(Route.route('proyecto.categoriaclase.show', {categoriaclase: classEntity})), function (resp) {
 
 				if( resp.success !== undefined ){
 
@@ -191,14 +181,12 @@ app || (app = {});
 							   : resp.errors;
 
 					if( _.isObject(resp.errors) ){
-
 						var listError = '<ul>';
 
 						$.each(resp.errors, function(field, item) {
 							 listError += '<li>'+ item[0] +'</li>';
 						});
 						listError += '</ul>';
-
 						text = listError;
 					}
 
@@ -210,9 +198,7 @@ app || (app = {});
 					_.extend(configAlert, conf);
 
 					if (!resp.success) {
-
 						respReturn = false;
-
 					}
 				}
 
