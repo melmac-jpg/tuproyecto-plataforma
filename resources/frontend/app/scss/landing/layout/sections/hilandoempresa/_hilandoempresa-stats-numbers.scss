@@ -11,6 +11,7 @@
 		}
 
 		.hilandoempresa-stats-icons {
+			display: block;
 			font-size: rem-calc(64);
 			color: $lafayette-bright-red-color;
 			// padding-top: rem-calc(35);
@@ -20,6 +21,7 @@
 		.stats-numbers {
 			font-size: rem-calc(60);
 			font-weight: bold;
+			display: block;
 		}
 
 		.stats-numbers-title {
