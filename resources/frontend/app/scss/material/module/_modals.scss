@@ -103,7 +103,7 @@
 
 	&.is-fixed {
 		position: fixed;
-		top: 15% !important;
+		top: #{$topbar-height + rem-calc(10)} !important;
 	}
 
 	&.content-scroll {

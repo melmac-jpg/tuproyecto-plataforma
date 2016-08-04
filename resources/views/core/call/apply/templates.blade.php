@@ -1,5 +1,6 @@
 
 {{-- ------------------ Programs Apply Templates JS -------------------- --}}
+{{-- Main wrapper apply survey --}}
 <script type="text/template" id="wrapper-apply-program-tpl">
 	<div id="content-apply-program">
 
@@ -7,18 +8,33 @@
 			<div class="small-12 columns">
 
 				<div class="content-progress-apply-program panel-info radius">
-					<ul class="list-program-apply inline-list-grid tabs tabs-route" data-tab data-tab-init="is_hover:false">
+					<ul class="list-program-apply tabs-progress-bar tabs-route" data-tab data-tab-init="is_hover:false">
+						<li class="bar">
+							<div style="width: 33%;" class="bar__fill"></div>
+						</li>
 						<li class="tab-title">
-							<a href="#" title="" aria-controls="">Selección convocatoria</a>
+							<a title="" aria-controls="">
+								<div class="bullet"></div>
+								<label class="text-phase">Selección convocatoria</label>
+							</a>
 						</li>
 						<li class="tab-title <%- step == 'terminos' ? 'active': '' %>">
-							<a href="<%- Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'}) %>" title="" aria-controls="apply-terms-program">Aceptación de términos</a>
+							<a href="<%- Route.route('convocatoria.aplicar', {convocatoria: url_convocatoria, step: 'terminos'}) %>" title="" aria-controls="apply-terms-program">
+								<div class="bullet"></div>
+								<label class="text-phase">Aceptación de términos</label>
+							</a>
 						</li>
 						<li class="tab-title <%- step == 'entidad' ? 'active': '' %>">
-							<a href="<%- Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'entidad'}) %>" title="" aria-controls="apply-entity-program">Datos básicos</a>
+							<a href="<%- Route.route('convocatoria.aplicar', {convocatoria: url_convocatoria, step: 'entidad'}) %>" title="" aria-controls="apply-entity-program">
+								<div class="bullet"></div>
+								<label class="text-phase">Datos básicos</label>
+							</a>
 						</li>
 						<li class="tab-title <%- step == 'formulario' ? 'active': '' %>">
-							<a href="<%- Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'formulario'}) %>" title="" aria-controls="apply-survey-program">Información complementaria</a>
+							<a href="<%- Route.route('convocatoria.aplicar', {convocatoria: url_convocatoria, step: 'formulario'}) %>" title="" aria-controls="apply-survey-program">
+								<div class="bullet"></div>
+								<label class="text-phase">Información complementaria</label>
+							</a>
 						</li>
 					</ul>
 				</div>
@@ -54,7 +70,7 @@
 		<div class="footer-modal">
 			<div class="row">
 	            <div class="tablet-3 tablet-offset-9 columns">
-	                <a href="#" class="close-reveal-modal button sky-blue medium btn-shadow expand radius">Continuar</a>
+	                <a href="#" class="close-reveal-modal button sky-blue medium btn-shadow expand btn-clean-margin radius">Continuar</a>
 	            </div>
 	        </div>
 		</div>
@@ -62,6 +78,7 @@
 	</div>
 </script>
 
+{{-- Terms apply step --}}
 <script type="text/template" id="terms-apply-program-tpl">
 	<div class="content-step-apply-program panel-content with-header radius">
 		{{-- header panel --}}
@@ -115,6 +132,7 @@
 	</div>
 </script>
 
+{{-- Entity apply step --}}
 <script type="text/template" id="entity-apply-program-tpl">
 	<div class="content-step-apply-program panel-content with-header radius">
 		{{-- header panel --}}
@@ -166,6 +184,7 @@
 	{!! Form::close() !!}
 </script>
 
+{{-- Form apply step --}}
 <script type="text/template" id="survey-apply-program-tpl">
 	<div class="content-step-apply-program panel-content with-header radius">
 		{{-- header panel --}}
@@ -182,5 +201,7 @@
 				<i class="mdi mdi-file-check"></i>
 			</span>
 		</div>
+
+		{{-- Render survey --}}
 	</div>
 </script>

@@ -16,7 +16,7 @@ app || (app = {});
 		templateFormEntrepreneurship: _.template( ($('#form-create-entrepreneurship-tpl').html() || '') ),
 		templateFormGroup: _.template( ($('#form-create-group-tpl').html() || '') ),
 		events: {
-
+			'submit #form-edit-entity-program': 'onEditEntity'
 		},
 		parameters: {
 			url_convocatoria: '',
@@ -195,19 +195,21 @@ app || (app = {});
 		},
 
 		/**
-		*
+		* render entity edit form
 		*/
 		renderEditEntity: function () {
 
 			switch( parseInt(this.model.get('codigo_clase_emprendimiento')) ) {
 				case window._tp.getClassEntrepreneurship['company']:
-						this.$wrapEditEntity.html( this.templateFormCompany( this.model ) );
+						this.$wrapEditEntity.html( this.templateFormCompany(this.model) );
 					break;
+
 				case window._tp.getClassEntrepreneurship['entrepreneurship']:
-						this.$wrapEditEntity.html( this.templateFormEntrepreneurship( this.model ) );
+						this.$wrapEditEntity.html( this.templateFormEntrepreneurship(this.model) );
 					break;
+
 				case window._tp.getClassEntrepreneurship['group']:
-						this.$wrapEditEntity.html( this.templateFormGroup( this.model ) );
+						this.$wrapEditEntity.html( this.templateFormGroup(this.model) );
 					break;
 
 				default:
@@ -217,6 +219,15 @@ app || (app = {});
 			}
 
 			_this.ready();
+		},
+
+		/**
+		* on edit entity
+		*/
+		onEditEntity: function (e) {
+			e.preventDefault();
+
+			var data = window.Misc.formToJson(e.target);
 		}
 	});
 

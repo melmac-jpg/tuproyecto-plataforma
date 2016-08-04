@@ -1059,6 +1059,7 @@ var app = app || {};
 					window.Misc.redirect($linkActive.attr('href'));
 
 				}else {
+
 					if( refTab != '' ) {
 						$('#'+refTab).addClass('active')
 									 .siblings('.content').removeClass('active');

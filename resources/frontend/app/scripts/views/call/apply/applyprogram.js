@@ -218,9 +218,14 @@ app || (app = {});
 		/**
         * get results of mentoring questions
         */
-        getTerms: function () {
+        getTerms: function (triggerRoute) {
+
+        	triggerRoute || (triggerRoute = false);
+
             this.applyTermsView.render();
-            // this.mentoringQuestions.trigger('getData');
+            // this.applyTermsView.trigger('getData');
+
+            app.AppRouter.navigate( Route.route('convocatoria.aplicar', {convocatoria: this.programModel.get('url_convocatoria'), step: 'terminos'}), {trigger: triggerRoute} );
 
             this.parameters.step = 'terminos';
         },
@@ -233,7 +238,7 @@ app || (app = {});
         	triggerRoute || (triggerRoute = false);
 
             this.applyEntityView.render();
-            // this.mentoringQuestions.trigger('getData');
+            // this.applyEntityView.trigger('getData');
 
             app.AppRouter.navigate( Route.route('convocatoria.aplicar', {convocatoria: this.programModel.get('url_convocatoria'), step: 'entidad'}), {trigger: triggerRoute} );
 
@@ -243,9 +248,14 @@ app || (app = {});
         /**
         * get results of mentoring questions
         */
-        getForm: function () {
+        getForm: function (triggerRoute) {
+
+        	triggerRoute || (triggerRoute = false);
+
             this.applyFormView.render();
-            // this.mentoringQuestions.trigger('getData');
+            // this.applyFormView.trigger('getData');
+
+            app.AppRouter.navigate( Route.route('convocatoria.aplicar', {convocatoria: this.programModel.get('url_convocatoria'), step: 'formulario'}), {trigger: triggerRoute} );
 
             this.parameters.step = 'formulario';
         },
