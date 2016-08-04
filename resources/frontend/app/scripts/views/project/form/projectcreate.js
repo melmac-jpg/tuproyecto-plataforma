@@ -27,7 +27,6 @@ app || (app = {});
 			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalCreate');
 
 			//Init Attributes
-			this.stageUserModel = new app.CallStageUserModel();
 			this.$modalLogin = $('#modal-login');
 			this.$formCreate = this.$('#form-create-entity');
 			this.$modalCreateProject = $('#modal-base-create-entity');
@@ -56,7 +55,6 @@ app || (app = {});
 			this.listenTo( this.model, 'change', this.render );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
-			this.listenTo( this.stageUserModel, 'sync', this.responseServerProject );
 
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
@@ -233,57 +231,6 @@ app || (app = {});
 		},
 
 		/**
-		* response call stage Project of the server
-		*/
-		responseServerProject: function ( model, resp, opts ) {
-			// response success or error
-
-			var text = resp.success ? '' : resp.errors,
-				type = resp.success ? 'success' : 'alert';
-
-			if( _.isObject( resp.errors ) ){
-
-				var listError = '<ul>';
-
-				$.each(resp.errors, function(field, item) {
-					 listError += '<li>'+ item[0] +'</li>';
-				});
-				listError += '</ul>';
-
-				text = listError;
-			}
-
-			// close modal
-			this.$modalCreateProject.foundation('reveal', 'close');
-
-			// config alert program apply
-			var configAlert = {
-				'wrap': '#main-wrap',
-				'closeTime': 8000,
-				'speedOpen': 500,
-				'speedClose': 500,
-				'text': text,
-				'type': type
-			};
-
-			//complete proccess
-			window.Misc.removeSpinner({
-				'wrap': this.$el,
-				'direct': false,
-				'callback': (function (conf, re, _this) {
-					return function () {
-						if( re.success ){
-						   window.location.reload();
-
-						}else{
-							window.Misc.showAlertBox( conf );
-						}
-					}
-				})(configAlert, resp, this)
-			});
-		},
-
-		/**
 		* response of the server
 		*/
 		responseServer: function ( model, resp, opts ) {
@@ -325,12 +272,12 @@ app || (app = {});
 								$formReset[0].reset();
 								$formReset.find('.chosen-select')
 										  .trigger("chosen:updated");
-								if($formReset.data('type')){
-									var data = { 'codigo_convocatoria': $formReset.data('call'), 'entity': re.codigo_usuario }
 
-									_this.stageUserModel.save( data, {patch: true, wait:true} );
-
+								if( $formReset.data('type') == 'program'){
+									// Trigger saved event
+									$formReset.trigger('saved', _this.model);
 								}else{
+									// Redirect
 									window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_nickname'), tab: 'basico'}) );
 								}
 

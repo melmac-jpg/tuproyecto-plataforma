@@ -10,39 +10,52 @@ use App\Models;
 
 class ClaseEmprendimiento extends Model {
 
-    protected $table = 'core.clase_emprendimiento';
+	protected $table = 'core.clase_emprendimiento';
 
-    protected $primaryKey = 'codigo_clase_emprendimiento';
+	protected $primaryKey = 'codigo_clase_emprendimiento';
 
 	public $timestamps = false;
 
-    public static function getClass($class) {
-        switch ($class) :
-            case 'idea': return 1;
-            case 'entrepreneurship': return 2;
-            case 'group': return 3;
-            case 'company': return 4;
-            default: return 'Not class identified';
-        endswitch;
-    }
+	public static function getClass($class) {
+		switch ($class) :
+			case 'idea': return 1;
+			case 'entrepreneurship': return 2;
+			case 'group': return 3;
+			case 'company': return 4;
+			default: return 'Not class identified';
+		endswitch;
+	}
 
-    public static function getClasses()
-    {
-        $cache = sprintf('_%s_%s', 'classes_project', RegistroSesion::getInstitution());
-        if (Cache::has($cache)) {
-            return Cache::get($cache);    
-        }
+	public static function getClasses()
+	{
+		$cache = sprintf('_%s_%s', 'classes_project', RegistroSesion::getInstitution());
+		if (Cache::has($cache)) {
+			return Cache::get($cache);
+		}
 
-        return Cache::rememberForever($cache, function() {
-            $query = ClaseEmprendimiento::query();
-            $query->join('core.clase_emprendimiento_insti', function($join) {
-                $join->on('clase_emprendimiento.codigo_clase_emprendimiento', '=', 'clase_emprendimiento_insti.codigo_clase_emprendimiento')
-                    ->where('clase_emprendimiento_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
-                    ->where('clase_emprendimiento_insti.codigo_estado', '=', Estado::getState('active'));
-            });
-            
-            $query->orderby('nombre_clase_emprendimiento', 'asc');
-            return $query->get();      
-        });
-    }
+		return Cache::rememberForever($cache, function() {
+			$query = ClaseEmprendimiento::query();
+			$query->join('core.clase_emprendimiento_insti', function($join) {
+				$join->on('clase_emprendimiento.codigo_clase_emprendimiento', '=', 'clase_emprendimiento_insti.codigo_clase_emprendimiento')
+					->where('clase_emprendimiento_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
+					->where('clase_emprendimiento_insti.codigo_estado', '=', Estado::getState('active'));
+			});
+
+			$query->orderby('nombre_clase_emprendimiento', 'asc');
+			return $query->get();
+		});
+	}
+
+	public static function getClassEntity()
+	{
+		$cache = sprintf('_%s', 'class_entity');
+		if (Cache::has($cache)) {
+			return Cache::get($cache);
+		}
+
+		return Cache::rememberForever($cache, function() {
+			$query = ClaseEmprendimiento::query();
+			return $query->get();
+		});
+	}
 }

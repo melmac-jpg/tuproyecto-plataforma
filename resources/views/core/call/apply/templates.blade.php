@@ -23,7 +23,7 @@
 					</ul>
 				</div>
 
-				<div class="tabs-content">
+				<div id="contents-apply-program" class="tabs-content">
 					<section class="content <%- step == 'terminos' ? 'active': '' %>" id="apply-terms-program">
 						{{-- Render Terms --}}
 					</section>
@@ -44,7 +44,7 @@
 	<div id="modal-base-terms-program" class="reveal-modal-main xmedium clearfix is-fixed content-scroll" data-reveal>
 		{{-- Title modal --}}
 		<div class="title-modal-top">
-			<h3 class="inner-title-modal text-center">Terminos convocatoria</h3>
+			<h3 class="inner-title-modal text-center">Términos convocatoria</h3>
 		</div>
 		{{-- Content modal --}}
 		<div class="content-modal scroll-general-v">
@@ -132,21 +132,38 @@
 			</span>
 		</div>
 
-		<div class="row">
-			<div class="tablet-4 columns input-field">
-				<select id="codigo_usuario" name="codigo_usuario" class="" required data-placeholder="Elige un proyecto" placeholder="Elige un proyecto">
+		<p class="gray-dark-text">Selecciona tu <strong class="dark-text">Proyecto</strong>, <strong class="dark-text">Grupo</strong> o <strong class="dark-text">Empresa</strong> creados anteriormente. Si no cuentas con ninguna de las opciones anteriores, debes crear una haciendo click en el botón “más” (+).</p>
+
+		<div class="row col-equal-height valign-center">
+			<div class="mobile-11 columns input-field">
+				<select id="codigo_usuario" name="codigo_usuario" class="choice-entities-program" required data-placeholder="Elige un proyecto" placeholder="Elige un proyecto">
 					<option value="" disabled selected>Elige un proyecto</option>
 					@foreach( App\Entidad::getEntitysList() as $value)
 						<option value="{{ $value->key }}">{{ $value->value }}</option>
 					@endforeach
 				</select>
-				<label>Categoría:</label>
+				<label>Proyecto:</label>
+			</div>
+			<div class="mobile-1 columns">
+				 <a class="btn-floating btn-large waves-effect waves-light inst-bgcolor-secondary radius" data-tooltip aria-haspopup="true" title="Crear entidad" data-reveal-id="modal-base-create-entity"><i class="mdi mdi-plus"></i></a>
 			</div>
 		</div>
 	</div>
 
-	<div class="content-step-apply-program panel-content radius">
+	<div id="content-data-entity-program" class="content-step-apply-program panel-content radius">
+		{{-- Render entity data --}}
 	</div>
+</script>
+<script type="text/template" id="entity-edit-program-tpl">
+	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-edit-entity-program')) !!}
+		<div class="row">
+			<div class="small-12 columns">
+				<div id="wrap-edit-entity-program">
+					{{-- Render entity form --}}
+				</div>
+			</div>
+		</div>
+	{!! Form::close() !!}
 </script>
 
 <script type="text/template" id="survey-apply-program-tpl">

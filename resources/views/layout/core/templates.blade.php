@@ -1167,11 +1167,7 @@
 		<div class="row">
 			<div class="small-12 columns">
 				<div class="class-detail-container">
-					@foreach( App\ClaseEmprendimiento::getClasses() as $value)
-						<% if(typeclass == '{{ $value->codigo_clase_emprendimiento }}' ){ %>
-							<p class="text-sm gray-light-text">{{ $value->descripcion_clase_emprendimiento }}</p>
-						<% } %>
-					@endforeach
+					<p class="text-sm gray-light-text">{{ App\ClaseEmprendimiento::getClassEntity()->where('codigo_clase_emprendimiento', App\ClaseEmprendimiento::getClass('company'))->first()->descripcion_clase_emprendimiento }}</p>
 				</div>
 			</div>
 		</div>
@@ -1237,11 +1233,7 @@
 		<div class="row">
 			<div class="small-12 columns">
 				<div class="class-detail-container">
-					@foreach( App\ClaseEmprendimiento::getClasses() as $value)
-						<% if(typeclass == '{{ $value->codigo_clase_emprendimiento }}' ){ %>
-							<p class="text-sm gray-light-text">{{ $value->descripcion_clase_emprendimiento }}</p>
-						<% } %>
-					@endforeach
+					<p class="text-sm gray-light-text">{{ App\ClaseEmprendimiento::getClassEntity()->where('codigo_clase_emprendimiento', App\ClaseEmprendimiento::getClass('entrepreneurship'))->first()->descripcion_clase_emprendimiento }}</p>
 				</div>
 			</div>
 		</div>
@@ -1285,11 +1277,7 @@
 		<div class="row">
 			<div class="small-12 columns">
 				<div class="class-detail-container">
-					@foreach( App\ClaseEmprendimiento::getClasses() as $value)
-						<% if(typeclass == '{{ $value->codigo_clase_emprendimiento }}' ){ %>
-							<p class="text-sm gray-light-text">{{ $value->descripcion_clase_emprendimiento }}</p>
-						<% } %>
-					@endforeach
+					<p class="text-sm gray-light-text">{{ App\ClaseEmprendimiento::getClassEntity()->where('codigo_clase_emprendimiento', App\ClaseEmprendimiento::getClass('group'))->first()->descripcion_clase_emprendimiento }}</p>
 				</div>
 			</div>
 		</div>

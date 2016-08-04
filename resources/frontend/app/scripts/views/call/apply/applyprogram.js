@@ -51,7 +51,7 @@ app || (app = {});
 			// Events Listener
 			this.listenTo( this.programModel, 'change', this.render );
 			this.listenTo( this.programModel, 'request', this.loadSpinner );
-			this.listenTo( this.model, 'sync', this.responseServer );
+			this.listenTo( this.programModel, 'sync', this.responseServer );
 
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
@@ -165,12 +165,11 @@ app || (app = {});
 			});
 		},
 
-
 		/**
 		* Load spinner on the request
 		*/
 		loadSpinner: function () {
-			window.Misc.setSpinner( this.$el );
+			window.Misc.setSpinner( this.$('#contents-apply-program') );
 		},
 
 		/**
@@ -178,7 +177,7 @@ app || (app = {});
 		*/
 		responseServer: function ( model, resp, opts ) {
 			window.Misc.removeSpinner({
-				'wrap': this.$el,
+				'wrap': this.$('#contents-apply-program'),
 				'direct': true
 			});
 		},

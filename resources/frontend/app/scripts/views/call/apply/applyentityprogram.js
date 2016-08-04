@@ -13,24 +13,33 @@ app || (app = {});
 		el: '#apply-entity-program',
 		template: _.template( ($('#entity-apply-program-tpl').html() || '') ),
 		events: {
-
+			'change .choice-entities-program': 'onChoiceEntity'
 		},
 		parameters: {
 			url_convocatoria: '',
 			step: ''
 		},
 
+		newEntity: null,
+
 		/**
 		* Constructor Method
 		*/
 		initialize: function (opts) {
+			_.bindAll(this, 'openedModalCreateEntity', 'closedModalCreateEntity', 'onNewEntity');
 
 			// extends parameters
             if( opts.parameters !== undefined && _.isObject(opts.parameters) )
                 this.parameters = $.extend({}, this.parameters, opts.parameters);
 
             //Init Attributes
+            this.$modalCreateEntity = $('#modal-base-create-entity');
 
+            // Events Listener custome
+            this.$modalCreateEntity.off('open.fndtn.reveal', this.openedModalCreateEntity);
+            this.$modalCreateEntity.off('closed.fndtn.reveal', this.closedModalCreateEntity);
+            this.$modalCreateEntity.on('open.fndtn.reveal', this.openedModalCreateEntity);
+            this.$modalCreateEntity.on('closed.fndtn.reveal', this.closedModalCreateEntity);
 		},
 
 		/*
@@ -42,11 +51,86 @@ app || (app = {});
 			attributes['url_convocatoria'] = this.parameters.url_convocatoria;
 			attributes['step'] = this.parameters.step;
 
-			// Initialize attributes
-
 			this.$el.html( this.template(attributes) );
 
+			// Initialize attributes
+			this.$selectEntities = this.$('.choice-entities-program');
+
+			// trigger libraries
+			if( _.has($.fn, 'foundation') ){
+				$(document).foundation('tooltip', 'reflow');
+			}
+
 			return this;
+		},
+
+		/**
+		*
+		*/
+		openedModalCreateEntity: function (e) {
+			if(e.namespace != 'fndtn.reveal') return;
+
+			var $formCreateEntity = this.$modalCreateEntity.find('#form-create-entity');
+
+			$formCreateEntity.data('type', 'program');
+
+			$formCreateEntity.off('saved');
+			$formCreateEntity.on('saved', this.onNewEntity);
+		},
+
+		/**
+		*
+		*/
+		closedModalCreateEntity: function (e) {
+			if(e.namespace != 'fndtn.reveal') return;
+
+			var $formCreateEntity = this.$modalCreateEntity.find('#form-create-entity');
+
+			$formCreateEntity.removeData('type');
+			$formCreateEntity.off('saved');
+		},
+
+		/**
+		* handler event when a new entity was created
+		* @param Object event
+		* @param Object modelEntity
+		*/
+		onNewEntity: function (event, modelEntity) {
+			if( !_.isObject(modelEntity) || !(modelEntity instanceof Backbone.Model) ) {
+				return;
+			}
+
+			this.newEntity = modelEntity;
+
+			// add option to entities select
+			this.$selectEntities.append('<option value="'+ modelEntity.get('codigo_usuario') +'" selected>'+ modelEntity.get('nombre_usuario') +'</option>');
+			this.$selectEntities.trigger('change');
+
+			// reload select materialize
+			if( this.$selectEntities.hasClass('initialized') ) this.$selectEntities.material_select();
+
+			// close create entity modal
+			this.$modalCreateEntity.foundation('reveal', 'close');
+		},
+
+		/**
+		* on choice entity
+		*/
+		onChoiceEntity: function (e) {
+
+			var codEntity = $(e.target).find('option:selected').val();
+
+			if( this.editEntityProgram instanceof Backbone.View ) {
+				this.editEntityProgram.stopListening();
+				this.editEntityProgram.undelegateEvents();
+			}
+
+			this.editEntityProgram = new app.ApplyEditEntityProgramView({
+				el: this.$('#content-data-entity-program'),
+				model: new app.ProjectModel( {'codigo_entidad':codEntity} ),
+				parameters: this.parameters
+			});
+			this.editEntityProgram.trigger('getdata');
 		}
 	});
 
