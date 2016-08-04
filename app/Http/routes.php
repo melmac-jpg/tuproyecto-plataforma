@@ -225,13 +225,9 @@ Route::resource('foro', 'ForoController', ['only' => ['index', 'store']]);
 */
 Route::group(['prefix' => 'proyecto'], function()
 {
-	/*
-	| Category Class Space
-	*/
-	Route::get('claseespacio', ['as' => 'proyecto.clase.espacio', 'uses' => 'CategoriaClaseEspacioController@categoryClassSpace']);
-
 	Route::resource('intereses', 'SectorInteresProyectoController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('patrocinador', 'PatrocinadorEntidadController', ['only' => ['index', 'update', 'destroy']]);
+	Route::resource('categoriaclase', 'CategoriaClaseEspacioController', ['only' => ['show']]);
 
 	/*
 	| Prefix Mentor Emprendimiento

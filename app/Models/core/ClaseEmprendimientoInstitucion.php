@@ -11,4 +11,16 @@ class ClaseEmprendimientoInstitucion extends Model
     protected $primaryKey = 'codigo_clase_empre_insti';
 
 	public $timestamps = false;
+
+   	/**
+	 * Build.
+	 */
+   	public static function build($class)
+   	{
+		$object = new \stdClass();
+		$object->codigo_clase_empre_insti = $class->codigo_clase_empre_insti;
+		$object->codigo_clase_emprendimiento = $class->codigo_clase_emprendimiento;
+		$object->nombre_clase_emprendimiento = $class->nombre_clase_emprendimiento;
+		return $object;
+   	}
 }

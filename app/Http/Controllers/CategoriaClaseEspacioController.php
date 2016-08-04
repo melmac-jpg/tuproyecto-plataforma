@@ -18,7 +18,7 @@ class CategoriaClaseEspacioController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('auth', ['except' => ['index']]);
+        $this->middleware('auth');
     }
 
     /**
@@ -28,7 +28,7 @@ class CategoriaClaseEspacioController extends Controller
      */
     public function index()
     {
-        // 
+        //
     }
 
     /**
@@ -58,9 +58,24 @@ class CategoriaClaseEspacioController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Request $request, $id)
     {
-        //
+    	if($request->ajax()) {
+	    	$query = ClaseEmprendimientoInstitucion::query();
+			$query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+			$query->where('codigo_clase_empre_insti', $id);
+	    	$category = $query->first();
+
+	    	if($category instanceof ClaseEmprendimientoInstitucion) {
+		    	// Prepare response
+		        $response = ClaseEmprendimientoInstitucion::build($category);
+				$response->success = true;
+
+	        	return response()->json($response);
+	    	}
+            return response()->json(['success' => false, 'errors' => 'Clase entidad no identificada']);
+   		}
+   		abort(404);
     }
 
     /**
@@ -95,47 +110,5 @@ class CategoriaClaseEspacioController extends Controller
     public function destroy($id)
     {
         //
-    }
-
-    /**
-     * Category Class Space
-     *
-     * @return Response
-     */
-    public function categoryClassSpace(Request $request)
-    {
-        if ($request->ajax()) {
-            try {
-                if($request->has('classInstitution'))
-                {
-                    $response = new \stdClass();
-                    $response->success = true;
-                    $options = [];
-                    $classInstitution = ClaseEmprendimientoInstitucion::find($request->input('classInstitution'));
-                    if($classInstitution instanceof ClaseEmprendimientoInstitucion ){
-                        $classspace = CategoriaClaseEspacio::where('codigo_clase_emprendimiento', $classInstitution->codigo_clase_emprendimiento)->get();
-
-                        if($classspace->count() > 0) {
-                            foreach ($classspace as $space) {
-                                $spaceItem = new \stdClass();
-                                $spaceItem->codigo_categoria_clase_espacio = $space->codigo_categoria_clase_espacio;
-                                $spaceItem->nombre_categoria_clase_espacio = $space->nombre_categoria_clase_espacio;
-                                $options[] = $spaceItem;
-                            }
-                        }
-                        $response->typeclass = $classInstitution->codigo_clase_emprendimiento;
-
-                        $response->opciones = $options;
-                        return response()->json($response);
-                    } 
-                    return response()->json(['success' => false, 'errors' => 'classInstitution no valido']);
-                }
-                return response()->json(['success' => false, 'errors' => 'classInstitution no valido']);
-            }catch(\Exception $e){
-                Log::error($e->getMessage());
-                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
-            }
-        }
-        abort(404);
     }
 }
