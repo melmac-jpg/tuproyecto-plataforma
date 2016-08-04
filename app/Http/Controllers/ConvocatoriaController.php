@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, View, Response, App, Auth;
+use Request, View, Response, App, Auth, Input;
 
 use App\Convocatoria, App\Fase, App\OrientacionConvocatoria, App\Entidad, App\Usuario;
 
@@ -144,4 +144,33 @@ class ConvocatoriaController extends Controller {
 		}
 		return View::make('core/call/main', ['call' => $call]);
 	}
+
+    /**
+     * Display a valid apply program.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function validApply()
+    {
+    	// if(Request::ajax()) {
+
+    		if(Input::has('codigo_usuario') && Input::has('codigo_convocatoria')) {
+    			// Decrypt src-params
+				list($codigo_convocatoria) = TuProyecto::decryptSrcParams(Input::get('codigo_convocatoria'));
+				if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
+					App::abort(403);
+				}
+				$call = Convocatoria::find($codigo_convocatoria);
+				if(!$call instanceof Convocatoria) {
+					App::abort(404);
+				}
+
+				$usuario = Usuario::find(Input::get('codigo_usuario'));
+
+				return response()->json(['success' => true, 'url_proyecto' => $usuario->nickname_usuario]);
+    		}
+			return response()->json(['success' => false, 'errors' => 'Hola mundo valid']);
+    	// }
+    	abort(404);
+    }
 }
