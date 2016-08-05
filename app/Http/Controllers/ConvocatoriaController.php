@@ -109,17 +109,15 @@ class ConvocatoriaController extends Controller {
 	/**
 	 * Show the form for apply the specified phase program.
 	 *
-	 * @param  string $url_proyecto
-	 * @param  string encrypted  $codigo_convocatoria
-	 * @param  string $nickname_usuario
-	 * @param  string encrypted  $codigo_fase
+	 * @param  string $program
+	 * @param  string $step
 	 * @return Response
 	 */
-	public function apply($call, $step)
+	public function apply($program, $step)
 	{
-		$call = Convocatoria::getCall($call);
-		if(!$call instanceof Convocatoria) {
-            App::abort(404);
+		$program = Convocatoria::getCall($program);
+		if(!$program instanceof Convocatoria) {
+        	abort(404);
 		}
 
 		return view('core.call.main');
@@ -132,17 +130,17 @@ class ConvocatoriaController extends Controller {
 	 * @param  String  $call
 	 * @return Response
 	 */
-	public function showUrl($call)
+	public function showUrl($program)
 	{
-		$call = Convocatoria::getCall($call);
-		if(!$call instanceof Convocatoria) {
-            App::abort(404);
+		$program = Convocatoria::getCall($program);
+		if(!$program instanceof Convocatoria) {
+        	abort(404);
 		}
 
 		if (Request::ajax()) {
-			return Response::json(Convocatoria::buildCall($call));
+			return Response::json(Convocatoria::buildCall($program));
 		}
-		return View::make('core/call/main', ['call' => $call]);
+		return View::make('core/call/main', ['call' => $program]);
 	}
 
     /**
