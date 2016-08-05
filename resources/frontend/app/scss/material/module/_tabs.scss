@@ -230,7 +230,7 @@ $tabs-menu-height: rem-calc(50) !default;
 	    display: block;
 	    background: #BD8044;
 	    height: 100%;
-	    @include transition(0.3s ease);
+	    @include transition(0.5s ease-out .1s);
 	  }
 	}
 
@@ -264,7 +264,7 @@ $tabs-menu-height: rem-calc(50) !default;
     }
 
 	  // &.complete,
-	  &.active  {
+	  &.active {
 
 	  	.bullet {
 	  		@include box-shadow(0 2px 4px rgba(#000, 0.2), 0 0 0 10px #BD8044);
@@ -304,6 +304,6 @@ $tabs-menu-height: rem-calc(50) !default;
 	  width: 8px;
 	  height: 8px;
 	  @include border-radius(100%);
-	  @include transition(0.3s ease);
+	  @include transition(0.3s ease .1s);
 	}
 }

@@ -227,7 +227,6 @@ app || (app = {});
 		*
 		*/
 		onGetTerms: function (e) {
-
 			this.getTerms(false);
 		},
 
@@ -235,7 +234,6 @@ app || (app = {});
 		*
 		*/
 		onGetEntity: function (e) {
-
 			this.getEntity(false);
 		},
 
@@ -243,7 +241,6 @@ app || (app = {});
 		*
 		*/
 		onGetForm: function (e) {
-
 			this.getForm(false);
 		},
 
@@ -262,6 +259,7 @@ app || (app = {});
 
             app.AppRouter.navigate( Route.route('convocatoria.aplicar', {convocatoria: this.programModel.get('url_convocatoria'), step: 'terminos'}), {trigger: triggerRoute} );
 
+            this.ready();
             this.parameters.step = 'terminos';
         },
 
@@ -277,6 +275,7 @@ app || (app = {});
 
             app.AppRouter.navigate( Route.route('convocatoria.aplicar', {convocatoria: this.programModel.get('url_convocatoria'), step: 'entidad'}), {trigger: triggerRoute} );
 
+            this.ready();
             this.parameters.step = 'entidad';
         },
 
@@ -292,6 +291,7 @@ app || (app = {});
 
             app.AppRouter.navigate( Route.route('convocatoria.aplicar', {convocatoria: this.programModel.get('url_convocatoria'), step: 'formulario'}), {trigger: triggerRoute} );
 
+            this.ready();
             this.parameters.step = 'formulario';
         },
 

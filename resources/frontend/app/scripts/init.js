@@ -1086,21 +1086,13 @@ var app = app || {};
 					$tabChildren = $elTab.find('dd, .tab-title'),
 					$barProgress = $elTab.find('.bar__fill');
 
-				// var percentageBar = (100 / $tabChildren.length) * ( $tabChildren.index($tabChildren.filter('.active')) );
 				var percentageBar =  ($tabChildren.index($tabChildren.filter('.active'))) / ($tabChildren.length - 1) * 100;
 				$barProgress.css({'width': percentageBar + '%' });
 			});
 
-			$('[data-tab].tabs-progress-bar').load(function (event, tab) {
-
-				var $elTab = $(event.currentTarget),
-					$tabChildren = $elTab.find('dd, .tab-title'),
-					$barProgress = $elTab.find('.bar__fill');
-
-				// var percentageBar = (100 / $tabChildren.length) * ( $tabChildren.index($tabChildren.filter('.active')) );
-				var percentageBar =  ($tabChildren.index($tabChildren.filter('.active'))) / ($tabChildren.length - 1) * 100;
-				$barProgress.css({'width': percentageBar + '%' });
-			});
+			window.setTimeout(function () {
+				$('[data-tab].tabs-progress-bar').trigger('toggled');
+			}, 1500);
 		},
 
 		/**

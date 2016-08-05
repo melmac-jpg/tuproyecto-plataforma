@@ -10,7 +10,7 @@
 				<div class="content-progress-apply-program panel-info radius">
 					<ul class="list-program-apply tabs-progress-bar tabs-route" data-tab data-tab-init="is_hover:false">
 						<li class="bar">
-							<div style="width: 33%;" class="bar__fill"></div>
+							<div style="width: 0%;" class="bar__fill"></div>
 						</li>
 						<li class="tab-title">
 							<a title="" aria-controls="">
@@ -182,6 +182,12 @@
 			</div>
 		</div>
 	{!! Form::close() !!}
+</script>
+<script type="text/template" id="invalid-message-apply-program-tpl">
+	<div class="">
+		<i class="mdi mdi-clipboard-check mdi-36 sky-blue"></i>
+		<span class="lighter-text gray-base-text">El proyecto <strong class="dark-text">Lorem ipsum dolor sit amet</strong> ya se encuentra inscrito en esta convocatoria.</span>
+	</div>
 </script>
 
 {{-- Form apply step --}}

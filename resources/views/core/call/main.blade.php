@@ -288,25 +288,25 @@
 						<div id="call-submenu-tabs" class="clearfix">
 							<ul id="call-tabs-filter" class="tabs-sub-nav tabs tabs-route inline-list-items text-center" data-tab>
 								<li class="tab-title active">
-									<a href="#content-description-call" title="Descripción" class="linkto- inst-color">Descripción</a>
+									<a href="#content-description-call" title="Descripción" class="linkto-inst-color">Descripción</a>
 								</li>
 								<li class="tab-title">
-									<a href="#content-discussion-call" title="Discusiones" class="linkto- inst-color">Discusiones</a>
+									<a href="#content-discussion-call" title="Discusiones" class="linkto-inst-color">Discusiones</a>
 								</li>
 								<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
 									<li class="tab-title">
-										<a href="#content-terms-call" title="Términos" class="linkto- inst-color">Términos</a>
+										<a href="#content-terms-call" title="Términos" class="linkto-inst-color">Términos</a>
 									</li>
 								<% } %>
 								<% if (!_.isUndefined(politicas_convocatoria) && !_.isNull(politicas_convocatoria)) { %>
 									<li class="tab-title">
-										<a href="#content-policies-call" title="Términos" class="linkto- inst-color">Políticas</a>
+										<a href="#content-policies-call" title="Términos" class="linkto-inst-color">Políticas</a>
 									</li>
 								<% } %>
 
 								<% if(documentos.length) { %>
 									<li class="tab-title">
-										<a href="#content-documents-call" title="Documentos" class="linkto- inst-color">Documentos</a>
+										<a href="#content-documents-call" title="Documentos" class="linkto-inst-color">Documentos</a>
 									</li>
 								<% } %>
 							</ul>

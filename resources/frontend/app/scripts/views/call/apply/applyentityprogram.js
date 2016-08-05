@@ -12,6 +12,7 @@ app || (app = {});
 	app.ApplyEntityProgramView = Backbone.View.extend({
 		el: '#apply-entity-program',
 		template: _.template( ($('#entity-apply-program-tpl').html() || '') ),
+		templateInvalid: _.template( ($('#invalid-message-apply-program-tpl').html() || '') ),
 		events: {
 			'change .choice-entities-program': 'onChoiceEntity'
 		},
@@ -26,7 +27,7 @@ app || (app = {});
 		* Constructor Method
 		*/
 		initialize: function (opts) {
-			_.bindAll(this, 'openedModalCreateEntity', 'closedModalCreateEntity', 'onNewEntity');
+			_.bindAll(this, 'openedModalCreateEntity', 'closedModalCreateEntity', 'onNewEntity', 'responseValidateProgram');
 
 			// extends parameters
             if( opts.parameters !== undefined && _.isObject(opts.parameters) )
@@ -34,6 +35,12 @@ app || (app = {});
 
             //Init Attributes
             this.$modalCreateEntity = $('#modal-base-create-entity');
+            this.configAlert = {
+				'wrapper': '#main-wrap',
+				'closeTime': 8000,
+				'speedOpen': 500,
+				'speedClose': 500
+			};
 
             // Events Listener custome
             this.$modalCreateEntity.off('open.fndtn.reveal', this.openedModalCreateEntity);
@@ -120,18 +127,67 @@ app || (app = {});
 
 			var codEntity = $(e.target).find('option:selected').val();
 
-			if( this.editEntityProgram instanceof Backbone.View ) {
-				this.editEntityProgram.stopListening();
-				this.editEntityProgram.undelegateEvents();
-			}
+			$.get(window.Misc.urlFull( Route.route('convocatoria.aplicar.validacion', {codigo_convocatoria: this.model.get('codigo_convocatoria'), codigo_usuario: codEntity}) ), this.responseValidateProgram);
+		},
 
-			this.editEntityProgram = new app.ApplyEditEntityProgramView({
-				el: this.$('#content-data-entity-program'),
-				model: new app.ProjectModel( {'codigo_entidad':codEntity} ),
-				parameters: this.parameters
-			});
-			this.editEntityProgram.trigger('getdata');
+		/**
+		* Handler responsive validate program
+		* @param Object resp
+		*/
+		responseValidateProgram: function (resp) {
+
+			if( resp.success !== undefined ) {
+
+				var type = resp.success ? 'success' : 'alert',
+					text = resp.success ?
+						   (resp.message !== undefined ? resp.message : '')
+						   : resp.errors;
+
+				if( _.isObject(resp.errors) ){
+					var listError = '<ul>';
+
+					$.each(resp.errors, function(field, item) {
+						 listError += '<li>'+ item[0] +'</li>';
+					});
+					listError += '</ul>';
+					text = listError;
+				}
+
+				var conf = {
+					'text': text,
+					'type': type
+				};
+
+				_.extend(this.configAlert, conf);
+
+				// validate responsive success
+				if( resp.success ) {
+
+					// if entity was applied
+					if( resp.applied ) {
+						this.$('#content-data-entity-program').html( this.templateInvalid({}) );
+
+					}else {
+
+						if( this.editEntityProgram instanceof Backbone.View ) {
+							this.editEntityProgram.stopListening();
+							this.editEntityProgram.undelegateEvents();
+						}
+
+						this.editEntityProgram = new app.ApplyEditEntityProgramView({
+							el: this.$('#content-data-entity-program'),
+							model: new app.ProjectModel( {'url_nickname': resp.url_proyecto} ),
+							parameters: this.parameters
+						});
+						this.editEntityProgram.trigger('getdata');
+					}
+
+				}else {
+					window.Misc.showAlertBox(this.configAlert);
+				}
+			}
 		}
+
 	});
 
 })(jQuery, this, this.document);

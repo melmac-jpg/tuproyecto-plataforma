@@ -92,11 +92,6 @@ app || (app = {});
 		*/
 		afterRender: function () {
 
-			// to check apply program step
-            if( this.parameters.step.length ){
-                this.switchStep( this.parameters.step );
-            }
-
 			this.ready();
 		},
 
