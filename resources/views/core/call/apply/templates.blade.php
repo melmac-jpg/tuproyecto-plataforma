@@ -181,12 +181,24 @@
 				</div>
 			</div>
 		</div>
+		<div class="row">
+			<div class="small-12 columns save-section text-right">
+				<ul class="inline-list-items">
+					<li>
+						<a href="<%- Route.route('convocatoria.convocatoria', {'convocatoria': url_convocatoria}) %>" class="button xmedium white btn-shadow radius">Regresar</a>
+					</li>
+					<li>
+						<button class="page-next-apply-program button xmedium sky-blue btn-shadow radius" type="submit" >Continuar</button>
+					</li>
+				</ul>
+			</div>
+		</div>
 	{!! Form::close() !!}
 </script>
 <script type="text/template" id="invalid-message-apply-program-tpl">
 	<div class="">
-		<i class="mdi mdi-clipboard-check mdi-36 sky-blue"></i>
-		<span class="lighter-text gray-base-text">El proyecto <strong class="dark-text">Lorem ipsum dolor sit amet</strong> ya se encuentra inscrito en esta convocatoria.</span>
+		<i class="mdi mdi-clipboard-check mdi-36 vcenter sky-blue"></i>
+		<span class="lighter-text gray-base-text">El proyecto <strong class="dark-text"><%- nombre_usuario %></strong> ya se encuentra inscrito en esta convocatoria.</span>
 	</div>
 </script>
 

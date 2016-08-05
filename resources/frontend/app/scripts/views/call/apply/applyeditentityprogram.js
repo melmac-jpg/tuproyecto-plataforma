@@ -74,10 +74,10 @@ app || (app = {});
 			attributes['url_convocatoria'] = this.parameters.url_convocatoria;
 			attributes['step'] = this.parameters.step;
 
+			this.$el.html( this.template(attributes) );
+
 			// Initialize attributes
 			this.$wrapEditEntity = this.$('#wrap-edit-entity-program');
-
-			this.$el.html( this.template(attributes) );
 		},
 
 		/**
@@ -172,13 +172,13 @@ app || (app = {});
 				'callback': (function (conf, re, _this) {
 					return function () {
 
+						_this.renderEditEntity();
+
 						if( re.success !== undefined ) {
 							if( re.success ){
 								// $formReset[0].reset();
 								// $formReset.find('.chosen-select')
 								// 		  .trigger("chosen:updated");
-
-								_this.renderEditEntity();
 
 							}else{
 								window.Misc.showAlertBox( conf );
@@ -193,6 +193,8 @@ app || (app = {});
 		* render entity edit form
 		*/
 		renderEditEntity: function () {
+
+			console.log( parseInt(this.model.get('codigo_clase_emprendimiento')) );
 
 			switch( parseInt(this.model.get('codigo_clase_emprendimiento')) ) {
 				case window._tp.getClassEntrepreneurship['company']:
@@ -213,7 +215,7 @@ app || (app = {});
 				break;
 			}
 
-			_this.ready();
+			this.ready();
 		},
 
 		/**

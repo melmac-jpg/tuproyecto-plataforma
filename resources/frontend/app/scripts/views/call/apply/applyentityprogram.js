@@ -165,7 +165,7 @@ app || (app = {});
 
 					// if entity was applied
 					if( resp.applied ) {
-						this.$('#content-data-entity-program').html( this.templateInvalid({}) );
+						this.$('#content-data-entity-program').html( this.templateInvalid({nombre_usuario: (resp.nombre_usuario || '')}) );
 
 					}else {
 
@@ -174,9 +174,13 @@ app || (app = {});
 							this.editEntityProgram.undelegateEvents();
 						}
 
+						var entityModel = new app.ProjectModel();
+						entityModel.idAttribute = 'url_nickname';
+						entityModel.set({'url_nickname': resp.url_nickname}, {'silent':true});
+
 						this.editEntityProgram = new app.ApplyEditEntityProgramView({
 							el: this.$('#content-data-entity-program'),
-							model: new app.ProjectModel( {'url_nickname': resp.url_proyecto} ),
+							model: entityModel,
 							parameters: this.parameters
 						});
 						this.editEntityProgram.trigger('getdata');
