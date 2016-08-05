@@ -10,7 +10,7 @@ use TuProyecto;
 
 use Request, View, Response, App, Auth, Input;
 
-use App\Convocatoria, App\Fase, App\OrientacionConvocatoria, App\Entidad, App\Usuario, App\RegistroFaseUsuario;
+use App\Convocatoria, App\OrientacionConvocatoria, App\Usuario, App\RegistroFaseUsuario, App\Estado;
 
 class ConvocatoriaController extends Controller {
 
@@ -185,11 +185,12 @@ class ConvocatoriaController extends Controller {
 			// Validate apply
 			$query = RegistroFaseUsuario::query();
 			$query->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
+			$query->where('registro_fase_usuario.codigo_estado', Estado::getState('active'));
 			$query->where('registro_fase_usuario.codigo_usuario', $user->codigo_usuario);
 			$query->where('fase.codigo_convocatoria', $program->codigo_convocatoria);
 			$stages = $query->get();
 			if($stages->count() > 0) {
-				return response()->json(['success' => true, 'applied' => true]);
+				return response()->json(['success' => true, 'applied' => true, 'nombre_usuario' => $user->nombre_usuario]);
 			}
 			return response()->json(['success' => true, 'applied' => false, 'url_nickname' => $user->nickname_usuario]);
     	}
