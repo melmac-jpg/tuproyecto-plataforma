@@ -110,8 +110,12 @@
 										<div class="program-info-detail">
 											<div class="row col-equal-height valign-bottom">
 												<div class="mobile-6 tablet-5 columns">
-													<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-shadow btn-clean-margin">{{ transtp('programs.apply') }}</a>
 
+													<% if(opened) { %>
+														<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-shadow btn-clean-margin">{{ transtp('programs.apply') }}</a>
+													<% }else{ %>
+														<span class="text-sm thin-text gray-light-text">No puedes participar en esta convocatoria</span>
+													<% } %>
 													<!-- <div class="row collapse">
 														{{-- Other messages --}}
 														<% if( registered  || registered_entity) { %>
