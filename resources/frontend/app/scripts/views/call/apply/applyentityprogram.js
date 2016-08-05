@@ -72,7 +72,7 @@ app || (app = {});
 		},
 
 		/**
-		*
+		* on opened modal
 		*/
 		openedModalCreateEntity: function (e) {
 			if(e.namespace != 'fndtn.reveal') return;
@@ -86,7 +86,7 @@ app || (app = {});
 		},
 
 		/**
-		*
+		* on closed modal
 		*/
 		closedModalCreateEntity: function (e) {
 			if(e.namespace != 'fndtn.reveal') return;
@@ -127,6 +127,7 @@ app || (app = {});
 
 			var codEntity = $(e.target).find('option:selected').val();
 
+			window.Misc.setSpinner( this.$('#content-data-entity-program') );
 			$.get(window.Misc.urlFull( Route.route('convocatoria.aplicar.validacion', {codigo_convocatoria: this.model.get('codigo_convocatoria'), codigo_usuario: codEntity}) ), this.responseValidateProgram);
 		},
 
@@ -189,6 +190,11 @@ app || (app = {});
 				}else {
 					window.Misc.showAlertBox(this.configAlert);
 				}
+
+				window.Misc.removeSpinner({
+					'wrap': this.$('#content-data-entity-program'),
+					'direct': true
+				});
 			}
 		}
 

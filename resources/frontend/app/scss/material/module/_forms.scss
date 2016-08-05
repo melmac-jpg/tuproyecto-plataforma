@@ -1043,8 +1043,8 @@ ul.list-info-editing {
 
   &:hover, &:focus, &.qq-upload-drop-area-active {
     .edit-photo, .change-photo, .edit-video, .change-video {
-      display: block;
-      visibility: visible;
+      clip: auto;
+      @include opacity(1);
     }
   }
 
@@ -1064,10 +1064,9 @@ ul.list-info-editing {
 	font: {
 		size: rem-calc(16);
 	}
-	display: none;
-	visibility: hidden;
-	@include transition-delay(0s);
-	@include transition-duration(0s);
+	clip: rect(0px,0px,0px,0px);
+	@include opacity(0);
+	@include transition( all 0.3s ease );
 
 	&.icon-circle {
 		width: auto;
@@ -1171,8 +1170,8 @@ ul.list-info-editing {
 .video-content-preview {
 	position: relative;
 	// min-height: rem-calc(300);
-	background-color: scale-color($color-alt-form, $lightness: 65%);
-	.icon-placeholder{
+	background-color: $gray-light-alt;
+	.icon-placeholder {
 			position: absolute;
 			top: 50%;
 			left: 50%;
@@ -1181,14 +1180,14 @@ ul.list-info-editing {
 				left: rem-calc(-80);
 			}
 			font: {
-				size: rem-calc(160);
+				size: rem-calc(180);
 			}
-			color: $white;
+			color: $gray-concrete;
 		}
 }
 // Style image placeholder
 .image-thumbnail-preview {
-	background-color: scale-color($color-alt-form, $lightness: 65%);
+	background-color: $gray-light-alt;
 	min-height: rem-calc(293);
 
 	img{
@@ -1207,9 +1206,9 @@ ul.list-info-editing {
 			left: rem-calc(-80);
 		}
 		font: {
-			size: rem-calc(160);
+			size: rem-calc(180);
 		}
-		color: $white;
+		color: $gray-concrete;
 	}
 }
 

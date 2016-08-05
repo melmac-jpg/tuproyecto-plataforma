@@ -212,19 +212,19 @@
 				<% if(_.isArray(opciones) && opciones.length){ %>
 					<select name="codigo_categoria_clase_espacio" id="codigo_categoria_clase_espacio" data-placeholder="Selecciona" placeholder="Selecciona" required class="choice-select" >
 						<option value=""></option>
-							<% _.each(opciones, function (option) { %>
-								<option value="<%- option.codigo_categoria_clase_espacio %>" id="<%- option.codigo_categoria_clase_espacio %>" ><%- option.nombre_categoria_clase_espacio %>
-								</option>
-							<% }) %>
+						<% _.each(opciones, function (option) { %>
+							<option value="<%- option.codigo_categoria_clase_espacio %>" id="<%- option.codigo_categoria_clase_espacio %>" ><%- option.nombre_categoria_clase_espacio %>
+							</option>
+						<% }) %>
 					</select>
-				<% } %>	
+				<% } %>
 			</div>
 		</div>
 	</script>
 
 	{{-- Info new contact template --}}
 	<script type="text/template" id="info-new-contact-tpl">
-		
+
 		<label for="precio_producto" class="title-profile-entity-field sky-blue-text">
 			Contacto principal
 		</label>
@@ -302,7 +302,7 @@
 
 	{{-- Info exist contact template --}}
 	<script type="text/template" id="info-exist-contact-tpl">
-		
+
 		<label for="precio_producto" class="title-profile-entity-field sky-blue-text">
 			Contacto Existe
 		</label>

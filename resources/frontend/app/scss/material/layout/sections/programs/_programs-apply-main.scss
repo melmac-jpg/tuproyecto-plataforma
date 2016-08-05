@@ -27,6 +27,38 @@
 					right: rem-calc(80);
 				}
 			}
+
+			.image-profile-entity, .video-profile-entity {
+				width: 100%;
+				border: 2px solid $white;
+				margin-top: rem-calc(40);
+				@include box-shadow(1px 1px 8px rgba($black, .4));
+				max-width: rem-calc(335);
+				min-height: rem-calc(335) / 1.7;
+
+				> img {
+					width: 100%;
+					height: auto;
+				}
+
+				.flex-video {
+					margin-bottom: 0;
+				}
+
+				.edit-photo, .change-photo, .edit-video, .change-video {
+					width: auto;
+					height: auto;
+					left: auto;
+					right: 10px;
+					bottom: 10px;
+					clip: auto;
+					@include opacity(1);
+				}
+			}
 		}
+	}
+
+	#container-form-videodata {
+		width: rem-calc(700);
 	}
 }

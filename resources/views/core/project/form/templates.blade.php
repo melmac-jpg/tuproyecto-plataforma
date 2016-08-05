@@ -98,6 +98,7 @@
 			</div>
 		</div>
 	{!! Form::close() !!}
+
 </script>
 
 <script type="text/template" id="edit-project-socials-form-tpl">

@@ -229,7 +229,7 @@
 		font-size: rem-calc(38);
 		text-align: center;
 		@include opacity(0);
-		@include transition( all 0.2s linear );
+		@include transition( all 0.3s ease );
 
 		> i {
 			font-size: .7em;

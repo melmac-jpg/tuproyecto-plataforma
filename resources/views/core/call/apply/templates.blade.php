@@ -76,6 +76,8 @@
 		</div>
 		<a class="close content-close close-reveal-modal">&#215;</a>
 	</div>
+
+	<div id="drop-edit-form-lg" data-dropdown-content class="md-dropdown content large" aria-hidden="true"></div>
 </script>
 
 {{-- Terms apply step --}}
@@ -83,10 +85,6 @@
 	<div class="content-step-apply-program panel-content with-header radius">
 		{{-- header panel --}}
 		<div class="header-panel-program content-header-panel no-shadow radius-top">
-			<div id="step-profile-main-image" class="wrapper-image-edit image-area-drop confirm-profile-circle">
-				{{-- Render image template--}}
-			</div>
-
 			<div class="hpanel-title">
 				<h3 class="white-text thin-header"><%- nombre_convocatoria %></h3>
 			</div>
@@ -137,10 +135,6 @@
 	<div class="content-step-apply-program panel-content with-header radius">
 		{{-- header panel --}}
 		<div class="header-panel-program content-header-panel no-shadow radius-top">
-			<div id="step-profile-main-image" class="wrapper-image-edit image-area-drop confirm-profile-circle">
-				{{-- Render image template--}}
-			</div>
-
 			<div class="hpanel-title">
 				<h3 class="white-text">Elige tu Proyecto, Grupo o Empresa</h3>
 			</div>
@@ -176,11 +170,49 @@
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-edit-entity-program')) !!}
 		<div class="row">
 			<div class="small-12 columns">
+
 				<div id="wrap-edit-entity-program">
 					{{-- Render entity form --}}
 				</div>
+
+				<div class="row">
+					<div class="small-6 columns">
+						<label class="label single text-xlg inst-color-secondary">Imagen:</label>
+						<div id="program-entity-edit-image" class="wrapper-image-edit image-area-drop image-profile-entity">
+							<img src="<%- imagen_usuario %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="image-entity-program" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+							<% if(owner){ %>
+								<button id="change-img-entity-program" class="edit-photo change-photo icon-circle white xsmall icon-24 circle-shadow" data-tooltip aria-haspopup="true" title="Editar imagen">
+									<div class="edit-photo-content">
+										<i class="mdi mdi-pencil gray-light"></i>
+									</div>
+								</button>
+							<% } %>
+							<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>">
+						</div>
+					</div>
+
+					<div class="small-6 columns">
+						<label class="label single text-xlg inst-color-secondary">Video:</label>
+						<div class="wrapper-video-edit video-content-preview video-profile-entity">
+							<div class="flex-video widescreen vimeo">
+								<i class="mdi mdi-file-video icon-placeholder"></i>
+								<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+
+								<% if(owner){ %>
+									<button class="edit-video change-video icon-circle white xsmall icon-24 circle-shadow edit-field change-video-entity-program" data-dropdown="drop-edit-form-lg" aria-controls="drop-edit-form-lg" aria-expanded="false" data-options="align:left" data-edit-template="video-project" data-tooltip aria-haspopup="true" title="Editar video">
+										<div class="edit-video-content">
+											<i class="mdi mdi-pencil gray-light"></i>
+										</div>
+									</button>
+								<% } %>
+							</div>
+						</div>
+					</div>
+				</div>
+
 			</div>
 		</div>
+
 		<div class="row">
 			<div class="small-12 columns save-section text-right">
 				<ul class="inline-list-items">
@@ -200,6 +232,15 @@
 		<i class="mdi mdi-clipboard-check mdi-36 vcenter sky-blue"></i>
 		<span class="lighter-text gray-base-text">El proyecto <strong class="dark-text"><%- nombre_usuario %></strong> ya se encuentra inscrito en esta convocatoria.</span>
 	</div>
+	<div class="row">
+		<div class="small-12 columns save-section text-right">
+			<ul class="inline-list-items">
+				<li>
+					<a href="#" class="button xmedium white btn-shadow radius">Regresar</a>
+				</li>
+			</ul>
+		</div>
+	</div>
 </script>
 
 {{-- Form apply step --}}
@@ -207,10 +248,6 @@
 	<div class="content-step-apply-program panel-content with-header radius">
 		{{-- header panel --}}
 		<div class="header-panel-program content-header-panel no-shadow radius-top">
-			<div id="step-profile-main-image" class="wrapper-image-edit image-area-drop confirm-profile-circle">
-				{{-- Render image template--}}
-			</div>
-
 			<div class="hpanel-title">
 				<h3 class="white-text">In hac habitasse platea dictumst.</h3>
 			</div>
@@ -222,4 +259,29 @@
 
 		{{-- Render survey --}}
 	</div>
+</script>
+
+{{-- form edit video entity --}}
+<script type="text/template" id="edit-project-video-form-tpl">
+
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-video-project') ) !!}
+		<div class="row">
+			<div class="small-6 columns">
+				<div class="video-content-preview flex-video widescreen vimeo">
+					<i class="icon icon-cam-video icon-placeholder"></i>
+					<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+				</div>
+			</div>
+			<div class="small-6 columns input-field">
+				<input type="text" name="video_entidad" id="video-project-txt" value="<%- video_entidad %>" placeholder="Introduce una URL de un vídeo de youtube">
+				<label for="video-project-txt">Vídeo de Youtube:</label>
+			</div>
+		</div>
+		<div class="row">
+			<div class="columns tablet-3 tablet-offset-9">
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			</div>
+		</div>
+	{!! Form::close() !!}
+
 </script>
