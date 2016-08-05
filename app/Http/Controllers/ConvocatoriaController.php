@@ -190,7 +190,7 @@ class ConvocatoriaController extends Controller {
 			$query->where('fase.codigo_convocatoria', $program->codigo_convocatoria);
 			$stages = $query->get();
 			if($stages->count() > 0) {
-				return response()->json(['success' => true, 'applied' => true, 'nombre_usuario' => $user->nombnre_usuario]);
+				return response()->json(['success' => true, 'applied' => true, 'nombre_usuario' => $user->nombre_usuario]);
 			}
 			return response()->json(['success' => true, 'applied' => false, 'url_nickname' => $user->nickname_usuario]);
     	}
