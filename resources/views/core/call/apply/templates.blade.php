@@ -57,6 +57,7 @@
 
 	</div>
 
+	{{-- Modal terms --}}
 	<div id="modal-base-terms-program" class="reveal-modal-main xmedium clearfix is-fixed content-scroll" data-reveal>
 		{{-- Title modal --}}
 		<div class="title-modal-top">
@@ -77,7 +78,8 @@
 		<a class="close content-close close-reveal-modal">&#215;</a>
 	</div>
 
-	<div id="drop-edit-form-lg" data-dropdown-content class="md-dropdown content large" aria-hidden="true"></div>
+	{{-- dropdown edit form --}}
+	<div id="drop-edit-form-lg" data-dropdown-content class="md-dropdown content radius large" aria-hidden="true"></div>
 </script>
 
 {{-- Terms apply step --}}
@@ -196,7 +198,7 @@
 						<div class="wrapper-video-edit video-content-preview video-profile-entity">
 							<div class="flex-video widescreen vimeo">
 								<i class="mdi mdi-file-video icon-placeholder"></i>
-								<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+								<iframe id="video-project-preview" class="preview-video preview-video-project" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 
 								<% if(owner){ %>
 									<button class="edit-video change-video icon-circle white xsmall icon-24 circle-shadow edit-field change-video-entity-program" data-dropdown="drop-edit-form-lg" aria-controls="drop-edit-form-lg" aria-expanded="false" data-options="align:left" data-edit-template="video-project" data-tooltip aria-haspopup="true" title="Editar video">
@@ -205,6 +207,7 @@
 										</div>
 									</button>
 								<% } %>
+								<input type="hidden" name="video_entidad" class="input-video-project" value="">
 							</div>
 						</div>
 					</div>
@@ -256,9 +259,12 @@
 				<i class="mdi mdi-file-check"></i>
 			</span>
 		</div>
-
-		{{-- Render survey --}}
 	</div>
+
+	{{-- Render survey --}}
+	<section id="survey-content" class="survey-content">
+		{{-- Render survey --}}
+	</section>
 </script>
 
 {{-- form edit video entity --}}

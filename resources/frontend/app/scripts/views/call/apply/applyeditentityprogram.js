@@ -428,7 +428,10 @@ app || (app = {});
 
             this.projectEditVideo = new app.ProjectEditVideo({
             	model: this.model,
-            	dropdown: $('#drop-edit-form-lg')
+            	parameters: {
+	            	dropdown: $('#drop-edit-form-lg'),
+	            	canSave: false
+            	}
             });
 
             $('#drop-edit-form-lg').html( this.projectEditVideo.render().el );
