@@ -175,6 +175,7 @@ app || (app = {});
 							this.editEntityProgram.undelegateEvents();
 						}
 
+						// Render and fetch new entity
 						var entityModel = new app.ProjectModel();
 						entityModel.idAttribute = 'url_nickname';
 						entityModel.set({'url_nickname': resp.url_nickname}, {'silent':true});

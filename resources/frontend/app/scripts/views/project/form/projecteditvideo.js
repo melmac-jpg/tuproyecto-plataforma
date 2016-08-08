@@ -51,6 +51,7 @@ app || (app = {});
 
             this.$el.html( this.template(attributes) );
 
+            // Initialize reference to elements
             this.$videoPreview = this.$('#video-project-preview');
 
             return this;
@@ -67,10 +68,9 @@ app || (app = {});
             	this.model.save(data, {patch:true, wait:true});
 
             }else {
+
             	if( this.$editVideoPreview != undefined && this.$editVideoPreview.length ){
-
             		if( window.Misc.isUrl(data['video_entidad']) ) {
-
             			this.$editVideoPreview.attr('src', window.Misc.convertVideoEmbed(data['video_entidad'],'embed') );
             		}
             	}

@@ -1174,15 +1174,15 @@
 
 		<div class="row">
 			<div class="tablet-4 columns input-field">
-				<input type="text" name="identificacion_usuario" id="identificacion_usuario" required class="validate" >
+				<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- identificacion_usuario %>" required class="validate" >
 				<label for="identificacion_usuario">Nit</label>
 			</div>
 			<div class="tablet-4 columns input-field">
-				<input type="text" name="nombre_usuario" id="nombre_usuario" value="" required pattern="[a-zA-Z]+" class="validate" length="200">
+				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="200">
 				<label for="nombre_usuario">Nombre de la entidad</label>
 			</div>
 			<div class="small-4 columns">
-				<input name="entidad_apoyo_emprendimiento" id="entidad_apoyo_emprendimiento" type="checkbox" value="true" class="filled-in">
+				<input name="entidad_apoyo_emprendimiento" id="entidad_apoyo_emprendimiento" type="checkbox" value="true" class="filled-in" >
 				<label for="entidad_apoyo_emprendimiento" class="thin-text">Mi empresa es una entidad de apoyo al emprendimiento</label>
 			</div>
 		</div>
@@ -1192,7 +1192,7 @@
 				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="Elige un sector" placeholder="Elige un sector" required>
 					<option value="" disabled selected>Elige un sector</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
-						<option value="{{ $value->key }}">{{ $value->value }}</option>
+						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
 					@endforeach
 				</select>
 				<label>Sector:</label>
@@ -1202,7 +1202,7 @@
 				<select id="codigo_categoria_clase_espacio" name="codigo_categoria_clase_espacio" class="" required data-placeholder="Elige tipo de empresa" placeholder="Elige tipo de empresa">
 					<option value="" disabled selected>Elige tipo de empresa</option>
 					@foreach( App\CategoriaClaseEspacio::getCategoryClassSpace(App\ClaseEmprendimiento::getClass('company')) as $value)
-						<option value="{{ $value->codigo_categoria_clase_espacio }}">{{ $value->nombre_categoria_clase_espacio }}</option>
+						<option value="{{ $value->codigo_categoria_clase_espacio }}" <%- codigo_categoria_clase_espacio == '{{ $value->codigo_categoria_clase_espacio }}' ? 'selected' : '' %> >{{ $value->nombre_categoria_clase_espacio }}</option>
 					@endforeach
 				</select>
 				<label>Tipo de empresa:</label>
@@ -1212,7 +1212,7 @@
 				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="Elige una etapa" placeholder="Elige una etapa">
 					<option value="" disabled selected>Elige una etapa</option>
 					@foreach( App\EtapaProyecto::getStages() as $value)
-						<option value="{{ $value->codigo_etapa_proyecto }}">{{ $value->nombre_etapa_proyecto }}</option>
+						<option value="{{ $value->codigo_etapa_proyecto }}" <%- codigo_etapa_proyecto == '{{ $value->codigo_etapa_proyecto }}' ? 'selected' : '' %> >{{ $value->nombre_etapa_proyecto }}</option>
 					@endforeach
 				</select>
 				<label>Etapa:</label>
@@ -1221,7 +1221,7 @@
 
 		<div class="row">
 			<div class="small-12 columns input-field">
-				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario">Describe tu empresa</label>
 			</div>
 		</div>
@@ -1240,14 +1240,14 @@
 
 		<div class="row">
 			<div class="tablet-4 columns input-field">
-				<input type="text" name="nombre_usuario" id="nombre_usuario" value="" required pattern="[a-zA-Z]+" class="validate" length="200">
+				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="200">
 				<label for="nombre_usuario">Nombre de la entidad</label>
 			</div>
 			<div class="tablet-4 columns input-field">
 				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="Elige una etapa" placeholder="Elige una etapa">
 					<option value="" disabled selected>Elige una etapa</option>
 					@foreach( App\EtapaProyecto::getStages() as $value)
-						<option value="{{ $value->codigo_etapa_proyecto }}">{{ $value->nombre_etapa_proyecto }}</option>
+						<option value="{{ $value->codigo_etapa_proyecto }}" <%- codigo_etapa_proyecto == '{{ $value->codigo_etapa_proyecto }}' ? 'selected' : '' %> >{{ $value->nombre_etapa_proyecto }}</option>
 					@endforeach
 				</select>
 				<label>Etapa:</label>
@@ -1256,7 +1256,7 @@
 				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" required data-placeholder="Elige una categoría" placeholder="Elige una categoría">
 					<option value="" disabled selected>Elige una categoría</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value)
-						<option value="{{ $value->key }}">{{ $value->value }}</option>
+						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : '' %> >{{ $value->value }}</option>
 					@endforeach
 				</select>
 				<label>Categoría:</label>
@@ -1265,7 +1265,7 @@
 
 		<div class="row">
 			<div class="small-12 columns input-field">
-				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario">Describe tu emprendimiento</label>
 			</div>
 		</div>
@@ -1284,14 +1284,14 @@
 
 		<div class="row">
 			<div class="tablet-4 columns input-field">
-				<input type="text" name="nombre_usuario" id="nombre_usuario" value="" required pattern="[a-zA-Z]+" class="validate" length="200">
+				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="200">
 				<label for="nombre_usuario">Nombre</label>
 			</div>
 			<div class="tablet-4 columns input-field">
 				<select id="codigo_categoria_clase_espacio" name="codigo_categoria_clase_espacio" class="" required data-placeholder="Elige tipo de grupo" placeholder="Elige tipo de grupo">
 					<option value="" disabled selected>Elige tipo de grupo</option>
 					@foreach( App\CategoriaClaseEspacio::getCategoryClassSpace(App\ClaseEmprendimiento::getClass('group')) as $value)
-						<option value="{{ $value->codigo_categoria_clase_espacio }}">{{ $value->nombre_categoria_clase_espacio }}</option>
+						<option value="{{ $value->codigo_categoria_clase_espacio }}" <%- codigo_categoria_clase_espacio == '{{ $value->codigo_categoria_clase_espacio }}' ? 'selected' : '' %> >{{ $value->nombre_categoria_clase_espacio }}</option>
 					@endforeach
 				</select>
 				<label>Tipo de grupo:</label>
@@ -1300,7 +1300,7 @@
 				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" required data-placeholder="Elige una categoría" placeholder="Elige una categoría">
 					<option value="" disabled selected>Elige una categoría</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value)
-						<option value="{{ $value->key }}">{{ $value->value }}</option>
+						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : '' %> >{{ $value->value }}</option>
 					@endforeach
 				</select>
 				<label>Categoría:</label>
@@ -1309,7 +1309,7 @@
 
 		<div class="row">
 			<div class="small-12 columns input-field">
-				<textarea required="required" name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="max_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+				<textarea required="required" name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="max_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario">Describe tu grupo</label>
 			</div>
 		</div>

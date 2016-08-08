@@ -56,6 +56,23 @@
 				}
 			}
 		}
+
+		#apply-survey-program {
+
+			.content-step-apply-program {
+				padding: {
+					left: 0;
+		    	right: 0;
+		    }
+		    background-color: transparent;
+		    @include box-shadow(none);
+
+				.header-panel-program {
+					left: 0;
+					@include box-sizing(border-box);
+				}
+			}
+		}
 	}
 
 	#container-form-videodata {
