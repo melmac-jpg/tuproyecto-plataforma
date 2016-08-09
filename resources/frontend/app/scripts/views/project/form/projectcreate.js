@@ -260,10 +260,9 @@ app || (app = {});
 								$formReset[0].reset();
 								$formReset.find('.chosen-select')
 										  .trigger("chosen:updated");
-
 								if( $formReset.data('type') == 'program'){
 									// Trigger saved event
-									$formReset.trigger('saved', _this.model);
+									$formReset.trigger('saved', _this.model);		  
 								}else{
 									// Redirect
 									window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_nickname'), tab: 'basico'}) );
