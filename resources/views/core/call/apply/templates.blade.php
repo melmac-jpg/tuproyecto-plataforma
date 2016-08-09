@@ -97,11 +97,9 @@
 		</div>
 
 		<div class="gray-dark-text">
-			<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+			<p><%- resumen_convocatoria %></p>
 
-			<p>Etiam ut ex egestas, blandit arcu ut, molestie ligula. Suspendisse accumsan elementum turpis in blandit. Duis fringilla eros posuere ex rhoncus, et venenatis risus imperdiet. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Etiam risus orci, fringilla sit amet pulvinar quis, gravida vitae ipsum.</p>
-
-			<p>Praesent varius, sapien vitae bibendum faucibus, nisi velit facilisis justo, vitae molestie mauris purus ultricies nisi. Morbi sagittis, nibh quis vestibulum ornare, arcu neque tincidunt sem, id fringilla risus justo eget metus.></p>
+			<p>Para participar en esta convocatoria/proceso debes aceptar los términos y condiciones bajo los cuales confirmas que leíste y estas de acuerdo con los mecanismos empleados para recolectar información, su uso y los proceso establecidos para tratar dicha información hasta la finalización del proceso.</p>
 		</div>
 
 		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-terms-apply-program')) !!}
@@ -183,13 +181,13 @@
 						<div id="program-entity-edit-image" class="wrapper-image-edit image-area-drop image-profile-entity">
 							<img src="<%- imagen_usuario %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="image-entity-program" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 							<% if(owner){ %>
-								<button id="change-img-entity-program" class="edit-photo change-photo icon-circle white xsmall icon-24 circle-shadow" data-tooltip aria-haspopup="true" title="Editar imagen">
+								<button id="change-img-entity-program" class="edit-photo change-photo icon-circle white xsmall icon-30 circle-shadow" data-tooltip aria-haspopup="true" title="Editar imagen">
 									<div class="edit-photo-content">
 										<i class="mdi mdi-pencil gray-light"></i>
 									</div>
 								</button>
 							<% } %>
-							<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>">
+							<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>" required>
 						</div>
 					</div>
 
@@ -201,13 +199,13 @@
 								<iframe id="video-project-preview" class="preview-video preview-video-project" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 
 								<% if(owner){ %>
-									<button class="edit-video change-video icon-circle white xsmall icon-24 circle-shadow edit-field change-video-entity-program" data-dropdown="drop-edit-form-lg" aria-controls="drop-edit-form-lg" aria-expanded="false" data-options="align:left" data-edit-template="video-project" data-tooltip aria-haspopup="true" title="Editar video">
+									<button class="edit-video change-video icon-circle white xsmall icon-30 circle-shadow edit-field change-video-entity-program" data-dropdown="drop-edit-form-lg" aria-controls="drop-edit-form-lg" aria-expanded="false" data-options="align:left" data-edit-template="video-project" data-tooltip aria-haspopup="true" title="Url video">
 										<div class="edit-video-content">
 											<i class="mdi mdi-pencil gray-light"></i>
 										</div>
 									</button>
 								<% } %>
-								<input type="hidden" name="video_entidad" class="input-video-project" value="">
+								<input type="hidden" name="video_entidad" class="input-video-project" value="<%- video_entidad %>" required>
 							</div>
 						</div>
 					</div>
@@ -219,9 +217,9 @@
 		<div class="row">
 			<div class="small-12 columns save-section text-right">
 				<ul class="inline-list-items">
-					<li>
+					{{-- <li>
 						<a href="<%- Route.route('convocatoria.convocatoria', {'convocatoria': url_convocatoria}) %>" class="button xmedium white btn-shadow radius">Regresar</a>
-					</li>
+					</li> --}}
 					<li>
 						<button class="page-next-apply-program button xmedium sky-blue btn-shadow radius" type="submit" >Continuar</button>
 					</li>
@@ -250,21 +248,21 @@
 <script type="text/template" id="survey-apply-program-tpl">
 	<div class="content-step-apply-program panel-content with-header radius">
 		{{-- header panel --}}
-		<div class="header-panel-program content-header-panel no-shadow radius-top">
+		<!-- <div class="header-panel-program content-header-panel no-shadow radius-top">
 			<div class="hpanel-title">
-				<h3 class="white-text">In hac habitasse platea dictumst.</h3>
+				<h3 class="white-text">Información complementaria</h3>
 			</div>
 
 			<span class="circle-icon-hpanel no-border">
 				<i class="mdi mdi-file-check"></i>
 			</span>
-		</div>
-	</div>
+		</div> -->
 
-	{{-- Render survey --}}
-	<section id="survey-content" class="survey-content">
 		{{-- Render survey --}}
-	</section>
+		<section id="survey-content" class="survey-content">
+			{{-- Render survey --}}
+		</section>
+	</div>
 </script>
 
 {{-- form edit video entity --}}

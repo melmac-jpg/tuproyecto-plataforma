@@ -153,21 +153,21 @@ app || (app = {});
 			this.applyTermsView = new app.ApplyTermsProgramView({
 				el: this.$('#apply-terms-program'),
 				model: this.programModel,
-				parameters: this.parameters
+				parameters: _.extend({applyProgramView: this}, this.parameters)
 			});
 
 			// entity apply program view
 			this.applyEntityView = new app.ApplyEntityProgramView({
 				el: this.$('#apply-entity-program'),
 				model: this.programModel,
-				parameters: this.parameters
+				parameters: _.extend({applyProgramView: this}, this.parameters)
 			});
 
 			// form apply program view
 			this.applyFormView = new app.ApplyFormProgramView({
 				el: this.$('#apply-survey-program'),
 				model: this.programModel,
-				parameters: this.parameters
+				parameters: _.extend({applyProgramView: this}, this.parameters)
 			});
 		},
 
