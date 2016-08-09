@@ -97,11 +97,9 @@
 		</div>
 
 		<div class="gray-dark-text">
-			<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+			<p><%- resumen_convocatoria %></p>
 
-			<p>Etiam ut ex egestas, blandit arcu ut, molestie ligula. Suspendisse accumsan elementum turpis in blandit. Duis fringilla eros posuere ex rhoncus, et venenatis risus imperdiet. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Etiam risus orci, fringilla sit amet pulvinar quis, gravida vitae ipsum.</p>
-
-			<p>Praesent varius, sapien vitae bibendum faucibus, nisi velit facilisis justo, vitae molestie mauris purus ultricies nisi. Morbi sagittis, nibh quis vestibulum ornare, arcu neque tincidunt sem, id fringilla risus justo eget metus.></p>
+			<p>Para participar en esta convocatoria/proceso debes aceptar los términos y condiciones bajo los cuales confirmas que leíste y estas de acuerdo con los mecanismos empleados para recolectar información, su uso y los proceso establecidos para tratar dicha información hasta la finalización del proceso.</p>
 		</div>
 
 		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-terms-apply-program')) !!}
@@ -250,15 +248,15 @@
 <script type="text/template" id="survey-apply-program-tpl">
 	<div class="content-step-apply-program panel-content with-header radius">
 		{{-- header panel --}}
-		<div class="header-panel-program content-header-panel no-shadow radius-top">
+		<!-- <div class="header-panel-program content-header-panel no-shadow radius-top">
 			<div class="hpanel-title">
-				<h3 class="white-text">In hac habitasse platea dictumst.</h3>
+				<h3 class="white-text">Información complementaria</h3>
 			</div>
 
 			<span class="circle-icon-hpanel no-border">
 				<i class="mdi mdi-file-check"></i>
 			</span>
-		</div>
+		</div> -->
 
 		{{-- Render survey --}}
 		<section id="survey-content" class="survey-content">
