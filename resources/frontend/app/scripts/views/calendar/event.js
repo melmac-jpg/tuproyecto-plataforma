@@ -36,6 +36,9 @@ app || (app = {});
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
             return this;
+
+            if( typeof window.initComponent.initConfigForm == 'function' )
+                window.initComponent.initConfigForm();
         },
 
         /**
