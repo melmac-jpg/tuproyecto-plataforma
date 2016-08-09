@@ -30,16 +30,16 @@ app || (app = {});
 
             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
-            var _this = this; 
-            this.render = _.wrap(this.render, function(render) { 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
+                return _this;
             });
 
             this.mentoringTaskList = new app.MentoringTaskList();
@@ -81,7 +81,7 @@ app || (app = {});
         * Fires after of run render function
         */
         afterRender: function () {
-            
+
             //get Tasks of mentoring
             this.getTask();
 

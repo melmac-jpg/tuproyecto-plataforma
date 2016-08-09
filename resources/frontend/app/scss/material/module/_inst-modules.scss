@@ -39,7 +39,7 @@ a {
 	color: #{$secondary-color};
 
 	&:hover {
-		color: inherit;
+		color: #{$secondary-color};
 	}
 }
 
@@ -89,6 +89,15 @@ ul.social-box-icons {
 		.button, button {
 			&:hover, &:focus {
 				color: #{$secondary-color};
+			}
+		}
+
+		// styles for button like
+		.TPlikelink {
+			i {
+				&.sky-blue {
+					color: #{$secondary-color};
+				}
 			}
 		}
 	}
@@ -383,10 +392,10 @@ textarea.materialize-textarea {
 		color: #{$secondary-color};
 	}
 
-	+ label:before,
-	&:not(.filled-in) + label:after {
-		border-color: #{$secondary-color};
-	}
+	// + label:before,
+	// &:not(.filled-in) + label:after {
+	// 	border-color: #{$secondary-color};
+	// }
 }
 
 [type="checkbox"]:checked {

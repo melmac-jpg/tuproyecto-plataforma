@@ -1,8 +1,21 @@
-
 <div id="modal-base-tp" class="reveal-modal-main tiny clearfix" data-reveal>
 	{{-- Title modal --}}
 	<div class="title-modal-top">
 		<h4 class="inner-title-modal text-center">Personas a quienes les gusta esto</h4>
+	</div>
+	{{-- Content modal --}}
+	<div class="content-modal">
+		{{-- Render Template js --}}
+	</div>
+	{{-- Footer modal --}}
+	<div class="footer-modal hidesoft"></div>
+	<a class="close content-close close-reveal-modal">&#215;</a>
+</div>
+
+<div id="modal-base-material" class="reveal-modal-main tiny clearfix" data-reveal>
+	{{-- Title modal --}}
+	<div class="title-modal-top">
+		<h4 class="inner-title-modal text-center">Personas a las que les gusta esto</h4>
 	</div>
 	{{-- Content modal --}}
 	<div class="content-modal">
@@ -57,7 +70,7 @@
 </div>
 
 {{-- Modal base create entity --}}
-<div id="modal-base-create-entity" class="reveal-modal-form small clearfix" data-reveal>
+<div id="modal-base-create-entity" class="reveal-modal-form large clearfix" data-reveal>
 	{{-- Title modal --}}
 	<div class="title-modal-top">
 		<h6 class="inner-title-modal text-left">
@@ -101,26 +114,12 @@
 			<div class="footer-modal">
 				<div class="row">
 					<div class="small-12 tablet-4 medium-3 tablet-centered columns">
-						{!! Form::submit('Crear', ['class' => 'button small sky-blue expand btn-shadow radius']) !!}
+						{!! Form::submit('Crear', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
 					</div>
 				</div>
 			</div>
 		{!! Form::close() !!}
 	</div>
-	<a class="close content-close close-reveal-modal">&#215;</a>
-</div>
-
-<div id="modal-base-material" class="reveal-modal-main tiny clearfix" data-reveal>
-	{{-- Title modal --}}
-	<div class="title-modal-top">
-		<h4 class="inner-title-modal text-center">Personas a las que les gusta esto</h4>
-	</div>
-	{{-- Content modal --}}
-	<div class="content-modal">
-		{{-- Render Template js --}}
-	</div>
-	{{-- Footer modal --}}
-	<div class="footer-modal hidesoft"></div>
 	<a class="close content-close close-reveal-modal">&#215;</a>
 </div>
 
@@ -154,12 +153,11 @@
 </script>
 <script type="text/template" id="terms-policy-login-check-tpl">
 	<div id="terms-content" class="terms-content text-center">
-		<label for="aceptacion_terminos_login" class="label-terms dark-text">
-			{!! Form::checkbox('aceptacion_terminos', 'yes', false, ['required' => 'required', 'id' => 'aceptacion_terminos_login']) !!}
+		<label for="aceptacion_terminos_login" class="label-terms dark-text" data-error="Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{ ucwords( App\RegistroSesion::getInstitutionName() ) }}.">
+			{!! Form::checkbox('aceptacion_terminos', 'yes', false, ['required' => 'required', 'id' => 'aceptacion_terminos_login', 'class' => 'validate']) !!}
 			Acepto los {!! link_to_route('terminos', 'Términos de Uso', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} y
 			{!! link_to_route('privacidad', 'Políticas de Privacidad', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} de
 			<span class="bold-text dark-text">{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}.</span>
-			<small class="error">Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{ ucwords( App\RegistroSesion::getInstitutionName() ) }}.</small>
 		</label>
 	</div>
 </script>

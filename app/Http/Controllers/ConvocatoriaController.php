@@ -8,9 +8,9 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, View, Response, App, Auth;
+use Request, View, Response, App, Auth, Input;
 
-use App\Convocatoria, App\Fase, App\OrientacionConvocatoria, App\Entidad, App\Usuario;
+use App\Convocatoria, App\OrientacionConvocatoria, App\Usuario, App\RegistroFaseUsuario, App\Estado;
 
 class ConvocatoriaController extends Controller {
 
@@ -25,15 +25,15 @@ class ConvocatoriaController extends Controller {
 
 	/**
 	 * Display a listing of the resource.
-	 * 
+	 *
 	 * @return Response
 	 */
 	public function index()
 	{
 		if(Request::ajax()){
 			return Response::json(Convocatoria::getCalls());
-		}		
-		return View::make('core/call/main');	
+		}
+		return View::make('core/call/main');
 	}
 
 
@@ -109,40 +109,18 @@ class ConvocatoriaController extends Controller {
 	/**
 	 * Show the form for apply the specified phase program.
 	 *
-	 * @param  string $url_proyecto
-	 * @param  string encrypted  $codigo_convocatoria
-	 * @param  string $nickname_usuario
-	 * @param  string encrypted  $codigo_fase
+	 * @param  string $program
+	 * @param  string $step
 	 * @return Response
 	 */
-	public function apply($nickname_usuario, $codigo_convocatoria, $codigo_fase, $url_entidad = null)
+	public function apply($program, $step)
 	{
-		$user = Usuario::getUser($nickname_usuario);
-		if(!$user instanceof Usuario) {
-			abort(404);
-		}
-
-		// if(Auth::user()->codigo_usuario != $user->codigo_usuario) {
-		// 	abort(403);
-		// }
-
-		list($codigo_convocatoria) = TuProyecto::decryptSrcParams($codigo_convocatoria);
-        if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
-            abort(403);
-        }
-		$program = Convocatoria::find($codigo_convocatoria);
+		$program = Convocatoria::getCall($program);
 		if(!$program instanceof Convocatoria) {
-			abort(404);
+        	abort(404);
 		}
 
-		if($program->codigo_orientacion_convocatoria == OrientacionConvocatoria::getOrientation('entity')) {
-			$entity = Entidad::getEntityUrl($url_entidad);
-			if(!$entity instanceof Entidad) {
-				abort(404);
-			}
-		}
-
-		return view('core.middleware.programs', ['program' => $program]);
+		return view('core.call.main');
 	}
 
 
@@ -152,16 +130,68 @@ class ConvocatoriaController extends Controller {
 	 * @param  String  $call
 	 * @return Response
 	 */
-	public function showUrl($call)
+	public function showUrl($program)
 	{
-		$call = Convocatoria::getCall($call);
-		if(!$call instanceof Convocatoria) {
-            App::abort(404);
+		$program = Convocatoria::getCall($program);
+		if(!$program instanceof Convocatoria) {
+        	abort(404);
 		}
 
 		if (Request::ajax()) {
-			return Response::json(Convocatoria::buildCall($call));
+			return Response::json(Convocatoria::buildCall($program));
 		}
-		return View::make('core/call/main', ['call' => $call]);
+		return View::make('core/call/main', ['call' => $program]);
 	}
+
+    /**
+     * Display a valid apply program.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function validApply()
+    {
+    	if(Request::ajax()) {
+			// Decrypt src-params
+			list($codigo_convocatoria) = TuProyecto::decryptSrcParams(Input::get('codigo_convocatoria'));
+			if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
+				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+			}
+			// Valid program
+			$program = Convocatoria::find($codigo_convocatoria);
+			if(!$program instanceof Convocatoria) {
+				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+			}
+
+			$user = null;
+			switch ($program->codigo_orientacion_convocatoria) {
+			    case OrientacionConvocatoria::getOrientation('entity'):
+			    	if(Input::has('codigo_usuario')) {
+    					$user = Usuario::find(Input::get('codigo_usuario'));
+			    	}
+			    break;
+
+			    case OrientacionConvocatoria::getOrientation('user'):
+		            $user = Usuario::find(Auth::user()->codigo_usuario);
+		        break;
+			}
+
+			// Valid user
+			if(!$user instanceof Usuario) {
+				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+			}
+
+			// Validate apply
+			$query = RegistroFaseUsuario::query();
+			$query->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
+			$query->where('registro_fase_usuario.codigo_estado', Estado::getState('active'));
+			$query->where('registro_fase_usuario.codigo_usuario', $user->codigo_usuario);
+			$query->where('fase.codigo_convocatoria', $program->codigo_convocatoria);
+			$stages = $query->get();
+			if($stages->count() > 0) {
+				return response()->json(['success' => true, 'applied' => true, 'nombre_usuario' => $user->nombre_usuario]);
+			}
+			return response()->json(['success' => true, 'applied' => false, 'url_nickname' => $user->nickname_usuario]);
+    	}
+    	abort(404);
+    }
 }

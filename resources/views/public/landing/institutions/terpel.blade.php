@@ -95,7 +95,7 @@
 				<li>
 					<div class="text-left entrepreneurship-box">
 						<div class="flex-video widescreen vimeo">
-							<iframe width="380" height="220" src="https://www.youtube.com/embed/Lc94nYDZ4CA?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+							<iframe width="380" height="220" src="https://www.youtube.com/embed/wDLFI1ZjUrw?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
 						</div>
 						<h4 class="entrepreneurship-title color-do title-small">2013 - Cuando la palabra vive</h4>
 						<h6 class="entrepreneurship-place-institution-name"><span>Institución Etnoeducativa Bilingüe Inga</span><br>
@@ -106,7 +106,7 @@
 				<li>
 					<div class="text-left entrepreneurship-box">
 						<div class="flex-video widescreen vimeo">
-							<iframe width="380" height="220" src="https://www.youtube.com/embed/p5Vy2qwg504?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+							<iframe width="380" height="220" src="https://www.youtube.com/embed/Lc94nYDZ4CA?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
 						</div>
 						<h4 class="entrepreneurship-title color-imagine title-small">2014 - "Cigabiónica"</h4>
 
@@ -170,4 +170,3 @@
 		</div>
 	</div>
 </section>
-

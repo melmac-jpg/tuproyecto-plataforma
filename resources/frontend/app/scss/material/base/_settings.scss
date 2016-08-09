@@ -152,7 +152,7 @@ $body-font-weight: 300;//$font-weight-normal;
 // $last-child-float: $opposite-direction;
 
 // We use these to make sure border radius matches unless we want it different.
-$global-radius: 3px;
+$global-radius: 4px;
 // $global-rounded: 1000px;
 
 // We use these to control inset shadow shiny edges and depressions.
@@ -999,7 +999,7 @@ $panel-bg: $white;
 // $panel-padding: rem-calc(20);
 
 // We use these to set default font colors
-$panel-font-color: $body-font-color;
+$panel-font-color: inherit;// $body-font-color;
 // $panel-font-color-alt: $white;
 
 // $panel-header-adjust: true;
@@ -1148,7 +1148,7 @@ $reveal-close-weight: 100;
 // $reveal-border-width: 1px;
 // $reveal-border-color: $steel;
 
-// $reveal-modal-class: "reveal-modal";
+$reveal-modal-class: "reveal-modal";
 // $close-reveal-modal-class: "close-reveal-modal";
 
 // 26. Side Nav

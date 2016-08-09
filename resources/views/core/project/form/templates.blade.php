@@ -8,11 +8,11 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-name') ) !!}
 		<div class="row">
 			<div class="small-12 columns input-field">
-				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required class="validate">
+				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required class="validate" length="200">
 				<label for="nombre_usuario">Nombre</label>
 			</div>
 		</div>
-		<input type="hidden" id="tags_usuario" name="tags_usuario" class="edit-field-text" value="" placeholder="Nombre" length="200">
+		<input type="hidden" id="tags_usuario" name="tags_usuario" class="edit-field-text" value="">
 
 		<div class="row">
 			<div class="tablet-4 tablet-offset-8 columns input-field">
@@ -98,6 +98,7 @@
 			</div>
 		</div>
 	{!! Form::close() !!}
+
 </script>
 
 <script type="text/template" id="edit-project-socials-form-tpl">

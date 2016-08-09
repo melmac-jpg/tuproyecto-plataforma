@@ -280,4 +280,71 @@ ul.list-circles-entrepreneurship {
 			}
 		}
 	}
+
+	/**
+	* ===========================
+	* Styles for programs section
+	* ===========================
+	*/
+	#calls-wrapper {
+
+		#calls-content {
+			#content-program-detail {
+
+				// program shedule
+				.program-schedule {
+
+					ul.list-program-stages {
+
+						> li {
+							&:hover, &.active {
+								.item-program-stage {
+
+									&, &.finalized, &.current {
+										.progress-stage {
+											&:before {
+												background-color: #{$secondary-bg-color};
+											}
+										}
+									}
+								}
+							}
+
+							.item-program-stage {
+
+								.progress-stage {
+									.meter-progress-stage {
+										background-color: #{$secondary-bg-color};
+									}
+								}
+								// Stage finalized program
+								&.finalized {
+
+									> label {
+										color: #{$secondary-color};
+									}
+
+									.progress-stage {
+										&:before {
+											color: #{$secondary-color};
+											border-color: #{$secondary-color};
+										}
+									}
+								}
+
+								// Stage current program
+								&.current {
+									.progress-stage {
+										&:before {
+											background-color: #{$secondary-bg-color};
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 }

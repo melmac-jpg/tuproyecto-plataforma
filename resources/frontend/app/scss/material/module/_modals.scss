@@ -57,6 +57,11 @@
 	@at-root .title-modal-top {
     @include border-top-radius($reveal-radius);
     @extend .content-header-panel;
+    // @extend .no-shadow;
+    padding: {
+    	top: rem-calc(35);
+    	bottom: rem-calc(35);
+    }
 
     .icon-title-modal {
 			vertical-align: middle;
@@ -80,7 +85,7 @@
 	@at-root .footer-modal {
 		width: 100%;
 		height: auto;
-		padding: rem-calc(0 30 30);
+		padding: rem-calc(30 30 30);
 
 		ul.share-modal-btns {
 			> li{
@@ -96,6 +101,19 @@
 		top: 0px;
 	}
 
+	&.is-fixed {
+		position: fixed;
+		top: #{$topbar-height + rem-calc(10)} !important;
+	}
+
+	&.content-scroll {
+
+		.content-modal {
+			height: rem-calc(400);
+			overflow: auto;
+		}
+	}
+
 	&#modal-base-tp, &#modal-base-material {
 
 		&:not(.not-fixed) {
@@ -105,11 +123,11 @@
 		height: auto;
 		overflow: visible;
 
-		.content-modal{
+		.content-modal {
 			height: rem-calc(400);
 			overflow-x: hidden;
 
-			&.reset-content{
+			&.reset-content {
 				height: auto;
 				overflow: visible;
 			}
@@ -121,7 +139,7 @@
 .reveal-modal-bgform {
 	@include reveal-bg;
 	background: rgba($white, .9) !important;
-	top: $topbar-height;
+	// top: $topbar-height;
 }
 // Styles for forms reveal modal
 //----------------------
@@ -222,11 +240,12 @@
 		}
 	}
 
+
 	&#modal-base-create-entity {
 		position: fixed;
 		height: 80%;
 		overflow: hidden;
-		top: $topbar-height + rem-calc(10) !important;
+		top: #{$topbar-height + rem-calc(10)} !important;
 
 		.content-modal {
 			position: absolute;
@@ -248,7 +267,7 @@
 			@include box-sizing(border-box);
 		}
 
-		.content-modal-create-entity {
+		#content-modal-create-entity {
 			position: static !important;
 			> form { position: static !important; }
 		}

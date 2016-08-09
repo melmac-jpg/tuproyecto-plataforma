@@ -22,7 +22,6 @@
 										<a class="events-title-anchor-land" href="{{ URL::route('calendario.evento.show', $event->url_evento) }}" title="{{ $event->nombre_evento }}">{{{ $event->nombre_evento }}}</a>
 									</h5>
 									<div class="event-date">
-										<span class="event-date-year-month">{{{ TuProyecto::dateFormat($event->fecha_evento, 'month') }}}</span>
 										<div>
 											<span class="event-date-day">
 												{{{ TuProyecto::dateFormat($event->fecha_evento, 'day') }}} <b>{{{ date('d', strtotime($event->fecha_evento)) }}}</b>
@@ -30,6 +29,11 @@
 													{{{ TuProyecto::dateFormat($event->fecha_fin_evento, 'day') }}} <b>{{{ date('d', strtotime($event->fecha_fin_evento)) }}}</b>
 												@endif
 											</span>
+										</div>
+										<div class="event-date-month-year">
+											{{-- <span class="event-date-year-month">{{{ TuProyecto::dateFormat($event->fecha_evento, 'month') }}}</span> --}}
+											<span class="event-date-month">mes</span>
+											<span class="event-date-year">año</span>
 										</div>
 									</div>
 									<div class="event-place">

@@ -6,134 +6,120 @@
 
 		// top program detail
 		.top-program-detail {
-			background-color: $color-main-wrap-alt;
 
 			#content-img-call {
-				margin: {
-					bottom: rem-calc(20);
-				}
+				position: relative;
+				@include radius;
+				@include box-shadow($box-shadow-item);
 
 				.program-main-image {
 					position: relative;
 					width: 100%;
-					height: rem-calc(480);
+					height: auto;
+					min-height: rem-calc(340);
 					margin: 0px;
 					overflow: hidden;
-
-					&:before {
-						content: '';
-						position: absolute;
-						width: 100%;
-						height: 100%;
-						z-index: 1;
-					}
+					@include side-radius(left);
 
 					img {
 						width: 100%;
 						height: auto;
-						min-height: 100%;
 					}
 				}
 
 				.mask-program-header {
 					position: absolute;
+					top: 0;
+					left: 0;
 					width: 100%;
-					height: rem-calc(180);
-					left: 0px;
-					bottom: 0px;
-					z-index: 1;
-					padding: rem-calc(15 20);
-					margin: rem-calc(40);
+					height: 100%;
+					padding: rem-calc(20 20 70);
 					background-color: $white;
-					@include opacity(.9);
-					@include border-radius($global-radius);
-					@include box-shadow(3px 3px 10px $iron);
-
-					.icon-program {
-						font-size: rem-calc(70);
-					}
+					@include side-radius(right);
 
 					.program-title {
 						margin : {
-							top: rem-calc(10);
-							bottom: rem-calc(20);
+							top: rem-calc(30);
 						}
 					}
 				}
 			}
 
-			.program-schedule {
-				margin: {
-					top: rem-calc(20);
-					bottom: 0;
-				}
-				@include box-shadow(-2px 0px 6px $smoke);
+			.state-program-info {
+    		margin: rem-calc(0 0 20);
 			}
 
-			.state-program-info {
-				width: 50%;
-				border-right: 1px solid $black;
-    		padding: {
-    			right: rem-calc(10);
-    			left: rem-calc(10)
-    		}
+			.program-info-detail {
+				position: absolute;
+				width: 100%;
+				left: 0;
+				bottom: 0;
+				padding: rem-calc(20 10);
 			}
 
 			.program-icons-shared {
 				width: 100%;
-				border-right: 1px solid $black;
-				padding: {
-    			right: rem-calc(10);
-    		}
+				white-space: nowrap;
 
-    		// .data-post-share {
-    		// 	margin: {
-    		// 		top: rem-calc(5);
-    		// 	}
-    		// }
+				> li {
+					&:not(:first-child) {
+						margin-left: rem-calc(15);
+					}
+				}
 			}
 
 			.btn-participants-program {
-				padding: {
-					left: rem-calc(5);
-					right: rem-calc(5);
-				}
 
-				> ul {
-					width: 80%;
-					margin: 0 auto;
+				.count-participants {
+					display: inline-block;
+					width: 100%;
+					font-size: rem-calc(26);
 					line-height: 1;
 				}
 
-				.count-participants {
-					font-size: rem-calc(26);
+				.text-participants {
+					white-space: nowrap;
 				}
 			}
 		}
 
 		// program shedule
 		.program-schedule {
-			padding: rem-calc(0 30);
+			padding: rem-calc(30 0 0);
 
 			ul.list-program-stages {
-				margin: 0;
+				width: 102%;
 				padding: 0;
+				margin: rem-calc(0 -10);
+				counter-reset: stage-counter;
 
 				> li {
-					padding: 0;
+					padding: rem-calc(0 10 20);
 
 					a {
 						padding: 0;
 						background-color: transparent;
+						border: 0;
 					}
 
 					&.active {
+
+						&:before {
+							@include css-triangle(11px, rgba($black, .1), bottom);
+							position: absolute;
+							bottom: 0%;
+							left: 50%;
+							margin-left: #{(-10px / 2) - 1};
+							z-index: 1;
+						}
+
 						&:after {
-							@include css-triangle(10px, $bgcolor-main-wrap, bottom);
+							@include css-triangle(10px, $gray-lighter, bottom);
 							position: absolute;
 							bottom: 0%;
 							left: 50%;
 							margin-left: #{-10px / 2};
+							z-index: 1;
 						}
 					}
 
@@ -141,47 +127,117 @@
 						> a {
 							border-bottom: none;
 						}
+
+						.item-program-stage {
+
+							&, &.finalized, &.current {
+								background-color: $white;
+								@include box-shadow($box-shadow-item-hover);
+
+								> label {
+									color: $oil;
+								}
+
+								.date-program {
+									color: $oil;
+								}
+
+								.progress-stage {
+
+									&:before {
+										content: counter(stage-counter);
+										margin: {
+											top: rem-calc(-17);
+											left: rem-calc(-17);
+										}
+										@include icon-circle(
+											$font-size: rem-calc(18),
+											$padding: rem-calc(8),
+											$color: $white,
+											$bgcolor: $sky-blue,
+											$colors-custom: false,
+											$sizes-custom: false,
+											$has-transition: true
+										);
+										font: {
+											family: $font-family-sanfrancisco;
+											weight: $font-weight-normal;
+										}
+										border: none;
+									}
+								}
+							}
+						}
 					}
 
 					.item-program-stage {
 						position: relative;
-						width: 100;
+						width: 100%;
 						height: 100%;
-						padding: rem-calc(30 0);
+						padding: rem-calc(30 0 30);
+						background-color: $gray-lighter;
+						@include box-shadow($box-shadow-item);
+						@include border-radius(4px);
+						@include transition(box-shadow 250ms ease-out);
 						text-align: center;
+						counter-increment: stage-counter;
+						cursor: pointer;
 
-						&:hover {
-							background-color: $color-main-wrap-alt;
+						> label {
+							display: block;
+							height: rem-calc(42);
+							margin-bottom: rem-calc(30);
+							color: $iron;
+							font: {
+								size: rem-calc(17);
+								weight: $font-weight-normal;
+							}
+							white-space: normal;
+						}
+
+						.date-program {
+							font: {
+								size: rem-calc(15);
+								weight: 300;
+							}
+							color: $iron;
 						}
 
 						.progress-stage {
 							position: relative;
 							padding: 0;
 							width: 100%;
-							height: 1px;
-							background-color: $oil;
-							margin: rem-calc(15 0);
+							height: 2px;
+							background-color: $iron;
+							margin: rem-calc(15 0 25);
 							border: none;
+							overflow: visible;
 
 							&:before {
-								content: '';
+								content: counter(stage-counter);
 								position: absolute;
 								top: 50%;
 								left: 50%;
 								margin: {
-									top: rem-calc(-4);
-									left: rem-calc(-4);
+									top: rem-calc(-11);
+									left: rem-calc(-11);
 								}
 								@include icon-circle(
-									$font-size: rem-calc(0),
+									$font-size: rem-calc(14),
 									$padding: rem-calc(4),
 									$color: $white,
-									$bgcolor: $base,
+									$bgcolor: $iron,
 									$colors-custom: false,
 									$sizes-custom: false,
 									$has-transition: true
 								);
-								@extend %font-mdi;
+								font: {
+									family: $font-family-sanfrancisco;
+									weight: $font-weight-normal;
+								}
+								text-rendering: auto;
+								-webkit-font-smoothing: antialiased;
+								-moz-osx-font-smoothing: grayscale;
 							}
 
 							.meter-progress-stage {
@@ -190,47 +246,76 @@
 							}
 						}
 
-						> label {
-							color: $base;
-							font: {
-								size: rem-calc(17);
-								weight: $font-weight-bold;
-							}
-						}
-
-						.date-program {
-							font: {
-								size: rem-calc(13);
-							}
-							color: $base;
-						}
-
-						&.finalized, &.current {
+						// Stage finalized program
+						&.finalized {
 
 							> label {
 								color: $sky-blue;
 							}
 
+							.date-program {
+								color: $oil;
+							}
+
 							.progress-stage {
 
 								&:before {
+									@extend %font-mdi;
 									content: mdi('check');
 									margin: {
-										top: rem-calc(-7);
-										left: rem-calc(-7);
+										top: rem-calc(-12);
+										left: rem-calc(-12);
 									}
 									@include icon-circle(
-										$font-size: rem-calc(10),
-										$padding: rem-calc(2),
-										$color: $white,
-										$bgcolor: $sky-blue,
+										$font-size: rem-calc(15),
+										$padding: rem-calc(3),
+										$color: $sky-blue,
+										$bgcolor: $white,
+										$colors-custom: false,
+										$sizes-custom: false,
 										$has-transition: true
 									);
+
+									border: 1px solid $sky-blue;
 								}
+							}
+						}
+
+						// Stage current program
+						&.current {
+							background-color: $white;
+
+							> label {
+								color: $oil;
 							}
 
 							.date-program {
-								color: $steel;
+								color: $oil;
+							}
+
+							.progress-stage {
+
+								&:before {
+									content: counter(stage-counter);
+									margin: {
+										top: rem-calc(-11);
+										left: rem-calc(-11);
+									}
+									@include icon-circle(
+										$font-size: rem-calc(14),
+										$padding: rem-calc(4),
+										$color: $white,
+										$bgcolor: $sky-blue,
+										$colors-custom: false,
+										$sizes-custom: false,
+										$has-transition: true
+									);
+									font: {
+										family: $font-family-sanfrancisco;
+										weight: $font-weight-normal;
+									}
+									border: none;
+								}
 							}
 						}
 
@@ -249,7 +334,71 @@
 
 					.description-stage {
 						height: 100%;
-						max-height: rem-calc(300);
+					}
+				}
+			}
+
+			.program-schedule-contents {
+				margin: 0;
+
+				.content {
+					margin: 0;
+					padding: rem-calc(60 0 80);
+					@include box-shadow(0px -2px 15px rgba($black, .2));
+
+					.content-close {
+						font-size: rem-calc(30);
+					}
+				}
+			}
+		}
+
+		// countdown program
+		.countdown-program-closing {
+			position: absolute;
+			z-index: 1;
+			left: 50%;
+    	top: -35px;
+    	margin-left: rem-calc(-141);
+    	@include border-radius(50px);
+    	@include box-shadow(1px 1px 6px rgba($black, .3));
+    	height: rem-calc(70);
+    	overflow: hidden;
+    	padding: rem-calc(0 20);
+    	background-color: $white;
+
+			ul.format-countdown {
+				height: 100%;
+
+				> li {
+					height: 100%;
+
+					&:not(.vdivider) {
+						text-align: center;
+						padding: rem-calc(8 10);
+
+						.digit-date {
+							display: inline-block;
+							width: 100%;
+							min-width: 1.2em;
+							margin-bottom: rem-calc(5);
+							color: $gray-dark;
+							font: {
+								size: rem-calc(30);
+							}
+							@include box-sizing(content-box);
+						}
+					}
+				}
+			}
+
+			&.closed {
+				ul.format-countdown {
+
+					> li{
+						.digit-date {
+							color: $iron !important;
+						}
 					}
 				}
 			}
@@ -272,6 +421,16 @@
 					font: {
 						size: rem-calc(15);
 					}
+				}
+			}
+		}
+
+		// drop shared social
+		.drop-shared-social-program {
+			> li {
+				padding: {
+					left: rem-calc(20);
+					right: rem-calc(20);
 				}
 			}
 		}

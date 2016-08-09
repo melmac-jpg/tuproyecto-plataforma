@@ -1,0 +1,81 @@
+// Styles for programs apply main
+// ------------------------------
+%programs-apply-main {
+
+	#content-apply-program {
+
+		.content-progress-apply-program {
+			margin-bottom: rem-calc(30);
+			padding: rem-calc(45 100 85);
+		}
+
+		.content-step-apply-program {
+			padding: rem-calc(50 80);
+
+			.header-panel-program {
+				top: rem-calc(-50);
+				left: rem-calc(-80);
+				padding: rem-calc(35 80);
+
+				.hpanel-title {
+					#{headers(all)} {
+						margin-right: rem-calc(95);
+					}
+				}
+
+				.circle-icon-hpanel {
+					right: rem-calc(80);
+				}
+			}
+
+			.image-profile-entity, .video-profile-entity {
+				width: 100%;
+				border: 2px solid $white;
+				margin-top: rem-calc(40);
+				@include box-shadow(1px 1px 8px rgba($black, .4));
+				max-width: rem-calc(335);
+				min-height: rem-calc(335) / 1.7;
+
+				> img {
+					width: 100%;
+					height: auto;
+				}
+
+				.flex-video {
+					margin-bottom: 0;
+				}
+
+				.edit-photo, .change-photo, .edit-video, .change-video {
+					width: auto;
+					height: auto;
+					left: auto;
+					right: 10px;
+					bottom: 10px;
+					clip: auto;
+					@include opacity(1);
+				}
+			}
+		}
+
+		#apply-survey-program {
+
+			.content-step-apply-program {
+				padding: {
+					left: 0;
+		    	right: 0;
+		    }
+		    background-color: transparent;
+		    @include box-shadow(none);
+
+				.header-panel-program {
+					left: 0;
+					@include box-sizing(border-box);
+				}
+			}
+		}
+	}
+
+	#container-form-videodata {
+		width: rem-calc(700);
+	}
+}

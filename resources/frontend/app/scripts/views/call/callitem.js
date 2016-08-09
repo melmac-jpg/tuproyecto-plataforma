@@ -26,7 +26,7 @@ app || (app = {});
             //Init Attributes
             this.$modalBase = $('#modal-base-tp');
             this.$modalBaseMaterial = $('#modal-base-material');
-            this.$modalBase.find('.content-modal').addClass('reset-content');
+            // this.$modalBase.find('.content-modal').addClass('reset-content');
 
             this.likeList = new app.LikeList();
 
@@ -47,14 +47,18 @@ app || (app = {});
             // reference to elements
             this.$countLikes = this.$('.data-count-likes');
             this.$likeLink = this.$('.data-post-share.TPlikelink');
+            this.$modalBaseMaterial.find('.content-modal').addClass('scroll-user-likes');
 
+            // Trigger plugins
             if( _.has($.fn, 'foundation') )
                 $(document).foundation('dropdown', 'reflow');
 
-            this.$modalBaseMaterial.find('.content-modal').addClass('scroll-user-likes');
-
+            // Trigger functions
             if( typeof window.initComponent.configScrollbar == 'function' )
                 window.initComponent.configScrollbar();
+
+            if( typeof window.initComponent.configEllipsis == 'function' && _.has($.fn, 'dotdotdot') )
+                window.initComponent.configEllipsis();
 
             // likes
             if( this.model.get('tipo_convocatoria') === window._tp.typeProgram.internal) {

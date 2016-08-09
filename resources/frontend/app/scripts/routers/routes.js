@@ -25,7 +25,7 @@ app || (app = {});
 			'proyecto(/)(?*queryString)': 'getProjectMain',
 			'convocatoria(/)(?*queryString)': 'getCallMain',
 			'convocatoria/:convocatoria': 'getCall',
-			'convocatoria/aplicar/:nickname/:program/:stage/:project': 'getMiddlewarePrograms',
+			'convocatoria/:convocatoria/aplicar/:step(?*queryString)': 'applyToProgram',
 			'usuario(/)(?*queryString)': 'getUserMain',
 			'usuario/:nickname(/:tab)(?*queryString)': 'getUser',
 			'aprende/:type/:category/:course/contenido/:theme/:clase': 'getCourseClass',
@@ -158,7 +158,7 @@ app || (app = {});
 
 			//Events handlers
 			this.on('route', this.checkSection );
-			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain', this.buildBreadcrumb );
+			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram', this.buildBreadcrumb );
 			/*handlers*/
 			this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
 			this.on('route:getForumMain route:getProject route:getGroup route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
@@ -605,31 +605,6 @@ app || (app = {});
 		},
 
 		/**
-		* show view Middleware Programs
-		* @param String encrypted call
-		* @param String encrypted stage
-		* @param String encrypted entity
-		*/
-		getMiddlewarePrograms: function (nickname, program, stage, entity) {
-
-			entity || (entity = null);
-
-			var parameters = {
-				nickname: nickname,
-				entity: entity
-			};
-
-			// remove events if the view exist
-			if ( this.applyProgramsView instanceof Backbone.View ){
-				this.applyProgramsView.stopListening();
-				this.applyProgramsView.undelegateEvents();
-			}
-
-			this.applyProgramsView = new app.ApplyProgramsView({parameters: parameters});
-			this.applyProgramsView.render();
-		},
-
-		/**
 		* show user profile view
 		* @param String nickname
 		*/
@@ -784,7 +759,7 @@ app || (app = {});
 		getBlogMain: function (category) {
 
 			category || (category = '');
-			var data = { category: category };
+			var data = { category: category }; 
 
 			this.basesArticleView.dataArticle = data;
 
@@ -1201,6 +1176,32 @@ app || (app = {});
 			var parameters = { 'purchase': payment };
 			this.marketplacePaymentView = new app.MarketplacePaymentView( {parameters:parameters} );
 			this.marketplacePaymentView.render();
+		},
+
+		/**
+		* apply to program
+		* @param String convocatoria
+		* @param String step
+		* @param String queryString
+		*/
+		applyToProgram: function (convocatoria, step, queryString) {
+
+			var queries = this.parseQueryString(queryString);
+
+			var parameters = {
+				url_convocatoria: convocatoria,
+				step: step,
+				dataFilter: queries
+			};
+
+			if( this.applyProgramView instanceof Backbone.View ) {
+				this.applyProgramView.stopListening();
+				this.applyProgramView.undelegateEvents();
+			}
+
+			// instance and render apply program view
+			this.applyProgramView = new app.ApplyProgramView( {parameters: parameters} );
+			this.applyProgramView.trigger('getdata');
 		}
 
 	}) );
