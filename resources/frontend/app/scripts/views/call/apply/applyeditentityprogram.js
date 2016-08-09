@@ -201,8 +201,6 @@ app || (app = {});
 							}
 						}
 
-						console.log( 'changed::', _this.model.changed );
-
 						if( _this.model.changed.id_entidad !== undefined ) {
 							_this.renderEditEntity();
 						}
@@ -248,8 +246,6 @@ app || (app = {});
 			var data = window.Misc.formToJson(e.target);
 
 			this.model.save( data, {patch: true, wait:true, success: function (model, resp, opts) {
-
-				console.log( 'patch::', resp, _this.parameters.applyProgramView );
 
 				if( resp.success !== undefined ) {
 
