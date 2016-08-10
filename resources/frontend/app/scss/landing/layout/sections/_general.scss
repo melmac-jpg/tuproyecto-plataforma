@@ -55,9 +55,9 @@
 					}
 
 					@media #{$mobile-only}, #{$small-only} {
-	       font: {
-	        size: rem-calc(75);
-	      }
+			       font: {
+			        size: rem-calc(75);
+			      }
 					}
 				}
 
