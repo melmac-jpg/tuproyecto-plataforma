@@ -432,7 +432,10 @@ class UsuarioController extends Controller {
 				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 					App::abort(403);
 		 		}
-		 		$user = Usuario::find($codigo_usuario);
+		 		$user = Usuario::select('usuario.*', 'persona.*')
+		 		->join('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario')
+		 		->where('usuario.codigo_usuario', '=', $codigo_usuario)
+		 		->first();
 		        break;
 		    default:
 				$user = Usuario::getDataUser($id);

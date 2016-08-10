@@ -4,9 +4,15 @@
 
 		.title-section-land{
 			font-weight: 100;
-			font-size: rem-calc(34);
+			font-size: rem-calc(32);
 			margin-bottom: rem-calc(10);
 			color: $secondary-color;
+		}
+
+		@media #{$mobile-only} {
+			.title-section-land {
+				font-size: rem-calc(24);
+			}
 		}
 
 		.text-description-land{
@@ -49,9 +55,9 @@
 					}
 
 					@media #{$mobile-only}, #{$small-only} {
-	       font: {
-	        size: rem-calc(75);
-	      }
+			       font: {
+			        size: rem-calc(75);
+			      }
 					}
 				}
 

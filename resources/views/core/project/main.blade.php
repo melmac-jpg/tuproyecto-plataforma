@@ -243,25 +243,25 @@
 					<div class="small-12 columns">
 						<div id="project-submenu-tabs" class="clearfix">
 							<ul id="project-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
-								<li class="tab-title  <%- tab=='basico' ? 'active' : '' %>">
+								<li class="tab-title <%- tab=='basico' ? 'active' : '' %>">
 									<a href="#project-basic" title="Vista general" class="get-basic-project" aria-controls="project-basic">Vista general</a>
 								</li>
-								<li class="tab-title  <%- tab=='integrantes' ? 'active' : '' %>">
+								<li class="tab-title <%- tab=='integrantes' ? 'active' : '' %>">
 									<a href="#project-members" title="Integrantes" class="get-members-project" aria-controls="project-members">Integrantes</a>
 								</li>
-								<!--<li class="tab-title  <%- tab=='productos' ? 'active' : '' %>">
+								<!--<li class="tab-title <%- tab=='productos' ? 'active' : '' %>">
 									<a href="#project-product" title="Productos" class="get-product-project" aria-controls="project-product">Productos</a>
 								</li>-->
-								<li class="tab-title  <%- tab=='discusiones' ? 'active' : '' %> ">
+								<li class="tab-title <%- tab=='discusiones' ? 'active' : '' %> ">
 									<a href="#project-discussion" title="Conversaciones" class="get-discussion-project">Conversaciones</a>
 								</li>
 								<!--<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
 									<a href="#project-program" title="Convocatorias" class="get-program-project" aria-controls="project-program">Convocatorias</a>
 								</li>-->
-								<li class="tab-title  <%- tab=='documentos' ? 'active' : '' %> ">
+								<li class="tab-title <%- tab=='documentos' ? 'active' : '' %>">
 									<a href="#project-document" title="Documentos" class="get-documents-project">Documentos</a>
 								</li>
-								<!--<li class="tab-title  <%- tab=='encuestas' ? 'active' : '' %> ">
+								<!--<li class="tab-title  <%- tab=='encuestas' ? 'active' : '' %>">
 									<a href="#project-survey" title="Encuestas" class="get-surveys-project">{{ transtp('surveys') }}</a>
 								</li>-->
 							</ul>
@@ -426,23 +426,21 @@
 							<div class="content <%- tab=='discusiones' ? 'active' : '' %>" id="project-discussion">
 								<div class="row">
 									<div class="small-12 columns">
-										<div class="product-img-main">
-											<div class="panel-content" id="wrapper-posts-discussion">
-												@if(Auth::check())
-													{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-project') ) !!}
-														<div class="textarea-post-discussion clearfix">
-															<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
-															<label for="texto_discucion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
-															<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-														</div>
-														<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
-													{!! Form::close() !!}
-												@endif
-												@include('public.noresults', ['message' => 'No hay discusiones'])
-												<section id="discussion-posts-wrap" class="">
-													{{-- Render Tasks template --}}
-												</section>
-											</div>
+										<div class="panel-content" id="wrapper-posts-discussion">
+											@if(Auth::check())
+												{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-project') ) !!}
+													<div class="textarea-post-discussion clearfix">
+														<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
+														<label for="texto_discucion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+														<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+													</div>
+													<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
+												{!! Form::close() !!}
+											@endif
+											@include('public.noresults', ['message' => 'No hay discusiones'])
+											<section id="discussion-posts-wrap" class="">
+												{{-- Render Tasks template --}}
+											</section>
 										</div>
 									</div>
 								</div>

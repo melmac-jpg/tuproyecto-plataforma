@@ -7,9 +7,9 @@ use Illuminate\Database\Eloquent\Collection;
 
 use TuProyecto;
 
-use Auth, URL, Input;
+use Auth, URL, Input, Queue;
 
-use Custom\Terpel, Custom\Ecopetrol, Custom\Rnai;
+use Custom\Terpel, Custom\Ecopetrol, Custom\Rnai, Custom\Innpulsa;
 
 use App\Models;
 
@@ -343,6 +343,10 @@ class Encuesta extends Model {
 				$userSurvey->hora_usuario_encuesta = date('H:i:s');
 				$userSurvey->save();
 			}
+		}elseif(in_array($this->codigo_encuesta, [Innpulsa::$challenge])){
+
+			// Queue email
+			Queue::push('Custom\Innpulsa@notificationChallenge',['codigo_usuario' => $user->codigo_usuario,'codigo_institucion' => RegistroSesion::getInstitution()]);
 		}
    	}
 

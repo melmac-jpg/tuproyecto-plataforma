@@ -42,6 +42,14 @@ $tabs-menu-height: rem-calc(50) !default;
     }
 }
 
+.tabs-content {
+	.content {
+		&:focus {
+			outline: none;
+		}
+	}
+}
+
 .tabs-navigation {
   @extend .tabs !optional;
 }

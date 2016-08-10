@@ -534,6 +534,65 @@ var app = app || {};
 					accessibility: false,
 					prevArrow: '<button type="button" class="slick-prev button xmedium white-skyblue btn-shadow radius">Anterior</button>',
 					nextArrow: '<button type="button" class="slick-next button xmedium sky-blue btn-shadow radius">Siguiente</button>'
+				},
+
+				'.slick-tabs': {
+					dots: false,
+					slidesToShow: 5,
+					slidesToScroll: 1,
+					centerMode: false,
+					autoplay: false,
+					autoplaySpeed: 6000,
+					infinite: false,
+					speed: 350,
+					cssEase: 'ease',
+					arrows: true,
+					centerPadding: '0px',
+					adaptiveHeight: true,
+					verticalSwiping: true,
+					responsive: [
+						{
+							breakpoint: 1440,
+							settings: {
+								slidesToShow: 5
+							}
+						},
+						{
+							breakpoint: 1200,
+							settings: {
+								slidesToShow: 4
+							}
+						},
+						{
+							breakpoint: 980,
+							settings: {
+								slidesToShow: 3,
+								centerPadding: '0px'
+							}
+						},
+						{
+							breakpoint: 640,
+							settings: {
+								slidesToShow: 2,
+								centerPadding: '0px',
+								arrows: false
+							}
+						},
+						{
+							breakpoint: 480,
+							settings: {
+								slidesToShow: 1,
+								centerPadding: '0px',
+								arrows: false
+							}
+						}
+						// You can unslick at a given breakpoint now by adding:
+						// settings: "unslick"
+						// instead of a settings object
+					]
+					// prevArrow: '<a href="#" style="background: red"><i class="fa fa-angle-left"></i></a>',
+					// nextArrow: '<a href="#" style="background: red"><i class="fa fa-angle-right"></i></a>'
+					// pauseOnDotsHover: true
 				}
 			};
 
@@ -550,11 +609,25 @@ var app = app || {};
 							}
 						}
 
+						// assign events to tabs
 						if( $el.data('tab') !== undefined ) {
 
-							// $el.on('.focus.fndtn.tab click.fndtn.tab', '.tab-title > a', function (event) {
-							// 	var settingsTab = Foundation.libs.tab.S(el).closest('[data-tab]').data('data-tab-init');
-							// });
+							$el.on('.focus.fndtn.tab click.fndtn.tab', '.tab-title > a', function (event) {
+								var settingsTab = Foundation.libs.tab.S(this).closest('[data-tab]').data('tab-init');
+
+								if (!settingsTab.is_hover || Modernizr.touch) {
+									event.preventDefault();
+									event.stopPropagation();
+
+									$(document).foundation('tab', 'toggle_active_tab', Foundation.libs.tab.S(this).parent());
+								}
+							});
+
+							$el.on('mouseenter.fndtn.tab', '.tab-title > a', function (event) {
+								var settingsTab = Foundation.libs.tab.S(this).closest('[data-tab]').data('tab-init');
+
+          						if (settingsTab.is_hover) $(document).foundation('tab', 'toggle_active_tab', Foundation.libs.tab.S(this).parent());
+							});
 						}
 					}
 				});
