@@ -253,21 +253,21 @@ $tabs-menu-height: rem-calc(50) !default;
 		    @include translate(-50%, -50%);
 
 		    .show-radius & {
-		      background: rgba(#000, 0.1);
+		      background: rgba($black, 0.1);
 		    }
 		  }
 	  }
 
     .bullet {
-    	background: #FFFFFF;
-    	@include box-shadow(0 2px 4px rgba(#000, 0.2), 0 0 0 6px #BD8044);
+    	background: $white;
+    	@include box-shadow(0 2px 4px rgba($black, 0.2), 0 0 0 6px #BD8044);
     }
 
 	  // &.complete,
 	  &.active {
 
 	  	.bullet {
-	  		@include box-shadow(0 2px 4px rgba(#000, 0.2), 0 0 0 10px #BD8044);
+	  		@include box-shadow(0 2px 4px rgba($black, 0.2), 0 0 0 10px #BD8044);
 	  	}
 
 	  	& ~ .tab-title {
@@ -284,6 +284,7 @@ $tabs-menu-height: rem-calc(50) !default;
 	  }
 
 	  .text-phase {
+	  	min-width: rem-calc(100);
 		  position: absolute;
 		  top: 100%;
 		  left: 50%;

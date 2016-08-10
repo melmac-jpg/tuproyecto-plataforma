@@ -8,7 +8,7 @@
 			<div class="small-12 columns">
 
 				<div class="content-progress-apply-program panel-info radius">
-					<ul class="list-program-apply tabs-progress-bar tabs-route" data-tab data-tab-init="is_hover:false">
+					<ul class="list-program-apply tabs-progress-bar tabs-route disabled" data-tab data-tab-init="is_hover:false">
 						<li class="bar">
 							<div style="width: 0%;" class="bar__fill"></div>
 						</li>
@@ -25,13 +25,13 @@
 							</a>
 						</li>
 						<li class="tab-title <%- step == 'entidad' ? 'active': '' %>">
-							<a href="#apply-entity-program" title="" aria-controls="apply-entity-program" class="get-apply-entity-program">
+							<a href="#apply-terms-program" title="" aria-controls="apply-entity-program" class="get-apply-entity-program">
 								<div class="bullet"></div>
 								<label class="text-phase">Datos básicos</label>
 							</a>
 						</li>
 						<li class="tab-title <%- step == 'formulario' ? 'active': '' %>">
-							<a href="#apply-survey-program" title="" aria-controls="apply-survey-program" class="get-apply-survey-program">
+							<a href="#apply-terms-program" title="" aria-controls="apply-survey-program" class="get-apply-survey-program">
 								<div class="bullet"></div>
 								<label class="text-phase">Información complementaria</label>
 							</a>
@@ -136,7 +136,7 @@
 		{{-- header panel --}}
 		<div class="header-panel-program content-header-panel no-shadow radius-top">
 			<div class="hpanel-title">
-				<h3 class="white-text">Elige tu Proyecto, Grupo o Empresa</h3>
+				<h3 class="white-text thin-header"><%- nombre_convocatoria %></h3>
 			</div>
 
 			<span class="circle-icon-hpanel no-border">
@@ -199,7 +199,7 @@
 								<iframe id="video-project-preview" class="preview-video preview-video-project" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 
 								<% if(owner){ %>
-									<button class="edit-video change-video icon-circle white xsmall icon-30 circle-shadow edit-field change-video-entity-program" data-dropdown="drop-edit-form-lg" aria-controls="drop-edit-form-lg" aria-expanded="false" data-options="align:left" data-edit-template="video-project" data-tooltip aria-haspopup="true" title="Url video">
+									<button class="edit-video change-video icon-circle white xsmall icon-30 circle-shadow edit-field change-video-entity-program" data-dropdown="drop-edit-form-lg" aria-controls="drop-edit-form-lg" aria-expanded="false" data-options="align:left" data-edit-template="video-project" data-tooltip aria-haspopup="true" title="Agregar video">
 										<div class="edit-video-content">
 											<i class="mdi mdi-pencil gray-light"></i>
 										</div>
@@ -217,9 +217,9 @@
 		<div class="row">
 			<div class="small-12 columns save-section text-right">
 				<ul class="inline-list-items">
-					{{-- <li>
-						<a href="<%- Route.route('convocatoria.convocatoria', {'convocatoria': url_convocatoria}) %>" class="button xmedium white btn-shadow radius">Regresar</a>
-					</li> --}}
+					<li>
+						<a href="<%- Route.route('convocatoria.convocatoria', {'convocatoria': url_convocatoria}) %>" class="button xmedium white btn-shadow radius">Cancelar</a>
+					</li>
 					<li>
 						<button class="page-next-apply-program button xmedium sky-blue btn-shadow radius" type="submit" >Continuar</button>
 					</li>
@@ -248,15 +248,15 @@
 <script type="text/template" id="survey-apply-program-tpl">
 	<div class="content-step-apply-program panel-content with-header radius">
 		{{-- header panel --}}
-		<!-- <div class="header-panel-program content-header-panel no-shadow radius-top">
+		<div class="header-panel-program content-header-panel no-shadow radius-top">
 			<div class="hpanel-title">
-				<h3 class="white-text">Información complementaria</h3>
+				<h3 class="white-text thin-header"><%- nombre_convocatoria %></h3>
 			</div>
 
 			<span class="circle-icon-hpanel no-border">
 				<i class="mdi mdi-file-check"></i>
 			</span>
-		</div> -->
+		</div>
 
 		{{-- Render survey --}}
 		<section id="survey-content" class="survey-content">

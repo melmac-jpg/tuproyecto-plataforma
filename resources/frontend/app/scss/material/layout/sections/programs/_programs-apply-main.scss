@@ -61,6 +61,7 @@
 
 			.content-step-apply-program {
 				padding: {
+					top: 0;
 					left: 0;
 		    	right: 0;
 		    }
@@ -68,6 +69,7 @@
 		    @include box-shadow(none);
 
 				.header-panel-program {
+					top: 0;
 					left: 0;
 					@include box-sizing(border-box);
 				}

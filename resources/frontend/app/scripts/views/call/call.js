@@ -70,11 +70,10 @@ app || (app = {});
 			this.$wrapperDiscussion = this.$('#wrapper-program-discussion');
 			this.$wrapperFaq = this.$('#faq-programs');
 			this.$modalLogin = $('#modal-login');
-
 			this.$likeLink = this.$('.data-post-share.TPlikelink');
 			this.$countLikes = this.$('.data-count-likes');
 
-			 // redefine id attribute model
+			 // Redefine id attribute model
 			if( this.model.changed.codigo_convocatoria !== undefined ) {
 				// Overwrite id attribute of the model
 				this.model.idAttribute = 'codigo_convocatoria';
@@ -85,18 +84,23 @@ app || (app = {});
 				$(window).scrollTop(0);
 			}
 
+			// Change modal title
+			this.$modalBase.find('.inner-title-modal').html( this.$('#link-join-call').attr('area-title') );
+			this.$modalBaseMaterial.find('.content-modal').addClass('scroll-user-likes');
+
+			// Reload plugins function
 			if( _.has($.fn, 'foundation') ){
 				this.$el.foundation('abide');
 				$(document).foundation('tab', 'reflow');
 				$(document).foundation('dropdown', 'reflow');
 			}
 
-			// Change modal title
-			this.$modalBase.find('.inner-title-modal').html( this.$('#link-join-call').attr('area-title') );
-			this.$modalBaseMaterial.find('.content-modal').addClass('scroll-user-likes');
-
-			if( typeof window.initComponent.configScrollbar == 'function' )
+			// Fire puglin libraries
+			if( typeof window.initComponent.configScrollbar == 'function' && _.has($.fn, 'perfectScrollbar') )
 				window.initComponent.configScrollbar();
+
+			if( typeof window.initComponent.configSlick == 'function' && _.has($.fn, 'slick') )
+				window.initComponent.configSlick();
 
 			// set countdown
 			this.setCountdown();

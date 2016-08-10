@@ -1,0 +1,82 @@
+%reb-tenth-cycle-stages {
+	#reb-tenth-cycle-stages {
+		background: $smoke url('http://static.tuproyecto.com/images/landing/redbavaria/reb-fases-ciclo10-bg.jpg') no-repeat center top;
+		background-size: cover;
+
+		.title-section-land {
+			color: $white;
+		}
+
+		.reb-stages-list {
+
+			.stage-item-box {
+				@include border-radius(100%);
+				width: 228px;
+				height: 228px;
+				position: relative;
+				float: none;
+				display: inline-block;
+
+				.stage-item {
+					width: 130px;
+					height: 130px;
+					margin-top: -65px;
+					margin-left: -65px;
+					position: absolute;
+						top: 50%;
+						left: 50%;
+
+					.stage-number {
+						display: block;
+						font-size: rem-calc(24);
+						font-weight: 700;
+						color: $charcoal;
+						margin-bottom: rem-calc(10);
+					}
+
+					.stage-text {
+						display: block;
+						margin-bottom: rem-calc(10);
+					}
+
+					.stage-icons {
+						display: block;
+						font-size: rem-calc(56);
+					}
+				}
+			}
+			@media #{$tablet-only} {
+				.stage-item-box {
+					width: 200px;
+					height: 200px;
+				}
+			}
+			@media #{$mobile-only} {
+				.stage-item-box {
+					width: 130px;
+					height: 130px;
+
+					.stage-item {
+						width: 100px;
+						height: 100px;
+						margin-top: -50px;
+						margin-left: -50px;
+
+						.stage-number {
+							font-size: rem-calc(20);
+							margin-bottom: rem-calc(5);
+						}
+
+						.stage-text {
+							margin-bottom: rem-calc(5);
+
+						}
+						.stage-icons {
+							font-size: rem-calc(38);
+						}
+					}
+				}
+			}
+		}
+	}
+}

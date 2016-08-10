@@ -187,7 +187,7 @@
 	<% }else { %>
 		<div class="row">
 			<div class="small-12 columns">
-				<% if( !tipo_campo_pregunta || !_.contains(['longText','cities','pass_confirm','agree_terms','date','number'], _.findKey(window._tp.typeQuestionField, function(type){return type == tipo_campo_pregunta;})) ) { %>
+				<% if( !tipo_campo_pregunta || !_.contains(['longText','cities','pass_confirm','agree_terms','date','number', 'ciiu', 'education_level'], _.findKey(window._tp.typeQuestionField, function(type){return type == tipo_campo_pregunta;})) ) { %>
 
 					<div class="row">
 						<div class="tablet-6 medium-5 columns end input-field">
@@ -253,6 +253,28 @@
 					<div class="row">
 						<div class="tablet-3 medium-2 columns end input-field">
 							<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> pattern="<%- _.findKey(window._tp.typeQuestionField, function (validate) { return validate == tipo_campo_pregunta; }) || '' %>" class="spinner-quantity" >
+						</div>
+					</div>
+				<% } else if(tipo_campo_pregunta == window._tp.typeQuestionField['ciiu']) { %>
+					<div class="row">
+						<div class="tablet-6 medium-5 columns end input-field">
+							<select name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" class="choice-select browser-default" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-placeholder="Seleccione actividad económica" placeholder="Seleccione actividad económica">
+								<option value=""></option>
+								@foreach( App\Ciudad::getCities() as $interest)
+									<option value="{{ $interest->key }}" <%- respuesta == '{{ $interest->key }}' ? 'selected': ''%> >{{ $interest->value }}</option>
+								@endforeach
+							</select>
+						</div>
+					</div>
+				<% } else if(tipo_campo_pregunta == window._tp.typeQuestionField['education_level']) { %>
+					<div class="row">
+						<div class="tablet-6 medium-5 columns end input-field">
+							<select name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" class="choice-select browser-default" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-placeholder="Seleccione nivel de educación" placeholder="Seleccione nivel de educación">
+								<option value=""></option>
+								@foreach( App\Ciudad::getCities() as $interest)
+									<option value="{{ $interest->key }}" <%- respuesta == '{{ $interest->key }}' ? 'selected': ''%> >{{ $interest->value }}</option>
+								@endforeach
+							</select>
 						</div>
 					</div>
 				<% } %>

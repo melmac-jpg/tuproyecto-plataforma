@@ -47,14 +47,14 @@ app || (app = {});
 			this.$el.html( this.template(attributes) );
 			this.renderForm();
 
-			// trigger libraries
+			// reload plugins
 			if( _.has($.fn, 'foundation') ){
 				this.$el.foundation('abide');
 				$(document).foundation('tooltip', 'reflow');
 				$(document).foundation('dropdown', 'reflow');
 			}
 
-			// reload plugins
+			// trigger libraries
 			if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
 				window.initComponent.select2Trigger();
 
@@ -71,7 +71,6 @@ app || (app = {});
 
 			this.modelApplySurvey.idAttribute = 'url_encuesta';
 			this.modelApplySurvey.set({'url_encuesta': this.model.get('url_encuesta')}, {'silent':true});
-
 
 			if( this.surveyView instanceof Backbone.View ) {
 				this.surveyView.stopListening();

@@ -1,4 +1,4 @@
-.wrapper-redemprendedoresbavaria {
+#{$wrapper-land}.wrapper-redemprendedoresbavaria {
 
 	/**
 	* =========================
@@ -15,9 +15,12 @@
 	* Sections styles
 	* =========================
 	*/
-	@extend %reb-institution-description !optional;
-	@extend %reb-stats-section !optional;
-	@extend %reb-entrepreneurship !optional;
-	@extend %reb-benefits !optional;
 
+	#{$main-land} {
+		@extend %reb-institution-description !optional;
+		@extend %reb-stats-section !optional;
+		@extend %reb-entrepreneurship !optional;
+		@extend %reb-benefits !optional;
+		@extend %reb-tenth-cycle-stages !optional;
+	}
 }

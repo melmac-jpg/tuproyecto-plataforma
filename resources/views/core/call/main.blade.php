@@ -222,7 +222,7 @@
 				<div id="content-stages-call" class="program-schedule">
 					<div class="row">
 						<div class="small-12 columns">
-		                    <ul class="list-program-stages inline-list-grid tabs" data-tab>
+		                    <ul class="list-program-stages tabs slick-medals" data-tab data-indicators="true">
 		                        <% _.each(fases, function(fase, index) { %>
 		                            <li class="tab-title" style="width: <%- 100 / fases.length %>%">
 		                            	<a href="#tab-stage-<%- index %>" aria-controls="tab-stage-<%- index %>">
