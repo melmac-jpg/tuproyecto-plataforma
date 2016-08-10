@@ -14,7 +14,7 @@
 					<li class="divider"></li>
 					@if(Auth::check())
 						<li>
-							<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filter-check" <%- type == 'owner' ? 'checked' : '' %> >
+							<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filled-in" <%- type == 'owner' ? 'checked' : '' %> >
 							<label for="type-owner">
 								{{ transtp('myprojects') }}
 								<i class="right mdi mdi-clipboard-text mdi-18"></i>

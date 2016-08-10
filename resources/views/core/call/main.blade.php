@@ -76,13 +76,13 @@
 							</div>
 
 							<div class="row collapse col-equal-height valign-top">
-								<div class="mobile-12 small-6 columns">
+								<div class="small-12 tablet-6 columns">
 									<figure class="program-main-image">
 										<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
 									</figure>
 								</div>
 
-								<div class="mobile-12 small-6 columns">
+								<div class="small-12 tablet-6 columns">
 									<div class="mask-program-header">
 										<h4 class="program-title dark-text thin-header"><%- nombre_convocatoria %></h4>
 										<p class="lighter-text gray-base-text text-md"><%- resumen_convocatoria %></p>
@@ -222,9 +222,9 @@
 				<div id="content-stages-call" class="program-schedule">
 					<div class="row">
 						<div class="small-12 columns">
-		                    <ul class="list-program-stages tabs slick-medals" data-tab data-indicators="true">
+		                    <ul class="list-program-stages tabs slick-tabs" data-tab data-indicators="true">
 		                        <% _.each(fases, function(fase, index) { %>
-		                            <li class="tab-title" style="width: <%- 100 / fases.length %>%">
+		                            <li class="tab-title tab-program-stage" style="width: <%- 100 / fases.length %>%">
 		                            	<a href="#tab-stage-<%- index %>" aria-controls="tab-stage-<%- index %>">
 											<%
 											var diffStage = window.moment(fase.fecha_fin_fase).diff(window.moment(), 'days'),
@@ -256,16 +256,16 @@
 								<div class="row">
 									<div class="small-12 columns">
 										<div class="row">
-											<div class="small-2 columns">
+											<div class="tablet-2 columns">
 												<label class="label single stage-label-content"><%- index+1 %><sup>a</sup><span class="inst-color-secondary">fase</span></label>
 											</div>
-											<div class="small-10 columns">
+											<div class="tablet-10 columns">
 												<h5 class="thin-header dark-text">
 													<p class="sky-blue-text"><%- fase.nombre_fase %></p>
 													<% if( diffStagePrev < 0 && diffStageNext >= 0 && diffStage >= 0 ) { %>
 														<span class="gray-light-text text-lg">(etapa actual)</span>
 													<% } %>
-													<span class="dark-text">&minus;</span>
+													{{-- <span class="dark-text">&minus;</span> --}}
 													<span><%- window.moment(fase.fecha_inicio_fase, 'YYYY-MM-DD').format('LL') %> a <%- window.moment(fase.fecha_fin_fase, 'YYYY-MM-DD').format('LL') %></span>
 												</h5>
 												<div class="scroll-general-v">
@@ -336,7 +336,7 @@
 
 							<div class="content" id="content-discussion-call">
 								<div class="row">
-									<div class="small-6 columns">
+									<div class="small-12 tablet-6 columns">
 										<div class="panel-content radius with-title">
 											<div id="user-basic-container" class="editable-item clearfix">
 												<h6 class="title-panel text-left">
@@ -353,7 +353,7 @@
 											</div>
 										</div>
 									</div>
-									<div class="small-6 columns">
+									<div class="small-12 tablet-6 columns">
 										<div id="wrapper-program-discussion" class="panel-content radius">
 											@if(Auth::check())
 												{!! Form::open(['action' => null, 'data-abide' => '', 'id' => 'form-discussion-program']) !!}

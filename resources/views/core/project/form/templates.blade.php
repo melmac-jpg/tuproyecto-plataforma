@@ -410,23 +410,23 @@
 						</div>
 						<div class="tablet-4 columns">
 							<div class="row">
-								<div class="small-6 columns input-field">
-									{!! Form::select('codigo_documento', ( ['' => ''] + App\Documento::getDocuments() ), null, ['class' => '',
-											'id' => 'codigo_documento',
-											'data-placeholder' => 'Seleccione tipo',
-											'required' => 'required'
-										])
-									!!}
-									<span class="label-codigo-documento qq-hide">tipo de documento</span>
+								<div class="small-6 columns">
+									<select id="codigo_documento" name="codigo_documento" class="" required data-placeholder="Tipo" placeholder="Tipo">
+										<option value="" disabled selected>Tipo</option>
+										@foreach( App\Documento::getDocuments() as $document)
+											<option value="{{ $document->codigo_documento }}">{{ $document->nombre_documento }}</option>
+										@endforeach
+									</select>
+									<span class="label-codigo-documento dark-text qq-hide">tipo de documento</span>
 								</div>
-								<div class="small-6 columns input-field">
-									{!! Form::select('codigo_privacidad_contenido', ( ['' => ''] + App\PrivacidadContenido::getPrivaciesContent() ), App\PrivacidadContenido::getPrivacy('public'), ['class' => '',
-											'id' => 'codigo_privacidad_contenido',
-											'data-placeholder' => 'Seleccione privacidad',
-											'required' => 'required'
-										])
-									!!}
-									<span class="label-codigo_privacidad qq-hide">privacidad documento</span>
+								<div class="small-6 columns">
+									<select id="codigo_privacidad_contenido" name="codigo_privacidad_contenido" class="" required data-placeholder="Privacidad" placeholder="Privacidad">
+										<option value="" disabled>Privacidad</option>
+										@foreach( App\PrivacidadContenido::getPrivacyContent() as $item)
+											<option value="{{ $item->codigo_privacidad_contenido }}" {{ App\PrivacidadContenido::getPrivacy('public') == $item->codigo_privacidad_contenido ? 'selected' : '' }}>{{ $item->nombre_privacidad_contenido }}</option>
+										@endforeach
+									</select>
+									<span class="label-codigo_privacidad dark-text qq-hide">privacidad documento</span>
 								</div>
 							</div>
 						</div>

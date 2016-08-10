@@ -261,9 +261,6 @@ app || (app = {});
         */
         onReadyFile: function (id, name) {
 
-            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
-                window.initComponent.chosenTrigger();
-
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
         },
@@ -316,9 +313,7 @@ app || (app = {});
                 $itemFile.find(".qq-upload-delete").css('display', 'none');
             }
 
-            $itemFile.find('select').addClass('qq-hide')
-                .filter('[class*=chosen-select]')
-                .next('.chosen-container').addClass('qq-hide');
+            $itemFile.find('select').addClass('qq-hide');
 
             if( fileObj['codigo_documento'] !== undefined ){
                 $itemFile.find('#codigo_documento option[value='+ fileObj.codigo_documento +']')
@@ -334,8 +329,9 @@ app || (app = {});
                 $itemFile.find('.label-codigo_privacidad').text(fileObj.label_privacidad_contenido).removeClass('qq-hide');
             }
 
+	        // reload plugins function
+	        this.onReadyFile();
         }
-
     });
 
 })(jQuery, this, this.document);

@@ -176,7 +176,7 @@
 				</div>
 
 				<div class="row">
-					<div class="small-6 columns">
+					<div class="small-12 tablet-6 columns">
 						<label class="label single text-xlg inst-color-secondary">Imagen:</label>
 						<div id="program-entity-edit-image" class="wrapper-image-edit image-area-drop image-profile-entity">
 							<img src="<%- imagen_usuario %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="image-entity-program" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
@@ -191,7 +191,7 @@
 						</div>
 					</div>
 
-					<div class="small-6 columns">
+					<div class="small-12 tablet-6 columns">
 						<label class="label single text-xlg inst-color-secondary">Video:</label>
 						<div class="wrapper-video-edit video-content-preview video-profile-entity">
 							<div class="flex-video widescreen vimeo">
