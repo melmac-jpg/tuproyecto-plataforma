@@ -1201,7 +1201,7 @@ app || (app = {});
 
 			// instance and render apply program view
 			this.applyProgramView = new app.ApplyProgramView( {parameters: parameters} );
-			this.applyProgramView.render();
+			this.applyProgramView.trigger('getdata');
 		}
 
 	}) );

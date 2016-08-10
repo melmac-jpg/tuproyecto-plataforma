@@ -34,6 +34,8 @@ class Convocatoria extends Model {
 		$query = Convocatoria::query();
 		$query->select('convocatoria.*', DB::raw('(CASE WHEN convocatoria.codigo_institucion != convocatoria_institucion.codigo_institucion THEN '.Convocatoria::getCallType('external').' ELSE convocatoria.tipo_convocatoria END) as tipo_convocatoria'));
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
+		$query->leftJoin('core.encuesta','convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
+
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
 		$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
@@ -45,59 +47,15 @@ class Convocatoria extends Model {
 
 	public static function getCall($call)
 	{
-		return Convocatoria::join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria')
-			->whereRaw('convocatoria_institucion.codigo_institucion = convocatoria.codigo_institucion')
-			->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-			->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'))
-			->where('convocatoria.codigo_estado', '=', Estado::getState('active'))
-			->whereRaw("trim(lower(url_convocatoria)) != ''")
-			->whereRaw("trim(lower(url_convocatoria)) = trim(lower('$call'))")->first();
-	}
-
-	public static function applySteps()
-	{
-		$query = RequisitoFase::query();
-		$query->select('requisito_fase.*', 'url_encuesta', 'url_convocatoria');
-
-		// Convocatoria
-		$query->join('core.fase', 'requisito_fase.codigo_fase', '=', 'fase.codigo_fase');
-		$query->join('core.convocatoria','fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
-		$query->join('core.convocatoria_institucion', function($join) {
-       		$join->on('convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria')
-				->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
-      	});
-
-		// Registro fase usuario
-		$query->join('core.registro_fase_usuario', function($join) {
-       		$join->on('registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase')
-                ->where('registro_fase_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario)
-				->where('registro_fase_usuario.codigo_estado', '=', Estado::getState('active'));
-      	});
-
-		// Encuesta
-		$query->join('core.encuesta', 'requisito_fase.codigo_registro_modulo', '=', 'encuesta.codigo_encuesta');
-		$query->join('core.encuesta_institucion', function($join) {
-       		$join->on('encuesta.codigo_encuesta', '=', 'encuesta_institucion.codigo_encuesta')
-				->where('encuesta_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('encuesta_institucion.codigo_estado', '=', Estado::getState('active'));
-      	});
-
-		// Usuario encuesta
-        $query->leftJoin('core.usuario_encuesta', function($join) {
-            $join->on('encuesta.codigo_encuesta', '=', 'usuario_encuesta.codigo_encuesta')
-                ->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario);
-        });
-
-		$query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('internal'));
-		$query->whereRaw('convocatoria.fecha_cierre_convocatoria >= now()');
-		$query->whereRaw('CURRENT_DATE between fase.fecha_inicio_fase and fase.fecha_fin_fase');
-		$query->where('requisito_fase.codigo_modulo', '=', Modulo::getModule('surveys'));
-		$query->where(function ($query) {
-			$query->whereNull('usuario_encuesta.hora_usuario_encuesta')
-				->orWhere('usuario_encuesta.codigo_estado', '!=', Estado::getState('complete'));
-		});
-
+		$query = Convocatoria::query();
+		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
+		$query->leftJoin('core.encuesta','convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
+		$query->whereRaw('convocatoria_institucion.codigo_institucion = convocatoria.codigo_institucion');
+		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
+		$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
+		$query->whereRaw("trim(lower(url_convocatoria)) != ''");
+		$query->whereRaw("trim(lower(url_convocatoria)) = trim(lower('$call'))");
 		return $query->first();
 	}
 
@@ -107,7 +65,7 @@ class Convocatoria extends Model {
 		$query = Convocatoria::query();
 		$query->select('convocatoria.*', DB::raw('(CASE WHEN convocatoria.codigo_institucion != convocatoria_institucion.codigo_institucion THEN '.Convocatoria::getCallType('external').' ELSE convocatoria.tipo_convocatoria END) as tipo_convocatoria'));
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
-
+		$query->leftJoin('core.encuesta','convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
 
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
@@ -168,6 +126,7 @@ class Convocatoria extends Model {
 		$object->fecha_cierre_convocatoria = $call->fecha_cierre_convocatoria;
 		$object->tipo_convocatoria = $call->tipo_convocatoria;
 		$object->url_externa_convocatoria = $call->url_externa_convocatoria;
+		$object->url_encuesta = $call->url_encuesta;
 
 		// Attributes only available whit internal program
 		if($object->tipo_convocatoria == Convocatoria::getCallType('internal')) {

@@ -77,10 +77,10 @@ class Entidad extends BaseModel {
       		});
             $query->where('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
 
-            $query->orderby('entidad.codigo_usuario','asc'); 
-            return $query->get();  
+            $query->orderby('entidad.codigo_usuario','asc');
+            return $query->get();
 
-        // }); 
+        // });
     }
 
     public static function getUserEntitys($call)
@@ -324,7 +324,6 @@ class Entidad extends BaseModel {
 	*/
    	public static function buildEntity($entity)
    	{
-
 		$object = new \stdClass();
 		$object->id_entidad = $entity->codigo_entidad;
 		$object->codigo_entidad = TuProyecto::encryptSrcParams([$entity->codigo_entidad]);
@@ -340,10 +339,6 @@ class Entidad extends BaseModel {
 		$object->icono_privacidad_contenido = $entity->icono_privacidad_contenido;
 		$object->nombre_categoria_proyecto = $entity->nombre_categoria_proyecto;
 		$object->cargo_entidad = $entity->cargo_entidad;
-
-		// Get data ClassEntrepreneurship
-		// $entityclass = $entity->claseEmprendimiento;
-		// $object->nombre_clase_emprendimiento = $entityclass->nombre_clase_emprendimiento;
 
 		$object->codigo_etapa_proyecto = $entity->codigo_etapa_proyecto;
 		$object->codigo_categoria_proyecto = $entity->codigo_categoria_proyecto;
@@ -425,7 +420,7 @@ class Entidad extends BaseModel {
 			$data['_inst'] = $dataEntity['codigo_institucion'];
 
 			SendEmail::notification($data);
-			
+
 			// Delete Job
 			$job->delete();
 

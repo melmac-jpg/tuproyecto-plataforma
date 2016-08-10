@@ -150,9 +150,15 @@ return [
 		Laravel\Socialite\SocialiteServiceProvider::class,
 		Intervention\Image\ImageServiceProvider::class,
 		Lord\Laroute\LarouteServiceProvider::class,
+<<<<<<< HEAD
 		Aws\Laravel\AwsServiceProvider::class,		
 		Zizaco\Entrust\EntrustServiceProvider::class
 		// Jenssegers\Mongodb\MongodbServiceProvider::class,
+=======
+		Aws\Laravel\AwsServiceProvider::class,
+		Zizaco\Entrust\EntrustServiceProvider::class,
+ 		Jenssegers\Mongodb\MongodbServiceProvider::class,
+>>>>>>> 5b23d368a838e5f24dfcd3da4667f714c7e5347e
 	],
 
 	/*

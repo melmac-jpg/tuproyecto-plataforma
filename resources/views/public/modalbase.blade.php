@@ -1,8 +1,21 @@
-
 <div id="modal-base-tp" class="reveal-modal-main tiny clearfix" data-reveal>
 	{{-- Title modal --}}
 	<div class="title-modal-top">
 		<h4 class="inner-title-modal text-center">Personas a quienes les gusta esto</h4>
+	</div>
+	{{-- Content modal --}}
+	<div class="content-modal">
+		{{-- Render Template js --}}
+	</div>
+	{{-- Footer modal --}}
+	<div class="footer-modal hidesoft"></div>
+	<a class="close content-close close-reveal-modal">&#215;</a>
+</div>
+
+<div id="modal-base-material" class="reveal-modal-main tiny clearfix" data-reveal>
+	{{-- Title modal --}}
+	<div class="title-modal-top">
+		<h4 class="inner-title-modal text-center">Personas a las que les gusta esto</h4>
 	</div>
 	{{-- Content modal --}}
 	<div class="content-modal">
@@ -101,26 +114,12 @@
 			<div class="footer-modal">
 				<div class="row">
 					<div class="small-12 tablet-4 medium-3 tablet-centered columns">
-						{!! Form::submit('Crear', ['class' => 'button small sky-blue expand btn-shadow radius']) !!}
+						{!! Form::submit('Crear', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
 					</div>
 				</div>
 			</div>
 		{!! Form::close() !!}
 	</div>
-	<a class="close content-close close-reveal-modal">&#215;</a>
-</div>
-
-<div id="modal-base-material" class="reveal-modal-main tiny clearfix" data-reveal>
-	{{-- Title modal --}}
-	<div class="title-modal-top">
-		<h4 class="inner-title-modal text-center">Personas a las que les gusta esto</h4>
-	</div>
-	{{-- Content modal --}}
-	<div class="content-modal">
-		{{-- Render Template js --}}
-	</div>
-	{{-- Footer modal --}}
-	<div class="footer-modal hidesoft"></div>
 	<a class="close content-close close-reveal-modal">&#215;</a>
 </div>
 

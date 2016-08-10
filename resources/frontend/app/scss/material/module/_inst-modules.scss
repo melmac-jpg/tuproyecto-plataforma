@@ -392,10 +392,10 @@ textarea.materialize-textarea {
 		color: #{$secondary-color};
 	}
 
-	+ label:before,
-	&:not(.filled-in) + label:after {
-		border-color: #{$secondary-color};
-	}
+	// + label:before,
+	// &:not(.filled-in) + label:after {
+	// 	border-color: #{$secondary-color};
+	// }
 }
 
 [type="checkbox"]:checked {

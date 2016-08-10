@@ -39,7 +39,8 @@ app || (app = {});
             'contador_like': 0,
             'srcparams': '',
             'userentitys': [],
-            'type_user': 0
+            'type_user': 0,
+            'url_encuesta': ''
         },
 
         /**

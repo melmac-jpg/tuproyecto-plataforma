@@ -116,7 +116,7 @@ button, .button {
 
   // modal close button
   &.#{$close-reveal-modal-class} {
-    color: inherit !important;
+    // color: inherit !important;
     position: static !important;
 
     font: {

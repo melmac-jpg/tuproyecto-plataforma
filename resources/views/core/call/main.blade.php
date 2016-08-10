@@ -110,8 +110,12 @@
 										<div class="program-info-detail">
 											<div class="row col-equal-height valign-bottom">
 												<div class="mobile-6 tablet-5 columns">
-													<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-shadow btn-clean-margin">{{ transtp('programs.apply') }}</a>
 
+													<% if(opened) { %>
+														<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-shadow btn-clean-margin">{{ transtp('programs.apply') }}</a>
+													<% }else{ %>
+														<span class="text-sm thin-text gray-light-text">No puedes participar en esta convocatoria</span>
+													<% } %>
 													<!-- <div class="row collapse">
 														{{-- Other messages --}}
 														<% if( registered  || registered_entity) { %>
@@ -288,25 +292,25 @@
 						<div id="call-submenu-tabs" class="clearfix">
 							<ul id="call-tabs-filter" class="tabs-sub-nav tabs tabs-route inline-list-items text-center" data-tab>
 								<li class="tab-title active">
-									<a href="#content-description-call" title="Descripción" class="linkto- inst-color">Descripción</a>
+									<a href="#content-description-call" title="Descripción" class="linkto-inst-color">Descripción</a>
 								</li>
 								<li class="tab-title">
-									<a href="#content-discussion-call" title="Discusiones" class="linkto- inst-color">Discusiones</a>
+									<a href="#content-discussion-call" title="Discusiones" class="linkto-inst-color">Discusiones</a>
 								</li>
 								<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
 									<li class="tab-title">
-										<a href="#content-terms-call" title="Términos" class="linkto- inst-color">Términos</a>
+										<a href="#content-terms-call" title="Términos" class="linkto-inst-color">Términos</a>
 									</li>
 								<% } %>
 								<% if (!_.isUndefined(politicas_convocatoria) && !_.isNull(politicas_convocatoria)) { %>
 									<li class="tab-title">
-										<a href="#content-policies-call" title="Términos" class="linkto- inst-color">Políticas</a>
+										<a href="#content-policies-call" title="Términos" class="linkto-inst-color">Políticas</a>
 									</li>
 								<% } %>
 
 								<% if(documentos.length) { %>
 									<li class="tab-title">
-										<a href="#content-documents-call" title="Documentos" class="linkto- inst-color">Documentos</a>
+										<a href="#content-documents-call" title="Documentos" class="linkto-inst-color">Documentos</a>
 									</li>
 								<% } %>
 							</ul>
@@ -569,5 +573,6 @@
 	@if (Auth::check())
 		{{-- Templates apply program --}}
 		@include('core.call.apply.templates')
+		@include('public.surveytemplates')
 	@endif
 @stop

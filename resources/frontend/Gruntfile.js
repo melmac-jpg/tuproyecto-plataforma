@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: false
+					drop_console: true
 				},
-				beautify: true,
-				mangle: false
+				beautify: false,
+				mangle: true
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -87,6 +87,8 @@ module.exports = function(grunt) {
 						 	'./app/libs/Materialize/js/initial.js',
 						 	'./app/libs/Materialize/js/global.js',
 						 	'./app/libs/Materialize/js/animation.js',
+						 	'./app/libs/Materialize/js/waves.js',
+						 	'./app/libs/Materialize/js/buttons.js',
 						 	'./app/libs/Materialize/js/dropdown.js',
 						 	'./app/libs/Materialize/js/character_counter.js',
 						 	'./app/libs/Materialize/js/forms.js',
@@ -355,6 +357,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/call/apply/applytermsprogram.js',
 							'./app/scripts/views/call/apply/applyentityprogram.js',
 							'./app/scripts/views/call/apply/applyformprogram.js',
+							'./app/scripts/views/call/apply/applyeditentityprogram.js',
 							'./app/scripts/views/user/profile.js',
 							'./app/scripts/views/user/userprojectlist.js',
 							'./app/scripts/views/user/userteamitem.js',
