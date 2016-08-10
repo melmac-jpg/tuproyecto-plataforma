@@ -92,6 +92,8 @@ module.exports = function(grunt) {
 						 	'./app/libs/Materialize/js/dropdown.js',
 						 	'./app/libs/Materialize/js/character_counter.js',
 						 	'./app/libs/Materialize/js/forms.js',
+						 	'./app/libs/Materialize/js/slider.js',
+						 	'./app/libs/Materialize/js/carousel.js',
 						 	'./app/libs/foundation/js/foundation.js',
 						 	'./app/libs/underscore/underscore.js',
 						 	'./app/libs/backbone/backbone.js',
@@ -540,21 +542,21 @@ module.exports = function(grunt) {
 					'../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
-			},
-			landing: {
-				options: {
-					loadPath: [
-						'./app/libs/foundation/scss',
-						'./app/libs/Materialize/sass',
-						'./app/libs/fontawesome/scss',
-						'./app/libs/slick.js/slick',
-						'./app/libs/'
-					],
-				},
-				files: {
-					'../../public/css/landing.css': './app/scss/landing.scss'
-				}
 			}
+			// landing: {
+			// 	options: {
+			// 		loadPath: [
+			// 			'./app/libs/foundation/scss',
+			// 			'./app/libs/Materialize/sass',
+			// 			'./app/libs/fontawesome/scss',
+			// 			'./app/libs/slick.js/slick',
+			// 			'./app/libs/'
+			// 		],
+			// 	},
+			// 	files: {
+			// 		'../../public/css/landing.css': './app/scss/landing.scss'
+			// 	}
+			// }
 		},
 
 		//Minify css files
@@ -693,7 +695,9 @@ module.exports = function(grunt) {
 			cssLanding: {
 				files: [
 					'./app/scss/site/_base.scss',
-					'./app/scss/material/**/**.scss',
+					'./app/scss/material/base/*.scss',
+					'./app/scss/material/module/**/**.scss',
+					'./app/scss/material/state/*.scss',
 					'./app/scss/landing/**/**.scss',
 					'./app/scss/institution_landing.scss',
 					'./app/scss/landing.scss'
@@ -722,8 +726,9 @@ module.exports = function(grunt) {
 				files: [
 					'./app/scripts/helpers/**/**.js',
 					'./app/scripts/views/login/**.js',
-					'./app/scripts/initlanding.js',
 					'./app/scripts/routers/routeslanding.js',
+					'./app/scripts/initlanding.js',
+					'./app/scripts/animated.js',
 					'./Gruntfile.js'
 				],
 				tasks: ['uglify:landing'],

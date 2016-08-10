@@ -10,7 +10,8 @@
 
 .disabled {
 	// color: $aluminum !important;
-	opacity: .5 !important;
+	// opacity: .5 !important;
+	pointer-events: none;
 	cursor: default !important;
 }
 

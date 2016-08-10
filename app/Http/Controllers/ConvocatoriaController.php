@@ -166,7 +166,11 @@ class ConvocatoriaController extends Controller {
 			switch ($program->codigo_orientacion_convocatoria) {
 			    case OrientacionConvocatoria::getOrientation('entity'):
 			    	if(Input::has('codigo_usuario')) {
-    					$user = Usuario::find(Input::get('codigo_usuario'));
+						list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
+						if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+							return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+						}
+    					$user = Usuario::find($codigo_usuario);
 			    	}
 			    break;
 

@@ -558,14 +558,14 @@
 	<script type="text/template" id="create-calendar-event-tpl">
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-calendar-event') ) !!}
 			<div class="row">
-				<div class="small-12 columns">
-					<label>Tipo</label>
-					<select name="codigo_tipo_evento" class="chosen-select-deselect choice-filter-events type-event-calendar" required data-placeholder="Tipo evento">
-						<option value=""></option>
+				<div class="small-12 columns input-field">
+					<select id="codigo_tipo_evento" name="codigo_tipo_evento" class="choice-filter-events type-event-calendar" required data-placeholder="Tipo evento" placeholder="Elige un tipo evento">
+						<option value="" disabled selected>Elige un tipo evento</option>
 						@foreach( App\TipoEvento::getTypes('user') as $key => $value)
 							<option value="{{ $key }}" <%- codigo_tipo_evento == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 						@endforeach
 					</select>
+					<label>Tipo:</label>
 				</div>
 			</div>
 			<div class="row">
@@ -579,40 +579,41 @@
 				</div>
 			</div>
 			<div class="row">
-				<div class="small-6 columns">
-					<label>Ciudad</label>
-					<select name="codigo_ciudad" class="chosen-select-deselect" required data-placeholder="Seleccione una ciudad">
-						<option value=""></option>
+				<div class="small-6 columns input-field">
+					<select id="codigo_ciudad" name="codigo_ciudad" class="choice-filter-events type-event-calendar" required data-placeholder="Seleccione una ciudad" placeholder="Elige una ciudad">
+						<option value="" disabled selected>Elige una ciudad</option>
 						@foreach( App\Ciudad::getCitiesList() as $key => $value)
 							<option value="{{ $key }}" <%- codigo_ciudad == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 						@endforeach
 					</select>
+					<label>Ciudad:</label>
 				</div>
-				<div class="small-6 columns">
-					<label>Lugar</label>
-					<input type="text" name="lugar_evento" value="<%- lugar_evento %>" placeholder="">
-				</div>
-			</div>
-			<div class="row can-readonly-field">
-				<div class="small-12 columns">
-					<label>Titulo del evento</label>
-					<input type="text" name="nombre_evento" area-default="{{ Lang::get('event.mentoring.name.event') }}" value="<%- nombre_evento %>" placeholder="" autofocus required <%- window._tp.typeEvent['mentoring'] == codigo_tipo_evento ? 'readonly':''%> data-abide-validator="maxLength" data-maxlen="80">
+				<div class="tablet-6 columns input-field">
+					<input type="text" name="lugar_evento" id="lugar_evento" value="<%-lugar_evento %>" required class="validate" >
+					<label for="lugar_evento">Lugar</label>
 				</div>
 			</div>
 			<div class="row can-readonly-field">
-				<div class="small-12 columns">
+			
+				<div class="tablet-12 columns input-field">
+					<input type="text" name="nombre_evento" id="nombre_evento" area-default="{{ Lang::get('event.mentoring.name.event') }}" value="<%- nombre_evento %>" required class="validate" <%- window._tp.typeEvent['mentoring'] == codigo_tipo_evento ? 'readonly':''%>>
+					<label for="nombre_evento">Titulo del evento</label>
+				</div>
+			</div>
+			<div class="row can-readonly-field">
+				<div class="small-12 columns input-field">
 					<label>Descripción</label>
-					<textarea name="descripcion_evento" area-default="{{ Lang::get('event.mentoring.description.event') }}" rows="2" required <%- window._tp.typeEvent['mentoring'] == codigo_tipo_evento ? 'readonly':''%> data-abide-validator="maxWords" data-maxlen="80"><%- descripcion_evento %></textarea>
+					<textarea name="descripcion_evento" area-default="{{ Lang::get('event.mentoring.description.event') }}" rows="2" required <%- window._tp.typeEvent['mentoring'] == codigo_tipo_evento ? 'readonly':''%> data-abide-validator="maxWords" data-maxlen="80" class="materialize-textarea validate"><%- descripcion_evento %></textarea>
 				</div>
 			</div>
 			<div class="row">
 				<div class="small-12 medium-3 medium-offset-6 columns">
 					<% if(!_.isUndefined(typeof(codigo_evento)) && !_.isNull(codigo_evento)) { %>
-						<input class="button tiny expand inst-bgcolor inst-color on-remove-event" value="Eliminar">
+						<input class="button medium sky-blue expand btn-shadow radius on-remove-event" value="Eliminar">
 					<% }%>
 				</div>
 				<div class="small-12 medium-3 columns">
-					<input class="button tiny expand inst-bgcolor inst-color" value="<%- (_.isUndefined(typeof(codigo_evento)) || _.isNull(codigo_evento)) ? 'Crear': 'Editar' %>" type="submit">
+					<input class="button medium sky-blue expand btn-shadow radius" value="<%- (_.isUndefined(typeof(codigo_evento)) || _.isNull(codigo_evento)) ? 'Crear': 'Editar' %>" type="submit">
 				</div>
 			</div>
 		{!! Form::close() !!}
@@ -1173,17 +1174,13 @@
 		</div>
 
 		<div class="row">
-			<div class="tablet-4 columns input-field">
+			<div class="tablet-6 columns input-field">
 				<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- identificacion_usuario %>" required class="validate" >
 				<label for="identificacion_usuario">Nit</label>
 			</div>
-			<div class="tablet-4 columns input-field">
+			<div class="tablet-6 columns input-field">
 				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="200">
 				<label for="nombre_usuario">Nombre de la entidad</label>
-			</div>
-			<div class="small-4 columns">
-				<input name="entidad_apoyo_emprendimiento" id="entidad_apoyo_emprendimiento" type="checkbox" value="true" class="filled-in" >
-				<label for="entidad_apoyo_emprendimiento" class="thin-text">Mi empresa es una entidad de apoyo al emprendimiento</label>
 			</div>
 		</div>
 

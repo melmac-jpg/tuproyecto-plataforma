@@ -201,8 +201,6 @@ app || (app = {});
 							}
 						}
 
-						console.log( 'changed::', _this.model.changed );
-
 						if( _this.model.changed.id_entidad !== undefined ) {
 							_this.renderEditEntity();
 						}
@@ -249,12 +247,10 @@ app || (app = {});
 
 			this.model.save( data, {patch: true, wait:true, success: function (model, resp, opts) {
 
-				console.log( 'patch::', resp, _this.parameters.applyProgramView );
-
 				if( resp.success !== undefined ) {
 
 					if( resp.success && _this.parameters.applyProgramView instanceof Backbone.View ) {
-						_this.parameters.applyProgramView.getForm(true);
+						_this.parameters.applyProgramView.getForm(false);
 					}
 				}
 
