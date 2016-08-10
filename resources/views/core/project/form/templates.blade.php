@@ -141,13 +141,13 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-interests') ) !!}
 		<div class="row">
 			<div class="tablet-12 tablet-centered columns input-field">
-				{!! Form::select('codigo_sector_interes', ['' => ''] + App\SectorInteres::getInterests(), null, [
-					'class'=> 'browser-default choice-select',
-					'data-placeholder' => 'Selecciona un sector de interés',
-					'placeholder' => 'Selecciona un sector de interés',
-					'required' => 'required'])
-				!!}
-				<label for="">Sectores de interés:</label>
+				<select name="codigo_sector_interes" id="codigo_sector_interes" class="browser-default choice-select" required data-placeholder="Selecciona un sector económico" placeholder="Selecciona un sector económico">
+					<option value=""></option>
+					@foreach( App\SectorInteres::getInterests() as $interest)
+						<option value="{{ $interest->codigo_sector_interes }}">{{ $interest->nombre_sector_interes }}</option>
+					@endforeach
+				</select>
+				<label for="">Sectores económicos:</label>
 			</div>
 		</div>
 		<div class="row">

@@ -363,13 +363,13 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-interests') ) !!}
 		<div class="row">
 			<div class="tablet-12 tablet-centered columns input-field">
-				<select name="codigo_sector_interes" class="browser-default choice-select" required data-placeholder="Seleccione sector de interés" placeholder="Seleccione sector de interés">
+				<select name="codigo_sector_interes" class="browser-default choice-select" required data-placeholder="Seleccione sector económico" placeholder="Seleccione sector económico">
 					<option></option>
-					@foreach( App\SectorInteres::getInterests() as $key => $value)
-						<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+					@foreach( App\SectorInteres::getInterests() as $interest)
+						<option value="{{ $interest->codigo_sector_interes }}">{{ $interest->nombre_sector_interes }}</option>
 					@endforeach
 				</select>
-				<label>Sectores de interés:</label>
+				<label>Sectores económicos de interés:</label>
 			</div>
 		</div>
 		<div class="row">

@@ -271,8 +271,8 @@
 						<div class="tablet-6 medium-5 columns end input-field">
 							<select name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" class="choice-select browser-default" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-placeholder="Seleccione nivel de educación" placeholder="Seleccione nivel de educación">
 								<option value=""></option>
-								@foreach( App\Ciudad::getCities() as $interest)
-									<option value="{{ $interest->key }}" <%- respuesta == '{{ $interest->key }}' ? 'selected': ''%> >{{ $interest->value }}</option>
+								@foreach( App\Ciudad::getCities() as $level)
+									<option value="{{ $level->key }}" <%- respuesta == '{{ $level->key }}' ? 'selected': ''%> >{{ $level->value }}</option>
 								@endforeach
 							</select>
 						</div>
