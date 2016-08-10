@@ -72,7 +72,6 @@ app || (app = {});
 			this.modelApplySurvey.idAttribute = 'url_encuesta';
 			this.modelApplySurvey.set({'url_encuesta': this.model.get('url_encuesta')}, {'silent':true});
 
-
 			if( this.surveyView instanceof Backbone.View ) {
 				this.surveyView.stopListening();
 				this.surveyView.undelegateEvents();

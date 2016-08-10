@@ -250,7 +250,7 @@ app || (app = {});
 				if( resp.success !== undefined ) {
 
 					if( resp.success && _this.parameters.applyProgramView instanceof Backbone.View ) {
-						_this.parameters.applyProgramView.getForm(true);
+						_this.parameters.applyProgramView.getForm(false);
 					}
 				}
 

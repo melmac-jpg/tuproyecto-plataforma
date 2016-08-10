@@ -284,6 +284,7 @@ $tabs-menu-height: rem-calc(50) !default;
 	  }
 
 	  .text-phase {
+	  	min-width: rem-calc(100);
 		  position: absolute;
 		  top: 100%;
 		  left: 50%;
