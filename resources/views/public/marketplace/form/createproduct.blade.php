@@ -12,7 +12,7 @@
 			</div>
 			<div class="tablet-6 columns input-field">
 				<input type="text" name="nombre_producto" id="nombre_producto" value="" required class="validate" >
-				<label for="identificacion_usuario">Nombre</label>
+				<label for="nombre_producto">Nombre</label>
 			</div>
 		</div>
 
