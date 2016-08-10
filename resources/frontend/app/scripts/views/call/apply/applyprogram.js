@@ -13,7 +13,9 @@ app || (app = {});
 		el: '#calls-content',
 		template: _.template( ($('#wrapper-apply-program-tpl').html() || '') ),
 		events: {
-
+			'click .get-apply-terms-program': 'onGetTerms',
+			'click .get-apply-entity-program': 'onGetEntity',
+			'click .get-apply-survey-program': 'onGetForm'
 		},
 		parameters: {
 			url_convocatoria: '',
@@ -25,6 +27,8 @@ app || (app = {});
 		* Constructor Method
 		*/
 		initialize: function (opts) {
+			this.setElement(this.$el)
+
 			_.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
 			// extends parameters
@@ -48,9 +52,15 @@ app || (app = {});
 				return _this;
 			});
 
+			// Events Listener
+			this.listenTo( this.programModel, 'change', this.render );
+			this.listenTo( this.programModel, 'request', this.loadSpinner );
+			this.listenTo( this.programModel, 'sync', this.responseServer );
+
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
+			this.on( 'getdata', this.getFirstData );
 		},
 
 		/*
@@ -58,7 +68,7 @@ app || (app = {});
 		*/
 		render: function () {
 
-			var attributes = {};
+			var attributes = this.programModel.toJSON();
 			attributes['url_convocatoria'] = this.parameters.url_convocatoria;
 			attributes['step'] = this.parameters.step;
 
@@ -75,7 +85,6 @@ app || (app = {});
 		*/
 		beforeRender: function () {
 
-			this.programModel.fetch();
 		},
 
 		/**
@@ -90,6 +99,25 @@ app || (app = {});
 
 			this.ready();
 		},
+
+		/**
+        * get reset data
+        * @param dataFilter Object
+        * @param replace Boolean
+        */
+        getFirstData: function  (dataFilter, replace) {
+
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
+
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+
+            this.programModel.fetch( {data:_.clone(this.parameters.dataFilter)} );
+        },
 
 		/**
 		* fires libraries js
@@ -112,6 +140,9 @@ app || (app = {});
 
 			if( typeof window.initComponent.initConfigForm == 'function' )
 				window.initComponent.initConfigForm();
+
+			if( typeof window.initComponent.initTabs == 'function' )
+				window.initComponent.initTabs();
 		},
 
 		/**
@@ -123,21 +154,38 @@ app || (app = {});
 			this.applyTermsView = new app.ApplyTermsProgramView({
 				el: this.$('#apply-terms-program'),
 				model: this.programModel,
-				parameters: this.parameters
+				parameters: _.extend({applyProgramView: this}, this.parameters)
 			});
 
 			// entity apply program view
 			this.applyEntityView = new app.ApplyEntityProgramView({
 				el: this.$('#apply-entity-program'),
 				model: this.programModel,
-				parameters: this.parameters
+				parameters: _.extend({applyProgramView: this}, this.parameters)
 			});
 
 			// form apply program view
 			this.applyFormView = new app.ApplyFormProgramView({
 				el: this.$('#apply-survey-program'),
 				model: this.programModel,
-				parameters: this.parameters
+				parameters: _.extend({applyProgramView: this}, this.parameters)
+			});
+		},
+
+		/**
+		* Load spinner on the request
+		*/
+		loadSpinner: function () {
+			window.Misc.setSpinner( this.$('#contents-apply-program') );
+		},
+
+		/**
+		* response of the server
+		*/
+		responseServer: function ( model, resp, opts ) {
+			window.Misc.removeSpinner({
+				'wrap': this.$('#contents-apply-program'),
+				'direct': true
 			});
 		},
 
@@ -171,31 +219,86 @@ app || (app = {});
                 this.isDefault = true;
             }
 		},
+
+		// ---------------
+		// Handlers events
+		// ---------------
+		/**
+		*
+		*/
+		onGetTerms: function (e) {
+			this.getTerms();
+		},
+
+		/**
+		*
+		*/
+		onGetEntity: function (e) {
+			this.getEntity();
+		},
+
+		/**
+		*
+		*/
+		onGetForm: function (e) {
+			this.getForm();
+		},
+
 		// ----------------------------------------------------------//
 		//-------------Get apply program steps content---------------//
 		// ----------------------------------------------------------//
 		/**
         * get results of mentoring questions
         */
-        getTerms: function () {
+        getTerms: function (triggerRoute) {
+
+        	triggerRoute || (triggerRoute = false);
+
+            app.AppRouter.navigate( Route.route('convocatoria.aplicar', {convocatoria: this.programModel.get('url_convocatoria'), step: 'terminos'}), {trigger: triggerRoute} );
+
+            $(document).foundation('tab', 'toggle_active_tab', this.$('.get-apply-terms-program').parent());
+
             this.applyTermsView.render();
-            // this.mentoringQuestions.trigger('getData');
+            // this.applyTermsView.trigger('getData');
+
+            this.ready();
+            this.parameters.step = 'terminos';
         },
 
         /**
         * get results of mentoring questions
         */
-        getEntity: function () {
+        getEntity: function (triggerRoute) {
+
+        	triggerRoute || (triggerRoute = false);
+
+            app.AppRouter.navigate( Route.route('convocatoria.aplicar', {convocatoria: this.programModel.get('url_convocatoria'), step: 'entidad'}), {trigger: triggerRoute} );
+
+            $(document).foundation('tab', 'toggle_active_tab', this.$('.get-apply-entity-program').parent());
+
             this.applyEntityView.render();
-            // this.mentoringQuestions.trigger('getData');
+            // this.applyEntityView.trigger('getData');
+
+            this.ready();
+            this.parameters.step = 'entidad';
         },
 
         /**
         * get results of mentoring questions
         */
-        getForm: function () {
+        getForm: function (triggerRoute) {
+
+        	triggerRoute || (triggerRoute = false);
+
+            app.AppRouter.navigate( Route.route('convocatoria.aplicar', {convocatoria: this.programModel.get('url_convocatoria'), step: 'formulario'}), {trigger: triggerRoute} );
+
+            $(document).foundation('tab', 'toggle_active_tab', this.$('.get-apply-survey-program').parent());
+
             this.applyFormView.render();
-            // this.mentoringQuestions.trigger('getData');
+            // this.applyFormView.trigger('getData');
+
+            this.ready();
+            this.parameters.step = 'formulario';
         }
 	});
 

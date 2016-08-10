@@ -90,11 +90,21 @@ var app = app || {};
 		* disabled button
 		*/
 		disabledButton: function () {
-			$(document).on('click', 'button.disabled, .button.disabled, a.disabled', function(e) {
+			$(document).on('click focus click.fndtn.tab focus.fndtn.tab', 'button.disabled, .button.disabled, a.disabled', null, function(e) {
 
 				e.preventDefault();
 				e.stopPropagation();
 				e.stopImmediatePropagation();
+
+				return false;
+			});
+
+			// disabled tabs
+			$(document).on('click.fndtn.tab focus.fndtn.tab', '[data-tab].disabled dd > a, [data-tab].disabled .tab-title > a', null, function(event) {
+
+				event.preventDefault();
+				event.stopPropagation();
+				event.stopImmediatePropagation();
 
 				return false;
 			});
@@ -539,10 +549,23 @@ var app = app || {};
 								case '.slick-form': _this.getNavSlick($el); break;
 							}
 						}
-					}
 
+						if( $el.data('tab') !== undefined ) {
+
+							// $el.on('.focus.fndtn.tab click.fndtn.tab', '.tab-title > a', function (event) {
+							// 	var settingsTab = Foundation.libs.tab.S(el).closest('[data-tab]').data('data-tab-init');
+							// });
+						}
+					}
 				});
 			}
+
+			// Materialize carousel
+			$('.carousel').carousel();
+			$('.carousel.carousel-items').carousel({
+				full_width: false,
+				no_wrap: true
+			});
 		},
 
 		/**
@@ -1047,7 +1070,8 @@ var app = app || {};
 		* init tab config
 		*/
 		initTabs: function () {
-			$('[data-tab].tabs-route').off('toggled');
+
+			$('[data-tab].tabs-route, [data-tab].tabs-progress-bar').off('toggled');
 			$('[data-tab].tabs-route').on('toggled', function(event, tab) {
 
 				var $elTab = $(event.currentTarget),
@@ -1059,6 +1083,7 @@ var app = app || {};
 					window.Misc.redirect($linkActive.attr('href'));
 
 				}else {
+
 					if( refTab != '' ) {
 						$('#'+refTab).addClass('active')
 									 .siblings('.content').removeClass('active');
@@ -1067,6 +1092,7 @@ var app = app || {};
 
 			});
 
+			// event close tabs
 			$(document).on('click', '.tabs-content .content > .close', function (event) {
 				event.preventDefault();
 
@@ -1076,6 +1102,21 @@ var app = app || {};
 				$('[aria-controls="'+ idContent +'"]').attr('aria-selected', false)
 														 .parent().removeClass('active');
 			});
+
+			// event progress bar completed
+			$('[data-tab].tabs-progress-bar').on('toggled', function (event, tab) {
+
+				var $elTab = $(event.currentTarget),
+					$tabChildren = $elTab.find('dd, .tab-title'),
+					$barProgress = $elTab.find('.bar__fill');
+
+				var percentageBar =  ($tabChildren.index($tabChildren.filter('.active'))) / ($tabChildren.length - 1) * 100;
+				$barProgress.css({'width': percentageBar + '%' });
+			});
+
+			window.setTimeout(function () {
+				$('[data-tab].tabs-progress-bar').trigger('toggled');
+			}, 1500);
 		},
 
 		/**

@@ -759,7 +759,7 @@ app || (app = {});
 		getBlogMain: function (category) {
 
 			category || (category = '');
-			var data = { category: category };
+			var data = { category: category }; 
 
 			this.basesArticleView.dataArticle = data;
 
@@ -1201,7 +1201,7 @@ app || (app = {});
 
 			// instance and render apply program view
 			this.applyProgramView = new app.ApplyProgramView( {parameters: parameters} );
-			this.applyProgramView.render();
+			this.applyProgramView.trigger('getdata');
 		}
 
 	}) );

@@ -87,9 +87,13 @@ module.exports = function(grunt) {
 						 	'./app/libs/Materialize/js/initial.js',
 						 	'./app/libs/Materialize/js/global.js',
 						 	'./app/libs/Materialize/js/animation.js',
+						 	'./app/libs/Materialize/js/waves.js',
+						 	'./app/libs/Materialize/js/buttons.js',
 						 	'./app/libs/Materialize/js/dropdown.js',
 						 	'./app/libs/Materialize/js/character_counter.js',
 						 	'./app/libs/Materialize/js/forms.js',
+						 	'./app/libs/Materialize/js/slider.js',
+						 	'./app/libs/Materialize/js/carousel.js',
 						 	'./app/libs/foundation/js/foundation.js',
 						 	'./app/libs/underscore/underscore.js',
 						 	'./app/libs/backbone/backbone.js',
@@ -355,6 +359,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/call/apply/applytermsprogram.js',
 							'./app/scripts/views/call/apply/applyentityprogram.js',
 							'./app/scripts/views/call/apply/applyformprogram.js',
+							'./app/scripts/views/call/apply/applyeditentityprogram.js',
 							'./app/scripts/views/user/profile.js',
 							'./app/scripts/views/user/userprojectlist.js',
 							'./app/scripts/views/user/userteamitem.js',
@@ -523,21 +528,21 @@ module.exports = function(grunt) {
 				compass: true,
 				update: false
 			},
-			// app: {
-			// 	options: {
-			// 		loadPath: [
-			// 			'./app/libs/foundation/scss',
-			// 			'./app/libs/Materialize/sass',
-			// 			'./app/libs/fontawesome/scss',
-			// 			'./app/libs/slick.js/slick',
-			// 			'./app/libs/'
-			// 		],
-			// 	},
-			// 	files: {
-			// 		'../../public/css/app.css': './app/scss/app.scss',
-			// 		'../../public/css/application.css': './app/scss/application.scss'
-			// 	}
-			// },
+			app: {
+				options: {
+					loadPath: [
+						'./app/libs/foundation/scss',
+						'./app/libs/Materialize/sass',
+						'./app/libs/fontawesome/scss',
+						'./app/libs/slick.js/slick',
+						'./app/libs/'
+					],
+				},
+				files: {
+					'../../public/css/app.css': './app/scss/app.scss',
+					'../../public/css/application.css': './app/scss/application.scss'
+				}
+			},
 			landing: {
 				options: {
 					loadPath: [
@@ -690,7 +695,9 @@ module.exports = function(grunt) {
 			cssLanding: {
 				files: [
 					'./app/scss/site/_base.scss',
-					'./app/scss/material/**/**.scss',
+					'./app/scss/material/base/*.scss',
+					'./app/scss/material/module/**/**.scss',
+					'./app/scss/material/state/*.scss',
 					'./app/scss/landing/**/**.scss',
 					'./app/scss/institution_landing.scss',
 					'./app/scss/landing.scss'
@@ -719,8 +726,9 @@ module.exports = function(grunt) {
 				files: [
 					'./app/scripts/helpers/**/**.js',
 					'./app/scripts/views/login/**.js',
-					'./app/scripts/initlanding.js',
 					'./app/scripts/routers/routeslanding.js',
+					'./app/scripts/initlanding.js',
+					'./app/scripts/animated.js',
 					'./Gruntfile.js'
 				],
 				tasks: ['uglify:landing'],

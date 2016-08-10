@@ -27,7 +27,6 @@ app || (app = {});
 			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalCreate');
 
 			//Init Attributes
-			this.stageUserModel = new app.CallStageUserModel();
 			this.$modalLogin = $('#modal-login');
 			this.$formCreate = this.$('#form-create-entity');
 			this.$modalCreateProject = $('#modal-base-create-entity');
@@ -56,7 +55,6 @@ app || (app = {});
 			this.listenTo( this.model, 'change', this.render );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
-			this.listenTo( this.stageUserModel, 'sync', this.responseServerProject );
 
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
@@ -130,29 +128,26 @@ app || (app = {});
 
 		onChangeClass: function (e) {
 			e.preventDefault();
-
 			var _this = this;
+			var projectEmpty = new app.ProjectModel();
 
-			var sendData = {
-				'classInstitution': parseInt($(e.currentTarget).val())
-			};
-
-			this.validateClass(sendData, function (respState, respAlert, resp) {
+			this.validateClass($(e.currentTarget).val(), function (respState, respAlert, resp) {
 
 				window.Misc.removeSpinner({
 					'wrap': _this.$('#class-complementary-container'),
 					'direct': true
 				});
+
 				if( respState ){
-					switch( parseInt(resp.typeclass) ) {
+					switch( parseInt(resp.codigo_clase_emprendimiento) ) {
 						case window._tp.getClassEntrepreneurship['company']:
-								_this.$('#class-complementary-container').html( _this.templateFormCompany({'opciones': resp.opciones, 'typeclass': parseInt(resp.typeclass) }) );
+								_this.$('#class-complementary-container').html( _this.templateFormCompany(projectEmpty.toJSON()) );
 							break;
 						case window._tp.getClassEntrepreneurship['entrepreneurship']:
-								_this.$('#class-complementary-container').html( _this.templateFormEntrepreneurship({'typeclass': parseInt(resp.typeclass)}) );
+								_this.$('#class-complementary-container').html( _this.templateFormEntrepreneurship(projectEmpty.toJSON()) );
 							break;
 						case window._tp.getClassEntrepreneurship['group']:
-								_this.$('#class-complementary-container').html( _this.templateFormGroup({'opciones': resp.opciones, 'typeclass': parseInt(resp.typeclass) }) );
+								_this.$('#class-complementary-container').html( _this.templateFormGroup(projectEmpty.toJSON()) );
 							break;
 
 						default:
@@ -160,6 +155,7 @@ app || (app = {});
 							$('#form-purchase-payment').find(':submit').removeClass('disabled');
 						break;
 					}
+
 					_this.ready();
 				}
 			});
@@ -170,20 +166,14 @@ app || (app = {});
 		* @param String classInstitution
 		* @return Array | [Boolean, Object]
 		*/
-		validateClass: function (sendData, callback) {
+		validateClass: function (classEntity, callback) {
 
 			var _this = this,
 				respReturn = true,
-				configAlert = this.configAlert,
-				_data = {
-					'classInstitution': ''
-				};
-
-			if( _.isObject(sendData) )
-				_.extend(_data, sendData);
-
+				configAlert = this.configAlert;
 			window.Misc.setSpinner( _this.$('#class-complementary-container') );
-			$.get(document.url + Route.route('proyecto.clase.espacio'), _data, function (resp) {
+
+			$.get( window.Misc.urlFull(Route.route('proyecto.categoriaclase.show', {categoriaclase: classEntity})), function (resp) {
 
 				if( resp.success !== undefined ){
 
@@ -193,14 +183,12 @@ app || (app = {});
 							   : resp.errors;
 
 					if( _.isObject(resp.errors) ){
-
 						var listError = '<ul>';
 
 						$.each(resp.errors, function(field, item) {
 							 listError += '<li>'+ item[0] +'</li>';
 						});
 						listError += '</ul>';
-
 						text = listError;
 					}
 
@@ -212,9 +200,7 @@ app || (app = {});
 					_.extend(configAlert, conf);
 
 					if (!resp.success) {
-
 						respReturn = false;
-
 					}
 				}
 
@@ -230,57 +216,6 @@ app || (app = {});
 		loadSpinner: function (model, xhr, opts) {
 
 			window.Misc.setSpinner( this.$el );
-		},
-
-		/**
-		* response call stage Project of the server
-		*/
-		responseServerProject: function ( model, resp, opts ) {
-			// response success or error
-
-			var text = resp.success ? '' : resp.errors,
-				type = resp.success ? 'success' : 'alert';
-
-			if( _.isObject( resp.errors ) ){
-
-				var listError = '<ul>';
-
-				$.each(resp.errors, function(field, item) {
-					 listError += '<li>'+ item[0] +'</li>';
-				});
-				listError += '</ul>';
-
-				text = listError;
-			}
-
-			// close modal
-			this.$modalCreateProject.foundation('reveal', 'close');
-
-			// config alert program apply
-			var configAlert = {
-				'wrap': '#main-wrap',
-				'closeTime': 8000,
-				'speedOpen': 500,
-				'speedClose': 500,
-				'text': text,
-				'type': type
-			};
-
-			//complete proccess
-			window.Misc.removeSpinner({
-				'wrap': this.$el,
-				'direct': false,
-				'callback': (function (conf, re, _this) {
-					return function () {
-						if( re.success ){
-						   window.location.reload();
-
-						}else{
-							window.Misc.showAlertBox( conf );
-						}
-					}
-				})(configAlert, resp, this)
-			});
 		},
 
 		/**
@@ -325,12 +260,11 @@ app || (app = {});
 								$formReset[0].reset();
 								$formReset.find('.chosen-select')
 										  .trigger("chosen:updated");
-								if($formReset.data('type')){
-									var data = { 'codigo_convocatoria': $formReset.data('call'), 'entity': re.codigo_usuario }
-
-									_this.stageUserModel.save( data, {patch: true, wait:true} );
-
+								if( $formReset.data('type') == 'program'){
+									// Trigger saved event
+									$formReset.trigger('saved', _this.model);		  
 								}else{
+									// Redirect
 									window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_nickname'), tab: 'basico'}) );
 								}
 

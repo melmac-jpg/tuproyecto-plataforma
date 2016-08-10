@@ -134,6 +134,33 @@ button, .button {
 .tabs-choice {
 	background-color: #{$secondary-bg-color};
 }
+// tabs progress bar
+.tabs-progress-bar {
+	.bar {
+		&__fill {
+			background: #{$secondary-bg-color};
+		}
+	}
+
+	dd, .tab-title {
+	  color: scale-color($secondary-color, $lightness: 15%);
+
+	  .bullet {
+    	box-shadow: 0 2px 4px rgba($black, 0.2), 0 0 0 6px $secondary-bg-color;
+    }
+
+    &.active {
+
+	  	.bullet {
+	  		box-shadow: 0 2px 4px rgba($black, 0.2), 0 0 0 10px $secondary-bg-color;
+	  	}
+	  }
+
+	  .text-phase {
+	  	color: #{$secondary-color};
+	  }
+	}
+}
 
 // 04. Panels
 // ----------
@@ -392,10 +419,10 @@ textarea.materialize-textarea {
 		color: #{$secondary-color};
 	}
 
-	+ label:before,
-	&:not(.filled-in) + label:after {
-		border-color: #{$secondary-color};
-	}
+	// + label:before,
+	// &:not(.filled-in) + label:after {
+	// 	border-color: #{$secondary-color};
+	// }
 }
 
 [type="checkbox"]:checked {

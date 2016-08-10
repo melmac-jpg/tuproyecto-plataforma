@@ -13,7 +13,7 @@ app || (app = {});
 		el: '#apply-terms-program',
 		template: _.template( ($('#terms-apply-program-tpl').html() || '') ),
 		events: {
-
+			'submit #form-terms-apply-program': 'onTermAgree'
 		},
 		parameters: {
 			url_convocatoria: '',
@@ -49,7 +49,19 @@ app || (app = {});
 			this.$el.html( this.template(attributes) );
 
 			return this;
-		}
+		},
+
+		/**
+		* on agree terms
+        */
+        onTermAgree: function (e) {
+        	e.preventDefault();
+
+        	// go to next step (basic data)
+        	if( this.parameters.applyProgramView instanceof Backbone.View ) {
+        		this.parameters.applyProgramView.getEntity(false);
+        	}
+        }
 	});
 
 })(jQuery, this, this.document);
