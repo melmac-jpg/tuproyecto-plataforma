@@ -298,8 +298,8 @@
 			<div class="tablet-5 columns input-field">
 				<select name="codigo_nivel_educacion" data-placeholder="Seleccione nivel de educación" placeholder="Seleccione nivel de educación" required>
 					<option value="" disabled selected>Seleccione nivel educación</option>
-					@foreach( App\NivelEducacion::getLevels() as $key => $value)
-						<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+					@foreach( App\NivelEducacion::getLevels() as $level)
+						<option value="{{ $level->codigo_nivel_educacion }}">{{ $level->nombre_nivel_educacion }}</option>
 					@endforeach
 				</select>
 				<label>Nivel educación:</label>
