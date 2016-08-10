@@ -283,7 +283,7 @@
 				@endforeach
 			@endif
 
-			{{-- @include('public.landing.institutions.unisabana') --}}
+			@include('public.landing.institutions.andifuturo')
 
 		</div>
 
