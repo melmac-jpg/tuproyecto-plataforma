@@ -203,6 +203,7 @@
   @import "landing/layout/sections/reb/reb-stats-section";
   @import "landing/layout/sections/reb/reb-entrepreneurship";
   @import "landing/layout/sections/reb/reb-benefits";
+  @import "landing/layout/sections/reb/reb-tenth-cycle-stages";
 
   // hilandoempresa
   @import "landing/layout/sections/hilandoempresa/hilandoempresa-institution-description";
@@ -231,9 +232,10 @@
   @import "landing/layout/sections/cecar/cecar-team";
 
   // andifuturo
-  @import "landing/layout/sections/andifuturo/andifuturo-ourgoals-section";
-  @import "landing/layout/sections/andifuturo/andifuturo-strategy-section";
   @import "landing/layout/sections/andifuturo/andifuturo-characteristics-section";
+  @import "landing/layout/sections/andifuturo/andifuturo-achievements-section";
+  @import "landing/layout/sections/andifuturo/andifuturo-strategy-section";
+  @import "landing/layout/sections/andifuturo/andifuturo-success-stories";
 
   // coomeva
   @import "landing/layout/sections/coomeva/coomeva-stats-numbers";
@@ -249,6 +251,9 @@
 
   // unisabana
   @import "landing/layout/sections/unisabana/unisabana-intro-section";
+
+  // innpulsa
+  @import "landing/layout/sections/innpulsa/innpulsa-banner";
 
 // states
 // -----------------------------
