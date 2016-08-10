@@ -151,7 +151,7 @@
 				<select id="codigo_usuario" name="codigo_usuario" class="choice-entities-program" required data-placeholder="Elige un proyecto" placeholder="Elige un proyecto">
 					<option value="" disabled selected>Elige un proyecto</option>
 					@foreach( App\Entidad::getEntitysList() as $value)
-						<option value="{{ $value->key }}">{{ $value->value }}</option>
+						<option value="{{ TuProyecto::encryptSrcParams([$value->key]) }}">{{ $value->value }}</option>
 					@endforeach
 				</select>
 				<label>Proyecto:</label>

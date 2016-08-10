@@ -263,6 +263,9 @@ app || (app = {});
 
             if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
                 window.initComponent.chosenTrigger();
+
+            if( typeof window.initComponent.initConfigForm == 'function' )
+                window.initComponent.initConfigForm();
         },
 
         /**
@@ -276,7 +279,6 @@ app || (app = {});
             var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', id);
             this.$uploaderFile.fineUploader('setUuid', id, resp.uuid);
             this.itemWasLoaded($itemFile, resp);
-
         },
 
         /**

@@ -1,94 +1,68 @@
 @if (Auth::check())
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-create-product')) !!}
 		<div class="row">
-			<div class="tablet-6 columns">
-				<label for="entidad_usuario" class="title-product-purchase sky-blue-text">Seleccione una empresa</label>
-
-				<select name="entidad_usuario" class="chosen-select-deselect" data-placeholder="Seleccione una empresa">
-					<option value=""></option>
-					@foreach( App\Entidad::getEntitysList() as $entity)
-						<option value="{{ $entity->key }}">{{ $entity->value }}
-						</option>
+			<div class="tablet-6 columns input-field">
+				<select id="entidad_usuario" name="entidad_usuario" class="" required data-placeholder="Elige una empresa" placeholder="Elige una empresa">
+					<option value="" disabled selected>Elige una empresa</option>
+					@foreach(App\Entidad::getEntitysList() as $entity)
+						<option value="{{ $entity->key }}">{{ $entity->value }}</option>
 					@endforeach
 				</select>
+				<label>Empresa:</label>
 			</div>
-			<div class="tablet-6 columns">
-				<label for="nombre_producto" class="title-product-purchase sky-blue-text">
-					<span class="required-star">*</span>
-					Nombre
-				</label>
-				<input type="text" name="nombre_producto" value="" placeholder="Nombre del producto" required data-abide-validator="maxLength" data-maxlen="60">
+			<div class="tablet-6 columns input-field">
+				<input type="text" name="nombre_producto" id="nombre_producto" value="" required class="validate" >
+				<label for="identificacion_usuario">Nombre</label>
 			</div>
 		</div>
 
 		<div class="row">
 			<div class="tablet-2 columns">
-				<label for="puntos_producto" class="title-product-purchase sky-blue-text">
-					Puntos
-				</label>
+				<label>Puntos:</label>
 				<input type="text" name="puntos_producto" value="" placeholder="Puntos del producto" class="spinner-quantity">
 			</div>
 			<div class="tablet-2 columns">
-				<label for="precio_producto" class="title-product-purchase sky-blue-text">
-					Precio
-				</label>
+				<label>Precio:</label>
 				<input type="text" name="precio_producto" value="" placeholder="Precio del producto" class="spinner-currency">
 			</div>
 			<div class="tablet-2 columns">
-				<label for="cantidad_producto" class="title-product-purchase sky-blue-text">
-					Unidades
-				</label>
+				<label>Unidades:</label>
 				<input type="text" name="cantidad_producto" value="" placeholder="Unidades del producto" class="spinner-quantity">
 			</div>
-			<div class="tablet-2 columns">
-				<label for="codigo_categoria_prod_insti" class="title-product-purchase sky-blue-text">
-					<span class="required-star">*</span>
-					Categoría
-				</label>
-				<select name="codigo_categoria_prod_insti" class="chosen-select" required data-placeholder="Seleccione una categoria">
-					<option value=""></option>
+			<div class="tablet-2 columns input-field">
+				<select id="codigo_categoria_prod_insti" name="codigo_categoria_prod_insti" class="" required data-placeholder="Seleccione una categoria" placeholder="Seleccione una categoria">
+					<option value="" disabled selected>Seleccione una categoria</option>
 					@foreach( App\CategoriaProducto::getCategories() as $key => $value)
 						<option value="{{ $key }}" 'selected': '' >{{ $value }}</option>
 					@endforeach
 				</select>
+				<label>Categoría:</label>
 			</div>
-			<div class="tablet-2 columns">
-				<label for="codigo_clase_producto" class="title-product-purchase sky-blue-text">
-					<span class="required-star">*</span>
-					Clasificación
-				</label>
-				<select name="codigo_clase_producto" class="chosen-select" required data-placeholder="Seleccione clasificación...">
-					<option value=""></option>
+			<div class="tablet-2 columns input-field">
+				<select id="codigo_clase_producto" name="codigo_clase_producto" class="" required data-placeholder="Seleccione clasificación" placeholder="Seleccione clasificación">
+					<option value="" disabled selected>Seleccione clasificación</option>
 					@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
 						<option value="{{ $key }}" 'selected': ''>{{ $value }}</option>
 					@endforeach
 				</select>
+				<label>Clasificación:</label>
 			</div>
-			<div class="tablet-2 columns centered">
-				<label for="domicilio_producto" class="title-product-purchase sky-blue-text">
-					Envío Domicilio
-				</label>
-				<div class="small-12 tablet-4 tablet-centered columns">
-					{!! Form::checkbox('domicilio_producto', 'true', false, ['id' => 'domicilio_producto']) !!}
-				</div>
+			<div class="small-2 columns input-field">
+				<input name="domicilio_producto" id="domicilio_producto" type="checkbox" value="true" class="filled-in">
+				<label for="domicilio_producto" class="thin-text">Envío Domicilio</label>
 			</div>
 		</div>
 
 		<div class="row">
 			<div class="tablet-6 columns">
-				<label for="imagen_producto" class="title-product-purchase sky-blue-text">
-					<span class="required-star">*</span>
-					Imagen principal
-				</label>
+				<label>Imagen principal:</label>
 				<small class="description-field-form">Elige una imagen principal para publicar tu producto.</small>
 				<div id="product-main-image" class="wrapper-image-edit image-area-drop product-img-main">
 					{{-- Render image template--}}
 				</div>
 			</div>
 			<div class="tablet-6 columns">
-				<label for="" class="title-product-purchase sky-blue-text">
-					Galería de imágenes
-				</label>
+				<label>Galería de imágenes:</label>
 				<small class="description-field-form">Elige varias imágenes para mostrar una vista más detallada de tu producto.</small>
 				<ul id="product-gallery-edit" class="tablet-block-grid-3">
 					{{-- Render attachments products --}}
@@ -97,18 +71,13 @@
 		</div>
 
 		<div class="row">
-			<div class="tablet-6 columns">
-				<label for="resumen_productos" class="title-product-purchase sky-blue-text">
-					<span class="required-star">*</span>
-					Descripción breve
-				</label>
-				<textarea name="resumen_producto" rows="5" placeholder="Describe tu producto" required data-abide-validator="maxLength" data-maxlen="200"></textarea>
+			<div class="tablet-6 columns input-field">
+				<textarea required name="resumen_producto" id="resumen_producto" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+				<label for="resumen_producto">Describe tu producto</label>
 			</div>
 
 			<div class="tablet-6 columns">
-				<label for="descripcion_producto" class="title-product-purchase sky-blue-text">
-					Descripción Detalla
-				</label>
+				<label for="resumen_producto">Descripción Detallada</label>
 				<div class="textarea-post-discussion">
 					<textarea name="descripcion_producto" rows="2" placeholder="Descripción" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
 				</div>
