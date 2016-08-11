@@ -538,7 +538,7 @@ var app = app || {};
 
 				'.slick-tabs': {
 					dots: false,
-					slidesToShow: 5,
+					// slidesToShow: 5,
 					slidesToScroll: 1,
 					centerMode: false,
 					autoplay: false,
@@ -549,14 +549,15 @@ var app = app || {};
 					arrows: true,
 					centerPadding: '0px',
 					adaptiveHeight: true,
+					variableWidth: false,
 					verticalSwiping: true,
 					responsive: [
-						{
-							breakpoint: 1440,
-							settings: {
-								slidesToShow: 5
-							}
-						},
+						// {
+						// 	breakpoint: 1440,
+						// 	settings: {
+						// 		slidesToShow: 5
+						// 	}
+						// },
 						{
 							breakpoint: 1200,
 							settings: {

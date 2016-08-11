@@ -141,7 +141,8 @@
 		        'date': 14,
 		        'select': 15,
 		        'ciiu': 16,
-		        'education_level': 17
+		        'education_level': 17,
+		        'economic_sector': 18
 		    },
 
 		    getInstitution: {

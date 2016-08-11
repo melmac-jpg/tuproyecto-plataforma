@@ -246,6 +246,8 @@ a{
 	*/
 	#{$banner-land-top} {
 
+		background-color: #{$background-banner-land};
+
 		// banner background image
 		.content-image-banner {
 			background-image: url($imagen-banner-land);
