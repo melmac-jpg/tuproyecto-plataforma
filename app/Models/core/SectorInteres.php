@@ -4,8 +4,6 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use App\Models;
-
 use Cache;
 
 class SectorInteres extends Model {

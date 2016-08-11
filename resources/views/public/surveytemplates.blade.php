@@ -257,7 +257,7 @@
 					</div>
 				<% } else if(tipo_campo_pregunta == window._tp.typeQuestionField['ciiu']) { %>
 					<div class="row">
-						<div class="tablet-6 medium-5 columns end input-field">
+						<div class="tablet-10 medium-8 columns end input-field">
 							<select name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" class="choice-select browser-default" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-placeholder="Seleccione actividad económica" placeholder="Seleccione actividad económica">
 								<option value=""></option>
 								@foreach( App\SectorInteres::getInterests() as $interest)
@@ -279,11 +279,11 @@
 					</div>
 				<% } if(tipo_campo_pregunta == window._tp.typeQuestionField['economic_sector']) { %>
 					<div class="row">
-						<div class="tablet-6 medium-5 columns end input-field">
+						<div class="tablet-10 medium-8 columns end input-field">
 							<select name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" class="choice-select browser-default" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-placeholder="Seleccione sector económico" placeholder="Seleccione sector económico">
 								<option value=""></option>
-								@foreach( App\Ciudad::getCities() as $interest)
-									<option value="{{ $interest->key }}" <%- respuesta == '{{ $interest->key }}' ? 'selected': ''%> >{{ $interest->value }}</option>
+								@foreach( App\SectorEconomico::getSectors() as $sector)
+									<option value="{{ $sector->codigo_sector_economico }}" <%- respuesta == '{{ $sector->codigo_sector_economico }}' ? 'selected': ''%>>{{ $sector->nombre_sector_economico }}</option>
 								@endforeach
 							</select>
 						</div>
