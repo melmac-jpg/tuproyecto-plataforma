@@ -433,7 +433,7 @@ class UsuarioController extends Controller {
 					App::abort(403);
 		 		}
 		 		$user = Usuario::select('usuario.*', 'persona.*')
-		 		->join('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario')
+		 		->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario')
 		 		->where('usuario.codigo_usuario', '=', $codigo_usuario)
 		 		->first();
 		        break;

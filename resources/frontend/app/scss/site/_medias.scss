@@ -384,13 +384,13 @@
 							width: 100%;
 							clip: rect(0px, auto, auto, 0px);
 							padding: {
-								left: rem-calc(15);
-								right: rem-calc(50);
+								left: rem-calc(40);
+								right: rem-calc(15);
 							}
 
 							& ~ .btn-search {
-								left: auto;
-								right: rem-calc(10);
+								left: 0;
+								right: auto;
 							}
 						}
 					}
