@@ -15,8 +15,7 @@ app || (app = {});
 		events: {
 			'click .get-apply-terms-program': 'onGetTerms',
 			'click .get-apply-entity-program': 'onGetEntity',
-			'click .get-apply-survey-program': 'onGetForm',
-			'submit #form-terms-apply-program': 'onTermAgree'
+			'click .get-apply-survey-program': 'onGetForm'
 		},
 		parameters: {
 			url_convocatoria: '',
@@ -28,6 +27,8 @@ app || (app = {});
 		* Constructor Method
 		*/
 		initialize: function (opts) {
+			this.setElement(this.$el)
+
 			_.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
 			// extends parameters
@@ -153,21 +154,21 @@ app || (app = {});
 			this.applyTermsView = new app.ApplyTermsProgramView({
 				el: this.$('#apply-terms-program'),
 				model: this.programModel,
-				parameters: this.parameters
+				parameters: _.extend({applyProgramView: this}, this.parameters)
 			});
 
 			// entity apply program view
 			this.applyEntityView = new app.ApplyEntityProgramView({
 				el: this.$('#apply-entity-program'),
 				model: this.programModel,
-				parameters: this.parameters
+				parameters: _.extend({applyProgramView: this}, this.parameters)
 			});
 
 			// form apply program view
 			this.applyFormView = new app.ApplyFormProgramView({
 				el: this.$('#apply-survey-program'),
 				model: this.programModel,
-				parameters: this.parameters
+				parameters: _.extend({applyProgramView: this}, this.parameters)
 			});
 		},
 
@@ -226,21 +227,21 @@ app || (app = {});
 		*
 		*/
 		onGetTerms: function (e) {
-			this.getTerms(false);
+			this.getTerms();
 		},
 
 		/**
 		*
 		*/
 		onGetEntity: function (e) {
-			this.getEntity(false);
+			this.getEntity();
 		},
 
 		/**
 		*
 		*/
 		onGetForm: function (e) {
-			this.getForm(false);
+			this.getForm();
 		},
 
 		// ----------------------------------------------------------//
@@ -253,10 +254,12 @@ app || (app = {});
 
         	triggerRoute || (triggerRoute = false);
 
+            app.AppRouter.navigate( Route.route('convocatoria.aplicar', {convocatoria: this.programModel.get('url_convocatoria'), step: 'terminos'}), {trigger: triggerRoute} );
+
+            $(document).foundation('tab', 'toggle_active_tab', this.$('.get-apply-terms-program').parent());
+
             this.applyTermsView.render();
             // this.applyTermsView.trigger('getData');
-
-            app.AppRouter.navigate( Route.route('convocatoria.aplicar', {convocatoria: this.programModel.get('url_convocatoria'), step: 'terminos'}), {trigger: triggerRoute} );
 
             this.ready();
             this.parameters.step = 'terminos';
@@ -269,10 +272,12 @@ app || (app = {});
 
         	triggerRoute || (triggerRoute = false);
 
+            app.AppRouter.navigate( Route.route('convocatoria.aplicar', {convocatoria: this.programModel.get('url_convocatoria'), step: 'entidad'}), {trigger: triggerRoute} );
+
+            $(document).foundation('tab', 'toggle_active_tab', this.$('.get-apply-entity-program').parent());
+
             this.applyEntityView.render();
             // this.applyEntityView.trigger('getData');
-
-            app.AppRouter.navigate( Route.route('convocatoria.aplicar', {convocatoria: this.programModel.get('url_convocatoria'), step: 'entidad'}), {trigger: triggerRoute} );
 
             this.ready();
             this.parameters.step = 'entidad';
@@ -285,23 +290,15 @@ app || (app = {});
 
         	triggerRoute || (triggerRoute = false);
 
+            app.AppRouter.navigate( Route.route('convocatoria.aplicar', {convocatoria: this.programModel.get('url_convocatoria'), step: 'formulario'}), {trigger: triggerRoute} );
+
+            $(document).foundation('tab', 'toggle_active_tab', this.$('.get-apply-survey-program').parent());
+
             this.applyFormView.render();
             // this.applyFormView.trigger('getData');
 
-            app.AppRouter.navigate( Route.route('convocatoria.aplicar', {convocatoria: this.programModel.get('url_convocatoria'), step: 'formulario'}), {trigger: triggerRoute} );
-
             this.ready();
             this.parameters.step = 'formulario';
-        },
-
-        /**
-		* on agree terms
-        */
-        onTermAgree: function (e) {
-        	e.preventDefault();
-
-        	// go to next step (basic data)
-        	this.getEntity(true);
         }
 	});
 

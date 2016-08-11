@@ -1,4 +1,4 @@
-<section id="reb-stats-section" class="block-vpadding-both">
+{{-- <section id="reb-stats-section" class="block-vpadding-both">
 	<div class="row">
 		<div class="small-12 columns">
 			<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
@@ -25,85 +25,170 @@
 				</li>
 				<li>
 					<div class="text-center">
-						{{-- <label class="numbers">13K</label> --}}
-						{{-- <i class="mdi mdi-presentation reb-stats-icons vtop"></i> --}}
+						<label class="numbers">13K</label>
+						<i class="mdi mdi-presentation reb-stats-icons vtop"></i>
 						<h5 class="title-small stats-numbers-title">Una amplia red de mentores</h5>
 					</div>
 				</li>
 			</ul>
 		</div>
 	</div>
-</section>
+</section> --}}
 
-<section id="reb-entrepreneurship" class="block-vpadding-both">
+<section id="reb-stats-section" class="landing-bgcolor-secondary block-vpadding-both">
 	<div class="row">
-		<div class="small-12 columns">
-			<div class="title-section-land text-left">
-				<h2 class="title-medium reb-entrepreneurship-section-title">Proyectos destacados</h2>
+		<div class="mobile-12 tablet-12 medium-4 columns">
+			<div class="reb-stats-df-logo">
+				<img src="http://static.tuproyecto.com/images/landing/redbavaria/destapafuturo-logo-2016.png" alt="">
+			</div>
+		</div>
+		<div class="mobile-12 tablet-12 medium-8 columns">
+			<div class="reb-stats">
+				<div class="row">
+					<div class="mobile-10 tablet-10 mobile-centered columns">
+
+						<h3 class="title-medium reb-stats-title">Nuestros logros en nueve años de <b class="df-title">Destapa Futuro</b> han sido:</h3>
+
+						<ul class="reb-stats-list">
+							<li class="stats-box">
+								<ul class="inline-list-grid align-top">
+									<li class="has-image"><i class="mdi mdi-check reb-stats-icons vtop"></i></li>
+									<li>
+										<span class="reb-stats-text"><b class="stats-numbers">390</b> Emprendedores beneficiados con capital semilla</span>
+									</li>
+								</ul>
+							</li>
+							<li class="stats-box">
+								<ul class="inline-list-grid align-top">
+									<li class="has-image"><i class="mdi mdi-check reb-stats-icons vtop"></i></li>
+									<li>
+										<span class="reb-stats-text"><b class="stats-numbers">+ de US 11M</b> Entregados</span>
+									</li>
+								</ul>
+							</li>
+							<li class="stats-box">
+								<ul class="inline-list-grid align-top">
+									<li class="has-image"><i class="mdi mdi-check reb-stats-icons vtop"></i></li>
+									<li>
+										<span class="reb-stats-text"><b class="stats-numbers">8000</b> Empleos generados</span>
+									</li>
+								</ul>
+							</li>
+							<li class="stats-box">
+								<ul class="inline-list-grid align-top">
+									<li class="has-image"><i class="mdi mdi-check reb-stats-icons vtop"></i></li>
+									<li>
+										<span class="reb-stats-text"><b class="stats-numbers">260K</b> Emprendedores capacitados</span>
+									</li>
+								</ul>
+							</li>
+						</ul>
+					</div>
+				</div>
+
 			</div>
 		</div>
 	</div>
-	<div class="row">
-		<div class="small-12 columns">
-
-			<div class="content-data-list">
-
-				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-4 medium-block-grid-4">
-
-					<li>
-						<div class="item-wrap-list radius text-left reb-entrepreneurship-boxes">
-							<div class="flex-video widescreen vimeo">
-								<iframe width="380" height="220" src="https://www.youtube.com/embed/wDLFI1ZjUrw?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
-							</div>
-							<h3 class="reb-entrepreneurship-title title-small"><a class="reb-entrepreneurship-title-anchor" href="">2013 - Cuando la palabra vive.</a></h3>
-							<p class="text-paragraph-medium paragraph-hpadding-both">Los niños de la IE Bilingüe Inga Mocoa identificaron que su comunidad estaba perdiendo su identidad cultural y desarrollaron un nuevo modelo pedagógico propio...</p>
-
-						</div>
-					</li>
-
-					<li>
-						<div class="item-wrap-list radius text-left reb-entrepreneurship-boxes">
-							<div class="flex-video widescreen vimeo">
-								<iframe width="380" height="220" src="https://www.youtube.com/embed/Lc94nYDZ4CA?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
-							</div>
-							<h3 class="reb-entrepreneurship-title title-small"><a class="reb-entrepreneurship-title-anchor" href="">2014 - Cigabiónica.</a></h3>
-							<p class="text-paragraph-medium paragraph-hpadding-both">Los niños de la IE Hojas Anchas diseñaron y fabricaron un avión con materiales reciclados para reforestar las zonas montañosas cercanas, afectadas por la minería...</p>
-
-						</div>
-					</li>
-
-					<li>
-						<div class="item-wrap-list radius text-left reb-entrepreneurship-boxes">
-							<div class="flex-video widescreen vimeo">
-								<iframe width="380" height="220" src="https://www.youtube.com/embed/p5Vy2qwg504?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
-							</div>
-							<h3 class="reb-entrepreneurship-title title-small"><a class="reb-entrepreneurship-title-anchor" href="">2015 - Utilización de residuos de la industria cafetera.</a></h3>
-							<p class="text-paragraph-medium paragraph-hpadding-both">Los niños de la IE El Naranjal crearon leños ecológicos no contaminantes, con el fin de disminuir el impacto negativo de los residuos del procesamiento del...</p>
-
-						</div>
-					</li>
-
-					<li>
-						<div class="item-wrap-list radius text-left reb-entrepreneurship-boxes">
-							<div class="flex-video widescreen vimeo">
-								<iframe width="380" height="220" src="https://www.youtube.com/embed/p5Vy2qwg504?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
-							</div>
-							<h3 class="reb-entrepreneurship-title title-small"><a class="reb-entrepreneurship-title-anchor" href="">2015 - Utilización de residuos de la industria cafetera.</a></h3>
-							<p class="text-paragraph-medium paragraph-hpadding-both">Los niños de la IE El Naranjal crearon leños ecológicos no contaminantes, con el fin de disminuir el impacto negativo de los residuos del procesamiento del...</p>
-
-						</div>
-					</li>
-
-
-				</ul>
-
-			</div>
-		</div>
-
-	</div>
 </section>
 
-<section id="reb-benefits" class="block-vpadding-both">
+<section id="reb-tenth-cycle-stages" class="section-land block-vpadding-both">
+	<div class="row">
+        <div class="small-12 columns">
+        	<h2 class="text-center title-section-land paragraph-vpadding-bottom">Conoce las fases de este décimo ciclo</h2>
+        </div>
+	</div>
+
+	<div class="row">
+        <div class="small-12 columns">
+        	<div class="content-data-list">
+
+	        	<ul class="browse-list-mask mobile-block-grid-2 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 reb-stages-list">
+	        		<li class="text-center">
+	        			<div class="item-wrap-list stage-item-box text-center">
+							<div class="stage-item">
+								<span class="stage-number">1</span>
+								<span class="stage-text">Convocatoria</span>
+								<i class="mdi mdi-bullhorn stage-icons landing-color-secondary"></i>
+							</div>
+	        			</div>
+	        		</li>
+	        		<li class="text-center">
+	        			<div class="item-wrap-list stage-item-box text-center">
+							<div class="stage-item">
+								<span class="stage-number">2</span>
+								<span class="stage-text">Evaluación</span>
+								<i class="mdi mdi-file-chart stage-icons landing-color-secondary"></i>
+							</div>
+	        			</div>
+	        		</li>
+	        		<li class="text-center">
+	        			<div class="item-wrap-list stage-item-box text-center">
+							<div class="stage-item">
+								<span class="stage-number">3</span>
+								<span class="stage-text">Capacitación</span>
+								<i class="mdi mdi-chair-school stage-icons landing-color-secondary"></i>
+							</div>
+	        			</div>
+	        		</li>
+	        		<li class="text-center">
+	        			<div class="item-wrap-list stage-item-box text-center">
+							<div class="stage-item">
+								<span class="stage-number">4</span>
+								<span class="stage-text">Entrevistas</span>
+								<i class="mdi mdi-microphone-variant stage-icons landing-color-secondary"></i>
+							</div>
+	        			</div>
+	        		</li>
+	        		<li class="text-center">
+	        			<div class="item-wrap-list stage-item-box text-center">
+							<div class="stage-item">
+								<span class="stage-number">5</span>
+								<span class="stage-text">Preparación</span>
+								<i class="mdi mdi-cube-send stage-icons landing-color-secondary"></i>
+							</div>
+	        			</div>
+	        		</li>
+	        		<li class="text-center">
+	        			<div class="item-wrap-list stage-item-box text-center">
+							<div class="stage-item">
+								<span class="stage-number">6</span>
+								<span class="stage-text">Pitch</span>
+								<i class="mdi mdi-presentation-play stage-icons landing-color-secondary"></i>
+							</div>
+	        			</div>
+	        		</li>
+	        		<li class="text-center">
+	        			<div class="item-wrap-list stage-item-box text-center">
+							<div class="stage-item">
+								<span class="stage-number">7</span>
+								<span class="stage-text">Selección</span>
+								<i class="mdi mdi-check-all stage-icons landing-color-secondary"></i>
+							</div>
+	        			</div>
+	        		</li>
+	        		<li class="text-center">
+	        			<div class="item-wrap-list stage-item-box text-center">
+							<div class="stage-item">
+								<span class="stage-number">8</span>
+								<span class="stage-text">Premiación</span>
+								<i class="mdi mdi-certificate stage-icons landing-color-secondary"></i>
+							</div>
+	        			</div>
+	        		</li>
+
+	        	</ul>
+
+	    	</div>
+
+        </div>
+    </div>
+
+
+</section>
+
+
+
+{{-- <section id="reb-benefits" class="block-vpadding-both">
 	<div class="row">
 		<div class="small-12 columns">
 			<ul class="mobile-block-grid-1 tablet-block-grid-3 medium-block-grid-3">
@@ -131,7 +216,7 @@
 			</ul>
 		</div>
 	</div>
-</section>
+</section> --}}
 
 
 

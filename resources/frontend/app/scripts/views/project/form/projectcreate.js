@@ -129,6 +129,7 @@ app || (app = {});
 		onChangeClass: function (e) {
 			e.preventDefault();
 			var _this = this;
+			var projectEmpty = new app.ProjectModel();
 
 			this.validateClass($(e.currentTarget).val(), function (respState, respAlert, resp) {
 
@@ -140,13 +141,13 @@ app || (app = {});
 				if( respState ){
 					switch( parseInt(resp.codigo_clase_emprendimiento) ) {
 						case window._tp.getClassEntrepreneurship['company']:
-								_this.$('#class-complementary-container').html( _this.templateFormCompany() );
+								_this.$('#class-complementary-container').html( _this.templateFormCompany(projectEmpty.toJSON()) );
 							break;
 						case window._tp.getClassEntrepreneurship['entrepreneurship']:
-								_this.$('#class-complementary-container').html( _this.templateFormEntrepreneurship() );
+								_this.$('#class-complementary-container').html( _this.templateFormEntrepreneurship(projectEmpty.toJSON()) );
 							break;
 						case window._tp.getClassEntrepreneurship['group']:
-								_this.$('#class-complementary-container').html( _this.templateFormGroup() );
+								_this.$('#class-complementary-container').html( _this.templateFormGroup(projectEmpty.toJSON()) );
 							break;
 
 						default:
@@ -154,6 +155,7 @@ app || (app = {});
 							$('#form-purchase-payment').find(':submit').removeClass('disabled');
 						break;
 					}
+
 					_this.ready();
 				}
 			});
@@ -258,10 +260,9 @@ app || (app = {});
 								$formReset[0].reset();
 								$formReset.find('.chosen-select')
 										  .trigger("chosen:updated");
-
 								if( $formReset.data('type') == 'program'){
 									// Trigger saved event
-									$formReset.trigger('saved', _this.model);
+									$formReset.trigger('saved', _this.model);		  
 								}else{
 									// Redirect
 									window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_nickname'), tab: 'basico'}) );

@@ -41,11 +41,6 @@
 						@endif
 					</ul>
 				</div>
-				<div class="small-6 columns">
-					<div class="wrap-pagination">
-						<!-- Render Pagination-->
-					</div>
-				</div>
 			</div>
 			<div class="row">
 				<div class="small-12 columns">
@@ -54,9 +49,6 @@
 						<ul class="small-block-grid-3 medium-block-grid-4 large-block-grid-5 browse-list-mask browse-list-courses">
 							<!-- Render course list -->
 						</ul>
-					</div>
-					<div class="wrap-pagination">
-						<!-- Render Pagination-->
 					</div>
 				</div>
 			</div>

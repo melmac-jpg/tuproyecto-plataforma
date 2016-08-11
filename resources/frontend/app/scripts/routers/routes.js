@@ -759,7 +759,7 @@ app || (app = {});
 		getBlogMain: function (category) {
 
 			category || (category = '');
-			var data = { category: category };
+			var data = { category: category }; 
 
 			this.basesArticleView.dataArticle = data;
 

@@ -8,7 +8,7 @@
 			<div class="small-12 columns">
 
 				<div class="content-progress-apply-program panel-info radius">
-					<ul class="list-program-apply tabs-progress-bar tabs-route" data-tab data-tab-init="is_hover:false">
+					<ul class="list-program-apply tabs-progress-bar tabs-route disabled" data-tab data-tab-init="is_hover:false">
 						<li class="bar">
 							<div style="width: 0%;" class="bar__fill"></div>
 						</li>
@@ -25,13 +25,13 @@
 							</a>
 						</li>
 						<li class="tab-title <%- step == 'entidad' ? 'active': '' %>">
-							<a href="#apply-entity-program" title="" aria-controls="apply-entity-program" class="get-apply-entity-program">
+							<a href="#apply-terms-program" title="" aria-controls="apply-entity-program" class="get-apply-entity-program">
 								<div class="bullet"></div>
 								<label class="text-phase">Datos básicos</label>
 							</a>
 						</li>
 						<li class="tab-title <%- step == 'formulario' ? 'active': '' %>">
-							<a href="#apply-survey-program" title="" aria-controls="apply-survey-program" class="get-apply-survey-program">
+							<a href="#apply-terms-program" title="" aria-controls="apply-survey-program" class="get-apply-survey-program">
 								<div class="bullet"></div>
 								<label class="text-phase">Información complementaria</label>
 							</a>
@@ -97,11 +97,9 @@
 		</div>
 
 		<div class="gray-dark-text">
-			<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+			<p><%- resumen_convocatoria %></p>
 
-			<p>Etiam ut ex egestas, blandit arcu ut, molestie ligula. Suspendisse accumsan elementum turpis in blandit. Duis fringilla eros posuere ex rhoncus, et venenatis risus imperdiet. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Etiam risus orci, fringilla sit amet pulvinar quis, gravida vitae ipsum.</p>
-
-			<p>Praesent varius, sapien vitae bibendum faucibus, nisi velit facilisis justo, vitae molestie mauris purus ultricies nisi. Morbi sagittis, nibh quis vestibulum ornare, arcu neque tincidunt sem, id fringilla risus justo eget metus.></p>
+			<p>Para participar en esta convocatoria/proceso debes aceptar los términos y condiciones bajo los cuales confirmas que leíste y estas de acuerdo con los mecanismos empleados para recolectar información, su uso y los proceso establecidos para tratar dicha información hasta la finalización del proceso.</p>
 		</div>
 
 		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-terms-apply-program')) !!}
@@ -138,7 +136,7 @@
 		{{-- header panel --}}
 		<div class="header-panel-program content-header-panel no-shadow radius-top">
 			<div class="hpanel-title">
-				<h3 class="white-text">Elige tu Proyecto, Grupo o Empresa</h3>
+				<h3 class="white-text thin-header"><%- nombre_convocatoria %></h3>
 			</div>
 
 			<span class="circle-icon-hpanel no-border">
@@ -153,7 +151,7 @@
 				<select id="codigo_usuario" name="codigo_usuario" class="choice-entities-program" required data-placeholder="Elige un proyecto" placeholder="Elige un proyecto">
 					<option value="" disabled selected>Elige un proyecto</option>
 					@foreach( App\Entidad::getEntitysList() as $value)
-						<option value="{{ $value->key }}">{{ $value->value }}</option>
+						<option value="{{ TuProyecto::encryptSrcParams([$value->key]) }}">{{ $value->value }}</option>
 					@endforeach
 				</select>
 				<label>Proyecto:</label>
@@ -183,13 +181,13 @@
 						<div id="program-entity-edit-image" class="wrapper-image-edit image-area-drop image-profile-entity">
 							<img src="<%- imagen_usuario %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="image-entity-program" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 							<% if(owner){ %>
-								<button id="change-img-entity-program" class="edit-photo change-photo icon-circle white xsmall icon-24 circle-shadow" data-tooltip aria-haspopup="true" title="Editar imagen">
+								<button id="change-img-entity-program" class="edit-photo change-photo icon-circle white xsmall icon-30 circle-shadow" data-tooltip aria-haspopup="true" title="Editar imagen">
 									<div class="edit-photo-content">
 										<i class="mdi mdi-pencil gray-light"></i>
 									</div>
 								</button>
 							<% } %>
-							<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>">
+							<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>" required>
 						</div>
 					</div>
 
@@ -201,13 +199,13 @@
 								<iframe id="video-project-preview" class="preview-video preview-video-project" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 
 								<% if(owner){ %>
-									<button class="edit-video change-video icon-circle white xsmall icon-24 circle-shadow edit-field change-video-entity-program" data-dropdown="drop-edit-form-lg" aria-controls="drop-edit-form-lg" aria-expanded="false" data-options="align:left" data-edit-template="video-project" data-tooltip aria-haspopup="true" title="Editar video">
+									<button class="edit-video change-video icon-circle white xsmall icon-30 circle-shadow edit-field change-video-entity-program" data-dropdown="drop-edit-form-lg" aria-controls="drop-edit-form-lg" aria-expanded="false" data-options="align:left" data-edit-template="video-project" data-tooltip aria-haspopup="true" title="Agregar video">
 										<div class="edit-video-content">
 											<i class="mdi mdi-pencil gray-light"></i>
 										</div>
 									</button>
 								<% } %>
-								<input type="hidden" name="video_entidad" class="input-video-project" value="">
+								<input type="hidden" name="video_entidad" class="input-video-project" value="<%- video_entidad %>" required>
 							</div>
 						</div>
 					</div>
@@ -220,7 +218,7 @@
 			<div class="small-12 columns save-section text-right">
 				<ul class="inline-list-items">
 					<li>
-						<a href="<%- Route.route('convocatoria.convocatoria', {'convocatoria': url_convocatoria}) %>" class="button xmedium white btn-shadow radius">Regresar</a>
+						<a href="<%- Route.route('convocatoria.convocatoria', {'convocatoria': url_convocatoria}) %>" class="button xmedium white btn-shadow radius">Cancelar</a>
 					</li>
 					<li>
 						<button class="page-next-apply-program button xmedium sky-blue btn-shadow radius" type="submit" >Continuar</button>
@@ -252,19 +250,19 @@
 		{{-- header panel --}}
 		<div class="header-panel-program content-header-panel no-shadow radius-top">
 			<div class="hpanel-title">
-				<h3 class="white-text">In hac habitasse platea dictumst.</h3>
+				<h3 class="white-text thin-header"><%- nombre_convocatoria %></h3>
 			</div>
 
 			<span class="circle-icon-hpanel no-border">
 				<i class="mdi mdi-file-check"></i>
 			</span>
 		</div>
-	</div>
 
-	{{-- Render survey --}}
-	<section id="survey-content" class="survey-content">
 		{{-- Render survey --}}
-	</section>
+		<section id="survey-content" class="survey-content">
+			{{-- Render survey --}}
+		</section>
+	</div>
 </script>
 
 {{-- form edit video entity --}}

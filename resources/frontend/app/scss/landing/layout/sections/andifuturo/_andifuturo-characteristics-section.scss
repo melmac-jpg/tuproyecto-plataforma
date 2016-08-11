@@ -1,11 +1,9 @@
 %andifuturo-characteristics-section {
 	#andifuturo-characteristics-section {
-		background-color: $gray-cloud;
 		position: relative;
 
-		.andifuturo-section-title {
-			color: $andifuturo-bright-blue-color;
-			font-weight: 100;
+		.title-section-land {
+			color: $white;
 		}
 
 		.intro-boxes {
@@ -18,8 +16,9 @@
 				text-align:center;
   			width:100%;
 
-				.title-intro-boxes {
+				.text-intro-boxes {
 					font-weight: 100;
+					color: $white;
 				}
 			}
 
@@ -27,6 +26,28 @@
 				font-size: rem-calc(86);
 				color: $andifuturo-bright-blue-color;
 				margin-bottom: rem-calc(20);
+			}
+			@media #{$tablet-only}, #{$small-only}, #{$mobile-only} {
+				.andifuturo-intro-icons {
+					margin-bottom: rem-calc(10);
+					font-size: rem-calc(60);
+				}
+
+				.description-box {
+					height: 88px;
+
+					.text-paragraph-normal {
+						margin-bottom: 0;
+					}
+				}
+			}
+			@media #{$mobile-only} {
+				.description-box {
+					height: 70px;
+					.text-paragraph-normal {
+						font-size: rem-calc(16);
+					}
+				}
 			}
 
 			.view-more-cta {

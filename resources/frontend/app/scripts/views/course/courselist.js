@@ -27,11 +27,12 @@ app || (app = {});
         */
         initialize: function(opts){
 
+            _.bindAll(this, 'onLoadMore');
+
             // extends parameters
 
             if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = $extend({}, this.parameters, opts.parameters);
-
 
             // Events Listener
             this.listenTo( this.collection, 'add', this.addOne );
@@ -39,6 +40,8 @@ app || (app = {});
             this.listenTo( this.collection, 'request', this.loadSpinner );
             this.listenTo( this.collection, 'sync', this.responseServer );
             this.on('getData', this.getFirstData);
+
+            $( window ).on("scroll", this.onLoadMore);
 
         },
 
@@ -58,39 +61,6 @@ app || (app = {});
             this.$noResults = this.$('.no-results-filter');
             this.$wrapPagination = this.$('.wrap-pagination');
             this.$wrapperData = this.$('.browse-list-courses');
-            // this.$blockFiltersMenu = $('.wrapper-side-nav');
-
-            this.$wrapPagination.each(function(index, el) {
-                var pagination = new app.Paginator({
-                    className: 'right pagination inner-title-section',
-                    collection: _this.collection,
-                    attributes: {
-                        data: _this.parameters.dataFilter
-                    }
-                });
-
-                $(el).html( pagination.render().el );
-            });
-
-
-            // set block filter
-            // this.$blockFiltersMenu.each(function(index, el) {
-            //     var blockFilterMenu = new app.FilterData({
-            //         el: el,
-            //         collection: _this.collection,
-            //         parameters: {
-            //             'nameForm': '#form-filters-learn',
-            //             'callBackFilter': function (newDataFilter) {
-
-            //                 app.AppRouter.navigate( Route.route('aprende.index', newDataFilter), {trigger: false, replace: true} );
-            //                 _this.trigger('getdata', newDataFilter, true);
-            //             },
-            //             'dataFilter': _.extend({
-
-            //             }, _this.parameters.dataFilter)
-            //         }
-            //     });
-            // });
 
             return this;
         },
@@ -113,6 +83,8 @@ app || (app = {});
 
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
+
+            $(window).scrollTop(0);
         },
 
         /**
@@ -154,6 +126,31 @@ app || (app = {});
                 'wrap': this.$el,
                 'direct': false
             });
+        },
+
+        /**
+        * load more posts
+        */
+        onLoadMore: function (e) {
+
+            e.preventDefault();
+
+            var _this = this;
+            var scrollHeight = $(document).height();
+            var scrollPosition = $(window).height() + $(window).scrollTop();
+
+            if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
+                // when scroll to bottom of the page
+                if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
+                    this.collection.getNextPage({
+                        data: this.parameters.dataFilter,
+                        wait: true,
+                        success: function (collection) {
+                            _this.pageOld = collection.state.currentPage;
+                        }
+                    });
+                }
+            }
         }
     });
 

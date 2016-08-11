@@ -139,7 +139,9 @@
 		        'image_multiple': 12,
 		        'attachment': 13,
 		        'date': 14,
-		        'select': 15
+		        'select': 15,
+		        'ciiu': 16,
+		        'education_level': 17
 		    },
 
 		    getInstitution: {

@@ -1,4 +1,4 @@
-.wrapper-andifuturo {
+#{$wrapper-land}.wrapper-andifuturo {
 
 	/**
 	* =========================
@@ -15,8 +15,9 @@
 	* Sections styles
 	* =========================
 	*/
-	@extend %andifuturo-ourgoals-section !optional;
-	@extend %andifuturo-strategy-section !optional;
-	@extend %andifuturo-characteristics-section !optional;
-
+	#{$main-land} {
+		@extend %andifuturo-achievements-section !optional;
+		@extend %andifuturo-strategy-section !optional;
+		@extend %andifuturo-characteristics-section !optional;
+	}
 }

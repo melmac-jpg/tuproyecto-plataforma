@@ -48,6 +48,7 @@ class Convocatoria extends Model {
 	public static function getCall($call)
 	{
 		$query = Convocatoria::query();
+		$query->select('convocatoria.*', 'url_encuesta');
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
 		$query->leftJoin('core.encuesta','convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
 		$query->whereRaw('convocatoria_institucion.codigo_institucion = convocatoria.codigo_institucion');
