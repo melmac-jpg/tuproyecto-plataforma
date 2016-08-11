@@ -594,7 +594,7 @@
 				</div>
 			</div>
 			<div class="row can-readonly-field">
-			
+
 				<div class="tablet-12 columns input-field">
 					<input type="text" name="nombre_evento" id="nombre_evento" area-default="{{ Lang::get('event.mentoring.name.event') }}" value="<%- nombre_evento %>" required class="validate" <%- window._tp.typeEvent['mentoring'] == codigo_tipo_evento ? 'readonly':''%>>
 					<label for="nombre_evento">Titulo del evento</label>
@@ -1149,11 +1149,13 @@
 	<script type="text/template" id="add-entity-interests-form-tpl">
 		<div class="row">
 			<div class="tablet-12 tablet-centered columns">
-				{!! Form::select('codigo_sector_interes', ['' => ''] + App\SectorInteres::getInterests(), null, [
-					'class'=> 'choice-select choice-filter-interests',
-					'id'=> 'codigo_sector_interes',
-					'data-placeholder' => 'Seleccione sector de interés'])
-				!!}
+				<select name="codigo_sector_interes" id="codigo_sector_interes" class="browser-default choice-select choice-filter-interests" required data-placeholder="Selecciona un sector económico" placeholder="Selecciona un sector económico">
+					<option value=""></option>
+					@foreach( App\SectorInteres::getInterests() as $interest)
+						<option value="{{ $interest->codigo_sector_interes }}">{{ $interest->nombre_sector_interes }}</option>
+					@endforeach
+				</select>
+				<label for="">Sectores económicos:</label>
 			</div>
 		</div>
 	</script>
