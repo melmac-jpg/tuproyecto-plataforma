@@ -635,11 +635,11 @@ var app = app || {};
 			}
 
 			// Materialize carousel
-			$('.carousel').carousel();
-			$('.carousel.carousel-items').carousel({
-				full_width: false,
-				no_wrap: true
-			});
+			// $('.carousel').carousel();
+			// $('.carousel.carousel-items').carousel({
+			// 	full_width: false,
+			// 	no_wrap: true
+			// });
 		},
 
 		/**
@@ -1191,6 +1191,9 @@ var app = app || {};
 			window.setTimeout(function () {
 				$('[data-tab].tabs-progress-bar').trigger('toggled');
 			}, 1500);
+
+			// init materialize tabs
+			// $('ul.tabs-sub-nav').tabs();
 		},
 
 		/**

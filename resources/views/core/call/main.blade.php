@@ -231,7 +231,7 @@
 												diffStagePrev = window.moment( (fases[index-1] ? fases[index-1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days'),
 												diffStageNext = window.moment( (fases[index+1] ? fases[index+1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days');
 											%>
-			                                <div class="item-program-stage <%- ( diffStagePrev < 0 && diffStageNext >= 0 && diffStage >= 0) ? 'current' : (diffStage <= 0 ? 'finalized' : '') %>">
+			                                <div class="item-program-stage <%- ( diffStagePrev <= 0 && diffStageNext >= 0 && diffStage > 0) ? 'current' : (diffStage <= 0 ? 'finalized' : '') %>">
 			                                    <div class="progress progress-stage">
 			                                    	<span class="meter meter-progress-stage"></span>
 			                                    </div>
@@ -262,7 +262,7 @@
 											<div class="tablet-10 columns">
 												<h5 class="thin-header dark-text">
 													<p class="sky-blue-text"><%- fase.nombre_fase %></p>
-													<% if( diffStagePrev < 0 && diffStageNext >= 0 && diffStage >= 0 ) { %>
+													<% if( diffStagePrev <= 0 && diffStageNext >= 0 && diffStage > 0 ) { %>
 														<span class="gray-light-text text-lg">(etapa actual)</span>
 													<% } %>
 													{{-- <span class="dark-text">&minus;</span> --}}
@@ -505,6 +505,12 @@
 									</li>
 									<li class="text-right">
 										{{-- botones de participar en convocatoria --}}
+										<% if(opened) { %>
+											<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="button tiny sky-blue radius btn-shadow btn-resetc btn-clean-margin">
+												<i class="mdi mdi-login vtop icon-btn"></i>
+												Participar en convocatoria
+											</a>
+										<% } %>
 									</li>
 								</ul>
 							</div>
