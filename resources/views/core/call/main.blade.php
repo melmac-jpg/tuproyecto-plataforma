@@ -222,7 +222,7 @@
 				<div id="content-stages-call" class="program-schedule">
 					<div class="row">
 						<div class="small-12 columns">
-		                    <ul class="list-program-stages tabs slick-tabs" data-tab data-indicators="true">
+		                    <ul class="list-program-stages tabs slick-tabs" data-tab data-indicators="true" data-slick='{"slidesToShow":<%- fases.length <= 5 ? fases.length : 5 %>}' >
 		                        <% _.each(fases, function(fase, index) { %>
 		                            <li class="tab-title tab-program-stage" style="width: <%- 100 / fases.length %>%">
 		                            	<a href="#tab-stage-<%- index %>" aria-controls="tab-stage-<%- index %>">
