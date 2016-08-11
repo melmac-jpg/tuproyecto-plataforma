@@ -283,7 +283,7 @@
 				@endforeach
 			@endif
 
-			{{-- @include('public.landing.institutions.andifuturo') --}}
+			@include('public.landing.institutions.terpel')
 
 		</div>
 
