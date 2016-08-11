@@ -1149,7 +1149,7 @@
 	<script type="text/template" id="add-entity-interests-form-tpl">
 		<div class="row">
 			<div class="tablet-12 tablet-centered columns">
-				<select name="codigo_sector_interes" id="codigo_sector_interes" class="browser-default choice-select choice-filter-interests" required data-placeholder="Selecciona un sector económico" placeholder="Selecciona un sector económico">
+				<select name="codigo_sector_interes" id="codigo_sector_interes" class="browser-default choice-select choice-filter-interests"  data-placeholder="Selecciona un sector económico" placeholder="Selecciona un sector económico">
 					<option value=""></option>
 					@foreach( App\SectorInteres::getInterests() as $interest)
 						<option value="{{ $interest->codigo_sector_interes }}">{{ $interest->nombre_sector_interes }}</option>
