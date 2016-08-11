@@ -76,21 +76,24 @@
 						<div class="small-12 columns">
 							<div class="confirm-profile-inner">
 								<div class="row">
-									<div class="columns small-12">
-										<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" placeholder="Nombre" required pattern="[a-zA-Z]+">
+									<div class="columns small-12 input-field">
+										<label>Nombre</label>
+										<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+">
 									</div>
 								</div>
 								<div class="row">
-									<div class="small-6 columns">
-										<input type="text" name="primer_apellido_persona" value="<%- primer_apellido_persona %>" placeholder="Primer apellido" required pattern="[a-zA-Z]+">
+									<div class="small-6 columns input-field">
+										<label>Primer Apellido</label>
+										<input type="text" name="primer_apellido_persona" value="<%- primer_apellido_persona %>" required pattern="[a-zA-Z]+">
 									</div>
-									<div class="columns small-6">
-										<input type="text" name="segundo_apellido_persona" value="<%- segundo_apellido_persona %>" placeholder="Segundo apellido" pattern="[a-zA-Z]+">
+									<div class="columns small-6 input-field">
+										<label>Segundo Apellido</label>
+										<input type="text" name="segundo_apellido_persona" value="<%- segundo_apellido_persona %>" pattern="[a-zA-Z]+">
 									</div>
 								</div>
 								<div class="row">
-									<div class="columns small-12">
-										<select name="genero_persona" class="chosen-select-nosearch" required data-placeholder="Seleccione genero">
+									<div class="columns small-12 input-field">
+										<select name="genero_persona" class="browser-default choice-select" required data-placeholder="Seleccione género">
 											<option value=""></option>
 											@foreach( App\Usuario::$gender as $key => $value)
 												<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
@@ -99,8 +102,8 @@
 									</div>
 								</div>
 								<div class="row">
-									<div class="columns small-12">
-										<select name="codigo_ciudad" class="chosen-select-deselect" required data-placeholder="Seleccione una ubicación">
+									<div class="columns small-12 input-field">
+										<select name="codigo_ciudad" class="browser-default choice-select-deselect" required data-placeholder="Seleccione una ubicación">
 											<option value=""></option>
 											@foreach( App\Ciudad::getCities() as $city)
 												<option value="{{ $city->key }}" <%- codigo_ciudad == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
@@ -114,7 +117,7 @@
 										<div class="small-1 columns">
 											<span class="prefix" title="correo electrónico" data-tooltip aria-haspopup="true"><i class="fa fa-envelope"></i></span>
 										</div>
-										<div class="small-11 columns">
+										<div class="small-11 columns input-field">
 											{!! Form::text('correo_electronico', Auth::user()->correo_electronico,
 												array(
 													'required' => 'required',
@@ -133,24 +136,24 @@
 									<div class="small-11 columns">
 										<div class="row">
 
-											<div class="small-4 columns">
-												<select name="year" class="chosen-select" required data-placeholder="{{ Lang::choice('app.year', 1) }}">
+											<div class="small-4 columns input-field">
+												<select name="year" class="browser-default choice-select" required data-placeholder="{{ Lang::choice('app.year', 1) }}">
 													<option value=""></option>
 													@foreach( TuProyecto::getPastYears() as $key => $value)
 														<option value="{{ $key }}" {{ $birthdate->year == $key ? 'selected': '' }}> {{ $value }}</option>
 													@endforeach
 												</select>
 											</div>
-											<div class="small-5 columns">
-												<select name="month" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.month', 1) }}">
+											<div class="small-5 columns input-field">
+												<select name="month" class="browser-default choice-select" required data-placeholder="{{ Lang::choice('app.month', 1) }}">
 													<option value=""></option>
 													@foreach( TuProyecto::getMonths() as $key => $value)
 														<option value="{{ $key }}" {{ $birthdate->month == $key ? 'selected': '' }}> {{ $value }}</option>
 													@endforeach
 												</select>
 											</div>
-											<div class="small-3 columns">
-												<select name="day" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.day', 1) }}">
+											<div class="small-3 columns input-field">
+												<select name="day" class="browser-default choice-select" required data-placeholder="{{ Lang::choice('app.day', 1) }}">
 													<option value=""></option>
 													@for($i = 1; $i <= 31; $i++)
 														<option value="{{ $i  }}" {{ $birthdate->day == $i ? 'selected': '' }}> {{ $i }}</option>

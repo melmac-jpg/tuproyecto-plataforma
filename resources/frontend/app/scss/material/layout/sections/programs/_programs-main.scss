@@ -35,7 +35,7 @@
 
 	.stage-label-content {
     display: inline-block;
-    position: absolute;
+    position: relative;
     top: rem-calc(-28);
     left: auto;
     right: auto;
@@ -45,6 +45,7 @@
     }
     line-height: normal;
     padding: 0;
+    margin-bottom: rem-calc(-28);
 
     color: $gray-base;
 

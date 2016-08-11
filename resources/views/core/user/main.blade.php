@@ -353,7 +353,7 @@
 
 
 									<div class="row">
-										<div class="small-6 columns">
+										<div class="small-12 columns">
 											<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 												<div id="user-specialities-container" class="editable-item" >
 													<h5 class="title-panel text-left">
@@ -369,12 +369,14 @@
 												</div>
 											</div>
 										</div>
+									</div>
 
-										<div class="small-6 columns">
+									<div class="row">
+										<div class="small-12 columns">
 											<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 												<div id="user-interests-container" class="editable-item">
 													<h5 class="title-panel text-left">
-														<span class="field-text">Sectores de interés</span>
+														<span class="field-text">Sectores económicos de interés</span>
 														<button class="edit-field-button right edit-field" data-edit-template="interests"><i class="mdi mdi-pencil"></i></button>
 													</h5>
 													<div class="field-editing content-form-editing">

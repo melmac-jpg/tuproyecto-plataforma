@@ -163,7 +163,7 @@ class Convocatoria extends Model {
 				// Open program
 				if(in_array($call->codigo_estado, [Estado::getState('active')])) {
 					$phaseRegister = $call->fase_registro();
-					if($phaseRegister instanceof Fase) {
+ 					if($phaseRegister instanceof Fase) {
 						$object->fecha_cierre_registro = $phaseRegister->fecha_fin_fase;
 						$object->opened = true;
 					}
