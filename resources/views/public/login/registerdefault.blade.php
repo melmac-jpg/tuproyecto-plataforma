@@ -118,7 +118,7 @@
 		</div>
 	</div>
 	<div class="row">
-		<div class="small-12 tablet-4 tablet-centered columns">
+		<div class="small-12 tablet-4 tablet-centered columns input-field">
  			<input type="hidden" name="outer_field" value="success" />
 			{!! Form::hidden('typeuser',App\Usuario::typeUser('person'),array("id"=>"typeuser")) !!}
 			{!! Form::submit('Registrarse', ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius']) !!}

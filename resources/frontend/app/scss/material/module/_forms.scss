@@ -693,7 +693,43 @@ form {
 		}
 	}
 
+	// Validate styles
 	.error {
+
+		// validate radios and checkbox
+		> input[type="radio"], input[type="checkbox"] {
+
+			 // Custom Error message
+		  &[data-invalid] + label:after,
+		  &:focus[data-invalid] + label:after {
+		    content: attr(data-error);
+		    width: 100%;
+		    color: $input-error-color;
+		    opacity: 1;
+				bottom: -15px;
+				left: 0px;
+				top: auto;
+				right: auto;
+				font: {
+					size: $label-font-size;
+					weight: $font-weight-lighter;
+				}
+				text-align: left;
+				line-height: 1.2;
+				@include scale(1);
+		  }
+
+			&.filter-check, &.filter-radio, &.md-check, &.md-radio {
+				border-color: $alert-color;
+
+				+ label {
+					&:before {
+						color: $alert-color;
+					}
+				}
+			}
+		}
+
 		> input[type="radio"].role-check, input[type="checkbox"].role-check {
 			border-color: $alert-color;
 
@@ -710,17 +746,10 @@ form {
 			}
 		}
 
-		> input[type="radio"], input[type="checkbox"] {
-
-			&.filter-check, &.filter-radio, &.md-check, &.md-radio {
-				border-color: $alert-color;
-
-				+ label {
-					&:before {
-						color: $alert-color;
-					}
-				}
-			}
+		// validate material select error
+		input.select-dropdown {
+			border-bottom: $input-invalid-border;
+  		box-shadow: 0 1px 0 0 $input-error-color;
 		}
 	}
 
@@ -818,7 +847,7 @@ form {
 			vertical-align: middle;
 			background: transparent;
 			background-color: transparent;
-			// border: none;
+			border: none;
 			// border-color: transparent;
 			margin: 0px;
 			padding: rem-calc(18 0);
@@ -838,6 +867,7 @@ form {
 	    }
 
 	    &:focus, &:hover {
+	    	border: none;
 				// background-color: inherit;
 			}
 
@@ -846,11 +876,11 @@ form {
 				clip: rect(0px, auto, auto, 0px);
 				padding: {
 					right: rem-calc(15);
-					left: rem-calc(50);
+					left: rem-calc(40);
 				}
 
 				& ~ .btn-search {
-					left: rem-calc(10);
+					left: 0;
 					right: auto;
 				}
 			}
