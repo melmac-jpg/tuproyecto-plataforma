@@ -134,6 +134,9 @@ app || (app = {});
 
             if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
                 window.initComponent.select2Trigger();
+            
+            if( typeof window.initComponent.initConfigForm == 'function' )
+                window.initComponent.initConfigForm();
 
         },
 

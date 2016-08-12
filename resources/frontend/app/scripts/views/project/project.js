@@ -34,7 +34,7 @@ app || (app = {});
             'click .on-remove-project': 'onRemove'
         },
         parameters: {
-            tab: 'basico' 
+            tab: 'basico'
         },
         isDefault: true,
 
@@ -109,10 +109,10 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
 
-            this.parameters.tab = (this.model.get('institution') == window._tp.getInstitution['terpel'] || this.model.get('institution') == window._tp.getInstitution['ecopetrol'] && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
+            this.parameters.tab = ((this.model.get('institution') == window._tp.getInstitution['terpel'] || this.model.get('institution') == window._tp.getInstitution['ecopetrol']) && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
 
-            attributes.tab =  (this.model.get('institution') == window._tp.getInstitution['terpel'] || this.model.get('institution') == window._tp.getInstitution['ecopetrol'] && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
-        
+            attributes.tab = ((this.model.get('institution') == window._tp.getInstitution['terpel'] || this.model.get('institution') == window._tp.getInstitution['ecopetrol']) && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
+
             this.$el.html( this.template(attributes) );
 
             // Initialize attributes
@@ -204,7 +204,7 @@ app || (app = {});
                     'sponsors': this.projectSponsorList,
                     'members': this.projectTeamList,
                     'user': this.model.get('codigo_usuario'),
-                    'entity': this.model.get('codigo_entidad') 
+                    'entity': this.model.get('codigo_entidad')
                 }
             });
 
@@ -268,14 +268,14 @@ app || (app = {});
                     reset: true
                 });
             }
-            
+
             if(this.model.get('institution') != window._tp.getInstitution['terpel']) {
             // Members
                 this.projectTeamList.fetch({
                     data: {codigo_usuario: this.model.get('codigo_usuario')},
                     reset: true
                 });
-            }        
+            }
 
             // Surveys
             this.projectSurveyListView = new app.ProjectSurveyListView( {
@@ -521,7 +521,7 @@ app || (app = {});
                         _this.onGetDocument();
                     },
                     'encuestas' : function() {
-                        _this.onGetSurvey();    
+                        _this.onGetSurvey();
                     },
                     'default': function () {
                         _this.onGetBasic();

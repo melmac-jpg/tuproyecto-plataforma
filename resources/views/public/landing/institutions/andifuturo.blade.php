@@ -1,7 +1,7 @@
 <!-- characteristics -->
 <section id="andifuturo-characteristics-section" class="section-land block-vpadding-both landing-bgcolor-primary">
 	<div class="text-center">
-		<h2 class="title-large title-section-land paragraph-vpadding-bottom paragraph-hpadding-both">Características de las empresas</h2>
+		<h2 class="title-section-land paragraph-vpadding-bottom paragraph-hpadding-both">Características de las empresas</h2>
 	</div>
 	<div class="row">
 		<div class="small-12 columns">
@@ -56,7 +56,7 @@
 <!-- achievements -->
 <section id="andifuturo-achievements-section" class="section-land block-vpadding-both">
 	<div class="text-center">
-		<h2 class="title-large title-section-land paragraph-vpadding-bottom">¿Qué queremos?</h2>
+		<h2 class="title-section-land paragraph-vpadding-bottom">¿Qué queremos?</h2>
 	</div>
 
 	<div class="row">
@@ -109,7 +109,7 @@
 {{-- strategy --}}
 <section id="andifuturo-strategy-section" class="section-land block-vpadding-both">
 	<div class="text-center">
-		<h2 class="title-large title-section-land paragraph-vpadding-bottom">Generamos estrategias relacionadas con:</h2>
+		<h2 class="title-section-land paragraph-vpadding-bottom">Generamos estrategias relacionadas con:</h2>
 	</div>
 	<div class="row">
 		<div class="small-12 columns">
@@ -156,6 +156,48 @@
 							</div>
 							<div class="strategy-desc-box paragraph-hpadding-both">
 								<p class="strategy-desc">La ADF es la voz de sus afiliados en las entidades nacionales y regionales.</p>
+							</div>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+{{-- success stories videos --}}
+<section id="andifuturo-success-stories" class="block-vpadding-both section-land">
+	<div class="text-center">
+		<h2 class="title-section-land paragraph-vpadding-bottom paragraph-hpadding-both">Casos de éxito</h2>
+	</div>
+	<div class="row">
+		<div class="small-12 columns">
+			<div class="content-data-list">
+				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
+					<li>
+						<div class="item-wrap-list radius text-center success-stories-boxes">
+							<div class="flex-video widescreen vimeo">
+								<iframe width="380" height="220" src="https://www.youtube.com/embed/YY768YkU6G0?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+							</div>
+						</div>
+					</li>
+					<li>
+						<div class="item-wrap-list radius text-center success-stories-boxes">
+							<div class="flex-video widescreen vimeo">
+								<iframe width="380" height="220" src="https://www.youtube.com/embed/1YcFmLy4trc?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+							</div>
+						</div>
+					</li>
+					<li>
+						<div class="item-wrap-list radius text-center success-stories-boxes">
+							<div class="flex-video widescreen vimeo">
+								<iframe width="380" height="220" src="https://www.youtube.com/embed/SpSB-ICQO-I?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+							</div>
+						</div>
+					</li>
+					<li>
+						<div class="item-wrap-list radius text-center success-stories-boxes">
+							<div class="flex-video widescreen vimeo">
+								<iframe width="380" height="220" src="https://www.youtube.com/embed/nun50X8rBc4?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
 							</div>
 						</div>
 					</li>

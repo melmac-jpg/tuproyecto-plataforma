@@ -55,9 +55,9 @@
 					}
 
 					@media #{$mobile-only}, #{$small-only} {
-	       font: {
-	        size: rem-calc(75);
-	      }
+			       font: {
+			        size: rem-calc(75);
+			      }
 					}
 				}
 
@@ -223,7 +223,6 @@
 
 		ul.list-partners{
 			text-align: center;
-			margin: rem-calc(25 0 0);
 			padding: 0;
 			> li{
 				display: inline-block;

@@ -56,7 +56,7 @@ $box-shadow-browse-item: $box-shadow-item !default;
 	list-style: outside none none;
 	margin: 0;
 
-	> li {
+	> li, .base-item-grid {
 		display: table-cell;
 		vertical-align: middle;
 		width: auto;

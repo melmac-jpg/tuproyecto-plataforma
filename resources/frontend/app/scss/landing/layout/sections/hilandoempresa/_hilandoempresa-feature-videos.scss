@@ -11,14 +11,17 @@
 		.feature-videos-boxes {
 			background-color: $gray-lighter;
 			position: relative;
+
 			&:hover {
 				background-color: $white;
 			}
+
 			.flex-video {
 				iframe {
 					border-radius: 3px 3px 0 0;
 				}
 			}
+
 			.feature-videos-title {
 				margin-bottom: rem-calc(20);
 				overflow: hidden;

@@ -230,7 +230,7 @@ class ProyectoController extends Controller {
 
 				DB::beginTransaction();
 	        	try{
-	        		
+
 	        		$entity->fill($data);
 	        		$datauser->fill($data);
 
@@ -300,7 +300,7 @@ class ProyectoController extends Controller {
 				}catch(\Exception $e){
 				    DB::rollback();
 					Log::error($e->getMessage());
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+					return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 			}
 			App::abort(403);
@@ -338,7 +338,7 @@ class ProyectoController extends Controller {
 
 			DB::beginTransaction();
 			try {
-				
+
 				// Set removed state
 				UsuarioInstitucion::where('codigo_usuario', '=', $userInstitution->codigo_usuario)->where('codigo_institucion', '=', $userInstitution->codigo_institucion)
 					->update(array('codigo_estado' => Estado::getState('removed')));
