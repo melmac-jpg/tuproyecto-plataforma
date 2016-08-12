@@ -42,7 +42,7 @@ class HomeController extends Controller {
 			$data = Institucion::getLandingData($institution);
 			return View::make('public.landing.landing', $data);
 		}
-		App::abort(404);
+		abort(404);
 	}
 
 	public function breadcrumb()
@@ -54,7 +54,7 @@ class HomeController extends Controller {
 	}
 
 	public function terminos()
-	{	
+	{
 		$data = [];
 		$data['terminos'] = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('terms'));
 		return View::make('public/terms', $data);

@@ -287,19 +287,19 @@ class Entidad extends BaseModel {
 
 		$query->join('core.usuario_institucion', function($join){
        		$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
-				->where('usuario_institucion.codigo_institucion', '=',RegistroSesion::getInstitution())
-				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+				->where('usuario_institucion.codigo_institucion', '=',RegistroSesion::getInstitution());
+				// ->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 
-		$query->join('core.dato_entidad', 'usuario_institucion.codigo_usuario_institucion', '=', 'dato_entidad.codigo_usuario_institucion');
+		$query->leftjoin('core.dato_entidad', 'usuario_institucion.codigo_usuario_institucion', '=', 'dato_entidad.codigo_usuario_institucion');
 
-		$query->join('core.clase_emprendimiento_insti', function($join) {
+		$query->leftjoin('core.clase_emprendimiento_insti', function($join) {
             $join->on('entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti')
                 ->where('clase_emprendimiento_insti.codigo_institucion', '=',RegistroSesion::getInstitution())
                 ->where('clase_emprendimiento_insti.codigo_estado', '=', Estado::getState('active'));
         });
 
-		$query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+		$query->leftjoin('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
 
 		$query->leftjoin('core.categoria_proyecto', 'dato_entidad.codigo_categoria_proyecto', '=', 'categoria_proyecto.codigo_categoria_proyecto');
 		$query->leftjoin('core.privacidad_contenido', 'dato_entidad.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');

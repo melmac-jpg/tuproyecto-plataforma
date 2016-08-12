@@ -1161,20 +1161,21 @@
 	</script>
 
 	<script type="text/template" id="interest-item-profile-tpl">
-		<em><%- nombre_sector_interes %></em>
+		<em></em>
 		<a href="#" title="Borrar" class="remove-interest">&#215;</a>
 	</script>
 
 	<script type="text/template" id="mentor-specialities-form-tpl">
 		<div class="row">
 			<div class="tablet-12 tablet-centered columns">
-				<select name="codigo_sector_interes" id="codigo_sector_interes" class="browser-default choice-select choice-filter-specialities"  data-placeholder="Selecciona un sector económico" placeholder="Selecciona un sector económico">
-					<option value=""></option>
-					@foreach( App\SectorInteres::getInterests() as $interest)
-						<option value="{{ $interest->codigo_sector_interes }}">{{ $interest->nombre_sector_interes }}</option>
+				
+				<select name="codigo_especialidad" class="browser-default choice-select" required data-placeholder="Seleccione una especialidad" placeholder="Seleccione una especialidad">
+					<option></option>
+					@foreach( App\Especialidad::getSpecialties() as $key => $value)
+						<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 					@endforeach
 				</select>
-				<label for="">Sectores económicos:</label>
+				<label>Especialidades:</label>
 			</div>
 		</div>
 	</script>

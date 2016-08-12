@@ -101,7 +101,6 @@ app || (app = {});
 
                 // reference to views
                 this.renderMainImage();
-                this.referenceViews();
                 this.renderInfoBasic();
             }
 
@@ -148,34 +147,6 @@ app || (app = {});
 
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
-        },
-
-        /**
-        * reference to views
-        */
-        referenceViews: function () {
-
-            this.interestscontainer = this.$('#profile-interests-container');
-
-            this.projectEditInterests = new app.ProfileEditInterests( {
-                el: this.interestscontainer,
-                model: this.model,
-                collection: this.interestsList,
-                parameters: {
-                    'interests': this.interestsList,
-                    'codigo_usuario': this.model.get('codigo_usuario')
-                }
-            } );
-            this.projectEditInterests.render();
-
-            // Interests
-            this.interestsList.fetch({
-                data: {codigo_usuario: this.model.get('codigo_usuario')},
-                reset: true
-            });
-
-            this.ready();
-
         },
 
         /**
@@ -422,9 +393,9 @@ app || (app = {});
                 data.fecha_nacimiento_usuario = [data.year, data.month, data.day].join('-');
             }
             _.extend( data, {
-                'checkaccount': true, 
+                'checkaccount': true,
                 'view': 'rol',
-                '_token': $('meta[name="csrf-token"]').attr('content') 
+                '_token': $('meta[name="csrf-token"]').attr('content')
             } );
 
             this.model.save( data, {patch: true, wait: true} );
@@ -519,7 +490,7 @@ app || (app = {});
 
         renderInfoBasic: function (model, value, opts) {
             this.$('#contact-entity-container').html( this.templateNewContact() );
-            this.ready(); 
+            this.ready();
         },
 
         /**
@@ -528,9 +499,9 @@ app || (app = {});
         onValidateEmail: function (e) {
 
             var _this = this,
-                email = (e !== undefined && e.type != 'opened' && $(e.currentTarget).length) ? 
-                            $(e.currentTarget).val() : 
-                                (!this.$fldEmail.length && e !== undefined ) ? 
+                email = (e !== undefined && e.type != 'opened' && $(e.currentTarget).length) ?
+                            $(e.currentTarget).val() :
+                                (!this.$fldEmail.length && e !== undefined ) ?
                                         this.$('#email').val() : this.$fldEmail.val(),
                 sendData = {
                     'email': email
@@ -542,7 +513,7 @@ app || (app = {});
                     'wrap': _this.$formEdit,
                     'direct': true
                 });
-                
+
                 if( respState ){
 
                     var data = { 'name': resp.labelname, 'labellastname': resp.labellastname };
@@ -565,7 +536,7 @@ app || (app = {});
         * @param String email
         * @return Array | [Boolean, Object]
         */
-        validateEmail: function (sendData, callback) { 
+        validateEmail: function (sendData, callback) {
 
             var _this = this,
                 respReturn = true,
@@ -586,7 +557,7 @@ app || (app = {});
                     if( resp.success !== undefined ){
 
                         var type = resp.success ? 'success' : 'alert',
-                            text = resp.success ? 
+                            text = resp.success ?
                                    (resp.message !== undefined ? resp.message : '')
                                    : resp.errors;
 
@@ -601,7 +572,7 @@ app || (app = {});
 
                             text = listError;
                         }
-                        
+
                         var conf = {
                             'text': text,
                             'type': type

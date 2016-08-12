@@ -760,7 +760,7 @@ app || (app = {});
 		getBlogMain: function (category) {
 
 			category || (category = '');
-			var data = { category: category }; 
+			var data = { category: category };
 
 			this.basesArticleView.dataArticle = data;
 
@@ -1093,7 +1093,6 @@ app || (app = {});
 		*/
 		getStepProfile: function (user) {
 
-
 			this.userProfileModel = new app.UserModel();
 			this.userProfileModel.idAttribute = 'codigo_usuario';
 			this.userProfileModel.set({'codigo_usuario': user}, {'silent':true});
@@ -1114,18 +1113,17 @@ app || (app = {});
 		*/
 		getConfirmProfileEntity: function (user) {
 
-			this.userProfileModel = new app.UserModel();
-			this.userProfileModel.idAttribute = 'codigo_usuario';
-			this.userProfileModel.set({'codigo_usuario': user}, {'silent':true});
+			this.projectModel = new app.ProjectModel();
+			this.projectModel.idAttribute = 'codigo_usuario';
+			this.projectModel.set({'codigo_usuario': user}, {'silent':true});
 
 			if ( this.confirmProfileEntityView instanceof Backbone.View ){
 				this.confirmProfileEntityView.stopListening();
 				this.confirmProfileEntityView.undelegateEvents();
 			}
 
-			this.confirmProfileEntityView = new app.ConfirmProfileEntityView( {model: this.userProfileModel } );
-
-			this.userProfileModel.fetch({data: {type:'encrypt'}});
+			this.confirmProfileEntityView = new app.ConfirmProfileEntityView({ model: this.projectModel });
+			this.projectModel.fetch({data: {type:'encrypt'}});
 		},
 
 		/**
@@ -1211,9 +1209,9 @@ app || (app = {});
 		*/
 		getMentoringCreateMentor: function (user) {
 		
-			this.metoringSwitchRoles.render();
+			//this.metoringSwitchRoles.render();
 
-			this.userProfileModel = new app.UserModel();
+			/*this.userProfileModel = new app.UserModel();
 			this.userProfileModel.idAttribute = 'codigo_usuario';
 			this.userProfileModel.set({'codigo_usuario': user}, {'silent':true});
 
@@ -1224,7 +1222,7 @@ app || (app = {});
 
 			this.mentorProfileView = new app.MentoringCreateMentorView( {model: this.userProfileModel } );
 
-			this.userProfileModel.fetch({data: {type:'encrypt'}});
+			this.userProfileModel.fetch({data: {type:'encrypt'}});*/
 		}
 
 	}) );

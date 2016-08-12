@@ -93,7 +93,7 @@
 								<div class="row">
 									<div class="tablet-12 columns">
 										<div class="row">
-											<div class="small-12 columns input-field">
+											<div class="tablet-4 columns input-field">
 												<select id="codigo_clase_empre_insti" name="codigo_clase_empre_insti" class="browser-default choice-select filter-class" required data-placeholder="Selecciona una tipo de entidad" placeholder="Selecciona una tipo de entidad">
 													<option value=""></option>
 													@foreach( App\ClaseEmprendimiento::getClasses() as $value)
@@ -103,6 +103,15 @@
 													@endforeach
 												</select>
 												<label>Tipo de entidad:</label>
+											</div>
+											<div class="tablet-8 columns input-field">
+												<select name="codigo_sector_economico" id="codigo_sector_economico" class="choice-select browser-default" required data-placeholder="Seleccione sector económico" placeholder="Seleccione sector económico">
+													<option value=""></option>
+													@foreach( App\SectorEconomico::getSectors() as $sector)
+														<option value="{{ $sector->codigo_sector_economico }}">{{ $sector->nombre_sector_economico }}</option>
+													@endforeach
+												</select>
+												<label>Sector económico:</label>
 											</div>
 										</div>
 										<div class="row">
@@ -127,11 +136,6 @@
 										<div id="profile-interests-container">
 											<div class="select-interest-entity">
 												{{-- Render template edit form--}}
-											</div>
-											<div class="content-data-list content-interests-list">
-												<ul class="list-info-editing list-interests-profile disc text-md">
-													{{-- Render views item of interests --}}
-												</ul>
 											</div>
 										</div>
 									</div>
@@ -257,7 +261,7 @@
 				<div class="row">
 					<div class="small-12 columns input-field">
 						<input type="text" id="nombre_usuario_contacto" name="nombre_usuario_contacto" required maxlength="200" class="view-input">
-						<label for="nombre_usuario_contacto">Nombre Contacto</label>
+						<label for="nombre_usuario_contacto">Nombre</label>
 					</div>
 				</div>
 			</li>
@@ -308,26 +312,18 @@
 			</li>
 			<li>
 				<label class="label single">Género</label>
-				<ul class="inline-list-grid">
-					<li>
-						<input type="radio" name="genero_persona" id="genero_male" value="1" class="with-gap" required>
-						<label for="genero_male">Hombre</label>
-					</li>
-					<li>
-						<input type="radio" name="genero_persona" id="genero_female" value="2" class="with-gap" required>
-						<label for="genero_female">Mujer</label>
-					</li>
-				</ul>
+				<select name="genero_persona" required data-placeholder="Seleccione género" placeholder="Seleccione género">
+					<option value="" disabled selected>Seleccione género</option>
+					@foreach( App\Usuario::$gender as $key => $value)
+						<option value="{{ $key }}">{{ $value }}</option>
+					@endforeach
+				</select>
 			</li>
 		</ul>
 	</script>
 
 	{{-- Info exist contact template --}}
 	<script type="text/template" id="info-exist-contact-tpl">
-		<br></br>
-		<label class="title-profile-entity-field sky-blue-text">
-			Contacto Existe
-		</label>
 		<ul class="mobile-block-grid-1 tablet-block-grid-2">
 			<li>
 				<div class="row">

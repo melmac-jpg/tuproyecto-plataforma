@@ -6,22 +6,22 @@ return [
     'login' => 'Iniciar sesión',
     'login.join' => 'Unirse a esta comunidad',
     'logout' => 'Cerrar sesión',
-    'profile' => 'Mi Cuenta',
+    'profile' => 'Mi cuenta',
     'home' => 'Inicio',
     'all' => 'Todo|Todos',
     'internal' => 'Interna|Internas',
     'external' => 'Externa|Externas',
-    
+
     'of' => 'de',
     'hello' => 'Hola',
 
    	'exception' => 'Ha ocurrido un error inesperado por favor recarga tu navegador.',
    	'exception.srcparams' => 'Se ha producido un error inesperado validando src-params [:field].',
 
-    'confirm.mail' => 'Confirma tu correo electrónico para tener acceso a las funciones de la plataforma :institution.  <b>Un mensaje de confirmación fue enviado a :mail</b>.', 
+    'confirm.mail' => 'Confirma tu correo electrónico para tener acceso a las funciones de la plataforma :institution.  <b>Un mensaje de confirmación fue enviado a :mail</b>.',
     'confirm.mail.empty' => 'Para que disfrutes al 100% la experiencia de la plataforma necesitamos que registres un e-mail válido. De esta manera podremos darte una mejor atención.<br/>Confirma tu dirección de correo electrónico para completar tu cuenta.',
-    'confirm.mail.success' => 'Un correo electrónico de confirmación te ha sido enviado a :mail.', 
-    'confirm.mail.subject' => 'Confirma tu cuenta, :user.', 
+    'confirm.mail.success' => 'Un correo electrónico de confirmación te ha sido enviado a :mail.',
+    'confirm.mail.subject' => 'Confirma tu cuenta, :user.',
     'confirm.mail.body' => 'Confirma tu dirección de correo electrónico para completar tu cuenta. Es fácil - simplemente haz clic en el siguiente botón.',
     'confirm.mail.confirm' => 'Confirmar',
 

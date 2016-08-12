@@ -148,16 +148,16 @@ app || (app = {});
             this.interestscontainer = this.$('#mentor-interests-container');
             this.specialitiescontainer = this.$('#mentor-specialities-container');
 
-            this.projectEditInterests = new app.ProfileEditInterests( {
-                el: this.interestscontainer,
-                model: this.model,
-                collection: this.interestsList,
-                parameters: {
-                    'interests': this.interestsList,
-                    'codigo_usuario': this.model.get('codigo_usuario')
-                }
-            } );
-            this.projectEditInterests.render();
+            // this.projectEditInterests = new app.ProfileEditInterests( {
+            //     el: this.interestscontainer,
+            //     model: this.model,
+            //     collection: this.interestsList,
+            //     parameters: {
+            //         'interests': this.interestsList,
+            //         'codigo_usuario': this.model.get('codigo_usuario')
+            //     }
+            // } );
+            // this.projectEditInterests.render();
 
             this.mentorEditSpecialities = new app.MentorEditSpecialities( {
                 el: this.specialitiescontainer,
@@ -171,10 +171,10 @@ app || (app = {});
             this.mentorEditSpecialities.render();
 
             // Interests
-            this.interestsList.fetch({
-                data: {codigo_usuario: this.model.get('codigo_usuario')},
-                reset: true
-            });
+            // this.interestsList.fetch({
+            //     data: {codigo_usuario: this.model.get('codigo_usuario')},
+            //     reset: true
+            // });
 
             // Specialities
             this.specialitiesList.fetch({
