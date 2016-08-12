@@ -107,8 +107,8 @@
 				<div class="small-12 columns">
 					<div id="terms-content" class="terms-content text-left">
 						<input type="checkbox" name="terminos-convocatoria" id="terminos-convocatoria" value="yes" required class="validate" >
-						<label for="terminos-convocatoria" class="label-terms dark-text" data-error="Debes aceptar los Términos para continuar">
-							Acepto los <a href="" title="Términos" class="sky-blue-text bold-text" data-reveal-id="modal-base-terms-program">Términos de Uso</a> de esta convocatoria
+						<label for="terminos-convocatoria" class="label-terms dark-text" data-error="Debes aceptar los Términos y Condiciones para continuar">
+							Acepto los <a href="" title="Términos" class="sky-blue-text bold-text" data-reveal-id="modal-base-terms-program">Términos y Condiciones</a> de esta convocatoria
 						</label>
 					</div>
 				</div>
@@ -144,7 +144,7 @@
 			</span>
 		</div>
 
-		<p class="gray-dark-text">Selecciona tu <strong class="dark-text">Proyecto</strong>, <strong class="dark-text">Grupo</strong> o <strong class="dark-text">Empresa</strong> creados anteriormente. Si no cuentas con ninguna de las opciones anteriores, debes crear una haciendo click en el botón “más” (+).</p>
+		<p class="gray-dark-text">{!! transtp('programs.choose') !!}</p>
 
 		<div class="row col-equal-height valign-center">
 			<div class="mobile-11 columns input-field">
@@ -187,7 +187,7 @@
 									</div>
 								</button>
 							<% } %>
-							<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>" required>
+							<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>">
 						</div>
 					</div>
 
@@ -205,7 +205,7 @@
 										</div>
 									</button>
 								<% } %>
-								<input type="hidden" name="video_entidad" class="input-video-project" value="<%- video_entidad %>" required>
+								<input type="hidden" name="video_entidad" class="input-video-project" value="<%- video_entidad %>">
 							</div>
 						</div>
 					</div>
@@ -237,7 +237,7 @@
 		<div class="small-12 columns save-section text-right">
 			<ul class="inline-list-items">
 				<li>
-					<a href="#" class="button xmedium white btn-shadow radius">Regresar</a>
+					<a href="#" class="button xmedium white btn-shadow radius">Cancelar</a>
 				</li>
 			</ul>
 		</div>

@@ -201,8 +201,7 @@ app || (app = {});
 								window.Misc.showAlertBox( conf );
 							}
 						}
-
-						if( _this.model.changed.id_entidad !== undefined ) {
+						if( _this.model.changed.codigo_entidad !== undefined ) {
 							_this.renderEditEntity();
 						}
 					}
@@ -214,7 +213,6 @@ app || (app = {});
 		* render entity edit form
 		*/
 		renderEditEntity: function () {
-
 			switch( parseInt(this.model.get('codigo_clase_emprendimiento')) ) {
 				case window._tp.getClassEntrepreneurship['company']:
 						this.$wrapEditEntity.html( this.templateFormCompany(this.model.toJSON()) );

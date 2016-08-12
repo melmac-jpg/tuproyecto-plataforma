@@ -99,12 +99,6 @@ class EncuestaController extends Controller
 					// Terpel siente, imagina, haz, comparte
 					$user = Terpel::entity();
 				}
-
-				// Response ecopetrol
-				if(in_array($survey->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41, Ecopetrol::$formulario_42, Ecopetrol::$formulario_43, Ecopetrol::$formulario_44, Ecopetrol::$formulario_45])) {
-					// Ecopetrol nacional, regional, innovacion
-					$user = Ecopetrol::entity($survey);
-				}
 			}
 
 			$answers = [];
@@ -117,8 +111,8 @@ class EncuestaController extends Controller
 				$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
 				$answers = $query->get();
 			}
-			
-			
+
+
 			if( !Auth::check() ) {
 				$visibilidad = true;
 			}
@@ -185,11 +179,31 @@ class EncuestaController extends Controller
 						$response->message = $result->message;
 					}
 
-					// Define user response survey
-					$user = Auth::check() ? ((isset($result->data) && $result->data instanceof Usuario) ? $result->data : Auth::user()) : $result->data;
-					if(!$user instanceof Usuario) {
-						throw new \Exception('Error recuperando usuario');
+					// Validate and define user
+					$user = null;
+					// User manual
+					if($request->has('codigo_usuario')) {
+						// Decrypt src-params
+						list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
+						if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+							throw new \Exception(sprintf('%s:%s', 'EncuestaController update', "decryptSrcParams codigo_usuario $codigo_usuario"));
+						}
+
+						$user = Usuario::find($codigo_usuario);
+						if(!$user instanceof Usuario) {
+							throw new \Exception(sprintf('%s:%s', 'EncuestaController update', "find codigo_usuario $codigo_usuario"));
+						}
 					}
+
+					// User auto
+					if(!$user instanceof Usuario) {
+						// Define user response survey
+						$user = Auth::check() ? ((isset($result->data) && $result->data instanceof Usuario) ? $result->data : Auth::user()) : $result->data;
+						if(!$user instanceof Usuario) {
+							throw new \Exception(sprintf('%s:%s', 'EncuestaController update', "Usuario no identificado para encuesta"));
+						}
+					}
+
 				}catch(\Exception $e){
 					Log::error($e->getMessage());
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
@@ -325,8 +339,8 @@ class EncuestaController extends Controller
 								   			$attached = Adjunto::find($attachedAnswer->codigo_adjunto);
 								   			if($attached instanceof Adjunto){
 								   				$attached->direccion_adjunto = $request->input("pregunta_$question->codigo_pregunta_encuesta");
-								   				$attached->save();	
-								   			}	
+								   				$attached->save();
+								   			}
 								   		}
 									}
 								}
@@ -336,7 +350,7 @@ class EncuestaController extends Controller
 
 					// custom actions after insert survey
 					if ($request->has('ended')) {
-						$survey->callback($user);
+						$survey->callback($user, $request);
 					}
 
 					// Custom actions standby insert survey
@@ -443,35 +457,10 @@ class EncuestaController extends Controller
 		if(!$survey instanceof Encuesta) {
 			abort(404);
 		}
-		
+
 		// Inactive user survey
 		UsuarioEncuesta::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_encuesta', $survey->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
 
-		// Response ecopetrol
-		if(in_array($survey->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41, Ecopetrol::$formulario_42, Ecopetrol::$formulario_43, Ecopetrol::$formulario_44, Ecopetrol::$formulario_45])) {
-			// Ecopetrol nacional, regional, innovacion
-			$user = Ecopetrol::entity($survey);
-			if($user instanceof Usuario) {
-				UsuarioEncuesta::where('codigo_usuario', $user->codigo_usuario)->where('codigo_encuesta', $survey->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
-			}
-		}
-
-		// If survey is required for program 
-		if($request->has('program')) {
-
-			$call = Convocatoria::getCall($request->program);
-			if($call instanceof Convocatoria) {
-				// Phase register
-				$fase = Fase::where('codigo_convocatoria', $call->codigo_convocatoria)
-					->where('codigo_estado', Estado::getState('active'))->where('fase_registro', true)
-					->whereRaw('CURRENT_DATE between fecha_inicio_fase and fecha_fin_fase')
-					->first();
-				if($fase instanceof Fase) {
-					RegistroFaseUsuario::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_fase', $fase->codigo_fase)->update(['codigo_estado' => Estado::getState('pending')]);
-				}
-				return redirect()->route('convocatoria.convocatoria', ['convocatoria' => $call->url_convocatoria]);
-			}
-		}		
 		return redirect()->route('muro.index');
 	}
 }
