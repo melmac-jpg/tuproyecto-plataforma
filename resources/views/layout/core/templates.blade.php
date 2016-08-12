@@ -1165,6 +1165,25 @@
 		<a href="#" title="Borrar" class="remove-interest">&#215;</a>
 	</script>
 
+	<script type="text/template" id="mentor-specialities-form-tpl">
+		<div class="row">
+			<div class="tablet-12 tablet-centered columns">
+				<select name="codigo_sector_interes" id="codigo_sector_interes" class="browser-default choice-select choice-filter-specialities"  data-placeholder="Selecciona un sector económico" placeholder="Selecciona un sector económico">
+					<option value=""></option>
+					@foreach( App\SectorInteres::getInterests() as $interest)
+						<option value="{{ $interest->codigo_sector_interes }}">{{ $interest->nombre_sector_interes }}</option>
+					@endforeach
+				</select>
+				<label for="">Sectores económicos:</label>
+			</div>
+		</div>
+	</script>
+
+	<script type="text/template" id="specialities-item-mentor-tpl">
+		<em><%- nombre_sector_interes %></em>
+		<a href="#" title="Borrar" class="remove-specialities">&#215;</a>
+	</script>
+
 	{{-- Templates for create company --}}
 	<script type="text/template" id="form-create-company-tpl">
 		<div class="row">

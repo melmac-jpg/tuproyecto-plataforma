@@ -527,8 +527,6 @@ app || (app = {});
         */
         onValidateEmail: function (e) {
 
-            console.log( 'entro' );
-
             var _this = this,
                 email = (e !== undefined && e.type != 'opened' && $(e.currentTarget).length) ? 
                             $(e.currentTarget).val() : 

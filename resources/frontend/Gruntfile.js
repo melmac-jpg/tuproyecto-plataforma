@@ -303,6 +303,9 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/mentoringcalificationtaskitem.js',
 							'./app/scripts/views/mentoring/mentoringcalificationtasklist.js',
 							'./app/scripts/views/mentoring/form/createquestion.js',
+							'./app/scripts/views/mentoring/form/creatementor.js',
+							'./app/scripts/views/mentoring/form/editmentorspecialities.js',
+							'./app/scripts/views/mentoring/form/mentorspecialitiesitem.js',
 							'./app/scripts/views/mentoring/mentoringavailability.js',
 							'./app/scripts/views/mentoring/confirmremovementoring.js',
 							'./app/scripts/views/like.js',
@@ -542,21 +545,21 @@ module.exports = function(grunt) {
 					'../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
+			},
+			landing: {
+				options: {
+					loadPath: [
+						'./app/libs/foundation/scss',
+						'./app/libs/Materialize/sass',
+						'./app/libs/fontawesome/scss',
+						'./app/libs/slick.js/slick',
+						'./app/libs/'
+					],
+				},
+				files: {
+					'../../public/css/landing.css': './app/scss/landing.scss'
+				}
 			}
-			// landing: {
-			// 	options: {
-			// 		loadPath: [
-			// 			'./app/libs/foundation/scss',
-			// 			'./app/libs/Materialize/sass',
-			// 			'./app/libs/fontawesome/scss',
-			// 			'./app/libs/slick.js/slick',
-			// 			'./app/libs/'
-			// 		],
-			// 	},
-			// 	files: {
-			// 		'../../public/css/landing.css': './app/scss/landing.scss'
-			// 	}
-			// }
 		},
 
 		//Minify css files

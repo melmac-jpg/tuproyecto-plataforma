@@ -15,6 +15,7 @@ app || (app = {});
 			'foro/:category': 'getPostsCategory',
 			'foro/:category/:forum': 'getForum',
 			'muro(/)': 'getWallMain',
+			'mentoria/mentor/create/:user': 'getMentoringCreateMentor',
 			'mentoria/:rol/preguntas/create(?*queryString)': 'getMentoringCreateQuestion',
 			'mentoria/:rol/preguntas/:question(?*queryString)': 'getMentoringQuestion',
 			'mentoria/:rol/sesiones/:session(?*queryString)': 'getMentoringSession',
@@ -158,7 +159,7 @@ app || (app = {});
 
 			//Events handlers
 			this.on('route', this.checkSection );
-			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram', this.buildBreadcrumb );
+			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor', this.buildBreadcrumb );
 			/*handlers*/
 			this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
 			this.on('route:getForumMain route:getProject route:getGroup route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
@@ -1202,6 +1203,28 @@ app || (app = {});
 			// instance and render apply program view
 			this.applyProgramView = new app.ApplyProgramView( {parameters: parameters} );
 			this.applyProgramView.trigger('getdata');
+		},
+
+		/**
+		* show step user profile mentor view
+		* @param String nickname
+		*/
+		getMentoringCreateMentor: function (user) {
+		
+			this.metoringSwitchRoles.render();
+
+			this.userProfileModel = new app.UserModel();
+			this.userProfileModel.idAttribute = 'codigo_usuario';
+			this.userProfileModel.set({'codigo_usuario': user}, {'silent':true});
+
+			if ( this.mentorProfileView instanceof Backbone.View ){
+				this.mentorProfileView.stopListening();
+				this.mentorProfileView.undelegateEvents();
+			}
+
+			this.mentorProfileView = new app.MentoringCreateMentorView( {model: this.userProfileModel } );
+
+			this.userProfileModel.fetch({data: {type:'encrypt'}});
 		}
 
 	}) );

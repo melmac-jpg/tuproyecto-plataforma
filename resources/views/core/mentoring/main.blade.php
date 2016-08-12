@@ -36,7 +36,18 @@
 							<% } %>
 						</div>
 					</div>
-
+					{{-- content create mentor --}}
+					@if( Auth::check() && Auth::user()->hasRole(['mentor']) === false )
+						<div id="content-create-mentor">
+							<div class="row">
+								<div class="small-12 columns">
+									<p class="text-md clean-bottom text-center">
+										Aún no eres mentor. <a href="<%- Route.route('mentoria.mentor.create', {'user': '{{TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])}}' }) %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Conviértete en mentor</a> y obtén beneficios apoyando a emprendedores a lograr sus metas.
+									</p>
+								</div>
+							</div>
+						</div>
+					@endif
 				</div>
 			</div>
 		</div>
@@ -45,8 +56,11 @@
 		<div class="row">
 			<div class="small-12 columns">
 				<div id="container-sections-mentoring">
+					<section id="mentor-profile-section">
+						{{-- render form create mentor --}}
+					</section>
 
-					<div class="row">
+					<!--<div class="row">
 						<div class="small-12 columns">
 							<ul class="tabs-sub-nav tabs tabs-route" data-tab data-tab-init="is_hover:false">
 								<li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
@@ -83,7 +97,7 @@
 
 							</div>
 						</div>
-					</div>
+					</div>-->
 
 				</div>
 			</div>
@@ -1048,4 +1062,108 @@
 	<script type="text/template" id="mentoring-confirm-remove-tpl">
 		<p>{{ Lang::get('mentoring.remove.mentoring.confirm') }}</p>
 	</script>
+
+	{{-- Section Create Mentor --}}
+	<script type="text/template" id="mentoring-confirm-remove-tpl">
+		<p>{{ Lang::get('mentoring.remove.mentoring.confirm') }}</p>
+	</script>
+	
+	<script type="text/template" id="profile-mentor-tpl">
+		<div id="confirm-profile-content">
+			{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-step-profile') ) !!}
+			{{-- header panel --}}
+			<div class="header-confirm-profile content-header-panel">
+				<div id="step-profile-main-image" class="wrapper-image-edit image-area-drop confirm-profile-circle">
+					{{-- Render image template--}}
+				</div>
+
+				<div class="hpanel-title">
+					<h5 class="bold-header white-text">Hola <%- nombre_usuario %>, conviértete en mentor. <i class="mdi mdi-tie"></i></h5>
+					<p class="clean-bottom text-xmd thin-text white-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum quis odio nisl. Ut augue libero, pharetra at sollicitudin eget, pellentesque in odio. Nunclibero dolor, tristique luctus tortor ac</p>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="small-12 columns">
+					<div class="confirm-profile-inner">
+						<br></br>
+						<h4 class="clean-header sky-blue-text">
+								Experiencia profesional
+						</h4>
+						<div class="gray-dark-text"><p> ¿Qué roles ha desempeñado durante su carrera profesional? ¿Qué experiencia le gustaría compartir en una relación de mentoría? ¿De qué logros se siente más orgulloso?</p>
+						</div>
+						<div class="row">
+							<div class="small-12 columns input-field">
+								<textarea required name="experiencia_usuario" id="experiencia_usuario" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- experiencia_usuario %></textarea>
+								<label for="experiencia_usuario">Descripción</label>
+							</div>
+						</div>
+						<h4 class="clean-header sky-blue-text">
+								¿Cómo le gustaría ayudar?
+						</h4>
+						<div class="gray-dark-text"><p> ¿Qué clase de retos de negocios le interesan más? ¿Qué actividades prefiere cuando brinda consejo a otros? ¿De qué manera cree que su ayuda puede generar más valor?</p>
+						</div>
+						<div class="row">
+							<div class="small-12 columns input-field">
+								<textarea required name="experiencia_usuario" id="experiencia_usuario" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- experiencia_usuario %></textarea>
+								<label for="experiencia_usuario">Descripción</label>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="small-6 columns input-field">
+								<div id="mentor-interests-container">
+									<div class="select-interest-entity">
+										{{-- Render template edit form--}}
+									</div>
+									<div class="content-data-list content-interests-list">
+										<ul class="list-info-editing list-interests-profile disc text-md">
+											{{-- Render views item of interests --}}
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="small-6 columns input-field">
+								<div id="mentor-specialities-container">
+									<div class="select-specialities-mentor">
+										{{-- Render template edit form--}}
+									</div>
+									<div class="content-data-list content-specialities-list">
+										<ul class="list-info-editing list-specialities-mentor disc text-md">
+											{{-- Render views item of specialities --}}
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<br></br>
+						<div class="row">
+							<div class="small-12 columns">
+								<div id="terms-content" class="terms-content text-center">
+									{!! Form::checkbox('aceptacion_terminos', 'yes', false, ['required' => 'required', 'id' => 'aceptacion_terminos']) !!}
+									<label for="aceptacion_terminos" class="label-terms dark-text" data-error="Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.">
+										Acepto los {!! link_to_route('terminos', 'Términos de Uso', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} y
+										{!! link_to_route('privacidad', 'Políticas de Privacidad', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} de
+										<span class="bold-text dark-text">{{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.</span>
+									</label>
+								</div>
+							</div>
+						</div>
+						<br></br>
+						<div class="row">
+							<div class="small-12 tablet-4 medium-3 tablet-centered columns">
+								{!! Form::submit('Ser Mentor', ['class' => 'button small sky-blue expand btn-shadow radius']) !!}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			{!! Form::close() !!}
+		</div>
+	</script>
+
 @stop
