@@ -18,7 +18,8 @@ app || (app = {});
 		},
 		parameters: {
 			url_convocatoria: '',
-			step: ''
+			step: '',
+			entityModel: null
 		},
 
 		newEntity: null,
@@ -176,16 +177,18 @@ app || (app = {});
 						}
 
 						// Render and fetch new entity
-						var entityModel = new app.ProjectModel();
-						entityModel.idAttribute = 'url_nickname';
-						entityModel.set({'url_nickname': resp.url_nickname}, {'silent':true});
+						if( this.parameters.entityModel instanceof Backbone.Model ){
 
-						this.editEntityProgram = new app.ApplyEditEntityProgramView({
-							el: this.$('#content-data-entity-program'),
-							model: entityModel,
-							parameters: this.parameters
-						});
-						this.editEntityProgram.trigger('getdata');
+							this.parameters.entityModel.idAttribute = 'url_nickname';
+							this.parameters.entityModel.set({'url_nickname': resp.url_nickname}, {'silent':true});
+
+							this.editEntityProgram = new app.ApplyEditEntityProgramView({
+								el: this.$('#content-data-entity-program'),
+								model: this.parameters.entityModel,
+								parameters: this.parameters
+							});
+							this.editEntityProgram.trigger('getdata');
+						}
 					}
 
 				}else {

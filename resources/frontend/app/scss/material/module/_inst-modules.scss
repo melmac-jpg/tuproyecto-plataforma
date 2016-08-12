@@ -16,6 +16,8 @@
 // 08. Dropdowns
 // 09. Sub navegation
 // 10. Modals
+// 11. Slicks
+// 12. Preloaders
 
 //
 // Variables
@@ -23,6 +25,7 @@
 // custome variables
 $roles: () !default;
 $color-roles: () !default;
+$color-function-factor: -15% !default;
 
 // a. Utilities
 // ------------
@@ -118,10 +121,10 @@ ul.social-box-icons {
 button, .button {
 	&.sky-blue {
 		background-color: #{$secondary-bg-color};
-		border-color: scale-color($secondary-bg-color, $lightness: -15%);
+		border-color: scale-color($secondary-bg-color, $lightness: $color-function-factor);
 
 		&:hover, &:focus {
-			background-color: scale-color($secondary-bg-color, $lightness: -15%);
+			background-color: scale-color($secondary-bg-color, $lightness: $color-function-factor);
 		}
 	}
 }
@@ -133,6 +136,18 @@ button, .button {
 }
 .tabs-choice {
 	background-color: #{$secondary-bg-color};
+}
+// tabs sub navegation
+.tabs-sub-nav {
+	dd, .tab-title {
+
+    &:hover, &.active {
+      > a {
+        color: #{$secondary-color};
+        border-bottom-color: #{$secondary-color};
+      }
+    }
+  }
 }
 // tabs progress bar
 .tabs-progress-bar {
@@ -557,5 +572,36 @@ textarea.materialize-textarea {
 
 	.title-modal-top {
 		background-color: #{$secondary-bg-color};
+	}
+}
+
+// 11. Slicks
+// ----------
+.slick-tabs {
+
+	.slick-prev, .slick-next {
+		&:before {
+			color: #{$secondary-color};
+		}
+
+		&:hover {
+			&:before {
+				@include transition(all ease-out 300ms);
+				color: scale-color($secondary-color, $lightness: $color-function-factor);
+			}
+		}
+	}
+}
+
+// 12. Preloaders
+// --------------
+
+//loader spinner styles
+.wrapper-spinner {
+	.inner-spinner {
+		.loader {
+			border-color: #{$secondary-color};
+			border-left-color: transparent;
+		}
 	}
 }

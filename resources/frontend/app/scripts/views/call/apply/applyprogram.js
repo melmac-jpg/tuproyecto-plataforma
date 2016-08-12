@@ -37,6 +37,7 @@ app || (app = {});
 
 			//Init Attributes
 			this.programModel = new app.CallModel();
+			this.entityModel = new app.ProjectModel();
 			this.programModel.idAttribute = 'url_convocatoria';
 			this.programModel.set({'url_convocatoria': this.parameters.url_convocatoria}, {'silent':true});
 
@@ -161,14 +162,14 @@ app || (app = {});
 			this.applyEntityView = new app.ApplyEntityProgramView({
 				el: this.$('#apply-entity-program'),
 				model: this.programModel,
-				parameters: _.extend({applyProgramView: this}, this.parameters)
+				parameters: _.extend({applyProgramView: this, entityModel: this.entityModel}, this.parameters)
 			});
 
 			// form apply program view
 			this.applyFormView = new app.ApplyFormProgramView({
 				el: this.$('#apply-survey-program'),
 				model: this.programModel,
-				parameters: _.extend({applyProgramView: this}, this.parameters)
+				parameters: _.extend({applyProgramView: this, entityModel: this.entityModel}, this.parameters)
 			});
 		},
 
