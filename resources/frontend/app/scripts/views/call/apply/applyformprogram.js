@@ -17,7 +17,8 @@ app || (app = {});
 		},
 		parameters: {
 			url_convocatoria: '',
-			step: ''
+			step: '',
+			entityModel: null
 		},
 
 		/**
@@ -79,7 +80,13 @@ app || (app = {});
 
 			this.surveyView = new app.SurveyView({
 				el: this.$('#survey-content'),
-				model: this.modelApplySurvey
+				model: this.modelApplySurvey,
+				parameters: {
+					params: {
+						'codigo_usuario': this.parameters.entityModel ? this.parameters.entityModel.get('codigo_usuario') : 0,
+						'codigo_convocatoria': this.model.get('codigo_convocatoria')
+					}
+				}
 			});
 			this.modelApplySurvey.fetch();
 		}

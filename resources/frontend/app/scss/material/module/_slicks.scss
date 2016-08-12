@@ -174,3 +174,37 @@
 		right: 0;
 	}
 }
+
+// Styles for tabs carousel
+.slick-tabs {
+
+	.slick-prev, .slick-next {
+		top: 50%;
+		margin-top: -.5em;
+		margin-bottom: 0px;
+		font-size: rem-calc(30);
+		width: 1em;
+		height: 1em;
+
+		&:before{
+			@extend %font-mdi;
+			color: $charcoal;
+		}
+	}
+
+	.slick-prev {
+		left: -35px;
+
+		&:before{
+			content: mdi('chevron-left');
+		}
+	}
+
+	.slick-next {
+		right: -35px;
+
+		&:before{
+			content: mdi('chevron-right');
+		}
+	}
+}

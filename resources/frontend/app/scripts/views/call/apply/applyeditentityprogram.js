@@ -81,6 +81,7 @@ app || (app = {});
 
 			// Initialize attributes
 			this.$wrapEditEntity = this.$('#wrap-edit-entity-program');
+			this.$formEdit = this.$('#form-edit-entity-program');
 
 			// overwrite model id attribute
             if( this.model.changed.id_entidad !== undefined ) {
@@ -119,7 +120,7 @@ app || (app = {});
 
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
-				this.$el.foundation('abide');
+				this.$formEdit.foundation('abide');
 				$(document).foundation('tooltip', 'reflow');
 				$(document).foundation('dropdown', 'reflow');
 			}

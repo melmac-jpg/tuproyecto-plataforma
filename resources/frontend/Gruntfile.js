@@ -92,8 +92,6 @@ module.exports = function(grunt) {
 						 	'./app/libs/Materialize/js/dropdown.js',
 						 	'./app/libs/Materialize/js/character_counter.js',
 						 	'./app/libs/Materialize/js/forms.js',
-						 	'./app/libs/Materialize/js/slider.js',
-						 	'./app/libs/Materialize/js/carousel.js',
 						 	'./app/libs/foundation/js/foundation.js',
 						 	'./app/libs/underscore/underscore.js',
 						 	'./app/libs/backbone/backbone.js',
