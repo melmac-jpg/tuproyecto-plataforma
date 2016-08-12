@@ -101,11 +101,6 @@ class ProyectoController extends Controller {
 		   			if(Input::has('codigo_categoria_clase_espacio') && Input::get('codigo_categoria_clase_espacio')!=0){
 	        			$entity->codigo_categoria_clase_espacio = Input::get('codigo_categoria_clase_espacio');
 	        		}
-
-	        		if(Input::has('entidad_apoyo_emprendimiento')){
-	        			$entity->entidad_apoyo_emprendimiento = Input::get('entidad_apoyo_emprendimiento');
-	        		}
-
 		   			$entity->save();
 
 		   			//Data Entity
@@ -255,6 +250,9 @@ class ProyectoController extends Controller {
 						}
 						if(Input::has('codigo_etapa_proyecto') && Input::get('codigo_etapa_proyecto')!=0){
 							$data['codigo_etapa_proyecto'] = Input::get('codigo_etapa_proyecto');
+						}
+						if(Input::has('codigo_sector_economico') && Input::get('codigo_sector_economico')!=0){
+							$data['codigo_sector_economico'] = Input::get('codigo_sector_economico');
 						}
 
 			         	// Set data

@@ -99,7 +99,7 @@ class UsuarioController extends Controller {
 				{
 					$user = Usuario::getUserMail(Input::get('email'));
 					$person = Persona::where('codigo_usuario', $user->codigo_usuario)->first();
-					
+
 					if(!$person instanceof Persona) {
 		    			App::abort(404);
 					}
@@ -163,7 +163,6 @@ class UsuarioController extends Controller {
 			}
 
 			$data = Input::all();
-
 			if($user->tipo_usuario == Usuario::typeUser('person')){
 				$person = Persona::where('codigo_usuario', $user->codigo_usuario)->first();
 				if(!$person instanceof Persona) {
@@ -182,7 +181,7 @@ class UsuarioController extends Controller {
 		        	try {
 						$user->fill($data);
 						$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
-						
+
 						// Role user institution
 						if(Input::has('view')) {
 							switch (Input::get('view')) {
@@ -199,23 +198,20 @@ class UsuarioController extends Controller {
 											$user->detachRole($rol);
 										}
 									}
-									
+
 									// Update roles
 									$userInstitution->rol_usuario_institucion = json_encode($roles);
-									// $userInstitution->codigo_concepto_institucion = Input::get('codigo_concepto_institucion');
 									$userInstitution->save();
 								default:
 									break;
-							} 
+							}
 						}
 			   			$user->save();
 
 						if($user->tipo_usuario == Usuario::typeUser('entity')){
 
 							$exitEmail = Usuario::getUserMail(Input::get('email'));
-
 							if(!$exitEmail instanceof Usuario){
-
 								// Add new user contact
 				            	$data = [];
 				            	$data['nombre_usuario'] = Input::get('nombre_usuario_contacto');
@@ -225,7 +221,6 @@ class UsuarioController extends Controller {
 				            	$data['correo_electronico'] = Input::get('email');
 
 				            	$usercontact = Usuario::store($data);
-
 				            	$newcontact = $usercontact->codigo_usuario;
 							}else{
 								$newcontact = $exitEmail->codigo_usuario;
@@ -233,10 +228,10 @@ class UsuarioController extends Controller {
 
 			            	Entidad::where('seg_codigo_usuario', '=', $user->codigo_usuario)
 							->update(['seg_codigo_usuario' => $newcontact ]);
-			            	
+
 							Entidad::where('codigo_usuario', '=', $user->codigo_usuario)
 							->update(['codigo_clase_empre_insti' => Input::get('codigo_clase_empre_insti'), 'codigo_categoria_clase_espacio' => Input::get('codigo_categoria_clase_espacio') ]);
-							
+
 				   		}else{
 				   			$person->fill($data);
 							$person->save();
@@ -261,7 +256,7 @@ class UsuarioController extends Controller {
 									// Remove cache Requirements Middleware
 									Cache::forget( sprintf('_%s_%s_s', 'requirements_middleware', $userInstitution->codigo_institucion, $user->codigo_usuario) );
 								default:
-									break;	
+									break;
 							}
 						}
 
@@ -402,7 +397,7 @@ class UsuarioController extends Controller {
 
                 // Update Mentoring institution
                 UsuarioInstitucion::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion )->where('codigo_institucion', RegistroSesion::getInstitution())
-                    ->update(['codigo_estado' => Estado::getState('removed')]); 
+                    ->update(['codigo_estado' => Estado::getState('removed')]);
 
                 DB::commit();
                 Auth::logout();
@@ -432,16 +427,16 @@ class UsuarioController extends Controller {
 				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 					App::abort(403);
 		 		}
-		 		$user = Usuario::select('usuario.*', 'persona.*')
-		 		->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario')
-		 		->where('usuario.codigo_usuario', '=', $codigo_usuario)
-		 		->first();
+		 		$user = Usuario::select('usuario.*', 'codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona')
+		 			->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario')
+		 			->where('usuario.codigo_usuario', '=', $codigo_usuario)
+		 			->first();
 		        break;
 		    default:
 				$user = Usuario::getDataUser($id);
-				break;	
+				break;
 		}
-		
+
 		if(!$user instanceof Usuario) {
             App::abort(404);
 		}

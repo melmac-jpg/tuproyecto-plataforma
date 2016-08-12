@@ -759,7 +759,7 @@ app || (app = {});
 		getBlogMain: function (category) {
 
 			category || (category = '');
-			var data = { category: category }; 
+			var data = { category: category };
 
 			this.basesArticleView.dataArticle = data;
 
@@ -1091,7 +1091,6 @@ app || (app = {});
 		* @param String nickname
 		*/
 		getStepProfile: function (user) {
-
 
 			this.userProfileModel = new app.UserModel();
 			this.userProfileModel.idAttribute = 'codigo_usuario';
