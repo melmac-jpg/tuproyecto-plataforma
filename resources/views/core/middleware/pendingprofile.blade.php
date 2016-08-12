@@ -57,7 +57,7 @@
 <section id="confirm-profile-section" class="wrapper-signin has-bgimage">
 	<script type="text/template" id="step-profile-tpl">
 		<div class="row">
-			<div class="mobile-12 small-11 tablet-9 medium-6 small-centered columns">
+			<div class="mobile-12 small-12 tablet-12 medium-10 small-centered columns">
 				<div id="confirm-profile-content" class="inner-signin panel-info">
 					{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-step-profile') ) !!}
 					{{-- header panel --}}
@@ -76,98 +76,72 @@
 						<div class="small-12 columns">
 							<div class="confirm-profile-inner">
 								<div class="row">
-									<div class="columns small-12 input-field">
+									<div class="columns tablet-4 input-field">
 										<label>Nombre</label>
 										<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+">
 									</div>
-								</div>
-								<div class="row">
-									<div class="small-6 columns input-field">
+									<div class="columns tablet-4 input-field">
 										<label>Primer Apellido</label>
 										<input type="text" name="primer_apellido_persona" value="<%- primer_apellido_persona %>" required pattern="[a-zA-Z]+">
 									</div>
-									<div class="columns small-6 input-field">
+									<div class="columns tablet-4 input-field">
 										<label>Segundo Apellido</label>
 										<input type="text" name="segundo_apellido_persona" value="<%- segundo_apellido_persona %>" pattern="[a-zA-Z]+">
 									</div>
 								</div>
-								<label class="label single">Género</label>
+
 								<div class="row">
-									<div class="columns small-12 input-field">
-										<select name="genero_persona" class="browser-default choice-select" required data-placeholder="Seleccione género">
-											<option value=""></option>
+									<div class="columns tablet-4 input-field">
+										<select name="genero_persona" required data-placeholder="Seleccione género" placeholder="Seleccione género">
+											<option value="" disabled selected>Seleccione género</option>
 											@foreach( App\Usuario::$gender as $key => $value)
-												<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+												<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
 											@endforeach
 										</select>
+										<label>Género</label>
 									</div>
-								</div>
-								<label class="label single">Ciudad</label>
-								<div class="row">
-									<div class="columns small-12 input-field">
-										<select name="codigo_ciudad" class="browser-default choice-select-deselect" required data-placeholder="Seleccione una ubicación">
+									<div class="columns tablet-8 input-field">
+										<select name="codigo_ciudad" class="browser-default choice-select" required data-placeholder="Seleccione una ubicación">
 											<option value=""></option>
 											@foreach( App\Ciudad::getCities() as $city)
 												<option value="{{ $city->key }}" <%- codigo_ciudad == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
 											@endforeach
 										</select>
+										<label>Ciudad</label>
 									</div>
 								</div>
 
-								@if(empty(Auth::user()->correo_electronico))
-									<div class="row collapse">
-										<div class="small-1 columns">
-											<span class="prefix" title="correo electrónico" data-tooltip aria-haspopup="true"><i class="fa fa-envelope"></i></span>
-										</div>
-										<div class="small-11 columns input-field">
-											{!! Form::text('correo_electronico', Auth::user()->correo_electronico,
-												array(
-													'required' => 'required',
-													'placeholder' => 'Correo electrónico',
-													'pattern' => 'email'
-											)) !!}
-											<small class="error">E-mail incorrecto.</small>
-										</div>
-									</div>
-								@endif
-
-								<label class="label single">Fecha de nacimiento</label>
 								<div class="row">
-									<div class="mobile-4 columns">
-										<select name="year" required data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}">
-											<option value="" disabled selected>{{ Lang::choice('app.year', 1) }}</option>
-											@foreach( TuProyecto::getPastYears() as $key => $value)
-												<option value="{{ $key }}">{{ $value }}</option>
-											@endforeach
-										</select>
-									</div>
-									<div class="mobile-4 columns">
-										<select name="month" required data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}">
-											<option value="" disabled selected>{{ Lang::choice('app.month', 1) }}</option>
-											@foreach( TuProyecto::getMonths() as $key => $value)
-												<option value="{{ $key }}">{{ $value }}</option>
-											@endforeach
-										</select>
-									</div>
-									<div class="mobile-4 columns">
-										<select name="day" required data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}">
-											<option value="" disabled selected>{{ Lang::choice('app.day', 1) }}</option>
-											@for($i = 1; $i <= 31; $i++)
-												<option value="{{ $i  }}">{{ $i }}</option>
-											@endfor
-										</select>
-									</div>
-								</div>
-
-								{{-- @if(isset($typeConcept) && !empty($typeConcept))
-									<div class="row">
-										<div class="columns small-12">
-											<select name="codigo_concepto_institucion" class="choice-select-autocomplete" required data-ajax--url="{{ URL::route('usuario.conceptos.index', ['type' => $typeConcept]) }}" data-placeholder="Seleccione institución" placeholder="Seleccione institución" >
-												<option value=""></option>
-											</select>
+									<div class="small-12 columns">
+										<label class="label single">Fecha de nacimiento</label>
+										<div class="row">
+											<div class="mobile-4 tablet-2 columns">
+												<select name="year" required data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}">
+													<option value="" disabled selected>{{ Lang::choice('app.year', 1) }}</option>
+													@foreach( TuProyecto::getPastYears() as $key => $value)
+														<option value="{{ $key }}" <%- window.moment(fecha_nacimiento_usuario).format('YYYY') == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+													@endforeach
+												</select>
+											</div>
+											<div class="mobile-4 tablet-2 columns">
+												<select name="month" required data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}">
+													<option value="" disabled selected>{{ Lang::choice('app.month', 1) }}</option>
+													@foreach( TuProyecto::getMonths() as $key => $value)
+														<option value="{{ $key }}" <%- window.moment(fecha_nacimiento_usuario).format('M') == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+													@endforeach
+												</select>
+											</div>
+											<div class="mobile-4 tablet-2 end columns">
+												<select name="day" required data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}">
+													<option value="" disabled selected>{{ Lang::choice('app.day', 1) }}</option>
+													@for($i = 1; $i <= 31; $i++)
+														<option value="{{ $i  }}" <%- window.moment(fecha_nacimiento_usuario).format('D') == '{{ $i }}' ? 'selected': ''%>>{{ $i }}</option>
+													@endfor
+												</select>
+											</div>
 										</div>
 									</div>
-								@endif --}}
+								</div>
 
 								<div class="row">
 									<div class="small-12 tablet-4 medium-3 tablet-centered columns">
