@@ -1,5 +1,5 @@
 /**
-* Class ProfileInterestItemView extends of Backbone View
+* Class MentorSpecialitiesItemView extends of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
 */
@@ -9,12 +9,12 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.ProfileInterestItemView = Backbone.View.extend({
+    app.MentorSpecialitiesItemView = Backbone.View.extend({
 
         tagName: 'li',
-        template: _.template( ($('#interest-item-profile-tpl').html() || '') ),
+        template: _.template( ($('#specialities-item-mentor-tpl').html() || '') ),
         events: {
-            'click .remove-interest': 'onRemove'
+            'click .remove-specialities': 'onRemove'
         },
         parameters: {
             codigo_usuario: ''

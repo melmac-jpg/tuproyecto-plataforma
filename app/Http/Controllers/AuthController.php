@@ -89,10 +89,7 @@ class AuthController extends Controller {
 	public function register()
 	{
         $institution = Institucion::findOrFail(RegistroSesion::getInstitution());
-        $type = '';
-        if(Input::has('type')){
-        	$type = Input::get('type');
-        }
+        $type = Input::has('type') ? Input::get('type') : '';
 		return View::make('public.login.register', ['institution' => $institution, 'type' => $type]);
 	}
 
@@ -272,7 +269,6 @@ class AuthController extends Controller {
 	 */
 	public function profileEntity()
 	{	
-		
 		$data = [];
 		$data['userInstitution'] = UsuarioInstitucion::getUserInstitution(Auth::user()->codigo_usuario);
 

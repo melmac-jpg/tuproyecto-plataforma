@@ -1281,6 +1281,19 @@ var app = app || {};
 	        	$.widget( "ui.sspinner", $.ui.spinner, {
 	        		options: { culture: window.Globalize ? window.Globalize.cldr.locale : null },
 
+	        		_create: function(){
+
+						this.hidden = $('<input type="hidden" value="'+ this.element.val() +'" name="'+ this.element.attr('name') +'">'); // Create a hidden input with the same name and value
+						this.element.removeAttr('name'); // remove the name of the original element
+						this.element.before(this.hidden); // insert the hidden element before the original element
+						return this._super();
+					},
+
+					_refresh: function() {
+
+						this.hidden.val( this._parse(this.element.val()) );
+					},
+
 					_parse: function( val ) {
 						if ( typeof val === "string" && val !== "" ) {
 							val = window.Globalize && this.options.numberFormat ?
@@ -1566,7 +1579,8 @@ var app = app || {};
 				'url_simple': /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+(\/(.)*)?(\?(.)*)?/i,
 				'nickname': /^[a-zA-Z0-9\._-]{0,15}$/,
 				'singleText': /[^\s](.|[\n\r])*/i,
-				'longText': /[^\s](.[\n\r]*?)*/i
+				'longText': /[^\s](.[\n\r]*?)*/i,
+				'integer_format': /^[-+]?\d+([,.]?\d+)*$/
 			},
 			validators: {
 				maxLength: function(el, required, parent) {
