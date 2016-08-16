@@ -559,7 +559,6 @@ app || (app = {});
 
 			this.projectView = new app.ProjectView({ model: this.projectModel, parameters: { tab: tab } });
 			this.projectModel.fetch();
-			console.log( 'model', projectModel );
 		},
 
 		/**
