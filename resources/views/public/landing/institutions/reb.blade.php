@@ -1,40 +1,3 @@
-{{-- <section id="reb-stats-section" class="block-vpadding-both">
-	<div class="row">
-		<div class="small-12 columns">
-			<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
-				<li>
-					<div class="text-center">
-						<label class="numbers">404</label>
-						<i class="mdi mdi-cash-multiple reb-stats-icons vtop"></i>
-						<h5 class="title-small stats-numbers-title">Emprendimientos apoyados con capital semilla</h5>
-					</div>
-				</li>
-				<li>
-					<div class="text-center">
-						<label class="numbers">12K</label>
-						<i class="mdi mdi-tie reb-stats-icons vtop"></i>
-						<h5 class="title-small stats-numbers-title">Más de 12k usuarios activos</h5>
-					</div>
-				</li>
-				<li>
-					<div class="text-center">
-						<label class="numbers">260K</label>
-						<i class="mdi mdi-account-multiple-plus reb-stats-icons vtop"></i>
-						<h5 class="title-small stats-numbers-title">Usuarios registrados</h5>
-					</div>
-				</li>
-				<li>
-					<div class="text-center">
-						<label class="numbers">13K</label>
-						<i class="mdi mdi-presentation reb-stats-icons vtop"></i>
-						<h5 class="title-small stats-numbers-title">Una amplia red de mentores</h5>
-					</div>
-				</li>
-			</ul>
-		</div>
-	</div>
-</section> --}}
-
 <section id="reb-program-call" class="block-vpadding-both">
 	<div class="row valign-middle">
 		<div class="mobile-12 tablet-12 medium-4 columns">
@@ -130,8 +93,6 @@
 
 <section id="reb-tenth-cycle-stages">
 	<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-fases-ciclo10-bg.png" alt="">
-
-
 </section>
 
 

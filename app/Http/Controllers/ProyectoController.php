@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 
 use Request, Response, View, Auth, Input, App, DB, Log, Lang, URL;
 
-use TuProyecto, SendEmail, Config, Queue;
+use TuProyecto, SendEmail, Config, Queue, Session;
 
 use App\ModeloNegocio, App\Estado, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagUsuario, App\Entidad, App\Usuario, App\UsuarioInstitucion, App\Rol, App\DatoEntidad, App\Grupo, App\Institucion, App\ClaseEmprendimientoInstitucion;
 
@@ -101,11 +101,6 @@ class ProyectoController extends Controller {
 		   			if(Input::has('codigo_categoria_clase_espacio') && Input::get('codigo_categoria_clase_espacio')!=0){
 	        			$entity->codigo_categoria_clase_espacio = Input::get('codigo_categoria_clase_espacio');
 	        		}
-
-	        		if(Input::has('entidad_apoyo_emprendimiento')){
-	        			$entity->entidad_apoyo_emprendimiento = Input::get('entidad_apoyo_emprendimiento');
-	        		}
-
 		   			$entity->save();
 
 		   			//Data Entity
@@ -202,50 +197,57 @@ class ProyectoController extends Controller {
 	public function update($id)
 	{
 		if(Request::ajax()) {
-
 			// Decrypt src-params
             list($codigo_entidad) = TuProyecto::decryptSrcParams($id);
             if(!$codigo_entidad || !is_numeric($codigo_entidad)) {
-                App::abort(403);
+          		abort(403);
             }
-            $dataentity = Entidad::find($codigo_entidad);
-			if(!$dataentity instanceof Entidad) {
-	            App::abort(404);
-			}
-
-			$datauser = Usuario::find($dataentity->codigo_usuario);
-			if(!$datauser instanceof Usuario) {
-	            App::abort(404);
-			}
-
-			$entity = Entidad::getEntityUrl($datauser->nickname_usuario);
+            $entity = Entidad::find($codigo_entidad);
 			if(!$entity instanceof Entidad) {
 	            App::abort(404);
 			}
-
-
+			$user = Usuario::find($entity->codigo_usuario);
+			if(!$user instanceof Usuario) {
+	            abort(404);
+			}
 			// Validate users update entity
 			if(in_array(Auth::user()->codigo_usuario, $entity->getAllowedUsers())) {
 				$data = Input::all();
-
 				DB::beginTransaction();
 	        	try{
-
 	        		$entity->fill($data);
-	        		$datauser->fill($data);
-
-					if (Input::has('nombre_usuario')) {
-						$datauser->nombre_usuario = Input::get('nombre_usuario');
+	        		if(Input::has('codigo_clase_empre_insti')){
+	        			$entity->codigo_clase_empre_insti = Input::get('codigo_clase_empre_insti');
+	        		}
+	        		$user->fill($data);
+	        		if(Input::has('email')){
+		        		$exitEmail = Usuario::getUserMail(Input::get('email'));
+						if(!$exitEmail instanceof Usuario){
+							// Add new user contact
+			            	$data = [];
+			            	$data['nombre_usuario'] = Input::get('nombre_usuario_contacto');
+			            	$data['primer_apellido_persona'] = Input::get('primer_apellido_persona');
+			            	$data['segundo_apellido_persona']= Input::get('segundo_apellido_persona');
+			            	$data['genero_persona']= Input::get('genero_persona');
+			            	$data['correo_electronico'] = Input::get('email');
+			            	$usercontact = Usuario::store($data);
+			            	$newcontact = $usercontact->codigo_usuario;
+						}else{
+							$newcontact = $exitEmail->codigo_usuario;
+						}
+		            	Entidad::where('seg_codigo_usuario', '=', $user->codigo_usuario)
+						->update(['seg_codigo_usuario' => $newcontact ]);
+						Entidad::where('codigo_usuario', '=', $user->codigo_usuario)
+						->update(['codigo_clase_empre_insti' => Input::get('codigo_clase_empre_insti'), 'codigo_categoria_clase_espacio' => Input::get('codigo_categoria_clase_espacio') ]);
 					}
-
+					if (Input::has('nombre_usuario')) {
+						$user->nombre_usuario = Input::get('nombre_usuario');
+					}
 					// user Institution
-					$userIntitution = UsuarioInstitucion::where('codigo_usuario',$entity->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_estado', Estado::getState('active'))->first();
-
+					$userInstitution = UsuarioInstitucion::getUserInstitution($entity->codigo_usuario);
 					//data Entity
-		   			$entityData = DatoEntidad::where('codigo_usuario_institucion',$userIntitution->codigo_usuario_institucion)->where('codigo_estado', Estado::getState('active'))->first();
-
+		   			$entityData = DatoEntidad::where('codigo_usuario_institucion',$userInstitution->codigo_usuario_institucion)->where('codigo_estado', Estado::getState('active'))->first();
 		   			if($entityData instanceof DatoEntidad) {
-
 		   				$data = [];
 		   				if(Input::has('codigo_categoria_proyecto') && Input::get('codigo_categoria_proyecto')!=0){
 		   					$data['codigo_categoria_proyecto'] = Input::get('codigo_categoria_proyecto');
@@ -256,28 +258,27 @@ class ProyectoController extends Controller {
 						if(Input::has('codigo_etapa_proyecto') && Input::get('codigo_etapa_proyecto')!=0){
 							$data['codigo_etapa_proyecto'] = Input::get('codigo_etapa_proyecto');
 						}
-
+						if(Input::has('codigo_sector_economico') && Input::get('codigo_sector_economico')!=0){
+							$data['codigo_sector_economico'] = Input::get('codigo_sector_economico');
+						}
 			         	// Set data
 			         	if(is_array($data) && count($data)) {
 							DatoEntidad::where('codigo_dato_entidad', '=', $entityData->codigo_dato_entidad)->where('codigo_estado', '=', Estado::getState('active'))
 							->update($data);
 						}
 					}
-
 					$entity->save();
-					$datauser->save();
-
+					$user->save();
 					// Tags user
 			   		if(Input::get('update_tags')){
 			   			$inputTags = explode(',', Input::get('tags_usuario'));
-						$tags = $datauser->tags()->get();
+						$tags = $user->tags()->get();
 						foreach ($tags as $tag) {
 							if(!in_array($tag->texto_tag, $inputTags)) {
-								$datauser->tags()->detach($tag);
+								$user->tags()->detach($tag);
 							}
 						}
 		   			}
-
 					if(Input::has('tags_usuario') && is_array($inputTags) && count($inputTags) > 0) {
 				   		foreach($inputTags as $item) {
 							if(!$tags->contains('texto_tag', $item)){
@@ -285,27 +286,31 @@ class ProyectoController extends Controller {
 								if(!$tag instanceof Tag) {
 									throw new Exception('tag not found');
 								}
-								$datauser->tags()->attach($tag);
+								$user->tags()->attach($tag);
 							}
 					   	}
 					}
 
+					if(Input::has('checkaccount') && Input::get('checkaccount')) {
+						$userInstitution->codigo_estado = Estado::getState('active');
+						$userInstitution->save();
+						Session::put('_user_status', $userInstitution->codigo_estado);
+					}
 					// Prepare response
-					$response = Entidad::buildEntity(Entidad::getEntityUrl($datauser->nickname_usuario));
+					$response = Entidad::buildEntity(Entidad::getEntityUrl($user->nickname_usuario));
 					$response->success = true;
-
+					$response->redirect = url(RegistroSesion::getInstitutionHome());
 					DB::commit();
 					return Response::json($response);
-
 				}catch(\Exception $e){
 				    DB::rollback();
 					Log::error($e->getMessage());
 					return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 			}
-			App::abort(403);
+			abort(403);
 		}
-		App::abort(404);
+		abort(404);
 	}
 
 
@@ -361,18 +366,35 @@ class ProyectoController extends Controller {
 	* @param  String  $project
 	* @return Response
 	*/
-	public function showUrl($nickname, $tab = null)
+	public function showUrl($id, $tab = null)
 	{
-		$nickname = Entidad::getEntityUrl($nickname);
-		if(!$nickname instanceof Entidad) {
+		// Type encrypt params
+		switch (Input::has('type')) {
+		    case 'encrypt':
+				// Decrypt src-params
+				list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
+				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+					App::abort(403);
+		 		}
+		 		$user = Entidad::select('usuario.*','entidad.codigo_entidad','entidad.seg_codigo_usuario')
+		 			->join('seguridad.usuario', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario')
+		 			->where('entidad.codigo_usuario', '=', $codigo_usuario)
+		 			->first();
+		        break;
+		    default:
+				$user = Entidad::getEntityUrl($id);
+				break;
+		}
+
+		if(!$user instanceof Entidad) {
             App::abort(404);
 		}
 		if (Request::ajax()) {
-			return Response::json(Entidad::buildEntity($nickname));
+			return Response::json(Entidad::buildEntity($user));
 		}
 
 		$data = [];
-		$data['entity'] = $nickname;
+		$data['entity'] = $user;
 
 		if(RegistroSesion::getInstitution() == Institucion::getInstitution('terpel')){
 			return View::make('core/project/institutions/mainterpel', $data);

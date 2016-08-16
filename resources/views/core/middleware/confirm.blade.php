@@ -27,17 +27,14 @@
 									</div>
 								</div>
 								<div class="row collapse">
-									<div class="small-2 columns">
-										<span class="prefix" title="correo electrónico" data-tooltip aria-haspopup="true"><i class="fa fa-envelope"></i></span>
-									</div>
-									<div class="small-10 columns">
+									<div class="small-12 columns  input-field">
 										{!! Form::text('correo_electronico', Auth::user()->correo_electronico,
 											array(
 												'required' => 'required',
-												'placeholder' => 'Correo electrónico',
+												'class' => 'validate',
 												'pattern' => 'email'
 										)) !!}
-										<small class="error">E-mail incorrecto.</small>
+										<label for="correo_electronico" data-error="E-mail incorrecto.">E-mail</label>
 									</div>
 								</div>
 								<div class="row collapse">

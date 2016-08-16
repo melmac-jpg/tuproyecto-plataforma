@@ -1,5 +1,5 @@
 /**
-* Class ProfileEditInterests extends of Backbone View
+* Class MentorEditSpecialities extends of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
 */
@@ -9,12 +9,12 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.ProfileEditInterests = Backbone.View.extend({
+    app.MentorEditSpecialities = Backbone.View.extend({
 
         tagName: 'div',
-        template: _.template( ($('#add-entity-interests-form-tpl').html() || '') ),
+        template: _.template( ($('#mentor-specialities-form-tpl').html() || '') ),
         events: {
-            'change .choice-filter-interests': 'onEditForm'
+            'change .choice-filter-specialities': 'onEditForm'
         }, 
         parameters: {
             codigo_usuario: ''
@@ -34,8 +34,8 @@ app || (app = {});
 
             // Init Attributes
             this.$noResults = this.$('.no-results-filter');
-            this.$fieldEditing = this.$('.select-interest-entity'); 
-            this.$wrapperData = this.$('.list-interests-profile');
+            this.$fieldEditing = this.$('.select-specialities-mentor'); 
+            this.$wrapperData = this.$('.list-specialities-mentor');
 
             var _this = this;
             this.render = _.wrap(this.render, function(render) {
@@ -71,8 +71,6 @@ app || (app = {});
             var attributes = this.model.toJSON();
             this.$fieldEditing.html( this.template(attributes) );
 
-            // Initialize references
-            this.$formEdit = this.$('#form-edit-profile-interests');
 
             return this;
         },
@@ -123,15 +121,14 @@ app || (app = {});
             e.preventDefault();
 
             data = {
-                'codigo_sector_interes': this.$('#codigo_sector_interes').find('option:selected').val(),
+                'codigo_especialidad': this.$('#codigo_especialidad').find('option:selected').val(),
                 'codigo_usuario': this.parameters['codigo_usuario'], 
                 '_token': $('meta[name="csrf-token"]').attr('content') 
             }
-            if( _.isUndefined(this.collection.findWhere( {'codigo_sector_interes': parseInt(data['codigo_sector_interes']) } )) ){
+            if( _.isUndefined(this.collection.findWhere( {'codigo_especialidad': parseInt(data['codigo_especialidad']) } )) ){
                 
                 this.loadSpinnerAdd();
                 this.collection.create(data, {patch:true, wait:true});
-                this.$formEdit.find('#add-entity-interests').addClass('disabled');
 
                 return;
             }
@@ -141,12 +138,12 @@ app || (app = {});
 
         /**
         * Render view theme by model
-        * @param Object themeModel Model instance
+        * @param Object specialitiesModel Model instance
         */
-        addOne: function (interestModel) {
+        addOne: function (specialitiesModel) {
 
-            var view = new app.ProfileInterestItemView( {
-                model: interestModel,
+            var view = new app.MentorSpecialitiesItemView( {
+                model: specialitiesModel,
                 parameters: { codigo_usuario: this.parameters['codigo_usuario'] }
             } );
             this.$wrapperData.append( view.render().el );
@@ -192,10 +189,6 @@ app || (app = {});
                 'wrap': this.$el,
                 'direct': false
             });
-
-            if( this.$formEdit ){
-                this.render();
-            }
         }
     });
 

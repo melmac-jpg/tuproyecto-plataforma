@@ -82,22 +82,19 @@
 						<div class="small-12 columns">
 							<div class="confirm-profile-inner">
 								<div class="row">
-									<div class="small-12 columns">
-										<label for="precio_producto" class="title-profile-entity-field sky-blue-text">
+									<div class="small-12 columns input-field">
+										<label>
 											Nombre de la entidad
 										</label>
-										<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" placeholder="Nombre de la entidad" required pattern="[a-zA-Z]+">
+										<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+">
 									</div>
 								</div>
 
 								<div class="row">
-									<div class="tablet-6 columns">
+									<div class="tablet-12 columns">
 										<div class="row">
-											<div class="small-12 columns">
-												<label for="precio_producto" class="title-profile-entity-field sky-blue-text">
-													Tipo de entidad
-												</label>
-												<select id="codigo_clase_empre_insti" name="codigo_clase_empre_insti" class="chosen-select-deselect choice-filter-class" required data-placeholder="Seleccione una clase">
+											<div class="tablet-4 columns input-field">
+												<select id="codigo_clase_empre_insti" name="codigo_clase_empre_insti" class="browser-default choice-select filter-class" required data-placeholder="Selecciona una tipo de entidad" placeholder="Selecciona una tipo de entidad">
 													<option value=""></option>
 													@foreach( App\ClaseEmprendimiento::getClasses() as $value)
 														<option value="{{ $value->codigo_clase_empre_insti }}">
@@ -105,6 +102,16 @@
 														</option>
 													@endforeach
 												</select>
+												<label>Tipo de entidad:</label>
+											</div>
+											<div class="tablet-8 columns input-field">
+												<select name="codigo_sector_economico" id="codigo_sector_economico" class="choice-select browser-default" required data-placeholder="Seleccione sector económico" placeholder="Seleccione sector económico">
+													<option value=""></option>
+													@foreach( App\SectorEconomico::getSectors() as $sector)
+														<option value="{{ $sector->codigo_sector_economico }}">{{ $sector->nombre_sector_economico }}</option>
+													@endforeach
+												</select>
+												<label>Sector económico:</label>
 											</div>
 										</div>
 										<div class="row">
@@ -115,42 +122,20 @@
 											</div>
 										</div>
 									</div>
-									<div class="tablet-6 columns">
-										<div class="row">
-											<div class="small-12 columns">
-												<label for="precio_producto" class="title-profile-entity-field sky-blue-text">
-													Descripción tipo entidad
-												</label>
-												<div id="class-detail-container" class="light-text">
-													{{-- Render info detail --}}
-												</div>
-											</div>
-										</div>
+								</div>
+
+								<div class="row">
+									<div class="small-12 columns input-field">
+										<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
+										<label for="biografia_usuario">Información adicional</label>
 									</div>
 								</div>
 
 								<div class="row">
-									<div class="small-12 columns">
-										<label for="precio_producto" class="title-profile-entity-field sky-blue-text">
-											Información adicional
-										</label>
-										<textarea placeholder="Describe tu entidad en x palabras" required="required" name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="max_char_textarea"></textarea>
-									</div>
-								</div>
-
-								<div class="row">
-									<div class="small-12 columns">
-										<label for="codigo_sector_interes" class="title-profile-entity-field sky-blue-text">
-											Sector interés
-										</label>
+									<div class="small-12 columns input-field">
 										<div id="profile-interests-container">
 											<div class="select-interest-entity">
 												{{-- Render template edit form--}}
-											</div>
-											<div class="content-data-list content-interests-list">
-												<ul class="list-info-editing list-interests-profile disc text-md">
-													{{-- Render views item of interests --}}
-												</ul>
 											</div>
 										</div>
 									</div>
@@ -201,83 +186,123 @@
 	</script>
 
 	{{-- Info class complementary template --}}
-	<script type="text/template" id="info-class-complementary-tpl">
+	<script type="text/template" id="complementary-company-tpl">
 		<div class="row">
-			<% if(typeclass == window._tp.getClassEntrepreneurship['company'] ){ %>
-				<div class="tablet-6 columns">
-					<input type="text" name="identificacion_usuario" id="identificacion_usuario" placeholder="Nit" required >
+			<div class="small-12 columns">
+				<div class="class-detail-container">
+					<p class="text-sm gray-light-text">{{ App\ClaseEmprendimiento::getClassEntity()->where('codigo_clase_emprendimiento', App\ClaseEmprendimiento::getClass('company'))->first()->descripcion_clase_emprendimiento }}</p>
 				</div>
-			<% } %>
-			<div class="tablet-6 columns">
-				<% if(_.isArray(opciones) && opciones.length){ %>
-					<select name="codigo_categoria_clase_espacio" id="codigo_categoria_clase_espacio" data-placeholder="Selecciona" placeholder="Selecciona" required class="choice-select" >
-						<option value=""></option>
-						<% _.each(opciones, function (option) { %>
-							<option value="<%- option.codigo_categoria_clase_espacio %>" id="<%- option.codigo_categoria_clase_espacio %>" ><%- option.nombre_categoria_clase_espacio %>
-							</option>
-						<% }) %>
-					</select>
-				<% } %>
+			</div>
+		</div>
+		<div class="row">
+			<div class="tablet-6 columns input-field">
+				<label>Nit</label>
+				<input type="text" name="identificacion_usuario" id="identificacion_usuario" required >
+			</div>
+			<div class="tablet-6 columns input-field">
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" placeholder="Elige una clase" required>
+					<option value="" disabled selected>Elige una clase</option>
+					@foreach(App\CategoriaClaseEspacio::getCategoryClassSpace(App\ClaseEmprendimiento::getClass('company')) as $value )
+						<option value="{{ $value->codigo_categoria_clase_espacio }}">{{ $value->nombre_categoria_clase_espacio }}</option>
+					@endforeach
+				</select>
+			</div>
+		</div>
+	</script>
+
+	{{-- Info class complementary template --}}
+	<script type="text/template" id="complementary-entrepreneurship-tpl">
+		<div class="row">
+			<div class="small-12 columns">
+				<div class="class-detail-container">
+					<p class="text-sm gray-light-text">{{ App\ClaseEmprendimiento::getClassEntity()->where('codigo_clase_emprendimiento', App\ClaseEmprendimiento::getClass('entrepreneurship'))->first()->descripcion_clase_emprendimiento }}</p>
+				</div>
+			</div>
+		</div>
+	</script>
+
+	{{-- Info class complementary template --}}
+	<script type="text/template" id="complementary-group-tpl">
+		<div class="row">
+			<div class="small-12 columns">
+				<div class="class-detail-container">
+					<p class="text-sm gray-light-text">{{ App\ClaseEmprendimiento::getClassEntity()->where('codigo_clase_emprendimiento', App\ClaseEmprendimiento::getClass('group'))->first()->descripcion_clase_emprendimiento }}</p>
+				</div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="tablet-12 columns input-field">
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" placeholder="Elige una clase" required>
+					<option value="" disabled selected>Elige una clase</option>
+					@foreach(App\CategoriaClaseEspacio::getCategoryClassSpace(App\ClaseEmprendimiento::getClass('group')) as $value )
+						<option value="{{ $value->codigo_categoria_clase_espacio }}">{{ $value->nombre_categoria_clase_espacio }}</option>
+					@endforeach
+				</select>
 			</div>
 		</div>
 	</script>
 
 	{{-- Info new contact template --}}
 	<script type="text/template" id="info-new-contact-tpl">
-
-		<label for="precio_producto" class="title-profile-entity-field sky-blue-text">
+		<br></br>
+		<label class="title-profile-entity-field sky-blue-text">
 			Contacto principal
 		</label>
 		<ul class="mobile-block-grid-1 tablet-block-grid-2">
 			<li>
 				<div class="row">
-					<div class="small-12 columns">
-						<input type="text" id="email" name="email" placeholder="E-mail" required pattern="email">
+					<div class="small-12 columns input-field">
+						<input type="text" id="email" name="email" required pattern="email">
+						<label for="email">E-mail</label>
 					</div>
 				</div>
 			</li>
 			<li>
 				<div class="row">
-					<div class="small-12 columns">
-						<input type="text" id="nombre_usuario_contacto" name="nombre_usuario_contacto" placeholder="Nombre" required maxlength="200" class="view-input">
+					<div class="small-12 columns input-field">
+						<input type="text" id="nombre_usuario_contacto" name="nombre_usuario_contacto" required maxlength="200" class="view-input">
+						<label for="nombre_usuario_contacto">Nombre</label>
 					</div>
 				</div>
 			</li>
 			<li>
 				<div class="row">
-					<div class="small-12 columns">
-						<input type="text" id="primer_apellido_persona" name="primer_apellido_persona" placeholder="Apellido" required maxlength="200" class="view-input">
+					<div class="small-12 columns input-field">
+						<input type="text" id="primer_apellido_persona" name="primer_apellido_persona" required maxlength="200" class="view-input">
+						<label for="primer_apellido_persona">Primer Apellido</label>
 					</div>
 				</div>
 			</li>
 			<li>
 				<div class="row">
-					<div class="small-12 columns">
-						{!! Form::text('segundo_apellido_persona', null, ['placeholder' => 'Segundo apellido']) !!}
+					<div class="small-12 columns input-field">
+						<input type="text" id="segundo_apellido_persona" name="segundo_apellido_persona" required maxlength="200" class="view-input">
+						<label for="segundo_apellido_persona">Segundo Apellido</label>
 					</div>
 				</div>
 			</li>
 			<li>
+				<label class="label single">Fecha de nacimiento</label>
 				<div class="row">
 					<div class="mobile-4 columns">
-						<select name="year" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}">
-							<option value=""></option>
+						<select name="year" required data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}">
+							<option value="" disabled selected>{{ Lang::choice('app.year', 1) }}</option>
 							@foreach( TuProyecto::getPastYears() as $key => $value)
 								<option value="{{ $key }}">{{ $value }}</option>
 							@endforeach
 						</select>
 					</div>
 					<div class="mobile-4 columns">
-						<select name="month" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}">
-							<option value=""></option>
+						<select name="month" required data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}">
+							<option value="" disabled selected>{{ Lang::choice('app.month', 1) }}</option>
 							@foreach( TuProyecto::getMonths() as $key => $value)
 								<option value="{{ $key }}">{{ $value }}</option>
 							@endforeach
 						</select>
 					</div>
 					<div class="mobile-4 columns">
-						<select name="day" class="chosen-select-nosearch" required data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}">
-							<option value=""></option>
+						<select name="day" required data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}">
+							<option value="" disabled selected>{{ Lang::choice('app.day', 1) }}</option>
 							@for($i = 1; $i <= 31; $i++)
 								<option value="{{ $i  }}">{{ $i }}</option>
 							@endfor
@@ -286,38 +311,34 @@
 				</div>
 			</li>
 			<li>
-				<ul class="inline-list-grid">
-					<li>
-						<input type="radio" name="genero_persona" id="genero_male" value="1" class="md-check md-radio" required>
-						<label for="genero_male">Hombre</label>
-					</li>
-					<li>
-						<input type="radio" name="genero_persona" id="genero_female" value="2" class="md-check md-radio" required>
-						<label for="genero_female">Mujer</label>
-					</li>
-				</ul>
+				<label class="label single">Género</label>
+				<select name="genero_persona" required data-placeholder="Seleccione género" placeholder="Seleccione género">
+					<option value="" disabled selected>Seleccione género</option>
+					@foreach( App\Usuario::$gender as $key => $value)
+						<option value="{{ $key }}">{{ $value }}</option>
+					@endforeach
+				</select>
 			</li>
 		</ul>
 	</script>
 
 	{{-- Info exist contact template --}}
 	<script type="text/template" id="info-exist-contact-tpl">
-
-		<label for="precio_producto" class="title-profile-entity-field sky-blue-text">
-			Contacto Existe
-		</label>
 		<ul class="mobile-block-grid-1 tablet-block-grid-2">
 			<li>
 				<div class="row">
-					<div class="small-12 columns">
-						<input type="text" id="email" name="email" placeholder="E-mail" required pattern="email">
+					<div class="small-12 columns input-field">
+						<input type="text" id="email" name="email" required pattern="email">
+						<label>E-mail</label>
 					</div>
 				</div>
 			</li>
 			<li>
 				<div class="row">
 					<div class="small-12 columns">
-						<h5><span class="text-location light-text field-text"><%- data.name %> <%- data.labellastname %></span></h5>
+						<div class="class-detail-container">
+							<p class="text-sm gray-light-text"><%- data.name %> <%- data.labellastname %></p>
+						</div>
 					</div>
 				</div>
 			</li>

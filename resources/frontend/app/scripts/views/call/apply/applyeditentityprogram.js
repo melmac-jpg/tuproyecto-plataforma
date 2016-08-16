@@ -81,6 +81,7 @@ app || (app = {});
 
 			// Initialize attributes
 			this.$wrapEditEntity = this.$('#wrap-edit-entity-program');
+			this.$formEdit = this.$('#form-edit-entity-program');
 
 			// overwrite model id attribute
             if( this.model.changed.id_entidad !== undefined ) {
@@ -119,7 +120,7 @@ app || (app = {});
 
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
-				this.$el.foundation('abide');
+				this.$formEdit.foundation('abide');
 				$(document).foundation('tooltip', 'reflow');
 				$(document).foundation('dropdown', 'reflow');
 			}
@@ -200,8 +201,7 @@ app || (app = {});
 								window.Misc.showAlertBox( conf );
 							}
 						}
-
-						if( _this.model.changed.id_entidad !== undefined ) {
+						if( _this.model.changed.codigo_entidad !== undefined ) {
 							_this.renderEditEntity();
 						}
 					}
@@ -213,7 +213,6 @@ app || (app = {});
 		* render entity edit form
 		*/
 		renderEditEntity: function () {
-
 			switch( parseInt(this.model.get('codigo_clase_emprendimiento')) ) {
 				case window._tp.getClassEntrepreneurship['company']:
 						this.$wrapEditEntity.html( this.templateFormCompany(this.model.toJSON()) );

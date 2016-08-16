@@ -28,7 +28,8 @@ app || (app = {});
             'dataFilter' : {},
             'pageSize': 10,
             'typeSurvey': 'pageable',
-            'review': false
+            'review': false,
+            'params': {}
         },
 
         /**
@@ -538,6 +539,9 @@ app || (app = {});
             if( $(e.currentTarget).hasClass('btn-continue-after') ) data['continue_after'] = true;
             // add program data filter
             if(this.parameters.dataFilter.program) data['program'] = this.parameters.dataFilter.program;
+
+            // send extra parameters
+            _.extend(data, this.parameters.params);
 
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
 

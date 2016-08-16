@@ -385,7 +385,6 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				// Entity
 				$entity->codigo_usuario = $user->codigo_usuario;
 		   		$entity->seg_codigo_usuario = $user->codigo_usuario;
-		   		$entity->codigo_clase_emprendimiento = ClaseEmprendimiento::getClass('company');
 				$entity->save();
 
 				//Data Entity

@@ -13,6 +13,9 @@ app || (app = {});
 
         el: '#confirm-profile-entity-section',
         templateEntity: _.template( ($('#step-profile-entity-tpl').html() || '') ),
+        templateFormCompany: _.template( ($('#complementary-company-tpl').html() || '') ),
+        templateFormEntrepreneurship: _.template( ($('#complementary-entrepreneurship-tpl').html() || '') ),
+        templateFormGroup: _.template( ($('#complementary-group-tpl').html() || '') ),
         templateMainImg: _.template( ($('#main-image-profile-tpl').html() || '') ),
         templateDetailClass: _.template( ($('#detail-class-tpl').html() || '') ),
         templateClassComplementary: _.template( ($('#info-class-complementary-tpl').html() || '') ),
@@ -21,7 +24,7 @@ app || (app = {});
         events: {
         	'submit #form-step-profile-entity': 'onStore',
             'click #change-image-step-profile': 'onChangeImage',
-            'change .choice-filter-class': 'onChangeClass',
+            'change .filter-class': 'onChangeClass',
             'blur #email': 'onValidateEmail'
         },
         parameters: {
@@ -91,14 +94,13 @@ app || (app = {});
             // Initialize attributes
 
             // overwrite model id attribute
-            if( this.model.changed.codigo_usuario !== undefined ) {
+            if( this.model.changed.id_entidad !== undefined ) {
                 // Overwrite id attribute of the model
-                this.model.idAttribute = 'codigo_usuario';
-                this.model.set({'codigo_usuario': this.model.get('codigo_usuario')},{'silent':true});
+                this.model.idAttribute = 'codigo_entidad';
+                this.model.set( {'codigo_entidad': this.model.get('codigo_entidad')}, {'silent':true} );
 
                 // reference to views
                 this.renderMainImage();
-                this.referenceViews();
                 this.renderInfoBasic();
             }
 
@@ -143,35 +145,8 @@ app || (app = {});
             if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
                 window.initComponent.chosenTrigger();
 
-
-        },
-
-        /**
-        * reference to views
-        */
-        referenceViews: function () {
-
-            this.interestscontainer = this.$('#profile-interests-container');
-
-            this.projectEditInterests = new app.ProfileEditInterests( {
-                el: this.interestscontainer,
-                model: this.model,
-                collection: this.interestsList,
-                parameters: {
-                    'interests': this.interestsList,
-                    'codigo_usuario': this.model.get('codigo_usuario')
-                }
-            } );
-            this.projectEditInterests.render();
-
-            // Interests
-            this.interestsList.fetch({
-                data: {codigo_usuario: this.model.get('codigo_usuario')},
-                reset: true
-            });
-
-            this.ready();
-
+            if( typeof window.initComponent.initConfigForm == 'function' )
+                window.initComponent.initConfigForm();
         },
 
         /**
@@ -410,7 +385,7 @@ app || (app = {});
             $(document).off('closed.fndtn.reveal');
         },
 
-        onStore: function (e) {
+        onStore: function (e) { 
              e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );
@@ -418,9 +393,9 @@ app || (app = {});
                 data.fecha_nacimiento_usuario = [data.year, data.month, data.day].join('-');
             }
             _.extend( data, {
-                'checkaccount': true, 
+                'checkaccount': true,
                 'view': 'rol',
-                '_token': $('meta[name="csrf-token"]').attr('content') 
+                '_token': $('meta[name="csrf-token"]').attr('content')
             } );
 
             this.model.save( data, {patch: true, wait: true} );
@@ -431,27 +406,36 @@ app || (app = {});
 
             var _this = this;
 
+            var projectEmpty = new app.ProjectModel();
 
-            var sendData = {
-                'classInstitution': parseInt($(e.currentTarget).val())
-            };
-
-            this.validateClass(sendData, function (respState, respAlert, resp) {
+            this.validateClass($(e.currentTarget).val(), function (respState, respAlert, resp) {
 
                 window.Misc.removeSpinner({
-                    'wrap': _this.$formEdit,
+                    'wrap': _this.$('#class-complementary-container'),
                     'direct': true
                 });
+
                 if( respState ){
-                    _this.$('#class-detail-container').html( _this.templateDetailClass({'typeclass': parseInt(resp.typeclass) }) );
+                    switch( parseInt(resp.codigo_clase_emprendimiento) ) {
+                        case window._tp.getClassEntrepreneurship['company']:
+                                _this.$('#class-complementary-container').html( _this.templateFormCompany(projectEmpty.toJSON()) );
+                            break;
+                        case window._tp.getClassEntrepreneurship['entrepreneurship']:
+                                _this.$('#class-complementary-container').html( _this.templateFormEntrepreneurship(projectEmpty.toJSON()) );
+                            break;
+                        case window._tp.getClassEntrepreneurship['group']:
+                                _this.$('#class-complementary-container').html( _this.templateFormGroup(projectEmpty.toJSON()) );
+                            break;
 
-                    _this.$('#class-complementary-container').html( _this.templateClassComplementary({'typeclass': parseInt(resp.typeclass), 'opciones': resp.opciones  }) );
+                        default:
+                            _this.$('#class-complementary-container').html('');
+                            // $('#form-purchase-payment').find(':submit').removeClass('disabled');
+                        break;
+                    }
+
+                    _this.ready();
                 }
-
-                _this.ready();
-
             });
-
         },
 
         /**
@@ -459,40 +443,32 @@ app || (app = {});
         * @param String classInstitution
         * @return Array | [Boolean, Object]
         */
-        validateClass: function (sendData, callback) {
+        validateClass: function (classEntity, callback) {
 
             var _this = this,
                 respReturn = true,
-                configAlert = this.configAlert,
-                _data = {
-                    'classInstitution': ''
-                };
+                configAlert = this.configAlert;
+            window.Misc.setSpinner( _this.$('#class-complementary-container') );
 
-            if( _.isObject(sendData) )
-                _.extend(_data, sendData);
-
-            window.Misc.setSpinner( _this.$formEdit);
-            $.get(document.url + Route.route('proyecto.clase.espacio'), _data, function (resp) {
+            $.get( window.Misc.urlFull(Route.route('proyecto.categoriaclase.show', {categoriaclase: classEntity})), function (resp) {
 
                 if( resp.success !== undefined ){
 
                     var type = resp.success ? 'success' : 'alert',
-                        text = resp.success ? 
+                        text = resp.success ?
                                (resp.message !== undefined ? resp.message : '')
                                : resp.errors;
 
                     if( _.isObject(resp.errors) ){
-
                         var listError = '<ul>';
 
                         $.each(resp.errors, function(field, item) {
                              listError += '<li>'+ item[0] +'</li>';
                         });
                         listError += '</ul>';
-
                         text = listError;
                     }
-                    
+
                     var conf = {
                         'text': text,
                         'type': type
@@ -501,9 +477,7 @@ app || (app = {});
                     _.extend(configAlert, conf);
 
                     if (!resp.success) {
-
                         respReturn = false;
-
                     }
                 }
 
@@ -516,7 +490,7 @@ app || (app = {});
 
         renderInfoBasic: function (model, value, opts) {
             this.$('#contact-entity-container').html( this.templateNewContact() );
-            this.ready(); 
+            this.ready();
         },
 
         /**
@@ -525,9 +499,9 @@ app || (app = {});
         onValidateEmail: function (e) {
 
             var _this = this,
-                email = (e !== undefined && e.type != 'opened' && $(e.currentTarget).length) ? 
-                            $(e.currentTarget).val() : 
-                                (!this.$fldEmail.length && e !== undefined ) ? 
+                email = (e !== undefined && e.type != 'opened' && $(e.currentTarget).length) ?
+                            $(e.currentTarget).val() :
+                                (!this.$fldEmail.length && e !== undefined ) ?
                                         this.$('#email').val() : this.$fldEmail.val(),
                 sendData = {
                     'email': email
@@ -539,7 +513,7 @@ app || (app = {});
                     'wrap': _this.$formEdit,
                     'direct': true
                 });
-                
+
                 if( respState ){
 
                     var data = { 'name': resp.labelname, 'labellastname': resp.labellastname };
@@ -562,7 +536,7 @@ app || (app = {});
         * @param String email
         * @return Array | [Boolean, Object]
         */
-        validateEmail: function (sendData, callback) { 
+        validateEmail: function (sendData, callback) {
 
             var _this = this,
                 respReturn = true,
@@ -583,7 +557,7 @@ app || (app = {});
                     if( resp.success !== undefined ){
 
                         var type = resp.success ? 'success' : 'alert',
-                            text = resp.success ? 
+                            text = resp.success ?
                                    (resp.message !== undefined ? resp.message : '')
                                    : resp.errors;
 
@@ -598,7 +572,7 @@ app || (app = {});
 
                             text = listError;
                         }
-                        
+
                         var conf = {
                             'text': text,
                             'type': type
