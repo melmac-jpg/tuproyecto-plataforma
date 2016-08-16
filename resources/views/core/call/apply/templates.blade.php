@@ -154,7 +154,6 @@
 						<option value="{{ TuProyecto::encryptSrcParams([$value->key]) }}">{{ $value->value }}</option>
 					@endforeach
 				</select>
-				<label>Proyecto:</label>
 			</div>
 			<div class="mobile-1 columns">
 				 <a class="btn-floating btn-large waves-effect waves-light inst-bgcolor-secondary radius" data-tooltip aria-haspopup="true" title="Crear entidad" data-reveal-id="modal-base-create-entity"><i class="mdi mdi-plus"></i></a>
