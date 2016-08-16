@@ -198,19 +198,21 @@ class ProyectoController extends Controller {
 	{
 		if(Request::ajax()) {
 			// Decrypt src-params
-            list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
-            if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-                abort(403);
+            list($codigo_entidad) = TuProyecto::decryptSrcParams($id);
+            if(!$codigo_entidad || !is_numeric($codigo_entidad)) {
+          		abort(403);
             }
-			$datauser = Usuario::find($codigo_usuario);
-			if(!$datauser instanceof Usuario) {
+
+            $entity = Entidad::find($codigo_entidad);
+			if(!$entity instanceof Entidad) {
+	            App::abort(404);
+			}
+
+			$user = Usuario::find($entity->codigo_usuario);
+			if(!$user instanceof Usuario) {
 	            abort(404);
 			}
 
-			$entity = Entidad::getEntityUrl($datauser->nickname_usuario);
-			if(!$entity instanceof Entidad) {
-	        	abort(404);
-			}
 
 			// Validate users update entity
 			if(in_array(Auth::user()->codigo_usuario, $entity->getAllowedUsers())) {
@@ -223,7 +225,7 @@ class ProyectoController extends Controller {
 	        		if(Input::has('codigo_clase_empre_insti')){
 	        			$entity->codigo_clase_empre_insti = Input::get('codigo_clase_empre_insti');
 	        		}
-	        		$datauser->fill($data);
+	        		$user->fill($data);
 
 	        		if(Input::has('email')){
 		        		$exitEmail = Usuario::getUserMail(Input::get('email'));
@@ -242,15 +244,15 @@ class ProyectoController extends Controller {
 							$newcontact = $exitEmail->codigo_usuario;
 						}
 
-		            	Entidad::where('seg_codigo_usuario', '=', $datauser->codigo_usuario)
+		            	Entidad::where('seg_codigo_usuario', '=', $user->codigo_usuario)
 						->update(['seg_codigo_usuario' => $newcontact ]);
 
-						Entidad::where('codigo_usuario', '=', $datauser->codigo_usuario)
+						Entidad::where('codigo_usuario', '=', $user->codigo_usuario)
 						->update(['codigo_clase_empre_insti' => Input::get('codigo_clase_empre_insti'), 'codigo_categoria_clase_espacio' => Input::get('codigo_categoria_clase_espacio') ]);
 					}
 
 					if (Input::has('nombre_usuario')) {
-						$datauser->nombre_usuario = Input::get('nombre_usuario');
+						$user->nombre_usuario = Input::get('nombre_usuario');
 					}
 
 					// user Institution
@@ -283,15 +285,15 @@ class ProyectoController extends Controller {
 					}
 
 					$entity->save();
-					$datauser->save();
+					$user->save();
 
 					// Tags user
 			   		if(Input::get('update_tags')){
 			   			$inputTags = explode(',', Input::get('tags_usuario'));
-						$tags = $datauser->tags()->get();
+						$tags = $user->tags()->get();
 						foreach ($tags as $tag) {
 							if(!in_array($tag->texto_tag, $inputTags)) {
-								$datauser->tags()->detach($tag);
+								$user->tags()->detach($tag);
 							}
 						}
 		   			}
@@ -303,13 +305,13 @@ class ProyectoController extends Controller {
 								if(!$tag instanceof Tag) {
 									throw new Exception('tag not found');
 								}
-								$datauser->tags()->attach($tag);
+								$user->tags()->attach($tag);
 							}
 					   	}
 					}
 
 					// Prepare response
-					$response = Entidad::buildEntity(Entidad::getEntityUrl($datauser->nickname_usuario));
+					$response = Entidad::buildEntity(Entidad::getEntityUrl($user->nickname_usuario));
 					$response->success = true;
 					$response->redirect = url(RegistroSesion::getInstitutionHome());
 
