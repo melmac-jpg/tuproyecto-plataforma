@@ -199,14 +199,20 @@ class ProyectoController extends Controller {
 		if(Request::ajax()) {
 
 			// Decrypt src-params
-            list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
-            if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+            list($codigo_entidad) = TuProyecto::decryptSrcParams($id);
+            if(!$codigo_entidad || !is_numeric($codigo_entidad)) {
                 App::abort(403);
             }
-			$datauser = Usuario::find($codigo_usuario);
+
+            $dataentity = Entidad::find($codigo_entidad);
+			if(!$dataentity instanceof Entidad) {
+	            App::abort(404);
+			}
+			$datauser = Usuario::find($dataentity->codigo_usuario);
 			if(!$datauser instanceof Usuario) {
 	            App::abort(404);
 			}
+			
 			$entity = Entidad::getEntityUrl($datauser->nickname_usuario);
 			if(!$entity instanceof Entidad) {
 	            App::abort(404);
