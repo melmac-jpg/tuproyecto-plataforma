@@ -96,9 +96,6 @@ app || (app = {});
             // overwrite model id attribute
             if( this.model.changed.id_entidad !== undefined ) {
                 // Overwrite id attribute of the model
-                // this.model.idAttribute = 'codigo_usuario';
-                // this.model.set({'codigo_usuario': this.model.get('codigo_usuario')},{'silent':true});
-
                 this.model.idAttribute = 'codigo_entidad';
                 this.model.set( {'codigo_entidad': this.model.get('codigo_entidad')}, {'silent':true} );
 

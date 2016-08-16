@@ -5,13 +5,13 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Collection;
 
+use Illuminate\Http\Request;
+
 use TuProyecto;
 
 use Auth, URL, Input, Queue;
 
-use Custom\Terpel, Custom\Ecopetrol, Custom\Rnai, Custom\Innpulsa;
-
-use App\Models;
+use Custom\Terpel, Custom\Rnai, Custom\Innpulsa;
 
 class Encuesta extends Model {
 	/**
@@ -259,7 +259,7 @@ class Encuesta extends Model {
 	/**
 	 * Callback response resource.
 	 */
-   	public function callback(Usuario $user)
+   	public function callback(Usuario $user, Request $request, Convocatoria $call = null)
    	{
 		// Check middleware requirements
 		$step = PasoIngresoInstitucion::query()
@@ -302,6 +302,20 @@ class Encuesta extends Model {
 			$userSurvey->save();
 		}
 
+		// If survey is required for apply program
+		if($request->has('codigo_convocatoria')) {
+			// Decrypt src-params
+			list($codigo_convocatoria) = TuProyecto::decryptSrcParams($request->codigo_convocatoria);
+			if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
+				throw new \Exception(sprintf('%s:%s', 'Encuesta callback', "decryptSrcParams codigo_convocatoria $codigo_convocatoria"));
+			}
+			$call = Convocatoria::find($codigo_convocatoria);
+			if(!$call instanceof Convocatoria) {
+				throw new \Exception(sprintf('%s:%s', 'Encuesta callback', "find codigo_convocatoria $codigo_convocatoria"));
+			}
+			$call->apply($user);
+		}
+
 		// After actions
 		if(in_array($this->codigo_encuesta, [Terpel::$register])) {
 			// Register terpel
@@ -328,21 +342,6 @@ class Encuesta extends Model {
 				}
 			}
 
-		}elseif(in_array($this->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41, Ecopetrol::$formulario_42, Ecopetrol::$formulario_43, Ecopetrol::$formulario_44, Ecopetrol::$formulario_45])) {
-			// Ecopetrol nacional, regional, innovacion
-			// Set complete user survey
-			$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
-			if($userSurvey instanceof UsuarioEncuesta) {
-				UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
-			}else{
-				$userSurvey = new UsuarioEncuesta;
-				$userSurvey->codigo_encuesta = $this->codigo_encuesta;
-				$userSurvey->codigo_usuario = Auth::user()->codigo_usuario;
-				$userSurvey->codigo_estado = Estado::getState('complete');
-				$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
-				$userSurvey->hora_usuario_encuesta = date('H:i:s');
-				$userSurvey->save();
-			}
 		}elseif(in_array($this->codigo_encuesta, [Innpulsa::$challenge])){
 
 			// Queue email
@@ -353,35 +352,11 @@ class Encuesta extends Model {
    	/**
 	 * Standby response resource.
 	 */
-   	public function standby(Usuario $user, $request)
+   	public function standby(Usuario $user, Request $request)
 	{
 		$response = new \stdClass();
 
 		UsuarioEncuesta::where('codigo_usuario', $user->codigo_usuario)->where('codigo_encuesta', $this->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
-
-		// Response ecopetrol
-		if(in_array($this->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41, Ecopetrol::$formulario_42, Ecopetrol::$formulario_43, Ecopetrol::$formulario_44, Ecopetrol::$formulario_45])) {
-			// Ecopetrol nacional, regional, innovacion
-			UsuarioEncuesta::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_encuesta', $this->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
-		}
-
-		// If survey is required for program
-		if($request->has('program')) {
-
-			$call = Convocatoria::getCall($request->program);
-			if($call instanceof Convocatoria) {
-				// Phase register
-				$fase = Fase::where('codigo_convocatoria', $call->codigo_convocatoria)
-					->where('codigo_estado', Estado::getState('active'))->where('fase_registro', true)
-					->whereRaw('CURRENT_DATE between fecha_inicio_fase and fecha_fin_fase')
-					->first();
-				if($fase instanceof Fase) {
-					RegistroFaseUsuario::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_fase', $fase->codigo_fase)->update(['codigo_estado' => Estado::getState('pending')]);
-				}
-				$response->message = '';
-				$response->redirect_to = URL::route('convocatoria.convocatoria', ['convocatoria' => $call->url_convocatoria]);
-			}
-		}
 
 		return $response;
    	}
@@ -434,18 +409,6 @@ class Encuesta extends Model {
 				if($userSurvey instanceof UsuarioEncuesta) {
 					$response->message = '';
 				}
-			}
-
-			$response->data = $result;
-			$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);
-
-		}elseif(in_array($this->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41, Ecopetrol::$formulario_42, Ecopetrol::$formulario_43, Ecopetrol::$formulario_44, Ecopetrol::$formulario_45])){
-
-			// Ecopetrol create project
-			$result = Ecopetrol::project($this, $request);
-			if(!$result instanceof Usuario){
-				$response->data = $result;
-				return $response;
 			}
 
 			$response->data = $result;
