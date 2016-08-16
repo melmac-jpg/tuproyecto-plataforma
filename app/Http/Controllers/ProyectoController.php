@@ -196,7 +196,7 @@ class ProyectoController extends Controller {
 	 */
 	public function update($id)
 	{
-		if(Request::ajax()) {
+		if(Request::ajax()) {  
 
 			// Decrypt src-params
             list($codigo_entidad) = TuProyecto::decryptSrcParams($id);
@@ -212,7 +212,7 @@ class ProyectoController extends Controller {
 			if(!$datauser instanceof Usuario) {
 	            App::abort(404);
 			}
-			
+
 			$entity = Entidad::getEntityUrl($datauser->nickname_usuario);
 			if(!$entity instanceof Entidad) {
 	            App::abort(404);
@@ -403,9 +403,10 @@ class ProyectoController extends Controller {
 				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 					App::abort(403);
 		 		}
+		 		dd($codigo_usuario);
 		 		$user = Entidad::select('usuario.*', 'entidad.seg_codigo_usuario')
 		 			->join('seguridad.usuario', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario')
-		 			->where('entidad.codigo_usuario', '=', $codigo_usuario)
+		 			->where('entidad.codigo_entidad', '=', $codigo_usuario)
 		 			->first();
 		        break;
 		    default:
