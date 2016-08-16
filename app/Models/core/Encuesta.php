@@ -157,8 +157,9 @@ class Encuesta extends Model {
 				$object->cancelar_encuesta = $survey->cancelar_encuesta;
 
 				$query = $survey->questions();
-				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');
+				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'sigla_moneda');
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
+				$query->leftJoin('core.moneda', 'pregunta_encuesta.codigo_moneda', '=', 'moneda.codigo_moneda');
 				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc')->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
 				if($visibilidad) {
 					$query->where('pregunta_encuesta.visibilidad_pregunta_encuesta', true);
@@ -184,6 +185,10 @@ class Encuesta extends Model {
 						$item->subpregunta_pregunta = $question->subpregunta_pregunta;
 						$item->pregunta_padre = $question->pregunta_padre;
 						$item->codigo_opcion_encuesta = $question->codigo_opcion_encuesta;
+
+						// Currency questions
+						$item->codigo_moneda = $question->codigo_moneda;
+						$item->sigla_moneda = $question->sigla_moneda;
 
 						// Options questions closed, unique or mulplique answer
 						$options = [];
