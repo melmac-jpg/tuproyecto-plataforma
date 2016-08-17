@@ -192,7 +192,7 @@ class Encuesta extends Model {
 
 						// Options questions closed, unique or mulplique answer (y-axis)
 						$options = [];
-						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple')])) {
+						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple'), PreguntaEncuesta::getType('matriz')])) {
 							// Choices closed questions
 							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->orderBy('codigo_opcion_encuesta', 'asc')->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->get();
 							if($arChoices->count() > 0) {
