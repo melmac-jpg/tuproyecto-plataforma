@@ -159,6 +159,10 @@
 
 					td, th {
 						vertical-align: middle;
+						padding: {
+							top: 0;
+							bottom: 0;
+						}
 					}
 				}
 			}
