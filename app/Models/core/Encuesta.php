@@ -190,11 +190,11 @@ class Encuesta extends Model {
 						$item->codigo_moneda = $question->codigo_moneda;
 						$item->sigla_moneda = $question->sigla_moneda;
 
-						// Options questions closed, unique or mulplique answer
+						// Options questions closed, unique or mulplique answer (y-axis)
 						$options = [];
 						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple')])) {
 							// Choices closed questions
-							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
+							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->orderBy('codigo_opcion_encuesta', 'asc')->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->get();
 							if($arChoices->count() > 0) {
 								foreach ($arChoices as $choice) {
 									$choiceItem = new \stdClass();
@@ -207,6 +207,22 @@ class Encuesta extends Model {
 						}
 						$item->opciones = $options;
 
+						// Options questions matriz (x-axis)
+						$campos_opciones = [];
+						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('matriz')])) {
+							// Choices closed questions
+							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->orderBy('codigo_opcion_encuesta', 'asc')->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))->get();
+							if($arChoices->count() > 0) {
+								foreach ($arChoices as $choice) {
+									$choiceItem = new \stdClass();
+									$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
+									$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
+
+									$campos_opciones[] = $choiceItem;
+								}
+							}
+						}
+						$item->campos_opciones = $campos_opciones;
 
 						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('upload')])) {
 							$config = new \stdClass();
