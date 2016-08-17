@@ -376,10 +376,8 @@ class EncuestaController extends Controller
 								}
 
 								// Add answer response
-								if(count($answersMatriz) > 0) {
-									$answerResponse->respuesta = $answersMatriz;
-									$answers[] = $answersMatriz;
-								}
+								$answerResponse->respuesta = $answersMatriz;
+								$answers[] = $answerResponse;
 							break;
 						}
 					}
