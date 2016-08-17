@@ -194,7 +194,7 @@ class Encuesta extends Model {
 						$options = [];
 						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple'), PreguntaEncuesta::getType('matriz')])) {
 							// Choices closed questions
-							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->orderBy('codigo_opcion_encuesta', 'asc')->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->get();
+							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
 							if($arChoices->count() > 0) {
 								foreach ($arChoices as $choice) {
 									$choiceItem = new \stdClass();
@@ -211,7 +211,7 @@ class Encuesta extends Model {
 						$campos_opciones = [];
 						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('matriz')])) {
 							// Choices closed questions
-							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->orderBy('codigo_opcion_encuesta', 'asc')->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))->get();
+							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
 							if($arChoices->count() > 0) {
 								foreach ($arChoices as $choice) {
 									$choiceItem = new \stdClass();
@@ -258,6 +258,15 @@ class Encuesta extends Model {
 								case PreguntaEncuesta::getType('upload'):
 									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
 									$item->respuesta = $filter['texto_respuesta_encuesta'];
+								break;
+
+								case PreguntaEncuesta::getType('matriz'):
+									$answers = [];
+									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta);
+									foreach ($filter as $answer) {
+										$answers["{$answer->codigo_opcion_encuesta}_{$answer->cor_codigo_opcion_encuesta}"] = $answer->texto_respuesta_encuesta;
+									}
+									$item->respuesta = $answers;
 								break;
 							}
 						}
