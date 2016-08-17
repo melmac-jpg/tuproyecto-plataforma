@@ -52,7 +52,7 @@
 		</div>
 	</div>
 	<div class="row">
-		<div class="small-12 tablet-4 tablet-centered columns">
+		<div class="small-12 tablet-4 tablet-centered columns input-field">
 			{!! Form::hidden('typeuser',App\Usuario::typeUser('entity'),array("id"=>"typeuser")) !!}
 			{!! Form::submit('Registrarse', ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius']) !!}
 		</div>

@@ -187,7 +187,7 @@
 	<% }else { %>
 		<div class="row">
 			<div class="small-12 columns">
-				<% if( !tipo_campo_pregunta || !_.contains(['longText','cities','pass_confirm','agree_terms','date','integer_format', 'ciiu', 'education_level', 'economic_sector'], _.findKey(window._tp.typeQuestionField, function(type){return type == tipo_campo_pregunta;})) ) { %>
+				<% if( !tipo_campo_pregunta || !_.contains(['longText','cities','pass_confirm','agree_terms','date','integer_format', 'ciiu', 'education_level', 'economic_sector', 'currency'], _.findKey(window._tp.typeQuestionField, function(type){return type == tipo_campo_pregunta;})) ) { %>
 
 					<div class="row">
 						<div class="tablet-6 medium-5 columns end input-field">
@@ -286,6 +286,12 @@
 									<option value="{{ $sector->codigo_sector_economico }}" <%- respuesta == '{{ $sector->codigo_sector_economico }}' ? 'selected': ''%>>{{ $sector->nombre_sector_economico }}</option>
 								@endforeach
 							</select>
+						</div>
+					</div>
+				<% } else if(tipo_campo_pregunta == window._tp.typeQuestionField['currency']) { %>
+					<div class="row">
+						<div class="tablet-3 medium-2 columns end input-field">
+							<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> class="cop-currency-mask" >
 						</div>
 					</div>
 				<% } %>
@@ -389,8 +395,8 @@
 		</div>
 	<% } %>
 </script>
-{{-- uploader answer survey --}}
-<script type="text/template" id="survey-upload-answer-tpl">
+{{-- uploader question survey --}}
+<script type="text/template" id="survey-upload-question-tpl">
 	<% if(!opcional_pregunta_encuesta && !review ) { %>
 		<em class="required-msg thin-text gray-light-text text-xmd"><span class="alert-text">*</span> Pregunta obligatoria</em>
 	<% } %>
@@ -450,7 +456,6 @@
 </script>
 {{-- Template attachments file uploader --}}
 <script type="text/template" id="qq-attachments-survey-template">
-
 	<div class="qq-uploader-selector qq-uploader qq-uploader-attachments" qq-drop-area-text="Arrastra un archivo hasta aquí">
 		<div class="row">
 			<div class="small-12 tablet-4 tablet-centered columns">
@@ -496,4 +501,68 @@
 			</ul>
 		</div>
 	</div>
+</script>
+{{-- Matriz question survey --}}
+<script type="text-template" id="survey-matriz-question-tpl">
+	<table>
+		<thead>
+			<tr>
+				<th></th>
+				<% _.each(campos_opciones, function (field-option) { %>
+					<th data-field="id"><%- 'Name' %></th>
+				<% }); %>
+			</tr>
+		</thead>
+
+		<tbody>
+			<% _.each(opciones, function (option) { %>
+				<tr>
+					<th headers=""><%- option.texto_opcion_encuesta %></th>
+					<% _.each(campos_opciones, function (field-option) { %>
+						<td>
+						<% if( tipo_pregunta_encuesta == window._tp.typeQuestionSurvey['open'] ) { %>
+
+							<% if( !tipo_campo_pregunta || !_.contains(['date','integer_format','currency'], _.findKey(window._tp.typeQuestionField, function(type){return type == tipo_campo_pregunta;})) ) { %>
+
+								<div class="input-field">
+									<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? '' : '' %><%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? 'maxLength' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- tipo_campo_pregunta == window._tp.typeQuestionField['singleText'] ? (longitud_pregunta_encuesta ? 'length='+longitud_pregunta_encuesta : 'length=200') : '' %> pattern="<%- _.findKey(window._tp.typeQuestionField, function (validate) { return validate == tipo_campo_pregunta; }) || '' %>" class="" >
+								</div>
+
+							<% } else if(tipo_campo_pregunta == window._tp.typeQuestionField['date']) { %>
+
+								<div class="input-field">
+									<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> pattern="<%- _.findKey(window._tp.typeQuestionField, function (validate) { return validate == tipo_campo_pregunta; }) || '' %>" class="datepk" >
+								</div>
+
+							<% } else if(tipo_campo_pregunta == window._tp.typeQuestionField['integer_format']) { %>
+
+								<div class="input-field">
+									<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> pattern="<%- _.findKey(window._tp.typeQuestionField, function (validate) { return validate == tipo_campo_pregunta; }) || '' %>" class="spinner-quantity" >
+								</div>
+
+							<% } else if(tipo_campo_pregunta == window._tp.typeQuestionField['currency']) { %>
+
+								<div class="input-field">
+									<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" value="<%- respuesta %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> class="cop-currency-mask" >
+								</div>
+
+							<% } %>
+
+						<% } else if( tipo_pregunta_encuesta == window._tp.typeQuestionSurvey['single'] ) { %>
+
+							<input type="radio" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- respuesta == option.codigo_opcion_encuesta ? 'checked' : '' %> class="with-gap" >
+							<label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>"><%- option.texto_opcion_encuesta %></label>
+
+						<% } else if(  tipo_pregunta_encuesta == window._tp.typeQuestionSurvey['multiple'] ) { %>
+
+							<input type="checkbox" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" value="<%- option.codigo_opcion_encuesta %>" data-abide-validator="<%- !opcional_pregunta_encuesta ? 'onChecked' : '' %><%- pregunta_padre ? ' requiredOf' : '' %>" data-relchecks="pregunta_<%- codigo_pregunta_encuesta %>_opcion" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> <%- _.isArray(respuesta) ? (_.contains(respuesta, option.codigo_opcion_encuesta) ? 'checked' : '') : (respuesta == option.codigo_opcion_encuesta ? 'checked' : '') %> class="filled-in" >
+							<label for="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>"><%- option.texto_opcion_encuesta %></label>
+
+						<% } %>
+						</td>
+					<% }); %>
+				</tr>
+			<% }); %>
+		</tbody>
+	</table>
 </script>

@@ -55,6 +55,7 @@ var app = app || {};
 			this.select2Trigger();
 			this.configEllipsis();
 			this.openSocialWindow();
+			this.configInputMask();
 
 			$(window).stellar();
 
@@ -1228,8 +1229,19 @@ var app = app || {};
 
 						if( $el.val() == '' )
 							spinner.sspinner( "value", 0 );
+
+						// set currency mask to spinner
+						if( $el.hasClass('spinner-currency') && _.has($.fn, 'inputmask') ) {
+							$el.inputmask({
+								radixPoint: ",",
+								alias: 'currency',
+								removeMaskOnSubmit: true,
+								unmaskAsNumber: true
+							})
+						}
 					}
 
+					// if no change
 					if( $el.hasClass('no-change') ) {
 
 						$el.focus(function () {
@@ -1292,6 +1304,8 @@ var app = app || {};
 					_refresh: function() {
 
 						this.hidden.val( this._parse(this.element.val()) );
+
+						return this._super();
 					},
 
 					_parse: function( val ) {
@@ -1558,6 +1572,34 @@ var app = app || {};
 					window.open(jQuery(this).attr("href"), "share", f)
 				}
 			});
+		},
+
+		/**
+		* Trigger jquery.inputmask plugin config
+		*/
+		configInputMask: function () {
+			var config = {
+				'.cop-currency-mask': {
+					radixPoint: ",",
+					alias: 'currency',
+					removeMaskOnSubmit: true,
+					unmaskAsNumber: true
+				},
+				'.usd-currency-mask': {
+					prefix: "USD ",
+					alias: 'currency',
+					removeMaskOnSubmit: true,
+					unmaskAsNumber: true
+				}
+			};
+
+			for (var selector in config){
+				$(selector).each(function(index, el) {
+					var $el = $(el);
+
+					$el.inputmask( config[selector] );
+				});
+			}
 		}
 	};
 
@@ -1580,7 +1622,7 @@ var app = app || {};
 				'nickname': /^[a-zA-Z0-9\._-]{0,15}$/,
 				'singleText': /[^\s](.|[\n\r])*/i,
 				'longText': /[^\s](.[\n\r]*?)*/i,
-				'integer_format': /^[-+]?\d+([,.]?\d+)*$/
+				'integer_format': /^[-+]?\d+([,.]{1}\d{3})*$/
 			},
 			validators: {
 				maxLength: function(el, required, parent) {

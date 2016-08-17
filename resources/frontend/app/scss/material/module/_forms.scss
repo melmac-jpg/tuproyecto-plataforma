@@ -1434,7 +1434,8 @@ ul.list-info-editing {
 		}
 
 		.error & {
-			border: 1px solid $alert-color;
+			border-bottom: $input-invalid-border;
+  		box-shadow: 0 1px 0 0 $input-error-color;
 		}
 	}
 

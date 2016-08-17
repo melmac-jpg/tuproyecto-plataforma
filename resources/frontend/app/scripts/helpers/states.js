@@ -116,7 +116,8 @@
 		        'open': 1,
 		        'single': 2,
 		        'multiple': 3,
-		        'upload': 4
+		        'upload': 4,
+		        'matriz': 5
 		    },
 
 		    classQuestionSurvey: {
@@ -142,7 +143,8 @@
 		        'select': 15,
 		        'ciiu': 16,
 		        'education_level': 17,
-		        'economic_sector': 18
+		        'economic_sector': 18,
+		        'currency': 19
 		    },
 
 		    getInstitution: {
