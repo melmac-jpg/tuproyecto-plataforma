@@ -9,9 +9,9 @@ use App\Http\Controllers\Controller;
 
 use Auth, Cache, DB, Log, Lang, URL;
 
-use TuProyecto, Custom\Terpel, Custom\Ecopetrol;
+use TuProyecto, Custom\Terpel;
 
-use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario, App\Adjunto, App\TipoAdjunto, App\AdjuntoRespuestaEncuesta, App\Convocatoria, App\Fase, App\RegistroFaseUsuario;
+use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario, App\Adjunto, App\TipoAdjunto, App\AdjuntoRespuestaEncuesta, App\Convocatoria, App\Fase, App\RegistroFaseUsuario, App\OpcionPreguntaEncuesta;
 
 class EncuestaController extends Controller
 {
@@ -104,7 +104,7 @@ class EncuestaController extends Controller
 			$answers = [];
 			if(Auth::check() || (isset($user) && $user instanceof Usuario)) {
 				$query = RespuestaEncuesta::query();
-				$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta');
+				$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta', 'respuesta_encuesta.cor_codigo_opcion_encuesta');
 				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 				$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
 				$query->where('respuesta_encuesta.codigo_usuario', (isset($user) && $user instanceof Usuario) ? $user->codigo_usuario : Auth::user()->codigo_usuario);
@@ -247,7 +247,7 @@ class EncuestaController extends Controller
 							case PreguntaEncuesta::getType('single'):
 								if($request->has(sprintf("pregunta_%s_opcion", $question->codigo_pregunta_encuesta))){
 
-									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta )->first();
+									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->first();
 
 									if(!$answer instanceof RespuestaEncuesta) {
 										$answer = new RespuestaEncuesta;
@@ -269,14 +269,14 @@ class EncuestaController extends Controller
 
 							// Case multiple questions
 							case PreguntaEncuesta::getType('multiple'):
-								$choices = $question->choices()->where('opcion_encuesta.codigo_estado', Estado::getState('active'))->get();
+								$choices = $question->choices()->where('opcion_encuesta.codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->get();
 								$flag = true;
 
 								$answerChoices = [];
 								foreach ($choices as $choice) {
 									if($request->has(sprintf("pregunta_%s_opcion_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta))) {
 										if($flag){
-											$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->delete();
+											$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->delete();
 											$flag = false;
 										}
 										$answer = new RespuestaEncuesta;
@@ -342,6 +342,35 @@ class EncuestaController extends Controller
 								   				$attached->save();
 								   			}
 								   		}
+									}
+								}
+							break;
+
+							case PreguntaEncuesta::getType('matriz'):
+								// Y-Axis
+								$choices = $question->choices()->where('opcion_encuesta.codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->get();
+
+								// X-Axis
+								$fields = $question->choices()->where('opcion_encuesta.codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))->get();
+
+								foreach ($choices as $choice) {
+									foreach ($fields as $field) {
+										if($request->has(sprintf("pregunta_%s_opcion_%s_campo_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta, $field->codigo_opcion_encuesta))) {
+
+											$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_opcion_encuesta', $choice->codigo_opcion_encuesta)->where('respuesta_encuesta.cor_codigo_opcion_encuesta', $field->codigo_opcion_encuesta)->first();
+											if(!$answer instanceof RespuestaEncuesta) {
+												$answer = new RespuestaEncuesta;
+												$answer->codigo_usuario = $user->codigo_usuario;
+												$answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
+												$answer->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
+												$answer->cor_codigo_opcion_encuesta = $field->codigo_opcion_encuesta;
+											}
+											$answer->codigo_estado = Estado::getState('active');
+											$answer->texto_respuesta_encuesta = $request->get(sprintf("pregunta_%s_opcion_%s_campo_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta, $field->codigo_opcion_encuesta));
+											$answer->fecha_respuesta_encuesta = date('Y-m-d');
+											$answer->hora_respuesta_encuesta = date('H:i:s');
+											$answer->save();
+										}
 									}
 								}
 							break;
