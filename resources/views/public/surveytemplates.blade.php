@@ -175,6 +175,10 @@
 		<span class="pos-question-survey"><%- numero_pregunta_encuesta ? numero_pregunta_encuesta +'.' : '' %></span>
 		<%= texto_pregunta_encuesta %>
 	</div>
+	<p class="text-xmd gray-dark-text thin-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Vel quaerat hic autem labore possimus modi dolorem, rerum molestias quia </p>
+	{{-- <% if(texto_opcional_pregunta) { %>
+		<p class="text-xmd gray-dark-text thin-text"><%- texto_opcional_pregunta %></p>
+	<% } %> --}}
 	{{-- review answer --}}
 	<% if(review) { %>
 		<% if(!_.isNull(respuesta) && !_.isUndefined(respuesta)) { %>

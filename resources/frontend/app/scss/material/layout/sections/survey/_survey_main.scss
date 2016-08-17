@@ -50,8 +50,8 @@
 					margin: 0px;
 					border: none;
 					padding: {
-						left: rem-calc(40);
-						right: rem-calc(40);
+						left: rem-calc(45);
+						right: rem-calc(45);
 					}
 					@include box-shadow(none);
 
@@ -92,9 +92,9 @@
 					}
 					font: {
 						size: rem-calc(16);
-						weight: $font-weight-normal;
+						weight: 300;
 					}
-					color: $gray-dark;
+					color: $oil;
 
 					p {
 						font: {
@@ -109,7 +109,7 @@
 						left: auto;
 						right: 100%;
 						margin: {
-							right: rem-calc(5);
+							right: rem-calc(10);
 						}
 						font: {
 							size: inherit;
