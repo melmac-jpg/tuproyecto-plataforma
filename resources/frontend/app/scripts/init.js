@@ -811,7 +811,7 @@ var app = app || {};
 
 				return _this.validateFields($invalid_fields);
 			})
-			.on('blur.fndtn.abide change.fndtn.abide', 'input, textarea, select', function (e) {
+			.on('blur.fndtn.abide change.fndtn.abide', 'input:not(:radio,:checkbox), textarea, select', function (e) {
 
 				$invalid_fields = $(this).filter('[aria-invalid]:not([type="submit"])');
 
@@ -840,9 +840,10 @@ var app = app || {};
 				var switchClass = window.Misc.strToBool( $fieldValid.attr('aria-invalid') );
 				$fieldValid.parents('.textarea-post').toggleClass('error', switchClass);
 
-
-				$fieldValid.toggleClass('valid', !switchClass);
-				$fieldValid.toggleClass('invalid', switchClass);
+				if( !$fieldValid.is(':checkbox,:radio') ) {
+					$fieldValid.toggleClass('valid', !switchClass);
+					$fieldValid.toggleClass('invalid', switchClass);
+				}
 
 				if( !switchClass ) _return = switchClass;
 			});
@@ -1583,13 +1584,15 @@ var app = app || {};
 					radixPoint: ",",
 					alias: 'currency',
 					removeMaskOnSubmit: true,
-					unmaskAsNumber: true
+					unmaskAsNumber: true,
+					min: 0
 				},
 				'.usd-currency-mask': {
 					prefix: "USD ",
 					alias: 'currency',
 					removeMaskOnSubmit: true,
-					unmaskAsNumber: true
+					unmaskAsNumber: true,
+					min: 0,
 				}
 			};
 

@@ -160,9 +160,13 @@
 					td, th {
 						vertical-align: middle;
 						padding: {
-							top: 0;
-							bottom: 0;
+							top: rem-calc(5);
+							bottom: rem-calc(5);
 						}
+					}
+
+					td {
+						text-align: center;
 					}
 				}
 			}

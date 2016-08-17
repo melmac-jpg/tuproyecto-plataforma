@@ -700,8 +700,8 @@ form {
 		> input[type="radio"], input[type="checkbox"] {
 
 			 // Custom Error message
-		  &[data-invalid] + label:after,
-		  &:focus[data-invalid] + label:after {
+		  &[data-invalid]:not(.filled-in) + label:after,
+		  &:focus[data-invalid]:not(.filled-in) + label:after {
 		    content: attr(data-error);
 		    width: 100%;
 		    color: $input-error-color;
@@ -743,6 +743,12 @@ form {
 				.icon-rol-check {
 					color: $alert-color;
 				}
+			}
+		}
+
+		textarea, input[type=text] {
+			+ .count-field-char {
+				color: $alert-color;
 			}
 		}
 
