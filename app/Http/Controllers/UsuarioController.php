@@ -57,6 +57,7 @@ class UsuarioController extends Controller {
 	{
 		$data = Input::all();
 		$user = new Usuario;
+		$type = Input::has('typeuser') && Input::get('typeuser') == Usuario::typeUser('person') ? 'person' : 'entity';
 
 		// Basic data validate
 		if ($user->isValid($data)) {
@@ -66,7 +67,7 @@ class UsuarioController extends Controller {
 			));
 
 			if($validator->fails()) {
-        		return Redirect::to('register')->with('register_open', 'data-openauto')->withErrors($validator->errors())->withInput();
+        		return redirect()->route('register', ['type' => $type])->with('register_open', 'data-openauto')->withErrors($validator->errors())->withInput();
 			}
 
 			try{
@@ -76,13 +77,13 @@ class UsuarioController extends Controller {
 				}
 			}catch(\Exception $e){
 				Log::error($e->getMessage());
-				return Redirect::to('register')->with('register_open', 'data-openauto')->withErrors(Lang::get('app.exception'))->withInput();
+				return redirect()->route('register', ['type' => $type])->with('register_open', 'data-openauto')->withErrors(Lang::get('app.exception'))->withInput();
 			}
 			// Login User
         	Auth::loginUsingId($user->codigo_usuario);
 			return Redirect::intended(RegistroSesion::getInstitutionHome());
 		}
-		return Redirect::to('register')->with('register_open', 'data-openauto')->withErrors($user->errors)->withInput();
+		return redirect()->route('register', ['type' => $type])->with('register_open', 'data-openauto')->withErrors($user->errors)->withInput();
 	}
 
 	/**
@@ -163,101 +164,34 @@ class UsuarioController extends Controller {
 			}
 
 			$data = Input::all();
-			if($user->tipo_usuario == Usuario::typeUser('person')){
-				$person = Persona::where('codigo_usuario', $user->codigo_usuario)->first();
-				if(!$person instanceof Persona) {
-	    			App::abort(404);
-				}
-				$validateUser = $user->isValidUpdate($data);
-			}else{
-				$validateUser = $user->isValidEntity($data);
+			$person = Persona::where('codigo_usuario', $user->codigo_usuario)->first();
+			if(!$person instanceof Persona) {
+    			App::abort(404);
 			}
 
-			if ($validateUser) {
+			if ($user->isValidUpdate($data)) {
 
 				// Validate user update
 				if(Auth::user()->codigo_usuario === $user->codigo_usuario) {
 					DB::beginTransaction();
 		        	try {
 						$user->fill($data);
-						$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
-
-						// Role user institution
-						if(Input::has('view')) {
-							switch (Input::get('view')) {
-								case 'rol':
-									$roles = [];
-
-									foreach(RolInstitucion::getRoles() as $rol) {
-										if(Input::has("rol_$rol->id")){
-											// Add role
-											$roles[] = $rol->id;
-											$user->attachRole($rol);
-										}else{
-											// Remove role
-											$user->detachRole($rol);
-										}
-									}
-
-									// Update roles
-									$userInstitution->rol_usuario_institucion = json_encode($roles);
-									$userInstitution->save();
-								default:
-									break;
-							}
-						}
 			   			$user->save();
 
-						if($user->tipo_usuario == Usuario::typeUser('entity')){
-
-							$exitEmail = Usuario::getUserMail(Input::get('email'));
-							if(!$exitEmail instanceof Usuario){
-								// Add new user contact
-				            	$data = [];
-				            	$data['nombre_usuario'] = Input::get('nombre_usuario_contacto');
-				            	$data['primer_apellido_persona'] = Input::get('primer_apellido_persona');
-				            	$data['segundo_apellido_persona']= Input::get('segundo_apellido_persona');
-				            	$data['genero_persona']= Input::get('genero_persona');
-				            	$data['correo_electronico'] = Input::get('email');
-
-				            	$usercontact = Usuario::store($data);
-				            	$newcontact = $usercontact->codigo_usuario;
-							}else{
-								$newcontact = $exitEmail->codigo_usuario;
-							}
-
-			            	Entidad::where('seg_codigo_usuario', '=', $user->codigo_usuario)
-							->update(['seg_codigo_usuario' => $newcontact ]);
-
-							Entidad::where('codigo_usuario', '=', $user->codigo_usuario)
-							->update(['codigo_clase_empre_insti' => Input::get('codigo_clase_empre_insti'), 'codigo_categoria_clase_espacio' => Input::get('codigo_categoria_clase_espacio') ]);
-
-				   		}else{
-				   			$person->fill($data);
-							$person->save();
-				   		}
+			   			$person->fill($data);
+						$person->save();
 
 						// Prepare response
 						$response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));
 						$response->success = true;
 						$response->redirect = url(RegistroSesion::getInstitutionHome());
 
+						$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 						if(Input::has('checkaccount') && Input::get('checkaccount')) {
 							$userInstitution->codigo_estado = Estado::getState('active');
 							$userInstitution->save();
 
 							Session::put('_user_status', $userInstitution->codigo_estado);
-						}
-
-						// Actions
-						if(Input::has('view')) {
-							switch (Input::get('view')) {
-								case 'rol':
-									// Remove cache Requirements Middleware
-									Cache::forget( sprintf('_%s_%s_s', 'requirements_middleware', $userInstitution->codigo_institucion, $user->codigo_usuario) );
-								default:
-									break;
-							}
 						}
 
 						// Commit Transaction

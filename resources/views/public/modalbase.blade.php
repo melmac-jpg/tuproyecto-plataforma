@@ -70,12 +70,12 @@
 </div>
 
 {{-- Modal base create entity --}}
-<div id="modal-base-create-entity" class="reveal-modal-form large clearfix" data-reveal>
+<div id="modal-base-create-entity" class="reveal-modal-form xlarge clearfix" data-reveal>
 	{{-- Title modal --}}
 	<div class="title-modal-top">
 		<h6 class="inner-title-modal text-left">
 			<i class="icon-title-modal mdi mdi-lock mdi-21 vtop"></i>
-			Registro de entidad
+			{{ transtp('entities.create') }}
 		</h6>
 	</div>
 	<div id='content-modal-create-entity'>
@@ -87,7 +87,7 @@
 
 						<div class="row">
 							<div class="small-12 columns input-field">
-								<select id="codigo_clase_empre_insti" name="codigo_clase_empre_insti" class="browser-default choice-select choice-filter-class" required data-placeholder="Selecciona una tipo de entidad" placeholder="Selecciona una tipo de entidad">
+								<select id="codigo_clase_empre_insti" name="codigo_clase_empre_insti" class="browser-default choice-select choice-filter-class" required data-placeholder="Selecciona un tipo" placeholder="Selecciona un tipo">
 									<option value=""></option>
 									@foreach( App\ClaseEmprendimiento::getClasses() as $value)
 										<option value="{{ $value->codigo_clase_empre_insti }}">
@@ -95,7 +95,7 @@
 										</option>
 									@endforeach
 								</select>
-								<label>Tipo de entidad:</label>
+								<label>Tipo:</label>
 							</div>
 						</div>
 						<div class="row">

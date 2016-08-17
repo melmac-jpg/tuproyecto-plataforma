@@ -159,6 +159,11 @@
 
 		    getTypePayment: {
 		        'voucher': 2
+		    },
+
+		    currencyMasks : {
+		    	'cop': 'cop-currency-mask',
+		    	'usd': 'usd-currency-mask'
 		    }
 		};
 

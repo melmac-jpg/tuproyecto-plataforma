@@ -1,0 +1,43 @@
+%reb-program-call {
+	#reb-program-call {
+		background-color: $gray-cloud;
+
+		@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+			.reb-df-logo {
+				text-align: center;
+			}
+		}
+
+		.reb-program-call-list {
+			border-left: 1px solid $iron;
+			padding-left: rem-calc(74);
+
+			.program-call-list-title {
+				font-size: rem-calc(24);
+				font-weight: 100;
+				color: $jumbo;
+				margin-bottom: rem-calc(16);
+			}
+
+			.program-call-boxes {
+				padding: rem-calc(16);
+
+				.program-icon-circle {
+					@include icon-circle(
+						$font-size: rem-calc(42),
+						$padding: rem-calc(10),
+						$bgcolor: $gray-rain
+					);
+				}
+
+				.adf-program-text {
+					font-size: rem-calc(18);
+					font-weight: 100;
+					color: $aluminum;
+					padding-left: rem-calc(10);
+					margin-bottom: 0;
+				}
+			}
+		}
+	}
+}

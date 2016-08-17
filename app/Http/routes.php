@@ -133,6 +133,9 @@ Route::group(['middleware' => 'auth'], function()
 		{
 			Route::get('proyecto', ['as' => 'mentoria.proyectos.proyecto', 'uses' => 'MentoriaController@getProjects']);
 		});
+
+		// Route::resource('mentor', 'MentoriaController', ['only' => ['create','store']]);
+		Route::get('mentor/create/{user}', ['as' => 'mentoria.mentor.create', 'uses' => 'MentoriaController@create']);
 	});
 	Route::get('mentoria/{rol?}', ['as' => 'mentoria.index', 'uses' => 'MentoriaController@index'])->where('rol', 'emprendedor|mentor');
 
@@ -275,7 +278,7 @@ Route::group(['prefix' => 'convocatoria'], function()
 	Route::get('aplicar/validacion', ['as' => 'convocatoria.aplicar.validacion', 'uses' => 'ConvocatoriaController@validApply']);
 	Route::get('{convocatoria}/aplicar/{step}', ['as' => 'convocatoria.aplicar', 'uses' => 'ConvocatoriaController@apply'])->where('step', 'terminos|entidad|formulario');
 
-	Route::resource('usuario', 'FaseUsuarioController', ['only' => ['index','store']]);
+	Route::resource('usuario', 'FaseUsuarioController', ['only' => ['index']]);
 	Route::get('{convocatoria}', ['as' => 'convocatoria.convocatoria', 'uses' => 'ConvocatoriaController@showUrl']);
 });
 Route::resource('convocatoria', 'ConvocatoriaController', ['only' => ['index']]);
