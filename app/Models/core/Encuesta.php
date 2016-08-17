@@ -174,6 +174,7 @@ class Encuesta extends Model {
 						$item = new \stdClass();
 						$item->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
 						$item->texto_pregunta_encuesta = $question->texto_pregunta_encuesta;
+						$item->texto_opcional_pregunta = $question->texto_opcional_pregunta;
 						$item->tipo_pregunta_encuesta = $question->tipo_pregunta_encuesta;
 						$item->tipo_campo_pregunta = $question->tipo_campo_pregunta;
 						$item->opcional_pregunta_encuesta = $question->opcional_pregunta_encuesta;
