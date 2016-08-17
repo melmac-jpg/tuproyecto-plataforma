@@ -143,6 +143,25 @@
 					height: auto;
 				}
 			}
+
+			// matriz grid
+			.grid-matriz-survey {
+				thead {
+					td, th {
+						text-align: center;
+					}
+				}
+
+				tbody {
+					input, textarea, select {
+						margin-bottom: 0;
+					}
+
+					td, th {
+						vertical-align: middle;
+					}
+				}
+			}
 		}
 	}
 }

@@ -144,7 +144,9 @@
 		        'ciiu': 16,
 		        'education_level': 17,
 		        'economic_sector': 18,
-		        'currency': 19
+		        'currency': 19,
+		        'single_check': 20,
+		        'multiple_check': 21
 		    },
 
 		    getInstitution: {
