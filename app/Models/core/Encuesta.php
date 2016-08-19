@@ -157,8 +157,9 @@ class Encuesta extends Model {
 				$object->cancelar_encuesta = $survey->cancelar_encuesta;
 
 				$query = $survey->questions();
-				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');
+				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'sigla_moneda');
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
+				$query->leftJoin('core.moneda', 'pregunta_encuesta.codigo_moneda', '=', 'moneda.codigo_moneda');
 				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc')->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
 				if($visibilidad) {
 					$query->where('pregunta_encuesta.visibilidad_pregunta_encuesta', true);
@@ -173,6 +174,7 @@ class Encuesta extends Model {
 						$item = new \stdClass();
 						$item->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
 						$item->texto_pregunta_encuesta = $question->texto_pregunta_encuesta;
+						$item->texto_opcional_pregunta = $question->texto_opcional_pregunta;
 						$item->tipo_pregunta_encuesta = $question->tipo_pregunta_encuesta;
 						$item->tipo_campo_pregunta = $question->tipo_campo_pregunta;
 						$item->opcional_pregunta_encuesta = $question->opcional_pregunta_encuesta;
@@ -185,11 +187,15 @@ class Encuesta extends Model {
 						$item->pregunta_padre = $question->pregunta_padre;
 						$item->codigo_opcion_encuesta = $question->codigo_opcion_encuesta;
 
-						// Options questions closed, unique or mulplique answer
+						// Currency questions
+						$item->codigo_moneda = $question->codigo_moneda;
+						$item->sigla_moneda = $question->sigla_moneda;
+
+						// Options questions closed, unique or mulplique answer (y-axis)
 						$options = [];
-						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple')])) {
+						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple'), PreguntaEncuesta::getType('matriz')])) {
 							// Choices closed questions
-							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
+							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
 							if($arChoices->count() > 0) {
 								foreach ($arChoices as $choice) {
 									$choiceItem = new \stdClass();
@@ -202,6 +208,22 @@ class Encuesta extends Model {
 						}
 						$item->opciones = $options;
 
+						// Options questions matriz (x-axis)
+						$campos_opciones = [];
+						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('matriz')])) {
+							// Choices closed questions
+							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
+							if($arChoices->count() > 0) {
+								foreach ($arChoices as $choice) {
+									$choiceItem = new \stdClass();
+									$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
+									$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
+
+									$campos_opciones[] = $choiceItem;
+								}
+							}
+						}
+						$item->campos_opciones = $campos_opciones;
 
 						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('upload')])) {
 							$config = new \stdClass();
@@ -237,6 +259,15 @@ class Encuesta extends Model {
 								case PreguntaEncuesta::getType('upload'):
 									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
 									$item->respuesta = $filter['texto_respuesta_encuesta'];
+								break;
+
+								case PreguntaEncuesta::getType('matriz'):
+									$answers = [];
+									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta);
+									foreach ($filter as $answer) {
+										$answers["{$answer->codigo_opcion_encuesta}_{$answer->cor_codigo_opcion_encuesta}"] = $answer->texto_respuesta_encuesta;
+									}
+									$item->respuesta = $answers;
 								break;
 							}
 						}

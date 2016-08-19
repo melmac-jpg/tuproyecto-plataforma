@@ -700,8 +700,8 @@ form {
 		> input[type="radio"], input[type="checkbox"] {
 
 			 // Custom Error message
-		  &[data-invalid] + label:after,
-		  &:focus[data-invalid] + label:after {
+		  &[data-invalid]:not(.filled-in) + label:after,
+		  &:focus[data-invalid]:not(.filled-in) + label:after {
 		    content: attr(data-error);
 		    width: 100%;
 		    color: $input-error-color;
@@ -743,6 +743,12 @@ form {
 				.icon-rol-check {
 					color: $alert-color;
 				}
+			}
+		}
+
+		textarea, input[type=text] {
+			+ .count-field-char {
+				color: $alert-color;
 			}
 		}
 
@@ -1141,6 +1147,8 @@ ul.list-info-editing {
     border: none;
 		height: $input-height / 1.3;
 		line-height: $input-height / 1.3;
+		padding: rem-calc(0 16 0 6);
+		@include box-sizing(border-box);
 	}
 
 	&.error {
@@ -1434,7 +1442,8 @@ ul.list-info-editing {
 		}
 
 		.error & {
-			border: 1px solid $alert-color;
+			border-bottom: $input-invalid-border;
+  		box-shadow: 0 1px 0 0 $input-error-color;
 		}
 	}
 

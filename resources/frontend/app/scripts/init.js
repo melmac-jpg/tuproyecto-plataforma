@@ -55,6 +55,7 @@ var app = app || {};
 			this.select2Trigger();
 			this.configEllipsis();
 			this.openSocialWindow();
+			this.configInputMask();
 
 			$(window).stellar();
 
@@ -810,7 +811,7 @@ var app = app || {};
 
 				return _this.validateFields($invalid_fields);
 			})
-			.on('blur.fndtn.abide change.fndtn.abide', 'input, textarea, select', function (e) {
+			.on('blur.fndtn.abide change.fndtn.abide', 'input:not(:radio,:checkbox), textarea, select', function (e) {
 
 				$invalid_fields = $(this).filter('[aria-invalid]:not([type="submit"])');
 
@@ -839,9 +840,10 @@ var app = app || {};
 				var switchClass = window.Misc.strToBool( $fieldValid.attr('aria-invalid') );
 				$fieldValid.parents('.textarea-post').toggleClass('error', switchClass);
 
-
-				$fieldValid.toggleClass('valid', !switchClass);
-				$fieldValid.toggleClass('invalid', switchClass);
+				if( !$fieldValid.is(':checkbox,:radio') ) {
+					$fieldValid.toggleClass('valid', !switchClass);
+					$fieldValid.toggleClass('invalid', switchClass);
+				}
 
 				if( !switchClass ) _return = switchClass;
 			});
@@ -1228,8 +1230,17 @@ var app = app || {};
 
 						if( $el.val() == '' )
 							spinner.sspinner( "value", 0 );
+
+						// set currency mask to spinner
+						if( $el.hasClass('spinner-currency') && _.has($.fn, 'inputmask') ) {
+							$el.inputmask({
+								radixPoint: ",",
+								alias: 'currencySubmit'
+							})
+						}
 					}
 
+					// if no change
 					if( $el.hasClass('no-change') ) {
 
 						$el.focus(function () {
@@ -1292,6 +1303,8 @@ var app = app || {};
 					_refresh: function() {
 
 						this.hidden.val( this._parse(this.element.val()) );
+
+						return this._super();
 					},
 
 					_parse: function( val ) {
@@ -1558,6 +1571,56 @@ var app = app || {};
 					window.open(jQuery(this).attr("href"), "share", f)
 				}
 			});
+		},
+
+		/**
+		* Trigger jquery.inputmask plugin config
+		*/
+		configInputMask: function () {
+			Inputmask.extendAliases({
+				'currencySubmit': {
+					alias: 'currency',
+					removeMaskOnSubmit: true,
+					unmaskAsNumber: true,
+					min: 0,
+					onBeforeMask: function (value, opts) {
+
+						var processedValue = value || 0;
+
+						return processedValue;
+					},
+					onKeyDown: function (event, buffer, caretPos, opts) {
+
+						var $input = $(this);
+
+						// console.log( 'onKeyDown::', this.inputmask.unmaskedvalue(), parseFloat(this.inputmask.unmaskedvalue()), isNaN( parseFloat(this.inputmask.unmaskedvalue()) ) );
+
+						if( this.inputmask.unmaskedvalue() == null || isNaN( parseFloat(this.inputmask.unmaskedvalue()) ) ) {
+							$input.val( parseFloat(this.inputmask.unmaskedvalue()) );
+							$input.trigger('setvalue');
+						}
+					}
+				}
+			});
+
+			var config = {
+				'.cop-currency-mask': {
+					radixPoint: ".",
+					alias: 'currencySubmit'
+				},
+				'.usd-currency-mask': {
+					prefix: "USD ",
+					alias: 'currencySubmit'
+				}
+			};
+
+			for (var selector in config){
+				$(selector).each(function(index, el) {
+					var $el = $(el);
+
+					$el.inputmask( config[selector] );
+				});
+			}
 		}
 	};
 
@@ -1580,7 +1643,7 @@ var app = app || {};
 				'nickname': /^[a-zA-Z0-9\._-]{0,15}$/,
 				'singleText': /[^\s](.|[\n\r])*/i,
 				'longText': /[^\s](.[\n\r]*?)*/i,
-				'integer_format': /^[-+]?\d+([,.]?\d+)*$/
+				'integer_format': /^[-+]?\d+([,.]{1}\d{3})*$/
 			},
 			validators: {
 				maxLength: function(el, required, parent) {
@@ -1651,9 +1714,9 @@ var app = app || {};
 				requiredOf: function(el, required, parent) {
 					var $el = $(el);
 
-					var from  = $('#'+ $el.data('requiredof')).val(), //document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
-						to    = $el.val(),
-						valid = (from.length ? !!(to.length) : true);
+					var from  = $('#'+ $el.data('requiredof')), //document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
+						to    = $el,
+						valid = from.length ? (from.val().length || from.is(':checked') ? !!(to.val().length || to.is(':checked')) : true) : true;
 
 					return valid;
 				}

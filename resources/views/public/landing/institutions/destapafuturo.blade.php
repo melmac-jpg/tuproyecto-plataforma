@@ -81,7 +81,7 @@
 
 
 <section id="destapafuturo-tenth-cycle-stages">
-	<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-fases-ciclo10-bg.png" alt="">
+	<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-fases-ciclo10-bg.png" alt="">
 </section>
 
 

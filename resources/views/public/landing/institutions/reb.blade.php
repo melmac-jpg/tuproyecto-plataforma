@@ -36,7 +36,6 @@
 						</li>
 						<li>
 							<div class="item-wrap-list radius text-center program-call-boxes">
-
 								<ul class="align-center program-box-list">
 									<li class="reb-df-programs-icons">
 										<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-woman-icon.png" alt="">
@@ -61,7 +60,6 @@
 						</li>
 						<li>
 							<div class="item-wrap-list radius text-center program-call-boxes">
-
 								<ul class="align-center program-box-list">
 									<li class="reb-df-programs-icons">
 										<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-woman-icon.png" alt="">
@@ -79,22 +77,17 @@
 	</div>
 </section>
 
-
 <section id="reb-tenth-cycle-stages">
 	<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-fases-ciclo10-bg.png" alt="">
 </section>
-
-
 <section id="reb-stats-section" class="block-vpadding-both">
 	<div class="row">
 		<div class="mobile-12 tablet-12 medium-12 columns">
 			<div class="reb-stats">
 				<div class="row">
-
 					<div class="medium-6">
 						<div class="row">
 							<h3 class="title-medium reb-stats-title">Nuestros logros en nueve años de <b class="df-title landing-color-secondary">Destapa Futuro</b> han sido:</h3>
-
 							<ul class="reb-stats-list">
 								<li class="stats-box">
 									<ul class="inline-list-grid align-top">
@@ -137,16 +130,10 @@
 									</ul>
 								</li>
 							</ul>
-
 							<h3 class="title-medium reb-stats-title-final landing-color-secondary">¿Qué estás esperando para aceptar el reto?</h3>
-
 						</div>
 					</div>
-
-
-
 				</div>
-
 			</div>
 		</div>
 	</div>
