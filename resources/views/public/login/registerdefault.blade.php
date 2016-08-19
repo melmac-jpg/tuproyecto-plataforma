@@ -79,7 +79,7 @@
 			</div>
 		</div>
 
-		<div class="small-6 medium-4 columns end">
+		<div class="small-6 medium-4 columns">
 			<label class="label single">Género</label>
 			<ul class="inline-list-grid">
 				<li>
@@ -91,6 +91,16 @@
 					<label for="genero_female">Mujer</label>
 				</li>
 			</ul>
+		</div>
+
+		<div class="small-6 medium-4 columns">
+			<select name="codigo_ciudad" class="browser-default choice-select" required data-placeholder="Seleccione una ubicación">
+				<option value=""></option>
+				@foreach( App\Ciudad::getCities() as $city)
+					<option value="{{ $city->key }}">{{ $city->value }}</option>
+				@endforeach
+			</select>
+			<label>Ciudad</label>
 		</div>
 
 		@if(isset($chanels) && count($chanels) > 0)
