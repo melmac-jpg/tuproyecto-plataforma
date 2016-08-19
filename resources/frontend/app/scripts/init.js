@@ -1235,9 +1235,7 @@ var app = app || {};
 						if( $el.hasClass('spinner-currency') && _.has($.fn, 'inputmask') ) {
 							$el.inputmask({
 								radixPoint: ",",
-								alias: 'currency',
-								removeMaskOnSubmit: true,
-								unmaskAsNumber: true
+								alias: 'currencySubmit'
 							})
 						}
 					}
@@ -1579,20 +1577,40 @@ var app = app || {};
 		* Trigger jquery.inputmask plugin config
 		*/
 		configInputMask: function () {
-			var config = {
-				'.cop-currency-mask': {
-					radixPoint: ",",
-					alias: 'currency',
-					removeMaskOnSubmit: true,
-					unmaskAsNumber: true,
-					min: 0
-				},
-				'.usd-currency-mask': {
-					prefix: "USD ",
+			Inputmask.extendAliases({
+				'currencySubmit': {
 					alias: 'currency',
 					removeMaskOnSubmit: true,
 					unmaskAsNumber: true,
 					min: 0,
+					onBeforeMask: function (value, opts) {
+
+						var processedValue = value || 0;
+
+						return processedValue;
+					},
+					onKeyDown: function (event, buffer, caretPos, opts) {
+
+						var $input = $(this);
+
+						// console.log( 'onKeyDown::', this.inputmask.unmaskedvalue(), parseFloat(this.inputmask.unmaskedvalue()), isNaN( parseFloat(this.inputmask.unmaskedvalue()) ) );
+
+						if( this.inputmask.unmaskedvalue() == null || isNaN( parseFloat(this.inputmask.unmaskedvalue()) ) ) {
+							$input.val( parseFloat(this.inputmask.unmaskedvalue()) );
+							$input.trigger('setvalue');
+						}
+					}
+				}
+			});
+
+			var config = {
+				'.cop-currency-mask': {
+					radixPoint: ".",
+					alias: 'currencySubmit'
+				},
+				'.usd-currency-mask': {
+					prefix: "USD ",
+					alias: 'currencySubmit'
 				}
 			};
 
@@ -1696,9 +1714,9 @@ var app = app || {};
 				requiredOf: function(el, required, parent) {
 					var $el = $(el);
 
-					var from  = $('#'+ $el.data('requiredof')).val(), //document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
-						to    = $el.val(),
-						valid = (from.length ? !!(to.length) : true);
+					var from  = $('#'+ $el.data('requiredof')), //document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
+						to    = $el,
+						valid = from.length ? (from.val().length || from.is(':checked') ? !!(to.val().length || to.is(':checked')) : true) : true;
 
 					return valid;
 				}
