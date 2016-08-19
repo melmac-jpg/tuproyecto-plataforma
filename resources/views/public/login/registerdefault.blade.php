@@ -18,35 +18,6 @@
 			<label for="segundo_apellido_persona">Segundo apellido</label>
 		</div>
 	</div>
-	<div class="row">
-		<div class="small-4 columns input-field">
-			{!! Form::text('correo_electronico', null, [
-				'id' => 'fld-email-register',
-				'required' => 'required',
-				'class' => 'validate',
-				'pattern' => 'email'
-			]) !!}
-			<label for="correo_electronico" data-error="E-mail incorrecto.">E-mail</label>
-		</div>
-		<div class="small-4 columns input-field">
-			{!! Form::password('password', [
-				'id' => 'password',
-				'required' => 'required',
-				'class' => 'validate',
-				'pattern' => 'alpha_num_dash'
-			]) !!}
-			<label for="password" data-error="La clave solo acepta caracteres alfanuméricos sin acentos, ni caracteres extraños.">Contraseña</label>
-		</div>
-		<div class="small-4 columns input-field">
-			{!! Form::password('password_confirmation', [
-				'required' => 'required',
-				'class' => 'validate',
-				'pattern' => 'alpha_num_dash',
-				'data-equalto' => 'password'
-			]) !!}
-			<label for="password_confirmation" data-error="Las claves no coinciden">Confirmar contraseña</label>
-		</div>
-	</div>
 
 	<div class="row">
 		<div class="small-6 medium-4 columns">
@@ -97,6 +68,36 @@
 					<option value="{{ $city->key }}" {{ $city->key == old('codigo_ciudad') ? 'selected': '' }}>{{ $city->value }}</option>
 				@endforeach
 			</select>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="small-4 columns input-field">
+			{!! Form::text('correo_electronico', null, [
+				'id' => 'fld-email-register',
+				'required' => 'required',
+				'class' => 'validate',
+				'pattern' => 'email'
+			]) !!}
+			<label for="correo_electronico" data-error="E-mail incorrecto.">E-mail</label>
+		</div>
+		<div class="small-4 columns input-field">
+			{!! Form::password('password', [
+				'id' => 'password',
+				'required' => 'required',
+				'class' => 'validate',
+				'pattern' => 'alpha_num_dash'
+			]) !!}
+			<label for="password" data-error="La clave solo acepta caracteres alfanuméricos sin acentos, ni caracteres extraños.">Contraseña</label>
+		</div>
+		<div class="small-4 columns input-field">
+			{!! Form::password('password_confirmation', [
+				'required' => 'required',
+				'class' => 'validate',
+				'pattern' => 'alpha_num_dash',
+				'data-equalto' => 'password'
+			]) !!}
+			<label for="password_confirmation" data-error="Las claves no coinciden">Confirmar contraseña</label>
 		</div>
 	</div>
 
