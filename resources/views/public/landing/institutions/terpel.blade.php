@@ -22,6 +22,7 @@
 			<p class="text-paragraph-normal inst-reg-paragraph">Para participar en el reto anual, cada IE debe inscribir en la plataforma virtual 1 proyecto realizado por estudiantes de 5o a 11o grados (de uno o varios grados), con el acompañamiento de los maestros, en el cual desarrollen sus ideas para cambiar alguna circunstancia o problemática de su comunidad, siguiendo la metodología de los 4 pasos: <em class="feel">Siente</em>, <em class="imagine">Imagina</em>, <em class="do">Haz </em>y <em class="share">Comparte</em>.</p>
 			<p class="text-paragraph-normal"><a href="calendario"><em class="challenge-register-date"><b>Calendario 2016:</b> apertura  16 de mayo – cierre 23 de septiembre.</em></a><br><em class="challenge-register-note">Durante este tiempo las IE deben registrar el desarrollo y resultados de cada paso del proyecto en esta plataforma virtual.</em></p>
 			<a href="http://disenaelcambio.fundacionterpel.org/register" class="button large thin-text terpel-magenta radius btn-lowerc">Registra tu institución</a>
+			<h4 class="text-paragraph-small paragraph-vpadding-top">Si tienes problemas para diligenciar el formulario en línea puedes <a class="reg-form-download" href="">descargar aquí el Formulario de Registro</a> y una vez diligenciado por favor envíalo con las evidencias al correo <b>disenaelcambio@terpel.com</b></h4>
 		</div>
 	</div>
 </section>
