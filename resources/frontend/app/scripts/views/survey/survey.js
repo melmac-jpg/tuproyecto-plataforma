@@ -320,6 +320,11 @@ app || (app = {});
 		*/
 		addAll: function () {
 
+			// Remove questions was added dynamically
+			if( _.isObject(this.showHideQuestions) && this.showHideQuestions[window._tp.classQuestionSurvey['visible']] ) {
+				this.surveyQuestions.fullCollection.set( this.showHideQuestions[window._tp.classQuestionSurvey['visible']], {merge:false, add:false, remove:true} );
+			}
+
 			if( this.surveyQuestions.length ) {
 				if( this.$btnsActions != undefined ) this.$btnsActions.removeClass('hidesoft');
 			}
@@ -423,6 +428,10 @@ app || (app = {});
 					models : this.showHideQuestions[window._tp.classQuestionSurvey['visible']]
 				});
 				this.surveyQuestions.setPageSize(this.parameters['pageSize'], {first:true, fetch:false});
+
+				// reassign add handler event to full collection
+				this.stopListening(this.surveyQuestions.fullCollection, 'add');
+				this.listenTo(this.surveyQuestions.fullCollection, 'add', this.addOne);
 
 				// remove preview button if survey is on the first page
 				if( !this.surveyQuestions.hasPreviousPage() ){
@@ -632,7 +641,7 @@ app || (app = {});
 
 				if( typeCheck.toLowerCase() == 'single' ){
 					toRemoveQuestions = _.chain(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']]).filter(function (question) {
-						return question['pregunta_padre'] === parseInt(dataQuestion['pregunta']) && question['codigo_opcion_encuesta'] !== parseInt(dataQuestion['opcion']);
+						return question['pregunta_padre'] == parseInt(dataQuestion['pregunta']) && question['codigo_opcion_encuesta'] != parseInt(dataQuestion['opcion']);
 					}).pluck('codigo_pregunta_encuesta').value();
 				}
 
@@ -643,13 +652,13 @@ app || (app = {});
 			// remove questions
 			if( toRemoveQuestions.length ){
 
-				this.surveyQuestions.remove( this.surveyQuestions.filter(function (questionModel) {
+				this.surveyQuestions.fullCollection.remove( this.surveyQuestions.fullCollection.filter(function (questionModel) {
 					return _.contains(toRemoveQuestions, questionModel.get('codigo_pregunta_encuesta'));
 				}) );
 			}
 
 			// add questions
-			this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt});
+			this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt, merge:true});
 
 			// console.log(this.surveyQuestions, this.surveyQuestions.state );
 		},
