@@ -1,0 +1,53 @@
+%destapafuturo-program-call {
+	#destapafuturo-program-call {
+		background-color: $gray-cloud;
+
+		@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+			.destapafuturo-df-logo {
+				text-align: center;
+			}
+		}
+
+		.destapafuturo-program-call-list {
+			background: {
+				image: url("http://static.tuproyecto.com/images/landing/redbavaria/bracket-left.svg");
+				repeat: no-repeat;
+				position: left center;
+			}
+			padding: rem-calc(20 0 12 52);
+
+			.program-call-list-title {
+				font-size: rem-calc(24);
+				font-weight: 100;
+				margin-bottom: rem-calc(16);
+			}
+
+			.program-call-boxes {
+				padding: rem-calc(16);
+
+				.program-box-list {
+					display: inline-block;
+					margin-left: 0;
+
+					.destapafuturo-programs-icons {
+						display: inline-block;
+						width: 115px;
+						height: 115px;
+					}
+
+					.destapafuturo-program-text-box {
+						display: inline-block;
+
+						.destapafuturo-program-text {
+							font-size: rem-calc(18);
+							font-weight: 100;
+							color: $aluminum;
+							padding-left: rem-calc(10);
+							margin-bottom: 0;
+						}
+					}
+				}
+			}
+		}
+	}
+}

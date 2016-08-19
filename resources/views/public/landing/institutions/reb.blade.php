@@ -8,17 +8,15 @@
 		<div class="mobile-12 tablet-12 medium-8 columns">
 			<div class="reb-program-call-list">
 				<div class="content-data-list">
-					<h4 class="program-call-list-title">Aplica a una de las categorías</h4>
+					<h4 class="program-call-list-title landing-color-secondary">Nuestras categorías</h4>
 					<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-2">
 						<li>
 							<div class="item-wrap-list radius text-center program-call-boxes">
-								<ul class="inline-list-grid align-center program-box">
-									<li class="has-image">
-										<span class="program-icon-circle">
-											<i class="mdi mdi-human-female vtop landing-color-secondary"></i>
-										</span>
+								<ul class="align-center program-box-list">
+									<li class="reb-df-programs-icons">
+										<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-woman-icon.png" alt="">
 									</li>
-									<li>
+									<li class="adf-program-text-box">
 										<h6 class="adf-program-text text-left">Mujer emprendedora</h6>
 									</li>
 								</ul>
@@ -26,12 +24,9 @@
 						</li>
 						<li>
 							<div class="item-wrap-list radius text-center program-call-boxes">
-
-								<ul class="inline-list-grid align-center program-box">
-									<li class="has-image">
-										<span class="program-icon-circle">
-											<i class="icon icon-bavaria vtop landing-color-secondary"></i>
-										</span>
+								<ul class="align-center program-box-list">
+									<li class="reb-df-programs-icons">
+										<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-woman-icon.png" alt="">
 									</li>
 									<li>
 										<h6 class="adf-program-text text-left">Reto Bavaria</h6>
@@ -42,11 +37,9 @@
 						<li>
 							<div class="item-wrap-list radius text-center program-call-boxes">
 
-								<ul class="inline-list-grid align-center program-box">
-									<li class="has-image">
-										<span class="program-icon-circle">
-											<i class="mdi mdi-web vtop landing-color-secondary"></i>
-										</span>
+								<ul class="align-center program-box-list">
+									<li class="reb-df-programs-icons">
+										<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-woman-icon.png" alt="">
 									</li>
 									<li>
 										<h6 class="adf-program-text text-left">País en transición</h6>
@@ -56,11 +49,9 @@
 						</li>
 						<li>
 							<div class="item-wrap-list radius text-center program-call-boxes">
-								<ul class="inline-list-grid align-center program-box">
-									<li class="has-image">
-										<span class="program-icon-circle">
-											<i class="mdi mdi-nature-people vtop landing-color-secondary"></i>
-										</span>
+								<ul class="align-center program-box-list">
+									<li class="reb-df-programs-icons">
+										<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-woman-icon.png" alt="">
 									</li>
 									<li>
 										<h6 class="adf-program-text text-left">Acción climática</h6>
@@ -71,11 +62,9 @@
 						<li>
 							<div class="item-wrap-list radius text-center program-call-boxes">
 
-								<ul class="inline-list-grid align-center program-box">
-									<li class="has-image">
-										<span class="program-icon-circle">
-											<i class="mdi mdi-clipboard-check vtop landing-color-secondary"></i>
-										</span>
+								<ul class="align-center program-box-list">
+									<li class="reb-df-programs-icons">
+										<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-woman-icon.png" alt="">
 									</li>
 									<li>
 										<h6 class="adf-program-text text-left">Abierta</h6>
