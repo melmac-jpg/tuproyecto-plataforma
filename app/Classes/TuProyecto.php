@@ -240,16 +240,16 @@ class TuProyecto
 	    }
 	    return $anios;
 	}
-	
+
 	public static function getPastYears()
-	{	
+	{
 	    $anios = [];
-	    for($i = (date('Y') - 100); $i <= date('Y'); $i++){
+	    for($i = date('Y'); $i >= (date('Y') - 100); $i--){
 	        $anios[$i] = $i;
 	    }
 	    return $anios;
 	}
-	
+
 	public static function getMonths()
 	{
 	    $months = [];
@@ -277,8 +277,8 @@ class TuProyecto
 	  * @param string $hit
 	  * @return string $route
 	  */
-	public static function getRouteSearch($hit) 
-	{ 
+	public static function getRouteSearch($hit)
+	{
 		switch ($hit['type']) {
 			case 'article': return URL::route('blog.categoria.articulo', ['article' => $hit['url'], 'category' => self::category($hit['_categories'])], true);
 			case 'forum': return URL::route('foro.categoria.tema', ['theme' => $hit['url'], 'category' => $hit['url_category']], true);
@@ -303,7 +303,7 @@ class TuProyecto
                 if(isset($institution) && $institution == RegistroSesion::getInstitution()) {
                     return end($category);
                     break;
-                }               
+                }
             }
         }
     }
