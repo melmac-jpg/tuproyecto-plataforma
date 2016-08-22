@@ -78,31 +78,6 @@
 										@endif
 									</div>
 								</div>
-
-								<hr>
-								<div class="row">
-									<div class="small-12 columns">
-										<div id="user-entrepreneurship-container" class="editable-item left">
-											<div class="content-entrepreneurship-profile edit-field clearfix" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="rol">
-												<ul class="list-circles-entrepreneurship">
-													@foreach(App\RolInstitucion::getRoles() as $rol)
-														<% if( $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 || owner ){ %>
-															<li class="rol-type-{{ $rol->id }} <%- $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'has-rol' : '' %>">
-																<span class="circle-entrepreneurship">
-																	<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
-																</span>
-																<em>{{ $rol->title }}</em>
-															</li>
-														<% } %>
-													@endforeach
-												</ul>
-												<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-											</div>
-										</div>
-
-									</div>
-								</div>
-
 							</div>
 						</div>
 					</div>
@@ -487,15 +462,6 @@
 															<label>Ciudad:</label>
 														</div>
 														<div class="small-4 columns input-field">
-															<select name="rol" id="filter-contacts-rol" class="browser-default choice-select-deselect choice-filter-contacts" data-placeholder="Selecciona un rol">
-																<option value="" disabled selected>Selecciona un rol</option>
-																@foreach(App\RolInstitucion::getRoles() as $rol)
-																	<option value="{{ $rol->id }}">{{ $rol->title }}</option>
-																@endforeach
-															</select>
-															<label>Roles:</label>
-														</div>
-														<div class="small-4 columns input-field">
 															{!! Form::text('username', null,
 																array(
 																	'id' => 'username',
@@ -778,21 +744,6 @@
 										</a>
 									</span>
 								</li>
-								<li>
-									<ul class="list-circles-entrepreneurship no-bullet">
-										@foreach(App\RolInstitucion::getRoles() as $rol)
-											<% if( $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 ){ %>
-												<li class="rol-type-{{ $rol->id }} <%- $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'has-rol' : '' %>">
-													<span class="circle-entrepreneurship tiny icon-12" title="{{ $rol->title }}">
-														<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
-													</span>
-												</li>
-											<% } %>
-										@endforeach
-									</ul>
-									<span class="text-xsm "><%- profesion_usuario %></span>
-								</li>
-
 							</ul>
 						</li>
 					</ul>
@@ -832,19 +783,6 @@
 									</a>
 								</span>
 							</li>
-							<li>
-								<ul class="list-circles-entrepreneurship no-bullet">
-									@foreach(App\RolInstitucion::getRoles() as $rol)
-										<% if( $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 ){ %>
-											<li class="rol-type-{{ $rol->id }} <%- $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'has-rol' : '' %>">
-												<span class="circle-entrepreneurship tiny icon-12" title="{{ $rol->title }}">
-													<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
-												</span>
-											</li>
-										<% } %>
-									@endforeach
-								</ul>
-							</li>
 						</ul>
 					</li>
 				</ul>
@@ -877,15 +815,6 @@
 											<option value="{{ $key }}" <%- dataFilter.city == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
 										@endforeach
 									</select>
-								</div>
-								<div class="small-12 columns input-field">
-									<select name="rol" class="change-choice" data-placeholder="Seleccione un rol" placeholder="Seleccione un rol">
-										<option value="" disabled selected>Seleccione un rol</option>
-										@foreach(App\RolInstitucion::getRoles() as $rol)
-											<option value="{{ $rol->id }}" <%- dataFilter.rol == '{{ $rol->id }}' ? 'selected': ''%>>{{ $rol->title }}</option>
-										@endforeach
-									</select>
-									<label>Rol del usuario:</label>
 								</div>
 								<div class="small-12 columns input-field">
 									<input type="text" name="user" id="user" value="<%- dataFilter.user %>" placeholder="Escribe un nombre" class="keyup-search" pattern="^(.){2,}[^\s]*">
@@ -942,20 +871,6 @@
 									</a>
 								</span>
 							</li>
-							<li>
-								<ul class="list-circles-entrepreneurship no-bullet">
-									@foreach(App\RolInstitucion::getRoles() as $rol)
-										<% if( $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 ){ %>
-											<li class="rol-type-{{ $rol->id }} <%- $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'has-rol' : '' %>">
-												<span class="circle-entrepreneurship tiny icon-12" title="{{ $rol->title }}">
-													<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
-												</span>
-											</li>
-										<% } %>
-									@endforeach
-								</ul>
-								<span class="text-xsm "><%- profesion_usuario %></span>
-							<li>
 						</ul>
 					</li>
 				</ul>
@@ -1050,20 +965,6 @@
 									<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': emisor ? nickname_usuario_receptor : nickname_usuario_emisor }) ) %>" class="dark-text"><%- window.Misc.strToNickname(emisor ? nickname_usuario_receptor : nickname_usuario_emisor) %>
 									</a>
 								</span>
-							</li>
-							<li>
-								<ul class="list-circles-entrepreneurship no-bullet">
-									@foreach(App\RolInstitucion::getRoles() as $rol)
-										<% if( $.inArray({{ $rol->id }}, JSON.parse(emisor ? rol_receptor : rol_emisor)) != -1 ){ %>
-											<li class="rol-type-{{ $rol->id }} <%- $.inArray({{ $rol->id }}, JSON.parse(emisor ? rol_receptor : rol_emisor)) != -1 ? 'has-rol' : '' %>">
-												<span class="circle-entrepreneurship tiny icon-12" title="{{ $rol->title }}">
-													<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
-												</span>
-											</li>
-										<% } %>
-									@endforeach
-								</ul>
-								<span class="text-xsm "><%- emisor ? profesion_usuario_receptor : profesion_usuario_emisor %></span>
 							</li>
 						</ul>
 					</li>

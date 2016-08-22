@@ -361,7 +361,7 @@ class UsuarioController extends Controller {
 				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 					App::abort(403);
 		 		}
-		 		$user = Usuario::select('usuario.*', 'codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona')
+		 		$user = Usuario::select('usuario.*', 'codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona','forma_ayuda_mentoria')
 		 			->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario')
 		 			->where('usuario.codigo_usuario', '=', $codigo_usuario)
 		 			->first();
