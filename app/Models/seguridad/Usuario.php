@@ -124,7 +124,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
    	{
    		$dataUsers = [];
 		$query = Usuario::query();
-		$query->select('usuario.*', 'codigo_persona','primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'rol_usuario_institucion',
+		$query->select('usuario.*', 'codigo_persona','primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'rol_usuario_institucion','forma_ayuda_mentoria',
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship'))
 		);
 		// City / Country
@@ -437,6 +437,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$object->biografia_usuario = $user->biografia_usuario;
 		$object->experiencia_usuario = $user->experiencia_usuario;
 		$object->fecha_nacimiento_usuario = $user->fecha_nacimiento_usuario;
+		$object->forma_ayuda_mentoria = $user->forma_ayuda_mentoria;
 		$object->pagina_web_usuario = $user->pagina_web_usuario;
 		$object->profesion_usuario = $user->profesion_usuario;
 		$object->codigo_ciudad = $user->codigo_ciudad;
@@ -609,6 +610,11 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
    	public function especialidades()
     {
         return $this->hasMany('App\EspecialidadUsuario','codigo_usuario','codigo_usuario');
+    }
+
+    public function specialties()
+    {
+       return $this->belongsToMany('App\Especialidad', 'core.especialidad_usuario', 'codigo_usuario', 'codigo_especialidad');
     }
 
     public function razones()
