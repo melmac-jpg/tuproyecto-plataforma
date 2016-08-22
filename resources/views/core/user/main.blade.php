@@ -10,7 +10,7 @@
 				<div class="profile-basic-info">
 					<div class="row">
 						<div class="tablet-2 columns">
-							<div id="profile-picture-avatar">
+							<div id="profile-picture-avatar" class="wrapper-image-edit image-area-drop">
 								<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="image-user-profile">
 								<% if(owner){ %>
 									<button id="change-photo-user" class="edit-photo change-photo small">

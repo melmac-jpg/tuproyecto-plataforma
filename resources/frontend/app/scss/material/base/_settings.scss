@@ -1302,7 +1302,7 @@ $sub-nav-item-divider-margin: rem-calc(0);
 // $include-html-table-classes: $include-html-classes;
 
 // These control the background color for the table and even rows
-$table-bg: $white;
+$table-bg: transparent;
 $table-even-row-bg: color('light-blue', 'lighten-5');
 
 // These control the table cell border style

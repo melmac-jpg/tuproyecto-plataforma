@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: false
+					drop_console: true
 				},
-				beautify: true,
-				mangle: false
+				beautify: false,
+				mangle: true
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -130,6 +130,10 @@ module.exports = function(grunt) {
 						 	'./app/libs/globalize/dist/globalize/plural.js',
 						 	'./app/libs/globalize/dist/globalize/currency.js',
 						 	'./app/libs/jQuery.dotdotdot/src/jquery.dotdotdot.js',
+						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.js',
+						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.extensions.js',
+						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.numeric.extensions.js',
+						 	'./app/libs/jquery.inputmask/dist/inputmask/jquery.inputmask.js',
 						 	'./app/scripts/helpers/events-priority.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						],

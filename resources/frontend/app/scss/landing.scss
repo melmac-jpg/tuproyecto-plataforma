@@ -204,6 +204,12 @@
   @import "landing/layout/sections/reb/reb-entrepreneurship";
   @import "landing/layout/sections/reb/reb-benefits";
   @import "landing/layout/sections/reb/reb-tenth-cycle-stages";
+  @import "landing/layout/sections/reb/reb-program-call";
+
+  //destapafuturo
+  @import "landing/layout/sections/destapafuturo/destapafuturo-program-call";
+  @import "landing/layout/sections/destapafuturo/destapafuturo-tenth-cycle-stages";
+  @import "landing/layout/sections/destapafuturo/destapafuturo-stats-section";
 
   // hilandoempresa
   @import "landing/layout/sections/hilandoempresa/hilandoempresa-institution-description";
@@ -268,6 +274,9 @@
 
 	// reb
 	@import "landing/themes/reb/reb-main";
+
+	//destapafuturo
+	@import "landing/themes/destapafuturo/destapafuturo-main";
 
 	// hilandoempresa
 	@import "landing/themes/hilandoempresa/hilandoempresa-main";

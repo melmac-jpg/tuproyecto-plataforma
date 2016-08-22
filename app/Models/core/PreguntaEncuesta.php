@@ -14,7 +14,7 @@ class PreguntaEncuesta extends Model
     protected $table = 'core.pregunta_encuesta';
 
    	protected $primaryKey = 'codigo_pregunta_encuesta';
-    
+
     public $timestamps = false;
 
 	public static function getType($type) {
@@ -23,10 +23,11 @@ class PreguntaEncuesta extends Model
 		    case 'single': return 2;
             case 'multiple': return 3;
 		    case 'upload': return 4;
+		    case 'matriz': return 5;
 			default: return 'Not type identified';
 		endswitch;
     }
-    
+
    	/**
 	 * Defining Relations
 	*/

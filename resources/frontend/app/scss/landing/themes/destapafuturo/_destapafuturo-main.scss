@@ -1,0 +1,25 @@
+#{$wrapper-land}.wrapper-destapafuturo {
+
+	/**
+	* =========================
+	* General styles
+	* =========================
+	*/
+
+	// Paddings
+
+
+
+	/**
+	* =========================
+	* Sections styles
+	* =========================
+	*/
+
+	#{$main-land} {
+		@extend %destapafuturo-program-call !optional;
+		@extend %destapafuturo-tenth-cycle-stages !optional;
+		// @extend %destapafuturo-entrepreneurship !optional;
+		@extend %destapafuturo-stats-section !optional;
+	}
+}
