@@ -29,14 +29,15 @@
 					display: inline-block;
 					margin-left: 0;
 
-					.destapafuturo-programs-icons {
-						display: inline-block;
-						width: 115px;
-						height: 115px;
+					.destapafuturo-programs-icons-box {
+
+						.destapafuturo-programs-icons {
+							min-width: 82px;
+							min-height: 82px;
+						}
 					}
 
 					.destapafuturo-program-text-box {
-						display: inline-block;
 
 						.destapafuturo-program-text {
 							font-size: rem-calc(18);
@@ -47,6 +48,12 @@
 						}
 					}
 				}
+			}
+		}
+		@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+			.destapafuturo-program-call-list {
+				background-image: none;
+				padding: 0;
 			}
 		}
 	}
