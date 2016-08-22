@@ -164,6 +164,7 @@
 	@import "material/module/forms";
 	@import "material/module/players";
 	@import "material/module/dropdowns";
+	@import "material/module/subnavs";
 	@import "material/base/global";
 	@import "landing/module/alerts";
 	@import "landing/module/buttons";
@@ -207,6 +208,7 @@
   @import "landing/layout/sections/reb/reb-program-call";
 
   //destapafuturo
+  @import "landing/layout/sections/destapafuturo/destapafuturo-banner";
   @import "landing/layout/sections/destapafuturo/destapafuturo-program-call";
   @import "landing/layout/sections/destapafuturo/destapafuturo-tenth-cycle-stages";
   @import "landing/layout/sections/destapafuturo/destapafuturo-stats-section";
@@ -264,6 +266,7 @@
 // states
 // -----------------------------
 	@import "material/state/animated";
+	@import "landing/state/states";
 	@import "landing/state/medias";
 	@import "material/state/visibility";
 

@@ -1,4 +1,27 @@
-<section id="destapafuturo-program-call" class="block-vpadding-both">
+<section id="destapafuturo-navmenu" data-magellan-expedition="fixed" class="magellan-container sticky-sub-nav">
+
+	<ul class="subnav-actions inline-list-grid align-center">
+		<li class="opts-nav-subnav">
+			<dl class="anchors-sub-nav destapafuturo-subnav">
+				<dd data-magellan-arrival="destapafuturo-program-call">
+					<a href="#destapafuturo-program-call">CATEGORÍAS</a>
+				</dd>
+				<dd data-magellan-arrival="destapafuturo-tenth-cycle-stages">
+					<a href="#destapafuturo-tenth-cycle-stages">FASES</a>
+				</dd>
+				<dd data-magellan-arrival="destapafuturo-stats-section">
+					<a href="#destapafuturo-stats-section">CASOS DE ÉXITO</a>
+				</dd>
+			</dl>
+		</li>
+		<li class="opts-action-subnav has-image no-warp hidedark">
+			<a href="#" class="button xmedium button-inst-secondary btn-clean-margin radius thin-text">Inscríbete</a>
+		</li>
+	</ul>
+
+</section>
+
+<section id="destapafuturo-program-call" class="block-vpadding-both" data-magellan-destination="destapafuturo-program-call">
 	<div class="row valign-middle">
 		<div class="mobile-12 tablet-12 medium-4 columns">
 			<div class="destapafuturo-df-logo">
@@ -80,12 +103,12 @@
 </section>
 
 
-<section id="destapafuturo-tenth-cycle-stages">
+<section id="destapafuturo-tenth-cycle-stages" data-magellan-destination="destapafuturo-tenth-cycle-stages">
 	<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-fases-ciclo10-bg.png" alt="">
 </section>
 
 
-<section id="destapafuturo-stats-section" class="block-vpadding-both">
+<section id="destapafuturo-stats-section" class="block-vpadding-both" data-magellan-destination="destapafuturo-stats-section">
 	<div class="row">
 		<div class="mobile-12 tablet-12 medium-12 columns">
 			<div class="destapafuturo-stats">

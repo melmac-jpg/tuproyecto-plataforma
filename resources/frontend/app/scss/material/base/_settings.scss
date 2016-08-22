@@ -488,7 +488,7 @@ $purple-blue-button-bg-hover: scale-color($purple-blue, $lightness: $button-func
 $purple-blue-button-border-color: $purple-blue-button-bg-hover;
 
 // We use this to set the default radius used throughout the core.
-// $button-radius: $global-radius;
+$button-radius: $global-radius;
 // $button-round: $global-rounded;
 
 // We use this to set default opacity and cursor for disabled buttons.

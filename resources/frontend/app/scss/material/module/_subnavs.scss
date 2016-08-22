@@ -25,9 +25,9 @@
 				left: 0px;
 			}
 
-		    &:before {
-		      display: inline-block;
-		    }
+	    &:before {
+	      display: inline-block;
+	    }
 
 			> a {
 				font: {
@@ -65,6 +65,7 @@
 			&.active {
 				> a {
 					color: $sky-blue;
+
 					&:hover, &:focus {
 						color: $active-color;
 					}
@@ -84,7 +85,7 @@
 						background-color: $active-bg;
 					}
 				}
-		    }
+		  }
 		}
 	}
 }
@@ -98,4 +99,41 @@
 .views-sub-nav {
 	@include btn-sub-nav-default;
 	margin: rem-calc(8 0 8);
+}
+
+.magellan-container {
+	padding: {
+		top: 0;
+		bottom: 0;
+	}
+}
+.anchors-sub-nav {
+	@include btn-sub-nav-default(
+		$btn-font-size: rem-calc(16),
+		$active-color: $secondary-color
+	);
+	padding: 0;
+	margin: 0;
+	background-color: $white;
+	z-index: 99;
+
+	> dd, > li {
+		position: relative;
+		text-transform: uppercase;
+
+		> a, &.active > a {
+			display: inline-block;
+			padding: rem-calc(35 20);
+		}
+
+		&.active {
+			&:after {
+				@include css-triangle(12px, $gray-cloud, bottom);
+				position: absolute;
+				bottom: 0px;
+				left: 50%;
+				margin-left: -12.5px;
+			}
+		}
+	}
 }
