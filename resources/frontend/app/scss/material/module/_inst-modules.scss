@@ -545,7 +545,7 @@ textarea.materialize-textarea {
 
 // 09. Sub navegation
 // ------------------
-.views-sub-nav {
+.views-sub-nav, .anchors-sub-nav {
 
 	> li, > dd {
 		button, .button {
@@ -555,6 +555,18 @@ textarea.materialize-textarea {
 		&.active {
 			> a {
 				color: #{$secondary-color};
+			}
+		}
+	}
+}
+.anchors-sub-nav {
+	> li, > dd {
+
+		&.active {
+			> a {
+				&:hover, &:focus {
+					color: #{$secondary-color};
+				}
 			}
 		}
 	}

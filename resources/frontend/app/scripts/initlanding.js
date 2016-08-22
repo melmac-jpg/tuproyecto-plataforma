@@ -56,11 +56,19 @@ var app = app || {};
 		*/
 		initAnchor: function () {
 			var config = {
-			  'anchor-topage' : {
+				'anchor-topage' : {
 					'parentDelegate': 'body',//'#wrapper-land',
 					'anchorLink': '.anchor-topage',
 					'duration': 1000,
 					'gutter': -84
+				},
+
+				'anchor-tosection' : {
+					'parentDelegate': '.anchors-sub-nav',
+					'anchorLink': '.anchor-tosection',
+					'activation': true,
+					'duration': 1000,
+					'gutter': 0
 				}
 			};
 
@@ -432,7 +440,12 @@ var app = app || {};
 				'.sticky-top-menu': {
 					wrapperClassName: 'sticky-wrapper-topmenu',
 					getWidthFrom: $('#header-land'),
-					topSpacing: 0,
+					topSpacing: 0
+				},
+
+				'.sticky-sub-nav': {
+					wrapperClassName: 'sticky-wrapper-subnav',
+					getWidthFrom: $('.destapafuturo-subnav')
 				}
 			}
 
@@ -454,7 +467,7 @@ var app = app || {};
 
 					settings = $.extend({}, config[selector], defaults);
 
-					if( !$el.parent('[class*="sticky-wrapper"]').length ){
+					if( !$el.parent().hasClass('is-sticky') ){
 						$el.sticky( settings );
 
 						// handler events
@@ -466,6 +479,17 @@ var app = app || {};
 									$el.removeClass('sticky-menu-limit');
 								}
 							});
+						}
+
+						if( $el.hasClass('sticky-sub-nav') ) {
+							$el.off('sticky-start');
+							$el.off('sticky-end');
+							$el.on('sticky-start', function() {
+								$el.find('.opts-action-subnav').removeClass('hidedark');
+							});
+	  						$el.on('sticky-end', function() {
+	  							$el.find('.opts-action-subnav').addClass('hidedark');
+	  						});
 						}
 					}
 				});
@@ -919,6 +943,10 @@ var app = app || {};
 
 				$dropdown.css('top', '0px');
 			}
+		},
+
+		"magellan-expedition": {
+			destination_threshold: 0
 		}
 	});
 
