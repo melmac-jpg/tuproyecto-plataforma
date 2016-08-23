@@ -44,7 +44,7 @@
 					<label for="descripcion_asesoria">
 						Descripción
 					</label>
-					<small class="mentoring-terms">Describe clara y concretamente en qué tema necesitas ayuda. Explica por qué consideras que es un tema importante para tu emprendimiento.  Cuéntanos lo que has hecho o investigado para resolverlo y cuáles son tus expectativas de un resultado exitoso para este proceso.</small>
+					<small class="mentoring-terms">Describe clara y concretamente en qué tema necesitas ayuda. Explica por qué consideras que es un tema importante para tu emprendimiento. Cuéntanos lo que has hecho o investigado para resolverlo y cuáles son tus expectativas de un resultado exitoso para este proceso.</small>
 					{!! Form::textarea('descripcion_asesoria', null,
 						array(
 							'class' => '',
