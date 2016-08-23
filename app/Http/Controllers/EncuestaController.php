@@ -409,7 +409,7 @@ class EncuestaController extends Controller
 					return response()->json($response);
 				}catch(\Exception $e){
 					DB::rollback();
-					Log::error($e->getMessage());
+					Log::error(sprintf('%s:%s', 'EncuestaController update', $e->getMessage()));
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 			}

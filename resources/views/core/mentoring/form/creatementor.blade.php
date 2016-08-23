@@ -48,7 +48,7 @@
 						<div class="row">
 							<div class="small-6 columns input-field">
 								<div id="mentor-specialities-container">
-									<h4 class="clean-header sky-blue-text">Especialidades (áreas de experiencia)</h4>
+									<h4 class="thin-header sky-blue-text">Especialidades (áreas de experiencia)</h4>
 									<select name="codigo_especialidad" id="codigo_especialidad" class="choice-filter-specialities" placeholder="Seleccione una especialidad" data-placeholder="Seleccione una especialidad">
 										<option value="" selected undefined>Seleccione una especialidad</option>
 										@foreach( App\Especialidad::getSpecialties() as $key => $value)
@@ -64,6 +64,13 @@
 							</div>
 							<div class="small-6 columns input-field">
 								<div id="mentor-economic-sector-container">
+									<h4 class="thin-header sky-blue-text">Especialidades (áreas de experiencia)</h4>
+									<select name="codigo_especialidad" id="codigo_especialidad" class="browser-default choice-select choice-filter-specialities" placeholder="Seleccione una especialidad" data-placeholder="Seleccione una especialidad">
+										<option value="" selected disabled>Seleccione una especialidad</option>
+										@foreach( App\Especialidad::getSpecialties() as $key => $value)
+											<option value="{{ $key }}">{{ $value }}</option>
+										@endforeach
+									</select>
 									<div class="select-economic-sector-mentor">
 										{{-- Render template edit form--}}
 									</div>

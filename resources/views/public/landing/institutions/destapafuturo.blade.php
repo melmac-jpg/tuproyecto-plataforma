@@ -34,66 +34,75 @@
 					<h4 class="program-call-list-title landing-color-secondary">Nuestras categorías</h4>
 					<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-2">
 						<li>
-							<div class="item-wrap-list radius program-call-boxes text-left">
-								<ul class="align-center program-box-list">
-									<li class="text-left destapafuturo-programs-icons">
-										<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-woman-icon.png" alt="">
-									</li>
-									<li class="text-left destapafuturo-program-text-box">
-										<h6 class="destapafuturo-program-text text-left">Mujer emprendedora</h6>
-									</li>
-								</ul>
-							</div>
+							<a href="#">
+								<div class="item-wrap-list radius program-call-boxes text-left">
+									<ul class="inline-list-grid align-center program-box-list">
+										<li class="has-image text-left destapafuturo-programs-icons-box">
+											<img class="destapafuturo-programs-icons" src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-woman-icon.png" alt="">
+										</li>
+										<li class="text-left destapafuturo-program-text-box">
+											<h6 class="destapafuturo-program-text text-left is-hovered">Mujer emprendedora</h6>
+										</li>
+									</ul>
+								</div>
+							</a>
 						</li>
 						<li>
-							<div class="item-wrap-list radius program-call-boxes text-left">
-								<ul class="align-center program-box-list">
-									<li class="text-left destapafuturo-programs-icons">
-										<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-bavaria-icon.png" alt="">
-									</li>
-									<li class="text-left destapafuturo-program-text-box">
-										<h6 class="destapafuturo-program-text text-left">Reto Bavaria</h6>
-									</li>
-								</ul>
-							</div>
+							<a href="#">
+								<div class="item-wrap-list radius program-call-boxes text-left">
+									<ul class="inline-list-grid align-center program-box-list">
+										<li class="has-image text-left destapafuturo-programs-icons-box">
+											<img class="destapafuturo-programs-icons" src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-bavaria-icon.png" alt="">
+										</li>
+										<li class="text-left destapafuturo-program-text-box">
+											<h6 class="destapafuturo-program-text text-left is-hovered">Reto Bavaria</h6>
+										</li>
+									</ul>
+								</div>
+							</a>
 						</li>
 						<li>
-							<div class="item-wrap-list radius program-call-boxes text-left">
+							<a href="#">
+								<div class="item-wrap-list radius program-call-boxes text-left">
 
-								<ul class="align-center program-box-list">
-									<li class="text-left destapafuturo-programs-icons">
-										<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-colombia-map-icon.png" alt="">
-									</li>
-									<li class="text-left destapafuturo-program-text-box">
-										<h6 class="destapafuturo-program-text text-left">País en transición</h6>
-									</li>
-								</ul>
-							</div>
+									<ul class="inline-list-grid align-center program-box-list">
+										<li class="has-image text-left destapafuturo-programs-icons-box">
+											<img class="destapafuturo-programs-icons" src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-colombia-map-icon.png" alt="">
+										</li>
+										<li class="text-left destapafuturo-program-text-box">
+											<h6 class="destapafuturo-program-text text-left is-hovered">País en transición</h6>
+										</li>
+									</ul>
+								</div>
+							</a>
 						</li>
 						<li>
-							<div class="item-wrap-list radius program-call-boxes text-left">
-								<ul class="align-center program-box-list">
-									<li class="text-left destapafuturo-programs-icons">
-										<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-leaves-icon.png" alt="">
-									</li>
-									<li class="text-left destapafuturo-program-text-box">
-										<h6 class="destapafuturo-program-text text-left">Acción climática</h6>
-									</li>
-								</ul>
-							</div>
+							<a href="#">
+								<div class="item-wrap-list radius program-call-boxes text-left">
+									<ul class="inline-list-grid align-center program-box-list">
+										<li class="has-image text-left destapafuturo-programs-icons-box">
+											<img class="destapafuturo-programs-icons" src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-leaves-icon.png" alt="">
+										</li>
+										<li class="text-left destapafuturo-program-text-box">
+											<h6 class="destapafuturo-program-text text-left is-hovered">Acción climática</h6>
+										</li>
+									</ul>
+								</div>
+							</a>
 						</li>
 						<li>
-							<div class="item-wrap-list radius program-call-boxes text-left">
-
-								<ul class="align-center program-box-list">
-									<li class="text-left destapafuturo-programs-icons">
-										<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-light-icon.png" alt="">
-									</li>
-									<li class="text-left destapafuturo-program-text-box">
-										<h6 class="destapafuturo-program-text text-left">Abierta</h6>
-									</li>
-								</ul>
-							</div>
+							<a href="#">
+								<div class="item-wrap-list radius program-call-boxes text-left">
+									<ul class="inline-list-grid align-center program-box-list">
+										<li class="has-image text-left destapafuturo-programs-icons-box">
+											<img class="destapafuturo-programs-icons" src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-light-icon.png" alt="">
+										</li>
+										<li class="text-left destapafuturo-program-text-box">
+											<h6 class="destapafuturo-program-text text-left is-hovered">Abierta</h6>
+										</li>
+									</ul>
+								</div>
+							</a>
 						</li>
 					</ul>
 				</div>
@@ -103,10 +112,127 @@
 </section>
 
 
-<section id="destapafuturo-tenth-cycle-stages" data-magellan-destination="destapafuturo-tenth-cycle-stages">
-	<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-fases-ciclo10-bg.png" alt="">
+
+
+{{-- stages section --}}
+<section id="destapafuturo-tenth-cycle-stages" class="section-land block-vpadding-both" data-magellan-destination="destapafuturo-tenth-cycle-stages">
+	<div class="row">
+		<div class="small-12 columns">
+			<div class="text-center">
+				<h2 class="title-section-land landing-color-secondary">Conoce las Fases de este décimo ciclo</b></h2>
+			</div>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="small-12 columns">
+			<ul class="list-program-stages inline-list-grid tabs" data-tab >
+				<li class="tab-title tab-item-stage active" style="width: {{ 100 / 2 }}%">
+					<a href="#panel2-1" aria-controls="panel2-1">
+						<div class="item-stage-box">
+							<label class="stage-number label single text-lg">Fase 1</label>
+							<span class="stage-title thin-text dark-text text-md">Convocatoria</span>
+							<span class="icon-circle xsmall icon-48 gray-light">
+								<i class="mdi landing-color-secondary mdi-bullhorn"></i>
+							</span>
+						</div>
+					</a>
+				</li>
+
+				<li class="tab-title tab-item-stage" style="width: {{ 100 / 2 }}%">
+					<a href="#panel2-2" aria-controls="panel2-2">
+						<div class="item-stage-box">
+							<label class="stage-number label single text-lg">Fase 2</label>
+							<span class="stage-title thin-text dark-text text-md">Evaluación</span>
+							<span class="icon-circle xsmall icon-48 gray-light">
+								<i class="mdi landing-color-secondary mdi-file-chart"></i>
+							</span>
+						</div>
+					</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+
+	<ul>
+
+	</ul>
+
+	<div class="row">
+		<div class="small-12 columns">
+			<div class="tabs-content">
+				<section class="content active" id="panel2-1">
+					<div class="panel-content radius text-center stage-description-box">
+						<h2 class="title-small landing-color-secondary"><b>Convocatoria </b></h2><span class="current-stage">(fase actual)</span>
+						<p class="text-paragraph-medium stage-description-text">Difusión en medios del programa y apertura de las inscripciones.</p>
+					</div>
+				</section>
+
+				<section class="content" id="panel2-2">
+					<div class="panel-content radius text-center stage-description-box">
+						<h2 class="title-small landing-color-secondary"><b>Evaluación</b></h2>
+						<p class="text-paragraph-medium stage-description-text">Evaluación y selección online de los mejores emprendimientos por jurados con experiencia en evaluación de proyectos y en el ecosistema de emprendimiento para que pasen a la fase de capacitaciones</p>
+					</div>
+				</section>
+			</div>
+		</div>
+	</div>
+
 </section>
 
+{{-- feature entrepreneurship section --}}
+<section id="feature-entrepreneurship" class="section-land block-vpadding-both">
+	<div class="row">
+		<div class="small-12 columns">
+			<div class="text-center">
+				<h2 class="title-section-land landing-color-secondary">Estas son las historias de algunos ganadores de <b>Destapa Futuro</b></h2>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="small-12 columns">
+			<div class="content-data-list">
+				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
+					<li>
+						<div class="item-wrap-list radius text-left feature-entrepreneurship-boxes">
+							<div class="flex-video widescreen vimeo">
+								<iframe width="380" height="220" src="https://www.youtube.com/embed/nM7gps3En6o?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+							</div>
+							<h3 class="feature-entrepreneurship-title landing-color-secondary title-small paragraph-hpadding-both">Hilando Empresa 2014</h3>
+						</div>
+					</li>
+
+					<li>
+						<div class="item-wrap-list radius text-left feature-entrepreneurship-boxes">
+							<div class="flex-video widescreen vimeo">
+								<iframe width="380" height="220" src="https://www.youtube.com/embed/G9XzYqXfqbA?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+							</div>
+							<h3 class="feature-entrepreneurship-title landing-color-secondary title-small paragraph-hpadding-both">Hilando Empresa 2015</h3>
+						</div>
+					</li>
+
+					<li>
+						<div class="item-wrap-list radius text-left feature-entrepreneurship-boxes">
+							<div class="flex-video widescreen vimeo">
+								<iframe width="380" height="220" src="https://www.youtube.com/embed/129N9JrfDno?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+							</div>
+							<h3 class="feature-entrepreneurship-title landing-color-secondary title-small paragraph-hpadding-both">Ganador Hilando Empresa 2015</h3>
+						</div>
+					</li>
+
+					<li>
+						<div class="item-wrap-list radius text-left feature-entrepreneurship-boxes">
+							<div class="flex-video widescreen vimeo">
+								<iframe width="380" height="220" src="https://www.youtube.com/embed/sexC-4mFgmI?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+							</div>
+							<h3 class="feature-entrepreneurship-title landing-color-secondary title-small paragraph-hpadding-both">Mentores Lafayette</h3>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
 
 <section id="destapafuturo-stats-section" class="block-vpadding-both" data-magellan-destination="destapafuturo-stats-section">
 	<div class="row">
@@ -165,8 +291,6 @@
 
 						</div>
 					</div>
-
-
 
 				</div>
 
