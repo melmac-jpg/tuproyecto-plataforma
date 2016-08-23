@@ -7,7 +7,6 @@ use Illuminate\Support\ServiceProvider;
 use Laravel\Socialite\One\TwitterProvider;
 use League\OAuth1\Client\Server\Twitter as TwitterServer;
 
-use App\Handlers\Events\SessionDatabaseHandler;
 use App\RegistroSesion;
 
 use Session;
@@ -35,12 +34,6 @@ class AppServiceProvider extends ServiceProvider
                 );
             }
         );
-
-        // Session
-        Session::extend('database', function($app)
-        {
-            return new SessionDatabaseHandler($app['db']->connection($app['config']['session.connection']), $app['config']['session.table'], $app);
-        });
     }
 
     /**
