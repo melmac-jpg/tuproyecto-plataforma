@@ -1,4 +1,27 @@
-<section id="destapafuturo-program-call" class="block-vpadding-both">
+<section id="destapafuturo-navmenu" data-magellan-expedition="fixed" class="magellan-container sticky-sub-nav">
+
+	<ul class="subnav-actions inline-list-grid align-center">
+		<li class="opts-nav-subnav">
+			<dl class="anchors-sub-nav destapafuturo-subnav">
+				<dd data-magellan-arrival="destapafuturo-program-call">
+					<a href="#destapafuturo-program-call">CATEGORÍAS</a>
+				</dd>
+				<dd data-magellan-arrival="destapafuturo-tenth-cycle-stages">
+					<a href="#destapafuturo-tenth-cycle-stages">FASES</a>
+				</dd>
+				<dd data-magellan-arrival="destapafuturo-stats-section">
+					<a href="#destapafuturo-stats-section">CASOS DE ÉXITO</a>
+				</dd>
+			</dl>
+		</li>
+		<li class="opts-action-subnav has-image no-warp hidedark">
+			<a href="#" class="button xmedium button-inst-secondary btn-clean-margin radius thin-text">Inscríbete</a>
+		</li>
+	</ul>
+
+</section>
+
+<section id="destapafuturo-program-call" class="block-vpadding-both" data-magellan-destination="destapafuturo-program-call">
 	<div class="row valign-middle">
 		<div class="mobile-12 tablet-12 medium-4 columns">
 			<div class="destapafuturo-df-logo">
@@ -9,7 +32,7 @@
 			<div class="destapafuturo-program-call-list">
 				<div class="content-data-list">
 					<h4 class="program-call-list-title landing-color-secondary">Nuestras categorías</h4>
-					<ul class="browse-list-mask mobile-block-grid-2 tablet-block-grid-2 medium-block-grid-2">
+					<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-2">
 						<li>
 							<a href="#">
 								<div class="item-wrap-list radius program-call-boxes text-left">
@@ -88,6 +111,68 @@
 	</div>
 </section>
 
+
+
+
+{{-- stages section --}}
+<section id="destapafuturo-tenth-cycle-stages" class="section-land block-vpadding-both" data-magellan-destination="destapafuturo-tenth-cycle-stages">
+	<div class="row">
+		<div class="small-12 columns">
+			<div class="text-center">
+				<h2 class="title-section-land landing-color-secondary">Conoce las Fases de este décimo ciclo</b></h2>
+			</div>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="small-12 columns">
+			<ul class="inline-list-grid tabs" data-tab >
+				<li class="tab-title active">
+					<a href="#panel2-1" aria-controls="panel2-1">
+						<div class="text-center stage-box">
+							<h4 class="stage-number">Fase 1</h4>
+							<h6 class="stage-title">Convocatoria</h6>
+							<span class="icon-circle xsmall icon-48 gray-light"><i class="mdi landing-color-secondary mdi-bullhorn"></i></span>
+						</div>
+					</a>
+				</li>
+
+				<li class="tab-title">
+					<a href="#panel2-2" aria-controls="panel2-2">
+						<div class="text-center stage-box">
+							<h4 class="stage-number">Fase 2</h4>
+							<h6 class="stage-title">Evaluación</h6>
+							<span class="icon-circle xsmall icon-48 gray-light"><i class="mdi landing-color-secondary mdi-file-chart"></i></span>
+						</div>
+					</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+
+
+	<div class="row">
+		<div class="small-12 columns">
+			<div class="tabs-content">
+				<section class="content active" id="panel2-1">
+					<div class="panel-content radius text-center stage-description-box">
+						<h2 class="title-small landing-color-secondary"><b>Convocatoria </b></h2><span class="current-stage">(fase actual)</span>
+						<p class="text-paragraph-medium stage-description-text">Difusión en medios del programa y apertura de las inscripciones.</p>
+					</div>
+				</section>
+
+				<section class="content" id="panel2-2">
+					<div class="panel-content radius text-center stage-description-box">
+						<h2 class="title-small landing-color-secondary"><b>Evaluación</b></h2>
+						<p class="text-paragraph-medium stage-description-text">Evaluación y selección online de los mejores emprendimientos por jurados con experiencia en evaluación de proyectos y en el ecosistema de emprendimiento para que pasen a la fase de capacitaciones</p>
+					</div>
+				</section>
+			</div>
+		</div>
+	</div>
+
+</section>
+
 {{-- feature entrepreneurship section --}}
 <section id="feature-entrepreneurship" class="section-land block-vpadding-both">
 	<div class="row">
@@ -99,11 +184,8 @@
 	</div>
 	<div class="row">
 		<div class="small-12 columns">
-
 			<div class="content-data-list">
-
 				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
-
 					<li>
 						<div class="item-wrap-list radius text-left feature-entrepreneurship-boxes">
 							<div class="flex-video widescreen vimeo">
@@ -145,7 +227,7 @@
 	</div>
 </section>
 
-<section id="destapafuturo-stats-section" class="block-vpadding-both">
+<section id="destapafuturo-stats-section" class="block-vpadding-both" data-magellan-destination="destapafuturo-stats-section">
 	<div class="row">
 		<div class="mobile-12 tablet-12 medium-12 columns">
 			<div class="destapafuturo-stats">

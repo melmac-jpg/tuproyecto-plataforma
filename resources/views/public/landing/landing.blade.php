@@ -284,7 +284,6 @@
 			@endif
 
 			@include('public.landing.institutions.destapafuturo')
-
 		</div>
 
 		{{-- Footer --}}

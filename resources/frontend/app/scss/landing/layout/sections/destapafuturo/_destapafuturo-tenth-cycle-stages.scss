@@ -1,5 +1,30 @@
 %destapafuturo-tenth-cycle-stages {
 	#destapafuturo-tenth-cycle-stages {
+		background-color: $gray-rain;
 
+		.tab-title
+			> a {
+				padding: 0;
+			}
+
+		.stage-box {
+			.stage-number{
+				color: $aluminum;
+				font-size: rem-calc(17);
+			}
+		}
+
+		.stage-title {
+			color: $monsoon;
+			font-size: rem-calc(13);
+			font-weight: 100;
+		}
+
+		.current-stage {
+			color: $iron;
+			display: block;
+			margin-bottom: rem-calc(20);
+			font-weight: 100;
+		}
 	}
 }

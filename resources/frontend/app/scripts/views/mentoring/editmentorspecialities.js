@@ -67,7 +67,6 @@ app || (app = {});
 
             if( this.collection.length )
                 this.$noResults.css('display', 'none');
-
             var attributes = this.model.toJSON();
             this.$fieldEditing.html( this.template(attributes) );
 

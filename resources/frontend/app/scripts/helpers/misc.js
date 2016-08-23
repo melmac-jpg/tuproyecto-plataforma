@@ -899,6 +899,31 @@
 
 						urlVideo = urlVideo.replace( patt, typeEmbed[type] );
 					},
+					'youtu.be' : function (type) {
+						patt = /^http[s]?:\/\/youtu\.be\/([\w]+)/gi;
+
+						switch( type.toLowerCase() ) {
+							case 'videoid':
+								patt = /^(http[s]?:\/\/youtu\.be\/)/gi;
+							break;
+
+							case 'embed':
+								patt || (patt = patt);
+							break;
+
+							default: patt = ''; break;
+						}
+
+						var typeEmbed = {
+							'embed': 'https://www.youtube.com/embed/$1',
+							'swfobject': 'https://www.youtube.com/v/$1',
+							'videoid': '',
+							'default': 'https://www.youtube.com/embed/$1',
+							'watch': 'https://www.youtube.com/watch?v=$1'
+						};
+
+						urlVideo = urlVideo.replace( patt, typeEmbed[type] );
+					},
 					'vimeo' : function(type) {},
 					'default': function (type) { /*urlVideo = false;*/ }
 				};
@@ -1044,7 +1069,8 @@
 					'duration': 500,
 					'easing': 'swing',
 					'complete': null,
-					'gutter': 0
+					'gutter': 0,
+					'activation': false
 				}, settings = {};
 
 				settings = $.extend({}, defaults, options);
@@ -1072,6 +1098,11 @@
 							easing: settings.easing,
 							complete: settings.complete
 						});
+					}
+
+					if( settings.activation ) {
+						$parentDeleg.find(settings.anchorLink).parent().removeClass('active');
+						$(this).parent().addClass('active');
 					}
 				});
 		}

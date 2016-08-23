@@ -18,6 +18,59 @@
 			<label for="segundo_apellido_persona">Segundo apellido</label>
 		</div>
 	</div>
+
+	<div class="row">
+		<div class="small-6 medium-4 columns">
+			<label class="label single">Fecha de nacimiento</label>
+			<div class="row">
+				<div class="mobile-4 columns">
+					<select name="year" required data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}">
+						<option value="" disabled selected>{{ Lang::choice('app.year', 1) }}</option>
+						@foreach( TuProyecto::getPastYears() as $key => $value)
+							<option value="{{ $key }}" {{ $key == old('year') ? 'selected': '' }}>{{ $value }}</option>
+						@endforeach
+					</select>
+				</div>
+				<div class="mobile-4 columns">
+					<select name="month" required data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}">
+						<option value="" disabled selected>{{ Lang::choice('app.month', 1) }}</option>
+						@foreach( TuProyecto::getMonths() as $key => $value)
+							<option value="{{ $key }}" {{ $key == old('month') ? 'selected': '' }}>{{ $value }}</option>
+						@endforeach
+					</select>
+				</div>
+				<div class="mobile-4 columns">
+					<select name="day" required data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}">
+						<option value="" disabled selected>{{ Lang::choice('app.day', 1) }}</option>
+						@for($i = 1; $i <= 31; $i++)
+							<option value="{{ $i }}" {{ $i == old('day') ? 'selected': '' }}>{{ $i }}</option>
+						@endfor
+					</select>
+				</div>
+			</div>
+		</div>
+
+		<div class="small-6 medium-4 columns">
+			<label class="label single">Género</label>
+			<select name="genero_persona" required data-placeholder="Seleccione género" placeholder="Seleccione género">
+				<option value="" disabled selected>Seleccione género</option>
+				@foreach( App\Usuario::$gender as $key => $value)
+					<option value="{{ $key }}" {{ $key == old('genero_persona') ? 'selected': '' }}>{{ $value }}</option>
+				@endforeach
+			</select>
+		</div>
+
+		<div class="small-6 medium-4 columns">
+			<label class="label single">Ciudad</label>
+			<select name="codigo_ciudad" class="browser-default choice-select" required data-placeholder="Seleccione una ubicación">
+				<option value=""></option>
+				@foreach( App\Ciudad::getCities() as $city)
+					<option value="{{ $city->key }}" {{ $city->key == old('codigo_ciudad') ? 'selected': '' }}>{{ $city->value }}</option>
+				@endforeach
+			</select>
+		</div>
+	</div>
+
 	<div class="row">
 		<div class="small-4 columns input-field">
 			{!! Form::text('correo_electronico', null, [
@@ -46,63 +99,6 @@
 			]) !!}
 			<label for="password_confirmation" data-error="Las claves no coinciden">Confirmar contraseña</label>
 		</div>
-	</div>
-
-	<div class="row">
-		<div class="small-6 medium-4 columns">
-			<label class="label single">Fecha de nacimiento</label>
-			<div class="row">
-				<div class="mobile-4 columns">
-					<select name="year" required data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}">
-						<option value="" disabled selected>{{ Lang::choice('app.year', 1) }}</option>
-						@foreach( TuProyecto::getPastYears() as $key => $value)
-							<option value="{{ $key }}">{{ $value }}</option>
-						@endforeach
-					</select>
-				</div>
-				<div class="mobile-4 columns">
-					<select name="month" required data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}">
-						<option value="" disabled selected>{{ Lang::choice('app.month', 1) }}</option>
-						@foreach( TuProyecto::getMonths() as $key => $value)
-							<option value="{{ $key }}">{{ $value }}</option>
-						@endforeach
-					</select>
-				</div>
-				<div class="mobile-4 columns">
-					<select name="day" required data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}">
-						<option value="" disabled selected>{{ Lang::choice('app.day', 1) }}</option>
-						@for($i = 1; $i <= 31; $i++)
-							<option value="{{ $i  }}">{{ $i }}</option>
-						@endfor
-					</select>
-				</div>
-			</div>
-		</div>
-
-		<div class="small-6 medium-4 columns end">
-			<label class="label single">Género</label>
-			<ul class="inline-list-grid">
-				<li>
-					<input type="radio" name="genero_persona" id="genero_male" value="1" class="with-gap" required>
-					<label for="genero_male">Hombre</label>
-				</li>
-				<li>
-					<input type="radio" name="genero_persona" id="genero_female" value="2" class="with-gap" required>
-					<label for="genero_female">Mujer</label>
-				</li>
-			</ul>
-		</div>
-
-		@if(isset($chanels) && count($chanels) > 0)
-			<div class="small-4 columns">
-				{!! Form::select('codigo_canal_registro', ['' => Lang::get('user.select.chanel.register')] + $chanels, '', [
-						'class' => 'chosen-select',
-						'required' => 'required',
-						'data-placeholder' => 'Elige un canal de registro.'
-					])
-				!!}
-			</div>
-		@endif
 	</div>
 
 	<div class="row">

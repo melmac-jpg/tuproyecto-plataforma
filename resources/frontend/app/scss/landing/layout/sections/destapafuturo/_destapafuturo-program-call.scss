@@ -14,7 +14,7 @@
 				repeat: no-repeat;
 				position: left center;
 			}
-			padding: rem-calc(40 0 30 80);
+			padding: rem-calc(15 0 5 80);
 
 			.program-call-list-title {
 				font-size: rem-calc(24);
@@ -22,8 +22,14 @@
 				margin-bottom: rem-calc(16);
 			}
 
+			@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+				.program-call-list-title {
+					text-align: center;
+				}
+			}
+
 			.program-call-boxes {
-				padding: rem-calc(16);
+				padding: rem-calc(8 8 2 8);
 
 				.program-box-list {
 					display: inline-block;
@@ -50,10 +56,12 @@
 				}
 			}
 		}
+
 		@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
 			.destapafuturo-program-call-list {
 				background-image: none;
 				padding: 0;
+				margin-top: -80px;
 			}
 		}
 	}

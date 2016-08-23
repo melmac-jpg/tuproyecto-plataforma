@@ -175,6 +175,7 @@ module.exports = function(grunt) {
 							'./app/scripts/models/discussionblog.js',
 							'./app/scripts/models/mentoringevaluation.js',
 							'./app/scripts/models/projectteam.js',
+							'./app/scripts/models/mentor.js',
 							'./app/scripts/models/mentoringtask.js',
 							'./app/scripts/models/mentoringcalificationtask.js',
 							'./app/scripts/models/mentoringitem.js',
@@ -203,6 +204,7 @@ module.exports = function(grunt) {
 							'./app/scripts/models/groupproject.js',
 							'./app/scripts/models/groupcluster.js',
 							'./app/scripts/models/notification.js',
+							'./app/scripts/models/personeconomicsector.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',
@@ -259,6 +261,8 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/groups.js',
 							'./app/scripts/collections/groupclusters.js',
 							'./app/scripts/collections/notifications.js',
+							'./app/scripts/collections/personeconomicsectors.js',
+							'./app/scripts/collections/mentors.js',
 							'./app/scripts/views/breadcrumb.js',
 							'./app/scripts/views/menufilter.js',
 							'./app/scripts/views/paginator.js',
@@ -305,9 +309,13 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/mentoringcalificationtaskitem.js',
 							'./app/scripts/views/mentoring/mentoringcalificationtasklist.js',
 							'./app/scripts/views/mentoring/form/createquestion.js',
-							'./app/scripts/views/mentoring/form/creatementor.js',
-							'./app/scripts/views/mentoring/form/editmentorspecialities.js',
-							'./app/scripts/views/mentoring/form/mentorspecialitiesitem.js',
+							'./app/scripts/views/mentoring/creatementor.js',
+							'./app/scripts/views/mentoring/editmentorspecialities.js',
+							'./app/scripts/views/mentoring/mentorspecialitiesitem.js',
+							'./app/scripts/views/mentoring/editpersoneconomicsectorlist.js',
+							'./app/scripts/views/mentoring/personeconomicsectoritem.js',
+							'./app/scripts/views/mentoring/mentorlist.js',
+							'./app/scripts/views/mentoring/mentoritem.js',
 							'./app/scripts/views/mentoring/mentoringavailability.js',
 							'./app/scripts/views/mentoring/confirmremovementoring.js',
 							'./app/scripts/views/like.js',
@@ -406,7 +414,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/user/form/usereditlocation.js',
 							'./app/scripts/views/user/form/usereditbiography.js',
 							'./app/scripts/views/user/form/usereditsocials.js',
-							'./app/scripts/views/user/form/usereditrol.js',
 							'./app/scripts/views/user/form/usereditbasicdata.js',
 							'./app/scripts/views/user/form/usereditexperience.js',
 							'./app/scripts/views/user/form/usereditreasons.js',
@@ -531,21 +538,21 @@ module.exports = function(grunt) {
 				compass: true,
 				update: false
 			},
-			app: {
-				options: {
-					loadPath: [
-						'./app/libs/foundation/scss',
-						'./app/libs/Materialize/sass',
-						'./app/libs/fontawesome/scss',
-						'./app/libs/slick.js/slick',
-						'./app/libs/'
-					],
-				},
-				files: {
-					'../../public/css/app.css': './app/scss/app.scss',
-					'../../public/css/application.css': './app/scss/application.scss'
-				}
-			},
+			// app: {
+			// 	options: {
+			// 		loadPath: [
+			// 			'./app/libs/foundation/scss',
+			// 			'./app/libs/Materialize/sass',
+			// 			'./app/libs/fontawesome/scss',
+			// 			'./app/libs/slick.js/slick',
+			// 			'./app/libs/'
+			// 		],
+			// 	},
+			// 	files: {
+			// 		'../../public/css/app.css': './app/scss/app.scss',
+			// 		'../../public/css/application.css': './app/scss/application.scss'
+			// 	}
+			// },
 			landing: {
 				options: {
 					loadPath: [
