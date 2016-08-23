@@ -191,7 +191,7 @@
 						<p class="text-md thin-text"><%- window.Misc.maxLen(resumen_producto, 200) %>
 							<ul class="no-bullet options-bottom-item">
 								<li>
-									<span class="dark-text bold-text"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
+									<span class="dark-text bold-text"><%- precio_producto > 0 ? precio_producto : ''%></span>
 									<span class="dark-text bold-text"><%- puntos_producto > 0 ? 'Pts'+puntos_producto : ''%></span>
 								</li>
 								<li>
