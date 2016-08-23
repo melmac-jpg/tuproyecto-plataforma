@@ -126,23 +126,27 @@
 
 	<div class="row">
 		<div class="small-12 columns">
-			<ul class="inline-list-grid tabs" data-tab >
-				<li class="tab-title active">
+			<ul class="list-program-stages inline-list-grid tabs" data-tab >
+				<li class="tab-title tab-item-stage active" style="width: {{ 100 / 2 }}%">
 					<a href="#panel2-1" aria-controls="panel2-1">
-						<div class="text-center stage-box">
-							<h4 class="stage-number">Fase 1</h4>
-							<h6 class="stage-title">Convocatoria</h6>
-							<span class="icon-circle xsmall icon-48 gray-light"><i class="mdi landing-color-secondary mdi-bullhorn"></i></span>
+						<div class="item-stage-box">
+							<label class="stage-number label single text-lg">Fase 1</label>
+							<span class="stage-title thin-text dark-text text-md">Convocatoria</span>
+							<span class="icon-circle xsmall icon-48 gray-light">
+								<i class="mdi landing-color-secondary mdi-bullhorn"></i>
+							</span>
 						</div>
 					</a>
 				</li>
 
-				<li class="tab-title">
+				<li class="tab-title tab-item-stage" style="width: {{ 100 / 2 }}%">
 					<a href="#panel2-2" aria-controls="panel2-2">
-						<div class="text-center stage-box">
-							<h4 class="stage-number">Fase 2</h4>
-							<h6 class="stage-title">Evaluación</h6>
-							<span class="icon-circle xsmall icon-48 gray-light"><i class="mdi landing-color-secondary mdi-file-chart"></i></span>
+						<div class="item-stage-box">
+							<label class="stage-number label single text-lg">Fase 2</label>
+							<span class="stage-title thin-text dark-text text-md">Evaluación</span>
+							<span class="icon-circle xsmall icon-48 gray-light">
+								<i class="mdi landing-color-secondary mdi-file-chart"></i>
+							</span>
 						</div>
 					</a>
 				</li>
@@ -150,6 +154,9 @@
 		</div>
 	</div>
 
+	<ul>
+
+	</ul>
 
 	<div class="row">
 		<div class="small-12 columns">
@@ -284,8 +291,6 @@
 
 						</div>
 					</div>
-
-
 
 				</div>
 

@@ -19,6 +19,7 @@
 	* Sections styles
 	* =========================
 	*/
+	@extend %destapafuturo-banner !optional;
 
 	#{$main-land} {
 		@extend %destapafuturo-program-call !optional;
