@@ -48,7 +48,7 @@
 								</div>
 							</div>
 						@endif
-					<% } %>	
+					<% } %>
 				</div>
 			</div>
 		</div>
@@ -57,9 +57,6 @@
 		<div class="row">
 			<div class="small-12 columns">
 				<div id="container-sections-mentoring">
-					<section id="mentor-profile-section">
-						{{-- render form create mentor --}}
-					</section>
 					<% if( jQuery.inArray(tab, ['preguntas','sesiones', 'disponibilidad','mentores']) !== -1 ) { %>
 						<div class="row">
 							<div class="small-12 columns">
@@ -106,7 +103,7 @@
 								</div>
 							</div>
 						</div>
-					<% } %>	
+					<% } %>
 				</div>
 			</div>
 		</div>
@@ -127,6 +124,7 @@
 										<option value="{{ $city->key }}" <%- dataFilter.city == '{{ $city->key }}' ? 'selected': ''%>>{{ $city->value }}</option>
 									@endforeach
 								</select>
+								<label>Ciudad:</label>
 							</div>
 						</div>
 						<div class="row">
@@ -137,7 +135,8 @@
 										<option value="{{ $key }}" <%- dataFilter.specialty == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
 									@endforeach
 								</select>
-							</div>				
+								<label>Especialidad:</label>
+							</div>
 						</div>
 					{!! Form::close() !!}
 				</div>
@@ -248,9 +247,9 @@
 									</select>
 								</li>
 								<% if(rol == 'emprendedor') { %>
-									
+
 								<% } else if(rol == 'mentor') { %>
-									
+
 									<li>
 										<select name="city" class="chosen-select-deselect change-choice" data-placeholder="Ciudad">
 											<option value=""></option>
@@ -400,7 +399,7 @@
 					<dd>
 						<i class="mdi mdi-clipboard-text secondary mdi-18 icon-info-card"></i>
 						<div class="section-description-card section-footer">
-							
+
 						</div>
 					</dd>
 				</dl>
@@ -493,7 +492,7 @@
 			<div class="content-mentoring-question">
 
 				<div class="row">
-					
+
 					<div class="mobile-12 columns">
 						<h5 class="title-post-question dark-text">Tema</h5>
 						<p class="bold-text light-text block-text-xlarge">Mercadeo</p>
@@ -1177,126 +1176,7 @@
 		<p>{{ Lang::get('mentoring.remove.mentoring.confirm') }}</p>
 	</script>
 	<script type="text/template" id="profile-mentor-tpl">
-		<section id="confirm-profile-section" class="wrapper-signin">
-			{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-mentor-profile') ) !!}
-			{{-- header panel --}}
-			<div class="header-confirm-profile content-header-panel">
-				<div id="mentor-profile-main-image" class="wrapper-image-edit image-area-drop confirm-profile-circle">
-					{{-- Render image template--}}
-				</div>
-
-				<div class="hpanel-title">
-					<h5 class="bold-header white-text">Hola <%- nombre_usuario %>, conviértete en mentor. <i class="mdi mdi-tie"></i></h5>
-					<p class="clean-bottom text-xmd thin-text white-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum quis odio nisl. Ut augue libero, pharetra at sollicitudin eget, pellentesque in odio. Nunclibero dolor, tristique luctus tortor ac</p>
-				</div>
-			</div>
-			<div class="row">
-				<div class="small-12 columns">
-					<br></br>
-					<h4 class="clean-header sky-blue-text">
-							Experiencia profesional
-					</h4>
-					<div class="gray-dark-text"><p> ¿Qué roles ha desempeñado durante su carrera profesional? ¿Qué experiencia le gustaría compartir en una relación de mentoría? ¿De qué logros se siente más orgulloso?</p>
-					</div>
-					<div class="row">
-						<div class="small-12 columns input-field">
-							<textarea required name="experiencia_usuario" id="experiencia_usuario" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- experiencia_usuario %></textarea>
-							<label for="experiencia_usuario">Descripción</label>
-						</div>
-					</div>
-					<h4 class="clean-header sky-blue-text">
-							¿Cómo le gustaría ayudar?
-					</h4>
-					<div class="gray-dark-text"><p> ¿Qué clase de retos de negocios le interesan más? ¿Qué actividades prefiere cuando brinda consejo a otros? ¿De qué manera cree que su ayuda puede generar más valor?</p>
-					</div>
-					<div class="row">
-						<div class="small-12 columns input-field">
-							<textarea required name="forma_ayuda_mentoria" id="forma_ayuda_mentoria" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- forma_ayuda_mentoria %></textarea>
-							<label for="forma_ayuda_mentoria">Descripción</label>
-						</div>
-					</div>
-					<div class="row">
-						<div class="small-6 columns input-field">
-							<div id="mentor-specialities-container">
-								<div class="select-specialities-mentor">
-									{{-- Render template edit form--}}
-								</div>
-								<div class="content-data-list content-specialities-list">
-									<ul class="list-info-editing list-specialities-mentor disc text-md">
-										{{-- Render views item of specialities --}}
-									</ul>
-								</div>
-							</div>
-						</div>
-						<div class="small-6 columns input-field">
-							<div id="mentor-economic-sector-container">
-								<div class="select-economic-sector-mentor">
-									{{-- Render template edit form--}}
-								</div>
-								<div class="content-data-list content-economic-sector-list">
-									<ul class="list-info-editing list-economic-sector-mentor disc text-md">
-										{{-- Render views item of economic-sector --}}
-									</ul>
-								</div>
-							</div>					
-						</div>
-					</div>
-					<br>
-					<div class="row">
-						<div class="small-6 columns input-field">
-							<h4 class="clean-header sky-blue-text">
-								Especialidad Destacada
-							</h4>
-							<div id="mentor-specialities-container">
-								<select name="codigo_especialidad_destaca" id="codigo_especialidad_destaca" class="browser-default choice-select choice-filter-specialities" required placeholder="Seleccione una especialidad">
-									<option></option>
-									@foreach( App\Especialidad::getSpecialties() as $key => $value)
-										<option value="{{ $key }}">{{ $value }}</option>
-									@endforeach
-								</select>
-							</div>
-						</div>
-						<div class="small-6 columns input-field">
-							<h4 class="clean-header sky-blue-text">
-								Nivel de desarrollo
-							</h4>
-							<div class="gray-dark-text"><p> ¿En qué nivel de desarrollo te gustaría apoyar más?</p>
-							</div>
-							<div id="terms-content">
-								<ul class="side-nav-slide">
-									<li>
-										@foreach( App\EtapaProyecto::getStages() as $value)
-											<input type="checkbox" name="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" id="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" value="{{ $value->codigo_etapa_proyecto }}">
-											<label for="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" >{{ $value->nombre_etapa_proyecto }}</label>
-										@endforeach
-									</li>
-								</ul>
-							</div>
-						</div>
-					</div>
-					<br></br>
-					<div class="row">
-						<div class="small-12 columns">
-							<div id="terms-content" class="terms-content text-center">
-								{!! Form::checkbox('aceptacion_terminos', 'yes', false, ['required' => 'required', 'id' => 'aceptacion_terminos']) !!}
-								<label for="aceptacion_terminos" class="label-terms dark-text" data-error="Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.">
-									Acepto los
-									{!! link_to_route('terminos-mentoria', ' Términos y Políticas', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} de
-									<span>mentoría de la plataforma.</span>
-								</label>
-							</div>
-						</div>
-					</div>
-					<br></br>
-					<div class="row">
-						<div class="small-12 tablet-4 medium-3 tablet-centered columns">
-							{!! Form::submit('Ser Mentor', ['class' => 'button small sky-blue expand btn-shadow radius']) !!}
-						</div>
-					</div>
-				</div>
-			</div>
-			{!! Form::close() !!}
-		</section>
+		@include('core.mentoring.form.creatementor')
 	</script>
 
 	{{-- Image Profile template --}}

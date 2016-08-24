@@ -5,14 +5,6 @@
 	* General styles
 	* =========================
 	*/
-	.destapafuturo-subnav {
-		text-align: center;
-
-		> dd {
-			float: none;
-		}
-	}
-
 
 	/**
 	* =========================
@@ -22,29 +14,10 @@
 	@extend %destapafuturo-banner !optional;
 
 	#{$main-land} {
+		@extend %destapafuturo-navmenu !optional;
 		@extend %destapafuturo-program-call !optional;
 		@extend %destapafuturo-tenth-cycle-stages !optional;
 		@extend %destapafuturo-stats-section !optional;
 		@extend %destapafuturo-feature-entrepreneurship !optional;
-
-		#destapafuturo-navmenu {
-			padding: rem-calc(0 25);
-
-			.subnav-actions {
-				table-layout: fixed;
-
-				.opts-nav-subnav {
-					width: 100%;
-					padding: 0;
-				}
-
-				.opts-action-subnav {
-					width: auto;
-					float: right;
-					height: rem-calc(94);
-					line-height: rem-calc(94);
-				}
-			}
-		}
 	}
 }

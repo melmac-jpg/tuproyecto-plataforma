@@ -309,7 +309,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/mentoringcalificationtaskitem.js',
 							'./app/scripts/views/mentoring/mentoringcalificationtasklist.js',
 							'./app/scripts/views/mentoring/form/createquestion.js',
-							'./app/scripts/views/mentoring/creatementor.js',
+							'./app/scripts/views/mentoring/form/creatementor.js',
 							'./app/scripts/views/mentoring/editmentorspecialities.js',
 							'./app/scripts/views/mentoring/mentorspecialitiesitem.js',
 							'./app/scripts/views/mentoring/editpersoneconomicsectorlist.js',
