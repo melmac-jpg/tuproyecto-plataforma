@@ -193,40 +193,59 @@
 	<div class="row">
 		<div class="small-12 columns">
 			<div class="content-data-list">
-				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
-					<li>
-						<div class="item-wrap-list radius text-left feature-entrepreneurship-boxes">
-							<div class="flex-video widescreen vimeo">
-								<iframe width="380" height="220" src="https://www.youtube.com/embed/nM7gps3En6o?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+				<ul class="carousel-feature-entrepreneurship browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4 slick-news slick-browse">
+					<li class="inner-item-feature-entrepreneurship">
+						<div class="item-wrap-list radius feature-entrepreneurship-boxes">
+							<div class="top-item-list no-border">
+								<a href="#" class="item-thumb"><img src="http://placehold.it/550x550" alt=""></a>
 							</div>
-							<h3 class="feature-entrepreneurship-title landing-color-secondary title-small paragraph-hpadding-both">Hilando Empresa 2014</h3>
+							<div class="content-item-list">
+								<h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Hilando Empresa 2014</h3>
+							</div>
 						</div>
 					</li>
 
-					<li>
-						<div class="item-wrap-list radius text-left feature-entrepreneurship-boxes">
-							<div class="flex-video widescreen vimeo">
-								<iframe width="380" height="220" src="https://www.youtube.com/embed/G9XzYqXfqbA?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+					<li class="inner-item-feature-entrepreneurship">
+						<div class="item-wrap-list radius feature-entrepreneurship-boxes">
+							<div class="top-item-list no-border">
+								<a href="#" class="item-thumb"><img src="http://placehold.it/550x550" alt=""></a>
 							</div>
-							<h3 class="feature-entrepreneurship-title landing-color-secondary title-small paragraph-hpadding-both">Hilando Empresa 2015</h3>
+							<div class="content-item-list">
+								<h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Hilando Empresa 2015</h3>
+							</div>
 						</div>
 					</li>
 
-					<li>
-						<div class="item-wrap-list radius text-left feature-entrepreneurship-boxes">
-							<div class="flex-video widescreen vimeo">
-								<iframe width="380" height="220" src="https://www.youtube.com/embed/129N9JrfDno?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+					<li class="inner-item-feature-entrepreneurship">
+						<div class="item-wrap-list radius feature-entrepreneurship-boxes">
+							<div class="top-item-list no-border">
+								<a href="#" class="item-thumb"><img src="http://placehold.it/550x550" alt=""></a>
 							</div>
-							<h3 class="feature-entrepreneurship-title landing-color-secondary title-small paragraph-hpadding-both">Ganador Hilando Empresa 2015</h3>
+							<div class="content-item-list">
+								<h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Ganador Hilando Empresa 2015</h3>
+							</div>
 						</div>
 					</li>
 
-					<li>
-						<div class="item-wrap-list radius text-left feature-entrepreneurship-boxes">
-							<div class="flex-video widescreen vimeo">
-								<iframe width="380" height="220" src="https://www.youtube.com/embed/sexC-4mFgmI?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+					<li class="inner-item-feature-entrepreneurship">
+						<div class="item-wrap-list radius feature-entrepreneurship-boxes">
+							<div class="top-item-list no-border">
+								<a href="#" class="item-thumb"><img src="http://placehold.it/550x550" alt=""></a>
 							</div>
-							<h3 class="feature-entrepreneurship-title landing-color-secondary title-small paragraph-hpadding-both">Mentores Lafayette</h3>
+							<div class="content-item-list">
+								<h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Mentores Lafayette</h3>
+							</div>
+						</div>
+					</li>
+
+					<li class="inner-item-feature-entrepreneurship">
+						<div class="item-wrap-list radius feature-entrepreneurship-boxes">
+							<div class="top-item-list no-border">
+								<a href="#" class="item-thumb"><img src="http://placehold.it/550x550" alt=""></a>
+							</div>
+							<div class="content-item-list">
+								<h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Mentores Lafayette</h3>
+							</div>
 						</div>
 					</li>
 				</ul>

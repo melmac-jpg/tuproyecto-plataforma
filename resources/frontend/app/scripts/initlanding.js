@@ -206,13 +206,13 @@ var app = app || {};
 						{
 							breakpoint: 1440,
 							settings: {
-								slidesToShow: 3
+								slidesToShow: 4
 							}
 						},
 						{
 							breakpoint: 1200,
 							settings: {
-								slidesToShow: 2
+								slidesToShow: 3
 							}
 						},
 						{
