@@ -59,10 +59,10 @@ class LikeController extends Controller {
 				// Decrypt src-params
 				list($codigo_recurso_modulo, $id_recurso) = TuProyecto::decryptSrcParams(Input::get('srcparams'));
 				if(!$codigo_recurso_modulo || !is_numeric($codigo_recurso_modulo)) {
-					throw new Exception(Lang::get('app.exception.srcparams',['field' => 'codigo_recurso_modulo']));
+					throw new \Exception(Lang::get('app.exception.srcparams',['field' => 'codigo_recurso_modulo']));
 				}
 				if(!$id_recurso || !is_numeric($id_recurso)) {
-					throw new Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso']));
+					throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso']));
 				}
 
 				$query = Like::query();

@@ -15,7 +15,7 @@
 			</dl>
 		</li>
 		<li class="opts-action-subnav has-image no-warp hidedark">
-			<a href="#" class="button xmedium button-inst-secondary btn-clean-margin radius thin-text">Inscríbete</a>
+			<a href="http://redemprendedoresbavaria.net/convocatoria" class="button xmedium button-inst-secondary btn-clean-margin radius thin-text">Inscríbete</a>
 		</li>
 	</ul>
 
@@ -34,7 +34,7 @@
 					<h4 class="program-call-list-title landing-color-secondary">Nuestras categorías</h4>
 					<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-2">
 						<li>
-							<a href="#">
+							<a href="http://redemprendedoresbavaria.net/convocatoria/destapa-futuro-mujer-emprendedora">
 								<div class="item-wrap-list radius program-call-boxes text-left">
 									<ul class="inline-list-grid align-center program-box-list">
 										<li class="has-image text-left destapafuturo-programs-icons-box">
@@ -48,7 +48,7 @@
 							</a>
 						</li>
 						<li>
-							<a href="#">
+							<a href="http://redemprendedoresbavaria.net/convocatoria/reto-bavaria">
 								<div class="item-wrap-list radius program-call-boxes text-left">
 									<ul class="inline-list-grid align-center program-box-list">
 										<li class="has-image text-left destapafuturo-programs-icons-box">
@@ -62,7 +62,7 @@
 							</a>
 						</li>
 						<li>
-							<a href="#">
+							<a href="http://redemprendedoresbavaria.net/convocatoria/destapa-futuro-pais-transicion">
 								<div class="item-wrap-list radius program-call-boxes text-left">
 
 									<ul class="inline-list-grid align-center program-box-list">
@@ -77,7 +77,7 @@
 							</a>
 						</li>
 						<li>
-							<a href="#">
+							<a href="http://redemprendedoresbavaria.net/convocatoria/destapa-futuro-accion-climatica">
 								<div class="item-wrap-list radius program-call-boxes text-left">
 									<ul class="inline-list-grid align-center program-box-list">
 										<li class="has-image text-left destapafuturo-programs-icons-box">
@@ -91,7 +91,7 @@
 							</a>
 						</li>
 						<li>
-							<a href="#">
+							<a href="http://redemprendedoresbavaria.net/convocatoria/destapa-futuro-categoria-abierta">
 								<div class="item-wrap-list radius program-call-boxes text-left">
 									<ul class="inline-list-grid align-center program-box-list">
 										<li class="has-image text-left destapafuturo-programs-icons-box">
