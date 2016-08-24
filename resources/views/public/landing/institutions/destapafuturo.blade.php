@@ -307,7 +307,7 @@
 								<a href="#" class="item-thumb"><img src="http://placehold.it/550x550" alt=""></a>
 							</div>
 							<div class="content-item-list">
-								<h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Hilando Empresa 2014</h3>
+								<a href="#" title=""><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Hilando Empresa 2014</h3></a>
 							</div>
 						</div>
 					</li>
@@ -318,7 +318,7 @@
 								<a href="#" class="item-thumb"><img src="http://placehold.it/550x550" alt=""></a>
 							</div>
 							<div class="content-item-list">
-								<h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Hilando Empresa 2015</h3>
+								<a href="#" title=""><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Hilando Empresa 2015</h3></a>
 							</div>
 						</div>
 					</li>
@@ -329,7 +329,7 @@
 								<a href="#" class="item-thumb"><img src="http://placehold.it/550x550" alt=""></a>
 							</div>
 							<div class="content-item-list">
-								<h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Ganador Hilando Empresa 2015</h3>
+								<a href="#" title=""><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Ganador Hilando Empresa 2015</h3></a>
 							</div>
 						</div>
 					</li>
@@ -340,7 +340,7 @@
 								<a href="#" class="item-thumb"><img src="http://placehold.it/550x550" alt=""></a>
 							</div>
 							<div class="content-item-list">
-								<h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Mentores Lafayette</h3>
+								<a href="#" title=""><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Mentores Lafayette</h3></a>
 							</div>
 						</div>
 					</li>
@@ -351,7 +351,7 @@
 								<a href="#" class="item-thumb"><img src="http://placehold.it/550x550" alt=""></a>
 							</div>
 							<div class="content-item-list">
-								<h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Mentores Lafayette</h3>
+								<a href="#" title=""><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Mentores Lafayette</h3></a>
 							</div>
 						</div>
 					</li>
