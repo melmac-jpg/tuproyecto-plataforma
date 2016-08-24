@@ -50,7 +50,7 @@
 								<div id="mentor-specialities-container" class="input-field">
 									<h4 class="thin-header sky-blue-text">Especialidades (áreas de experiencia)</h4>
 									<select name="codigo_especialidad" id="codigo_especialidad" class="choice-filter-specialities" placeholder="Seleccione una especialidad" data-placeholder="Seleccione una especialidad">
-										<option value="" selected undefined>Seleccione una especialidad</option>
+										<option value="" selected disabled>Seleccione una especialidad</option>
 										@foreach( App\Especialidad::getSpecialties() as $key => $value)
 											<option value="{{ $key }}">{{ $value }}</option>
 										@endforeach
@@ -66,7 +66,7 @@
 								<div id="mentor-economic-sector-container" class="input-field">
 									<h4 class="thin-header sky-blue-text">Sectores Económicos (industrias)</h4>
 									<select name="codigo_sector_economico" id="codigo_sector_economico" class="choice-filter-economic-sector" data-placeholder="Selecciona sector económico" placeholder="Selecciona sector económico">
-										<option value="" selected undefined>Seleccione sector económico</option>
+										<option value="" selected disabled>Seleccione sector económico</option>
 										@foreach( App\SectorEconomico::getSectors() as $sector)
 											<option value="{{ $sector->codigo_sector_economico }}">{{ $sector->nombre_sector_economico }}</option>
 										@endforeach
