@@ -52,6 +52,15 @@
 					}
 				}
 
+				&.active, &:hover {
+
+					.item-stage-box {
+						.stage-number {
+							color: $oil !important;
+						}
+					}
+				}
+
 				&.active {
 					.vline-timeline {
 						&:before {

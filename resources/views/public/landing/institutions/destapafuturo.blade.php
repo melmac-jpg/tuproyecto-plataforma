@@ -9,8 +9,8 @@
 				<dd data-magellan-arrival="destapafuturo-tenth-cycle-stages">
 					<a href="#destapafuturo-tenth-cycle-stages">FASES</a>
 				</dd>
-				<dd data-magellan-arrival="destapafuturo-stats-section">
-					<a href="#destapafuturo-stats-section">CASOS DE ÉXITO</a>
+				<dd data-magellan-arrival="feature-entrepreneurship">
+					<a href="#feature-entrepreneurship">CASOS DE ÉXITO</a>
 				</dd>
 			</dl>
 		</li>
@@ -129,9 +129,9 @@
 			<ul class="list-program-stages tabs slick-tabs" data-tab >
 				<li class="tab-title tab-item-stage" style="width: {{ 100 / 8 }}%">
 					<a href="#panel2-1" aria-controls="panel2-1">
-						<div class="item-stage-box">
-							<label class="stage-number text-center label single text-lg">Fase 1</label>
-							<span class="stage-title text-center thin-text text-md">Convocatoria</span>
+						<div class="item-stage-box text-center">
+							<label class="stage-number label single gray-base-text text-lg bold-text">Fase 1</label>
+							<span class="stage-title thin-text text-md">Convocatoria</span>
 							<span class="icon-circle xsmall icon-42 gray-light">
 								<i class="mdi landing-color-secondary mdi-bullhorn"></i>
 							</span>
@@ -141,9 +141,9 @@
 				</li>
 				<li class="tab-title tab-item-stage" style="width: {{ 100 / 8 }}%">
 					<a href="#panel2-2" aria-controls="panel2-2">
-						<div class="item-stage-box">
-							<label class="stage-number text-center label single text-lg">Fase 2</label>
-							<span class="stage-title text-center thin-text text-md">Evaluación</span>
+						<div class="item-stage-box text-center">
+							<label class="stage-number label single gray-base-text text-lg bold-text">Fase 2</label>
+							<span class="stage-title thin-text text-md">Evaluación</span>
 							<span class="icon-circle xsmall icon-42 gray-light">
 								<i class="mdi landing-color-secondary mdi-file-chart"></i>
 							</span>
@@ -153,9 +153,9 @@
 				</li>
 				<li class="tab-title tab-item-stage" style="width: {{ 100 / 8 }}%">
 					<a href="#panel2-3" aria-controls="panel2-3">
-						<div class="item-stage-box">
-							<label class="stage-number text-center label single text-lg">Fase 3</label>
-							<span class="stage-title text-center thin-text text-md">Capacitación</span>
+						<div class="item-stage-box text-center">
+							<label class="stage-number label single gray-base-text text-lg bold-text">Fase 3</label>
+							<span class="stage-title thin-text text-md">Capacitación</span>
 							<span class="icon-circle xsmall icon-42 gray-light">
 								<i class="mdi landing-color-secondary mdi-chair-school"></i>
 							</span>
@@ -165,9 +165,9 @@
 				</li>
 				<li class="tab-title tab-item-stage" style="width: {{ 100 / 8 }}%">
 					<a href="#panel2-4" aria-controls="panel2-4">
-						<div class="item-stage-box">
-							<label class="stage-number text-center label single text-lg">Fase 4</label>
-							<span class="stage-title text-center thin-text text-md">Entrevistas</span>
+						<div class="item-stage-box text-center">
+							<label class="stage-number label single gray-base-text text-lg bold-text">Fase 4</label>
+							<span class="stage-title thin-text text-md">Entrevistas</span>
 							<span class="icon-circle xsmall icon-42 gray-light">
 								<i class="mdi landing-color-secondary mdi-microphone-variant"></i>
 							</span>
@@ -177,9 +177,9 @@
 				</li>
 				<li class="tab-title tab-item-stage" style="width: {{ 100 / 8 }}%">
 					<a href="#panel2-5" aria-controls="panel2-5">
-						<div class="item-stage-box">
-							<label class="stage-number text-center label single text-lg">Fase 5</label>
-							<span class="stage-title text-center thin-text text-md">Mentorías</span>
+						<div class="item-stage-box text-center">
+							<label class="stage-number label single gray-base-text text-lg bold-text">Fase 5</label>
+							<span class="stage-title thin-text text-md">Mentorías</span>
 							<span class="icon-circle xsmall icon-42 gray-light">
 								<i class="mdi landing-color-secondary mdi-presentation"></i>
 							</span>
@@ -189,9 +189,9 @@
 				</li>
 				<li class="tab-title tab-item-stage" style="width: {{ 100 / 8 }}%">
 					<a href="#panel2-6" aria-controls="panel2-6">
-						<div class="item-stage-box">
-							<label class="stage-number text-center label single text-lg">Fase 6</label>
-							<span class="stage-title text-center thin-text text-md">Preparación</span>
+						<div class="item-stage-box text-center">
+							<label class="stage-number label single gray-base-text text-lg bold-text">Fase 6</label>
+							<span class="stage-title thin-text text-md">Preparación</span>
 							<span class="icon-circle xsmall icon-42 gray-light">
 								<i class="mdi landing-color-secondary mdi-cube-send"></i>
 							</span>
@@ -201,9 +201,9 @@
 				</li>
 				<li class="tab-title tab-item-stage" style="width: {{ 100 / 8 }}%">
 					<a href="#panel2-7" aria-controls="panel2-7">
-						<div class="item-stage-box">
-							<label class="stage-number text-center label single text-lg">Fase 7</label>
-							<span class="stage-title text-center thin-text text-md">Selección</span>
+						<div class="item-stage-box text-center">
+							<label class="stage-number gray-base-text text-center label single text-lg bold-text">Fase 7</label>
+							<span class="stage-title thin-text text-md">Selección</span>
 							<span class="icon-circle xsmall icon-42 gray-light">
 								<i class="mdi landing-color-secondary mdi-check-all"></i>
 							</span>
@@ -213,9 +213,9 @@
 				</li>
 				<li class="tab-title tab-item-stage" style="width: {{ 100 / 8 }}%">
 					<a href="#panel2-8" aria-controls="panel2-8">
-						<div class="item-stage-box">
-							<label class="stage-number text-center label single text-lg">Fase 8</label>
-							<span class="stage-title text-center thin-text text-md">Premiación</span>
+						<div class="item-stage-box text-center">
+							<label class="stage-number label single gray-base-text text-lg bold-text">Fase 8</label>
+							<span class="stage-title thin-text text-md">Premiación</span>
 							<span class="icon-circle xsmall icon-42 gray-light">
 								<i class="mdi landing-color-secondary mdi-certificate"></i>
 							</span>
@@ -288,7 +288,7 @@
 </section>
 
 {{-- feature entrepreneurship section --}}
-<section id="feature-entrepreneurship" class="section-land block-vpadding-both">
+<section id="feature-entrepreneurship" class="section-land block-vpadding-both" data-magellan-destination="feature-entrepreneurship">
 	<div class="row">
 		<div class="small-12 columns">
 			<div class="text-center">
@@ -361,7 +361,7 @@
 	</div>
 </section>
 
-<section id="destapafuturo-stats-section" class="block-vpadding-both" data-magellan-destination="destapafuturo-stats-section">
+<section id="destapafuturo-stats-section" class="block-vpadding-both">
 	<div class="row">
 		<div class="small-12 columns">
 			<div class="destapafuturo-stats">
