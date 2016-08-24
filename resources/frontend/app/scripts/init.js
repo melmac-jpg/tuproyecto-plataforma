@@ -1147,7 +1147,7 @@ var app = app || {};
 		*/
 		initTabs: function () {
 
-			$('[data-tab].tabs-route, [data-tab].tabs-progress-bar').off('toggled');
+			$('[data-tab].tabs-route, [data-tab].tabs-progress-bar, [data-tab].slick-tabs').off('toggled');
 			$('[data-tab].tabs-route').on('toggled', function(event, tab) {
 
 				var $elTab = $(event.currentTarget),
