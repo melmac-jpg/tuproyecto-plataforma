@@ -1060,7 +1060,7 @@ var app = app || {};
 		},
 
 		"magellan-expedition": {
-			destination_threshold: 0
+			destination_threshold: 0,
 		}
 	});
 
