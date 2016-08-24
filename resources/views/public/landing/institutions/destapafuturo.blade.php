@@ -1,5 +1,4 @@
 <section id="destapafuturo-navmenu" data-magellan-expedition="fixed" class="magellan-container sticky-sub-nav">
-
 	<ul class="subnav-actions inline-list-grid align-center">
 		<li class="opts-nav-subnav">
 			<dl class="anchors-sub-nav destapafuturo-subnav">
@@ -15,10 +14,9 @@
 			</dl>
 		</li>
 		<li class="opts-action-subnav has-image no-warp hidedark">
-			<a href="http://redemprendedoresbavaria.net/convocatoria" class="button xmedium button-inst-secondary btn-clean-margin radius thin-text">Inscríbete</a>
+			<a href="http://redemprendedoresbavaria.net/convocatoria?type=1" class="button xmedium button-inst-secondary btn-clean-margin radius thin-text">Inscríbete</a>
 		</li>
 	</ul>
-
 </section>
 
 <section id="destapafuturo-program-call" class="block-vpadding-both" data-magellan-destination="destapafuturo-program-call">
@@ -110,9 +108,6 @@
 		</div>
 	</div>
 </section>
-
-
-
 
 {{-- stages section --}}
 <section id="destapafuturo-tenth-cycle-stages" class="section-land block-vpadding-both" data-magellan-destination="destapafuturo-tenth-cycle-stages">
@@ -509,8 +504,3 @@
 		</div>
 	</div>
 </section>
-
-
-
-
-
