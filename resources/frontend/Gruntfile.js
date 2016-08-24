@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -309,6 +309,10 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/mentoringcalificationtaskitem.js',
 							'./app/scripts/views/mentoring/mentoringcalificationtasklist.js',
 							'./app/scripts/views/mentoring/form/createquestion.js',
+							'./app/scripts/views/mentoring/form/editmentor.js',
+							'./app/scripts/views/mentoring/form/mentoreditassistance.js',
+							'./app/scripts/views/mentoring/form/mentoreditexperience.js',
+							'./app/scripts/views/mentoring/form/mentoreditexpertise.js',
 							'./app/scripts/views/mentoring/creatementor.js',
 							'./app/scripts/views/mentoring/editmentorspecialities.js',
 							'./app/scripts/views/mentoring/mentorspecialitiesitem.js',
@@ -316,6 +320,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/personeconomicsectoritem.js',
 							'./app/scripts/views/mentoring/mentorlist.js',
 							'./app/scripts/views/mentoring/mentoritem.js',
+							'./app/scripts/views/mentoring/profilementor.js',
 							'./app/scripts/views/mentoring/mentoringavailability.js',
 							'./app/scripts/views/mentoring/confirmremovementoring.js',
 							'./app/scripts/views/like.js',

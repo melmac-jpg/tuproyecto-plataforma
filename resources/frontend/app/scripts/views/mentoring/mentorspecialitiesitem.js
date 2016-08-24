@@ -17,7 +17,8 @@ app || (app = {});
             'click .remove-specialities': 'onRemove'
         },
         parameters: {
-            codigo_usuario: ''
+            codigo_usuario: '',
+            owner: ''
         },
 
         /**
@@ -45,6 +46,7 @@ app || (app = {});
         render: function(){
 
             var attributes = this.model.toJSON();
+            attributes.owner = this.parameters['owner'];
             this.$el.html( this.template(attributes) );
 
             return this;

@@ -117,6 +117,9 @@ app || (app = {});
         */
         renderTagsPost: function () {
 
+
+            console.log( 'entro tags' );
+
             this.$tags_usuario.tagsInput({
                 'autocomplete_url': document.url + Route.route('tag.index'),
                 'autocomplete': { selectFirst:true, width:'300px', autoFill:true },
