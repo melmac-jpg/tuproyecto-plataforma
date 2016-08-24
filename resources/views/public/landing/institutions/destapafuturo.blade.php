@@ -15,7 +15,7 @@
 			</dl>
 		</li>
 		<li class="opts-action-subnav has-image no-warp hidedark">
-			<a href="#" class="button xmedium button-inst-secondary btn-clean-margin radius thin-text">Inscríbete</a>
+			<a href="http://redemprendedoresbavaria.net/convocatoria" class="button xmedium button-inst-secondary btn-clean-margin radius thin-text">Inscríbete</a>
 		</li>
 	</ul>
 
@@ -34,7 +34,7 @@
 					<h4 class="program-call-list-title landing-color-secondary">Nuestras categorías</h4>
 					<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-2">
 						<li>
-							<a href="#">
+							<a href="http://redemprendedoresbavaria.net/convocatoria/destapa-futuro-mujer-emprendedora">
 								<div class="item-wrap-list radius program-call-boxes text-left">
 									<ul class="inline-list-grid align-center program-box-list">
 										<li class="has-image text-left destapafuturo-programs-icons-box">
@@ -48,7 +48,7 @@
 							</a>
 						</li>
 						<li>
-							<a href="#">
+							<a href="http://redemprendedoresbavaria.net/convocatoria/reto-bavaria">
 								<div class="item-wrap-list radius program-call-boxes text-left">
 									<ul class="inline-list-grid align-center program-box-list">
 										<li class="has-image text-left destapafuturo-programs-icons-box">
@@ -62,7 +62,7 @@
 							</a>
 						</li>
 						<li>
-							<a href="#">
+							<a href="http://redemprendedoresbavaria.net/convocatoria/destapa-futuro-pais-transicion">
 								<div class="item-wrap-list radius program-call-boxes text-left">
 
 									<ul class="inline-list-grid align-center program-box-list">
@@ -77,7 +77,7 @@
 							</a>
 						</li>
 						<li>
-							<a href="#">
+							<a href="http://redemprendedoresbavaria.net/convocatoria/destapa-futuro-accion-climatica">
 								<div class="item-wrap-list radius program-call-boxes text-left">
 									<ul class="inline-list-grid align-center program-box-list">
 										<li class="has-image text-left destapafuturo-programs-icons-box">
@@ -91,7 +91,7 @@
 							</a>
 						</li>
 						<li>
-							<a href="#">
+							<a href="http://redemprendedoresbavaria.net/convocatoria/destapa-futuro-categoria-abierta">
 								<div class="item-wrap-list radius program-call-boxes text-left">
 									<ul class="inline-list-grid align-center program-box-list">
 										<li class="has-image text-left destapafuturo-programs-icons-box">
@@ -189,6 +189,7 @@
 			</div>
 		</div>
 	</div>
+
 	<div class="row">
 		<div class="small-12 columns">
 			<div class="content-data-list">
@@ -236,62 +237,60 @@
 
 <section id="destapafuturo-stats-section" class="block-vpadding-both" data-magellan-destination="destapafuturo-stats-section">
 	<div class="row">
-		<div class="mobile-12 tablet-12 medium-12 columns">
+		<div class="small-12 columns">
 			<div class="destapafuturo-stats">
+
 				<div class="row">
+					<div class="medium-6 columns">
 
-					<div class="medium-6">
-						<div class="row">
-							<h3 class="title-medium destapafuturo-stats-title">Nuestros logros en nueve años de <b class="df-title landing-color-secondary">Destapa Futuro</b> han sido:</h3>
+						<h3 class="title-medium destapafuturo-stats-title">Nuestros logros en nueve años de <b class="df-title landing-color-secondary">Destapa Futuro</b> han sido:</h3>
 
-							<ul class="destapafuturo-stats-list">
-								<li class="stats-box">
-									<ul class="inline-list-grid align-top">
-										<li class="has-image">
-											<i class="mdi mdi-check destapafuturo-stats-icons landing-color-secondary vtop"></i>
-										</li>
-										<li>
-											<span class="destapafuturo-stats-text"><b class="stats-numbers">390</b> Emprendedores beneficiados con capital semilla</span>
-										</li>
-									</ul>
-								</li>
-								<li class="stats-box">
-									<ul class="inline-list-grid align-top">
-										<li class="has-image">
-											<i class="mdi mdi-check destapafuturo-stats-icons landing-color-secondary vtop"></i>
-										</li>
-										<li>
-											<span class="destapafuturo-stats-text"><b class="stats-numbers">+ de US 11M</b> Entregados</span>
-										</li>
-									</ul>
-								</li>
-								<li class="stats-box">
-									<ul class="inline-list-grid align-top">
-										<li class="has-image">
-											<i class="mdi mdi-check destapafuturo-stats-icons landing-color-secondary vtop"></i>
-										</li>
-										<li>
-											<span class="destapafuturo-stats-text"><b class="stats-numbers">8000</b> Empleos generados</span>
-										</li>
-									</ul>
-								</li>
-								<li class="stats-box">
-									<ul class="inline-list-grid align-top">
-										<li class="has-image">
-											<i class="mdi mdi-check destapafuturo-stats-icons landing-color-secondary vtop"></i>
-										</li>
-										<li>
-											<span class="destapafuturo-stats-text"><b class="stats-numbers">260K</b> Emprendedores capacitados</span>
-										</li>
-									</ul>
-								</li>
-							</ul>
+						<ul class="destapafuturo-stats-list">
+							<li class="stats-box">
+								<ul class="inline-list-grid align-top">
+									<li class="has-image">
+										<i class="mdi mdi-check destapafuturo-stats-icons landing-color-secondary vtop"></i>
+									</li>
+									<li>
+										<span class="destapafuturo-stats-text"><b class="stats-numbers">390</b> Emprendedores beneficiados con capital semilla</span>
+									</li>
+								</ul>
+							</li>
+							<li class="stats-box">
+								<ul class="inline-list-grid align-top">
+									<li class="has-image">
+										<i class="mdi mdi-check destapafuturo-stats-icons landing-color-secondary vtop"></i>
+									</li>
+									<li>
+										<span class="destapafuturo-stats-text"><b class="stats-numbers">+ de US 11M</b> Entregados</span>
+									</li>
+								</ul>
+							</li>
+							<li class="stats-box">
+								<ul class="inline-list-grid align-top">
+									<li class="has-image">
+										<i class="mdi mdi-check destapafuturo-stats-icons landing-color-secondary vtop"></i>
+									</li>
+									<li>
+										<span class="destapafuturo-stats-text"><b class="stats-numbers">8000</b> Empleos generados</span>
+									</li>
+								</ul>
+							</li>
+							<li class="stats-box">
+								<ul class="inline-list-grid align-top">
+									<li class="has-image">
+										<i class="mdi mdi-check destapafuturo-stats-icons landing-color-secondary vtop"></i>
+									</li>
+									<li>
+										<span class="destapafuturo-stats-text"><b class="stats-numbers">260K</b> Emprendedores capacitados</span>
+									</li>
+								</ul>
+							</li>
+						</ul>
 
-							<h3 class="title-medium destapafuturo-stats-title-final landing-color-secondary">¿Qué estás esperando para aceptar el reto?</h3>
+						<h3 class="title-medium destapafuturo-stats-title-final landing-color-secondary">¿Qué estás esperando para aceptar el reto?</h3>
 
-						</div>
 					</div>
-
 				</div>
 
 			</div>

@@ -561,6 +561,12 @@ textarea.materialize-textarea {
 .anchors-sub-nav {
 	> li, > dd {
 
+		a {
+			&:hover {
+				color: #{$secondary-color};
+			}
+		}
+
 		&.active {
 			> a {
 				&:hover, &:focus {

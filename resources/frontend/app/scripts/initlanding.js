@@ -445,7 +445,8 @@ var app = app || {};
 
 				'.sticky-sub-nav': {
 					wrapperClassName: 'sticky-wrapper-subnav',
-					getWidthFrom: $('.destapafuturo-subnav')
+					getWidthFrom: $('.destapafuturo-subnav'),
+					topSpacing: 0
 				}
 			}
 
