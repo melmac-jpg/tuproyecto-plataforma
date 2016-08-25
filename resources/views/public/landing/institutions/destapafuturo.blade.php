@@ -302,7 +302,7 @@
 								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/frutas-exoticas-colombianas-encontraron-el-modelo-de-negocio-de-sus-vidas" class="item-thumb"><img src="http://static.tuproyecto.com/images/2016/05/1598693343.jpg" alt="BaseCook"></a>
 							</div>
 							<div class="content-item-list">
-								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/frutas-exoticas-colombianas-encontraron-el-modelo-de-negocio-de-sus-vidas" title="BaseCook"><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">BaseCook</h3></a>
+								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/frutas-exoticas-colombianas-encontraron-el-modelo-de-negocio-de-sus-vidas" title="BaseCook"><h4 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">BaseCook</h4></a>
 							</div>
 						</div>
 					</li>
@@ -312,7 +312,7 @@
 								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/diana-mara-caicedo-mujer-emprendedora" class="item-thumb"><img src="http://static.tuproyecto.com/images/2016/03/2089383353.jpg" alt="Agroprocesos"></a>
 							</div>
 							<div class="content-item-list">
-								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/diana-mara-caicedo-mujer-emprendedora" title="Agroprocesos"><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Agroprocesos</h3></a>
+								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/diana-mara-caicedo-mujer-emprendedora" title="Agroprocesos"><h4 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Agroprocesos</h4></a>
 							</div>
 						</div>
 					</li>
@@ -322,7 +322,7 @@
 								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/ecobikes-empresa-energia-renovable" class="item-thumb"><img src="http://static.tuproyecto.com/images/2016/06/1499948336.jpg" alt="EB EcoBikes"></a>
 							</div>
 							<div class="content-item-list">
-								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/ecobikes-empresa-energia-renovable" title="EB EcoBikes"><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">EB EcoBikes</h3></a>
+								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/ecobikes-empresa-energia-renovable" title="EB EcoBikes"><h4 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">EB EcoBikes</h4></a>
 							</div>
 						</div>
 					</li>
@@ -332,7 +332,7 @@
 								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/real-group-interactive-emprendimiento-destacado-valle" class="item-thumb"><img src="http://static.tuproyecto.com/images/2016/06/1806277884.jpg" alt="Real Group"></a>
 							</div>
 							<div class="content-item-list">
-								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/real-group-interactive-emprendimiento-destacado-valle" title="Real Group"><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Real Group</h3></a>
+								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/real-group-interactive-emprendimiento-destacado-valle" title="Real Group"><h4 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Real Group</h4></a>
 							</div>
 						</div>
 					</li>
@@ -342,7 +342,7 @@
 								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/zennaturals-una-empresa-responsable" class="item-thumb"><img src="http://static.tuproyecto.com/images/2016/07/322428221.jpg" alt="Zen Natural´s"></a>
 							</div>
 							<div class="content-item-list">
-								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/zennaturals-una-empresa-responsable" title="Zen Natural´s"><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Zen Natural´s</h3></a>
+								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/zennaturals-una-empresa-responsable" title="Zen Natural´s"><h4 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Zen Natural´s</h4></a>
 							</div>
 						</div>
 					</li>
@@ -352,7 +352,7 @@
 								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/rutech-ingenieria-inversa-a-disposicion-del-mercado-colombiano" class="item-thumb"><img src="http://static.tuproyecto.com/images/2016/07/1407629760.jpg" alt="Rutech"></a>
 							</div>
 							<div class="content-item-list">
-								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/rutech-ingenieria-inversa-a-disposicion-del-mercado-colombiano" title="Rutech"><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Rutech</h3></a>
+								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/rutech-ingenieria-inversa-a-disposicion-del-mercado-colombiano" title="Rutech"><h4 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Rutech</h4></a>
 							</div>
 						</div>
 					</li>
@@ -362,7 +362,7 @@
 								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/lynks-ingenieria-informacion-confiable-oportuna" class="item-thumb"><img src="http://static.tuproyecto.com/images/2016/08/25296428.jpg" alt="Lynks Ingenieria"></a>
 							</div>
 							<div class="content-item-list">
-								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/lynks-ingenieria-informacion-confiable-oportuna" title="Lynks Ingenieria"><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Lynks Ingenieria</h3></a>
+								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/lynks-ingenieria-informacion-confiable-oportuna" title="Lynks Ingenieria"><h4 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Lynks Ingenieria</h4></a>
 							</div>
 						</div>
 					</li>
@@ -372,7 +372,7 @@
 								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/thor-un-emprendimiento-ejemplar" class="item-thumb"><img src="http://static.tuproyecto.com/images/2016/08/1701333092.jpg" alt="Thor Internacional"></a>
 							</div>
 							<div class="content-item-list">
-								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/thor-un-emprendimiento-ejemplar" title="Thor Internacional"><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Thor Internacional</h3></a>
+								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/thor-un-emprendimiento-ejemplar" title="Thor Internacional"><h4 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Thor Internacional</h4></a>
 							</div>
 						</div>
 					</li>
@@ -382,7 +382,7 @@
 								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/ingerecuperar-una-empresa-transformadora" class="item-thumb"><img src="http://static.tuproyecto.com/images/2016/03/1606676314.jpg" alt="Ingerecuperar"></a>
 							</div>
 							<div class="content-item-list">
-								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/ingerecuperar-una-empresa-transformadora" title="Ingerecuperar"><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Ingerecuperar</h3></a>
+								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/ingerecuperar-una-empresa-transformadora" title="Ingerecuperar"><h4 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Ingerecuperar</h4></a>
 							</div>
 						</div>
 					</li>
@@ -392,7 +392,7 @@
 								<a href="http://redemprendedoresbavaria.net/blog/destapa_futuro/ser-emprendedor-ser-visionario-ser-ecologico-ser-diseclar" class="item-thumb"><img src="http://static.tuproyecto.com/images/2016/03/1477908068.jpg" alt="Diseclar"></a>
 							</div>
 							<div class="content-item-list">
-								<a href="http://redemprendedoresbavaria.net/blog/destapa_futuro/ser-emprendedor-ser-visionario-ser-ecologico-ser-diseclar" title="Diseclar"><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Diseclar</h3></a>
+								<a href="http://redemprendedoresbavaria.net/blog/destapa_futuro/ser-emprendedor-ser-visionario-ser-ecologico-ser-diseclar" title="Diseclar"><h4 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Diseclar</h4></a>
 							</div>
 						</div>
 					</li>
@@ -402,7 +402,7 @@
 								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/xaboriarte-un-chocolate" class="item-thumb"><img src="http://static.tuproyecto.com/images/2015/11/1321369233.jpg" alt="Xaboriarte"></a>
 							</div>
 							<div class="content-item-list">
-								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/xaboriarte-un-chocolate" title="Xaboriarte"><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Xaboriarte</h3></a>
+								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/xaboriarte-un-chocolate" title="Xaboriarte"><h4 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Xaboriarte</h4></a>
 							</div>
 						</div>
 					</li>
@@ -412,7 +412,7 @@
 								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/manifesto-cacao" class="item-thumb"><img src="http://static.tuproyecto.com/images/2015/11/346384378.jpg" alt="Manifesto Cacao"></a>
 							</div>
 							<div class="content-item-list">
-								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/manifesto-cacao" title="Manifesto Cacao"><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Manifesto Cacao</h3></a>
+								<a href="http://redemprendedoresbavaria.net/blog/emprendimiento/manifesto-cacao" title="Manifesto Cacao"><h4 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Manifesto Cacao</h4></a>
 							</div>
 						</div>
 					</li>
@@ -422,7 +422,7 @@
 								<a href="http://redemprendedoresbavaria.net/blog/proyectos/bichopolis-la-biodiversidad-transformando-la-agricultura" class="item-thumb"><img src="http://static.tuproyecto.com/images/2015/11/1660234663.jpg" alt="Bichopolis"></a>
 							</div>
 							<div class="content-item-list">
-								<a href="http://redemprendedoresbavaria.net/blog/proyectos/bichopolis-la-biodiversidad-transformando-la-agricultura" title="Bichopolis"><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Bichopolis</h3></a>
+								<a href="http://redemprendedoresbavaria.net/blog/proyectos/bichopolis-la-biodiversidad-transformando-la-agricultura" title="Bichopolis"><h4 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Bichopolis</h4></a>
 							</div>
 						</div>
 					</li>
@@ -432,7 +432,7 @@
 								<a href="http://redemprendedoresbavaria.net/blog/proyectos/color-al-cuadrado" class="item-thumb"><img src="http://static.tuproyecto.com/images/2015/11/564419613.jpg" alt="Color al Cuadrado"></a>
 							</div>
 							<div class="content-item-list">
-								<a href="http://redemprendedoresbavaria.net/blog/proyectos/color-al-cuadrado" title="Color al Cuadrado"><h3 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Color al Cuadrado</h3></a>
+								<a href="http://redemprendedoresbavaria.net/blog/proyectos/color-al-cuadrado" title="Color al Cuadrado"><h4 class="feature-entrepreneurship-title clean-header landing-color-secondary title-small paragraph-hpadding-both">Color al Cuadrado</h4></a>
 							</div>
 						</div>
 					</li>
