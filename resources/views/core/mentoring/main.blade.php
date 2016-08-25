@@ -204,7 +204,7 @@
 						</label>
 						<br>
 						<div class="small-12 tablet-4 medium-7 tablet-centered columns">
-							<a href="#" class="centered button small radius btn-shadow btn-lowerc">Ver más</a>
+							<a href="<%= Route.route('mentoria.mentor.show', {'mentor': nickname_usuario}) %>" class="centered button small radius btn-shadow btn-lowerc">Ver más</a>
 						</div>
 					</dd>
 				</dl>
@@ -1190,6 +1190,146 @@
 			</button>
 		<% } %>
 		<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>">
+	</script>
+
+	{{-- Section Detail Mentor --}}
+	<script type="text/template" id="mentor-detail-tpl">
+		<% if(owner){ %>
+			{{-- dropdown edit form --}}
+			<div id="drop-edit-form" data-dropdown-content class="md-dropdown drop-editing content medium" aria-hidden="true">
+				{{-- Render profile edit form --}}
+			</div>
+			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content medium" aria-hidden="true">
+				{{-- Render profile edit form --}}
+			</div>
+			<div id="drop-edit-form-lg" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
+				{{-- Render profile edit form --}}
+			</div>
+		<% } %>	
+		<section id="becoming-mentor-section" class="with-header">
+			<div id="mentor-header-content" class="<%- owner ? 'editable' : '' %>">
+				{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-mentor-profile') ) !!}
+				{{-- header panel --}}
+				<div class="header-becoming-a-mentor content-header-panel">
+					<div class="small-12 tablet-4 medium-8 tablet-centered columns">	
+						<ul class="inline-list-grid align-center">
+							<li class="has-image">
+								<div id="mentor-profile-main-image" class="wrapper-image-edit image-area-drop editable-profile-circle">
+									{{-- Render image template--}}
+								</div>
+							</li>
+							<li>
+								<div class="row col-equal-height">
+									<div class="mobile-9 columns">
+										<ul class="carduser-info-basic">
+											<li><h4 class="white-text"> <%- nombre_usuario %></h4> </li>
+											<li>
+												<p class="white-text"><a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>"><%= window.Misc.strToNickname(nickname_usuario) %></a>
+													<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad) && nombre_ciudad.length) { %>
+													<%- nombre_ciudad %>, <%- nombre_pais %>
+													<% } %>
+												</p>
+											</li>
+											<li>
+												<div id="mentor-expertise-container" class="editable-item">
+													{{-- Render info expertise --}}
+												</div>
+											</li>
+										</ul>
+									</div>
+									<div class="mobile-3 columns">
+										@if (Auth::check())
+											<% if(!owner){ %>
+												<a href="#" title="" id="request-mentoring" class="button small sky-blue bold-btn radius btn-lowerc btn-shadow"  area-title="¡Solicitar Mentoría!">
+													<i class="mdi mdi-presentation icon-btn"></i>
+													Solicitar mentoría
+												</a>
+											<% } %>
+										@endif
+									</div>
+								</div>
+							</li>
+						</ul>
+					</div>	
+				</div>
+				<br></br>
+				<div class="row">
+					<div class="small-6 columns">
+						<p class=" text-center"> Última actividad hace 5 días </p>
+						<div id="container-sections-mentoring">
+							<br>
+							<h4 class="clean-header sky-blue-text">
+								En qué puedo ayudar
+							</h4>
+							<div id="mentor-asisstance-container" class="editable-item">
+								{{-- Render info assistance--}}
+							</div>
+							<br>
+							<h4 class="clean-header sky-blue-text">
+								Mi experiencia
+							</h4>
+							<div id="mentor-experience-container" class="editable-item">
+								{{-- Render info experience--}}
+							</div>
+						</div>
+					</div>
+					<div class="small-6 columns">
+						<p class=" text-center"> Ver perfil de <a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" target="_blank"><%- nombre_usuario %></a></p>	
+						<div id="container-sections-mentoring">
+							<br>
+							<div id="mentor-specialities-container" class="input-field">
+								<h4 class="thin-header sky-blue-text">Especialidades (áreas de experiencia)</h4>
+								<% if(owner){ %>
+									<select name="codigo_especialidad" id="codigo_especialidad" class="choice-filter-specialities" placeholder="Seleccione una especialidad" data-placeholder="Seleccione una especialidad">
+										<option value="" selected disabled>Seleccione una especialidad</option>
+										@foreach( App\Especialidad::getSpecialties() as $key => $value)
+											<option value="{{ $key }}">{{ $value }}</option>
+										@endforeach
+									</select>
+								<% } %>		
+								<div class="content-data-list content-specialities-list">
+									<ul class="list-info-editing list-specialities-mentor disc text-md">
+										{{-- Render views item of specialities --}}
+									</ul>
+								</div>
+							</div>
+							<br>
+							<div id="mentor-economic-sector-container" class="input-field">
+								<h4 class="thin-header sky-blue-text">Sectores Económicos (industrias)</h4>
+								<% if(owner){ %>
+									<select name="codigo_sector_economico" id="codigo_sector_economico" class="choice-filter-economic-sector" data-placeholder="Selecciona sector económico" placeholder="Selecciona sector económico">
+										<option value="" selected disabled>Seleccione sector económico</option>
+										@foreach( App\SectorEconomico::getSectors() as $sector)
+											<option value="{{ $sector->codigo_sector_economico }}">{{ $sector->nombre_sector_economico }}</option>
+										@endforeach
+									</select>
+								<% } %>	
+								<div class="content-data-list content-economic-sector-list">
+									<ul class="list-info-editing list-economic-sector-mentor disc text-md">
+										{{-- Render views item of economic-sector --}}
+									</ul>
+								</div>
+							</div>			
+						</div>
+					</div>
+				</div>
+				{!! Form::close() !!}
+			</div>
+		</section>	
+	</script>
+
+	<script type="text/template" id="economic-sector-item-tpl">
+		<em><%- nombre_sector_economico %></em>
+		<% if(owner){ %>
+			<a href="#" title="Borrar" class="close remove-economic-sector">&#215;</a>
+		<% } %>	
+	</script>
+
+	<script type="text/template" id="specialities-item-mentor-tpl">
+		<em><%- nombre_especialidad %></em>
+		<% if(owner){ %>
+			<a href="#" title="Borrar" class="close remove-specialities">&#215;</a>
+		<% } %>		
 	</script>
 
 @stop

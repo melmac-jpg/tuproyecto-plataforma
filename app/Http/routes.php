@@ -134,7 +134,7 @@ Route::group(['middleware' => 'auth'], function()
 			Route::get('proyecto', ['as' => 'mentoria.proyectos.proyecto', 'uses' => 'MentoriaController@getProjects']);
 		});
 
-		Route::resource('mentor', 'MentorController', ['only' => ['index', 'store']]);
+		Route::resource('mentor', 'MentorController', ['only' => ['index', 'show', 'store', 'update']]);
 		Route::get('mentor/create/{user}', ['as' => 'mentoria.mentor.create', 'uses' => 'MentoriaController@create']);
 	});
 	Route::get('mentoria/{rol?}', ['as' => 'mentoria.index', 'uses' => 'MentoriaController@index'])->where('rol', 'emprendedor|mentor');
