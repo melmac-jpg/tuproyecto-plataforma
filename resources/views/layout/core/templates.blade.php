@@ -1063,7 +1063,6 @@
 		<p>{{ Lang::get('user.contact.remove.confirm') }}</p>
 	</script>
 
-
 	{{-- Template for image loader --}}
 	<script type="text/template" id="qq-img-uploader-template">
 	    <div class="qq-uploader-selector qq-uploader-picture" qq-drop-area-text="Arrastra una imagen aquí">
@@ -1144,48 +1143,6 @@
 			</a>
 			<a href="#" title="Quitar notificación" class="remove-notify content-close">&times;</a>
 		</div>
-	</script>
-
-	<script type="text/template" id="economic-sector-form-tpl">
-		<div class="row">
-			<h4 class="clean-header sky-blue-text">
-				Sectores Económicos (industrias)
-			</h4>
-			<div class="tablet-12 tablet-centered columns">
-				<select name="codigo_sector_economico" id="codigo_sector_economico" class="choice-select browser-default choice-filter-economic-sector" data-placeholder="Selecciona sector económico" placeholder="Selecciona sector económico">
-					<option value=""></option>
-					@foreach( App\SectorEconomico::getSectors() as $sector)
-						<option value="{{ $sector->codigo_sector_economico }}">{{ $sector->nombre_sector_economico }}</option>
-					@endforeach
-				</select>
-			</div>
-		</div>
-	</script>
-
-	<script type="text/template" id="economic-sector-item-tpl">
-		<em><%- nombre_sector_economico %></em>
-		<a href="#" title="Borrar" class="remove-economic-sector">&#215;</a>
-	</script>
-
-	<script type="text/template" id="mentor-specialities-form-tpl">
-		<div class="row">
-			<h4 class="clean-header sky-blue-text">
-				Especialidades (áreas de experiencia)
-			</h4>
-			<div class="tablet-12 tablet-centered columns">
-				<select name="codigo_especialidad" id="codigo_especialidad" class="browser-default choice-select choice-filter-specialities" placeholder="Seleccione una especialidad">
-					<option></option>
-					@foreach( App\Especialidad::getSpecialties() as $key => $value)
-						<option value="{{ $key }}">{{ $value }}</option>
-					@endforeach
-				</select>
-			</div>
-		</div>
-	</script>
-
-	<script type="text/template" id="specialities-item-mentor-tpl">
-		<em><%- nombre_especialidad %></em>
-		<a href="#" title="Borrar" class="remove-specialities">&#215;</a>
 	</script>
 
 	{{-- Templates for create company --}}

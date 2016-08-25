@@ -1192,4 +1192,15 @@
 		<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>">
 	</script>
 
+	<script type="text/template" id="economic-sector-item-tpl">
+		<em><%- nombre_sector_economico %></em>
+		<a href="#" title="Borrar" class="remove-economic-sector">&#215;</a>
+	</script>
+
+
+	<script type="text/template" id="specialities-item-mentor-tpl">
+		<em><%- nombre_especialidad %></em>
+		<a href="#" title="Borrar" class="remove-specialities">&#215;</a>
+	</script>
+
 @stop
