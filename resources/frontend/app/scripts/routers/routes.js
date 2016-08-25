@@ -15,6 +15,7 @@ app || (app = {});
 			'foro/:category': 'getPostsCategory',
 			'foro/:category/:forum': 'getForum',
 			'muro(/)': 'getWallMain',
+			'mentoria/mentor/:mentor': 'getMentorProfile',
 			'mentoria/mentor/create/:user': 'getMentoringCreateMentor',
 			'mentoria/mentor(?*queryString)': 'getMentorsMain',
 			'mentoria/:rol/preguntas/create(?*queryString)': 'getMentoringCreateQuestion',
@@ -118,6 +119,7 @@ app || (app = {});
 			this.metoringSwitchRoles = new app.MentoringSwitchRolesView();
 
 			this.adviceModel = new app.AdviceModel();
+			this.mentorModel = new app.MentorModel();
 			// this.mentoringView = new app.MentoringView({ model:this.adviceModel });
 
 			/*Mentoring Evaluation Resources*/
@@ -160,7 +162,7 @@ app || (app = {});
 
 			//Events handlers
 			this.on('route', this.checkSection );
-			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor, route:getMentorsMain', this.buildBreadcrumb );
+			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor, route:getMentorsMain, route:getMentorProfile', this.buildBreadcrumb );
 			/*handlers*/
 			this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
 			this.on('route:getForumMain route:getProject route:getGroup route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
@@ -1215,8 +1217,7 @@ app || (app = {});
 		},
 
 		/**
-		* show list mentors
-		* @param user
+		* Init Main Group
 		*/
 		getMentorsMain: function (queryString) {
 
@@ -1224,6 +1225,24 @@ app || (app = {});
 
 			this.metoringSwitchRoles.parameters = {'rol': 'emprendedor', 'tab': 'mentores', 'action': 'mentores', 'dataFilter': queries};
 			this.metoringSwitchRoles.render();
+		},
+
+		/**
+		* show view mentor
+		* @param user
+		*/
+		getMentorProfile: function (mentor) {
+
+			this.mentorModel.idAttribute = 'codigo_usuario';
+			this.mentorModel.set({'codigo_usuario': mentor}, {'silent':true});
+
+			if ( this.profileMentorView instanceof Backbone.View ){
+				this.profileMentorView.stopListening();
+				this.profileMentorView.undelegateEvents();
+			}
+
+			this.profileMentorView = new app.ProfileMentorView({ model: this.mentorModel });
+			this.mentorModel.fetch();
 		}
 
 	}) );

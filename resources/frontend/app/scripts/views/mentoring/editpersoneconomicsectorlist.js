@@ -16,7 +16,8 @@ app || (app = {});
 			'change .choice-filter-economic-sector': 'onEditForm'
 		},
 		parameters: {
-			codigo_persona: ''
+			codigo_persona: '',
+			owner: ''
 		},
 
 		/**
@@ -24,7 +25,7 @@ app || (app = {});
 		*/
 		initialize : function(opts) {
 
-			 _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+		    _.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
 			 // Extend options parameters
 			if( _.isObject(opts.parameters) ){
@@ -139,7 +140,10 @@ app || (app = {});
 
 			var view = new app.PersonEconomicSectorItemView( {
 				model: economicSectorModel,
-				parameters: { codigo_persona: this.parameters['codigo_persona'] }
+				parameters: { 
+					codigo_persona: this.parameters['codigo_persona'],
+					owner: this.parameters['owner']
+				 }
 			} );
 			this.$wrapperData.append( view.render().el );
 		},

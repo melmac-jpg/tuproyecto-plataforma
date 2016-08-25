@@ -47,6 +47,23 @@ class TemaMentoria extends Model {
         });
    	}
 
+   	/**
+	* Themes Mentoring list.
+	*/
+	public static function getThemesList()
+	{
+        if (Cache::has('_themes_mentoring_list')) {
+            return Cache::get('_themes_mentoring_list');    
+        }
+
+        return Cache::rememberForever('_themes_mentoring_list', function() {
+            $query = TemaMentoria::query();
+            $query->where('codigo_estado', Estado::getState('active'));
+            $query->orderby('nombre_tipo_asesoria', 'asc');
+            return $query->get();    
+        });
+   	}
+
 	/**
 	* Defining Relations
 	*/

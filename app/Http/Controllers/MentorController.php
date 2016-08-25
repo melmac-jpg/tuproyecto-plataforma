@@ -129,9 +129,18 @@ class MentorController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Request $request, $id)
     {
-        //
+        if ($request->ajax()) {
+
+            $mentor = Persona::getMentorUrl($id);
+
+            if(!$mentor instanceof Persona) {
+                abort(404);
+            }
+            return response()->json(Persona::buildMentor($mentor));
+        }
+        return view('core/mentoring/main');
     }
 
     /**
@@ -154,7 +163,54 @@ class MentorController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        if($request->ajax()) {
+            // Decrypt src-params
+            list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
+            if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+                abort(403);
+            }
+            $user = Usuario::find($codigo_usuario);
+            if(!$user instanceof Usuario) {
+                abort(404);
+            }
+            $person = Persona::find($user->persona->codigo_persona);
+            if(!$person instanceof Persona) {
+                App::abort(404);
+            }
+            // Validate users update mentor
+            if(in_array(Auth::user()->codigo_usuario, $user->getAllowedUsers())) {
+                $data = $request->all();
+                DB::beginTransaction();
+                try{
+                    $person->fill($data);
+                    if($request->has('codigo_especialidad_destaca')){
+                        $person->codigo_especialidad = $request->input("codigo_especialidad_destaca");
+                    }
+
+                    if($request->has('forma_ayuda_mentoria')){
+                        $person->forma_ayuda_mentoria = $request->input("forma_ayuda_mentoria");
+                    }
+                    
+                    $user->fill($data);
+
+                    $person->save();
+                    $user->save();
+
+                    // Prepare response
+                    $response = Persona::buildMentor(Persona::getMentorUrl($user->nickname_usuario));
+                    $response->success = true;
+
+                    DB::commit();
+                    return response()->json($response);
+                }catch(\Exception $e){
+                    DB::rollback();
+                    Log::error($e->getMessage());
+                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                }
+            }
+            abort(403);
+        }
+        abort(404);
     }
 
     /**

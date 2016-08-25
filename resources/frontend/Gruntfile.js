@@ -309,6 +309,10 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/mentoringcalificationtaskitem.js',
 							'./app/scripts/views/mentoring/mentoringcalificationtasklist.js',
 							'./app/scripts/views/mentoring/form/createquestion.js',
+							'./app/scripts/views/mentoring/form/editmentor.js',
+							'./app/scripts/views/mentoring/form/mentoreditassistance.js',
+							'./app/scripts/views/mentoring/form/mentoreditexperience.js',
+							'./app/scripts/views/mentoring/form/mentoreditexpertise.js',
 							'./app/scripts/views/mentoring/form/creatementor.js',
 							'./app/scripts/views/mentoring/editmentorspecialities.js',
 							'./app/scripts/views/mentoring/mentorspecialitiesitem.js',
@@ -316,6 +320,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/personeconomicsectoritem.js',
 							'./app/scripts/views/mentoring/mentorlist.js',
 							'./app/scripts/views/mentoring/mentoritem.js',
+							'./app/scripts/views/mentoring/profilementor.js',
 							'./app/scripts/views/mentoring/mentoringavailability.js',
 							'./app/scripts/views/mentoring/confirmremovementoring.js',
 							'./app/scripts/views/like.js',
@@ -551,6 +556,20 @@ module.exports = function(grunt) {
 				files: {
 					'../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
+				}
+			},
+			landing: {
+				options: {
+					loadPath: [
+						'./app/libs/foundation/scss',
+						'./app/libs/Materialize/sass',
+						'./app/libs/fontawesome/scss',
+						'./app/libs/slick.js/slick',
+						'./app/libs/'
+					],
+				},
+				files: {
+					'../../public/css/landing.css': './app/scss/landing.scss'
 				}
 			},
 			landing: {
