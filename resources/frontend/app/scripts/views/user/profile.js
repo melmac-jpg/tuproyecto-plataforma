@@ -1054,7 +1054,7 @@ app || (app = {});
             if( e !== undefined)
                 e.preventDefault();
 
-            var requestMentoring = new app.RequestMentoringView( {model:this.mentorEntrepreneurModel} );
+            var requestMentoring = new app.RequestMentoringView( {model:this.model} );
 
             requestMentoring.codigo_usuario = this.model.get('codigo_usuario');
 

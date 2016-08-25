@@ -16,7 +16,8 @@ app || (app = {});
 			'change .choice-filter-specialities': 'onEditForm'
 		},
 		parameters: {
-			codigo_usuario: ''
+			codigo_usuario: '',
+            owner: ''
 		},
 
 		/**
@@ -24,7 +25,7 @@ app || (app = {});
 		*/
 		initialize : function(opts) {
 
-			 _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+			_.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
 			 // Extend options parameters
 			if( _.isObject(opts.parameters) ){
@@ -139,7 +140,10 @@ app || (app = {});
 
 			var view = new app.MentorSpecialitiesItemView( {
 				model: specialitiesModel,
-				parameters: { codigo_usuario: this.parameters['codigo_usuario'] }
+				parameters: { 
+					codigo_usuario: this.parameters['codigo_usuario'],
+                    owner: this.parameters['owner'] 
+				}
 			} );
 			this.$wrapperData.append( view.render().el );
 		},

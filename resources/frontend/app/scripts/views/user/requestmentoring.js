@@ -27,6 +27,7 @@ app || (app = {});
             _.extend(this.parameters, opts.parameters);
             //Init Attributes
             this.$modalBase = $('#modal-base-tp');
+
             this.configAlert = {
                 'wrapper': '#modal-base-tp',
                 'closeTime': 7000,
@@ -34,9 +35,12 @@ app || (app = {});
                 'speedClose': 500
             };
 
+            this.adviceModel = new app.AdviceModel();
+
             // Events Listener
             this.listenTo( this.model, "request", this.loadSpinner );
             this.listenTo( this.model, "sync", this.responseServer );
+            this.listenTo( this.adviceModel, "sync", this.responseServer );
         },
 
         /*
@@ -44,13 +48,10 @@ app || (app = {});
         */
         render: function(){
 
-            var attributes = {};
-            attributes.codigo_usuario = this.codigo_usuario;
-            attributes.type = this.type;
-            attributes.codigo_proyecto = this.codigo_proyecto;
-            attributes.nombre_proyecto = this.nombre_proyecto;
+            var attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );
+            this.$tags_asesoria = this.$('#tags_asesoria');
 
             //Init Attributes
             this.$formCreate = this.$('#form-request-mentoring');
@@ -58,6 +59,7 @@ app || (app = {});
             if( _.has($.fn, 'foundation') )
                 this.$el.foundation('abide');
 
+            
             return this;
         },
 
@@ -70,8 +72,16 @@ app || (app = {});
                 this.$el.foundation('abide');
             }
 
+            // reload plugins
             if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
                 window.initComponent.chosenTrigger();
+
+            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+                window.initComponent.select2Trigger();
+            
+            if( typeof window.initComponent.initConfigForm == 'function' )
+                window.initComponent.initConfigForm(); 
+
         },
 
         /**
@@ -82,7 +92,7 @@ app || (app = {});
 
             var data = window.Misc.formToJson( e.target );
 
-            this.model.save( data, {patch: true} );
+            this.adviceModel.save( data, {patch: true} );
 
             this.$formCreate.find(':submit').addClass('disabled');
         },
@@ -159,6 +169,24 @@ app || (app = {});
                     }, this);
                 }
             }
+        },
+
+        /**
+        * Init Tags Input
+        */
+        renderTagsPost: function () { 
+
+            this.$tags_asesoria.tagsInput({
+                'autocomplete_url': document.url + Route.route('tag.index'),
+                'autocomplete': { selectFirst:true, width:'300px', autoFill:true },
+                'height': 'auto',
+                'width': '100%',
+                'interactive': true,
+                'defaultText': 'Agrega una etiqueta',
+                'removeWithBackspace' : true,
+                'minChars' : 1,
+                'placeholderColor' : '#666666'
+            });
         }
     });
 
