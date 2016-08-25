@@ -1,0 +1,51 @@
+%destapafuturo-navmenu {
+	#destapafuturo-navmenu {
+		padding: rem-calc(0 25);
+
+
+		.destapafuturo-subnav {
+			text-align: center;
+
+			> dd {
+				float: none;
+
+				> a {
+					padding-top: rem-calc(15);
+				}
+			}
+		}
+
+		.subnav-actions {
+			table-layout: fixed;
+
+			.opts-nav-subnav {
+				width: 100%;
+				padding: 0;
+			}
+
+			.opts-action-subnav {
+				width: auto;
+				float: right;
+				height: rem-calc(74);
+				line-height: rem-calc(74);
+			}
+		}
+
+		@media #{$mobile-only}, #{$small-only} {
+			.subnav-actions {
+
+				.opts-nav-subnav {
+					float: left;
+				}
+
+				.opts-action-subnav {
+					display: block;
+					width: 100%;
+					visibility: visible;
+					float: left;
+    			text-align: center;
+				}
+			}
+		}
+	}
+}

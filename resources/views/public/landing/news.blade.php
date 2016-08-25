@@ -4,7 +4,7 @@
 		<div class="row">
 	        <div class="small-12 columns">
 	            <h2 class="text-left title-section-land">
-	            	{{{ isset($parameters['title_blog']) ? $parameters['title_blog'] : '' }}}
+	            	{!! isset($parameters['title_blog']) ? $parameters['title_blog'] : '' !!}
 	           	</h2>
 	        </div>
 	    </div>

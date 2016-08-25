@@ -56,11 +56,19 @@ var app = app || {};
 		*/
 		initAnchor: function () {
 			var config = {
-			  'anchor-topage' : {
+				'anchor-topage' : {
 					'parentDelegate': 'body',//'#wrapper-land',
 					'anchorLink': '.anchor-topage',
 					'duration': 1000,
 					'gutter': -84
+				},
+
+				'anchor-tosection' : {
+					'parentDelegate': '.anchors-sub-nav',
+					'anchorLink': '.anchor-tosection',
+					'activation': true,
+					'duration': 1000,
+					'gutter': 0
 				}
 			};
 
@@ -198,13 +206,13 @@ var app = app || {};
 						{
 							breakpoint: 1440,
 							settings: {
-								slidesToShow: 3
+								slidesToShow: 4
 							}
 						},
 						{
 							breakpoint: 1200,
 							settings: {
-								slidesToShow: 2
+								slidesToShow: 3
 							}
 						},
 						{
@@ -361,7 +369,68 @@ var app = app || {};
 						// instead of a settings object
 					]
 					// pauseOnDotsHover: true
+				},
+
+				'.slick-tabs': {
+					dots: false,
+					slidesToShow: 8,
+					slidesToScroll: 1,
+					centerMode: false,
+					autoplay: false,
+					autoplaySpeed: 6000,
+					infinite: false,
+					speed: 350,
+					cssEase: 'ease',
+					arrows: true,
+					centerPadding: '0px',
+					adaptiveHeight: true,
+					variableWidth: false,
+					verticalSwiping: true,
+					responsive: [
+						// {
+						// 	breakpoint: 1440,
+						// 	settings: {
+						// 		slidesToShow: 5
+						// 	}
+						// },
+						{
+							breakpoint: 1200,
+							settings: {
+								slidesToShow: 4
+							}
+						},
+						{
+							breakpoint: 980,
+							settings: {
+								slidesToShow: 3,
+								centerPadding: '0px'
+							}
+						},
+						{
+							breakpoint: 640,
+							settings: {
+								slidesToShow: 2,
+								centerPadding: '0px',
+								arrows: false
+							}
+						},
+						{
+							breakpoint: 480,
+							settings: {
+								slidesToShow: 1,
+								centerPadding: '0px',
+								arrows: false
+							}
+						}
+						// You can unslick at a given breakpoint now by adding:
+						// settings: "unslick"
+						// instead of a settings object
+					]
+					// prevArrow: '<a href="#" style="background: red"><i class="fa fa-angle-left"></i></a>',
+					// nextArrow: '<a href="#" style="background: red"><i class="fa fa-angle-right"></i></a>'
+					// pauseOnDotsHover: true
 				}
+
 			};
 
 			for (var selector in config) {
@@ -375,6 +444,27 @@ var app = app || {};
 							// trigger ellipsis
 							_this.configEllipsis();
 						});
+
+						// assign events to tabs
+						if( $el.data('tab') !== undefined ) {
+
+							$el.on('.focus.fndtn.tab click.fndtn.tab', '.tab-title > a', function (event) {
+								var settingsTab = Foundation.libs.tab.S(this).closest('[data-tab]').data('tab-init');
+
+								if (!settingsTab.is_hover || Modernizr.touch) {
+									event.preventDefault();
+									event.stopPropagation();
+
+									$(document).foundation('tab', 'toggle_active_tab', Foundation.libs.tab.S(this).parent());
+								}
+							});
+
+							$el.on('mouseenter.fndtn.tab', '.tab-title > a', function (event) {
+								var settingsTab = Foundation.libs.tab.S(this).closest('[data-tab]').data('tab-init');
+
+          						if (settingsTab.is_hover) $(document).foundation('tab', 'toggle_active_tab', Foundation.libs.tab.S(this).parent());
+							});
+						}
 					}
 				});
 			}
@@ -432,7 +522,13 @@ var app = app || {};
 				'.sticky-top-menu': {
 					wrapperClassName: 'sticky-wrapper-topmenu',
 					getWidthFrom: $('#header-land'),
-					topSpacing: 0,
+					topSpacing: 0
+				},
+
+				'.sticky-sub-nav': {
+					wrapperClassName: 'sticky-wrapper-subnav',
+					getWidthFrom: $('.destapafuturo-subnav'),
+					topSpacing: 0
 				}
 			}
 
@@ -454,7 +550,7 @@ var app = app || {};
 
 					settings = $.extend({}, config[selector], defaults);
 
-					if( !$el.parent('[class*="sticky-wrapper"]').length ){
+					if( !$el.parent().hasClass('is-sticky') ){
 						$el.sticky( settings );
 
 						// handler events
@@ -466,6 +562,17 @@ var app = app || {};
 									$el.removeClass('sticky-menu-limit');
 								}
 							});
+						}
+
+						if( $el.hasClass('sticky-sub-nav') ) {
+							$el.off('sticky-start');
+							$el.off('sticky-end');
+							$el.on('sticky-start', function() {
+								$el.find('.opts-action-subnav').removeClass('hidedark');
+							});
+	  						$el.on('sticky-end', function() {
+	  							$el.find('.opts-action-subnav').addClass('hidedark');
+	  						});
 						}
 					}
 				});
@@ -507,25 +614,56 @@ var app = app || {};
         * init tab config
         */
         initTabs: function () {
-        	$('[data-tab].tabs-route').off('toggled');
-            $('[data-tab].tabs-route').on('toggled', function(event, tab) {
 
-                var $elTab = $(event.currentTarget),
-                    refTab = $elTab.find('dd.active a, .tab-title.active a').attr('aria-controls');
+        	$('[data-tab].tabs-route, [data-tab].tabs-progress-bar').off('toggled');
+			$('[data-tab].tabs-route').on('toggled', function(event, tab) {
 
-                $('#'+refTab).addClass('active')
-                             .siblings('.content').removeClass('active');
-            });
+				var $elTab = $(event.currentTarget),
+					$linkActive = $elTab.find('dd.active a, .tab-title.active a'),
+					refTab = $linkActive.attr('aria-controls');
 
-            $(document).on('click', '.tabs-content .content > .close', function (event) {
-                event.preventDefault();
+				// if is url to go that
+				if( window.Misc.isUrl($linkActive.attr('href')) && $elTab.hasClass('tabs-redirect') ) {
+					window.Misc.redirect($linkActive.attr('href'));
 
-                var idContent = $(event.currentTarget).parents('.content')
-                                                        .removeClass('active').attr('id');
+				}else {
 
-                $('[aria-controls="'+ idContent +'"]').attr('aria-selected', false)
-                                                         .parent().removeClass('active');
-            });
+					if( refTab != '' ) {
+						$('#'+refTab).addClass('active')
+									 .siblings('.content').removeClass('active');
+					}
+				}
+
+			});
+
+			// event close tabs
+			$(document).on('click', '.tabs-content .content > .close', function (event) {
+				event.preventDefault();
+
+				var idContent = $(event.currentTarget).parents('.content')
+														.removeClass('active').attr('id');
+
+				$('[aria-controls="'+ idContent +'"]').attr('aria-selected', false)
+														 .parent().removeClass('active');
+			});
+
+			// event progress bar completed
+			$('[data-tab].tabs-progress-bar').on('toggled', function (event, tab) {
+
+				var $elTab = $(event.currentTarget),
+					$tabChildren = $elTab.find('dd, .tab-title'),
+					$barProgress = $elTab.find('.bar__fill');
+
+				var percentageBar =  ($tabChildren.index($tabChildren.filter('.active'))) / ($tabChildren.length - 1) * 100;
+				$barProgress.css({'width': percentageBar + '%' });
+			});
+
+			window.setTimeout(function () {
+				$('[data-tab].tabs-progress-bar').trigger('toggled');
+			}, 1500);
+
+			// init materialize tabs
+			// $('ul.tabs-sub-nav').tabs();
         },
 
 		/**
@@ -919,6 +1057,10 @@ var app = app || {};
 
 				$dropdown.css('top', '0px');
 			}
+		},
+
+		"magellan-expedition": {
+			destination_threshold: 0,
 		}
 	});
 

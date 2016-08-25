@@ -20,7 +20,9 @@ class Modulo extends Model {
     	switch ($module) :
 		    case 'forum': return 1;
 		    case 'wall': return 2;
+		    case 'header': return 3;
 		    case 'banner': return 4;
+		    case 'sitemap': return 7;
 		    case 'projects': return 9;
 		    case 'calendar': return 13;
 		    case 'blog': return 14;

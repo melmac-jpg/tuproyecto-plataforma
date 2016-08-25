@@ -11,7 +11,7 @@ app || (app = {});
 
     app.MentoringCreateMentorView = Backbone.View.extend({
 
-        el: '#mentor-profile-section',
+        el: '#mentoring-content',
         template: _.template( ($('#profile-mentor-tpl').html() || '') ),
         templateMainImg: _.template( ($('#main-image-profile-mentor-tpl').html() || '') ),
         events: {
@@ -130,7 +130,7 @@ app || (app = {});
 
             if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
                 window.initComponent.select2Trigger();
-            
+
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
 
@@ -263,7 +263,7 @@ app || (app = {});
                 templateImgUploader: 'qq-img-uploader-template',
                 configImg: {
                     maxWidthImg : 240 * 5,
-	                maxHeightImg : 240 * 5, 
+	                maxHeightImg : 240 * 5,
 	                minWidthImg : 240,
 	                minHeightImg : 240
                 },

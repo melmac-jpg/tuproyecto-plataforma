@@ -1,10 +1,10 @@
 %destapafuturo-stats-section {
+
 	#destapafuturo-stats-section {
 		background: $white url('http://static.tuproyecto.com/images/landing/redbavaria/gente-corriendo.png') no-repeat right center;
 		padding: rem-calc(80 0);
 
 		.destapafuturo-stats {
-			margin-left: rem-calc(43);
 
 			.destapafuturo-stats-title {
 				color: $monsoon;
@@ -52,7 +52,6 @@
 		@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
 			.destapafuturo-stats {
 				border-left: none;
-				margin-top: -100px;
 				margin-left: 0;
 			}
 		}
