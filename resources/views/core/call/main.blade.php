@@ -268,7 +268,7 @@
 
 								<% if(documentos.length) { %>
 									<li class="tab-title">
-										<a href="#content-documents-call" title="Documentos" class="linkto-inst-color">Documentos</a>
+										<a href="#content-documents-call" title="{{ transtp('programs.attached') }}" class="linkto-inst-color">{{ transtp('programs.attached') }}</a>
 									</li>
 								<% } %>
 							</ul>
@@ -361,7 +361,7 @@
 									<div class="panel-content radius with-title">
 										<h6 class="title-panel" class="title-course-main bold-header h-hollow-bottom">
 											<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-file-multiple"></i></span>
-											Documentos de la convocatoria
+											{{ transtp('programs.attached') }}
 										</h6>
 										<ul class="list-content-tabs">
 											<% _.each(documentos, function(documento) { %>
