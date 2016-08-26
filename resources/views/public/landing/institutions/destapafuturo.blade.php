@@ -14,7 +14,7 @@
 			</dl>
 		</li>
 		<li class="opts-action-subnav has-image no-warp hidedark">
-			<a href="http://redemprendedoresbavaria.net/convocatoria?type=1" class="button xmedium button-inst-secondary btn-clean-margin radius thin-text">Inscríbete</a>
+			<a href="http://redemprendedoresbavaria.net/register" class="button xmedium button-inst-secondary btn-clean-margin radius thin-text">Inscríbete</a>
 		</li>
 	</ul>
 </section>
