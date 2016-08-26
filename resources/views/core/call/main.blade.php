@@ -509,7 +509,7 @@
 										<% if(opened) { %>
 											<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="button tiny sky-blue radius btn-shadow btn-resetc btn-clean-margin">
 												<i class="mdi mdi-login vtop icon-btn"></i>
-												Participar en convocatoria
+												{{ transtp('programs.apply') }}
 											</a>
 										<% } %>
 									</li>
