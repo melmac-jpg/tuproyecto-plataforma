@@ -539,7 +539,8 @@ var app = app || {};
 
 				'.sticky-sub-nav': {
 					wrapperClassName: 'sticky-wrapper-subnav',
-					getWidthFrom: $('.destapafuturo-subnav'),
+					getWidthFrom: $('#destapafuturo-navmenu'),
+					responsiveWidth: true,
 					topSpacing: 0
 				}
 			}

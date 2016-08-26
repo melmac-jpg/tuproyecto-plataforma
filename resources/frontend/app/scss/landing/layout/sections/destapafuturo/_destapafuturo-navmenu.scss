@@ -32,6 +32,17 @@
 		}
 
 		@media #{$mobile-only}, #{$small-only} {
+
+			.destapafuturo-subnav {
+				> dd {
+					> a {
+						padding: {
+							bottom: rem-calc(15);
+						}
+					}
+				}
+			}
+
 			.subnav-actions {
 
 				.opts-nav-subnav {
@@ -44,6 +55,17 @@
 					visibility: visible;
 					float: left;
     			text-align: center;
+					height: auto;
+					line-height: normal;
+					padding: {
+						top: rem-calc(10);
+						bottom: rem-calc(10);
+					}
+
+					> button, .button {
+						padding: rem-calc(8 16 9);
+						font-size: rem-calc(13);
+					}
 				}
 			}
 		}
