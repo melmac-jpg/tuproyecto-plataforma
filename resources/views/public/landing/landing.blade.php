@@ -223,8 +223,8 @@
 			<figure class="content-image-banner"></figure>
 			<div class="content-banner">
 				<div class="row">
-					<div class="small-11 small-centered columns">
-						<div class="text-content-banner panel-content radius text-center show-for-tablet-up">
+					<div class="mobile-12 medium-11 medium-centered columns">
+						<div class="text-content-banner panel-content radius text-center">
 							<div class="text-banner text-center">{!! (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') !!}</div>
 						</div>
 					</div>

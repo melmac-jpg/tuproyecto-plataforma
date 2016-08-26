@@ -11,7 +11,7 @@ use TuProyecto;
 
 use Auth, URL, Input, Queue;
 
-use Custom\Terpel, Custom\Rnai, Custom\Innpulsa;
+use Custom\Terpel, Custom\Rnai, Custom\Innpulsa, Custom\RedBavaria;
 
 class Encuesta extends Model {
 	/**
@@ -421,7 +421,7 @@ class Encuesta extends Model {
 
 			// Terpel siente, imagina, haz, comparte
 			$result = Terpel::entity();
-			if(!$result instanceof Usuario){
+			if(!$result instanceof Usuario) {
 				return $response;
 			}
 
@@ -449,6 +449,14 @@ class Encuesta extends Model {
 			// RNAI registro
 			$response->data = Rnai::register($this, $request);
 			if(!$response->data instanceof Usuario){
+				return $response;
+			}
+
+		}elseif(in_array($this->codigo_encuesta, [RedBavaria::$mujer, RedBavaria::$transicion, RedBavaria::$abierta, RedBavaria::$reto, RedBavaria::$climatica])) {
+			// RedBavaria apply
+			$valid = RedBavaria::apply($this, $request);
+			if(!$valid->success) {
+				$response->data = $valid->data;
 				return $response;
 			}
 		}
