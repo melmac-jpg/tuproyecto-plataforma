@@ -50,22 +50,28 @@
 				}
 
 				.opts-action-subnav {
-					display: block;
+					display: none;
 					width: 100%;
-					visibility: visible;
 					float: left;
     			text-align: center;
-					height: auto;
+					height: 0px;
 					line-height: normal;
-					padding: {
-						top: rem-calc(10);
-						bottom: rem-calc(10);
+					padding: 0;
+
+					&:not(.hidedark):not(.hidesoft) {
+						display: block;
+						height: auto;
+						padding: {
+							top: rem-calc(10);
+							bottom: rem-calc(10);
+						}
 					}
 
 					> button, .button {
 						padding: rem-calc(8 16 9);
 						font-size: rem-calc(13);
 					}
+
 				}
 			}
 		}

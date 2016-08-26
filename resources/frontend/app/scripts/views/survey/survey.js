@@ -70,7 +70,7 @@ app || (app = {});
 			this.listenTo(this.model, 'change:preguntas', this.renderQuestions);
 			this.listenTo(this.model, 'request', this.loadSpinner);
 			this.listenTo(this.model, 'sync', this.responseServer);
-			this.listenTo(this.surveyQuestions.fullCollection, 'add', this.addOne);
+			// this.listenTo(this.surveyQuestions, 'add', this.addOne);
 			this.listenTo(this.surveyQuestions, 'reset', this.addAll);
 
 			this.on('beforeRender', this.beforeRender);
@@ -124,7 +124,9 @@ app || (app = {});
 
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
+
 				if( this.$formSurvey != undefined ) this.$formSurvey.foundation('abide');
+
 				// $(document).foundation('tab', 'reflow');
 			}
 
@@ -670,7 +672,7 @@ app || (app = {});
 			}
 
 			// add questions
-			this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt, merge:true});
+			this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt});
 
 			// console.log(this.surveyQuestions, this.surveyQuestions.state );
 		},
