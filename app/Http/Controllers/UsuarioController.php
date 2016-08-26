@@ -186,14 +186,6 @@ class UsuarioController extends Controller {
 						$response->success = true;
 						$response->redirect = url(RegistroSesion::getInstitutionHome());
 
-						$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
-						if(Input::has('checkaccount') && Input::get('checkaccount')) {
-							$userInstitution->codigo_estado = Estado::getState('active');
-							$userInstitution->save();
-
-							Session::put('_user_status', $userInstitution->codigo_estado);
-						}
-
 						// Commit Transaction
 						DB::commit();
 			   			return Response::json($response);
