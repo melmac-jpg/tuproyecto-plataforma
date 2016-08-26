@@ -434,7 +434,7 @@
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="content-data-list content-programs-list h-hollow-top">
-						<p class="text-lg gray-dark-text thin-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia provident similique aliquid? Tempora vitae laudantium ab velit nam blanditiis voluptatem accusamus distinctio esse, sint harum, sit ipsam vel fuga quis.</p>
+						<div class="text-lg gray-dark-text thin-text">{!! transtp('programs.wmessage') !!}</div>
 						@include('public.noresults', ['message' => 'No hay ningún resultado'])
 						<ul id="browse-list-call" class="mobile-block-grid-1 browse-list-mask browse-list-programs">
 							<!-- Render call list -->
