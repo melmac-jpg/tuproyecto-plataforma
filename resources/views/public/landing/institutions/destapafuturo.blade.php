@@ -489,7 +489,7 @@
 										<i class="mdi mdi-check destapafuturo-stats-icons landing-color-secondary vtop"></i>
 									</li>
 									<li>
-										<span class="destapafuturo-stats-text"><b class="stats-numbers">260K</b> Emprendedores capacitados</span>
+										<span class="destapafuturo-stats-text"><b class="stats-numbers">4800</b> Emprendedores capacitados</span>
 									</li>
 								</ul>
 							</li>
