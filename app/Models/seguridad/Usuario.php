@@ -57,7 +57,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	 *
 	 * @var array
 	 */
- 	public static $gender = [1 => 'Masculino', 2  => 'Femenino'];
+ 	public static $gender = [1 => 'Hombre', 2  => 'Mujer'];
 
 	public function isValid($data)
 	{
