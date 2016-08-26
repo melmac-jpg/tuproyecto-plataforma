@@ -549,7 +549,7 @@ var app = app || {};
 					cssEase: 'ease',
 					arrows: true,
 					centerPadding: '0px',
-					adaptiveHeight: true,
+					adaptiveHeight: false,
 					variableWidth: false,
 					verticalSwiping: true,
 					responsive: [

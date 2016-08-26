@@ -3,6 +3,12 @@
 // Styles for slicks
 // ----------------------------
 
+.slick-slider {
+	.slick-prev, .slick-next {
+		overflow: hidden;
+	}
+}
+
 // Styles for slick browse
 .slick-browse {
 
@@ -206,5 +212,10 @@
 		&:before{
 			content: mdi('chevron-right');
 		}
+	}
+
+	.slick-list {
+		padding-bottom: rem-calc(100);
+    margin-bottom: rem-calc(-100);
 	}
 }
