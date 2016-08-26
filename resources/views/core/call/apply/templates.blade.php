@@ -99,7 +99,7 @@
 		<div class="gray-dark-text">
 			<p><%- resumen_convocatoria %></p>
 
-			<p>Para participar en esta convocatoria debes aceptar los términos y condiciones bajo los cuales confirmas que estas de acuerdo con los mecanismos empleados para recolectar información, su uso y los procesos establecidos para tratar dicha información.</p>
+			<p>Para participar en esta convocatoria debes aceptar los términos y condiciones bajo los cuales confirmas que estás de acuerdo con los mecanismos empleados para recolectar información, su uso y los procesos establecidos para tratar dicha información.</p>
 		</div>
 
 		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-terms-apply-program')) !!}
