@@ -17,5 +17,8 @@ return [
 
 	'entities' => [
 		'create' => 'Registro de emprendimiento',
-	]
+	],
+
+	'mail.subject' => 'Confirmación Inscripción',
+	'mail.body' => 'Hemos registrado la información que ha suministrado, en los próximos días estaremos en contacto con usted.'
 ];

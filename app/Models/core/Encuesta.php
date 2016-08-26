@@ -374,9 +374,13 @@ class Encuesta extends Model {
 			}
 
 		}elseif(in_array($this->codigo_encuesta, [Innpulsa::$challenge])){
-
-			// Queue email
+			// Queue email Innpulsa
 			Queue::push('Custom\Innpulsa@notificationChallenge',['codigo_usuario' => $user->codigo_usuario,'codigo_institucion' => RegistroSesion::getInstitution()]);
+		}
+
+		}elseif(in_array($this->codigo_encuesta, [RedBavaria::$mujer, RedBavaria::$transicion, RedBavaria::$abierta, RedBavaria::$reto, RedBavaria::$climatica])) {
+			// Queue email RedBavaria
+			Queue::push('Custom\RedBavaria@notification',['codigo_usuario' => $user->codigo_usuario,'codigo_institucion' => RegistroSesion::getInstitution()]);
 		}
    	}
 

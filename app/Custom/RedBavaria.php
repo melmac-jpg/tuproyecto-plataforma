@@ -2,9 +2,9 @@
 
 namespace Custom;
 
-use Auth, Log, DB, URL;
+use Auth, Log, DB, URL, SendEmail, Lang;
 
-use App\Encuesta, App\RespuestaEncuesta;
+use App\Encuesta, App\RespuestaEncuesta, App\Usuario;
 
 class RedBavaria
 {
@@ -27,7 +27,7 @@ class RedBavaria
 
 		// Valid survey
 		$query = RespuestaEncuesta::query();
-		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [1417,1416, 1415]);
+		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [1408, 1414, 1415, 1416, 1417]);
 		switch ($survey->codigo_encuesta) {
 			case RedBavaria::$abierta:
 				$query->where('respuesta_encuesta.texto_respuesta_encuesta', $request['pregunta_1417']);
@@ -52,5 +52,34 @@ class RedBavaria
 			$response->data = 'Ya se encuentra registrado un emprendimiento asociado a este numero de identificación. Recuerda que solo se puede aplicar a una categoría por persona o por emprendimiento.';
 		}
 		return $response;
+	}
+
+   	/**
+	 * Custom actions send mail challenge.
+	 *
+	 */
+   	public function notification($job, $data)
+   	{
+   		//Data User
+   		$user = Usuario::find($data['codigo_usuario']);
+
+   		try {
+			// Mail notification
+			$data = [];
+			$data['_subject'] = Lang::get('redemprendedoresbavaria.mail.subject');
+	        $data['_template'] = 'emails.custom.reb.notification';
+			$data['_url_user_action'] = $user->getProfileUrl();
+			$data['_name_user_action'] = $user->nombre_usuario;
+			$data['_to'] = $user->correo_electronico;
+			$data['_to_name'] = $user->nombre_usuario;
+			$data['_inst'] = $data['codigo_institucion'];
+			SendEmail::notification($data);
+
+			// Delete Job
+			$job->delete();
+
+		}catch(\Exception $e){
+			Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
+        }
 	}
 }
