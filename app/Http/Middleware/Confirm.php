@@ -7,7 +7,7 @@ use Illuminate\Contracts\Auth\Guard;
 
 use TuProyecto, Auth;
 
-use App\Estado, App\RegistroSesion; 
+use App\Estado, App\RegistroSesion;
 
 class Confirm
 {
@@ -54,10 +54,21 @@ class Confirm
      */
     public function handle($request, Closure $next)
     {
-        if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
-            if (session('_user_status') == Estado::getState('pending')) {
-                return redirect()->route( $this->auth->user()->tipo_usuario == $this->auth->user()->typeUser('person') ? 'confirmar.persona' : 'confirmar.entidad' , ['id-user' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])]);
-            }
+        if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax())
+        {
+    		switch ($this->auth->user()->tipo_usuario) {
+    			case $this->auth->user()->typeUser('person'):
+       	 			if (empty($this->auth->user()->nombre_usuario) || empty($this->auth->user()->codigo_ciudad) || empty($this->auth->user()->fecha_nacimiento_usuario)) {
+            			return redirect()->route('confirmar.persona', ['id-user' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])]);
+   					}
+    			break;
+
+    			case $this->auth->user()->typeUser('entity'):
+       	 			if (empty($this->auth->user()->nombre_usuario)) {
+            			return redirect()->route('confirmar.entidad', ['id-user' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])]);
+					}
+				break;
+    		}
         }
         return $next($request);
     }

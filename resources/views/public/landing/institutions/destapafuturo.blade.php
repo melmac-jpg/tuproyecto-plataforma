@@ -14,7 +14,7 @@
 			</dl>
 		</li>
 		<li class="opts-action-subnav has-image no-warp hidedark">
-			<a href="http://redemprendedoresbavaria.net/convocatoria?type=1" class="button xmedium button-inst-secondary btn-clean-margin radius thin-text">Inscríbete</a>
+			<a href="http://redemprendedoresbavaria.net/register" class="button xmedium button-inst-secondary btn-clean-margin radius thin-text">Inscríbete</a>
 		</li>
 	</ul>
 </section>
@@ -237,7 +237,7 @@
 				<section class="content" id="panel2-2">
 					<div class="panel-content radius text-center stage-description-box">
 						<h2 class="title-small landing-color-secondary"><b>Evaluación</b></h2>
-						<p class="text-paragraph-medium stage-description-text">Evaluación y selección online de los mejores emprendimientos por jurados con experiencia en evaluación de proyectos y en el ecosistema de emprendimiento para que pasen a la fase de capacitaciones</p>
+						<p class="text-paragraph-medium stage-description-text">Evaluación y selección online de los mejores emprendimientos por jurados con experiencia en evaluación de proyectos y en el ecosistema de emprendimiento para que pasen a la fase de capacitaciones.</p>
 					</div>
 				</section>
 				<section class="content" id="panel2-3">
@@ -249,7 +249,7 @@
 				<section class="content" id="panel2-4">
 					<div class="panel-content radius text-center stage-description-box">
 						<h2 class="title-small landing-color-secondary"><b>Entrevista</b></h2>
-						<p class="text-paragraph-medium stage-description-text">Entrevistas tanto virtuales como presenciales para conocer cómo se han aplicado los temas aprendidos en las capacitaciones a cada emprendimiento Se escogen los 20 semifinalistas para capacitación en Pitch y mentoría con expertos.</p>
+						<p class="text-paragraph-medium stage-description-text">Entrevistas tanto virtuales como presenciales para conocer cómo se han aplicado los temas aprendidos en las capacitaciones a cada emprendimiento. Se escogen los 20 semifinalistas para capacitación en Pitch y mentoría con expertos.</p>
 					</div>
 				</section>
 				<section class="content" id="panel2-5">
@@ -489,7 +489,7 @@
 										<i class="mdi mdi-check destapafuturo-stats-icons landing-color-secondary vtop"></i>
 									</li>
 									<li>
-										<span class="destapafuturo-stats-text"><b class="stats-numbers">260K</b> Emprendedores capacitados</span>
+										<span class="destapafuturo-stats-text"><b class="stats-numbers">4800</b> Emprendedores capacitados</span>
 									</li>
 								</ul>
 							</li>
