@@ -134,7 +134,7 @@ Route::group(['middleware' => 'auth'], function()
 			Route::get('proyecto', ['as' => 'mentoria.proyectos.proyecto', 'uses' => 'MentoriaController@getProjects']);
 		});
 
-		// Route::resource('mentor', 'MentoriaController', ['only' => ['create','store']]);
+		Route::resource('mentor', 'MentorController', ['only' => ['index', 'show', 'store', 'update']]);
 		Route::get('mentor/create/{user}', ['as' => 'mentoria.mentor.create', 'uses' => 'MentoriaController@create']);
 	});
 	Route::get('mentoria/{rol?}', ['as' => 'mentoria.index', 'uses' => 'MentoriaController@index'])->where('rol', 'emprendedor|mentor');
@@ -158,6 +158,7 @@ Route::group(['middleware' => 'auth'], function()
 */
 Route::group(['prefix' => 'usuario'], function()
 {
+	Route::resource('economicos', 'SectorEconomicoPersonaController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('razones', 'RazonRegistroUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('especialidades', 'EspecialidadUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('intereses', 'SectorInteresUsuarioController', ['only' => ['index', 'update', 'destroy']]);
@@ -278,7 +279,7 @@ Route::group(['prefix' => 'convocatoria'], function()
 	Route::get('aplicar/validacion', ['as' => 'convocatoria.aplicar.validacion', 'uses' => 'ConvocatoriaController@validApply']);
 	Route::get('{convocatoria}/aplicar/{step}', ['as' => 'convocatoria.aplicar', 'uses' => 'ConvocatoriaController@apply'])->where('step', 'terminos|entidad|formulario');
 
-	Route::resource('usuario', 'FaseUsuarioController', ['only' => ['index','store']]);
+	Route::resource('usuario', 'FaseUsuarioController', ['only' => ['index']]);
 	Route::get('{convocatoria}', ['as' => 'convocatoria.convocatoria', 'uses' => 'ConvocatoriaController@showUrl']);
 });
 Route::resource('convocatoria', 'ConvocatoriaController', ['only' => ['index']]);
@@ -437,6 +438,7 @@ Route::get('breadcrumb', ['as' => 'breadcrumb', 'uses' => 'HomeController@breadc
 Route::get('terminos', ['as' => 'terminos', 'uses' => 'HomeController@terminos']);
 Route::get('privacidad', ['as' => 'privacidad', 'uses' => 'HomeController@privacidad']);
 Route::get('politica-ventas', ['as' => 'politica-ventas', 'uses' => 'HomeController@politicaventas']);
+Route::get('terminos-mentoria', ['as' => 'terminos-mentoria', 'uses' => 'HomeController@terminosmentoria']);
 
 /*
 | Middlewares

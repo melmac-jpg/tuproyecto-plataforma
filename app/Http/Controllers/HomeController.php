@@ -73,4 +73,11 @@ class HomeController extends Controller {
 		$data['terminos'] = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('sales'));
 		return View::make('public/terms', $data);
 	}
+
+	public function terminosmentoria()
+	{
+		$data = [];
+		$data['terminos'] = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('mentoring'));
+		return View::make('public/terms', $data);
+	}
 }

@@ -7,7 +7,7 @@
 // 3. Alert Boxes
 // 4. Images
 // 5. Forms
-// 6. box, panel & block
+// 6. Box, panel & block
 // 7. Institutions variables custom
 // 7.1. Default Landing Variables
 // 7.2. Content's sections variables
@@ -60,9 +60,9 @@ $mdi-css-prefix:      "mdi";
 $mdi-font-path:       "fonts";
 // End Fontawesome & Material design icons Variables
 
-// ===========
+// ==========
 // 1. Colors
-// ===========
+// ==========
 $primary-bg-color: $primary-color !default;
 $secondary-bg-color: $secondary-color !default;
 
@@ -74,6 +74,7 @@ $gray-light: #F7F7F7;
 $gray-cloud: #F2F2F2;
 $gray-rain: #EDEDED;
 $gray-concrete: #E5E5E5;
+$gray-deep : #727272;
 
 // social colors
 // -------------
@@ -130,6 +131,9 @@ $leanstrategy-dark-blue-color: #1d7be4;
 $unisabana-bright-redwine-color: #C53F49;
 $unisabana-dark-redwine-color: #9D0A0E;
 
+// reb destapafuturo
+$destapafuturo-bright-red-color: #FF5757;
+
 // ==========
 // 2. Fonts
 // ==========
@@ -157,6 +161,12 @@ $topmenu-main: '#topmenu-main-options' !default;
 $banner-land-top: '#banner-land-top' !default;
 $main-land: '#main-land' !default;
 $footer-land: '#footer-land' !default;
+
+// =====================
+// 6. box, panel & block
+// =====================
+$box-shadow-item: 1px 1px 8px rgba($black, .3) !default;
+$box-shadow-item-hover: 2px 8px 8px rgba($black, .3) !default;
 
 // Instituciones
 // -------------
@@ -189,13 +199,10 @@ $color-sitemap-land: $base !default;
 $color-hover-sitemap-land: $white !default;
 $color-icon-sitemap-land: $monsoon !default;
 
-
 $background-footer-land: $tuatara !default;
 $color-footer-land: $aluminum  !default;
 $background-icon-footer-land: $steel !default;
 $color-icon-footer-land: $vapor !default;
-
-
 
 // 7.2. Content's sections variables
 // --------------------------------

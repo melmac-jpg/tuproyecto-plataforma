@@ -164,6 +164,7 @@
 	@import "material/module/forms";
 	@import "material/module/players";
 	@import "material/module/dropdowns";
+	@import "material/module/subnavs";
 	@import "material/base/global";
 	@import "landing/module/alerts";
 	@import "landing/module/buttons";
@@ -204,6 +205,15 @@
   @import "landing/layout/sections/reb/reb-entrepreneurship";
   @import "landing/layout/sections/reb/reb-benefits";
   @import "landing/layout/sections/reb/reb-tenth-cycle-stages";
+  @import "landing/layout/sections/reb/reb-program-call";
+
+  //destapafuturo
+  @import "landing/layout/sections/destapafuturo/destapafuturo-navmenu";
+  @import "landing/layout/sections/destapafuturo/destapafuturo-banner";
+  @import "landing/layout/sections/destapafuturo/destapafuturo-program-call";
+  @import "landing/layout/sections/destapafuturo/destapafuturo-tenth-cycle-stages";
+  @import "landing/layout/sections/destapafuturo/destapafuturo-stats-section";
+  @import "landing/layout/sections/destapafuturo/destapafuturo-feature-entrepreneurship";
 
   // hilandoempresa
   @import "landing/layout/sections/hilandoempresa/hilandoempresa-institution-description";
@@ -258,6 +268,7 @@
 // states
 // -----------------------------
 	@import "material/state/animated";
+	@import "landing/state/states";
 	@import "landing/state/medias";
 	@import "material/state/visibility";
 
@@ -268,6 +279,9 @@
 
 	// reb
 	@import "landing/themes/reb/reb-main";
+
+	//destapafuturo
+	@import "landing/themes/destapafuturo/destapafuturo-main";
 
 	// hilandoempresa
 	@import "landing/themes/hilandoempresa/hilandoempresa-main";

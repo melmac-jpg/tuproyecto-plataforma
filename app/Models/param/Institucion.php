@@ -47,6 +47,8 @@ class Institucion extends Model {
 			return 'redcoo';
 		}elseif (strpos(Request::getHost(), 'mapacine') !== false) {
 			return 'mapacine';
+		}elseif (strpos(Request::getHost(), 'bavariadestapafuturo') !== false) {
+			return 'destapafuturo';
 		}
 		return 'tuproyecto';
 	}

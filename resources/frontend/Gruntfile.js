@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: false
+					drop_console: true
 				},
-				beautify: true,
-				mangle: false
+				beautify: false,
+				mangle: true
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -130,6 +130,10 @@ module.exports = function(grunt) {
 						 	'./app/libs/globalize/dist/globalize/plural.js',
 						 	'./app/libs/globalize/dist/globalize/currency.js',
 						 	'./app/libs/jQuery.dotdotdot/src/jquery.dotdotdot.js',
+						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.js',
+						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.extensions.js',
+						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.numeric.extensions.js',
+						 	'./app/libs/jquery.inputmask/dist/inputmask/jquery.inputmask.js',
 						 	'./app/scripts/helpers/events-priority.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						],
@@ -171,6 +175,7 @@ module.exports = function(grunt) {
 							'./app/scripts/models/discussionblog.js',
 							'./app/scripts/models/mentoringevaluation.js',
 							'./app/scripts/models/projectteam.js',
+							'./app/scripts/models/mentor.js',
 							'./app/scripts/models/mentoringtask.js',
 							'./app/scripts/models/mentoringcalificationtask.js',
 							'./app/scripts/models/mentoringitem.js',
@@ -199,6 +204,7 @@ module.exports = function(grunt) {
 							'./app/scripts/models/groupproject.js',
 							'./app/scripts/models/groupcluster.js',
 							'./app/scripts/models/notification.js',
+							'./app/scripts/models/personeconomicsector.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',
@@ -255,6 +261,8 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/groups.js',
 							'./app/scripts/collections/groupclusters.js',
 							'./app/scripts/collections/notifications.js',
+							'./app/scripts/collections/personeconomicsectors.js',
+							'./app/scripts/collections/mentors.js',
 							'./app/scripts/views/breadcrumb.js',
 							'./app/scripts/views/menufilter.js',
 							'./app/scripts/views/paginator.js',
@@ -301,9 +309,18 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/mentoringcalificationtaskitem.js',
 							'./app/scripts/views/mentoring/mentoringcalificationtasklist.js',
 							'./app/scripts/views/mentoring/form/createquestion.js',
+							'./app/scripts/views/mentoring/form/editmentor.js',
+							'./app/scripts/views/mentoring/form/mentoreditassistance.js',
+							'./app/scripts/views/mentoring/form/mentoreditexperience.js',
+							'./app/scripts/views/mentoring/form/mentoreditexpertise.js',
 							'./app/scripts/views/mentoring/form/creatementor.js',
-							'./app/scripts/views/mentoring/form/editmentorspecialities.js',
-							'./app/scripts/views/mentoring/form/mentorspecialitiesitem.js',
+							'./app/scripts/views/mentoring/editmentorspecialities.js',
+							'./app/scripts/views/mentoring/mentorspecialitiesitem.js',
+							'./app/scripts/views/mentoring/editpersoneconomicsectorlist.js',
+							'./app/scripts/views/mentoring/personeconomicsectoritem.js',
+							'./app/scripts/views/mentoring/mentorlist.js',
+							'./app/scripts/views/mentoring/mentoritem.js',
+							'./app/scripts/views/mentoring/profilementor.js',
 							'./app/scripts/views/mentoring/mentoringavailability.js',
 							'./app/scripts/views/mentoring/confirmremovementoring.js',
 							'./app/scripts/views/like.js',
@@ -402,7 +419,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/user/form/usereditlocation.js',
 							'./app/scripts/views/user/form/usereditbiography.js',
 							'./app/scripts/views/user/form/usereditsocials.js',
-							'./app/scripts/views/user/form/usereditrol.js',
 							'./app/scripts/views/user/form/usereditbasicdata.js',
 							'./app/scripts/views/user/form/usereditexperience.js',
 							'./app/scripts/views/user/form/usereditreasons.js',
@@ -540,6 +556,20 @@ module.exports = function(grunt) {
 				files: {
 					'../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
+				}
+			},
+			landing: {
+				options: {
+					loadPath: [
+						'./app/libs/foundation/scss',
+						'./app/libs/Materialize/sass',
+						'./app/libs/fontawesome/scss',
+						'./app/libs/slick.js/slick',
+						'./app/libs/'
+					],
+				},
+				files: {
+					'../../public/css/landing.css': './app/scss/landing.scss'
 				}
 			},
 			landing: {

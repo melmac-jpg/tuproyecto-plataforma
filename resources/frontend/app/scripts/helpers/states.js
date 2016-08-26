@@ -116,7 +116,8 @@
 		        'open': 1,
 		        'single': 2,
 		        'multiple': 3,
-		        'upload': 4
+		        'upload': 4,
+		        'matriz': 5
 		    },
 
 		    classQuestionSurvey: {
@@ -142,7 +143,10 @@
 		        'select': 15,
 		        'ciiu': 16,
 		        'education_level': 17,
-		        'economic_sector': 18
+		        'economic_sector': 18,
+		        'currency': 19,
+		        'single_check': 20,
+		        'multiple_check': 21
 		    },
 
 		    getInstitution: {
@@ -157,6 +161,11 @@
 
 		    getTypePayment: {
 		        'voucher': 2
+		    },
+
+		    currencyMasks : {
+		    	'cop': 'cop-currency-mask',
+		    	'usd': 'usd-currency-mask'
 		    }
 		};
 

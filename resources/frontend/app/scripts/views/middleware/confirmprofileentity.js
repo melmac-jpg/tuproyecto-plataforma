@@ -94,10 +94,10 @@ app || (app = {});
             // Initialize attributes
 
             // overwrite model id attribute
-            if( this.model.changed.codigo_usuario !== undefined ) {
+            if( this.model.changed.id_entidad !== undefined ) {
                 // Overwrite id attribute of the model
-                this.model.idAttribute = 'codigo_usuario';
-                this.model.set({'codigo_usuario': this.model.get('codigo_usuario')},{'silent':true});
+                this.model.idAttribute = 'codigo_entidad';
+                this.model.set( {'codigo_entidad': this.model.get('codigo_entidad')}, {'silent':true} );
 
                 // reference to views
                 this.renderMainImage();
@@ -385,7 +385,7 @@ app || (app = {});
             $(document).off('closed.fndtn.reveal');
         },
 
-        onStore: function (e) {
+        onStore: function (e) { 
              e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );

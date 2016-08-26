@@ -5,13 +5,13 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Collection;
 
+use Illuminate\Http\Request;
+
 use TuProyecto;
 
 use Auth, URL, Input, Queue;
 
-use Custom\Terpel, Custom\Ecopetrol, Custom\Rnai, Custom\Innpulsa;
-
-use App\Models;
+use Custom\Terpel, Custom\Rnai, Custom\Innpulsa;
 
 class Encuesta extends Model {
 	/**
@@ -157,8 +157,9 @@ class Encuesta extends Model {
 				$object->cancelar_encuesta = $survey->cancelar_encuesta;
 
 				$query = $survey->questions();
-				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta');
+				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'sigla_moneda');
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
+				$query->leftJoin('core.moneda', 'pregunta_encuesta.codigo_moneda', '=', 'moneda.codigo_moneda');
 				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc')->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
 				if($visibilidad) {
 					$query->where('pregunta_encuesta.visibilidad_pregunta_encuesta', true);
@@ -173,6 +174,7 @@ class Encuesta extends Model {
 						$item = new \stdClass();
 						$item->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
 						$item->texto_pregunta_encuesta = $question->texto_pregunta_encuesta;
+						$item->texto_opcional_pregunta = $question->texto_opcional_pregunta;
 						$item->tipo_pregunta_encuesta = $question->tipo_pregunta_encuesta;
 						$item->tipo_campo_pregunta = $question->tipo_campo_pregunta;
 						$item->opcional_pregunta_encuesta = $question->opcional_pregunta_encuesta;
@@ -185,11 +187,15 @@ class Encuesta extends Model {
 						$item->pregunta_padre = $question->pregunta_padre;
 						$item->codigo_opcion_encuesta = $question->codigo_opcion_encuesta;
 
-						// Options questions closed, unique or mulplique answer
+						// Currency questions
+						$item->codigo_moneda = $question->codigo_moneda;
+						$item->sigla_moneda = $question->sigla_moneda;
+
+						// Options questions closed, unique or mulplique answer (y-axis)
 						$options = [];
-						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple')])) {
+						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple'), PreguntaEncuesta::getType('matriz')])) {
 							// Choices closed questions
-							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
+							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
 							if($arChoices->count() > 0) {
 								foreach ($arChoices as $choice) {
 									$choiceItem = new \stdClass();
@@ -202,6 +208,22 @@ class Encuesta extends Model {
 						}
 						$item->opciones = $options;
 
+						// Options questions matriz (x-axis)
+						$campos_opciones = [];
+						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('matriz')])) {
+							// Choices closed questions
+							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
+							if($arChoices->count() > 0) {
+								foreach ($arChoices as $choice) {
+									$choiceItem = new \stdClass();
+									$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
+									$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
+
+									$campos_opciones[] = $choiceItem;
+								}
+							}
+						}
+						$item->campos_opciones = $campos_opciones;
 
 						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('upload')])) {
 							$config = new \stdClass();
@@ -238,6 +260,15 @@ class Encuesta extends Model {
 									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
 									$item->respuesta = $filter['texto_respuesta_encuesta'];
 								break;
+
+								case PreguntaEncuesta::getType('matriz'):
+									$answers = [];
+									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta);
+									foreach ($filter as $answer) {
+										$answers["{$answer->codigo_opcion_encuesta}_{$answer->cor_codigo_opcion_encuesta}"] = $answer->texto_respuesta_encuesta;
+									}
+									$item->respuesta = $answers;
+								break;
 							}
 						}
 
@@ -259,7 +290,7 @@ class Encuesta extends Model {
 	/**
 	 * Callback response resource.
 	 */
-   	public function callback(Usuario $user)
+   	public function callback(Usuario $user, Request $request, Convocatoria $call = null)
    	{
 		// Check middleware requirements
 		$step = PasoIngresoInstitucion::query()
@@ -302,6 +333,20 @@ class Encuesta extends Model {
 			$userSurvey->save();
 		}
 
+		// If survey is required for apply program
+		if($request->has('codigo_convocatoria')) {
+			// Decrypt src-params
+			list($codigo_convocatoria) = TuProyecto::decryptSrcParams($request->codigo_convocatoria);
+			if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
+				throw new \Exception(sprintf('%s:%s', 'Encuesta callback', "decryptSrcParams codigo_convocatoria $codigo_convocatoria"));
+			}
+			$call = Convocatoria::find($codigo_convocatoria);
+			if(!$call instanceof Convocatoria) {
+				throw new \Exception(sprintf('%s:%s', 'Encuesta callback', "find codigo_convocatoria $codigo_convocatoria"));
+			}
+			$call->apply($user);
+		}
+
 		// After actions
 		if(in_array($this->codigo_encuesta, [Terpel::$register])) {
 			// Register terpel
@@ -328,21 +373,6 @@ class Encuesta extends Model {
 				}
 			}
 
-		}elseif(in_array($this->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41, Ecopetrol::$formulario_42, Ecopetrol::$formulario_43, Ecopetrol::$formulario_44, Ecopetrol::$formulario_45])) {
-			// Ecopetrol nacional, regional, innovacion
-			// Set complete user survey
-			$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
-			if($userSurvey instanceof UsuarioEncuesta) {
-				UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
-			}else{
-				$userSurvey = new UsuarioEncuesta;
-				$userSurvey->codigo_encuesta = $this->codigo_encuesta;
-				$userSurvey->codigo_usuario = Auth::user()->codigo_usuario;
-				$userSurvey->codigo_estado = Estado::getState('complete');
-				$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
-				$userSurvey->hora_usuario_encuesta = date('H:i:s');
-				$userSurvey->save();
-			}
 		}elseif(in_array($this->codigo_encuesta, [Innpulsa::$challenge])){
 
 			// Queue email
@@ -353,35 +383,11 @@ class Encuesta extends Model {
    	/**
 	 * Standby response resource.
 	 */
-   	public function standby(Usuario $user, $request)
+   	public function standby(Usuario $user, Request $request)
 	{
 		$response = new \stdClass();
 
 		UsuarioEncuesta::where('codigo_usuario', $user->codigo_usuario)->where('codigo_encuesta', $this->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
-
-		// Response ecopetrol
-		if(in_array($this->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41, Ecopetrol::$formulario_42, Ecopetrol::$formulario_43, Ecopetrol::$formulario_44, Ecopetrol::$formulario_45])) {
-			// Ecopetrol nacional, regional, innovacion
-			UsuarioEncuesta::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_encuesta', $this->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
-		}
-
-		// If survey is required for program
-		if($request->has('program')) {
-
-			$call = Convocatoria::getCall($request->program);
-			if($call instanceof Convocatoria) {
-				// Phase register
-				$fase = Fase::where('codigo_convocatoria', $call->codigo_convocatoria)
-					->where('codigo_estado', Estado::getState('active'))->where('fase_registro', true)
-					->whereRaw('CURRENT_DATE between fecha_inicio_fase and fecha_fin_fase')
-					->first();
-				if($fase instanceof Fase) {
-					RegistroFaseUsuario::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_fase', $fase->codigo_fase)->update(['codigo_estado' => Estado::getState('pending')]);
-				}
-				$response->message = '';
-				$response->redirect_to = URL::route('convocatoria.convocatoria', ['convocatoria' => $call->url_convocatoria]);
-			}
-		}
 
 		return $response;
    	}
@@ -434,18 +440,6 @@ class Encuesta extends Model {
 				if($userSurvey instanceof UsuarioEncuesta) {
 					$response->message = '';
 				}
-			}
-
-			$response->data = $result;
-			$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);
-
-		}elseif(in_array($this->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41, Ecopetrol::$formulario_42, Ecopetrol::$formulario_43, Ecopetrol::$formulario_44, Ecopetrol::$formulario_45])){
-
-			// Ecopetrol create project
-			$result = Ecopetrol::project($this, $request);
-			if(!$result instanceof Usuario){
-				$response->data = $result;
-				return $response;
 			}
 
 			$response->data = $result;

@@ -148,7 +148,7 @@ class Convocatoria extends Model {
 			$object->opened = false;
 
 			// Phases
-			$data = $call->fases()->orderBy('fecha_fin_fase','asc')->get();
+			$data = $call->fases()->where('fase.codigo_estado', Estado::getState('active'))->orderBy('fecha_fin_fase','asc')->get();
 			$phases = [];
 			if(count($data) > 0) {
 				foreach ($data as $phase) {
@@ -220,6 +220,32 @@ class Convocatoria extends Model {
 			$object->srcparams = TuProyecto::encryptSrcParams([$call->codigo_convocatoria, Recurso::getResource('convocatoria.gestion')]);
 		}
 		return $object;
+	}
+
+	public function apply(Usuario $user)
+	{
+		// Phase register
+		$fase = Fase::where('codigo_convocatoria', $this->codigo_convocatoria)
+			->where('codigo_estado', Estado::getState('active'))->where('fase_registro', true)
+			->whereRaw('CURRENT_DATE between fecha_inicio_fase and fecha_fin_fase')
+			->first();
+		if(!$fase instanceof Fase) {
+			throw new \Exception(sprintf('%s:%s', 'Convocatoria apply', "find fase $this->codigo_convocatoria"));
+		}
+
+		// Register
+		$registro_fase = RegistroFaseUsuario::where('codigo_usuario', $user->codigo_usuario)->where('codigo_fase', $fase->codigo_fase)->first();
+  		if(!$registro_fase instanceof RegistroFaseUsuario) {
+  			$registro_fase = new RegistroFaseUsuario;
+            $registro_fase->codigo_fase = $fase->codigo_fase;
+            $registro_fase->codigo_usuario = $user->codigo_usuario;
+  			$registro_fase->fecha_registro_fase_usuario = date('Y-m-d');
+            $registro_fase->hora_registro_fase_usuario = date('H:i:s');
+  			$registro_fase->codigo_estado = Estado::getState('active');
+  			$registro_fase->save();
+  		}else{
+		    RegistroFaseUsuario::where('codigo_usuario', $user->codigo_usuario)->where('codigo_fase', $registro_fase->codigo_fase)->update(['codigo_estado' => Estado::getState('active'), 'fecha_registro_fase_usuario' => date('Y-m-d'), 'hora_registro_fase_usuario' => date('H:i:s')]);
+  		}
 	}
 
 	public function metatitle()

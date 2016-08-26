@@ -41,26 +41,8 @@ class MentoriaController extends Controller {
 	 *
 	 * @return Response
 	 */
-	public function create($id)
+	public function create()
 	{
-		// Decrypt src-params
-		list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
-		if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-			App::abort(403);
- 		}
- 		$user = Usuario::select('usuario.*', 'persona.*')
- 		->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario')
- 		->where('usuario.codigo_usuario', '=', $codigo_usuario)
- 		->first();
-		
-		if(!$user instanceof Usuario) {
-            App::abort(404);
-		}
-
-		if (Request::ajax()) {
-			return Response::json( Usuario::buildUser($user) );
-		}
-
 		return View::make('core/mentoring/main');
 	}
 
@@ -72,7 +54,7 @@ class MentoriaController extends Controller {
 	 */
 	public function store()
 	{
-		//
+		dd('store');
 	}
 
 	/**

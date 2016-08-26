@@ -23,7 +23,7 @@ class VisibilidadInstitucion extends Model {
 	public static function getInstitutionModules()
 	{
 		$query = VisibilidadInstitucion::query();
-		$query->select(DB::raw('lower(nombre_modulo) as name'), DB::raw("COALESCE(valor_parametro_modulo, '100') as position"), 'bloque_texto_modulo');
+		$query->select('modulo.codigo_modulo', DB::raw('lower(nombre_modulo) as name'), DB::raw("COALESCE(valor_parametro_modulo, '100') as position"), 'bloque_texto_modulo');
 		$query->join('seguridad.modulo', 'visibilidad_instituci.codigo_modulo', '=', 'modulo.codigo_modulo');
 		$query->leftjoin('param.parametro_modulo', function($join) {
             	$join->on('param.parametro_modulo.codigo_modulo', '=', 'modulo.codigo_modulo')

@@ -1,22 +1,20 @@
 // Styles for mentoring main
 //-------------------------
 %mentoring-main {
-  
+
   // buttons for create onmentoring
   ul.buttons-create-mentoring {
-    
     margin: rem-calc(5 0 0);
-    
+
      > li {
         list-style: outside none none;
         display: inline-block;
         vertical-align: middle;
      }
   }
-  
+
   // container main of mentoring
   #container-sections-mentoring {
-
     background-color: $white;
     @include box-shadow(1px 1px 5px $iron);
     padding: rem-calc(5 25 25);
@@ -33,7 +31,7 @@
       }
     }
   }
-  
+
   // block filter
   .block-filters-choice {
     > label {
@@ -46,7 +44,7 @@
       margin: {
         top: rem-calc(20);
       }
-      
+
       ul.v-list-filters {
         list-style: outside none none;
       }
@@ -70,5 +68,26 @@
       bottom: -5px;
       font-size: rem-calc(12);
     }
+  }
+
+  //
+  .content-header-panel {
+		padding: {
+			top: rem-calc(25);
+			bottom: rem-calc(25);
+		}
+
+  	.hpanel-title {
+  		padding-left: rem-calc(15);
+  	}
+
+		.editable-profile-circle {
+			position: relative;
+			left: 0px;
+			bottom: auto;
+			width: rem-calc(90);
+			height: rem-calc(90);
+			border: none;
+		}
   }
 }

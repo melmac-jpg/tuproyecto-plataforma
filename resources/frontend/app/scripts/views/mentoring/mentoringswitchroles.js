@@ -17,6 +17,7 @@ app || (app = {});
             rol: '',
             tab: '',
             action: '',
+            user: '',
             dataFilter: {}
         },
 
@@ -45,10 +46,12 @@ app || (app = {});
             // Initialize attributes
             this.mentoringQuestionList = new app.MentoringQuestionList();
             this.mentoringSessionList = new app.MentoringSessionList();
+            this.mentorList = new app.MentorList();
 
             // events listener
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
+
         },
 
         /*
@@ -65,6 +68,8 @@ app || (app = {});
             this.referenceToSections();
 
             return this;
+
+            
         },
 
         /**
@@ -156,6 +161,11 @@ app || (app = {});
 
             var _this = this,
                 stuffTab = {
+                    'mentores' : function() {
+                        action || (action = 'mentores');
+
+                        _this.stuffAction(action);
+                    },
                     'preguntas' : function() {
                         action || (action = 'preguntas');
 
@@ -168,6 +178,11 @@ app || (app = {});
                     },
                     'disponibilidad' : function() {
                         action || (action = 'disponibilidad');
+
+                        _this.stuffAction(action);
+                    },
+                    'mentor' : function() {
+                        action || (action = 'mentor');
 
                         _this.stuffAction(action);
                     },
@@ -191,6 +206,9 @@ app || (app = {});
         stuffAction: function ( action ) {
             var _this = this,
                 stuffAction = {
+                    'mentores' : function() {
+                        _this.getMentors();
+                    },
                     'preguntas' : function() {
                         _this.getQuestions();
                     },
@@ -199,6 +217,9 @@ app || (app = {});
                     },
                     'disponibilidad' : function() {
                         _this.getAvailability();
+                    },
+                    'mentor' : function() {
+                        _this.getCreateMentor();
                     },
                     'default': function () {
                         //
@@ -233,7 +254,50 @@ app || (app = {});
         */
         getAvailability: function () {
             this.mentoringAvailability.render();
-        }
+        },
 
+        /**
+        * get form create mentor
+        */
+        getCreateMentor: function () {
+            
+            this.userProfileModel = new app.UserModel();
+            this.userProfileModel.idAttribute = 'codigo_usuario';
+            this.userProfileModel.set({'codigo_usuario': this.parameters['user']}, {'silent':true});
+
+            if ( this.mentorProfileView instanceof Backbone.View ){
+                this.mentorProfileView.stopListening();
+                this.mentorProfileView.undelegateEvents();
+            }
+
+            this.mentorProfileView = new app.MentoringCreateMentorView( {model: this.userProfileModel } );
+
+            this.userProfileModel.fetch({data: {type:'encrypt'}});
+        },
+
+        /**
+        * get list Mentors
+        */
+        getMentors: function () {
+             // Reference to view list mentors
+            if ( this.mentorListView instanceof Backbone.View ){
+                this.mentorListView.stopListening();
+                this.mentorListView.undelegateEvents();
+                this.mentorListView.remove();
+            }
+
+            this.mentorListView = new app.MentorListView({
+                collection: this.mentorList,
+                parameters: {
+                    // rol: this.parameters['rol'],
+                    dataFilter: _.extend({ 
+                        'rol': this.parameters['rol']
+                    }, this.parameters['dataFilter']) 
+                }
+            });
+
+            this.mentorListView.render();
+            this.mentorListView.trigger('getData');
+        }
     });
 })(jQuery, this, this.document);

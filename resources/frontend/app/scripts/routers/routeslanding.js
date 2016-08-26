@@ -9,55 +9,55 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.LandingRouter = new( Backbone.Router.extend({
-        routes : {
-            '': 'index',
-            ':institution': 'getInstitution',
-        },
+	app.LandingRouter = new( Backbone.Router.extend({
+		routes : {
+			'': 'index',
+			':institution': 'getInstitution'
+		},
 
-        /**
-        * Constructor Method
-        */
-        initialize : function ( opts ){
-            // Initialize landing resources
-            this.socialLoginView = new app.SocialLoginView({
-                el: $('#login-section').find('.social-login'),
-                model: new app.SocialLoginModel()
-            });
-            this.userSingUpView = new app.UserSingUpView( {} );
+		/**
+		* Constructor Method
+		*/
+		initialize : function ( opts ){
+			// Initialize landing resources
+			this.socialLoginView = new app.SocialLoginView({
+				el: $('#login-section').find('.social-login'),
+				model: new app.SocialLoginModel()
+			});
+			this.userSingUpView = new app.UserSingUpView( {} );
 
-            /*Project Resources*/
-            this.projectCreateView = new app.ProjectCreateView( {model:new app.ProjectModel()} );
-        },
+			/*Project Resources*/
+			this.projectCreateView = new app.ProjectCreateView( {model:new app.ProjectModel()} );
+		},
 
-        /**
-        * Start Backbone history
-        */
-        start: function () {
-            var config = { pushState: true };
+		/**
+		* Start Backbone history
+		*/
+		start: function () {
+			var config = { pushState: true, hashChange: false };
 
-            if( document.domain.search("192.168.1.22") != '-1' )
-                config.root = '/plataforma/public/';
+			if( document.domain.search("192.168.1.24") != '-1' )
+				config.root = '/plataforma/public/';
 
-            Backbone.history.start( config );
-        },
+			Backbone.history.start( config );
+		},
 
-        // Routes on Landing
-        // --------------------
-        /**
-        * get landing institution
-        */
-        index : function(institution) {
-            // this.navigate(window.location.pathname.substring(1), {trigger: true, replace: true});
-        },
+		// Routes on Landing
+		// --------------------
+		/**
+		* get landing institution
+		*/
+		index : function(institution) {
+			// this.navigate(window.location.pathname.substring(1), {trigger: true, replace: true});
+		},
 
-        /**
-        * get landing institution
-        */
-        getInstitution : function(institution) {
-            //
-        }
+		/**
+		* get landing institution
+		*/
+		getInstitution : function(institution) {
+			//
+		}
 
-    }) );
+	}) );
 
 })(jQuery, this, this.document);

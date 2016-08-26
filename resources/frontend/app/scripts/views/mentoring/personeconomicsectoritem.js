@@ -1,5 +1,5 @@
 /**
-* Class MentorSpecialitiesItemView extends of Backbone View
+* Class PersonEconomicSectorItemView extends of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
 */
@@ -9,15 +9,16 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.MentorSpecialitiesItemView = Backbone.View.extend({
+    app.PersonEconomicSectorItemView = Backbone.View.extend({
 
         tagName: 'li',
-        template: _.template( ($('#specialities-item-mentor-tpl').html() || '') ),
+        template: _.template( ($('#economic-sector-item-tpl').html() || '') ),
         events: {
-            'click .remove-specialities': 'onRemove'
+            'click .remove-economic-sector': 'onRemove'
         },
         parameters: {
-            codigo_usuario: ''
+            codigo_usuario: '',
+            owner: ''
         },
 
         /**
@@ -45,6 +46,8 @@ app || (app = {});
         render: function(){
 
             var attributes = this.model.toJSON();
+            attributes.owner = this.parameters['owner'];
+
             this.$el.html( this.template(attributes) );
 
             return this;
@@ -70,7 +73,7 @@ app || (app = {});
             this.model.destroy({
                 'processData': true,
                 wait: true,
-                data: { '_token': $('meta[name="csrf-token"]').attr('content'), codigo_usuario: this.parameters['codigo_usuario'] }
+                data: { '_token': $('meta[name="csrf-token"]').attr('content'), codigo_persona: this.parameters['codigo_persona'] }
             });
         },
 

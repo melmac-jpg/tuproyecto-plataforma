@@ -292,14 +292,14 @@
 						<div id="call-submenu-tabs" class="clearfix">
 							<ul id="call-tabs-filter" class="tabs-sub-nav tabs tabs-route inline-list-items text-center" data-tab>
 								<li class="tab-title active">
-									<a href="#content-description-call" title="Descripción" class="linkto-inst-color">Descripción</a>
+									<a href="#content-description-call" title="{{ transtp('programs.description') }}" class="linkto-inst-color">{{ transtp('programs.description') }}</a>
 								</li>
 								<li class="tab-title">
-									<a href="#content-discussion-call" title="Discusiones" class="linkto-inst-color">Discusiones</a>
+									<a href="#content-discussion-call" title="{{ transtp('programs.discussions') }}" class="linkto-inst-color">{{ transtp('programs.discussions') }}</a>
 								</li>
 								<% if (!_.isUndefined(terminos_convocatoria) && !_.isNull(terminos_convocatoria)) { %>
 									<li class="tab-title">
-										<a href="#content-terms-call" title="Términos" class="linkto-inst-color">Términos</a>
+										<a href="#content-terms-call" title="{{ transtp('programs.terms') }}" class="linkto-inst-color">{{ transtp('programs.terms') }}</a>
 									</li>
 								<% } %>
 								<% if (!_.isUndefined(politicas_convocatoria) && !_.isNull(politicas_convocatoria)) { %>
@@ -508,7 +508,7 @@
 										<% if(opened) { %>
 											<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="button tiny sky-blue radius btn-shadow btn-resetc btn-clean-margin">
 												<i class="mdi mdi-login vtop icon-btn"></i>
-												Participar en convocatoria
+												{{ transtp('programs.apply') }}
 											</a>
 										<% } %>
 									</li>

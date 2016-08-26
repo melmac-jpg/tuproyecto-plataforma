@@ -43,7 +43,7 @@
 	// @import "components/chips";
 	// @import "components/materialbox";
 	@import "components/forms/forms";
-	// @import "components/table_of_contents";
+	@import "components/table_of_contents";
 	// @import "components/sideNav";
 	@import "components/preloader";
 	// @import "components/slider";
@@ -149,8 +149,8 @@
 	@import "material/module/flexbox";
 	@import "material/module/spinners";
 	@import "material/module/buttons";
-	@import "material/module/images";
 	@import "material/module/icons";
+	@import "material/module/images";
 	@import "material/module/panels";
 	@import "material/module/breadcrumbs";
 	@import "material/module/alerts";

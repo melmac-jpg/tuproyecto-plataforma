@@ -9,9 +9,9 @@ use App\Http\Controllers\Controller;
 
 use Auth, Cache, DB, Log, Lang, URL;
 
-use TuProyecto, Custom\Terpel, Custom\Ecopetrol;
+use TuProyecto, Custom\Terpel;
 
-use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario, App\Adjunto, App\TipoAdjunto, App\AdjuntoRespuestaEncuesta, App\Convocatoria, App\Fase, App\RegistroFaseUsuario;
+use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario, App\Adjunto, App\TipoAdjunto, App\AdjuntoRespuestaEncuesta, App\Convocatoria, App\Fase, App\RegistroFaseUsuario, App\OpcionPreguntaEncuesta;
 
 class EncuestaController extends Controller
 {
@@ -99,26 +99,20 @@ class EncuestaController extends Controller
 					// Terpel siente, imagina, haz, comparte
 					$user = Terpel::entity();
 				}
-
-				// Response ecopetrol
-				if(in_array($survey->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41, Ecopetrol::$formulario_42, Ecopetrol::$formulario_43, Ecopetrol::$formulario_44, Ecopetrol::$formulario_45])) {
-					// Ecopetrol nacional, regional, innovacion
-					$user = Ecopetrol::entity($survey);
-				}
 			}
 
 			$answers = [];
 			if(Auth::check() || (isset($user) && $user instanceof Usuario)) {
 				$query = RespuestaEncuesta::query();
-				$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta');
+				$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta', 'respuesta_encuesta.cor_codigo_opcion_encuesta');
 				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 				$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
 				$query->where('respuesta_encuesta.codigo_usuario', (isset($user) && $user instanceof Usuario) ? $user->codigo_usuario : Auth::user()->codigo_usuario);
 				$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
 				$answers = $query->get();
 			}
-			
-			
+
+
 			if( !Auth::check() ) {
 				$visibilidad = true;
 			}
@@ -185,11 +179,31 @@ class EncuestaController extends Controller
 						$response->message = $result->message;
 					}
 
-					// Define user response survey
-					$user = Auth::check() ? ((isset($result->data) && $result->data instanceof Usuario) ? $result->data : Auth::user()) : $result->data;
-					if(!$user instanceof Usuario) {
-						throw new \Exception('Error recuperando usuario');
+					// Validate and define user
+					$user = null;
+					// User manual
+					if($request->has('codigo_usuario')) {
+						// Decrypt src-params
+						list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
+						if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+							throw new \Exception(sprintf('%s:%s', 'EncuestaController update', "decryptSrcParams codigo_usuario $codigo_usuario"));
+						}
+
+						$user = Usuario::find($codigo_usuario);
+						if(!$user instanceof Usuario) {
+							throw new \Exception(sprintf('%s:%s', 'EncuestaController update', "find codigo_usuario $codigo_usuario"));
+						}
 					}
+
+					// User auto
+					if(!$user instanceof Usuario) {
+						// Define user response survey
+						$user = Auth::check() ? ((isset($result->data) && $result->data instanceof Usuario) ? $result->data : Auth::user()) : $result->data;
+						if(!$user instanceof Usuario) {
+							throw new \Exception(sprintf('%s:%s', 'EncuestaController update', "Usuario no identificado para encuesta"));
+						}
+					}
+
 				}catch(\Exception $e){
 					Log::error($e->getMessage());
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
@@ -233,7 +247,7 @@ class EncuestaController extends Controller
 							case PreguntaEncuesta::getType('single'):
 								if($request->has(sprintf("pregunta_%s_opcion", $question->codigo_pregunta_encuesta))){
 
-									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta )->first();
+									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->first();
 
 									if(!$answer instanceof RespuestaEncuesta) {
 										$answer = new RespuestaEncuesta;
@@ -255,14 +269,14 @@ class EncuestaController extends Controller
 
 							// Case multiple questions
 							case PreguntaEncuesta::getType('multiple'):
-								$choices = $question->choices()->where('opcion_encuesta.codigo_estado', Estado::getState('active'))->get();
+								$choices = $question->choices()->where('opcion_encuesta.codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->get();
 								$flag = true;
 
 								$answerChoices = [];
 								foreach ($choices as $choice) {
 									if($request->has(sprintf("pregunta_%s_opcion_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta))) {
 										if($flag){
-											$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->delete();
+											$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->delete();
 											$flag = false;
 										}
 										$answer = new RespuestaEncuesta;
@@ -325,18 +339,52 @@ class EncuestaController extends Controller
 								   			$attached = Adjunto::find($attachedAnswer->codigo_adjunto);
 								   			if($attached instanceof Adjunto){
 								   				$attached->direccion_adjunto = $request->input("pregunta_$question->codigo_pregunta_encuesta");
-								   				$attached->save();	
-								   			}	
+								   				$attached->save();
+								   			}
 								   		}
 									}
 								}
+							break;
+
+							case PreguntaEncuesta::getType('matriz'):
+								// Y-Axis
+								$choices = $question->choices()->where('opcion_encuesta.codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->get();
+
+								// X-Axis
+								$fields = $question->choices()->where('opcion_encuesta.codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))->get();
+
+								$answersMatriz = [];
+								foreach ($choices as $choice) {
+									foreach ($fields as $field) {
+
+										$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_opcion_encuesta', $choice->codigo_opcion_encuesta)->where('respuesta_encuesta.cor_codigo_opcion_encuesta', $field->codigo_opcion_encuesta)->first();
+										if(!$answer instanceof RespuestaEncuesta) {
+											$answer = new RespuestaEncuesta;
+											$answer->codigo_usuario = $user->codigo_usuario;
+											$answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
+											$answer->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
+											$answer->cor_codigo_opcion_encuesta = $field->codigo_opcion_encuesta;
+										}
+										$answer->codigo_estado = Estado::getState('active');
+										$answer->texto_respuesta_encuesta = $request->get(sprintf("pregunta_%s_opcion_%s_campo_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta, $field->codigo_opcion_encuesta));
+										$answer->fecha_respuesta_encuesta = date('Y-m-d');
+										$answer->hora_respuesta_encuesta = date('H:i:s');
+										$answer->save();
+
+										$answersMatriz["{$choice->codigo_opcion_encuesta}_{$field->codigo_opcion_encuesta}"] = $answer->texto_respuesta_encuesta;
+									}
+								}
+
+								// Add answer response
+								$answerResponse->respuesta = $answersMatriz;
+								$answers[] = $answerResponse;
 							break;
 						}
 					}
 
 					// custom actions after insert survey
 					if ($request->has('ended')) {
-						$survey->callback($user);
+						$survey->callback($user, $request);
 					}
 
 					// Custom actions standby insert survey
@@ -361,7 +409,7 @@ class EncuestaController extends Controller
 					return response()->json($response);
 				}catch(\Exception $e){
 					DB::rollback();
-					Log::error($e->getMessage());
+					Log::error(sprintf('%s:%s', 'EncuestaController update', $e->getMessage()));
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 			}
@@ -443,35 +491,10 @@ class EncuestaController extends Controller
 		if(!$survey instanceof Encuesta) {
 			abort(404);
 		}
-		
+
 		// Inactive user survey
 		UsuarioEncuesta::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_encuesta', $survey->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
 
-		// Response ecopetrol
-		if(in_array($survey->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41, Ecopetrol::$formulario_42, Ecopetrol::$formulario_43, Ecopetrol::$formulario_44, Ecopetrol::$formulario_45])) {
-			// Ecopetrol nacional, regional, innovacion
-			$user = Ecopetrol::entity($survey);
-			if($user instanceof Usuario) {
-				UsuarioEncuesta::where('codigo_usuario', $user->codigo_usuario)->where('codigo_encuesta', $survey->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
-			}
-		}
-
-		// If survey is required for program 
-		if($request->has('program')) {
-
-			$call = Convocatoria::getCall($request->program);
-			if($call instanceof Convocatoria) {
-				// Phase register
-				$fase = Fase::where('codigo_convocatoria', $call->codigo_convocatoria)
-					->where('codigo_estado', Estado::getState('active'))->where('fase_registro', true)
-					->whereRaw('CURRENT_DATE between fecha_inicio_fase and fecha_fin_fase')
-					->first();
-				if($fase instanceof Fase) {
-					RegistroFaseUsuario::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_fase', $fase->codigo_fase)->update(['codigo_estado' => Estado::getState('pending')]);
-				}
-				return redirect()->route('convocatoria.convocatoria', ['convocatoria' => $call->url_convocatoria]);
-			}
-		}		
 		return redirect()->route('muro.index');
 	}
 }

@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use TuProyecto, Custom\Terpel, Custom\Ecopetrol;
+use TuProyecto, Custom\Terpel;
 
 use Input, Auth;
 
@@ -47,12 +47,6 @@ class AdjuntoRespuestaEncuesta extends Model
 			if(in_array($survey->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
 				// Terpel siente, imagina, haz, comparte
 				$user = Terpel::entity();
-			}
-
-			// Response ecopetrol
-			if(in_array($survey->codigo_encuesta, [Ecopetrol::$formulario_32, Ecopetrol::$formulario_33, Ecopetrol::$formulario_34, Ecopetrol::$formulario_37, Ecopetrol::$formulario_38, Ecopetrol::$formulario_39, Ecopetrol::$formulario_40, Ecopetrol::$formulario_41, Ecopetrol::$formulario_42, Ecopetrol::$formulario_43, Ecopetrol::$formulario_44, Ecopetrol::$formulario_45])) {
-				// Ecopetrol nacional, regional, innovacion
-				$user = Ecopetrol::entity($survey);
 			}
 		}
 

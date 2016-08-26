@@ -13,7 +13,7 @@ app || (app = {});
 
         className: 'block-filters-choice',
         events: {
-            // 
+            //
         },
         parameters: {
             nameForm: '',
@@ -68,7 +68,7 @@ app || (app = {});
 
            var $formFilter = $(e.currentTarget).parents('form');
 
-            this.filter( $formFilter );
+           this.filter( $formFilter );
         },
 
         /**
