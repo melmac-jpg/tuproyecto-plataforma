@@ -1205,13 +1205,13 @@
 			<div id="drop-edit-form-lg" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
 				{{-- Render profile edit form --}}
 			</div>
-		<% } %>	
+		<% } %>
 		<section id="becoming-mentor-section" class="with-header">
 			<div id="mentor-header-content" class="<%- owner ? 'editable' : '' %>">
 				{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-mentor-profile') ) !!}
 				{{-- header panel --}}
 				<div class="header-becoming-a-mentor content-header-panel">
-					<div class="small-12 tablet-4 medium-8 tablet-centered columns">	
+					<div class="small-12 tablet-4 medium-8 tablet-centered columns">
 						<ul class="inline-list-grid align-center">
 							<li class="has-image">
 								<div id="mentor-profile-main-image" class="wrapper-image-edit image-area-drop editable-profile-circle">
@@ -1250,7 +1250,7 @@
 								</div>
 							</li>
 						</ul>
-					</div>	
+					</div>
 				</div>
 				<br></br>
 				<div class="row">
@@ -1274,7 +1274,7 @@
 						</div>
 					</div>
 					<div class="small-6 columns">
-						<p class=" text-center"> Ver perfil de <a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" target="_blank"><%- nombre_usuario %></a></p>	
+						<p class=" text-center"> Ver perfil de <a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" target="_blank"><%- nombre_usuario %></a></p>
 						<div id="container-sections-mentoring">
 							<br>
 							<div id="mentor-specialities-container" class="input-field">
@@ -1286,7 +1286,7 @@
 											<option value="{{ $key }}">{{ $value }}</option>
 										@endforeach
 									</select>
-								<% } %>		
+								<% } %>
 								<div class="content-data-list content-specialities-list">
 									<ul class="list-info-editing list-specialities-mentor disc text-md">
 										{{-- Render views item of specialities --}}
@@ -1303,33 +1303,33 @@
 											<option value="{{ $sector->codigo_sector_economico }}">{{ $sector->nombre_sector_economico }}</option>
 										@endforeach
 									</select>
-								<% } %>	
+								<% } %>
 								<div class="content-data-list content-economic-sector-list">
 									<ul class="list-info-editing list-economic-sector-mentor disc text-md">
 										{{-- Render views item of economic-sector --}}
 									</ul>
 								</div>
-							</div>			
+							</div>
 						</div>
 					</div>
 				</div>
 				{!! Form::close() !!}
 			</div>
-		</section>	
+		</section>
 	</script>
 
 	<script type="text/template" id="economic-sector-item-tpl">
 		<em><%- nombre_sector_economico %></em>
 		<% if(owner){ %>
 			<a href="#" title="Borrar" class="close remove-economic-sector">&#215;</a>
-		<% } %>	
+		<% } %>
 	</script>
 
 	<script type="text/template" id="specialities-item-mentor-tpl">
 		<em><%- nombre_especialidad %></em>
 		<% if(owner){ %>
 			<a href="#" title="Borrar" class="close remove-specialities">&#215;</a>
-		<% } %>		
+		<% } %>
 	</script>
 
 @stop

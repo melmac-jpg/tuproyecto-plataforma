@@ -14,7 +14,7 @@
 			</dl>
 		</li>
 		<li class="opts-action-subnav has-image no-warp hidedark">
-			<a href="http://redemprendedoresbavaria.net/convocatoria?type=1" class="button xmedium button-inst-secondary btn-clean-margin radius thin-text">Inscríbete</a>
+			<a href="http://redemprendedoresbavaria.net/register" class="button xmedium button-inst-secondary btn-clean-margin radius thin-text">Inscríbete</a>
 		</li>
 	</ul>
 </section>
@@ -226,7 +226,7 @@
 
 	<div class="row">
 		<div class="small-12 columns">
-			<div class="stage-program-content tabs-content">
+			<div class="stage-program-content tabs-content slick-content">
 				<section class="content" id="panel2-1">
 					<div class="panel-content radius text-center stage-description-box">
 						<h2 class="title-small landing-color-secondary"><b>Convocatoria </b></h2><span class="current-stage">(fase actual)</span>

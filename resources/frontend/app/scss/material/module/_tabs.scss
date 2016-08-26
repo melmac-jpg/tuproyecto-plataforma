@@ -11,35 +11,38 @@ $tabs-menu-height: rem-calc(50) !default;
 // Styles for base tabs navegation
 .tabs, .tabs-navigation, .tabs-sub-nav {
 
-    dd, .tab-title {
+	overflow-x: auto;
+  white-space: nowrap;
 
-      &:hover, &.active {
-        > a {
-          color: $tabs-navigation-active-font-color;
-          border-bottom: 4px solid $tabs-navigation-active-font-color;
-        }
-      }
+  dd, .tab-title {
 
+    &:hover, &.active {
       > a {
-        @include box-sizing(border-box);
-        text-decoration: none;
-      	text-align: center;
-      	font: {
-      		weight: $font-weight-bold;
-      	}
-    		border-bottom: 4px solid transparent;
-
-        &:hover{
-          text-decoration: none;
-        }
-
-        .icon-tab {
-					margin: {
-						right: rem-calc(5);
-					}
-        }
+        color: $tabs-navigation-active-font-color;
+        border-bottom: 4px solid $tabs-navigation-active-font-color;
       }
     }
+
+    > a {
+      @include box-sizing(border-box);
+      text-decoration: none;
+    	text-align: center;
+    	font: {
+    		weight: $font-weight-bold;
+    	}
+  		border-bottom: 4px solid transparent;
+
+      &:hover{
+        text-decoration: none;
+      }
+
+      .icon-tab {
+				margin: {
+					right: rem-calc(5);
+				}
+      }
+    }
+  }
 }
 
 .tabs-content {

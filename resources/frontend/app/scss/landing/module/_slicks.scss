@@ -14,6 +14,8 @@
 
 	.slick-prev, .slick-next {
 		font-size: rem-calc(32);
+		overflow: hidden;
+
 		&:before{
 			color: $iron;
 		}
@@ -55,6 +57,7 @@
 
 .slick-tabs {
 	.slick-list {
-		overflow: visible;
+		padding-bottom: rem-calc(100) !important;
+    margin-bottom: rem-calc(-100);
 	}
 }

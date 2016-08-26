@@ -52,7 +52,7 @@
 					}
 				}
 
-				&.active, &:hover {
+				&.active, &:hover, &.slick-center {
 
 					.item-stage-box {
 						.stage-number {
@@ -61,7 +61,7 @@
 					}
 				}
 
-				&.active {
+				&.active, &.slick-center {
 					.vline-timeline {
 						&:before {
 							height: 100%;
