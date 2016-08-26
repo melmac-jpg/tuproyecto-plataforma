@@ -110,57 +110,15 @@
 										<div class="program-info-detail">
 											<div class="row col-equal-height valign-bottom">
 												<div class="mobile-6 tablet-5 columns">
-
 													<% if(opened) { %>
-														<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-shadow btn-clean-margin">{{ transtp('programs.apply') }}</a>
+														<% if(registered) { %>
+															<span class="text-sm thin-text gray-light-text">Ya estas inscrito en esta convocatoria</span>
+														<% }else{ %>
+															<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-shadow btn-clean-margin">{{ transtp('programs.apply') }}</a>
+														<% } %>
 													<% }else{ %>
 														<span class="text-sm thin-text gray-light-text">No puedes participar en esta convocatoria</span>
 													<% } %>
-													<!-- <div class="row collapse">
-														{{-- Other messages --}}
-														<% if( registered  || registered_entity) { %>
-															<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !opened || type_user === window._tp.typeUser.entity)) ? 'tablet-12' : 'tablet-6' %> columns">
-																<div class="notice-outline-tp success radius">
-																	<ul class="inline-list-grid align-center">
-																		<li class="has-image">
-																			<i class="mdi mdi-account-check mdi-36 vcenter"></i>
-																		</li>
-																		<li class="text-left">
-																			<span class="text-sm gray-light-text">
-																				<% if(complete_survey) {%>
-																					Eres participante en esta convocatoria
-																				<% }else{%>
-																					<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta}))%>" target="_blank">
-																						Continuar registro
-																					</a>
-																				<% }%>
-																			</span>
-																		</li>
-																	</ul>
-																</div>
-															</div>
-														<% } %>
-
-														{{-- Button apply --}}
-														<% if( (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && opened && !registered) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.user && !registered && opened && type_user == window._tp.typeUser.person) ) { %>
-															<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !registered && !registered_entity  )) ? 'tablet-12': 'tablet-6' %> columns">
-																<a href="#" id="link-join-call" class="button sky-blue medium expand radius btn-shadow btn-clean-margin">{{ transtp('programs.apply') }}</a>
-															</div>
-														<% }else if(!registered) { %>
-															<div class="tablet-12 columns">
-																<div class="notice-outline-tp gray-light radius">
-																	<ul class="inline-list-grid align-center">
-																		<li class="has-image">
-																			<i class="mdi mdi-account-remove mdi-36 vcenter"></i>
-																		</li>
-																		<li class="text-left">
-																			<span class="text-sm thin-text gray-light-text">No puedes participar en esta convocatoria</span>
-																		</li>
-																	</ul>
-																</div>
-															</div>
-														<% } %>
-													</div> -->
 												</div>
 												<div class="mobile-6 tablet-4 columns">
 													<div class="btn-participants-program no-bullet">
@@ -507,10 +465,14 @@
 									<li class="text-right">
 										{{-- botones de participar en convocatoria --}}
 										<% if(opened) { %>
-											<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="button tiny sky-blue radius btn-shadow btn-resetc btn-clean-margin">
-												<i class="mdi mdi-login vtop icon-btn"></i>
-												{{ transtp('programs.apply') }}
-											</a>
+											<% if(registered) { %>
+												<span class="text-sm thin-text gray-light-text">Ya estas inscrito en esta convocatoria</span>
+											<% }else{ %>
+												<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="button tiny sky-blue radius btn-shadow btn-resetc btn-clean-margin">
+													<i class="mdi mdi-login vtop icon-btn"></i>
+													{{ transtp('programs.apply') }}
+												</a>
+											<% } %>
 										<% } %>
 									</li>
 								</ul>

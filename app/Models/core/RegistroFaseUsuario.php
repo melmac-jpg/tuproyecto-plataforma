@@ -38,73 +38,11 @@ class RegistroFaseUsuario extends Model {
         return false;
     }
 
-    public static function verifyRegisterUser(Convocatoria $call, $typeuser) 
-    {       
-        $query = RegistroFaseUsuario::query();
-        $query->select('fase.codigo_fase','usuario.nombre_usuario','usuario.codigo_usuario', 'usuario_encuesta.codigo_estado as state_survey','url_encuesta');
-
-        $query->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
-        $query->join('core.convocatoria','fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
-
-        if($typeuser == Usuario::typeUser('entity')){
-            $query->join('core.entidad', 'registro_fase_usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
-            $query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
-            
-            $query->join('core.usuario_institucion', function($join) {
-                $join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
-                    ->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-                    ->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
-            });
-            $query->where('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
-            
-            $query->join('core.clase_emprendimiento_insti', function($join) {
-                $join->on('entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti')
-                    ->where('clase_emprendimiento_insti.codigo_institucion', '=',RegistroSesion::getInstitution())
-                    ->where('clase_emprendimiento_insti.codigo_estado', '=', Estado::getState('active'));
-            });
-
-            $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
-
-            $query->whereIn('clase_emprendimiento.codigo_clase_emprendimiento', [ClaseEmprendimiento::getClass('entrepreneurship'), ClaseEmprendimiento::getClass('company')]);
-
-        }elseif($typeuser == Usuario::typeUser('person')){
-            $query->join('seguridad.usuario', 'registro_fase_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');    
-            $query->where('registro_fase_usuario.codigo_usuario', Auth::user()->codigo_usuario);
-        }
-
-        $query->where('registro_fase_usuario.codigo_estado', Estado::getState('active'));
-        $query->where('fase.codigo_convocatoria',$call->codigo_convocatoria);
-        $query->where('usuario.tipo_usuario', $typeuser);
-
-        // Encuesta
-        $query->join('core.requisito_fase', 'fase.codigo_fase', '=', 'requisito_fase.codigo_fase');
-        $query->join('core.encuesta', 'requisito_fase.codigo_registro_modulo', '=', 'encuesta.codigo_encuesta');
-
-        $query->join('core.encuesta_institucion', function($join) {
-            $join->on('encuesta.codigo_encuesta', '=', 'encuesta_institucion.codigo_encuesta')
-                ->where('encuesta_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-                ->where('encuesta_institucion.codigo_estado', '=', Estado::getState('active'));
-        });
-
-        // Usuario encuesta
-        $query->leftJoin('core.usuario_encuesta', function($join) {
-            $join->on('encuesta.codigo_encuesta', '=', 'usuario_encuesta.codigo_encuesta')
-                ->where('usuario_encuesta.codigo_usuario', '=', Auth::user()->codigo_usuario);
-        });
-
-        $query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('internal'));
-        $query->whereRaw('convocatoria.fecha_cierre_convocatoria >= now()');
-        $query->whereRaw('CURRENT_DATE between fase.fecha_inicio_fase and fase.fecha_fin_fase');
-        $query->where('requisito_fase.codigo_modulo', '=', Modulo::getModule('surveys'));
-                      
-        return $query->first();
-    }
-
 	public static function getParticipants(Convocatoria $program)
     {
         $participants = [];
         $query = Fase::query();
-        
+
         // Dynamic query select
         $select = ['usuario.codigo_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'imagen_usuario', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'profesion_usuario', 'nombre_ciudad', 'nombre_pais'];
 
@@ -125,7 +63,7 @@ class RegistroFaseUsuario extends Model {
         // User Program
         $query->join('seguridad.usuario', 'registro.codigo_usuario', '=', 'usuario.codigo_usuario');
         $query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
-        
+
         $query->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 
         // City / Country
@@ -150,9 +88,9 @@ class RegistroFaseUsuario extends Model {
                 $join->on('usuario.codigo_usuario', '=', 'answer.codigo_usuario')
                     ->where('answer.seg_codigo_usuario', '=', Auth::user()->codigo_usuario)
                     ->where('answer.codigo_institucion', '=', RegistroSesion::getInstitution());
-            });    
+            });
         }
-        
+
         $query-> where('convocatoria.codigo_convocatoria', $program->codigo_convocatoria);
         $query-> where('registro.codigo_estado', Estado::getState('active'));
         $query-> where('convocatoria.codigo_estado', Estado::getState('active'));
@@ -194,7 +132,7 @@ class RegistroFaseUsuario extends Model {
 
         $object->url_profile = $partcipant->usuario->getProfileUrl();
         $object->owner =  Auth::check() && Auth::user()->codigo_usuario == $partcipant->codigo_usuario ? true : false;
-    
+
         return $object;
     }
 
