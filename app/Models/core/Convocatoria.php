@@ -32,7 +32,7 @@ class Convocatoria extends Model {
 	public static function getOpenCalls()
 	{
 		$query = Convocatoria::query();
-		$query->select('convocatoria.*', DB::raw('(CASE WHEN convocatoria.codigo_institucion != convocatoria_institucion.codigo_institucion THEN '.Convocatoria::getCallType('external').' ELSE convocatoria.tipo_convocatoria END) as tipo_convocatoria'));
+		$query->select('convocatoria.*', DB::raw('(CASE WHEN convocatoria.codigo_institucion != convocatoria_institucion.codigo_institucion THEN '.Convocatoria::getCallType('external').' ELSE convocatoria.tipo_convocatoria END) as tipo_convocatoria'), 'agrupacion_registro_multiple');
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
 		$query->leftJoin('core.encuesta','convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
 
@@ -48,8 +48,9 @@ class Convocatoria extends Model {
 	public static function getCall($call)
 	{
 		$query = Convocatoria::query();
-		$query->select('convocatoria.*', 'url_encuesta');
+		$query->select('convocatoria.*', 'url_encuesta', 'agrupacion_registro_multiple');
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
+		$query->leftJoin('core.agrupacion_convocatoria','convocatoria.codigo_agrupacion_convocatoria', '=', 'agrupacion_convocatoria.codigo_agrupacion_convocatoria');
 		$query->leftJoin('core.encuesta','convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
 		$query->whereRaw('convocatoria_institucion.codigo_institucion = convocatoria.codigo_institucion');
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
@@ -66,6 +67,7 @@ class Convocatoria extends Model {
 		$query = Convocatoria::query();
 		$query->select('convocatoria.*', DB::raw('(CASE WHEN convocatoria.codigo_institucion != convocatoria_institucion.codigo_institucion THEN '.Convocatoria::getCallType('external').' ELSE convocatoria.tipo_convocatoria END) as tipo_convocatoria'));
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
+		$query->leftJoin('core.agrupacion_convocatoria','convocatoria.codigo_agrupacion_convocatoria', '=', 'agrupacion_convocatoria.codigo_agrupacion_convocatoria');
 		$query->leftJoin('core.encuesta','convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
 
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
@@ -127,6 +129,7 @@ class Convocatoria extends Model {
 		$object->fecha_cierre_convocatoria = $call->fecha_cierre_convocatoria;
 		$object->tipo_convocatoria = $call->tipo_convocatoria;
 		$object->url_externa_convocatoria = $call->url_externa_convocatoria;
+		$object->agrupacion_registro_multiple = $call->agrupacion_registro_multiple;
 		$object->url_encuesta = $call->url_encuesta;
 
 		// Attributes only available whit internal program
@@ -173,48 +176,24 @@ class Convocatoria extends Model {
 
 			// Check register
 			$object->registered = false;
-			$object->registered_entity = false;
-			$object->complete_survey = false;
 
-			// if(Auth::check()) {
-			// 	$object->type_user = Auth::user()->tipo_usuario;
+			if(Auth::check()) {
+				if($call->agrupacion_registro_multiple == false) {
+			        $query = RegistroFaseUsuario::query();
+					$query->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
+					$query->join('core.convocatoria','fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 
-			// 	switch ($object->codigo_orientacion_convocatoria) {
+	                $query->where('registro_fase_usuario.codigo_estado', Estado::getState('active'));
+        			$query->where('convocatoria.codigo_agrupacion_convocatoria', $call->codigo_agrupacion_convocatoria);
 
-			// 		// Case 1 (Entity)
-			// 		case OrientacionConvocatoria::getOrientation('entity'):
+		            $query->where('registro_fase_usuario.codigo_usuario', Auth::user()->codigo_usuario);
+			        $registered = $query->first();
 
-			// 			$fase = RegistroFaseUsuario::verifyRegisterUser($call, Usuario::typeUser('entity'));
-
-			// 			if($fase instanceof RegistroFaseUsuario){
-			// 				$object->registered = true;
-			// 				if($fase->state_survey == Estado::getState('complete')){
-			// 					$object->complete_survey = true;
-			// 				}
-			// 				$object->registered_entity = true;
-			// 				$object->url_encuesta = $fase->url_encuesta;
-			// 			}
-
-			// 			$entitysUser = Entidad::getUserEntitys($call->codigo_convocatoria);
-			// 			if(is_array($entitysUser) && count($entitysUser)){
-			// 				$object->userentitys = $entitysUser;
-			// 			}
-
-			// 		break;
-
-			// 		// Case 2 (User)
-			// 		case OrientacionConvocatoria::getOrientation('user'):
-			// 			$fase = RegistroFaseUsuario::verifyRegisterUser($call, Usuario::typeUser('person'));
-			// 			if($fase instanceof RegistroFaseUsuario){
-			// 				$object->registered = true;
-			// 				if($fase->state_survey == Estado::getState('complete')){
-			// 					$object->complete_survey = true;
-			// 				}
-			// 				$object->url_encuesta = $fase->url_encuesta;
-			// 			}
-			// 		break;
-			// 	}
-			// }
+			        if($registered instanceof RegistroFaseUsuario) {
+						$object->registered = true;
+			        }
+				}
+			}
 
 			// Secure srcparams
 			$object->srcparams = TuProyecto::encryptSrcParams([$call->codigo_convocatoria, Recurso::getResource('convocatoria.gestion')]);

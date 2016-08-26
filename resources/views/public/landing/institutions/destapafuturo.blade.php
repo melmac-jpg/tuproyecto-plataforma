@@ -237,7 +237,7 @@
 				<section class="content" id="panel2-2">
 					<div class="panel-content radius text-center stage-description-box">
 						<h2 class="title-small landing-color-secondary"><b>Evaluación</b></h2>
-						<p class="text-paragraph-medium stage-description-text">Evaluación y selección online de los mejores emprendimientos por jurados con experiencia en evaluación de proyectos y en el ecosistema de emprendimiento para que pasen a la fase de capacitaciones</p>
+						<p class="text-paragraph-medium stage-description-text">Evaluación y selección online de los mejores emprendimientos por jurados con experiencia en evaluación de proyectos y en el ecosistema de emprendimiento para que pasen a la fase de capacitaciones.</p>
 					</div>
 				</section>
 				<section class="content" id="panel2-3">
@@ -249,7 +249,7 @@
 				<section class="content" id="panel2-4">
 					<div class="panel-content radius text-center stage-description-box">
 						<h2 class="title-small landing-color-secondary"><b>Entrevista</b></h2>
-						<p class="text-paragraph-medium stage-description-text">Entrevistas tanto virtuales como presenciales para conocer cómo se han aplicado los temas aprendidos en las capacitaciones a cada emprendimiento Se escogen los 20 semifinalistas para capacitación en Pitch y mentoría con expertos.</p>
+						<p class="text-paragraph-medium stage-description-text">Entrevistas tanto virtuales como presenciales para conocer cómo se han aplicado los temas aprendidos en las capacitaciones a cada emprendimiento. Se escogen los 20 semifinalistas para capacitación en Pitch y mentoría con expertos.</p>
 					</div>
 				</section>
 				<section class="content" id="panel2-5">
