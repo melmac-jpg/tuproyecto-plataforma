@@ -6,7 +6,7 @@
 	display: inline-block;
 	position: relative;
 	z-index: 3;
-	
+
 	> li, dd {
 
 		a {
@@ -26,5 +26,9 @@
 				color: $crumb-font-color-current;
 			}
 		}
+	}
+
+	@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+		display: none;
 	}
 }

@@ -406,15 +406,15 @@
 	{{-- template item call list --}}
 	<script type="text/template" id="item-call-list-tpl">
 		<div class="item-wrap-list">
-			<div class="row collapse col-equal-height">
-				<div class="mobile-3 columns">
+			<div class="row collapse">
+				<div class="mobile-12 tablet-3 columns">
 					<div class="top-item-list no-border">
 						<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>" class="item-thumb">
 							<img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
 						</a>
 					</div>
 				</div>
-				<div class="mobile-9 columns">
+				<div class="mobile-12 tablet-9 columns">
 					<div class="content-item-list">
 						<h5 class="dark-text bold-header is-hovered">
 							<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>"><%- nombre_convocatoria %></a>
