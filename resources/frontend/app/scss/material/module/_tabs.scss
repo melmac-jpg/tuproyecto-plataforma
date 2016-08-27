@@ -328,9 +328,9 @@ $tabs-menu-height: rem-calc(50) !default;
 			.text-phase {
 				overflow: hidden;
 				text-overflow: ellipsis;
-				width: rem-calc(65);
+				width: rem-calc(70);
 				min-width: auto;
-				white-space: nowrap;
+				white-space: normal;
 			}
 		}
 	}
