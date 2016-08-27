@@ -133,6 +133,12 @@
 			}
 		}
 	}
+
+	@media #{$mobile-only}, #{$small-only} {
+		&.is-fixed {
+			top: 0px !important;
+		}
+	}
 }
 
 // Reveal modals overlay forms
@@ -245,7 +251,7 @@
 		position: fixed;
 		height: 80%;
 		overflow: hidden;
-		top: #{$topbar-height + rem-calc(10)} !important;
+		// top: #{$topbar-height + rem-calc(10)} !important;
 
 		.content-modal {
 			position: absolute;
@@ -271,6 +277,10 @@
 			position: static !important;
 			> form { position: static !important; }
 		}
+	}
+
+	@media #{$mobile-only}, #{$small-only} {
+		top: 0px !important;
 	}
 }
 

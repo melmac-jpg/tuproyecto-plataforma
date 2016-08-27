@@ -102,6 +102,14 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
   &.drop-editing {
   	width: 100% !important;
   }
+
+  @media #{$mobile-only}, #{$small-only} {
+  	&.open{
+	  	width: 100% !important;
+	  	max-width: 100% !important;
+	  	left: 0 !important;
+  	}
+  }
 }
 
 // Styles for notification dropdown
