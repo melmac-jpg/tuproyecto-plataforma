@@ -60,10 +60,9 @@ class RedBavaria
 	 */
    	public function notification($job, $data)
    	{
-   		//Data User
-   		$user = Usuario::find($data['codigo_usuario']);
-
    		try {
+   			// Data User
+   			$user = Usuario::find($data['codigo_usuario']);
 			// Mail notification
 			$data = [];
 			$data['_subject'] = Lang::get('redemprendedoresbavaria.mail.subject');
@@ -79,7 +78,7 @@ class RedBavaria
 			$job->delete();
 
 		}catch(\Exception $e){
-			Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
+			Log::error(sprintf('%s:%s', 'RedBavaria notification', $e->getMessage()));
         }
 	}
 }
