@@ -134,7 +134,7 @@ class ProyectoController extends Controller {
 					$dataEntity->save();
 
 					// Queue email
-					Queue::push('App\Entidad@notification',['codigo_entidad' => $entity->codigo_entidad,'codigo_institucion' => $userInstitution->codigo_institucion]);
+					// Queue::push('App\Entidad@notification',['codigo_entidad' => $entity->codigo_entidad,'codigo_institucion' => $userInstitution->codigo_institucion]);
 
 		   			// Prepare response
                     $response = Entidad::buildEntity(Entidad::getEntityUrl($user->nickname_usuario));
