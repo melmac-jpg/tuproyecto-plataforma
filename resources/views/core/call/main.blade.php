@@ -71,7 +71,7 @@
 				<div class="row">
 					<div class="small-12 columns">
 						<div id="content-img-call">
-							<div class="countdown-program-closing">
+							<div class="countdown-program-closing show-for-tablet-up">
 								{{-- Render coundown --}}
 							</div>
 
