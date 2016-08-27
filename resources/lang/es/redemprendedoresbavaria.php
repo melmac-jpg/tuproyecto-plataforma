@@ -17,5 +17,7 @@ return [
 
 	'entities' => [
 		'create' => 'Registro de emprendimiento',
-	]
+	],
+
+	'mail.subject' => '¡Bienvenido(a) al RETO DE EMPRENDEDORES!'
 ];

@@ -345,6 +345,12 @@ class Encuesta extends Model {
 				throw new \Exception(sprintf('%s:%s', 'Encuesta callback', "find codigo_convocatoria $codigo_convocatoria"));
 			}
 			$call->apply($user);
+
+			// Send apply message
+			if(in_array($this->codigo_encuesta, [RedBavaria::$mujer, RedBavaria::$transicion, RedBavaria::$abierta, RedBavaria::$reto, RedBavaria::$climatica])) {
+				// Queue email RedBavaria
+				Queue::push('Custom\RedBavaria@notification', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution()]);
+			}
 		}
 
 		// After actions
@@ -374,9 +380,8 @@ class Encuesta extends Model {
 			}
 
 		}elseif(in_array($this->codigo_encuesta, [Innpulsa::$challenge])){
-
-			// Queue email
-			Queue::push('Custom\Innpulsa@notificationChallenge',['codigo_usuario' => $user->codigo_usuario,'codigo_institucion' => RegistroSesion::getInstitution()]);
+			// Queue email Innpulsa
+			Queue::push('Custom\Innpulsa@notificationChallenge', ['codigo_usuario' => $user->codigo_usuario, 'codigo_institucion' => RegistroSesion::getInstitution()]);
 		}
    	}
 

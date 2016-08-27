@@ -436,10 +436,4 @@ class Entidad extends BaseModel {
     {
         return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
-
-    // public function claseEmprendimiento()
-    // {
-    //     return $this->hasOne('App\ClaseEmprendimiento','codigo_clase_emprendimiento','codigo_clase_emprendimiento');
-    // }
-
 }
