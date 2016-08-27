@@ -4,7 +4,7 @@ namespace Custom;
 
 use Auth, Log, DB, URL, SendEmail, Lang;
 
-use App\Encuesta, App\RespuestaEncuesta, App\Usuario;
+use App\Encuesta, App\RespuestaEncuesta, App\Usuario, App\Convocatoria;
 
 class RedBavaria
 {
@@ -27,13 +27,13 @@ class RedBavaria
 
 		// Valid survey
 		$query = RespuestaEncuesta::query();
-		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [1408, 1414, 1415, 1416, 1417]);
+		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [1417, 1458, 1415, 1414 ]);
 		switch ($survey->codigo_encuesta) {
 			case RedBavaria::$abierta:
 				$query->where('respuesta_encuesta.texto_respuesta_encuesta', $request['pregunta_1417']);
 			break;
 			case RedBavaria::$climatica:
-				$query->where('respuesta_encuesta.texto_respuesta_encuesta', $request['pregunta_1416']);
+				$query->where('respuesta_encuesta.texto_respuesta_encuesta', $request['pregunta_1458']);
 			break;
 			case RedBavaria::$transicion:
 				$query->where('respuesta_encuesta.texto_respuesta_encuesta', $request['pregunta_1415']);
@@ -58,20 +58,34 @@ class RedBavaria
 	 * Custom actions send mail challenge.
 	 *
 	 */
-   	public function notification($job, $data)
+   	public function notification($job, $parameters)
    	{
    		try {
    			// Data User
-   			$user = Usuario::find($data['codigo_usuario']);
+   			$query = Usuario::query();
+			$query->select('owner.nombre_usuario as nombre_usuario', 'owner.correo_electronico as correo_electronico', 'usuario.nombre_usuario as nombre_entidad', 'nombre_clase_emprendimiento', 'clase_emprendimiento.codigo_clase_emprendimiento as codigo_clase_emprendimiento');
+
+			$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+			$query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
+			$query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+			$query->join('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
+
+			$query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);
+			$user = $query->first();
+
+   			// Program
+   			$program = Convocatoria::find($parameters['codigo_convocatoria']);
+
 			// Mail notification
 			$data = [];
 			$data['_subject'] = Lang::get('redemprendedoresbavaria.mail.subject');
 	        $data['_template'] = 'emails.custom.reb.notification';
-			$data['_url_user_action'] = $user->getProfileUrl();
-			$data['_name_user_action'] = $user->nombre_usuario;
 			$data['_to'] = $user->correo_electronico;
 			$data['_to_name'] = $user->nombre_usuario;
-			$data['_inst'] = $data['codigo_institucion'];
+			$data['_inst'] = $parameters['codigo_institucion'];
+
+			$data['_program'] = $program->nombre_convocatoria;
+			$data['_project'] = sprintf('%s %s (%s)', ($user->codigo_clase_emprendimiento == 2 ? 'con el' : 'con la'), strtolower($user->nombre_clase_emprendimiento), $user->nombre_entidad);
 			SendEmail::notification($data);
 
 			// Delete Job
