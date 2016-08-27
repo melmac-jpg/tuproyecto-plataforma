@@ -225,6 +225,9 @@ $tabs-menu-height: rem-calc(50) !default;
   @include display-flex;
   @include flex-direction(row);
   @include justify-content(space-between);
+  margin: {
+  	left: 0;
+  }
 
   .bar {
 	  position: absolute;
@@ -317,5 +320,18 @@ $tabs-menu-height: rem-calc(50) !default;
 	  height: 8px;
 	  @include border-radius(100%);
 	  @include transition(0.3s ease .1s);
+	}
+
+	@media #{$mobile-only}, #{$small-only} {
+
+		dd, .tab-title {
+			.text-phase {
+				overflow: hidden;
+				text-overflow: ellipsis;
+				width: rem-calc(70);
+				min-width: auto;
+				white-space: normal;
+			}
+		}
 	}
 }

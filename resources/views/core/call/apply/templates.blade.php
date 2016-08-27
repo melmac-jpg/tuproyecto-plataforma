@@ -156,7 +156,7 @@
 				</select>
 			</div>
 			<div class="mobile-1 columns">
-				 <a class="btn-floating btn-large waves-effect waves-light inst-bgcolor-secondary radius" data-tooltip aria-haspopup="true" title="Crear entidad" data-reveal-id="modal-base-create-entity"><i class="mdi mdi-plus"></i></a>
+				 <a class="btn-floating btn-large waves-effect waves-light inst-bgcolor-secondary radius" data-tooltip aria-haspopup="true" title="Crear entidad" data-reveal-id="modal-base-create-entity" data-options="disable_for_touch:true"><i class="mdi mdi-plus"></i></a>
 			</div>
 		</div>
 	</div>
@@ -180,7 +180,7 @@
 						<div id="program-entity-edit-image" class="wrapper-image-edit image-area-drop image-profile-entity">
 							<img src="<%- imagen_usuario %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="image-entity-program" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 							<% if(owner){ %>
-								<button id="change-img-entity-program" class="edit-photo change-photo icon-circle white xsmall icon-30 circle-shadow" data-tooltip aria-haspopup="true" title="Editar imagen">
+								<button id="change-img-entity-program" class="edit-photo change-photo icon-circle white xsmall icon-30 circle-shadow" data-tooltip aria-haspopup="true" title="Editar imagen" data-options="disable_for_touch:true">
 									<div class="edit-photo-content">
 										<i class="mdi mdi-pencil gray-light"></i>
 									</div>
@@ -198,7 +198,7 @@
 								<iframe id="video-project-preview" class="preview-video preview-video-project" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 
 								<% if(owner){ %>
-									<button class="edit-video change-video icon-circle white xsmall icon-30 circle-shadow edit-field change-video-entity-program" data-dropdown="drop-edit-form-lg" aria-controls="drop-edit-form-lg" aria-expanded="false" data-options="align:left" data-edit-template="video-project" data-tooltip aria-haspopup="true" title="Agregar video">
+									<button class="edit-video change-video icon-circle white xsmall icon-30 circle-shadow edit-field change-video-entity-program" data-dropdown="drop-edit-form-lg" aria-controls="drop-edit-form-lg" aria-expanded="false" data-options="disable_for_touch:true;align:top" data-edit-template="video-project" data-tooltip aria-haspopup="true" title="Agregar video">
 										<div class="edit-video-content">
 											<i class="mdi mdi-pencil gray-light"></i>
 										</div>
