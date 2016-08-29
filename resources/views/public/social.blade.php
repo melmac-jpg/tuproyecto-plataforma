@@ -28,7 +28,7 @@
 		</div>
 	</div>
 @else
-	<div class="social-accounts-container show-for-medium-up">
+	<div class="social-accounts-container clearfix show-for-medium-up">
 		<ul class="right list-social-accounts">
 			<li>
 				<a href="{{{ Cookie::get('_inst_youtube', Config::get('tuproyecto.social_youtube')) }}}" target="_blank" class="circle-social youtube">

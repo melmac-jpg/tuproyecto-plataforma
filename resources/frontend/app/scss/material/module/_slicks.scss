@@ -3,6 +3,7 @@
 // Styles for slicks
 // ----------------------------
 
+// overflow hidden button slick title
 .slick-slider {
 	.slick-prev, .slick-next {
 		overflow: hidden;
@@ -215,7 +216,7 @@
 	}
 
 	.slick-list {
-		padding-bottom: rem-calc(100);
+		padding-bottom: rem-calc(100) !important;
     margin-bottom: rem-calc(-100);
 	}
 }

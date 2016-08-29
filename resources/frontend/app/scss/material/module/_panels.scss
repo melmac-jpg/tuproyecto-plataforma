@@ -13,20 +13,36 @@
 
 	&.with-title {
 		padding: {
-			top: rem-calc(58);
+			top: rem-calc(30);
 		}
 	}
 
-	&.radius { @include border-radius($global-radius); }
-	&.round { @include border-radius($global-rounded); }
+	&.radius {
+		@include border-radius($global-radius);
+
+		.title-panel {
+			@include side-radius(top, $global-radius);
+		}
+	}
+	&.round {
+		@include border-radius($global-rounded);
+
+		.title-panel {
+			@include side-radius(top, $global-rounded);
+		}
+	}
 
 	.title-panel {
-		position: absolute;
-		top: 0px;
-		left: 0px;
+		@include box-sizing(content-box);
+		position: relative;
+		top: rem-calc(-30);
+		left: rem-calc(-30);
 		width: 100%;
 		line-height: rem-calc(40);
-		padding-left: rem-calc(20);
+		padding: {
+			left: rem-calc(30);
+			right: rem-calc(30);
+		}
 		color: $base;
 		background-color: $color-main-wrap-alt;
 		margin: {
@@ -56,7 +72,7 @@
 
 	&.with-title {
 		padding: {
-			top: rem-calc(90);
+			top: rem-calc(30);
 		}
 	}
 
@@ -72,16 +88,32 @@
 		}
 	}
 
-	&.radius { @include border-radius($global-radius); }
-	&.round { @include border-radius($global-rounded); }
+	&.radius {
+		@include border-radius($global-radius);
+
+		.title-panel {
+			@include side-radius(top, $global-radius);
+		}
+	}
+	&.round {
+		@include border-radius($global-rounded);
+
+		.title-panel {
+			@include side-radius(top, $global-rounded);
+		}
+	}
 
 	.title-panel {
-		position: absolute;
-		top: 0px;
-		left: 0px;
+		@include box-sizing(content-box);
+		position: relative;
+		top: rem-calc(-30);
+		left: rem-calc(-30);
 		width: 100%;
 		line-height: rem-calc(70);
-		padding-left: rem-calc(20);
+		padding: {
+			left: rem-calc(30);
+			right: rem-calc(30);
+		}
 		color: $tuatara;
 		background-color: $color-main-wrap-alt;
 		margin: {
@@ -108,20 +140,36 @@
 
 	&.with-title {
 		padding: {
-			top: rem-calc(90);
+			top: rem-calc(30);
 		}
 	}
 
-	&.radius { @include border-radius($global-radius); }
-	&.round { @include border-radius($global-rounded); }
+	&.radius {
+		@include border-radius($global-radius);
+
+		.title-panel {
+			@include side-radius(top, $global-radius);
+		}
+	}
+	&.round {
+		@include border-radius($global-rounded);
+
+		.title-panel {
+			@include side-radius(top, $global-rounded);
+		}
+	}
 
 	.title-panel {
-		position: absolute;
-		top: 0px;
-		left: 0px;
+		@include box-sizing(content-box);
+		position: relative;
+		top: rem-calc(-30);
+		left: rem-calc(-30);
 		width: 100%;
 		line-height: rem-calc(70);
-		padding-left: rem-calc(20);
+		padding: {
+			left: rem-calc(30);
+			right: rem-calc(30);
+		}
 		color: $tuatara;
 		background-color: $color-main-wrap-alt;
 		margin: {

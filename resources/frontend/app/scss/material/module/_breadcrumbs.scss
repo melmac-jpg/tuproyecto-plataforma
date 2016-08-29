@@ -28,7 +28,7 @@
 		}
 	}
 
-	@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+	@media #{$mobile-only}, #{$small-only} {
 		display: none;
 	}
 }
