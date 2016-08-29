@@ -36,8 +36,8 @@ $breakpoint-grid-queries:
 // Style for align columns vertical
 .row {
 	&.valign-middle {
-		width: 100%;
 		display: table;
+		width: 100%;
 
 		// loop for grid sizes
 		@each $media-query in $breakpoint-grid-queries {
@@ -65,10 +65,10 @@ $breakpoint-grid-queries:
 	}
 
 	&.col-equal-height {
-		display: table;
+		// display: table;
 		width: 100%;
-		height: 100% !important;
-		min-height: 100% !important;
+		// height: 100% !important;
+		// min-height: 100% !important;
 
 		// loop for grid sizes
 		@each $media-query in $breakpoint-grid-queries {
@@ -106,7 +106,8 @@ $breakpoint-grid-queries:
 		}
 
 		&:not(.collapse) {
-			min-width: 101% !important;
+			// width: 100% !important;
+			// min-width: 101% !important;
 		}
 
 		&.valign-top {
@@ -128,6 +129,7 @@ $breakpoint-grid-queries:
 
 	// overwrite styles when they are inner rows
 	.valign-middle, .col-equal-height {
+		table-layout: fixed;
 		width: auto !important;
 		min-width: 100% !important;
 	}

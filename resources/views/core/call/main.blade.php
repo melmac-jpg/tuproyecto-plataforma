@@ -42,7 +42,7 @@
 	<script type="text/template" id="countdown-program-detail-tpl">
 		<ul class="format-countdown inline-list-items">
 			<li>
-				<span class="bold-text digit-date"><%- window.moment.duration(countdown.days(), 'days').format('DD') %></span>
+				<span class="bold-text digit-date"><%- window.moment.duration(countdown.asDays(), 'days').format('DD') %></span>
 				<span class="text-lg light-text gray-light-text">d</span>
 			</li>
 			<li class="vdivider"></li>
