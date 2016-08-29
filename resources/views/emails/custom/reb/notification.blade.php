@@ -8,7 +8,7 @@
 
 	<p align="justify">
 		<span>
-			Haz quedado inscrito(a) en la categoría {{ $_program }} {{ $_project }}. Una vez finalice el proceso de evaluación, nos pondremos en contacto contigo por este medio para notificarte si pasaste a la siguiente fase del programa: capacitaciones.
+			Has quedado inscrito(a) en la categoría {{ $_program }} {{ $_project }}. Una vez finalice el proceso de evaluación, nos pondremos en contacto contigo por este medio para notificarte si pasaste a la siguiente fase del programa: capacitaciones.
 		</span>
 	</p>
 
