@@ -88,7 +88,7 @@
 				</div>
 			</div>
 			<div class="small-6 columns input-field">
-				<input type="text" name="video_entidad" id="video-project-txt" value="<%- video_entidad %>" placeholder="Introduce una URL de un vídeo de youtube">
+				<input type="text" name="video_entidad" id="video-project-txt" value="<%- video_entidad %>" placeholder="">
 				<label for="video-project-txt">Vídeo de Youtube:</label>
 			</div>
 		</div>
