@@ -144,11 +144,6 @@ $breakpoint-grid-queries:
 			}
 		}
 
-		&:not(.collapse) {
-			// width: 100% !important;
-			// min-width: 101% !important;
-		}
-
 		&.valign-top, &.align-top {
 			@include align-items(flex-start);
 
@@ -177,6 +172,16 @@ $breakpoint-grid-queries:
 		table-layout: fixed;
 		width: auto !important;
 		min-width: 100% !important;
+
+		&:before, &:after {
+			display: none;
+		}
+
+		&.collapse {
+			&:before, &:after {
+				display: none;
+			}
+		}
 	}
 }
 
