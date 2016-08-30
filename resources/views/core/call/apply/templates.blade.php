@@ -147,7 +147,7 @@
 		<p class="gray-dark-text">{!! transtp('programs.choose') !!}</p>
 
 		<div class="row col-equal-height valign-center">
-			<div class="mobile-11 columns input-field">
+			<div class="mobile-9 small-11 columns input-field">
 				<select id="codigo_usuario" name="codigo_usuario" class="choice-entities-program" required data-placeholder="Elige un proyecto" placeholder="Elige un proyecto">
 					<option value="" disabled selected>Elige un proyecto</option>
 					@foreach( App\Entidad::getEntitysList() as $value)
@@ -155,7 +155,7 @@
 					@endforeach
 				</select>
 			</div>
-			<div class="mobile-1 columns">
+			<div class="mobile-3 small-1 columns">
 				 <a class="btn-floating btn-large waves-effect waves-light inst-bgcolor-secondary radius" data-tooltip aria-haspopup="true" title="Crear entidad" data-reveal-id="modal-base-create-entity" data-options="disable_for_touch:true"><i class="mdi mdi-plus"></i></a>
 			</div>
 		</div>

@@ -110,7 +110,7 @@
 
 		.content-modal {
 			height: rem-calc(400);
-			overflow: auto;
+			overflow-y: auto;
 		}
 	}
 
@@ -221,7 +221,7 @@
 		position: fixed;
 		height: 100%;
 		overflow-y: auto;
-		top: 0px !important; //$topbar-height !important;
+		top: 0px !important;
 
 		.content-modal {
 			padding: {
@@ -251,7 +251,7 @@
 		position: fixed;
 		height: 80%;
 		overflow: hidden;
-		// top: #{$topbar-height + rem-calc(10)} !important;
+		top: #{$topbar-height + rem-calc(10)} !important;
 
 		.content-modal {
 			position: absolute;
@@ -281,6 +281,13 @@
 
 	@media #{$mobile-only}, #{$small-only} {
 		top: 0px !important;
+
+		&#modal-base-create-entity,
+			&#modal-form-project,
+				&.modal-form-resource,
+					&#modal-base-create-entity {
+			top: 0px !important;
+		}
 	}
 }
 
