@@ -35,9 +35,22 @@ $breakpoint-grid-queries:
 
 // Style for align columns vertical
 .row {
-	&.valign-middle {
+	&.valign-middle, &.align-middle {
 		display: table;
-		width: 100%;
+		@include flexbox((
+			display: box,
+			box-orient: vertical
+		), $version: 1);
+		@include flexbox((
+			display: flexbox,
+			flex-direction: row
+		), $version: 2);
+		@include flexbox((
+			display: flex,
+			flex-direction: row
+		));
+		@include flex-flow(row wrap);
+		@include align-items(center);
 
 		// loop for grid sizes
 		@each $media-query in $breakpoint-grid-queries {
@@ -50,6 +63,7 @@ $breakpoint-grid-queries:
 					&[class*="#{$size}"] {
 						display: table-cell;
 						vertical-align: middle;
+						@include align-self(flex-start);
 
 						&, & + [class*="column"]:last-child {
 							float: none;
@@ -57,18 +71,33 @@ $breakpoint-grid-queries:
 					}
 				}
 
-				// @for $i from 0 through $total-columns - 1 {
-				// 		// Selectors here
-			 //  }
+				@for $i from 0 through $total-columns - 1 {
+					> .columns, [class*="column"] + [class*="column"]:last-child {
+						&.#{$size}-#{$i} {
+							-webkit-box-flex: 0;
+							@include flex(0 0 grid-calc($i, $total-columns));
+						}
+					}
+			  }
 			}
 		}
 	}
 
 	&.col-equal-height {
-		// display: table;
-		width: 100%;
-		// height: 100% !important;
-		// min-height: 100% !important;
+		display: table;
+		@include flexbox((
+			display: box,
+			box-orient: vertical
+		), $version: 1);
+		@include flexbox((
+			display: flexbox,
+			flex-direction: row
+		), $version: 2);
+		@include flexbox((
+			display: flex,
+			flex-direction: row
+		));
+		@include flex-flow(row wrap);
 
 		// loop for grid sizes
 		@each $media-query in $breakpoint-grid-queries {
@@ -79,7 +108,6 @@ $breakpoint-grid-queries:
 				> .columns:not( .#{$size}-#{$total-columns} ), > [class*="column"]:not( .#{$size}-#{$total-columns} ) {
 
 					&[class*="#{$size}"] {
-						display: table-cell;
 						vertical-align: top;
 						height: 100%;
 
@@ -89,19 +117,30 @@ $breakpoint-grid-queries:
 
 						&.vtop {
 							vertical-align: top;
+							@include align-self(flex-start);
 						}
-						&.vcenter {
+						&.vcenter, &.vmiddle {
 							vertical-align: middle;
+							@include align-self(center);
+
 						}
 						&.vbottom {
 							vertical-align: bottom;
+							@include align-self(flex-end);
+
 						}
 					}
 				}
 
-				// @for $i from 0 through $total-columns - 1 {
-				// 		// Selectors here
-			 //  }
+				@for $i from 0 through $total-columns - 1 {
+
+					> .columns, [class*="column"] + [class*="column"]:last-child {
+						&.#{$size}-#{$i} {
+							-webkit-box-flex: 0;
+							@include flex(0 0 grid-calc($i, $total-columns));
+						}
+					}
+			  }
 			}
 		}
 
@@ -110,17 +149,23 @@ $breakpoint-grid-queries:
 			// min-width: 101% !important;
 		}
 
-		&.valign-top {
+		&.valign-top, &.align-top {
+			@include align-items(flex-start);
+
 			> .columns, [class*="column"] + [class*="column"]:last-child {
 				vertical-align: top;
 			}
 		}
-		&.valign-center {
+		&.valign-center, &.align-center, &.align-middle {
+			@include align-items(center);
+
 			> .columns, [class*="column"] + [class*="column"]:last-child {
 				vertical-align: middle;
 			}
 		}
-		&.valign-bottom {
+		&.valign-bottom, &.align-bottom {
+			@include align-items(flex-end);
+
 			> .columns, [class*="column"] + [class*="column"]:last-child {
 				vertical-align: bottom;
 			}

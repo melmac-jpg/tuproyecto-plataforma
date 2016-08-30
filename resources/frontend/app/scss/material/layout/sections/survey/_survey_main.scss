@@ -12,6 +12,9 @@
 				position: relative;
 				background-color: $gray-base;
 				margin: 0;
+				left: 0px;
+		    top: 0px;
+		    @include box-sizing(border-box);
 			}
 
 			.description-survey {
@@ -34,6 +37,9 @@
 					margin: 0;
 					border-bottom: 1px solid $hr-border-color;
 					line-height: $paragraph-line-height;
+					left: 0px;
+			    top: 0px;
+			    @include box-sizing(border-box);
 
 					#{headers(all)} {
 						margin: {

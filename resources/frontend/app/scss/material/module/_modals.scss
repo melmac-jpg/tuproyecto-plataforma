@@ -19,7 +19,9 @@
 
 	&.radius { @include reveal-modal-style($radius:true); }
 	&.round  { @include reveal-modal-style($radius:$reveal-round); }
+
 	&.collapse { @include reveal-modal-style($padding:0); }
+
 	&.xtiny  { @include reveal-modal-base(false, 25%); }
 	&.tiny  { @include reveal-modal-base(false, 30%); }
 	&.xsmall { @include reveal-modal-base(false, 35%); }
@@ -110,7 +112,7 @@
 
 		.content-modal {
 			height: rem-calc(400);
-			overflow: auto;
+			overflow-y: auto;
 		}
 	}
 

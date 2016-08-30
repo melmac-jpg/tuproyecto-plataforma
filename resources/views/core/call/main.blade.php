@@ -109,7 +109,7 @@
 
 										<div class="program-info-detail">
 											<div class="row col-equal-height valign-bottom">
-												<div class="mobile-6 tablet-5 columns">
+												<div class="mobile-6 medium-5 columns">
 													<% if(opened) { %>
 														<% if(registered) { %>
 															<span class="text-sm thin-text gray-light-text">Ya estas inscrito en esta convocatoria</span>
@@ -120,14 +120,14 @@
 														<span class="text-sm thin-text gray-light-text">No puedes participar en esta convocatoria</span>
 													<% } %>
 												</div>
-												<div class="mobile-6 tablet-4 columns">
+												<div class="mobile-6 medium-4 columns">
 													<div class="btn-participants-program no-bullet">
 														<span class="count-participants bold-text gray-light-text"><%- contador_inscritos %></span>
 														<a href="#" class="show-participants-program" title="Participantes"><span class="text-participants text-sm thin-text inst-color-secondary">Participantes Inscritos</span></a>
 													</div>
 												</div>
-												<div class="mobile-12 tablet-3 columns">
-													<ul class="right text-right program-icons-shared social-box-icons">
+												<div class="mobile-12 medium-3 columns">
+													<ul class="mobile-text-center medium-text-right program-icons-shared social-box-icons">
 														<li>
 															<ul id="drop-shared-social-program" class="drop-shared-social-program friendship-dropdown no-arrow items-wrap radius" data-dropdown-content aria-hidden="true">
 																<li class="text-center">
@@ -406,15 +406,15 @@
 	{{-- template item call list --}}
 	<script type="text/template" id="item-call-list-tpl">
 		<div class="item-wrap-list">
-			<div class="row collapse">
-				<div class="mobile-12 tablet-3 columns">
+			<div class="row collapse col-equal-height">
+				<div class="mobile-12 tablet-4 medium-3 columns">
 					<div class="top-item-list no-border">
 						<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>" class="item-thumb">
 							<img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
 						</a>
 					</div>
 				</div>
-				<div class="mobile-12 tablet-9 columns">
+				<div class="mobile-12 tablet-8 medium-9 columns">
 					<div class="content-item-list">
 						<h5 class="dark-text bold-header is-hovered">
 							<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>"><%- nombre_convocatoria %></a>
