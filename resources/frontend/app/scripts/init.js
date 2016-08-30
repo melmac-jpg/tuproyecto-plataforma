@@ -1604,13 +1604,21 @@ var app = app || {};
 			});
 
 			var config = {
-				'.cop-currency-mask': {
+				'.currency-mask-cop': {
 					radixPoint: ".",
 					alias: 'currencySubmit'
 				},
-				'.usd-currency-mask': {
+				'.currency-mask-usd': {
 					prefix: "USD ",
 					alias: 'currencySubmit'
+				},
+				'.phone-mask-co': {
+					// url: window.Misc.urlFull('js/vendor/phone-codes/phone-codes.js'),
+					// alias: 'phone',
+					// countrycode: '57',
+					// placeholder: '+57(____________'
+					mask: '(999)999-9999',
+					removeMaskOnSubmit: true
 				}
 			};
 

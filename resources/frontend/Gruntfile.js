@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -133,6 +133,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.js',
 						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.extensions.js',
 						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.numeric.extensions.js',
+						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.phone.extensions.js',
 						 	'./app/libs/jquery.inputmask/dist/inputmask/jquery.inputmask.js',
 						 	'./app/scripts/helpers/events-priority.js',
 						 	'./app/scripts/helpers/routes.min.js'
@@ -652,8 +653,8 @@ module.exports = function(grunt) {
 			},
 			js: {
 				files: [
-					// move template directories to public/js
-					// {expand: true, cwd: './app/scripts/', src: ['templates/**.js'], dest: '../../public/js/'}
+					// move extra for jquery.inputmask
+					{expand: true, cwd: './app/libs/jquery.inputmask/extra/', src: ['phone-codes/**.js'], dest: '../../public/js/vendor/'}
 				]
 			},
 			cldr: {
