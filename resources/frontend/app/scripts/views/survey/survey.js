@@ -327,6 +327,13 @@ app || (app = {});
 				this.surveyQuestions.fullCollection.set( this.showHideQuestions[window._tp.classQuestionSurvey['visible']], {merge:false, add:false, remove:true} );
 			}
 
+			// this.surveyQuestions.fullCollection.set();
+
+			// _.chain( this.model.get('agrupaciones') ).where({'pagina_grupo_pregunta': this.surveyQuestions.state.currentPage}).each(function(groupQuestion) {
+
+
+			// });
+
 			if( this.surveyQuestions.length ) {
 				if( this.$btnsActions != undefined ) this.$btnsActions.removeClass('hidesoft');
 			}

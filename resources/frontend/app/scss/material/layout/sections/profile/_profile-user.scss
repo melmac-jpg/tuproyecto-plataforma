@@ -86,9 +86,6 @@
 	// content user contacts
 	#user-contacts {
 		.link-search-friends {
-			margin: {
-				right: rem-calc(18);
-			}
 			i {
 				margin: {
 					right: rem-calc(7);
@@ -230,7 +227,11 @@
 	// panel aside profile settings
 	#profile-settings {
 		padding: {
-			top: rem-calc(40);
+			top: rem-calc(0);
+		}
+
+		.title-panel {
+			top: 0;
 		}
 
 		.edit-field-button {
