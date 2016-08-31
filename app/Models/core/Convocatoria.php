@@ -183,11 +183,11 @@ class Convocatoria extends Model {
 			        $query = RegistroFaseUsuario::query();
 					$query->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
 					$query->join('core.convocatoria','fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
-
-	                $query->where('registro_fase_usuario.codigo_estado', Estado::getState('active'));
+					$query->join('seguridad.usuario','registro_fase_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
+					$query->join('core.entidad','usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+				  	$query->where('registro_fase_usuario.codigo_estado', Estado::getState('active'));
         			$query->where('convocatoria.codigo_agrupacion_convocatoria', $call->codigo_agrupacion_convocatoria);
-
-		            $query->where('registro_fase_usuario.codigo_usuario', Auth::user()->codigo_usuario);
+		            $query->where('entidad.seg_codigo_usuario', Auth::user()->codigo_usuario);
 			        $registered = $query->first();
 
 			        if($registered instanceof RegistroFaseUsuario) {
