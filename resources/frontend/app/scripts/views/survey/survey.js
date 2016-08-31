@@ -249,7 +249,7 @@ app || (app = {});
 				this.surveyQuestions.at(opts.at - 1).trigger('addAfter', view.render().el);
 			}else {
 
-				wrapperQuestion = _.findWhere( this.model.get('agrupaciones') , {codigo_grupo_pregunta_encuesta: questionModel.get('codigo_grupo_pregunta_encuesta')} );
+				wrapperQuestion = _.findWhere( this.model.get('agrupaciones'), {codigo_grupo_pregunta_encuesta: questionModel.get('codigo_grupo_pregunta_encuesta')} );
 
 				// add question on wrapper or not
 				if( wrapperQuestion ) {
@@ -327,21 +327,23 @@ app || (app = {});
 				this.surveyQuestions.fullCollection.set( this.showHideQuestions[window._tp.classQuestionSurvey['visible']], {merge:false, add:false, remove:true} );
 			}
 
-			// this.surveyQuestions.fullCollection.set();
-
-			// _.chain( this.model.get('agrupaciones') ).where({'pagina_grupo_pregunta': this.surveyQuestions.state.currentPage}).each(function(groupQuestion) {
-
-
-			// });
-
-			if( this.surveyQuestions.length ) {
-				if( this.$btnsActions != undefined ) this.$btnsActions.removeClass('hidesoft');
-			}
-
 			$(window).scrollTop(0);
 			this.$contentQuestions.html('');
 
 			this.surveyQuestions.forEach( this.addOne, this );
+
+
+			var groupsCurrent = _.where(this.model.get('agrupaciones'), {'pagina_grupo_pregunta': this.surveyQuestions.state.currentPage});
+
+			var groupCurrentQuestions = this.surveyQuestions.fullCollection.filter(function (question) {
+				return _.findWhere(groupsCurrent, {codigo_grupo_pregunta_encuesta: question.get('codigo_grupo_pregunta_encuesta')}) !== undefined;
+			});
+
+			this.surveyQuestions.fullCollection.set(groupCurrentQuestions, {merge:false, add:true, remove:false});
+
+			if( this.surveyQuestions.length ) {
+				if( this.$btnsActions != undefined ) this.$btnsActions.removeClass('hidesoft');
+			}
 		},
 
 		/**
