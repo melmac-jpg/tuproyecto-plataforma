@@ -27,7 +27,7 @@ class RedBavaria
 
 		// Valid survey
 		$query = RespuestaEncuesta::query();
-		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [1417, 1458, 1415, 1414 ]);
+		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [1417, 1458, 1415, 1414, 1408]);
 		switch ($survey->codigo_encuesta) {
 			case RedBavaria::$abierta:
 				$query->where('respuesta_encuesta.texto_respuesta_encuesta', $request['pregunta_1417']);

@@ -98,6 +98,7 @@ $breakpoint-grid-queries:
 			flex-direction: row
 		));
 		@include flex-flow(row wrap);
+		@include align-items(stretch);
 
 		// loop for grid sizes
 		@each $media-query in $breakpoint-grid-queries {
@@ -109,7 +110,8 @@ $breakpoint-grid-queries:
 
 					&[class*="#{$size}"] {
 						vertical-align: top;
-						height: 100%;
+						height: auto;
+						min-height: 100%;
 
 						&, & + [class*="column"]:last-child {
 							float: none;
@@ -129,6 +131,9 @@ $breakpoint-grid-queries:
 							@include align-self(flex-end);
 
 						}
+						&.vfill {
+							@include align-items(stretch);
+						}
 					}
 				}
 
@@ -138,15 +143,11 @@ $breakpoint-grid-queries:
 						&.#{$size}-#{$i} {
 							-webkit-box-flex: 0;
 							@include flex(0 0 grid-calc($i, $total-columns));
+							max-width: grid-calc($i, $total-columns);
 						}
 					}
 			  }
 			}
-		}
-
-		&:not(.collapse) {
-			// width: 100% !important;
-			// min-width: 101% !important;
 		}
 
 		&.valign-top, &.align-top {
@@ -170,6 +171,9 @@ $breakpoint-grid-queries:
 				vertical-align: bottom;
 			}
 		}
+		&.valign-fill, &.align-fill {
+			@include align-items(stretch);
+		}
 	}
 
 	// overwrite styles when they are inner rows
@@ -177,6 +181,16 @@ $breakpoint-grid-queries:
 		table-layout: fixed;
 		width: auto !important;
 		min-width: 100% !important;
+
+		&:before, &:after {
+			display: none;
+		}
+
+		&.collapse {
+			&:before, &:after {
+				display: none;
+			}
+		}
 	}
 }
 

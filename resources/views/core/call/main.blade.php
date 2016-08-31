@@ -112,7 +112,7 @@
 												<div class="mobile-6 medium-5 columns">
 													<% if(opened) { %>
 														<% if(registered) { %>
-															<span class="text-sm thin-text gray-light-text">Ya estas inscrito en esta convocatoria</span>
+															<span class="text-sm thin-text gray-light-text">{{ transtp('programs.registered') }}</span>
 														<% }else{ %>
 															<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-shadow btn-clean-margin">{{ transtp('programs.apply') }}</a>
 														<% } %>
@@ -466,7 +466,7 @@
 										{{-- botones de participar en convocatoria --}}
 										<% if(opened) { %>
 											<% if(registered) { %>
-												<span class="text-sm thin-text gray-light-text">Ya estas inscrito en esta convocatoria</span>
+												<span class="text-sm thin-text gray-light-text">{{ transtp('programs.registered') }}</span>
 											<% }else{ %>
 												<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="button tiny sky-blue radius btn-shadow btn-resetc btn-clean-margin">
 													<i class="mdi mdi-login vtop icon-btn"></i>

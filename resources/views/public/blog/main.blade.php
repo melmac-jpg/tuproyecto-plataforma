@@ -72,7 +72,7 @@
 
 	{{-- last article blog element --}}
 	<script type="text/template" id="last-article-blog-tpl">
-		<div class="row col-equal-height valign-top">
+		<div class="row collapse col-equal-height">
 
 			<div class="mobile-12 tablet-7 columns">
 				<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" title="<%- nombre_contenido %>" class="image-last-article">
