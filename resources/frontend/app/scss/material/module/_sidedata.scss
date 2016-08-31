@@ -25,5 +25,14 @@
 		padding: rem-calc(12 12 25);
 		background-color: $white;
 		@include box-shadow( $box-shadow-item );
+
+		.title-panel {
+			top: rem-calc(-12);
+			left: rem-calc(-12);
+			padding: {
+				left: rem-calc(12);
+				right: rem-calc(12);
+			}
+		}
 	}
 }

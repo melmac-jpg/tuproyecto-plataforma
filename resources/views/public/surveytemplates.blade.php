@@ -15,6 +15,9 @@
 									<div class="gray-dark-text description-survey"><%= descripcion_encuesta %></div>
 								<% } %>
 							</div>
+							<div class="completed-survey">
+
+							</div>
 							<div id="content-asked-questions" class="content-panels">
 								{{-- render question item --}}
 							</div>
