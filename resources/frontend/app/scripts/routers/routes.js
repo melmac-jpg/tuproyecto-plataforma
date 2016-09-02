@@ -15,10 +15,10 @@ app || (app = {});
 			'foro/:category': 'getPostsCategory',
 			'foro/:category/:forum': 'getForum',
 			'muro(/)': 'getWallMain',
-			'mentoria/mentor/:mentor': 'getMentorProfile',
-			'mentoria/mentor/create/:user': 'getMentoringCreateMentor',
-			'mentoria/mentor(?*queryString)': 'getMentorsMain',
-			'mentoria/:rol/preguntas/create(?*queryString)': 'getMentoringCreateQuestion',
+			'mentoria/preguntas/evaluacion/mentor/create/:user': 'toEvaluationMentor',
+			'mentoria/mentores/create/:user': 'getMentoringCreateMentor',
+			'mentoria/mentores(?*queryString)': 'getMentorsMain',
+			'mentoria/mentores/:mentor': 'getMentorProfile',
 			'mentoria/:rol/preguntas/:question(?*queryString)': 'getMentoringQuestion',
 			'mentoria/:rol/sesiones/:session(?*queryString)': 'getMentoringSession',
 			'mentoria(/:rol)(/:tab)(?*queryString)': 'getMentoringMain',
@@ -120,6 +120,7 @@ app || (app = {});
 
 			this.adviceModel = new app.AdviceModel();
 			this.mentorModel = new app.MentorModel();
+
 			// this.mentoringView = new app.MentoringView({ model:this.adviceModel });
 
 			/*Mentoring Evaluation Resources*/
@@ -162,7 +163,7 @@ app || (app = {});
 
 			//Events handlers
 			this.on('route', this.checkSection );
-			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor, route:getMentorsMain, route:getMentorProfile', this.buildBreadcrumb );
+			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor, route:getMentorsMain, route:getMentorProfile, route:toEvaluationMentor', this.buildBreadcrumb );
 			/*handlers*/
 			this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
 			this.on('route:getForumMain route:getProject route:getGroup route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
@@ -378,6 +379,7 @@ app || (app = {});
 		* @param String queryString
 		*/
 		getMentoringMain: function (rol, tab, queryString) {
+
 			rol || (rol = 'emprendedor');
 			tab || (tab = 'preguntas');
 
@@ -396,6 +398,7 @@ app || (app = {});
 		* @param String queryString
 		*/
 		getMentoringQuestion: function (rol, question, queryString) {
+
 			rol || (rol = 'emprendedor');
 
 			var queries = this.parseQueryString(queryString);
@@ -444,32 +447,6 @@ app || (app = {});
 
 			this.mentoringSessionView = new app.MentoringSessionView({ model: this.mentoringModel });
 			this.mentoringModel.fetch();
-		},
-
-		/**
-		* show create form mentoring question
-		* @param Strign rol
-		* @param Strign tab
-		* @param Strign queryString
-		*/
-		getMentoringCreateQuestion: function (rol, tab, queryString) {
-			rol || (rol = 'emprendedor');
-			tab || (tab = 'preguntas');
-
-			var queries = this.parseQueryString(queryString);
-			queries.filter || (queries.filter = 'filtro');
-
-			this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': tab, 'action': 'crearPregunta' };
-			this.metoringSwitchRoles.render();
-
-			// Instance create form for mentoring questions
-			if ( this.mentoringCreateQuestion instanceof Backbone.View ){
-				this.mentoringCreateQuestion.stopListening();
-				this.mentoringCreateQuestion.undelegateEvents();
-			}
-
-			this.mentoringCreateQuestion = new app.MentoringCreateQuestionView();
-			this.mentoringCreateQuestion.render();
 		},
 
 		/**
@@ -1233,16 +1210,37 @@ app || (app = {});
 		*/
 		getMentorProfile: function (mentor) {
 
-			this.mentorModel.idAttribute = 'codigo_usuario';
-			this.mentorModel.set({'codigo_usuario': mentor}, {'silent':true});
+			this.mentorProfileModel = new app.MentorModel();
+
+			this.mentorProfileModel.idAttribute = 'codigo_usuario';
+			this.mentorProfileModel.set({'codigo_usuario': mentor}, {'silent':true});
 
 			if ( this.profileMentorView instanceof Backbone.View ){
 				this.profileMentorView.stopListening();
 				this.profileMentorView.undelegateEvents();
 			}
 
-			this.profileMentorView = new app.ProfileMentorView({ model: this.mentorModel });
-			this.mentorModel.fetch();
+			this.profileMentorView = new app.ProfileMentorView({ model: this.mentorProfileModel });
+			this.mentorProfileModel.fetch();
+		},
+
+		/**
+		* Init mentoring to evaluation mentor
+		*/
+		toEvaluationMentor: function (user) {
+
+			// render view evaluation mentor
+			this.adviceEvalModel = new app.AdviceModel();
+			this.adviceEvalModel.idAttribute = 'codigo_asesoria';
+			this.adviceEvalModel.set({'codigo_asesoria': user}, {'silent':true});
+
+			if ( this.mentorEvaluationView instanceof Backbone.View ){
+				this.mentorEvaluationView.stopListening();
+				this.mentorEvaluationView.undelegateEvents();
+			}
+
+			this.mentorEvaluationView = new app.MentorEvaluationView({ model: this.adviceEvalModel });
+			this.adviceEvalModel.fetch({data: {type:'encrypt'}});
 		}
 
 	}) );

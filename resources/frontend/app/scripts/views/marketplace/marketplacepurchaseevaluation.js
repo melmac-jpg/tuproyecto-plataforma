@@ -64,14 +64,16 @@ app || (app = {});
                 $(document).foundation('dropdown', 'reflow');
             }
 
-            // reassign plugins
-            if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') ) {
+            // reload plugins
+            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
                 window.initComponent.chosenTrigger();
-            }
 
-            if( typeof window.initComponent.initConfigForm ) {
+            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+                window.initComponent.select2Trigger();
+
+            if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
-            }
+
 
             return this;
         },

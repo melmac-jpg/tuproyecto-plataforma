@@ -149,7 +149,8 @@ app || (app = {});
                 collection: this.economicsList,
                 parameters: {
                     'economicsectors': this.economicsList,
-                    'codigo_persona': this.model.get('codigo_persona')
+                    'codigo_persona': this.model.get('codigo_persona'),
+                    'owner': true
                 }
             } );
             this.personEconomicSectorList.render();
@@ -168,7 +169,8 @@ app || (app = {});
                 collection: this.specialitiesList,
                 parameters: {
                     'interests': this.specialitiesList,
-                    'codigo_usuario': this.model.get('codigo_usuario')
+                    'codigo_usuario': this.model.get('codigo_usuario'),
+                    'owner': true
                 }
             } );
             this.mentorEditSpecialities.render();
@@ -225,7 +227,9 @@ app || (app = {});
                     return function () {
                         if(re.success != undefined) {
                             if( re.success ){
-                                // window.Misc.redirect(re.redirect);
+                                // Redirect to Content Questions Mentoring
+                                url = Route.route('mentoria.mentores.index') ;
+                                Backbone.history.navigate(url, { trigger:true })
                             }else{
                                 window.Misc.showAlertBox( conf );
                             }

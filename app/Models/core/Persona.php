@@ -104,7 +104,7 @@ class Persona extends Model
 	public static function getMentorUrl($nickname)
 	{
 		$query = Persona::query();
-		$query->select('persona.codigo_persona', 'persona.codigo_usuario', 'usuario.experiencia_usuario','persona.forma_ayuda_mentoria', 'nombre_ciudad', 'nombre_pais','nombre_especialidad', 'persona.codigo_especialidad','imagen_usuario', 'nickname_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"));
+		$query->select('persona.codigo_persona', 'persona.codigo_usuario', 'usuario.experiencia_usuario','persona.forma_ayuda_mentoria', 'nombre_ciudad', 'nombre_pais','nombre_especialidad', 'persona.codigo_especialidad','imagen_usuario', 'nickname_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'usuario_institucion.codigo_institucion');
 
 		// User Mentor
 		$query->join('seguridad.usuario', 'persona.codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -149,6 +149,8 @@ class Persona extends Model
 
 		$object->nombre_ciudad = $post->nombre_ciudad;
 		$object->nombre_pais = $post->nombre_pais;
+
+		$object->institucion = $post->codigo_institucion;
 
 		$object->owner = Auth::check() && in_array(Auth::user()->codigo_usuario, $post->usuario->getAllowedUsers() ) ? true : false;
 

@@ -24,7 +24,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function( opts ){
-            _.bindAll(this, 'onLoadMore');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onLoadMore');
 
             if( opts !== undefined && _.isObject(opts.parameters) ){
                 _.extend( this.parameters, opts.parameters );
@@ -37,6 +37,18 @@ app || (app = {});
             //     'speedClose': 500
             // };
 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
+
+                _this.trigger('beforeRender');
+
+                render();
+
+                _this.trigger('afterRender');
+
+                return _this;
+            });
+
             // Events Listener
             this.listenTo( this.collection, 'change', this.render );
             this.listenTo( this.collection, 'add', this.addOne );
@@ -44,8 +56,14 @@ app || (app = {});
             this.listenTo( this.collection, 'request', this.loadSpinner );
             this.listenTo( this.collection, 'sync', this.responseServer );
             this.on('getData', this.getFirstData);
+
+            // Events Listener custome
+            this.on( 'beforeRender', this.beforeRender );
+            this.on( 'afterRender', this.afterRender );
             
             $( window ).off("scroll");
+
+            // console.log( 'parameters ',this.parameters );
             if(this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid'){
                 $( window ).on("scroll", this.onLoadMore);        
             }
@@ -67,9 +85,12 @@ app || (app = {});
             //Init Attributes
             this.$wrapPagination = this.$('.wrap-pagination');
             this.$blockFilters = this.$('.block-filters-choice');
+
             this.$wrapperData = (this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid') ?
                                 this.$('#list-mentoring-questions') : 
                                 this.$('#mentoring-questions-data > tbody');
+
+
             this.$spinnerEvents = (this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid') ? 
                                 $('<div>').attr('id','spinner-load-questions') : 
                                 this.$wrapperData;
@@ -98,7 +119,8 @@ app || (app = {});
                     parameters: {
                         'nameForm': '#form-filter-questions',
                         'callBackFilter': function (newDataFilter) {
-                            app.AppRouter.navigate( Route.route('mentoria.{rol?}.preguntas.index', newDataFilter), {trigger: true, replace: true} );
+                            app.AppRouter.navigate( Route.route('mentoria.{rol?}.preguntas.index', newDataFilter), {trigger: false, replace: true} );
+                            _this.trigger('getData', newDataFilter, true);
                         },
                         'dataFilter': _.extend({
                             'rol':_this.parameters.rol
@@ -107,24 +129,63 @@ app || (app = {});
                 });
             });
 
-            // trigger functions
+            return this;
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        beforeRender: function () {
+            //
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        afterRender: function () {
+
+            this.ready();
+        },
+
+        /**
+        * fires libraries js
+        */
+        ready: function () {
+            var _this = this;
+
+            // trigger libraries
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+            }
+
+            // reload plugins
             if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
                 window.initComponent.chosenTrigger();
 
-            return this;
+            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+                window.initComponent.select2Trigger();
+
+            if( typeof window.initComponent.initConfigForm == 'function' )
+                window.initComponent.initConfigForm();
+
         },
 
         /**
         * get firsts data
         * @param Object dataFilter
         */
-        getFirstData: function (dataFilter) {
+        getFirstData: function (dataFilter, replace) {
+
             dataFilter || (dataFilter = {});
+            replace || (replace = false);
 
-            _.extend( this.parameters.dataFilter, dataFilter );
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
 
-            //Fetch data
-            this.collection.getFirstPage( {reset:true, data: this.parameters.dataFilter} );
+            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
         },
 
@@ -192,19 +253,19 @@ app || (app = {});
         */
         onLoadMore: function (e) {
 
-            e.preventDefault();
+           e.preventDefault();
 
             var _this = this;
             var scrollHeight = $(document).height();
             var scrollPosition = $(window).height() + $(window).scrollTop();
 
             if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
-                
+
                 // when scroll to bottom of the page
                 if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
-                    
+
                     this.collection.getNextPage({
-                        data: this.parameters.dataFilter,
+                        data: _.clone(this.parameters.dataFilter),
                         wait: true,
                         success: function (collection) {
                             _this.pageOld = collection.state.currentPage;

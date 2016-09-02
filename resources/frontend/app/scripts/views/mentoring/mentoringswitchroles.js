@@ -187,7 +187,7 @@ app || (app = {});
                         _this.stuffAction(action);
                     },
                     'default': function () {
-                        action || (action = 'preguntas');
+                        action || (action = 'mentor');
 
                         _this.stuffAction(action);
                     }
@@ -289,7 +289,7 @@ app || (app = {});
             this.mentorListView = new app.MentorListView({
                 collection: this.mentorList,
                 parameters: {
-                    // rol: this.parameters['rol'],
+                    rol: this.parameters['rol'],
                     dataFilter: _.extend({ 
                         'rol': this.parameters['rol']
                     }, this.parameters['dataFilter']) 

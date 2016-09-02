@@ -42,7 +42,7 @@ class AsesoriaController extends Controller {
 	 */
 	public function create()
 	{
-		return View::make('core/mentoring/main');
+		// 
 	}
 
 
@@ -137,20 +137,34 @@ class AsesoriaController extends Controller {
 	{
 		if (Request::ajax()) {
 
-			// Decrypt url
-			list($url, $codigo_asesoria) = explode('-', $id);
-			if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
-				App::abort(403);
-			}
+			// Type encrypt params
+            switch (Input::has('type')) {
+                case 'encrypt':
+                    // Decrypt src-params
+                    list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
+                    if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
+                        App::abort(403);
+                    }
+                    break;
+                default:
 
-			$question = Asesoria::getMentoring($codigo_asesoria);
-			if(!$question instanceof Asesoria) {
+                    // Decrypt url
+					list($url, $codigo_asesoria) = explode('-', $id);
+					if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
+						App::abort(403);
+					}
+                    break;
+            }
+
+			$advice = Asesoria::getMentoring($codigo_asesoria);
+			if(!$advice instanceof Asesoria) {
 	            App::abort(404);
 			}
 
-			return Response::json(Asesoria::buildMentoring($question));
+			return Response::json(Asesoria::buildAdvice($advice));
 		}
 		App::abort(404);
+       return View::make('core/mentoring/main');
 	}
 
 	/**
@@ -172,7 +186,10 @@ class AsesoriaController extends Controller {
 		if(!$question instanceof Asesoria) {
             App::abort(404);
 		}
-
+		if(!in_array(Auth::user()->codigo_usuario, $question->getAllowedUsers())) {
+			App::abort(403);
+		}
+		
 		return View::make('core/mentoring/main');
 	}
 
@@ -219,7 +236,7 @@ class AsesoriaController extends Controller {
 				    $asesoria->save();
 
 				    // Prepare response
-		   			$response = Asesoria::buildMentoring(Asesoria::getMentoring($asesoria->codigo_asesoria));
+		   			$response = Asesoria::buildAdvice(Asesoria::getMentoring($asesoria->codigo_asesoria));
 					$response->success = true;
 
 					// Commit Transaction

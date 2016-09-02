@@ -19,7 +19,8 @@ app || (app = {});
         templateMainImg: _.template( ($('#main-image-profile-mentor-tpl').html() || '') ),
         events: {
             'click #change-image-mentor-profile': 'onChangeImage',
-            'click #request-mentoring': 'onRequestMentoring'
+            'click #request-mentoring': 'onRequestMentoring',
+            'click #recommendation-mentor': 'onRecommendationMentor'
         },
         parameters: {
            // 
@@ -43,6 +44,7 @@ app || (app = {});
             this.specialitiesList = new app.UserSpecialitiesList();
 
             this.userProfileModel = new app.UserModel();
+            this.recommendationModel = new app.RecommendationModel();
 
             this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -52,6 +54,8 @@ app || (app = {});
             };
 
             this.$modalBase = $('#modal-base-tp');
+            this.$modalBaseMaterial = $('#modal-base-material');
+
 
             var _this = this;
             this.render = _.wrap(this.render, function(render) {
@@ -79,6 +83,7 @@ app || (app = {});
 
             // Change modal title
             this.$modalBase.find('.inner-title-modal').html('Solicitud Mentoria').attr('area-title');
+            this.$modalBaseMaterial.find('.inner-title-modal').html('Recomendar Mentor').attr('area-title');
         },
 
         /*
@@ -158,11 +163,6 @@ app || (app = {});
             
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
-
-
-            // summary project for view more
-            // window.Misc.showMore({'container': this.$('.text-summary-project'), 'maxlen': 180});
-
         },
 
         /**
@@ -442,14 +442,52 @@ app || (app = {});
             if( e !== undefined)
                 e.preventDefault();
 
-            var requestMentoring = new app.RequestMentoringView( {model:this.model} );
+             // Reference to view requestMentoring
+            if ( this.requestMentoring instanceof Backbone.View ){
+                this.requestMentoring.stopListening();
+                this.requestMentoring.undelegateEvents();
+                this.requestMentoring.remove();
+            }
 
-            this.$modalBase.find('.content-modal').html( requestMentoring.render().el );
-
-            requestMentoring.renderTagsPost();
-            requestMentoring.ready();
-
+            this.requestMentoring = new app.RequestMentoringView({
+                model: this.model,
+                parameters: {
+                   // 
+                }
+            });
+            this.$modalBase.find('.content-modal').html( this.requestMentoring.render().el );
+            this.requestMentoring.renderTagsPost();
+            this.requestMentoring.ready();
             this.$modalBase.foundation('reveal', 'open');
+
+        },
+ 
+        /**
+        * Event request mentoring
+        */
+        onRecommendationMentor: function (e) {
+
+            if( e !== undefined)
+                e.preventDefault();
+
+            // Reference to view recommendation mentor
+            if ( this.recommendationMentorView instanceof Backbone.View ){
+                this.recommendationMentorView.stopListening();
+                this.recommendationMentorView.undelegateEvents();
+                this.recommendationMentorView.remove();
+            }
+
+            this.recommendationMentorView = new app.RecommendationMentorView({
+                model: this.recommendationModel,
+                parameters: {
+                    type: 'mentor',
+                    institution: this.model.get('institucion')
+                }
+            });
+
+            this.$modalBaseMaterial.find('.content-modal').html( this.recommendationMentorView.render().el );
+            
+            this.$modalBaseMaterial.foundation('reveal', 'open');
 
         }
    });
