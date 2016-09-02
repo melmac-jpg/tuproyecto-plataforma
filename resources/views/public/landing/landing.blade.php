@@ -285,7 +285,8 @@
 				@endforeach
 			@endif
 
-			{{-- @include('public.landing.institutions.destapafuturo') --}}
+			{{-- @include('public.landing.institutions.cecar') --}}
+
 		</div>
 
 		{{-- Footer --}}
