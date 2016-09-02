@@ -155,6 +155,7 @@ class Encuesta extends Model {
 				$object->redirect_to = $survey->redirect_encuesta ?: URL::route('home');
 				$object->preguardado_encuesta = $survey->preguardado_encuesta;
 				$object->cancelar_encuesta = $survey->cancelar_encuesta;
+				$object->tipo_paginacion_encuesta = $survey->tipo_paginacion_encuesta;
 
 				$query = $survey->questions();
 				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'sigla_moneda');
@@ -279,7 +280,7 @@ class Encuesta extends Model {
 					$object->preguntas = $questions;
 
 					// Options questions closed unique or mulplique answer
-					$object->agrupaciones = $survey->groups()->select('codigo_grupo_pregunta_encuesta', 'nombre_grupo_pregunta_encuesta', 'desc_grupo_pregunta_encuesta')->get();
+					$object->agrupaciones = $survey->groups()->select('codigo_grupo_pregunta_encuesta', 'nombre_grupo_pregunta_encuesta', 'desc_grupo_pregunta_encuesta', 'pagina_grupo_pregunta')->get();
 				}
 			break;
 		}
