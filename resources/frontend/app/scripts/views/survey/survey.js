@@ -70,7 +70,7 @@ app || (app = {});
 			this.listenTo(this.model, 'change:preguntas', this.renderQuestions);
 			this.listenTo(this.model, 'request', this.loadSpinner);
 			this.listenTo(this.model, 'sync', this.responseServer);
-			this.listenTo(this.surveyQuestions.fullCollection, 'add', this.addOne);
+			// this.listenTo(this.surveyQuestions, 'add', this.addOne);
 			this.listenTo(this.surveyQuestions, 'reset', this.addAll);
 
 			this.on('beforeRender', this.beforeRender);
@@ -124,7 +124,9 @@ app || (app = {});
 
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
+
 				if( this.$formSurvey != undefined ) this.$formSurvey.foundation('abide');
+
 				// $(document).foundation('tab', 'reflow');
 			}
 
@@ -324,6 +326,13 @@ app || (app = {});
 			if( _.isObject(this.showHideQuestions) && this.showHideQuestions[window._tp.classQuestionSurvey['visible']] ) {
 				this.surveyQuestions.fullCollection.set( this.showHideQuestions[window._tp.classQuestionSurvey['visible']], {merge:false, add:false, remove:true} );
 			}
+
+			// this.surveyQuestions.fullCollection.set();
+
+			// _.chain( this.model.get('agrupaciones') ).where({'pagina_grupo_pregunta': this.surveyQuestions.state.currentPage}).each(function(groupQuestion) {
+
+
+			// });
 
 			if( this.surveyQuestions.length ) {
 				if( this.$btnsActions != undefined ) this.$btnsActions.removeClass('hidesoft');
@@ -670,7 +679,7 @@ app || (app = {});
 			}
 
 			// add questions
-			this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt, merge:true});
+			this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt});
 
 			// console.log(this.surveyQuestions, this.surveyQuestions.state );
 		},

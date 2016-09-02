@@ -16,10 +16,10 @@ app || (app = {});
             return window.Misc.urlFull( Route.route('like.index') );
         },
         model: app.LikeModel,
-        
+
         state: {
             firstPage: 0,
-            pageSize: 10 //number of records to show by page
+            pageSize: 20 //number of records to show by page
         },
 
         queryParams: {
@@ -50,12 +50,12 @@ app || (app = {});
         parseRecords: function (resp) {
             return resp.items;
         },
-        
+
         /**
         * get like model by authenticated user
         */
         getModelLikeAuth: function () {
-            
+
             return this.find(function (model) {
                 return model.get('auth_like') === true;
             });

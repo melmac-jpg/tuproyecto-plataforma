@@ -133,6 +133,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.js',
 						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.extensions.js',
 						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.numeric.extensions.js',
+						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.phone.extensions.js',
 						 	'./app/libs/jquery.inputmask/dist/inputmask/jquery.inputmask.js',
 						 	'./app/scripts/helpers/events-priority.js',
 						 	'./app/scripts/helpers/routes.min.js'
@@ -309,13 +310,18 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/mentoringcalificationtaskitem.js',
 							'./app/scripts/views/mentoring/mentoringcalificationtasklist.js',
 							'./app/scripts/views/mentoring/form/createquestion.js',
-							'./app/scripts/views/mentoring/creatementor.js',
+							'./app/scripts/views/mentoring/form/editmentor.js',
+							'./app/scripts/views/mentoring/form/mentoreditassistance.js',
+							'./app/scripts/views/mentoring/form/mentoreditexperience.js',
+							'./app/scripts/views/mentoring/form/mentoreditexpertise.js',
+							'./app/scripts/views/mentoring/form/creatementor.js',
 							'./app/scripts/views/mentoring/editmentorspecialities.js',
 							'./app/scripts/views/mentoring/mentorspecialitiesitem.js',
 							'./app/scripts/views/mentoring/editpersoneconomicsectorlist.js',
 							'./app/scripts/views/mentoring/personeconomicsectoritem.js',
 							'./app/scripts/views/mentoring/mentorlist.js',
 							'./app/scripts/views/mentoring/mentoritem.js',
+							'./app/scripts/views/mentoring/profilementor.js',
 							'./app/scripts/views/mentoring/mentoringavailability.js',
 							'./app/scripts/views/mentoring/confirmremovementoring.js',
 							'./app/scripts/views/like.js',
@@ -538,21 +544,21 @@ module.exports = function(grunt) {
 				compass: true,
 				update: false
 			},
-			// app: {
-			// 	options: {
-			// 		loadPath: [
-			// 			'./app/libs/foundation/scss',
-			// 			'./app/libs/Materialize/sass',
-			// 			'./app/libs/fontawesome/scss',
-			// 			'./app/libs/slick.js/slick',
-			// 			'./app/libs/'
-			// 		],
-			// 	},
-			// 	files: {
-			// 		'../../public/css/app.css': './app/scss/app.scss',
-			// 		'../../public/css/application.css': './app/scss/application.scss'
-			// 	}
-			// },
+			app: {
+				options: {
+					loadPath: [
+						'./app/libs/foundation/scss',
+						'./app/libs/Materialize/sass',
+						'./app/libs/fontawesome/scss',
+						'./app/libs/slick.js/slick',
+						'./app/libs/'
+					],
+				},
+				files: {
+					'../../public/css/app.css': './app/scss/app.scss',
+					'../../public/css/application.css': './app/scss/application.scss'
+				}
+			},
 			landing: {
 				options: {
 					loadPath: [
@@ -647,8 +653,8 @@ module.exports = function(grunt) {
 			},
 			js: {
 				files: [
-					// move template directories to public/js
-					// {expand: true, cwd: './app/scripts/', src: ['templates/**.js'], dest: '../../public/js/'}
+					// move extra for jquery.inputmask
+					{expand: true, cwd: './app/libs/jquery.inputmask/extra/', src: ['phone-codes/**.js'], dest: '../../public/js/vendor/'}
 				]
 			},
 			cldr: {

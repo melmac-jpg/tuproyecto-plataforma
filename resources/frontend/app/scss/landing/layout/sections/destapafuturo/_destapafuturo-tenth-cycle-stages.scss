@@ -52,7 +52,16 @@
 					}
 				}
 
-				&.active {
+				&:hover, &:not(.slick-slide).active, &.slick-center {
+
+					.item-stage-box {
+						.stage-number {
+							color: $oil !important;
+						}
+					}
+				}
+
+				&:not(.slick-slide).active, &.slick-center {
 					.vline-timeline {
 						&:before {
 							height: 100%;

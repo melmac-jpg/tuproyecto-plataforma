@@ -2,7 +2,6 @@
 // ----------------------------------------
 
 //
-
 // Table of Contents
 // a. Utilities
 // b. Globals
@@ -561,6 +560,12 @@ textarea.materialize-textarea {
 }
 .anchors-sub-nav {
 	> li, > dd {
+
+		a {
+			&:hover {
+				color: #{$secondary-color};
+			}
+		}
 
 		&.active {
 			> a {

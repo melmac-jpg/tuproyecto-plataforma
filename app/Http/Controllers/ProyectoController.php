@@ -119,22 +119,22 @@ class ProyectoController extends Controller {
 
 		   			switch ($classEntrepreneurship->codigo_clase_emprendimiento) {
 					    case ClaseEmprendimiento::getClass('entrepreneurship'):
-					    		if(Input::has('codigo_etapa_proyecto')){
-				            		$dataEntity->codigo_etapa_proyecto = Input::get('codigo_etapa_proyecto');
-				            	}
-					        break;
+				    		if(Input::has('codigo_etapa_proyecto')){
+			            		$dataEntity->codigo_etapa_proyecto = Input::get('codigo_etapa_proyecto');
+			            	}
+				        break;
 
 					    case ClaseEmprendimiento::getClass('company'):
-					    		if(Input::has('codigo_etapa_proyecto')){
-									$dataEntity->codigo_etapa_proyecto = Input::get('codigo_etapa_proyecto');
-								}
-					        break;
+				    		if(Input::has('codigo_etapa_proyecto')){
+								$dataEntity->codigo_etapa_proyecto = Input::get('codigo_etapa_proyecto');
+							}
+				        break;
 					}
 
 					$dataEntity->save();
 
 					// Queue email
-					Queue::push('App\Entidad@notification',['codigo_entidad' => $entity->codigo_entidad,'codigo_institucion' => $userInstitution->codigo_institucion]);
+					// Queue::push('App\Entidad@notification',['codigo_entidad' => $entity->codigo_entidad,'codigo_institucion' => $userInstitution->codigo_institucion]);
 
 		   			// Prepare response
                     $response = Entidad::buildEntity(Entidad::getEntityUrl($user->nickname_usuario));
@@ -291,11 +291,6 @@ class ProyectoController extends Controller {
 					   	}
 					}
 
-					if(Input::has('checkaccount') && Input::get('checkaccount')) {
-						$userInstitution->codigo_estado = Estado::getState('active');
-						$userInstitution->save();
-						Session::put('_user_status', $userInstitution->codigo_estado);
-					}
 					// Prepare response
 					$response = Entidad::buildEntity(Entidad::getEntityUrl($user->nickname_usuario));
 					$response->success = true;

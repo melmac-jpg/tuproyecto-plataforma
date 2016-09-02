@@ -17,6 +17,9 @@
 		$active-bg-hover: $active-bg
 	);
 
+	overflow-x: auto;
+    white-space: nowrap;
+
 	@if $style-items {
 
 		> li, > dd {
@@ -25,9 +28,9 @@
 				left: 0px;
 			}
 
-	    &:before {
-	      display: inline-block;
-	    }
+		    &:before {
+		      display: inline-block;
+		    }
 
 			> a {
 				font: {

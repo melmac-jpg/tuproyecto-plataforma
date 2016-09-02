@@ -10,7 +10,7 @@ use TuProyecto;
 
 use Request, View, Response, Auth, Input, DB, Log, Lang, App;
 
-use App\Asesoria, App\Estado, App\Tag, App\TagAsesoria, App\AsesoriaInstitucion, App\RegistroSesion;
+use App\Asesoria, App\Estado, App\Tag, App\TagAsesoria, App\AsesoriaInstitucion, App\RegistroSesion, App\Usuario, App\Entidad;
 
 class AsesoriaController extends Controller {
 
@@ -54,6 +54,28 @@ class AsesoriaController extends Controller {
 	public function store()
 	{
 		if (Request::ajax()) {
+
+			// Decrypt src-params
+            list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
+            if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+                abort(403);
+            }
+
+            // Decrypt src-params
+            list($user_entity) = TuProyecto::decryptSrcParams(Input::get('codigo_entidad'));
+            if(!$user_entity || !is_numeric($user_entity)) {
+                abort(403);
+            }
+
+            $user = Usuario::find($codigo_usuario);
+            if(!$user instanceof Usuario) {
+                abort(404);
+            }
+            $entity = Entidad::where('codigo_usuario', '=', $user_entity)->first();
+            if(!$entity instanceof Entidad) {
+                App::abort(404);
+            }
+
 			$data = Input::all();
 			$asesoria = new Asesoria;
 			if ($asesoria->isValid($data)) {
@@ -65,6 +87,8 @@ class AsesoriaController extends Controller {
 		   			$asesoria->codigo_usuario = Auth::user()->codigo_usuario;
 		   			$asesoria->fecha_asesoria = date('Y-m-d');
 		   			$asesoria->hora_asesoria = date('H:i:s');
+		   			$asesoria->seg_codigo_usuario = $user->codigo_usuario;
+		   			$asesoria->codigo_entidad = $entity->codigo_entidad;
 		   			$asesoria->save();
 
 					// Tags

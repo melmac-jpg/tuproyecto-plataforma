@@ -110,7 +110,7 @@
 
 		.content-modal {
 			height: rem-calc(400);
-			overflow: auto;
+			overflow-y: auto;
 		}
 	}
 
@@ -131,6 +131,12 @@
 				height: auto;
 				overflow: visible;
 			}
+		}
+	}
+
+	@media #{$mobile-only}, #{$small-only} {
+		&.is-fixed {
+			top: 0px !important;
 		}
 	}
 }
@@ -215,7 +221,7 @@
 		position: fixed;
 		height: 100%;
 		overflow-y: auto;
-		top: 0px !important; //$topbar-height !important;
+		top: 0px !important;
 
 		.content-modal {
 			padding: {
@@ -270,6 +276,17 @@
 		#content-modal-create-entity {
 			position: static !important;
 			> form { position: static !important; }
+		}
+	}
+
+	@media #{$mobile-only}, #{$small-only} {
+		top: 0px !important;
+
+		&#modal-base-create-entity,
+			&#modal-form-project,
+				&.modal-form-resource,
+					&#modal-base-create-entity {
+			top: 0px !important;
 		}
 	}
 }

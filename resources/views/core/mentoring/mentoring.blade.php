@@ -100,4 +100,7 @@
 	</div>
 
 	</section>
+
+	{{-- Templates edit forms --}}
+	@include('core.mentoring.form.templates')
 @stop
