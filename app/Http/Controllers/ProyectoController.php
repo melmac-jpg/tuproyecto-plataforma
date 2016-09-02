@@ -269,6 +269,7 @@ class ProyectoController extends Controller {
 					}
 					$entity->save();
 					$user->save();
+
 					// Tags user
 			   		if(Input::get('update_tags')){
 			   			$inputTags = explode(',', Input::get('tags_usuario'));

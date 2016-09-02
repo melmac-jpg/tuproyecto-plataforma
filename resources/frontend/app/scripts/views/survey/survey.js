@@ -346,6 +346,9 @@ app || (app = {});
 			this.surveyQuestions.forEach( this.addOne, this );
 		},
 
+		/**
+		* method for add current question groups
+		*/
 		addCurrentGroups: function () {
 
 			var groupsCurrent = _.where(this.model.get('agrupaciones'), {'pagina_grupo_pregunta': this.surveyQuestions.state.currentPage});
@@ -524,15 +527,6 @@ app || (app = {});
 					this.surveyQuestions.fullCollection.set( this.showHideQuestions[window._tp.classQuestionSurvey['visible']], {merge:false, add:false, remove:true, silent:true} );
 				}
 
-				// var oldPage = this.surveyQuestions.state.currentPage;
-
-				// this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
-				// 	pageSize: this.parameters['pageSize'],
-				// 	currentPage: oldPage,
-				// 	totalPages: Math.ceil(this.showHideQuestions[window._tp.classQuestionSurvey['visible']].length / this.parameters['pageSize']),
-				// 	totalRecords: this.showHideQuestions[window._tp.classQuestionSurvey['visible']].length
-				// }));
-
 				this.surveyQuestions.getPreviousPage();
 
 				if( this.surveyQuestions.state.currentPage <= this.surveyQuestions.state.firstPage ){
@@ -568,15 +562,6 @@ app || (app = {});
 				if( _.isObject(this.showHideQuestions) && this.showHideQuestions[window._tp.classQuestionSurvey['visible']] ) {
 					this.surveyQuestions.fullCollection.set( this.showHideQuestions[window._tp.classQuestionSurvey['visible']], {merge:false, add:false, remove:true, silent:true} );
 				}
-
-				// var oldPage = this.surveyQuestions.state.currentPage;
-
-				// this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
-				// 	pageSize: this.parameters['pageSize'],
-				// 	currentPage: oldPage,
-				// 	totalPages: Math.ceil(this.showHideQuestions[window._tp.classQuestionSurvey['visible']].length / this.parameters['pageSize']),
-				// 	totalRecords: this.showHideQuestions[window._tp.classQuestionSurvey['visible']].length
-				// }));
 
 				this.surveyQuestions.getNextPage();
 
