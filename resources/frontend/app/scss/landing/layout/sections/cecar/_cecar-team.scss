@@ -23,23 +23,32 @@
 				color: $cecar-bright-green-color;
 				font-size: rem-calc(18);
 				font-weight: 200;
-				margin-bottom: rem-calc(20);
+				margin-bottom: rem-calc(10);
+			}
+
+			.cecar-member-email {
+				font-size: rem-calc(12);
+				font-weight: 100;
+				display: block;
+				margin-bottom: rem-calc(15);
 			}
 
 			.cecar-team-member-profession {
 				color: $jumbo;
-				font-size: rem-calc(14);
+				font-size: rem-calc(12);
 				font-weight: 100;
 				font-style: italic;
-				height: 38px;
-				margin-bottom: rem-calc(20);
+				height: 33px;
+				margin-bottom: rem-calc(15);
+				display: block;
+				line-height: 1.5;
 			}
 
 			.cecar-team-member-description {
 				color: $charcoal;
 				font-size: rem-calc(14);
 				font-weight: 200;
-				height: 125px;
+				height: 102px;
 				margin-bottom: 0;
 			}
 		}
