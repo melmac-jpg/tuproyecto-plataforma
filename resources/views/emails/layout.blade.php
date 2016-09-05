@@ -35,7 +35,7 @@
 			$border_bottom = "border-bottom:1px solid $gray_2;";
 
 			$padding_10 = "padding:10px;";
-						
+
 			$table_wrap_width = '100%';
 			$table_wrap_height = '100%';
 			$table_wrap_style = "background-color:#ffffff";
@@ -68,7 +68,7 @@
 	                                    		<div style="text-align:center; padding: 10px 0;">
 	                                    			<span>
         												<a href="{{{ $_inst_url }}}" title="{{ $_inst_name }}">
-	                                    					<img align="{{ $table_inner_align }}" id="logo-reb-header" src="{{ $_inst_img }}" style="max-width: 600px; width: 75px; height: auto;"> 
+	                                    					<img align="{{ $table_inner_align }}" id="logo-reb-header" src="{{ $_inst_img }}" style="max-width: 600px; height: auto;">
         												</a>
 	                                    			</span>
 	                                    		</div>
@@ -78,30 +78,6 @@
 	                            </table>
 	                        </td>
 	                    </tr>
-
-	                    {{-- header name institution --}}
-	                    <tr>
-	                    	<td align="{{ $table_inner_align }}" valign="top" style="{{ $bg_gray_1 }} {{ $borders }}">
-	                            <!-- // Begin Intro \\ -->
-	                        	<table border="0" cellpadding="10" cellspacing="0" width="{{ $table_inner_width_content }}">
-	                            	<tr>
-	                                    <td valign="top">
-	                                        <table border="0" cellspacing="0" cellpadding="0" width="100%">
-	                                            <tr>
-	                                                <td valign="top">
-	                                                    <div>
-	                                                    	<div style="text-align:center;">
-	                                                    		<span style="{{ $font_family }}; color:{{ $bgcolor_inst }}; ">{{{ $_inst_name }}}</span>
-	                                                    	</div>
-	                                                    </div>
-													</td>
-	                                        	</tr>
-	                                    	</table>
-	                                	</td>
-	                            	</tr>
-	                        	</table>
-	                    	</td>
-	                	</tr>
 	                </table>
 	                {{-- header end --}}
 
@@ -116,9 +92,9 @@
 	                                            <tr>
 	                                                <td valign="top">
 	                                                    <div>
-	                                                    	<div style="text-align:center;">
+	                                                    	<div style="text-align:center; margin-top: 15px;">
 	                                                    		<span style="{{ $font_family }} {{ $font_size_text }} {{ $text_color_2 }}">{{ Lang::get('app.hello') }}</span>
-	                                                    		<span style="{{ $font_family }} {{ $font_size_text }} {{ $text_color_1 }}">{{ $_to_name }}:</span><br><br>
+	                                                    		<span style="{{ $font_family }} {{ $font_size_text }} {{ $text_color_1 }}">{{ trim($_to_name) }}:</span><br><br>
 	                                                    	</div>
 	                                                    </div>
 													</td>
@@ -140,7 +116,7 @@
 	                                </tr>
 	                            </table>
 	                        </td>
-	                    </tr>	                	
+	                    </tr>
 
 	                	{{-- end block --}}
 						<tr>

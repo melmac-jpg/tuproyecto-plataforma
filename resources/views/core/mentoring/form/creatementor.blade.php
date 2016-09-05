@@ -96,7 +96,7 @@
 							<div class="small-6 columns input-field">
 								<h4 class="thin-header sky-blue-text">Nivel de desarrollo</h4>
 								<p class="clean-bottom gray-dark-text">¿En qué nivel de desarrollo te gustaría apoyar más?</p>
-								<ul class="side-nav-slide">
+								<ul class="no-bullet">
 									@foreach( App\EtapaProyecto::getStages() as $value)
 										<li>
 											<input type="checkbox" name="codigo_etapa_proyecto[]" id="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" value="{{ $value->codigo_etapa_proyecto }}" class="filled-in">

@@ -146,7 +146,8 @@
 		        'economic_sector': 18,
 		        'currency': 19,
 		        'single_check': 20,
-		        'multiple_check': 21
+		        'multiple_check': 21,
+		        'phone': 22
 		    },
 
 		    getInstitution: {
@@ -164,8 +165,8 @@
 		    },
 
 		    currencyMasks : {
-		    	'cop': 'cop-currency-mask',
-		    	'usd': 'usd-currency-mask'
+		    	'cop': 'currency-mask-cop',
+		    	'usd': 'currency-mask-usd'
 		    },
 
 		    typeItemMentoring: {

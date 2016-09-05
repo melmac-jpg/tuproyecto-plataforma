@@ -371,46 +371,59 @@ var app = app || {};
 					// pauseOnDotsHover: true
 				},
 
+				'.slick-content': {
+					slidesToShow: 1,
+					slidesToScroll: 1,
+					arrows: false,
+					fade: true,
+					adaptiveHeight: false,
+					asNavFor: '.slick-tabs'
+				},
+
 				'.slick-tabs': {
 					dots: false,
-					slidesToShow: 8,
+					slidesToShow: 7,
 					slidesToScroll: 1,
-					centerMode: false,
+					centerMode: true,
 					autoplay: false,
 					autoplaySpeed: 6000,
-					infinite: false,
+					infinite: true,
 					speed: 350,
 					cssEase: 'ease',
 					arrows: true,
-					centerPadding: '0px',
-					adaptiveHeight: true,
+					centerPadding: '30px',
+					adaptiveHeight: false,
 					variableWidth: false,
 					verticalSwiping: true,
+					asNavFor: '.slick-content',
+					focusOnSelect: true,
 					responsive: [
 						// {
 						// 	breakpoint: 1440,
 						// 	settings: {
-						// 		slidesToShow: 5
+						// 		slidesToShow: 8
 						// 	}
 						// },
 						{
 							breakpoint: 1200,
 							settings: {
-								slidesToShow: 4
+								slidesToShow: 6,
+								arrows: false
 							}
 						},
 						{
 							breakpoint: 980,
 							settings: {
 								slidesToShow: 3,
-								centerPadding: '0px'
+								centerPadding: '20px',
+								arrows: false
 							}
 						},
 						{
 							breakpoint: 640,
 							settings: {
 								slidesToShow: 2,
-								centerPadding: '0px',
+								centerPadding: '20px',
 								arrows: false
 							}
 						},
@@ -418,7 +431,7 @@ var app = app || {};
 							breakpoint: 480,
 							settings: {
 								slidesToShow: 1,
-								centerPadding: '0px',
+								centerPadding: '20px',
 								arrows: false
 							}
 						}
@@ -430,7 +443,6 @@ var app = app || {};
 					// nextArrow: '<a href="#" style="background: red"><i class="fa fa-angle-right"></i></a>'
 					// pauseOnDotsHover: true
 				}
-
 			};
 
 			for (var selector in config) {
@@ -527,7 +539,8 @@ var app = app || {};
 
 				'.sticky-sub-nav': {
 					wrapperClassName: 'sticky-wrapper-subnav',
-					getWidthFrom: $('.destapafuturo-subnav'),
+					getWidthFrom: $('#destapafuturo-navmenu'),
+					responsiveWidth: true,
 					topSpacing: 0
 				}
 			}

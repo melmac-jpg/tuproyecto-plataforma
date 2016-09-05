@@ -54,7 +54,7 @@ class MentoriaController extends Controller {
 	 */
 	public function store()
 	{
-		dd('store');
+		// 
 	}
 
 	/**

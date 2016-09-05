@@ -4,6 +4,7 @@
 */
 // Table of Contents
 // a. Styles Base
+// 01. Styles for images without url
 // 03. Styles for pagination
 // 04. Styles for List info
 // 05. Styles for starts rating
@@ -39,12 +40,6 @@
 		margin-bottom: 0;
 	}
 }
-
-// ul {
-//   li {
-//     list-style-type: initial;
-//   }
-// }
 
 // =================================
 // 01. Styles for images without url
@@ -444,6 +439,7 @@ ul.social-box-icons {
 }
 
 // Styles for list user likes
+// --------------------------
 ul.list-user-likes {
 	list-style: outside none none;
 	width: 100%;

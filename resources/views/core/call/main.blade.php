@@ -42,7 +42,7 @@
 	<script type="text/template" id="countdown-program-detail-tpl">
 		<ul class="format-countdown inline-list-items">
 			<li>
-				<span class="bold-text digit-date"><%- window.moment.duration(countdown.days(), 'days').format('DD') %></span>
+				<span class="bold-text digit-date"><%- window.moment.duration(countdown.asDays(), 'days').format('DD') %></span>
 				<span class="text-lg light-text gray-light-text">d</span>
 			</li>
 			<li class="vdivider"></li>
@@ -71,7 +71,7 @@
 				<div class="row">
 					<div class="small-12 columns">
 						<div id="content-img-call">
-							<div class="countdown-program-closing">
+							<div class="countdown-program-closing show-for-tablet-up">
 								{{-- Render coundown --}}
 							</div>
 
@@ -109,67 +109,25 @@
 
 										<div class="program-info-detail">
 											<div class="row col-equal-height valign-bottom">
-												<div class="mobile-6 tablet-5 columns">
-
+												<div class="mobile-6 medium-5 columns">
 													<% if(opened) { %>
-														<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-shadow btn-clean-margin">{{ transtp('programs.apply') }}</a>
+														<% if(registered) { %>
+															<span class="text-sm thin-text gray-light-text">{{ transtp('programs.registered') }}</span>
+														<% }else{ %>
+															<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-shadow btn-clean-margin">{{ transtp('programs.apply') }}</a>
+														<% } %>
 													<% }else{ %>
 														<span class="text-sm thin-text gray-light-text">No puedes participar en esta convocatoria</span>
 													<% } %>
-													<!-- <div class="row collapse">
-														{{-- Other messages --}}
-														<% if( registered  || registered_entity) { %>
-															<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !opened || type_user === window._tp.typeUser.entity)) ? 'tablet-12' : 'tablet-6' %> columns">
-																<div class="notice-outline-tp success radius">
-																	<ul class="inline-list-grid align-center">
-																		<li class="has-image">
-																			<i class="mdi mdi-account-check mdi-36 vcenter"></i>
-																		</li>
-																		<li class="text-left">
-																			<span class="text-sm gray-light-text">
-																				<% if(complete_survey) {%>
-																					Eres participante en esta convocatoria
-																				<% }else{%>
-																					<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': url_encuesta}))%>" target="_blank">
-																						Continuar registro
-																					</a>
-																				<% }%>
-																			</span>
-																		</li>
-																	</ul>
-																</div>
-															</div>
-														<% } %>
-
-														{{-- Button apply --}}
-														<% if( (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && opened && !registered) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.user && !registered && opened && type_user == window._tp.typeUser.person) ) { %>
-															<div class="<%- ((codigo_orientacion_convocatoria == window._tp.orientationProgram.user) || (codigo_orientacion_convocatoria == window._tp.orientationProgram.entity && !registered && !registered_entity  )) ? 'tablet-12': 'tablet-6' %> columns">
-																<a href="#" id="link-join-call" class="button sky-blue medium expand radius btn-shadow btn-clean-margin">{{ transtp('programs.apply') }}</a>
-															</div>
-														<% }else if(!registered) { %>
-															<div class="tablet-12 columns">
-																<div class="notice-outline-tp gray-light radius">
-																	<ul class="inline-list-grid align-center">
-																		<li class="has-image">
-																			<i class="mdi mdi-account-remove mdi-36 vcenter"></i>
-																		</li>
-																		<li class="text-left">
-																			<span class="text-sm thin-text gray-light-text">No puedes participar en esta convocatoria</span>
-																		</li>
-																	</ul>
-																</div>
-															</div>
-														<% } %>
-													</div> -->
 												</div>
-												<div class="mobile-6 tablet-4 columns">
+												<div class="mobile-6 medium-4 columns">
 													<div class="btn-participants-program no-bullet">
 														<span class="count-participants bold-text gray-light-text"><%- contador_inscritos %></span>
 														<a href="#" class="show-participants-program" title="Participantes"><span class="text-participants text-sm thin-text inst-color-secondary">Participantes Inscritos</span></a>
 													</div>
 												</div>
-												<div class="mobile-12 tablet-3 columns">
-													<ul class="right text-right program-icons-shared social-box-icons">
+												<div class="mobile-12 medium-3 columns">
+													<ul class="mobile-text-center medium-text-right program-icons-shared social-box-icons">
 														<li>
 															<ul id="drop-shared-social-program" class="drop-shared-social-program friendship-dropdown no-arrow items-wrap radius" data-dropdown-content aria-hidden="true">
 																<li class="text-center">
@@ -310,7 +268,7 @@
 
 								<% if(documentos.length) { %>
 									<li class="tab-title">
-										<a href="#content-documents-call" title="Documentos" class="linkto-inst-color">Documentos</a>
+										<a href="#content-documents-call" title="{{ transtp('programs.attached') }}" class="linkto-inst-color">{{ transtp('programs.attached') }}</a>
 									</li>
 								<% } %>
 							</ul>
@@ -403,7 +361,7 @@
 									<div class="panel-content radius with-title">
 										<h6 class="title-panel" class="title-course-main bold-header h-hollow-bottom">
 											<span class="icon-title icon-circle gray-light medium icon-24 vcenter"><i class="mdi mdi-file-multiple"></i></span>
-											Documentos de la convocatoria
+											{{ transtp('programs.attached') }}
 										</h6>
 										<ul class="list-content-tabs">
 											<% _.each(documentos, function(documento) { %>
@@ -434,7 +392,8 @@
 			<div class="row">
 				<div class="small-12 columns">
 					<div class="content-data-list content-programs-list h-hollow-top">
-						@include('public.noresults')
+						<div class="text-lg gray-dark-text thin-text">{!! transtp('programs.wmessage') !!}</div>
+						@include('public.noresults', ['message' => 'No hay ningún resultado'])
 						<ul id="browse-list-call" class="mobile-block-grid-1 browse-list-mask browse-list-programs">
 							<!-- Render call list -->
 						</ul>
@@ -448,14 +407,14 @@
 	<script type="text/template" id="item-call-list-tpl">
 		<div class="item-wrap-list">
 			<div class="row collapse col-equal-height">
-				<div class="mobile-3 columns">
+				<div class="mobile-12 tablet-4 medium-3 columns">
 					<div class="top-item-list no-border">
 						<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>" class="item-thumb">
 							<img src="<%- imagen_convocatoria %>" alt="<%- nombre_convocatoria %>" />
 						</a>
 					</div>
 				</div>
-				<div class="mobile-9 columns">
+				<div class="mobile-12 tablet-8 medium-9 columns">
 					<div class="content-item-list">
 						<h5 class="dark-text bold-header is-hovered">
 							<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>"><%- nombre_convocatoria %></a>
@@ -506,10 +465,14 @@
 									<li class="text-right">
 										{{-- botones de participar en convocatoria --}}
 										<% if(opened) { %>
-											<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="button tiny sky-blue radius btn-shadow btn-resetc btn-clean-margin">
-												<i class="mdi mdi-login vtop icon-btn"></i>
-												Participar en convocatoria
-											</a>
+											<% if(registered) { %>
+												<span class="text-sm thin-text gray-light-text">{{ transtp('programs.registered') }}</span>
+											<% }else{ %>
+												<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="button tiny sky-blue radius btn-shadow btn-resetc btn-clean-margin">
+													<i class="mdi mdi-login vtop icon-btn"></i>
+													{{ transtp('programs.apply') }}
+												</a>
+											<% } %>
 										<% } %>
 									</li>
 								</ul>

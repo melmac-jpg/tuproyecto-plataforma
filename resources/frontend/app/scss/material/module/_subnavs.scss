@@ -17,6 +17,9 @@
 		$active-bg-hover: $active-bg
 	);
 
+	overflow-x: auto;
+    white-space: nowrap;
+
 	@if $style-items {
 
 		> li, > dd {

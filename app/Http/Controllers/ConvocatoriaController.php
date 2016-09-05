@@ -120,6 +120,12 @@ class ConvocatoriaController extends Controller {
         	abort(404);
 		}
 
+		switch ($step) {
+			case 'formulario':
+            	return redirect()->route( 'convocatoria.aplicar', ['convocatoria' => $program->url_convocatoria, 'step' => 'entidad'] );
+			break;
+		}
+
 		return view('core.call.main');
 	}
 
