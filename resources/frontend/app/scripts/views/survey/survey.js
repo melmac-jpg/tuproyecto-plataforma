@@ -22,7 +22,8 @@ app || (app = {});
 			'change [area-has-subquestion]': 'onCheckSub',
 			'invalid.fndtn.abide #form-survey-base': 'onInvalidData',
 			'click #continue-after': 'onStore',
-			'click .cancel-survey-action': 'onCancel'
+			'click .cancel-survey-action': 'onCancel',
+			'keydown .grid-matriz-survey input[type=text]': 'onCalculate'
 		},
 		parameters: {
 			'dataFilter' : {},
@@ -753,6 +754,9 @@ app || (app = {});
 			}
 		},
 
+		/**
+		* cancel button
+		*/
 		onCancel: function (e) {
 			e.preventDefault();
 
@@ -769,6 +773,29 @@ app || (app = {});
 			});
 
 			cancelConfirm.render();
+		},
+
+		onCalculate: function (e) {
+
+			var $inputField = $(e.target);
+
+			// split question code and option code
+			var dataQuestion = _.chain( $inputField.attr('id').split('_') ).groupBy(function(question, index){
+				return Math.floor(index/2);
+			}).toArray().object().value();
+
+			console.log( dataQuestion );
+
+			var questionCal = this.surveyQuestions.findWhere( {'codigo_pregunta_encuesta': dataQuestion.pregunta} );
+
+			_.each( _.where(questionCal.get('opciones'), {'calculado_opcion_encuesta': true}), function (option) {
+
+				if( !_.isUndefined(option.formula_opcion_encuesta) && !_.isNull(option.formula_opcion_encuesta) && option.formula_opcion_encuesta !== '' ) {
+
+				}
+			});
+
+			// this.$('[name$=campo_'+ dataQuestion.campo +'].calculate-field')
 		}
 	});
 
