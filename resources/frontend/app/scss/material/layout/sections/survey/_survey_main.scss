@@ -169,11 +169,21 @@
 							top: rem-calc(5);
 							bottom: rem-calc(5);
 						}
+						color: inherit;
+					}
+
+					th {
+						color: $gray-base;
 					}
 
 					td {
 						text-align: center;
 					}
+				}
+
+				input:disabled, textarea:disabled {
+					color: rgba($black, .6);
+					border-bottom-color: rgba($black, .6);
 				}
 			}
 		}
