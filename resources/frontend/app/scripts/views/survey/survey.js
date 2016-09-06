@@ -22,7 +22,8 @@ app || (app = {});
 			'change [area-has-subquestion]': 'onCheckSub',
 			'invalid.fndtn.abide #form-survey-base': 'onInvalidData',
 			'click #continue-after': 'onStore',
-			'click .cancel-survey-action': 'onCancel'
+			'click .cancel-survey-action': 'onCancel',
+			'keyup .grid-matriz-survey input[type=text]': 'onCalculate'
 		},
 		parameters: {
 			'dataFilter' : {},
@@ -158,7 +159,7 @@ app || (app = {});
 		*/
 		loadSpinner: function ( target ) {
 
-			window.Misc.setSpinner( this.$el );
+			window.Misc.setSpinner( this.$contentQuestions );
 		},
 
 		/**
@@ -167,7 +168,7 @@ app || (app = {});
 		responseServer: function ( target, resp, opts ) {
 
 			window.Misc.removeSpinner({
-				'wrap': this.$el,
+				'wrap': this.$contentQuestions,
 				'direct': false
 			});
 
@@ -244,12 +245,13 @@ app || (app = {});
 				}
 			});
 
+			// add a question to position
 			if( _.isNumber(opts.at) && (this.surveyQuestions.at(opts.at - 1) instanceof Backbone.Model) ) {
 
 				this.surveyQuestions.at(opts.at - 1).trigger('addAfter', view.render().el);
 			}else {
 
-				wrapperQuestion = _.findWhere( this.model.get('agrupaciones') , {codigo_grupo_pregunta_encuesta: questionModel.get('codigo_grupo_pregunta_encuesta')} );
+				wrapperQuestion = _.findWhere( this.model.get('agrupaciones'), {codigo_grupo_pregunta_encuesta: questionModel.get('codigo_grupo_pregunta_encuesta')} );
 
 				// add question on wrapper or not
 				if( wrapperQuestion ) {
@@ -321,18 +323,19 @@ app || (app = {});
 		* Render all view question of the collection
 		*/
 		addAll: function () {
+			// remove spinner of questions content
+			window.Misc.removeSpinner({
+				'wrap': this.$contentQuestions,
+				'direct': false
+			});
 
-			// Remove questions was added dynamically
+			// Remove questions than was added dynamically
 			if( _.isObject(this.showHideQuestions) && this.showHideQuestions[window._tp.classQuestionSurvey['visible']] ) {
 				this.surveyQuestions.fullCollection.set( this.showHideQuestions[window._tp.classQuestionSurvey['visible']], {merge:false, add:false, remove:true} );
 			}
 
-			// this.surveyQuestions.fullCollection.set();
-
-			// _.chain( this.model.get('agrupaciones') ).where({'pagina_grupo_pregunta': this.surveyQuestions.state.currentPage}).each(function(groupQuestion) {
-
-
-			// });
+			// add Current Groups
+			this.addCurrentGroups();
 
 			if( this.surveyQuestions.length ) {
 				if( this.$btnsActions != undefined ) this.$btnsActions.removeClass('hidesoft');
@@ -345,7 +348,35 @@ app || (app = {});
 		},
 
 		/**
-		* add questions
+		* method for add current question groups
+		*/
+		addCurrentGroups: function () {
+
+			var groupsCurrent = _.where(this.model.get('agrupaciones'), {'pagina_grupo_pregunta': this.surveyQuestions.state.currentPage});
+
+			if( groupsCurrent.length && this.model.get('tipo_paginacion_encuesta') == 2 ) {
+
+				var groupCurrentQuestions = this.surveyQuestions.fullCollection.filter(function (question) {
+					return _.findWhere(groupsCurrent, {codigo_grupo_pregunta_encuesta: question.get('codigo_grupo_pregunta_encuesta')}) !== undefined;
+				});
+
+				if( groupCurrentQuestions.length ) {
+					var oldPage = this.surveyQuestions.state.currentPage;
+
+					this.surveyQuestions.state = this.surveyQuestions._checkState(_.extend({}, this.surveyQuestions.state, {
+						pageSize: 1,
+						currentPage: oldPage,
+						totalPages: this.parameters['pageSize'],
+						totalRecords: this.parameters['pageSize']
+					}));
+
+					this.surveyQuestions.set( groupCurrentQuestions, {merge:false, add:true, remove:true, silent:true} );
+				}
+			}
+		},
+
+		/**
+		* add questions to carousel
 		* @param String htmlStr
 		*/
 		addQuestion: function (htmlStr) {
@@ -370,7 +401,7 @@ app || (app = {});
 		},
 
 		/**
-		* build html of questions
+		* build html of questions to carousel
 		* @param String htmlStr
 		* @param Object question
 		*/
@@ -490,7 +521,9 @@ app || (app = {});
 
 			if(this.surveyQuestions.hasPreviousPage()) {
 
-				// Remove questions was added dynamically
+				window.Misc.setSpinner( this.$contentQuestions );
+
+				// Remove questions than was added dynamically
 				if( _.isObject(this.showHideQuestions) && this.showHideQuestions[window._tp.classQuestionSurvey['visible']] ) {
 					this.surveyQuestions.fullCollection.set( this.showHideQuestions[window._tp.classQuestionSurvey['visible']], {merge:false, add:false, remove:true, silent:true} );
 				}
@@ -526,7 +559,7 @@ app || (app = {});
 
 			if(this.surveyQuestions.hasNextPage()) {
 
-				// Remove questions was added dynamically
+				// Remove questions than was added dynamically
 				if( _.isObject(this.showHideQuestions) && this.showHideQuestions[window._tp.classQuestionSurvey['visible']] ) {
 					this.surveyQuestions.fullCollection.set( this.showHideQuestions[window._tp.classQuestionSurvey['visible']], {merge:false, add:false, remove:true, silent:true} );
 				}
@@ -721,6 +754,9 @@ app || (app = {});
 			}
 		},
 
+		/**
+		* cancel button
+		*/
 		onCancel: function (e) {
 			e.preventDefault();
 
@@ -737,6 +773,67 @@ app || (app = {});
 			});
 
 			cancelConfirm.render();
+		},
+
+		onCalculate: function (e) {
+
+			var $inputField = $(e.target);
+
+			// split question code, option code and field code
+			var dataQuestion = _.chain( $inputField.attr('id').split('_') ).groupBy(function(question, index){
+				return Math.floor(index/2);
+			}).toArray().object().value();
+
+
+			var questionCal = this.surveyQuestions.findWhere( {'codigo_pregunta_encuesta': parseInt(dataQuestion.pregunta)} );
+
+			// loop for each option to calculate
+			if( questionCal !== undefined ) {
+
+				_.each( _.where(questionCal.get('opciones'), {'calculado_opcion_encuesta': true}), function (option) {
+
+					// if math expression is not empty
+					if( !_.isUndefined(option.formula_opcion_encuesta) && !_.isNull(option.formula_opcion_encuesta) && option.formula_opcion_encuesta !== '' ) {
+
+						var expressionsCal = window.Misc.validateMathExpressions(option.formula_opcion_encuesta),
+							result = 0;
+
+						result = this.resultExpressions(expressionsCal, {pregunta: questionCal.get('codigo_pregunta_encuesta'), campo: dataQuestion.campo});
+
+						this.$('#pregunta_'+ questionCal.get('codigo_pregunta_encuesta') +'_opcion_'+ option.codigo_opcion_encuesta +'_campo_'+ dataQuestion.campo ).val( result );
+					}
+
+				}.bind(this));
+			}
+		},
+
+		resultExpressions: function (expressionsCal, params) {
+
+			var parameters = _.extend({}, {
+				pregunta: null,
+				campo: null
+			}, params);
+
+			var result = _.reduce(expressionsCal, function (memo, expCalc, index) {
+
+				if( _.isArray(expCalc) ) {
+					expCalc = this.resultExpressions(expCalc, parameters);
+				}
+
+				var valConcact = /^[xy]/.test(expCalc) ? $('#pregunta_'+ parameters.pregunta +'_opcion_'+ expCalc.replace(/^[xy]?/,'') +'_campo_'+ parameters.campo).inputmask('unmaskedvalue') : expCalc;
+
+				// console.log('memo::', memo, valConcact, (''+memo).concat(valConcact) );
+
+				try {
+					return eval( (''+memo).concat(valConcact) );
+
+				}catch(err){
+					return (''+memo).concat(valConcact);
+				}
+
+			}, '0+', this);
+
+			return result;
 		}
 	});
 

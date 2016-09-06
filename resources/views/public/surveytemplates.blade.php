@@ -548,7 +548,7 @@
 		<tbody>
 			<% _.each(opciones, function (option) { %>
 				<tr>
-					<th id="matriz-option-<%- option.codigo_opcion_encuesta %>"><%- option.texto_opcion_encuesta %></th>
+					<th id="matriz-option-<%- option.codigo_opcion_encuesta %>" class="<%- option.calculado_opcion_encuesta ? 'dark-text bold-text' : ''%>"><%- option.texto_opcion_encuesta %></th>
 					<% _.each(campos_opciones, function (fieldOption) { %>
 						<td headers="matriz-option-<%- option.codigo_opcion_encuesta %>">
 						<% if( !tipo_campo_pregunta || !_.contains(['date','integer_format','currency', 'single_check', 'multiple_check'], _.findKey(window._tp.typeQuestionField, function(type){return type == tipo_campo_pregunta;})) ) { %>
@@ -572,7 +572,7 @@
 						<% } else if(tipo_campo_pregunta == window._tp.typeQuestionField['currency']) { %>
 
 							<div class="">
-								<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>_campo_<%- fieldOption.codigo_opcion_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>_campo_<%- fieldOption.codigo_opcion_encuesta %>" value="<%- _.isObject(respuesta) && respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] != null ? respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] : 0 %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> class="<%- sigla_moneda ? window._tp.currencyMasks[sigla_moneda.toLowerCase()] : window._tp.currencyMasks['cop'] %>" >
+								<input type="text" name="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>_campo_<%- fieldOption.codigo_opcion_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>_campo_<%- fieldOption.codigo_opcion_encuesta %>" value="<%- _.isObject(respuesta) && respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] != null ? respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] : 0 %>" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? 'requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> class="<%- sigla_moneda ? window._tp.currencyMasks[sigla_moneda.toLowerCase()] : window._tp.currencyMasks['cop'] %> <%- option.calculado_opcion_encuesta ? 'calculate-field' : '' %>" <%- option.calculado_opcion_encuesta ? 'readonly disabled' : '' %> >
 							</div>
 
 						<% } else if( tipo_campo_pregunta == window._tp.typeQuestionField['single_check'] ) { %>

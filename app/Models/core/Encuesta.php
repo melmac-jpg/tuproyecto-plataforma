@@ -196,13 +196,16 @@ class Encuesta extends Model {
 						$options = [];
 						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple'), PreguntaEncuesta::getType('matriz')])) {
 							// Choices closed questions
-							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
+							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();
 							if($arChoices->count() > 0) {
 								foreach ($arChoices as $choice) {
 									$choiceItem = new \stdClass();
 									$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
 									$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
-
+									$choiceItem->calculado_opcion_encuesta = $choice->calculado_opcion_encuesta;
+									if($choice->calculado_opcion_encuesta == true){
+										$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
+									}
 									$options[] = $choiceItem;
 								}
 							}
@@ -213,13 +216,16 @@ class Encuesta extends Model {
 						$campos_opciones = [];
 						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('matriz')])) {
 							// Choices closed questions
-							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
+							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();
 							if($arChoices->count() > 0) {
 								foreach ($arChoices as $choice) {
 									$choiceItem = new \stdClass();
 									$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
 									$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
-
+									$choiceItem->calculado_opcion_encuesta = $choice->calculado_opcion_encuesta;
+									if($choice->calculado_opcion_encuesta == true){
+										$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
+									}
 									$campos_opciones[] = $choiceItem;
 								}
 							}

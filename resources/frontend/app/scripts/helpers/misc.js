@@ -857,7 +857,6 @@
 		* convierte por el momento links de youtube a url embed
 		* @param { String } url video
 		* @return { String } url video embed
-		*
 		*/
 		,   convertVideoEmbed: function( urlVideo, type ) {
 				urlVideo = this.trim(urlVideo);
@@ -946,7 +945,6 @@
 		* formatear fecha a lenguaje humano
 		* @param { Object | String } date
 		* @return { String } date formate
-		*
 		*/
 		,   formatDateSpanish: function( fecha, mark ){
 
@@ -1349,6 +1347,7 @@
 		* set max length in a string
 		* @param String str
 		* @param Number maxlength
+		* @return String strTrunk
 		*/
 		,   maxLen: function (str, maxlength, strCont) {
 
@@ -1370,6 +1369,7 @@
 		/**
 		* validate type file of attached
 		* @param Numeric cod_type_attached
+		* @return String inDoc
 		*/
 		,   codInDoc: function (cod_type_attached) {
 
@@ -1388,6 +1388,7 @@
 		/**
 		* Format time
 		* @param Numeric timeInSeconds
+		* @return String
 		*/
 		,   formatTime: function (timeInSeconds) {
 
@@ -1403,6 +1404,7 @@
 		/**
 		* get cookies
 		* @param String name
+		* @return Mix cookieValue
 		*/
 		,   getCookie: function (name) {
 			var cookieValue = null;
@@ -1424,6 +1426,7 @@
 		/**
 		* get cookies as object
 		* @param String name
+		* @return Object list
 		*/
 		,   parseCookies: function (cookies) {
 			cookies || (cookies = document.cookie);
@@ -1436,6 +1439,34 @@
 			});
 
 			return list;
+		}
+
+		/**
+		* validate math expressions
+		* @param String optsFun
+		* @return Array matchesFun
+		*/
+		,	validateMathExpressions: function (optsFun) {
+
+			var patt = /([xy]?\d+)|(\s*[\+\-\*\/]\s*)|(\((\(?[xy]?\d+(\s*[\+\-\*\/]\s*([xy]?\d+)?)+\)?)+\))/g,
+				pattValid = /\(?(\(?([xy]?\d+)?((\s*[\+\-\*\/]\s*)([xy]?\d+)?)+\)?)+\)?/g,
+				matchesFun = [];
+
+			// If the function expression is valid
+			if( pattValid.test(optsFun) ) {
+
+				matchesFun = optsFun.match(patt);
+
+				_.each( matchesFun, function (matchCal, index) {
+
+					if( /^\(.+\)$/.test(matchCal) ) {
+						matchesFun[index] = this.validateMathExpressions( matchCal.replace(/^\(|\)$/, '') );
+					}
+
+				}.bind(this) );
+			}
+
+			return matchesFun;
 		}
 	};
 
