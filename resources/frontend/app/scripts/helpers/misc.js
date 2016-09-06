@@ -1448,8 +1448,8 @@
 		*/
 		,	validateMathExpressions: function (optsFun) {
 
-			var patt = /([xy]?\d+)|(\s*[\+\-\*\/]\s*)|(\((\(?[xy]?\d+(\s*[\+\-\*\/]\s*([xy]?\d+)?)+\)?)+\))/g,
-				pattValid = /\(?(\(?([xy]?\d+)?((\s*[\+\-\*\/]\s*)([xy]?\d+)?)+\)?)+\)?/g,
+			var patt = /((p\d+)?[xy]?\d+)|(\s*[\+\-\*\/]\s*)|(\((\(?(p\d+)?[xy]?\d+(\s*[\+\-\*\/]\s*(p\d+)?([xy]?\d+)?)+\)?)+\))/g,
+				pattValid = /\(?(\(?(p\d+)?([xy]?\d+)?((\s*[\+\-\*\/]\s*)(p\d+)?([xy]?\d+)?)+\)?)+\)?/g,
 				matchesFun = [];
 
 			// If the function expression is valid
