@@ -22,7 +22,8 @@ app || (app = {});
 			'change [area-has-subquestion]': 'onCheckSub',
 			'invalid.fndtn.abide #form-survey-base': 'onInvalidData',
 			'click #continue-after': 'onStore',
-			'click .cancel-survey-action': 'onCancel'
+			'click .cancel-survey-action': 'onCancel',
+			'keyup .grid-matriz-survey input[type=text]': 'onCalculate'
 		},
 		parameters: {
 			'dataFilter' : {},
@@ -753,6 +754,9 @@ app || (app = {});
 			}
 		},
 
+		/**
+		* cancel button
+		*/
 		onCancel: function (e) {
 			e.preventDefault();
 
@@ -769,6 +773,67 @@ app || (app = {});
 			});
 
 			cancelConfirm.render();
+		},
+
+		onCalculate: function (e) {
+
+			var $inputField = $(e.target);
+
+			// split question code, option code and field code
+			var dataQuestion = _.chain( $inputField.attr('id').split('_') ).groupBy(function(question, index){
+				return Math.floor(index/2);
+			}).toArray().object().value();
+
+
+			var questionCal = this.surveyQuestions.findWhere( {'codigo_pregunta_encuesta': parseInt(dataQuestion.pregunta)} );
+
+			// loop for each option to calculate
+			if( questionCal !== undefined ) {
+
+				_.each( _.where(questionCal.get('opciones'), {'calculado_opcion_encuesta': true}), function (option) {
+
+					// if math expression is not empty
+					if( !_.isUndefined(option.formula_opcion_encuesta) && !_.isNull(option.formula_opcion_encuesta) && option.formula_opcion_encuesta !== '' ) {
+
+						var expressionsCal = window.Misc.validateMathExpressions(option.formula_opcion_encuesta),
+							result = 0;
+
+						result = this.resultExpressions(expressionsCal, {pregunta: questionCal.get('codigo_pregunta_encuesta'), campo: dataQuestion.campo});
+
+						this.$('#pregunta_'+ questionCal.get('codigo_pregunta_encuesta') +'_opcion_'+ option.codigo_opcion_encuesta +'_campo_'+ dataQuestion.campo ).val( result );
+					}
+
+				}.bind(this));
+			}
+		},
+
+		resultExpressions: function (expressionsCal, params) {
+
+			var parameters = _.extend({}, {
+				pregunta: null,
+				campo: null
+			}, params);
+
+			var result = _.reduce(expressionsCal, function (memo, expCalc, index) {
+
+				if( _.isArray(expCalc) ) {
+					expCalc = this.resultExpressions(expCalc, parameters);
+				}
+
+				var valConcact = /^[xy]/.test(expCalc) ? $('#pregunta_'+ parameters.pregunta +'_opcion_'+ expCalc.replace(/^[xy]?/,'') +'_campo_'+ parameters.campo).inputmask('unmaskedvalue') : expCalc;
+
+				// console.log('memo::', memo, valConcact, (''+memo).concat(valConcact) );
+
+				try {
+					return eval( (''+memo).concat(valConcact) );
+
+				}catch(err){
+					return (''+memo).concat(valConcact);
+				}
+
+			}, '0+', this);
+
+			return result;
 		}
 	});
 
