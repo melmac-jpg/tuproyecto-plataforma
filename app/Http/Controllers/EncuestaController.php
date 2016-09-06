@@ -356,28 +356,32 @@ class EncuestaController extends Controller
 								$answersMatriz = [];
 								foreach ($choices as $choice) {
 									foreach ($fields as $field) {
+										if( $request->has(sprintf("pregunta_%s_opcion_%s_campo_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta, $field->codigo_opcion_encuesta)) ) {
 
-										$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_opcion_encuesta', $choice->codigo_opcion_encuesta)->where('respuesta_encuesta.cor_codigo_opcion_encuesta', $field->codigo_opcion_encuesta)->first();
-										if(!$answer instanceof RespuestaEncuesta) {
-											$answer = new RespuestaEncuesta;
-											$answer->codigo_usuario = $user->codigo_usuario;
-											$answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
-											$answer->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
-											$answer->cor_codigo_opcion_encuesta = $field->codigo_opcion_encuesta;
+											$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_opcion_encuesta', $choice->codigo_opcion_encuesta)->where('respuesta_encuesta.cor_codigo_opcion_encuesta', $field->codigo_opcion_encuesta)->first();
+											if(!$answer instanceof RespuestaEncuesta) {
+												$answer = new RespuestaEncuesta;
+												$answer->codigo_usuario = $user->codigo_usuario;
+												$answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
+												$answer->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
+												$answer->cor_codigo_opcion_encuesta = $field->codigo_opcion_encuesta;
+											}
+											$answer->codigo_estado = Estado::getState('active');
+											$answer->texto_respuesta_encuesta = $request->get(sprintf("pregunta_%s_opcion_%s_campo_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta, $field->codigo_opcion_encuesta));
+											$answer->fecha_respuesta_encuesta = date('Y-m-d');
+											$answer->hora_respuesta_encuesta = date('H:i:s');
+											$answer->save();
+
+											$answersMatriz["{$choice->codigo_opcion_encuesta}_{$field->codigo_opcion_encuesta}"] = $answer->texto_respuesta_encuesta;
 										}
-										$answer->codigo_estado = Estado::getState('active');
-										$answer->texto_respuesta_encuesta = $request->get(sprintf("pregunta_%s_opcion_%s_campo_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta, $field->codigo_opcion_encuesta));
-										$answer->fecha_respuesta_encuesta = date('Y-m-d');
-										$answer->hora_respuesta_encuesta = date('H:i:s');
-										$answer->save();
-
-										$answersMatriz["{$choice->codigo_opcion_encuesta}_{$field->codigo_opcion_encuesta}"] = $answer->texto_respuesta_encuesta;
 									}
 								}
 
 								// Add answer response
-								$answerResponse->respuesta = $answersMatriz;
-								$answers[] = $answerResponse;
+								if(count($answersMatriz) > 0) {
+									$answerResponse->respuesta = $answersMatriz;
+									$answers[] = $answerResponse;
+								}
 							break;
 						}
 					}
