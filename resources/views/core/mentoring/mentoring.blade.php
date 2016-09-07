@@ -4,18 +4,22 @@
 
 		{{-- <a href="#" class="button tiny expand create-mentoring">Solicitud</a> --}}
 
-		<div class="row">
-			<div class="small-10 columns">
-				<div class="navegation-bc"></div>
-			</div>
-			<div class="small-2 columns">
-				@include('public/social')
-			</div>
-		</div>
+		<section id="user-wrapper">
 
-		<section id="mentoring-content" class="mentoring-content">
-			{{-- Mentoring dinamic content  --}}
-			@yield('mentoring.content')
+			<div class="row">
+				<div class="small-10 columns">
+					<div class="navegation-bc"></div>
+				</div>
+				<div class="small-2 columns">
+					@include('public/social')
+				</div>
+			</div>
+
+			<section id="mentoring-content" class="mentoring-content">
+				{{-- Mentoring dinamic content  --}}
+				@yield('mentoring.content')
+			</section>
+
 		</section>
 
 		{{-- Modal agendar mentoria --}}

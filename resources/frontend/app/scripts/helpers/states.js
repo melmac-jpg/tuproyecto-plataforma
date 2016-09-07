@@ -169,6 +169,11 @@
 		    currencyMasks : {
 		    	'cop': 'currency-mask-cop',
 		    	'usd': 'currency-mask-usd'
+		    },
+
+		    typeItemMentoring: {
+		        'mentor': 1,
+		        'entrepreneurship': 2
 		    }
 		};
 

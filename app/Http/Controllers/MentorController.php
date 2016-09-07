@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use DB, Log, Auth, Lang;
+use DB, Log, Auth, Lang, Input;
 
 use App\Usuario, App\Persona, App\Estado, App\RegistroSesion, App\Rol, App\RolUsuario, App\EtapaMentoria, App\EtapaProyecto, App\UsuarioInstitucion, App\TerminosCondiciones, App\AceptacionTerminos;
 
@@ -63,7 +63,8 @@ class MentorController extends Controller
             DB::beginTransaction();
             try {
 
-                $user->fill($data);
+                $user->experiencia_usuario = $request->input("experiencia_usuario");
+                $user->imagen_usuario = $request->input("imagen_usuario");
                 $user->save();
 
                 $person = Persona::where('codigo_usuario', '=', $user->codigo_usuario)->first();
@@ -133,7 +134,21 @@ class MentorController extends Controller
     {
         if ($request->ajax()) {
 
-            $mentor = Persona::getMentorUrl($id);
+            // Type encrypt params
+            switch (Input::has('type')) {
+                case 'encrypt':
+                    // Decrypt src-params
+                    list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
+                    if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+                        App::abort(403);
+                    }
+                    $user = Usuario::find($codigo_usuario);
+                    $mentor = Persona::getMentorUrl($user->nickname_usuario);
+                    break;
+                default:
+                    $mentor = Persona::getMentorUrl($id); 
+                    break;
+            }
 
             if(!$mentor instanceof Persona) {
                 abort(404);

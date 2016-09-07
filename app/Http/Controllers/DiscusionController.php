@@ -30,16 +30,7 @@ class DiscusionController extends Controller
      */
     public function index(Request $request)
     {
-        if($request->ajax()) {
-            if($request->has('course')) {
-                $course = Curso::getCourseUrl($request->course);
-                if(!$course instanceof Curso) {
-                    abort(404);
-                }
-                return response()->json(Discusion::getCourseDiscussions($course->codigo_curso));
-            }
-        }
-        abort(404);
+        return view('core.discussion.main'); 
     }
 
     /**
@@ -117,9 +108,18 @@ class DiscusionController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Request $request, $id)
     {
-        //
+        $discussion = Discusion::find($id);
+
+        if(!$discussion instanceof Discusion) {
+            abort(404);
+        }
+
+        if ($request->ajax()) {
+            return response()->json(Discusion::buildDiscussion(Discusion::getDataDiscussion($discussion->codigo_discucion)));
+        }
+        return view('core/discussion/main');    
     }
 
     /**

@@ -1,0 +1,170 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+use TuProyecto;
+
+use DB, Lang, Log, Auth;
+
+use App\Asesoria, App\Estado, App\EvaluacionAsesoria, App\ItemGeneralMentoria, App\CumpliItemsAsesoria, App\Persona, App\Usuario;
+
+class EvaluacionAsesoriaController extends Controller
+{
+    /**
+     * Instantiate a new EvaluacionAsesoriaController instance.
+     */
+    public function __construct()
+    {
+        $this->middleware('auth');
+    } 
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        //
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create(Request $request, $id)
+    {
+        // Decrypt src-params
+        list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
+        if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
+            abort(403);
+        }
+        $avice = Asesoria::getMentoring($codigo_asesoria);
+            
+        if(!$avice instanceof Asesoria) {
+            abort(404);
+        }
+
+        if($request->ajax()){
+            return response()->json(Asesoria::buildAdvice($avice));
+        }
+
+        return view('core/mentoring/main');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        if ($request->ajax()) {
+            $data = $request->all();
+            $evaluationAdvice = new EvaluacionAsesoria;
+            if ($evaluationAdvice->isValid($data)) {
+                // Decrypt src-params
+                list($codigo_asesoria) = TuProyecto::decryptSrcParams($request->input('codigo_asesoria'));
+                if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
+                    abort(403);
+                }
+
+                // Validation user
+                $advice = Asesoria::find($codigo_asesoria);
+                if(!$advice instanceof Asesoria) {
+                    abort(403);
+                }
+                
+                // Validate users advice
+                if(in_array(Auth::user()->codigo_usuario, $advice->getAllowedUsers())) 
+                {
+                    $items = ItemGeneralMentoria::where('codigo_estado' , Estado::getState('active'))->orderBy('codigo_item_general_mentoria','desc')->get();
+                    DB::beginTransaction();
+                    try {
+                        // Insert Evaluacion Asesoria
+                        $evaluationAdvice->codigo_asesoria = $advice->codigo_asesoria;
+                        $evaluationAdvice->fecha_evaluacion_asesoria = date('Y-m-d');
+                        $evaluationAdvice->comentario_evaluacion_asesoria = $request->input('comentario_evaluacion_asesoria');
+                        $evaluationAdvice->tipo_comentario_evaluacion = $request->input('tipo_comentario_evaluacion');
+                        $evaluationAdvice->tipo_evaluacion_asesoria = $request->get('referee');
+                        $evaluationAdvice->save();
+
+                        foreach ($items as $item) {
+                            if($request->has("evaluacion_item_asesoria_$item->codigo_item_general_mentoria")) {
+                                $checkList = new CumpliItemsAsesoria;
+                                $checkList->codigo_evaluacion_asesoria = $evaluationAdvice->codigo_evaluacion_asesoria;
+                                $checkList->codigo_estado = Estado::getState('active');
+                                $checkList->codigo_item_general_mentoria = $item->codigo_item_general_mentoria;
+                                $checkList->evaluacion_item_asesoria = $request->input('evaluacion_item_asesoria_'.$item->codigo_item_general_mentoria);
+                                $checkList->save();
+                            }    
+                        }
+
+                        // Commit Transaction
+                        DB::commit();
+                        return response()->json(['success' => true, 'message' => Lang::get('mentoring.evaluation.entrepreneur.success')]);
+                    }catch(\Exception $e){
+                        DB::rollback();
+                        Log::error($e->getMessage());
+                        return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                    }
+                }
+                abort(403);
+            }
+            return response()->json(['success' => false, 'errors' => $evaluationAdvice->errors]); 
+        }
+        abort(404);
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

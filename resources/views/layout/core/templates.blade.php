@@ -1192,13 +1192,13 @@
 				<label>Etapa:</label>
 			</div>
 			<div class="tablet-3 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="Selecciona sector" placeholder="Selecciona sector" required>
-					<option value="" disabled selected>Selecciona sector</option>
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="Selecciona industria" placeholder="Selecciona industria" required>
+					<option value="" disabled selected>Selecciona industria</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
 						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
 					@endforeach
 				</select>
-				<label>Sector:</label>
+				<label>Industria:</label>
 			</div>
 		</div>
 
@@ -1236,13 +1236,13 @@
 				<label>Etapa:</label>
 			</div>
 			<div class="tablet-4 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="Selecciona sector" placeholder="Selecciona sector" required>
-					<option value="" disabled selected>Selecciona sector</option>
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="Selecciona industria" placeholder="Selecciona industria" required>
+					<option value="" disabled selected>Selecciona industria</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
 						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
 					@endforeach
 				</select>
-				<label>Sector:</label>
+				<label>Industria:</label>
 			</div>
 		</div>
 

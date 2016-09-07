@@ -1632,8 +1632,8 @@ var app = app || {};
 					autoGroup: true,
 					radixPoint: ',',
 					groupSeparator: ".",
-					placeholder: '1',
-					min: 0,
+					placeholder: '0',
+					min: '0.0',
 					unmaskAsNumber: true,
 					removeMaskOnSubmit: true
 				},
