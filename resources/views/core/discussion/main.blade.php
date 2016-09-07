@@ -69,7 +69,7 @@
 											</ul>
 										</li>
 									</ul>
-									<div id="wrapper-posts-discussion">
+									<div class="panel-content" id="wrapper-posts-discussion">
 										@if(Auth::check())
 											{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-advice') ) !!}
 												<div class="textarea-post-discussion clearfix">

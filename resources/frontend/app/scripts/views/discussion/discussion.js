@@ -10,7 +10,7 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.DiscussionView = Backbone.View.extend({
- 
+         el: '#discussion-content',
         tagName: 'article',
         className: 'discussion-post-box',
         template: _.template( ($('#discussion-item-tpl').html() || '') ),
