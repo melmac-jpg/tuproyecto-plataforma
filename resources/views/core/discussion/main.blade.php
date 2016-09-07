@@ -69,24 +69,22 @@
 											</ul>
 										</li>
 									</ul>
-									<div class="post-comments-box discussion-comments-box">
-										<div class="comment-post-field textarea-post-discussion">
-											{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-discussion-general') ) !!}
-												<div class="row collapse col-equal-height">
-													<div class="mobile-9 small-10 columns">
-														<textarea name="texto_comentario_discucion" placeholder="Escribe un comentario" rows="1" class="comment-discussion-general materialize-textarea" required autofocus></textarea>
-													</div>
-													<div class="mobile-3 small-2 columns vbottom">
-														<button class="right button expand tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-													</div>
+									<div id="wrapper-posts-discussion">
+										@if(Auth::check())
+											{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-advice') ) !!}
+												<div class="textarea-post-discussion clearfix">
+													<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
+													<label for="texto_discucion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+													<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
 												</div>
-												<input type="hidden" name="codigo_discucion" value="<%- codigo_discucion %>">
+												
 											{!! Form::close() !!}
-										</div>
-										<section class="comments-discussion-general-list">
-											{{-- Render user commnet--}}
+										@endif
+										@include('public.noresults', ['message' => 'No hay discusiones'])
+										<section id="discussion-posts-wrap" class="">
+											{{-- Render Tasks template --}}
 										</section>
-									</div>	
+									</div>
 								</div>
 							</div>
 						</div>
