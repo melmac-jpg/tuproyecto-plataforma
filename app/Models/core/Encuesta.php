@@ -203,6 +203,8 @@ class Encuesta extends Model {
 									$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
 									$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
 									$choiceItem->calculado_opcion_encuesta = $choice->calculado_opcion_encuesta;
+									$choiceItem->referencia_opcion_encuesta = $choice->referencia_opcion_encuesta;
+									$choiceItem->tipo_campo_opcion = $choice->tipo_campo_opcion;
 									if($choice->calculado_opcion_encuesta == true){
 										$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
 									}
@@ -223,6 +225,8 @@ class Encuesta extends Model {
 									$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
 									$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
 									$choiceItem->calculado_opcion_encuesta = $choice->calculado_opcion_encuesta;
+									$choiceItem->referencia_opcion_encuesta = $choice->referencia_opcion_encuesta;
+									$choiceItem->tipo_campo_opcion = $choice->tipo_campo_opcion;
 									if($choice->calculado_opcion_encuesta == true){
 										$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
 									}

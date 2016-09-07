@@ -128,7 +128,7 @@
 		    typeQuestionField: {
 		        'singleText': 1,
 		        'longText': 2,
-		        'integer_format': 3,
+		        'number_format': 3,
 		        'full_year': 4,
 		        'cities': 5,
 		        'pass_confirm': 6,
@@ -147,7 +147,9 @@
 		        'currency': 19,
 		        'single_check': 20,
 		        'multiple_check': 21,
-		        'phone': 22
+		        'phone': 22,
+		        'percentage': 23,
+		        'integer': 24
 		    },
 
 		    getInstitution: {

@@ -777,6 +777,7 @@ app || (app = {});
 
 		onCalculate: function (e) {
 
+			var _this = this;
 			var $inputField = $(e.target);
 
 			// split question code, option code and field code
@@ -784,26 +785,34 @@ app || (app = {});
 				return Math.floor(index/2);
 			}).toArray().object().value();
 
+			dataQuestion['slug'] = $inputField.data('slug') || null;
 
-			var questionCal = this.surveyQuestions.findWhere( {'codigo_pregunta_encuesta': parseInt(dataQuestion.pregunta)} );
+			// var questionCal = this.surveyQuestions.findWhere({ 'codigo_pregunta_encuesta': parseInt(dataQuestion.pregunta) });
+			var questionsCal = this.surveyQuestions.where({ 'tipo_pregunta_encuesta': window._tp.typeQuestionSurvey['matriz'] });
 
 			// loop for each option to calculate
-			if( questionCal !== undefined ) {
+			if( questionsCal !== undefined ) {
 
-				_.each( _.where(questionCal.get('opciones'), {'calculado_opcion_encuesta': true}), function (option) {
+				_.each( questionsCal, function (questionCal) {
 
-					// if math expression is not empty
-					if( !_.isUndefined(option.formula_opcion_encuesta) && !_.isNull(option.formula_opcion_encuesta) && option.formula_opcion_encuesta !== '' ) {
+					_.each( _.where(questionCal.get('opciones'), {'calculado_opcion_encuesta': true}), function (option) {
 
-						var expressionsCal = window.Misc.validateMathExpressions(option.formula_opcion_encuesta),
-							result = 0;
+						// if math expression is not empty
+						if( !_.isUndefined(option.formula_opcion_encuesta) && !_.isNull(option.formula_opcion_encuesta) && option.formula_opcion_encuesta !== '' ) {
 
-						result = this.resultExpressions(expressionsCal, {pregunta: questionCal.get('codigo_pregunta_encuesta'), campo: dataQuestion.campo});
+							var expressionsCal = window.Misc.validateMathExpressions(option.formula_opcion_encuesta),
+								result = 0,
+								campoSlug = dataQuestion.slug || dataQuestion.campo;
 
-						this.$('#pregunta_'+ questionCal.get('codigo_pregunta_encuesta') +'_opcion_'+ option.codigo_opcion_encuesta +'_campo_'+ dataQuestion.campo ).val( result );
-					}
+							// console.log( expressionsCal );
 
-				}.bind(this));
+							result = _this.resultExpressions(expressionsCal, {pregunta: questionCal.get('codigo_pregunta_encuesta'), campo: campoSlug});
+
+							_this.$('#pregunta_'+ questionCal.get('codigo_pregunta_encuesta') +'_opcion_'+ option.codigo_opcion_encuesta +'_campo_'+ campoSlug ).val( result );
+						}
+
+					});
+				});
 			}
 		},
 
@@ -820,7 +829,9 @@ app || (app = {});
 					expCalc = this.resultExpressions(expCalc, parameters);
 				}
 
-				var valConcact = /^[xy]/.test(expCalc) ? $('#pregunta_'+ parameters.pregunta +'_opcion_'+ expCalc.replace(/^[xy]?/,'') +'_campo_'+ parameters.campo).inputmask('unmaskedvalue') : expCalc;
+				var valConcact = /^p\d+[xy]/.test(expCalc) ?
+									$('#pregunta_'+ expCalc.replace(/^p|[xy]\d+/g,'') +'_opcion_'+ expCalc.replace(/^p\d+[xy]/,'') +'_campo_'+ parameters.campo).inputmask('unmaskedvalue')
+									: (/^[xy]/.test(expCalc) ? $('#pregunta_'+ parameters.pregunta +'_opcion_'+ expCalc.replace(/^[xy]/,'') +'_campo_'+ parameters.campo).inputmask('unmaskedvalue') : expCalc);
 
 				// console.log('memo::', memo, valConcact, (''+memo).concat(valConcact) );
 

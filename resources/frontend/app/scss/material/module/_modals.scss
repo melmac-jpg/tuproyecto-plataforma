@@ -242,7 +242,11 @@
 
 		.content-modal {
 			height: 100%;
-			overflow-y: auto;
+			// overflow-y: auto;
+		}
+
+		.#{$close-reveal-modal-class} {
+			color: $gray-base;
 		}
 	}
 
