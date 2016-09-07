@@ -1619,6 +1619,28 @@ var app = app || {};
 					// placeholder: '+57(____________'
 					mask: '(999)999-9999',
 					removeMaskOnSubmit: true
+				},
+				'.percentage-mask': {
+					alias: 'percentage',
+					removeMaskOnSubmit: true
+				},
+				'.number-mask': {
+					alias: 'decimal',
+					autoGroup: true,
+					radixPoint: ',',
+					groupSeparator: ".",
+					placeholder: '0',
+					min: 0,
+					unmaskAsNumber: true,
+					removeMaskOnSubmit: true
+				},
+				'.integer-mask': {
+					alias: 'integer',
+					placeholder: '0',
+					min: 0,
+					allowMinus: false,
+					unmaskAsNumber: true,
+					removeMaskOnSubmit: true
 				}
 			};
 
@@ -1651,7 +1673,7 @@ var app = app || {};
 				'nickname': /^[a-zA-Z0-9\._-]{0,15}$/,
 				'singleText': /[^\s](.|[\n\r])*/i,
 				'longText': /[^\s](.[\n\r]*?)*/i,
-				'integer_format': /^[-+]?\d+([,.]{1}\d{3})*$/
+				'number_format': /^[-+]?\d+((([,.]{1})\d{3})(\3\d{3})*)*([.,]{1}\d+)?$/
 			},
 			validators: {
 				maxLength: function(el, required, parent) {
