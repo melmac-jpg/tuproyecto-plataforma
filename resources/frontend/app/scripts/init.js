@@ -1583,6 +1583,12 @@ var app = app || {};
 					removeMaskOnSubmit: true,
 					unmaskAsNumber: true,
 					min: 0,
+					onBeforePaste: function (pastedValue, opts) {
+
+						var processedValue = pastedValue || 0;
+
+						return processedValue;
+					},
 					onBeforeMask: function (value, opts) {
 
 						var processedValue = value || 0;
@@ -1622,6 +1628,9 @@ var app = app || {};
 				},
 				'.percentage-mask': {
 					alias: 'percentage',
+					min: 0,
+					max: null,
+					unmaskAsNumber: true,
 					removeMaskOnSubmit: true
 				},
 				'.number-mask': {
