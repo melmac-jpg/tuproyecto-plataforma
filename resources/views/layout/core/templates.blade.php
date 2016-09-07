@@ -549,59 +549,24 @@
 					<label for="codigo_tipo_asesoria" class="clean-header sky-blue-text">Tema</label>
 				</div>
 			</div>
-			<div class="row">
-				<div class="tablet-12 columns">
-					<label for="tags_asesoria" class="clean-header sky-blue-text">Tags</label>
-					<input type="text" id="tags_asesoria" name="tags_asesoria" class="" value="" placeholder="Agrega una etiqueta.">
-				</div>
-			</div>		
+			<!--<p class="clean-header sky-blue-text">{{ Lang::get('mentoring.request.view.body') }} <%= nombre_usuario %></p>-->
 			<div class="row">
 				<div class="tablet-12 columns input-field">
 					<textarea required name="descripcion_asesoria" id="descripcion_asesoria" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
 					<label for="descripcion_asesoria">mensaje</label>
 				</div>
 			</div>
+			<div class="row">
+				<div class="tablet-12 columns">
+					<input type="text" id="tags_asesoria" name="tags_asesoria" class="" value="" placeholder="Agrega una etiqueta.">
+				</div>
+			</div>
+
 			<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
 			<br>
 			<div class="row">
 				<div class="small-12 medium-8 medium-centered columns">
 					{!! Form::submit('Solicitar', array('class' => 'button tiny sky-blue btn-shadow radius expand')) !!}
-				</div>
-			</div>
-		{!! Form::close() !!}
-	</script>
-
-	{{-- form recommendation mentor --}}
-	<script type="text/template" id="recommendation-mentor-tpl">
-		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-recommendation-mentor')) !!}
-			
-			<div class="row">
-				<div class="tablet-12 columns input-field">
-					<input type="text" id="nombre" name="nombre" required maxlength="200" length="200" class="view-input validate">
-					<label for="nombre">Nombre</label>
-				</div>
-			</div>
-			<div class="row">
-				<div class="tablet-12 columns input-field">
-					{!! Form::text('correo_electronico', null, [
-						'id' => 'fld-email-register',
-						'required' => 'required',
-						'class' => 'validate',
-						'pattern' => 'email'
-					]) !!}
-					<label for="correo_electronico" data-error="E-mail incorrecto.">E-mail</label>
-				</div>
-			</div>
-			<div class="row">
-				<div class="tablet-12 columns input-field">
-					<textarea required name="mensaje_recomendacion" id="mensaje_recomendacion" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
-					<label for="mensaje_recomendacion">mensaje</label>
-				</div>
-			</div>		
-			<br>
-			<div class="row">
-				<div class="small-12 medium-8 medium-centered columns">
-					{!! Form::submit('Recomendar', array('class' => 'button tiny sky-blue btn-shadow radius expand')) !!}
 				</div>
 			</div>
 		{!! Form::close() !!}
@@ -1227,13 +1192,13 @@
 				<label>Etapa:</label>
 			</div>
 			<div class="tablet-3 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="Selecciona sector" placeholder="Selecciona sector" required>
-					<option value="" disabled selected>Selecciona sector</option>
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="Selecciona industria" placeholder="Selecciona industria" required>
+					<option value="" disabled selected>Selecciona industria</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
 						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
 					@endforeach
 				</select>
-				<label>Sector:</label>
+				<label>Industria:</label>
 			</div>
 		</div>
 
@@ -1271,13 +1236,13 @@
 				<label>Etapa:</label>
 			</div>
 			<div class="tablet-4 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="Selecciona sector" placeholder="Selecciona sector" required>
-					<option value="" disabled selected>Selecciona sector</option>
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="Selecciona industria" placeholder="Selecciona industria" required>
+					<option value="" disabled selected>Selecciona industria</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
 						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
 					@endforeach
 				</select>
-				<label>Sector:</label>
+				<label>Industria:</label>
 			</div>
 		</div>
 
