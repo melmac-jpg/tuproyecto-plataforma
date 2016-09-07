@@ -55,11 +55,6 @@ class Persona extends Model
 		$query-> where('rol_usuario.role_id', Rol::getRole('mentor'));
 		$query-> where('rol_usuario.codigo_institucion', RegistroSesion::getInstitution());
 
-		// Filters
-		if(Input::has('city')) {
-	 		$query->where('usuario.codigo_ciudad', Input::get('city'));
- 		}
-
  		if(Input::has('specialty')) {
 
  			$specialty = Input::get('specialty');

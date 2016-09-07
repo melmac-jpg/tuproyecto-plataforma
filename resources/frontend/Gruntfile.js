@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -158,7 +158,6 @@ module.exports = function(grunt) {
 							'./app/scripts/models/user.js',
 							'./app/scripts/models/advice.js',
 							'./app/scripts/models/mentoring.js',
-							'./app/scripts/models/mentoringcomment.js',
 							'./app/scripts/models/event.js',
 							'./app/scripts/models/like.js',
 							'./app/scripts/models/project.js',
@@ -209,6 +208,7 @@ module.exports = function(grunt) {
 							'./app/scripts/models/recommendation.js',
 							'./app/scripts/models/mentorevaluation.js',
 							'./app/scripts/models/discussionadvice.js',
+							'./app/scripts/models/discussion.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',
@@ -233,7 +233,6 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/mostviewedarticles.js',
 							'./app/scripts/collections/mentoringquestions.js',
 							'./app/scripts/collections/mentoringsessions.js',
-							'./app/scripts/collections/mentoringcomments.js',
 							'./app/scripts/collections/mentoringtasks.js',
 							'./app/scripts/collections/mentoringcalificationtasks.js',
 							'./app/scripts/collections/mentoringitems.js',
@@ -299,8 +298,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/mentoringsessionlist.js',
 							'./app/scripts/views/mentoring/mentoringquestion.js',
 							'./app/scripts/views/mentoring/mentoringconfirmclose.js',
-							'./app/scripts/views/mentoring/mentoringcomment.js',
-							'./app/scripts/views/mentoring/mentoringcommentlist.js',
 							'./app/scripts/views/mentoring/mentoringcalendar.js',
 							'./app/scripts/views/mentoring/mentoringevalsession.js',
 							'./app/scripts/views/mentoring/mentoringevalsessionitem.js',
@@ -531,6 +528,9 @@ module.exports = function(grunt) {
 							'./app/scripts/views/notification/friendshipnotify.js',
 							'./app/scripts/views/notification/generalnotify.js',
 							'./app/scripts/views/notification/notificationlist.js',
+							'./app/scripts/views/discussion/discussion.js',
+							'./app/scripts/views/discussion/discussiongeneralcommentlist.js',
+							'./app/scripts/views/discussion/discussiongeneralcommentitem.js',
 							'./app/scripts/routers/routes.js',
 							'./app/scripts/init.js',
 							'./app/scripts/animated.js'

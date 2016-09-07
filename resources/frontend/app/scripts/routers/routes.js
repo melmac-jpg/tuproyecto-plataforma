@@ -15,15 +15,16 @@ app || (app = {});
 			'foro/:category': 'getPostsCategory',
 			'foro/:category/:forum': 'getForum',
 			'muro(/)': 'getWallMain',
-			'mentoria/preguntas/evaluacion/mentor/create/:user': 'toEvaluationMentor',
-			'mentoria/mentores/create/:user': 'getMentoringCreateMentor',
-			'mentoria/mentores(?*queryString)': 'getMentorsMain',
+			'mentoria/preguntas/:question(?*queryString)': 'getMentoringQuestion',
+			'mentoria/preguntas(?*queryString)': 'getQuestionsMain',
 			'mentoria/mentores/:mentor': 'getMentorProfile',
-			'mentoria/:rol/preguntas/:question(?*queryString)': 'getMentoringQuestion',
-			'mentoria/:rol/sesiones/:session(?*queryString)': 'getMentoringSession',
-			'mentoria(/:rol)(/:tab)(?*queryString)': 'getMentoringMain',
-			'mentoria/:rol/sesiones/calificacion/create(?*queryString)': 'getMentoringCalificationTask',
-			'mentoria/:rol/sesiones/evaluacion/create(?*queryString)': 'toMentoringEvalSession',
+			'mentoria/mentores/create/:user': 'getMentoringCreateMentor',
+			'mentoria(?*queryString)': 'getMentorsMain',
+			'mentoria/mentores(?*queryString)': 'getMentorsMain',
+			'mentoria/preguntas/evaluacion/mentor/create/:user': 'toEvaluationMentor',
+			// 'mentoria/:rol/sesiones/:session(?*queryString)': 'getMentoringSession',
+			// 'mentoria/:rol/sesiones/calificacion/create(?*queryString)': 'getMentoringCalificationTask',
+			// 'mentoria/:rol/sesiones/evaluacion/create(?*queryString)': 'toMentoringEvalSession',
 			'proyecto/:proyecto(/:tab)': 'getProject',
 			'proyecto(/)(?*queryString)': 'getProjectMain',
 			'convocatoria(/)(?*queryString)': 'getCallMain',
@@ -57,7 +58,9 @@ app || (app = {});
 			'confirmar/persona/:user': 'getStepProfile',
 			'confirmar/entidad/:user': 'getConfirmProfileEntity',
 			'register(/)': 'initRegister',
-			'notificaciones(/)': 'getNotificationMain'
+			'notificaciones(/)': 'getNotificationMain',
+			'discusion/:discusion': 'getDiscussion'
+
 		},
 
 		/**
@@ -132,9 +135,6 @@ app || (app = {});
 			this.projectList = new app.ProjectList();
 			this.groupList = new app.GroupList();
 			this.projectCreateView = new app.ProjectCreateView( {model:new app.ProjectModel()} );
-			// this.companyCreateView = new app.CompanyCreateView( {model:new app.ProjectModel()} );
-			// this.groupCreateView = new app.GroupCreateView( {model:new app.ProjectModel()} );
-			// this.ideaCreateView = new app.IdeaCreateView( {model:new app.ProjectModel()} );
 
 			/*Call Resources*/
 			this.callList = new app.CallList();
@@ -163,7 +163,7 @@ app || (app = {});
 
 			//Events handlers
 			this.on('route', this.checkSection );
-			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor, route:getMentorsMain, route:getMentorProfile, route:toEvaluationMentor', this.buildBreadcrumb );
+			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor route:getMentorsMain route:getMentorProfile route:toEvaluationMentor route:getQuestionsMain route:getDiscussion', this.buildBreadcrumb );
 			/*handlers*/
 			this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
 			this.on('route:getForumMain route:getProject route:getGroup route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
@@ -378,15 +378,13 @@ app || (app = {});
 		* @param String tab
 		* @param String queryString
 		*/
-		getMentoringMain: function (rol, tab, queryString) {
-
-			rol || (rol = 'emprendedor');
-			tab || (tab = 'preguntas');
+		getQuestionsMain: function (queryString) {
 
 			var queries = this.parseQueryString(queryString);
+
 			queries.v || (queries.v = 'list');
 
-			this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': tab, 'dataFilter': queries};
+			this.metoringSwitchRoles.parameters = {'tab': 'preguntas', 'dataFilter': queries};
 			this.metoringSwitchRoles.render();
 		},
 
@@ -397,14 +395,12 @@ app || (app = {});
 		* @param String question
 		* @param String queryString
 		*/
-		getMentoringQuestion: function (rol, question, queryString) {
-
-			rol || (rol = 'emprendedor');
+		getMentoringQuestion: function (question, queryString) {
 
 			var queries = this.parseQueryString(queryString);
 			queries.filter || (queries.filter = 'filtro');
 
-			this.metoringSwitchRoles.parameters = {'rol': rol, 'tab': 'preguntas', 'action': question };
+			this.metoringSwitchRoles.parameters = { 'tab': 'preguntas', 'action': question };
 			this.metoringSwitchRoles.render();
 
 			// render view question detail
@@ -1189,7 +1185,7 @@ app || (app = {});
 		*/
 		getMentoringCreateMentor: function (user) {
 
-			this.metoringSwitchRoles.parameters = {'rol': 'emprendedor', 'tab': 'mentor', 'action': 'mentor', 'user': user };
+			this.metoringSwitchRoles.parameters = {'action': 'mentor', 'user': user };
 			this.metoringSwitchRoles.render();
 		},
 
@@ -1200,7 +1196,7 @@ app || (app = {});
 
 			var queries = this.parseQueryString(queryString);
 
-			this.metoringSwitchRoles.parameters = {'rol': 'emprendedor', 'tab': 'mentores', 'action': 'mentores', 'dataFilter': queries};
+			this.metoringSwitchRoles.parameters = {'tab': 'mentores', 'action': 'mentores', 'dataFilter': queries};
 			this.metoringSwitchRoles.render();
 		},
 
@@ -1241,6 +1237,26 @@ app || (app = {});
 
 			this.mentorEvaluationView = new app.MentorEvaluationView({ model: this.adviceEvalModel });
 			this.adviceEvalModel.fetch({data: {type:'encrypt'}});
+		},
+
+		/**
+		* show view discussion
+		* @param discussion
+		*/
+		getDiscussion: function (discussion) {
+
+			// render view discussion
+			this.discussionModel = new app.DiscussionModel();
+			this.discussionModel.idAttribute = 'codigo_discucion';
+			this.discussionModel.set({'codigo_discucion': discussion}, {'silent':true});
+
+			if ( this.discussionView instanceof Backbone.View ){
+				this.discussionView.stopListening();
+				this.discussionView.undelegateEvents();
+			}
+
+			this.discussionView = new app.DiscussionView({ model: this.discussionModel });
+			this.discussionModel.fetch();
 		}
 
 	}) );

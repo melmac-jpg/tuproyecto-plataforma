@@ -50,6 +50,7 @@ app || (app = {});
             this.on('getdata', this.getFirstData);
 
             this.collection.setSorting('id_comentario', '1');
+
         },
 
         /*

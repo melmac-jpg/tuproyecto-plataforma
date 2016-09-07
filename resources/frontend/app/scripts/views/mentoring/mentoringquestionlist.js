@@ -16,7 +16,6 @@ app || (app = {});
         events: {
         },
         parameters: {
-            rol: '',
             dataFilter: {}
         },
 
@@ -77,7 +76,6 @@ app || (app = {});
             var _this = this,
                 attributes = {};
 
-            attributes.rol = this.parameters['rol'];
             attributes.dataFilter = this.parameters['dataFilter'];
 
             this.$el.html( this.template(attributes) );
@@ -119,11 +117,10 @@ app || (app = {});
                     parameters: {
                         'nameForm': '#form-filter-questions',
                         'callBackFilter': function (newDataFilter) {
-                            app.AppRouter.navigate( Route.route('mentoria.{rol?}.preguntas.index', newDataFilter), {trigger: false, replace: true} );
+                            app.AppRouter.navigate( Route.route('mentoria.preguntas.index', newDataFilter), {trigger: false, replace: true} );
                             _this.trigger('getData', newDataFilter, true);
                         },
                         'dataFilter': _.extend({
-                            'rol':_this.parameters.rol
                         }, _this.parameters.dataFilter)
                     }
                 });
@@ -207,7 +204,7 @@ app || (app = {});
             var view = new app[nameViewClass]({
                 model: questionModel,
                 parameters: {
-                    rol: this.parameters['rol']
+                    // 
                 }
             });
             this.$wrapperData.append( view.render().el );

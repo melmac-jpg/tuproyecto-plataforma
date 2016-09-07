@@ -10,32 +10,18 @@
 		<div class="row">
 			<div class="small-12 columns">
 				<div class="top-nav-mentoring h-hollow-top">
-					<% if( jQuery.inArray(tab, ['preguntas','sesiones', 'disponibilidad','mentores']) !== -1 ) { %>
-						<div class="row">
-							<div class="small-9 columns">
-								<ul class="buttons-sub-nav">
-									<li class="<%- rol == 'emprendedor' ? 'active' : '' %>">
-										<a href="<%- Route.route('mentoria.index', {'rol':'emprendedor'}) %>" title="{{ Lang::get('mentoring.view.entrepreneur') }}" class="button radius"><i class="mdi mdi-lightbulb"></i><%- rol == 'emprendedor' ? '{{ Lang::get('mentoring.rol.entrepreneur') }}' : '{{ Lang::get('mentoring.view.entrepreneur') }}' %></a>
-									</li>
-									<li class="<%- rol == 'mentor' ? 'active' : '' %>">
-										<a href="<%- Route.route('mentoria.index', {'rol':'mentor'}) %>" title="{{ Lang::get('mentoring.view.mentor') }}" class="button radius"><i class="mdi mdi-tie"></i><%- rol == 'mentor' ? '{{ Lang::get('mentoring.rol.mentor') }}' : '{{ Lang::get('mentoring.view.mentor') }}' %></a>
-									</li>
-								</ul>
-							</div>
-						</div>
-						{{-- content create mentor --}}
-						@if( Auth::check() && Auth::user()->hasRole(['mentor']) === false )
-							<div id="content-create-mentor">
-								<div class="row">
-									<div class="small-12 columns">
-										<p class="text-md clean-bottom text-center">
-											Aún no eres mentor. <a href="<%- Route.route('mentoria.mentores.create', {'user': '{{TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])}}' }) %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Conviértete en mentor</a> y obtén beneficios apoyando a emprendedores a lograr sus metas.
-										</p>
-									</div>
+					{{-- content create mentor --}}
+					@if( Auth::check() && Auth::user()->hasRole(['mentor']) === false )
+						<div id="content-create-mentor">
+							<div class="row">
+								<div class="small-12 columns">
+									<p class="text-md clean-bottom text-center">
+										Aún no eres mentor. <a href="<%- Route.route('mentoria.mentores.create', {'user': '{{TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])}}' }) %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Conviértete en mentor</a> y obtén beneficios apoyando a emprendedores a lograr sus metas.
+									</p>
 								</div>
 							</div>
-						@endif
-					<% } %>
+						</div>
+					@endif
 				</div>
 			</div>
 		</div>
@@ -52,16 +38,14 @@
 										<a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
 									</li>
 									<li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
-										<a href="<%- Route.route('mentoria.{rol?}.preguntas.index', { 'rol' : rol }) %>" title="Preguntas" aria-controls="mentoring-questions">Preguntas</a>
+										<a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Preguntas</a>
 									</li>
 									<!--<li class="tab-title <%- tab == 'sesiones' ? 'active' : '' %>">
-										<a href="<%- Route.route('mentoria.{rol?}.sesiones.index', { 'rol' : rol }) %>" title="Sesiones" aria-controls="mentoring-sessions">Sesiones</a>
+										<a href="<%- Route.route('mentoria.sesiones.index') %>" title="Sesiones" aria-controls="mentoring-sessions">Sesiones</a>
 									</li>-->
-									<!--<% if(rol == 'mentor') { %>
-										<li class="tab-title <%- tab == 'disponibilidad' ? 'active' : '' %>">
-											<a href="<%- Route.route('mentoria.{rol?}.disponibilidad.index', { 'rol' : 'mentor' }) %>" title="Disponibilidad" aria-controls="mentoring-availability">Disponibilidad</a>
-										</li>
-									<% } %>-->
+									<!--<li class="tab-title <%- tab == 'disponibilidad' ? 'active' : '' %>">
+										<a href="<%- Route.route('mentoria.disponibilidad.index') %>" title="Disponibilidad" aria-controls="mentoring-availability">Disponibilidad</a>
+									</li>-->
 								</ul>
 							</div>
 						</div>
@@ -80,12 +64,12 @@
 
 									<!--<section class="content <%- tab == 'sesiones' ? 'active' : '' %>" id="mentoring-sessions">
 										{{-- render mentoring sessions --}}
-									</section>-->
+									</section>
 
 									<section class="content <%- tab == 'disponibilidad' ? 'active' : '' %>" id="mentoring-availability">
 										{{-- render mentoring availability --}}
 										<div id="calendar-availability" class="calendar-availability"></div>
-									</section>
+									</section>-->
 
 								</div>
 							</div>
@@ -103,17 +87,6 @@
 				<div class="block-filters-choice">
 					{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-mentor'))  !!}
 						<label class="label single text-left">Filtra tu búsqueda</label>
-						<div class="row">
-							<div class="small-12 columns input-field">
-								<select name="city" class="browser-default choice-select-deselect change-choice" required data-placeholder="Seleccione una ubicación" placeholder="Seleccione una ubicación">
-									<option value=""></option>
-									@foreach( App\Ciudad::getCities() as $city)
-										<option value="{{ $city->key }}" <%- dataFilter.city == '{{ $city->key }}' ? 'selected': ''%>>{{ $city->value }}</option>
-									@endforeach
-								</select>
-								<label>Ciudad:</label>
-							</div>
-						</div>
 						<div class="row">
 							<div class="small-12 columns input-field">
 								<select name="specialty" id="specialty" class="browser-default choice-select-deselect change-choice" required data-placeholder="Seleccione una especialidad">
@@ -150,16 +123,12 @@
 					</li>
 					<li>
 						<ul class="no-bullet">
-
 							<li>
 								<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>"><h6 class="bold-header carduser-name inst-color-secondary bold-text"><%- nombre_usuario %></h6></a>
 							</li>
 							<li>
 								<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>"><span class="text-sm dark-text"><%= window.Misc.strToNickname(nickname_usuario) %></span></a>
 							</li>
-							<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad) && nombre_ciudad.length) { %>
-								<li><span class="light-text text-xsm"><i class="mdi mdi-map-marker-radius"></i><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
-							<% } %>
 						</ul>
 					</li>
 				</ul>
@@ -207,46 +176,50 @@
 					<label class="label single text-left">Filtra tu búsqueda</label>
 					{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-filter-questions') ) !!}
 
-						<% if(rol == 'mentor') { %>
-							<ul class="views-sub-nav">
-								<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
-									<a href="<%- Route.route( 'mentoria.{rol?}.preguntas.index', jQuery.extend({}, dataFilter, {'rol': 'mentor', 'v': 'list'}) ) %>" title="Ver en lista" class="button xtiny radius btn-bold">
-										<i class="mdi mdi-view-list"></i>
-										Lista
-									</a>
-								</li>
-								<li class="<%- dataFilter.v == 'grid' ? 'active' : '' %>">
-									<a href="<%- Route.route( 'mentoria.{rol?}.preguntas.index', jQuery.extend({}, dataFilter, {'rol': 'mentor', 'v': 'grid'}) ) %>" title="Ver en grilla" class="button xtiny radius btn-bold">
-										<i class="mdi mdi-view-grid"></i>
-										Grilla
-									</a>
-								</li>
-							</ul>
-						<% } %>
-
+						<ul class="views-sub-nav">
+							<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
+								<a href="<%- Route.route( 'mentoria.preguntas.index', jQuery.extend({}, dataFilter, {'rol': dataFilter.role, 'v': 'list'}) ) %>" title="Ver en lista" class="button xtiny radius btn-bold">
+									<i class="mdi mdi-view-list"></i>
+									Lista
+								</a>
+							</li>
+							<li class="<%- dataFilter.v == 'grid' ? 'active' : '' %>">
+								<a href="<%- Route.route( 'mentoria.preguntas.index', jQuery.extend({}, dataFilter, {'rol': dataFilter.role, 'v': 'grid'}) ) %>" title="Ver en grilla" class="button xtiny radius btn-bold">
+									<i class="mdi mdi-view-grid"></i>
+									Grilla
+								</a>
+							</li>
+						</ul>
+				
 						<div class="list-filters-container">
 							<ul class="v-list-filters no-bullet">
 								<li>
-									<select name="theme" class="browser-default choice-select-deselect change-choice" data-placeholder="Tema">
-										<option value=""></option>
-										@foreach( App\TemaMentoria::getThemes() as $key => $value)
-											<option value="{{ $key }}" <%- dataFilter.theme == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
-										@endforeach
-									</select>
+									<div class="row">
+										<div class="small-12 columns input-field">
+											<select name="theme" class="browser-default choice-select-deselect change-choice" data-placeholder="Tema">
+												<option value=""></option>
+												@foreach( App\TemaMentoria::getThemesList() as $theme)
+													<option value="{{ $theme->url_tipo_asesoria }}" <%- dataFilter.theme == '{{ $theme->url_tipo_asesoria }}' ? 'selected': ''%>>{{ $theme->nombre_tipo_asesoria }}</option>
+												@endforeach
+											</select>
+											<label>Selecciona un tema:</label>
+										</div>
+									</div>		
 								</li>
-								<% if(rol == 'emprendedor') { %>
-
-								<% } else if(rol == 'mentor') { %>
-
+								@if( Auth::user()->hasRole(['mentor']))
 									<li>
-										<select name="city" class="browser-default choice-select-deselect change-choice" data-placeholder="Ciudad">
-											<option value=""></option>
-											@foreach( App\Ciudad::getCitiesList() as $key => $value)
-												<option value="{{ $key }}" <%- dataFilter.city == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
-											@endforeach
-										</select>
+										<div class="row">
+											<div class="small-12 columns input-field">
+												<select name="role" class="browser-default choice-select-deselect change-choice" data-placeholder="Rol">
+													<option value=""></option>
+													<option value="mentor" <%- dataFilter.role == 'mentor' ? 'selected': ''%>>Mentor</option>
+													<option value="emprendedor" <%- dataFilter.role == 'emprendedor' ? 'selected': ''%>>Emprendedor</option>
+												</select>
+												<label>Selecciona un rol:</label>
+											</div>
+										</div>
 									</li>
-								<% } %>
+								@endif	
 							</ul>
 						</div>
 
@@ -268,7 +241,8 @@
 					<table role="grid" class="table-content" id="mentoring-questions-data">
 						<thead>
 							<tr>
-								<th width="60%" colspan="2">Necesito ayuda en</th>
+								<th width="50%" colspan="2">Necesito ayuda en</th>
+								<th width="10%" class="text-center">Rol</th>
 								<th width="15%" class="text-center">Tema</th>
 								<th width="25%" class="text-center">Evaluación</th>
 							</tr>
@@ -285,6 +259,7 @@
 			</div>
 		</div>
 	</script>
+
 	{{-- view mentoring questions on grid --}}
 	<script type="text/template" id="mentoring-question-tpl">
 	    <td class="vcenter"><i class="mdi <%- is_open ? 'mdi-lock-open-outline' : 'mdi-lock' %>"></i></td>
@@ -296,7 +271,7 @@
 	    			</a>
 	    		</li>
 	    		<li>
-	    			<a href="<%- mentor || emprendedor ? Route.route('mentoria.{rol?}.preguntas.show', { 'rol' : rol, 'preguntas': url_asesoria }) : '#' %>" title="<%- descripcion_asesoria %>" class="link-title"><%- window.Misc.maxLen(descripcion_asesoria, 100) %>
+	    			<a href="<%- mentor || emprendedor ? Route.route('mentoria.preguntas.show', {'preguntas': url_asesoria }) : '#' %>" title="<%- descripcion_asesoria %>" class="link-title"><%- window.Misc.maxLen(descripcion_asesoria, 100) %>
 	    			</a>
 			        <span class="thin-text text-sm">Creado 
 			        	<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario_emprendedor %>"><%= window.Misc.strToNickname(nickname_usuario_emprendedor) %></a>
@@ -304,6 +279,13 @@
 			        </spa>
 	    		</li>
 	    	</ul>
+	    </td>
+	    <td class="text-center">
+	    	<% if(mentor){ %>
+		    	<i class="mdi mdi-tie"></i>
+		    <% }else{ %>	
+		    	<i class="mdi mdi-lightbulb icon-btn"></i>
+		    <% } %>	
 	    </td>
 	    <td class="text-center">
 	    	<%- nombre_tipo_asesoria %>
@@ -315,6 +297,7 @@
 			<% } %>	
 	    </td>
 	</script>
+
 	{{-- view mentoring questions on list --}}
 	<script type="text/template" id="mentoring-question-list-tpl">
 		<div class="item-carduser-list">
@@ -357,11 +340,12 @@
 						<i class="mdi mdi-tag-outline secondary mdi-18 icon-info-card"></i>
 						<span>Mercadeo, Finanzas, Informática, Innvación.</span>
 					</dd> --}}
-					<dd>
-						<i class="mdi mdi-clipboard-text secondary mdi-18 icon-info-card"></i>
-						<div class="section-description-card section-footer">
-
-						</div>
+					<dd class="text-center">
+						<% if(mentor){ %>
+					    	<i class="mdi mdi-tie"></i>
+					    <% }else{ %>	
+					    	<i class="mdi mdi-lightbulb icon-btn"></i>
+					    <% } %>	
 					</dd>
 				</dl>
 			</div>
@@ -373,7 +357,7 @@
 						<span class="light-text text-sm"><%- window.moment([fecha_asesoria, hora_asesoria].join(''), "YYYY MM DD HH mm ss").format("DD-MM-YYYY h:mm a") %></span>
 					</li>
 					<li class="clearfix">
-						<a href="<%- Route.route('mentoria.{rol?}.preguntas.show', { 'rol' : rol, 'preguntas': url_asesoria }) %>" class="right button small white-skyblue btn-shadow btn-lowerc radius is-hovered">Ver más</a>
+						<a href="<%- mentor || emprendedor ? Route.route('mentoria.preguntas.show', {'preguntas': url_asesoria }) : '#' %>" class="right button small white-skyblue btn-shadow btn-lowerc radius is-hovered">Ver más</a>
 					</li>
 				</ul>
 			</div>
@@ -490,86 +474,7 @@
 			</div>
 		</section>
 	</script>
-	{{-- comment mentoring question --}}
-	<script type="text/template" id="mentoring-comment-tpl">
-		{{-- row post user data box --}}
-		<div class="post-user-data-box">
-			<div class="row collapse">
-				<div class="small-12 columns">
-					<ul class="post-user-card">
-						<li>
-							<a href="<%= window.Misc.urlFull( url_profile ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="size60 rounded-img">
-							</a>
-						</li>
-						<li>
-							<ul class="post-user-data">
-								<li>
-									<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
-								</li>
-								<li>
-									{{-- row post content box --}}
-									<div class="post-content-box">
-										<div class="row collapse">
-											<div class="medium-12 columns">
-												<div class="text-description-post container-more"><%= retroalimentacion %></div>
-											</div>
-										</div>
-									</div>
-								</li>
-								<li>
-									<span class="light-text"><%- window.moment([fecha_retroalimentacion, hora_retroalimentacion].join(''), "YYYY MM DD HH mm ss").format("DD MMMM YYYY, h:mm:ss a") %></span>
-									{{-- <a href=""><i class="icon icon-add-friend"></i></a> --}}
-								</li>
-								<% if(owner && mentor && codigo_usuario != user_comment) { %>
-								<li>
-									<div class="post-bottom-entry">
-										<div class="row collapse">
-											<div class="small-6 columns">
-												<ul class="no-bullet">
-													<li>
-														<% if( _.isUndefined(estado_solicitud) || _.isNull(estado_solicitud) ){ %>
-															<a href="#" title="Solicitar sesión de mentoría" id="request-mentoring" class="button tiny sky-blue bold-btn radius btn-lowerc btn-shadow" area-title="¡Solicitar Mentoría!">
-																<i class="mdi mdi-presentation icon-btn"></i>
-																Solicitar sesión de mentoría
-															</a>
-														<% } else if( estado_solicitud == window._tp.getState['confirm'] ) { %>
-															<span href="#" title="{{ Lang::get('mentoring.invitation.confirm') }}" class="button tiny white-skyblue bold-btn radius btn-lowerc btn-shadow">
-																<i class="mdi mdi-clock icon-btn"></i>
-																{{ Lang::get('mentoring.invitation.confirm') }}
-															</span>
-														<% } %>
-													</li>
-												</ul>
-											</div>
 
-											<div class="small-6 columns">
-												<ul class="list-icons-browse text-right">
-													<% if( estado_solicitud == window._tp.getState['active'] ){ %>
-														<li>
-															<span class="sky-blue-text text-sm">
-																<span class="bold-text text-sm"><%- window.Misc.strToNickname(nickname_usuario) %></span>
-																{{ Lang::get('mentoring.this.mentor') }}
-															</span>
-															<span class="circle-entrepreneurship mentor small vcenter">
-																<i class="mdi mdi-tie mdi-18"></i>
-															</span>
-														</li>
-													<% } %>
-												</ul>
-											</div>
-
-										</div>
-									</div>
-								</li>
-								<% }%>
-							</ul>
-						</li>
-					</ul>
-				</div>
-			</div>
-		</div>
-	</script>
 	<script type="text/template" id="mentoring-confirm-close-tpl">
 		<p>{{ Lang::get('mentoring.close.confirm') }}</p>
 	</script>
@@ -871,9 +776,9 @@
 					</div>
 				</div>
 			</div>
-
 		</div>
 	</script>
+
 	{{-- Section Tasks Mentoring --}}
 	<script type="text/template" id="mentoring-task-tpl">
 		<span class="dark-text bold-text text-md"><%- descripcion_tarea_mentoria %></span>

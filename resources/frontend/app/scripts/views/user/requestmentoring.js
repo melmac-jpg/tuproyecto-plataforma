@@ -204,16 +204,9 @@ app || (app = {});
 
             if( resp.success ){
                 this.$modalBase.foundation('reveal', 'close');
-
-                // if( this.parameters['listComments'].length ) {
-                //     this.parameters['listComments'].each(function(commentMentoringModel) {
-
-                //         if(commentMentoringModel.get('user_comment') == this.model.get('codigo_usuario')  ){
-                //             commentMentoringModel.set('estado_solicitud', this.model.get('codigo_estado'));    
-                //         }
-
-                //     }, this);
-                // }
+                // Redirect to Content Questions Mentoring
+                url = Route.route('mentoria.preguntas.show', { 'preguntas' : resp.url_asesoria }) ;
+                Backbone.history.navigate(url, { trigger:true })
             }
         },
 

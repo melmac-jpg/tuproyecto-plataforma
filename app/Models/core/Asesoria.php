@@ -143,7 +143,6 @@ class Asesoria extends Model {
 		DB::raw('(CASE WHEN evaluacion_mentor.codigo_evaluacion_asesoria IS NULL THEN false ELSE true END) as evaluation_mentor'),
 		DB::raw('(CASE WHEN evaluacion_emprendedor.codigo_evaluacion_asesoria IS NULL THEN false ELSE true END) as evaluation_entrepreneur'));
 
-
 		// Users mentoring
 		$query->join('seguridad.usuario as mentor', 'asesoria.seg_codigo_usuario', '=', 'mentor.codigo_usuario');
 		$query->leftJoin('core.persona as pmentor', 'mentor.codigo_usuario', '=', 'pmentor.codigo_usuario');
@@ -165,10 +164,6 @@ class Asesoria extends Model {
 				->where('asesoria.codigo_usuario','=', Auth::user()->codigo_usuario);
       	});
 
-		// City / Country
-		$query->leftjoin('core.ciudad', 'emprendedor.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
-		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
-
       	// Filter institution
 		$query->join('aprende.asesoria_institucion', function($join) {
        		$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
@@ -178,14 +173,25 @@ class Asesoria extends Model {
 
       	$query->where('asesoria.codigo_estado', Estado::getState('active'));
 
-      	if(Input::has('theme')) {
-			$query->where('asesoria.codigo_tipo_asesoria', Input::get('theme'));
-		}
+		switch (Input::get('role')) {
+		    case 'mentor':
+     			$query->where('asesoria.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
+	        break;
 
- 		if(Input::has('city')) {
-			$query->where(function ($query) {
-				$query->where('emprendedor.codigo_ciudad', '=', Input::get('city'));
-			});
+	        case 'emprendedor':
+     			$query->where('asesoria.codigo_usuario', '=', Auth::user()->codigo_usuario);
+	        break;
+
+    		default:
+				$query->where(function ($query) {
+					$query->where('asesoria.codigo_usuario', '=', Auth::user()->codigo_usuario)
+						->orWhere('asesoria.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
+				});
+    		break;
+		}
+			
+      	if(Input::has('theme')) {
+			$query->where('tipo_asesoria.url_tipo_asesoria', Input::get('theme'));
 		}
 
       	// Get total posts
@@ -240,22 +246,6 @@ class Asesoria extends Model {
 		return $object;
    	}
 
-	public function getComments()
-   	{
-   		$answers = $this->respuestas()->where('core.retroalimentacion.codigo_estado', Estado::getState('active'))
-   			->select('retroalimentacion.*')
-   			->orderBy('retroalimentacion.fecha_retroalimentacion','asc')
-   			->orderBy('retroalimentacion.hora_retroalimentacion','asc')
-   			->get();
-		$comments = [];
-		if(count($answers) > 0) {
-			foreach ($answers as $answer) {
-				$comments[] = Retroalimentacion::buildComment($answer);
-			}
-		}
-		return $comments;
-   	}
-
    	public function getAllowedUsers()
   	{
   		// by default, the creator of the resource is allowed
@@ -287,8 +277,4 @@ class Asesoria extends Model {
         return $this->belongsToMany('App\Tag', 'core.tag_asesoria', 'codigo_asesoria', 'codigo_tag');   
     }
 
-    public function respuestas()
-    {
-        return $this->hasMany('App\Retroalimentacion','codigo_asesoria','codigo_asesoria');
-    }
 }

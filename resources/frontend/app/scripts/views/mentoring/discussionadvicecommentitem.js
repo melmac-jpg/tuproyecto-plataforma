@@ -11,7 +11,7 @@ app || (app = {});
 
     app.DiscussionAdviceCommentItemView = Backbone.View.extend({
 
-        tagName: 'article',
+        // tagName: 'article',
         className: 'user-comment',
         template: _.template( ($('#comment-discussion-tpl').html() || '') ),
         events: {

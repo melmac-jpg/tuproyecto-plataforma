@@ -218,7 +218,7 @@ app || (app = {});
 
             if( resp.success ){
                 // Redirect to Content Questions Mentoring
-                url = Route.route('mentoria.{rol?}.preguntas.index', { 'rol' : 'emprendedor' }) ;
+                url = Route.route('mentoria.preguntas.index') ;
                 Backbone.history.navigate(url, { trigger:true })
             }else{
                 window.Misc.showAlertBox( this.configAlert );
