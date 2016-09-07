@@ -808,6 +808,8 @@ app || (app = {});
 
 							result = _this.resultExpressions(expressionsCal, {pregunta: questionCal.get('codigo_pregunta_encuesta'), campo: campoSlug});
 
+							console.log( 'option cal::', questionCal.get('numero_pregunta_encuesta'), option.texto_opcion_encuesta, result );
+
 							_this.$('#pregunta_'+ questionCal.get('codigo_pregunta_encuesta') +'_opcion_'+ option.codigo_opcion_encuesta +'_campo_'+ campoSlug ).val( result );
 						}
 
