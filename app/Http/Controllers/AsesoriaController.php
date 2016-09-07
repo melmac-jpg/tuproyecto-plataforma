@@ -42,7 +42,7 @@ class AsesoriaController extends Controller {
 	 */
 	public function create()
 	{
-		return View::make('core/mentoring/main');
+		// 
 	}
 
 
@@ -135,45 +135,36 @@ class AsesoriaController extends Controller {
 	 */
 	public function show($id)
 	{
-		if (Request::ajax()) {
+		// Type encrypt params
+        switch (Input::has('type')) {
+            case 'encrypt':
+                // Decrypt src-params
+                list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
+                if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
+                    App::abort(403);
+                }
+                break;
+            default:
+                // Decrypt url
+				list($url, $codigo_asesoria) = explode('-', $id);
+				if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
+					App::abort(403);
+				}
+                break;
+        }
 
-			// Decrypt url
-			list($url, $codigo_asesoria) = explode('-', $id);
-			if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
-				App::abort(403);
-			}
-
-			$question = Asesoria::getMentoring($codigo_asesoria);
-			if(!$question instanceof Asesoria) {
-	            App::abort(404);
-			}
-
-			return Response::json(Asesoria::buildMentoring($question));
-		}
-		App::abort(404);
-	}
-
-	/**
-	 * Display the resource from url.
-	 *
-	 * @param  String  $rol
-	 * @param  String  $id
-	 * @return Response
-	 */
-	public function showUrl($rol = null, $id)
-	{
-		// Decrypt url
-		list($url, $codigo_asesoria) = explode('-', $id);
-		if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
-			App::abort(403);
-		}
-
-		$question = Asesoria::find($codigo_asesoria);
-		if(!$question instanceof Asesoria) {
+		$advice = Asesoria::getMentoring($codigo_asesoria);
+		if(!$advice instanceof Asesoria) {
             App::abort(404);
 		}
 
-		return View::make('core/mentoring/main');
+        if(!in_array(Auth::user()->codigo_usuario, $advice->getAllowedUsers())) {
+			App::abort(403);	
+		}
+		if(Request::ajax()){
+			return Response::json(Asesoria::buildAdvice($advice));
+		}	
+       return View::make('core/mentoring/main');
 	}
 
 	/**
@@ -187,7 +178,6 @@ class AsesoriaController extends Controller {
 		//
 	}
 
-
 	/**
 	 * Update the specified resource in storage.
 	 *
@@ -196,44 +186,7 @@ class AsesoriaController extends Controller {
 	 */
 	public function update($id)
 	{
-		if (Request::ajax()) {
-			// Decrypt src-params
-			list($codigo_asesoria) = TuProyecto::decryptSrcParams(Input::get('codigo_asesoria'));
-			if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
-				App::abort(403);
-			}
-
-			$asesoria = Asesoria::find($codigo_asesoria);
-			if(!$asesoria instanceof Asesoria) {
-	            App::abort(403);
-			}
-
-			if(in_array(Auth::user()->codigo_usuario, [$asesoria->codigo_usuario])) {
-				DB::beginTransaction();
-	        	try {
-					if(Input::has('close')) {
-						if(Input::get('close') === true) {
-							$asesoria->codigo_estado = Estado::getState('closed');
-						}
-					}
-				    $asesoria->save();
-
-				    // Prepare response
-		   			$response = Asesoria::buildMentoring(Asesoria::getMentoring($asesoria->codigo_asesoria));
-					$response->success = true;
-
-					// Commit Transaction
-					DB::commit();
-					return Response::json($response);
-				}catch(\Exception $e){
-				    DB::rollback();
-					Log::error($e->getMessage());
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
-				}
-			}
-			App::abort(403);
-		}
-		App::abort(404);
+		// 
 	}
 
 

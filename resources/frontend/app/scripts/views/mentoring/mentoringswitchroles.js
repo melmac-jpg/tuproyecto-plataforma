@@ -14,7 +14,6 @@ app || (app = {});
         el: '#mentoring-content',
         template: _.template( ($('#rol-switch-mentoring-tpl').html() || '') ),
         parameters: {
-            rol: '',
             tab: '',
             action: '',
             user: '',
@@ -60,7 +59,6 @@ app || (app = {});
         render: function () {
 
             var attributes = {};
-            attributes['rol'] = this.parameters['rol'];
             attributes['tab'] = this.parameters['tab'];
 
             this.$el.html( this.template(attributes) );
@@ -68,8 +66,6 @@ app || (app = {});
             this.referenceToSections();
 
             return this;
-
-            
         },
 
         /**
@@ -114,44 +110,42 @@ app || (app = {});
             this.mentoringQuestions = new app.MentoringQuestionListView({
                 collection: this.mentoringQuestionList,
                 parameters: {
-                    rol: this.parameters['rol'],
                     dataFilter: _.extend({
-                        'rol': this.parameters['rol']
                     }, this.parameters['dataFilter']) 
                 }
             });
 
             // Reference to view mentoring sessions
-            if ( this.mentoringSessions instanceof Backbone.View ){
-                this.mentoringSessions.stopListening();
-                this.mentoringSessions.undelegateEvents();
-                this.mentoringSessions.remove();
-            }
-            this.mentoringSessions = new app.MentoringSessionListView({
-                collection: this.mentoringSessionList,
-                parameters: {
-                    rol: this.parameters['rol'],
-                    dataFilter: _.extend({
-                        'rol': this.parameters['rol']
-                    }, this.parameters['dataFilter']) 
-                }
-            });
+            // if ( this.mentoringSessions instanceof Backbone.View ){
+            //     this.mentoringSessions.stopListening();
+            //     this.mentoringSessions.undelegateEvents();
+            //     this.mentoringSessions.remove();
+            // }
+            // this.mentoringSessions = new app.MentoringSessionListView({
+            //     collection: this.mentoringSessionList,
+            //     parameters: {
+            //         rol: this.parameters['rol'],
+            //         dataFilter: _.extend({
+            //             'rol': this.parameters['rol']
+            //         }, this.parameters['dataFilter']) 
+            //     }
+            // });
 
-            // Reference to view availability
-            if ( this.mentoringAvailability instanceof Backbone.View ){
-                this.mentoringAvailability.stopListening();
-                this.mentoringAvailability.undelegateEvents();
-                this.mentoringAvailability.remove();
-            }
-            this.mentoringAvailability = new app.MentoringAvailabilityView({
-                // collection: this.mentoringSessionList,
-                // parameters: {
-                //     rol: this.parameters['rol'],
-                //     dataFilter: _.extend({
-                //         'rol': this.parameters['rol']
-                //     }, this.parameters['dataFilter']) 
-                // }
-            });
+            // // Reference to view availability
+            // if ( this.mentoringAvailability instanceof Backbone.View ){
+            //     this.mentoringAvailability.stopListening();
+            //     this.mentoringAvailability.undelegateEvents();
+            //     this.mentoringAvailability.remove();
+            // }
+            // this.mentoringAvailability = new app.MentoringAvailabilityView({
+            //     // collection: this.mentoringSessionList,
+            //     // parameters: {
+            //     //     rol: this.parameters['rol'],
+            //     //     dataFilter: _.extend({
+            //     //         'rol': this.parameters['rol']
+            //     //     }, this.parameters['dataFilter']) 
+            //     // }
+            // });
         },
 
         /**
@@ -187,7 +181,7 @@ app || (app = {});
                         _this.stuffAction(action);
                     },
                     'default': function () {
-                        action || (action = 'preguntas');
+                        action || (action = 'mentor');
 
                         _this.stuffAction(action);
                     }
@@ -245,15 +239,15 @@ app || (app = {});
         * get results of mentoring sessions
         */
         getSessions: function () {
-            this.mentoringSessions.render();
-            this.mentoringSessions.trigger('getData');
+            // this.mentoringSessions.render();
+            // this.mentoringSessions.trigger('getData');
         },
 
         /**
         * get mentor calendar availability 
         */
         getAvailability: function () {
-            this.mentoringAvailability.render();
+            // this.mentoringAvailability.render();
         },
 
         /**
@@ -289,9 +283,7 @@ app || (app = {});
             this.mentorListView = new app.MentorListView({
                 collection: this.mentorList,
                 parameters: {
-                    // rol: this.parameters['rol'],
-                    dataFilter: _.extend({ 
-                        'rol': this.parameters['rol']
+                    dataFilter: _.extend({
                     }, this.parameters['dataFilter']) 
                 }
             });

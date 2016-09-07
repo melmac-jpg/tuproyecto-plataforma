@@ -168,14 +168,6 @@ class Like extends Model {
 			}
 			$object->gamification_class = 'mentoria.gestion.like';
 
-		}elseif ($id_recurso === Recurso::getResource('mentoria.comentario')) {
-			// Comentario Entrada Mentoria
-			$objResource = Retroalimentacion::find($codigo_recurso_modulo);
-			if(!$objResource instanceof Retroalimentacion) {
-				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource answer mentoring']));
-			}
-			$object->gamification_class = 'mentoria.comentario.like';
-		
 		}elseif ($id_recurso === Recurso::getResource('proyectos.gestion')) {
 			// Proyecto
 			$objResource = Proyecto::find($codigo_recurso_modulo);

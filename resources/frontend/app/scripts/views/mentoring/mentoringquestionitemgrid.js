@@ -17,7 +17,7 @@ app || (app = {});
 
         },
         parameters: {
-            'rol': ''
+            // 
         },
 
         /**
@@ -40,7 +40,6 @@ app || (app = {});
         render: function(){
 
             var attributes = this.model.toJSON();
-            attributes.rol = this.parameters['rol'];
             
             this.$el.html( this.template(attributes) );
 

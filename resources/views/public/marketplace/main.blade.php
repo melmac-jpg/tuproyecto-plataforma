@@ -995,12 +995,16 @@
 
 									<div class="row">
 										<div class="tablet-8 columns">
-											<textarea placeholder="Escribe un comentario (opcional)" name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" pattern="max_char_textarea"></textarea>
-											<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+
+											<div class="input-field">
+												<textarea required name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+												<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+												<label for="cometario_evaluacion_compra">Escribe un comentario (opcional)</label>
+											</div>	
 											<input type="hidden" name="codigo_compra" value="<%= codigo_compra %>" />
 										</div>
 										<div class="tablet-4 columns">
-											<select name="tipo_comentario_evaluacion" class="chosen-select" data-placeholder="Elige si tu comentario es positivo, negativo o neutral" data-abide-validator="requiredOf" data-requiredof="cometario_evaluacion_compra">
+											<select name="tipo_comentario_evaluacion" class="browser-default choice-select" data-placeholder="Elige si tu comentario es positivo, negativo o neutral" data-abide-validator="requiredOf" data-requiredof="cometario_evaluacion_compra">
 												<option value=""></option>
 					 							@foreach( App\Comentario::$evaluation as $key => $value)
 													<option value="{{ $key }}">{{ $value }}</option>

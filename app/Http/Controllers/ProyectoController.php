@@ -381,7 +381,7 @@ class ProyectoController extends Controller {
 				$user = Entidad::getEntityUrl($id);
 				break;
 		}
-
+		
 		if(!$user instanceof Entidad) {
             App::abort(404);
 		}

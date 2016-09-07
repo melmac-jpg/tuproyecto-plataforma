@@ -65,12 +65,6 @@
 								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-briefcase"></i></span>
 							</a>
 						</li>
-						<li>
-							<a href="{{ URL::route('mentoria.{rol?}.preguntas.create', ['rol' => 'emprendedor']) }}">
-								<label class="label radius">{{Lang::get('mentoring.new.question.mentoring')}}</label>
-								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-help-circle"></i></span>
-							</a>
-						</li>
 					</ul>
 				</div>
 			</div>
