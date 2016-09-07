@@ -1583,12 +1583,6 @@ var app = app || {};
 					removeMaskOnSubmit: true,
 					unmaskAsNumber: true,
 					min: 0,
-					onBeforePaste: function (pastedValue, opts) {
-
-						var processedValue = pastedValue || 0;
-
-						return processedValue;
-					},
 					onBeforeMask: function (value, opts) {
 
 						var processedValue = value || 0;
@@ -1601,7 +1595,7 @@ var app = app || {};
 
 						// console.log( 'onKeyDown::', this.inputmask.unmaskedvalue(), parseFloat(this.inputmask.unmaskedvalue()), isNaN( parseFloat(this.inputmask.unmaskedvalue()) ) );
 
-						if( this.inputmask.unmaskedvalue() == null || isNaN( parseFloat(this.inputmask.unmaskedvalue()) ) ) {
+						if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
 							$input.val( parseFloat(this.inputmask.unmaskedvalue()) );
 							$input.trigger('setvalue');
 						}
@@ -1638,14 +1632,14 @@ var app = app || {};
 					autoGroup: true,
 					radixPoint: ',',
 					groupSeparator: ".",
-					placeholder: '0',
+					placeholder: '1',
 					min: 0,
 					unmaskAsNumber: true,
 					removeMaskOnSubmit: true
 				},
 				'.integer-mask': {
 					alias: 'integer',
-					placeholder: '0',
+					placeholder: '',
 					min: 0,
 					allowMinus: false,
 					unmaskAsNumber: true,
