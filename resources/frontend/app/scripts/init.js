@@ -1662,6 +1662,18 @@ var app = app || {};
 							$input.inputmask('setvalue', 0);
 						}
 					}
+				},
+				'.indetification-mask': {
+					alias: 'numeric',
+					autoGroup: true,
+					digits: 0,
+					groupSeparator: "",
+					placeholder: '',
+					min: null,
+					allowMinus: false,
+					allowPlus: false,
+					unmaskAsNumber: true,
+					removeMaskOnSubmit: true
 				}
 			};
 
