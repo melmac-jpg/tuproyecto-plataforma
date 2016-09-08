@@ -75,7 +75,7 @@
 								{{-- Render coundown --}}
 							</div>
 
-							<div class="row collapse col-equal-height valign-top">
+							<div class="row collapse col-equal-height">
 								<div class="small-12 tablet-6 columns">
 									<figure class="program-main-image">
 										<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />

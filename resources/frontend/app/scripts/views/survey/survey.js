@@ -159,7 +159,7 @@ app || (app = {});
 		*/
 		loadSpinner: function ( target ) {
 
-			window.Misc.setSpinner( this.$contentQuestions );
+			window.Misc.setSpinner( this.$el );
 		},
 
 		/**
@@ -168,7 +168,7 @@ app || (app = {});
 		responseServer: function ( target, resp, opts ) {
 
 			window.Misc.removeSpinner({
-				'wrap': this.$contentQuestions,
+				'wrap': this.$el,
 				'direct': false
 			});
 
@@ -325,7 +325,7 @@ app || (app = {});
 		addAll: function () {
 			// remove spinner of questions content
 			window.Misc.removeSpinner({
-				'wrap': this.$contentQuestions,
+				'wrap': this.$el,
 				'direct': false
 			});
 
