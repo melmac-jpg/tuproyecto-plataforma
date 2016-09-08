@@ -13,7 +13,7 @@ app || (app = {});
 
         tagName: 'article',
         className: 'user-comment',
-        template: _.template( ($('#comment-discussion-general-tpl').html() || '') ),
+        template: _.template( ($('#comment-discussion-tpl').html() || '') ),
         events: {
             'click .comment-icons-list .show-user-likes': 'onShowUserLikes'
         },
