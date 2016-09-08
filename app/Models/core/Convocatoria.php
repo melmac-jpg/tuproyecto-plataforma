@@ -128,6 +128,7 @@ class Convocatoria extends Model {
 		$object->contador_inscritos = $call->contador_inscritos;
 		$object->resumen_convocatoria = $call->resumen_convocatoria;
 		$object->fecha_cierre_convocatoria = $call->fecha_cierre_convocatoria;
+		$object->permanente_convocatoria = $call->permanente_convocatoria;
 		$object->tipo_convocatoria = $call->tipo_convocatoria;
 		$object->url_externa_convocatoria = $call->url_externa_convocatoria;
 		$object->agrupacion_registro_multiple = $call->agrupacion_registro_multiple;
