@@ -1580,8 +1580,8 @@ var app = app || {};
 			Inputmask.extendAliases({
 				'currencySubmit': {
 					alias: 'currency',
-					removeMaskOnSubmit: true,
 					unmaskAsNumber: true,
+					removeMaskOnSubmit: true,
 					min: 0,
 					onBeforeMask: function (value, opts) {
 
@@ -1589,15 +1589,11 @@ var app = app || {};
 
 						return processedValue;
 					},
-					onKeyDown: function (event, buffer, caretPos, opts) {
-
+					oncleared: function  (event) {
 						var $input = $(this);
 
-						// console.log( 'onKeyDown::', this.inputmask.unmaskedvalue(), parseFloat(this.inputmask.unmaskedvalue()), isNaN( parseFloat(this.inputmask.unmaskedvalue()) ) );
-
 						if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
-							$input.val( parseFloat(this.inputmask.unmaskedvalue()) );
-							$input.trigger('setvalue');
+							$input.inputmask('setvalue', 0);
 						}
 					}
 				}
@@ -1622,20 +1618,35 @@ var app = app || {};
 				},
 				'.percentage-mask': {
 					alias: 'percentage',
+					placeholder: '',
 					min: 0,
 					max: null,
 					unmaskAsNumber: true,
-					removeMaskOnSubmit: true
+					removeMaskOnSubmit: true,
+					oncleared: function  (event) {
+						var $input = $(this);
+
+						if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
+							$input.inputmask('setvalue', 0);
+						}
+					}
 				},
 				'.number-mask': {
 					alias: 'decimal',
 					autoGroup: true,
 					radixPoint: ',',
 					groupSeparator: ".",
-					placeholder: '0',
-					min: '0.0',
+					placeholder: '',
+					min: 0,
 					unmaskAsNumber: true,
-					removeMaskOnSubmit: true
+					removeMaskOnSubmit: true,
+					oncleared: function  (event) {
+						var $input = $(this);
+
+						if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
+							$input.inputmask('setvalue', 0);
+						}
+					}
 				},
 				'.integer-mask': {
 					alias: 'integer',
@@ -1643,7 +1654,14 @@ var app = app || {};
 					min: 0,
 					allowMinus: false,
 					unmaskAsNumber: true,
-					removeMaskOnSubmit: true
+					removeMaskOnSubmit: true,
+					oncleared: function  (event) {
+						var $input = $(this);
+
+						if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
+							$input.inputmask('setvalue', 0);
+						}
+					}
 				}
 			};
 

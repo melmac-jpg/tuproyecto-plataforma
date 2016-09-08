@@ -117,14 +117,14 @@
 			<div class="top-item-carduser">
 				<ul class="carduser-info-basic">
 					<li>
-						<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>">
+						<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario}) %>">
 							<img src="<%= imagen_usuario %>" alt="<%- nombre_usuario %>" class="img-carduser">
 						</a>
 					</li>
 					<li>
 						<ul class="no-bullet">
 							<li>
-								<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>"><h6 class="bold-header carduser-name inst-color-secondary bold-text"><%- nombre_usuario %></h6></a>
+								<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario}) %>" title="<%- nombre_usuario %>"><h6 class="bold-header carduser-name inst-color-secondary bold-text"><%- nombre_usuario %></h6></a>
 							</li>
 							<li>
 								<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>"><span class="text-sm dark-text"><%= window.Misc.strToNickname(nickname_usuario) %></span></a>

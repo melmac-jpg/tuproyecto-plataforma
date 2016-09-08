@@ -11,7 +11,7 @@ app || (app = {});
 
     app.DiscussionGeneralCommentListView = Backbone.View.extend({
 
-        className: 'comments-discussion-general-list',
+        className: 'comments-discussion-list',
         templateBtnMore: _.template( ($('#btn-view-more-tpl').html() || '') ),
         events: {
         },
@@ -66,8 +66,8 @@ app || (app = {});
         addOne: function (commentDiscussionModel) {
 
             var view = new app.DiscussionGeneralCommentItemView({
-            	model: commentDiscussionModel
-           	});
+                model: commentDiscussionModel
+            });
 
             if( commentDiscussionModel.isNew() ) {
                 this.$el.prepend( view.render().el );

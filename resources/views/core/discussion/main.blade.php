@@ -1,7 +1,7 @@
 @extends('core.discussion.discussion')
 
 @section('discussion.content')
-	
+
 	{{-- Section Discussion --}}
 	<script type="text/template" id="discussion-tpl">
 		<div class="row">
@@ -11,7 +11,7 @@
 						<div class="post-user-data-box">
 							<div class="row">
 								<div class="small-12 columns">
-									<ul class="post-user-card">
+									{{-- <ul class="post-user-card">
 										<li>
 											<a href="<%= window.Misc.urlFull( url_profile ) %>" class="post-avatar" title="<%- nombre_usuario %>">
 												<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
@@ -68,36 +68,24 @@
 												</li>
 											</ul>
 										</li>
-									</ul>
-									<div class="post-comments-box discussion-comments-box">
-										<div class="comment-post-field textarea-post-discussion">
-											{!! Form::open( array('action' => null, 'data-abide' => '', 'class' => 'form-comment-discussion-general') ) !!}
-												<div class="row collapse col-equal-height">
-													<div class="mobile-9 small-10 columns">
-														<textarea name="texto_comentario_discucion" placeholder="Escribe un comentario" rows="1" class="comment-discussion-general materialize-textarea" required autofocus></textarea>
-													</div>
-													<div class="mobile-3 small-2 columns vbottom">
-														<button class="right button expand tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-													</div>
-												</div>
-												<input type="hidden" name="codigo_discucion" value="<%- codigo_discucion %>">
-											{!! Form::close() !!}
-										</div>
-										<section class="comments-discussion-general-list">
-											{{-- Render user commnet--}}
+									</ul> --}}
+									<div class="" id="wrapper-posts-discussion">
+										@include('public.noresults', ['message' => 'No hay discusiones'])
+										<section id="discussion-posts-wrap" class="">
+											{{-- Render Tasks template --}}
 										</section>
-									</div>	
+									</div>
 								</div>
 							</div>
 						</div>
-					</article>	
+					</article>
 				</div>
 			</div>
 			<div class="small-6 columns">
 				<p>Tienes esta discusión con</p>
 				<div class="panel-content">
 				</div>
-			</div>	
+			</div>
 		</div>
 	</script>
 
