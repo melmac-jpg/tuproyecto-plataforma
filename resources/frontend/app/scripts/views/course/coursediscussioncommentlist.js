@@ -1,5 +1,5 @@
 /**
-* Class DiscussionCommentListView of Backbone View
+* Class CourseDiscussionCommentListView of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
 */
@@ -9,7 +9,7 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.DiscussionCommentListView = Backbone.View.extend({
+    app.CourseDiscussionCommentListView = Backbone.View.extend({
 
         className: 'comments-discussion-list',
         templateBtnMore: _.template( ($('#btn-view-more-tpl').html() || '') ),

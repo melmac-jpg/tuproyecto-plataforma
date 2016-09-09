@@ -79,7 +79,7 @@ app || (app = {});
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 260});
 
             //to render view of the comment list
-            this.viewComments = new window.app.DiscussionCommentListView({
+            this.viewComments = new window.app.CourseDiscussionCommentListView({
                 el: this.$commentsList,
                 collection: this.collectionComments,
                 parameters: {
