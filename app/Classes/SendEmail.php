@@ -26,6 +26,10 @@ class SendEmail {
 			throw new \Exception('SendEmail Can not be empty _to');
 		}
 
+		if(!isset($data['_to_name'])) {
+			throw new \Exception('SendEmail Can not be empty _to_name');
+		}
+
 		// Prepare data institution
 		$institution = Institucion::find(RegistroSesion::getInstitution());
 		if(!$institution instanceof Institucion) {

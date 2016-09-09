@@ -181,7 +181,6 @@ class RespuestaForo extends Model {
 			$data['_name_user_action'] = $answer->usuario->nombre_usuario;
 
 			foreach ($participants as $partaker) {
-				Log::error("{$partaker->correo_electronico} -> {$partaker->nombre_usuario}");
 				$data['_to'] = $partaker->correo_electronico;
 				$data['_to_name'] = $partaker->nombre_usuario;
 				// Send Mail Notification
