@@ -5,9 +5,9 @@ namespace App\Providers;
 use Illuminate\Contracts\Events\Dispatcher as DispatcherContract;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 
-use App\Observers\LikeObserver, App\Observers\DiscusionContenidoObserver;
+use App\Observers\LikeObserver, App\Observers\DiscusionContenidoObserver, App\Observers\DiscusionAsesoriaObserver;
 
-use App\Like, App\DiscusionContenido;
+use App\Like, App\DiscusionContenido, App\DiscusionAsesoria;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -40,5 +40,6 @@ class EventServiceProvider extends ServiceProvider
 
 		Like::observe(new LikeObserver);
 		DiscusionContenido::observe(new DiscusionContenidoObserver);
+		DiscusionAsesoria::observe(new DiscusionAsesoriaObserver);
 	}
 }

@@ -149,7 +149,8 @@
 		        'multiple_check': 21,
 		        'phone': 22,
 		        'percentage': 23,
-		        'integer': 24
+		        'integer': 24,
+		        'identification': 25
 		    },
 
 		    getInstitution: {

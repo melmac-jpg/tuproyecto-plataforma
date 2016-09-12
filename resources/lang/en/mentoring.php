@@ -65,5 +65,9 @@ return array(
     'remove.mentoring.confirm' => 'Remember: Once canceled mentoring, your mentoring session returns to be available.',
 
     'notification.schedule' => 'Your request has been scheduled for this date',
-    'notification.schedule.confirm' => 'Mentoring request has been confirmed'
+    'notification.schedule.confirm' => 'Mentoring request has been confirmed',
+
+    'mail.comment.subject' => ':user said your advice.‏',
+    'mail.comment.body' => 'said your advice.‏',
+    'mail.comment.view' => 'See comments'
 );

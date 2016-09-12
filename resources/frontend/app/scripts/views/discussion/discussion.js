@@ -39,6 +39,7 @@ app || (app = {});
             //Init Attributes
             this.$wrapperPosts = $('#wrapper-posts-discussion');
             this.collectionComments = new window.app.DiscussionCommentsList();
+            this.discussionParticipantsList = new window.app.DiscussionParticipantsList();
             this.confirmHide = new app.DiscussionProjectHideView({ model:this.model });
 
             this.likeList = new window.app.LikeList();
@@ -64,7 +65,7 @@ app || (app = {});
             };
             // Events Listener
             this.listenTo( this.model, 'change:id_discucion', this.render );
-            // this.listenTo( this.model, "change:contador_comentarios_discucion", this.incrementComments );
+            this.listenTo( this.model, "change:contador_comentarios_discucion", this.incrementComments );
             this.listenTo( this.model, 'destroy', this.remove );
             this.listenTo( this.model, 'sync', this.responseServer );
             this.listenTo( this.collectionComments, 'add', this.countNewComment );
@@ -79,9 +80,9 @@ app || (app = {});
         */
         render: function () {
 
-            var attributes = this.model.toJSON();
-
-            this.$el.html( this.template(attributes) )
+            this.attributes = this.model.toJSON();
+            
+            this.$el.html( this.template(this.attributes ) )
 
             // link show more
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 260});
@@ -115,7 +116,7 @@ app || (app = {});
         /**
         * fires libraries js
         */
-        ready: function () {
+        ready: function () { 
 
             var _this = this;
 
@@ -135,21 +136,34 @@ app || (app = {});
         */
         referenceViews: function () {
 
+            this.$wrapperParticipants = this.$('#participant-discussion');
             this.$formComment = this.$('.form-comment-discussion');
             this.$commentsList = this.$('.comments-discussion-list');
             this.$dataCountComments = this.$('.data-count-comments');
             this.$containerMore = this.$('.container-more');
             this.$likeLink = this.$('.post-footer-box .TPlikelink');
+            // this.$likeLink = this.$('.data-post-share.TPlikelink');
+
             this.$countLikes = this.$('.post-footer-box .data-count-likes');
 
             this.$el.find('.discussion-comments-box').slideToggle(100);
             this.$el.find('.comments-discussion-list').slideToggle(100);
+
+            // instance of user participants discussion view
+            this.discussionParticipantsListView = new app.DiscussionParticipantsListView({
+                el: this.$wrapperParticipants,
+                collection: this.discussionParticipantsList,
+                parameters: {
+                    'discussion': this.model.get('codigo_discucion')
+                }
+            }); 
 
             // to render view of the comment list
             this.viewComments = new window.app.DiscussionCommentListView({
                 el: this.$commentsList,
                 collection: this.collectionComments,
                 parameters: {
+                    fecha_discusion: this.model.get('fecha_discusion'),
                     dataFilter: {
                         'codigo_discucion': this.model.get('codigo_discucion')
                     }
@@ -173,7 +187,6 @@ app || (app = {});
                 }
             });
             this.likeLinkView.$countLikes = this.$countLikes;
-
         },
 
         /*
@@ -185,6 +198,8 @@ app || (app = {});
             this.$el.fadeOut('normal', function (){
                 _this.$el.remove();
             });
+            url = document.url + this.attributes['origin']['url_origen'];
+            return window.Misc.redirect(url);
         },
 
         /**

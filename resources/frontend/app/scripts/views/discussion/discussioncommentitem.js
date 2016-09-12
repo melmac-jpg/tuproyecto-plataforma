@@ -130,7 +130,7 @@ app || (app = {});
                             $formReset.find(':submit').removeClass('disabled');
                         }
                     }
-                })(this.configAlert, resp, $formComment)
+                })(this.configAlert, resp, $formComment) 
             });
         },
 
