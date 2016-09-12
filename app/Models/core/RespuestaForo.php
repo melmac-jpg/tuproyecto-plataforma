@@ -50,8 +50,8 @@ class RespuestaForo extends Model {
    			->join('core.foro', 'core.respuesta_foro.codigo_foro', '=', 'core.foro.codigo_foro')
    			->join('core.categoria_foro', 'core.foro.codigo_categoria_foro', '=', 'core.categoria_foro.codigo_categoria_foro')
    			->join('seguridad.usuario', 'core.respuesta_foro.codigo_usuario', '=', 'usuario.codigo_usuario')
-   			
-       		// Forum institution 
+
+       		// Forum institution
 			->join('core.foro_institucion', function($join) {
        			$join->on('foro.codigo_foro', '=', 'foro_institucion.codigo_foro')
 					->where('foro_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
@@ -60,7 +60,7 @@ class RespuestaForo extends Model {
 
 			// Private forum group
 			->whereRaw('
-				(CASE  
+				(CASE
 					WHEN foro_grupo = true THEN '.(Auth::check() ? Auth::user()->codigo_usuario : 0).' IN (SELECT DISTINCT(usuario_grupo.codigo_usuario) FROM core.usuario_grupo
 						INNER JOIN core.grupo_foro ON usuario_grupo.codigo_grupo = grupo_foro.codigo_grupo AND grupo_foro.codigo_foro = foro.codigo_foro
 						WHERE usuario_grupo.codigo_estado = '.Estado::getState('active').')
@@ -88,7 +88,7 @@ class RespuestaForo extends Model {
    	{
 		return Usuario::join('param.institucion', 'usuario.codigo_institucion', '=', 'institucion.codigo_institucion')
 			->select(DB::raw('ROW_NUMBER() OVER(ORDER BY contador_comentario_foro desc) as item'), 'usuario.codigo_usuario', 'imagen_usuario', 'contador_comentario_foro',
-				'nickname_usuario',DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'sigla_institucion')		
+				'nickname_usuario',DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'sigla_institucion')
 			->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario')
    			->orderBy('contador_comentario_foro','desc')
 			->take(5)->get();
@@ -142,12 +142,12 @@ class RespuestaForo extends Model {
    		{
 			$answer = RespuestaForo::find($parameters['codigo_respuesta_foro']);
 			if(!$answer instanceof RespuestaForo) {
-				throw new Exception("RespuestaForo not found");
+				throw new \Exception("RespuestaForo not found");
 			}
 
 			$forum = Foro::find($answer->codigo_foro);
 			if(!$forum instanceof Foro) {
-				throw new Exception("Foro not found");
+				throw new \Exception("Foro not found");
 			}
 
 			$participants = Foro::select(DB::raw('DISTINCT(respuesta_foro.codigo_usuario) as codigo_usuario'), 'nombre_usuario', 'usuario_institucion.codigo_institucion', 'correo_electronico')
@@ -195,12 +195,13 @@ class RespuestaForo extends Model {
 				SendEmail::notification($data);
 			}
 
-			// Delete Job
-			$job->delete();
-
-		}catch(\Exception $e){
+		}catch(\Exception $e) {
 			Log::error(sprintf('%s:%s', 'RespuestaForo notification', $e->getMessage()));
-        }
+
+        } finally {
+        	// Delete Job
+			$job->delete();
+		}
 	}
 
    	/**

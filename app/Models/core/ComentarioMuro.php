@@ -81,17 +81,17 @@ class ComentarioMuro extends Model {
    		{
 			$wall = Muro::find($parameters['codigo_muro']);
 			if(!$wall instanceof Muro) {
-				throw new Exception("Muro not found");
+				throw new \Exception("Muro not found");
 			}
 
 			$commentwall = ComentarioMuro::where('codigo_muro', $wall->codigo_muro)->where('codigo_comentario', $parameters['codigo_comentario'])->first();
 			if(!$commentwall instanceof ComentarioMuro) {
-				throw new Exception("ComentarioMuro not found");
+				throw new \Exception("ComentarioMuro not found");
 			}
 
 			$comment = Comentario::find($commentwall->codigo_comentario);
 			if(!$comment instanceof Comentario) {
-				throw new Exception("Comentario not found");
+				throw new \Exception("Comentario not found");
 			}
 
 			$participants = ComentarioMuro::select(DB::raw('DISTINCT(comentario.codigo_usuario) as codigo_usuario'), 'nombre_usuario', 'muro_institucion.codigo_institucion', 'correo_electronico')
@@ -131,14 +131,16 @@ class ComentarioMuro extends Model {
 				$data['_subject'] = Lang::get('wall.mail.subject.owner', array('user' => $comment->usuario->nombre_usuario));
 				$data['_to'] = $wall->usuario->correo_electronico;
 				$data['_to_name'] = $wall->usuario->nombre_usuario;
-				SendEmail::notification($data);	
+				SendEmail::notification($data);
 			}
-			// Delete Job
-			$job->delete();
 
-		}catch(\Exception $e){
+		}catch(\Exception $e) {
 			Log::error(sprintf('%s:%s', 'ComentarioMuro notification', $e->getMessage()));
-        }
+
+        } finally {
+        	// Delete Job
+			$job->delete();
+		}
 	}
 
 	/**
