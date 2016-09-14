@@ -9,104 +9,125 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.MentorEditAssistance = Backbone.View.extend({
+	app.MentorEditAssistance = Backbone.View.extend({
 
-        tagName: 'div',
-        className: 'edit-form',
-        template: _.template( ($('#edit-mentor-assistance-form-tpl').html() || '') ),
-        events: {
-            'submit #form-edit-mentor-assistance': 'onEditForm',
-            'blur .edit-field-text': 'onEditForm',
-            'keydown .edit-field-text': 'revertOnEscape'
-        },
+		tagName: 'div',
+		className: 'edit-form',
+		template: _.template( ($('#edit-mentor-assistance-form-tpl').html() || '') ),
+		events: {
+			'submit #form-edit-mentor-assistance': 'onEditForm',
+			'keydown .edit-field-text': 'revertOnEscape',
+			// 'blur .edit-field-text': 'onEditForm'
+		},
 
-        /**
-        * Constructor Method
-        */
-        initialize : function(opts) {
+		/**
+		* Constructor Method
+		*/
+		initialize : function(opts) {
 
-            // Init Attributes
+			// Init Attributes
 
-            // Events Listener
-            this.listenTo( this.model, 'request', this.loadSpinner );
-            this.listenTo( this.model, 'sync', this.responseServer );
-        },
+			// Events Listener
+			this.listenTo( this.model, 'request', this.loadSpinner );
+			this.listenTo( this.model, 'sync', this.responseServer );
+		},
 
-        /*
-        * Render View Element
-        */
-        render: function() {
+		/*
+		* Render View Element
+		*/
+		render: function() {
 
-            var attributes = this.model.toJSON();
-            this.$el.html( this.template(attributes) );
+			var attributes = this.model.toJSON();
+			this.$el.html( this.template(attributes) );
 
-            // Initialize references
-            this.$editFieldTxt = this.$('.edit-field-text');
-            this.$formEdit = this.$('#form-edit-mentor-assistance');
+			// Initialize references
+			this.$editFieldTxt = this.$('.edit-field-text');
+			this.$formEdit = this.$('#form-edit-mentor-assistance');
+			this.$wysiwygDescription = this.$('.wysiwyg-single-without-link');
 
-            return this;
-        },
+			// Fire wysiwyg
+			this.wysiwygTrigger();
 
-        /**
-        * update user fields
-        */
-        onEditForm: function (e) {
-            e.preventDefault();
+			// reload plugins
+			if( typeof(window.initComponent.initConfigForm) == 'function' )
+				window.initComponent.initConfigForm();
 
-            // if it is not editing
-            if( !this.$el.parents('.editable-item').hasClass('editing') ){
-                return;
-            }
+			return this;
+		},
 
-            var data = window.Misc.formToJson( this.$formEdit );
-            // if the value was not modified
-            if( window.Misc.trim(data['forma_ayuda_mentoria']) == window.Misc.trim(this.model.get('forma_ayuda_mentoria')) ){
-                this.close();
-                this.$editFieldTxt.blur();
+		/**
+		* update user fields
+		*/
+		onEditForm: function (e) {
+			e.preventDefault();
 
-                return;
-            }
+			// if it is not editing
+			if( !this.$el.parents('.editable-item').hasClass('editing') ){
+				return;
+			}
 
-            // this.close(); // call before, because in the server response already the element doesn't exist
-            this.model.save(data, {patch:true, wait:true});
-        },
+			var data = window.Misc.formToJson( this.$formEdit );
+			// if the value was not modified
+			if( window.Misc.trim(data['forma_ayuda_mentoria']) == window.Misc.trim(this.model.get('forma_ayuda_mentoria')) ){
+				this.close();
+				this.$editFieldTxt.blur();
 
-        /**
-        * Load spinner on the request
-        */
-        loadSpinner: function ( target, xhr, opts ) {
-            window.Misc.setSpinner( this.$el );
-        },
+				return;
+			}
 
-        /**
-        * response of server
-        */
-        responseServer: function ( target, resp, opts ) {
+			// this.close(); // call before, because in the server response already the element doesn't exist
+			this.model.save(data, {patch:true, wait:true});
+		},
 
-            if( resp.success ) {
-                this.close();
-            }
-        },
+		/**
+		* Load spinner on the request
+		*/
+		loadSpinner: function ( target, xhr, opts ) {
+			window.Misc.setSpinner( this.$el );
+		},
 
-        /**
-        *
-        */
-        revertOnEscape: function  (e) {
+		/**
+		* response of server
+		*/
+		responseServer: function ( target, resp, opts ) {
 
-            if( e.which === 27 ){
-                this.close();
-                this.$editFieldTxt.blur();
-            }
-        },
+			if( resp.success ) {
+				this.close();
+			}
+		},
 
-        /**
-        *
-        */
-        close: function () {
+		/**
+		* on escape key event
+		*/
+		revertOnEscape: function  (e) {
 
-            this.$el.parents('.editable-item').removeClass('editing');
-            this.$editFieldTxt.val( this.model.get('forma_ayuda_mentoria') );
-        }
-    });
+			if( e.which === 27 ){
+				this.close();
+				this.$editFieldTxt.blur();
+			}
+		},
+
+		/**
+		* close field editing
+		*/
+		close: function () {
+
+			this.$el.parents('.editable-item').removeClass('editing');
+			this.$editFieldTxt.val( this.model.get('forma_ayuda_mentoria') );
+
+			// if the edit field is wysiwyg
+			if( this.$editFieldTxt.data('wysiwyg') ) {
+				this.$editFieldTxt.data('wysiwyg').wysiwygeditor.setHTML( this.model.get('forma_ayuda_mentoria') );
+			}
+		},
+
+		/**
+		* Trigger wysiwyg
+		*/
+		wysiwygTrigger:  function () {
+
+			window.wysiwygConfig.initialize('.wysiwyg-single-without-link', this.$wysiwygDescription);
+		}
+	});
 
 })(jQuery, this, this.document);

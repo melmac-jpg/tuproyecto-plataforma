@@ -213,10 +213,10 @@
 .content-header-panel {
 	display: block;
 	position: relative;
-	padding: rem-calc(45 30);
+	padding: rem-calc(40 30);
 	background-color: $secondary-bg-color;
 	width: 100%;
-	border-bottom: 10px solid $gray-cloud;
+	border-bottom: 10px solid $gray-lighter;
 	z-index: 1;
 
 	&:not(.no-shadow) {

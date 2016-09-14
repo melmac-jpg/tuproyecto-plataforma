@@ -44,7 +44,7 @@ $tabs-menu-height: rem-calc(50) !default;
     }
   }
 }
-
+// Style for tabs content
 .tabs-content {
 	.content {
 		&:focus {
@@ -71,7 +71,7 @@ $tabs-menu-height: rem-calc(50) !default;
 
 		> a {
 			position: relative;
-			top: 1px;
+			top: 0;
 			background-color: transparent;
 			font: {
 				weight: $font-weight-bold;

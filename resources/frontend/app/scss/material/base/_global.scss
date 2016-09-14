@@ -4,7 +4,6 @@
 */
 // Table of Contents
 // a. Styles Base
-// 01. Styles for images without url
 // 03. Styles for pagination
 // 04. Styles for List info
 // 05. Styles for starts rating
@@ -41,48 +40,11 @@
 	}
 }
 
-// =================================
-// 01. Styles for images without url
-// =================================
-img.no-image {
-	position: relative;
-	background-color: $smoke;
-	font: {
-		size: rem-calc(400);
-	};
-	color: transparent;
-	* {
-		border: none !important;
-	}
+ul {
+	list-style-type: initial;
 
-	&:before{
-		color: $white;
-		position: absolute;
-		top: 50%;
-		left: 50%;
-		margin: {
-			top: -.5em;
-			left: -.5em;
-		}
-		font: {
-			size: 1em;
-		}
-	}
-	&[data-text]{
-		&:before{
-			left: 70%;
-			font: {
-				size: .7em;
-			}
-		}
-	}
-	&:after {
-		position: absolute;
-		content: attr(data-text);
-		color: $white;
-		top: 0px;
-		left: 0px;
-		font-size: 18px;
+	li {
+		list-style-type: inherit;
 	}
 }
 
@@ -148,9 +110,10 @@ ul.list-info-data {
 	}
 }
 
-.stars-rating:not(old){
+.stars-rating:not(old) {
   display        : inline-block;
   width          : 5em; //7.5em;
+  height  			 : 1em;
   overflow       : hidden;
   vertical-align : bottom;
   font-size: rem-calc(24);
@@ -168,6 +131,7 @@ ul.list-info-data {
 	  // background      : red;
 	  float           : right;
 	  background-size : contain;
+	  padding: 0 !important;
 
 		i[class*=star] {
 			@extend %font-mdi;
@@ -177,6 +141,10 @@ ul.list-info-data {
 			color: $base;
 			transition : all 0.2s linear;
 			// opacity : 0;
+		}
+
+		&:after, &:before {
+			display: none;
 		}
   }
 

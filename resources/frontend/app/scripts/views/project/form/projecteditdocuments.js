@@ -24,12 +24,11 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onReadyFile', 'onCompleteLoadFile', 'onCompleteFetchFiles');
 
             if ( opts !== undefined && _.isObject(opts.parameters) ) {
                 this.parameters = $.extend({},this.parameters, opts.parameters);
             };
-
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onReadyFile', 'onCompleteLoadFile', 'onCompleteFetchFiles');
 
             // Init Attributes
             this.configAlert = {
@@ -87,18 +86,35 @@ app || (app = {});
         */
         afterRender: function () {
 
-            if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
-            }
-            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
-                window.initComponent.chosenTrigger();
-
             //trigger functions
             this.renderUploaderFile();
             if(!this.model.get('owner')){
                this.$el.find("#button-upload").css('display', 'none');
                this.$el.find("#bar-progress").css('display', 'none');
             }
+
+            this.ready();
+        },
+
+        /**
+		* execute with already
+        */
+        ready: function () {
+
+        	// trigger functions
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+            }
+
+        	// reload plugins
+            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
+                window.initComponent.chosenTrigger();
+
+            if( _.has($.fn, 'perfectScrollbar') && typeof window.initComponent.configScrollbar == 'function' )
+            	window.initComponent.configScrollbar();
+
+            if( typeof window.initComponent.initConfigForm == 'function' )
+                window.initComponent.initConfigForm();
         },
 
         /*
@@ -261,8 +277,7 @@ app || (app = {});
         */
         onReadyFile: function (id, name) {
 
-            if( typeof window.initComponent.initConfigForm == 'function' )
-                window.initComponent.initConfigForm();
+            this.ready();
         },
 
         /**

@@ -281,7 +281,7 @@ $anchor-font-color-hover: $link-hover-color;//scale-color($primary-color, $light
 // We use these to style the <hr> element
 // $hr-border-width: 1px;
 // $hr-border-style: solid;
-$hr-border-color: $gainsboro;
+$hr-border-color: $iron;
 $hr-margin: rem-calc(15);
 
 // We use these to style lists
@@ -451,7 +451,7 @@ $button-lrg: rem-calc(13);
 
 // We use this to control the display property.
 // $button-display: inline-block;
-$button-margin-bottom: rem-calc(5);
+$button-margin-bottom: rem-calc(10);
 
 // We use these to control button text styles.
 $button-font-family: $font-family-sanfrancisco;
@@ -488,7 +488,7 @@ $purple-blue-button-bg-hover: scale-color($purple-blue, $lightness: $button-func
 $purple-blue-button-border-color: $purple-blue-button-bg-hover;
 
 // We use this to set the default radius used throughout the core.
-$button-radius: $global-radius;
+$button-radius: 3px; //$global-radius;
 // $button-round: $global-rounded;
 
 // We use this to set default opacity and cursor for disabled buttons.

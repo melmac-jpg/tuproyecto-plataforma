@@ -6,8 +6,8 @@
 //
 // Variables
 //
-$box-shadow-button: 2px 2px 6px $iron !default;
-$box-shadow-button-active: 0px 1px 4px $gainsboro !default;
+$box-shadow-button: 2px 2px 6px rgba($black, .5) !default;
+$box-shadow-button-active: 0px 1px 4px rgba($black, .4) !default;
 
 button, .button {
 	text-transform: uppercase;
