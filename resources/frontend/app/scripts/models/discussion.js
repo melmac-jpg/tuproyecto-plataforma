@@ -27,7 +27,8 @@ app || (app = {});
             'nombre_usuario': '',
             'fecha_discusion': '',
             'srcparams': '',
-            'url_profile': ''
+            'url_profile': '',
+            'origin': ''
         }
     });
 

@@ -1152,7 +1152,7 @@
 					</div>
 					<div class="mobile-2 columns">&nbsp;</div>
 					<div class="mobile-5 columns text-left">
-						<label class="label single gray-dark-text lighter-text">Ver perfil de <a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" target="_blank" class="inst-color-secondary bold-text"><%- nombre_usuario %></a></label>
+						<label class="label single gray-dark-text lighter-text">Ver perfil de <a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="inst-color-secondary bold-text"><%- nombre_usuario %></a></label>
 					</div>
 				</div>
 

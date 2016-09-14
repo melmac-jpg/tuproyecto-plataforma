@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use Validator, TuProyecto, DB, Input, Auth;
+use Validator, TuProyecto, DB, Input, Auth, Log, Lang, URL, SendEmail;
 
 class DiscusionAsesoria extends Model
 {
@@ -109,4 +109,69 @@ class DiscusionAsesoria extends Model
 
 		return $object;
    	}
+
+   	/**
+	 * Job Queue notification mail.
+	 */
+   	public function notification($job, $data)
+   	{
+   		try
+   		{
+	   		//Data advice
+	   		$advice = Asesoria::select('asesoria.*', 'asesoria_institucion.codigo_institucion as institucion',
+
+	   			// Entrepreneur data
+				DB::raw("emprendedor.codigo_usuario as pemprendedor"),
+				DB::raw("emprendedor.correo_electronico as pecorreo"),
+				DB::raw("emprendedor.nombre_usuario as penombre"),
+	   			
+	   			// Mentor data
+				DB::raw("mentor.codigo_usuario as pmentor"),
+				DB::raw("mentor.correo_electronico as pmcorreo"),
+				DB::raw("mentor.nombre_usuario as pmnombre"))
+
+	   			->where('asesoria.codigo_asesoria', $data['codigo_asesoria'] )
+				->join('aprende.asesoria_institucion', function($join) use($data) {
+	       			$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
+						->where('asesoria_institucion.codigo_institucion', '=', $data['codigo_institucion'])
+						->where('asesoria_institucion.codigo_estado', '=', Estado::getState('active'));
+		      	})
+	        	->join('seguridad.usuario as emprendedor', 'asesoria.codigo_usuario', '=', 'emprendedor.codigo_usuario')
+	        	->join('seguridad.usuario as mentor', 'asesoria.seg_codigo_usuario', '=', 'mentor.codigo_usuario')
+	   			->where('asesoria.codigo_asesoria', $data['codigo_asesoria'] )
+				->first();
+
+			// Data discussion
+			$discussion = Discusion::find($data['codigo_discucion']);			
+			if(!$discussion instanceof Discusion) {
+				throw new \Exception("Error recuperando discusion, notification discusion asesoria. {$data['codigo_discucion']}");
+			}
+
+		 	// Mail notification
+			$data = [];
+			$data['_template'] = 'emails.mentoring.notification';
+			$data['_subject'] = Lang::get('mentoring.mail.comment.subject',['user' => $discussion->usuario->nombre_usuario]);
+			// Data Template
+			$data['comment'] = $discussion->texto_discucion;
+			$data['_url_user_action'] = $discussion->usuario->getProfileUrl();
+			$data['url_discusion'] = URL::route('discusion.show', ['discusion' => TuProyecto::encryptSrcParams([$discussion->codigo_discucion])], false);
+			$data['_name_user_action'] = $discussion->usuario->nickname_usuario;
+
+			if(Auth::user()->codigo_usuario == $advice->pemprendedor ){
+				$data['_to'] = $advice->pmcorreo;
+				$data['_to_name'] = $advice->pmnombre;
+			}else{
+				$data['_to'] = $advice->pecorreo;
+				$data['_to_name'] = $advice->penombre;
+			}
+			$data['_inst'] = $advice->institucion;
+			SendEmail::notification($data);
+			
+			// Delete Job
+			$job->delete();
+
+		}catch(\Exception $e){
+			Log::error(sprintf('%s:%s', 'DiscusionAsesoria notification', $e->getMessage()));
+        }
+	}
 }
