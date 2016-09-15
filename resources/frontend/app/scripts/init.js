@@ -152,6 +152,20 @@ var app = app || {};
 			Materialize.updateTextFields();
 			$('select').material_select();
 			$('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
+
+			$(document).off('focus blur', '.tagsinput input');
+			$(document).on('focus', '.tagsinput input', function (e) {
+
+				var $inputEl = $(e.target);
+
+				$inputEl.parents('.tagsinput').addClass('is-focused').prev('input').triggerHandler('focus');
+			});
+			$(document).on('blur', '.tagsinput input', function (e) {
+
+				var $inputEl = $(e.target);
+
+				$inputEl.parents('.tagsinput').removeClass('is-focused');
+			});
 		},
 
 		/**

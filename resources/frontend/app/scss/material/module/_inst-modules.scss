@@ -18,6 +18,7 @@
 // 11. Slicks
 // 12. Preloaders
 // 13. File uploaders
+// 14. Tags
 
 //
 // Variables
@@ -658,5 +659,14 @@ textarea.materialize-textarea {
 	}
 	.qq-total-progress-bar {
 		background: #{$secondary-bg-color};
+	}
+}
+
+// 14. Tags
+// --------
+div.tagsinput {
+	&:focus, &.is-focused {
+		border-bottom: 1px solid #{$secondary-color};
+    box-shadow: 0 1px 0 0 #{$secondary-color};
 	}
 }

@@ -117,7 +117,7 @@ ul.no-bullet {
 	}
 
 	li {
-		ul {
+		ul:not(.no-bullet) {
 			list-style: initial;
 		}
 	}

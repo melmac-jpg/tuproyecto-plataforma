@@ -40,12 +40,17 @@
 	}
 }
 
+// custom initial list style
 ul {
 	list-style-type: initial;
 
 	li {
 		list-style-type: inherit;
 	}
+}
+
+.ui-autocomplete {
+	z-index: 1006;
 }
 
 // =========================

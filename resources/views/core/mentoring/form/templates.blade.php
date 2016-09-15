@@ -158,3 +158,48 @@
 			</li>
 		</ul>
 	</script>
+
+	{{-- form recommendation mentor --}}
+    <script type="text/template" id="recommendation-mentor-tpl">
+        {!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-recommendation-mentor')) !!}
+
+            <div class="row">
+                <div class="tablet-12 columns input-field">
+                    <input type="text" id="nombre" name="nombre" required maxlength="200" length="200" class="view-input validate">
+                    <label for="nombre">Nombre</label>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="tablet-12 columns input-field">
+                    {!! Form::text('correo_electronico', null, [
+                        'id' => 'fld-email-register',
+                        'required' => 'required',
+                        'class' => 'validate',
+                        'pattern' => 'email'
+                    ]) !!}
+                    <label for="correo_electronico" data-error="E-mail incorrecto.">E-mail</label>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="tablet-12 columns input-field">
+                    <textarea required name="mensaje_recomendacion" id="mensaje_recomendacion" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+                    <label for="mensaje_recomendacion">mensaje</label>
+                </div>
+            </div>
+
+            <div class="row">
+            	<div class="small-12 columns save-section">
+		            <div class="row">
+		            	<div class="mobile-12 tablet-6 medium-5 large-4 medium-offset-2 large-offset-4 columns">
+			                <a href="#" class="close-reveal-modal button secondary white btn-shadow radius xsmall expand">Cancelar</a>
+			            </div>
+		                <div class="mobile-12 tablet-6 medium-5 large-4 columns">
+		                    {!! Form::submit('Recomendar', array('class' => 'button xsmall sky-blue btn-shadow radius expand')) !!}
+		                </div>
+		            </div>
+            	</div>
+            </div>
+        {!! Form::close() !!}
+    </script>

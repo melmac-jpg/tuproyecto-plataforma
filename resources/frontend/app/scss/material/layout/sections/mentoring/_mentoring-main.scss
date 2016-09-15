@@ -21,7 +21,6 @@
 	#container-sections-mentoring {
 		height: 100%;
 		background-color: $white;
-		@include box-shadow(1px 1px 5px $iron);
 		padding: rem-calc(5 25 25);
 	}
 

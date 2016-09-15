@@ -455,7 +455,7 @@ app || (app = {});
 				   //
 				}
 			});
-			this.$modalBaseMaterial.find('.inner-title-modal').html( $(e.currentTarget).attr('area-title') );
+			this.$modalBaseMaterial.find('.inner-title-modal').html( '<i class="mdi mdi-presentation mdi-30 vcenter icon-title-modal"></i>'+ $(e.currentTarget).attr('area-title') ).removeClass('text-center');
 			this.$modalBaseMaterial.find('.content-modal').html( this.requestMentoring.render().el );
 			this.$modalBaseMaterial.foundation('reveal', 'open');
 
@@ -486,7 +486,7 @@ app || (app = {});
 				}
 			});
 
-			this.$modalBaseMaterial.find('.inner-title-modal').html( $(e.currentTarget).attr('area-title') );
+			this.$modalBaseMaterial.find('.inner-title-modal').html( $(e.currentTarget).attr('area-title') ).removeClass('text-center');
 			this.$modalBaseMaterial.find('.content-modal').html( this.recommendationMentorView.render().el );
 			this.$modalBaseMaterial.foundation('reveal', 'open');
 		}

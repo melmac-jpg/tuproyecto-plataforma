@@ -3,29 +3,43 @@
 // Styles for tags
 // --------------------------------
 
+[data-tagsinput-init="true"] {
+	&:focus {
+		+ .tagsinput {
+			border-bottom: 1px solid $input-focus-color;
+	    box-shadow: 0 1px 0 0 $input-focus-color;
+		}
+	}
+}
+
 // Style for Tags input
 // --------------------
 div.tagsinput {
-	border: {
-		width: $input-border-width;
-		style: $input-border-style;
-		color: $input-border-color;
-	}
-	background: $input-bg-color;
-	padding: rem-calc(5 4);
+	border: none;
+  border-bottom: $input-border;
+	background: transparent;
+	padding: 0;
 	width: 100%;
-	height: auto;
+	height: $input-height;
+	line-height: $input-height;
 	overflow-y: auto;
+	margin: $input-margin;
+	@include transition($input-transition);
+
+	&:focus, &.is-focused {
+		border-bottom: 1px solid $input-focus-color;
+    box-shadow: 0 1px 0 0 $input-focus-color;
+	}
 
 	span.tag {
 		display: block;
 		float: left;
-		padding: rem-calc(1 5);
-		border: 1px solid scale-color( $iron, $lightness: -20% );
-		@include border-radius( 2px );
+		padding: rem-calc(1 12);
+		border: none; //1px solid scale-color( $iron, $lightness: -20% );
+		@include border-radius($global-rounded);
 		text-decoration:none;
 		background: scale-color($color-alt-form, $lightness: 60%);
-		color: scale-color( $iron, $lightness: -70% );
+		color: $monsoon;
 		margin: {
 			right: rem-calc(5);
 			bottom: rem-calc(3);
@@ -34,11 +48,17 @@ div.tagsinput {
 			family: $font-family-frutiger-roman;
 			size: rem-calc(13);
 		}
+		line-height: 2.3em;
+
 		a {
 			font-weight: bold;
-			color: scale-color( $iron, $lightness: -70% );
-			text-decoration:none;
-			font-size: rem-calc(12);
+			color: $monsoon;
+			text-decoration: none;
+			font: {
+				family: $font-family-sanfrancisco;
+				size: rem-calc(15);
+				weight: 100;
+			}
 		}
 	}
 
@@ -50,19 +70,18 @@ div.tagsinput {
 		color: $input-font-color;
 		width: rem-calc(170);
 		height: auto;
-		margin: 0px;
+		margin: rem-calc(5 5 0 0);
 		border: 1px solid transparent;
 		padding: 5px;
 		background: transparent;
 		outline: 0px;
-		margin: {
-			right: rem-calc(5);
-		}
-		// margin-bottom:5px;
+		vertical-align: top;
+		@include transition(none !important);
 
 		&:hover, &:focus {
-			border: none;
-			@include box-shadow(none);
+			border: none !important;
+			@include box-shadow(none !important);
+			@include transition(none !important);
 		}
 	}
 	[data-default]{
