@@ -1,5 +1,5 @@
 /**
-* Class DiscussionCommentView of Backbone View
+* Class CourseDiscussionCommentView of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
 */
@@ -9,7 +9,7 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.DiscussionCommentView = Backbone.View.extend({
+    app.CourseDiscussionCommentView = Backbone.View.extend({
 
         tagName: 'article',
         className: 'user-comment',

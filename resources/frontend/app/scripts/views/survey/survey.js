@@ -159,7 +159,7 @@ app || (app = {});
 		*/
 		loadSpinner: function ( target ) {
 
-			window.Misc.setSpinner( this.$contentQuestions );
+			window.Misc.setSpinner( this.$el );
 		},
 
 		/**
@@ -168,7 +168,7 @@ app || (app = {});
 		responseServer: function ( target, resp, opts ) {
 
 			window.Misc.removeSpinner({
-				'wrap': this.$contentQuestions,
+				'wrap': this.$el,
 				'direct': false
 			});
 
@@ -325,7 +325,7 @@ app || (app = {});
 		addAll: function () {
 			// remove spinner of questions content
 			window.Misc.removeSpinner({
-				'wrap': this.$contentQuestions,
+				'wrap': this.$el,
 				'direct': false
 			});
 
@@ -812,7 +812,8 @@ app || (app = {});
 
 							// console.log( 'option cal::', questionCal.get('numero_pregunta_encuesta'), option.texto_opcion_encuesta, result );
 
-							_this.$('#pregunta_'+ questionCal.get('codigo_pregunta_encuesta') +'_opcion_'+ option.codigo_opcion_encuesta +'_campo_'+ campoSlug).val( result );
+							_this.$('#pregunta_'+ questionCal.get('codigo_pregunta_encuesta') +'_opcion_'+ option.codigo_opcion_encuesta +'_campo_'+ campoSlug).val( result )
+									.trigger('setvalue');
 						}
 
 					});

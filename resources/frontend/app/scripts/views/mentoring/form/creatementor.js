@@ -197,8 +197,6 @@ app || (app = {});
         */
         responseServer: function ( model, resp, opts ) {
 
-            console.log( 'nickname_usuario', this.model.get('nickname_usuario') );
-
             // response success or error
             var text = resp.success ? '' : resp.errors,
                 type = resp.success ? 'success' : 'alert';
@@ -230,8 +228,6 @@ app || (app = {});
                         if(re.success != undefined) {
                             if( re.success ){
                                 // Redirect to Content Questions Mentoring
-                                // url = Route.route('mentoria.mentores.show', {'mentores': _this.model.get('nickname_usuario')});
-                                // Backbone.history.navigate(url, { trigger:true })
                                 url = document.url + Route.route('mentoria.mentores.show', {'mentores': _this.model.get('nickname_usuario')});
                                     return window.Misc.redirect(url);
                             }else{

@@ -3,10 +3,11 @@
 
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-mentor-assistance') ) !!}
 			<div class="row col-equal-height valign-bottom">
-				<div class="mobile-9 tablet-10 columns">
-					<textarea name="forma_ayuda_mentoria" id="forma_ayuda_mentoria" rows="3" placeholder="Ingresa un resumen" class="edit-field-text" required data-abide-validator="maxWords" data-maxlen="200"><%- forma_ayuda_mentoria %></textarea>
+				<div class="mobile-9 tablet-10 columns input-field">
+					<textarea name="forma_ayuda_mentoria" id="forma_ayuda_mentoria" rows="3" placeholder="En qué puedo ayudar" class="materialize-textarea edit-field-text wysiwyg-single-without-link" required data-abide-validator="maxWords" data-maxlen="200"><%= forma_ayuda_mentoria %></textarea>
 				</div>
 				<div class="mobile-3 tablet-2 columns">
+					<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
 					{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 				</div>
 			</div>
@@ -16,14 +17,7 @@
 
 	{{-- Info mentoring asisstance template --}}
 	<script type="text/template" id="info-assistance-mentor-tpl">
-		<div class="content-assistance-mentoring field-for-edit edit-field clearfix" data-edit-template="assistance">
-			<p class="text-assistance-mentoring block-text-medium clean-bottom mentoring-top-info-item"><%- forma_ayuda_mentoria %><%= !forma_ayuda_mentoria.length ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %>
-			</p>
-			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-		</div>
-		<div class="field-editing">
-			{{-- Render template edit form--}}
-		</div>
+		<div class="text-dmd gray-dark-text text-assistance-mentoring mentoring-top-info-item"><%= forma_ayuda_mentoria %><%= !forma_ayuda_mentoria.length ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %></div>
 	</script>
 
 	{{-- Info user experience template --}}
@@ -31,10 +25,11 @@
 
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-mentor-experience') ) !!}
 			<div class="row col-equal-height valign-bottom">
-				<div class="mobile-9 tablet-10 columns">
-					<textarea name="experiencia_usuario" id="experiencia_usuario" rows="3" placeholder="Ingresa un resumen" class="edit-field-text" required data-abide-validator="maxWords" data-maxlen="200"><%- experiencia_usuario %></textarea>
+				<div class="mobile-9 tablet-10 columns input-field">
+					<textarea name="experiencia_usuario" id="experiencia_usuario" rows="3" placeholder="Ingresa tu experiencia" class="materialize-textarea edit-field-text wysiwyg-single-without-link" required data-abide-validator="maxWords" data-maxlen="200"><%= experiencia_usuario %></textarea>
 				</div>
 				<div class="mobile-3 tablet-2 columns">
+					<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
 					{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 				</div>
 			</div>
@@ -43,17 +38,11 @@
 	</script>
 
 	<script type="text/template" id="info-experience-mentor-tpl">
-		<div class="content-experience-mentor field-for-edit edit-field clearfix" data-edit-template="experience">
-			<p class="text-experience-mentor block-text-medium clean-bottom mentor-top-info-item"><%- experiencia_usuario %><%= !experiencia_usuario.length ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %>
-			</p>
-			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-		</div>
-		<div class="field-editing">
-			{{-- Render template edit form--}}
-		</div>
+		<div class="text-dmd gray-dark-text text-experience-mentor mentor-top-info-item"><%= experiencia_usuario %><%= !experiencia_usuario.length ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %></div>
 	</script>
 
 	<script type="text/template" id="edit-mentor-expertise-form-tpl">
+
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-mentor-expertise') ) !!}
 			<div class="row">
 				<div class="small-12 columns input-field">
@@ -76,19 +65,19 @@
 				</div>
 			</div>
 		{!! Form::close() !!}
+
 	</script>
 
 	{{-- Info mentor expertise template --}}
 	<script type="text/template" id="info-expertise-mentor-tpl">
 		<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="expertise">
 			<span class="edit-field project-top-info-item text-lg">
-				<span id="project-category-edit" class="gray-light-text field-text"><em><%- nombre_especialidad %></em><%= _.isUndefined(nombre_especialidad) ||  _.isNull(nombre_especialidad) ? '<span class="edit-no-result project-top-info-item text-dmd">Especialidad...</span>' : '' %>
-				</span>
+				<p class="text-md thin-text clean-bottom dark-text field-text"><%- nombre_especialidad %></p>
+				<%= _.isUndefined(nombre_especialidad) || _.isNull(nombre_especialidad) || nombre_especialidad == '' ? '<span class="edit-no-result text-dmd">Especialidad...</span>' : '' %>
 			</span>
-			<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
+			<button class="edit-field-button vtop invert-edit-button"><i class="mdi mdi-pencil"></i></button>
 		</div>
 	</script>
-
 
 	<script type="text/template" id="question-documents-form-tpl">
 
@@ -99,8 +88,8 @@
 				</div>
 			</div>
 				<div class="row save-section">
-					<div class="small-6 medium-6 medium-offset-3 columns">
-						{!! Form::submit('Cargar archivos', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+					<div class="mobile-11 mobile-centered medium-6 medium-offset-3 columns">
+						{!! Form::submit('Cargar archivos', array('class' => 'button xsmall expand sky-blue btn-shadow radius')) !!}
 					</div>
 				</div>
 		{!! Form::close() !!}
@@ -112,9 +101,14 @@
 
 		<div class="qq-uploader-selector qq-uploader qq-uploader-attachments" qq-drop-area-text="Documentos">
 			<div class="row">
-				<div class="small-12 tablet-3 tablet-centered columns">
-					<div id="button-upload" class="qq-upload-button-selector qq-upload-btn-file button tiny expand sky-blue btn-shadow radius">
-						<div>Archivo</div>
+				<div class="small-12 columns">
+					<div class="file-field input-field">
+						<div id="button-upload" class="qq-upload-button-selector qq-upload-btn-file left btn inst-bgcolor-secondary btn-resetc">
+							<span>Archivo</span>
+						</div>
+						<div class="file-path-wrapper">
+							<input class="file-path validate" type="text" placeholder="Puedes adjuntar uno o más archivos">
+						</div>
 					</div>
 				</div>
 			</div>
@@ -129,28 +123,24 @@
 				<span class="qq-drop-processing-spinner-selector qq-drop-processing-spinner"></span>
 			</span>
 			<div class="content-list-attachments scroll-general-v">
-				<ul class="qq-upload-list-selector qq-upload-list-attachments" aria-live="polite" aria-relevant="additions removals">
+				<ul class="qq-upload-list-selector qq-upload-list-attachments list-info-editing list-highlighted gray-dark-text text-dmd" aria-live="polite" aria-relevant="additions removals">
 					<li>
 						<div class="qq-progress-bar-container-selector">
 							<div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
 						</div>
-						<div class="row">
-							<div class="tablet-8 columns">
-								<span class="qq-upload-spinner-selector qq-upload-spinner-circle"></span>
-								<img class="qq-thumbnail-selector" qq-max-size="50" qq-server-scale>
-								<a class="preview-link" target="_blank">
-									<span class="qq-upload-file-selector qq-upload-file"></span>
-								</a>
-								<span class="qq-upload-size-selector qq-upload-size"></span>
+						<span class="qq-upload-spinner-selector qq-upload-spinner-circle"></span>
+						<img class="qq-thumbnail-selector" qq-max-size="50" qq-server-scale>
+						<a class="preview-link" target="_blank">
+							<span class="qq-upload-file-selector qq-upload-file"></span>
+						</a>
+						<span class="qq-upload-size-selector qq-upload-size text-md"></span>
 
-								<span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
-								<input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
-								<button class="qq-btn qq-upload-cancel-selector qq-upload-cancel">Cancelar</button>
-								<button class="qq-btn qq-upload-retry-selector qq-upload-retry">procesar de nuevo</button>
-								<button id="clean-upload" class="qq-btn qq-upload-delete-selector qq-upload-delete">Borrar</button>
-								<span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
-							</div>
-						</div>
+						<span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
+						<input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
+						<button class="qq-upload-cancel-selector button xtiny alert radius btn-clean-margin right">Cancelar</button>
+						<button class="qq-btn qq-upload-retry-selector qq-upload-retry">procesar de nuevo</button>
+						<a id="clean-upload" class="qq-upload-delete-selector close">&times;</a>
+						<span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
 					</li>
 				</ul>
 			</div>
@@ -168,3 +158,48 @@
 			</li>
 		</ul>
 	</script>
+
+	{{-- form recommendation mentor --}}
+    <script type="text/template" id="recommendation-mentor-tpl">
+        {!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-recommendation-mentor')) !!}
+
+            <div class="row">
+                <div class="tablet-12 columns input-field">
+                    <input type="text" id="nombre" name="nombre" required maxlength="200" length="200" class="view-input validate">
+                    <label for="nombre">Nombre</label>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="tablet-12 columns input-field">
+                    {!! Form::text('correo_electronico', null, [
+                        'id' => 'fld-email-register',
+                        'required' => 'required',
+                        'class' => 'validate',
+                        'pattern' => 'email'
+                    ]) !!}
+                    <label for="correo_electronico" data-error="E-mail incorrecto.">E-mail</label>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="tablet-12 columns input-field">
+                    <textarea required name="mensaje_recomendacion" id="mensaje_recomendacion" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+                    <label for="mensaje_recomendacion">mensaje</label>
+                </div>
+            </div>
+
+            <div class="row">
+            	<div class="small-12 columns save-section">
+		            <div class="row">
+		            	<div class="mobile-12 tablet-6 medium-5 large-4 medium-offset-2 large-offset-4 columns">
+			                <a href="#" class="close-reveal-modal button secondary white btn-shadow radius xsmall expand">Cancelar</a>
+			            </div>
+		                <div class="mobile-12 tablet-6 medium-5 large-4 columns">
+		                    {!! Form::submit('Recomendar', array('class' => 'button xsmall sky-blue btn-shadow radius expand')) !!}
+		                </div>
+		            </div>
+            	</div>
+            </div>
+        {!! Form::close() !!}
+    </script>

@@ -1,5 +1,5 @@
 /**
-* Class DiscussionGeneralCommentItemView of Backbone View
+* Class DiscussionCommentItemView of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
 */
@@ -9,7 +9,7 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.DiscussionGeneralCommentItemView = Backbone.View.extend({
+    app.DiscussionCommentItemView = Backbone.View.extend({
 
         tagName: 'article',
         className: 'user-comment',
@@ -46,7 +46,6 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
-
             //Initialize Reference to elements
             this.$likeLink = this.$('.TPlikelink');
             this.$countLikes = this.$('.data-count-likes');
@@ -91,7 +90,7 @@ app || (app = {});
         */
         responseServer: function (model, resp, opts) {
 
-            var $formComment = this.$el.parents('.discussion-comments-box').find('.form-comment-discussion-general');
+            var $formComment = this.$el.parents('.discussion-comments-box').find('.form-comment-discussion');
 
             // response success or error
             var text = !resp.success ? resp.errors: '',
@@ -127,13 +126,11 @@ app || (app = {});
                             window.Misc.showAlertBox( conf );
 
                         if( re.success ){
-                            // $formReset[0].reset();
-
-                            // $formReset.find(':submit').removeClass('disabled');
-                    
+                            $formReset[0].reset();
+                            $formReset.find(':submit').removeClass('disabled');
                         }
                     }
-                })(this.configAlert, resp, $formComment)
+                })(this.configAlert, resp, $formComment) 
             });
         },
 

@@ -1,138 +1,80 @@
 @extends('core.discussion.discussion')
 
 @section('discussion.content')
-
-	{{-- Section Discussion --}}
+	
+	{{-- Section view  only Discussion --}}
 	<script type="text/template" id="discussion-tpl">
 		<div class="row">
-			<div class="small-6 columns">
-				<div class="panel-content" id="wrapper-posts-discussion">
-					<article class="discussion-post-box">
-						<div class="post-user-data-box">
-							<div class="row">
-								<div class="small-12 columns">
-									{{-- <ul class="post-user-card">
-										<li>
-											<a href="<%= window.Misc.urlFull( url_profile ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-												<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
-											</a>
-										</li>
-										<li>
-											<ul class="post-user-data">
-												<li>
-													<span>
-														<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
-													</span>
-													<span class="text-xsm light-text">&bull;</span>
-													<span class="light-text"><%- window.moment([fecha_discusion].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
-												</li>
-												<li>
-													<div class="post-content-box">
-														<div class="row collapse">
-															<div class="small-12 columns">
-																<div class="text-description-post container-more"><div class="wrapper-more"><%= texto_discucion %></div>
-															</div>
-														</div>
-													</div>
-												</li>
-												<li>
-													<div class="post-footer-box">
-														<div>
-															<div class="row">
-																<div class="small-9 columns">
-																	<ul class="post-social-shared comment-shared-list">
-																		<li>
-																			<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-																		</li>
-																	</ul>
-																</div>
-																<div class="small-3 columns">
-																	<ul class="right footer-box-icons post-icons-list">
-																		<li>
-																			<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
-																				<i class="icon icon-like"></i>
-																				<span class="data-count-likes"><%- contador_like %></span>
-																			</a>
-																		</li>
-																		<li>
-																			<a href="#" class="show-comment-field" title="Haz un comentario">
-																				<i class="icon icon-comment"></i>
-																				<span class="data-count-comments"><%= contador_comentarios_discucion %></span>
-																			</a>
-																		</li>
-																	</ul>
-																</div>
-															</div>
-														</div>
-													</div>
-												</li>
-											</ul>
-										</li>
-									</ul> --}}
-									<div class="" id="wrapper-posts-discussion">
-										@include('public.noresults', ['message' => 'No hay discusiones'])
-										<section id="discussion-posts-wrap" class="">
-											{{-- Render Tasks template --}}
-										</section>
-									</div>
-								</div>
+			<div class="small-6 columns panel-content">
+				<div class="small-12 columns">
+				<div class="item-mask-list">
+					<div class="content-item-mask text-left">
+						Esta discusión se generó en: <a href="<%- window.Misc.urlFull( origin.url_origen ) %>"  target="_blank" title=""><span class="inst-color-secondary"><%- origin.nombre_origen %></span></a>
+						</br></br>
+						<% if(!_.isUndefined(origin.titulo_origen) && !_.isNull(origin.titulo_origen)) { %>
+							<h6 class="bold-header"> <%- origin.titulo_origen %></h6>
+						<% } %>
+						<p class="title-item-list is-hovered">
+							<%= origin.texto_origen %>
+						</p>
+					</div>
+				</div>
+				<hr>
+					<div id="wrapper-posts-discussion">
+						@include('public.noresults', ['message' => 'No hay discusiones'])
+						<article class="discussion-post-box">
+							<div id="discussion-posts-wrap">
+								{{-- Render info Comment Discussion--}}
 							</div>
-						</div>
-					</article>
+						</article>	
+					</div>
 				</div>
 			</div>
 			<div class="small-6 columns">
 				<p>Tienes esta discusión con</p>
 				<div class="panel-content">
+					<div class="content" id="participant-discussion">
+						@include('public.noresults')
+						<ul id="participants-discussion-wrap" class="list-separator list-ordering no-bullet">
+							{{-- Render Tasks template --}}
+						</ul>
+					</div>
 				</div>
-			</div>
+			</div>	
 		</div>
 	</script>
 
-	{{-- comment discussion template --}}
-	<script type="text/template" id="comment-discussion-general-tpl">
-		<div class="row">
-			<div class="small-12 columns">
-				<ul class="post-user-card">
-					<li>
-						<a href="<%= window.Misc.urlFull( url_profile ) %>" title="" class="picture-comment-post">
-							<img src="<%- imagen_usuario ? imagen_usuario : window.Misc.dv().avatar %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size35">
-						</a>
-					</li>
-					<li>
-						<ul class="post-user-data">
-							<li>
-								<span>
-									<a href="<%= window.Misc.urlFull( url_profile ) %>" class="nickname-comment-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
-								<span>
-								<span class="text-xsm light-text">&bull;</span>
-								<span class="light-text"><%- window.moment([fecha_comentario, hora_comentario].join(' '), "YYYY-MM-DD HH:mm:ss").format("MMMM DD YYYY, h:mm:ss a") %></span>
-							</li>
-							<li>
-								<div class="comment-content-post">
-									<div class="text-description-comment container-more">
-										<%= texto_comentario %>
-									</div>
-								</div>
-							</li>
-							<li>
-								<ul class="comment-icons-list">
-									<li>
-										<a href="#" class="TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
-											<i class="icon icon-like"></i>
-											<span class="data-count-likes"><%- contador_like %></span>
-										</a>
-									</li>
-									<li><span class="text-xsm light-text">&bull;</span></li>
-									<li>
-										<span><a href="#" class="show-user-likes">A quién le gusta esto.</a></span>
-									</li>
-								</ul>
-							</li>
-						</ul>
-					</li>
-				</ul>
+	{{-- Participants Discussion template --}}
+	<script type="text/template" id="participants-discussion-tpl">
+		@if (Auth::check())
+			<div class="row collapse info-user-likes">
+				<div class="small-8 columns">
+					<ul class="inline-list-grid no-bullet">
+						<li class="has-image">
+							<a href="<%= window.Misc.urlFull( url_profile ) %>" class="" title="<%- nombre_usuario %>">
+								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
+							</a>
+						</li>
+						<li>
+							<ul class="no-bullet">
+								<li>
+									<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="name-user dark-text">
+										<h6 class="carduser-name"><%- nombre_usuario %></h6>
+									</a>
+								</li>
+								<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+									<li><span class="light-text text-sm"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
+								<% } %>
+							</ul>
+						</li>
+					</ul>
+				</div>	
+				<div class="small-4 columns">
+					<ul id="buttons-connect-friendship" class="stages-friendship-user right">
+						{{-- Render buttoms follows --}}
+					</ul>
+				</div>
 			</div>
-		</div>
+		@endif
 	</script>
 @stop

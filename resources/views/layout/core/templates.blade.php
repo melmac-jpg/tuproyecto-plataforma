@@ -522,51 +522,61 @@
 	{{-- form request mentoring --}}
 	<script type="text/template" id="request-mentoring-tpl">
 		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-request-mentoring')) !!}
+			<div class="text-center">
+				<label class="label single text-dmd text-center gray-dark-text">{{ Lang::get('mentoring.request.view') }}</label>
+				<h4 class="thin-header sky-blue-text"><%- nombre_usuario %></h4>
+			</div>
+			<br>
 			<div class="row">
-				<p class="text-center">
-					{{ Lang::get('mentoring.request.view') }}
-				</p>
-				<h4 class="text-center clean-header sky-blue-text"><%= nombre_usuario %></h4>
-				<br>
-				<div class="small-12 columns input-field">
-					<select id="codigo_entidad" name="codigo_entidad" class="choice-select browser-default" required data-placeholder="Elige un proyecto" placeholder="Elige un proyecto">
-						<option value="" >Elige un proyecto</option>
+				<div class="tablet-6 columns input-field">
+					<select id="codigo_entidad" name="codigo_entidad" class="" required data-placeholder="Elige un proyecto" placeholder="Elige un proyecto">
+						<option value="" selected disabled>Elige un proyecto</option>
 						@foreach( App\Entidad::getEntitysList() as $value)
 							<option value="{{ TuProyecto::encryptSrcParams([$value->key]) }}">{{ $value->value }}</option>
 						@endforeach
 					</select>
-					<label for="codigo_entidad" class="clean-header sky-blue-text">Emprendimiento</label>
+					<label for="codigo_entidad" class="sky-blue-text">Emprendimiento:</label>
 				</div>
-			</div>
-			<div class="row">
-				<div class="small-12 columns input-field">
-					<select id="codigo_tipo_asesoria" name="codigo_tipo_asesoria" class="choice-select browser-default" required data-placeholder="Elige un tema" placeholder="Elige un tema">
-						<option value="" >Elige un tema</option>
+				<div class="tablet-6 columns input-field">
+					<select id="codigo_tipo_asesoria" name="codigo_tipo_asesoria" class="" required data-placeholder="Elige un tema" placeholder="Elige un tema">
+						<option value="" selected disabled>Elige un tema</option>
 						@foreach( App\TemaMentoria::getThemesList() as $value)
 							<option value="{{$value->codigo_tipo_asesoria}}">{{ $value->nombre_tipo_asesoria }}</option>
 						@endforeach
 					</select>
-					<label for="codigo_tipo_asesoria" class="clean-header sky-blue-text">Tema</label>
+					<label for="codigo_tipo_asesoria" class="sky-blue-text">Tema:</label>
 				</div>
 			</div>
 			<!--<p class="clean-header sky-blue-text">{{ Lang::get('mentoring.request.view.body') }} <%= nombre_usuario %></p>-->
 			<div class="row">
-				<div class="tablet-12 columns input-field">
-					<textarea required name="descripcion_asesoria" id="descripcion_asesoria" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
-					<label for="descripcion_asesoria">mensaje</label>
+				<div class="small-12 columns">
+					<h5 class="thin-header clean-header inst-color-secondary">Inicia la conversación:</h5>
+					<div class="row">
+						<div class="small-12 columns input-field">
+							<textarea required name="descripcion_asesoria" id="descripcion_asesoria" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+							<label for="descripcion_asesoria">Mensaje</label>
+						</div>
+					</div>
 				</div>
 			</div>
 			<div class="row">
-				<div class="tablet-12 columns">
+				<div class="tablet-12 columns input-field">
 					<input type="text" id="tags_asesoria" name="tags_asesoria" class="" value="" placeholder="Agrega una etiqueta.">
+					<label for="tags_asesoria" class="sky-blue-text">Tags:</label>
 				</div>
 			</div>
 
 			<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
-			<br>
 			<div class="row">
-				<div class="small-12 medium-8 medium-centered columns">
-					{!! Form::submit('Solicitar', array('class' => 'button tiny sky-blue btn-shadow radius expand')) !!}
+				<div class="small-12 columns save-section">
+					<div class="row">
+						<div class="mobile-12 tablet-6 medium-5 large-4 medium-offset-2 large-offset-4 columns">
+			                <a href="#" class="close-reveal-modal button secondary white btn-shadow radius xsmall expand">Cancelar</a>
+			            </div>
+						<div class="mobile-12 tablet-6 medium-5 large-4 columns">
+							{!! Form::submit('Solicitar', array('class' => 'button xsmall sky-blue btn-shadow radius expand')) !!}
+						</div>
+					</div>
 				</div>
 			</div>
 		{!! Form::close() !!}

@@ -358,9 +358,17 @@
 // styles text lightness
 .light-text {
 	color: scale_color($body-font-color, $lightness: 30%) !important;
+
+	* {
+		color: scale_color($body-font-color, $lightness: 30%);
+	}
 }
 .dark-text {
 	color: scale_color($body-font-color, $lightness: -35%) !important;
+
+	* {
+		color: scale_color($body-font-color, $lightness: -35%);
+	}
 }
 
 // syteles font sizes
@@ -418,6 +426,11 @@
 // -----------------
 #{headers(all)} {
 	&.thin-header {
+		font: {
+			weight: 200;
+		}
+	}
+	&.lighter-header {
 		font: {
 			weight: 300;
 		}
@@ -557,6 +570,11 @@ span {
 			font-size: rem-calc($text-large + 1);
 		}
 	}
+
+	&.linear-span {
+    display: inline-block;
+		line-height: 1.1;
+	}
 }
 
 // labels
@@ -564,7 +582,7 @@ span {
 .label {
 	&.single {
 		@include label($bg: transparent);
-		color: $gray-light;
+		color: $gray-base;
 		padding: {
 			left: 0px;
 		}
