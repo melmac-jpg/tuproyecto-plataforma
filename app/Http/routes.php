@@ -315,6 +315,7 @@ Route::resource('aprende', 'AprendeController', ['only' => ['index']]);
 //Prefix Discusion
 Route::group(['prefix' => 'discusion'], function()
 {
+	Route::resource('participantes', 'ParticipanteDiscusionController', ['only' => ['index']]);
 	Route::resource('comentario', 'ComentarioDiscusionController', ['only' => ['index','store','destroy']]);
 });
 Route::resource('discusion', 'DiscusionController', ['only' => ['index', 'show', 'store', 'destroy']]);

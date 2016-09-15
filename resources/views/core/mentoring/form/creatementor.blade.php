@@ -56,7 +56,7 @@
 										@endforeach
 									</select>
 									<div class="content-data-list content-specialities-list">
-										<ul class="list-info-editing list-specialities-mentor disc text-md">
+										<ul class="list-info-editing list-specialities-mentor list-highlighted text-md">
 											{{-- Render views item of specialities --}}
 										</ul>
 									</div>
@@ -72,7 +72,7 @@
 										@endforeach
 									</select>
 									<div class="content-data-list content-economic-sector-list">
-										<ul class="list-info-editing list-economic-sector-mentor disc text-md">
+										<ul class="list-info-editing list-economic-sector-mentor list-highlighted text-md">
 											{{-- Render views item of economic-sector --}}
 										</ul>
 									</div>
@@ -93,10 +93,12 @@
 									<label>Especialidad:</label>
 								</div>
 							</div>
-							<div class="small-6 columns input-field">
-								<h4 class="thin-header sky-blue-text">Nivel de desarrollo</h4>
-								<p class="clean-bottom gray-dark-text">¿En qué nivel de desarrollo te gustaría apoyar más?</p>
-								<ul class="no-bullet">
+							<div class="small-6 columns">
+								<div class="input-field">
+									<h4 class="thin-header sky-blue-text">Nivel de desarrollo</h4>
+									<p class="clean-bottom gray-dark-text">¿En qué nivel de desarrollo te gustaría apoyar más?</p>
+								</div>
+								<ul class="no-bullet list-separator">
 									@foreach( App\EtapaProyecto::getStages() as $value)
 										<li>
 											<input type="checkbox" name="codigo_etapa_proyecto[]" id="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" value="{{ $value->codigo_etapa_proyecto }}" class="filled-in">
@@ -108,7 +110,7 @@
 						</div>
 
 						<div class="row">
-							<div class="small-12 columns">
+							<div class="small-12 columns save-section">
 								<div id="terms-content" class="terms-content text-center">
 									{!! Form::checkbox('aceptacion_terminos', 'yes', false, ['required' => 'required', 'id' => 'aceptacion_terminos']) !!}
 									<label for="aceptacion_terminos" class="label-terms dark-text" data-error="Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.">

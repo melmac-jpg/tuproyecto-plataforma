@@ -95,14 +95,14 @@ table {
 
 			td {
 				vertical-align: top;
-				color: scale-color($body-font-color, $lightness: -20%);
+				color: $body-font-color;
 				font: {
 					weight: $font-weight-normal;
 				}
-				padding: {
-					top: rem-calc(14);
-					bottom: rem-calc(14);
-				}
+				// padding: {
+				// 	top: rem-calc(9);
+				// 	bottom: rem-calc(10);
+				// }
 			}
 		}
 	}

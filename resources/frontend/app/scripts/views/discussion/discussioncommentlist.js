@@ -1,5 +1,5 @@
 /**
-* Class DiscussionGeneralCommentListView of Backbone View
+* Class DiscussionCommentListView of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
 */
@@ -9,7 +9,7 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.DiscussionGeneralCommentListView = Backbone.View.extend({
+    app.DiscussionCommentListView = Backbone.View.extend({
 
         className: 'comments-discussion-list',
         templateBtnMore: _.template( ($('#btn-view-more-tpl').html() || '') ),
@@ -48,7 +48,6 @@ app || (app = {});
             this.$wrapViewMore.on( 'click', '.btn-view-more', this.showMore);
 
             this.on('getdata', this.getFirstData);
-
             this.collection.setSorting('id_comentario', '1');
         },
 
@@ -65,7 +64,7 @@ app || (app = {});
         */
         addOne: function (commentDiscussionModel) {
 
-            var view = new app.DiscussionGeneralCommentItemView({
+            var view = new app.DiscussionCommentItemView({
                 model: commentDiscussionModel
             });
 

@@ -59,8 +59,8 @@
     @extend .content-header-panel;
     // @extend .no-shadow;
     padding: {
-    	top: rem-calc(35);
-    	bottom: rem-calc(35);
+    	top: rem-calc(30);
+    	bottom: rem-calc(30);
     }
 
     .icon-title-modal {
@@ -111,25 +111,51 @@
 		.content-modal {
 			height: rem-calc(400);
 			overflow-y: auto;
+			overflow-x: visible;
 		}
 	}
 
 	&#modal-base-tp, &#modal-base-material {
-
-		&:not(.not-fixed) {
-			position: fixed;
-			top: 15% !important;
-		}
 		height: auto;
 		overflow: visible;
+		@include flexbox((
+			display: box !important,
+			box-orient: horizontal
+		), $version: 1);
+		@include flexbox((
+			display: flexbox !important,
+			flex-direction: column
+		), $version: 2);
+		@include flexbox((
+			display: flex !important,
+			flex-direction: column
+		));
+		@include flex-flow(column nowrap);
 
 		.content-modal {
-			height: rem-calc(400);
+			height: rem-calc(450);
+			overflow-y: auto;
 			overflow-x: hidden;
 
 			&.reset-content {
 				height: auto;
 				overflow: visible;
+			}
+		}
+
+		&:not(.not-fixed) {
+			position: fixed;
+			top: #{$topbar-height + rem-calc(20)} !important;
+			height: auto;
+			max-height: 80%;
+    	min-height: rem-calc(200);
+
+			.content-modal {
+				overflow-y: auto;
+				overflow-x: hidden;
+		    min-height: auto;
+		    height: auto;
+		    max-height: 100%;
 			}
 		}
 	}
@@ -286,10 +312,10 @@
 	@media #{$mobile-only}, #{$small-only} {
 		top: 0px !important;
 
-		&#modal-base-create-entity,
-			&#modal-form-project,
-				&.modal-form-resource,
-					&#modal-base-create-entity {
+		&#modal-form-project,
+			&.modal-form-resource,
+				&#modal-base-create-entity {
+
 			top: 0px !important;
 		}
 	}

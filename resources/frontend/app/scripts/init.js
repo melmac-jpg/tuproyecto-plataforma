@@ -57,7 +57,9 @@ var app = app || {};
 			this.openSocialWindow();
 			this.configInputMask();
 
-			$(window).stellar();
+			window.wysiwygConfig = new window.WysiwygConfig();
+
+			// $(window).stellar();
 
 			// redefine moment locale
 			var monthsShortDot = 'Ene._Feb._Mar._Abr._May._Jun._Jul._Ago._Sep._Oct._Nov._Dic.'.split('_'),
@@ -150,6 +152,20 @@ var app = app || {};
 			Materialize.updateTextFields();
 			$('select').material_select();
 			$('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
+
+			$(document).off('focus blur', '.tagsinput input');
+			$(document).on('focus', '.tagsinput input', function (e) {
+
+				var $inputEl = $(e.target);
+
+				$inputEl.parents('.tagsinput').addClass('is-focused').prev('input').triggerHandler('focus');
+			});
+			$(document).on('blur', '.tagsinput input', function (e) {
+
+				var $inputEl = $(e.target);
+
+				$inputEl.parents('.tagsinput').removeClass('is-focused');
+			});
 		},
 
 		/**
@@ -1797,15 +1813,13 @@ var app = app || {};
 					gutterTop = $dropdown.hasClass('drop-top') ? parseFloat($dropdown.css('margin-top')) - $dropdown.outerHeight() : parseFloat($dropdown.css('margin-top')),
 					gutterLeft = $dropdown.hasClass('drop-left') ? parseFloat($dropdown.css('margin-left')) - $dropdown.outerWidth() : parseFloat($dropdown.css('margin-left')),
 					offsetTop = $dropdown.offset().top,
-					offsetLeft = $dropdown.offset().left,
-					posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',
-					posAtVertical = $dropdown.hasClass('drop-right') || $dropdown.hasClass('drop-top') ? 'top' : 'bottom';
+					offsetLeft = $dropdown.offset().left;
 
 				// redefine dropdown arrow
 				if( !$dropdown.hasClass('drop-right') && !$dropdown.hasClass('drop-left') ){
 
 					// change arrow direction
-					if( offsetTop < $(targetEl).offset().top ) {
+					if( Math.round(offsetTop) < Math.round($(targetEl).offset().top) ) {
 						$dropdown.removeClass('drop-left drop-right drop-bottom')
 								 .addClass('drop-top');
 					}else {
@@ -1814,7 +1828,7 @@ var app = app || {};
 					}
 				}else {
 					// change arrow direction
-					if( offsetLeft < $(targetEl).offset().left ) {
+					if( Math.round(offsetLeft) < Math.round($(targetEl).offset().left) ) {
 						$dropdown.removeClass('drop-top drop-right drop-bottom')
 								 .addClass('drop-left');
 					}else {
@@ -1824,16 +1838,20 @@ var app = app || {};
 				}
 
 				// invert arrow
-				if( offsetLeft < $(targetEl).offset().left ) {
+				if( Math.round(offsetLeft) < Math.round($(targetEl).offset().left) ) {
 					$dropdown.addClass('arrow-inverted-left');
 				}else {
 					$dropdown.removeClass('arrow-inverted-left');
 				}
-				if( offsetTop < $(targetEl).offset().top ) {
+				if( Math.round(offsetTop) < Math.round($(targetEl).offset().top) ) {
 					$dropdown.addClass('arrow-inverted-top');
 				}else {
 					$dropdown.removeClass('arrow-inverted-top');
 				}
+
+				// calculate pos at target
+				var posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',
+					posAtVertical = $dropdown.hasClass('drop-bottom') ? 'bottom' : 'top';
 
 				// set new position of the dropdown
 				$dropdown.position({

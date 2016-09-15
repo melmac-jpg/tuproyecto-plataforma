@@ -103,7 +103,7 @@ app || (app = {});
 				window.initComponent.configSlick();
 
 			// set countdown
-			this.setCountdown();
+			if( !this.model.get('permanente_convocatoria') ) this.setCountdown();
 
 			return this;
 		},

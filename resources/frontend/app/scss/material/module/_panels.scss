@@ -8,7 +8,7 @@
 .panel-info {
 	@include panel( $padding: rem-calc(30) );
 	border: 0px;
-	@include box-shadow(2px 2px 6px rgba($black, .3));
+	@include box-shadow(0px 2px 5px rgba($black, 0.3));
 	position: relative;
 
 	&.with-title {
@@ -67,7 +67,7 @@
 .panel-content {
 	@include panel( $padding: rem-calc(30) );
 	border: 0px;
-	@include box-shadow(2px 2px 6px rgba($black, .3));
+	@include box-shadow(0px 2px 5px rgba($black, 0.3));
 	position: relative;
 
 	&.with-title {
@@ -213,10 +213,10 @@
 .content-header-panel {
 	display: block;
 	position: relative;
-	padding: rem-calc(45 30);
+	padding: rem-calc(40 30);
 	background-color: $secondary-bg-color;
 	width: 100%;
-	border-bottom: 10px solid $gray-cloud;
+	border-bottom: 10px solid $gray-lighter;
 	z-index: 1;
 
 	&:not(.no-shadow) {

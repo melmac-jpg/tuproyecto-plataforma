@@ -88,6 +88,9 @@
 		#mentoring-content {
       @extend %mentoring-questions !optional;
       @extend %mentoring-sessions !optional;
+			@extend %mentoring-mentor !optional;
+      @extend %mentoring-feedback !optional;
+      @extend %mentoring-evaluation-mentor !optional;
 		}
 	}
 

@@ -236,7 +236,7 @@
 		<div class="small-12 columns save-section text-right">
 			<ul class="inline-list-items">
 				<li>
-					<a href="#" class="button xmedium white btn-shadow radius">Cancelar</a>
+					<a href="<%- Route.route('convocatoria.convocatoria', {'convocatoria': url_convocatoria}) %>" class="button xmedium white btn-shadow radius">Cancelar</a>
 				</li>
 			</ul>
 		</div>
