@@ -9,127 +9,129 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.UserLikesListView = Backbone.View.extend({
+	app.UserLikesListView = Backbone.View.extend({
 
-        tagName: 'ul',
-        className: 'list-user-likes',
-        attributes: {
-            'data-srcparams': ''
-        },
-        parameters: {
-            'data-srcparams': ''
-        },
-        templateBtnMore: _.template( ($('#btn-view-more-tpl').html() || '') ),
-        events: {
-        },
+		tagName: 'ul',
+		className: 'list-user-likes',
+		attributes: {
+			'data-srcparams': ''
+		},
+		parameters: {
+			'data-srcparams': ''
+		},
+		templateBtnMore: _.template( ($('#btn-view-more-tpl').html() || '') ),
+		events: {
+		},
 
-        /**
-        * Constructor Method
-        */
-        initialize : function(opts){
-            _.bindAll(this, 'showMore');
+		/**
+		* Constructor Method
+		*/
+		initialize : function(opts){
+			_.bindAll(this, 'showMore');
 
-            // Extend attributes
-            if( opts.parameters !== undefined && _.isObject(opts.parameters) ){
-                _.extend( this.parameters, opts.parameters );
-            }else{
-                _.extend( this.parameters, this.attributes );
-            }
+			// Extend attributes
+			if( opts.parameters !== undefined && _.isObject(opts.parameters) ){
+				_.extend( this.parameters, opts.parameters );
+			}else{
+				_.extend( this.parameters, this.attributes );
+			}
 
-            //Init Attributes
-            this.$modalBase = $('#modal-base-material');
-            this.$elmSpinner = this.$el;
-            this.collection = new window.app.UserLikesList();
-            this.$wrapViewMore = $( this.templateBtnMore() );
+			//Init Attributes
+			this.$modalBase = $('#modal-base-material');
+			this.$elmSpinner = this.$el;
+			this.collection = new window.app.UserLikesList();
+			this.$wrapViewMore = $( this.templateBtnMore() );
+			this.$spinnerUserLikes = $('<div>').attr('id','spinner-load-userlikes');
 
-            // Events Listener
-            this.listenTo( this.collection, 'add', this.addOne );
-            this.listenTo( this.collection, 'reset', this.addAll );
-            this.listenTo( this.collection, 'request', this.loadSpinner);
-            this.listenTo( this.collection, 'sync', this.responseServer);
-            this.$wrapViewMore.on( 'click', '.btn-view-more', this.showMore);
-        },
+			// Events Listener
+			this.listenTo( this.collection, 'add', this.addOne );
+			this.listenTo( this.collection, 'reset', this.addAll );
+			this.listenTo( this.collection, 'request', this.loadSpinner);
+			this.listenTo( this.collection, 'sync', this.responseServer);
+			this.$wrapViewMore.on( 'click', '.btn-view-more', this.showMore);
+		},
 
-        /*
-        * Render View Element
-        */
-        render: function(){
+		/*
+		* Render View Element
+		*/
+		render: function(){
 
-            this.$wrapViewMore.hide();
-            this.collection.getFirstPage( {data:{'srcparams': this.parameters['data-srcparams']}, reset:true} );
+			this.$wrapViewMore.hide();
+			this.collection.getFirstPage( {data:{'srcparams': this.parameters['data-srcparams']}, reset:true} );
 
-            this.$modalBase.find('.content-modal').addClass('scroll-user-likes');
-            // this.$modalBase.find('.content-modal').html( this.el );
-            // this.$modalBase.find('.content-modal').append( this.$wrapViewMore );
+			this.$modalBase.find('.content-modal').addClass('scroll-user-likes');
+			// this.$modalBase.find('.content-modal').html( this.el );
+			// this.$modalBase.find('.content-modal').append( this.$wrapViewMore );
 
-            if( typeof window.initComponent.configScrollbar == 'function' )
-                window.initComponent.configScrollbar();
+			if( typeof window.initComponent.configScrollbar == 'function' )
+				window.initComponent.configScrollbar();
 
-            return this;
-        },
+			return this;
+		},
 
-        /**
-        * Render view comment by model
-        * @param Object categoryModel Model instance
-        */
-        addOne: function (userLikesModel) {
-            
-            var view = new app.UserLikesView( {model: userLikesModel} );
-            this.$el.append( view.render().el );
-        },
+		/**
+		* Render view comment by model
+		* @param Object categoryModel Model instance
+		*/
+		addOne: function (userLikesModel) {
 
-        /**
-        * Render all view comment of the collection
-        */
-        addAll: function () {
+			var view = new app.UserLikesView( {model: userLikesModel} );
+			this.$el.append( view.render().el );
+		},
 
-            this.$el.html('');
-            this.collection.forEach( this.addOne, this );
-        },
+		/**
+		* Render all view comment of the collection
+		*/
+		addAll: function () {
 
-        /**
-        * Load spinner on the request
-        */
-        loadSpinner: function ( target, xhr, opts ) {
+			this.$el.html('');
+			this.collection.forEach( this.addOne, this );
+		},
 
-            if( this.collection.state.currentPage >= this.collection.state.lastPage ){
-                this.$elmSpinner = this.$el;
-            }else{
-                this.$elmSpinner = this.$wrapViewMore;
-            }
+		/**
+		* Load spinner on the request
+		*/
+		loadSpinner: function ( target, xhr, opts ) {
 
-            window.Misc.setSpinner( this.$elmSpinner );
-        },
+			if( this.collection.state.currentPage >= this.collection.state.lastPage ){
+				this.$elmSpinner = this.$el;
+			}else{
+				this.$elmSpinner = this.$wrapViewMore;
+				this.$spinnerUserLikes.appendTo( this.$elmSpinner );
+			}
 
-        /**
-        * response of the server
-        */
-        responseServer: function ( target, resp, opts ) {
+			window.Misc.setSpinner( this.$elmSpinner );
+		},
 
-            // complete process
-            window.Misc.removeSpinner({
-                'wrap': this.$elmSpinner,
-                'direct': false
-            });
+		/**
+		* response of the server
+		*/
+		responseServer: function ( target, resp, opts ) {
 
-            if( this.collection.state.currentPage >= this.collection.state.lastPage ){
-                this.$wrapViewMore.hide();
-            }else{
-                this.$wrapViewMore.show();
-            } 
+			// complete process
+			window.Misc.removeSpinner({
+				'wrap': this.$elmSpinner,
+				'direct': false
+			});
 
-        },
+			if( this.collection.state.currentPage >= this.collection.state.lastPage ){
+				this.$wrapViewMore.hide();
+			}else{
+				this.$wrapViewMore.show();
+			}
 
-        /**
-        * Show more users that likesd it
-        */
-        showMore: function (e) {
-            e.preventDefault();
+		},
 
-            if( this.collection.hasNextPage() ){
-                this.collection.getNextPage( {wait:true, data:{'srcparams': this.parameters['data-srcparams']}} );
-            }
-        }
+		/**
+		* Show more users that likesd it
+		*/
+		showMore: function (e) {
+			e.preventDefault();
+
+			if( this.collection.hasNextPage() ){
+				this.collection.getNextPage( {wait:true, data:{'srcparams': this.parameters['data-srcparams']}} );
+			}
+		}
    });
 
 })(jQuery, this, this.document);
