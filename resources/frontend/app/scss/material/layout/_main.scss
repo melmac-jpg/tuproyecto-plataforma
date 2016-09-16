@@ -218,6 +218,19 @@
 
 		}
 	}
+
+	/**
+	* =====================
+	* Styles for discussion
+	* =====================
+	*/
+	#discussion-wrapper {
+		@extend %discussion-main !optional;
+
+		#discussion-content {
+
+		}
+	}
 }
 
 /**

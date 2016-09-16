@@ -144,6 +144,18 @@
 		}
 	}
 
+	&.with-header {
+		.content-header-panel {
+			position: relative;
+			top: rem-calc(-30);
+			left: rem-calc(-30);
+			@include box-sizing(content-box);
+			padding: {
+				right: rem-calc(30);
+			}
+		}
+	}
+
 	&.radius {
 		@include border-radius($global-radius);
 
@@ -182,9 +194,9 @@
 	}
 }
 
-// =============
+// ============
 // list panels
-// =============
+// ============
 .content-panels {
 	margin: {
 		bottom: rem-calc(10);
@@ -209,7 +221,7 @@
 	}
 }
 
-// header panel
+// Header panel
 .content-header-panel {
 	display: block;
 	position: relative;

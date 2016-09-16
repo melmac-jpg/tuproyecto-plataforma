@@ -53,6 +53,13 @@ button, .button {
     color: $white;
   }
 
+  &.btn-view-more {
+  	background-color: transparent;
+  	color: $base;
+  	border: none;
+  	border-top: 1px solid $hr-border-color;
+  }
+
 
 	// buttons disabled
 	&.disabled, &[disabled] {

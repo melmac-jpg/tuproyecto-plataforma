@@ -44,15 +44,15 @@ class Discusion extends Model
 							WHEN codigo_asesoria IS NOT NULL THEN \'advice\'
 							WHEN codigo_convocatoria IS NOT NULL THEN \'call\'
 							WHEN discusion_usuario.codigo_usuario IS NOT NULL THEN \'user\'
-							WHEN codigo_producto IS NOT NULL THEN \'product\'  
-							WHEN codigo_curso IS NOT NULL THEN \'course\'  
+							WHEN codigo_producto IS NOT NULL THEN \'product\'
+							WHEN codigo_curso IS NOT NULL THEN \'course\'
 					ELSE NULL END) as origin'),
 			DB::raw('(CASE  WHEN discusion_contenido.fecha_discusion IS NOT NULL THEN discusion_contenido.fecha_discusion
 							WHEN discusion_asesoria.fecha_discusion IS NOT NULL THEN discusion_asesoria.fecha_discusion
 							WHEN discusion_convocatoria.fecha_discusion IS NOT NULL THEN discusion_convocatoria.fecha_discusion
-							WHEN discusion_usuario.fecha_discusion IS NOT NULL THEN discusion_usuario.fecha_discusion	
-							WHEN discucion_producto.fecha_discusion IS NOT NULL THEN discucion_producto.fecha_discusion  
-							WHEN discucion_curso.fecha_discusion IS NOT NULL THEN discucion_curso.fecha_discusion  
+							WHEN discusion_usuario.fecha_discusion IS NOT NULL THEN discusion_usuario.fecha_discusion
+							WHEN discucion_producto.fecha_discusion IS NOT NULL THEN discucion_producto.fecha_discusion
+							WHEN discucion_curso.fecha_discusion IS NOT NULL THEN discucion_curso.fecha_discusion
 					ELSE NULL END) as fecha_discusion')
 			);
 
@@ -106,6 +106,7 @@ class Discusion extends Model
 	   			$dataOrigin->nombre_origen = 'Mentoria';
 	   			$dataOrigin->texto_origen = $advice->descripcion_asesoria;
 	   			$dataOrigin->url_origen = URL::route('mentoria.preguntas.show', ['preguntas' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)], false);
+	   			$dataOrigin->imagen_origen = '';
 	    	break;
 
 		    case 'article':
@@ -140,7 +141,7 @@ class Discusion extends Model
 	   			$dataOrigin->imagen_origen = $call->imagen_convocatoria;
 	   			$dataOrigin->url_origen = URL::route('convocatoria.convocatoria', ['convocatoria' => $call->url_convocatoria], false);
 	    	break;
-		   
+
 		    case 'user':
 			    $user= Usuario::find($discussion->user_entrepreneur);
 			    $dataOrigin->nombre_origen = 'Emprendimiento';
@@ -149,7 +150,7 @@ class Discusion extends Model
 	   			$dataOrigin->imagen_origen = $user->imagen_usuario;
 	   			$dataOrigin->url_origen =URL::route('proyecto.proyecto.tab', ['proyecto' => $user->nickname_usuario, 'tab' => 'discusiones'], false);
 	    	break;
-		    
+
 		    case 'product':
 			    $product = Producto::find($discussion->codigo_producto);
 			    $dataOrigin->nombre_origen = 'Marketplace';
@@ -157,8 +158,8 @@ class Discusion extends Model
 	   			$dataOrigin->texto_origen = $product->resumen_producto;
 	   			$dataOrigin->imagen_origen = $product->imagen_producto;
 	   			$dataOrigin->url_origen =URL::route('marketplace.show', ['marketplace' => $product->url_producto], false);
-	    	break;  
-		    
+	    	break;
+
 		    case 'course':
 	   			$course = Curso::select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'nombre_categoria_curso')
 
@@ -176,7 +177,7 @@ class Discusion extends Model
 	   			$dataOrigin->texto_origen = $course->descripcion_curso;
 	   			$dataOrigin->imagen_origen = $course->imagen_curso;
 	   			$dataOrigin->url_origen = URL::route('aprende.contenido', ['type' => 'cursos', 'category' => $course->url_categoria_curso, 'course' => $course->url_curso], false);
-	    	break;	
+	    	break;
 		}
 		$object->origin = $dataOrigin;
 		$object->srcparams = TuProyecto::encryptSrcParams([$discussion->codigo_discucion, Recurso::getResource('discusion.gestion')]);
@@ -224,6 +225,7 @@ class Discusion extends Model
         }
 
 		$query-> where('comentario_discucion.codigo_estado', Estado::getState('active'));
+		$query-> where('comentario.codigo_usuario', '!=' , Auth::user()->codigo_usuario);
 		$query-> where('comentario_discucion.codigo_discucion', $discussion);
 
 		// Get total posts
@@ -283,5 +285,5 @@ class Discusion extends Model
     {
         return $this->hasMany('App\ComentarioDiscusion','codigo_discucion','codigo_discucion');
     }
-    
+
 }

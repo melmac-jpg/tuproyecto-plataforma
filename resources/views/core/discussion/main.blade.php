@@ -1,79 +1,100 @@
 @extends('core.discussion.discussion')
 
 @section('discussion.content')
-	
+
 	{{-- Section view  only Discussion --}}
 	<script type="text/template" id="discussion-tpl">
-		<div class="row">
-			<div class="small-6 columns panel-content">
+
+		<div id="main-wrapper-discussion">
+			<div class="row">
 				<div class="small-12 columns">
-				<div class="item-mask-list">
-					<div class="content-item-mask text-left">
-						Esta discusión se generó en: <a href="<%- window.Misc.urlFull( origin.url_origen ) %>"  target="_blank" title=""><span class="inst-color-secondary"><%- origin.nombre_origen %></span></a>
-						</br></br>
-						<% if(!_.isUndefined(origin.titulo_origen) && !_.isNull(origin.titulo_origen)) { %>
-							<h6 class="bold-header"> <%- origin.titulo_origen %></h6>
-						<% } %>
-						<p class="title-item-list is-hovered">
-							<%= origin.texto_origen %>
-						</p>
-					</div>
-				</div>
-				<hr>
-					<div id="wrapper-posts-discussion">
-						@include('public.noresults', ['message' => 'No hay discusiones'])
-						<article class="discussion-post-box">
-							<div id="discussion-posts-wrap">
-								{{-- Render info Comment Discussion--}}
+					<hr class="h-hollow-both">
+
+					<div class="row">
+						<div class="small-12 tablet-6 columns">
+
+							<div class="detail-content-discussion panel-content radius">
+								<label class="label single text-md lighter-text gray-dark-text">
+									Esta discusión se generó en: <a href="<%- window.Misc.urlFull( origin.url_origen ) %>" title="" class="inst-color-secondary"><i class=""></i><%- origin.nombre_origen %></a>
+								</label>
+
+								<div class="info-detail-discussion">
+									<ul class="inline-list-grid align-top">
+										<% if(origin.imagen_origen) { %>
+											<li class="has-image">
+												<a href="#" title="">
+													<img src="<%- origin.imagen_origen %>" alt="<%- origin.titulo_origen %>" class="image-info-discussion">
+												</a>
+											</li>
+										<% } %>
+										<li>
+											<div class="description-post-discussion">
+												<% if( origin.titulo_origen && origin.titulo_origen.length ) { %>
+													<h6 class="bold-header gray-base-text"> <%- origin.titulo_origen %></h6>
+												<% } %>
+												<p class="text-sm lighter-text clean-bottom gray-dark-text"><%- origin.texto_origen %></p>
+											</div>
+										</li>
+									</ul>
+								</div>
+
+								<hr>
+
+								<div id="wrapper-posts-discussion" class="content-discussion">
+									@include('public.noresults', ['message' => 'No hay discusiones'])
+									<article class="discussion-post-box">
+										<div id="discussion-posts-wrap">
+											{{-- Render info Comment Discussion--}}
+										</div>
+									</article>
+								</div>
 							</div>
-						</article>	
+
+						</div>
+
+						<div class="small-12 tablet-6 columns">
+							<label class="label single text-md lighter-text gray-dark-text">Tienes esta discusión con</label>
+
+							<div id="participant-discussion" class="content-data-list">
+								@include('public.noresults', ['message' => 'No se encontro la discusión'] )
+								<ul id="participants-discussion-wrap" class="small-block-grid-1 browse-list-users">
+									{{-- Render Tasks template --}}
+								</ul>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
-			<div class="small-6 columns">
-				<p>Tienes esta discusión con</p>
-				<div class="panel-content">
-					<div class="content" id="participant-discussion">
-						@include('public.noresults')
-						<ul id="participants-discussion-wrap" class="list-separator list-ordering no-bullet">
-							{{-- Render Tasks template --}}
-						</ul>
-					</div>
-				</div>
-			</div>	
 		</div>
+
 	</script>
 
 	{{-- Participants Discussion template --}}
 	<script type="text/template" id="participants-discussion-tpl">
 		@if (Auth::check())
-			<div class="row collapse info-user-likes">
-				<div class="small-8 columns">
-					<ul class="inline-list-grid no-bullet">
-						<li class="has-image">
-							<a href="<%= window.Misc.urlFull( url_profile ) %>" class="" title="<%- nombre_usuario %>">
-								<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
-							</a>
-						</li>
-						<li>
-							<ul class="no-bullet">
-								<li>
-									<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="name-user dark-text">
-										<h6 class="carduser-name"><%- nombre_usuario %></h6>
-									</a>
-								</li>
-								<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-									<li><span class="light-text text-sm"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
-								<% } %>
-							</ul>
-						</li>
-					</ul>
-				</div>	
-				<div class="small-4 columns">
-					<ul id="buttons-connect-friendship" class="stages-friendship-user right">
-						{{-- Render buttoms follows --}}
-					</ul>
-				</div>
+			<div class="item-wrap-list radius">
+				<ul class="inline-list-grid align-center">
+					<li class="has-image">
+						<a href="<%= window.Misc.urlFull( url_profile ) %>" class="item-thumb" title="<%- nombre_usuario %>">
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size50">
+						</a>
+					</li>
+					<li>
+						<ul class="no-bullet">
+							<li>
+								<h6 class="carduser-namename-user bold-header gray-dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="is-hovered"><%- nombre_usuario %></a></h6>
+							</li>
+							<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+								<li><span class="light-text text-sm linear-span"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
+							<% } %>
+						</ul>
+					</li>
+					<li>
+						<ul id="buttons-connect-friendship" class="stages-friendship-user right">
+							{{-- Render buttoms follows --}}
+						</ul>
+					</li>
+				</ul>
 			</div>
 		@endif
 	</script>
