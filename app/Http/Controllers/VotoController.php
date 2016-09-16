@@ -14,15 +14,6 @@ use App\Usuario, App\Estado, App\Like, App\PuntoUsuario, App\Entidad, App\Recurs
 
 class VotoController extends Controller
 {
-
-    /**
-     * Instantiate a new VotoController instance.
-     */
-    public function __construct()
-    {
-        // $this->middleware('auth');
-    }
-
     /**
      * Display a listing of the resource.
      *
@@ -30,7 +21,7 @@ class VotoController extends Controller
      */
     public function index(Request $request)
     {
-        // 
+        //
     }
 
     /**
@@ -58,10 +49,10 @@ class VotoController extends Controller
                 // Decrypt src-params
                 list($codigo_recurso_modulo, $id_recurso) = TuProyecto::decryptSrcParams($request->input('srcparams'));
                 if(!$codigo_recurso_modulo || !is_numeric($codigo_recurso_modulo)) {
-                    throw new Exception(Lang::get('app.exception.srcparams',['field' => 'codigo_recurso_modulo']));
+                    throw new \Exception(Lang::get('app.exception.srcparams',['field' => 'codigo_recurso_modulo']));
                 }
                 if(!$id_recurso || !is_numeric($id_recurso)) {
-                    throw new Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso']));
+                    throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso']));
                 }
 
                 if($id_recurso === Recurso::getResource('proyectos.gestion')){
@@ -152,7 +143,7 @@ class VotoController extends Controller
      */
     public function destroy(Request $request, $id)
     {
-        // 
+        //
     }
 
 
@@ -181,10 +172,10 @@ class VotoController extends Controller
                     // Decrypt src-params
                     list($codigo_recurso_modulo, $id_recurso) = TuProyecto::decryptSrcParams($id);
                     if(!$codigo_recurso_modulo || !is_numeric($codigo_recurso_modulo)) {
-                        throw new Exception(Lang::get('app.exception.srcparams',['field' => 'codigo_recurso_modulo']));
+                        throw new \Exception(Lang::get('app.exception.srcparams',['field' => 'codigo_recurso_modulo']));
                     }
                     if(!$id_recurso || !is_numeric($id_recurso)) {
-                        throw new Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso']));
+                        throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso']));
                     }
 
                     if($id_recurso === Recurso::getResource('proyectos.gestion')){
