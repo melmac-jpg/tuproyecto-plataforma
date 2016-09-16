@@ -794,7 +794,7 @@
 				<% }else{ %>
 					<li class="text-right">
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-							<i class="mdi mdi-account-remove mdi-24 gray-light tip-bottom radius" title="Contacto eliminado" data-tooltip aria-haspopup="true"></i>
+							<i class="mdi mdi-account-remove mdi-24 gray-light tip-bottom radius" title="No es tu contacto" data-tooltip aria-haspopup="true"></i>
 							<a class="action-friendship" data-dropdown="drop-add-friendship-<%- nickname_usuario %>" aria-controls="drop-add-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 						<% }else { %>
 							<a href="#" class="action-friendship btn-friendship button sky-blue xsmall btn-lowerc radius btn-shadow btn-clean-margin network-user">
