@@ -6,8 +6,8 @@
 //
 // Variables
 //
-$box-shadow-button: 2px 2px 6px $iron !default;
-$box-shadow-button-active: 0px 1px 4px $gainsboro !default;
+$box-shadow-button: 0px 2px 6px rgba($black, .3) !default;
+$box-shadow-button-active: 0px 2px 12px rgba($black, .3) !default;
 
 button, .button {
 	text-transform: uppercase;
@@ -130,6 +130,11 @@ button, .button {
     &.small{ @include button-size($padding:$button-sml); }
     &.medium{ @include button-size($button-med); }
     &.large{ @include button-size($padding:$button-lrg); }
+
+    &.xtiny { @include button-size($padding:$button-xtny); font-size: $button-font-xtny; }
+		&.xsmall { @include button-size($padding:$button-xsml); font-size: $button-font-xsml; }
+		&.xmedium { @include button-size($padding:$button-xmed); font-size: $button-font-xmed; }
+		&.expand { @include button-size($padding:null,$full-width:true); }
 
     &:hover{
       text-decoration: none;

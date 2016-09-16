@@ -4,6 +4,9 @@
 // @frontend @krobing
 // -------------------------
 
+.qq-hide {
+	display: none !important;
+}
 // Styles for uploader image
 // ------------------------
 .uploader-image {
@@ -144,6 +147,8 @@
 			width: auto;
 			height: rem-calc(250);
 			max-height: rem-calc(350);
+			overflow-y: auto;
+			overflow-x: hidden;
 		}
 
 		.qq-upload-list-attachments {
@@ -205,6 +210,22 @@
 				padding: {
 					bottom: rem-calc(10);
 				}
+			}
+		}
+
+		.file-field {
+			.btn, .button {
+				position: static !important;
+				height: rem-calc(35);
+				line-height: rem-calc(35);
+
+				&.btn-lowerc, &.btn-resetc {
+					text-transform: none !important;
+				}
+			}
+
+			input.file-path {
+				height: rem-calc(35);
 			}
 		}
 }

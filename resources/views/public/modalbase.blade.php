@@ -4,7 +4,7 @@
 		<h4 class="inner-title-modal text-center">Personas a quienes les gusta esto</h4>
 	</div>
 	{{-- Content modal --}}
-	<div class="content-modal">
+	<div class="content-modal scroll-general-v">
 		{{-- Render Template js --}}
 	</div>
 	{{-- Footer modal --}}
@@ -18,7 +18,7 @@
 		<h4 class="inner-title-modal text-center">Personas a las que les gusta esto</h4>
 	</div>
 	{{-- Content modal --}}
-	<div class="content-modal">
+	<div class="content-modal scroll-general-v">
 		{{-- Render Template js --}}
 	</div>
 	{{-- Footer modal --}}

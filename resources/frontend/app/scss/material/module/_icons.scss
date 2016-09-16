@@ -406,4 +406,31 @@ $material-transition-icon-delay: 0s !default;
 		$sizes-custom: true,
 		$has-transition: true
 	);
+
+	&.investor {
+		background-color: $color-investor;
+
+		&.invert {
+			background-color: $white;
+			color: $color-investor;
+		}
+	}
+
+	&.entrepreneur {
+		background-color: $color-entrepreneur;
+
+		&.invert {
+			background-color: $white;
+			color: $color-entrepreneur;
+		}
+	}
+
+	&.mentor {
+		background-color: $color-mentor;
+
+		&.invert {
+			background-color: $white;
+			color: $color-mentor;
+		}
+	}
 }

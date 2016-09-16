@@ -98,16 +98,14 @@ app || (app = {});
 			}
 
 			// reload plugins
-			if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
-				window.initComponent.chosenTrigger();
-
 			if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') )
 				window.initComponent.select2Trigger();
 
 			if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
 				window.initComponent.chosenTrigger();
 
-
+			if( typeof(window.initComponent.initConfigForm) == 'function' )
+				window.initComponent.initConfigForm();
 		},
 
 		/**
@@ -140,9 +138,9 @@ app || (app = {});
 
 			var view = new app.MentorSpecialitiesItemView( {
 				model: specialitiesModel,
-				parameters: { 
+				parameters: {
 					codigo_usuario: this.parameters['codigo_usuario'],
-                    owner: this.parameters['owner'] 
+                    owner: this.parameters['owner']
 				}
 			} );
 			this.$wrapperData.append( view.render().el );

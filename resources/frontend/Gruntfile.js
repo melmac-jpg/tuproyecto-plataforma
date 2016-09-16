@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: false
+					drop_console: true
 				},
-				beautify: true,
-				mangle: false
+				beautify: false,
+				mangle: true
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -533,7 +533,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/discussion/discussion.js',
 							'./app/scripts/views/discussion/discussioncommentlist.js',
 							'./app/scripts/views/discussion/discussioncommentitem.js',
-							'./app/scripts/views/discussion/discussionparticipantslist.js', 
+							'./app/scripts/views/discussion/discussionparticipantslist.js',
 							'./app/scripts/views/discussion/discussionparticipantsitem.js',
 							'./app/scripts/routers/routes.js',
 							'./app/scripts/init.js',

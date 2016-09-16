@@ -59,12 +59,12 @@ app || (app = {});
             // Events Listener custome
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
-            
+
             $( window ).off("scroll");
 
             // console.log( 'parameters ',this.parameters );
             if(this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid'){
-                $( window ).on("scroll", this.onLoadMore);        
+                $( window ).on("scroll", this.onLoadMore);
             }
         },
 
@@ -85,15 +85,15 @@ app || (app = {});
             this.$blockFilters = this.$('.block-filters-choice');
 
             this.$wrapperData = (this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid') ?
-                                this.$('#list-mentoring-questions') : 
+                                this.$('#list-mentoring-questions') :
                                 this.$('#mentoring-questions-data > tbody');
 
 
-            this.$spinnerEvents = (this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid') ? 
-                                $('<div>').attr('id','spinner-load-questions') : 
+            this.$spinnerEvents = (this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid') ?
+                                $('<div>').attr('id','spinner-load-questions') :
                                 this.$wrapperData;
 
-            if(this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'list') {                
+            if(this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'list') {
                 // set paginations
                 this.$wrapPagination.each(function(index, el) {
 
@@ -153,6 +153,8 @@ app || (app = {});
             // trigger libraries
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
+                $(document).foundation('tooltip', 'reflow');
+                $(document).foundation('dropdown', 'reflow');
             }
 
             // reload plugins
@@ -204,10 +206,13 @@ app || (app = {});
             var view = new app[nameViewClass]({
                 model: questionModel,
                 parameters: {
-                    // 
+                    //
                 }
             });
             this.$wrapperData.append( view.render().el );
+
+            // refresh plugins
+            this.ready();
         },
 
         /**
@@ -246,7 +251,7 @@ app || (app = {});
         },
 
         /**
-        * load more 
+        * load more
         */
         onLoadMore: function (e) {
 

@@ -71,11 +71,13 @@
 				<div class="row">
 					<div class="small-12 columns">
 						<div id="content-img-call">
-							<div class="countdown-program-closing show-for-tablet-up">
-								{{-- Render coundown --}}
-							</div>
+							<% if( !this.model.get('permanente_convocatoria') ) { %>
+								<div class="countdown-program-closing show-for-tablet-up">
+									{{-- Render coundown --}}
+								</div>
+							<% }%>
 
-							<div class="row collapse col-equal-height valign-top">
+							<div class="row collapse col-equal-height">
 								<div class="small-12 tablet-6 columns">
 									<figure class="program-main-image">
 										<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />

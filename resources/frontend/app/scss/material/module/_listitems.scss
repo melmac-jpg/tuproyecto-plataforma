@@ -72,7 +72,7 @@ $box-shadow-browse-item: $box-shadow-item !default;
 
 		&:not(:last-of-type) {
 			padding: {
-				right: rem-calc(5);
+				right: rem-calc(8);
 			}
 		}
 
@@ -113,6 +113,12 @@ ul.no-bullet {
 	ul.no-bullet {
 		margin: {
 			left: 0;
+		}
+	}
+
+	li {
+		ul:not(.no-bullet) {
+			list-style: initial;
 		}
 	}
 }
@@ -695,10 +701,22 @@ ul.inline-list-grid {
 
 			.content-item-carduser, .content-item-list {
 				padding: rem-calc(5 12);
+
+				&.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
 			}
 
 			.bottom-item-carduser, .bottom-item-list {
 				padding: rem-calc(10 12);
+
+				&.no-border {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
 			}
 
 			.img-carduser {
@@ -719,6 +737,10 @@ ul.inline-list-grid {
 				}
 			}
 
+			.btn-viewmore-item {
+				margin: rem-calc(25 0 15);
+			}
+
 			ul.carduser-info-basic {
 				display: table;
 				list-style: outside none none;
@@ -731,21 +753,24 @@ ul.inline-list-grid {
 					&:first-child {
 						width: 30%;
 						padding: {
-							right: rem-calc(5);
+							right: rem-calc(8);
 						}
 					}
 
 					> ul {
 						> li {
-							line-height: 1;
+							line-height: 1.1;
 						}
 					}
 				}
 			}
 
 			.inner-sections-carduser {
+				list-style: outside none none;
+				margin: 0;
 
-				> dd {
+				> dd, > li {
+					list-style: none;
 					position: relative;
 					margin: 0;
 					padding: rem-calc(10 22);
@@ -780,39 +805,15 @@ ul.inline-list-grid {
 			}
 
 			.section-detail {
-				height: rem-calc(90);
+
+				p:first-of-type {
+					overflow: hidden;
+					height: rem-calc(90);
+				}
 			}
 
 			.section-footer {
 				height: rem-calc(70);
-			}
-
-			&:hover, &:active {
-
-				.is-hovered {
-					&:not(.button):not(button){
-						color: $sky-blue;
-					}
-
-					&button, &.button {
-						color: $sky-blue;
-					}
-				}
-			}
-
-			&:hover, &:active, &.active {
-
-				.is-hovered {
-					&:not(.button):not(button){
-						color: $sky-blue;
-					}
-
-					&button, &.button {
-						// color: $sky-blue;
-						color: $white;
-						background-color: $sky-blue;
-					}
-				}
 			}
 
 			&:hover, &:active, &.active {

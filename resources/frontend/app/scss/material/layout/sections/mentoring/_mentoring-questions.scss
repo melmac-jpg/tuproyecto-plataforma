@@ -10,6 +10,10 @@
 
 	// table mentoring questions
   #mentoring-questions-data {
+  	margin: {
+  		top: rem-calc(20);
+  	}
+
 		.img-project-question-mentoring {
 			width: rem-calc(70);
 			height: auto;//rem-calc(42);
@@ -61,6 +65,21 @@
 					max-width: rem-calc(135);
 					width: rem-calc(135);
 					height: auto;
+				}
+			}
+		}
+  }
+
+	// list mentoring question like card
+  #list-mentoring-questions {
+		@include redefine-padding-gb( rem-calc(0 15 30) );
+
+		> li {
+			.item-carduser-list, .item-wrap-list {
+				background-color: $gray-lighter;
+
+				&:hover {
+					background-color: $white;
 				}
 			}
 		}
