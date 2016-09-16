@@ -225,6 +225,7 @@ class Discusion extends Model
         }
 
 		$query-> where('comentario_discucion.codigo_estado', Estado::getState('active'));
+		$query-> where('comentario.codigo_usuario', '!=' , Auth::user()->codigo_usuario);
 		$query-> where('comentario_discucion.codigo_discucion', $discussion);
 
 		// Get total posts

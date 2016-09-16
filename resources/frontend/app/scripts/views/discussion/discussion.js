@@ -142,7 +142,6 @@ app || (app = {});
             this.$dataCountComments = this.$('.data-count-comments');
             this.$containerMore = this.$('.container-more');
             this.$likeLink = this.$('.post-footer-box .TPlikelink');
-            // this.$likeLink = this.$('.data-post-share.TPlikelink');
 
             this.$countLikes = this.$('.post-footer-box .data-count-likes');
 
@@ -157,6 +156,16 @@ app || (app = {});
                     'discussion': this.model.get('codigo_discucion')
                 }
             }); 
+
+            //to render like link for post
+            this.likeLinkView = new window.app.LikeView({
+                el: this.$likeLink,
+                collection: this.likeList,
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
+            this.likeLinkView.$countLikes = this.$countLikes;
 
             // to render view of the comment list
             this.viewComments = new window.app.DiscussionCommentListView({
@@ -176,17 +185,6 @@ app || (app = {});
                 return;
             }
 
-            this.viewComments.render();
-
-            //to render like link for post
-            this.likeLinkView = new window.app.LikeView({
-                el: this.$likeLink,
-                collection: this.likeList,
-                attributes: {
-                    'data-srcparams': this.model.get('srcparams')
-                }
-            });
-            this.likeLinkView.$countLikes = this.$countLikes;
         },
 
         /*
