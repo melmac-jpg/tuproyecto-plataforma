@@ -22,7 +22,7 @@
 									<ul class="inline-list-grid align-top">
 										<% if(origin.imagen_origen) { %>
 											<li class="has-image">
-												<a href="#" title="">
+												<a href="<%- window.Misc.urlFull( origin.url_origen ) %>" title="">
 													<img src="<%- origin.imagen_origen %>" alt="<%- origin.titulo_origen %>" class="image-info-discussion">
 												</a>
 											</li>
@@ -30,7 +30,7 @@
 										<li>
 											<div class="description-post-discussion">
 												<% if( origin.titulo_origen && origin.titulo_origen.length ) { %>
-													<h6 class="bold-header gray-base-text"> <%- origin.titulo_origen %></h6>
+													<h6 class="bold-header gray-dark-text"> <%- origin.titulo_origen %></h6>
 												<% } %>
 												<p class="text-sm lighter-text clean-bottom gray-dark-text"><%- origin.texto_origen %></p>
 											</div>
@@ -41,7 +41,7 @@
 								<hr>
 
 								<div id="wrapper-posts-discussion" class="content-discussion">
-									@include('public.noresults', ['message' => 'No hay discusiones'])
+									@include('public.noresults', ['message' => 'No hay discusión'])
 									<article class="discussion-post-box">
 										<div id="discussion-posts-wrap">
 											{{-- Render info Comment Discussion--}}
@@ -56,7 +56,7 @@
 							<label class="label single text-md lighter-text gray-dark-text">Tienes esta discusión con</label>
 
 							<div id="participant-discussion" class="content-data-list">
-								@include('public.noresults', ['message' => 'No se encontro la discusión'] )
+								@include('public.noresults', ['message' => 'No hay resultados'] )
 								<ul id="participants-discussion-wrap" class="small-block-grid-1 browse-list-users">
 									{{-- Render Tasks template --}}
 								</ul>

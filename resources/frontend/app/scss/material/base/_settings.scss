@@ -282,7 +282,7 @@ $anchor-font-color-hover: $link-hover-color;//scale-color($primary-color, $light
 // $hr-border-width: 1px;
 // $hr-border-style: solid;
 $hr-border-color: $iron;
-$hr-margin: rem-calc(15);
+$hr-margin: rem-calc(20);
 
 // We use these to style lists
 // $list-font-family: $paragraph-font-family;
@@ -410,11 +410,11 @@ $block-grid-default-spacing: rem-calc(12);//rem-calc(20);
 // $include-html-nav-classes: $include-html-classes;
 
 // We use this to set the background color for the breadcrumb container.
-$crumb-bg: transparent;//scale-color($secondary-color, $lightness: 55%);
+$crumb-bg: transparent;
 
 // We use these to set the padding around the breadcrumbs.
-$crumb-padding: rem-calc(20 0 25);
-$crumb-side-padding: rem-calc(5);
+$crumb-padding: rem-calc(10 0 15);
+$crumb-side-padding: 0; //rem-calc(5);
 
 // We use these to control border styles.
 // $crumb-function-factor: -10%;
@@ -433,7 +433,7 @@ $crumb-font-transform: capitalize;//uppercase;
 
 // We use these to control the slash between breadcrumbs
 // $crumb-slash-color: $base;
-// $crumb-slash: "/";
+$crumb-slash: "";
 
 // 05. Buttons
 // - - - - - - - - - - - - - - - - - - - - - - - - -
