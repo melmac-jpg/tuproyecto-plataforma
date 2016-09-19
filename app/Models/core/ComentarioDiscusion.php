@@ -178,7 +178,7 @@ class ComentarioDiscusion extends Model
 			$data['comment'] = $comment->texto_comentario;
 			$data['_url_user_action'] = $comment->usuario->getProfileUrl();
 			$data['_name_user_action'] = $comment->usuario->nombre_usuario;
-			$data['url_discusion'] = URL::route('discusion.show', ['discusion' => TuProyecto::encryptSrcParams([$discussion->codigo_discucion])], false);
+			$data['url_discusion'] = URL::route('discusion.show', ['discusion' => sprintf("%s-%s", 'discusion', $discussion->codigo_discucion)], false);
 
 			foreach ($participants as $partaker) {
 				$data['_subject'] = Lang::get('discussion.mail.comment.subject', ['user' => $comment->usuario->nombre_usuario, 'owner' => $discussion->usuario->nombre_usuario]);

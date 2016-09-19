@@ -98,6 +98,7 @@ class Discusion extends Model
 		$object->owner = Auth::user()->codigo_usuario == $discussion->codigo_usuario ? true : false;
 
 		$object->url_profile = $discussion->usuario->getProfileUrl();
+		$object->url_discusion = sprintf("%s-%s", 'discusion', $discussion->codigo_discucion);
 
 		$dataOrigin = new \stdClass();
 		switch ($discussion->origin) {

@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 use TuProyecto;
 use DB, Log, Auth, Lang;
 
-use App\Discusion, App\DiscusionCurso, App\Estado, App\Curso, App\DiscusionInstitucion, App\RegistroSesion;
+use App\Discusion, App\DiscusionCurso, App\Estado, App\Curso, App\DiscusionInstitucion, App\RegistroSesion, App\Asesoria;
 
 class DiscusionController extends Controller
 {
@@ -62,8 +62,8 @@ class DiscusionController extends Controller
      */
     public function show(Request $request, $id)
     {
-        // Decrypt src-params
-        list($codigo_discusion) = TuProyecto::decryptSrcParams($id);
+        // Decrypt url
+        list($url, $codigo_discusion) = explode('-', $id);
         if(!$codigo_discusion || !is_numeric($codigo_discusion)) {
             abort(403);
         }
@@ -72,6 +72,18 @@ class DiscusionController extends Controller
 
         if(!$discussion instanceof Discusion) {
             abort(404);
+        }
+
+        switch ($discussion->origin) {
+            case 'advice':
+                $advice = Asesoria::find($discussion->codigo_asesoria);
+                if(!in_array(Auth::user()->codigo_usuario, $advice->getAllowedUsers())) {
+                    abort(403);    
+                }
+            break;
+            default:
+                // 
+            break;
         }
 
         if ($request->ajax()) {
