@@ -182,14 +182,9 @@ class UsuarioController extends Controller {
 			   			$person->fill($data);
 						$person->save();
 
-						$c = Usuario::getDataUser($user->nickname_usuario);
-						DB::rollback();
-						return Response::json(['success' => false, 'errors' => "TODO OK -> {$user->nickname_usuario}"]);
-						$response->success = true;
-
-
 						// Prepare response
 						$response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));
+						$response->success = true;
 						$response->redirect = url(RegistroSesion::getInstitutionHome());
 
 						// Commit Transaction
