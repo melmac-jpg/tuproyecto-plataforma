@@ -9,23 +9,45 @@
 
 	> li, > dd {
 		position: relative;
-		padding: rem-calc(12 10);
+		padding: rem-calc(12 15);
 		background-color: $white;
+		margin-right: 3px;
+
+		&:not(:first-of-type) {
+
+			&:before {
+				content: "";
+				position: absolute;
+				height: 0;
+				width: 0;
+				left: 0px;
+				right: auto;
+				top: 0px;
+				border-left: 8px solid $crumb-slash-color;
+				border-top: 17px solid transparent;
+				border-bottom: 17px solid transparent;
+			}
+		}
 
 		&:after {
 			content: "";
 			position: absolute;
-			border-left: 5px solid $white;
-			border-top: 15px solid transparent;
-			border-bottom: 15px solid transparent;
+			border-left: 8px solid $white;
+			border-top: 17px solid transparent;
+			border-bottom: 17px solid transparent;
 			height: 0;
-			left: auto;
-			right: -10px;
-			top: 0px;
 			width: 0;
+			left: auto;
+			right: -8px;
+			top: 0px;
+			z-index: 2;
 		}
 
 		a {
+			font: {
+				weight: 200;
+			}
+
 			&:hover{
 				color: $crumb-font-color;
 			}
@@ -35,6 +57,8 @@
 			a:hover{
 				color: $crumb-font-color-current;
 			}
+
+			@include box-shadow( 3px 3px 10px rgba($black,.2) );
 		}
 
 		&.unavailable {

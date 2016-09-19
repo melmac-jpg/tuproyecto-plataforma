@@ -28,7 +28,6 @@ Route::group(['prefix' => 'password'], function() {
 */
 Route::group(['prefix' => 'auth'], function()
 {
-
 	Route::get('exist', ['as' => 'auth.valid.exist', 'uses' => 'AuthController@validateEmail']);
 	/*
 	| Used to start session with email and password
@@ -129,9 +128,7 @@ Route::group(['middleware' => 'auth'], function()
 			});
 		});
 		Route::resource('preguntas', 'AsesoriaController', ['only' => ['index','show','store']]);
-
-		Route::resource('mentores', 'MentorController', ['only' => ['index', 'show', 'store', 'update']]);
-		Route::get('mentores/create/{user}', ['as' => 'mentoria.mentores.create', 'uses' => 'MentoriaController@create']);
+		Route::resource('mentores', 'MentorController', ['only' => ['index', 'show', 'create', 'store', 'update']]);
 	});
 	Route::resource('mentoria', 'MentoriaController', ['only' => ['index']]);
 
@@ -163,6 +160,7 @@ Route::group(['prefix' => 'usuario'], function()
 	Route::resource('conceptos', 'ConceptoController', ['only' => ['index']]);
 	Route::resource('discusion', 'DiscusionUsuarioController', ['only' => ['index','store','destroy']]);
 
+	Route::get('auth', ['as' => 'usuario.auth', 'uses' => 'UsuarioController@auth']);
 	Route::get('confirmdeactivation', ['as' => 'usuario.confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
 
 	/*

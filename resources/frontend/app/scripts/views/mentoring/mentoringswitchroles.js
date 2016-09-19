@@ -16,8 +16,7 @@ app || (app = {});
         parameters: {
             tab: '',
             action: '',
-            user: '',
-            dataFilter: {}
+            dataFilter: { }
         },
 
         /**
@@ -111,7 +110,7 @@ app || (app = {});
                 collection: this.mentoringQuestionList,
                 parameters: {
                     dataFilter: _.extend({
-                    }, this.parameters['dataFilter']) 
+                    }, this.parameters['dataFilter'])
                 }
             });
 
@@ -127,7 +126,7 @@ app || (app = {});
             //         rol: this.parameters['rol'],
             //         dataFilter: _.extend({
             //             'rol': this.parameters['rol']
-            //         }, this.parameters['dataFilter']) 
+            //         }, this.parameters['dataFilter'])
             //     }
             // });
 
@@ -143,7 +142,7 @@ app || (app = {});
             //     //     rol: this.parameters['rol'],
             //     //     dataFilter: _.extend({
             //     //         'rol': this.parameters['rol']
-            //     //     }, this.parameters['dataFilter']) 
+            //     //     }, this.parameters['dataFilter'])
             //     // }
             // });
         },
@@ -244,7 +243,7 @@ app || (app = {});
         },
 
         /**
-        * get mentor calendar availability 
+        * get mentor calendar availability
         */
         getAvailability: function () {
             // this.mentoringAvailability.render();
@@ -254,19 +253,19 @@ app || (app = {});
         * get form create mentor
         */
         getCreateMentor: function () {
-            
+
             this.userProfileModel = new app.UserModel();
-            this.userProfileModel.idAttribute = 'codigo_usuario';
-            this.userProfileModel.set({'codigo_usuario': this.parameters['user']}, {'silent':true});
+            this.userProfileModel.url = function () {
+				return window.Misc.urlFull( Route.route('usuario.auth') );
+			};
 
             if ( this.mentorProfileView instanceof Backbone.View ){
                 this.mentorProfileView.stopListening();
                 this.mentorProfileView.undelegateEvents();
             }
 
-            this.mentorProfileView = new app.MentoringCreateMentorView( {model: this.userProfileModel } );
-
-            this.userProfileModel.fetch({data: {type:'encrypt'}});
+            this.mentorProfileView = new app.MentoringCreateMentorView({ model: this.userProfileModel });
+            this.userProfileModel.fetch();
         },
 
         /**
@@ -284,7 +283,7 @@ app || (app = {});
                 collection: this.mentorList,
                 parameters: {
                     dataFilter: _.extend({
-                    }, this.parameters['dataFilter']) 
+                    }, this.parameters['dataFilter'])
                 }
             });
 

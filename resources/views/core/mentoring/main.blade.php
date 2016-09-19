@@ -14,7 +14,7 @@
 					@if( Auth::check() && Auth::user()->hasRole(['mentor']) === false )
 						<div id="content-create-mentor">
 							<p class="text-md clean-bottom text-center thin-text">
-								Aún no eres mentor. <a href="<%- Route.route('mentoria.mentores.create', {'user': '{{TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])}}' }) %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-clean-margin">Conviértete en mentor</a> y obtén beneficios apoyando a emprendedores a lograr sus metas.
+								Aún no eres mentor. <a href="<%- Route.route('mentoria.mentores.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-clean-margin">Conviértete en mentor</a> y obtén beneficios apoyando a emprendedores a lograr sus metas.
 							</p>
 						</div>
 					@endif

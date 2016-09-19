@@ -43,7 +43,7 @@ class MentorController extends Controller
      */
     public function create()
     {
-        //
+        return view('core/mentoring/main');
     }
 
     /**
@@ -88,14 +88,14 @@ class MentorController extends Controller
                             $stageMentoring->codigo_etapa_proyecto = $request->input("codigo_etapa_proyecto_$item->codigo_etapa_proyecto");
                             $stageMentoring->codigo_estado = Estado::getState('active');
                             $stageMentoring->save();
-                        }    
+                        }
                     }
                 }
 
                 // Get user institution
                 $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 
-                // Terms and sales policies 
+                // Terms and sales policies
                 $terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('mentoring'));
                 if($terms instanceof TerminosCondiciones) {
                     $acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)->where('codigo_version_terminos', $terms->codigo_version_terminos)->first();
@@ -111,7 +111,7 @@ class MentorController extends Controller
 
                 // Role User
                 $user->attachRole(Rol::find( Rol::getRole('mentor') ));
-                
+
                 // Commit Transaction
                 DB::commit();
                 return response()->json(['success' => true]);
@@ -146,7 +146,7 @@ class MentorController extends Controller
                     $mentor = Persona::getMentorUrl($user->nickname_usuario);
                     break;
                 default:
-                    $mentor = Persona::getMentorUrl($id); 
+                    $mentor = Persona::getMentorUrl($id);
                     break;
             }
 
@@ -205,7 +205,7 @@ class MentorController extends Controller
                     if($request->has('forma_ayuda_mentoria')){
                         $person->forma_ayuda_mentoria = $request->input("forma_ayuda_mentoria");
                     }
-                    
+
                     $user->fill($data);
 
                     $person->save();
