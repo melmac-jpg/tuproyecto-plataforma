@@ -1,13 +1,29 @@
 // @author TuProyecto.co
 // @frontend @krobing
 // Styles for breadcrumbs
-// -----------------
+// ----------------------
 .breadcrumbs{
 	display: inline-block;
 	position: relative;
 	z-index: 3;
 
-	> li, dd {
+	> li, > dd {
+		position: relative;
+		padding: rem-calc(12 10);
+		background-color: $white;
+
+		&:after {
+			content: "";
+			position: absolute;
+			border-left: 5px solid $white;
+			border-top: 15px solid transparent;
+			border-bottom: 15px solid transparent;
+			height: 0;
+			left: auto;
+			right: -10px;
+			top: 0px;
+			width: 0;
+		}
 
 		a {
 			&:hover{
@@ -15,13 +31,13 @@
 			}
 		}
 
-		&.current{
+		&.current {
 			a:hover{
 				color: $crumb-font-color-current;
 			}
 		}
 
-		&.unavailable{
+		&.unavailable {
 			a:hover{
 				color: $crumb-font-color-current;
 			}
