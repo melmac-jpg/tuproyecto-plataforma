@@ -11,16 +11,14 @@ app || (app = {});
 
     app.CourseListView = Backbone.View.extend({
 
-        el: '#course-content',
+        // el: '#course-content',
         template: _.template( ($('#course-list-tpl').html() || '') ),
         events: {
 
         },
         parameters: {
-            dataFilter: {},
-            type: 'cursos'
-        }
-        ,
+            dataFilter: {}
+        },
 
         /**
         * Constructor Method

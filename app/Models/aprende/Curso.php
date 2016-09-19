@@ -23,6 +23,15 @@ class Curso extends Model {
 
 	public $timestamps = false;
 
+	public static function typeCourse($type) {
+    	switch ($type) :
+		    case 'course': return 1;
+		    case 'webinar': return 2;
+		    case 'lecture': return 3;
+			default: return 'Not type course identified';
+		endswitch;
+    }
+
    	/**
 	* Course data detail from url.
 	*/
@@ -117,6 +126,21 @@ class Curso extends Model {
 		 				$query->whereRaw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN 8 THEN true ELSE false END) = true');
 		 			}
 		 			break;
+			}
+		}
+		
+		$typeCourse = Input::has('typeCourse') ? Input::get('typeCourse') : 'course';
+		if ($typeCourse) {
+			switch ($typeCourse) {
+			    case 'course':
+			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('course')); 
+		 		break;
+		 		case 'webinar':
+			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('webinar')); 
+		 		break;
+		 		case 'lecture':
+			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('lecture')); 
+		 		break;
 			}
 		}
 
