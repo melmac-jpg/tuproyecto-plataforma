@@ -13,7 +13,7 @@ app || (app = {});
 
 		el: '#mentor-specialities-container',
 		events: {
-			'change .choice-filter-specialities': 'onEditForm'
+			// 'change .choice-filter-specialities': 'onEditForm'
 		},
 		parameters: {
 			codigo_usuario: '',
@@ -24,6 +24,8 @@ app || (app = {});
 		* Constructor Method
 		*/
 		initialize : function(opts) {
+
+			this.setElement( this.el );
 
 			_.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
@@ -58,12 +60,26 @@ app || (app = {});
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
+
 		},
 
 		/*
 		* Render View Element
 		*/
 		render: function() {
+			console.log( 'entrooo render' );
+
+			// $(this.el).off('click', '.edit-field');
+   //          this.delegateEvents({
+   //              'click .edit-field': 'onOpenEditForm'
+   //          });
+
+            // delegate events
+            $(this.el).off('change', '.choice-filter-specialities');
+            this.delegateEvents({
+                'change .choice-filter-specialities': 'onEditaaForm'
+            });
+
 
 			if( this.collection.length )
 				this.$noResults.css('display', 'none');
@@ -111,23 +127,26 @@ app || (app = {});
 		/**
 		* update project fields
 		*/
-		onEditForm: function (e) {
-			e.preventDefault();
+		onEditaaForm: function (e) {
 
-			data = {
-				'codigo_especialidad': this.$('#codigo_especialidad').find('option:selected').val(),
-				'codigo_usuario': this.parameters['codigo_usuario'],
-				'_token': $('meta[name="csrf-token"]').attr('content')
-			}
-			if( _.isUndefined(this.collection.findWhere( {'codigo_especialidad': parseInt(data['codigo_especialidad']) } )) ){
+			if( e !== undefined )
+                e.preventDefault();
+			console.log( 'onEditForm' );
 
-				this.loadSpinnerAdd();
-				this.collection.create(data, {patch:true, wait:true});
+			// data = {
+			// 	'codigo_especialidad': this.$('#codigo_especialidad').find('option:selected').val(),
+			// 	'codigo_usuario': this.parameters['codigo_usuario'],
+			// 	'_token': $('meta[name="csrf-token"]').attr('content')
+			// }
+			// if( _.isUndefined(this.collection.findWhere( {'codigo_especialidad': parseInt(data['codigo_especialidad']) } )) ){
 
-				return;
-			}
+			// 	this.loadSpinnerAdd();
+			// 	this.collection.create(data, {patch:true, wait:true});
 
-			this.render();
+			// 	return;
+			// }
+
+			// this.render();
 		},
 
 		/**

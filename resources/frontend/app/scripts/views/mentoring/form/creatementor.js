@@ -26,6 +26,8 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
+
+            this.setElement( this.el );
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
 
             this.economicsList = new app.PersonEconomicSectorList();
@@ -64,7 +66,7 @@ app || (app = {});
             this.listenTo( this.model, 'change:codigo_usuario' , this.render );
             this.listenTo( this.model, 'change:imagen_usuario', this.renderMainImage );
 
-            // this.listenTo( this.model, 'request', this.loadSpinner );
+            this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.mentorModel, 'sync', this.responseServer );
 
             // Events Listener custome
@@ -163,6 +165,13 @@ app || (app = {});
 
             this.specialitiescontainer = this.$('#mentor-specialities-container');
 
+
+            if ( this.mentorEditSpecialities instanceof Backbone.View ){
+                this.mentorEditSpecialities.stopListening();
+                this.mentorEditSpecialities.undelegateEvents();
+
+            }
+
             this.mentorEditSpecialities = new app.MentorEditSpecialities( {
                 el: this.specialitiescontainer,
                 model: this.model,
@@ -173,13 +182,14 @@ app || (app = {});
                     'owner': true
                 }
             } );
+
             this.mentorEditSpecialities.render();
 
-            // Specialities
-            this.specialitiesList.fetch({
-                data: {codigo_usuario: this.model.get('codigo_usuario')},
-                reset: true
-            });
+            // // Specialities
+            // this.specialitiesList.fetch({
+            //     data: {codigo_usuario: this.model.get('codigo_usuario')},
+            //     reset: true
+            // });
 
             this.ready();
 
