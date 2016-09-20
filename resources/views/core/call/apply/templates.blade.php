@@ -177,7 +177,7 @@
 				<div class="row">
 					<div class="small-12 tablet-6 columns">
 						<label class="label single text-xlg inst-color-secondary">Imagen:</label>
-						<div id="program-entity-edit-image" class="wrapper-image-edit image-area-drop image-profile-entity">
+						<div id="program-entity-edit-image" class="wrapper-image-edit image-area-drop image-profile-entity input-field">
 							<img src="<%- imagen_usuario %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="image-entity-program" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 							<% if(owner){ %>
 								<button id="change-img-entity-program" class="edit-photo change-photo icon-circle white xsmall icon-30 circle-shadow" data-tooltip aria-haspopup="true" title="Editar imagen" data-options="disable_for_touch:true">
@@ -186,8 +186,9 @@
 									</div>
 								</button>
 							<% } %>
-							<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>">
 						</div>
+						<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>" required>
+						<small class="error">Campo obligatorio</small>
 					</div>
 
 					<div class="small-12 tablet-6 columns">
@@ -204,9 +205,10 @@
 										</div>
 									</button>
 								<% } %>
-								<input type="hidden" name="video_entidad" class="input-video-project" value="<%- video_entidad %>">
 							</div>
 						</div>
+						<input type="hidden" name="video_entidad" class="input-video-project" value="<%- video_entidad %>" required>
+						<small class="error">Campo obligatorio</small>
 					</div>
 				</div>
 
@@ -241,6 +243,31 @@
 			</ul>
 		</div>
 	</div>
+</script>
+
+{{-- User apply step --}}
+<script type="text/template" id="user-apply-program-tpl">
+	<div class="content-step-apply-program panel-content with-header radius">
+		{{-- header panel --}}
+		<div class="header-panel-program content-header-panel no-shadow radius-top">
+			<div class="hpanel-title">
+				<h3 class="white-text thin-header"><%- nombre_convocatoria %></h3>
+			</div>
+
+			<span class="circle-icon-hpanel no-border">
+				<i class="mdi mdi-clipboard-account"></i>
+			</span>
+		</div>
+
+		<div id="content-data-user-program" class="">
+			{{-- Render user data --}}
+		</div>
+	</div>
+</script>
+<script type="text/template" id="user-edit-program-tpl">
+	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-edit-user-program')) !!}
+
+	{!! Form::close() !!}
 </script>
 
 {{-- Form apply step --}}

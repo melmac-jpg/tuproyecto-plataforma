@@ -159,3 +159,57 @@
 		</label>
 	</div>
 </script>
+
+{{-- Modal base change avatar --}}
+<div id="modal-chage-avatar" class="reveal-modal-main xmedium clearfix" data-reveal>
+	{{-- Title modal --}}
+	{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-avatar-crop'))  !!}
+		<div class="title-modal-top">
+			<h3 class="inner-title-modal text-center">Editar foto de perfil</h3>
+		</div>
+		{{-- Content modal --}}
+		<div class="content-modal">
+			<div class="row">
+				<div class="tablet-6 columns">
+					<label class="label-terms">Ajustar foto</label>
+					<div id="uploader-image-avatar" class="uploader-avatar"></div>
+				</div>
+				<div class="tablet-6 columns">
+					<label class="label-terms">Vista previa</label>
+				</div>
+			</div>
+			<div class="row">
+				<div class="tablet-6 columns">
+					<div id="image-crop-avatar" class="crop-avatar-img">
+						<img id="image-user-tocrop" src="" class="img-avatar-to-crop" />
+					</div>
+
+					<input type="hidden" id="crop_type" name="crop_type" />
+					<input type="hidden" id="file_name" name="file_name" />
+					<input type="hidden" id="file_type" name="file_type" />
+					<input type="hidden" class="crop-x" name="x" />
+					<input type="hidden" class="crop-y" name="y" />
+					<input type="hidden" class="crop-w" name="w" />
+					<input type="hidden" class="crop-h" name="h" />
+				</div>
+				<div class="tablet-6 columns">
+					<div id="preview-user-avatar" class="crop-preview-avatar">
+						<img id="avatar-preview-tocrop" src="" />
+					</div>
+				</div>
+			</div>
+		</div>
+		{{-- Footer modal --}}
+		<div class="footer-modal">
+			<div class="row">
+				<div class="tablet-3 tablet-offset-6 columns end">
+					<a href="#" class="close-reveal-modal button small expand white btn-shadow radius">Cancelar</a>
+				</div>
+				<div class="tablet-3 columns">
+					<button type="submit" class="button small sky-blue expand btn-shadow radius">Guardar</button>
+				</div>
+			</div>
+		</div>
+	{!! Form::close() !!}
+	<a class="close content-close close-reveal-modal">&#215;</a>
+</div>

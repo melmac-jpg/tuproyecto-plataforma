@@ -38,6 +38,7 @@ app || (app = {});
 			//Init Attributes
 			this.programModel = new app.CallModel();
 			this.entityModel = new app.ProjectModel();
+			this.userModel = new app.UserModel();
 			this.programModel.idAttribute = 'url_convocatoria';
 			this.programModel.set({'url_convocatoria': this.parameters.url_convocatoria}, {'silent':true});
 
@@ -165,6 +166,12 @@ app || (app = {});
 				parameters: _.extend({applyProgramView: this, entityModel: this.entityModel}, this.parameters)
 			});
 
+			this.applyUserView = new app.ApplyUserProgramView({
+				el: this.$('#apply-entity-program'),
+				model: this.programModel,
+				parameters: _.extend({applyProgramView: this, userModel: this.userModel}, this.parameters)
+			});
+
 			// form apply program view
 			this.applyFormView = new app.ApplyFormProgramView({
 				el: this.$('#apply-survey-program'),
@@ -277,8 +284,16 @@ app || (app = {});
 
             $(document).foundation('tab', 'toggle_active_tab', this.$('.get-apply-entity-program').parent());
 
-            this.applyEntityView.render();
-            // this.applyEntityView.trigger('getData');
+            switch( parseInt(this.programModel.get('codigo_orientacion_convocatoria')) ) {
+            	case window._tp.orientationProgram['entity']: this.applyEntityView.render();
+            		break;
+
+            	case window._tp.orientationProgram['user']: this.applyUserView.render();
+            		break;
+
+            	default: return undefined;
+            		break;
+            }
 
             this.ready();
             this.parameters.step = 'entidad';

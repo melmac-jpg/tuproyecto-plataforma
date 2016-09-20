@@ -338,6 +338,14 @@
 	top: rem-calc(-1);
 }
 form {
+
+	&#{data('abide')} {
+    .error small.error, .error span.error, span.error, small.error {
+      @include form-error-message($bg: transparent);
+    }
+    span.error, small.error { display: none; }
+  }
+
 	.ui-spinner.error {
 		display: block;
 		background: $input-bg-color;
@@ -463,6 +471,8 @@ form {
 		}
 	}
 
+	// Styles for checkbox and radiobuttons
+	// ------------------------------------
 	input[type="radio"], input[type="checkbox"] {
 
 		+ label {

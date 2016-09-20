@@ -220,6 +220,7 @@ $tabs-menu-height: rem-calc(50) !default;
 // tabs progress bar
 .tabs-progress-bar {
 	// @extend .tabs !optional;
+	list-style: outside none none;
   position: relative;
   width: 100%;
   @include display-flex;
@@ -228,6 +229,7 @@ $tabs-menu-height: rem-calc(50) !default;
   margin: {
   	left: 0;
   }
+
 
   .bar {
 	  position: absolute;

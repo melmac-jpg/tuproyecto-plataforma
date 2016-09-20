@@ -386,6 +386,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/call/apply/applyprogram.js',
 							'./app/scripts/views/call/apply/applytermsprogram.js',
 							'./app/scripts/views/call/apply/applyentityprogram.js',
+							'./app/scripts/views/call/apply/applyuserprogram.js',
 							'./app/scripts/views/call/apply/applyformprogram.js',
 							'./app/scripts/views/call/apply/applyeditentityprogram.js',
 							'./app/scripts/views/user/profile.js',
