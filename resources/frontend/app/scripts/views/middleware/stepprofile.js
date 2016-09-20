@@ -37,7 +37,7 @@ app || (app = {});
                 _.extend(this.parameters, opts.parameters);
 
             //Init Attribute
-            this.$modalImageCrop = $('#modal-image-step-profile');
+            this.$modalImageCrop = $('#modal-chage-avatar');
 
             this.configAlert = {
                 'wrapper': this.$el,
@@ -80,9 +80,9 @@ app || (app = {});
 
             if(this.model.get('tipo_usuario') == window._tp.typeUser['person']){
                 this.$el.html( this.template(attributes) );
-                
+
             }else if(this.model.get('tipo_usuario') == window._tp.typeUser['entity']){
-                this.$el.html( this.templateEntity(attributes) ); 
+                this.$el.html( this.templateEntity(attributes) );
             }
 
             // Initialize attributes
@@ -134,7 +134,7 @@ app || (app = {});
 
             if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
                 window.initComponent.select2Trigger();
-            
+
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
 
@@ -213,17 +213,17 @@ app || (app = {});
             var _this = this;
 
             this.$el.imageUploaderCrop({
-                formCrop: $('#form-step-profile-crop'),
-                imgCrop: $('#image-step-profile-tocrop'),
-                previewImg: $('#step-profile-preview-tocrop'),
-                uploaderImg: $('#uploader-image-step-profile'),
-                templateImgUploader: 'qq-img-uploader-template',
-                configImg: {
-                    maxWidthImg : 240 * 5,
-	                maxHeightImg : 240 * 5,
-	                minWidthImg : 240,
-	                minHeightImg : 240
-                },
+                formCrop: $('#form-avatar-crop'),
+				imgCrop: $('#image-user-tocrop'),
+				previewImg: $('#avatar-preview-tocrop'),
+				uploaderImg: $('#uploader-image-avatar'),
+				templateImgUploader: 'qq-img-uploader-template',
+				configImg: {
+					maxWidthImg : 240 * 4,
+					maxHeightImg : 240 * 4,
+					minWidthImg : 240,
+					minHeightImg : 240
+				},
                 uploadding: {
                     inputName: 'file',
                     endpoint: document.url + Route.route('file.temp'),
@@ -239,7 +239,7 @@ app || (app = {});
                     endpoint: document.url + Route.route('file.crop'),
                     params: {}
                 },
-                extraDropzones: [/*this.$('#project-main-image'),*/ $('#image-crop-step-profile')],
+                extraDropzones: [/*this.$('#project-main-image'),*/ $('#image-crop-avatar')],
                 // Events handlers
                 callbacks: {
                     onLoadImg: function ($uploaderImg, id, name) {
@@ -388,7 +388,7 @@ app || (app = {});
         onChangeClass: function (e) {
             e.preventDefault();
 
-            var _this = this;       
+            var _this = this;
             // _this.loadSpinner();
 
             _this.$('#class-detail-container').html( _this.templateDetailClass({'typeclass': parseInt($(e.currentTarget).val()) }) );

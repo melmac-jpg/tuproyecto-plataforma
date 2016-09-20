@@ -389,6 +389,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/call/apply/applyuserprogram.js',
 							'./app/scripts/views/call/apply/applyformprogram.js',
 							'./app/scripts/views/call/apply/applyeditentityprogram.js',
+							'./app/scripts/views/call/apply/applyedituserprogram.js',
 							'./app/scripts/views/user/profile.js',
 							'./app/scripts/views/user/userprojectlist.js',
 							'./app/scripts/views/user/userteamitem.js',
@@ -574,21 +575,21 @@ module.exports = function(grunt) {
 					'../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
-			},
-			landing: {
-				options: {
-					loadPath: [
-						'./app/libs/foundation/scss',
-						'./app/libs/Materialize/sass',
-						'./app/libs/fontawesome/scss',
-						'./app/libs/slick.js/slick',
-						'./app/libs/'
-					],
-				},
-				files: {
-					'../../public/css/landing.css': './app/scss/landing.scss'
-				}
 			}
+			// landing: {
+			// 	options: {
+			// 		loadPath: [
+			// 			'./app/libs/foundation/scss',
+			// 			'./app/libs/Materialize/sass',
+			// 			'./app/libs/fontawesome/scss',
+			// 			'./app/libs/slick.js/slick',
+			// 			'./app/libs/'
+			// 		],
+			// 	},
+			// 	files: {
+			// 		'../../public/css/landing.css': './app/scss/landing.scss'
+			// 	}
+			// }
 		},
 
 		//Minify css files

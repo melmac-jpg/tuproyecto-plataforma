@@ -14,12 +14,12 @@ app || (app = {});
 		template: _.template( ($('#entity-apply-program-tpl').html() || '') ),
 		templateInvalid: _.template( ($('#invalid-message-apply-program-tpl').html() || '') ),
 		events: {
-			'change .choice-entities-program': 'onChoiceEntity'
+			'change select#codigo_usuario': 'onChoiceEntity'
 		},
 		parameters: {
 			url_convocatoria: '',
 			step: '',
-			entityModel: null
+			programModel: null
 		},
 
 		newEntity: null,
@@ -55,7 +55,7 @@ app || (app = {});
 		*/
 		render: function () {
 
-			var attributes = this.model.toJSON();
+			var attributes = this.parameters.programModel.toJSON();
 			attributes['url_convocatoria'] = this.parameters.url_convocatoria;
 			attributes['step'] = this.parameters.step;
 
@@ -128,8 +128,10 @@ app || (app = {});
 
 			var codEntity = $(e.target).find('option:selected').val();
 
+			console.log( 'onChoiceEntity::', codEntity );
+
 			window.Misc.setSpinner( this.$('#content-data-entity-program') );
-			$.get(window.Misc.urlFull( Route.route('convocatoria.aplicar.validacion', {codigo_convocatoria: this.model.get('codigo_convocatoria'), codigo_usuario: codEntity}) ), this.responseValidateProgram);
+			$.get(window.Misc.urlFull( Route.route('convocatoria.aplicar.validacion', {codigo_convocatoria: this.parameters.programModel.get('codigo_convocatoria'), codigo_usuario: codEntity}) ), this.responseValidateProgram);
 		},
 
 		/**
@@ -167,7 +169,7 @@ app || (app = {});
 
 					// if entity was applied
 					if( resp.applied ) {
-						this.$('#content-data-entity-program').html( this.templateInvalid(_.extend({nombre_usuario: (resp.nombre_usuario || '')}, this.model.toJSON())) );
+						this.$('#content-data-entity-program').html( this.templateInvalid(_.extend({nombre_usuario: (resp.nombre_usuario || '')}, this.parameters.programModel.toJSON())) );
 
 					}else {
 
@@ -177,18 +179,15 @@ app || (app = {});
 						}
 
 						// Render and fetch new entity
-						if( this.parameters.entityModel instanceof Backbone.Model ){
+						this.model.idAttribute = 'url_nickname';
+						this.model.set({'url_nickname': resp.url_nickname}, {'silent':true});
 
-							this.parameters.entityModel.idAttribute = 'url_nickname';
-							this.parameters.entityModel.set({'url_nickname': resp.url_nickname}, {'silent':true});
-
-							this.editEntityProgram = new app.ApplyEditEntityProgramView({
-								el: this.$('#content-data-entity-program'),
-								model: this.parameters.entityModel,
-								parameters: this.parameters
-							});
-							this.editEntityProgram.trigger('getdata');
-						}
+						this.editEntityProgram = new app.ApplyEditEntityProgramView({
+							el: this.$('#content-data-entity-program'),
+							model: this.model,
+							parameters: this.parameters
+						});
+						this.editEntityProgram.trigger('getdata');
 					}
 
 				}else {

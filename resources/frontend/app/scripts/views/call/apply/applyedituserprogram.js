@@ -14,9 +14,8 @@ app || (app = {});
 		el: '#content-data-user-program',
 		template: _.template( ($('#user-edit-program-tpl').html() || '') ),
 		events: {
-			'submit #form-edit-user-program': 'onEditUser'
-			// 'click #change-img-entity-program': 'onChangeImage',
-			// 'click .change-video-entity-program': 'onChangeVideo'
+			'submit #form-edit-user-program': 'onEditUser',
+			'click #change-img-user-program': 'onChangeImage'
 		},
 		parameters: {
 			url_convocatoria: '',
@@ -86,6 +85,9 @@ app || (app = {});
                 // Overwrite id attribute of the model
                 this.model.idAttribute = 'codigo_usuario';
                 this.model.set( {'codigo_usuario': this.model.get('codigo_usuario')}, {'silent':true} );
+
+                // return to url initial of model
+                this.model.returnToUrlRoot();
             }
 		},
 
@@ -239,7 +241,7 @@ app || (app = {});
 
 			this.$el.imageUploaderCrop({
 				formCrop: $('#form-avatar-crop'),
-				imgCrop: $('#img-avatar-to-crop'),
+				imgCrop: $('#image-user-tocrop'),
 				previewImg: $('#avatar-preview-tocrop'),
 				uploaderImg: $('#uploader-image-avatar'),
 				templateImgUploader: 'qq-img-uploader-template',
@@ -264,7 +266,7 @@ app || (app = {});
 					endpoint: document.url + Route.route('file.crop'),
 					params: {}
 				},
-				extraDropzones: [/*this.$('#project-main-image'),*/ $('#image-crop-project')],
+				extraDropzones: [/*this.$('#project-main-image'),*/ $('#image-crop-avatar')],
 				// Events handlers
 				callbacks: {
 					onLoadImg: function ($uploaderImg, id, name) {
@@ -323,15 +325,10 @@ app || (app = {});
 						if( resp.success !== undefined ) {
 							if( resp.success ){
 
-								// _this.model.save({'imagen_usuario': resp.file_path}, {
-								//     patch: true,
-								//     wait: true
-								// });
+								_this.$('.image-user-program').attr('src', resp.file_path);
+								_this.$('#imagen_usuario').val(resp.file_path);
 
-								// _this.$('.image-entity-program').attr('src', resp.file_path);
-								// _this.$('#imagen_usuario').val(resp.file_path);
-
-								// _this.$modalImageCrop.foundation('reveal', 'close');
+								_this.$modalImageCrop.foundation('reveal', 'close');
 							}else{
 								window.Misc.showAlertBox( confCrop );
 							}
@@ -407,28 +404,6 @@ app || (app = {});
 			// detach events
 			this.$modalImageCrop.off('opened');
 			$(document).off('closed.fndtn.reveal');
-		},
-
-		/**
-		* on change video
-		*/
-		onChangeVideo: function (e) {
-			e.preventDefault();
-
-			if( this.projectEditVideo instanceof Backbone.View ){
-				this.projectEditVideo.stopListening();
-				this.projectEditVideo.undelegateEvents();
-			}
-
-			this.projectEditVideo = new app.ProjectEditVideo({
-				model: this.model,
-				parameters: {
-					dropdown: $('#drop-edit-form-lg'),
-					canSave: false
-				}
-			});
-
-			$('#drop-edit-form-lg').html( this.projectEditVideo.render().el );
 		}
 	});
 

@@ -58,6 +58,8 @@ app || (app = {});
 			this.listenTo( this.programModel, 'change', this.render );
 			this.listenTo( this.programModel, 'request', this.loadSpinner );
 			this.listenTo( this.programModel, 'sync', this.responseServer );
+			this.listenTo( this.entityModel, 'change:codigo_usuario', this.fetchedEntity );
+			this.listenTo( this.userModel, 'change:codigo_usuario', this.fetchedEntity );
 
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
@@ -162,21 +164,28 @@ app || (app = {});
 			// entity apply program view
 			this.applyEntityView = new app.ApplyEntityProgramView({
 				el: this.$('#apply-entity-program'),
-				model: this.programModel,
-				parameters: _.extend({applyProgramView: this, entityModel: this.entityModel}, this.parameters)
+				model: this.entityModel,
+				parameters: _.extend({applyProgramView: this, programModel: this.programModel}, this.parameters)
 			});
 
+			// user apply program view
 			this.applyUserView = new app.ApplyUserProgramView({
 				el: this.$('#apply-entity-program'),
-				model: this.programModel,
-				parameters: _.extend({applyProgramView: this, userModel: this.userModel}, this.parameters)
+				model: this.userModel,
+				parameters: _.extend({applyProgramView: this, programModel: this.programModel}, this.parameters)
 			});
+		},
 
+		/**
+		* get a entity model
+		* @param entityModel Object
+		*/
+		fetchedEntity: function (entityModel) {
 			// form apply program view
 			this.applyFormView = new app.ApplyFormProgramView({
 				el: this.$('#apply-survey-program'),
 				model: this.programModel,
-				parameters: _.extend({applyProgramView: this, entityModel: this.entityModel}, this.parameters)
+				parameters: _.extend({applyProgramView: this, entityModel: entityModel}, this.parameters)
 			});
 		},
 

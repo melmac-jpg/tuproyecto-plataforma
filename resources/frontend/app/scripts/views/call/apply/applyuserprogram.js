@@ -18,13 +18,14 @@ app || (app = {});
 		parameters: {
 			url_convocatoria: '',
 			step: '',
-			userModel: null
+			programModel: null
 		},
 
 		/**
 		* Constructor Method
 		*/
 		initialize: function (opts) {
+			_.bindAll(this, 'responseValidateProgram');
 
 			// extends parameters
             if( opts.parameters !== undefined && _.isObject(opts.parameters) )
@@ -39,6 +40,8 @@ app || (app = {});
 			};
 
             // Events Listener
+            this.listenToOnce(this.model, 'request', this.loadSpinner);
+            this.listenToOnce(this.model, 'sync', this.successResquest);
 		},
 
 		/*
@@ -46,7 +49,7 @@ app || (app = {});
 		*/
 		render: function () {
 
-			var attributes = this.model.toJSON();
+			var attributes = this.parameters.programModel.toJSON();
 			attributes['url_convocatoria'] = this.parameters.url_convocatoria;
 			attributes['step'] = this.parameters.step;
 
@@ -59,6 +62,9 @@ app || (app = {});
 				$(document).foundation('tooltip', 'reflow');
 			}
 
+			// validate and consult the user
+			this.validateUser();
+
 			return this;
 		},
 
@@ -67,8 +73,34 @@ app || (app = {});
 		*/
 		validateUser: function () {
 
-			window.Misc.setSpinner( this.$('#content-data-entity-program') );
-			$.get(window.Misc.urlFull( Route.route('convocatoria.aplicar.validacion', {codigo_convocatoria: this.model.get('codigo_convocatoria'), codigo_usuario: codEntity}) ), this.responseValidateProgram);
+			var _this = this;
+
+			this.model.url = function () {
+				return window.Misc.urlFull( Route.route('usuario.auth') );
+			}
+
+			this.model.fetch();
+		},
+
+		/**
+		* Load spinner on the request
+		*/
+		loadSpinner: function ( model, resp, opts ) {
+			window.Misc.setSpinner( this.$el );
+		},
+
+		successResquest: function ( model, resp, opts ) {
+			// response success or error
+
+			if( _.isObject(resp) ) {
+				window.Misc.setSpinner( this.$('#content-data-entity-program') );
+				$.get(window.Misc.urlFull( Route.route('convocatoria.aplicar.validacion', {codigo_convocatoria: this.parameters.programModel.get('codigo_convocatoria'), codigo_usuario: this.model.get('codigo_usuario')}) ), this.responseValidateProgram);
+			}
+
+			window.Misc.removeSpinner({
+				'wrap': this.$el,
+				'direct': true
+			});
 		},
 
 		/**
@@ -106,28 +138,22 @@ app || (app = {});
 
 					// if entity was applied
 					if( resp.applied ) {
-						this.$('#content-data-entity-program').html( this.templateInvalid(_.extend({nombre_usuario: (resp.nombre_usuario || '')}, this.model.toJSON())) );
+						this.$('#content-data-user-program').html( this.templateInvalid(_.extend({nombre_usuario: (this.model.get('nombre_usuario') || '')}, this.parameters.programModel.toJSON())) );
 
 					}else {
 
-						if( this.editEntityProgram instanceof Backbone.View ) {
-							this.editEntityProgram.stopListening();
-							this.editEntityProgram.undelegateEvents();
+						if( this.editUserProgram instanceof Backbone.View ) {
+							this.editUserProgram.stopListening();
+							this.editUserProgram.undelegateEvents();
 						}
 
 						// Render and fetch new entity
-						if( this.parameters.userModel instanceof Backbone.Model ){
-
-							this.parameters.userModel.idAttribute = 'url_nickname';
-							this.parameters.userModel.set({'url_nickname': resp.url_nickname}, {'silent':true});
-
-							this.editEntityProgram = new app.ApplyEditEntityProgramView({
-								el: this.$('#content-data-entity-program'),
-								model: this.parameters.userModel,
-								parameters: this.parameters
-							});
-							this.editEntityProgram.trigger('getdata');
-						}
+						this.editUserProgram = new app.ApplyEditUserProgramView({
+							el: this.$('#content-data-user-program'),
+							model: this.model,
+							parameters: this.parameters
+						});
+						this.editUserProgram.render();
 					}
 
 				}else {
