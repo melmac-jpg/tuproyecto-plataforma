@@ -207,7 +207,7 @@
 								<% } %>
 							</div>
 						</div>
-						<input type="hidden" name="video_entidad" class="input-video-project" value="<%- video_entidad %>" required>
+						<input type="hidden" name="video_entidad" class="input-video-project" value="<%- video_entidad %>">
 						<small class="error">Campo obligatorio</small>
 					</div>
 				</div>
