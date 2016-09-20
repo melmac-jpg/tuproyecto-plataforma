@@ -28,7 +28,8 @@ app || (app = {});
             'fecha_discusion': '',
             'srcparams': '',
             'url_profile': '',
-            'origin': ''
+            'origin': '',
+            'url_discusion': ''
         }
     });
 

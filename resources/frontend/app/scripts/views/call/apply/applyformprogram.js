@@ -70,6 +70,11 @@ app || (app = {});
 		*/
 		renderForm: function () {
 
+			var sendParams = {
+				'codigo_usuario': this.parameters.entityModel ? this.parameters.entityModel.get('codigo_usuario') : 0,
+				'codigo_convocatoria': this.model.get('codigo_convocatoria')
+			};
+
 			this.modelApplySurvey.idAttribute = 'url_encuesta';
 			this.modelApplySurvey.set({'url_encuesta': this.model.get('url_encuesta')}, {'silent':true});
 
@@ -82,13 +87,10 @@ app || (app = {});
 				el: this.$('#survey-content'),
 				model: this.modelApplySurvey,
 				parameters: {
-					params: {
-						'codigo_usuario': this.parameters.entityModel ? this.parameters.entityModel.get('codigo_usuario') : 0,
-						'codigo_convocatoria': this.model.get('codigo_convocatoria')
-					}
+					params: sendParams
 				}
 			});
-			this.modelApplySurvey.fetch();
+			this.modelApplySurvey.fetch({data: sendParams});
 		}
 	});
 

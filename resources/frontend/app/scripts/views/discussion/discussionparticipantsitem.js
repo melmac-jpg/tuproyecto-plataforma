@@ -14,12 +14,12 @@ app || (app = {});
         tagName: 'li',
         template: _.template( ($('#participants-discussion-tpl').html() || '') ),
         events: {
-           // 
+           //
         },
 
         /**
         * Constructor Method
-        */ 
+        */
         initialize : function(){
 
             //Init Attributes
@@ -48,18 +48,20 @@ app || (app = {});
             this.$el.html( this.template(attributes) )
 
             if( window.Misc.checkSession(false)) {
-                
+
                 if(!this.model.get('owner')){
                     this.buttonsConnect = this.$('#buttons-connect-friendship');
-                    this.userNetworkModel.set({'seg_codigo_usuario': this.model.get('srcparams'), 'nickname_usuario': this.model.get('nickname_usuario'), 'state_friendship' : this.model.get('state_friendship'), 'owner': true });
+
                     this.buttonsFriendly = new app.UserButtonsFriendlyView({
                         el: this.buttonsConnect,
                         model: this.userNetworkModel,
                         parameters: {
-                            'type_action': ''
+                            'type_action': this.model.get('state_friendship') != 'invitation' ? 'arrow' : ''
                         }
                     });
-                }    
+
+                    this.userNetworkModel.set({'seg_codigo_usuario': this.model.get('srcparams'), 'nickname_usuario': this.model.get('nickname_usuario'), 'state_friendship' : this.model.get('state_friendship'), 'owner': true });
+                }
             }
 
             return this;
@@ -107,7 +109,7 @@ app || (app = {});
                 'callback': (function (conf, re, $wrap) {
                     return function () {
                         $wrap.find('#spinner-load-posts').remove();
-                        
+
                         if( !re.success )
                             window.Misc.showAlertBox( conf );
 

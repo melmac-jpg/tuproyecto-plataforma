@@ -154,7 +154,7 @@ class DiscusionAsesoria extends Model
 			// Data Template
 			$data['comment'] = $discussion->texto_discucion;
 			$data['_url_user_action'] = $discussion->usuario->getProfileUrl();
-			$data['url_discusion'] = URL::route('discusion.show', ['discusion' => TuProyecto::encryptSrcParams([$discussion->codigo_discucion])], false);
+			$data['url_discusion'] = URL::route('discusion.show', ['discusion' => sprintf("%s-%s", 'discusion', $discussion->codigo_discucion)], false);
 			$data['_name_user_action'] = $discussion->usuario->nickname_usuario;
 
 			if(Auth::user()->codigo_usuario == $advice->pemprendedor ){

@@ -28,7 +28,7 @@
 				}
 			}
 
-			.image-profile-entity, .video-profile-entity {
+			.image-profile-entity, .video-profile-entity, .image-profile-user {
 				width: 100%;
 				border: 2px solid $white;
 				margin-top: rem-calc(40);
@@ -53,6 +53,54 @@
 					bottom: 10px;
 					clip: auto;
 					@include opacity(1);
+				}
+			}
+
+			.image-profile-user {
+				max-width: rem-calc(240);
+				min-height: rem-calc(240);
+			}
+		}
+
+		#apply-survey-program {
+
+			.content-step-apply-program {
+				padding: {
+					top: 0;
+					left: 0;
+		    	right: 0;
+		    }
+		    background-color: transparent;
+		    @include box-shadow(none);
+
+				.header-panel-program {
+					top: 0;
+					left: 0;
+					@include box-sizing(border-box);
+				}
+			}
+		}
+
+		#apply-entity-program {
+
+			.btn-floating {
+				width: rem-calc(45);
+				height: rem-calc(45);
+
+				> i {
+					line-height: rem-calc(45);
+				}
+			}
+		}
+
+		.content-progress-apply-program {
+
+			dd, .tab-title {
+				@include flex(0 0 percentage(1/3));
+
+				> a {
+					position: relative;
+					width: 8px;
 				}
 			}
 		}
@@ -94,37 +142,6 @@
 						padding: rem-calc(9 18 10);
 						font-size: rem-calc(13);
 					}
-				}
-			}
-		}
-
-		#apply-survey-program {
-
-			.content-step-apply-program {
-				padding: {
-					top: 0;
-					left: 0;
-		    	right: 0;
-		    }
-		    background-color: transparent;
-		    @include box-shadow(none);
-
-				.header-panel-program {
-					top: 0;
-					left: 0;
-					@include box-sizing(border-box);
-				}
-			}
-		}
-
-		#apply-entity-program {
-
-			.btn-floating {
-				width: rem-calc(45);
-				height: rem-calc(45);
-
-				> i {
-					line-height: rem-calc(45);
 				}
 			}
 		}

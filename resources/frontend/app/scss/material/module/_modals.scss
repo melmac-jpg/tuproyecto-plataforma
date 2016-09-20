@@ -85,7 +85,7 @@
 	@at-root .footer-modal {
 		width: 100%;
 		height: auto;
-		padding: rem-calc(30 30 30);
+		padding: rem-calc(15 30 15);
 
 		ul.share-modal-btns {
 			> li{
@@ -107,11 +107,47 @@
 	}
 
 	&.content-scroll {
+		@include flexbox((
+			display: box !important,
+			box-orient: horizontal
+		), $version: 1);
+		@include flexbox((
+			display: flexbox !important,
+			flex-direction: column
+		), $version: 2);
+		@include flexbox((
+			display: flex !important,
+			flex-direction: column
+		));
+		@include flex-flow(column nowrap);
+
+		.title-modal-top {
+      @include flex(0 0 auto);
+		}
 
 		.content-modal {
-			height: rem-calc(400);
+			@include flex(1 1 auto);
+			height: rem-calc(450);
 			overflow-y: auto;
 			overflow-x: visible;
+		}
+
+		.footer-modal {
+			@include flex(0 0 auto);
+		}
+
+		&.is-fixed {
+			height: auto;
+			max-height: 80%;
+    	min-height: rem-calc(200);
+
+			.content-modal {
+				overflow-y: auto;
+				overflow-x: hidden;
+		    min-height: auto;
+		    height: auto;
+		    max-height: 100%;
+			}
 		}
 	}
 
@@ -132,7 +168,13 @@
 		));
 		@include flex-flow(column nowrap);
 
+
+		.title-modal-top {
+      @include flex(0 0 auto);
+		}
+
 		.content-modal {
+			@include flex(1 1 auto);
 			height: rem-calc(450);
 			overflow-y: auto;
 			overflow-x: hidden;
@@ -143,7 +185,11 @@
 			}
 		}
 
-		&:not(.not-fixed) {
+		.footer-modal {
+			@include flex(0 0 auto);
+		}
+
+		&:not(.not-fixed), &.is-fixed {
 			position: fixed;
 			top: #{$topbar-height + rem-calc(20)} !important;
 			height: auto;
@@ -161,7 +207,7 @@
 	}
 
 	@media #{$mobile-only}, #{$small-only} {
-		&.is-fixed {
+		&.is-fixed, &#modal-base-tp:not(.not-fixed), &#modal-base-material:not(.not-fixed) {
 			top: 0px !important;
 		}
 	}

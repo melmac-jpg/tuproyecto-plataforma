@@ -15,13 +15,13 @@ app || (app = {});
 			'foro/:category': 'getPostsCategory',
 			'foro/:category/:forum': 'getForum',
 			'muro(/)': 'getWallMain',
+			'mentoria/preguntas/evaluacion/mentor/create/:user': 'toEvaluationMentor',
 			'mentoria/preguntas/:question(?*queryString)': 'getMentoringQuestion',
 			'mentoria/preguntas(?*queryString)': 'getQuestionsMain',
+			'mentoria/mentores/create': 'getMentoringCreateMentor',
 			'mentoria/mentores/:mentor': 'getMentorProfile',
-			'mentoria/mentores/create/:user': 'getMentoringCreateMentor',
-			'mentoria(?*queryString)': 'getMentorsMain',
 			'mentoria/mentores(?*queryString)': 'getMentorsMain',
-			'mentoria/preguntas/evaluacion/mentor/create/:user': 'toEvaluationMentor',
+			'mentoria(?*queryString)': 'getMentorsMain',
 			// 'mentoria/:rol/sesiones/:session(?*queryString)': 'getMentoringSession',
 			// 'mentoria/:rol/sesiones/calificacion/create(?*queryString)': 'getMentoringCalificationTask',
 			// 'mentoria/:rol/sesiones/evaluacion/create(?*queryString)': 'toMentoringEvalSession',
@@ -1183,9 +1183,9 @@ app || (app = {});
 		* show create form mentor
 		* @param user
 		*/
-		getMentoringCreateMentor: function (user) {
+		getMentoringCreateMentor: function () {
 
-			this.metoringSwitchRoles.parameters = {'action': 'mentor', 'user': user };
+			this.metoringSwitchRoles.parameters = {'action': 'mentor' };
 			this.metoringSwitchRoles.render();
 		},
 

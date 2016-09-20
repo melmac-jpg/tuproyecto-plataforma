@@ -355,11 +355,6 @@ app || (app = {});
 						if( resp.success !== undefined ) {
 							if( resp.success ){
 
-								// _this.model.save({'imagen_usuario': resp.file_path}, {
-								//     patch: true,
-								//     wait: true
-								// });
-
 								_this.$('.image-entity-program').attr('src', resp.file_path);
 								_this.$('#imagen_usuario').val(resp.file_path);
 
