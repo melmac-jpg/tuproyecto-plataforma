@@ -25,11 +25,7 @@
 							<div class="small-12 columns">
 								<h4 class="thin-header sky-blue-text">Experiencia profesional</h4>
 								<p class="clean-bottom gray-dark-text"> ¿Qué roles ha desempeñado durante su carrera profesional? ¿Qué experiencia le gustaría compartir en una relación de mentoría? ¿De qué logros se siente más orgulloso?</p>
-
-								<div class="input-field">
-									<textarea required name="experiencia_usuario" id="experiencia_usuario" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- experiencia_usuario %></textarea>
-									<label for="experiencia_usuario">Descripción</label>
-								</div>
+								<textarea required name="experiencia_usuario" id="experiencia_usuario" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200" placeholder="Descripción"><%- experiencia_usuario %></textarea>
 							</div>
 						</div>
 
@@ -37,11 +33,7 @@
 							<div class="small-12 columns">
 								<h4 class="thin-header sky-blue-text">¿Cómo le gustaría ayudar?</h4>
 								<p class="clean-bottom gray-dark-text">¿Qué clase de retos de negocios le interesan más? ¿Qué actividades prefiere cuando brinda consejo a otros? ¿De qué manera cree que su ayuda puede generar más valor?</p>
-
-								<div class="input-field">
-									<textarea required name="forma_ayuda_mentoria" id="forma_ayuda_mentoria" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- forma_ayuda_mentoria %></textarea>
-									<label for="forma_ayuda_mentoria">Descripción</label>
-								</div>
+								<textarea required name="forma_ayuda_mentoria" id="forma_ayuda_mentoria" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200" placeholder="Descripción"><%- forma_ayuda_mentoria %></textarea>
 							</div>
 						</div>
 
@@ -90,7 +82,6 @@
 											<option value="{{ $key }}">{{ $value }}</option>
 										@endforeach
 									</select>
-									<label>Especialidad:</label>
 								</div>
 							</div>
 							<div class="small-6 columns">
@@ -102,7 +93,10 @@
 									@foreach( App\EtapaProyecto::getStages() as $value)
 										<li>
 											<input type="checkbox" name="codigo_etapa_proyecto[]" id="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" value="{{ $value->codigo_etapa_proyecto }}" class="filled-in">
-											<label for="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" >{{ $value->nombre_etapa_proyecto }}</label>
+											<label for="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}">
+												{{ $value->nombre_etapa_proyecto }}
+												<span class="text-sm">{{ $value->descripcionetapa_proyecto }}</span>
+											</label>
 										</li>
 									@endforeach
 								</ul>

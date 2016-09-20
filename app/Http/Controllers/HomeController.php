@@ -49,7 +49,7 @@ class HomeController extends Controller {
 	{
 		if (Request::ajax()) {
 			$path = Input::has('path') ? Input::get('path'): null;
-			return Response::json(array('breadcrumbs' => TuProyecto::breadcrumb($path)));
+			return Response::json(['breadcrumbs' => TuProyecto::breadcrumb($path)]);
 		}
 	}
 

@@ -182,14 +182,9 @@ class UsuarioController extends Controller {
 			   			$person->fill($data);
 						$person->save();
 
-						$c = Usuario::getDataUser($user->nickname_usuario);
-						DB::rollback();
-						return Response::json(['success' => false, 'errors' => "TODO OK -> {$user->nickname_usuario}"]);
-						$response->success = true;
-
-
 						// Prepare response
 						$response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));
+						$response->success = true;
 						$response->redirect = url(RegistroSesion::getInstitutionHome());
 
 						// Commit Transaction
@@ -377,5 +372,27 @@ class UsuarioController extends Controller {
 			return Response::json( Usuario::buildUser($user) );
 		}
 		return View::make('core/user/main');
+	}
+
+	/**
+	 * Display the resource from session.
+	 *
+	 * @return Response
+	 */
+	public function auth()
+	{
+		if (Request::ajax()) {
+			$user = Usuario::select('usuario.*', 'codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona','forma_ayuda_mentoria')
+	 			->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario')
+	 			->where('usuario.codigo_usuario', '=', Auth::user()->codigo_usuario)
+	 			->first();
+
+	 		if(!$user instanceof Usuario) {
+	            abort(404);
+			}
+
+			return Response::json( Usuario::buildUser($user) );
+		}
+		abort(404);
 	}
 }

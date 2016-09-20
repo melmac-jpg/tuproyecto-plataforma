@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, Response, Auth, App, Input, DB, Lang;
+use Request, Response, Auth, App, Input, DB, Lang, Log;
 
 use App\EspecialidadUsuario, App\Especialidad, App\Estado;
 
