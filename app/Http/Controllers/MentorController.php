@@ -43,7 +43,10 @@ class MentorController extends Controller
      */
     public function create()
     {
-        return view('core/mentoring/main');
+		if( Auth::user()->hasRole(['mentor']) === false ) {
+        	return view('core/mentoring/main');
+        }
+		return redirect()->route('mentoria.mentores.show', [ 'mentores' => Auth::user()->nickname_usuario ]);
     }
 
     /**
