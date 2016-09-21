@@ -61,9 +61,8 @@ $breakpoint-grid-queries:
 				> .columns:not( .#{$size}-#{$total-columns} ), > [class*="column"]:not( .#{$size}-#{$total-columns} ) {
 
 					&[class*="#{$size}"] {
-						display: table-cell;
 						vertical-align: middle;
-						@include align-self(flex-start);
+						@include align-self(center);
 
 						&, & + [class*="column"]:last-child {
 							float: none;
