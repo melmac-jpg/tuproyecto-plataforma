@@ -11,16 +11,15 @@ app || (app = {});
 
     app.CourseListView = Backbone.View.extend({
 
-        el: '#course-content',
-        template: _.template( ($('#course-list-tpl').html() || '') ),
+        el: '#section-course-list',
         events: {
 
         },
         parameters: {
             dataFilter: {},
-            type: 'cursos'
-        }
-        ,
+            'ul-view': '',
+            type: ''
+        },
 
         /**
         * Constructor Method
@@ -30,9 +29,10 @@ app || (app = {});
             _.bindAll(this, 'onLoadMore');
 
             // extends parameters
-
             if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = $extend({}, this.parameters, opts.parameters);
+            
+            //Init Attributes
 
             // Events Listener
             this.listenTo( this.collection, 'add', this.addOne );
@@ -55,12 +55,9 @@ app || (app = {});
             attributes.type = this.parameters['type'];
             attributes.dataFilter = this.parameters['dataFilter'];
 
-            this.$el.html( this.template(attributes) );
-
             //Init Attributes
             this.$noResults = this.$('.no-results-filter');
-            this.$wrapPagination = this.$('.wrap-pagination');
-            this.$wrapperData = this.$('.browse-list-courses');
+            this.$wrapperData = this.parameters['ul-view'];
 
             return this;
         },
@@ -111,6 +108,7 @@ app || (app = {});
         * Load spinner on the request
         */
         loadSpinner: function (target, xhr, opts) {
+
             window.Misc.setSpinner( this.$wrapperData );
         },
 
@@ -123,8 +121,8 @@ app || (app = {});
                 this.$noResults.fadeIn('fast');
 
             window.Misc.removeSpinner({
-                'wrap': this.$el,
-                'direct': false
+                'wrap': this.$wrapperData,
+                'direct': false 
             });
         },
 

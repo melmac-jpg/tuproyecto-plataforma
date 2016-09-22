@@ -29,9 +29,7 @@ app || (app = {});
             'nombre_ciudad': '',
             'nombre_pais': '',
             'codigo_privacidad_contenido': 0,
-            'nickname_usuario': '',
             'imagen_usuario': '',
-            'nombre_usuario': '',
             'tags': null,
             'video_entidad': null,
             'facebook_usuario': null,
@@ -41,10 +39,10 @@ app || (app = {});
             'contador_comentario': 0,
             'contador_like': 0,
             'srcparams': '',
-            'updated_at': '', 
-            'nombre_clase_emprendimiento': '', 
-            'identificacion_usuario': '', 
-            'codigo_categoria_clase_espacio': 0, 
+            'updated_at': '',
+            'nombre_clase_emprendimiento': '',
+            'identificacion_usuario': '',
+            'codigo_categoria_clase_espacio': 0,
             'owner': false,
             'creator': false,
             'codigo_usuario': 0,
@@ -81,7 +79,7 @@ app || (app = {});
         */
         resetAttrs: function (opts) {
             opts || (opts = {});
-            
+
             var setAttrs = {};
             setAttrs[this.idAttribute] = null;
 

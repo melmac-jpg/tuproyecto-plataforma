@@ -5,13 +5,27 @@
 
 .fx-main-content {
 	width: 100%;
-	@include display-flex;
+	@include flexbox((
+		display: box,
+		box-orient: vertical
+	), $version: 1);
+	@include flexbox((
+		display: flexbox,
+		flex-direction: row
+	), $version: 2);
+	@include flexbox((
+		display: flex,
+		flex-direction: row
+	));
+	@include flex-flow(row wrap);
+	@include align-items(flex-start);
 
 	.fx-col-left, .fx-col-right {
 		min-width: rem-calc(240);
 		background-color: $white;
-		@include display-flex;
-		@include flex-direction(column);
+		// @include display-flex;
+		// @include flex-direction(column);
+		@include flex(0 1 auto);
 		@include box-shadow($box-shadow-item);
 		z-index: 3;
 	}
@@ -38,11 +52,12 @@
 
 	.fx-col-content {
 		min-width: 1px;
-		@include display-flex;
-		@include flex-direction(column);
-		@include flex(1);
+		// @include display-flex;
+		// @include flex-direction(column);
+		@include flex(1 0 1%);
 	}
 
+	// icon arrow side
 	.side-nav-arrow {
 		position: absolute;
 		display: inline-block;
@@ -58,6 +73,7 @@
 		}
 	}
 
+	// buttons for hide panel
 	.hide-fx-left-btn, .hide-fx-right-btn {
 		width: 100%;
 		position: relative;

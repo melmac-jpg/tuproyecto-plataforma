@@ -27,6 +27,8 @@
 			}
 
 			.destapafuturo-stats-list {
+				list-style: outside none none;
+
 				.stats-box {
 					&:not(:last-child){
 						margin-bottom: rem-calc(20);

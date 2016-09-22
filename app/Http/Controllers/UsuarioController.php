@@ -382,11 +382,7 @@ class UsuarioController extends Controller {
 	public function auth()
 	{
 		if (Request::ajax()) {
-			$user = Usuario::select('usuario.*', 'codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona','forma_ayuda_mentoria')
-	 			->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario')
-	 			->where('usuario.codigo_usuario', '=', Auth::user()->codigo_usuario)
-	 			->first();
-
+			$user = Usuario::getDataUser(Auth::user()->nickname_usuario);
 	 		if(!$user instanceof Usuario) {
 	            abort(404);
 			}

@@ -207,6 +207,10 @@ button, .button {
 // header panel
 .content-header-panel {
 	background-color: #{$secondary-bg-color};
+
+	&.with-gradient {
+		@include background-horizontal(scale-color($secondary-bg-color, $lightness: -10%), $secondary-bg-color);
+	}
 }
 
 // 05. List items

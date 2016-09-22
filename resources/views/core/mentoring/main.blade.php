@@ -1186,6 +1186,9 @@
 										{{-- Render template edit form--}}
 									</div>
 								</div>
+								<div id="mentor-level-development-container" class="editable-item">
+									{{-- Render info level development --}}
+								</div>
 							</div>
 
 						</div>

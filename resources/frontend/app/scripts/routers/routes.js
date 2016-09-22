@@ -59,7 +59,8 @@ app || (app = {});
 			'confirmar/entidad/:user': 'getConfirmProfileEntity',
 			'register(/)': 'initRegister',
 			'notificaciones(/)': 'getNotificationMain',
-			'discusion/:discusion': 'getDiscussion'
+			'discusion/:discusion': 'getDiscussion',
+			'evaluacion(/)': 'getEvaluationProjectsMain'
 
 		},
 
@@ -142,6 +143,7 @@ app || (app = {});
 			/*Course Resources*/
 			this.courseList = new app.CourseList();
 			this.courseListView = new app.CourseListView( {collection: this.courseList, attributes:{type: 'cursos'}} );
+			this.baseCourseView = new app.BaseCourseView();
 
 			/*Blog Resources*/
 			this.blogArticleModel = new app.BlogArticleModel();
@@ -158,16 +160,19 @@ app || (app = {});
 			/*User Resources*/
 			this.usersList = new app.UsersList();
 
+			/*Evaluator projects resources*/
+			this.evaluationProjectBase = new app.EvaluationProjectBaseView();
+
 			/*Notification Resources*/
 			this.notificationList = new app.NotificationList();
 
 			//Events handlers
 			this.on('route', this.checkSection );
-			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor route:getMentorsMain route:getMentorProfile route:toEvaluationMentor route:getQuestionsMain route:getDiscussion', this.buildBreadcrumb );
+			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor route:getMentorsMain route:getMentorProfile route:toEvaluationMentor route:getQuestionsMain route:getDiscussion route:getEvaluationProjectsMain', this.buildBreadcrumb );
 			/*handlers*/
 			this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
 			this.on('route:getForumMain route:getProject route:getGroup route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
-			this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory route:getCourse route:getBlogMain route:getArticle route:getSearchMain route:getCallMain route:getProjectMain route:getGroupMain', this.filterMenu);
+			this.on('route:getMarketPlaceMain route:getLearnMain route:getLearnCategory route:getCourse route:getBlogMain route:getArticle route:getSearchMain route:getCallMain route:getProjectMain route:getGroupMain route:getEvaluationProjectsMain', this.filterMenu);
 		},
 
 		isOpenedMenu: false,
@@ -614,20 +619,19 @@ app || (app = {});
 		*/
 		getLearnMain: function (type, queryString) {
 
-			type || ( type = 'cursos' );
+			type || ( type = 'principal' );
 
 			var queries = this.parseQueryString(queryString);
+
 			var parameters = {
-				dataFilter: queries,
-				type: type
+				type: type,
+				action: '',
+				dataFilter: queries
 			};
 
-			$('#lecture-course').html('');
-
-			// Render view courseListView base
-			this.courseListView.parameters = parameters;
-			this.courseListView.render();
-			this.courseListView.trigger('getData', {type: type});
+			// Render view course base
+			this.baseCourseView.parameters = parameters;
+			this.baseCourseView.render();
 		},
 
 		/**
@@ -1195,7 +1199,6 @@ app || (app = {});
 		getMentorsMain: function (queryString) {
 
 			var queries = this.parseQueryString(queryString);
-
 			this.metoringSwitchRoles.parameters = {'tab': 'mentores', 'action': 'mentores', 'dataFilter': queries};
 			this.metoringSwitchRoles.render();
 		},
@@ -1257,6 +1260,20 @@ app || (app = {});
 
 			this.discussionView = new app.DiscussionView({ model: this.discussionModel });
 			this.discussionModel.fetch();
+		},
+
+		/**
+		* show view evaluator
+		*/
+		getEvaluationProjectsMain: function () {
+
+			var parameters = {
+				section: 'evaluationList',
+				dataFilter: {}
+			};
+
+			this.evaluationProjectBase.parameters = _.extend({}, this.evaluationProjectBase.parameters, parameters);
+			this.evaluationProjectBase.render();
 		}
 
 	}) );

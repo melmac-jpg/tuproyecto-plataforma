@@ -283,11 +283,11 @@ Route::resource('convocatoria', 'ConvocatoriaController', ['only' => ['index']])
 */
 Route::group(['prefix' => 'aprende'], function()
 {
-	Route::get('{type}/{category}/{course}/contenido/{theme}/{class}', array('as' => 'aprende.curso.tema.clase', 'uses' => 'AprendeController@showCourseThemeClass'))->where('type', 'cursos|miscursos');
-	Route::get('{type}/{category}/{course}/contenido', ['as' => 'aprende.contenido', 'uses' => 'AprendeController@showContentCourse'])->where('type', 'cursos|miscursos');
-	Route::get('{type}/{category}/{course}', array('as' => 'aprende.categoria.curso', 'uses' => 'AprendeController@showCategoryCourse'))->where('type', 'cursos|miscursos');
-	Route::get('{type}/{category}', array('as' => 'aprende.categoria', 'uses' => 'AprendeController@filterCategory'))->where('type', 'cursos|miscursos');
-	Route::get('{type}', array('as' => 'aprende.tipo', 'uses' => 'CursoController@index'))->where('type', 'cursos|miscursos');
+	Route::get('{type}/{category}/{course}/contenido/{theme}/{class}', array('as' => 'aprende.curso.tema.clase', 'uses' => 'AprendeController@showCourseThemeClass'))->where('type', 'cursos|micontenido');
+	Route::get('{type}/{category}/{course}/contenido', ['as' => 'aprende.contenido', 'uses' => 'AprendeController@showContentCourse'])->where('type', 'cursos|micontenido');
+	Route::get('{type}/{category}/{course}', ['as' => 'aprende.categoria.curso', 'uses' => 'AprendeController@showCategoryCourse'])->where('type', 'cursos|micontenido');
+	Route::get('{type}/{category}', ['as' => 'aprende.categoria', 'uses' => 'AprendeController@filterCategory'])->where('type', 'cursos|micontenido');
+	Route::get('{type}', ['as' => 'aprende.tipo', 'uses' => 'CursoController@index'])->where('type', 'cursos|webinars|conferencias|micontenido');
 
 	//Prefix Curso
 	Route::group(['prefix' => 'curso'], function()
@@ -305,7 +305,6 @@ Route::group(['prefix' => 'aprende'], function()
 		Route::resource('tema', 'TemaCursoController', ['only' => ['index']]);
 		Route::get('{curso}', array('as' => 'aprende.curso.curso', 'uses' => 'CursoController@showUrl'));
 	});
-
 	Route::resource('curso', 'CursoController', ['only' => ['index','update']]);
 });
 Route::resource('aprende', 'AprendeController', ['only' => ['index']]);
@@ -369,6 +368,16 @@ Route::group(['prefix' => 'marketplace'], function()
 
 });
 Route::resource('marketplace', 'ProductoController', ['only' => ['index','create','store','show','update','destroy']]);
+
+/*
+| Prefix Evaluador
+*/
+Route::group(['prefix' => 'evaluacion'], function()
+{
+
+});
+Route::resource('evaluacion', 'EvaluacionEmprendimientoController', ['only' => ['index']]);
+
 
 /*
 | Prefix Attached
