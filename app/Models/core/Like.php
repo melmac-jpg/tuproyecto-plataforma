@@ -237,11 +237,70 @@ class Like extends Model {
 	public static function contador($id_recurso, $codigo_recurso_modulo)
 	{
 		$likes = 0;
-   // 		switch ($id_recurso) {
-   // 			case Recurso::getResource('muro.gestion'):
-   // 				# code...
-			// break;
-   // 		}
+   		switch ($id_recurso) {
+   			case Recurso::getResource('muro.gestion'):
+				$objResource = Muro::find($codigo_recurso_modulo);
+				if($objResource instanceof Muro) {
+					$likes = $objResource->contador_like;
+				}
+			break;
+
+			case Recurso::getResource('muro.comentario'):
+				$objResource = Comentario::find($codigo_recurso_modulo);
+				if($objResource instanceof Comentario) {
+					$likes = $objResource->contador_like;
+				}
+			break;
+
+			case Recurso::getResource('foro.gestion'):
+				$objResource = Foro::find($codigo_recurso_modulo);
+				if($objResource instanceof Foro) {
+					$likes = $objResource->contador_like;
+				}
+			break;
+
+			case Recurso::getResource('foro.comentario'):
+				$objResource = RespuestaForo::find($codigo_recurso_modulo);
+				if($objResource instanceof RespuestaForo) {
+					$likes = $objResource->contador_like;
+				}
+			break;
+
+			case Recurso::getResource('proyectos.gestion'):
+				$objResource = Entidad::find($codigo_recurso_modulo);
+				if($objResource instanceof Entidad) {
+					$likes = $objResource->contador_like;
+				}
+			break;
+
+			case Recurso::getResource('blog.gestion'):
+				$objResource = Contenido::find($codigo_recurso_modulo);
+				if($objResource instanceof Contenido) {
+					$likes = $objResource->contador_like;
+				}
+			break;
+
+			case Recurso::getResource('discusion.gestion'):
+				$objResource = Discusion::find($codigo_recurso_modulo);
+				if($objResource instanceof Discusion) {
+					$likes = $objResource->contador_like;
+				}
+			break;
+
+			case Recurso::getResource('discusion.comentario'):
+				$objResource = Comentario::find($codigo_recurso_modulo);
+				if($objResource instanceof Comentario) {
+					$likes = $objResource->contador_like;
+				}
+			break;
+
+			case Recurso::getResource('producto.gestion'):
+				$objResource = Producto::find($codigo_recurso_modulo);
+				if($objResource instanceof Producto) {
+					$likes = $objResource->contador_like;
+				}
+			break;
+   		}
 
    		return $likes;
 	}
