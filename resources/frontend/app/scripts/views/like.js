@@ -59,6 +59,12 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
 
+           	// overwrite id attribute of model
+           	if( this.model.changed.codigo_like !== undefined ) {
+           		this.model.idAttribute = 'codigo_like';
+        		this.model.set( {codigo_like: this.model.get('codigo_like')}, {'silent':true} );
+           	}
+
             if( !this.$el.hasClass('no-text-like') ){
                 this.$el.html( attributes.value_txt );
             }else{
@@ -141,7 +147,7 @@ app || (app = {});
 
                 if( !this.$el.hasClass('disabled') ){
 
-                    if( this.model.id !== undefined ){
+                    if( this.model.changed.codigo_like !== undefined && this.model.get('auth_like') === true ){
 
                     	// remove like
                     	if(this.collection.length){
@@ -198,7 +204,10 @@ app || (app = {});
 		* fetch one like
         */
         fetchOneLike: function () {
-        	this.model.fetch( {data:{'srcparams': this.attributes['data-srcparams']}, reset:true} );
+
+        	this.model.idAttribute = 'srcparams';
+        	this.model.set( {srcparams: this.attributes['data-srcparams']}, {'silent':true} );
+        	this.model.fetch();
         },
 
         /**

@@ -20,7 +20,7 @@ class MentorController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('auth');
+        $this->middleware('auth', ['except' => ['show']]);
     }
 
     /**
@@ -57,6 +57,7 @@ class MentorController extends Controller
      */
     public function store(Request $request)
     {
+
         if ($request->ajax()) {
             $data = $request->all();
             $user = Usuario::find(Auth::user()->codigo_usuario);
@@ -81,13 +82,14 @@ class MentorController extends Controller
 
                 // Stage Mentoring
                 $items = EtapaProyecto::getStages();
+
                 foreach ($items as $item) {
                     if($request->has("codigo_etapa_proyecto_$item->codigo_etapa_proyecto")) {
                         //Stage mentoring for user
-                        $stageMentorinUser = EtapaMentoria::where('codigo_persona', '=', $person->codigo_persona)->where('codigo_etapa_proyecto', $item->codigo_etapa_proyecto)->first();
+                        $stageMentorinUser = EtapaMentoria::where('codigo_usuario', '=', $user->codigo_usuario)->where('codigo_etapa_proyecto', $item->codigo_etapa_proyecto)->first();
                         if(!$stageMentorinUser instanceof EtapaMentoria){
                             $stageMentoring = new EtapaMentoria();
-                            $stageMentoring->codigo_persona = $person->codigo_persona;
+                            $stageMentoring->codigo_usuario = $user->codigo_usuario;
                             $stageMentoring->codigo_etapa_proyecto = $request->input("codigo_etapa_proyecto_$item->codigo_etapa_proyecto");
                             $stageMentoring->codigo_estado = Estado::getState('active');
                             $stageMentoring->save();
@@ -135,28 +137,27 @@ class MentorController extends Controller
      */
     public function show(Request $request, $id)
     {
+        // Type encrypt params
+        switch (Input::has('type')) {
+            case 'encrypt':
+                // Decrypt src-params
+                list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
+                if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+                    App::abort(403);
+                }
+                $user = Usuario::find($codigo_usuario);
+                $mentor = Usuario::getDataUser($user->nickname_usuario);
+                break;
+            default:
+                $mentor = Usuario::getDataUser($id);
+                break;
+        }
+
+        if(!$mentor instanceof Usuario) {
+            abort(404);
+        }
         if ($request->ajax()) {
-
-            // Type encrypt params
-            switch (Input::has('type')) {
-                case 'encrypt':
-                    // Decrypt src-params
-                    list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
-                    if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-                        App::abort(403);
-                    }
-                    $user = Usuario::find($codigo_usuario);
-                    $mentor = Persona::getMentorUrl($user->nickname_usuario);
-                    break;
-                default:
-                    $mentor = Persona::getMentorUrl($id);
-                    break;
-            }
-
-            if(!$mentor instanceof Persona) {
-                abort(404);
-            }
-            return response()->json(Persona::buildMentor($mentor));
+            return response()->json(Usuario::buildUser($mentor));
         }
         return view('core/mentoring/main');
     }
@@ -181,6 +182,7 @@ class MentorController extends Controller
      */
     public function update(Request $request, $id)
     {
+        // dd($request->all());
         if($request->ajax()) {
             // Decrypt src-params
             list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
@@ -211,11 +213,30 @@ class MentorController extends Controller
 
                     $user->fill($data);
 
+                    // Stage Mentoring
+                    $items = EtapaProyecto::getStages();
+
+                    $user->estapamentoria()->detach();
+
+                    foreach ($items as $item) {
+                        if($request->has("codigo_etapa_proyecto_$item->codigo_etapa_proyecto")) {
+                            //Stage mentoring for user
+                            $stageMentorinUser = EtapaMentoria::where('codigo_usuario', '=', $user->codigo_usuario)->where('codigo_etapa_proyecto', $item->codigo_etapa_proyecto)->first();
+                            if(!$stageMentorinUser instanceof EtapaMentoria){
+                                $stageMentoring = new EtapaMentoria();
+                                $stageMentoring->codigo_usuario = $user->codigo_usuario;
+                                $stageMentoring->codigo_etapa_proyecto = $request->input("codigo_etapa_proyecto_$item->codigo_etapa_proyecto");
+                                $stageMentoring->codigo_estado = Estado::getState('active');
+                                $stageMentoring->save();
+                            }
+                        }
+                    }
+
                     $person->save();
                     $user->save();
 
                     // Prepare response
-                    $response = Persona::buildMentor(Persona::getMentorUrl($user->nickname_usuario));
+                    $response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));
                     $response->success = true;
 
                     DB::commit();

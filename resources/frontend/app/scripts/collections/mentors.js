@@ -15,7 +15,7 @@ app || (app = {});
         url: function (){
            return window.Misc.urlFull( Route.route('mentoria.mentores.index') );
         },
-        model: app.MentorModel,
+        model: app.UserModel,
 
         state: {
             firstPage: 0,

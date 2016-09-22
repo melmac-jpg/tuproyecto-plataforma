@@ -92,7 +92,7 @@ app || (app = {});
 					parameters: {
 						'nameForm': '#form-filters-mentor',
 						'callBackFilter': function (newDataFilter) {
-							app.AppRouter.navigate( Route.route('mentoria.mentor.index', newDataFilter), {trigger: false, replace: true} );
+							app.AppRouter.navigate( Route.route('mentoria.mentores.index', newDataFilter), {trigger: false, replace: true} );
 							_this.trigger('getData', newDataFilter, true);
 						},
 						'dataFilter': _.extend({
@@ -160,6 +160,7 @@ app || (app = {});
 
 			this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
 			this.pageOld = this.collection.state.currentPage;
+
 		},
 
 		/**

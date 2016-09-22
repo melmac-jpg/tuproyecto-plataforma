@@ -143,6 +143,7 @@ app || (app = {});
 			/*Course Resources*/
 			this.courseList = new app.CourseList();
 			this.courseListView = new app.CourseListView( {collection: this.courseList, attributes:{type: 'cursos'}} );
+			this.baseCourseView = new app.BaseCourseView();
 
 			/*Blog Resources*/
 			this.blogArticleModel = new app.BlogArticleModel();
@@ -618,20 +619,19 @@ app || (app = {});
 		*/
 		getLearnMain: function (type, queryString) {
 
-			type || ( type = 'cursos' );
+			type || ( type = 'principal' );
 
 			var queries = this.parseQueryString(queryString);
+
 			var parameters = {
-				dataFilter: queries,
-				type: type
+				type: type,
+				action: '',
+				dataFilter: queries
 			};
 
-			$('#lecture-course').html('');
-
-			// Render view courseListView base
-			this.courseListView.parameters = parameters;
-			this.courseListView.render();
-			this.courseListView.trigger('getData', {type: type});
+			// Render view course base
+			this.baseCourseView.parameters = parameters;
+			this.baseCourseView.render();
 		},
 
 		/**
@@ -1199,7 +1199,6 @@ app || (app = {});
 		getMentorsMain: function (queryString) {
 
 			var queries = this.parseQueryString(queryString);
-
 			this.metoringSwitchRoles.parameters = {'tab': 'mentores', 'action': 'mentores', 'dataFilter': queries};
 			this.metoringSwitchRoles.render();
 		},

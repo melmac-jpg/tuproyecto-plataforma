@@ -72,7 +72,7 @@ class Like extends Model {
 	   		$data = $query->get();
    		}
 
-		$likes = array();
+		$likes = [];
 		if(isset($data)) {
    			if(count($data) > 0) {
 				foreach ($data as $like) {
@@ -183,7 +183,7 @@ class Like extends Model {
 				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource comment project']));
 			}
 			$object->gamification_class = 'proyectos.comentario.like';
-		
+
 		}elseif ($id_recurso === Recurso::getResource('blog.gestion')) {
 			// Blog
 			$objResource = Contenido::find($codigo_recurso_modulo);
@@ -191,7 +191,7 @@ class Like extends Model {
 				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource blog']));
 			}
 			$object->gamification_class = 'blog.gestion.like';
-		
+
 		}elseif ($id_recurso === Recurso::getResource('blog.comentario')) {
 			// Comentario Blog
 			$objResource = Comentario::find($codigo_recurso_modulo);
@@ -199,8 +199,8 @@ class Like extends Model {
 				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource comment blog']));
 			}
 			$object->gamification_class = 'blog.comentario.like';
-		
-		
+
+
 		}elseif ($id_recurso === Recurso::getResource('discusion.gestion')) {
 			// Discussion
 			$objResource = Discusion::find($codigo_recurso_modulo);
@@ -208,7 +208,7 @@ class Like extends Model {
 				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource discussion']));
 			}
 			$object->gamification_class = 'discusion.gestion.like';
-		
+
 		}elseif ($id_recurso === Recurso::getResource('discusion.comentario')) {
 			// Comentario Discussion
 			$objResource = Comentario::find($codigo_recurso_modulo);
@@ -216,7 +216,7 @@ class Like extends Model {
 				throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso not exists resource comment discussion']));
 			}
 			$object->gamification_class = 'discusion.comentario.like';
-		
+
 		}elseif ($id_recurso === Recurso::getResource('producto.gestion')) {
 			// Product
 			$objResource = Producto::find($codigo_recurso_modulo);
@@ -232,6 +232,18 @@ class Like extends Model {
 
 		// Return
 		return $object;
+	}
+
+	public static function contador($id_recurso, $codigo_recurso_modulo)
+	{
+		$likes = 0;
+   // 		switch ($id_recurso) {
+   // 			case Recurso::getResource('muro.gestion'):
+   // 				# code...
+			// break;
+   // 		}
+
+   		return $likes;
 	}
 
 	/**

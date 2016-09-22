@@ -37,7 +37,8 @@ app || (app = {});
                 'experience': {'nameView': 'mentorEditExperience', 'nameClassView': 'MentorEditExperience', 'renderTo': '#mentor-experience-container .field-editing'},
                 'expertise': {'nameView': 'mentorEditExpertise', 'nameClassView': 'MentorEditExpertise', 'renderTo': '#drop-edit-form-alt'},
                 'specialities': {'nameView': 'mentorEditSpecialities', 'nameClassView': 'MentorEditSpecialities', 'renderTo': false},
-                'economics': {'nameView': 'editPersonEconomicSectorList', 'nameClassView': 'EditPersonEconomicSectorList', 'renderTo': false}
+                'economics': {'nameView': 'editPersonEconomicSectorList', 'nameClassView': 'EditPersonEconomicSectorList', 'renderTo': false},
+                'level-development': {'nameView': 'mentorEditLevelDevelopment', 'nameClassView': 'MentorEditLevelDevelopment', 'renderTo': '#drop-edit-form-alt'}
             };
 
             var _this = this;
@@ -132,6 +133,14 @@ app || (app = {});
                     _this.renderViewToEdit('expertise', {
                         parameters: {
                             'dropdown': _this.editForms['expertise'].renderTo
+                        }
+                    });
+                },
+
+                'level-development' : function() {
+                    _this.renderViewToEdit('level-development', {
+                        parameters: {
+                            'dropdown': _this.editForms['level-development'].renderTo
                         }
                     });
                 },

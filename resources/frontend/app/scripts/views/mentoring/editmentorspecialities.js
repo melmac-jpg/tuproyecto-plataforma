@@ -13,7 +13,7 @@ app || (app = {});
 
 		el: '#mentor-specialities-container',
 		events: {
-			'change .choice-filter-specialities': 'onEditForm'
+			'change #codigo_especialidad': 'onEditForm'
 		},
 		parameters: {
 			codigo_usuario: '',
@@ -58,6 +58,7 @@ app || (app = {});
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
+
 		},
 
 		/*
@@ -109,11 +110,12 @@ app || (app = {});
 		},
 
 		/**
-		* update project fields
+		* update specialities
 		*/
 		onEditForm: function (e) {
-			e.preventDefault();
 
+			if( e !== undefined )
+                e.preventDefault();
 			data = {
 				'codigo_especialidad': this.$('#codigo_especialidad').find('option:selected').val(),
 				'codigo_usuario': this.parameters['codigo_usuario'],
