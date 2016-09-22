@@ -141,7 +141,6 @@ class LikeController extends Controller {
 
 		            return response()->json( $response );
 		   		}
-
             	return response()->json(['success' => true, 'auth_like' => false, 'contador_like' => $contador_like]);
 
             }catch(\Exception $e){
