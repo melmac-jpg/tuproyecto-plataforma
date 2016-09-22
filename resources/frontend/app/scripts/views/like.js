@@ -149,7 +149,7 @@ app || (app = {});
                         'data-srcparams': this.$el.data('srcparams')
                     }
                 } );
-                
+
                 // Change modal title
                 this.$modalBase.find('.inner-title-modal').html('Votación para elegir un proyecto destacado').attr('area-title');
                 this.$modalBase.find('.content-modal').html( this.voteView.render().el );
