@@ -247,6 +247,10 @@
 		@include side-radius(bottom);
 	}
 
+	&.header-section {
+		border-bottom: none;
+	}
+
 	.circle-icon-hpanel {
 		@include icon-circle(
 			$font-size: rem-calc(48),

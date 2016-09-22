@@ -96,6 +96,16 @@
 		/**
 		*
 		*/
+		dropdownSlide: function () {
+			$(document).on('click', '.selector', function(event) {
+				event.preventDefault();
+				/* Act on the event */
+			});
+		},
+
+		/**
+		*
+		*/
 		dropdownsMotion: function () {
 			$(document).on('click.fndtn.dropdown', '.btn-plus-create', function (event) {
 				event.preventDefault();
