@@ -68,6 +68,37 @@
 
 	</script>
 
+	<script type="text/template" id="edit-mentor-level-development-form-tpl">
+
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-mentor-level-development') ) !!}
+			<div class="row">
+				<div class="small-12 columns input-field">
+					<div class="input-field">
+						<h4 class="thin-header sky-blue-text">Nivel de desarrollo</h4>
+						<p class="clean-bottom gray-dark-text">¿En qué nivel de desarrollo te gustaría apoyar más?</p>
+					</div>
+					<ul class="no-bullet list-separator">
+						@foreach( App\EtapaProyecto::getStages() as $value)
+							<li>
+								<input type="checkbox" name="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" id="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" value="{{ $value->codigo_etapa_proyecto }}" class="filled-in" <%- (_.contains(stage_mentoring, {{ $value->codigo_etapa_proyecto }}) ? 'checked' : '')%> >
+								<label for="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}">	
+									{{ $value->nombre_etapa_proyecto }}
+									<span class="text-sm">{{ $value->descripcionetapa_proyecto }}</span>
+								</label>
+							</li>
+						@endforeach
+					</ul>
+				</div>
+			</div>
+			<div class="row">
+				<div class="columns tablet-4 tablet-offset-8">
+					{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+				</div>
+			</div>
+		{!! Form::close() !!}
+
+	</script>
+
 	{{-- Info mentor expertise template --}}
 	<script type="text/template" id="info-expertise-mentor-tpl">
 		<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="expertise">
@@ -76,6 +107,27 @@
 				<%= _.isUndefined(nombre_especialidad) || _.isNull(nombre_especialidad) || nombre_especialidad == '' ? '<span class="edit-no-result text-dmd">Especialidad...</span>' : '' %>
 			</span>
 			<button class="edit-field-button vtop invert-edit-button"><i class="mdi mdi-pencil"></i></button>
+		</div>
+	</script>
+
+	{{-- Info mentor level development template --}}
+	<script type="text/template" id="info-level-development-mentor-tpl">
+		<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="level-development">
+			<h4 class="thin-header inst-color-secondary">
+				<span class="field-text">Nivel de desarrollo</span>
+				<button class="edit-field-button right edit-field"><i class="mdi mdi-pencil"></i></button>
+			</h4>
+			<ul class="no-bullet list-separator">
+				@foreach( App\EtapaProyecto::getStages() as $value)
+					<li>
+						<input type="checkbox" name="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" id="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" value="{{ $value->codigo_etapa_proyecto }}" class="filled-in" <%- (_.contains(stage_mentoring, {{ $value->codigo_etapa_proyecto }}) ? 'checked' : '')%> >
+						<label for="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}">	
+							{{ $value->nombre_etapa_proyecto }}
+							<span class="text-sm">{{ $value->descripcionetapa_proyecto }}</span>
+						</label>
+					</li>
+				@endforeach
+			</ul>
 		</div>
 	</script>
 

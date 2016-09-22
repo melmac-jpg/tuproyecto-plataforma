@@ -100,16 +100,11 @@ class EspecialidadUsuarioController extends Controller {
         	try {
         		$userSpecialty = EspecialidadUsuario::where('codigo_especialidad', '=', $specialty->codigo_especialidad)->where('codigo_usuario','=',Auth::user()->codigo_usuario)->first();
 
-        		var_dump($userSpecialty);
-
 				if($userSpecialty instanceof EspecialidadUsuario) {
 	      			if($userSpecialty->codigo_estado != Estado::getState('active')) {
-	      			dd('entra update');
-
 	      				EspecialidadUsuario::where('codigo_especialidad', '=', $specialty->codigo_especialidad)->where('codigo_usuario', '=', $userSpecialty->codigo_usuario)->update(['codigo_estado' => Estado::getState('active')]);
 	      			}
 	      		}else{
-	      			echo "entro";
 	      			$userSpecialty = new EspecialidadUsuario;
 		            $userSpecialty->codigo_especialidad = $specialty->codigo_especialidad;
 		           	$userSpecialty->codigo_usuario = Auth::user()->codigo_usuario;

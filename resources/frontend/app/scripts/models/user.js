@@ -54,7 +54,9 @@ app || (app = {});
             'srcparams': '',
             'codigo_concepto_institucion': 0,
             'tipo_usuario': 0,
-            'forma_ayuda_mentoria': ''
+            'forma_ayuda_mentoria': '',
+            'stage_mentoring': 0,
+            'terms': false
         },
 
         /**

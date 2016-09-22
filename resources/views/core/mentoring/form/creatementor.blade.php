@@ -13,7 +13,7 @@
 						<li>
 							<div class="hpanel-title">
 								<h5 class="thin-header white-text">Hola <span class="bold-text"><%- nombre_usuario %></span>, conviértete en mentor. <i class="mdi mdi-tie"></i></h5>
-								<p class="clean-bottom text-xmd thin-text white-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum quis odio nisl. Ut augue libero, pharetra at sollicitudin eget, pellentesque in odio. Nunclibero dolor, tristique luctus tortor ac</p>
+								<p class="clean-bottom text-xmd thin-text white-text">Comparte tus conocimientos, experiencia e intereses con empresarios/emprendedores para conectarte en torno a procesos de acompañamiento. Siempre tendrás la opción de aceptar o rechazar tu participación en dichos procesos.</p>
 							</div>
 						</li>
 					</ul>
@@ -79,7 +79,7 @@
 									<select name="codigo_especialidad_destaca" id="codigo_especialidad_destaca" class="choice-filter-specialities" required data-placeholder="Seleccione una especialidad" placeholder="Seleccione una especialidad">
 										<option value="" selected disabled>Seleccione una especialidad</option>
 										@foreach( App\Especialidad::getSpecialties() as $key => $value )
-											<option value="{{ $key }}">{{ $value }}</option>
+											<option value="{{ $key }}" <%- codigo_especialidad == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 										@endforeach
 									</select>
 								</div>
@@ -92,8 +92,8 @@
 								<ul class="no-bullet list-separator">
 									@foreach( App\EtapaProyecto::getStages() as $value)
 										<li>
-											<input type="checkbox" name="codigo_etapa_proyecto[]" id="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" value="{{ $value->codigo_etapa_proyecto }}" class="filled-in">
-											<label for="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}">
+											<input type="checkbox" name="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" id="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" value="{{ $value->codigo_etapa_proyecto }}" class="filled-in" <%- (_.contains(stage_mentoring, {{ $value->codigo_etapa_proyecto }}) ? 'checked' : '')%> >
+											<label for="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}">	
 												{{ $value->nombre_etapa_proyecto }}
 												<span class="text-sm">{{ $value->descripcionetapa_proyecto }}</span>
 											</label>
@@ -106,7 +106,9 @@
 						<div class="row">
 							<div class="small-12 columns save-section">
 								<div id="terms-content" class="terms-content text-center">
-									{!! Form::checkbox('aceptacion_terminos', 'yes', false, ['required' => 'required', 'id' => 'aceptacion_terminos']) !!}
+							
+									<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="" class="filled-in" <%- terms ? 'checked' : '' %> >
+
 									<label for="aceptacion_terminos" class="label-terms dark-text" data-error="Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.">
 										Acepto los
 										{!! link_to_route('terminos-mentoria', ' Términos y Políticas', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} de

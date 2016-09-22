@@ -16,6 +16,7 @@ app || (app = {});
 		templateAsisstance: _.template( ($('#info-assistance-mentor-tpl').html() || '') ),
 		templateExperience: _.template( ($('#info-experience-mentor-tpl').html() || '') ),
 		templateExpertise: _.template( ($('#info-expertise-mentor-tpl').html() || '') ),
+		templateLevelDev: _.template( ($('#info-level-development-mentor-tpl').html() || '') ),
 		templateMainImg: _.template( ($('#main-image-profile-mentor-tpl').html() || '') ),
 		events: {
 			'click #change-image-mentor-profile': 'onChangeImage',
@@ -70,13 +71,15 @@ app || (app = {});
 			});
 
 			// Events Listener
-			this.listenTo( this.model, 'change:id_usuario', this.render );
+			this.listenTo( this.model, 'change:id', this.render );
 			this.listenTo( this.model, 'change:forma_ayuda_mentoria', this.renderInfoAsisstance );
 			this.listenTo( this.model, 'change:experiencia_usuario', this.renderInfoExperience );
 			this.listenTo( this.model, 'change:codigo_especialidad', this.renderInfoExpertise );
+			this.listenTo( this.model, 'change:stage_mentoring', this.renderInfoLevelDev );
 			this.listenTo( this.model, 'change:imagen_usuario', this.renderMainImage );
 			this.listenTo( this.model, 'sync', this.responseServer );
-
+            this.listenTo( this.model, 'request', this.loadSpinner );
+			
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
@@ -98,7 +101,7 @@ app || (app = {});
 			// Initialize attributes
 
 			// overwrite model id attribute
-			if( this.model.changed.id_usuario !== undefined ) {
+			if( this.model.changed.id !== undefined ) {
 
 				// Overwrite id attribute of the model
 				this.model.idAttribute = 'codigo_usuario';
@@ -110,6 +113,7 @@ app || (app = {});
 				this.renderInfoAsisstance();
 				this.renderInfoExperience();
 				this.renderInfoExpertise();
+				this.renderInfoLevelDev();
 			}
 		},
 
@@ -431,6 +435,15 @@ app || (app = {});
 		renderInfoExpertise: function (model, value, opts) {
 
 			this.$('#mentor-expertise-container').html( this.templateExpertise(this.model.toJSON()) );
+			this.ready();
+		},
+
+		/**
+		* render info Level Development
+		*/
+		renderInfoLevelDev: function (model, value, opts) {
+			console.log( 'entro al coso' );
+			this.$('#mentor-level-development-container').html( this.templateLevelDev(this.model.toJSON()) );
 			this.ready();
 		},
 

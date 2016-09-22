@@ -1195,7 +1195,6 @@ app || (app = {});
 		getMentorsMain: function (queryString) {
 
 			var queries = this.parseQueryString(queryString);
-
 			this.metoringSwitchRoles.parameters = {'tab': 'mentores', 'action': 'mentores', 'dataFilter': queries};
 			this.metoringSwitchRoles.render();
 		},

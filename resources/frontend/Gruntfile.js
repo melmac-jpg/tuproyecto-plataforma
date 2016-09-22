@@ -318,6 +318,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/form/mentoreditexperience.js',
 							'./app/scripts/views/mentoring/form/mentoreditexpertise.js',
 							'./app/scripts/views/mentoring/form/creatementor.js',
+							'./app/scripts/views/mentoring/form/mentorleveldevelopment.js',
 							'./app/scripts/views/mentoring/editmentorspecialities.js',
 							'./app/scripts/views/mentoring/mentorspecialitiesitem.js',
 							'./app/scripts/views/mentoring/editpersoneconomicsectorlist.js',

@@ -27,7 +27,6 @@ app || (app = {});
         */
         initialize : function(opts) {
 
-            this.setElement( this.el );
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
 
             this.economicsList = new app.PersonEconomicSectorList();
@@ -185,11 +184,11 @@ app || (app = {});
 
             this.mentorEditSpecialities.render();
 
-            // // Specialities
-            // this.specialitiesList.fetch({
-            //     data: {codigo_usuario: this.model.get('codigo_usuario')},
-            //     reset: true
-            // });
+            // Specialities
+            this.specialitiesList.fetch({
+                data: {codigo_usuario: this.model.get('codigo_usuario')},
+                reset: true
+            });
 
             this.ready();
 

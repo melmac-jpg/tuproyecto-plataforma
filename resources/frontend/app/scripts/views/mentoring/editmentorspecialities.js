@@ -13,7 +13,7 @@ app || (app = {});
 
 		el: '#mentor-specialities-container',
 		events: {
-			// 'change .choice-filter-specialities': 'onEditForm'
+			'change #codigo_especialidad': 'onEditForm'
 		},
 		parameters: {
 			codigo_usuario: '',
@@ -24,8 +24,6 @@ app || (app = {});
 		* Constructor Method
 		*/
 		initialize : function(opts) {
-
-			this.setElement( this.el );
 
 			_.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
@@ -67,19 +65,6 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function() {
-			console.log( 'entrooo render' );
-
-			// $(this.el).off('click', '.edit-field');
-   //          this.delegateEvents({
-   //              'click .edit-field': 'onOpenEditForm'
-   //          });
-
-            // delegate events
-            $(this.el).off('change', '.choice-filter-specialities');
-            this.delegateEvents({
-                'change .choice-filter-specialities': 'onEditaaForm'
-            });
-
 
 			if( this.collection.length )
 				this.$noResults.css('display', 'none');
@@ -125,28 +110,26 @@ app || (app = {});
 		},
 
 		/**
-		* update project fields
+		* update specialities
 		*/
-		onEditaaForm: function (e) {
+		onEditForm: function (e) {
 
 			if( e !== undefined )
                 e.preventDefault();
-			console.log( 'onEditForm' );
+			data = {
+				'codigo_especialidad': this.$('#codigo_especialidad').find('option:selected').val(),
+				'codigo_usuario': this.parameters['codigo_usuario'],
+				'_token': $('meta[name="csrf-token"]').attr('content')
+			}
+			if( _.isUndefined(this.collection.findWhere( {'codigo_especialidad': parseInt(data['codigo_especialidad']) } )) ){
 
-			// data = {
-			// 	'codigo_especialidad': this.$('#codigo_especialidad').find('option:selected').val(),
-			// 	'codigo_usuario': this.parameters['codigo_usuario'],
-			// 	'_token': $('meta[name="csrf-token"]').attr('content')
-			// }
-			// if( _.isUndefined(this.collection.findWhere( {'codigo_especialidad': parseInt(data['codigo_especialidad']) } )) ){
+				this.loadSpinnerAdd();
+				this.collection.create(data, {patch:true, wait:true});
 
-			// 	this.loadSpinnerAdd();
-			// 	this.collection.create(data, {patch:true, wait:true});
+				return;
+			}
 
-			// 	return;
-			// }
-
-			// this.render();
+			this.render();
 		},
 
 		/**
