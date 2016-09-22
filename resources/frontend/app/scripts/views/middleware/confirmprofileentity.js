@@ -44,7 +44,7 @@ app || (app = {});
             this.interestsList = new app.UserInterestsList();
 
             //Init Attribute
-            this.$modalImageCrop = $('#modal-image-step-profile');
+            this.$modalImageCrop = $('#modal-chage-avatar');
             this.$fldEmail = this.$('#email:not([data-reveal] input)');
 
             this.configAlert = {
@@ -222,11 +222,11 @@ app || (app = {});
             var _this = this;
 
             this.$el.imageUploaderCrop({
-                formCrop: $('#form-step-profile-crop'),
-                imgCrop: $('#image-step-profile-tocrop'),
-                previewImg: $('#step-profile-preview-tocrop'),
-                uploaderImg: $('#uploader-image-step-profile'),
-                templateImgUploader: 'qq-img-uploader-template',
+                formCrop: $('#form-avatar-crop'),
+				imgCrop: $('#image-user-tocrop'),
+				previewImg: $('#avatar-preview-tocrop'),
+				uploaderImg: $('#uploader-image-avatar'),
+				templateImgUploader: 'qq-img-uploader-template',
                 configImg: {
                     maxWidthImg : 770 * 4,
                     maxHeightImg : 460 * 4,
@@ -248,7 +248,7 @@ app || (app = {});
                     endpoint: document.url + Route.route('file.crop'),
                     params: {}
                 },
-                extraDropzones: [/*this.$('#project-main-image'),*/ $('#image-crop-step-profile')],
+                extraDropzones: [/*this.$('#project-main-image'),*/ $('#image-crop-avatar')],
                 // Events handlers
                 callbacks: {
                     onLoadImg: function ($uploaderImg, id, name) {
@@ -385,7 +385,7 @@ app || (app = {});
             $(document).off('closed.fndtn.reveal');
         },
 
-        onStore: function (e) { 
+        onStore: function (e) {
              e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );

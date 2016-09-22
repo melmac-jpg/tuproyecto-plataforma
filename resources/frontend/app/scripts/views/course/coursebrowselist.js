@@ -11,13 +11,11 @@ app || (app = {});
 
     app.CourseBrowseListView = Backbone.View.extend({
 
-        // el: '#content-marketplace-list',
         events: {
             //
         },
         parameters: {
             dataFilter: {},
-            'viewbrowse': '',
             'ul-view': '',
             type: ''
         },
@@ -26,7 +24,6 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts){
-            // _.bindAll(this, 'onLoadMore');
 
             // extends parameters
             if( opts !== undefined && _.isObject(opts.parameters) )
@@ -43,9 +40,6 @@ app || (app = {});
             this.listenTo( this.collection, 'sync', this.responseServer);
             this.on('getdata', this.getFirstData);
 
-            // $( window ).off("scroll");
-            // $( window ).on("scroll", this.onLoadMore);
-
         },
 
         /*
@@ -60,26 +54,6 @@ app || (app = {});
             // initialize reference
             this.$postsWrap = this.parameters['ul-view'];
             this.$noResults = this.$('.no-results-filter');
-            this.$blockFiltersMenu = $('.wrapper-side-nav');
-
-            // set block filter
-            // this.$blockFiltersMenu.each(function(index, el) {
-            //     var blockFilterMenu = new app.FilterData({
-            //         el: el,
-            //         collection: _this.collection,
-            //         parameters: {
-            //             'nameForm': '#form-filters-marketplace',
-            //             'callBackFilter': function (newDataFilter) {
-
-            //                 app.AppRouter.navigate( Route.route('marketplace.index', newDataFilter), {trigger: false, replace: true} );
-            //                 _this.trigger('getdata', newDataFilter, true);
-            //             },
-            //             'dataFilter': _.extend({
-
-            //             }, _this.parameters.dataFilter)
-            //         }
-            //     });
-            // });
         },
 
         /**
@@ -134,10 +108,7 @@ app || (app = {});
         */
         loadSpinner: function ( target, xhr, opts ) {
 
-            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
-                this.$spinnerPosts.appendTo( this.$el );
-                window.Misc.setSpinner( this.$spinnerPosts );
-            }
+            window.Misc.setSpinner( this.$postsWrap );
         },
 
         /**
@@ -152,44 +123,9 @@ app || (app = {});
             }
 
             window.Misc.removeSpinner({
-                'wrap': this.$el,
-                'direct': false,
-                'callback': (function ($elSpinner) {
-                    return function () {
-                        $elSpinner.remove();
-                    };
-                })(this.$spinnerPosts)
+                'wrap': this.$postsWrap,
+                'direct': false 
             });
-
-            window.Misc.removeSpinner({'wrap': this.$postsWrap})
-        },
-
-
-        /**
-        * load more posts
-        */
-        onLoadMore: function (e) {
-
-            e.preventDefault();
-            var _this = this;
-
-            var scrollHeight = $(document).height();
-            var scrollPosition = $(window).height() + $(window).scrollTop();
-
-            if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
-
-                // when scroll to bottom of the page
-                if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
-
-                    this.collection.getNextPage({
-                        data: _.clone(this.parameters.dataFilter),
-                        wait: true,
-                        success: function (collection) {
-                            _this.pageOld = collection.state.currentPage;
-                        }
-                    });
-                }
-            }
         }
    });
 

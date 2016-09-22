@@ -121,7 +121,7 @@ class Curso extends Model {
 		$type = Input::has('type') ? Input::get('type') : 'cursos';
 		if ($type) {
 			switch ($type) {
-			    case 'miscursos':
+			    case 'micontenido':
 			    	if(Auth::check()) {
 		 				$query->whereRaw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN 8 THEN true ELSE false END) = true');
 		 			}

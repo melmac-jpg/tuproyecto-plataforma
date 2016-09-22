@@ -680,7 +680,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
     public function estapamentoria()
     {
-        return $this->hasMany('App\EtapaMentoria','codigo_usuario','codigo_usuario');
+        return $this->belongsToMany('App\EtapaProyecto','core.etapa_mentoria','codigo_usuario', 'codigo_etapa_proyecto');
     }
 
     /**

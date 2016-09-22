@@ -2,7 +2,15 @@
 {{-- Breadcrumb template --}}
 <script type="text/template" id="breadcrumb-tp">
 	<% _.each(breadcrumbs, function(path) { %>
-		<li class=""><a href="<%= path.url %>"><%= path.title %></a></li>
+		<li class="<%- !_.isUndefined(path.current) && path.current === true ? 'current' : '' %><%- !_.isUndefined(path.unavailable) && path.unavailable === true ? ' unavailable' : ''  %>">
+			<a href="<%= path.url %>">
+				<% if(!_.isUndefined(path.type) && path.type == 'home') { %>
+					<i class="mdi mdi-home mdi-24 vcenter"></i>
+				<% }else{ %>
+					<%- path.title %>
+				<% } %>
+			</a>
+		</li>
 	<% }); %>
 </script>
 

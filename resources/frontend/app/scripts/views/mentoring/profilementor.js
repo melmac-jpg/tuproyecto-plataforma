@@ -442,7 +442,7 @@ app || (app = {});
 		* render info Level Development
 		*/
 		renderInfoLevelDev: function (model, value, opts) {
-			console.log( 'entro al coso' );
+			
 			this.$('#mentor-level-development-container').html( this.templateLevelDev(this.model.toJSON()) );
 			this.ready();
 		},

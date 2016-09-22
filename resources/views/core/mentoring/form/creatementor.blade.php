@@ -106,9 +106,7 @@
 						<div class="row">
 							<div class="small-12 columns save-section">
 								<div id="terms-content" class="terms-content text-center">
-							
-									<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="" class="filled-in" <%- terms ? 'checked' : '' %> >
-
+									<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="" class="filled-in">
 									<label for="aceptacion_terminos" class="label-terms dark-text" data-error="Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.">
 										Acepto los
 										{!! link_to_route('terminos-mentoria', ' Términos y Políticas', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} de

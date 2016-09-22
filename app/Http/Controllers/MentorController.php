@@ -43,7 +43,10 @@ class MentorController extends Controller
      */
     public function create()
     {
-        return view('core/mentoring/main');
+		if( Auth::user()->hasRole(['mentor']) === false ) {
+        	return view('core/mentoring/main');
+        }
+		return redirect()->route('mentoria.mentores.show', [ 'mentores' => Auth::user()->nickname_usuario ]);
     }
 
     /**
@@ -179,6 +182,7 @@ class MentorController extends Controller
      */
     public function update(Request $request, $id)
     {
+        // dd($request->all());
         if($request->ajax()) {
             // Decrypt src-params
             list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
@@ -211,6 +215,8 @@ class MentorController extends Controller
 
                     // Stage Mentoring
                     $items = EtapaProyecto::getStages();
+
+                    $user->estapamentoria()->detach();
 
                     foreach ($items as $item) {
                         if($request->has("codigo_etapa_proyecto_$item->codigo_etapa_proyecto")) {

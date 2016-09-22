@@ -9,9 +9,15 @@
 
 	> li, > dd {
 		position: relative;
-		padding: rem-calc(12 15);
+		padding: rem-calc(0 15 0 23);
 		background-color: $white;
 		margin-right: 3px;
+		line-height: rem-calc(35);
+		height: rem-calc(35);
+
+		&:first-of-type {
+			padding-left: rem-calc(15);
+		}
 
 		&:not(:first-of-type) {
 
@@ -41,6 +47,7 @@
 			right: -8px;
 			top: 0px;
 			z-index: 2;
+			@include box-shadow( -4px 0px 0px $white );
 		}
 
 		a {

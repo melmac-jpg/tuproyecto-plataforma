@@ -370,6 +370,16 @@ Route::group(['prefix' => 'marketplace'], function()
 Route::resource('marketplace', 'ProductoController', ['only' => ['index','create','store','show','update','destroy']]);
 
 /*
+| Prefix Evaluador
+*/
+Route::group(['prefix' => 'evaluacion'], function()
+{
+
+});
+Route::resource('evaluacion', 'EvaluacionEmprendimientoController', ['only' => ['index']]);
+
+
+/*
 | Prefix Attached
 */
 Route::group(['prefix' => 'adjunto'], function()

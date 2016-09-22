@@ -4,7 +4,7 @@
 
 	{{-- ------------------ Course Templates JS -------------------- --}}
 	<script type="text/template" id="learn-sidemenu-filter-tpl">
-		<a href="#" class="hide-fx-left-btn on">
+		<!--<a href="#" class="hide-fx-left-btn on">
 			<span class="title-side-nav text-sm">Categorías de cursos</span>
 			<i class="side-nav-arrow"></i>
 		</a>
@@ -20,18 +20,18 @@
 					</li>
 				@endforeach
 			</ul>
-		</div>
+		</div>-->
 	</script>
 
 	{{-- Section Courses --}}
 	<script type="text/template" id="course-main-tpl">
 
 		{{-- submenu navigation course --}}
-		<div id="marketplace-submenu-nav">
+		<div id="learn-submenu-nav">
 			<div class="row">
 				<div class="small-12 columns">
-					<div id="marketplace-submenu-tabs" class="clearfix">
-						<ul id="marketplace-tabs-filter" class="tabs-sub-nav tabs-route" data-tab data-tab-init="is_hover:false">
+					<div id="learn-submenu-tabs" class="clearfix">
+						<ul id="learn-tabs-filter" class="tabs-sub-nav tabs-route" data-tab data-tab-init="is_hover:false">
 							<li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
 								<a href="<%- Route.route('aprende.index')%>" title="Principal" aria-controls="principal-curso">Principal</a>
 							</li>
@@ -45,7 +45,7 @@
 								<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias' })%>" title="Conferencias" aria-controls="conferencias">Conferencias</a>
 							</li>
 							<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
-								<a href="<%- Route.route('aprende.tipo', { 'type': 'micontenido' })%>" title="Conferencias" aria-controls="micontenido">Conferencias</a>
+								<a href="<%- Route.route('aprende.tipo', { 'type': 'micontenido' })%>" title="Mi contenido" aria-controls="micontenido">Mi contenido</a>
 							</li>
 						</ul>
 					</div>
@@ -54,10 +54,10 @@
 		</div>
 
 		{{-- course content main --}}
-		<div id="marketplace-content-main">
+		<div id="learn-content-main">
 			<div class="row">
 				<div class="small-12 columns">
-					<div class="tabs-content section-content-marketplace">
+					<div class="tabs-content section-content-learn">
 						<section class="content <%- $.inArray(type,['principal']) != -1 ? 'active' : '' %>" id="principal-curso">
 							<div id="contentnav-course-list" class="content-browse-list content-data-list h-hollow-top">
 								</br>
@@ -67,11 +67,11 @@
 									<!-- Render courses list -->
 								</ul>
 								<div class="text-right">
-									<a href="#" title="Ver todo" class="inst-color-secondary">Ver todo </a>
+									<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="Ver todo" class="inst-color-secondary">Ver todo </a>
 								</div>	
 								</br>
 							</div>
-							<div id="contentnav-marketplace-list" class="content-browse-list content-data-list h-hollow-top">
+							<div id="contentnav-webinar-list" class="content-browse-list content-data-list h-hollow-top">
 								</br>
 								<h4 class="lighter-text dark-text"> Webinars </h4>
 								@include('public.noresults')
@@ -79,7 +79,7 @@
 									<!-- Render webinars list -->
 								</ul>
 								<div class="text-right">
-									<a href="#" title="Ver todo" class="inst-color-secondary">Ver todo </a>
+									<a href="<%- Route.route('aprende.tipo', { 'type': 'webinars' })%>" title="Ver todo" class="inst-color-secondary">Ver todo </a>
 								</div>	
 								</br>
 							</div>
@@ -91,42 +91,39 @@
 									<!-- Render lecture list -->
 								</ul>
 								<div class="text-right">
-									<a href="#" title="Ver todo" class="inst-color-secondary">Ver todo </a>
+									<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias' })%>" title="Ver todo" class="inst-color-secondary">Ver todo </a>
 								</div>	
 								</br>
 							</div>
 						</section>
-						<section class="content h-hollow-top <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" id="courses">
-							<div class="content-data-list content-course-list h-hollow-both section-course-list">
+						<section  id="content-section-courses" class="content h-hollow-top <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" id="courses">
+							<div class="content-data-list content-course-list h-hollow-both">
 								@include('public.noresults')
-								<ul class="small-block-grid-3 medium-block-grid-4 large-block-grid-5 browse-list-mask browse-list-courses">
-									<!-- Render course list -->
+								<ul id='browse-list-courses' class="small-block-grid-3 medium-block-grid-4 large-block-grid-5 browse-list-mask browse-list-courses">
+									<!-- Render courses list -->
 								</ul>
 							</div>
 						</section>
-						<section class="content <%- $.inArray(type,['webinars']) != -1 ? 'active' : '' %>" id="webinars">
+						<section  id="content-section-webinars" class="content <%- $.inArray(type,['webinars']) != -1 ? 'active' : '' %>" id="webinars">
 							<div class="content-data-list">
 								@include('public.noresults')
-								<ul id='my-sales-list' class="mobile-block-grid-1 browse-list-info">
-								WEBINAR
+								<ul id='browse-list-webinars' class="small-block-grid-3 medium-block-grid-4 large-block-grid-5 browse-list-mask browse-list-webinars">
 									<!-- Render webinars list -->
 								</ul>
 							</div>
 						</section>
-						<section class="content <%- $.inArray(type,['conferencias']) != -1 ? 'active' : '' %>" id="conferencias">
+						<section  id="content-section-lectures" class="content <%- $.inArray(type,['conferencias']) != -1 ? 'active' : '' %>" id="conferencias">
 							<div class="content-data-list">
 								@include('public.noresults')
-								<ul id='my-sales-list' class="mobile-block-grid-1 browse-list-info">
-								Conferencias
+								<ul id='browse-list-conferencias' class="small-block-grid-3 medium-block-grid-4 large-block-grid-5 browse-list-mask browse-list-conferencias">
 									<!-- Render lectures list -->
 								</ul>
 							</div>
 						</section>
-						<section class="content <%- $.inArray(type,['micontenido']) != -1 ? 'active' : '' %>" id="micontenido">
+						<section id="content-section-mycourses" class="content <%- $.inArray(type,['micontenido']) != -1 ? 'active' : '' %>" id="micontenido">
 							<div class="content-data-list">
 								@include('public.noresults')
-								<ul id='my-sales-list' class="mobile-block-grid-1 browse-list-info">
-								Mi contenido
+								<ul id='browse-list-mycourses' class="small-block-grid-3 medium-block-grid-4 large-block-grid-5 browse-list-mask browse-list-mycourses">
 									<!-- Render micontenido list -->
 								</ul>
 							</div>
@@ -195,39 +192,6 @@
 		</div>	
 	</script>
 
-
-	{{-- Section Courses --}}
-	<script type="text/template" id="course-list-tpl">
-		<div id="content-learn-courses">
-			<!--<div class="row">
-				<div class="small-6 columns">
-					<ul class="buttons-sub-nav">
-						<li class="<%= type.toLowerCase() == 'cursos' ? 'active':'' %>">
-							<a href="<%= Route.route('aprende.tipo', {'type': 'cursos'}) %>" title="Cursos" class="button radius"><i class="mdi mdi-school"></i>Cursos</a>
-						</li>
-						{{-- <li class="<%= type.toLowerCase() == 'webinars' ? 'active':'' %>">
-							<a href="#" title="Mis Cursos" class="button radius">Webinars</a>
-						</li> --}}
-						@if(Auth::check())
-						<li class="<%= type.toLowerCase() == 'miscursos' ? 'active':'' %>">
-							<a href="<%= Route.route('aprende.tipo', {'type': 'miscursos'}) %>" title="Mis Cursos" class="button radius"><i class="icon icon-profile-courses"></i>Mis Cursos</a>
-						</li>
-						@endif
-					</ul>
-				</div>
-			</div>-->
-			<div class="row">
-				<div class="small-12 columns">
-					<div class="content-data-list content-course-list h-hollow-both">
-						@include('public.noresults')
-						<ul class="small-block-grid-3 medium-block-grid-4 large-block-grid-5 browse-list-mask browse-list-courses">
-							<!-- Render course list -->
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
-	</script>
 	{{-- item Course list --}}
 	<script type="text/template" id="course-item-list-tpl">
 		<div class="item-mask-list">
