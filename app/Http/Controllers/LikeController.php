@@ -95,6 +95,9 @@ class LikeController extends Controller {
 
 				// Commit Transaction
 				DB::commit();
+
+				// Get count likes
+				$response->contador_like = Like::contador($like->id_recurso, $like->codigo_recurso_modulo);
 				return Response::json($response);
 			}catch(\Exception $e){
 			    DB::rollback();
@@ -114,7 +117,7 @@ class LikeController extends Controller {
 	 */
 	public function show($id)
 	{
-		// if (Request::ajax()) {
+		if (Request::ajax()) {
 			try {
 				// Decrypt src-params
 				list($codigo_recurso_modulo, $id_recurso) = TuProyecto::decryptSrcParams($id);
@@ -147,7 +150,7 @@ class LikeController extends Controller {
 				Log::error(sprintf('%s:%s', 'LikeController store', $e->getMessage()));
             	return response()->json(['success' => false, 'errors' => trans('app.exception')]);
 			}
-		// }
+		}
     	abort(404);
 	}
 
@@ -207,7 +210,8 @@ class LikeController extends Controller {
 				}else{
 					DB::rollback();
 				}
-				return Response::json(['success' => true, 'value_txt' => Lang::get('like.like')]);
+
+				return Response::json(['success' => true, 'value_txt' => Lang::get('like.like'), 'contador_like' => Like::contador($like->id_recurso, $like->codigo_recurso_modulo)]);
 			}catch(\Exception $e){
 				DB::rollback();
 				Log::error($e->getMessage());

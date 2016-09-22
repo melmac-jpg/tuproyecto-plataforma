@@ -60,7 +60,7 @@ app || (app = {});
             var attributes = this.model.toJSON();
 
            	// overwrite id attribute of model
-           	if( this.model.changed.codigo_like !== undefined ) {
+           	if( this.model.changed.success !== undefined ) {
            		this.model.idAttribute = 'codigo_like';
         		this.model.set( {codigo_like: this.model.get('codigo_like')}, {'silent':true} );
            	}
@@ -128,7 +128,7 @@ app || (app = {});
 
             }else if(this.$countLikes.length) {
 
-            	this.counterLikes += this.model.get('auth_like') ? 1 : -1;
+            	this.$countLikes.html( this.counterLikes || 0 );
             }
         },
 
@@ -153,20 +153,28 @@ app || (app = {});
                     	if(this.collection.length){
                         	this.collection.remove( this.model );
                     	}else {
-                    		this.model.destroy( {wait:true} );
+                    		this.model.destroy({
+                    			wait: true,
+                    			processData: true,
+                    			data: _.extend({ '_token': this.$el.data('csrf-token')}),
+                    			success: function (model, resp) {
+                    				_this.counterLikes = resp.contador_like;
+                    				_this.refreshCountLikes();
+                    			}
+                    		});
                     	}
 
                     }else{
 
-                        this.collection.create( data, {
-                            patch: true,
-                            wait: true,
-                            'success': function (collection) {
-                               // _this.fetchLikes();
-                            }
-                        });
+                        // this.collection.create( data, {
+                        //     patch: true,
+                        //     wait: true,
+                        //     'success': function (collection) {
+                        //        // _this.fetchLikes();
+                        //     }
+                        // });
 
-                        this.refreshCountLikes();
+						this.model.save(data);
                     }
                 }
             }else if(this.$el.hasClass('vote-system')){
@@ -197,7 +205,8 @@ app || (app = {});
 
             this.model.clear({silent:true});
             this.model.set( 'value_txt', opts.xhr.responseJSON['value_txt'] );
-            this.refreshCountLikes();
+
+            this.$el.removeClass('disabled');
         },
 
         /**
@@ -224,6 +233,7 @@ app || (app = {});
 
         	if(resp.success) {
         		this.counterLikes = parseInt(this.model.get('contador_like'));
+        		this.refreshCountLikes();
         	}
 
             this.$el.removeClass('disabled');
