@@ -48,53 +48,53 @@ app || (app = {});
 		},
 
 		/**
-        * reference to sections views mentoring
-        */
-        referenceToSections: function () {
+		* reference to sections views mentoring
+		*/
+		referenceToSections: function () {
 
-        },
+		},
 
-        /**
-		* switch sections
-        */
-        switchSection: function (toSection) {
+		/**
+			* switch sections
+		*/
+		switchSection: function (toSection) {
 
-        	var _this = this;
+			var _this = this;
 
-        	var switchSection = {
-        		'evaluationList': function (params) {
-        			_this.getEvaluationList();
-        		},
+			var switchSection = {
+				'evaluationList': function (params) {
+					_this.getEvaluationList();
+				},
 
-        		'default': function (params) {
-        			_this.getEvaluationList();
-        		}
-        	}
+				'default': function (params) {
+					_this.getEvaluationList();
+				}
+			}
 
-        	if( switchSection[toSection] ) {
-        		switchSection[toSection]();
-        	}else {
-        		switchSection['default']();
-        	}
-        },
+			if( switchSection[toSection] ) {
+				switchSection[toSection]();
+			}else {
+				switchSection['default']();
+			}
+		},
 
-        /**
-		* get evaluations list
-        */
-        getEvaluationList: function () {
+		/**
+			* get evaluations list
+		*/
+		getEvaluationList: function () {
 
-        	if( this.evaluationListView instanceof Backbone.View ) {
-        		this.evaluationListView.stopListening();
-        		this.evaluationListView.undelegateEvents();
-        	}
+			if( this.evaluationListView instanceof Backbone.View ) {
+				this.evaluationListView.stopListening();
+				this.evaluationListView.undelegateEvents();
+			}
 
-        	this.evaluationListView = new app.EvaluationProjectListView({
-        		el: this.$('#evaluation-inner-content'),
-        		collection: this.evaluationList,
-        		parameters: {}
-        	});
-        	this.evaluationListView.trigger('getData');
-        }
+			this.evaluationListView = new app.EvaluationProjectListView({
+				el: this.$('#evaluation-inner-content'),
+				collection: this.evaluationList,
+				parameters: {}
+			});
+			this.evaluationListView.trigger('getData');
+		}
 
 	});
 
