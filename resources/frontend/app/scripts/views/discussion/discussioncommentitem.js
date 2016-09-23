@@ -23,7 +23,7 @@ app || (app = {});
         */
         initialize : function(){
             //Init Attributes
-            this.likeList = new window.app.LikeList();
+            // this.likeList = new window.app.LikeList();
             this.$modalBase = $('#modal-base-tp');
 
             this.configAlert = {
@@ -53,11 +53,11 @@ app || (app = {});
 
             // link show more
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 150});
-            
+
             //to render like link for post
             this.likeLinkView = new window.app.LikeView({
                 el: this.$likeLink,
-                collection: this.likeList,
+                // collection: this.likeList,
                 attributes: {
                     'data-srcparams': this.model.get('srcparams')
                 }
@@ -108,7 +108,7 @@ app || (app = {});
 
                 text = listError;
             }
-             
+
             var config = {
                 'text': text,
                 'type': type
@@ -130,7 +130,7 @@ app || (app = {});
                             $formReset.find(':submit').removeClass('disabled');
                         }
                     }
-                })(this.configAlert, resp, $formComment) 
+                })(this.configAlert, resp, $formComment)
             });
         },
 
