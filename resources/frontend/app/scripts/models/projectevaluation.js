@@ -13,11 +13,13 @@ app || (app = {});
      app.ProjectEvaluationModel = app.ProjectModel.extend({
 
         urlRoot: function () {
-            return window.Misc.urlFull( Route.route('proyecto.index') );
+            return window.Misc.urlFull( Route.route('evaluacion.index') );
         },
-        idAttribute: 'codigo_entidad',
+        idAttribute: 'seg_codigo_usuario',
         defaults: {
-            'otro': ''
+            'codigo_usuario': 0,
+            'fecha_asignacion_jurado': '',
+            'imagen_usuario': ''
         },
 
         /**

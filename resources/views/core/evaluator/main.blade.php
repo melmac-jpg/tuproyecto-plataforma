@@ -94,15 +94,15 @@
 		<div class="item-wrap-list radius">
 			<div class="top-item-list">
 				<a href="" title="" class="item-thumb">
-					<img src="http://placehold.it/350x250" alt="">
+					<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" />
 				</a>
 			</div>
 			<div class="content-item-list">
-				contenido
+				<%- nombre_usuario %>
 			</div>
 
 			<div class="bottom-item-list">
-				pie
+				<%- fecha_asignacion_jurado %>
 			</div>
 		</div>
 	</script>

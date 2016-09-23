@@ -51,6 +51,10 @@
 	}
 }
 
+.filter-slide-left {
+	width: rem-calc(240);
+}
+
 .side-nav-slide {
 	@include side-nav;
 	height: 100%;

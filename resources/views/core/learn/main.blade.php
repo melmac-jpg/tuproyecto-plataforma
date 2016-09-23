@@ -4,22 +4,24 @@
 
 	{{-- ------------------ Course Templates JS -------------------- --}}
 	<script type="text/template" id="learn-sidemenu-filter-tpl">
-		<!--<a href="#" class="hide-fx-left-btn on">
-			<span class="title-side-nav text-sm">Categorías de cursos</span>
-			<i class="side-nav-arrow"></i>
-		</a>
-		<div class="content-filters-sidemenu scroll-general-v">
-			<ul class="side-nav-slide">
-				<li class="divider"></li>
-				<li class="<%- category == '' ? 'active' : '' %>" >
-					<a href="<%= Route.route('aprende.tipo', {'type': type}) %>" title="Todas" class="mask-thumb">Todas</a>
-				</li>
-				@foreach( App\CategoriaCurso::getCategoriesCourse() as $category)
-					<li class="<%- category == '{{ $category->url_categoria_curso }}' ? 'active' : '' %>" >
-						<a href="<%= Route.route( 'aprende.categoria' , { 'type': type, 'category': '{{ $category->url_categoria_curso }}' }) %>" title="{{ $category->nombre_categoria_curso }}">{{ $category->nombre_categoria_curso }}</a>
+		<!--<div class="wrapper-side-nav sticky-side-nav">
+			<a href="#" class="hide-fx-left-btn on">
+				<span class="title-side-nav text-sm">Categorías de cursos</span>
+				<i class="side-nav-arrow"></i>
+			</a>
+			<div class="content-filters-sidemenu scroll-general-v">
+				<ul class="side-nav-slide">
+					<li class="divider"></li>
+					<li class="<%- category == '' ? 'active' : '' %>" >
+						<a href="<%= Route.route('aprende.tipo', {'type': type}) %>" title="Todas" class="mask-thumb">Todas</a>
 					</li>
-				@endforeach
-			</ul>
+					@foreach( App\CategoriaCurso::getCategoriesCourse() as $category)
+						<li class="<%- category == '{{ $category->url_categoria_curso }}' ? 'active' : '' %>" >
+							<a href="<%= Route.route( 'aprende.categoria' , { 'type': type, 'category': '{{ $category->url_categoria_curso }}' }) %>" title="{{ $category->nombre_categoria_curso }}">{{ $category->nombre_categoria_curso }}</a>
+						</li>
+					@endforeach
+				</ul>
+			</div>
 		</div>-->
 	</script>
 
@@ -68,7 +70,7 @@
 								</ul>
 								<div class="text-right">
 									<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="Ver todo" class="inst-color-secondary">Ver todo </a>
-								</div>	
+								</div>
 								</br>
 							</div>
 							<div id="contentnav-webinar-list" class="content-browse-list content-data-list h-hollow-top">
@@ -80,7 +82,7 @@
 								</ul>
 								<div class="text-right">
 									<a href="<%- Route.route('aprende.tipo', { 'type': 'webinars' })%>" title="Ver todo" class="inst-color-secondary">Ver todo </a>
-								</div>	
+								</div>
 								</br>
 							</div>
 							<div id="contentnav-lecture-list" class="content-browse-list content-data-list h-hollow-top">
@@ -92,7 +94,7 @@
 								</ul>
 								<div class="text-right">
 									<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias' })%>" title="Ver todo" class="inst-color-secondary">Ver todo </a>
-								</div>	
+								</div>
 								</br>
 							</div>
 						</section>
@@ -189,7 +191,7 @@
 					</ul>
 				</div>
 			</div>
-		</div>	
+		</div>
 	</script>
 
 	{{-- item Course list --}}

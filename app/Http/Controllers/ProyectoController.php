@@ -196,6 +196,7 @@ class ProyectoController extends Controller {
 	 */
 	public function update($id)
 	{
+		// dd('sdfhksdhf');
 		if(Request::ajax()) {
 			// Decrypt src-params
             list($codigo_entidad) = TuProyecto::decryptSrcParams($id);
@@ -220,6 +221,7 @@ class ProyectoController extends Controller {
 	        			$entity->codigo_clase_empre_insti = Input::get('codigo_clase_empre_insti');
 	        		}
 	        		$user->fill($data);
+
 	        		if(Input::has('email')){
 		        		$exitEmail = Usuario::getUserMail(Input::get('email'));
 						if(!$exitEmail instanceof Usuario){
