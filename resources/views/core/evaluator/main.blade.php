@@ -5,31 +5,33 @@
 		{{-- ------------------ Evaluator Templates JS -------------------- --}}
 	{{-- panel filters --}}
 	<script type="text/template" id="evaluation-sidemenu-filter-tpl">
-		<a href="#" class="hide-fx-left-btn on">
-			<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
-			<span class="title-side-nav text-sm">Categorías</span>
-		</a>
-		<div class="content-filters-sidemenu scroll-general-v">
-			{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}
-				<ul class="side-nav-slide">
-					<li class="divider"></li>
-					<li>
-						<select name="" class="" placeholder="Estado">
-							<option value="" selected disabled>estado</option>
-						</select>
-					</li>
-					<li>
-						<select name="" class="" placeholder="Sector">
-							<option value="" selected disabled>estado</option>
-						</select>
-					</li>
-					<li>
-						<select name="" class="" placeholder="Programa">
-							<option value="" selected disabled>estado</option>
-						</select>
-					</li>
-				</ul>
-			{!! Form::close() !!}
+		<div class="wrapper-side-nav radius sticky-side-nav">
+			<a href="#" class="hide-fx-left-btn on">
+				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
+				<span class="title-side-nav text-sm">Categorías</span>
+			</a>
+			<div class="content-filters-sidemenu scroll-general-v">
+				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}
+					<ul class="side-nav-slide">
+						<li class="divider"></li>
+						<li>
+							<select name="" class="" placeholder="Estado">
+								<option value="" selected disabled>estado</option>
+							</select>
+						</li>
+						<li>
+							<select name="" class="" placeholder="Sector">
+								<option value="" selected disabled>estado</option>
+							</select>
+						</li>
+						<li>
+							<select name="" class="" placeholder="Programa">
+								<option value="" selected disabled>estado</option>
+							</select>
+						</li>
+					</ul>
+				{!! Form::close() !!}
+			</div>
 		</div>
 	</script>
 	{{-- Base content evaluator --}}
@@ -60,8 +62,8 @@
 				<hr class="h-hollow-top">
 				<div class="fx-main-content">
 
-					<div class="fx-col-left is-hided">
-						<div id="side-menu-filter" class="wrapper-side-nav radius sticky-side-nav">
+					<div class="fx-col-left">
+						<div id="side-menu-filter" class="filter-side-nav-left">
 							{{-- Render side menu filter --}}
 						</div>
 					</div>
@@ -92,15 +94,15 @@
 		<div class="item-wrap-list radius">
 			<div class="top-item-list">
 				<a href="" title="" class="item-thumb">
-					<img src="http://placehold.it/350x250" alt="">
+					<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" />
 				</a>
 			</div>
 			<div class="content-item-list">
-				contenido
+				<%- nombre_usuario %>
 			</div>
 
 			<div class="bottom-item-list">
-				pie
+				<%- fecha_asignacion_jurado %>
 			</div>
 		</div>
 	</script>

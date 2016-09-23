@@ -12,10 +12,9 @@ app || (app = {});
     app.ProjectEvaluationList = Backbone.PageableCollection.extend({
 
         mode: 'server',
-        url: 'http://www.json-generator.com/api/json/get/bVwUBkboeq?indent=2',
-        // url: function (){
-        //    return window.Misc.urlFull( Route.route('proyecto.index') );
-        // },
+        url: function (){
+           return window.Misc.urlFull( Route.route('evaluacion.index') );
+        },
         model: app.ProjectEvaluationModel,
 
         state: {

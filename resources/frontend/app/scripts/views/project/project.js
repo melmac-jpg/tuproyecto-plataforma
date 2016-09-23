@@ -322,7 +322,7 @@ app || (app = {});
         * set image uploader crop
         */
         setImgUploaderCrop: function () {
-
+            
             var _this = this;
 
             this.$el.imageUploaderCrop({

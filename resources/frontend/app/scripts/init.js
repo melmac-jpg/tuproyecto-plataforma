@@ -745,7 +745,7 @@ var app = app || {};
 				'.sticky-side-nav': {
 					wrapperClassName: 'sticky-wrapper-side-nav',
 					responsiveWidth: true,
-					topSpacing: 85,
+					topSpacing: 80,
 					getWidthFrom: $('.wrapper-side-nav')
 				},
 				'.sticky-side-menu': {
@@ -766,7 +766,6 @@ var app = app || {};
 					}
 
 					// defaults parent
-					console.log( config[selector]['getWidthFrom'] );
 					if( !config[selector]['getWidthFrom'] || config[selector]['getWidthFrom'].length <= 0 ){
 
 						defaults['getWidthFrom'] = $el.parent();

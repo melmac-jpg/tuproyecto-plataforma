@@ -16,11 +16,19 @@ app || (app = {});
         events: {
             
         },
+        parameters: {
+            dataFilter: {},
+            type: ''
+        },
 
         /**
         * Constructor Method
         */
-        initialize: function(){
+        initialize: function(opts){
+
+            // extends parameters
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $.extend({},this.parameters, opts.parameters);
 
             //Init Attributes
 
@@ -34,9 +42,9 @@ app || (app = {});
         render: function(){
 
             var attributes = this.model.toJSON();
-            if( _.isObject(this.attributes) && this.attributes.type !== undefined ){
-                attributes.type = this.attributes.type;
-            }
+            attributes.dataFilter = this.parameters['dataFilter'];
+            attributes.type = this.parameters['type'];
+
             this.$el.html( this.template(attributes) );
 
             return this;

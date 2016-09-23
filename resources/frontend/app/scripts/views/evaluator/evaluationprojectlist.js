@@ -132,7 +132,7 @@ app || (app = {});
 			}else{
 				_.extend( this.parameters.dataFilter, dataFilter );
 			}
-
+			
 			this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
 			// this.pageOld = this.collection.state.currentPage;
 		},
