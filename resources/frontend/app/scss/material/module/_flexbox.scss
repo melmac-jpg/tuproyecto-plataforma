@@ -19,6 +19,7 @@
 	));
 	@include flex-flow(row wrap);
 	@include align-items(stretch);
+	@include justify-content(flex-end);
 
 	.fx-col-left, .fx-col-right {
 		// min-width: rem-calc(240);
@@ -29,7 +30,6 @@
 
 	.fx-col-left {
 		@include transition(margin-left 250ms ease);
-		padding-right: rem-calc(40);
 
 		&.is-hide {
 			margin: {
@@ -40,7 +40,6 @@
 
 	.fx-col-right {
 		@include transition(margin-right 250ms ease);
-		padding-left: rem-calc(40);
 
 		&.is-hide {
 			margin: {
@@ -51,7 +50,9 @@
 
 	.fx-col-content {
 		min-width: 1px;
-		@include flex(1 0 1%);
+		max-width: 100%;
+		width: 1px;
+		@include flex(1 0 auto);
 	}
 
 	// icon arrow side

@@ -12,7 +12,7 @@
 
 .wrapper-side-nav {
 	position: relative;
-	width: 240px;
+	width: rem-calc(240);
 	height: auto;
 	min-height: rem-calc(335);
 	background-color: $white;
@@ -37,6 +37,17 @@
 	}
 	.hide-fx-right-btn {
 		@include border-radius( $global-radius 0px 0px 0px );
+	}
+}
+
+.filter-side-nav-left {
+	width: rem-calc(240);
+	margin-right: rem-calc(40);
+
+	@media #{$xlarge-up} {
+		position: absolute;
+    top: 0px;
+    right: 100%;
 	}
 }
 
