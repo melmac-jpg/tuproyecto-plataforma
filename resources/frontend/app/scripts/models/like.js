@@ -26,7 +26,8 @@ app || (app = {});
             'nickname_usuario': '',
             'nombre_usuario': '',
             'imagen_usuario': '',
-            'url_profile': ''
+            'url_profile': '',
+            'contador_like': 0
         },
 
         /**

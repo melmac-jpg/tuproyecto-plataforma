@@ -5,7 +5,6 @@
 // Table of Contents
 // a. Styles Base
 // 01. Styles link close inside content
-// 03. Styles for pagination
 // 05. Styles for starts rating
 // 08. Styles for user card
 // 09. Styles for share buttons
@@ -75,27 +74,6 @@ a.content-close {
 
 	&:hover{
 		 @include text-shadow(0px 0px 3px rgba($black, .2));
-	}
-}
-
-// =========================
-// 03. Styles for pagination
-// =========================
-ul.pagination {
-	margin: rem-calc(15 0);
-	li{
-		a{
-			font:{
-				weight: 300;
-			}
-		}
-
-		&.current{
-			a, button{
-				@include box-shadow(1px 1px 4px $gainsboro);
-				@include border-radius(0px) ;
-			}
-		}
 	}
 }
 
@@ -541,7 +519,7 @@ ul.stages-friendship-user {
 
 // social accounst list
 .social-accounts-container {
-	padding: rem-calc(12 0);
+	padding: rem-calc(0 0 12);
 
 	ul.list-social-accounts {
 		list-style: outside none none;

@@ -12,10 +12,10 @@ var app = app || {};
 
 		//Init Attributes
 		$.ajaxSetup({
-			cache: false,
-			headers: {
-				'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-			}
+			cache: false
+			// headers: {
+			// 	'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+			// }
 		});
 	}
 
@@ -745,7 +745,8 @@ var app = app || {};
 				'.sticky-side-nav': {
 					wrapperClassName: 'sticky-wrapper-side-nav',
 					responsiveWidth: true,
-					topSpacing: 85
+					topSpacing: 85,
+					getWidthFrom: $('.wrapper-side-nav')
 				},
 				'.sticky-side-menu': {
 					wrapperClassName: 'sticky-wrapper-side-menu',
@@ -765,7 +766,9 @@ var app = app || {};
 					}
 
 					// defaults parent
+					console.log( config[selector]['getWidthFrom'] );
 					if( !config[selector]['getWidthFrom'] || config[selector]['getWidthFrom'].length <= 0 ){
+
 						defaults['getWidthFrom'] = $el.parent();
 					}
 
@@ -773,6 +776,8 @@ var app = app || {};
 
 					if( !$el.parent('[class*="sticky-wrapper"]').length ){
 						$el.sticky( settings );
+					}else {
+						$el.sticky('update');
 					}
 
 				});

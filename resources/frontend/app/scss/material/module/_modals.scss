@@ -139,7 +139,7 @@
 		&.is-fixed {
 			height: auto;
 			max-height: 80%;
-    	min-height: rem-calc(200);
+	  	min-height: rem-calc(200);
 
 			.content-modal {
 				overflow-y: auto;
@@ -189,7 +189,7 @@
 			@include flex(0 0 auto);
 		}
 
-		&:not(.not-fixed), &.is-fixed {
+		&:not(.no-fixed), &.is-fixed {
 			position: fixed;
 			top: #{$topbar-height + rem-calc(20)} !important;
 			height: auto;
@@ -207,8 +207,9 @@
 	}
 
 	@media #{$mobile-only}, #{$small-only} {
-		&.is-fixed, &#modal-base-tp:not(.not-fixed), &#modal-base-material:not(.not-fixed) {
+		&.is-fixed, &#modal-base-tp:not(.no-fixed), &#modal-base-material:not(.no-fixed) {
 			top: 0px !important;
+			max-height: none;
 		}
 	}
 }

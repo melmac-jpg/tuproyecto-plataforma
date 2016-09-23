@@ -416,7 +416,7 @@ Route::resource('encuesta', 'EncuestaController', ['only' => ['index', 'show', '
 */
 Route::group(['prefix' => 'voto'], function()
 {
-	Route::get('confirmar/{srcparams}', ['as' => 'voto.confirmar', 'uses' => 'VotoController@confirmVote']);
+	Route::get('confirmar/{srcparams}/{user}', ['as' => 'voto.confirmar', 'uses' => 'VotoController@confirmVote']);
 	Route::resource('voto', 'VotoController', ['only' => ['store']]);
 });
 

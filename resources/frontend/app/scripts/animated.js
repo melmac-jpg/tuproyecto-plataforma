@@ -93,6 +93,16 @@
 			});
 		},
 
+		// /**
+		// *
+		// */
+		// slidingDropdown: function () {
+		// 	$(document).on('click', '', function(event) {
+		// 		event.preventDefault();
+		// 		/* Act on the event */
+		// 	});
+		// },
+
 		/**
 		*
 		*/

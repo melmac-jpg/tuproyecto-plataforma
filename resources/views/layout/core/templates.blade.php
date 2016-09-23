@@ -5,7 +5,7 @@
 		<li class="<%- !_.isUndefined(path.current) && path.current === true ? 'current' : '' %><%- !_.isUndefined(path.unavailable) && path.unavailable === true ? ' unavailable' : ''  %>">
 			<a href="<%= path.url %>">
 				<% if(!_.isUndefined(path.type) && path.type == 'home') { %>
-					<i class="mdi mdi-home mdi-24 vcenter"></i>
+					<i class="mdi mdi-home mdi-21"></i>
 				<% }else{ %>
 					<%- path.title %>
 				<% } %>

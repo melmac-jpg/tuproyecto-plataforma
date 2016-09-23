@@ -1,4 +1,4 @@
-<div id="modal-base-tp" class="reveal-modal-main tiny clearfix" data-reveal>
+<div id="modal-base-tp" class="reveal-modal-main xsmall clearfix" data-reveal>
 	{{-- Title modal --}}
 	<div class="title-modal-top">
 		<h4 class="inner-title-modal text-center">Personas a quienes les gusta esto</h4>
@@ -12,7 +12,7 @@
 	<a class="close content-close close-reveal-modal">&#215;</a>
 </div>
 
-<div id="modal-base-material" class="reveal-modal-main tiny clearfix" data-reveal>
+<div id="modal-base-material" class="reveal-modal-main xsmall clearfix" data-reveal>
 	{{-- Title modal --}}
 	<div class="title-modal-top">
 		<h4 class="inner-title-modal text-center">Personas a las que les gusta esto</h4>

@@ -112,36 +112,6 @@ app || (app = {});
                 stuffTab = {
                     'principal' : function() {
                         _this.onGetBrowse();
-
-                        // var params = {
-                        //     el: this.$wrapperCourse,
-                        //     collection: this.callListCourse,
-                        //     parameters: {
-                        //         dataFilter: { typeCourse: 'course' },
-                        //         'ul-view': this.$('#course-content-list')
-                        //    }
-                        // };
-
-                        // var params = {
-                        //     el: this.$wrapperWebinar,
-                        //     collection: this.callListWebinar,
-                        //     parameters: {
-                        //         dataFilter: { typeCourse: 'webinar' },
-                        //         'ul-view': this.$('#webinar-content-list')
-                        //    }
-                        // };
-
-                        // var params = {
-                        //     el: this.$wrapperLecture,
-                        //     collection: this.callListLecture,
-                        //     parameters: {
-                        //         dataFilter: { typeCourse: 'lecture' },
-                        //         'ul-view': this.$('#lecture-content-list')
-                        //    }
-                        // };
-
-                        // _this.renderViewLearn(params);
-
                     },
                     'cursos' : function() {
                         var params = {
