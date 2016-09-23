@@ -3,12 +3,23 @@
 // Styles for side navegation
 // --------------------------------
 
+
+.content-filters-sidemenu {
+	position: relative;
+	height: auto;
+	overflow-y: auto;
+}
+
 .wrapper-side-nav {
 	position: relative;
-	width: rem-calc(240);
-	height: 100%;
+	width: 240px;
+	height: auto;
 	min-height: rem-calc(335);
 	background-color: $white;
+	@include box-shadow($panel-shadow);
+
+	&.radius { @include border-radius($global-radius); }
+	&.round { @include border-radius($global-rounded); }
 
 	.title-side-nav {
 		display: inline-block;
@@ -17,8 +28,8 @@
 			weight: 200;
 		}
 		margin: 0;
-		padding: rem-calc(14);
-		color: $base;
+		padding: rem-calc(14 10);
+		color: $aluminum;
 	}
 
 	.hide-fx-left-btn {
@@ -27,12 +38,6 @@
 	.hide-fx-right-btn {
 		@include border-radius( $global-radius 0px 0px 0px );
 	}
-}
-
-.content-filters-sidemenu {
-	position: relative;
-	height: 100%;
-	overflow-y: auto;
 }
 
 .side-nav-slide {

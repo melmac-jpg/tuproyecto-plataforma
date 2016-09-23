@@ -33,30 +33,30 @@ app || (app = {});
 			// Init atributtes
 
 			var _this = this;
-            this.render = _.wrap(this.render, function(render) {
+			this.render = _.wrap(this.render, function(render) {
 
-                _this.trigger('beforeRender');
+				_this.trigger('beforeRender');
 
-                render();
+				render();
 
-                _this.trigger('afterRender');
+				_this.trigger('afterRender');
 
-                return _this;
-            });
+				return _this;
+			});
 
 			// Events listener
 			this.listenTo( this.collection, 'change', this.render );
-            this.listenTo( this.collection, 'add', this.addOne );
-            this.listenTo( this.collection, 'reset', this.addAll );
-            // this.listenTo( this.collection, 'request', this.loadSpinner );
-            // this.listenTo( this.collection, 'sync', this.responseServer );
-            this.on('getData', this.getFirstData);
+			this.listenTo( this.collection, 'add', this.addOne );
+			this.listenTo( this.collection, 'reset', this.addAll );
+			// this.listenTo( this.collection, 'request', this.loadSpinner );
+			// this.listenTo( this.collection, 'sync', this.responseServer );
+			this.on('getData', this.getFirstData);
 
 			// Events Listener custome
-            this.on( 'beforeRender', this.beforeRender );
-            this.on( 'afterRender', this.afterRender );
+			this.on( 'beforeRender', this.beforeRender );
+			this.on( 'afterRender', this.afterRender );
 
-            this.render();
+			this.render();
 		},
 
 		/**
@@ -72,92 +72,94 @@ app || (app = {});
 			this.$wrapPagination = this.$('.wrap-pagination');
 
 			// set paginations
-            this.$wrapPagination.each(function(index, el) {
+			this.$wrapPagination.each(function(index, el) {
 
-                var pagination = new app.Paginator({
-                    className: 'right pagination inner-title-section',
-                    collection: this.collection,
-                    attributes: {
+				var pagination = new app.Paginator({
+					className: 'right pagination inner-title-section',
+					collection: this.collection,
+					attributes: {
 						data: this.parameters.dataFilter
-                    }
-                });
+					}
+				});
 
-                $(el).html( pagination.render().el );
+				$(el).html( pagination.render().el );
 
-            }.bind(this));
+			}.bind(this));
 
 			return this;
 		},
 
 		/**
-        * Fires before of run render function
-        */
-        beforeRender: function () {
-            //
-        },
+		* Fires before of run render function
+		*/
+		beforeRender: function () {
+			//
+		},
 
-        /**
-        * Fires before of run render function
-        */
-        afterRender: function () {
+		/**
+		* Fires before of run render function
+		*/
+		afterRender: function () {
 
-            this.ready();
-        },
+			this.ready();
+		},
 
-        /**
-        * fires libraries js
-        */
-        ready: function () {
-            // trigger libraries
-            // if( _.has($.fn, 'foundation') ){
-            //     this.$el.foundation('abide');
-            // }
+		/**
+		* fires libraries js
+		*/
+		ready: function () {
+			// trigger libraries
+			// if( _.has($.fn, 'foundation') ){
+			//     this.$el.foundation('abide');
+			// }
 
-            // reload plugins
-        },
+			// reload plugins
+			if( _.has($.fn, 'sticky') && typeof window.initComponent.configSticky == 'function' )
+				window.initComponent.configSticky();
+		},
 
-        /**
-        * get firsts data
-        * @param Object dataFilter
-        */
-        getFirstData: function (dataFilter, replace) {
+		/**
+		* get firsts data
+		* @param Object dataFilter
+		*/
+		getFirstData: function (dataFilter, replace) {
 
-            dataFilter || (dataFilter = {});
-            replace || (replace = false);
+			dataFilter || (dataFilter = {});
+			replace || (replace = false);
 
-            if(replace) {
-                this.parameters.dataFilter = dataFilter;
-            }else{
-                _.extend( this.parameters.dataFilter, dataFilter );
-            }
+			if(replace) {
+				this.parameters.dataFilter = dataFilter;
+			}else{
+				_.extend( this.parameters.dataFilter, dataFilter );
+			}
 
-            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
-            // this.pageOld = this.collection.state.currentPage;
-        },
+			this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+			// this.pageOld = this.collection.state.currentPage;
+		},
 
-        /**
-        * Render view theme by model
-        * @param Object themeModel Model instance
-        */
-        addOne: function (evaluationModel) {
+		/**
+		* Render view theme by model
+		* @param Object themeModel Model instance
+		*/
+		addOne: function (evaluationModel) {
 
-            var view = new app.EvaluationProjectItemView({
-                model: evaluationModel,
-                parameters: {
-                    //
-                }
-            });
-            this.$wrapperData.append( view.render().el );
-        },
+			var view = new app.EvaluationProjectItemView({
+				model: evaluationModel,
+				parameters: {
+					//
+				}
+			});
+			this.$wrapperData.append( view.render().el );
+		},
 
-        /**
-        * Render all view theme of the collection
-        */
-        addAll: function () {
+		/**
+		* Render all view theme of the collection
+		*/
+		addAll: function () {
 
-            this.$wrapperData.html('');
-            this.collection.forEach( this.addOne, this );
-        }
+			this.$wrapperData.html('');
+			this.collection.forEach( this.addOne, this );
+		}
 	});
 
 })(jQuery, this, this.document);

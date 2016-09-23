@@ -6,7 +6,7 @@
 	{{-- panel filters --}}
 	<script type="text/template" id="evaluation-sidemenu-filter-tpl">
 		<a href="#" class="hide-fx-left-btn on">
-			<i class="side-nav-filter"></i>
+			<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
 			<span class="title-side-nav text-sm">Categorías</span>
 		</a>
 		<div class="content-filters-sidemenu scroll-general-v">
@@ -61,7 +61,7 @@
 				<div class="fx-main-content">
 
 					<div class="fx-col-left is-hided">
-						<div id="side-menu-filter" class="wrapper-side-nav sticky-side-nav">
+						<div id="side-menu-filter" class="wrapper-side-nav radius sticky-side-nav">
 							{{-- Render side menu filter --}}
 						</div>
 					</div>

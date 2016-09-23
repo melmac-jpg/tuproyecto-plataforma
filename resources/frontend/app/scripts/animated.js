@@ -93,15 +93,15 @@
 			});
 		},
 
-		/**
-		*
-		*/
-		dropdownSlide: function () {
-			$(document).on('click', '.selector', function(event) {
-				event.preventDefault();
-				/* Act on the event */
-			});
-		},
+		// /**
+		// *
+		// */
+		// slidingDropdown: function () {
+		// 	$(document).on('click', '', function(event) {
+		// 		event.preventDefault();
+		// 		/* Act on the event */
+		// 	});
+		// },
 
 		/**
 		*
