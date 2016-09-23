@@ -37,19 +37,11 @@ app || (app = {});
             this.listenTo( this.model, 'destroy', this.unLike );
             this.listenTo( this.model, 'request', this.requestLike );
             this.listenTo( this.model, 'sync', this.responseLike );
-            this.listenTo( this.collection, 'add', this.addOne );
-            this.listenTo( this.collection, 'reset', this.addAll );
-            this.listenTo( this.collection, 'remove', this.removeOne );
-
-            this.listenTo( this.collection, 'request', this.requestServer);
-            this.listenTo( this.collection, 'sync', this.responseServer );
 
 			if( window.Misc.checkSession(false) ) {
 	            // fetch one like
 	            this.fetchOneLike();
            	}
-            // fetch likes collection
-            // this.fetchLikes();
         },
 
 
@@ -84,30 +76,6 @@ app || (app = {});
         },
 
         /**
-        * to render view like per model
-        * @param Object categoryModel Model instance
-        */
-        addOne: function (model) {
-
-            this.model.set( model.toJSON() );
-        },
-
-        /**
-        * to render all view likes of the collection
-        */
-        addAll: function (collection) {
-
-            // count likes in element
-            this.refreshCountLikes();
-
-            // add model to the view if it was liked it by authenticated user
-            if( this.collection.getModelLikeAuth() !== undefined )
-                this.model.set( this.collection.getModelLikeAuth().toJSON() );
-
-            // console.log( this.model );
-        },
-
-        /**
         * remove like of the collection
         * @param Object model
         * @param Object collection
@@ -118,17 +86,12 @@ app || (app = {});
             this.model.destroy( {wait:true} );
         },
 
-        /**
-        * refresh count likes
-        */
+        // /**
+        // * refresh count likes
+        // */
         refreshCountLikes: function () {
 
-            // count likes in element
-            if( this.$countLikes.length && this.collection.length ) {
-                this.$countLikes.html( this.collection.length );
-
-            }else if(this.$countLikes.length) {
-
+            if(this.$countLikes.length) {
             	this.$countLikes.html( this.counterLikes || 0 );
             }
         },
@@ -150,10 +113,6 @@ app || (app = {});
 
                     if( this.model.changed.codigo_like !== undefined && this.model.get('auth_like') === true ){
 
-                    	// remove like
-                    	if(this.collection.length){
-                        	this.collection.remove( this.model );
-                    	}else {
                     		this.model.destroy({
                     			wait: true,
                     			processData: true,
@@ -163,17 +122,8 @@ app || (app = {});
                     				_this.refreshCountLikes();
                     			}
                     		});
-                    	}
 
                     }else{
-
-                        // this.collection.create( data, {
-                        //     patch: true,
-                        //     wait: true,
-                        //     'success': function (collection) {
-                        //        // _this.fetchLikes();
-                        //     }
-                        // });
 
 						this.model.save(data);
                     }
@@ -217,6 +167,7 @@ app || (app = {});
 
         	this.model.idAttribute = 'srcparams';
         	this.model.set( {srcparams: this.attributes['data-srcparams']}, {'silent':true} );
+
         	this.model.fetch();
         },
 
@@ -236,32 +187,6 @@ app || (app = {});
         		this.counterLikes = parseInt(this.model.get('contador_like'));
         		this.refreshCountLikes();
         	}
-
-            this.$el.removeClass('disabled');
-        },
-
-        /**
-        * fetch likes
-        */
-        fetchLikes: function () {
-            if(this.attributes['data-srcparams'] !== undefined && this.attributes['data-srcparams'].length) {
-                this.collection.fetch( {data:{'srcparams':this.attributes['data-srcparams']}, reset:true} );
-            }
-        },
-
-        /**
-        * request of server
-        */
-        requestServer: function (target, xhr, opts) {
-            // console.log('Like Request::', opts);
-
-            this.$el.addClass('disabled');
-        },
-
-        /**
-        * response of server
-        */
-        responseServer: function (collection, resp, opts) {
 
             this.$el.removeClass('disabled');
         }
