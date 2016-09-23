@@ -14,11 +14,10 @@ app || (app = {});
         el: '#course-content',
         template: _.template( ($('#course-main-tpl').html() || '') ),
         events: {
-            'click .get-list-courses': 'onGetCourses'
+            // 
         },
         parameters: {
             type: 'default',
-            action: '',
             dataFilter: {}
         },
 
@@ -62,7 +61,6 @@ app || (app = {});
             // Initialize Attributes
             var attributes = {};
             attributes.type = this.parameters.type;
-            attributes.action = this.parameters.action;
 
             this.$el.html( this.template(attributes) );
 
@@ -114,18 +112,92 @@ app || (app = {});
                 stuffTab = {
                     'principal' : function() {
                         _this.onGetBrowse();
+
+                        // var params = {
+                        //     el: this.$wrapperCourse,
+                        //     collection: this.callListCourse,
+                        //     parameters: {
+                        //         dataFilter: { typeCourse: 'course' },
+                        //         'ul-view': this.$('#course-content-list')
+                        //    }
+                        // };
+
+                        // var params = {
+                        //     el: this.$wrapperWebinar,
+                        //     collection: this.callListWebinar,
+                        //     parameters: {
+                        //         dataFilter: { typeCourse: 'webinar' },
+                        //         'ul-view': this.$('#webinar-content-list')
+                        //    }
+                        // };
+
+                        // var params = {
+                        //     el: this.$wrapperLecture,
+                        //     collection: this.callListLecture,
+                        //     parameters: {
+                        //         dataFilter: { typeCourse: 'lecture' },
+                        //         'ul-view': this.$('#lecture-content-list')
+                        //    }
+                        // };
+
+                        // _this.renderViewLearn(params);
+
                     },
                     'cursos' : function() {
-                        _this.onGetCourses();
+                        var params = {
+                            el: _this.$('#content-section-courses'),
+                            collection: _this.callListCourse,
+                            parameters: {
+                                type: 'cursos',
+                                action: '',
+                                dataFilter: { typeCourse: 'course' },
+                                'ul-view': _this.$('#browse-list-courses')
+                            }
+                        };
+
+                        _this.renderViewLearn(params);
                     },
                     'webinars' : function() {
-                        _this.onGetWebinars();
+                        var params = {
+                            el: _this.$('#content-section-webinars'),
+                            collection: _this.callListCourse,
+                            parameters: {
+                                type: 'webinars',
+                                action: '',
+                                dataFilter: { typeCourse: 'webinar' },
+                                'ul-view': _this.$('#browse-list-webinars')
+                            }
+                        };
+
+                        _this.renderViewLearn(params);
                     },
                     'conferencias' : function() {
-                        _this.onGetLectures();
+                        var params = {
+                            el: _this.$('#content-section-lectures'),
+                            collection: _this.callListCourse,
+                            parameters: {
+                                type: 'conferencias',
+                                action: '',
+                                dataFilter: { typeCourse: 'lecture' },
+                                'ul-view': _this.$('#browse-list-conferencias')
+                            }
+                        };
+
+                        _this.renderViewLearn(params);
                     },
                     'micontenido' : function() {
-                        _this.onGetMyContent();
+                        var params = {
+                            el: _this.$('#content-section-mycourses'),
+                            collection: _this.callListCourse,
+                            parameters: {
+                                type: 'micontenido',
+                                action: '',
+                                dataFilter: { typeCourse: 'micontenido' },
+                                'ul-view': _this.$('#browse-list-mycourses')
+                            }
+                        };
+
+                        _this.renderViewLearn(params);
                     },
                     'default': function () {
                         _this.onGetBrowse();
@@ -211,119 +283,19 @@ app || (app = {});
         },
 
         /**
-        * get results of courses
+        * to render view learn view
+        * @param Object params
         */
-        onGetCourses: function () {
+        renderViewLearn: function (params) {
 
-            $('#lecture-course').html('');
+            params || (params = {});
 
             if( this.courseListView instanceof Backbone.View ) {
                 this.courseListView.stopListening();
                 this.courseListView.undelegateEvents();
             }
 
-            this.courseListView = new app.CourseListView( {
-                el: this.$('#content-section-courses'),
-            	collection: this.callListCourse, 
-            	attributes:{type: 'cursos'}
-            } );
-
-            var parameters = {
-                type: 'cursos',
-                action: '',
-                dataFilter: { typeCourse: 'course' },
-                'ul-view': this.$('#browse-list-courses')
-            };
-
-			// Render view courseListView base
-			this.courseListView.parameters = parameters;
-			this.courseListView.render();
-			this.courseListView.trigger('getData');
-        },
-
-        /**
-        * get results of webinars
-        */
-        onGetWebinars: function () {
-
-            if( this.courseListView instanceof Backbone.View ) {
-                this.courseListView.stopListening();
-                this.courseListView.undelegateEvents();
-            }
-
-            this.courseListView = new app.CourseListView( {
-                el: this.$('#content-section-webinars'),
-                collection: this.callListCourse, 
-                attributes:{type: 'webinars'}
-            } );
-
-            var parameters = {
-                type: 'webinars',
-                action: '',
-                dataFilter: { typeCourse: 'webinar' },
-                'ul-view': this.$('#browse-list-webinars')
-            };
-
-            // Render view courseListView base
-            this.courseListView.parameters = parameters;
-            this.courseListView.render();
-            this.courseListView.trigger('getData');
-        },
-
-        /**
-        * get results of lectures
-        */
-        onGetLectures: function () {
-
-            if( this.courseListView instanceof Backbone.View ) {
-                this.courseListView.stopListening();
-                this.courseListView.undelegateEvents();
-            }
-
-            this.courseListView = new app.CourseListView( {
-                el: this.$('#content-section-lectures'),
-                collection: this.callListCourse, 
-                attributes:{type: 'conferencias'}
-            } );
-
-            var parameters = {
-                type: 'conferencias',
-                action: '',
-                dataFilter: { typeCourse: 'lecture' },
-                'ul-view': this.$('#browse-list-conferencias')
-            };
-
-            // Render view courseListView base
-            this.courseListView.parameters = parameters;
-            this.courseListView.render();
-            this.courseListView.trigger('getData');
-        },
-
-        /**
-        * get results of lectures
-        */
-        onGetMyContent: function () {
-
-            if( this.courseListView instanceof Backbone.View ) {
-                this.courseListView.stopListening();
-                this.courseListView.undelegateEvents();
-            }
-
-            this.courseListView = new app.CourseListView( {
-                el:this.$('#content-section-mycourses'),
-                collection: this.callListCourse, 
-                attributes:{type: 'micontenido'}
-            } );
-
-            var parameters = {
-                type: 'micontenido',
-                action: '',
-                dataFilter: { type: 'micontenido'  },
-                'ul-view': this.$('#browse-list-mycourses')
-            };
-
-            // Render view courseListView base
-            this.courseListView.parameters = parameters;
+            this.courseListView = new app.CourseListView( params );
             this.courseListView.render();
             this.courseListView.trigger('getData');
         }
