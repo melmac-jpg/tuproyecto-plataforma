@@ -300,6 +300,13 @@ class Like extends Model {
 					$likes = $objResource->contador_like;
 				}
 			break;
+
+			case Recurso::getResource('convocatoria.gestion'):
+				$objResource = Convocatoria::find($codigo_recurso_modulo);
+				if($objResource instanceof Convocatoria) {
+					$likes = $objResource->contador_like;
+				}
+			break;
    		}
 
    		return $likes;

@@ -44,9 +44,10 @@ app || (app = {});
             this.listenTo( this.collection, 'request', this.requestServer);
             this.listenTo( this.collection, 'sync', this.responseServer );
 
-            // fetch one like
-            this.fetchOneLike();
-
+			if( window.Misc.checkSession(false) ) {
+	            // fetch one like
+	            this.fetchOneLike();
+           	}
             // fetch likes collection
             // this.fetchLikes();
         },
