@@ -91,7 +91,7 @@ app || (app = {});
         */
         storeOne: function ( data, form ) {
 
-            this.collection.create( data, {patch:true, wait:false} );
+            this.collection.create( data, {patch:true, wait:true} );
             $(form).find(':submit').addClass('disabled');
         },
 
