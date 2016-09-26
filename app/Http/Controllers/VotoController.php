@@ -69,8 +69,8 @@ class VotoController extends Controller
                     if(!$user instanceof Usuario){
                         // Add new user
                         $data = [];
-                        $data['nombre_usuario'] = $request->input('n');
-                        $data['primer_apellido_persona'] = $request->input('ln');
+                        $data['nombre_usuario'] = $request->input('nombre_usuario');
+                        $data['primer_apellido_persona'] = $request->input('primer_apellido_persona');
                         $data['correo_electronico'] = $request->input('email');
                         $data['codigo_clase_usuario'] = Usuario::classUser('contact');
 

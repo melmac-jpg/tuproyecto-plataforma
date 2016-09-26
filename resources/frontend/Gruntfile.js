@@ -334,8 +334,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/mentoringquestiondocument.js',
 							'./app/scripts/views/mentoring/discussionadvicelist.js',
 							'./app/scripts/views/mentoring/discussionadviceitem.js',
-							'./app/scripts/views/mentoring/discussionadvicecommentlist.js',
-							'./app/scripts/views/mentoring/discussionadvicecommentitem.js',
 							'./app/scripts/views/like.js',
 							'./app/scripts/views/vote.js',
 							'./app/scripts/views/userlikes.js',
@@ -350,8 +348,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/project/projectprogramlist.js',
 							'./app/scripts/views/project/projectprogramitem.js',
 							'./app/scripts/views/project/discussionprojecthide.js',
-							'./app/scripts/views/project/discussionprojectcommentlist.js',
-							'./app/scripts/views/project/discussionprojectcommentitem.js',
 							'./app/scripts/views/project/projectprivacyactions.js',
 							'./app/scripts/views/project/projectinterestitem.js',
 							'./app/scripts/views/project/projectitemroster.js',
@@ -379,8 +375,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/call/applytouser.js',
 							'./app/scripts/views/call/discussionprogramlist.js',
 							'./app/scripts/views/call/discussionprogramitem.js',
-							'./app/scripts/views/call/discussionprogramcommentlist.js',
-							'./app/scripts/views/call/discussionprogramcommentitem.js',
 							'./app/scripts/views/call/discussionprogramhide.js',
 							'./app/scripts/views/call/faqprogramlist.js',
 							'./app/scripts/views/call/faqprogramitem.js',
@@ -476,8 +470,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/blog/mostviewedarticleitem.js',
 							'./app/scripts/views/blog/articlebase.js',
 							'./app/scripts/views/blog/mostviewedinternalarticle.js',
-							'./app/scripts/views/blog/articlediscussioncommentitem.js',
-							'./app/scripts/views/blog/articlediscussioncommentlist.js',
 							'./app/scripts/views/blog/articlediscussionitem.js',
 							'./app/scripts/views/blog/articlediscussionlist.js',
 							'./app/scripts/views/marketplace/marketplacebase.js',
@@ -488,8 +480,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/marketplace/marketplacetrendinglist.js',
 							'./app/scripts/views/marketplace/discussionproductlist.js',
 							'./app/scripts/views/marketplace/discussionproductitem.js',
-							'./app/scripts/views/marketplace/marketplacediscussioncommentlist.js',
-							'./app/scripts/views/marketplace/marketplacediscussioncommentitem.js',
 							'./app/scripts/views/marketplace/marketplacepurchase.js',
 							'./app/scripts/views/marketplace/discussionhide.js',
 							'./app/scripts/views/marketplace/mybuylist.js',
@@ -584,21 +574,21 @@ module.exports = function(grunt) {
 					// '../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
+			},
+			landing: {
+				options: {
+					loadPath: [
+						'./app/libs/foundation/scss',
+						'./app/libs/Materialize/sass',
+						'./app/libs/fontawesome/scss',
+						'./app/libs/slick.js/slick',
+						'./app/libs/'
+					],
+				},
+				files: {
+					'../../public/css/landing.css': './app/scss/landing.scss'
+				}
 			}
-			// landing: {
-			// 	options: {
-			// 		loadPath: [
-			// 			'./app/libs/foundation/scss',
-			// 			'./app/libs/Materialize/sass',
-			// 			'./app/libs/fontawesome/scss',
-			// 			'./app/libs/slick.js/slick',
-			// 			'./app/libs/'
-			// 		],
-			// 	},
-			// 	files: {
-			// 		'../../public/css/landing.css': './app/scss/landing.scss'
-			// 	}
-			// }
 		},
 
 		//Minify css files

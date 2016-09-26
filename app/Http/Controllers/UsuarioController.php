@@ -99,21 +99,22 @@ class UsuarioController extends Controller {
 				if(Input::has('email'))
 				{
 					$user = Usuario::getUserMail(Input::get('email'));
-					$person = Persona::where('codigo_usuario', $user->codigo_usuario)->first();
+					if($user instanceof Usuario)
+					{
+						$lastname = '';
+						if($user->tipo_usuario == Usuario::typeUser('person')) {
+							$person = Persona::where('codigo_usuario', $user->codigo_usuario)->first();
+							$lastname = $person->primer_apellido_persona;
+						}
 
-					if(!$person instanceof Persona) {
-		    			App::abort(404);
-					}
-
-					if($user instanceof Usuario) {
-						return Response::json(['success' => true, 'labelname' => $user->nombre_usuario, 'labellastname' => $person->primer_apellido_persona ]);
+						return Response::json(['success' => true, 'labelname' => $user->nombre_usuario, 'labellastname' => $lastname]);
 					}
 					return Response::json(['success' => false]);
 				}
 				return Response::json(['success' => false, 'errors' => 'email no valido']);
 			}catch(\Exception $e){
 				Log::error($e->getMessage());
-				return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+				return Response::json(['success' => false, 'errors' => trans('app.exception')]);
 			}
 		}
     	App::abort(404);

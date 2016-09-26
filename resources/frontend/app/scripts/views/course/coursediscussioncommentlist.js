@@ -70,7 +70,7 @@ app || (app = {});
 
             var view = new app[this.parameters['viewDiscussionComment']]( {model: commentDiscussionModel} );
 
-            if( commentDiscussionModel.isNew() ) {
+            if( commentDiscussionModel.isNew() || commentDiscussionModel.changed.id_comentario !== undefined ) {
                 this.$el.prepend( view.render().el );
             }else{
                 this.$el.append( view.render().el );
