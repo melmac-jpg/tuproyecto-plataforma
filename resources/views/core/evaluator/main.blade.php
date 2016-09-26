@@ -5,12 +5,12 @@
 		{{-- ------------------ Evaluator Templates JS -------------------- --}}
 	{{-- panel filters --}}
 	<script type="text/template" id="evaluation-sidemenu-filter-tpl">
-		<div class="wrapper-side-nav radius sticky-side-nav">
-			<a href="#" class="hide-fx-left-btn on">
+		<div class="wrapper-side-nav radius-bottom sticky-side-nav">
+			<a href="#" class="toggle-slide-drop">
 				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
 				<span class="title-side-nav text-sm">Categorías</span>
 			</a>
-			<div class="content-filters-sidemenu scroll-general-v">
+			<div class="content-filters-sidemenu scroll-general-v dd">
 				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}
 					<ul class="side-nav-slide">
 						<li class="divider"></li>

@@ -31,6 +31,7 @@
 			this.configOffCanvas();
 			this.focusTo();
 			this.toggleMainMenu();
+			this.slidingDropdown();
 		},
 
 		/**
@@ -93,15 +94,22 @@
 			});
 		},
 
-		// /**
-		// *
-		// */
-		// slidingDropdown: function () {
-		// 	$(document).on('click', '', function(event) {
-		// 		event.preventDefault();
-		// 		/* Act on the event */
-		// 	});
-		// },
+		/**
+		*
+		*/
+		slidingDropdown: function () {
+			$(document).on('click', '.toggle-slide-drop', function(event) {
+				event.preventDefault();
+
+				if(!$('.content-filters-sidemenu').hasClass('dd')){
+
+					 $('.content-filters-sidemenu').removeClass('dropdown-transition-md').addClass('dd');
+
+				}else{
+					$('.content-filters-sidemenu').removeClass('dd').addClass('dropdown-transition-md');
+				}
+			});
+		},
 
 		/**
 		*
