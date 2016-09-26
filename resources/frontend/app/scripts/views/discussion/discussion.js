@@ -173,6 +173,7 @@ app || (app = {});
                 collection: this.collectionComments,
                 parameters: {
                     fecha_discusion: this.model.get('fecha_discusion'),
+                    unique_view: true,
                     dataFilter: {
                         'codigo_discucion': this.model.get('codigo_discucion')
                     }
