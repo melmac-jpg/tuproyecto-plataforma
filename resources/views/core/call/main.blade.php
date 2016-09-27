@@ -191,7 +191,7 @@
 												diffStagePrev = window.moment( (fases[index-1] ? fases[index-1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days'),
 												diffStageNext = window.moment( (fases[index+1] ? fases[index+1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days');
 											%>
-			                                <div class="item-program-stage <%- ( diffStagePrev <= 0 && diffStageNext >= 0 && diffStage > 0) ? 'current' : (diffStage <= 0 ? 'finalized' : '') %>">
+			                                <div class="item-program-stage <%- permanente_convocatoria ? 'finalized' : ( ( diffStagePrev <= 0 && diffStageNext >= 0 && diffStage > 0) ? 'current' : (diffStage <= 0 ? 'finalized' : '') ) %>">
 			                                    <div class="progress progress-stage">
 			                                    	<span class="meter meter-progress-stage"></span>
 			                                    </div>
@@ -426,8 +426,13 @@
 						<span class="text-xmd light-text thin-text">
 							<% if(tipo_convocatoria === window._tp.typeProgram.internal) { %>
 								<% if( opened ) { %>
-									<span class="success-text bold-text"><i class="mdi mdi-bullhorn mdi-24 vcenter"></i> Abierta</span> hasta el
-									<span class="dark-text thin-text"><%- window.moment([fecha_cierre_registro].join(' '), "YYYY-MM-DD").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %></span>
+									<span class="success-text bold-text"><i class="mdi mdi-bullhorn mdi-24 vcenter"></i> Abierta</span>
+									<% if(!permanente_convocatoria) { %>
+										hasta el
+										<span class="dark-text thin-text">
+											<%- window.moment([fecha_cierre_registro].join(' '), "YYYY-MM-DD").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %>
+										</span>
+									<% } %>
 								<% }else{ %>
 									<span class="thin-text"><i class="mdi mdi-block-helper mdi-14 vcenter"></i> Convocatoria cerrada</span>
 								<% } %>

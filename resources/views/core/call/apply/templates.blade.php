@@ -245,6 +245,22 @@
 	</div>
 </script>
 
+<script type="text/template" id="invalid-message-apply-program-user-tpl">
+	<div class="">
+		<i class="mdi mdi-clipboard-check mdi-36 vcenter sky-blue"></i>
+		<span class="lighter-text gray-base-text">Ya estas inscrito en esta convocatoria.</span>
+	</div>
+	<div class="row">
+		<div class="small-12 columns save-section text-right">
+			<ul class="inline-list-items">
+				<li>
+					<a href="<%- Route.route('convocatoria.convocatoria', {'convocatoria': url_convocatoria}) %>" class="button xmedium white btn-shadow radius">Cancelar</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+</script>
+
 {{-- User apply step --}}
 <script type="text/template" id="user-apply-program-tpl">
 	<div class="content-step-apply-program panel-content with-header radius">
