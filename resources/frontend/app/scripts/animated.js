@@ -98,15 +98,27 @@
 		*
 		*/
 		slidingDropdown: function () {
+			// handler with click event
 			$(document).on('click', '.toggle-slide-drop', function(event) {
 				event.preventDefault();
 
 				if(!$('.content-filters-sidemenu').hasClass('dd')){
 
-					 $('.content-filters-sidemenu').removeClass('dropdown-transition-md').addClass('dd');
+					$('.content-filters-sidemenu').removeClass('dropdown-transition-md').addClass('dd');
+					$(event.currentTarget).removeClass('on');
 
 				}else{
 					$('.content-filters-sidemenu').removeClass('dd').addClass('dropdown-transition-md');
+					$(event.currentTarget).addClass('on');
+				}
+			});
+
+			// handler with resize window event
+			$(window).on('resize load', function (event) {
+				if( $(this).width() <= 1024 ) {
+
+					$('.content-filters-sidemenu').removeClass('dropdown-transition-md').addClass('dd');
+					$('.toggle-slide-drop').removeClass('on');
 				}
 			});
 		},

@@ -3,20 +3,16 @@
 // Styles for side navegation
 // --------------------------------
 
-.content-filters-sidemenu {
-	position: relative;
-	height: auto;
-	overflow-y: auto;
-}
-
+// wrapper side nav
+// ----------------
 .wrapper-side-nav {
 	position: relative;
-	// width: rem-calc(240);
 	height: auto;
-	// min-height: rem-calc(335);
 	max-height: 80vh;
 	background-color: $white;
 	@include box-shadow($panel-shadow);
+	// overflow-y: auto;
+	// overflow-x: none;
 
 	&.radius { @include border-radius($global-radius); }
 	&.round { @include border-radius($global-rounded); }
@@ -57,9 +53,21 @@
 	}
 }
 
+// content filters
+.content-filters-sidemenu {
+	width: rem-calc(240);
+	position: relative;
+	height: auto;
+	overflow-y: auto;
+	overflow-x: none;
+}
+
+// wrapper side of filters
+// -----------------------
 .filter-side-nav-left {
 	width: rem-calc(240);
 	margin-right: rem-calc(40);
+	@include transition(all 400ms ease-out);
 
   @media #{$mobile-up} {
   	width: auto;
@@ -68,41 +76,93 @@
   	left: $column-gutter / 2;
   	right: auto;
 
+  	.title-side-nav {
+  		display: none;
+  	}
+
   	.is-sticky {
   		.wrapper-side-nav {
   			top: $tabbar-height + rem-calc(5) !important;
   		}
   	}
+
+  	.wrapper-side-nav {
+  		width: auto !important;
+  	}
+
+  	.toggle-slide-drop {
+	  	&.on {
+	  		.title-side-nav {
+	  			display: inline-block;
+	  		}
+	  	}
+  	}
   }
 
-	@media #{$large-only}, #{$xlarge-only} {
+	@media #{$large-up} {
+		width: rem-calc(240);
 		position: relative;
 		right: auto;
 		left: 0;
 
+		.title-side-nav {
+  		display: inline-block;
+  	}
+
+		.wrapper-side-nav {
+  		width: initial !important;
+  		background-color: transparent;
+  		@include box-shadow(none);
+  	}
+
 		.is-sticky {
   		.wrapper-side-nav {
-  			top: $topbar-height + rem-calc(5) !important;
+  			top: $topbar-height + rem-calc(4) !important;
   		}
+  	}
+
+  	.toggle-slide-drop {
+  		padding-left: 0;
+  	}
+
+  	.content-filters-sidemenu {
+  		background-color: $white;
+  		@include box-shadow($panel-shadow);
+  		@include border-radius($global-radius);
   	}
 	}
 
-	@media #{$xxlarge-only} {
+	@media #{$screen} and (min-width: 112.5em) {
 		width: rem-calc(240);
 		position: absolute;
 		top: 0px;
 		right: 100%;
 		left: auto;
 
+		.wrapper-side-nav {
+			background-color: $white;
+			@include box-shadow($panel-shadow);
+		}
+
 		.is-sticky {
   		.wrapper-side-nav {
-  			top: $topbar-height + rem-calc(5) !important;
+  			top: $topbar-height + rem-calc(4) !important;
   		}
+  	}
+
+  	.toggle-slide-drop {
+  		padding-left: rem-calc(15);
+  	}
+
+  	.content-filters-sidemenu {
+  		background-color: transparent;
+  		@include box-shadow(none);
+  		@include border-radius(0px);
   	}
 	}
 }
 
-.filter-slide-left {
+.filter-slide-sidenav-left {
 	width: rem-calc(240);
 }
 

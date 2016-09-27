@@ -9,6 +9,7 @@
 // 03. dropdowns animated
 // 04. panels animated
 // 05. slide box animated
+// 06. side navigation animated
 
 //
 // Variables
@@ -296,11 +297,13 @@ ul.drop-opt-create, ul.drop-opt-md {
 .dd {
   position: absolute;
   top: -9999px;
+  @include translateY(-20px);
+  opacity: 0;
 }
 .dropdown-transition-md {
   position: relative;
-  width: inherit;
-	@include translateY(18px);
+  opacity: 1;
+	@include translateY(0px);
 	@include transition(transform 400ms, opacity 400ms);
 }
 
@@ -338,4 +341,11 @@ ul.drop-opt-create, ul.drop-opt-md {
 		height: 100%;
 		@include border-radius(0px);
 	}
+}
+
+// ----------------------------
+// 06. side navigation animated
+// ----------------------------
+.wrapper-side-nav {
+	@include transition(all $material-transition-duration $material-transition-timing-function);
 }

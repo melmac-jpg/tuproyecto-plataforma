@@ -745,8 +745,8 @@ var app = app || {};
 				'.sticky-side-nav': {
 					wrapperClassName: 'sticky-wrapper-side-nav',
 					responsiveWidth: true,
-					topSpacing: 80
-					// getWidthFrom: $('.wrapper-side-nav')
+					topSpacing: 79,
+					getWidthFrom: $('.content-filters-sidemenu')
 				},
 				'.sticky-side-menu': {
 					wrapperClassName: 'sticky-wrapper-side-menu',

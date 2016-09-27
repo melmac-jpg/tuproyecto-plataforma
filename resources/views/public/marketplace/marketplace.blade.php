@@ -5,7 +5,7 @@
 
 		<div class="fx-main-content">
 			<div class="fx-col-left is-hide">
-				<div id="side-menu-filter" class="filter-slide-left">
+				<div id="side-menu-filter" class="filter-slide-sidenav-left">
 					{{-- Render side menu filter --}}
 				</div>
 			</div>

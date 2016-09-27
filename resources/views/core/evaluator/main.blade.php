@@ -5,15 +5,15 @@
 		{{-- ------------------ Evaluator Templates JS -------------------- --}}
 	{{-- panel filters --}}
 	<script type="text/template" id="evaluation-sidemenu-filter-tpl">
-		<div class="wrapper-side-nav radius-bottom sticky-side-nav">
-			<a href="#" class="toggle-slide-drop">
+		<div class="wrapper-side-nav radius sticky-side-nav">
+			<a href="#" class="toggle-slide-drop on">
 				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
-				<span class="title-side-nav text-sm">Categorías</span>
+				<span class="title-side-nav text-sm">Filtrar el contenido</span>
 			</a>
-			<div class="content-filters-sidemenu scroll-general-v dd">
+			<div class="content-filters-sidemenu scroll-general-v">
 				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}
 					<ul class="side-nav-slide">
-						<li class="divider"></li>
+						{{-- <li class="divider"></li> --}}
 						<li>
 							<select name="" class="" placeholder="Estado">
 								<option value="" selected disabled>estado</option>
@@ -73,7 +73,7 @@
 							<div class="small-12 columns">
 
 								<div id="content-evaluation-projects" class="content-data-list">
-									<ul class="browse-list-evaluation-project small-block-grid-4 browse-list-card">
+									<ul class="browse-list-evaluation-project small-block-grid-2 tablet-block-grid-3 medium-block-grid-3 xxlarge-block-grid-4 browse-list-card">
 										{{-- Render view:evaluation-item-project-tpl --}}
 									</ul>
 								</div>
