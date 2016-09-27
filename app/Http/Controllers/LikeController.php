@@ -95,6 +95,9 @@ class LikeController extends Controller {
 
 				// Commit Transaction
 				DB::commit();
+
+				// Get count likes
+				$response->contador_like = Like::contador($like->id_recurso, $like->codigo_recurso_modulo);
 				return Response::json($response);
 			}catch(\Exception $e){
 			    DB::rollback();
@@ -115,9 +118,40 @@ class LikeController extends Controller {
 	public function show($id)
 	{
 		if (Request::ajax()) {
-			return Response::json(['success' => true]);
+			try {
+				// Decrypt src-params
+				list($codigo_recurso_modulo, $id_recurso) = TuProyecto::decryptSrcParams($id);
+				if(!$codigo_recurso_modulo || !is_numeric($codigo_recurso_modulo)) {
+					throw new \Exception(Lang::get('app.exception.srcparams',['field' => 'codigo_recurso_modulo']));
+				}
+				if(!$id_recurso || !is_numeric($id_recurso)) {
+					throw new \Exception(Lang::get('app.exception.srcparams',['field' => 'id_recurso']));
+				}
+
+				$query = Like::query();
+				$query->where('like.codigo_recurso_modulo', $codigo_recurso_modulo);
+				$query->where('like.id_recurso', $id_recurso);
+				$query->where('like.codigo_usuario', Auth::user()->codigo_usuario);
+				$query->where('like.codigo_estado', Estado::getState('active'));
+		   		$like = $query->first();
+
+		   		$contador_like = Like::contador($id_recurso, $codigo_recurso_modulo);
+		   		if($like instanceof Like) {
+		   			$response = Like::buildLike($like);
+		   			$response->contador_like = $contador_like;
+		   			$response->auth_like = true;
+		   			$response->success = true;
+
+		            return response()->json( $response );
+		   		}
+            	return response()->json(['success' => true, 'auth_like' => false, 'contador_like' => $contador_like]);
+
+            }catch(\Exception $e){
+				Log::error(sprintf('%s:%s', 'LikeController store', $e->getMessage()));
+            	return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+			}
 		}
-    	App::abort(404);
+    	abort(404);
 	}
 
 
@@ -176,11 +210,12 @@ class LikeController extends Controller {
 				}else{
 					DB::rollback();
 				}
-				return Response::json(array('success' => true, 'value_txt' => Lang::get('like.like')));
+
+				return Response::json(['success' => true, 'value_txt' => Lang::get('like.like'), 'contador_like' => Like::contador($like->id_recurso, $like->codigo_recurso_modulo)]);
 			}catch(\Exception $e){
 				DB::rollback();
 				Log::error($e->getMessage());
-				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+				return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 			}
 		}
     	App::abort(404);

@@ -4,18 +4,22 @@
 
 		{{-- <a href="#" class="button tiny expand create-mentoring">Solicitud</a> --}}
 
-		<div class="row">
-			<div class="small-10 columns">
-				<div class="navegation-bc"></div>
-			</div>
-			<div class="small-2 columns">
-				@include('public/social')
-			</div>
-		</div>
+		<section id="user-wrapper">
 
-		<section id="mentoring-content" class="mentoring-content">
-			{{-- Mentoring dinamic content  --}}
-			@yield('mentoring.content')
+			<div class="row">
+				<div class="small-10 columns">
+					<div class="navegation-bc"></div>
+				</div>
+				<div class="small-2 columns">
+					@include('public/social')
+				</div>
+			</div>
+
+			<section id="mentoring-content" class="mentoring-content">
+				{{-- Mentoring dinamic content  --}}
+				@yield('mentoring.content')
+			</section>
+
 		</section>
 
 		{{-- Modal agendar mentoria --}}
@@ -47,57 +51,57 @@
 
 		{{-- Content modal Image --}}
 		<div id="modal-image-mentor-profile" class="reveal-modal-main xmedium clearfix" data-reveal>
-		{{-- Title modal --}}
-		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-mentor-profile-crop'))  !!}
-			<div class="title-modal-top">
-				<h3 class="inner-title-modal text-center">Editar imagen</h3>
-			</div>
-			{{-- Content modal --}}
-			<div class="content-modal">
-				<div class="row">
-					<div class="tablet-6 columns">
-						<label class="label-terms">Ajustar la imagen</label>
-						<div id="uploader-image-mentor-profile" class="uploader-img-group"></div>
-					</div>
-					<div class="tablet-6 columns">
-						<label class="label-terms">Vista previa</label>
-					</div>
+			{{-- Title modal --}}
+			{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-mentor-profile-crop'))  !!}
+				<div class="title-modal-top">
+					<h3 class="inner-title-modal text-center">Editar foto de perfil</h3>
 				</div>
-				<div class="row">
-					<div class="tablet-6 columns">
-						<div id="image-crop-mentor-profile" class="crop-mentor-profile-img">
-							<img id="image-mentor-profile-tocrop" src="" class="image-to-crop" />
+				{{-- Content modal --}}
+				<div class="content-modal">
+					<div class="row">
+						<div class="tablet-6 columns">
+							<label class="label-terms">Ajustar foto</label>
+							<div id="uploader-image-mentor-profile" class="uploader-avatar"></div>
 						</div>
+						<div class="tablet-6 columns">
+							<label class="label-terms">Vista previa</label>
+						</div>
+					</div>
+					<div class="row">
+						<div class="tablet-6 columns">
+							<div id="image-crop-mentor-profile" class="crop-mentor-profile-img crop-avatar-img">
+								<img id="image-mentor-profile-tocrop" src="" class="image-to-crop" />
+							</div>
 
-						<input type="hidden" id="crop_type" name="crop_type" />
-						<input type="hidden" id="file_name" name="file_name" />
-						<input type="hidden" id="file_type" name="file_type" />
-						<input type="hidden" class="crop-x" name="x" />
-						<input type="hidden" class="crop-y" name="y" />
-						<input type="hidden" class="crop-w" name="w" />
-						<input type="hidden" class="crop-h" name="h" />
-					</div>
-					<div class="tablet-6 columns">
-						<div id="preview-mentor-profile-avatar" class="crop-preview-mentor-profile crop-preview-img">
-							<img id="mentor-profile-preview-tocrop" src="" />
+							<input type="hidden" id="crop_type" name="crop_type" />
+							<input type="hidden" id="file_name" name="file_name" />
+							<input type="hidden" id="file_type" name="file_type" />
+							<input type="hidden" class="crop-x" name="x" />
+							<input type="hidden" class="crop-y" name="y" />
+							<input type="hidden" class="crop-w" name="w" />
+							<input type="hidden" class="crop-h" name="h" />
+						</div>
+						<div class="tablet-6 columns">
+							<div id="preview-mentor-profile-avatar" class="crop-preview-mentor-profile crop-preview-avatar">
+								<img id="mentor-profile-preview-tocrop" src="" />
+							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-			{{-- Footer modal --}}
-			<div class="footer-modal">
-				<div class="row">
-					<div class="tablet-3 tablet-offset-6 columns end">
-						<a href="#" class="close-reveal-modal button small expand white btn-shadow radius">Cancelar</a>
-					</div>
-					<div class="tablet-3 columns">
-						<button type="submit" class="button small sky-blue expand btn-shadow radius">Guardar</button>
+				{{-- Footer modal --}}
+				<div class="footer-modal">
+					<div class="row">
+						<div class="tablet-3 tablet-offset-6 columns end">
+							<a href="#" class="close-reveal-modal button small expand white btn-shadow radius">Cancelar</a>
+						</div>
+						<div class="tablet-3 columns">
+							<button type="submit" class="button small sky-blue expand btn-shadow radius">Guardar</button>
+						</div>
 					</div>
 				</div>
-			</div>
-		{!! Form::close() !!}
-		<a class="close content-close close-reveal-modal">&#215;</a>
-	</div>
+			{!! Form::close() !!}
+			<a class="close content-close close-reveal-modal">&#215;</a>
+		</div>
 
 	</section>
 

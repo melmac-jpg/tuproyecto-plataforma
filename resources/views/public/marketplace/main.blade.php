@@ -5,47 +5,49 @@
 	{{-- ------------------ MarketPlace Templates JS -------------------- --}}
 	{{-- marketplace filter menu  --}}
 	<script type="text/template" id="marketplace-sidemenu-filter-tpl">
-		<a href="#" class="hide-fx-left-btn on">
-			<span class="title-side-nav text-sm">Filtrar productos</span>
-			<i class="side-nav-arrow"></i>
-		</a>
-		<div class="content-filters-sidemenu scroll-general-v">
-			{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}
-				<ul class="side-nav-slide">
-					<li class="divider"></li>
-					@if(Auth::check())
+		<div class="wrapper-side-nav sticky-side-nav">
+			<a href="#" class="hide-fx-left-btn on">
+				<span class="title-side-nav text-sm">Filtrar productos</span>
+				<i class="side-nav-arrow"></i>
+			</a>
+			<div class="content-filters-sidemenu scroll-general-v">
+				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}
+					<ul class="side-nav-slide">
+						<li class="divider"></li>
+						@if(Auth::check())
+							<li>
+								<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filled-in" <%- type == 'owner' ? 'checked' : '' %> >
+								<label for="type-owner">
+									Mis productos
+									<i class="right mdi mdi-shopping mdi-18"></i>
+								</label>
+							</li>
+						@endif
+						<li><span class="title-side-nav text-sm">Filtrar por categoría</span></li>
 						<li>
-							<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filled-in" <%- type == 'owner' ? 'checked' : '' %> >
-							<label for="type-owner">
-								Mis productos
-								<i class="right mdi mdi-shopping mdi-18"></i>
-							</label>
+							<input type="radio" name="category" id="category-all" value="" class="check-filter with-gap" <%- category == '' ? 'checked' : '' %> >
+							<label for="category-all">Todos</label>
 						</li>
-					@endif
-					<li><span class="title-side-nav text-sm">Filtrar por categoría</span></li>
-					<li>
-						<input type="radio" name="category" id="category-all" value="" class="check-filter with-gap" <%- category == '' ? 'checked' : '' %> >
-						<label for="category-all">Todos</label>
-					</li>
-					@foreach( App\CategoriaProducto::getCategories() as $key => $value)
+						@foreach( App\CategoriaProducto::getCategories() as $key => $value)
+							<li>
+								<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter with-gap" <%- category == '{{ $key }}' ? 'checked' : '' %> >
+								<label for="category-{{ $key }}">{{ $value }}</label>
+							</li>
+						@endforeach
+						<li><span class="title-side-nav text-sm">Filtrar por tipo de producto</span></li>
 						<li>
-							<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter with-gap" <%- category == '{{ $key }}' ? 'checked' : '' %> >
-							<label for="category-{{ $key }}">{{ $value }}</label>
+							<input type="radio" name="class_product" id="class_product_all" value="" class="check-filter with-gap" <%- category == '' ? 'checked' : '' %> >
+							<label for="class_product_all" class="gray-base-text">Todos</label>
 						</li>
-					@endforeach
-					<li><span class="title-side-nav text-sm">Filtrar por tipo de producto</span></li>
-					<li>
-						<input type="radio" name="class_product" id="class_product_all" value="" class="check-filter with-gap" <%- category == '' ? 'checked' : '' %> >
-						<label for="class_product_all" class="gray-base-text">Todos</label>
-					</li>
-					@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
-						<li>
-							<input type="radio" name="class_product" id="class_product_{{ $key }}" value="{{ $key }}" class="check-filter with-gap" <%- class_product == '{{ $key }}' ? 'checked' : '' %>>
-							<label for="class_product_{{ $key }}" class="gray-base-text">{{ $value }}</label>
-						</li>
-					@endforeach
-				</ul>
-			{!! Form::close() !!}
+						@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
+							<li>
+								<input type="radio" name="class_product" id="class_product_{{ $key }}" value="{{ $key }}" class="check-filter with-gap" <%- class_product == '{{ $key }}' ? 'checked' : '' %>>
+								<label for="class_product_{{ $key }}" class="gray-base-text">{{ $value }}</label>
+							</li>
+						@endforeach
+					</ul>
+				{!! Form::close() !!}
+			</div>
 		</div>
 	</script>
 
@@ -995,12 +997,16 @@
 
 									<div class="row">
 										<div class="tablet-8 columns">
-											<textarea placeholder="Escribe un comentario (opcional)" name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" pattern="max_char_textarea"></textarea>
-											<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+
+											<div class="input-field">
+												<textarea required name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+												<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
+												<label for="cometario_evaluacion_compra">Escribe un comentario (opcional)</label>
+											</div>
 											<input type="hidden" name="codigo_compra" value="<%= codigo_compra %>" />
 										</div>
 										<div class="tablet-4 columns">
-											<select name="tipo_comentario_evaluacion" class="chosen-select" data-placeholder="Elige si tu comentario es positivo, negativo o neutral" data-abide-validator="requiredOf" data-requiredof="cometario_evaluacion_compra">
+											<select name="tipo_comentario_evaluacion" class="browser-default choice-select" data-placeholder="Elige si tu comentario es positivo, negativo o neutral" data-abide-validator="requiredOf" data-requiredof="cometario_evaluacion_compra">
 												<option value=""></option>
 					 							@foreach( App\Comentario::$evaluation as $key => $value)
 													<option value="{{ $key }}">{{ $value }}</option>

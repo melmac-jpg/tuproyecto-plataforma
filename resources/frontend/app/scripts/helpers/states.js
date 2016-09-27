@@ -128,7 +128,7 @@
 		    typeQuestionField: {
 		        'singleText': 1,
 		        'longText': 2,
-		        'integer_format': 3,
+		        'number_format': 3,
 		        'full_year': 4,
 		        'cities': 5,
 		        'pass_confirm': 6,
@@ -146,7 +146,11 @@
 		        'economic_sector': 18,
 		        'currency': 19,
 		        'single_check': 20,
-		        'multiple_check': 21
+		        'multiple_check': 21,
+		        'phone': 22,
+		        'percentage': 23,
+		        'integer': 24,
+		        'identification': 25
 		    },
 
 		    getInstitution: {
@@ -164,8 +168,13 @@
 		    },
 
 		    currencyMasks : {
-		    	'cop': 'cop-currency-mask',
-		    	'usd': 'usd-currency-mask'
+		    	'cop': 'currency-mask-cop',
+		    	'usd': 'currency-mask-usd'
+		    },
+
+		    typeItemMentoring: {
+		        'mentor': 1,
+		        'entrepreneurship': 2
 		    }
 		};
 

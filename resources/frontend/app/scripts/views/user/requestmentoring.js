@@ -16,7 +16,7 @@ app || (app = {});
             'submit #form-request-mentoring': 'onStore'
         },
         parameters: {
-            listComments: {}
+            // listComments: {}
         },
 
         /**
@@ -24,7 +24,13 @@ app || (app = {});
         */
         initialize: function(opts){
 
-            _.extend(this.parameters, opts.parameters);
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+
+             // Extend options parameters
+            if( _.isObject(opts.parameters) ){
+                _.extend(this.parameters, opts.parameters);
+            }
+
             //Init Attributes
             this.$modalBase = $('#modal-base-tp');
 
@@ -35,12 +41,30 @@ app || (app = {});
                 'speedClose': 500
             };
 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
+
+                _this.trigger('beforeRender');
+
+                render();
+
+                _this.trigger('afterRender');
+
+                return _this;
+            });
+
             this.adviceModel = new app.AdviceModel();
 
             // Events Listener
             this.listenTo( this.model, "request", this.loadSpinner );
             this.listenTo( this.model, "sync", this.responseServer );
-            this.listenTo( this.adviceModel, "sync", this.responseServer );
+            this.listenTo( this.adviceModel, "sync", this.responseServer ); 
+
+            // Events Listener custome
+            this.on( 'beforeRender', this.beforeRender );
+            this.on( 'afterRender', this.afterRender );
+
+            this.$modalBase.find('.inner-title-modal').html('Solicitud Mentoria').attr('area-title');
         },
 
         /*
@@ -64,9 +88,25 @@ app || (app = {});
         },
 
         /**
+        * Fires before of run render function
+        */
+        beforeRender: function () {
+            //
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        afterRender: function () {
+            this.ready();
+        },
+
+        /**
         * fires libraries js
         */
         ready: function () {
+            var _this = this;
+
             // trigger libraries
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
@@ -76,11 +116,17 @@ app || (app = {});
             if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
                 window.initComponent.chosenTrigger();
 
-            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+            if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') )
                 window.initComponent.select2Trigger();
-            
+
+            if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
+                window.initComponent.chosenTrigger();
+
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm(); 
+
+            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+                window.initComponent.select2Trigger();
 
         },
 
@@ -158,16 +204,9 @@ app || (app = {});
 
             if( resp.success ){
                 this.$modalBase.foundation('reveal', 'close');
-
-                if( this.parameters['listComments'].length ) {
-                    this.parameters['listComments'].each(function(commentMentoringModel) {
-
-                        if(commentMentoringModel.get('user_comment') == this.model.get('codigo_usuario')  ){
-                            commentMentoringModel.set('estado_solicitud', this.model.get('codigo_estado'));    
-                        }
-
-                    }, this);
-                }
+                // Redirect to Content Questions Mentoring
+                url = Route.route('mentoria.preguntas.show', { 'preguntas' : resp.url_asesoria }) ;
+                Backbone.history.navigate(url, { trigger:true })
             }
         },
 

@@ -153,6 +153,7 @@
 	@import "material/module/images";
 	@import "material/module/panels";
 	@import "material/module/breadcrumbs";
+	@import "material/module/paginations";
 	@import "material/module/alerts";
 	@import "material/module/tabs";
 	@import "material/module/subnavs";
@@ -205,6 +206,9 @@
 	@import "material/layout/sections/mentoring/mentoring-main";
 	@import "material/layout/sections/mentoring/mentoring-questions";
 	@import "material/layout/sections/mentoring/mentoring-sessions";
+	@import "material/layout/sections/mentoring/mentoring-mentor";
+	@import "material/layout/sections/mentoring/mentoring-feedback";
+	@import "material/layout/sections/mentoring/mentoring-evaluation-mentor";
 	// login
 	@import "material/layout/sections/login/login-main";
 	@import "material/layout/sections/login/login";
@@ -231,6 +235,8 @@
 	@import "material/layout/sections/entities/entities-detail";
 	// notifications
 	@import "material/layout/sections/notification/notification-main";
+	// discussion
+	@import "material/layout/sections/discussion/discussion-main";
 
 	@import "material/layout/header";
 	@import "material/layout/main";

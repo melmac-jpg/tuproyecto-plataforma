@@ -8,25 +8,41 @@
 .panel-info {
 	@include panel( $padding: rem-calc(30) );
 	border: 0px;
-	@include box-shadow(2px 2px 6px rgba($black, .3));
+	@include box-shadow($panel-shadow);
 	position: relative;
 
 	&.with-title {
 		padding: {
-			top: rem-calc(58);
+			top: 0;
 		}
 	}
 
-	&.radius { @include border-radius($global-radius); }
-	&.round { @include border-radius($global-rounded); }
+	&.radius {
+		@include border-radius($global-radius);
+
+		.title-panel {
+			@include side-radius(top, $global-radius);
+		}
+	}
+	&.round {
+		@include border-radius($global-rounded);
+
+		.title-panel {
+			@include side-radius(top, $global-rounded);
+		}
+	}
 
 	.title-panel {
-		position: absolute;
-		top: 0px;
-		left: 0px;
+		@include box-sizing(content-box);
+		position: relative;
+		top: 0;
+		left: rem-calc(-30);
 		width: 100%;
 		line-height: rem-calc(40);
-		padding-left: rem-calc(20);
+		padding: {
+			left: rem-calc(30);
+			right: rem-calc(30);
+		}
 		color: $base;
 		background-color: $color-main-wrap-alt;
 		margin: {
@@ -40,8 +56,8 @@
 
 	.edit-field-button {
 		margin: {
-			top: rem-calc(7);
-			right: rem-calc(15);
+			top: .5em;
+			right: 0;
 		}
 	}
 }
@@ -51,12 +67,12 @@
 .panel-content {
 	@include panel( $padding: rem-calc(30) );
 	border: 0px;
-	@include box-shadow(2px 2px 6px rgba($black, .3));
+	@include box-shadow($panel-shadow);
 	position: relative;
 
 	&.with-title {
 		padding: {
-			top: rem-calc(90);
+			top: 0;
 		}
 	}
 
@@ -72,16 +88,32 @@
 		}
 	}
 
-	&.radius { @include border-radius($global-radius); }
-	&.round { @include border-radius($global-rounded); }
+	&.radius {
+		@include border-radius($global-radius);
+
+		.title-panel {
+			@include side-radius(top, $global-radius);
+		}
+	}
+	&.round {
+		@include border-radius($global-rounded);
+
+		.title-panel {
+			@include side-radius(top, $global-rounded);
+		}
+	}
 
 	.title-panel {
-		position: absolute;
-		top: 0px;
-		left: 0px;
+		@include box-sizing(content-box);
+		position: relative;
+		top: 0;
+		left: rem-calc(-30);
 		width: 100%;
 		line-height: rem-calc(70);
-		padding-left: rem-calc(20);
+		padding: {
+			left: rem-calc(30);
+			right: rem-calc(30);
+		}
 		color: $tuatara;
 		background-color: $color-main-wrap-alt;
 		margin: {
@@ -108,20 +140,48 @@
 
 	&.with-title {
 		padding: {
-			top: rem-calc(90);
+			top: 0;
 		}
 	}
 
-	&.radius { @include border-radius($global-radius); }
-	&.round { @include border-radius($global-rounded); }
+	&.with-header {
+		.content-header-panel {
+			position: relative;
+			top: rem-calc(-30);
+			left: rem-calc(-30);
+			@include box-sizing(content-box);
+			padding: {
+				right: rem-calc(30);
+			}
+		}
+	}
+
+	&.radius {
+		@include border-radius($global-radius);
+
+		.title-panel {
+			@include side-radius(top, $global-radius);
+		}
+	}
+	&.round {
+		@include border-radius($global-rounded);
+
+		.title-panel {
+			@include side-radius(top, $global-rounded);
+		}
+	}
 
 	.title-panel {
-		position: absolute;
-		top: 0px;
-		left: 0px;
+		@include box-sizing(content-box);
+		position: relative;
+		top: 0;
+		left: rem-calc(-30);
 		width: 100%;
 		line-height: rem-calc(70);
-		padding-left: rem-calc(20);
+		padding: {
+			left: rem-calc(30);
+			right: rem-calc(30);
+		}
 		color: $tuatara;
 		background-color: $color-main-wrap-alt;
 		margin: {
@@ -134,9 +194,9 @@
 	}
 }
 
-// =============
+// ============
 // list panels
-// =============
+// ============
 .content-panels {
 	margin: {
 		bottom: rem-calc(10);
@@ -161,14 +221,14 @@
 	}
 }
 
-// header panel
+// Header panel
 .content-header-panel {
 	display: block;
 	position: relative;
-	padding: rem-calc(45 30);
+	padding: rem-calc(40 30);
 	background-color: $secondary-bg-color;
 	width: 100%;
-	border-bottom: 10px solid $gray-cloud;
+	border-bottom: 10px solid $gray-lighter;
 	z-index: 1;
 
 	&:not(.no-shadow) {
@@ -185,6 +245,10 @@
 
 	&.radius-bottom {
 		@include side-radius(bottom);
+	}
+
+	&.header-section {
+		border-bottom: none;
 	}
 
 	.circle-icon-hpanel {

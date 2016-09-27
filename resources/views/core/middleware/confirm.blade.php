@@ -3,8 +3,8 @@
 @section('content')
 <div id="verify-account-section" class="wrapper-signin">
 	<div class="row">
-		<div class="small-12 tablet-4 tablet-centered columns">
-			<div id="verify-account-content" class="inner-signin panel-info">
+		<div class="mobile-12 small-11 tablet-7 medium-5 small-centered columns">
+			<div id="verify-account-content" class="inner-signin panel-info radius">
 				<div class="row">
 					<div class="small-12 columns">
 						<div class="content-verify-account-inner">
@@ -21,13 +21,13 @@
 								<h6 class="inner-title-modal text-center">¡Actualiza los siguientes datos!</h6>
 								<br/>
 
-								<div class="row collapse">
+								<div class="row">
 									<div class="small-12 columns">
 										<small class="text-center">Puedes cambiar tu dirección de correo electrónico y/o reenviar un nuevo mensaje de confirmación.</small>
 									</div>
 								</div>
-								<div class="row collapse">
-									<div class="small-12 columns  input-field">
+								<div class="row">
+									<div class="small-12 columns input-field">
 										{!! Form::text('correo_electronico', Auth::user()->correo_electronico,
 											array(
 												'required' => 'required',
@@ -37,7 +37,7 @@
 										<label for="correo_electronico" data-error="E-mail incorrecto.">E-mail</label>
 									</div>
 								</div>
-								<div class="row collapse">
+								<div class="row">
 									<div class="small-12 columns">
 										{!! Form::submit('Reenviar confirmación', ['class' => 'button xmedium sky-blue expand btn-shadow radius']) !!}
 									</div>

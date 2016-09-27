@@ -21,7 +21,7 @@
 								<ul class="right inline-list-items hide-for-medium-up sign-in-links singin-buttons-top-menu">
 									@if(Auth::guest())
 										<li>
-											<a href="{{ URL::route('register') }}" class="button large radius button-inst-secondary">Regístrate</a>
+											<a href="{{ URL::route('register') }}" class="button large radius button-inst-secondary">{{ transtp('register') }}</a>
 										</li>
 										<li>
 											<a href="{{ URL::route('login') }}" title="Iniciar sesión" class="circle-outline small icon-24 icon-login-land circle-shadow"><i class="mdi mdi-login"></i></a>
@@ -223,8 +223,8 @@
 			<figure class="content-image-banner"></figure>
 			<div class="content-banner">
 				<div class="row">
-					<div class="small-11 small-centered columns">
-						<div class="text-content-banner panel-content radius text-center show-for-tablet-up">
+					<div class="mobile-12 medium-11 medium-centered columns">
+						<div class="text-content-banner panel-content radius text-center">
 							<div class="text-banner text-center">{!! (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') !!}</div>
 						</div>
 					</div>
@@ -285,7 +285,8 @@
 				@endforeach
 			@endif
 
-			{{-- @include('public.landing.institutions.destapafuturo') --}}
+			{{-- @include('public.landing.institutions.cecar') --}}
+
 		</div>
 
 		{{-- Footer --}}

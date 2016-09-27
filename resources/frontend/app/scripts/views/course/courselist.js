@@ -1,7 +1,7 @@
 /**
-* Class CourseListView extend of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina
-* @link http://TuProyecto.com
+* Class CourseListView extends of Backbone View
+* @author TuProyecto || Desarrollador: @xindykatalina
+* @link http://tuproyecto.com
 */
 
 //Global App Backbone
@@ -10,70 +10,105 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.CourseListView = Backbone.View.extend({
-
-        el: '#course-content',
-        template: _.template( ($('#course-list-tpl').html() || '') ),
+        el: '#section-course-list',
         events: {
-
+            //
         },
         parameters: {
             dataFilter: {},
-            type: 'cursos'
-        }
-        ,
+            'ul-view': '',
+            type: ''
+        },
 
         /**
         * Constructor Method
         */
-        initialize: function(opts){
-
-            _.bindAll(this, 'onLoadMore');
+        initialize: function (opts) {
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onLoadMore');
 
             // extends parameters
-
             if( opts !== undefined && _.isObject(opts.parameters) )
-                this.parameters = $extend({}, this.parameters, opts.parameters);
+                this.parameters = $.extend({},this.parameters, opts.parameters);
+
+            this.configAlert = {
+                'wrapper': this.$el,
+                'closeTime': 7000,
+                'speedOpen': 500,
+                'speedClose': 500
+            };
+
+            var _this = this;
+
+            this.render = _.wrap(this.render, function(render) {
+
+                _this.trigger('beforeRender');
+
+                render();
+
+                _this.trigger('afterRender');
+
+                return _this;
+            });
+
+             //Init Attributes
+            this.$spinnerProduct = $('<div>').attr('id','spinner-load-posts');
 
             // Events Listener
-            this.listenTo( this.collection, 'add', this.addOne );
-            this.listenTo( this.collection, 'reset', this.addAll );
-            this.listenTo( this.collection, 'request', this.loadSpinner );
-            this.listenTo( this.collection, 'sync', this.responseServer );
-            this.on('getData', this.getFirstData);
+            this.listenTo(this.collection, 'add', this.addOne);
+            this.listenTo(this.collection, 'reset', this.addAll);
+            this.listenTo(this.collection, 'request', this.loadSpinner);
+            this.listenTo(this.collection, 'sync', this.responseServer);
+            this.on( 'getData', this.getFirstData );
 
+            this.on( 'beforeRender', this.beforeRender );
+            this.on( 'afterRender', this.afterRender );
+
+            $( window ).off("scroll");
             $( window ).on("scroll", this.onLoadMore);
 
         },
 
-        /*
+        /**
         * Render View Element
         */
         render: function () {
+
             var attributes = {},
                 _this = this;
 
             attributes.type = this.parameters['type'];
             attributes.dataFilter = this.parameters['dataFilter'];
 
-            this.$el.html( this.template(attributes) );
-
             //Init Attributes
             this.$noResults = this.$('.no-results-filter');
-            this.$wrapPagination = this.$('.wrap-pagination');
-            this.$wrapperData = this.$('.browse-list-courses');
+            this.$wrapperData = this.parameters['ul-view'];
 
-            return this;
+            this.pageOld = this.collection.state.currentPage;
+
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        beforeRender: function() {
+        },
+
+        /**
+        * Fires after of run render function
+        */
+        afterRender: function() {
+            this.ready();
         },
 
         /**
         * get reset data
-        * @param dataFilter Object
-        * @param replace Boolean
         */
-        getFirstData: function  (dataFilter, replace) {
+        getFirstData: function (dataFilter, replace) {
 
             dataFilter || (dataFilter = {});
             replace || (replace = false);
+
+            dataFilter.type = this.parameters['type'];
 
             if(replace) {
                 this.parameters.dataFilter = dataFilter;
@@ -83,35 +118,45 @@ app || (app = {});
 
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
-
-            $(window).scrollTop(0);
         },
 
         /**
-        * Render view theme by model
-        * @param Object themeModel Model instance
+        * Render view event by model
+        * @param Object courseModel Model instance
         */
         addOne: function (courseModel) {
+
             var view = new app.CourseItemView({
                 model: courseModel,
-                attributes: (_.isObject(this.attributes) && this.attributes.type !== undefined) ? {type: this.attributes.type} : {}
+                parameters: { 
+                    dataFilter: this.parameters.dataFilter,
+                    type: this.parameters['type']
+                }
             });
             this.$wrapperData.append( view.render().el );
         },
 
         /**
-        * Render all view theme of the collection
+        * Render all event view of the collection
         */
         addAll: function () {
             this.$wrapperData.html('');
-            this.collection.forEach( this.addOne, this );
+            this.collection.forEach(this.addOne, this);
         },
 
         /**
         * Load spinner on the request
         */
-        loadSpinner: function (target, xhr, opts) {
-            window.Misc.setSpinner( this.$wrapperData );
+        loadSpinner: function ( target, xhr, opts ) {
+
+            this.$noResults.css('display', 'none');
+
+            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
+                this.$spinnerProduct.appendTo( this.$wrapperData.parent() );
+            }else{
+                this.$spinnerProduct.prependTo( this.$wrapperData.parent() );
+            }
+            window.Misc.setSpinner( this.$spinnerProduct );
         },
 
         /**
@@ -119,17 +164,32 @@ app || (app = {});
         */
         responseServer: function ( target, resp, opts ) {
 
-            if( !target.length )
-                this.$noResults.fadeIn('fast');
-
             window.Misc.removeSpinner({
                 'wrap': this.$el,
-                'direct': false
+                'direct': false,
+                'callback': (function ($elSpinner) {
+                    return function () {
+                        $elSpinner.remove();
+                    };
+                })(this.$spinnerProduct)
             });
         },
 
         /**
-        * load more posts
+        * fires libraries js and functions
+        */
+        ready: function () {
+
+            // trigger functions
+            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
+                window.initComponent.chosenTrigger();
+
+            if( typeof window.initComponent.initConfigForm == 'function' )
+                window.initComponent.initConfigForm();
+        },
+
+        /**
+        * load more
         */
         onLoadMore: function (e) {
 
@@ -140,10 +200,12 @@ app || (app = {});
             var scrollPosition = $(window).height() + $(window).scrollTop();
 
             if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
+
                 // when scroll to bottom of the page
                 if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
+
                     this.collection.getNextPage({
-                        data: this.parameters.dataFilter,
+                        data: _.clone(this.parameters.dataFilter),
                         wait: true,
                         success: function (collection) {
                             _this.pageOld = collection.state.currentPage;

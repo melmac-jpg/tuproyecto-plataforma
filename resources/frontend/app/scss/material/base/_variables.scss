@@ -38,7 +38,7 @@ $black       : #000000;
 // -----------------------------------------
 $primary-color: $black !default;
 $secondary-color: #3199D3 !default;//#E1E1E1;
-$alert-color: #EB3F3F;
+$alert-color: #F44336; //#EB3F3F;
 $success-color: #5EB741;
 $warning-color: #E2AC00;
 $info-color: #a0d3e8;
@@ -78,7 +78,7 @@ $light-purple-blue: #646F93 !default;
 $sky-blue: $secondary-color !default;
 $purple-blue: #2A3670 !default;
 $deep-blue: #0E1332 !default;
-$gray-base: #8D8D8D !default;
+$gray-base: #8C8C8C !default;
 $gray-light: scale_color($gray-base, $lightness: 30%) !default;
 $gray-dark: scale_color($gray-base, $lightness: -30%) !default;
 $gray-lighter: #FBFBFB !default;
@@ -163,8 +163,9 @@ $form-small-text: #7F8080 !default;
 // =====================
 // 6. box, panel & block
 // =====================
-$box-shadow-item: 1px 1px 8px rgba($black, .3) !default;
-$box-shadow-item-hover: 2px 8px 8px rgba($black, .3) !default;
+$box-shadow-item: 0px 2px 5px rgba($black,0.3) !default;
+$box-shadow-item-hover: 0px 5px 12px rgba($black,0.3) !default;
+$panel-shadow: 0px 2px 5px rgba($black, 0.3) !default;
 
 // =================================
 // Institutions variables custom

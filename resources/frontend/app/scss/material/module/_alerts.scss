@@ -32,12 +32,18 @@ $bgcolor-icon-alert: $white !default;
 	display: none;
 	position: fixed;
 	top: $topbar-height + rem-calc(4);
-	width: $row-width - $column-gutter;
-	z-index: 1010;
-	left: 50%;
-	margin-left: -#{($row-width - $column-gutter)/2};
 	font: {
 		family: $font-family-sanfrancisco;
+	}
+	z-index: 1010;
+	margin-left: 0px;
+	left: 0px;
+	width: 100%;
+
+	@media #{$xlarge-up} {
+		width: $row-width - $column-gutter;
+		left: 50%;
+		margin-left: -#{($row-width - $column-gutter)/2};
 	}
 
 	&.inner-alert {
@@ -133,6 +139,7 @@ $bgcolor-icon-alert: $white !default;
 		}
 	}
 	&.alert-close { opacity: 0}
+
 }
 
 //customize alerts

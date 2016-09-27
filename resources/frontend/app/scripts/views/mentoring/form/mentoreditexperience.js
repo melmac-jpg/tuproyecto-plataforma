@@ -16,8 +16,8 @@ app || (app = {});
         template: _.template( ($('#edit-mentor-experience-form-tpl').html() || '') ),
         events: {
             'submit #form-edit-mentor-experience': 'onEditForm',
-            'blur .edit-field-text': 'onEditForm',
-            'keydown .edit-field-text': 'revertOnEscape'
+            'keydown .edit-field-text': 'revertOnEscape',
+            // 'blur .edit-field-text': 'onEditForm'
         },
 
         /**
@@ -43,6 +43,14 @@ app || (app = {});
             // Initialize references
             this.$editFieldTxt = this.$('.edit-field-text');
             this.$formEdit = this.$('#form-edit-mentor-experience');
+            this.$wysiwygDescription = this.$('.wysiwyg-single-without-link');
+
+            // Fire wysiwyg
+            this.wysiwygTrigger();
+
+            // reload plugins
+            if( typeof(window.initComponent.initConfigForm) == 'function' )
+				window.initComponent.initConfigForm();
 
             return this;
         },
@@ -89,7 +97,7 @@ app || (app = {});
         },
 
         /**
-        *
+        * on escape key event
         */
         revertOnEscape: function  (e) {
 
@@ -97,15 +105,27 @@ app || (app = {});
                 this.close();
                 this.$editFieldTxt.blur();
             }
+
+            // if the edit field is wysiwyg
+            if( this.$editFieldTxt.data('wysiwyg') ) {
+                this.$editFieldTxt.data('wysiwyg').wysiwygeditor.setHTML( this.model.get('forma_ayuda_mentoria') );
+            }
         },
 
         /**
-        *
+        * close field editing
         */
         close: function () {
 
             this.$el.parents('.editable-item').removeClass('editing');
             this.$editFieldTxt.val( this.model.get('experiencia_usuario') );
+        },
+
+        /**
+        * Trigger wysiwyg
+        */
+        wysiwygTrigger:  function () {
+        	window.wysiwygConfig.initialize('.wysiwyg-single-without-link', this.$wysiwygDescription);
         }
     });
 

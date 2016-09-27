@@ -42,7 +42,7 @@ img {
 	width: rem-calc(140);
 	height: rem-calc(140);
 	border: 2px solid $white;
-	@include box-shadow(0px 0px 20px rgba($black, .7));
+	@include box-shadow(2px 2px 20px rgba($black, .7));
 	position: absolute;
 	top: auto;
 	left: rem-calc(25);
@@ -51,5 +51,49 @@ img {
 	> img {
 		width: 100%;
 		height: auto;
+	}
+}
+
+// Styles for images without url
+// -----------------------------
+img.no-image {
+	position: relative;
+	background-color: $smoke;
+	font: {
+		size: rem-calc(400);
+	};
+	color: transparent;
+	* {
+		border: none !important;
+	}
+
+	&:before{
+		color: $white;
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		margin: {
+			top: -.5em;
+			left: -.5em;
+		}
+		font: {
+			size: 1em;
+		}
+	}
+	&[data-text]{
+		&:before{
+			left: 70%;
+			font: {
+				size: .7em;
+			}
+		}
+	}
+	&:after {
+		position: absolute;
+		content: attr(data-text);
+		color: $white;
+		top: 0px;
+		left: 0px;
+		font-size: 18px;
 	}
 }

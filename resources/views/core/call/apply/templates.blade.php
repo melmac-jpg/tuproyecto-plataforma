@@ -99,7 +99,7 @@
 		<div class="gray-dark-text">
 			<p><%- resumen_convocatoria %></p>
 
-			<p>Para participar en esta convocatoria/proceso debes aceptar los términos y condiciones bajo los cuales confirmas que leíste y estas de acuerdo con los mecanismos empleados para recolectar información, su uso y los proceso establecidos para tratar dicha información hasta la finalización del proceso.</p>
+			<p>{{ transtp('programs.mterms') }}</p>
 		</div>
 
 		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-terms-apply-program')) !!}
@@ -147,7 +147,7 @@
 		<p class="gray-dark-text">{!! transtp('programs.choose') !!}</p>
 
 		<div class="row col-equal-height valign-center">
-			<div class="mobile-11 columns input-field">
+			<div class="mobile-9 small-11 columns input-field">
 				<select id="codigo_usuario" name="codigo_usuario" class="choice-entities-program" required data-placeholder="Elige un proyecto" placeholder="Elige un proyecto">
 					<option value="" disabled selected>Elige un proyecto</option>
 					@foreach( App\Entidad::getEntitysList() as $value)
@@ -155,8 +155,8 @@
 					@endforeach
 				</select>
 			</div>
-			<div class="mobile-1 columns">
-				 <a class="btn-floating btn-large waves-effect waves-light inst-bgcolor-secondary radius" data-tooltip aria-haspopup="true" title="Crear entidad" data-reveal-id="modal-base-create-entity"><i class="mdi mdi-plus"></i></a>
+			<div class="mobile-3 small-1 columns">
+				 <a class="btn-floating btn-large waves-effect waves-light inst-bgcolor-secondary radius" data-tooltip aria-haspopup="true" title="Crear entidad" data-reveal-id="modal-base-create-entity" data-options="disable_for_touch:true"><i class="mdi mdi-plus"></i></a>
 			</div>
 		</div>
 	</div>
@@ -177,17 +177,18 @@
 				<div class="row">
 					<div class="small-12 tablet-6 columns">
 						<label class="label single text-xlg inst-color-secondary">Imagen:</label>
-						<div id="program-entity-edit-image" class="wrapper-image-edit image-area-drop image-profile-entity">
+						<div id="program-entity-edit-image" class="wrapper-image-edit image-area-drop image-profile-entity input-field">
 							<img src="<%- imagen_usuario %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="image-entity-program" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 							<% if(owner){ %>
-								<button id="change-img-entity-program" class="edit-photo change-photo icon-circle white xsmall icon-30 circle-shadow" data-tooltip aria-haspopup="true" title="Editar imagen">
+								<button id="change-img-entity-program" class="edit-photo change-photo icon-circle white xsmall icon-30 circle-shadow" data-tooltip aria-haspopup="true" title="Editar imagen" data-options="disable_for_touch:true">
 									<div class="edit-photo-content">
 										<i class="mdi mdi-pencil gray-light"></i>
 									</div>
 								</button>
 							<% } %>
-							<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>">
 						</div>
+						<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>" required>
+						<small class="error">Campo obligatorio</small>
 					</div>
 
 					<div class="small-12 tablet-6 columns">
@@ -198,15 +199,16 @@
 								<iframe id="video-project-preview" class="preview-video preview-video-project" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
 
 								<% if(owner){ %>
-									<button class="edit-video change-video icon-circle white xsmall icon-30 circle-shadow edit-field change-video-entity-program" data-dropdown="drop-edit-form-lg" aria-controls="drop-edit-form-lg" aria-expanded="false" data-options="align:left" data-edit-template="video-project" data-tooltip aria-haspopup="true" title="Agregar video">
+									<button class="edit-video change-video icon-circle white xsmall icon-30 circle-shadow edit-field change-video-entity-program" data-dropdown="drop-edit-form-lg" aria-controls="drop-edit-form-lg" aria-expanded="false" data-options="disable_for_touch:true;align:top" data-edit-template="video-project" data-tooltip aria-haspopup="true" title="Agregar video">
 										<div class="edit-video-content">
 											<i class="mdi mdi-pencil gray-light"></i>
 										</div>
 									</button>
 								<% } %>
-								<input type="hidden" name="video_entidad" class="input-video-project" value="<%- video_entidad %>">
 							</div>
 						</div>
+						<input type="hidden" name="video_entidad" class="input-video-project" value="<%- video_entidad %>">
+						<small class="error">Campo obligatorio</small>
 					</div>
 				</div>
 
@@ -236,11 +238,101 @@
 		<div class="small-12 columns save-section text-right">
 			<ul class="inline-list-items">
 				<li>
-					<a href="#" class="button xmedium white btn-shadow radius">Cancelar</a>
+					<a href="<%- Route.route('convocatoria.convocatoria', {'convocatoria': url_convocatoria}) %>" class="button xmedium white btn-shadow radius">Cancelar</a>
 				</li>
 			</ul>
 		</div>
 	</div>
+</script>
+
+{{-- User apply step --}}
+<script type="text/template" id="user-apply-program-tpl">
+	<div class="content-step-apply-program panel-content with-header radius">
+		{{-- header panel --}}
+		<div class="header-panel-program content-header-panel no-shadow radius-top">
+			<div class="hpanel-title">
+				<h3 class="white-text thin-header"><%- nombre_convocatoria %></h3>
+			</div>
+
+			<span class="circle-icon-hpanel no-border">
+				<i class="mdi mdi-clipboard-account"></i>
+			</span>
+		</div>
+
+		<div id="content-data-user-program" class="">
+			{{-- Render user data --}}
+		</div>
+	</div>
+</script>
+<script type="text/template" id="user-edit-program-tpl">
+	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-edit-user-program')) !!}
+		<div class="row">
+			<div class="columns tablet-4 input-field">
+				<label>Nombre</label>
+				<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+">
+			</div>
+			<div class="columns tablet-4 input-field">
+				<label>Primer Apellido</label>
+				<input type="text" name="primer_apellido_persona" value="<%- primer_apellido_persona %>" required pattern="[a-zA-Z]+">
+			</div>
+			<div class="columns tablet-4 input-field">
+				<label>Segundo Apellido</label>
+				<input type="text" name="segundo_apellido_persona" value="<%- segundo_apellido_persona %>" pattern="[a-zA-Z]+">
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="columns tablet-4 input-field">
+				<select name="genero_persona" required data-placeholder="Seleccione género" placeholder="Seleccione género">
+					<option value="" disabled selected>Seleccione género</option>
+					@foreach( App\Usuario::$gender as $key => $value)
+						<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+					@endforeach
+				</select>
+				<label>Género</label>
+			</div>
+			<div class="columns tablet-8 input-field">
+				<select name="codigo_ciudad" class="browser-default choice-select" required data-placeholder="Seleccione una ubicación">
+					<option value=""></option>
+					@foreach( App\Ciudad::getCities() as $city)
+						<option value="{{ $city->key }}" <%- codigo_ciudad == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
+					@endforeach
+				</select>
+				<label>Ciudad</label>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="small-12 columns">
+				<label class="label single text-xlg inst-color-secondary">Imagen:</label>
+				<div id="program-user-edit-image" class="wrapper-image-edit image-area-drop image-profile-user input-field">
+					<img src="<%- imagen_usuario %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="image-user-program" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+					<% if(owner){ %>
+						<button id="change-img-user-program" class="edit-photo change-photo icon-circle white xsmall icon-30 circle-shadow" data-tooltip aria-haspopup="true" title="Editar imagen" data-options="disable_for_touch:true">
+							<div class="edit-photo-content">
+								<i class="mdi mdi-pencil gray-light"></i>
+							</div>
+						</button>
+					<% } %>
+				</div>
+				<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>" required>
+				<small class="error">Campo obligatorio</small>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="small-12 columns save-section text-right">
+				<ul class="inline-list-items">
+					<li>
+						<a href="<%- Route.route('convocatoria.convocatoria', {'convocatoria': url_convocatoria}) %>" class="button xmedium white btn-shadow radius">Cancelar</a>
+					</li>
+					<li>
+						<button class="page-next-apply-program button xmedium sky-blue btn-shadow radius" type="submit" >Continuar</button>
+					</li>
+				</ul>
+			</div>
+		</div>
+	{!! Form::close() !!}
 </script>
 
 {{-- Form apply step --}}
@@ -276,7 +368,7 @@
 				</div>
 			</div>
 			<div class="small-6 columns input-field">
-				<input type="text" name="video_entidad" id="video-project-txt" value="<%- video_entidad %>" placeholder="Introduce una URL de un vídeo de youtube">
+				<input type="text" name="video_entidad" id="video-project-txt" value="<%- video_entidad %>" placeholder="">
 				<label for="video-project-txt">Vídeo de Youtube:</label>
 			</div>
 		</div>

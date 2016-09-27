@@ -9,9 +9,8 @@
         </tr>
 		<tr>
 			<td>
-				@include('emails.calltoaction', ['label' => 'Confirmar', 'action' => "$_inst_url.$_url_confirm", 'color' => $_inst_color])                
+				@include('emails.calltoaction', ['label' => 'Confirmar', 'action' => "$_inst_url$_url_confirm", 'color' => $_inst_color])
 			</td>
 		</tr>
 	</table>
-
 @stop

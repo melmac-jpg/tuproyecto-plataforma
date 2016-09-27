@@ -3,6 +3,7 @@
 %survey-main {
 
 	#content-form-survey, #content-review-survey {
+		opacity: .99;
 
 		// styles for detail questions
 		.content-detail-survey, .content-review-survey {
@@ -12,6 +13,9 @@
 				position: relative;
 				background-color: $gray-base;
 				margin: 0;
+				left: 0px;
+		    top: 0px;
+		    @include box-sizing(border-box);
 			}
 
 			.description-survey {
@@ -34,6 +38,9 @@
 					margin: 0;
 					border-bottom: 1px solid $hr-border-color;
 					line-height: $paragraph-line-height;
+					left: 0px;
+			    top: 0px;
+			    @include box-sizing(border-box);
 
 					#{headers(all)} {
 						margin: {
@@ -163,10 +170,23 @@
 							top: rem-calc(5);
 							bottom: rem-calc(5);
 						}
+						color: $monsoon; //inherit;
+					}
+
+					th {
+						color: $gray-base;
 					}
 
 					td {
 						text-align: center;
+					}
+				}
+
+				input:disabled, input[readonly], textarea:disabled, textarea[readonly] {
+					color: $black;
+					border-bottom-color: rgba($black, .6);
+					font: {
+						weight: $font-weight-normal;
 					}
 				}
 			}

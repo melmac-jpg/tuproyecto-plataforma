@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, Response, Auth, App, Input, DB, Lang;
+use Request, Response, Auth, App, Input, DB, Lang, Log;
 
 use App\EspecialidadUsuario, App\Especialidad, App\Estado;
 
@@ -99,6 +99,7 @@ class EspecialidadUsuarioController extends Controller {
 			DB::beginTransaction();
         	try {
         		$userSpecialty = EspecialidadUsuario::where('codigo_especialidad', '=', $specialty->codigo_especialidad)->where('codigo_usuario','=',Auth::user()->codigo_usuario)->first();
+
 				if($userSpecialty instanceof EspecialidadUsuario) {
 	      			if($userSpecialty->codigo_estado != Estado::getState('active')) {
 	      				EspecialidadUsuario::where('codigo_especialidad', '=', $specialty->codigo_especialidad)->where('codigo_usuario', '=', $userSpecialty->codigo_usuario)->update(['codigo_estado' => Estado::getState('active')]);

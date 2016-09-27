@@ -26,6 +26,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
+
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
 
             this.economicsList = new app.PersonEconomicSectorList();
@@ -64,7 +65,7 @@ app || (app = {});
             this.listenTo( this.model, 'change:codigo_usuario' , this.render );
             this.listenTo( this.model, 'change:imagen_usuario', this.renderMainImage );
 
-            // this.listenTo( this.model, 'request', this.loadSpinner );
+            this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.mentorModel, 'sync', this.responseServer );
 
             // Events Listener custome
@@ -149,7 +150,8 @@ app || (app = {});
                 collection: this.economicsList,
                 parameters: {
                     'economicsectors': this.economicsList,
-                    'codigo_persona': this.model.get('codigo_persona')
+                    'codigo_persona': this.model.get('codigo_persona'),
+                    'owner': true
                 }
             } );
             this.personEconomicSectorList.render();
@@ -162,15 +164,24 @@ app || (app = {});
 
             this.specialitiescontainer = this.$('#mentor-specialities-container');
 
+
+            if ( this.mentorEditSpecialities instanceof Backbone.View ){
+                this.mentorEditSpecialities.stopListening();
+                this.mentorEditSpecialities.undelegateEvents();
+
+            }
+
             this.mentorEditSpecialities = new app.MentorEditSpecialities( {
                 el: this.specialitiescontainer,
                 model: this.model,
                 collection: this.specialitiesList,
                 parameters: {
                     'interests': this.specialitiesList,
-                    'codigo_usuario': this.model.get('codigo_usuario')
+                    'codigo_usuario': this.model.get('codigo_usuario'),
+                    'owner': true
                 }
             } );
+
             this.mentorEditSpecialities.render();
 
             // Specialities
@@ -225,7 +236,9 @@ app || (app = {});
                     return function () {
                         if(re.success != undefined) {
                             if( re.success ){
-                                // window.Misc.redirect(re.redirect);
+                                // Redirect to Content Questions Mentoring
+                                url = document.url + Route.route('mentoria.mentores.show', {'mentores': _this.model.get('nickname_usuario')});
+                                    return window.Misc.redirect(url);
                             }else{
                                 window.Misc.showAlertBox( conf );
                             }

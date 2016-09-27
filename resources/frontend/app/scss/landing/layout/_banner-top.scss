@@ -64,6 +64,25 @@
 					color: inherit;
 				}
 			}
+
+			@media #{$mobile-only}, #{$small-only} {
+				padding: rem-calc(10);
+
+				.text-banner {
+					font: {
+						size: rem-calc(20) !important;
+					}
+
+					p {
+						font-size: inherit;
+					}
+
+					button, .button {
+						padding: rem-calc(8 16 9);
+						font-size: rem-calc(13);
+					}
+				}
+			}
 		}
 	}
 

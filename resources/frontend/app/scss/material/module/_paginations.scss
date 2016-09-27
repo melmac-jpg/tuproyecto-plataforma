@@ -1,0 +1,22 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Styles for pagination
+// ----------------------
+
+ul.pagination {
+	margin: rem-calc(15 0);
+	li{
+		a{
+			font:{
+				weight: 300;
+			}
+		}
+
+		&.current{
+			a, button{
+				@include box-shadow(1px 1px 4px $gainsboro);
+				@include border-radius(0px) ;
+			}
+		}
+	}
+}

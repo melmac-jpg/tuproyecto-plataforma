@@ -82,6 +82,9 @@
 		#mentoring-content {
       @extend %mentoring-questions !optional;
       @extend %mentoring-sessions !optional;
+			@extend %mentoring-mentor !optional;
+      @extend %mentoring-feedback !optional;
+      @extend %mentoring-evaluation-mentor !optional;
 		}
 	}
 
@@ -206,6 +209,19 @@
 		@extend %notification-main !optional;
 
 		#notification-content {
+
+		}
+	}
+
+	/**
+	* =====================
+	* Styles for discussion
+	* =====================
+	*/
+	#discussion-wrapper {
+		@extend %discussion-main !optional;
+
+		#discussion-content {
 
 		}
 	}

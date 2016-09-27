@@ -28,7 +28,6 @@ Route::group(['prefix' => 'password'], function() {
 */
 Route::group(['prefix' => 'auth'], function()
 {
-
 	Route::get('exist', ['as' => 'auth.valid.exist', 'uses' => 'AuthController@validateEmail']);
 	/*
 	| Used to start session with email and password
@@ -75,69 +74,63 @@ Route::group(['middleware' => 'auth'], function()
 	*/
 	Route::group(['prefix' => 'mentoria'], function()
 	{
-		Route::group(['prefix' => '{rol?}', 'where' => ['rol' => 'emprendedor|mentor']], function()
-		{
-			Route::resource('preguntas', 'AsesoriaController', ['only' => ['index','create']]);
-			Route::get('preguntas/{preguntas}', ['as' => 'mentoria.{rol?}.preguntas.show', 'uses' => 'AsesoriaController@showUrl']);
+		// Route::group(['prefix' => '{rol?}', 'where' => ['rol' => 'emprendedor|mentor']], function()
+		// {
+		// 	Route::resource('preguntas', 'AsesoriaController', ['only' => ['index']]);
 
-			/*
-			| Prefix Mentoring Sessions
-			*/
-			Route::group(['prefix' => 'sesiones'], function()
-			{
-				// Evaluation
-				Route::resource('evaluacion', 'EvaluacionMentoriaController', ['only' => ['index','create','store']]);
-				Route::resource('calificacion', 'CalificacionTareaController', ['only' => ['index','create','store']]);
+			// /*
+			// | Prefix Mentoring Sessions
+			// */
+			// Route::group(['prefix' => 'sesiones'], function()
+			// {
+			// 	// Evaluation
+			// 	Route::resource('evaluacion', 'EvaluacionMentoriaController', ['only' => ['index','create','store']]);
+			// 	Route::resource('calificacion', 'CalificacionTareaController', ['only' => ['index','create','store']]);
 
-			});
-			Route::resource('sesiones', 'MentoriaController', ['only' => ['index']]);
-			Route::get('sesiones/{sesiones}', ['as' => 'mentoria.{rol?}.sesiones.show', 'uses' => 'MentoriaController@showUrl']);
+			// });
+			// Route::resource('sesiones', 'MentoriaController', ['only' => ['index']]);
+			// Route::get('sesiones/{sesiones}', ['as' => 'mentoria.{rol?}.sesiones.show', 'uses' => 'MentoriaController@showUrl']);
 
-			Route::resource('disponibilidad', 'MentoriaController', ['only' => ['index']]);
-		});
+			// Route::resource('disponibilidad', 'MentoriaController', ['only' => ['index']]);
+		// });
 
-		/*
-		| Prefix Mentoring Sessions
-		*/
-		Route::group(['prefix' => 'sesiones'], function()
-		{
-			// Evaluation
-			Route::group(array('prefix' => 'evaluacion'), function()
-			{
-				Route::resource('sesion', 'EvaluacionMentoriaController', ['only' => ['index','create','store']]);
-			});
-			Route::resource('item', 'ItemGeneralMentoriaController', ['only' => ['index']]);
-			// Calification
-			Route::group(array('prefix' => 'calificacion'), function()
-			{
-				Route::resource('tarea', 'CalificacionTareaController', ['only' => ['index','create','store']]);
-			});
-			Route::resource('tarea', 'TareaMentoriaController', ['only' => ['index','store','destroy']]);
-		});
-		Route::resource('sesiones', 'MentoriaController', ['only' => ['index', 'show', 'update','destroy']]);
+		// /*
+		// | Prefix Mentoring Sessions
+		// */
+		// Route::group(['prefix' => 'sesiones'], function()
+		// {
+		// 	// Evaluation
+		// 	Route::group(array('prefix' => 'evaluacion'), function()
+		// 	{
+		// 		Route::resource('sesion', 'EvaluacionMentoriaController', ['only' => ['index','create','store']]);
+		// 	});
+		// 	Route::resource('item', 'ItemGeneralMentoriaController', ['only' => ['index']]);
+		// 	// Calification
+		// 	Route::group(array('prefix' => 'calificacion'), function()
+		// 	{
+		// 		Route::resource('tarea', 'CalificacionTareaController', ['only' => ['index','create','store']]);
+		// 	});
+		// 	Route::resource('tarea', 'TareaMentoriaController', ['only' => ['index','store','destroy']]);
+		// });
+		// Route::resource('sesiones', 'MentoriaController', ['only' => ['index', 'show', 'update','destroy']]);
 
 		/*
 		| Prefix Mentoring Answers
 		*/
 		Route::group(['prefix' => 'preguntas'], function()
 		{
+			Route::resource('discusion', 'DiscusionAsesoriaController', ['only' => ['index','store','destroy']]);
 			// Evaluation
-			Route::resource('respuesta', 'RetroalimentacionController', ['only' => ['index','store']]);
+			Route::group(array('prefix' => 'evaluacion'), function()
+			{
+				Route::resource('mentor', 'EvaluacionAsesoriaController', ['only' => ['index','store']]);
+				Route::get('mentor/create/{user}', ['as' => 'mentoria.preguntas.evaluacion.mentor.create', 'uses' => 'EvaluacionAsesoriaController@create']);
+			});
 		});
-		Route::resource('preguntas', 'AsesoriaController', ['only' => ['index','show','create','store','update']]);
-
-		/*
-		| Prefix Project Mentoring
-		*/
-		Route::group(['prefix' => 'proyectos'], function()
-		{
-			Route::get('proyecto', ['as' => 'mentoria.proyectos.proyecto', 'uses' => 'MentoriaController@getProjects']);
-		});
-
-		Route::resource('mentor', 'MentorController', ['only' => ['index', 'show', 'store', 'update']]);
-		Route::get('mentor/create/{user}', ['as' => 'mentoria.mentor.create', 'uses' => 'MentoriaController@create']);
+		Route::resource('preguntas', 'AsesoriaController', ['only' => ['index','show','store']]);
+		Route::resource('mentores', 'MentorController', ['only' => ['index', 'show', 'create', 'store', 'update']]);
 	});
-	Route::get('mentoria/{rol?}', ['as' => 'mentoria.index', 'uses' => 'MentoriaController@index'])->where('rol', 'emprendedor|mentor');
+	Route::resource('mentoria', 'MentoriaController', ['only' => ['index']]);
 
 	/*
 	| Prefix File
@@ -167,6 +160,7 @@ Route::group(['prefix' => 'usuario'], function()
 	Route::resource('conceptos', 'ConceptoController', ['only' => ['index']]);
 	Route::resource('discusion', 'DiscusionUsuarioController', ['only' => ['index','store','destroy']]);
 
+	Route::get('auth', ['as' => 'usuario.auth', 'uses' => 'UsuarioController@auth']);
 	Route::get('confirmdeactivation', ['as' => 'usuario.confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
 
 	/*
@@ -289,11 +283,11 @@ Route::resource('convocatoria', 'ConvocatoriaController', ['only' => ['index']])
 */
 Route::group(['prefix' => 'aprende'], function()
 {
-	Route::get('{type}/{category}/{course}/contenido/{theme}/{class}', array('as' => 'aprende.curso.tema.clase', 'uses' => 'AprendeController@showCourseThemeClass'))->where('type', 'cursos|miscursos');
-	Route::get('{type}/{category}/{course}/contenido', ['as' => 'aprende.contenido', 'uses' => 'AprendeController@showContentCourse'])->where('type', 'cursos|miscursos');
-	Route::get('{type}/{category}/{course}', array('as' => 'aprende.categoria.curso', 'uses' => 'AprendeController@showCategoryCourse'))->where('type', 'cursos|miscursos');
-	Route::get('{type}/{category}', array('as' => 'aprende.categoria', 'uses' => 'AprendeController@filterCategory'))->where('type', 'cursos|miscursos');
-	Route::get('{type}', array('as' => 'aprende.tipo', 'uses' => 'CursoController@index'))->where('type', 'cursos|miscursos');
+	Route::get('{type}/{category}/{course}/contenido/{theme}/{class}', array('as' => 'aprende.curso.tema.clase', 'uses' => 'AprendeController@showCourseThemeClass'))->where('type', 'cursos|micontenido');
+	Route::get('{type}/{category}/{course}/contenido', ['as' => 'aprende.contenido', 'uses' => 'AprendeController@showContentCourse'])->where('type', 'cursos|micontenido');
+	Route::get('{type}/{category}/{course}', ['as' => 'aprende.categoria.curso', 'uses' => 'AprendeController@showCategoryCourse'])->where('type', 'cursos|micontenido');
+	Route::get('{type}/{category}', ['as' => 'aprende.categoria', 'uses' => 'AprendeController@filterCategory'])->where('type', 'cursos|micontenido');
+	Route::get('{type}', ['as' => 'aprende.tipo', 'uses' => 'CursoController@index'])->where('type', 'cursos|webinars|conferencias|micontenido');
 
 	//Prefix Curso
 	Route::group(['prefix' => 'curso'], function()
@@ -301,7 +295,7 @@ Route::group(['prefix' => 'aprende'], function()
 		Route::resource('inscripcioncurso', 'InscripcionCursoController', ['only' => ['index','store','update','destroy']]);
 		Route::resource('adjunto', 'AdjuntoCursoController', ['only' => ['index']]);
 		Route::resource('notausuario', 'NotaUsuarioController', ['only' => ['index','store','destroy']]);
-		Route::resource('discusion', 'DiscusionController', ['only' => ['index','store','destroy']]);
+		Route::resource('discusion', 'DiscusionCursoController', ['only' => ['index','store','destroy']]);
 
 		//Prefix Curso
 		Route::group(['prefix' => 'tema'], function()
@@ -311,7 +305,6 @@ Route::group(['prefix' => 'aprende'], function()
 		Route::resource('tema', 'TemaCursoController', ['only' => ['index']]);
 		Route::get('{curso}', array('as' => 'aprende.curso.curso', 'uses' => 'CursoController@showUrl'));
 	});
-
 	Route::resource('curso', 'CursoController', ['only' => ['index','update']]);
 });
 Route::resource('aprende', 'AprendeController', ['only' => ['index']]);
@@ -319,8 +312,10 @@ Route::resource('aprende', 'AprendeController', ['only' => ['index']]);
 //Prefix Discusion
 Route::group(['prefix' => 'discusion'], function()
 {
+	Route::resource('participantes', 'ParticipanteDiscusionController', ['only' => ['index']]);
 	Route::resource('comentario', 'ComentarioDiscusionController', ['only' => ['index','store','destroy']]);
 });
+Route::resource('discusion', 'DiscusionController', ['only' => ['index', 'show', 'store', 'destroy']]);
 
 /*
 | Prefix Blog
@@ -375,12 +370,23 @@ Route::group(['prefix' => 'marketplace'], function()
 Route::resource('marketplace', 'ProductoController', ['only' => ['index','create','store','show','update','destroy']]);
 
 /*
+| Prefix Evaluador
+*/
+Route::group(['prefix' => 'evaluacion'], function()
+{
+
+});
+Route::resource('evaluacion', 'EvaluacionEmprendimientoController', ['only' => ['index']]);
+
+
+/*
 | Prefix Attached
 */
 Route::group(['prefix' => 'adjunto'], function()
 {
 	Route::resource('producto', 'AdjuntoProductoController', ['only' => ['index','update', 'destroy']]);
 	Route::resource('usuario', 'AdjuntoUsuarioController', ['only' => ['index', 'store', 'update', 'destroy']]);
+	Route::resource('asesoria', 'AdjuntoAsesoriaController', ['only' => ['index', 'store', 'destroy']]);
 	Route::resource('encuesta', 'AdjuntoEncuestaController', ['only' => ['index', 'store']]);
 });
 Route::resource('adjunto', 'AdjuntoController', ['only' => ['index']]);
@@ -410,9 +416,14 @@ Route::resource('encuesta', 'EncuestaController', ['only' => ['index', 'show', '
 */
 Route::group(['prefix' => 'voto'], function()
 {
-	Route::get('confirmar/{srcparams}', ['as' => 'voto.confirmar', 'uses' => 'VotoController@confirmVote']);
+	Route::get('confirmar/{srcparams}/{user}', ['as' => 'voto.confirmar', 'uses' => 'VotoController@confirmVote']);
 	Route::resource('voto', 'VotoController', ['only' => ['store']]);
 });
+
+/*
+| Prefix Recommendation
+*/
+Route::resource('recomendacion', 'RecomendacionController', ['only' => ['index', 'store']]);
 
 /*
 | Prefix Search

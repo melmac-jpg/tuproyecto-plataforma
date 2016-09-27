@@ -88,7 +88,7 @@
 				</div>
 			</div>
 			<div class="small-6 columns input-field">
-				<input type="text" name="video_entidad" id="video-project-txt" value="<%- video_entidad %>" placeholder="Introduce una URL de un vídeo de youtube">
+				<input type="text" name="video_entidad" id="video-project-txt" value="<%- video_entidad %>" placeholder="">
 				<label for="video-project-txt">Vídeo de Youtube:</label>
 			</div>
 		</div>
@@ -226,6 +226,7 @@
 </script>
 
 <script type="text/template" id="edit-project-description-form-tpl">
+
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-description') ) !!}
 		<div class="row col-equal-height valign-bottom">
 			<div class="mobile-9 tablet-10 columns input-field">

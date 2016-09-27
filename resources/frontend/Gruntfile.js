@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -133,6 +133,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.js',
 						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.extensions.js',
 						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.numeric.extensions.js',
+						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.phone.extensions.js',
 						 	'./app/libs/jquery.inputmask/dist/inputmask/jquery.inputmask.js',
 						 	'./app/scripts/helpers/events-priority.js',
 						 	'./app/scripts/helpers/routes.min.js'
@@ -157,7 +158,6 @@ module.exports = function(grunt) {
 							'./app/scripts/models/user.js',
 							'./app/scripts/models/advice.js',
 							'./app/scripts/models/mentoring.js',
-							'./app/scripts/models/mentoringcomment.js',
 							'./app/scripts/models/event.js',
 							'./app/scripts/models/like.js',
 							'./app/scripts/models/project.js',
@@ -205,6 +205,12 @@ module.exports = function(grunt) {
 							'./app/scripts/models/groupcluster.js',
 							'./app/scripts/models/notification.js',
 							'./app/scripts/models/personeconomicsector.js',
+							'./app/scripts/models/recommendation.js',
+							'./app/scripts/models/mentorevaluation.js',
+							'./app/scripts/models/discussionadvice.js',
+							'./app/scripts/models/discussion.js',
+							'./app/scripts/models/discussionparticipant.js',
+							'./app/scripts/models/projectevaluation.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',
@@ -229,7 +235,6 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/mostviewedarticles.js',
 							'./app/scripts/collections/mentoringquestions.js',
 							'./app/scripts/collections/mentoringsessions.js',
-							'./app/scripts/collections/mentoringcomments.js',
 							'./app/scripts/collections/mentoringtasks.js',
 							'./app/scripts/collections/mentoringcalificationtasks.js',
 							'./app/scripts/collections/mentoringitems.js',
@@ -263,6 +268,10 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/notifications.js',
 							'./app/scripts/collections/personeconomicsectors.js',
 							'./app/scripts/collections/mentors.js',
+							'./app/scripts/collections/mentorevaluations.js',
+							'./app/scripts/collections/discussionadvices.js',
+							'./app/scripts/collections/discussionparticipants.js',
+							'./app/scripts/collections/projectevaluations.js',
 							'./app/scripts/views/breadcrumb.js',
 							'./app/scripts/views/menufilter.js',
 							'./app/scripts/views/paginator.js',
@@ -293,8 +302,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/mentoringsessionlist.js',
 							'./app/scripts/views/mentoring/mentoringquestion.js',
 							'./app/scripts/views/mentoring/mentoringconfirmclose.js',
-							'./app/scripts/views/mentoring/mentoringcomment.js',
-							'./app/scripts/views/mentoring/mentoringcommentlist.js',
 							'./app/scripts/views/mentoring/mentoringcalendar.js',
 							'./app/scripts/views/mentoring/mentoringevalsession.js',
 							'./app/scripts/views/mentoring/mentoringevalsessionitem.js',
@@ -308,12 +315,12 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/mentoringcalificationtask.js',
 							'./app/scripts/views/mentoring/mentoringcalificationtaskitem.js',
 							'./app/scripts/views/mentoring/mentoringcalificationtasklist.js',
-							'./app/scripts/views/mentoring/form/createquestion.js',
 							'./app/scripts/views/mentoring/form/editmentor.js',
 							'./app/scripts/views/mentoring/form/mentoreditassistance.js',
 							'./app/scripts/views/mentoring/form/mentoreditexperience.js',
 							'./app/scripts/views/mentoring/form/mentoreditexpertise.js',
 							'./app/scripts/views/mentoring/form/creatementor.js',
+							'./app/scripts/views/mentoring/form/mentorleveldevelopment.js',
 							'./app/scripts/views/mentoring/editmentorspecialities.js',
 							'./app/scripts/views/mentoring/mentorspecialitiesitem.js',
 							'./app/scripts/views/mentoring/editpersoneconomicsectorlist.js',
@@ -323,6 +330,10 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/profilementor.js',
 							'./app/scripts/views/mentoring/mentoringavailability.js',
 							'./app/scripts/views/mentoring/confirmremovementoring.js',
+							'./app/scripts/views/mentoring/mentorevaluation.js',
+							'./app/scripts/views/mentoring/mentoringquestiondocument.js',
+							'./app/scripts/views/mentoring/discussionadvicelist.js',
+							'./app/scripts/views/mentoring/discussionadviceitem.js',
 							'./app/scripts/views/like.js',
 							'./app/scripts/views/vote.js',
 							'./app/scripts/views/userlikes.js',
@@ -337,8 +348,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/project/projectprogramlist.js',
 							'./app/scripts/views/project/projectprogramitem.js',
 							'./app/scripts/views/project/discussionprojecthide.js',
-							'./app/scripts/views/project/discussionprojectcommentlist.js',
-							'./app/scripts/views/project/discussionprojectcommentitem.js',
 							'./app/scripts/views/project/projectprivacyactions.js',
 							'./app/scripts/views/project/projectinterestitem.js',
 							'./app/scripts/views/project/projectitemroster.js',
@@ -366,8 +375,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/call/applytouser.js',
 							'./app/scripts/views/call/discussionprogramlist.js',
 							'./app/scripts/views/call/discussionprogramitem.js',
-							'./app/scripts/views/call/discussionprogramcommentlist.js',
-							'./app/scripts/views/call/discussionprogramcommentitem.js',
 							'./app/scripts/views/call/discussionprogramhide.js',
 							'./app/scripts/views/call/faqprogramlist.js',
 							'./app/scripts/views/call/faqprogramitem.js',
@@ -376,8 +383,10 @@ module.exports = function(grunt) {
 							'./app/scripts/views/call/apply/applyprogram.js',
 							'./app/scripts/views/call/apply/applytermsprogram.js',
 							'./app/scripts/views/call/apply/applyentityprogram.js',
+							'./app/scripts/views/call/apply/applyuserprogram.js',
 							'./app/scripts/views/call/apply/applyformprogram.js',
 							'./app/scripts/views/call/apply/applyeditentityprogram.js',
+							'./app/scripts/views/call/apply/applyedituserprogram.js',
 							'./app/scripts/views/user/profile.js',
 							'./app/scripts/views/user/userprojectlist.js',
 							'./app/scripts/views/user/userteamitem.js',
@@ -440,8 +449,8 @@ module.exports = function(grunt) {
 							'./app/scripts/views/course/courseconfirmunsubscribe.js',
 							'./app/scripts/views/course/discussionlist.js',
 							'./app/scripts/views/course/discussionpost.js',
-							'./app/scripts/views/course/discussioncommentlist.js',
-							'./app/scripts/views/course/discussioncomment.js',
+							'./app/scripts/views/course/coursediscussioncommentlist.js',
+							'./app/scripts/views/course/coursediscussioncomment.js',
 							'./app/scripts/views/course/discussionconfirmhide.js',
 							'./app/scripts/views/course/discussionpostclass.js',
 							'./app/scripts/views/course/discussioncommentclass.js',
@@ -451,6 +460,9 @@ module.exports = function(grunt) {
 							'./app/scripts/views/course/usernoteitem.js',
 							'./app/scripts/views/course/userregistrationlist.js',
 							'./app/scripts/views/course/userregistrationitem.js',
+							'./app/scripts/views/course/coursebase.js',
+							'./app/scripts/views/course/coursebrowselist.js',
+							'./app/scripts/views/course/coursebrowseitem.js',
 							'./app/scripts/views/blog/articleitem.js',
 							'./app/scripts/views/blog/articlelist.js',
 							'./app/scripts/views/blog/article.js',
@@ -458,8 +470,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/blog/mostviewedarticleitem.js',
 							'./app/scripts/views/blog/articlebase.js',
 							'./app/scripts/views/blog/mostviewedinternalarticle.js',
-							'./app/scripts/views/blog/articlediscussioncommentitem.js',
-							'./app/scripts/views/blog/articlediscussioncommentlist.js',
 							'./app/scripts/views/blog/articlediscussionitem.js',
 							'./app/scripts/views/blog/articlediscussionlist.js',
 							'./app/scripts/views/marketplace/marketplacebase.js',
@@ -470,8 +480,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/marketplace/marketplacetrendinglist.js',
 							'./app/scripts/views/marketplace/discussionproductlist.js',
 							'./app/scripts/views/marketplace/discussionproductitem.js',
-							'./app/scripts/views/marketplace/marketplacediscussioncommentlist.js',
-							'./app/scripts/views/marketplace/marketplacediscussioncommentitem.js',
 							'./app/scripts/views/marketplace/marketplacepurchase.js',
 							'./app/scripts/views/marketplace/discussionhide.js',
 							'./app/scripts/views/marketplace/mybuylist.js',
@@ -501,6 +509,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/middleware/stepprofile.js',
 							'./app/scripts/views/middleware/confirmprofileentity.js',
 							'./app/scripts/views/filterdata.js',
+							'./app/scripts/views/recommendation.js',
 							'./app/scripts/views/group/groupbuttonaction.js',
 							'./app/scripts/views/group/groupitem.js',
 							'./app/scripts/views/group/groupitemroster.js',
@@ -519,6 +528,14 @@ module.exports = function(grunt) {
 							'./app/scripts/views/notification/friendshipnotify.js',
 							'./app/scripts/views/notification/generalnotify.js',
 							'./app/scripts/views/notification/notificationlist.js',
+							'./app/scripts/views/discussion/discussion.js',
+							'./app/scripts/views/discussion/discussioncommentlist.js',
+							'./app/scripts/views/discussion/discussioncommentitem.js',
+							'./app/scripts/views/discussion/discussionparticipantslist.js',
+							'./app/scripts/views/discussion/discussionparticipantsitem.js',
+							'./app/scripts/views/evaluator/evaluationprojectbase.js',
+							'./app/scripts/views/evaluator/evaluationprojectitem.js',
+							'./app/scripts/views/evaluator/evaluationprojectlist.js',
 							'./app/scripts/routers/routes.js',
 							'./app/scripts/init.js',
 							'./app/scripts/animated.js'
@@ -554,38 +571,24 @@ module.exports = function(grunt) {
 					],
 				},
 				files: {
-					'../../public/css/app.css': './app/scss/app.scss',
+					// '../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
-			},
-			landing: {
-				options: {
-					loadPath: [
-						'./app/libs/foundation/scss',
-						'./app/libs/Materialize/sass',
-						'./app/libs/fontawesome/scss',
-						'./app/libs/slick.js/slick',
-						'./app/libs/'
-					],
-				},
-				files: {
-					'../../public/css/landing.css': './app/scss/landing.scss'
-				}
-			},
-			landing: {
-				options: {
-					loadPath: [
-						'./app/libs/foundation/scss',
-						'./app/libs/Materialize/sass',
-						'./app/libs/fontawesome/scss',
-						'./app/libs/slick.js/slick',
-						'./app/libs/'
-					],
-				},
-				files: {
-					'../../public/css/landing.css': './app/scss/landing.scss'
-				}
 			}
+			// landing: {
+			// 	options: {
+			// 		loadPath: [
+			// 			'./app/libs/foundation/scss',
+			// 			'./app/libs/Materialize/sass',
+			// 			'./app/libs/fontawesome/scss',
+			// 			'./app/libs/slick.js/slick',
+			// 			'./app/libs/'
+			// 		],
+			// 	},
+			// 	files: {
+			// 		'../../public/css/landing.css': './app/scss/landing.scss'
+			// 	}
+			// }
 		},
 
 		//Minify css files
@@ -666,8 +669,8 @@ module.exports = function(grunt) {
 			},
 			js: {
 				files: [
-					// move template directories to public/js
-					// {expand: true, cwd: './app/scripts/', src: ['templates/**.js'], dest: '../../public/js/'}
+					// move extra for jquery.inputmask
+					{expand: true, cwd: './app/libs/jquery.inputmask/extra/', src: ['phone-codes/**.js'], dest: '../../public/js/vendor/'}
 				]
 			},
 			cldr: {

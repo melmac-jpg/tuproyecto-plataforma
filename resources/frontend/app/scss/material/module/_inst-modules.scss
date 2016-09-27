@@ -17,6 +17,8 @@
 // 10. Modals
 // 11. Slicks
 // 12. Preloaders
+// 13. File uploaders
+// 14. Tags
 
 //
 // Variables
@@ -45,9 +47,15 @@ a {
 	}
 }
 
-// ===============
-// Global styles
-// ===============
+span {
+	a {
+		color: #{$secondary-color};
+		&:hover {
+			color: #{$secondary-color};
+		}
+	}
+}
+
 // Styles for social shared
 // ------------------------
 ul.post-social-shared {
@@ -105,6 +113,20 @@ ul.social-box-icons {
 	}
 }
 
+// Styles for starts rating
+// ------------------------
+.stars-rating:not(old) {
+
+	> label:hover,
+	> label:hover ~ label,
+	&:not(:hover) > :checked ~ label {
+
+		i[class*=star] {
+			color: #{$secondary-color};
+		}
+	}
+}
+
 // 01. Icons
 // ---------
 .#{$mdi-css-prefix},
@@ -125,6 +147,10 @@ button, .button {
 		&:hover, &:focus {
 			background-color: scale-color($secondary-bg-color, $lightness: $color-function-factor);
 		}
+	}
+
+	&.white-skyblue {
+		color: #{$secondary-color};
 	}
 }
 
@@ -181,6 +207,10 @@ button, .button {
 // header panel
 .content-header-panel {
 	background-color: #{$secondary-bg-color};
+
+	&.with-gradient {
+		@include background-horizontal(scale-color($secondary-bg-color, $lightness: -10%), $secondary-bg-color);
+	}
 }
 
 // 05. List items
@@ -518,7 +548,7 @@ textarea.materialize-textarea {
 	}
 }
 
-.friendship-dropdown {
+.friendship-dropdown, .opts-action-dropdown {
 	> li {
 
 		&:hover, &.active {
@@ -620,5 +650,27 @@ textarea.materialize-textarea {
 			border-color: #{$secondary-color};
 			border-left-color: transparent;
 		}
+	}
+}
+
+// 13. File uploaders
+// ------------------
+// Style for uploader files
+.qq-uploader-attachments {
+	// Styles for progess bar
+	.qq-total-progress-bar-container {
+		border-color: #{$secondary-color};
+	}
+	.qq-total-progress-bar {
+		background: #{$secondary-bg-color};
+	}
+}
+
+// 14. Tags
+// --------
+div.tagsinput {
+	&:focus, &.is-focused {
+		border-bottom: 1px solid #{$secondary-color};
+    box-shadow: 0 1px 0 0 #{$secondary-color};
 	}
 }

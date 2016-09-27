@@ -99,21 +99,22 @@ class UsuarioController extends Controller {
 				if(Input::has('email'))
 				{
 					$user = Usuario::getUserMail(Input::get('email'));
-					$person = Persona::where('codigo_usuario', $user->codigo_usuario)->first();
+					if($user instanceof Usuario)
+					{
+						$lastname = '';
+						if($user->tipo_usuario == Usuario::typeUser('person')) {
+							$person = Persona::where('codigo_usuario', $user->codigo_usuario)->first();
+							$lastname = $person->primer_apellido_persona;
+						}
 
-					if(!$person instanceof Persona) {
-		    			App::abort(404);
-					}
-
-					if($user instanceof Usuario) {
-						return Response::json(['success' => true, 'labelname' => $user->nombre_usuario, 'labellastname' => $person->primer_apellido_persona ]);
+						return Response::json(['success' => true, 'labelname' => $user->nombre_usuario, 'labellastname' => $lastname]);
 					}
 					return Response::json(['success' => false]);
 				}
 				return Response::json(['success' => false, 'errors' => 'email no valido']);
 			}catch(\Exception $e){
 				Log::error($e->getMessage());
-				return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+				return Response::json(['success' => false, 'errors' => trans('app.exception')]);
 			}
 		}
     	App::abort(404);
@@ -169,6 +170,7 @@ class UsuarioController extends Controller {
     			App::abort(404);
 			}
 
+
 			if ($user->isValidUpdate($data)) {
 
 				// Validate user update
@@ -185,14 +187,6 @@ class UsuarioController extends Controller {
 						$response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));
 						$response->success = true;
 						$response->redirect = url(RegistroSesion::getInstitutionHome());
-
-						$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
-						if(Input::has('checkaccount') && Input::get('checkaccount')) {
-							$userInstitution->codigo_estado = Estado::getState('active');
-							$userInstitution->save();
-
-							Session::put('_user_status', $userInstitution->codigo_estado);
-						}
 
 						// Commit Transaction
 						DB::commit();
@@ -379,5 +373,23 @@ class UsuarioController extends Controller {
 			return Response::json( Usuario::buildUser($user) );
 		}
 		return View::make('core/user/main');
+	}
+
+	/**
+	 * Display the resource from session.
+	 *
+	 * @return Response
+	 */
+	public function auth()
+	{
+		if (Request::ajax()) {
+			$user = Usuario::getDataUser(Auth::user()->nickname_usuario);
+	 		if(!$user instanceof Usuario) {
+	            abort(404);
+			}
+
+			return Response::json( Usuario::buildUser($user) );
+		}
+		abort(404);
 	}
 }

@@ -22,7 +22,7 @@ app || (app = {});
             'type_action': '',
             'userprofile': ''
         },
-        
+
         /**
         * Constructor Method
         */
@@ -38,11 +38,11 @@ app || (app = {});
                 parameters: {
                     'srcparams-user': this.model.get('seg_codigo_usuario'),
                     'state_friendship': this.model.get('state_friendship')
-                } 
+                }
             });
 
             this.userDiscussionModel = new app.UserDiscussionModel();
-        
+
             this.$modalBase = $('#modal-base-message-tp');
             this.$modalBase.find('.inner-title-modal').html('Mensaje Contacto').attr('area-title');
 
@@ -64,11 +64,13 @@ app || (app = {});
             attributes.type_action = this.parameters['type_action'];
 
             this.$el.html( this.template(attributes) );
-            
+
+            // reload plugins
             if( _.has($.fn, 'foundation') ) {
                 $(document).foundation('dropdown', 'reflow');
+                $(document).foundation('tooltip', 'reflow');
             }
-            
+
             return this;
         },
 
@@ -90,10 +92,10 @@ app || (app = {});
 
             e.preventDefault();
 
-            var data = { 
+            var data = {
                 'srcparams-user': this.model.get('seg_codigo_usuario'),
-                'state_friendship': this.model.get('state_friendship'), 
-                '_token': $('meta[name="csrf-token"]').attr('content') 
+                'state_friendship': this.model.get('state_friendship'),
+                '_token': $('meta[name="csrf-token"]').attr('content')
             };
 
             this.model.save( data, {patch: true, wait:true} );
@@ -124,11 +126,11 @@ app || (app = {});
         onCancel: function (e) {
             e.preventDefault();
 
-            var data = { 
+            var data = {
                 'srcparams-user': this.model.get('srcparams-user'),
-                'state_friendship': this.model.get('state_friendship'), 
-                'cancel_friendship': true, 
-                '_token': $('meta[name="csrf-token"]').attr('content') 
+                'state_friendship': this.model.get('state_friendship'),
+                'cancel_friendship': true,
+                '_token': $('meta[name="csrf-token"]').attr('content')
             };
 
             this.model.save( data, {patch: true, wait:true} );
@@ -152,9 +154,9 @@ app || (app = {});
 
             var messageContact = new app.UserMessageContactView({
                 model:this.userDiscussionModel,
-                parameters: { 
+                parameters: {
                     'user': this.parameters['userprofile']
-                } 
+                }
             });
 
             this.$modalBase.find('.content-modal').html( messageContact.render().el );

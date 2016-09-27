@@ -5,6 +5,8 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Contracts\Auth\Guard;
 
+use App\RegistroSesion;
+
 class RedirectIfAuthenticated
 {
     /**
@@ -35,7 +37,7 @@ class RedirectIfAuthenticated
     public function handle($request, Closure $next)
     {
         if ($this->auth->check()) {
-            return redirect('/');
+            return redirect(RegistroSesion::getInstitutionHome());
         }
 
         return $next($request);

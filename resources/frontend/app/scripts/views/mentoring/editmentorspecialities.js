@@ -13,7 +13,7 @@ app || (app = {});
 
 		el: '#mentor-specialities-container',
 		events: {
-			'change .choice-filter-specialities': 'onEditForm'
+			'change #codigo_especialidad': 'onEditForm'
 		},
 		parameters: {
 			codigo_usuario: '',
@@ -58,6 +58,7 @@ app || (app = {});
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
+
 		},
 
 		/*
@@ -98,24 +99,23 @@ app || (app = {});
 			}
 
 			// reload plugins
-			if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
-				window.initComponent.chosenTrigger();
-
 			if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') )
 				window.initComponent.select2Trigger();
 
 			if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
 				window.initComponent.chosenTrigger();
 
-
+			if( typeof(window.initComponent.initConfigForm) == 'function' )
+				window.initComponent.initConfigForm();
 		},
 
 		/**
-		* update project fields
+		* update specialities
 		*/
 		onEditForm: function (e) {
-			e.preventDefault();
 
+			if( e !== undefined )
+                e.preventDefault();
 			data = {
 				'codigo_especialidad': this.$('#codigo_especialidad').find('option:selected').val(),
 				'codigo_usuario': this.parameters['codigo_usuario'],
@@ -140,9 +140,9 @@ app || (app = {});
 
 			var view = new app.MentorSpecialitiesItemView( {
 				model: specialitiesModel,
-				parameters: { 
+				parameters: {
 					codigo_usuario: this.parameters['codigo_usuario'],
-                    owner: this.parameters['owner'] 
+                    owner: this.parameters['owner']
 				}
 			} );
 			this.$wrapperData.append( view.render().el );

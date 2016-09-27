@@ -57,7 +57,9 @@ var app = app || {};
 			this.openSocialWindow();
 			this.configInputMask();
 
-			$(window).stellar();
+			window.wysiwygConfig = new window.WysiwygConfig();
+
+			// $(window).stellar();
 
 			// redefine moment locale
 			var monthsShortDot = 'Ene._Feb._Mar._Abr._May._Jun._Jul._Ago._Sep._Oct._Nov._Dic.'.split('_'),
@@ -150,6 +152,20 @@ var app = app || {};
 			Materialize.updateTextFields();
 			$('select').material_select();
 			$('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
+
+			$(document).off('focus blur', '.tagsinput input');
+			$(document).on('focus', '.tagsinput input', function (e) {
+
+				var $inputEl = $(e.target);
+
+				$inputEl.parents('.tagsinput').addClass('is-focused').prev('input').triggerHandler('focus');
+			});
+			$(document).on('blur', '.tagsinput input', function (e) {
+
+				var $inputEl = $(e.target);
+
+				$inputEl.parents('.tagsinput').removeClass('is-focused');
+			});
 		},
 
 		/**
@@ -549,7 +565,7 @@ var app = app || {};
 					cssEase: 'ease',
 					arrows: true,
 					centerPadding: '0px',
-					adaptiveHeight: true,
+					adaptiveHeight: false,
 					variableWidth: false,
 					verticalSwiping: true,
 					responsive: [
@@ -729,7 +745,8 @@ var app = app || {};
 				'.sticky-side-nav': {
 					wrapperClassName: 'sticky-wrapper-side-nav',
 					responsiveWidth: true,
-					topSpacing: 85
+					topSpacing: 79,
+					getWidthFrom: $('.content-filters-sidemenu')
 				},
 				'.sticky-side-menu': {
 					wrapperClassName: 'sticky-wrapper-side-menu',
@@ -750,6 +767,7 @@ var app = app || {};
 
 					// defaults parent
 					if( !config[selector]['getWidthFrom'] || config[selector]['getWidthFrom'].length <= 0 ){
+
 						defaults['getWidthFrom'] = $el.parent();
 					}
 
@@ -757,6 +775,8 @@ var app = app || {};
 
 					if( !$el.parent('[class*="sticky-wrapper"]').length ){
 						$el.sticky( settings );
+					}else {
+						$el.sticky('update');
 					}
 
 				});
@@ -1580,8 +1600,8 @@ var app = app || {};
 			Inputmask.extendAliases({
 				'currencySubmit': {
 					alias: 'currency',
-					removeMaskOnSubmit: true,
 					unmaskAsNumber: true,
+					removeMaskOnSubmit: true,
 					min: 0,
 					onBeforeMask: function (value, opts) {
 
@@ -1589,28 +1609,91 @@ var app = app || {};
 
 						return processedValue;
 					},
-					onKeyDown: function (event, buffer, caretPos, opts) {
-
+					oncleared: function  (event) {
 						var $input = $(this);
 
-						// console.log( 'onKeyDown::', this.inputmask.unmaskedvalue(), parseFloat(this.inputmask.unmaskedvalue()), isNaN( parseFloat(this.inputmask.unmaskedvalue()) ) );
-
-						if( this.inputmask.unmaskedvalue() == null || isNaN( parseFloat(this.inputmask.unmaskedvalue()) ) ) {
-							$input.val( parseFloat(this.inputmask.unmaskedvalue()) );
-							$input.trigger('setvalue');
+						if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
+							$input.inputmask('setvalue', 0);
 						}
 					}
 				}
 			});
 
 			var config = {
-				'.cop-currency-mask': {
+				'.currency-mask-cop': {
 					radixPoint: ".",
 					alias: 'currencySubmit'
 				},
-				'.usd-currency-mask': {
+				'.currency-mask-usd': {
 					prefix: "USD ",
 					alias: 'currencySubmit'
+				},
+				'.phone-mask-co': {
+					// url: window.Misc.urlFull('js/vendor/phone-codes/phone-codes.js'),
+					// alias: 'phone',
+					// countrycode: '57',
+					// placeholder: '+57(____________'
+					mask: '(999)999-9999',
+					removeMaskOnSubmit: true
+				},
+				'.percentage-mask': {
+					alias: 'percentage',
+					placeholder: '',
+					min: 0,
+					max: null,
+					unmaskAsNumber: true,
+					removeMaskOnSubmit: true,
+					oncleared: function  (event) {
+						var $input = $(this);
+
+						if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
+							$input.inputmask('setvalue', 0);
+						}
+					}
+				},
+				'.number-mask': {
+					alias: 'decimal',
+					autoGroup: true,
+					radixPoint: ',',
+					groupSeparator: ".",
+					placeholder: '',
+					min: 0,
+					unmaskAsNumber: true,
+					removeMaskOnSubmit: true,
+					oncleared: function  (event) {
+						var $input = $(this);
+
+						if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
+							$input.inputmask('setvalue', 0);
+						}
+					}
+				},
+				'.integer-mask': {
+					alias: 'integer',
+					placeholder: '',
+					min: 0,
+					allowMinus: false,
+					unmaskAsNumber: true,
+					removeMaskOnSubmit: true,
+					oncleared: function  (event) {
+						var $input = $(this);
+
+						if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
+							$input.inputmask('setvalue', 0);
+						}
+					}
+				},
+				'.indetification-mask': {
+					alias: 'numeric',
+					autoGroup: true,
+					digits: 0,
+					groupSeparator: "",
+					placeholder: '',
+					min: null,
+					allowMinus: false,
+					allowPlus: false,
+					unmaskAsNumber: true,
+					removeMaskOnSubmit: true
 				}
 			};
 
@@ -1643,7 +1726,7 @@ var app = app || {};
 				'nickname': /^[a-zA-Z0-9\._-]{0,15}$/,
 				'singleText': /[^\s](.|[\n\r])*/i,
 				'longText': /[^\s](.[\n\r]*?)*/i,
-				'integer_format': /^[-+]?\d+([,.]{1}\d{3})*$/
+				'number_format': /^[-+]?\d+((([,.]{1})\d{3})(\3\d{3})*)*([.,]{1}\d+)?$/
 			},
 			validators: {
 				maxLength: function(el, required, parent) {
@@ -1734,15 +1817,13 @@ var app = app || {};
 					gutterTop = $dropdown.hasClass('drop-top') ? parseFloat($dropdown.css('margin-top')) - $dropdown.outerHeight() : parseFloat($dropdown.css('margin-top')),
 					gutterLeft = $dropdown.hasClass('drop-left') ? parseFloat($dropdown.css('margin-left')) - $dropdown.outerWidth() : parseFloat($dropdown.css('margin-left')),
 					offsetTop = $dropdown.offset().top,
-					offsetLeft = $dropdown.offset().left,
-					posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',
-					posAtVertical = $dropdown.hasClass('drop-right') || $dropdown.hasClass('drop-top') ? 'top' : 'bottom';
+					offsetLeft = $dropdown.offset().left;
 
 				// redefine dropdown arrow
 				if( !$dropdown.hasClass('drop-right') && !$dropdown.hasClass('drop-left') ){
 
 					// change arrow direction
-					if( offsetTop < $(targetEl).offset().top ) {
+					if( Math.round(offsetTop) < Math.round($(targetEl).offset().top) ) {
 						$dropdown.removeClass('drop-left drop-right drop-bottom')
 								 .addClass('drop-top');
 					}else {
@@ -1751,7 +1832,7 @@ var app = app || {};
 					}
 				}else {
 					// change arrow direction
-					if( offsetLeft < $(targetEl).offset().left ) {
+					if( Math.round(offsetLeft) < Math.round($(targetEl).offset().left) ) {
 						$dropdown.removeClass('drop-top drop-right drop-bottom')
 								 .addClass('drop-left');
 					}else {
@@ -1761,16 +1842,20 @@ var app = app || {};
 				}
 
 				// invert arrow
-				if( offsetLeft < $(targetEl).offset().left ) {
+				if( Math.round(offsetLeft) < Math.round($(targetEl).offset().left) ) {
 					$dropdown.addClass('arrow-inverted-left');
 				}else {
 					$dropdown.removeClass('arrow-inverted-left');
 				}
-				if( offsetTop < $(targetEl).offset().top ) {
+				if( Math.round(offsetTop) < Math.round($(targetEl).offset().top) ) {
 					$dropdown.addClass('arrow-inverted-top');
 				}else {
 					$dropdown.removeClass('arrow-inverted-top');
 				}
+
+				// calculate pos at target
+				var posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',
+					posAtVertical = $dropdown.hasClass('drop-bottom') ? 'bottom' : 'top';
 
 				// set new position of the dropdown
 				$dropdown.position({

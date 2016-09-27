@@ -4,19 +4,21 @@
 
 	{{-- ------------------ Blog Templates JS -------------------- --}}
 	<script type="text/template" id="blog-sidemenu-filter-tpl">
-		<a href="#" class="hide-fx-left-btn on">
-			<span class="title-side-nav text-sm">Categorías</span>
-			<i class="side-nav-arrow"></i>
-		</a>
-		<div class="content-filters-sidemenu scroll-general-v">
-			<ul class="side-nav-slide">
-				<li class="divider"></li>
-				@foreach (App\TipoContenido::getTypes() as $item)
-					<li class="<%- category == '{{ $item->url_tipo_contenido }}' ? 'active' : '' %>">
-						<a href="<%= Route.route( 'blog.categoria', {'category': '{{ $item->url_tipo_contenido }}' }) %>">{{{ $item->nombre_tipo_contenido }}}</a>
-					</li>
-				@endforeach
-			</ul>
+		<div class="wrapper-side-nav sticky-side-nav">
+			<a href="#" class="hide-fx-left-btn on">
+				<span class="title-side-nav text-sm">Categorías</span>
+				<i class="side-nav-arrow"></i>
+			</a>
+			<div class="content-filters-sidemenu scroll-general-v">
+				<ul class="side-nav-slide">
+					<li class="divider"></li>
+					@foreach (App\TipoContenido::getTypes() as $item)
+						<li class="<%- category == '{{ $item->url_tipo_contenido }}' ? 'active' : '' %>">
+							<a href="<%= Route.route( 'blog.categoria', {'category': '{{ $item->url_tipo_contenido }}' }) %>">{{{ $item->nombre_tipo_contenido }}}</a>
+						</li>
+					@endforeach
+				</ul>
+			</div>
 		</div>
 	</script>
 	{{-- Section Blogs --}}
@@ -72,7 +74,7 @@
 
 	{{-- last article blog element --}}
 	<script type="text/template" id="last-article-blog-tpl">
-		<div class="row col-equal-height valign-top">
+		<div class="row collapse col-equal-height">
 
 			<div class="mobile-12 tablet-7 columns">
 				<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" title="<%- nombre_contenido %>" class="image-last-article">

@@ -9,7 +9,7 @@ app || (app = {});
 
 (function  ($, window, document, undefined) {
 
-    app.DiscussionCommentClasstView = window.app.DiscussionCommentView.extend({
+    app.DiscussionCommentClasstView = window.app.CourseDiscussionCommentView.extend({
 
         template: _.template( ($('#comment-discussion-class-tpl').html() || ''))
 

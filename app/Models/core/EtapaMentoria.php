@@ -16,5 +16,12 @@ class EtapaMentoria extends Model
 	public $incrementing = false;
 
 	public $timestamps = false;
-
+	
+    /**
+	* Defining Relations
+	*/
+	public function estapamentoria()
+    {
+        return $this->hasOne('App\EtapaMentoria','codigo_etapa_proyecto','codigo_etapa_proyecto');
+    }
 }

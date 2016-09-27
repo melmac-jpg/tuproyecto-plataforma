@@ -11,7 +11,7 @@ use TuProyecto;
 
 use Auth, URL, Input, Queue;
 
-use Custom\Terpel, Custom\Rnai, Custom\Innpulsa;
+use Custom\Terpel, Custom\Rnai, Custom\Innpulsa, Custom\RedBavaria;
 
 class Encuesta extends Model {
 	/**
@@ -155,6 +155,7 @@ class Encuesta extends Model {
 				$object->redirect_to = $survey->redirect_encuesta ?: URL::route('home');
 				$object->preguardado_encuesta = $survey->preguardado_encuesta;
 				$object->cancelar_encuesta = $survey->cancelar_encuesta;
+				$object->tipo_paginacion_encuesta = $survey->tipo_paginacion_encuesta;
 
 				$query = $survey->questions();
 				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'sigla_moneda');
@@ -195,13 +196,18 @@ class Encuesta extends Model {
 						$options = [];
 						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple'), PreguntaEncuesta::getType('matriz')])) {
 							// Choices closed questions
-							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
+							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();
 							if($arChoices->count() > 0) {
 								foreach ($arChoices as $choice) {
 									$choiceItem = new \stdClass();
 									$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
 									$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
-
+									$choiceItem->calculado_opcion_encuesta = $choice->calculado_opcion_encuesta;
+									$choiceItem->referencia_opcion_encuesta = $choice->referencia_opcion_encuesta;
+									$choiceItem->tipo_campo_opcion = $choice->tipo_campo_opcion;
+									if($choice->calculado_opcion_encuesta == true){
+										$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
+									}
 									$options[] = $choiceItem;
 								}
 							}
@@ -212,13 +218,18 @@ class Encuesta extends Model {
 						$campos_opciones = [];
 						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('matriz')])) {
 							// Choices closed questions
-							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
+							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();
 							if($arChoices->count() > 0) {
 								foreach ($arChoices as $choice) {
 									$choiceItem = new \stdClass();
 									$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
 									$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
-
+									$choiceItem->calculado_opcion_encuesta = $choice->calculado_opcion_encuesta;
+									$choiceItem->referencia_opcion_encuesta = $choice->referencia_opcion_encuesta;
+									$choiceItem->tipo_campo_opcion = $choice->tipo_campo_opcion;
+									if($choice->calculado_opcion_encuesta == true){
+										$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
+									}
 									$campos_opciones[] = $choiceItem;
 								}
 							}
@@ -279,7 +290,7 @@ class Encuesta extends Model {
 					$object->preguntas = $questions;
 
 					// Options questions closed unique or mulplique answer
-					$object->agrupaciones = $survey->groups()->select('codigo_grupo_pregunta_encuesta', 'nombre_grupo_pregunta_encuesta', 'desc_grupo_pregunta_encuesta')->get();
+					$object->agrupaciones = $survey->groups()->select('codigo_grupo_pregunta_encuesta', 'nombre_grupo_pregunta_encuesta', 'desc_grupo_pregunta_encuesta', 'pagina_grupo_pregunta')->get();
 				}
 			break;
 		}
@@ -345,6 +356,12 @@ class Encuesta extends Model {
 				throw new \Exception(sprintf('%s:%s', 'Encuesta callback', "find codigo_convocatoria $codigo_convocatoria"));
 			}
 			$call->apply($user);
+
+			// Send apply message
+			if(in_array($this->codigo_encuesta, [RedBavaria::$mujer, RedBavaria::$transicion, RedBavaria::$abierta, RedBavaria::$reto, RedBavaria::$climatica])) {
+				// Queue email RedBavaria
+				Queue::push('Custom\RedBavaria@notification', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution()]);
+			}
 		}
 
 		// After actions
@@ -374,9 +391,8 @@ class Encuesta extends Model {
 			}
 
 		}elseif(in_array($this->codigo_encuesta, [Innpulsa::$challenge])){
-
-			// Queue email
-			Queue::push('Custom\Innpulsa@notificationChallenge',['codigo_usuario' => $user->codigo_usuario,'codigo_institucion' => RegistroSesion::getInstitution()]);
+			// Queue email Innpulsa
+			Queue::push('Custom\Innpulsa@notificationChallenge', ['codigo_usuario' => $user->codigo_usuario, 'codigo_institucion' => RegistroSesion::getInstitution()]);
 		}
    	}
 
@@ -421,7 +437,7 @@ class Encuesta extends Model {
 
 			// Terpel siente, imagina, haz, comparte
 			$result = Terpel::entity();
-			if(!$result instanceof Usuario){
+			if(!$result instanceof Usuario) {
 				return $response;
 			}
 
@@ -449,6 +465,14 @@ class Encuesta extends Model {
 			// RNAI registro
 			$response->data = Rnai::register($this, $request);
 			if(!$response->data instanceof Usuario){
+				return $response;
+			}
+
+		}elseif(in_array($this->codigo_encuesta, [RedBavaria::$mujer, RedBavaria::$transicion, RedBavaria::$abierta, RedBavaria::$reto, RedBavaria::$climatica])) {
+			// RedBavaria apply
+			$valid = RedBavaria::apply($this, $request);
+			if(!$valid->success) {
+				$response->data = $valid->data;
 				return $response;
 			}
 		}

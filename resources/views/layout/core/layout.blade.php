@@ -18,7 +18,7 @@
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Comet Chat Css --}}
-		<link type="text/css" rel="stylesheet" media="all" href="/chat/cometchatcss.php" />
+		{{-- <link type="text/css" rel="stylesheet" media="all" href="/chat/cometchatcss.php" /> --}}
 		{{-- Woopra --}}
 		@include('public.woopra')
 	@endif
@@ -63,12 +63,6 @@
 							<a href="#" class="" data-reveal-id="modal-create-company">
 								<label class="label radius">{{Lang::get('project.new.company')}}</label>
 								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-briefcase"></i></span>
-							</a>
-						</li>
-						<li>
-							<a href="{{ URL::route('mentoria.{rol?}.preguntas.create', ['rol' => 'emprendedor']) }}">
-								<label class="label radius">{{Lang::get('mentoring.new.question.mentoring')}}</label>
-								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-help-circle"></i></span>
 							</a>
 						</li>
 					</ul>
@@ -144,7 +138,7 @@
 	@if ($app->environment('production'))
 		@if (Auth::check())
 			{{-- Comet Chat Js --}}
-			<script type="text/javascript" src="/chat/cometchatjs.php" charset="utf-8"></script>
+			{{-- <script type="text/javascript" src="/chat/cometchatjs.php" charset="utf-8"></script> --}}
 		@endif
 		{{-- Zendesk SDK --}}
 		@include('public.zendesk')
