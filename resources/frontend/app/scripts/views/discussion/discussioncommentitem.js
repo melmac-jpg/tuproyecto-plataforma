@@ -23,7 +23,6 @@ app || (app = {});
         */
         initialize : function(){
             //Init Attributes
-            // this.likeList = new window.app.LikeList();
             this.$modalBase = $('#modal-base-tp');
 
             this.configAlert = {
@@ -44,8 +43,10 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
+
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
+
             //Initialize Reference to elements
             this.$likeLink = this.$('.TPlikelink');
             this.$countLikes = this.$('.data-count-likes');
@@ -57,7 +58,6 @@ app || (app = {});
             //to render like link for post
             this.likeLinkView = new window.app.LikeView({
                 el: this.$likeLink,
-                // collection: this.likeList,
                 attributes: {
                     'data-srcparams': this.model.get('srcparams')
                 }

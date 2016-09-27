@@ -18,6 +18,7 @@ app || (app = {});
         parameters: {
            dataFilter: {
             codigo_discucion: '',
+            unique_view: false
            }
         },
 
@@ -43,7 +44,7 @@ app || (app = {});
             this.listenTo( this.collection, 'store', this.storeOne );
             this.listenTo( this.collection, 'request', this.loadSpinner);
             this.listenTo( this.collection, 'sync', this.responseServer);
-            this.listenTo( this.collection, 'all', this.render);
+            // this.listenTo( this.collection, 'all', this.render);
 
             this.$wrapViewMore.on( 'click', '.btn-view-more', this.showMore);
 
@@ -55,6 +56,9 @@ app || (app = {});
         * Render View Element
         */
         render: function(){
+            if(!this.parameters['unique_view']){
+                this.$el.slideToggle('normal');
+            }
             this.$el.parent().append( this.$wrapViewMore );
         },
 
@@ -67,13 +71,14 @@ app || (app = {});
             var view = new app.DiscussionCommentItemView({
                 model: commentDiscussionModel
             });
-
-            if( commentDiscussionModel.isNew() ) {
+            
+            if( commentDiscussionModel.isNew() || commentDiscussionModel.changed.id_comentario !== undefined ) {
+                //anteponer
                 this.$el.prepend( view.render().el );
             }else{
+                //adjuntar
                 this.$el.append( view.render().el );
             }
-
         },
 
         /**
@@ -92,6 +97,7 @@ app || (app = {});
         storeOne: function ( data, form ) {
             this.collection.create( data, {patch:true, wait:true} );
             $(form).find(':submit').addClass('disabled');
+
         },
 
         /**
@@ -159,3 +165,5 @@ app || (app = {});
    });
 
 })(jQuery, this, this.document);
+
+
