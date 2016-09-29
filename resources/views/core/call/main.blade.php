@@ -223,11 +223,11 @@
 								<div class="row">
 									<div class="small-12 columns">
 										<div class="row">
-											<div class="tablet-2 columns">
+											<!-- div class="tablet-2 columns">
 												<label class="label single stage-label-content"><%- index+1 %><sup>a</sup><span class="inst-color-secondary">fase</span></label>
-											</div>
-											<div class="tablet-10 columns">
-												<h5 class="thin-header dark-text">
+											</div -->
+											<div class="tablet-12 columns">
+												<h4 class="thin-header dark-text">
 													<p class="sky-blue-text"><%- fase.nombre_fase %></p>
 													<% if(!permanente_convocatoria) { %>
 														<% if( diffStagePrev <= 0 && diffStageNext >= 0 && diffStage > 0 ) { %>
@@ -236,7 +236,7 @@
 														{{-- <span class="dark-text">&minus;</span> --}}
 														<span><%- window.moment(fase.fecha_inicio_fase, 'YYYY-MM-DD').format('LL') %> a <%- window.moment(fase.fecha_fin_fase, 'YYYY-MM-DD').format('LL') %></span>
 													<% } %>
-												</h5>
+												</h4>
 												<div class="scroll-general-v">
 													<div class="text-md description-stage"><%= fase.descripcion_fase %></div>
 												</div>
