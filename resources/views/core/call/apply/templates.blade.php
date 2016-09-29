@@ -98,7 +98,6 @@
 
 		<div class="gray-dark-text">
 			<p><%- resumen_convocatoria %></p>
-
 			<p>{{ transtp('programs.mterms') }}</p>
 		</div>
 
