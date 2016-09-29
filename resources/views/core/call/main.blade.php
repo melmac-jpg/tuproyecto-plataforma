@@ -196,7 +196,14 @@
 			                                    	<span class="meter meter-progress-stage"></span>
 			                                    </div>
 			                                    <label class="label single text-lg"><%- fase.nombre_fase %></label>
-			                                    <span class="date-program">Cierra el <%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('D [de] MMMM') %><br><span><%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('YYYY') %></span></span>
+
+			                                    <span class="date-program">
+				                                    <% if(!permanente_convocatoria) { %>
+				                                    	Cierra el <%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('D [de] MMMM') %><br><span><%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('YYYY') %></span>
+				                                	<% }else{ %>
+			                                    		<%- fase.resumen_fase %>
+				                                	<% } %>
+			                                	</span>
 			                                </div>
 		                            	</a>
 		                            </li>
@@ -222,11 +229,13 @@
 											<div class="tablet-10 columns">
 												<h5 class="thin-header dark-text">
 													<p class="sky-blue-text"><%- fase.nombre_fase %></p>
-													<% if( diffStagePrev <= 0 && diffStageNext >= 0 && diffStage > 0 ) { %>
-														<span class="gray-light-text text-lg">(etapa actual)</span>
+													<% if(!permanente_convocatoria) { %>
+														<% if( diffStagePrev <= 0 && diffStageNext >= 0 && diffStage > 0 ) { %>
+															<span class="gray-light-text text-lg">(etapa actual)</span>
+														<% } %>
+														{{-- <span class="dark-text">&minus;</span> --}}
+														<span><%- window.moment(fase.fecha_inicio_fase, 'YYYY-MM-DD').format('LL') %> a <%- window.moment(fase.fecha_fin_fase, 'YYYY-MM-DD').format('LL') %></span>
 													<% } %>
-													{{-- <span class="dark-text">&minus;</span> --}}
-													<span><%- window.moment(fase.fecha_inicio_fase, 'YYYY-MM-DD').format('LL') %> a <%- window.moment(fase.fecha_fin_fase, 'YYYY-MM-DD').format('LL') %></span>
 												</h5>
 												<div class="scroll-general-v">
 													<div class="text-md description-stage"><%= fase.descripcion_fase %></div>

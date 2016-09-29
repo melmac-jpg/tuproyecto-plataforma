@@ -15,25 +15,25 @@
 						<li class="tab-title">
 							<a title="" aria-controls="">
 								<div class="bullet"></div>
-								<label class="text-phase">Selección convocatoria</label>
+								<label class="text-phase">{{ transtp('programs.step1') }}</label>
 							</a>
 						</li>
 						<li class="tab-title <%- step == 'terminos' ? 'active': '' %>">
 							<a href="#apply-terms-program" title="" aria-controls="apply-terms-program" class="get-apply-terms-program">
 								<div class="bullet"></div>
-								<label class="text-phase">Aceptación de términos</label>
+								<label class="text-phase">{{ transtp('programs.step2') }}</label>
 							</a>
 						</li>
 						<li class="tab-title <%- step == 'entidad' ? 'active': '' %>">
 							<a href="#apply-terms-program" title="" aria-controls="apply-entity-program" class="get-apply-entity-program">
 								<div class="bullet"></div>
-								<label class="text-phase">Datos básicos</label>
+								<label class="text-phase">{{ transtp('programs.step3') }}</label>
 							</a>
 						</li>
 						<li class="tab-title <%- step == 'formulario' ? 'active': '' %>">
 							<a href="#apply-terms-program" title="" aria-controls="apply-survey-program" class="get-apply-survey-program">
 								<div class="bullet"></div>
-								<label class="text-phase">Información complementaria</label>
+								<label class="text-phase">{{ transtp('programs.step4') }}</label>
 							</a>
 						</li>
 					</ul>

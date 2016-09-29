@@ -159,6 +159,7 @@ class Convocatoria extends Model {
 					$item = new  \stdClass();
 					$item->nombre_fase = $phase->nombre_fase;
 					$item->descripcion_fase = $phase->descripcion_fase;
+					$item->resumen_fase = $phase->resumen_fase;
 					$item->fecha_inicio_fase = $phase->fecha_inicio_fase;
 					$item->fecha_fin_fase = $phase->fecha_fin_fase;
 					$phases[] = $item;
@@ -226,10 +227,7 @@ class Convocatoria extends Model {
 	public function apply(Usuario $user)
 	{
 		// Phase register
-		$fase = Fase::where('codigo_convocatoria', $this->codigo_convocatoria)
-			->where('codigo_estado', Estado::getState('active'))->where('fase_registro', true)
-			->whereRaw('CURRENT_DATE between fecha_inicio_fase and fecha_fin_fase')
-			->first();
+		$fase = $this->fase_registro();
 		if(!$fase instanceof Fase) {
 			throw new \Exception(sprintf('%s:%s', 'Convocatoria apply', "find fase $this->codigo_convocatoria"));
 		}
@@ -256,9 +254,11 @@ class Convocatoria extends Model {
 
 	public function fase_registro()
 	{
-		return $this->fases()->where('fase.codigo_estado', Estado::getState('active'))
-			->whereRaw('CURRENT_DATE between fase.fecha_inicio_fase and fase.fecha_fin_fase')
-			->where('fase.fase_registro', true)->first();
+		$query = $this->fases()->where('fase.codigo_estado', Estado::getState('active'))->where('fase.fase_registro', true);
+		if(!$this->permanente_convocatoria) {
+			$query->whereRaw('CURRENT_DATE between fase.fecha_inicio_fase and fase.fecha_fin_fase');
+		}
+		return $query->first();
 	}
 
 	/**
