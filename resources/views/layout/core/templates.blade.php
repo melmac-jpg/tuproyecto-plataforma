@@ -1197,7 +1197,7 @@
 				<label for="identificacion_usuario">Nit (Sin dígito de verificación)</label>
 			</div>
 			<div class="tablet-3 columns input-field">
-				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="200">
+				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="80" maxlength="80">
 				<label for="nombre_usuario">Nombre</label>
 			</div>
 			<div class="tablet-3 columns input-field">
@@ -1241,7 +1241,7 @@
 
 		<div class="row">
 			<div class="tablet-4 columns input-field">
-				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="200">
+				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="80" maxlength="80">
 				<label for="nombre_usuario">Nombre</label>
 			</div>
 			<div class="tablet-4 columns input-field">
@@ -1285,7 +1285,7 @@
 
 		<div class="row">
 			<div class="tablet-4 columns input-field">
-				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="200">
+				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="80" maxlength="80">
 				<label for="nombre_usuario">Nombre</label>
 			</div>
 			<div class="tablet-4 columns input-field">

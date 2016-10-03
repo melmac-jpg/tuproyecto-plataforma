@@ -78,10 +78,10 @@ $light-purple-blue: #646F93 !default;
 $sky-blue: $secondary-color !default;
 $purple-blue: #2A3670 !default;
 $deep-blue: #0E1332 !default;
-$gray-base: #8C8C8C !default;
+$gray-base: #959595 !default;
 $gray-light: scale_color($gray-base, $lightness: 30%) !default;
 $gray-dark: scale_color($gray-base, $lightness: -30%) !default;
-$gray-lighter: #FBFBFB !default;
+$gray-lighter: scale_color($gray-light, $lightness: 30%) !default; //#FBFBFB
 $gray-light-alt: #F7F7F7 !default;
 $gray-cloud: #F2F2F2 !default;
 $gray-rain: #EDEDED !default;

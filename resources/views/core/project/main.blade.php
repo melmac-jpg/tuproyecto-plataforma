@@ -424,11 +424,6 @@
 
 								<div id="project-share-container" class="panel <%- owner ? 'editable' : '' %>">
 									<ul class="list-share-project list-separator">
-										<li class="clearfix">
-											<div id="project-socials-container" class="text-left" >
-												{{-- Render Socials Group --}}
-											</div>
-										</li>
 										<% if(owner){ %>
 											<li class="clearfix">
 												<ul id="buttons-project-privacy-action" class="left no-bullet states-product-privacy">
