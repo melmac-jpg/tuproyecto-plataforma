@@ -283,10 +283,10 @@ ul.list-info-data {
 			}
 
 			.title-item-mask, .title-item-list {
-				margin: 0px;
-				height: rem-calc(38);
+				height: rem-calc(40);
+				overflow: hidden;
 				font: {
-					size: rem-calc(14);
+					size: rem-calc(16);
 					weight: bold;
 				}
 

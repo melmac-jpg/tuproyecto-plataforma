@@ -1129,7 +1129,7 @@ var app = app || {};
 		*/
 		editingForm: function () {
 
-			$(document).on('dblclick', '.editable-item .field-for-edit > p, .editable-item .field-for-edit > .prepared-to-edit', function (event) {
+			$(document).on('dblclick', '.editable-item .field-for-edit > p, .editable-item .field-for-edit .prepared-to-edit', function (event) {
 				event.preventDefault();
 
 				var $fieldEditing = $(event.currentTarget);

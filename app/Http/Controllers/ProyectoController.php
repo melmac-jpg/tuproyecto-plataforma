@@ -33,8 +33,6 @@ class ProyectoController extends Controller {
 		}
 		if(RegistroSesion::getInstitution() == Institucion::getInstitution('terpel')){
 			return View::make('core/project/institutions/mainterpel');
-		}elseif (RegistroSesion::getInstitution() == Institucion::getInstitution('ecopetrol')) {
-			return View::make('core/project/institutions/mainecopetrol');
 		}
 		return View::make('core/project/main');
 	}
@@ -383,7 +381,7 @@ class ProyectoController extends Controller {
 				$user = Entidad::getEntityUrl($id);
 				break;
 		}
-		
+
 		if(!$user instanceof Entidad) {
             App::abort(404);
 		}

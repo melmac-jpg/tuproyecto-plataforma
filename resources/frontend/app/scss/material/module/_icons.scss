@@ -198,7 +198,7 @@ $material-transition-icon-delay: 0s !default;
 		}
 		&.secondary {
 			color: $white;
-			background-color: scale-color($secondary-color, $lightness: -10%);
+			background-color: $secondary-color;
 		}
 		&.purple-blue {
 			color: $white;
@@ -219,6 +219,10 @@ $material-transition-icon-delay: 0s !default;
 		&.gray-light {
 			color: $white;
 			background-color: $gray-light;
+		}
+		&.gray-lighter {
+			color: $white;
+			background-color: $gray-rain;
 		}
 		&.gray-dark {
 			color: $white;

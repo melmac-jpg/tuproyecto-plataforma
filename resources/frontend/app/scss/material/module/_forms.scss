@@ -952,13 +952,25 @@ form {
 
 	> p , .prepared-to-edit {
 		float: left;
-		width: 94%;
+		width: 100%;
+		// width: 94%;
 	}
 }
 
 .field-text {
 	display: inline-block;
 	vertical-align: middle;
+}
+
+ul.field-and-button-edit {
+	@include base-list-grid;
+	> li {
+		&:not(:last-of-type) {
+			padding: {
+				right: 0;
+			}
+		}
+	}
 }
 
 .field-editing {
@@ -974,8 +986,9 @@ form {
 	}
 
 	.edit-field-text {
-		resize: none;
+		// resize: none;
 		border: 1px solid $silver;
+		padding: rem-calc(10 0 15);
 		@include box-shadow( 1px 1px 4px $iron inset );
 	}
 
@@ -1043,6 +1056,10 @@ ul.list-info-editing {
 	  &.vtop { vertical-align: top !important; }
 	  &.vcenter { vertical-align: middle !important; }
 	  &.vbottom { vertical-align: bottom !important; }
+
+	  > i {
+	  	color: inherit;
+	  }
 	}
 
 	&:hover, &:focus {

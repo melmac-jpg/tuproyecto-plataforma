@@ -347,4 +347,16 @@ ul.list-circles-entrepreneurship {
 			}
 		}
 	}
+
+	/**
+	* ===================
+	* Styles for entities
+	* ===================
+	*/
+	#project-wrapper {
+
+		.header-section {
+			@include gradient-diagonal($secondary-bg-color, lighten($secondary-bg-color, 5%), 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/emprendimientos-header-bg-grid-pattern.png');
+		}
+	}
 }
