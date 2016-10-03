@@ -35,6 +35,7 @@ app || (app = {});
             this.editForms = {
                 'name-project': {'nameView': 'projectEditName', 'nameClassView': 'ProjectEditName', 'renderTo': '#drop-edit-form-alt'},
                 'location-project': {'nameView': 'projectEditLocation', 'nameClassView': 'ProjectEditLocation', 'renderTo': '#drop-edit-form-alt'},
+                'industry-project': {'nameView': 'projectEditIndustry', 'nameClassView': 'ProjectEditIndustry', 'renderTo': '#drop-edit-form-alt'},
                 'tags': {'nameView': 'projectEditTag', 'nameClassView': 'ProjectEditTag', 'renderTo': '#project-tag-container .field-editing'},
                 'video-project': {'nameView': 'projectEditVideo', 'nameClassView': 'ProjectEditVideo', 'renderTo': '#drop-edit-form-lg'},
                 'socials': {'nameView': 'projectEditSocials', 'nameClassView': 'ProjectEditSocials', 'renderTo': '#drop-edit-form'},
@@ -141,6 +142,15 @@ app || (app = {});
                     _this.renderViewToEdit('location-project', {
                         parameters: {
                             'dropdown': _this.editForms['location-project'].renderTo
+                        }
+                    });
+                },
+
+                'industry-project' : function() {
+
+                    _this.renderViewToEdit('industry-project', {
+                        parameters: {
+                            'dropdown': _this.editForms['industry-project'].renderTo
                         }
                     });
                 },

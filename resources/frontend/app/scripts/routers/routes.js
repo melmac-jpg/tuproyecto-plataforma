@@ -197,7 +197,7 @@ app || (app = {});
 		start: function () {
 			var config = { pushState: true };
 
-			if( document.domain.search(/(192.168.1.24|localhost)/gi) != '-1' )
+			if( document.domain.search(/(192.168.1.23|localhost)/gi) != '-1' )
 				config.root = '/plataforma/public/';
 
 			Backbone.history.start( config );
@@ -506,7 +506,7 @@ app || (app = {});
 		getProjectMain: function (queryString) {
 
 			var queries = this.parseQueryString(queryString);
-			queries.v || (queries.v = 'list');
+			queries.v || (queries.v = 'grid');
 
 			var parameters = { dataFilter: queries };
 

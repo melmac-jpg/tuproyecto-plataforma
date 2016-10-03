@@ -296,15 +296,17 @@ ul.social-box-icons {
 		display: inline-block;
 
 		&:not(:first-child) {
-			margin-left: rem-calc(5);
+			margin-left: rem-calc(10);
 		}
 
 		a {
 			display: inline-block;
-			color: $gray-light;
+			color: $gray-base;
 			font: {
 				size: rem-calc(12);
 			}
+			margin: 0 !important;
+			text-transform: none !important;
 
 			&:hover, &.ilike {
 				color: $sky-blue;

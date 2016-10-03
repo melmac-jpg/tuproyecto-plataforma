@@ -137,6 +137,12 @@ ul.social-box-icons {
 	}
 }
 
+.icon-circle {
+	&.sky-blue {
+		background-color: #{$secondary-color};
+	}
+}
+
 // 02. Buttons
 // -----------
 button, .button {
@@ -209,7 +215,7 @@ button, .button {
 	background-color: #{$secondary-bg-color};
 
 	&.with-gradient {
-		@include background-horizontal(scale-color($secondary-bg-color, $lightness: -10%), $secondary-bg-color);
+		@include gradient-diagonal($secondary-bg-color, lighten($secondary-bg-color, 5%));
 	}
 }
 
@@ -574,7 +580,7 @@ textarea.materialize-textarea {
 
 // 09. Sub navegation
 // ------------------
-.views-sub-nav, .anchors-sub-nav {
+.views-sub-nav, .anchors-sub-nav, .views-filter-nav {
 
 	> li, > dd {
 		button, .button {
@@ -584,6 +590,10 @@ textarea.materialize-textarea {
 		&.active {
 			> a {
 				color: #{$secondary-color};
+
+				&:hover, &:focus {
+					color: #{$secondary-color};
+				}
 			}
 		}
 	}

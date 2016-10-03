@@ -16,6 +16,7 @@ app || (app = {});
         templateMainImg: _.template( ($('#main-image-project-tpl').html() || '') ),
         templateTopDetail: _.template( ($('#info-basic-project-tpl').html() || '') ),
         templateLocation: _.template( ($('#info-location-project-tpl').html() || '') ),
+        templateIndustry: _.template( ($('#info-industry-project-tpl').html() || '') ),
         templateTag: _.template( ($('#info-tag-project-tpl').html() || '') ),
         templateVideo: _.template( ($('#info-video-project-tpl').html() || '') ),
         templateDescription: _.template( ($('#info-description-project-tpl').html() || '') ),
@@ -87,7 +88,8 @@ app || (app = {});
             this.listenTo( this.model, 'change:id_entidad', this.render );
             this.listenTo( this.model, 'change:imagen_usuario', this.renderMainImage );
             this.listenTo( this.model, 'change:nombre_usuario', this.renderInfoBasic );
-            this.listenTo( this.model, 'change:codigo_ciudad change:codigo_categoria_proyecto', this.renderInfoLocation );
+            this.listenTo( this.model, 'change:codigo_ciudad', this.renderInfoLocation );
+            this.listenTo( this.model, 'change:codigo_categoria_proyecto', this.renderInfoIndustry );
             this.listenTo( this.model, 'change:tags', this.renderInfoTag );
             this.listenTo( this.model, 'change:video_entidad', this.renderInfovideo );
             this.listenTo( this.model, 'change:descripcion_entidad', this.renderInfoDescription );
@@ -137,6 +139,7 @@ app || (app = {});
                 this.renderInfovideo();
                 this.renderInfoSocials();
                 this.renderInfoLocation();
+                this.renderInfoIndustry();
                 this.renderInfoTag();
                 this.renderInfoDescription();
                 this.renderInfoSummary();
@@ -186,7 +189,7 @@ app || (app = {});
                 window.initComponent.configSticky();
 
             // summary project for view more
-            window.Misc.showMore({'container': this.$('.text-summary-project'), 'maxlen': 180});
+            window.Misc.showMore({'container': this.$('.text-summary-project'), 'maxlen': 350});
 
         },
 
@@ -322,7 +325,7 @@ app || (app = {});
         * set image uploader crop
         */
         setImgUploaderCrop: function () {
-            
+
             var _this = this;
 
             this.$el.imageUploaderCrop({
@@ -690,6 +693,14 @@ app || (app = {});
         },
 
         /**
+		* render info Industry
+        */
+        renderInfoIndustry: function (model, value, opts) {
+        	this.$('#project-industry-container').html( this.templateIndustry(this.model.toJSON()) );
+            this.ready();
+        },
+
+        /**
         * render info tag
         */
         renderInfoTag: function (model, value, opts) {
@@ -712,7 +723,7 @@ app || (app = {});
         */
         renderInfoDescription: function (model, value, opts) {
 
-            this.$('#project-description-container').removeClass('editing').html( this.templateDescription(this.model.toJSON()) );
+            this.$('#project-description-container').removeClass('editing').find('.wrapper-description-project').html( this.templateDescription(this.model.toJSON()) );
             this.ready();
         },
 

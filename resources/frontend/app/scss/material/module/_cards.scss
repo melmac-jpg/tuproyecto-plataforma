@@ -1,0 +1,31 @@
+// @author TuProyecto.co
+// @frontend @krobing
+// Styles for cards
+// ---------------------
+
+// card panel
+.card-panel {
+	@include box-shadow($panel-shadow);
+	@include radius;
+}
+
+
+.card {
+	@include box-shadow($panel-shadow);
+	@include radius;
+
+	.card-image {
+
+		img {
+			@include side-radius(top);
+		}
+	}
+
+	.card-content {
+		@include side-radius(bottom);
+	}
+
+	.card-action {
+		@include side-radius(bottom);
+	}
+}

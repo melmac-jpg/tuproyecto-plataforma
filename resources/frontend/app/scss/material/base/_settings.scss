@@ -1157,12 +1157,12 @@ $reveal-modal-class: "reveal-modal";
 // $include-html-nav-classes: $include-html-classes;
 
 // We use this to control padding.
-$side-nav-padding: rem-calc(0 0 14);
+$side-nav-padding: rem-calc(14 0);
 
 // We use these to control list styles.
 // $side-nav-list-type: none;
 // $side-nav-list-position: inside;
-$side-nav-list-margin: rem-calc(0 0 10 0);
+$side-nav-list-margin: rem-calc(0);
 
 // We use these to control link styles.
 $side-nav-link-color: $body-font-color;
@@ -1233,29 +1233,29 @@ $side-nav-divider-color: $hr-border-color;//scale-color($black, $lightness: 50%)
 // $include-html-nav-classes: $include-html-classes;
 
 // We use these to control margin and padding
-$sub-nav-list-margin: 0;//rem-calc(-4 0 18);
-$sub-nav-list-padding-top: 0;//rem-calc(4);
+$sub-nav-list-margin: 0;
+$sub-nav-list-padding-top: 0;
 
 // We use this to control the definition
-$sub-nav-font-family: $font-family-sanfrancisco;//$body-font-family;
+$sub-nav-font-family: $font-family-sanfrancisco;
 $sub-nav-font-size: rem-calc(11);
-$sub-nav-font-color: $white;
+$sub-nav-font-color: $base;
 $sub-nav-font-weight: 200;
 // $sub-nav-text-decoration: none;
-$sub-nav-padding: rem-calc(7 12);
+$sub-nav-padding: rem-calc(0);
 $sub-nav-border-radius: $global-radius;
-$sub-nav-font-color-hover: $sub-nav-font-color;
+$sub-nav-font-color-hover: scale-color($sub-nav-font-color, $lightness: -15%);
 
 // We use these to control the active item styles
 $sub-nav-active-font-weight: 300;
 $sub-nav-active-bg: transparent;
 $sub-nav-active-bg-hover: transparent;
 $sub-nav-active-color: $aluminum;
-// $sub-nav-active-padding: $sub-nav-padding;
+$sub-nav-active-padding: $sub-nav-padding;
 // $sub-nav-active-cursor: default;
 
-$sub-nav-item-divider: "\2003";
-$sub-nav-item-divider-margin: rem-calc(0);
+$sub-nav-item-divider: " "; //"\2003";
+$sub-nav-item-divider-margin: rem-calc(6);
 
 // 29. Switch
 // - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -1333,13 +1333,13 @@ $table-row-font-color: $jet;
 
 // $include-html-tabs-classes: $include-html-classes;
 
-$tabs-navigation-padding: rem-calc(16);
+$tabs-navigation-padding: rem-calc(14);
 $tabs-navigation-bg-color: $color-main-wrap-alt;
 $tabs-navigation-active-bg-color: transparent;
 $tabs-navigation-hover-bg-color: transparent;
 $tabs-navigation-font-color: $gray-base;
 $tabs-navigation-active-font-color: $sky-blue;
-$tabs-navigation-font-size: rem-calc(13);
+$tabs-navigation-font-size: rem-calc(16);
 $tabs-navigation-font-family: $font-family-sanfrancisco;
 
 // $tabs-content-margin-bottom: rem-calc(24);
