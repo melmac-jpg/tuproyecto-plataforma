@@ -16,7 +16,8 @@ app || (app = {});
 			//
 		},
 		parameters: {
-			dataFilter: {}
+			dataFilter: {},
+            type: ''
 		},
 
 		/**
@@ -76,6 +77,8 @@ app || (app = {});
 				_this = this;
 
 			attributes.dataFilter = this.parameters['dataFilter'];
+            attributes.type = this.parameters['type'];
+
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
@@ -118,11 +121,34 @@ app || (app = {});
 		},
 
 		/**
+		* fires libraries js and functions
+		*/
+		ready: function () {
+
+			// reload plugins
+			if( _.has($.fn,'foundation') ) {
+				$(document).foundation('tab', 'reflow');
+			}
+
+			// trigger functions
+			if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
+				window.initComponent.chosenTrigger();
+
+			if( typeof window.initComponent.initConfigForm == 'function' )
+				window.initComponent.initConfigForm();
+
+			if( typeof window.initComponent.initTabs == 'function' )
+				window.initComponent.initTabs();
+		},
+
+		/**
 		* get reset data
 		*/
 		getFirstData: function (dataFilter, replace) {
 
 			dataFilter || (dataFilter = {});
+            dataFilter.type = this.parameters['type'];
+
 			replace || (replace = false);
 
 			if(replace) {
@@ -197,19 +223,6 @@ app || (app = {});
 					};
 				})(this.$spinnerProduct)
 			});
-		},
-
-		/**
-		* fires libraries js and functions
-		*/
-		ready: function () {
-
-			// trigger functions
-			if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
-				window.initComponent.chosenTrigger();
-
-			if( typeof window.initComponent.initConfigForm == 'function' )
-				window.initComponent.initConfigForm();
 		},
 
 		/**

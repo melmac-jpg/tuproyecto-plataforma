@@ -63,18 +63,18 @@
 			<div id="project-submenu-nav" class="wrapper-submenu-section inst-dgradient-secondary">
 				<div class="row">
 					<div class="small-12 columns">
-						<ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs tabs-route inline-list-items text-left" data-tab data-tab-init="is_hover:false">
-							<li class="tab-title">
-								<a href="#content-description-call" title="" class="linkto-inst-color">Principal</a>
+						<ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs-route inline-list-items text-left" data-tab data-tab-init="is_hover:false">
+							<li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
+								<a href="<%- Route.route('proyecto.index') %>" title="Principal" class="linkto-inst-color">Principal</a>
 							</li>
-							<li class="tab-title active">
-								<a href="#content-description-call" title="" class="linkto-inst-color">Empresas</a>
+							<li class="tab-title <%- type == 'empresas' ? 'active' : '' %>">
+								<a href="<%- Route.route('proyecto.tipo', {'type': 'empresas'}) %>" title="Empresas" class="linkto-inst-color">Empresas</a>
 							</li>
-							<li class="tab-title">
-								<a href="#content-discussion-call" title="" class="linkto-inst-color">Proyectos</a>
+							<li class="tab-title <%- type == 'proyectos' ? 'active' : '' %>">
+								<a href="<%- Route.route('proyecto.tipo', {'type': 'proyectos'}) %>" title="Proyectos" class="linkto-inst-color">Proyectos</a>
 							</li>
-							<li class="tab-title">
-								<a href="#content-discussion-call" title="" class="linkto-inst-color"><i class="mdi mdi-clipboard-text mdi-21 vcenter icon-tab"></i>Mi contenido</a>
+							<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
+								<a href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="Mi contenido" class="linkto-inst-color"><i class="mdi mdi-clipboard-text mdi-21 vcenter icon-tab"></i>Mi contenido</a>
 							</li>
 						</ul>
 					</div>

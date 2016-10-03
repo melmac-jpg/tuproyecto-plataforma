@@ -177,26 +177,25 @@ class Entidad extends BaseModel {
 		$query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
 
 		switch (Input::get('type')) {
-		    case 'trending':
-				$query->whereNotIn('usuario.imagen_usuario', [
-					'https://lh5.googleusercontent.com/-NzhKr_iafRU/VG5tNVnWJbI/AAAAAAAAKPk/I4uuQCQPJT4/w770-h343-no/proyecto_desarrollo.png',
-					'https://lh5.googleusercontent.com/-smTUYpMTfv4/UjH44X0eqvI/AAAAAAAABLs/tC3E7y7UbZ0/s444/noimagen.jpg',
-					'http://tuproyecto.com/img/no-project.png',
-					'http://static.tuproyecto.com/images/svg/no-image.svg'
-				]);
-		    	$query->whereNotNull('usuario.imagen_usuario');
-		    	$query->where('dato_entidad.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
-		   		$query->orderByRaw('important desc');
-	        break;
-
-		    case 'owner':
+		    case 'micontenido':
 		    	if(Auth::check()) {
-     				// $query->where('entidad.codigo_usuario', '=', Auth::user()->codigo_usuario);
 		     		$query->where(function ($query) {
 						$query->where('entidad.codigo_usuario', '=', Auth::user()->codigo_usuario)
 							->orWhere('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
 					});
 	        	}
+	        break;
+
+	        case 'proyectos':
+    			$query->where('clase_emprendimiento.codigo_clase_emprendimiento', ClaseEmprendimiento::getClass('entrepreneurship'));
+	        break;
+
+	        case 'empresas':
+    			$query->where('clase_emprendimiento.codigo_clase_emprendimiento', ClaseEmprendimiento::getClass('company'));
+	        break;
+
+	        case 'grupos':
+    			$query->where('clase_emprendimiento.codigo_clase_emprendimiento', ClaseEmprendimiento::getClass('group'));
 	        break;
 
 		    case 'user':
@@ -225,10 +224,6 @@ class Entidad extends BaseModel {
 
 		if(Input::has('category')){
 			$query->where('dato_entidad.codigo_categoria_proyecto', Input::get('category'));
-		}
-
-		if(Input::has('grade')) {
-			$query->where('clase_emprendimiento.url_clase_emprendimiento', '=', Input::get('grade'));
 		}
 
    		$query->orderByRaw('important desc');
