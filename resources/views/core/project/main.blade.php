@@ -327,8 +327,8 @@
 													<div class="item-wrap-list radius">
 														<ul class="inline-list-grid align-center">
 															<li class="has-image">
-																<a href="<%= window.Misc.urlFull( 'url_profile' ) %>" class="item-thumb" title="<%- window.Misc.strToNickname('nickname_founder') %>">
-																	<img src="<%- imagen_founder ? imagen_founder : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname('nickname_founder') %>" class="rounded-img size45">
+																<a href="<%= window.Misc.urlFull( 'url_profile' ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_founder) %>">
+																	<img src="<%- imagen_founder ? imagen_founder : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_founder) %>" class="rounded-img size45">
 																</a>
 															</li>
 															<li>
@@ -350,6 +350,11 @@
 													</div>
 												</li>
 											</ul>
+										</div>
+									</li>
+									<li>
+										<div id="project-tag-container" class="editable-item">
+											{{-- Render info tags --}}
 										</div>
 									</li>
 								</ul>
@@ -519,7 +524,7 @@
 												<h5 class="title-panel text-left">
 													<span class="field-text">
 														<span class="icon-circle xsmall secondary icon-16 icon-title"><i class="mdi mdi-lightbulb"></i></span>
-														Miembros
+														Participantes
 													</span>
 													<button class="edit-field-button right edit-field" data-edit-template="members"><i class="mdi mdi-pencil"></i></button>
 												</h5>
@@ -552,16 +557,18 @@
 							{{-- Content project program --}}
 							<div class="content <%- tab=='convocatorias' ? 'active' : '' %>" id="project-programs">
 								<div class="row">
-									<div class="table-3 columns">
-										<ul class="section table-of-contents">
-											<li><a href="#introduction">Introduction</a></li>
-											<li><a href="#structure">Structure</a></li>
-											<li><a href="#initialization">Intialization</a></li>
+									<div class="tablet-3 columns">
+										<ul class="section table-of-contents no-bullet vertical" data-tab>
+											<li class="tab-title active"><a href="#introduction">Introduction</a></li>
+											<li class="tab-title"><a href="#structure">Structure</a></li>
+											<li class="tab-title"><a href="#initialization">Intialization</a></li>
 										</ul>
 									</div>
 									<div class="tablet-9 columns">
-										<div id="" class="panel-content radius">
-
+										<div class="tabs-content">
+											<div id="content-review-program-project" class="content">
+												{{-- Render --}}
+											</div>
 										</div>
 									</div>
 								</div>

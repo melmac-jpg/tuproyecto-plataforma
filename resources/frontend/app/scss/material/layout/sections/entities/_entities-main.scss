@@ -55,7 +55,7 @@
 			@include border-radius(0px);
 
 			&:hover {
-				background-color: $gray-cloud;
+				background-color: $gray-cloud !important;
 				@include box-shadow(none !important);
 			}
 		}

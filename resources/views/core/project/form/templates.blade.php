@@ -117,7 +117,7 @@
 		<div class="row">
 			<div class="small-12 columns input-field">
 				<i class="mdi mdi-twitter prefix"></i>
-				<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" placeholder="https://twitter.com" pattern="url">
+				<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" placeholder="https://twitter.com" pattern="url" class="validate">
 				<label for="twitter_usuario" data-error="La url no es valida.">Twitter:</label>
 			</div>
 		</div>
@@ -125,7 +125,7 @@
 		<div class="row">
 			<div class="small-12 columns input-field">
 				<i class="mdi mdi-facebook prefix"></i>
-				<input type="text" name="facebook_usuario" id="facebook_usuario" value="<%- facebook_usuario %>" placeholder="https://www.facebook.com" pattern="url">
+				<input type="text" name="facebook_usuario" id="facebook_usuario" value="<%- facebook_usuario %>" placeholder="https://www.facebook.com" pattern="url" class="validate">
 				<label for="facebook_usuario" data-error="La url no es valida.">Facebook:</label>
 			</div>
 		</div>
@@ -133,7 +133,7 @@
 		<div class="row">
 			<div class="small-12 columns input-field">
 				<i class="mdi mdi-linkedin prefix"></i>
-				<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" placeholder="https://linkedin.com" pattern="url">
+				<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" placeholder="https://linkedin.com" pattern="url" class="validate">
 				<label for="linkedin_usuario" data-error="La url no es valida.">Linkedin:</label>
 			</div>
 		</div>
@@ -537,7 +537,7 @@
 					<% }) %>
 				</ul>
 			<% }else if(owner) { %>
-				<span class="edit-no-result project-top-info-item text-dmd">Selecciona los tags</span>
+				<span class="edit-no-result project-top-info-item text-dmd">Agrega tus tags</span>
 			<% } %>
 			<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
 		</div>
