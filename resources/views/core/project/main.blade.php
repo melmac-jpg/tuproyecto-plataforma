@@ -306,7 +306,7 @@
 					<div class="tablet-6 columns">
 						<div class="card card-project-detail-info <%- owner ? 'editable' : '' %>">
 							<div class="card-content project-info-detail">
-								<ul class="no-bullet">
+								<ul class="project-list-info">
 									<li>
 										<h6 class="dark-text bold-header">Descripción breve</h6>
 										<div id="project-summary-container" class="editable-item">
@@ -321,34 +321,36 @@
 									</li>
 									<li>
 										<h6 class="dark-text bold-header">Creador</h6>
-										<!-- <div id="participant-discussion" class="content-data-list">
-											<ul id="participants-discussion-wrap" class="small-block-grid-1 browse-list-users">
-												<div class="item-wrap-list radius">
-													<ul class="inline-list-grid align-center">
-														<li class="has-image">
-															<a href="<%= window.Misc.urlFull( 'url_profile' ) %>" class="item-thumb" title="<%- 'nombre_usuario' %>">
-																<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname('nickname_usuario') %>" class="rounded-img size50">
-															</a>
-														</li>
-														<li>
-															<ul class="no-bullet">
-																<li>
-																	<h6 class="carduser-namename-user bold-header gray-dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( 'url_profile' ) %>" title="<%- 'nombre_usuario' %>" class="is-hovered"><%- nombre_usuario %></a></h6>
-																</li>
-																<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-																	<li><span class="light-text text-sm linear-span"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
-																<% } %>
-															</ul>
-														</li>
-														<li>
-															<ul id="buttons-connect-friendship" class="stages-friendship-user right">
-																{{-- Render buttoms follows --}}
-															</ul>
-														</li>
-													</ul>
-												</div>
+										<div class="content-creator-info content-data-list">
+											<ul class="project-creator-list small-block-grid-1 browse-list-users">
+												<li>
+													<div class="item-wrap-list radius">
+														<ul class="inline-list-grid align-center">
+															<li class="has-image">
+																<a href="<%= window.Misc.urlFull( 'url_profile' ) %>" class="item-thumb" title="<%- window.Misc.strToNickname('nickname_founder') %>">
+																	<img src="<%- imagen_founder ? imagen_founder : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname('nickname_founder') %>" class="rounded-img size45">
+																</a>
+															</li>
+															<li>
+																<ul class="no-bullet">
+																	<li>
+																		<h6 class="carduser-namename-user bold-header dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( 'url_profile' ) %>" title="<%- 'nombre_founder' %>" class="is-hovered"><%- nombre_founder %></a></h6>
+																	</li>
+																	<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+																		<li><span class="gray-dark-text text-sm linear-span"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
+																	<% } %>
+																</ul>
+															</li>
+															<li>
+																<ul id="buttons-connect-friendship" class="stages-friendship-user right">
+																	{{-- Render buttoms follows --}}
+																</ul>
+															</li>
+														</ul>
+													</div>
+												</li>
 											</ul>
-										</div> -->
+										</div>
 									</li>
 								</ul>
 							</div>
