@@ -394,8 +394,6 @@ class ProyectoController extends Controller {
 
 		if(RegistroSesion::getInstitution() == Institucion::getInstitution('terpel')){
 			return View::make('core/project/institutions/mainterpel', $data);
-		}elseif (RegistroSesion::getInstitution() == Institucion::getInstitution('ecopetrol')) {
-			return View::make('core/project/institutions/mainecopetrol', $data);
 		}
 		return View::make('core/project/main', $data);
 	}
