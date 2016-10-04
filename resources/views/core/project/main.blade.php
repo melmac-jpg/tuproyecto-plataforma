@@ -628,7 +628,7 @@
 			<div class="tablet-3 columns">
 				<ul class="section table-of-contents no-bullet vertical" data-tab data-tab-init="is_hover:false">
 					<% _.each(programs, function (program) { %>
-						<li class="tab-title"><a href="#content-review-program-project" class="to-open-preview" data-program="<%- program.id_convocatoria %>"><%- program.nombre_convocatoria %></a></li>
+						<li class="tab-title"><a href="#content-review-program-project" class="to-open-preview" data-program="<%- program.id_convocatoria %>"><%- program.nombre_convocatoria %>-(<%- program.nombre_fase %>)</a></li>
 					<% }); %>
 				</ul>
 			</div>

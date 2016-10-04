@@ -17,6 +17,7 @@ app || (app = {});
 			'click .to-open-preview': 'onOpenPreview'
 		},
 		parameters: {
+			entityModel: null,
 			dataFilter: {}
 		},
 
@@ -30,6 +31,7 @@ app || (app = {});
 				this.parameters = $.extend({},this.parameters, opts.parameters);
 
 			//Init Attributes
+			this.modelReviewSurvey = new app.SurveyModel();
 			this.pageOld = this.collection.state.currentPage;
 
 			// Events Listeners
@@ -49,14 +51,16 @@ app || (app = {});
 			var attributes = {},
 				_this = this;
 
-			attributes['programs'] = this.collection.map(function(program) {
+			attributes['programs'] = this.collection.models;
+			// attributes['programs'] = this.collection.map(function(program) {
 
-				return {
-					'id_convocatoria': program.get('id_convocatoria'),
-					'codigo_convocatoria': program.get('codigo_convocatoria'),
-					'nombre_convocatoria': program.get('nombre_convocatoria')
-				};
-			});
+			// 	return {
+			// 		'id_convocatoria': program.get('id_convocatoria'),
+			// 		'codigo_convocatoria': program.get('codigo_convocatoria'),
+			// 		'nombre_convocatoria': program.get('nombre_convocatoria'),
+			// 		'nombre_fase': program.get('nombre_fase')
+			// 	};
+			// });
 
 			this.$el.html( this.template(attributes) );
 
@@ -142,6 +146,38 @@ app || (app = {});
 		*/
 		onOpenPreview: function (e) {
 			e.preventDefault();
+
+			var $elProgram = $(e.currentTarget);
+
+			var sendParams = {
+				'codigo_usuario': this.parameters.entityModel ? this.parameters.entityModel.get('codigo_usuario') : 0,
+				'codigo_convocatoria': $elProgram.data('program')
+			};
+
+			this.renderForm(sendParams)
+		},
+
+		/**
+		* render review apply
+		*/
+		renderForm: function (sendParams) {
+
+			this.modelReviewSurvey.idAttribute = 'url_encuesta';
+			this.modelReviewSurvey.set({'url_encuesta': this.model.get('url_encuesta')}, {'silent':true});
+
+			if( this.surveyView instanceof Backbone.View ) {
+				this.surveyView.stopListening();
+				this.surveyView.undelegateEvents();
+			}
+
+			this.surveyView = new app.SurveyView({
+				el: this.$('#content-review-program-project'),
+				model: this.modelReviewSurvey,
+				parameters: {
+					params: sendParams
+				}
+			});
+			this.modelReviewSurvey.fetch({data: sendParams});
 		}
    });
 

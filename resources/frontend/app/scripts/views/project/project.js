@@ -297,7 +297,9 @@ app || (app = {});
 			// Programs
 			this.projectProgramListView = new app.ProjectProgramListView({
 		        collection: this.callList,
-		        parameters: {}
+		        parameters: {
+		        	'entityModel': this.model
+		        }
 			});
 
 			// to check project tabs
