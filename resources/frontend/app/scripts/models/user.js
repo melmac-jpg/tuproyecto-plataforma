@@ -26,6 +26,7 @@ app || (app = {});
             'fecha_nacimiento_usuario': '',
             'codigo_ciudad': 0,
             'codigo_usuario_institucion': 0,
+            'codigo_especialidad': 0,
             'rol_usuario_institucion': '',
             'nombre_ciudad': '',
             'nombre_pais': '',

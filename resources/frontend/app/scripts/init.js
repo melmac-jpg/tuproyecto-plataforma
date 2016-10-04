@@ -385,14 +385,16 @@ var app = app || {};
 					timepicker: true,
 					format: 'Y-m-d H:i',
 					step: 30,
-					mask: '9999-19-39 29:59'
+					mask: '9999-19-39 29:59',
+					scrollInput: false
 				},
 				'.datepk': {
 					lang: 'es',
 					timepicker: false,
 					format: 'Y-m-d',
 					step: 30,
-					mask: '9999-19-39'
+					mask: '9999-19-39',
+					scrollInput: false
 				}
 			}
 
@@ -745,8 +747,8 @@ var app = app || {};
 				'.sticky-side-nav': {
 					wrapperClassName: 'sticky-wrapper-side-nav',
 					responsiveWidth: true,
-					topSpacing: 80,
-					getWidthFrom: $('.wrapper-side-nav')
+					topSpacing: 79,
+					getWidthFrom: $('.content-filters-sidemenu')
 				},
 				'.sticky-side-menu': {
 					wrapperClassName: 'sticky-wrapper-side-menu',
@@ -1129,7 +1131,7 @@ var app = app || {};
 		*/
 		editingForm: function () {
 
-			$(document).on('dblclick', '.editable-item .field-for-edit > p, .editable-item .field-for-edit > .prepared-to-edit', function (event) {
+			$(document).on('dblclick', '.editable-item .field-for-edit > p, .editable-item .field-for-edit .prepared-to-edit', function (event) {
 				event.preventDefault();
 
 				var $fieldEditing = $(event.currentTarget);
@@ -1622,7 +1624,8 @@ var app = app || {};
 			var config = {
 				'.currency-mask-cop': {
 					radixPoint: ".",
-					alias: 'currencySubmit'
+					alias: 'currencySubmit',
+					digits: 0
 				},
 				'.currency-mask-usd': {
 					prefix: "USD ",

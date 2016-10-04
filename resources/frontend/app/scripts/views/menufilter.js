@@ -48,7 +48,9 @@ app || (app = {});
 				section = 'aprende';
 			}else if( /^blog\//.test(this.parameters['section']) ) {
 				section = 'blog';
-			}else{
+			}else if( /^proyecto\/(empresas|proyectos|micontenido)?/.test(this.parameters['section']) ) {
+				section = 'proyecto';
+			}else {
 				section = this.parameters['section'];
 			}
 

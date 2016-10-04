@@ -180,6 +180,7 @@ app || (app = {});
             var data = window.Misc.formToJson( e.target );
 
             data.codigo_evaluacion_emprendimiento = this.model.get('codigo_evaluacion_emprendimiento');
+            data.seg_codigo_usuario = this.model.get('seg_codigo_usuario');
 
             this.evalItemEntrepreneurModel.save( data, {patch: true, wait:true} );
         }

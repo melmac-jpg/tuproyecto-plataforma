@@ -16,7 +16,7 @@ app || (app = {});
 		templateFormEntrepreneurship: _.template( ($('#form-create-entrepreneurship-tpl').html() || '') ),
 		templateFormGroup: _.template( ($('#form-create-group-tpl').html() || '') ),
 		events: {
-			'change .choice-filter-class': 'onChangeClass',
+			'change #codigo_clase_empre_insti': 'onChangeClass',
 			'submit #form-create-entity': 'onStore'
 		},
 
@@ -262,7 +262,7 @@ app || (app = {});
 										  .trigger("chosen:updated");
 								if( $formReset.data('type') == 'program'){
 									// Trigger saved event
-									$formReset.trigger('saved', _this.model);		  
+									$formReset.trigger('saved', _this.model);
 								}else{
 									// Redirect
 									window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_nickname'), tab: 'basico'}) );

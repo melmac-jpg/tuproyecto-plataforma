@@ -6,14 +6,14 @@
 	{{-- panel filters --}}
 	<script type="text/template" id="evaluation-sidemenu-filter-tpl">
 		<div class="wrapper-side-nav radius sticky-side-nav">
-			<a href="#" class="hide-fx-left-btn on">
+			<a href="#" class="toggle-slide-drop on">
 				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
-				<span class="title-side-nav text-sm">Categorías</span>
+				<span class="title-side-nav text-sm">Filtrar el contenido</span>
 			</a>
 			<div class="content-filters-sidemenu scroll-general-v">
 				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}
 					<ul class="side-nav-slide">
-						<li class="divider"></li>
+						{{-- <li class="divider"></li> --}}
 						<li>
 							<select name="" class="" placeholder="Estado">
 								<option value="" selected disabled>estado</option>
@@ -73,7 +73,7 @@
 							<div class="small-12 columns">
 
 								<div id="content-evaluation-projects" class="content-data-list">
-									<ul class="browse-list-evaluation-project small-block-grid-4 browse-list-card">
+									<ul class="browse-list-evaluation-project small-block-grid-2 tablet-block-grid-3 medium-block-grid-3 xxlarge-block-grid-4 browse-list-card">
 										{{-- Render view:evaluation-item-project-tpl --}}
 									</ul>
 								</div>
@@ -226,10 +226,10 @@
 		</td>
 		<td class="">
 			<% if( codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('select')]) {  %>
-				<select name="opcion_<%-codigo_item_evaluacion %>" id="opcion_<%- codigo_item_evaluacion %>" data-placeholder="Selecciona una opcion" placeholder="Selecciona una opcion" required class="choice-select browser-default" >
+				<select name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%- codigo_item_evaluacion %>" data-placeholder="Selecciona una opcion" placeholder="Selecciona una opcion" required class="choice-select browser-default" >
 					<option value=""></option>
 					<% _.each(options, function (option) { %>
-						<option value="<%- option.codigo_opc_eval_pregunta %>" id="opcion_<%- option.codigo_opc_eval_pregunta %>" id="name_<%- option.codigo_opc_eval_pregunta %>" >
+						<option value="<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" >
 							<%- option.nombre_opc_eval_pregunta %>
 						</option>
 					<% }) %>
