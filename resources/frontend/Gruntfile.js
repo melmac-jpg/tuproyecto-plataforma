@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -211,6 +211,8 @@ module.exports = function(grunt) {
 							'./app/scripts/models/discussion.js',
 							'./app/scripts/models/discussionparticipant.js',
 							'./app/scripts/models/projectevaluation.js',
+							'./app/scripts/models/itemevaluation.js',
+							'./app/scripts/models/evaluationitementrepreneur.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',
@@ -272,6 +274,7 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/discussionadvices.js',
 							'./app/scripts/collections/discussionparticipants.js',
 							'./app/scripts/collections/projectevaluations.js',
+							'./app/scripts/collections/itemevaluations.js',
 							'./app/scripts/views/breadcrumb.js',
 							'./app/scripts/views/menufilter.js',
 							'./app/scripts/views/paginator.js',
@@ -536,6 +539,9 @@ module.exports = function(grunt) {
 							'./app/scripts/views/evaluator/evaluationprojectbase.js',
 							'./app/scripts/views/evaluator/evaluationprojectitem.js',
 							'./app/scripts/views/evaluator/evaluationprojectlist.js',
+							'./app/scripts/views/evaluator/evaluationdetail.js',
+							'./app/scripts/views/evaluator/evaluationitemlist.js',
+							'./app/scripts/views/evaluator/evaluationitem.js',
 							'./app/scripts/routers/routes.js',
 							'./app/scripts/init.js',
 							'./app/scripts/animated.js'
