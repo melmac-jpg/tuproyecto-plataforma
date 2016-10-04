@@ -12,5 +12,10 @@ return [
 		'discussions' => 'Preguntas Frecuentes',
 		'step1' => 'Inicio',
 		'step4' => 'Formulario de inscripción'
+	],
+
+	'entities' => [
+		'create' => 'Registro de proyecto',
+		'submit' => 'Registrar'
 	]
 ];
