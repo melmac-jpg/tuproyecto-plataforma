@@ -166,6 +166,11 @@
 			background-color: $color-main-wrap-alt;
 			@include box-shadow(0px 2px 2px $iron);
 		}
+
+		.submenu-tabs-review-program {
+			background-color: $white;
+			padding: rem-calc(0 10);
+		}
 	}
 
 	// containers edit form

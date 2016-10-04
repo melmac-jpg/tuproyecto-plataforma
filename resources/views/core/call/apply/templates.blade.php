@@ -106,8 +106,12 @@
 				<div class="small-12 columns">
 					<div id="terms-content" class="terms-content text-left">
 						<input type="checkbox" name="terminos-convocatoria" id="terminos-convocatoria" value="yes" required class="validate" >
-						<label for="terminos-convocatoria" class="label-terms dark-text" data-error="Debes aceptar los Términos y Condiciones para continuar">
-							Acepto los <a href="" title="Términos" class="sky-blue-text bold-text" data-reveal-id="modal-base-terms-program">Términos y Condiciones</a> de esta convocatoria
+						<label for="terminos-convocatoria" class="label-terms dark-text" data-error="Debes aceptar los términos para continuar">
+							<% if(!_.isUndefined(contenido_aceptacion_terminos) && !_.isNull(contenido_aceptacion_terminos)) { %>
+								<%= contenido_aceptacion_terminos %>
+							<% }else{ %>
+								Acepto los <a href="" title="Términos" class="sky-blue-text bold-text" data-reveal-id="modal-base-terms-program">Términos y Condiciones</a> de esta convocatoria
+							<% } %>
 						</label>
 					</div>
 				</div>

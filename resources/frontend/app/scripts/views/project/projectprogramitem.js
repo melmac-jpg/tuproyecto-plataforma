@@ -57,6 +57,16 @@ app || (app = {});
         },
 
         /**
+		* fire libraries js
+		*/
+        ready: function () {
+        	// reload plugin
+			if( _.has($.fn, 'foundation') ) {
+				$(document).foundation('tab', 'reflow');
+			}
+        },
+
+        /**
 		* on open review program
 		*/
 		onOpenReview: function (e) {
@@ -67,18 +77,25 @@ app || (app = {});
 
 			$(document).foundation('tab', 'toggle_active_tab', $elProgram.parent());
 
-			console.log( $('#project-program-preview-'+ this.model.get('id_convocatoria') +'-tpl').html() );
 			if( $('#project-program-preview-'+ this.model.get('id_convocatoria') +'-tpl').length ) {
 
-				var templateReview = _.template( ($('#project-program-preview-'+ this.model.get('id_convocatoria') +'-tpl').html() || '') );
+				$.get( window.Misc.urlFull( Route.route('encuesta.informe') ), {
+					'codigo_usuario': this.parameters['codigo_usuario'],
+					'codigo_encuesta': this.model.get('codigo_encuesta')
+				}, function(resp) {
 
-				$elToRender.html( templateReview() );
+					var templateReview = _.template( ($('#project-program-preview-'+ this.model.get('id_convocatoria') +'-tpl').html() || '') );
+					$elToRender.html( templateReview(resp) );
+
+				}.bind(this));
+
+
+				this.ready();
 
 			}else {
 				// render program review form
 				this.renderForm()
 			}
-
 		},
 
 		/**

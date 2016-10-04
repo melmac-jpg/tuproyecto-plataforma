@@ -8,7 +8,7 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
 use TuProyecto, Auth, DB, Log, Lang;
-use App\ResultadoEvaluacionEmprendimiento, App\EvaluacionItemEmprendimiento, App\Estado, App\ItemEvaluacionEmprendimiento;
+use App\ResultadoEvaluacionEmprendimiento, App\EvaluacionItemEmprendimiento, App\Estado, App\ItemEvaluacionEmprendimiento, App\AsignacionJurado;
 
 class EvaluacionItemEmprendimientoController extends Controller
 {
@@ -75,6 +75,7 @@ class EvaluacionItemEmprendimientoController extends Controller
 
                     foreach ($items as $item) {
                         if($request->has("codigo_evaluacion_item_$item->codigo_item_evaluacion")) {
+
                             // Evaluation Item Entrepreneurship
                             $evalItemEntrepreneurship = new EvaluacionItemEmprendimiento();
                             $evalItemEntrepreneurship->codigo_resultado_evaluacion = $evalresultentrepreneurship->codigo_resultado_evaluacion;
@@ -84,7 +85,11 @@ class EvaluacionItemEmprendimientoController extends Controller
                             $evalItemEntrepreneurship->save();
                         }
                     }
-                    
+
+                    // Set state evaluation
+                    AsignacionJurado::where('codigo_usuario', '=', Auth::user()->codigo_usuario)->where('seg_codigo_usuario', '=',    $codigo_usuario)->where('codigo_convocatoria', '=', $request->input('codigo_convocatoria') )
+                        ->update(['codigo_estado' => Estado::getState('evaluated')]);
+
                     // Commit Transaction
                     DB::commit();
                     return response()->json(['success' => true]);

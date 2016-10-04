@@ -21,5 +21,8 @@
 	{{-- Templates edit forms --}}
 	@include('core.project.form.templates')
 	@include('public.surveytemplates')
+
+	{{-- Templates review programs --}}
+	@include('core.project.reviewprograms.review-49')
 @stop
 

@@ -174,9 +174,9 @@ Route::group(['prefix' => 'usuario'], function()
 	*/
 	Route::group(['prefix' => 'confirmacion'], function()
 	{
-		Route::get('correo', array('as' => 'usuario.confirmacion', 'uses' => 'UsuarioController@confirmAccount'));
-		Route::post('correo', array('as' => 'usuario.confirmacion.email', 'uses' => 'UsuarioController@sendMailConfirmation'));
-		Route::get('confirmar', array('as' => 'usuario.confirmacion.confirmar', 'uses' => 'RedUsuarioController@confirm'));
+		Route::get('correo', ['as' => 'usuario.confirmacion', 'uses' => 'UsuarioController@confirmAccount']);
+		Route::post('correo', ['as' => 'usuario.confirmacion.email', 'uses' => 'UsuarioController@sendMailConfirmation']);
+		Route::get('confirmar', ['as' => 'usuario.confirmacion.confirmar', 'uses' => 'RedUsuarioController@confirm']);
 	});
 
 	/*
@@ -403,6 +403,7 @@ Route::group(['prefix' => 'encuesta'], function()
 	Route::get('register', ['as' => 'encuesta.register', 'uses' => 'EncuestaController@register']);
 	Route::get('revision/{encuesta}/{usuario}', ['as' => 'encuesta.revision', 'uses' => 'EncuestaController@revision']);
 	Route::get('cancelar/{encuesta}', ['as' => 'encuesta.cancelar', 'uses' => 'EncuestaController@cancelar']);
+	Route::get('informe', ['as' => 'encuesta.informe', 'uses' => 'EncuestaController@informe']);
 });
 Route::resource('encuesta', 'EncuestaController', ['only' => ['index', 'show', 'update']]);
 

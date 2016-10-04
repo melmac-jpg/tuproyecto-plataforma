@@ -181,6 +181,7 @@ app || (app = {});
 
             data.codigo_evaluacion_emprendimiento = this.model.get('codigo_evaluacion_emprendimiento');
             data.seg_codigo_usuario = this.model.get('seg_codigo_usuario');
+            data.codigo_convocatoria = this.model.get('codigo_convocatoria');
 
             this.evalItemEntrepreneurModel.save( data, {patch: true, wait:true} );
         }
