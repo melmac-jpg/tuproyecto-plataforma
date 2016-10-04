@@ -20,5 +20,6 @@
 
 	{{-- Templates edit forms --}}
 	@include('core.project.form.templates')
+	@include('public.surveytemplates')
 @stop
 

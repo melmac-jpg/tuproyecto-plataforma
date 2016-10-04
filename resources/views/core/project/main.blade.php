@@ -626,23 +626,25 @@
 	<script type="text/template" id="project-section-programs-tpl">
 		<div class="row">
 			<div class="tablet-3 columns">
-				<ul class="section table-of-contents no-bullet vertical" data-tab data-tab-init="is_hover:false">
-					<% _.each(programs, function (program) { %>
-						<li class="tab-title"><a href="#content-review-program-project" class="to-open-preview" data-program="<%- program.id_convocatoria %>"><%- program.nombre_convocatoria %>-(<%- program.nombre_fase %>)</a></li>
-					<% }); %>
+				@include('public.noresults', ['message' => 'No tiene convocatorias inscritas para este proyecto'])
+				<ul id="project-program-list" class="section table-of-contents no-bullet vertical" data-tab data-tab-init="is_hover:false">
+					{{-- Render item program --}}
 				</ul>
 			</div>
 			<div class="tablet-9 columns">
 				<div class="tabs-content">
 					<div id="content-review-program-project" class="content">
-						{{-- Render --}}
+						{{-- Render review program --}}
 					</div>
 				</div>
 			</div>
 		</div>
 	</script>
+	<script type="text/template" id="item-program-preview-list-tpl">
+		<a href="#content-review-program-project" class="to-open-review"><%- nombre_convocatoria %>-(<%- nombre_fase %>)</a>
+	</script>
 
-	<script type="text-template" id="project-program-preview-tpl">
+	<script type="text-template" id="project-program-preview-103-tpl">
 		<div class="clearfix">
 			<ul id="project-tabs-filter" class="tabs-sub-nav tabs" data-tab data-tab-init="is_hover:false">
 				<li class="tab-title">
