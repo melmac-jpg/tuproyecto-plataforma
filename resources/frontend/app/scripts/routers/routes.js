@@ -507,8 +507,6 @@ app || (app = {});
 		*/
 		getProjectMain: function (type, queryString) {
 
-			console.log( 'getProjectMain::', type, queryString );
-
 			type || ( type = 'principal' );
 
 			var queries = this.parseQueryString(queryString);
@@ -536,8 +534,6 @@ app || (app = {});
 		* @param String show
 		*/
 		getProject: function (project, tab) {
-
-			console.log( 'getProject:', project, tab );
 
 			tab || (tab = 'basico');
 
