@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use App\Convocatoria;
+use App\Convocatoria, App\Estado;
 
 class RegistroFaseUsuarioController extends Controller
 {
@@ -20,23 +20,44 @@ class RegistroFaseUsuarioController extends Controller
      */
     public function index(Request $request)
     {
-    	// if($request->ajax())
-    	// {
-    		$query = Convocatoria::query();
-    		$programs = $query->get();
+    	if($request->ajax())
+    	{
+    		$programs = [];
+    		if($request->has('codigo_usuario'))
+    		{
+				// Decrypt src-params
+	            list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
+	            if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+	                abort(403);
+	            }
 
-    		$response = [];
+	    		$query = Convocatoria::query();
+		        $query->join('core.fase', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
+				$query->join('core.registro_fase_usuario', function($join) use($codigo_usuario) {
+				    $join->on('fase.codigo_fase', '=', 'registro_fase_usuario.codigo_fase')
+				        ->where('registro_fase_usuario.codigo_usuario', '=', $codigo_usuario)
+				        ->where('registro_fase_usuario.codigo_estado', '=', Estado::getState('active'));
+				});
+		        $query->where('fase.fase_registro', true);
+	    		$programs = $query->get();
+	    	}
+
+	    	$calls = [];
     		foreach ($programs as $program) {
 				$object = new \stdClass();
 				$object->id_convocatoria = $program->codigo_convocatoria;
 				$object->codigo_convocatoria = TuProyecto::encryptSrcParams([$program->codigo_convocatoria]);
+				$object->codigo_fase = TuProyecto::encryptSrcParams([$program->codigo_fase]);
 				$object->nombre_convocatoria = $program->nombre_convocatoria;
+				$object->nombre_fase = $program->nombre_fase;
 
-				$response[] = $object;
+				$calls[] = $object;
 			}
 
+    		$response = new \stdClass();
+			$response->items = $calls;
             return response()->json($response);
-    	// }
+    	}
     	abort(404);
     }
 
