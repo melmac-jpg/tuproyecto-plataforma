@@ -42,7 +42,7 @@ class RegistroFaseUsuarioController extends Controller
 	    		$programs = $query->get();
 	    	}
 
-    		$response = [];
+	    	$calls = [];
     		foreach ($programs as $program) {
 				$object = new \stdClass();
 				$object->id_convocatoria = $program->codigo_convocatoria;
@@ -51,9 +51,11 @@ class RegistroFaseUsuarioController extends Controller
 				$object->nombre_convocatoria = $program->nombre_convocatoria;
 				$object->nombre_fase = $program->nombre_fase;
 
-				$response[] = $object;
+				$calls[] = $object;
 			}
 
+    		$response = new \stdClass();
+			$response->items = $calls;
             return response()->json($response);
     	}
     	abort(404);
