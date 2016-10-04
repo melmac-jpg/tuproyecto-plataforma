@@ -31,7 +31,9 @@ class RegistroFaseUsuarioController extends Controller
 	                abort(403);
 	            }
 
+	            $codigo_usuario = $request->codigo_usuario;
 	    		$query = Convocatoria::query();
+		        $query->join('core.encuesta', 'convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
 		        $query->join('core.fase', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 				$query->join('core.registro_fase_usuario', function($join) use($codigo_usuario) {
 				    $join->on('fase.codigo_fase', '=', 'registro_fase_usuario.codigo_fase')
@@ -50,6 +52,7 @@ class RegistroFaseUsuarioController extends Controller
 				$object->codigo_fase = TuProyecto::encryptSrcParams([$program->codigo_fase]);
 				$object->nombre_convocatoria = $program->nombre_convocatoria;
 				$object->nombre_fase = $program->nombre_fase;
+				$object->url_encuesta = $program->url_encuesta;
 
 				$calls[] = $object;
 			}
