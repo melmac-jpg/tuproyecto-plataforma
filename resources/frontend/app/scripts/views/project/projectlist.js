@@ -95,8 +95,8 @@ app || (app = {});
 					parameters: {
 						'nameForm': '#form-filters-project',
 						'callBackFilter': function (newDataFilter) {
-							app.AppRouter.navigate( Route.route('proyecto.index', newDataFilter), {trigger: true, replace: true} );
-							// _this.trigger('getdata', newDataFilter, true);
+							app.AppRouter.navigate( Route.route('proyecto.index', newDataFilter), {trigger: false, replace: false} );
+							_this.trigger('getdata', newDataFilter, true);
 						},
 						'dataFilter': _.extend({
 
@@ -198,11 +198,15 @@ app || (app = {});
 
 			this.$noResults.css('display', 'none');
 
-			if( Backbone.Collection.prototype.isPrototypeOf(target) ){
+			if( this.collection.state.currentPage === this.collection.state.firstPage ) {
+				window.Misc.setSpinner( this.$wrapperData.parent() );
+				return;
+			}else if( target instanceof Backbone.Collection ){
 				this.$spinnerProduct.appendTo( this.$wrapperData.parent() );
 			}else{
 				this.$spinnerProduct.prependTo( this.$wrapperData.parent() );
 			}
+
 			window.Misc.setSpinner( this.$spinnerProduct );
 		},
 
