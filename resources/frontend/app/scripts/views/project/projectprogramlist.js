@@ -11,7 +11,8 @@ app || (app = {});
 
     app.ProjectProgramListView = Backbone.View.extend({
 
-        el: '#project-program',
+        el: '#project-programs',
+        template: _.template( ($('#project-section-programs-tpl').html() || '') ),
         events: {
             //
         },
@@ -31,18 +32,14 @@ app || (app = {});
 
             //Init Attributes
             this.pageOld = this.collection.state.currentPage;
-            this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
 
             // Events Listeners
-            this.listenTo( this.collection, 'add', this.addOne );
-            this.listenTo( this.collection, 'reset', this.addAll );
+            // this.listenTo( this.collection, 'add', this.addOne );
+            // this.listenTo( this.collection, 'reset', this.addAll );
+            this.listenTo( this.collection, 'reset', this.render);
             this.listenTo( this.collection, 'request', this.loadSpinner);
             this.listenTo( this.collection, 'sync', this.responseServer);
             this.on('getdata', this.getFirstData);
-
-            $( window ).off("scroll");
-            $( window ).on("scroll", this.onLoadMore);
-
         },
 
         /*
@@ -53,9 +50,22 @@ app || (app = {});
             var attributes = {},
                 _this = this;
 
+            attributes['programs'] = this.collection.models.map(function(program) {
+
+            	return {
+            		'id_convocatoria': program.get('id_convocatoria'),
+            		'codigo_convocatoria': program.get('codigo_convocatoria'),
+            		'nombre_convocatoria': program.get('nombre_convocatoria')
+            	};
+            });
+
+           	this.$el.html( this.template(attributes) );
+
             // initialize reference
             this.$postsWrap = this.$('#project-program-list');
             this.$noResults = this.$('.no-results-filter');
+
+            return this;
         },
 
         /**
@@ -106,10 +116,7 @@ app || (app = {});
         */
         loadSpinner: function ( target, xhr, opts ) {
 
-            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
-                this.$spinnerPosts.appendTo( this.$el );
-                window.Misc.setSpinner( this.$spinnerPosts );
-            }
+            window.Misc.setSpinner( this.$el );
         },
 
         /**
@@ -134,34 +141,6 @@ app || (app = {});
             });
 
             window.Misc.removeSpinner({'wrap': this.$postsWrap})
-        },
-
-
-        /**
-        * load more posts
-        */
-        onLoadMore: function (e) {
-
-            e.preventDefault();
-            var _this = this;
-
-            var scrollHeight = $(document).height();
-            var scrollPosition = $(window).height() + $(window).scrollTop();
-
-            if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
-
-                // when scroll to bottom of the page
-                if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
-
-                    this.collection.getNextPage({
-                        data: _.clone(this.parameters.dataFilter),
-                        wait: true,
-                        success: function (collection) {
-                            _this.pageOld = collection.state.currentPage;
-                        }
-                    });
-                }
-            }
         }
    });
 

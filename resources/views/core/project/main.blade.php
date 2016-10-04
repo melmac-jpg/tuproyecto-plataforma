@@ -68,13 +68,13 @@
 								<a href="<%- Route.route('proyecto.index') %>" title="Principal" class="linkto-inst-color">Principal</a>
 							</li>
 							<li class="tab-title <%- type == 'empresas' ? 'active' : '' %>">
-								<a href="<%- Route.route('proyecto.tipo', {'type': 'empresas'}) %>" title="Empresas" class="linkto-inst-color">Empresas</a>
+								<a href="<%- Route.route('proyecto.tipo', {'type': 'empresas'}) %>" title="Empresas">Empresas</a>
 							</li>
 							<li class="tab-title <%- type == 'proyectos' ? 'active' : '' %>">
-								<a href="<%- Route.route('proyecto.tipo', {'type': 'proyectos'}) %>" title="Proyectos" class="linkto-inst-color">Proyectos</a>
+								<a href="<%- Route.route('proyecto.tipo', {'type': 'proyectos'}) %>" title="Proyectos">Proyectos</a>
 							</li>
 							<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
-								<a href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="Mi contenido" class="linkto-inst-color"><i class="mdi mdi-clipboard-text mdi-21 vcenter icon-tab"></i>Mi contenido</a>
+								<a href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="Mi contenido"><i class="mdi mdi-clipboard-text mdi-21 vcenter icon-tab"></i>Mi contenido</a>
 							</li>
 						</ul>
 					</div>
@@ -556,22 +556,7 @@
 
 							{{-- Content project program --}}
 							<div class="content <%- tab=='convocatorias' ? 'active' : '' %>" id="project-programs">
-								<div class="row">
-									<div class="tablet-3 columns">
-										<ul class="section table-of-contents no-bullet vertical" data-tab>
-											<li class="tab-title active"><a href="#introduction">Introduction</a></li>
-											<li class="tab-title"><a href="#structure">Structure</a></li>
-											<li class="tab-title"><a href="#initialization">Intialization</a></li>
-										</ul>
-									</div>
-									<div class="tablet-9 columns">
-										<div class="tabs-content">
-											<div id="content-review-program-project" class="content">
-												{{-- Render --}}
-											</div>
-										</div>
-									</div>
-								</div>
+								{{-- Render programs section --}}
 							</div>
 
 							{{-- Content project discussion --}}
@@ -598,7 +583,7 @@
 								</div>
 							</div>
 
-							{{-- Content project documen --}}
+							{{-- Content project documents --}}
 							<div class="content <%- tab=='documentos' ? 'active' : '' %>" id="project-document">
 								<div class="row">
 									<div class="small-12 columns">
@@ -631,6 +616,26 @@
 							</div>
 
 						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</script>
+
+	{{-- section programs --}}
+	<script type="text/template" id="project-section-programs-tpl">
+		<div class="row">
+			<div class="tablet-3 columns">
+				<ul class="section table-of-contents no-bullet vertical" data-tab>
+					<% _.each(programs, function (program) { %>
+						<li class="tab-title active"><a href="#content-review-program-project" class="active" data-program="<%- program.id_convocatoria %>"><%- program.nombre_convocatoria %></a></li>
+					<% }); %>
+				</ul>
+			</div>
+			<div class="tablet-9 columns">
+				<div class="tabs-content">
+					<div id="content-review-program-project" class="content">
+						{{-- Render --}}
 					</div>
 				</div>
 			</div>
