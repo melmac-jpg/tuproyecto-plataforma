@@ -23,7 +23,7 @@ app || (app = {});
 		templateSummary: _.template( ($('#info-summary-project-tpl').html() || '') ),
 		templateSocials: _.template( ($('#info-socials-project-tpl').html() || '') ),
 		events: {
-			'click .program-shared-list .show-user-likes': 'onShowUserLikes',
+			'click .project-shared-list .show-user-likes': 'onShowUserLikes',
 			'click .get-product-project': 'onGetProduct',
 			'click .get-members-project': 'onGetMembers',
 			'click .get-discussion-project': 'onGetDiscussion',

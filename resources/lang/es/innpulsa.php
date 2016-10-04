@@ -2,7 +2,7 @@
 
 return [
 	'mail.subject' => 'Confirmación Inscripción Reto 1',
-	'mail.body' => 'Hemos registrado la información que ha suministrado, en los próximos días estaremos en contacto con usted.
+	'mail.body' => 'Acabas de completar el formulario de inscripción. Bienvenido a ALDEA, emprendamos juntos una Aventura que nos conecta. En los próximos días nos pondremos en contacto contigo..
 	<br/><br/>
 	Gracias por hacer parte de las empresas que construyen el futuro del país.',
 
