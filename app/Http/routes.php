@@ -121,7 +121,7 @@ Route::group(['middleware' => 'auth'], function()
 		{
 			Route::resource('discusion', 'DiscusionAsesoriaController', ['only' => ['index','store','destroy']]);
 			// Evaluation
-			Route::group(array('prefix' => 'evaluacion'), function()
+			Route::group(['prefix' => 'evaluacion'], function()
 			{
 				Route::resource('mentor', 'EvaluacionAsesoriaController', ['only' => ['index','store']]);
 				Route::get('mentor/create/{user}', ['as' => 'mentoria.preguntas.evaluacion.mentor.create', 'uses' => 'EvaluacionAsesoriaController@create']);
@@ -135,10 +135,10 @@ Route::group(['middleware' => 'auth'], function()
 	/*
 	| Prefix File
 	*/
-	Route::group(array('prefix' => 'file'), function()
+	Route::group(['prefix' => 'file'], function()
 	{
-		Route::post('temp', array('as' => 'file.temp', 'uses' => 'FileController@temp'));
-		Route::post('crop', array('as' => 'file.crop', 'uses' => 'FileController@crop'));
+		Route::post('temp', ['as' => 'file.temp', 'uses' => 'FileController@temp']);
+		Route::post('crop', ['as' => 'file.crop', 'uses' => 'FileController@crop']);
 	});
 
 });
@@ -159,6 +159,7 @@ Route::group(['prefix' => 'usuario'], function()
 	Route::resource('redusuario', 'RedUsuarioController', ['only' => ['index','store', 'show', 'update']]);
 	Route::resource('conceptos', 'ConceptoController', ['only' => ['index']]);
 	Route::resource('discusion', 'DiscusionUsuarioController', ['only' => ['index','store','destroy']]);
+	Route::resource('convocatorias', 'RegistroFaseUsuarioController', ['only' => ['index']]);
 
 	Route::get('auth', ['as' => 'usuario.auth', 'uses' => 'UsuarioController@auth']);
 	Route::get('confirmdeactivation', ['as' => 'usuario.confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
