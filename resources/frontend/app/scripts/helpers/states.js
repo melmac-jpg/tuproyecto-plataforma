@@ -175,6 +175,12 @@
 		    typeItemMentoring: {
 		        'mentor': 1,
 		        'entrepreneurship': 2
+		    },
+
+		    typeItemEvaluation: {
+		        'select': 1,
+		        'boolean': 2,
+		        'stars': 3
 		    }
 		};
 
