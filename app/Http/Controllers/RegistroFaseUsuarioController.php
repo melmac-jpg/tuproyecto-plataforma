@@ -38,6 +38,7 @@ class RegistroFaseUsuarioController extends Controller
 				        ->where('registro_fase_usuario.codigo_usuario', '=', $codigo_usuario)
 				        ->where('registro_fase_usuario.codigo_estado', '=', Estado::getState('active'));
 				});
+		        $query->where('fase.fase_registro', true);
 	    		$programs = $query->get();
 	    	}
 
