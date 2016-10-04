@@ -120,6 +120,7 @@ class Convocatoria extends Model {
 		$object->descripcion_convocatoria = $call->descripcion_convocatoria;
 		$object->politicas_convocatoria = $call->politicas_convocatoria;
 		$object->terminos_convocatoria = $call->terminos_convocatoria;
+		$object->contenido_aceptacion_terminos = $call->contenido_aceptacion_terminos;
 		$object->codigo_orientacion_convocatoria = $call->codigo_orientacion_convocatoria;
 		$object->codigo_estado = $call->codigo_estado;
 		$object->url_convocatoria = $call->url_convocatoria;

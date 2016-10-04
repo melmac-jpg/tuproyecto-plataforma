@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use Auth, Cache, DB, Log, Lang, URL;
 
-use TuProyecto, Custom\Terpel;
+use TuProyecto, Custom\Terpel, Custom\Innpulsa;
 
 use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario, App\Adjunto, App\TipoAdjunto, App\AdjuntoRespuestaEncuesta, App\Convocatoria, App\Fase, App\RegistroFaseUsuario, App\OpcionPreguntaEncuesta;
 
@@ -500,5 +500,43 @@ class EncuestaController extends Controller
 		UsuarioEncuesta::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_encuesta', $survey->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
 
 		return redirect()->route('muro.index');
+	}
+
+	/**
+	 * Display the report from survey.
+	 *
+	 * @return \Illuminate\Http\Response
+	 */
+	public function informe(Request $request)
+	{
+		if($request->ajax())
+    	{
+			if($request->has('codigo_usuario') && $request->has('codigo_encuesta'))
+    		{
+				// Decrypt src-params
+	            list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
+	            if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+	                abort(403);
+	            }
+
+	            // Decrypt src-params
+	            list($codigo_encuesta) = TuProyecto::decryptSrcParams($request->codigo_encuesta);
+	            if(!$codigo_encuesta || !is_numeric($codigo_encuesta)) {
+	                abort(403);
+	            }
+
+	            // Get data
+        		$response = new \stdClass();
+        		$response->answers = RespuestaEncuesta::getUserResponseSurvey($codigo_usuario, $codigo_encuesta);
+				switch ($codigo_encuesta) {
+					case Innpulsa::$challenge:
+						$response->report = Innpulsa::aldeaReport($response->answers);
+					break;
+				}
+
+            	return response()->json($response);
+    		}
+    	}
+    	abort(404);
 	}
 }

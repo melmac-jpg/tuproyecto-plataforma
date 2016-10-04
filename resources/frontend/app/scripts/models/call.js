@@ -27,6 +27,7 @@ app || (app = {});
             'url_externa_convocatoria': '',
             'terminos_convocatoria' : '',
             'politicas_convocatoria' : '',
+            'contenido_aceptacion_terminos' : '',
             'codigo_orientacion_convocatoria': 0,
             'fecha_cierre_registro': '',
             'fecha_cierre_convocatoria': '',
