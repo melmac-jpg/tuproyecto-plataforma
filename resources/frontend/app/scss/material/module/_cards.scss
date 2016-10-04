@@ -27,5 +27,21 @@
 
 	.card-action {
 		@include side-radius(bottom);
+
+		.icon-circle-active {
+			@include icon-circle(
+				$font-size: rem-calc(24),
+				$padding: rem-calc(2),
+				$color: $gray-base,
+				$bgcolor: transparent,
+				$colors-custom: false,
+				$sizes-custom: true,
+				$has-transition: true
+			);
+
+			&:hover {
+				background-color: $smoke;
+			}
+		}
 	}
 }

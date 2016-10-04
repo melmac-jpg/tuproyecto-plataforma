@@ -306,7 +306,7 @@
 					<div class="tablet-6 columns">
 						<div class="card card-project-detail-info <%- owner ? 'editable' : '' %>">
 							<div class="card-content project-info-detail">
-								<ul class="no-bullet">
+								<ul class="project-list-info">
 									<li>
 										<h6 class="dark-text bold-header">Descripción breve</h6>
 										<div id="project-summary-container" class="editable-item">
@@ -321,34 +321,41 @@
 									</li>
 									<li>
 										<h6 class="dark-text bold-header">Creador</h6>
-										<!-- <div id="participant-discussion" class="content-data-list">
-											<ul id="participants-discussion-wrap" class="small-block-grid-1 browse-list-users">
-												<div class="item-wrap-list radius">
-													<ul class="inline-list-grid align-center">
-														<li class="has-image">
-															<a href="<%= window.Misc.urlFull( 'url_profile' ) %>" class="item-thumb" title="<%- 'nombre_usuario' %>">
-																<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname('nickname_usuario') %>" class="rounded-img size50">
-															</a>
-														</li>
-														<li>
-															<ul class="no-bullet">
-																<li>
-																	<h6 class="carduser-namename-user bold-header gray-dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( 'url_profile' ) %>" title="<%- 'nombre_usuario' %>" class="is-hovered"><%- nombre_usuario %></a></h6>
-																</li>
-																<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-																	<li><span class="light-text text-sm linear-span"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
-																<% } %>
-															</ul>
-														</li>
-														<li>
-															<ul id="buttons-connect-friendship" class="stages-friendship-user right">
-																{{-- Render buttoms follows --}}
-															</ul>
-														</li>
-													</ul>
-												</div>
+										<div class="content-creator-info content-data-list">
+											<ul class="project-creator-list small-block-grid-1 browse-list-users">
+												<li>
+													<div class="item-wrap-list radius">
+														<ul class="inline-list-grid align-center">
+															<li class="has-image">
+																<a href="<%= window.Misc.urlFull( 'url_profile' ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_founder) %>">
+																	<img src="<%- imagen_founder ? imagen_founder : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_founder) %>" class="rounded-img size45">
+																</a>
+															</li>
+															<li>
+																<ul class="no-bullet">
+																	<li>
+																		<h6 class="carduser-namename-user bold-header dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( 'url_profile' ) %>" title="<%- 'nombre_founder' %>" class="is-hovered"><%- nombre_founder %></a></h6>
+																	</li>
+																	<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+																		<li><span class="gray-dark-text text-sm linear-span"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
+																	<% } %>
+																</ul>
+															</li>
+															<li>
+																<ul id="buttons-connect-friendship" class="stages-friendship-user right">
+																	{{-- Render buttoms follows --}}
+																</ul>
+															</li>
+														</ul>
+													</div>
+												</li>
 											</ul>
-										</div> -->
+										</div>
+									</li>
+									<li>
+										<div id="project-tag-container" class="editable-item">
+											{{-- Render info tags --}}
+										</div>
 									</li>
 								</ul>
 							</div>
@@ -356,8 +363,8 @@
 							<div class="card-action project-action-detail">
 								<ul class="inline-list-grid">
 									<li>
-										<span class="icon-circle xtiny gray-lighter icon-24 card-title activator">
-											<i class="mdi mdi-dots-vertical gray-base-text"></i>
+										<span class="icon-circle-active card-title activator">
+											<i class="mdi mdi-dots-vertical"></i>
 										</span>
 									</li>
 									<li>
@@ -386,6 +393,9 @@
 								<li class="tab-title <%- tab=='basico' ? 'active' : '' %>">
 									<a href="#project-basic" title="Información general" class="get-basic-project" aria-controls="project-basic">Información general</a>
 								</li>
+								<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
+									<a href="#project-programs" title="Convocatorias" class="get-programs-project" aria-controls="project-programs">Convocatorias</a>
+								</li>
 								<li class="tab-title <%- tab=='integrantes' ? 'active' : '' %>">
 									<a href="#project-members" title="Integrantes" class="get-members-project" aria-controls="project-members">Integrantes</a>
 								</li>
@@ -395,9 +405,6 @@
 								<li class="tab-title <%- tab=='discusiones' ? 'active' : '' %> ">
 									<a href="#project-discussion" title="Conversaciones" class="get-discussion-project">Conversaciones</a>
 								</li>
-								<!--<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
-									<a href="#project-program" title="Convocatorias" class="get-program-project" aria-controls="project-program">Convocatorias</a>
-								</li>-->
 								<li class="tab-title <%- tab=='documentos' ? 'active' : '' %>">
 									<a href="#project-document" title="Documentos" class="get-documents-project">Documentos</a>
 								</li>
@@ -413,9 +420,9 @@
 			{{-- content project detail --}}
 			<div id="project-detail-content">
 				<div class="row">
-					<div class="small-3 columns">
+					<div class="tablet-3 columns">
 						<aside class="data-aside-left">
-							<div class="sticky-aside-left">
+							<div class="">
 								<div class="<%- owner ? 'editable' : '' %>">
 									<div id="project-video-container" class="editable-item clearfix ">
 										{{-- Render info video --}}
@@ -444,7 +451,7 @@
 							</div>
 						</aside>
 					</div>
-					<div class="small-9 columns">
+					<div class="tablet-9 columns">
 						<div class="tabs-content">
 							{{-- Content project basic --}}
 							<div class="content <%- tab=='basico' ? 'active' : '' %>" id="project-basic">
@@ -517,7 +524,7 @@
 												<h5 class="title-panel text-left">
 													<span class="field-text">
 														<span class="icon-circle xsmall secondary icon-16 icon-title"><i class="mdi mdi-lightbulb"></i></span>
-														Miembros
+														Participantes
 													</span>
 													<button class="edit-field-button right edit-field" data-edit-template="members"><i class="mdi mdi-pencil"></i></button>
 												</h5>
@@ -548,14 +555,20 @@
 							</div>
 
 							{{-- Content project program --}}
-							<div class="content <%- tab=='convocatorias' ? 'active' : '' %>" id="project-program">
+							<div class="content <%- tab=='convocatorias' ? 'active' : '' %>" id="project-programs">
 								<div class="row">
-									<div class="small-12 columns">
-										<div id="content-program-list" class="content-browse-list content-data-list h-hollow-top">
-											@include('public.noresults')
-											<ul id='project-program-list' class="tablet-block-grid-1 medium-block-grid-1 browse-list-mask">
-												<!-- Render programs list -->
-											</ul>
+									<div class="tablet-3 columns">
+										<ul class="section table-of-contents no-bullet vertical" data-tab>
+											<li class="tab-title active"><a href="#introduction">Introduction</a></li>
+											<li class="tab-title"><a href="#structure">Structure</a></li>
+											<li class="tab-title"><a href="#initialization">Intialization</a></li>
+										</ul>
+									</div>
+									<div class="tablet-9 columns">
+										<div class="tabs-content">
+											<div id="content-review-program-project" class="content">
+												{{-- Render --}}
+											</div>
 										</div>
 									</div>
 								</div>

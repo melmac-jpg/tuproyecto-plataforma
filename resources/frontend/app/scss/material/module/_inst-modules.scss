@@ -684,3 +684,19 @@ div.tagsinput {
     box-shadow: 0 1px 0 0 #{$secondary-color};
 	}
 }
+
+// tags list styles
+// ----------------
+ul.tags-icon-list {
+	&:not(.without-make) {
+
+		.tag-item {
+
+			&:hover, &.active {
+				// background-color: $sky-blue;
+				// color: $white;
+				color: #{$secondary-color};
+			}
+		}
+	}
+}

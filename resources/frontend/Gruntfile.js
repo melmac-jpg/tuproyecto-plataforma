@@ -94,6 +94,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/Materialize/js/velocity.min.js',
 						 	'./app/libs/Materialize/js/forms.js',
 						 	'./app/libs/Materialize/js/cards.js',
+						 	'./app/libs/Materialize/js/scrollspy.js',
 						 	'./app/libs/foundation/js/foundation.js',
 						 	'./app/libs/underscore/underscore.js',
 						 	'./app/libs/backbone/backbone.js',
