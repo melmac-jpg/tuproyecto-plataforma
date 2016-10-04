@@ -207,13 +207,7 @@
 	<script type="text/template" id="project-detail-tpl">
 		<% if(owner){ %>
 			{{-- dropdown edit form --}}
-			<div id="drop-edit-form" data-dropdown-content class="md-dropdown drop-editing radius content medium" aria-hidden="true">
-				{{-- Render profile edit form --}}
-			</div>
-			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown radius content medium" aria-hidden="true">
-				{{-- Render profile edit form --}}
-			</div>
-			<div id="drop-edit-form-lg" data-dropdown-content class="md-dropdown radius content large" aria-hidden="true">
+			<div id="drop-edit-form-lg" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
 				{{-- Render profile edit form --}}
 			</div>
 		<% } %>
@@ -237,13 +231,13 @@
 			<div id="project-header-content">
 				<div class="row col-equal-height">
 					<div class="tablet-6 columns">
-						<div class="card card-project-detail <%- owner ? 'editable' : '' %>">
-							<div id="project-main-image" class="card-image wrapper-image-edit image-area-drop">
-								{{-- Render image template--}}
+						<div class="card card-project-detail <%- owner ? '' : '' %>">
+							<div id="project-main" class="card-image wrapper-image-edit image-area-drop">
+								<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 							</div>
 
 							<div class="card-content project-info-detail">
-								<div id="project-name-container" class="editable-item">
+								<div id="project-name-container" class="">
 									{{-- Render info basic --}}
 								</div>
 							</div>
@@ -251,7 +245,7 @@
 							<div class="card-action project-action-detail">
 								<ul class="inline-list-grid align-center">
 									<li>
-										<div id="project-location-container" class="editable-item">
+										<div id="project-location-container" class="">
 											{{-- Render info location --}}
 										</div>
 									</li>
@@ -306,7 +300,7 @@
 					</div>
 
 					<div class="tablet-6 columns">
-						<div class="card card-project-detail-info <%- owner ? 'editable' : '' %>">
+						<div class="card card-project-detail-info <%- owner ? '' : '' %>">
 							<div class="card-content project-info-detail">
 								<ul class="project-list-info">
 									<li>
@@ -355,7 +349,7 @@
 										</div>
 									</li>
 									<li>
-										<div id="project-tag-container" class="editable-item">
+										<div id="project-tag-container" class="">
 											{{-- Render info tags --}}
 										</div>
 									</li>
@@ -369,11 +363,21 @@
 											<i class="mdi mdi-dots-vertical"></i>
 										</span>
 									</li>
-									<li>
+									<!--<li>
 										<div id="project-socials-container" class="text-right" >
 											{{-- Render Socials Group --}}
 										</div>
-									</li>
+									</li>-->
+									<% if(owner){ %>
+									<div class="text-right" >	
+										<li>
+											<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': 'disena-el-cambio-proyecto'})) %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
+											   <i class="mdi mdi-pencil"></i>
+												Editar
+											</a>
+										</li>
+									</div>	
+								<% } %>
 								</ul>
 							</div>
 
