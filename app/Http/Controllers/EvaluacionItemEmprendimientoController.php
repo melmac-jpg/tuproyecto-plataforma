@@ -47,6 +47,7 @@ class EvaluacionItemEmprendimientoController extends Controller
      */
     public function store(Request $request)
     {
+        dd($request->all());
         if ($request->ajax()) {
             $data = $request->all();
             $evalresultentrepreneurship = new ResultadoEvaluacionEmprendimiento;
@@ -75,6 +76,7 @@ class EvaluacionItemEmprendimientoController extends Controller
 
                     foreach ($items as $item) {
                         if($request->has("codigo_evaluacion_item_$item->codigo_item_evaluacion")) {
+                            
                             // Evaluation Item Entrepreneurship
                             $evalItemEntrepreneurship = new EvaluacionItemEmprendimiento();
                             $evalItemEntrepreneurship->codigo_resultado_evaluacion = $evalresultentrepreneurship->codigo_resultado_evaluacion;
@@ -84,7 +86,7 @@ class EvaluacionItemEmprendimientoController extends Controller
                             $evalItemEntrepreneurship->save();
                         }
                     }
-                    
+
                     // Commit Transaction
                     DB::commit();
                     return response()->json(['success' => true]);
