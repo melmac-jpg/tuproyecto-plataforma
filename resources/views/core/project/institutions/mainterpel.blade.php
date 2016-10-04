@@ -2,89 +2,161 @@
 
 @section('project.content')
 	{{-- ------------------ Project Templates JS -------------------- --}}
-	{{-- projects filter menu  --}}
+	{{-- projects filterS menu  --}}
 	<script type="text/template" id="project-sidemenu-filter-tpl">
-		<a href="#" class="hide-fx-left-btn on">
-			<span class="title-side-nav text-sm">Filtrar Por...</span>
-			<i class="side-nav-arrow"></i>
-		</a>
-		<div class="content-filters-sidemenu scroll-general-v">
-			{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-project'))  !!}
-				<ul class="side-nav-slide">
-					<li class="divider"></li>
-					@if(Auth::check())
-						<li>
-							<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filled-in" <%- type == 'owner' ? 'checked' : '' %> >
-							<label for="type-owner">
-								{{ transtp('myprojects') }}
-								<i class="right mdi mdi-clipboard-text mdi-18"></i>
+		<div class="wrapper-side-nav radius">
+
+			<a href="#" class="toggle-slide-drop on">
+				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
+				<span class="title-side-nav text-sm">Filtrar el contenido</span>
+			</a>
+
+			<div class="content-filters-sidemenu scroll-general-v">
+				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-project'))  !!}
+					<ul class="side-nav-slide">
+						{{-- <li class="divider"></li> --}}
+						{{-- <li>
+							<input type="checkbox" name="type" id="type-trending" value="trending" class="check-filter filled-in" <%- type == 'trending' ? 'checked' : '' %> >
+							<label for="type-trending">
+								Destacados
+								<i class="right mdi mdi-star mdi-18"></i>
 							</label>
+						</li> --}}
+
+						<li><span class="title-side-nav text-sm">Filtrar por Categoria</span></li>
+						<li>
+							<input type="radio" name="category" id="category-all" value="" class="check-filter with-gap" <%- category == '' ? 'checked' : '' %> >
+							<label for="category-all">Todos</label>
 						</li>
-					@endif
-				</ul>
-			{!! Form::close() !!}
+						@foreach( App\CategoriaProyecto::getCategories() as $key => $value)
+							<li>
+								<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter with-gap" <%- category == '{{ $key }}' ? 'checked' : '' %> >
+								<label for="category-{{ $key }}">{{ $value }}</label>
+							</li>
+						@endforeach
+					</ul>
+				{!! Form::close() !!}
+			</div>
 		</div>
 	</script>
 
 	{{-- Section Projects --}}
-	<script type=" /template" id="project-list-tpl">
-		<div class="row">
-			<div class="small-12 columns">
-				<div id="project-content-main" class="h-hollow-top">
-					<ul class="views-sub-nav">
-						<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
-							<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'list'}) ) %>" title="Ver en lista" class="button xtiny radius btn-bold">
-								<i class="mdi mdi-view-list"></i>
-								Lista
-							</a>
-						</li>
-						<li class="<%- dataFilter.v == 'grid' ? 'active' : '' %>">
-							<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'grid'}) ) %>" title="Ver en grilla" class="button xtiny radius btn-bold">
-								<i class="mdi mdi-view-grid"></i>
-								Grilla
-							</a>
-						</li>
-					</ul>
-					<% if(dataFilter.v !== undefined) { %>
-						<div id="content-project-list" class="content-browse-projects content-data-list">
-							@include('public.noresults')
-							<ul class="tablet-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-projects">
-								<!-- Render programs list -->
-							</ul>
-						</div>
-					<% } %>
+	<script type="text/template" id="project-list-tpl">
+		<div id="project-content-main">
+
+			{{-- section header --}}
+			<div class="content-header-panel no-shadow with-gradient header-section">
+				<div class="row">
+					<div class="small-12 columns">
+						<h2 class="clean-header thin-header hpanel-title white-text">
+							Proyectos
+							<span class="icon-circle small sky-blue icon-30 vcenter icon-hpanel">
+								<i class="mdi mdi-clipboard-text"></i>
+							</span>
+						</h2>
+					</div>
 				</div>
 			</div>
+
+			{{-- submenu navigation project --}}
+			<div id="project-submenu-nav" class="wrapper-submenu-section inst-dgradient-secondary">
+				<div class="row">
+					<div class="small-12 columns">
+						<ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs-route inline-list-items text-left" data-tab data-tab-init="is_hover:false">
+							<li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
+								<a href="<%- Route.route('proyecto.index') %>" title="Principal" class="linkto-inst-color">Principal</a>
+							</li>
+							<li class="tab-title <%- type == 'empresas' ? 'active' : '' %>">
+								<a href="<%- Route.route('proyecto.tipo', {'type': 'empresas'}) %>" title="Empresas" class="linkto-inst-color">Empresas</a>
+							</li>
+							<li class="tab-title <%- type == 'proyectos' ? 'active' : '' %>">
+								<a href="<%- Route.route('proyecto.tipo', {'type': 'proyectos'}) %>" title="Proyectos" class="linkto-inst-color">Proyectos</a>
+							</li>
+							<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
+								<a href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="Mi contenido" class="linkto-inst-color"><i class="mdi mdi-clipboard-text mdi-21 vcenter icon-tab"></i>Mi contenido</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<div id="project-inner-content" class="section-inner-content">
+				<div class="row">
+					<div class="small-12 columns">
+
+						<div class="fx-main-content">
+							<div class="fx-col-left">
+								<div id="side-menu-filter" class="filter-side-nav-left">
+									{{-- Render side menu filter --}}
+								</div>
+							</div>
+
+							<div class="fx-col-content">
+								<ul class="settings-section-browse inline-list-grid">
+									<li>
+										<ul class="views-filter-nav">
+											<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
+												<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'list'}) ) %>" title="Ver en lista" class="">
+													<i class="mdi mdi-format-list-bulleted"></i>
+												</a>
+											</li>
+											<li class="<%- dataFilter.v == 'grid' ? 'active' : '' %>">
+												<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'grid'}) ) %>" title="Ver en grilla" class="">
+													<i class="mdi mdi-view-grid"></i>
+												</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+								<hr>
+								<% if(dataFilter.v !== undefined) { %>
+									<div id="content-project-list" class="content-browse-projects content-data-list">
+										@include('public.noresults')
+										<ul class="small-block-grid-<%- dataFilter.v =='grid' ? '2' : 1 %> tablet-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> xxlarge-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-projects">
+											<!-- Render programs list -->
+										</ul>
+									</div>
+								<% } %>
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+
 		</div>
 	</script>
 
 	{{-- item Project list --}}
 	<script type="text/template" id="project-item-list-tpl">
-		<div class="item-mask-list">
-			<div class="top-item-mask no-border">
+		<div class="item-wrap-list radius">
+			<div class="top-item-list no-border">
 				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb">
 					<img src="<%= imagen_usuario %>" alt="<%= nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')">
 				</a>
 			</div>
-			<div class="content-item-mask text-left">
-				<h5 class="title-item-list is-hovered">
+
+			<div class="content-item-list text-left">
+				<h5 class="title-item-list is-hovered ellipsis">
 					<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>">
 						<%- nombre_usuario %>
 					</a>
 				</h5>
+				<p class="description-project-item text-md gray-dark-text clean-bottom ellipsis"><%- biografia_usuario %></p>
 			</div>
-			<div class="bottom-item-mask">
-				<ul class="inline-list-grid align-center">
-					<li>
-						<ul class="social-box-icons">
-							<li>
-								<a href="#" class="data-post-share TPlikelink no-text-like vote-system" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
-									<i class="mdi mdi-thumb-up-outline sky-blue mdi-16 icon-btn"></i>
-								</a>
-								<span class="text-xmd light-text">A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-							</li>
 
+			<div class="bottom-item-list">
+				<ul class="medium-text-right program-icons-shared social-box-icons">
+					<li>
+						<ul id="drop-liked-project-<%- codigo_entidad %>" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+							<li>
+								<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+							</li>
 						</ul>
+						<a class="data-post-share TPlikelink no-text-like vote-system" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
+							<i class="mdi mdi-thumb-up-outline mdi-21"></i>
+							<span class="data-count-likes text-xmd"><%- contador_like %></span>
+						</a>
 					</li>
 				</ul>
 			</div>
@@ -93,7 +165,7 @@
 
 	{{-- view project roster on list --}}
 	<script type="text/template" id="project-roster-list-tpl">
-		<div class="item-wrap-list">
+		<div class="item-wrap-list radius">
 			<div class="row collapse col-equal-height">
 				<div class="tablet-3 columns">
 					<div class="top-item-list no-border">
@@ -103,12 +175,12 @@
 					</div>
 				</div>
 				<div class="tablet-9 columns">
-					<div class="content-item-list">
-						<h5 class="dark-text bold-header is-hovered">
+					<div class="content-item-list content-item-piece">
+						<h6 class="clean-top dark-text bold-header is-hovered">
 							<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" class="dark-text is-hovered"><%- nombre_usuario %></a>
-						</h5>
-						<p class="description-project-item text-md gray-base-text ellipsis"><%- window.Misc.maxLen(biografia_usuario, 450) %></p>
-						<div class="bottom-item-list">
+						</h6>
+						<p class="description-project-piece text-md gray-dark-text ellipsis"><%- window.Misc.maxLen(biografia_usuario, 450) %></p>
+						<div class="bottom-item-list bottom-item-piece">
 							<ul class="inline-list-grid align-center">
 								<li>
 									<ul class="social-box-icons">
@@ -135,76 +207,179 @@
 	<script type="text/template" id="project-detail-tpl">
 		<% if(owner){ %>
 			{{-- dropdown edit form --}}
-			<div id="drop-edit-form-lg" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
+			<div id="drop-edit-form" data-dropdown-content class="md-dropdown drop-editing radius content medium" aria-hidden="true">
+				{{-- Render profile edit form --}}
+			</div>
+			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown radius content medium" aria-hidden="true">
+				{{-- Render profile edit form --}}
+			</div>
+			<div id="drop-edit-form-lg" data-dropdown-content class="md-dropdown radius content large" aria-hidden="true">
 				{{-- Render profile edit form --}}
 			</div>
 		<% } %>
 
 		<div id="wrapper-detail-project">
-			{{-- header project --}}
-			<div id="project-header-content" class="<%- owner ? '' : '' %>">
+			{{-- section header --}}
+			<div class="content-header-panel no-shadow with-gradient header-section">
 				<div class="row">
 					<div class="small-12 columns">
-						<div class="project-basic-info">
-							<div class="row col-equal-height">
-								<div class="tablet-4 columns">
-									<div id="project-main" class="wrapper-image-edit image-area-drop">
-										<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
-									</div>
+						<h2 class="clean-header thin-header hpanel-title white-text">
+							Proyectos
+							<span class="icon-circle small sky-blue icon-30 vcenter icon-hpanel">
+								<i class="mdi mdi-clipboard-text"></i>
+							</span>
+						</h2>
+					</div>
+				</div>
+			</div>
+
+			{{-- header project --}}
+			<div id="project-header-content">
+				<div class="row col-equal-height">
+					<div class="tablet-6 columns">
+						<div class="card card-project-detail <%- owner ? 'editable' : '' %>">
+							<div id="project-main-image" class="card-image wrapper-image-edit image-area-drop">
+								{{-- Render image template--}}
+							</div>
+
+							<div class="card-content project-info-detail">
+								<div id="project-name-container" class="editable-item">
+									{{-- Render info basic --}}
 								</div>
-								<div class="tablet-8 columns">
-									<div class="project-info-detail">
+							</div>
 
-										<div class="row">
-											<div class="mobile-12 columns">
-												<div id="project-name-container" class="editable-item">
-													{{-- Render info basic --}}
-												</div>
-
-												<div id="project-summary-container" class="editable-item">
-													{{-- Render info summary--}}
-												</div>
-
-												<div id="project-location-container" class="editable-item">
-													{{-- Render info location --}}
-												</div>
-
-												<div id="project-tag-container" class="editable-item">
-													{{-- Render info tags --}}
-												</div>
-
-												<div id="project-like-container clearfix">
-													<ul class="left social-box-icons project-top-info-item">
-														<li>
-															<ul id="drop-liked-program" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
-																<li>
-																	<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
-																</li>
-															</ul>
-															<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like vote-system" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-program" aria-controls="drop-liked-program" data-options="align:top;is_hover:true;hover_timeout:500" >
-																<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
-																<span class="data-count-likes text-md"><%- contador_like %></span>
-															</a>
-														</li>
-														<li>
-															<em class="text-md light-text">Vota por tu proyecto favorito.</em>
-														</li>
-													</ul>
-													<% if(owner){ %>
-														<ul class="no-bullet right">
-															<li>
-																<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': 'disena-el-cambio-proyecto'})) %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
-																   <i class="mdi mdi-pencil"></i>
-																	Editar
+							<div class="card-action project-action-detail">
+								<ul class="inline-list-grid align-center">
+									<li>
+										<div id="project-location-container" class="editable-item">
+											{{-- Render info location --}}
+										</div>
+									</li>
+									<li>
+										<ul class="text-right project-icons-shared social-box-icons">
+											<li>
+												<ul id="drop-shared-social-project" class="drop-shared-social-project opts-action-dropdown drop-shared-social no-arrow items-wrap radius" data-dropdown-content aria-hidden="true">
+													<li class="text-center">
+														<label class="label single gray-base-text">Compartir en redes:</label>
+														<ul class="inline-list-grid align-top">
+															<li class="text-center">
+																<a href="http://www.facebook.com/share.php?u=<%- window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: url_nickname}) ) %>&title=<%- nombre_usuario %>" title="Compartir en facebook" class="tp_facebook_share">
+																	<i class="mdi mdi-facebook mdi-21 facebook"></i>
+																</a>
+															</li>
+															<li class="text-center">
+																<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: url_nickname}) ) %>&title=<%- nombre_usuario %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
+																	<i class="mdi mdi-linkedin mdi-21 linkedin"></i>
+																</a>
+															</li>
+															<li class="text-center">
+																<a href="http://twitter.com/intent/tweet?status=<%- nombre_usuario %>+<%- window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: url_nickname}) ) %>" title="Compartir en twitter" class="">
+																	<i class="mdi mdi-twitter mdi-21 twitter"></i>
 																</a>
 															</li>
 														</ul>
-													<% } %>
-												</div>
-											</div>
+													</li>
+												</ul>
+												<a title="Compartir" data-dropdown="drop-shared-social-project" aria-controls="drop-shared-social-project" data-options="align:bottom;is_hover:false;hover_timeout:500">
+													<i class="mdi mdi-share-variant mdi-21"></i>
+												</a>
+											</li>
+											<li>
+												<em class="text-md light-text">Vota por tu proyecto favorito.</em>
+											</li>
+											<li>
+												<ul id="drop-liked-project" class="post-social-shared project-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+													<li>
+														<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+													</li>
+												</ul>
+												<a class="data-post-share TPlikelink no-text-like vote-system" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project" aria-controls="drop-liked-project" data-options="align:top;is_hover:true;hover_timeout:500">
+													<i class="mdi mdi-thumb-up-outline mdi-21"></i>
+													<span class="data-count-likes text-xmd"><%- contador_like %></span>
+												</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+					<div class="tablet-6 columns">
+						<div class="card card-project-detail-info <%- owner ? 'editable' : '' %>">
+							<div class="card-content project-info-detail">
+								<ul class="project-list-info">
+									<li>
+										<h6 class="dark-text bold-header">Descripción breve</h6>
+										<div id="project-summary-container" class="editable-item">
+											{{-- Render info summary --}}
 										</div>
-									</div>
-								</div>
+									</li>
+									<li>
+										<h6 class="dark-text bold-header">Industria</h6>
+										<div id="project-industry-container" class="editable-item">
+											{{-- Render info summary --}}
+										</div>
+									</li>
+									<li>
+										<h6 class="dark-text bold-header">Creador</h6>
+										<div class="content-creator-info content-data-list">
+											<ul class="project-creator-list small-block-grid-1 browse-list-users">
+												<li>
+													<div class="item-wrap-list radius">
+														<ul class="inline-list-grid align-center">
+															<li class="has-image">
+																<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_founder }) ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_founder) %>">
+																	<img src="<%- imagen_founder ? imagen_founder : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_founder) %>" class="rounded-img size45">
+																</a>
+															</li>
+															<li>
+																<ul class="no-bullet">
+																	<li>
+																		<h6 class="carduser-namename-user bold-header dark-text clean-header is-hovered"><a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_founder }) ) %>" title="<%- nombre_founder %>" class="is-hovered"><%- nombre_founder %></a></h6>
+																	</li>
+																	<% if( !_.isUndefined(ciudad_founder) &&  !_.isNull(ciudad_founder)) { %>
+																		<li><span class="gray-dark-text text-sm linear-span"><%- ciudad_founder %>, <%- pais_founder %></span></li>
+																	<% } %>
+																</ul>
+															</li>
+															<li>
+																<ul id="buttons-connect-friendship" class="stages-friendship-user right">
+																	{{-- Render buttoms follows --}}
+																</ul>
+															</li>
+														</ul>
+													</div>
+												</li>
+											</ul>
+										</div>
+									</li>
+									<li>
+										<div id="project-tag-container" class="editable-item">
+											{{-- Render info tags --}}
+										</div>
+									</li>
+								</ul>
+							</div>
+
+							<div class="card-action project-action-detail">
+								<ul class="inline-list-grid">
+									<li>
+										<span class="icon-circle-active card-title activator">
+											<i class="mdi mdi-dots-vertical"></i>
+										</span>
+									</li>
+									<li>
+										<div id="project-socials-container" class="text-right" >
+											{{-- Render Socials Group --}}
+										</div>
+									</li>
+								</ul>
+							</div>
+
+							<div class="card-reveal">
+								<span class="card-title grey-text text-darken-4"><%- nombre_usuario %><i class="mdi mdi-window-close right"></i></span>
+								<p><%- biografia_usuario %></p>
 							</div>
 						</div>
 					</div>
@@ -212,19 +387,19 @@
 			</div>
 
 			{{-- submenu tabs project--}}
-			<div id="marketplace-submenu-nav">
+			<div id="project-submenu-nav" class="wrapper-submenu-section">
 				<div class="row">
 					<div class="small-12 columns">
 						<div id="project-submenu-tabs" class="clearfix">
-							<ul id="project-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
+							<ul id="project-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab data-tab-init="is_hover:false">
 								<li class="tab-title <%- tab=='encuestas' ? 'active' : '' %> ">
-									<a href="#project-survey" title="{{ transtp('surveys') }}" class="get-surveys-project">{{ transtp('surveys') }} </a>
+									<a href="#project-survey" title="{{ transtp('surveys') }}" class="get-surveys-project" aria-controls="project-survey">{{ transtp('surveys') }} </a>
 								</li>
 								<li class="tab-title <%- tab=='discusiones' ? 'active' : '' %> ">
-									<a href="#project-discussion" title="{{ transtp('conversations')}}" class="get-discussion-project">{{ transtp('conversations')}}</a>
+									<a href="#project-discussion" title="{{ transtp('conversations')}}" class="get-discussion-project" aria-controls="project-discussion">{{ transtp('conversations')}}</a>
 								</li>
 								<li class="tab-title <%- tab=='documentos' ? 'active' : '' %> ">
-									<a href="#project-document" title="{{ transtp('documents')}}" class="get-documents-project">{{ transtp('documents')}}</a>
+									<a href="#project-document" title="{{ transtp('documents')}}" class="get-documents-project" aria-controls="project-document">{{ transtp('documents')}}</a>
 								</li>
 							</ul>
 						</div>
