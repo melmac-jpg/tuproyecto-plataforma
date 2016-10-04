@@ -369,9 +369,9 @@ Route::resource('marketplace', 'ProductoController', ['only' => ['index','create
 */
 Route::group(['prefix' => 'evaluacion'], function()
 {
-
+	Route::resource('item', 'EvaluacionItemEmprendimientoController', ['only' => ['index', 'store']]);
 });
-Route::resource('evaluacion', 'EvaluacionEmprendimientoController', ['only' => ['index']]);
+Route::resource('evaluacion', 'EvaluacionEmprendimientoController', ['only' => ['index', 'show']]);
 
 
 /*
