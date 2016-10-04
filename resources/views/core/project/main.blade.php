@@ -264,17 +264,17 @@
 														<label class="label single gray-base-text">Compartir en redes:</label>
 														<ul class="inline-list-grid align-top">
 															<li class="text-center">
-																<a href="http://www.facebook.com/share.php?u=<%- window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: url_nickname}) ) %>&title=<%- nombre_usuario %>" title="Compartir en facebook" class="tp_facebook_share">
+																<a href="http://www.facebook.com/share.php?u=<%- window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: 'url_convocatoria'}) ) %>&title=<%- 'nombre_convocatoria' %>" title="Compartir en facebook" class="tp_facebook_share">
 																	<i class="mdi mdi-facebook mdi-21 facebook"></i>
 																</a>
 															</li>
 															<li class="text-center">
-																<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: url_nickname}) ) %>&title=<%- nombre_usuario %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
+																<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: 'url_convocatoria'}) ) %>&title=<%- 'nombre_convocatoria' %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
 																	<i class="mdi mdi-linkedin mdi-21 linkedin"></i>
 																</a>
 															</li>
 															<li class="text-center">
-																<a href="http://twitter.com/intent/tweet?status=<%- nombre_usuario %>+<%- window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: url_nickname}) ) %>" title="Compartir en twitter" class="">
+																<a href="http://twitter.com/intent/tweet?status=<%- 'nombre_convocatoria' %>+<%- window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: 'url_convocatoria'}) ) %>" title="Compartir en twitter" class="">
 																	<i class="mdi mdi-twitter mdi-21 twitter"></i>
 																</a>
 															</li>
@@ -327,17 +327,17 @@
 													<div class="item-wrap-list radius">
 														<ul class="inline-list-grid align-center">
 															<li class="has-image">
-																<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_founder }) ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_founder) %>">
+																<a href="<%= window.Misc.urlFull( 'url_profile' ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_founder) %>">
 																	<img src="<%- imagen_founder ? imagen_founder : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_founder) %>" class="rounded-img size45">
 																</a>
 															</li>
 															<li>
 																<ul class="no-bullet">
 																	<li>
-																		<h6 class="carduser-namename-user bold-header dark-text clean-header is-hovered"><a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_founder }) ) %>" title="<%- nombre_founder %>" class="is-hovered"><%- nombre_founder %></a></h6>
+																		<h6 class="carduser-namename-user bold-header dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( 'url_profile' ) %>" title="<%- 'nombre_founder' %>" class="is-hovered"><%- nombre_founder %></a></h6>
 																	</li>
-																	<% if( !_.isUndefined(ciudad_founder) &&  !_.isNull(ciudad_founder)) { %>
-																		<li><span class="gray-dark-text text-sm linear-span"><%- ciudad_founder %>, <%- pais_founder %></span></li>
+																	<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+																		<li><span class="gray-dark-text text-sm linear-span"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
 																	<% } %>
 																</ul>
 															</li>
@@ -626,9 +626,9 @@
 	<script type="text/template" id="project-section-programs-tpl">
 		<div class="row">
 			<div class="tablet-3 columns">
-				<ul class="section table-of-contents no-bullet vertical" data-tab>
+				<ul class="section table-of-contents no-bullet vertical" data-tab data-tab-init="is_hover:false">
 					<% _.each(programs, function (program) { %>
-						<li class="tab-title active"><a href="#content-review-program-project" class="active" data-program="<%- program.id_convocatoria %>"><%- program.nombre_convocatoria %></a></li>
+						<li class="tab-title"><a href="#content-review-program-project" class="to-open-preview" data-program="<%- program.id_convocatoria %>"><%- program.nombre_convocatoria %></a></li>
 					<% }); %>
 				</ul>
 			</div>
@@ -639,6 +639,53 @@
 					</div>
 				</div>
 			</div>
+		</div>
+	</script>
+
+	<script type="text-template" id="project-program-preview-tpl">
+		<div class="clearfix">
+			<ul id="project-tabs-filter" class="tabs-sub-nav tabs" data-tab data-tab-init="is_hover:false">
+				<li class="tab-title">
+					<a href="#program-preview-general" title="General" aria-controls="program-preview-general">General</a>
+				</li>
+				<li class="tab-title">
+					<a href="#program-preview-diagnostic" title="Diagnóstico" aria-controls="program-preview-general">Diagnóstico</a>
+				</li>
+				<li class="tab-title">
+					<a href="#program-preview-results" title="Resultados" aria-controls="program-preview-general">Resultados</a>
+				</li>
+				<li class="tab-title">
+					<a href="#program-preview-financial" title="Análisis financiero" aria-controls="program-preview-general">Análisis financiero</a>
+				</li>
+			</ul>
+		</div>
+
+		<div class="tabs-content">
+
+			<div id="program-preview-general" class="content">
+				<div class="panel-conten radius">
+
+				</div>
+			</div>
+
+			<div id="program-preview-diagnostic" class="content">
+				<div class="panel-conten radius">
+
+				</div>
+			</div>
+
+			<div id="program-preview-results" class="content">
+				<div class="panel-conten radius">
+
+				</div>
+			</div>
+
+			<div id="program-preview-financial" class="content">
+				<div class="panel-conten radius">
+
+				</div>
+			</div>
+
 		</div>
 	</script>
 

@@ -55,8 +55,11 @@ app || (app = {});
 			this.$modalImageCrop = $('#modal-image-project');
 			this.likeList = new app.LikeList();
 			this.marketPlaceList = new app.MarketPlaceList();
-			this.callList = new app.CallList();
 			this.userDiscussionList = new app.UserDiscussionList();
+			this.callList = new app.CallList();
+			this.callList.url = function () {
+				return window.Misc.urlFull( Route.route('usuario.convocatorias.index') );
+			};
 
 			this.interestsList = new app.UserInterestsList();
 			this.projectTeamList = new app.ProjectTeamList();
@@ -294,9 +297,7 @@ app || (app = {});
 			// Programs
 			this.projectProgramListView = new app.ProjectProgramListView({
 		        collection: this.callList,
-		        parameters: {
-		            dataFilter: {}
-		       }
+		        parameters: {}
 			});
 
 			// to check project tabs

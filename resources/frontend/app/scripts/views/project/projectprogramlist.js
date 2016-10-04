@@ -14,7 +14,7 @@ app || (app = {});
         el: '#project-programs',
         template: _.template( ($('#project-section-programs-tpl').html() || '') ),
         events: {
-            //
+            'click .to-open-preview': 'onOpenPreview'
         },
         parameters: {
             dataFilter: {}
@@ -24,7 +24,6 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts){
-            _.bindAll(this, 'onLoadMore');
 
             // extends parameters
             if( opts !== undefined && _.isObject(opts.parameters) )
@@ -141,6 +140,13 @@ app || (app = {});
             });
 
             window.Misc.removeSpinner({'wrap': this.$postsWrap})
+        },
+
+        /**
+		*
+        */
+        onOpenPreview: function (e) {
+        	e.preventDefault();
         }
    });
 
