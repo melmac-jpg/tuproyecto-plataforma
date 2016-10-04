@@ -12,15 +12,16 @@ class Innpulsa
 {
 	public static $challenge = 49;
 
+    public static $challenge_reto1 = 113;
+
    	/**
 	 * Custom actions send mail challenge.
-	 * 
+	 *
 	 */
    	public function notificationChallenge($job, $dataUser)
    	{
    		//Data User
    		$user = Usuario::find($dataUser['codigo_usuario']);
-   		
    		try
    		{
 			// Mail notification
@@ -41,4 +42,9 @@ class Innpulsa
 			Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
         }
 	}
+
+	/**
+	 * Custom data report.
+	 *
+	 */
 }
