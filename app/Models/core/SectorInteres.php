@@ -31,4 +31,12 @@ class SectorInteres extends Model {
             return $query->get();
         });
     }
+
+	public static function getSectorByActivity($activity_code)
+	{
+        return SectorInteres::select('sector_economico.nombre_sector_economico')
+            ->join('core.sector_economico','sector_interes.codigo_sector_economico','=','sector_economico.codigo_sector_economico')
+            ->where('sector_interes.codigo_sector_interes', '=', $activity_code)
+            ->first();
+    }
 }

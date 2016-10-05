@@ -1,7 +1,7 @@
 <script type="text/template" id="project-program-preview-113-tpl">
 	<div class="submenu-tabs-review-program clearfix">
 		<ul id="project-tabs-filter" class="tabs-sub-nav tabs" data-tab data-tab-init="is_hover:false">
-			<li class="tab-title active">
+			<li class="tab-title">
 				<a href="#program-preview-general" title="General" aria-controls="program-preview-general">General</a>
 			</li>
 			<li class="tab-title">
@@ -10,7 +10,7 @@
 			<li class="tab-title">
 				<a href="#program-preview-results" title="Resultados" aria-controls="program-preview-results">Resultados</a>
 			</li>
-			<li class="tab-title">
+			<li class="tab-title active">
 				<a href="#program-preview-financial" title="Análisis financiero" aria-controls="program-preview-financial">Análisis financiero</a>
 			</li>
 		</ul>
@@ -18,12 +18,18 @@
 
 	<div class="tabs-content">
 
-		<div id="program-preview-general" class="content active">
+		<div id="program-preview-general" class="content">
 			<div class="panel-conten radius">
 
 				<!-- Informacion de la empresa -->
 				Información de la empresa
 				<br />
+				Sector: <%- report.sector_interes %>
+				<br />
+				<% if(!_.isUndefined(identificacion_usuario) && !_.isNull(identificacion_usuario)) { %>
+					NIT: <%- identificacion_usuario %>
+				<% } %>
+
 				<table border="0" cellspacing="0" cellpadding="0">
 					<thead>
 						<tr>
@@ -61,7 +67,7 @@
 				Información del nuevo producto (bien o servicio) o modelo de negocio
 				<br />
 				Describe en una frase a qué se dedica tu empresa
-				<p><%- report.descripcion %></p>
+				<p><%- report.descripcion_servicio %></p>
 
 				<table border="0" cellspacing="0" cellpadding="0">
 					<thead>
@@ -90,30 +96,209 @@
 
 		<div id="program-preview-diagnostic" class="content">
 			<div class="panel-conten radius">
-				<!-- Informacion de la empresa -->
 				Gestión administrativa
-				<div><%- report.ventas_servicio_2014 %></div>
+				<div><%= report.data_admin_management.texto_respuesta %></div><br />
 
 				Gestión humana y cultura de la innovación
-				<div><%- report.ventas_servicio_2014 %></div>
+				<div><%= report.data_human_management.texto_respuesta %></div><br />
 
 				Gestión financiera
-				<div><%- report.ventas_servicio_2014 %></div>
+				<div><%= report.data_financial_management.texto_respuesta %></div><br />
 
 				Gestión comercial
-				<div><%- report.ventas_servicio_2014 %></div>
+				<div><%= report.data_commercial_management.texto_respuesta %></div><br />
+
+				Gestión de la producción
+				<div><%= report.data_production_management.texto_respuesta %></div><br />
 			</div>
 		</div>
 
 		<div id="program-preview-results" class="content">
 			<div class="panel-conten radius">
-
+				Resultado por área de la empresa
 			</div>
 		</div>
 
-		<div id="program-preview-financial" class="content">
+		<div id="program-preview-financial" class="content active">
 			<div class="panel-conten radius">
+				<!-- Flujo de caja -->
+				Flujo de caja
+				<br />
+				<p>¿Qué es el flujo de caja? Son los flujos de entrada y de salida de efectivo en un periodo dado. En un indicador muy importante en la determinación de la liquidez de la empresa. Los flujos de caja sirven para determinar problemas de liquidez e la empresa y viabilidad de proyectos de inversión.</p>
 
+				<table border="0" cellspacing="0" cellpadding="0">
+					<thead>
+						<tr>
+							<th></th>
+							<th>Diciembre 2014</th>
+							<th>Diciembre 2015</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td colspan="3">FLUJO DE EFECTIVO GENERADO POR LA OPERACIÓN</td>
+						</tr>
+						<tr>
+							<td>EBITDA</td>
+							<td><%- report.ebita_2014 %></td>
+							<td><%- report.ebita_2015 %></td>
+						</tr>
+						<tr>
+							<td>(Aumento) / Disminución Cartera</td>
+							<td><%- report.cash_flow.disminucion_cartera2014 %></td>
+							<td><%- report.cash_flow.disminucion_cartera2015 %></td>
+						</tr>
+						<tr>
+							<td>(Aumento)/ Disminución Inventarios</td>
+							<td><%- report.cash_flow.disminucion_inventarios2014 %></td>
+							<td><%- report.cash_flow.disminucion_inventarios2015 %></td>
+						</tr>
+						<tr>
+							<td>(Aumento)/ Disminución Otros Activos Corrientes</td>
+							<td><%- report.cash_flow.disminucion_otros_activos_corrientes2014 %></td>
+							<td><%- report.cash_flow.disminucion_otros_activos_corrientes2015 %></td>
+						</tr>
+						<tr>
+							<td>Aumento / (Disminución) Proveedores </td>
+							<td><%- report.cash_flow.disminucion_proveedores2014 %></td>
+							<td><%- report.cash_flow.disminucion_proveedores2015 %></td>
+						</tr>
+						<tr>
+							<td>Aumento / (Disminución) Otros Pasivos Corrientes</td>
+							<td><%- report.cash_flow.disminucion_otros_pasivos_corrientes2014 %></td>
+							<td><%- report.cash_flow.disminucion_otros_pasivos_corrientes2015 %></td>
+						</tr>
+						<tr>
+							<td>= INVERSION EN CAPITAL DE TRABAJO</td>
+							<td><%- report.cash_flow.inversion_capital_trabajo2014 %></td>
+							<td><%- report.cash_flow.inversion_capital_trabajo2015 %></td>
+						</tr>
+						<tr>
+							<td>(-) Impuestos</td>
+							<td><%- report.cash_flow.impuestos2014 %></td>
+							<td><%- report.cash_flow.impuestos2015 %></td>
+						</tr>
+						<tr>
+							<td>= EFECTIVO NETO OPERACIONAL (1)</td>
+							<td><%- report.cash_flow.efectivo_neto_operacional2014 %></td>
+							<td><%- report.cash_flow.efectivo_neto_operacional2015 %></td>
+						</tr>
+						<tr>
+							<td colspan="4">FLUJO DE EFECTIVO EN ACTIVIDADES DE INVERSION</td>
+						</tr>
+						<tr>
+							<td>(Mantenimiento y Expansión) / Venta de Activos Fijos</td>
+							<td><%- report.cash_flow.ventas_activos_fijos_2014 %></td>
+							<td><%- report.cash_flow.ventas_activos_fijos_2015 %></td>
+						</tr>
+						<tr>
+							<td>(Aumento) / Disminución en Inversiones Permanentes</td>
+							<td><%- report.cash_flow.disminuciones_inversiones_permanentes2014 %></td>
+							<td><%- report.cash_flow.disminuciones_inversiones_permanentes2015 %></td>
+						</tr>
+						<tr>
+							<td>(Aumento) / Disminución en Activos Diferidos e Intangibles</td>
+							<td><%- report.cash_flow.disminuciones_activos_diferidos2014 %></td>
+							<td><%- report.cash_flow.disminuciones_activos_diferidos2015 %></td>
+						</tr>
+						<tr>
+							<td>= EFECTIVO NETO EN ACTIVIDADES DE INVERSION (2)</td>
+							<td><%- report.cash_flow.efectivo_neto_actividdes_inversion2014 %></td>
+							<td><%- report.cash_flow.efectivo_neto_actividdes_inversion2015 %></td>
+						</tr>
+						<tr>
+							<td>= FLUJO DE CAJA LIBRE (1)+(2)=(3)</td>
+							<td><%- report.cash_flow.flujo_caja_libre2014 %></td>
+							<td><%- report.cash_flow.flujo_caja_libre2015 %></td>
+						</tr>
+						<tr>
+							<td colspan="4">FLUJO DE EFECTIVO EN ACTIVIDADES DE FINANCIACION</td>
+						</tr>
+						<tr>
+							<td>(-/+) Gastos Financieros</td>
+							<td><%- report.cash_flow.gastos_financieros2014 %></td>
+							<td><%- report.cash_flow.gastos_financieros2015 %></td>
+						</tr>
+						<tr>
+							<td>(+/-) Amortizacion Bancos y Bonos CP</td>
+							<td><%- report.cash_flow.amortizacion_bancos_bonos_cp2014 %></td>
+							<td><%- report.cash_flow.amortizacion_bancos_bonos_cp2015 %></td>
+						</tr>
+						<tr>
+							<td>(+/-) Amortizacion Bancos y Bonos LP</td>
+							<td><%- report.cash_flow.amortizacion_bancos_bonos_lp2014 %></td>
+							<td><%- report.cash_flow.amortizacion_bancos_bonos_lp2015 %></td>
+						</tr>
+						<tr>
+							<td>= EFECTIVO NETO EN ACTIVIDADES DE FINANCIACION (4)</td>
+							<td><%- report.cash_flow.efectivo_neto_actividades_financiacion2014 %></td>
+							<td><%- report.cash_flow.efectivo_neto_actividades_financiacion2015 %></td>
+						</tr>
+						<tr>
+							<td>= FLUJO DE CAJA LIBRE DESPUES DE FINANCIACION (3)+(4)=(5)</td>
+							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2014 %></td>
+							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2015 %></td>
+						</tr>
+						<tr>
+							<td colspan="4">OTROS FLUJOS DE EFECTIVO</td>
+						</tr>
+						<tr>
+							<td>Ingresos Financieros</td>
+							<td><%- report.cash_flow.gastos_financieros2014 %></td>
+							<td><%- report.cash_flow.gastos_financieros2015 %></td>
+						</tr>
+						<tr>
+							<td>Otros (Neto no Operacional)</td>
+							<td><%- report.cash_flow.amortizacion_bancos_bonos_cp2014 %></td>
+							<td><%- report.cash_flow.amortizacion_bancos_bonos_cp2015 %></td>
+						</tr>
+						<tr>
+							<td>(Aumento)/ Disminución Otros Activos</td>
+							<td><%- report.cash_flow.amortizacion_bancos_bonos_lp2014 %></td>
+							<td><%- report.cash_flow.amortizacion_bancos_bonos_lp2015 %></td>
+						</tr>
+						<tr>
+							<td>Aumento / (Disminución) Otros Pasivos</td>
+							<td><%- report.cash_flow.efectivo_neto_actividades_financiacion2014 %></td>
+							<td><%- report.cash_flow.efectivo_neto_actividades_financiacion2015 %></td>
+						</tr>
+						<tr>
+							<td>Capital Social</td>
+							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2014 %></td>
+							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2015 %></td>
+						</tr>
+						<tr>
+							<td>Aumento / (Disminución) Patrimonio de los Accionistas</td>
+							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2014 %></td>
+							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2015 %></td>
+						</tr>
+						<tr>
+							<td>= EFECTIVO NETO EN OTROS (6)</td>
+							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2014 %></td>
+							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2015 %></td>
+						</tr>
+						<tr>
+							<td>= FLUJO DE CAJA NETO (5)+(6)=(7)</td>
+							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2014 %></td>
+							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2015 %></td>
+						</tr>
+						<tr>
+							<td>SALDO INICIAL DISPONIBLE E INVERSIONES TEMPORALES</td>
+							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2014 %></td>
+							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2015 %></td>
+						</tr>
+						<tr>
+							<td>SALDO FINAL DISPONIBLE E INVERSIONES TEMPORALES</td>
+							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2014 %></td>
+							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2015 %></td>
+						</tr>
+						<tr>
+							<td>(AUMENTO) / DISMINUCION EN DISPONIBLE (8)</td>
+							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2014 %></td>
+							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2015 %></td>
+						</tr>
+					</tbody>
+				</table>
 			</div>
 		</div>
 

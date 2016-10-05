@@ -518,6 +518,10 @@ class EncuestaController extends Controller
 	            if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 	                abort(403);
 	            }
+	            $user = Usuario::find($codigo_usuario);
+	            if(!$user instanceof Usuario){
+	            	abort(403);
+	            }
 
 	            // Decrypt src-params
 	            list($codigo_encuesta) = TuProyecto::decryptSrcParams($request->codigo_encuesta);
@@ -526,12 +530,13 @@ class EncuestaController extends Controller
 	            }
 
 	            // Get data
-        		$answers = RespuestaEncuesta::getUserResponseSurvey($codigo_usuario, $codigo_encuesta);
+        		$answers = RespuestaEncuesta::getUserResponseSurvey($user->codigo_usuario, $codigo_encuesta);
 
         		// Prepare response
         		$response = new \stdClass();
 				switch ($codigo_encuesta) {
 					case Innpulsa::$challenge:
+						$response->identificacion_usuario = $user->identificacion_usuario;
 						$response->report = Innpulsa::aldeaReport($answers);
 					break;
 				}
