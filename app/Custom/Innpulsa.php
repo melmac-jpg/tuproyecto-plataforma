@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang;
 
-use App\Usuario, App\Encuesta;
+use App\Usuario, App\Encuesta, App\SectorInteres;
 
 class Innpulsa
 {
@@ -50,6 +50,23 @@ class Innpulsa
 	public static function aldeaReport(Collection $answers)
 	{
 		$report = new \stdClass();
+		// Empresa
+		$report->ventas_curso = $answers->where('question_id', 1236)->first()->answer;
+		$report->ventas_ext_curso = $answers->where('question_id', 1240)->first()->answer;
+		$report->ventas_2015 = $answers->where('question_id', 1237)->first()->answer;
+		$report->ventas_ext_2015 = $answers->where('question_id', 1241)->first()->answer;
+		$report->ventas_2014 = $answers->where('question_id', 1238)->first()->answer;
+		$report->ventas_ext_2014 = $answers->where('question_id', 1242)->first()->answer;
+		$report->ventas_2013 = $answers->where('question_id', 1239)->first()->answer;
+		$report->ventas_ext_2103 = $answers->where('question_id', 1243)->first()->answer;
+		$report->descripcion = $answers->where('question_id', 1235)->first()->answer;
+
+		// Bien o Servicio
+		$report->ventas_servicio_curso = $answers->where('question_id', 1260)->first()->answer;
+		$report->ventas_servicio_2015 = $answers->where('question_id', 1259)->first()->answer;
+		$report->ventas_servicio_2014 = $answers->where('question_id', 1258)->first()->answer;
+
+		// $report->sector = SectorInteres::getSectorByActivity($answers->where('question_id', 1234)->first()->answer)->nombre_sector_economico;
 
 		$report->data_admin_management = self::getResultScoreAdminManagement($answers);
 		// $data_human_management = Custom\Innpulsa::getResultScoreHumanManagement($answers);

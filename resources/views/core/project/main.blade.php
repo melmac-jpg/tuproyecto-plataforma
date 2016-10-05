@@ -68,13 +68,13 @@
 								<a href="<%- Route.route('proyecto.index') %>" title="Principal" class="linkto-inst-color">Principal</a>
 							</li>
 							<li class="tab-title <%- type == 'empresas' ? 'active' : '' %>">
-								<a href="<%- Route.route('proyecto.tipo', {'type': 'empresas'}) %>" title="Empresas" class="linkto-inst-color">Empresas</a>
+								<a href="<%- Route.route('proyecto.tipo', {'type': 'empresas'}) %>" title="Empresas">Empresas</a>
 							</li>
 							<li class="tab-title <%- type == 'proyectos' ? 'active' : '' %>">
-								<a href="<%- Route.route('proyecto.tipo', {'type': 'proyectos'}) %>" title="Proyectos" class="linkto-inst-color">Proyectos</a>
+								<a href="<%- Route.route('proyecto.tipo', {'type': 'proyectos'}) %>" title="Proyectos">Proyectos</a>
 							</li>
 							<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
-								<a href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="Mi contenido" class="linkto-inst-color"><i class="mdi mdi-clipboard-text mdi-21 vcenter icon-tab"></i>Mi contenido</a>
+								<a href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="Mi contenido"><i class="mdi mdi-clipboard-text mdi-21 vcenter icon-tab"></i>Mi contenido</a>
 							</li>
 						</ul>
 					</div>
@@ -264,17 +264,17 @@
 														<label class="label single gray-base-text">Compartir en redes:</label>
 														<ul class="inline-list-grid align-top">
 															<li class="text-center">
-																<a href="http://www.facebook.com/share.php?u=<%- window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: url_nickname}) ) %>&title=<%- nombre_usuario %>" title="Compartir en facebook" class="tp_facebook_share">
+																<a href="http://www.facebook.com/share.php?u=<%- window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: 'url_convocatoria'}) ) %>&title=<%- 'nombre_convocatoria' %>" title="Compartir en facebook" class="tp_facebook_share">
 																	<i class="mdi mdi-facebook mdi-21 facebook"></i>
 																</a>
 															</li>
 															<li class="text-center">
-																<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: url_nickname}) ) %>&title=<%- nombre_usuario %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
+																<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: 'url_convocatoria'}) ) %>&title=<%- 'nombre_convocatoria' %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
 																	<i class="mdi mdi-linkedin mdi-21 linkedin"></i>
 																</a>
 															</li>
 															<li class="text-center">
-																<a href="http://twitter.com/intent/tweet?status=<%- nombre_usuario %>+<%- window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: url_nickname}) ) %>" title="Compartir en twitter" class="">
+																<a href="http://twitter.com/intent/tweet?status=<%- 'nombre_convocatoria' %>+<%- window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: 'url_convocatoria'}) ) %>" title="Compartir en twitter" class="">
 																	<i class="mdi mdi-twitter mdi-21 twitter"></i>
 																</a>
 															</li>
@@ -327,17 +327,17 @@
 													<div class="item-wrap-list radius">
 														<ul class="inline-list-grid align-center">
 															<li class="has-image">
-																<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_founder }) ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_founder) %>">
+																<a href="<%= window.Misc.urlFull( 'url_profile' ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_founder) %>">
 																	<img src="<%- imagen_founder ? imagen_founder : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_founder) %>" class="rounded-img size45">
 																</a>
 															</li>
 															<li>
 																<ul class="no-bullet">
 																	<li>
-																		<h6 class="carduser-namename-user bold-header dark-text clean-header is-hovered"><a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_founder }) ) %>" title="<%- nombre_founder %>" class="is-hovered"><%- nombre_founder %></a></h6>
+																		<h6 class="carduser-namename-user bold-header dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( 'url_profile' ) %>" title="<%- 'nombre_founder' %>" class="is-hovered"><%- nombre_founder %></a></h6>
 																	</li>
-																	<% if( !_.isUndefined(ciudad_founder) &&  !_.isNull(ciudad_founder)) { %>
-																		<li><span class="gray-dark-text text-sm linear-span"><%- ciudad_founder %>, <%- pais_founder %></span></li>
+																	<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+																		<li><span class="gray-dark-text text-sm linear-span"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
 																	<% } %>
 																</ul>
 															</li>
@@ -556,22 +556,7 @@
 
 							{{-- Content project program --}}
 							<div class="content <%- tab=='convocatorias' ? 'active' : '' %>" id="project-programs">
-								<div class="row">
-									<div class="tablet-3 columns">
-										<ul class="section table-of-contents no-bullet vertical" data-tab>
-											<li class="tab-title active"><a href="#introduction">Introduction</a></li>
-											<li class="tab-title"><a href="#structure">Structure</a></li>
-											<li class="tab-title"><a href="#initialization">Intialization</a></li>
-										</ul>
-									</div>
-									<div class="tablet-9 columns">
-										<div class="tabs-content">
-											<div id="content-review-program-project" class="content">
-												{{-- Render --}}
-											</div>
-										</div>
-									</div>
-								</div>
+								{{-- Render programs section --}}
 							</div>
 
 							{{-- Content project discussion --}}
@@ -598,7 +583,7 @@
 								</div>
 							</div>
 
-							{{-- Content project documen --}}
+							{{-- Content project documents --}}
 							<div class="content <%- tab=='documentos' ? 'active' : '' %>" id="project-document">
 								<div class="row">
 									<div class="small-12 columns">
@@ -635,6 +620,28 @@
 				</div>
 			</div>
 		</div>
+	</script>
+
+	{{-- section programs --}}
+	<script type="text/template" id="project-section-programs-tpl">
+		<div class="row">
+			<div class="tablet-3 columns">
+				@include('public.noresults', ['message' => 'No tiene convocatorias inscritas para este proyecto'])
+				<ul id="project-program-list" class="section table-of-contents no-bullet vertical" data-tab data-tab-init="is_hover:false">
+					{{-- Render item program --}}
+				</ul>
+			</div>
+			<div class="tablet-9 columns">
+				<div class="tabs-content">
+					<div id="content-review-program-project" class="content">
+						{{-- Render review program --}}
+					</div>
+				</div>
+			</div>
+		</div>
+	</script>
+	<script type="text/template" id="item-program-preview-list-tpl">
+		<a href="#content-review-program-project" class="to-open-review"><%- nombre_convocatoria %>-(<%- nombre_fase %>)</a>
 	</script>
 
 @stop

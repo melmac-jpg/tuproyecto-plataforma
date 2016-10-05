@@ -27,7 +27,7 @@ app || (app = {});
 			'click .get-product-project': 'onGetProduct',
 			'click .get-members-project': 'onGetMembers',
 			'click .get-discussion-project': 'onGetDiscussion',
-			'click .get-program-project': 'onGetProgram',
+			'click .get-programs-project': 'onGetPrograms',
 			'click .get-basic-project': 'onGetBasic',
 			'click .get-documents-project': 'onGetDocument',
 			'click .get-surveys-project': 'onGetSurvey',
@@ -55,8 +55,11 @@ app || (app = {});
 			this.$modalImageCrop = $('#modal-image-project');
 			this.likeList = new app.LikeList();
 			this.marketPlaceList = new app.MarketPlaceList();
-			this.callList = new app.CallList();
 			this.userDiscussionList = new app.UserDiscussionList();
+			this.callList = new app.CallList();
+			this.callList.url = function () {
+				return window.Misc.urlFull( Route.route('usuario.convocatorias.index') );
+			};
 
 			this.interestsList = new app.UserInterestsList();
 			this.projectTeamList = new app.ProjectTeamList();
@@ -240,23 +243,23 @@ app || (app = {});
 				}
 			});
 
-			this.projectProductListView = new app.ProjectProductListView( {
-					el: this.$wrapperProduct,
-					collection: this.marketPlaceList,
-					parameters: {
-						dataFilter: {
-							type: 'entity',
-							'srcparams-user': this.model.get('codigo_usuario')
-						}
-				   }
-			} );
-
-			this.userDiscussionListView = new app.UserDiscussionListView( {
-				collection: this.userDiscussionList,
-					parameters: {
-						'user': this.model.get('codigo_usuario')
+			this.projectProductListView = new app.ProjectProductListView({
+				el: this.$wrapperProduct,
+				collection: this.marketPlaceList,
+				parameters: {
+					dataFilter: {
+						type: 'entity',
+						'srcparams-user': this.model.get('codigo_usuario')
 					}
-			 } );
+			   }
+			});
+
+			this.userDiscussionListView = new app.UserDiscussionListView({
+				collection: this.userDiscussionList,
+				parameters: {
+					'user': this.model.get('codigo_usuario')
+				}
+			});
 
 		   if(this.model.get('institution') != window._tp.getInstitution['terpel'] && this.model.get('institution') != window._tp.getInstitution['ecopetrol'] ) {
 				// Interests
@@ -273,7 +276,7 @@ app || (app = {});
 			}
 
 			if(this.model.get('institution') != window._tp.getInstitution['terpel']) {
-			// Members
+				// Members
 				this.projectTeamList.fetch({
 					data: {codigo_usuario: this.model.get('codigo_usuario')},
 					reset: true
@@ -281,23 +284,23 @@ app || (app = {});
 			}
 
 			// Surveys
-			this.projectSurveyListView = new app.ProjectSurveyListView( {
-					el: this.$wrapperSurvey,
-					collection: this.surveysList,
-					parameters: {
-						dataFilter: {
-							user: this.model.get('codigo_usuario')
-						}
-				   }
-			} );
+			this.projectSurveyListView = new app.ProjectSurveyListView({
+				el: this.$wrapperSurvey,
+				collection: this.surveysList,
+				parameters: {
+					dataFilter: {
+						user: this.model.get('codigo_usuario')
+					}
+			   }
+			});
 
-			// this.projectProgramListView = new app.ProjectProgramListView( {
-			//         collection: this.callList,
-			//         parameters: {
-			//             dataFilter: {}
-			//        }
-
-			// } );
+			// Programs
+			this.projectProgramListView = new app.ProjectProgramListView({
+		        collection: this.callList,
+		        parameters: {
+		        	'entityModel': this.model
+		        }
+			});
 
 			// to check project tabs
 			if( this.parameters.tab.length ){
@@ -518,7 +521,7 @@ app || (app = {});
 						_this.onGetDiscussion();
 					},
 					'convocatorias' : function() {
-						_this.onGetProgram();
+						_this.onGetPrograms();
 					},
 					'documentos' : function() {
 						_this.onGetDocument();
@@ -554,8 +557,6 @@ app || (app = {});
 		},
 
 		onGetMembers: function (e) {
-
-			console.log( 'onGetMembers::', e, this.isDefault );
 
 			if( e != undefined ) e.preventDefault();
 
@@ -599,13 +600,15 @@ app || (app = {});
 			this.parameters.tab = 'discusiones';
 		},
 
-		onGetProgram: function (e) {
+		onGetPrograms: function (e) {
 
 			if( e != undefined ) e.preventDefault();
 
 			// Render list program
 			this.projectProgramListView.render();
-			this.projectProgramListView.trigger('getdata');
+			this.projectProgramListView.trigger('getdata', {
+				'codigo_usuario': this.model.get('codigo_usuario')
+			});
 
 			// set route
 			if(!this.isDefault){

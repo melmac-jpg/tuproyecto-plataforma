@@ -526,11 +526,13 @@ class EncuestaController extends Controller
 	            }
 
 	            // Get data
+        		$answers = RespuestaEncuesta::getUserResponseSurvey($codigo_usuario, $codigo_encuesta);
+
+        		// Prepare response
         		$response = new \stdClass();
-        		$response->answers = RespuestaEncuesta::getUserResponseSurvey($codigo_usuario, $codigo_encuesta);
 				switch ($codigo_encuesta) {
 					case Innpulsa::$challenge:
-						$response->report = Innpulsa::aldeaReport($response->answers);
+						$response->report = Innpulsa::aldeaReport($answers);
 					break;
 				}
 
