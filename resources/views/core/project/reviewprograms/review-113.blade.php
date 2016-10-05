@@ -1,6 +1,6 @@
-<script type="text/template" id="project-program-preview-113-tpl">
+<script type="text/template" id="project-program-review-113-tpl">
 	<div class="submenu-tabs-review-program clearfix">
-		<ul id="project-tabs-filter" class="tabs-sub-nav tabs" data-tab data-tab-init="is_hover:false">
+		<ul id="project-tabs-filter" class="tabs-sub-nav" data-tab data-tab-init="is_hover:false">
 			<li class="tab-title active">
 				<a href="#program-preview-general" title="General" aria-controls="program-preview-general">General</a>
 			</li>

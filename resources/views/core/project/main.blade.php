@@ -389,7 +389,7 @@
 				<div class="row">
 					<div class="small-12 columns">
 						<div id="project-submenu-tabs" class="clearfix">
-							<ul id="project-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab data-tab-init="is_hover:false">
+							<ul id="project-tabs-filter" class="tabs-sub-nav tabs-route" data-tab>
 								<li class="tab-title <%- tab=='basico' ? 'active' : '' %>">
 									<a href="#project-basic" title="Información general" class="get-basic-project" aria-controls="project-basic">Información general</a>
 								</li>
@@ -627,7 +627,7 @@
 		<div class="row">
 			<div class="tablet-3 columns">
 				@include('public.noresults', ['message' => 'No tiene convocatorias inscritas para este proyecto'])
-				<ul id="project-program-list" class="section table-of-contents no-bullet vertical" data-tab data-tab-init="is_hover:false">
+				<ul id="project-program-list" class="section table-of-contents no-bullet vertical" data-tab>
 					{{-- Render item program --}}
 				</ul>
 			</div>

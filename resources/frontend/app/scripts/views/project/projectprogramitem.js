@@ -27,6 +27,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function(opts) {
+        	_.bindAll(this, 'responseDataReview');
 
         	this.setElement(this.el);
 
@@ -53,6 +54,10 @@ app || (app = {});
 
             // reference to elements
 
+
+            // fire when all already is loaded
+            this.ready();
+
             return this;
         },
 
@@ -77,25 +82,41 @@ app || (app = {});
 
 			$(document).foundation('tab', 'toggle_active_tab', $elProgram.parent());
 
-			if( $('#project-program-preview-'+ this.model.get('id_convocatoria') +'-tpl').length ) {
+			if( $('#project-program-review-'+ this.model.get('id_convocatoria') +'-tpl').length ) {
 
+				window.Misc.setSpinner( $elToRender );
 				$.get( window.Misc.urlFull( Route.route('encuesta.informe') ), {
+
 					'codigo_usuario': this.parameters['codigo_usuario'],
 					'codigo_encuesta': this.model.get('codigo_encuesta')
-				}, function(resp) {
 
-					var templateReview = _.template( ($('#project-program-preview-'+ this.model.get('id_convocatoria') +'-tpl').html() || '') );
-					$elToRender.html( templateReview(resp) );
+				}, this.responseDataReview).always(function() {
 
+					window.Misc.removeSpinner({
+						'wrap': $elToRender,
+						'direct': false
+					});
 				}.bind(this));
-
-
-				this.ready();
 
 			}else {
 				// render program review form
 				this.renderForm()
 			}
+		},
+
+		/**
+		* response of the review data
+		* @param Object resp
+		*/
+		responseDataReview: function (resp) {
+
+			var $elToRender = this.parameters['content-review'] && this.parameters['content-review'].length ? this.parameters['content-review'] : $('#content-review-program-project');
+
+			var templateReview = _.template( ($('#project-program-review-'+ this.model.get('id_convocatoria') +'-tpl').html() || '') );
+
+			$elToRender.html( templateReview(resp) );
+
+			this.ready();
 		},
 
 		/**

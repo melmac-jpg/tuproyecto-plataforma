@@ -8,6 +8,15 @@
 //
 $tabs-menu-height: rem-calc(50) !default;
 
+// Style for tabs content
+.tabs-content {
+	.content {
+		&:focus {
+			outline: none;
+		}
+	}
+}
+
 // Styles for base tabs navegation
 .tabs, .tabs-navigation, .tabs-sub-nav, .tabs-sub-nav-alt {
 
@@ -48,14 +57,6 @@ $tabs-menu-height: rem-calc(50) !default;
       }
     }
   }
-}
-// Style for tabs content
-.tabs-content {
-	.content {
-		&:focus {
-			outline: none;
-		}
-	}
 }
 
 .tabs-navigation {

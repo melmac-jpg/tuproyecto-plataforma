@@ -187,13 +187,14 @@ app || (app = {});
 			if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
 				window.initComponent.spinnerTrigger();
 
-
 			if( typeof(window.initComponent.configSticky) == 'function' && _.has($.fn, 'sticky') )
 				window.initComponent.configSticky();
 
+			if( typeof(window.initComponent.initTabs) == 'function' )
+				window.initComponent.initTabs();
+
 			// summary project for view more
 			window.Misc.showMore({'container': this.$('.text-summary-project'), 'maxlen': 350});
-
 		},
 
 		/**
@@ -546,8 +547,6 @@ app || (app = {});
 
 		onGetBasic: function (e) {
 
-			if( e != undefined ) e.preventDefault();
-
 			// set route
 			if(!this.isDefault){
 				app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'basico'}), {trigger: false, replace: true} );
@@ -558,8 +557,6 @@ app || (app = {});
 
 		onGetMembers: function (e) {
 
-			if( e != undefined ) e.preventDefault();
-
 			// set route
 			if(!this.isDefault){
 				app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'integrantes'}), {trigger: false, replace: true} );
@@ -569,8 +566,6 @@ app || (app = {});
 		},
 
 		onGetProduct: function (e) {
-
-			if( e != undefined ) e.preventDefault();
 
 			// Render product list view
 			this.projectProductListView.render();
@@ -586,8 +581,6 @@ app || (app = {});
 
 		onGetDiscussion: function (e) {
 
-			if( e != undefined ) e.preventDefault();
-
 			// Render discussion entity list view
 			this.userDiscussionListView.render();
 			this.userDiscussionListView.trigger('getdata');
@@ -601,8 +594,6 @@ app || (app = {});
 		},
 
 		onGetPrograms: function (e) {
-
-			if( e != undefined ) e.preventDefault();
 
 			// Render list program
 			this.projectProgramListView.render();
@@ -621,8 +612,6 @@ app || (app = {});
 
 		onGetDocument: function (e) {
 
-			if( e != undefined ) e.preventDefault();
-
 			// set route
 			if(!this.isDefault){
 				app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'documentos'}), {trigger: false, replace: true} );
@@ -632,8 +621,6 @@ app || (app = {});
 		},
 
 		onGetSurvey: function (e) {
-
-			if( e != undefined ) e.preventDefault();
 
 			// Render list surveys
 			this.projectSurveyListView.render();
