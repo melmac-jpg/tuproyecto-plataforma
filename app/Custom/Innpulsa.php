@@ -88,54 +88,9 @@ class Innpulsa
 		$report->ebita_2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer;
 		$report->ebita_2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer;
 
-		// $disminucion_cartera2014 = Custom\Innpulsa::getCashFlow($answers)->disminucion_cartera2014;
-		// $disminucion_cartera2015 = Custom\Innpulsa::getCashFlow($answers)->disminucion_cartera2015;
-
-		// $disminucion_inventarios2014 = Custom\Innpulsa::getCashFlow($answers)->disminucion_inventarios2014;
-		// $disminucion_inventarios2015 = Custom\Innpulsa::getCashFlow($answers)->disminucion_inventarios2015;
-
-		// $disminucion_otros_activos_corrientes2014 = Custom\Innpulsa::getCashFlow($answers)->disminucion_otros_activos_corrientes2014;
-		// $disminucion_otros_activos_corrientes2015 = Custom\Innpulsa::getCashFlow($answers)->disminucion_otros_activos_corrientes2015;
-
-		// $disminucion_proveedores2014 = Custom\Innpulsa::getCashFlow($answers)->disminucion_proveedores2014;
-		// $disminucion_proveedores2015 = Custom\Innpulsa::getCashFlow($answers)->disminucion_proveedores2015;
-
-		// $disminucion_otros_pasivos_corrientes2014 = Custom\Innpulsa::getCashFlow($answers)->disminucion_otros_pasivos_corrientes2014;
-		// $disminucion_otros_pasivos_corrientes2015 = Custom\Innpulsa::getCashFlow($answers)->disminucion_otros_pasivos_corrientes2015;
-
-		// $inversion_capital_trabajo2014 = Custom\Innpulsa::getCashFlow($answers)->inversion_capital_trabajo2014;
-		// $inversion_capital_trabajo2015 = Custom\Innpulsa::getCashFlow($answers)->inversion_capital_trabajo2015;
-
-		// $impuestos2014 = Custom\Innpulsa::getCashFlow($answers)->impuestos2014;
-		// $impuestos2015 = Custom\Innpulsa::getCashFlow($answers)->impuestos2015;
-
-		// $efectivo_neto_operacional2014 = Custom\Innpulsa::getCashFlow($answers)->efectivo_neto_operacional2014;
-		// $efectivo_neto_operacional2015 = Custom\Innpulsa::getCashFlow($answers)->efectivo_neto_operacional2015;
-
-		// $ventas_activos_fijos_2014 = Custom\Innpulsa::getCashFlow($answers)->ventas_activos_fijos_2014;
-		// $ventas_activos_fijos_2015 = Custom\Innpulsa::getCashFlow($answers)->ventas_activos_fijos_2015;
-
-		// $disminuciones_inversiones_permanentes2014 = Custom\Innpulsa::getCashFlow($answers)->disminuciones_inversiones_permanentes2014;
-		// $disminuciones_inversiones_permanentes2015 = Custom\Innpulsa::getCashFlow($answers)->disminuciones_inversiones_permanentes2015;
-
-		// $disminuciones_activos_diferidos2014 = Custom\Innpulsa::getCashFlow($answers)->disminuciones_activos_diferidos2014;
-		// $disminuciones_activos_diferidos2015 = Custom\Innpulsa::getCashFlow($answers)->disminuciones_activos_diferidos2015;
-
-		// $efectivo_neto_actividdes_inversion2014 = Custom\Innpulsa::getCashFlow($answers)->efectivo_neto_actividdes_inversion2014;
-		// $efectivo_neto_actividdes_inversion2015 = Custom\Innpulsa::getCashFlow($answers)->efectivo_neto_actividdes_inversion2015;
-
-		// $flujo_caja_libre2014 = Custom\Innpulsa::getCashFlow($answers)->flujo_caja_libre2014;
-		// $flujo_caja_libre2015 = Custom\Innpulsa::getCashFlow($answers)->flujo_caja_libre2015;
-		// $gastos_financieros2014 = Custom\Innpulsa::getCashFlow($answers)->gastos_financieros2014;
-		// $gastos_financieros2015 = Custom\Innpulsa::getCashFlow($answers)->gastos_financieros2015;
-		// $amortizacion_bancos_bonos_cp2014 = Custom\Innpulsa::getCashFlow($answers)->amortizacion_bancos_bonos_cp2014;
-		// $amortizacion_bancos_bonos_cp2015 = Custom\Innpulsa::getCashFlow($answers)->amortizacion_bancos_bonos_cp2015;
-		// $amortizacion_bancos_bonos_lp2014 = Custom\Innpulsa::getCashFlow($answers)->amortizacion_bancos_bonos_lp2014;
-		// $amortizacion_bancos_bonos_lp2015 = Custom\Innpulsa::getCashFlow($answers)->amortizacion_bancos_bonos_lp2015;
-		// $efectivo_neto_actividades_financiacion2014 = Custom\Innpulsa::getCashFlow($answers)->efectivo_neto_actividades_financiacion2014;
-		// $efectivo_neto_actividades_financiacion2015 = Custom\Innpulsa::getCashFlow($answers)->efectivo_neto_actividades_financiacion2015;
-		// $flujo_caja_libre_despues_financiacion2014 = Custom\Innpulsa::getCashFlow($answers)->flujo_caja_libre_despues_financiacion2014;
-		// $flujo_caja_libre_despues_financiacion2015 = Custom\Innpulsa::getCashFlow($answers)->flujo_caja_libre_despues_financiacion2015;
+		$report->interpretation_cash_flow = self::getInterpretationCashFlow($answers, $report->cash_flow);
+		$report->financial_reasons = self::getFinancialReasons($answers, $report->cash_flow);
+		$report->interpretation_financial_reasons = self::getInterpretationFinancialReasons($answers, $report->financial_reasons);
 
 		return $report;
 	}
@@ -145,13 +100,12 @@ class Innpulsa
     	$result = new \stdClass();
     	$score_admin_management = $answers->where('question_id', 1261)->first()->score_option+$answers->where('question_id', 1262)->first()->score_option+$answers->where('question_id', 1263)->first()->score_option+$answers->where('question_id', 1264)->first()->score_option;
     	$texto_respuesta = "";
+
     	if($score_admin_management<8){
     		$texto_respuesta = "<p>Para el crecimiento de una compañía es muy importante definir un norte claro y una meta de hacia donde quiere llevar su empresa, el cual debe ser comunicado e interiorizado por cada uno de los colaboradores de la compañía.</p><p>Estar en contacto con sus clientes permanentemente es primordial, para identificar que les “duele” y como el producto o servicio desarrollado por su empresa ayuda a resolver ese dolor,  preparare un discurso de su propuesta de valor, claro y contundente, que le permita explicarle a sus clientes por qué deben comprarle su producto o servicio y no el de la competencia. Fortalecer esta área de la compañía le permitirá aprovechar de mejor manera las oportunidades y amenazas que constantemente influirán en el desempeño de su compañía.</p>";
-    	}
-    	else if($score_admin_management<16){
+    	}else if($score_admin_management<16){
     		$texto_respuesta = "<p>Es importante revisar las metas de crecimiento de mediano plazo de su empresa, teniendo en cuenta  el diferencial, el potencial de mercado, y la retroalimentación que realizan los clientes de su producto o servicio.</p><p>Fortalecer constantemente esta área de la compañía le permitirá aprovechar de mejor manera las oportunidades y amenazas que constantemente influirán en el desempeño de su compañía.</p>";
-    	}
-    	else{
+    	}else{
     		$texto_respuesta = "<p>Su empresa tiene claramente definido el norte y las metas a alcanzar en el mediano plazo, es importante asegurarse que este norte y las metas sean conocidas y acogidas por cada uno de los colaboradores de su empresa, que cada uno de ellos se sienta identificado con la razón de ser de la compañía, y  que este sentido de pertenencia se trasmita a sus clientes y aliados.</p><p>Es primordial seguir fortaleciendo las relaciones con sus clientes, pues ellos son la fuente de potenciales mejoras a sus productos y servicios actuales, y junto con información del entorno ofrecerán insumos para desarrollar nuevos productos o servicios.</p>";
     	}
     	$result->texto_respuesta = $texto_respuesta;
@@ -166,11 +120,9 @@ class Innpulsa
     	$texto_respuesta = "";
     	if($score_human_management<8){
     		$texto_respuesta = "<p>La empresa cuenta con oportunidades de crecer y ser mas competitiva en el mercado si empieza a innovar en su interior, estas innovaciones puede ser enfocadas en productos/servicios, procesos o modelo de negocio. Es importante que, en primera medida, la compañía establezca mecanismos para que los colaboradores planteen sus ideas; y procesos para evaluar, seleccionar y ejecutar las ideas con mayor potencial, y de esta manera comenzar a crear una cultura innovadora dentro la compañía.</p><p>Para esto es primordial ejecutar acciones encaminadas a fortalecer el desarrollo del capital humano de la empresa, en pro de un mayor sentido de pertenencia, una mayor motivación y un clima laboral optimo para el libre desarrollo profesional.</p>";
-    	}
-    	else if($score_human_management<16){
+    	}else if($score_human_management<16){
     		$texto_respuesta = "La empresa cuenta con oportunidades de crecer y ser mas competitiva en el mercado si fortalece la innovación en su interior, estas innovaciones puede ser enfocadas en productos, procesos o modelo de negocio. Es importante acelerar las acciones que están implementando para fortalecer el desarrollo del capital humano de la empresa, y hacer de las innovaciones una realidad en la compañía.";
-    	}
-    	else{
+    	}else{
     		$texto_respuesta = "La empresa ya implementa innovaciones al interior de la compañía, es recomendable que fortalezcan su articulación con el ecosistema de innovación y emprendimiento, y se apalanquen en instrumentos de fomento a la Ciencia, tecnología e innovación, lo cual les permitirá acelerar este proceso innovador y mantenerse a la vanguardia en su industria.";
     	}
     	$result->texto_respuesta = $texto_respuesta;
@@ -185,11 +137,9 @@ class Innpulsa
     	$texto_respuesta = "";
     	if($score_financial_management<8){
     		$texto_respuesta = "<p>Es primordial que siempre la compañía maneje cuentas separadas de las cuentas personales de sus dueños, pues esto le permite conocer,  analizar y tomar los correctivos necesarios para tener una buena salud financiera de la empresa.</p><p>Es importante implementar un mecanismo financiero en su empresa que le permita identificar de manera clara cuáles son sus ingresos, costos  y gastos,  para establecer si su negocio es rentable o no, es decir, saber si está perdiendo o ganando dinero.</p><p>Es recomendable construir estados financieros como balance, estado de resultados y flujo de caja, los cuales le permitirán organizar la información financiera de su empresa de manera periódica para tomar decisiones estratégicas e inteligentes que lo lleven al crecimiento económico de su empresa.</p>";
-    	}
-    	else if($score_financial_management<16){
+    	}else if($score_financial_management<16){
     		$texto_respuesta = "<p>La organización de la información financiera en una empresa es un factor determinante para el funcionamiento de la misma, llevar un control diario de los costos, gastos, ingresos  es imprescindible para estar al tanto de todas las transacciones y poder solventar de forma rápida los problemas de liquidez que puedan darse durante la operación de la empresa.</p><p>Es recomendable implementar al interior de su empresa procedimientos, normas o políticas para el manejo de las diferentes transacciones como: compras, ventas, entradas y salidas de caja, pagos, etc.; esto le permitirá mantener unificada la información.</p>";
-    	}
-    	else{
+    	}else{
     		$texto_respuesta = "Su empresa cuenta con una organización financiera que le permite estar al tanto de las transacciones realizadas por su empresa, se recomienda hacer una revisión y comparación periódica de estos y utilizar y analizar  indicadores  que le permitan determinar el estado de su empresa en términos de crecimiento,  liquidez, eficiencia, desempeño, productividad, entre otros. Se recomienda hacer una revisión periódica de los indicadores financieros para medir la efectividad de sus acciones en el mercado y de su negocio en el tiempo.";
     	}
     	$result->texto_respuesta = $texto_respuesta;
@@ -204,11 +154,9 @@ class Innpulsa
     	$texto_respuesta = "";
     	if($score_comercial_management<8){
     		$texto_respuesta = "<p>Su empresa debe concentrar esfuerzos en definir e identificar con claridad a su cliente, sus necesidades, sus gustos y sus patrones de comportamiento, de manera que pueda garantizar que su oferta de productos y/o servicios es adecuada para su cliente objetivo. Una vez usted conoce a su cliente, es importante diseñar estrategias adecuadas para encontrar los canales para poder llegar a él y de ésta manera aumentar la probabilidad de incrementar  sus ventas.</p><p>Es importante  estar en constante contacto con su cliente validando que sus productos y/o servicios sean adecuados para él, pues es por éste que su compañía se mantiene en el mercado.</p>";
-    	}
-    	else if($score_comercial_management<16){
+    	}else if($score_comercial_management<16){
     		$texto_respuesta = "La empresa debe fortalecer su estrategia  para llegar a sus clientes, utilizando los canales óptimos y manteniendo un diferencial claro de sus productos y/o servicios frente a los de su competencia. Es importante  estar en constante contacto con su cliente validando que sus productos y/o servicios sean adecuados para él, pues es por éste que su compañía se mantiene en el mercado.";
-    	}
-    	else{
+    	}else{
     		$texto_respuesta = "Su empresa se encuentra en un nivel óptimo en el  área de mercadeo y ventas dado que tiene plenamente identificado a su cliente objetivo y su diferencial vs la competencia. No obstante, es importante que la empresa alimente el deseo de ser la número uno en el mercado que atiende, para lo cual se le recomienda que desarrolle plan de expansión de mercado, en dónde contemple nuevos nichos de mercado, posibilidades de internacionalización y su potencial de desarrollar nuevos productos y/o servicios.";
     	}
     	$result->texto_respuesta = $texto_respuesta;
@@ -223,11 +171,9 @@ class Innpulsa
     	$texto_respuesta = "";
     	if($score_production_management<8){
     		$texto_respuesta = "<p>La empresa debe conocer en detalle cómo calcular los precios de venta de sus productos y servicios, partiendo del calculo de los costos y gastos de producción como pueden ser las materias primas, mano de obra, infraestructura, entre otros; y la rentabilidad que esperan obtener, sin dejar de lado que esta información debe ser contrastada con los precios de mercado y de la competencia.</p><p>El ciclo productivo y la capacidad instalada de la compañía debe ser estimada adecuadamente por la empresa, pues esta información es útil para gestionar mejoras que le permitan capturar eficiencias de producción que redunden en una mayor productividad.</p>";
-    	}
-    	else if($score_production_management<16){
+    	}else if($score_production_management<16){
     		$texto_respuesta = "La empresa debe identificar oportunidades de mejora dentro de su proceso productivo que le permitan  ser más eficiente y alcanzar las metas futuras de la compañia,  partiendo del conocimiento de los precios de venta de sus productos y servicios, así como del cumplimiento de la normatividad vigente.";
-    	}
-    	else{
+    	}else{
     		$texto_respuesta = "<p>Su empresa se encuentra en un nivel óptimo en el área de producción, puesto que tiene plenamente definido un proceso de calculo de precio de venta de sus productos y servicios, determinada su capacidad instalada, y cumple con la normatividad vigente.</p><p>Es importante, gestionar una comunicación eficiente entre las áreas de mercadeo y la de producción para incorporar mejora a sus procesos de cara a la satisfacción de los clientes.</p>";
     	}
     	$result->texto_respuesta = $texto_respuesta;
@@ -397,5 +343,357 @@ class Innpulsa
         $cash_flow->aumento_disminucion_disponibles_2015 = $aumento_disminucion_disponibles_2015;
 
         return $cash_flow;
+    }
+
+    public static function getInterpretationCashFlow(Collection $answers, $cash_flow){
+
+        $date = "diciembre de 2015";
+        $ebitda_2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer;
+        $efectivo_neto_operacional_2015 = $cash_flow->efectivo_neto_operacional2015;
+        $efectivo_neto_actividades_inversion_2015 = $cash_flow->efectivo_neto_actividdes_inversion2015;
+        $flujo_caja_libre_2015 = $cash_flow->flujo_caja_libre2015;
+        $efectivo_neto_Actividades_financiacion_2015 = $cash_flow->efectivo_neto_actividades_financiacion2015;
+        $caja_libre_despues_financiacion_2015 = $cash_flow->flujo_caja_libre_despues_financiacion2015;
+        $efectivo_neto_otros_2015 = $cash_flow->efectivo_neto_otros2015;
+        $flujo_caja_neto_2015 = $cash_flow->flujo_caja_neto_2015;
+
+        $interpretation_cash_flow = new \stdClass();
+
+        $interpretation_cash_flow->definition_ebitda = "El EBITDA (por sus siglas en ingles, se traduce como Utilidades antes de intereses, impuestos, depreciación y amortización) es un indicador del desempeño financiero de la empresa y se utiliza para medir el potencial de ingresos del negocio. Generalmente se utiliza para analizar la rentabilidad de una empresa, y compararla frente a otras y a la industria.";
+        $interpretation_cash_flow->interpretation_ebitda = "Para ".$date." la empresa generó un EBITDA de $ ".number_format($ebitda_2015,2,'.',',').", es decir que, después de restarle a las ventas / ingresos de la empresa los costos y gastos de operación, y sin tener en cuenta los gastos que no implican salida de efectivo  como son las depreciaciones y amortizaciones, la empresa cuenta con $ ".number_format($ebitda_2015,2,'.',',')." para atender los requerimientos de efectivo del negocio.";
+        $interpretation_cash_flow->plan_ebitda = "ESTRATÉGICO";
+
+
+        $interpretation_cash_flow->definition_efectivo_neto_operacional = "El efectivo neto operacional, está relacionado con la adquisición, gestión y disposición de activos de corto plazo (inferiores a un año). Muestra cómo, operativamente, se esta gestionando la compañía.";
+        $interpretation_cash_flow->interpretation_efectivo_neto_operacional = "Luego de descontar los requerimientos operativos del negocio la empresa cuenta en ".$date." con $ ".number_format($efectivo_neto_operacional_2015,2,'.',',').", para atender los requerimientos de efectivo para activos de largo plazo y atención de actividades de financiación.";
+        $interpretation_cash_flow->plan_efectivo_neto_operacional = "TÁCTICO";
+
+        $interpretation_cash_flow->definition_efectivo_actividades_inversion = "El flujo de efectivo en actividades de inversión, está relacionado con la adquisición y disposición de activos a largo plazo, no relacionadas con el equivalente a efectivo";
+        if($efectivo_neto_actividades_inversion_2015>0){
+            $interpretation_cash_flow->interpretation_efectivo_actividades_inversion = "Para ".$date." hubo una aumento en los activos  por un valor de $ ".number_format($efectivo_neto_actividades_inversion_2015,2,'.',',').", catalogados como inversión a largo plazo.";
+        }else{
+            $interpretation_cash_flow->interpretation_efectivo_actividades_inversion = "Para ".$date." hubo una disminución en los activos  por un valor de $ ".number_format($efectivo_neto_actividades_inversion_2015,2,'.',',').", catalogados como inversión a largo plazo.";
+        }
+        $interpretation_cash_flow->plan_efectivo_actividades_inversion = "ESTRATÉGICO";
+
+        $interpretation_cash_flow->definition_flujo_caja_libre = "El flujo de caja libre es un indicador que muestra la cantidad de dinero disponible que tiene la empresa  para pagar los accionistas y para cubrir el servicio de deuda";
+        if($flujo_caja_libre_2015>0){
+            $interpretation_cash_flow->interpretation_flujo_caja_libre = "Para ".$date." se tuvo un monto de $ ".number_format($flujo_caja_libre_2015,2,'.',',')." para atender la deuda y pagar a los accionistas.";
+        }else{
+            $interpretation_cash_flow->interpretation_flujo_caja_libre = "Para ".$date." se tuvo un monto de $ ".number_format($flujo_caja_libre_2015,2,'.',',')." para atender la deuda y pagar a los accionistas.";
+        }
+        $interpretation_cash_flow->plan_flujo_caja_libre = "ESTRATÉGICO";
+
+
+        $interpretation_cash_flow->definition_efectivo_actividades_financiacion = "El flujo de efectivo en actividades de financiación está relacionado con el endeudamiento financiero de la empresa.";
+        if($efectivo_neto_Actividades_financiacion_2015>0){
+            $interpretation_cash_flow->interpretation_efectivo_actividades_financiacion = "Para ".$date." se requirío un monto de $ ".number_format($efectivo_neto_Actividades_financiacion_2015,2,'.',',')." para atender la deuda y pagar a los accionistas";
+        }else{
+            $interpretation_cash_flow->interpretation_efectivo_actividades_financiacion = "Para ".$date." no se requirió apalancar la operación con fuentes externas";
+        }
+
+        $interpretation_cash_flow->plan_efectivo_actividades_financiacion = "TÁCTICO";
+
+
+        $interpretation_cash_flow->definition_caja_libre_despues_financiacion = "El flujo de caja libre despues de financiación muestra de manera clara la cantidad de efectivo que posee la empresa, incluyendo el que proviene de fuentes externas, es un índice que sirve para medir la liquidez de la empresa ";
+        $interpretation_cash_flow->interpretation_caja_libre_despues_financiacion = "Para ".$date." el monto disponible es de $ ".number_format($caja_libre_despues_financiacion_2015,2,'.',',');
+        $interpretation_cash_flow->plan_caja_libre_despues_financiacion = "TÁCTICO";
+
+
+        $interpretation_cash_flow->definition_efectivo_neto_otros = "El efectivo neto en otros, refleja el ingreso o salida de efectivo por el comportamiento de otras cuentas no corrientes del activo, pasivo o patrimonio de la empresa, adicionando los ingresos financieros. ";
+        $interpretation_cash_flow->interpretation_efectivo_neto_otros = "Los requerimientos no operativos de la empresa a ".$date." son $ ".number_format($efectivo_neto_otros_2015,2,'.',',');
+        $interpretation_cash_flow->plan_efectivo_neto_otros = "TÁCTICO";
+
+
+        $interpretation_cash_flow->definition_flujo_caja_neto = "Flujo de caja neto es el efectivo disponible después de atender deuda y requerimientos operativos";
+        $interpretation_cash_flow->interpretation_flujo_caja_neto = "Para ".$date." generó disponibilidad de recursos por un monto de $ ".number_format($flujo_caja_neto_2015,2,'.',',');
+        $interpretation_cash_flow->plan_flujo_caja_neto = "ESTRATÉGICO";
+
+        return $interpretation_cash_flow;
+    }
+
+    public static function getFinancialReasons(Collection $answers, $cash_flow)
+    {
+        $financial_reasons = new \stdClass();
+        @$evolucion_ventas2014 = ($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1856)->where('option_code_y', 1842)->first()->answer) - 1;
+
+        @$evolucion_ventas2015 = ($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer) - 1;
+
+        @$evolucion_ebitda2014 = ($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1856)->where('option_code_y', 1934)->first()->answer) - 1;
+
+        @$evolucion_ebitda2015 = ($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer) - 1;
+
+        $capex_ventas2014 = 0;
+        if($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer == 0){
+            $capex_ventas2014 = 0;
+        }else{
+            $capex_ventas2014 = (-1*$cash_flow->ventas_activos_fijos_2014)/$answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer;
+        }
+
+        $capex_ventas2015 = 0;
+        if($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer == 0){
+            $capex_ventas2015 = 0;
+        }else{
+            $capex_ventas2015 = (-1*$cash_flow->ventas_activos_fijos_2015)/$answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer;
+        }
+
+        $roa2014 = 0;
+        if($answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1921)->first()->answer == 0){
+            $roa2014 = 0;
+        }else{
+            $roa2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1937)->first()->answer / $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1921)->first()->answer;
+        }
+
+        $roa2015 = 0;
+        if($answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1921)->first()->answer == 0){
+            $roa2015 = 0;
+        }else{
+            $roa2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1937)->first()->answer / $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1921)->first()->answer;
+        }
+
+        $roe2014 = 0;
+        if($answers->where('question_id', 1392)->where('option_code_x', 1840)->where('option_code_y', 1928)->first()->answer == 0){
+            $roe2014 = 0;
+        }else{
+            $roe2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1937)->first()->answer / $answers->where('question_id', 1392)->where('option_code_x', 1840)->where('option_code_y', 1928)->first()->answer;
+        }
+
+        $roe2015 = 0;
+        if($answers->where('question_id', 1392)->where('option_code_x', 1841)->where('option_code_y', 1928)->first()->answer == 0){
+            $roe2015 = 0;
+        }else{
+            $roe2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1937)->first()->answer / $answers->where('question_id', 1392)->where('option_code_x', 1841)->where('option_code_y', 1928)->first()->answer;
+        }
+
+        $grado_endeudamiento2014 = 0;
+        if($answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1921)->first()->answer == 0){
+            $grado_endeudamiento2014 = 0;
+        }else{
+            $grado_endeudamiento2014 = $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1924)->first()->answer / $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1921)->first()->answer;
+        }
+
+        $grado_endeudamiento2015 = 0;
+        if($answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1921)->first()->answer == 0){
+            $grado_endeudamiento2015 = 0;
+        }else{
+            $grado_endeudamiento2015 = $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1924)->first()->answer / $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1921)->first()->answer;
+        }
+
+        $obligaciones_financieras_ventas2014 = 0;
+        if($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer == 0){
+            $obligaciones_financieras_ventas2014 = 0;
+        }else{
+            $obligaciones_financieras_ventas2014 = ($answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1827)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1831)->first()->answer) / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer;
+        }
+
+        $obligaciones_financieras_ventas2015 = 0;
+        if($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer == 0){
+            $obligaciones_financieras_ventas2015 = 0;
+        }else{
+            $obligaciones_financieras_ventas2015 = ($answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1827)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1831)->first()->answer) / $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer;
+        }
+
+        $obligaciones_financieras_ebitda2014 = 0;
+        if($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer == 0){
+            $obligaciones_financieras_ebitda2014 = 0;
+        }else{
+            $obligaciones_financieras_ebitda2014 = ($answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1827)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1831)->first()->answer) / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer;
+        }
+
+        $obligaciones_financieras_ebitda2015 = 0;
+        if($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer == 0){
+            $obligaciones_financieras_ebitda2015 = 0;
+        }else{
+            $obligaciones_financieras_ebitda2015 = ($answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1827)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1831)->first()->answer) / $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer;
+        }
+
+        $ebitda_gastos_financieros2014 = 0;
+        if($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer == 0){
+            $ebitda_gastos_financieros2014 = 0;
+        }else{
+            $ebitda_gastos_financieros2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer;
+        }
+
+        $ebitda_gastos_financieros2015 = 0;
+        if($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer == 0){
+            $ebitda_gastos_financieros2015 = 0;
+        }else{
+            $ebitda_gastos_financieros2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer;
+        }
+
+        $ebitda_gastos_tdcp_gf2014 = 0;
+        if(($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1827)->first()->answer) == 0){
+            $ebitda_gastos_tdcp_gf2014 = 0;
+        }else{
+            $ebitda_gastos_tdcp_gf2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer / ($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1827)->first()->answer);
+        }
+
+        $ebitda_gastos_tdcp_gf2015 = 0;
+        if(($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1827)->first()->answer) == 0){
+            $ebitda_gastos_tdcp_gf2015 = 0;
+        }else{
+            $ebitda_gastos_tdcp_gf2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer / ($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1827)->first()->answer);
+        }
+
+        $flujo_caja_libre2014 = 0;
+        if($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer == 0){
+            $flujo_caja_libre2014 = 0;
+        }else{
+            $flujo_caja_libre2014 = $cash_flow->flujo_caja_libre2014/$answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer;
+        }
+
+        $flujo_caja_libre2015 = 0;
+        if($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer == 0){
+            $flujo_caja_libre2015 = 0;
+        }else{
+            $flujo_caja_libre2015 = $cash_flow->flujo_caja_libre2015/$answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer;
+        }
+
+        $dias_plazo_cobro2014 = 0;
+        if($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer == 0){
+            $dias_plazo_cobro2014 = 0;
+        }else{
+            $dias_plazo_cobro2014 = ($answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1813)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer)*(12*30);
+        }
+
+        $dias_plazo_cobro2015 = 0;
+        if($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer == 0){
+            $dias_plazo_cobro2015 = 0;
+        }else{
+            $dias_plazo_cobro2015 = ($answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1813)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer)*(12*30);
+        }
+
+        $dias_inventario2014 = 0;
+        if($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1843)->first()->answer == 0){
+            $dias_inventario2014 = 0;
+        }else{
+            $dias_inventario2014 = ($answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1814)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1843)->first()->answer)*(12*30);
+        }
+
+        $dias_inventario2015 = 0;
+        if($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1843)->first()->answer == 0){
+            $dias_inventario2015 = 0;
+        }else{
+            $dias_inventario2015 = ($answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1814)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1843)->first()->answer)*(12*30);
+        }
+
+        $dias_plazo_pago2014 = 0;
+        if($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1843)->first()->answer == 0){
+            $dias_plazo_pago2014 = 0;
+        }else{
+            $dias_plazo_pago2014 = ($answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1828)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1843)->first()->answer)*(12*30);
+        }
+
+        $dias_plazo_pago2015 = 0;
+        if($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1843)->first()->answer == 0){
+            $dias_plazo_pago2015 = 0;
+        }else{
+            $dias_plazo_pago2015 = ($answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1828)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1843)->first()->answer)*(12*30);
+        }
+
+        $ciclo_operacional2014 = $dias_plazo_cobro2014 + $dias_inventario2014 - $dias_plazo_pago2014;
+        $ciclo_operacional2015 = $dias_plazo_cobro2015 + $dias_inventario2015 - $dias_plazo_pago2015;
+
+        $financial_reasons->evolucion_ventas2014 = $evolucion_ventas2014*100;
+        $financial_reasons->evolucion_ventas2015 = $evolucion_ventas2015*100;
+        $financial_reasons->evolucion_ebitda2014 = $evolucion_ebitda2014*100;
+        $financial_reasons->evolucion_ebitda2015 = $evolucion_ebitda2015*100;
+        $financial_reasons->capex_ventas2014 = $capex_ventas2014*100;
+        $financial_reasons->capex_ventas2015 = $capex_ventas2015*100;
+        $financial_reasons->roa2014 = $roa2014*100;
+        $financial_reasons->roa2015 = $roa2015*100;
+        $financial_reasons->roe2014 = $roe2014*100;
+        $financial_reasons->roe2015 = $roe2015*100;
+        $financial_reasons->grado_endeudamiento2014 = $grado_endeudamiento2014*100;
+        $financial_reasons->grado_endeudamiento2015 = $grado_endeudamiento2015*100;
+        $financial_reasons->obligaciones_financieras_ventas2014 = $obligaciones_financieras_ventas2014;
+        $financial_reasons->obligaciones_financieras_ventas2015 = $obligaciones_financieras_ventas2015;
+        $financial_reasons->obligaciones_financieras_ebitda2014 = $obligaciones_financieras_ebitda2014;
+        $financial_reasons->obligaciones_financieras_ebitda2015 = $obligaciones_financieras_ebitda2015;
+        $financial_reasons->ebitda_gastos_financieros2014 = $ebitda_gastos_financieros2014;
+        $financial_reasons->ebitda_gastos_financieros2015 = $ebitda_gastos_financieros2015;
+        $financial_reasons->ebitda_gastos_tdcp_gf2014 = $ebitda_gastos_tdcp_gf2014;
+        $financial_reasons->ebitda_gastos_tdcp_gf2015 = $ebitda_gastos_tdcp_gf2015;
+        $financial_reasons->flujo_caja_libre2014 = $flujo_caja_libre2014;
+        $financial_reasons->flujo_caja_libre2015 = $flujo_caja_libre2015;
+        $financial_reasons->dias_plazo_cobro2014 = $dias_plazo_cobro2014;
+        $financial_reasons->dias_plazo_cobro2015 = $dias_plazo_cobro2015;
+        $financial_reasons->dias_inventario2014 = $dias_inventario2014;
+        $financial_reasons->dias_inventario2015 = $dias_inventario2015;
+        $financial_reasons->dias_plazo_pago2014 = $dias_plazo_pago2014;
+        $financial_reasons->dias_plazo_pago2015 = $dias_plazo_pago2015;
+        $financial_reasons->ciclo_operacional2014 = $ciclo_operacional2014;
+        $financial_reasons->ciclo_operacional2015 = $ciclo_operacional2015;
+        return $financial_reasons;
+    }
+
+    public static function getInterpretationFinancialReasons(Collection $answers, $financial_reasons)
+    {
+        $interpretation_financial_reasons = new \stdClass();
+        $date = "diciembre de 2015";
+
+        if($financial_reasons->evolucion_ventas2015 > 0){
+            $interpretation_financial_reasons->interpretacion_evluacion_ventas = "Para ".$date." existe un crecimiento en ventas del ".number_format($financial_reasons->evolucion_ventas2015,2,'.',',')."%";
+        }else{
+            $interpretation_financial_reasons->interpretacion_evluacion_ventas = "Para ".$date." existe una disminución de las ventas del ".number_format($financial_reasons->evolucion_ventas2015,2,'.',',')."%";
+        }
+        $interpretation_financial_reasons->plan_interpretacion_evluacion_ventas = "OPERATIVO";
+
+        if($financial_reasons->evolucion_ebitda2015 > 0){
+            $interpretation_financial_reasons->interpretacion_evolucion_ebitda = "Para ".$date." existe un crecimiento en el ebitda de ".number_format($financial_reasons->evolucion_ebitda2015,2,'.',',')."%";
+        }else{
+            $interpretation_financial_reasons->interpretacion_evolucion_ebitda = "Para ".$date." existe una disminución del ebitda en ".number_format($financial_reasons->evolucion_ebitda2015,2,'.',',')."%";
+        }
+        $interpretation_financial_reasons->plan_interpretacion_evolucion_ebitda = "OPERATIVO";
+
+        $interpretation_financial_reasons->interpretacion_roa = "Para ".$date." hubo una rentabilidad de ".number_format($financial_reasons->roa2015,2,'.',',')."% con respecto al activo total de la empresa.";
+        $interpretation_financial_reasons->plan_roa = "OPERATIVO";
+
+        $interpretation_financial_reasons->interpretacion_roe = "Para ".$date." hubo una rentabilidad de ".number_format($financial_reasons->roe2015,2,'.',',')."% del patrimonio de la empresa.";
+        $interpretation_financial_reasons->plan_roe = "OPERATIVO";
+
+        $interpretation_financial_reasons->interpretacion_grado_endeudamiento = "Para ".$date." el nivel de endeudamiento de la empresa es de ".number_format($financial_reasons->grado_endeudamiento2015,2,'.',',')."%";
+        $interpretation_financial_reasons->plan_grado_endeudamiento = "OPERATIVO";
+
+        if($financial_reasons->obligaciones_financieras_ventas2015 > 0){
+            $interpretation_financial_reasons->interpretacion_obligaciones_financieras_ventas = "Para ".$date." las obligaciones financieras representa ".number_format($financial_reasons->obligaciones_financieras_ventas2015,2,'.',',')." veces las ventas";
+        }else{
+            $interpretation_financial_reasons->interpretacion_obligaciones_financieras_ventas = "Para ".$date." las obligaciones financieras son menores en ".number_format($financial_reasons->obligaciones_financieras_ventas2015,2,'.',',')." veces las ventas";
+        }
+        $interpretation_financial_reasons->plan_obligaciones_financieras_ventas = "OPERATIVO";
+
+        if($financial_reasons->obligaciones_financieras_ebitda2015 > 0){
+            $interpretation_financial_reasons->interpretacion_obligaciones_financieras_ventas = "Para ".$date." las obligaciones financieras representa ".number_format($financial_reasons->obligaciones_financieras_ebitda2015,2,'.',',')." veces el ebitda";
+        }else{
+            $interpretation_financial_reasons->interpretacion_obligaciones_financieras_ebitda = "Para ".$date." las obligaciones financieras son menores en ".number_format($financial_reasons->obligaciones_financieras_ebitda2015,2,'.',',')." veces el ebitda";
+        }
+        $interpretation_financial_reasons->plan_obligaciones_financieras_ebitda = "OPERATIVO";
+
+        $interpretation_financial_reasons->interpretacion_ebitda_gf = "Para ".$date." el ebitda que atiende la deuda ".number_format($financial_reasons->ebitda_gastos_financieros2015,2,'.',',')." veces";
+        $interpretation_financial_reasons->plan_ebitda_gf = "OPERATIVO";
+
+        $interpretation_financial_reasons->interpretacion_ebitda_gf_dt = "Para ".$date." el ebitda da cobertura a la deuda de corto plazo más sus gastos financieros ".number_format($financial_reasons->ebitda_gastos_tdcp_gf2015,2,'.',',')." veces";
+        $interpretation_financial_reasons->plan_ebitda_gf_dt = "OPERATIVO";
+
+        $interpretation_financial_reasons->interpretacion_flujo_caja_libre = "Para ".$date." el flujo de caja para atender la deuda es de ".number_format($financial_reasons->flujo_caja_libre2015,2,'.',',')." veces";
+        $interpretation_financial_reasons->plan_flujo_caja_libre = "OPERATIVO";
+
+        $interpretation_financial_reasons->interpretacion_dias_plazo_cobro = "Para ".$date." el promedio de días de cobro de la cartera es de ".number_format($financial_reasons->dias_plazo_cobro2015,2,'.',',')." veces";
+        $interpretation_financial_reasons->plan_dias_plazo_cobro = "OPERATIVO";
+
+        $interpretation_financial_reasons->interpretacion_dias_inventario = "Para ".$date." los días de inventario acumulados son ".number_format($financial_reasons->dias_inventario2015,2,'.',',')." veces";
+        $interpretation_financial_reasons->plan_dias_inventario = "OPERATIVO";
+
+        $interpretation_financial_reasons->interpretacion_dias_plazo_pago = "Para ".$date." el pago promedio de proveedores en días es de ".number_format($financial_reasons->dias_plazo_pago2015,2,'.',',');
+        $interpretation_financial_reasons->plan_dias_plazo_pago = "OPERATIVO";
+
+        if($financial_reasons->ciclo_operacional2015 < 0){
+            $interpretation_financial_reasons->interpretacion_ciclo_operacional = "Para ".$date." el pago a proveedores está tomando mayor tiempo que la recolección de cartera, indicando mayor liquidez (deseable)";
+        }else{
+            $interpretation_financial_reasons->interpretacion_ciclo_operacional = "Para ".$date." el cobro de cartera toma más tiempo que el pago a proveedores poniéndolo en riesgo de liquidez";
+        }
+        $interpretation_financial_reasons->plan_ciclo_operacional = "OPERATIVO";
+
+        return $interpretation_financial_reasons;
     }
 }
