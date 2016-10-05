@@ -222,7 +222,7 @@ class Entidad extends BaseModel {
     		break;
 		}
 
-		if(Input::has('category')){
+		if(Input::has('category')) {
 			$query->where('dato_entidad.codigo_categoria_proyecto', Input::get('category'));
 		}
 
