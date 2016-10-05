@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use App\AsignacionJurado;
+use App\AsignacionJurado, App\ItemEvaluacionEmprendimiento;
 
 class EvaluacionEmprendimientoController extends Controller
 {
@@ -59,9 +59,18 @@ class EvaluacionEmprendimientoController extends Controller
 	 * @param  int  $id
 	 * @return \Illuminate\Http\Response
 	 */
-	public function show($id)
+	public function show(Request $request, $id)
 	{
-		//
+		$data = AsignacionJurado::getDataProject($id, $request->program);
+
+		if(!$data instanceof AsignacionJurado) {
+            abort(404);
+		}
+
+		if ($request->ajax()) {
+			return response()->json( AsignacionJurado::buildProjectsEvaluation($data) );
+		}
+		return view('core/evaluator/main');
 	}
 
 	/**

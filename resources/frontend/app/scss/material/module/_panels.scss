@@ -3,10 +3,15 @@
 // Styles for panels
 // ---------------------
 
+//
+// Variables
+//
+$panel-padding: rem-calc(30 25);
+
 // panel for info
 // --------------
 .panel-info {
-	@include panel( $padding: rem-calc(30) );
+	@include panel( $padding: $panel-padding );
 	border: 0px;
 	@include box-shadow($panel-shadow);
 	position: relative;
@@ -36,12 +41,12 @@
 		@include box-sizing(content-box);
 		position: relative;
 		top: 0;
-		left: rem-calc(-30);
+		left: -#{nth($panel-padding, 2)};
 		width: 100%;
 		line-height: rem-calc(40);
 		padding: {
-			left: rem-calc(30);
-			right: rem-calc(30);
+			left: nth($panel-padding, 2);
+			right: nth($panel-padding, 2);
 		}
 		color: $base;
 		background-color: $color-main-wrap-alt;
@@ -52,12 +57,19 @@
 		.icon-title {
 			margin-right: rem-calc(10);
 		}
+
+		.edit-field-button {
+			margin: {
+				top: .5em;
+				right: 0;
+			}
+		}
 	}
 
-	.edit-field-button {
-		margin: {
-			top: .5em;
-			right: 0;
+	.title-panel-single {
+		margin-bottom: rem-calc(25);
+		font: {
+			weight: $font-weight-bold;
 		}
 	}
 }
@@ -65,7 +77,7 @@
 // panel for content
 // -----------------
 .panel-content {
-	@include panel( $padding: rem-calc(30) );
+	@include panel( $padding: $panel-padding );
 	border: 0px;
 	@include box-shadow($panel-shadow);
 	position: relative;
@@ -79,11 +91,11 @@
 	&.with-header {
 		.content-header-panel {
 			position: relative;
-			top: rem-calc(-30);
-			left: rem-calc(-30);
+			top: -#{nth($panel-padding, 2)};
+			left: -#{nth($panel-padding, 2)};
 			@include box-sizing(content-box);
 			padding: {
-				right: rem-calc(30);
+				right: nth($panel-padding, 2);
 			}
 		}
 	}
@@ -107,12 +119,12 @@
 		@include box-sizing(content-box);
 		position: relative;
 		top: 0;
-		left: rem-calc(-30);
+		left: -#{nth($panel-padding, 2)};
 		width: 100%;
 		line-height: rem-calc(70);
 		padding: {
-			left: rem-calc(30);
-			right: rem-calc(30);
+			left: nth($panel-padding, 2);
+			right: nth($panel-padding, 2);
 		}
 		color: $tuatara;
 		background-color: $color-main-wrap-alt;
@@ -134,7 +146,7 @@
 // panel for detail
 // ----------------
 .panel-detail {
-	@include panel( $bg: $gray-lighter, $padding: rem-calc(30) );
+	@include panel( $bg: $gray-lighter, $padding: $panel-padding );
 	border: 0px;
 	position: relative;
 
@@ -147,11 +159,11 @@
 	&.with-header {
 		.content-header-panel {
 			position: relative;
-			top: rem-calc(-30);
-			left: rem-calc(-30);
+			top: -#{nth($panel-padding, 2)};
+			left: -#{nth($panel-padding, 2)};
 			@include box-sizing(content-box);
 			padding: {
-				right: rem-calc(30);
+				right: nth($panel-padding, 2);
 			}
 		}
 	}
@@ -175,12 +187,12 @@
 		@include box-sizing(content-box);
 		position: relative;
 		top: 0;
-		left: rem-calc(-30);
+		left: -#{nth($panel-padding, 2)};
 		width: 100%;
 		line-height: rem-calc(70);
 		padding: {
-			left: rem-calc(30);
-			right: rem-calc(30);
+			left: nth($panel-padding, 2);
+			right: nth($panel-padding, 2);
 		}
 		color: $tuatara;
 		background-color: $color-main-wrap-alt;
@@ -206,7 +218,7 @@
 	&.round { @include border-radius($global-rounded); }
 
 	.panel-item {
-		@include panel( $bg: $white, $padding: rem-calc(30) );
+		@include panel( $bg: $white, $padding: $panel-padding );
 		border: 0;
 		border-top: 3px solid transparent;
 		position: relative;
@@ -225,7 +237,7 @@
 .content-header-panel {
 	display: block;
 	position: relative;
-	padding: rem-calc(40 30);
+	padding: rem-calc(40) nth($panel-padding, 2);
 	background-color: $secondary-bg-color;
 	width: 100%;
 	border-bottom: 10px solid $gray-lighter;
@@ -234,9 +246,20 @@
 	&:not(.no-shadow) {
 		@include box-shadow(0px 1px 6px rgba($black, .2));
 	}
+	&.no-border {
+		border: none;
+	}
 
 	.hpanel-title {
 		padding: 0;
+		font: {
+			size: rem-calc(32);
+		}
+
+		.icon-hpanel {
+			margin-left: rem-calc(15);
+			background-color: rgba($white, .1);
+		}
 	}
 
 	&.radius-top {
@@ -248,6 +271,10 @@
 	}
 
 	&.header-section {
+		padding: {
+			top: rem-calc(35);
+			bottom: rem-calc(35);
+		}
 		border-bottom: none;
 	}
 
@@ -262,8 +289,8 @@
 			$has-transition: false
 		);
 		position: absolute;
-		right: rem-calc(30);
-		bottom: rem-calc(-30);
+		right: nth($panel-padding, 2);
+		bottom: -#{nth($panel-padding, 2)};
 		@include box-shadow(0px 0px 0px 1px $white, 0px 4px 10px rgba($black, .2));
 		@include background-clip(padding-box);
 

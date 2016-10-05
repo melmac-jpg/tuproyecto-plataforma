@@ -4,12 +4,42 @@
 
 	#wrapper-detail-project {
 
+		.header-section {
+			padding-bottom: rem-calc(65);
+		}
+
 		#project-header-content {
-			background-color: $white;
-			padding: rem-calc(30 0);
+			background-color: transparent;
+			padding: rem-calc(0 0 18);
+			margin-top: rem-calc(-45);
+			position: relative;
+			z-index: 1;
+
+			.card-project-detail, .card-project-detail-info {
+				margin: 0;
+				height: 100%;
+				padding-bottom: rem-calc(70);
+
+				.project-action-detail {
+					position: absolute;
+					width: 100%;
+					bottom: 0;
+				}
+
+				ul.project-list-info {
+					list-style: outside none none;
+					margin: 0;
+				}
+			}
+
+			.card-project-detail {
+				.project-action-detail {
+					z-index: 3;
+				}
+			}
 
 			#project-main-image {
-				@include box-shadow(1px 1px 3px $iron);
+				min-height: rem-calc(345);
 			}
 
 			.project-top-info-item {
@@ -19,9 +49,32 @@
 			}
 		}
 
+		#project-submenu-tabs {
+			background-color: $white;
+			@include box-shadow($panel-shadow);
+			@include border-radius($global-radius);
+			padding: rem-calc(0 15);
+
+			#project-tabs-filter {
+				border-bottom: none;
+
+				.tab-title, dd {
+					a {
+						line-height: rem-calc(60);
+					}
+				}
+			}
+		}
+
 		#project-detail-content {
 			padding: {
 				top: rem-calc(20);
+			}
+
+			.project-bottom-info-item {
+				margin: {
+					bottom: rem-calc(20);
+				}
 			}
 
 			.content-sponsor-list {
@@ -101,8 +154,9 @@
 				  }
 
 				  a {
-				    color: $iron;
-				    font-size: rem-calc(26);
+				    color: $gray-base;
+				    font-size: rem-calc(24);
+				    line-height: normal;
 				  }
 				}
 			}
@@ -112,13 +166,77 @@
 			background-color: $color-main-wrap-alt;
 			@include box-shadow(0px 2px 2px $iron);
 		}
+
+		// style for content program review
+		.submenu-tabs-review-program {
+			background-color: $white;
+			padding: rem-calc(0 25);
+			@include box-sizing(border-box);
+			@include side-radius(top);
+
+			.project-program-submenu-review {
+				border-bottom: none;
+			}
+		}
+
+		#content-review-program-project {
+
+			.panel-review-program-project {
+				padding: rem-calc(0 0 25);
+
+				table {
+					margin: 0;
+
+					tr {
+						th, td {
+							padding: rem-calc(15 25);
+						}
+					}
+				}
+
+				ul.list-detail-program-review {
+
+					label {
+						margin-bottom: 0;
+					}
+
+					> li:not(:last-of-type) {
+						margin-bottom: rem-calc(10);
+					}
+				}
+
+				.inner-panel-program-review {
+					background-color: $white;
+					padding: rem-calc(35 25);
+
+					& + table {
+						thead {
+							background-color: $white;
+							border-bottom: none;
+						}
+					}
+				}
+			}
+
+			.inner-section-program-review {
+				background-color: $gray-light-alt;
+				padding: rem-calc(35 25);
+
+				& + table {
+					thead {
+						background-color: $gray-light-alt;
+						border-bottom: none;
+					}
+				}
+			}
+		}
 	}
 
 	// containers edit form
 	#container-form-videodata {
 		width: rem-calc(700);
 	}
-	#container-form-name, #container-form-location {
+	#container-form-name, #container-form-location, #container-form-industry {
 		width: rem-calc(360);
 	}
 }

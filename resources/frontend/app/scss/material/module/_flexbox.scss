@@ -81,7 +81,7 @@
 		color: inherit;
 		padding: rem-calc(0 10);
 
-		&:hover {
+		&:hover, &:focus {
 			color: $sky-blue;
 			text-decoration: none;
 		}

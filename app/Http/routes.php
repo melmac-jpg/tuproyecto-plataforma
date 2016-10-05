@@ -121,7 +121,7 @@ Route::group(['middleware' => 'auth'], function()
 		{
 			Route::resource('discusion', 'DiscusionAsesoriaController', ['only' => ['index','store','destroy']]);
 			// Evaluation
-			Route::group(array('prefix' => 'evaluacion'), function()
+			Route::group(['prefix' => 'evaluacion'], function()
 			{
 				Route::resource('mentor', 'EvaluacionAsesoriaController', ['only' => ['index','store']]);
 				Route::get('mentor/create/{user}', ['as' => 'mentoria.preguntas.evaluacion.mentor.create', 'uses' => 'EvaluacionAsesoriaController@create']);
@@ -135,10 +135,10 @@ Route::group(['middleware' => 'auth'], function()
 	/*
 	| Prefix File
 	*/
-	Route::group(array('prefix' => 'file'), function()
+	Route::group(['prefix' => 'file'], function()
 	{
-		Route::post('temp', array('as' => 'file.temp', 'uses' => 'FileController@temp'));
-		Route::post('crop', array('as' => 'file.crop', 'uses' => 'FileController@crop'));
+		Route::post('temp', ['as' => 'file.temp', 'uses' => 'FileController@temp']);
+		Route::post('crop', ['as' => 'file.crop', 'uses' => 'FileController@crop']);
 	});
 
 });
@@ -159,6 +159,7 @@ Route::group(['prefix' => 'usuario'], function()
 	Route::resource('redusuario', 'RedUsuarioController', ['only' => ['index','store', 'show', 'update']]);
 	Route::resource('conceptos', 'ConceptoController', ['only' => ['index']]);
 	Route::resource('discusion', 'DiscusionUsuarioController', ['only' => ['index','store','destroy']]);
+	Route::resource('convocatorias', 'RegistroFaseUsuarioController', ['only' => ['index']]);
 
 	Route::get('auth', ['as' => 'usuario.auth', 'uses' => 'UsuarioController@auth']);
 	Route::get('confirmdeactivation', ['as' => 'usuario.confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
@@ -173,9 +174,9 @@ Route::group(['prefix' => 'usuario'], function()
 	*/
 	Route::group(['prefix' => 'confirmacion'], function()
 	{
-		Route::get('correo', array('as' => 'usuario.confirmacion', 'uses' => 'UsuarioController@confirmAccount'));
-		Route::post('correo', array('as' => 'usuario.confirmacion.email', 'uses' => 'UsuarioController@sendMailConfirmation'));
-		Route::get('confirmar', array('as' => 'usuario.confirmacion.confirmar', 'uses' => 'RedUsuarioController@confirm'));
+		Route::get('correo', ['as' => 'usuario.confirmacion', 'uses' => 'UsuarioController@confirmAccount']);
+		Route::post('correo', ['as' => 'usuario.confirmacion.email', 'uses' => 'UsuarioController@sendMailConfirmation']);
+		Route::get('confirmar', ['as' => 'usuario.confirmacion.confirmar', 'uses' => 'RedUsuarioController@confirm']);
 	});
 
 	/*
@@ -236,13 +237,7 @@ Route::group(['prefix' => 'proyecto'], function()
 	});
 	Route::resource('mentoremprendimiento', 'MentorEmprendimientoController', ['only' => ['index','store']]);
 
-	/*
-	| Prefix AnswersBusinessModel
-	*/
-	Route::group(['prefix' => 'modelonegocio'], function()
-	{
-		Route::resource('respuesta', 'RespuestaModeloNegocioController', ['only' => ['index','store']]);
-	});
+	Route::get('{type}', ['as' => 'proyecto.tipo', 'uses' => 'ProyectoController@index'])->where('type', 'empresas|proyectos|grupos|micontenido');
 	Route::get('{proyecto}', ['as' => 'proyecto.proyecto', 'uses' => 'ProyectoController@showUrl']);
 	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|integrantes|productos|convocatorias|discusiones|documentos|encuestas');
 
@@ -374,9 +369,9 @@ Route::resource('marketplace', 'ProductoController', ['only' => ['index','create
 */
 Route::group(['prefix' => 'evaluacion'], function()
 {
-
+	Route::resource('item', 'EvaluacionItemEmprendimientoController', ['only' => ['index', 'store']]);
 });
-Route::resource('evaluacion', 'EvaluacionEmprendimientoController', ['only' => ['index']]);
+Route::resource('evaluacion', 'EvaluacionEmprendimientoController', ['only' => ['index', 'show']]);
 
 
 /*
@@ -408,6 +403,7 @@ Route::group(['prefix' => 'encuesta'], function()
 	Route::get('register', ['as' => 'encuesta.register', 'uses' => 'EncuestaController@register']);
 	Route::get('revision/{encuesta}/{usuario}', ['as' => 'encuesta.revision', 'uses' => 'EncuestaController@revision']);
 	Route::get('cancelar/{encuesta}', ['as' => 'encuesta.cancelar', 'uses' => 'EncuestaController@cancelar']);
+	Route::get('informe', ['as' => 'encuesta.informe', 'uses' => 'EncuestaController@informe']);
 });
 Route::resource('encuesta', 'EncuestaController', ['only' => ['index', 'show', 'update']]);
 

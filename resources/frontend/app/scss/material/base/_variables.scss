@@ -78,9 +78,10 @@ $light-purple-blue: #646F93 !default;
 $sky-blue: $secondary-color !default;
 $purple-blue: #2A3670 !default;
 $deep-blue: #0E1332 !default;
-$gray-base: #8C8C8C !default;
-$gray-light: scale_color($gray-base, $lightness: 30%) !default;
-$gray-dark: scale_color($gray-base, $lightness: -30%) !default;
+$gray-base: #959595 !default;
+$gray-light: scale_color($gray-base, $lightness: 35%) !default;
+$gray-dark: scale_color($gray-base, $lightness: -35%) !default;
+$gray-lighter-alt: scale_color($gray-light, $lightness: 35%) !default;
 $gray-lighter: #FBFBFB !default;
 $gray-light-alt: #F7F7F7 !default;
 $gray-cloud: #F2F2F2 !default;
@@ -114,12 +115,18 @@ $color-mentor:  #40BFFF !default;
 // ==================================
 // d. Override Materialize variables
 // ==================================
-$dropdown-hover-bg-color: $gray-light-alt;
+// general
 $placeholder-text-color: $iron;
-$input-success-color: initial;
 $radio-empty-color: $gray-base;
-$input-height: 3rem;
 $gutter-width: 1.25rem;
+// form
+$input-success-color: initial;
+$input-height: 3rem;
+// dropdown
+$dropdown-hover-bg-color: $gray-light-alt;
+// card
+$card-link-color: none;
+$card-link-color-light: none;
 
 
 // ==========
@@ -164,7 +171,7 @@ $form-small-text: #7F8080 !default;
 // 6. box, panel & block
 // =====================
 $box-shadow-item: 0px 2px 5px rgba($black,0.3) !default;
-$box-shadow-item-hover: 0px 5px 12px rgba($black,0.3) !default;
+$box-shadow-item-hover: 0px 6px 7px rgba($black,0.3) !default;
 $panel-shadow: 0px 2px 5px rgba($black, 0.3) !default;
 
 // =================================

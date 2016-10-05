@@ -49,7 +49,12 @@ app || (app = {});
             'nombre_privacidad_contenido': '',
             'icono_privacidad_contenido':'',
             'nombre_categoria_proyecto': '',
-            'institution': 0
+            'institution': 0,
+			'nickname_founder': '',
+			'imagen_founder': '',
+			'nombre_founder': '',
+			'ciudad_founder': '',
+			'pais_founder': ''
         },
 
         /**

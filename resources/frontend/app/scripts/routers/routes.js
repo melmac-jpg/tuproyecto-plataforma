@@ -26,7 +26,7 @@ app || (app = {});
 			// 'mentoria/:rol/sesiones/calificacion/create(?*queryString)': 'getMentoringCalificationTask',
 			// 'mentoria/:rol/sesiones/evaluacion/create(?*queryString)': 'toMentoringEvalSession',
 			'proyecto/:proyecto(/:tab)': 'getProject',
-			'proyecto(/)(?*queryString)': 'getProjectMain',
+			'proyecto(/:type)(?*queryString)': 'getProjectMain',
 			'convocatoria(/)(?*queryString)': 'getCallMain',
 			'convocatoria/:convocatoria': 'getCall',
 			'convocatoria/:convocatoria/aplicar/:step(?*queryString)': 'applyToProgram',
@@ -60,8 +60,8 @@ app || (app = {});
 			'register(/)': 'initRegister',
 			'notificaciones(/)': 'getNotificationMain',
 			'discusion/:discusion': 'getDiscussion',
+			'evaluacion/:evaluacion(?*queryString)': 'getEvaluation',
 			'evaluacion(/)': 'getEvaluationProjectsMain'
-
 		},
 
 		/**
@@ -69,6 +69,9 @@ app || (app = {});
 		*/
 		initialize : function ( opts ){
 			// Initialize resources
+
+			// Matches route proyecto
+  			this.route(/^proyecto\/(empresas|proyectos|grupos|micontenido)\??(.*)?/, 'getProjectMain');
 
 			/*Login Resources*/
 			this.socialLoginView = new app.SocialLoginView({
@@ -168,7 +171,7 @@ app || (app = {});
 
 			//Events handlers
 			this.on('route', this.checkSection );
-			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor route:getMentorsMain route:getMentorProfile route:toEvaluationMentor route:getQuestionsMain route:getDiscussion route:getEvaluationProjectsMain', this.buildBreadcrumb );
+			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor route:getMentorsMain route:getMentorProfile route:toEvaluationMentor route:getQuestionsMain route:getDiscussion route:getEvaluationProjectsMain route:getEvaluation', this.buildBreadcrumb );
 			/*handlers*/
 			this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
 			this.on('route:getForumMain route:getProject route:getGroup route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
@@ -197,7 +200,7 @@ app || (app = {});
 		start: function () {
 			var config = { pushState: true };
 
-			if( document.domain.search(/(192.168.1.24|localhost)/gi) != '-1' )
+			if( document.domain.search(/(192.168.1.23|localhost)/gi) != '-1' )
 				config.root = '/plataforma/public/';
 
 			Backbone.history.start( config );
@@ -503,12 +506,18 @@ app || (app = {});
 		/**
 		* Init Main Project
 		*/
-		getProjectMain: function (queryString) {
+		getProjectMain: function (type, queryString) {
+
+			type || ( type = 'principal' );
 
 			var queries = this.parseQueryString(queryString);
-			queries.v || (queries.v = 'list');
+			queries.v || (queries.v = 'grid');
 
-			var parameters = { dataFilter: queries };
+			var parameters = {
+				type: type,
+				dataFilter: queries
+			};
+
 
 			if ( this.projectListView instanceof Backbone.View ){
 				this.projectListView.stopListening();
@@ -1263,7 +1272,7 @@ app || (app = {});
 		},
 
 		/**
-		* show view evaluator
+		* show list evaluator
 		*/
 		getEvaluationProjectsMain: function () {
 
@@ -1274,6 +1283,30 @@ app || (app = {});
 
 			this.evaluationProjectBase.parameters = _.extend({}, this.evaluationProjectBase.parameters, parameters);
 			this.evaluationProjectBase.render();
+		},
+
+		/**
+		* show view evaluator
+		*/
+		getEvaluation: function (eval, queryString) {
+
+
+			var program = this.parseQueryString(queryString);
+			
+			this.projectEvaluationModel = new app.ProjectEvaluationModel();
+			this.projectEvaluationModel.idAttribute = 'nickname_usuario';
+			this.projectEvaluationModel.set({'nickname_usuario': eval}, {'silent':true});
+
+
+            if ( this.evaluationDetailView instanceof Backbone.View ){
+                this.evaluationDetailView.stopListening();
+                this.evaluationDetailView.undelegateEvents();
+            }
+
+            this.evaluationDetailView = new app.EvaluationDetailView({ model: this.projectEvaluationModel });
+            this.projectEvaluationModel.fetch({
+                data: {program: program.program}
+            }); 
 		}
 
 	}) );

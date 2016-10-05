@@ -1186,7 +1186,8 @@
 		<div class="row">
 			<div class="small-12 columns">
 				<div class="class-detail-container">
-					<p class="text-sm gray-light-text">{{ App\ClaseEmprendimiento::getClassEntity()->where('codigo_clase_emprendimiento', App\ClaseEmprendimiento::getClass('company'))->first()->descripcion_clase_emprendimiento }}</p>
+					<p class="text-sm gray-base-text">{{ App\ClaseEmprendimiento::getClassEntity()->where('codigo_clase_emprendimiento', App\ClaseEmprendimiento::getClass('company'))->first()->descripcion_clase_emprendimiento }}</p>
+					&nbsp;
 				</div>
 			</div>
 		</div>

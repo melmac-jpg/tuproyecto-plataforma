@@ -64,6 +64,10 @@
 	// 	background-color: #{$background-body};
 	// }
 }
+%inst-dgradient-secondary {
+	@include gradient-diagonal($secondary-bg-color, lighten($secondary-bg-color, 5%));
+}
+
 %box-bgcolor {
 	background-color: $lighter-blue;
 }

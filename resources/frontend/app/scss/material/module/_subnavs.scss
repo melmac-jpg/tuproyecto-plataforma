@@ -17,35 +17,32 @@
 		$active-bg-hover: $active-bg
 	);
 
+  margin-left: 0;
 	overflow-x: auto;
-    white-space: nowrap;
+  white-space: nowrap;
 
 	@if $style-items {
 
 		> li, > dd {
 			display: inline-block;
+			line-height: 1;
 			margin: {
 				left: 0px;
 			}
 
-		    &:before {
-		      display: inline-block;
-		    }
+	    &:before {
+	      display: inline;
+	    }
+
+	    &:first-child:before {
+        content: "";
+        margin: 0;
+        display: block;
+      }
 
 			> a {
 				font: {
 					weight: inherit;
-				}
-
-				i {
-					vertical-align: middle;
-					font-size: rem-calc(21);
-					margin: {
-						right: rem-calc(8);
-					}
-					&.icon-bottom {
-						vertical-align: bottom;
-					}
 				}
 			}
 
@@ -63,11 +60,22 @@
 				&.small  { @extend .small !optional; }
 				&.medium { @extend .medium !optional; }
 				&.large  { @extend .large !optional; }
+
+				i {
+					vertical-align: middle;
+					font-size: 1.4em;
+					margin: {
+						right: rem-calc(8);
+					}
+					&.icon-bottom {
+						vertical-align: bottom;
+					}
+				}
 			}
 
 			&.active {
 				> a {
-					color: $sky-blue;
+					color: $active-color;
 
 					&:hover, &:focus {
 						color: $active-color;
@@ -102,6 +110,15 @@
 .views-sub-nav {
 	@include btn-sub-nav-default;
 	margin: rem-calc(8 0 8);
+}
+
+.views-filter-nav {
+	@include btn-sub-nav-default(
+		$btn-font-size: rem-calc(25),
+		$active-color: $steel,
+		$active-bg: transparent,
+		$style-items: true
+	);
 }
 
 .magellan-container {
