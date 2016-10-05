@@ -646,7 +646,7 @@
 
 	 						<% if(owner){ %>
 		 						<li>
-									<a href="#" title="Editar" class="link-edit-project">
+									<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': nickname_usuario })) %>" title="Editar">
 										<span class="item-icon xsmall item-icon-project"><i class="mdi mdi-pencil"></i></span>
 									</a>
 								</li>
