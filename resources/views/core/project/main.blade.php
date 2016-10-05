@@ -518,7 +518,7 @@
 													{{-- Render template edit form--}}
 												</div>
 												<div class="content-sponsor-list">
-													<ul class="list-sponsor-project list-data-editing mobile-block-grid-2 tablet-block-grid-4">
+													<ul class="list-sponsor-project list-data-editing mobile-block-grid-2 tablet-block-grid-5 medium-block-grid-6">
 														{{-- Render views item of sponsor --}}
 													</ul>
 												</div>

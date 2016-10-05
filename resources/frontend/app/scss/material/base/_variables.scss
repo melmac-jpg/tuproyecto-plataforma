@@ -81,7 +81,8 @@ $deep-blue: #0E1332 !default;
 $gray-base: #959595 !default;
 $gray-light: scale_color($gray-base, $lightness: 35%) !default;
 $gray-dark: scale_color($gray-base, $lightness: -35%) !default;
-$gray-lighter: scale_color($gray-light, $lightness: 35%) !default; //#FBFBFB
+$gray-lighter-alt: scale_color($gray-light, $lightness: 35%) !default;
+$gray-lighter: #FBFBFB !default;
 $gray-light-alt: #F7F7F7 !default;
 $gray-cloud: #F2F2F2 !default;
 $gray-rain: #EDEDED !default;
