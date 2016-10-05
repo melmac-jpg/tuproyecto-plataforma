@@ -633,7 +633,7 @@
 			</div>
 			<div class="tablet-9 columns">
 				<div class="tabs-content">
-					<div id="content-review-program-project" class="content">
+					<div id="content-review-program-project" class="content active">
 						{{-- Render review program --}}
 					</div>
 				</div>
