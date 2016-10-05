@@ -393,9 +393,13 @@
 								<li class="tab-title <%- tab=='basico' ? 'active' : '' %>">
 									<a href="#project-basic" title="Información general" class="get-basic-project" aria-controls="project-basic">Información general</a>
 								</li>
-								<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
-									<a href="#project-programs" title="Convocatorias" class="get-programs-project" aria-controls="project-programs">Convocatorias</a>
-								</li>
+
+								<% if(this.model.get('owner') || this.model.get('creator')) { %>
+									<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
+										<a href="#project-programs" title="Convocatorias" class="get-programs-project" aria-controls="project-programs">Convocatorias</a>
+									</li>
+								<% } %>
+
 								<li class="tab-title <%- tab=='integrantes' ? 'active' : '' %>">
 									<a href="#project-members" title="Integrantes" class="get-members-project" aria-controls="project-members">Integrantes</a>
 								</li>

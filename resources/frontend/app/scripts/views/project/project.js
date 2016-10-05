@@ -114,9 +114,9 @@ app || (app = {});
 
 			var attributes = this.model.toJSON();
 
-			this.parameters.tab = ((this.model.get('institution') == window._tp.getInstitution['terpel'] || this.model.get('institution') == window._tp.getInstitution['ecopetrol']) && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
+			this.parameters.tab = (this.model.get('institution') == window._tp.getInstitution['terpel'] && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
 
-			attributes.tab = ((this.model.get('institution') == window._tp.getInstitution['terpel'] || this.model.get('institution') == window._tp.getInstitution['ecopetrol']) && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
+			attributes.tab = (this.model.get('institution') == window._tp.getInstitution['terpel'] && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
 
 			this.$el.html( this.template(attributes) );
 
@@ -262,7 +262,7 @@ app || (app = {});
 				}
 			});
 
-		   if(this.model.get('institution') != window._tp.getInstitution['terpel'] && this.model.get('institution') != window._tp.getInstitution['ecopetrol'] ) {
+		   if(this.model.get('institution') != window._tp.getInstitution['terpel']) {
 				// Interests
 				this.interestsList.fetch({
 					data: {codigo_usuario: this.model.get('codigo_usuario')},
@@ -295,18 +295,22 @@ app || (app = {});
 			   }
 			});
 
-			// Programs
-			this.projectProgramListView = new app.ProjectProgramListView({
-		        collection: this.callList,
-		        parameters: {
-		        	'entityModel': this.model
-		        }
-			});
-			// Render list program
-			this.projectProgramListView.render();
-			this.projectProgramListView.trigger('getdata', {
-				'codigo_usuario': this.model.get('codigo_usuario')
-			});
+			//  View programs is only seen by the owner or creator
+			if(this.model.get('owner') || this.model.get('creator')) {
+				// Programs
+				this.projectProgramListView = new app.ProjectProgramListView({
+			        collection: this.callList,
+			        parameters: {
+			        	'entityModel': this.model
+			        }
+				});
+
+				// Render list program
+				this.projectProgramListView.render();
+				this.projectProgramListView.trigger('getdata', {
+					'codigo_usuario': this.model.get('codigo_usuario')
+				});
+			}
 
 			// to check project tabs
 			if( this.parameters.tab.length ){
