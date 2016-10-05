@@ -184,7 +184,7 @@
 							<td><%- report.cash_flow.efectivo_neto_operacional2015 %></td>
 						</tr>
 						<tr>
-							<td colspan="4">FLUJO DE EFECTIVO EN ACTIVIDADES DE INVERSION</td>
+							<td colspan="3">FLUJO DE EFECTIVO EN ACTIVIDADES DE INVERSION</td>
 						</tr>
 						<tr>
 							<td>(Mantenimiento y Expansión) / Venta de Activos Fijos</td>
@@ -212,7 +212,7 @@
 							<td><%- report.cash_flow.flujo_caja_libre2015 %></td>
 						</tr>
 						<tr>
-							<td colspan="4">FLUJO DE EFECTIVO EN ACTIVIDADES DE FINANCIACION</td>
+							<td colspan="3">FLUJO DE EFECTIVO EN ACTIVIDADES DE FINANCIACION</td>
 						</tr>
 						<tr>
 							<td>(-/+) Gastos Financieros</td>
@@ -240,7 +240,7 @@
 							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2015 %></td>
 						</tr>
 						<tr>
-							<td colspan="4">OTROS FLUJOS DE EFECTIVO</td>
+							<td colspan="3">OTROS FLUJOS DE EFECTIVO</td>
 						</tr>
 						<tr>
 							<td>Ingresos Financieros</td>
@@ -296,6 +296,310 @@
 							<td>(AUMENTO) / DISMINUCION EN DISPONIBLE (8)</td>
 							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2014 %></td>
 							<td><%- report.cash_flow.flujo_caja_libre_despues_financiacion2015 %></td>
+						</tr>
+					</tbody>
+				</table>
+
+				<br>
+				Interpretación flujo de efectivo generado por la operación
+				<br />
+
+				<table border="1" cellspacing="0" cellpadding="0">
+					<thead>
+						<tr>
+							<th>Definición</th>
+							<th>Interpretación</th>
+							<th>Plan</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><%- report.interpretation_cash_flow.definition_ebitda %></td>
+							<td><%- report.interpretation_cash_flow.interpretation_ebitda %></td>
+							<td><%- report.interpretation_cash_flow.plan_ebitda %></td>
+						</tr>
+						<tr>
+							<td><%- report.interpretation_cash_flow.definition_efectivo_neto_operacional %></td>
+							<td><%- report.interpretation_cash_flow.interpretation_efectivo_neto_operacional %></td>
+							<td><%- report.interpretation_cash_flow.plan_efectivo_neto_operacional %></td>
+						</tr>
+						<tr>
+							<td><%- report.interpretation_cash_flow.definition_efectivo_actividades_inversion %></td>
+							<td><%- report.interpretation_cash_flow.interpretation_efectivo_actividades_inversion %></td>
+							<td><%- report.interpretation_cash_flow.plan_ebitda %></td>
+						</tr>
+						<tr>
+							<td><%- report.interpretation_cash_flow.definition_ebitda %></td>
+							<td><%- report.interpretation_cash_flow.interpretation_ebitda %></td>
+							<td><%- report.interpretation_cash_flow.plan_efectivo_actividades_inversion %></td>
+						</tr>
+						<tr>
+							<td><%- report.interpretation_cash_flow.definition_flujo_caja_libre %></td>
+							<td><%- report.interpretation_cash_flow.interpretation_flujo_caja_libre %></td>
+							<td><%- report.interpretation_cash_flow.plan_flujo_caja_libre %></td>
+						</tr>
+						<tr>
+							<td><%- report.interpretation_cash_flow.definition_efectivo_actividades_financiacion %></td>
+							<td><%- report.interpretation_cash_flow.interpretation_efectivo_actividades_financiacion %></td>
+							<td><%- report.interpretation_cash_flow.plan_efectivo_actividades_financiacion %></td>
+						</tr>
+						<tr>
+							<td><%- report.interpretation_cash_flow.definition_caja_libre_despues_financiacion %></td>
+							<td><%- report.interpretation_cash_flow.interpretation_caja_libre_despues_financiacion %></td>
+							<td><%- report.interpretation_cash_flow.plan_caja_libre_despues_financiacion %></td>
+						</tr>
+						<tr>
+							<td><%- report.interpretation_cash_flow.definition_efectivo_neto_otros %></td>
+							<td><%- report.interpretation_cash_flow.interpretation_efectivo_neto_otros %></td>
+							<td><%- report.interpretation_cash_flow.plan_efectivo_neto_otros %></td>
+						</tr>
+						<tr>
+							<td><%- report.interpretation_cash_flow.definition_flujo_caja_neto %></td>
+							<td><%- report.interpretation_cash_flow.interpretation_flujo_caja_neto %></td>
+							<td><%- report.interpretation_cash_flow.plan_flujo_caja_neto %></td>
+						</tr>
+					</tbody>
+				</table>
+
+				<br>
+				Razones financieras
+				<br />
+
+				<table border="1" cellspacing="0" cellpadding="0">
+					<thead>
+						<tr>
+							<th>Concepto</th>
+							<th>Diciembre 2014</th>
+							<th>Diciembre 2015</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td colspan="3">EVOLUCIÓN OPERACIONAL Y RENTABILIDAD</td>
+						</tr>
+						<tr>
+							<td>Evolución de Ventas</td>
+							<td class="right"><%- report.financial_reasons.evolucion_ventas2014 %>%</td>
+							<td class="right"><%- report.financial_reasons.evolucion_ventas2015 %>%</td>
+						</tr>
+						<tr>
+							<td colspan="3">
+								<div>
+									Interpretación <%- report.interpretation_financial_reasons.interpretacion_evluacion_ventas %>
+									<br/>
+									Plan <%- report.interpretation_financial_reasons.plan_interpretacion_evluacion_ventas %>
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<td>Evolución EBITDA</td>
+							<td class="right"><%- report.financial_reasons.evolucion_ebitda2014 %>%</td>
+							<td class="right"><%- report.financial_reasons.evolucion_ebitda2015 %>%</td>
+						</tr>
+						<tr>
+							<td colspan="3">
+								<div>
+									Interpretación <%- report.interpretation_financial_reasons.interpretacion_evolucion_ebitda %>
+									<br/>
+									Plan <%- report.interpretation_financial_reasons.plan_interpretacion_evolucion_ebitda %>
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<td>CAPEX / Ventas</td>
+							<td class="right"><%- report.financial_reasons.capex_ventas2014 %>%</td>
+							<td class="right"><%- report.financial_reasons.capex_ventas2015 %>%</td>
+						</tr>
+
+						<tr>
+							<td>ROA</td>
+							<td class="right"><%- report.financial_reasons.roa2014 %>%</td>
+							<td class="right"><%- report.financial_reasons.roa2015 %>%</td>
+						</tr>
+						<tr>
+							<td colspan="3">
+								<div>
+									Interpretación <%- report.interpretation_financial_reasons.interpretacion_roa %>
+									<br/>
+									Plan <%- report.interpretation_financial_reasons.plan_roa %>
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<td>ROE</td>
+							<td class="right"><%- report.financial_reasons.roe2014 %>%</td>
+							<td class="right"><%- report.financial_reasons.roe2015 %>%</td>
+						</tr>
+						<tr>
+							<td colspan="3">
+								<div>
+									Interpretación <%- report.interpretation_financial_reasons.interpretacion_roe %>
+									<br/>
+									Plan <%- report.interpretation_financial_reasons.plan_roe %>
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<td colspan="3">ENDEUDAMIENTO</td>
+						</tr>
+						<tr>
+							<td>Grado de Endeudamiento (Total Pasivo / Total Activo)</td>
+							<td class="right"><%- report.financial_reasons.grado_endeudamiento2014 %>%</td>
+							<td class="right"><%- report.financial_reasons.grado_endeudamiento2015 %>%</td>
+						</tr>
+						<tr>
+							<td colspan="3">
+								<div>
+									Interpretación <%- report.interpretation_financial_reasons.interpretacion_grado_endeudamiento %>
+									<br/>
+									Plan <%- report.interpretation_financial_reasons.plan_grado_endeudamiento %>
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<td>Obligaciones Financieras / Ventas</td>
+							<td class="right"><%- report.financial_reasons.obligaciones_financieras_ventas2014 %></td>
+							<td class="right"><%- report.financial_reasons.obligaciones_financieras_ventas2015 %></td>
+						</tr>
+						<tr>
+							<td colspan="3">
+								<div>
+									Interpretación <%- report.interpretation_financial_reasons.interpretacion_obligaciones_financieras_ventas %>
+									<br/>
+									Plan <%- report.interpretation_financial_reasons.plan_obligaciones_financieras_ventas %>
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<td>Obligaciones Financieras / EBITDA</td>
+							<td class="right"><%- report.financial_reasons.obligaciones_financieras_ebitda2014 %></td>
+							<td class="right"><%- report.financial_reasons.obligaciones_financieras_ebitda2015 %></td>
+						</tr>
+						<tr>
+							<td colspan="3">
+								<div>
+									Interpretación <%- report.interpretation_financial_reasons.interpretacion_obligaciones_financieras_ebitda %>
+									<br/>
+									Plan <%- report.interpretation_financial_reasons.plan_obligaciones_financieras_ebitda %>
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<td colspan="3">Cobertura Deuda</td>
+						</tr>
+						<tr>
+							<td>Ebitda / Gastos Financieros</td>
+							<td class="right"><%- report.financial_reasons.ebitda_gastos_financieros2014 %></td>
+							<td class="right"><%- report.financial_reasons.ebitda_gastos_financieros2015 %></td>
+						</tr>
+						<tr>
+							<td colspan="3">
+								<div>
+									Interpretación <%- report.interpretation_financial_reasons.interpretacion_ebitda_gf %>
+									<br/>
+									Plan <%- report.interpretation_financial_reasons.plan_ebitda_gf %>
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<td>Ebitda / (Total Deuda CP + Gastos Financieros)</td>
+							<td class="right"><%- report.financial_reasons.ebitda_gastos_tdcp_gf2014 %></td>
+							<td class="right"><%- report.financial_reasons.ebitda_gastos_tdcp_gf2015 %></td>
+						</tr>
+						<tr>
+							<td colspan="3">
+								<div>
+									Interpretación <%- report.interpretation_financial_reasons.interpretacion_ebitda_gf_dt %>
+									<br/>
+									Plan <%- report.interpretation_financial_reasons.plan_ebitda_gf_dt %>
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<td>Flujo Caja Libre / Gastos Financieros</td>
+							<td class="right"><%- report.financial_reasons.flujo_caja_libre2014 %></td>
+							<td class="right"><%- report.financial_reasons.flujo_caja_libre2015 %></td>
+						</tr>
+						<tr>
+							<td colspan="3">
+								<div>
+									Interpretación <%- report.interpretation_financial_reasons.interpretacion_flujo_caja_libre %>
+									<br/>
+									Plan <%- report.interpretation_financial_reasons.plan_flujo_caja_libre %>
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<td colspan="3">ACTIVIDAD</td>
+						</tr>
+						<tr>
+							<td>Días Plazo Cobro (Cartera)</td>
+							<td class="right"><%- report.financial_reasons.dias_plazo_cobro2014 %> días</td>
+							<td class="right"><%- report.financial_reasons.dias_plazo_cobro2015 %> días</td>
+						</tr>
+						<tr>
+							<td colspan="3">
+								<div>
+									Interpretación <%- report.interpretation_financial_reasons.interpretacion_dias_plazo_cobro %>
+									<br/>
+									Plan <%- report.interpretation_financial_reasons.plan_dias_plazo_cobro %>
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<td>Días de Inventarios</td>
+							<td class="right"><%- report.financial_reasons.dias_inventario2014 %> días</td>
+							<td class="right"><%- report.financial_reasons.dias_inventario2015 %> días</td>
+						</tr>
+						<tr>
+							<td colspan="3">
+								<div>
+									Interpretación <%- report.interpretation_financial_reasons.interpretacion_dias_inventario %>
+									<br/>
+									Plan <%- report.interpretation_financial_reasons.plan_dias_inventario %>
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<td>Días Plazo Pago (Proveedores)</td>
+							<td class="right"><%- report.financial_reasons.dias_plazo_pago2014 %> días</td>
+							<td class="right"><%- report.financial_reasons.dias_plazo_pago2015 %> días</td>
+						</tr>
+						<tr>
+							<td colspan="3">
+								<div>
+									Interpretación <%- report.interpretation_financial_reasons.interpretacion_dias_plazo_pago %>
+									<br/>
+									Plan <%- report.interpretation_financial_reasons.plan_dias_plazo_pago %>
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<td>Ciclo Operacional</td>
+							<td class="right"><%- report.financial_reasons.ciclo_operacional2014 %> días</td>
+							<td class="right"><%- report.financial_reasons.ciclo_operacional2015 %> días</td>
+						</tr>
+						<tr>
+							<td colspan="3">
+								<div>
+									Interpretación <%- report.interpretation_financial_reasons.interpretacion_ciclo_operacional %>
+									<br/>
+									Plan <%- report.interpretation_financial_reasons.plan_ciclo_operacional %>
+								</div>
+							</td>
 						</tr>
 					</tbody>
 				</table>
