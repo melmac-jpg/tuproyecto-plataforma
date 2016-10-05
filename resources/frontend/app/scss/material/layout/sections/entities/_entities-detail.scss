@@ -169,7 +169,13 @@
 
 		.submenu-tabs-review-program {
 			background-color: $white;
-			padding: rem-calc(0 10);
+			padding: {
+				top: 0;
+				bottom: 0;
+			}
+			.project-program-submenu-review {
+				border-bottom: none;
+			}
 		}
 	}
 

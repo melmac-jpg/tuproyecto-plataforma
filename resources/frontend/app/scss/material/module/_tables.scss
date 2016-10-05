@@ -10,6 +10,10 @@
 table {
 	width: 100%;
 
+	&.layout-fixed {
+		table-layout: fixed;
+	}
+
 	&.align-top {
 		td {
 			vertical-align: top !important;
@@ -76,7 +80,7 @@ table {
 				a {
 					font: {
 						size: $table-row-font-size;
-						weight: $font-weight-normal;
+						weight: 300;
 					}
 
 					&.link-title {
@@ -89,7 +93,7 @@ table {
 			th {
 				color: $jumbo;
 				font: {
-					weight: 300;
+					weight: $font-weight-bold;
 				}
 			}
 
@@ -97,7 +101,7 @@ table {
 				vertical-align: top;
 				color: $body-font-color;
 				font: {
-					weight: $font-weight-normal;
+					weight: 300;
 				}
 				// padding: {
 				// 	top: rem-calc(9);

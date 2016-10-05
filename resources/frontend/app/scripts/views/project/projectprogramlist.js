@@ -108,6 +108,11 @@ app || (app = {});
 
 			this.$postsWrap.append( view.render().el );
 
+			// show the first program review
+			if( this.collection.indexOf(callModel) == 0 ) {
+				view.$('.to-open-review').trigger('click');
+			}
+
 			// fire when all already is loaded
 			this.ready();
 		},

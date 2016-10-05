@@ -302,6 +302,11 @@ app || (app = {});
 		        	'entityModel': this.model
 		        }
 			});
+			// Render list program
+			this.projectProgramListView.render();
+			this.projectProgramListView.trigger('getdata', {
+				'codigo_usuario': this.model.get('codigo_usuario')
+			});
 
 			// to check project tabs
 			if( this.parameters.tab.length ){
@@ -594,12 +599,6 @@ app || (app = {});
 		},
 
 		onGetPrograms: function (e) {
-
-			// Render list program
-			this.projectProgramListView.render();
-			this.projectProgramListView.trigger('getdata', {
-				'codigo_usuario': this.model.get('codigo_usuario')
-			});
 
 			// set route
 			if(!this.isDefault){

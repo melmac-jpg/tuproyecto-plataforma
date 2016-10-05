@@ -420,43 +420,43 @@
 			{{-- content project detail --}}
 			<div id="project-detail-content">
 				<div class="row">
-					<div class="tablet-3 columns">
-						<aside class="data-aside-left">
-							<div class="">
-								<div class="<%- owner ? 'editable' : '' %>">
-									<div id="project-video-container" class="editable-item clearfix ">
-										{{-- Render info video --}}
-									</div>
-								</div>
-
-								<div id="project-share-container" class="panel <%- owner ? 'editable' : '' %>">
-									<ul class="list-share-project list-separator">
-										<% if(owner){ %>
-											<li class="clearfix">
-												<ul id="buttons-project-privacy-action" class="left no-bullet states-product-privacy">
-													{{-- Render buttoms follows --}}
-												</ul>
-											</li>
-										<% } %>
-										<% if(creator){ %>
-					 						<li>
-												<a href="#" title="Eliminar" class="text-md gray-light-text bold-text on-remove-project">
-					 								<i class="mdi mdi-delete mdi-24 gray-light vcenter"></i>
-													Eliminar
-												</a>
-											</li>
-										<% } %>
-									</ul>
-								</div>
-							</div>
-						</aside>
-					</div>
-					<div class="tablet-9 columns">
+					<div class="tablet-12 columns">
 						<div class="tabs-content">
 							{{-- Content project basic --}}
 							<div class="content <%- tab=='basico' ? 'active' : '' %>" id="project-basic">
 								<div class="row">
-									<div class="small-12 columns">
+									<div class="tablet-3 columns">
+										<aside class="data-aside-left">
+											<div class="">
+												<div class="<%- owner ? 'editable' : '' %>">
+													<div id="project-video-container" class="editable-item clearfix ">
+														{{-- Render info video --}}
+													</div>
+												</div>
+
+												<div id="project-share-container" class="panel <%- owner ? 'editable' : '' %>">
+													<ul class="list-share-project list-separator">
+														<% if(owner){ %>
+															<li class="clearfix">
+																<ul id="buttons-project-privacy-action" class="left no-bullet states-product-privacy">
+																	{{-- Render buttoms follows --}}
+																</ul>
+															</li>
+														<% } %>
+														<% if(creator){ %>
+									 						<li>
+																<a href="#" title="Eliminar" class="text-md gray-light-text bold-text on-remove-project">
+									 								<i class="mdi mdi-delete mdi-24 gray-light vcenter"></i>
+																	Eliminar
+																</a>
+															</li>
+														<% } %>
+													</ul>
+												</div>
+											</div>
+										</aside>
+									</div>
+									<div class="tablet-9 columns">
 
 										<div class="panel-info radius <%- owner ? 'editable' : '' %>">
 											<div id="project-description-container" class="editable-item">
@@ -495,14 +495,24 @@
 
 								<div class="row">
 									<div class="small-12 columns">
-										<div class="panel-info with-title radius <%- owner ? 'editable' : '' %>">
+										<div class="panel-info radius <%- owner ? 'editable' : '' %>">
+											<div id="project-members-container" class="editable-item">
+												<h5 class="title-panel-single dark-text">
+													<span class="field-text">Participantes</span>
+													<button class="edit-field-button edit-field" data-edit-template="members"><i class="mdi mdi-pencil"></i></button>
+												</h5>
+												<div class="field-editing content-form-editing">
+													{{-- Render template edit form--}}
+												</div>
+												<ul class="list-members-project tablet-block-grid-2">
+													{{-- Render views item of members --}}
+												</ul>
+											</div>
+
 											<div id="project-sponsor-container" class="editable-item">
-												<h5 class="title-panel text-left">
-													<span class="field-text">
-														<span class="icon-circle xsmall secondary icon-16 icon-title"><i class="mdi mdi-auto-fix"></i></span>
-														Aliados
-													</span>
-													<button class="edit-field-button right edit-field" data-edit-template="sponsors"><i class="mdi mdi-pencil"></i></button>
+												<h5 class="title-panel-single dark-text">
+													<span class="field-text">Aliados</span>
+													<button class="edit-field-button edit-field" data-edit-template="sponsors"><i class="mdi mdi-pencil"></i></button>
 												</h5>
 												<div class="field-editing content-form-editing">
 													{{-- Render template edit form--}}
@@ -517,27 +527,6 @@
 									</div>
 								</div>
 
-								<div class="row">
-									<div class="small-12 columns">
-										<div class="panel-info with-title radius <%- owner ? 'editable' : '' %>">
-											<div id="project-members-container" class="editable-item">
-												<h5 class="title-panel text-left">
-													<span class="field-text">
-														<span class="icon-circle xsmall secondary icon-16 icon-title"><i class="mdi mdi-lightbulb"></i></span>
-														Participantes
-													</span>
-													<button class="edit-field-button right edit-field" data-edit-template="members"><i class="mdi mdi-pencil"></i></button>
-												</h5>
-												<div class="field-editing content-form-editing">
-													{{-- Render template edit form--}}
-												</div>
-												<ul class="list-members-project tablet-block-grid-2">
-													{{-- Render views item of members --}}
-												</ul>
-											</div>
-										</div>
-									</div>
-								</div>
 							</div>
 
 							{{-- Content project product --}}
@@ -563,7 +552,7 @@
 							<div class="content <%- tab=='discusiones' ? 'active' : '' %>" id="project-discussion">
 								<div class="row">
 									<div class="small-12 columns">
-										<div class="panel-content" id="wrapper-posts-discussion">
+										<div class="panel-content radius" id="wrapper-posts-discussion">
 											@if(Auth::check())
 												{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-project') ) !!}
 													<div class="textarea-post-discussion clearfix">
@@ -625,13 +614,13 @@
 	{{-- section programs --}}
 	<script type="text/template" id="project-section-programs-tpl">
 		<div class="row">
-			<div class="tablet-3 columns">
+			<div class="tablet-3 medium-2 columns">
 				@include('public.noresults', ['message' => 'No tiene convocatorias inscritas para este proyecto'])
 				<ul id="project-program-list" class="section table-of-contents no-bullet vertical" data-tab>
 					{{-- Render item program --}}
 				</ul>
 			</div>
-			<div class="tablet-9 columns">
+			<div class="tablet-9 medium-10 columns">
 				<div class="tabs-content">
 					<div id="content-review-program-project" class="content active">
 						{{-- Render review program --}}
