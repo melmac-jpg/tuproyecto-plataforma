@@ -364,7 +364,7 @@
 								<ul class="inline-list-grid">
 									<li>
 										<span class="icon-circle-active card-title activator">
-											<i class="mdi mdi-dots-vertical"></i>
+											<i class="mdi mdi-settings"></i>
 										</span>
 									</li>
 									<li>
@@ -376,8 +376,31 @@
 							</div>
 
 							<div class="card-reveal">
-								<span class="card-title grey-text text-darken-4">Card Title<i class="mdi mdi-window-close right"></i></span>
-								<p>Here is some more information about this product that is only revealed once clicked on.</p>
+								<span class="card-title"><i class="mdi mdi-window-close right"></i></span>
+								<ul class="project-list-info">
+									<li>
+										<label class="label single bold-text dark-text">Descripción breve</label>
+										<div id="project-share-container" class="<%- owner ? 'editable' : '' %>">
+											<ul class="no-bullet">
+												<% if(owner){ %>
+													<li class="clearfix">
+														<ul id="buttons-project-privacy-action" class="left no-bullet states-product-privacy">
+															{{-- Render buttoms follows --}}
+														</ul>
+													</li>
+												<% } %>
+												<% if(creator){ %>
+							 						<li>
+														<a href="#" title="Eliminar" class="text-md gray-dark-text bold-text on-remove-project">
+							 								<i class="mdi mdi-delete-forever mdi-24 gray-light vcenter"></i>
+															Eliminar
+														</a>
+													</li>
+												<% } %>
+											</ul>
+										</div>
+									</li>
+								</ul>
 							</div>
 						</div>
 					</div>
@@ -436,26 +459,6 @@
 													<div id="project-video-container" class="editable-item clearfix ">
 														{{-- Render info video --}}
 													</div>
-												</div>
-
-												<div id="project-share-container" class="panel <%- owner ? 'editable' : '' %>">
-													<ul class="list-share-project list-separator">
-														<% if(owner){ %>
-															<li class="clearfix">
-																<ul id="buttons-project-privacy-action" class="left no-bullet states-product-privacy">
-																	{{-- Render buttoms follows --}}
-																</ul>
-															</li>
-														<% } %>
-														<% if(creator){ %>
-									 						<li>
-																<a href="#" title="Eliminar" class="text-md gray-light-text bold-text on-remove-project">
-									 								<i class="mdi mdi-delete mdi-24 gray-light vcenter"></i>
-																	Eliminar
-																</a>
-															</li>
-														<% } %>
-													</ul>
 												</div>
 											</div>
 										</aside>
@@ -626,7 +629,7 @@
 			</div>
 			<div class="tablet-9 medium-10 columns">
 				<div class="tabs-content">
-					<div id="content-review-program-project" class="content active">
+					<div id="content-review-program-project" class="content active section scrollspy">
 						{{-- Render review program --}}
 					</div>
 				</div>

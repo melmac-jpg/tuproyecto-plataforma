@@ -69,6 +69,8 @@ app || (app = {});
 			if( _.has($.fn, 'foundation') ) {
 				$(document).foundation('tab', 'reflow');
 			}
+
+			$('.scrollspy').scrollSpy();
 		},
 
 		/**
