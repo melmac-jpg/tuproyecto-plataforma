@@ -264,17 +264,17 @@
 														<label class="label single gray-base-text">Compartir en redes:</label>
 														<ul class="inline-list-grid align-top">
 															<li class="text-center">
-																<a href="http://www.facebook.com/share.php?u=<%- window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: 'url_convocatoria'}) ) %>&title=<%- 'nombre_convocatoria' %>" title="Compartir en facebook" class="tp_facebook_share">
+																<a href="http://www.facebook.com/share.php?u=<%- window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: url_nickname}) ) %>&title=<%- nombre_usuario %>" title="Compartir en facebook" class="tp_facebook_share">
 																	<i class="mdi mdi-facebook mdi-21 facebook"></i>
 																</a>
 															</li>
 															<li class="text-center">
-																<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: 'url_convocatoria'}) ) %>&title=<%- 'nombre_convocatoria' %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
+																<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: url_nickname}) ) %>&title=<%- nombre_usuario %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
 																	<i class="mdi mdi-linkedin mdi-21 linkedin"></i>
 																</a>
 															</li>
 															<li class="text-center">
-																<a href="http://twitter.com/intent/tweet?status=<%- 'nombre_convocatoria' %>+<%- window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: 'url_convocatoria'}) ) %>" title="Compartir en twitter" class="">
+																<a href="http://twitter.com/intent/tweet?status=<%- nombre_usuario %>+<%- window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: url_nickname}) ) %>" title="Compartir en twitter" class="">
 																	<i class="mdi mdi-twitter mdi-21 twitter"></i>
 																</a>
 															</li>
@@ -618,7 +618,7 @@
 		</div>
 	</script>
 
-	{{-- section programs --}}
+	{{-- Section programs --}}
 	<script type="text/template" id="project-section-programs-tpl">
 		<div class="row">
 			<div class="tablet-3 medium-2 columns">
