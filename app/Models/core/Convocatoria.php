@@ -239,6 +239,7 @@ class Convocatoria extends Model {
   			$registro_fase = new RegistroFaseUsuario;
             $registro_fase->codigo_fase = $fase->codigo_fase;
             $registro_fase->codigo_usuario = $user->codigo_usuario;
+            $registro_fase->visualizacion_usuario = $this->visualizacion_usuario;
   			$registro_fase->fecha_registro_fase_usuario = date('Y-m-d');
             $registro_fase->hora_registro_fase_usuario = date('H:i:s');
   			$registro_fase->codigo_estado = Estado::getState('active');
