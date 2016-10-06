@@ -116,7 +116,9 @@ app || (app = {});
 
 			$elToRender.html( templateReview(resp) );
 
+			// fire when all already is loaded
 			this.ready();
+			this.buildCharts(resp);
 		},
 
 		/**
@@ -145,6 +147,49 @@ app || (app = {});
 				}
 			});
 			this.modelReviewSurvey.fetch({data: sendParams});
+		},
+
+		/**
+		*
+		*/
+		buildCharts: function (cdata) {
+
+			if( $('#chart-area-result-program').length ) {
+				var $elAreaResult = $('#chart-area-result-program');
+
+				var chartAreaResult = new Chart($elAreaResult, {
+					type: "radar",
+					data: {
+						labels: ["Gestión administrativa", "Gestión humana y cultura de la innovación", "Gestión financiera", "Gestión comercial", "Gestión de la producción"],
+				        datasets: [{
+				            label: 'Mi promedio',
+				            data: [cdata.report.data_admin_management.score,
+				            	cdata.report.data_human_management.score,
+				            	cdata.report.data_financial_management.score,
+				            	cdata.report.data_commercial_management.score,
+				            	cdata.report.data_production_management.score
+				            ],
+							backgroundColor: "rgba(62,182,255,0.2)",
+							borderColor: "rgb(62,182,255)",
+							pointBackgroundColor: "rgb(62,182,255)",
+							pointBorderColor: "#fff",
+							pointHoverBackgroundColor: "#fff",
+							pointHoverBorderColor: "rgb(62,182,255)",
+				            borderWidth: 1,
+				            pointRadius: 5
+				        }]
+					},
+					options: {
+						scale: {
+							reverse: false,
+							ticks: {
+								beginAtZero: true,
+								fontFamily: '"San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif'
+							}
+						}
+					}
+				});
+			}
 		}
     });
 
