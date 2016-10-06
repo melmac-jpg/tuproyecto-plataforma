@@ -138,6 +138,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.numeric.extensions.js',
 						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.phone.extensions.js',
 						 	'./app/libs/jquery.inputmask/dist/inputmask/jquery.inputmask.js',
+						 	'./app/libs/chart.js/dist/Chart.js',
 						 	'./app/scripts/helpers/events-priority.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						],

@@ -71,8 +71,9 @@ class Convocatoria extends Model {
 		$query->leftJoin('core.agrupacion_convocatoria','convocatoria.codigo_agrupacion_convocatoria', '=', 'agrupacion_convocatoria.codigo_agrupacion_convocatoria');
 		$query->leftJoin('core.encuesta','convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-		$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
 		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
+		$query->where('convocatoria.codigo_privacidad_contenido', '!=', PrivacidadContenido::getPrivacy('hidden'));
+		$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
 		// $query->whereRaw('convocatoria.fecha_cierre_convocatoria >= now()');
 
 		switch (Input::get('type')) {
@@ -239,6 +240,7 @@ class Convocatoria extends Model {
   			$registro_fase = new RegistroFaseUsuario;
             $registro_fase->codigo_fase = $fase->codigo_fase;
             $registro_fase->codigo_usuario = $user->codigo_usuario;
+            $registro_fase->visualizacion_usuario = $this->visualizacion_usuario;
   			$registro_fase->fecha_registro_fase_usuario = date('Y-m-d');
             $registro_fase->hora_registro_fase_usuario = date('H:i:s');
   			$registro_fase->codigo_estado = Estado::getState('active');

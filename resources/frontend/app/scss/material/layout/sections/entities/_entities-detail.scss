@@ -16,7 +16,9 @@
 			z-index: 1;
 
 			.card-project-detail, .card-project-detail-info {
-				margin: 0;
+				margin: {
+					top: 0;
+				}
 				height: 100%;
 				padding-bottom: rem-calc(70);
 
@@ -39,7 +41,11 @@
 			}
 
 			#project-main-image {
-				min-height: rem-calc(345);
+				min-height: auto;
+
+				@media #{$xlarge-up} {
+					min-height: rem-calc(345);
+				}
 			}
 
 			.project-top-info-item {
