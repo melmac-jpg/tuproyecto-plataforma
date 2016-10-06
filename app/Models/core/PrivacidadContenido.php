@@ -22,6 +22,7 @@ class PrivacidadContenido extends Model {
         switch ($privacy) :
             case 'private': return 1;
             case 'public': return 2;
+            case 'hidden': return 3;
             default: return 'Not privacy identified';
         endswitch;
     }
@@ -29,14 +30,14 @@ class PrivacidadContenido extends Model {
     public static function getPrivaciesContent()
     {
         if (Cache::has('_get_privacies_content')) {
-            return Cache::get('_get_privacies_content');    
+            return Cache::get('_get_privacies_content');
         }
 
         return Cache::rememberForever('_get_privacies_content', function() {
             $query = PrivacidadContenido::query();
             $query->select('codigo_privacidad_contenido', 'nombre_privacidad_contenido');
             $query->orderby('nombre_privacidad_contenido', 'asc');
-            return $query->lists('nombre_privacidad_contenido', 'codigo_privacidad_contenido')->toArray();  
+            return $query->lists('nombre_privacidad_contenido', 'codigo_privacidad_contenido')->toArray();
         });
     }
 
@@ -44,13 +45,13 @@ class PrivacidadContenido extends Model {
     {
         $cache = sprintf('_%s', 'privacy_content');
         if (Cache::has($cache)) {
-            return Cache::get($cache);    
+            return Cache::get($cache);
         }
 
         return Cache::rememberForever($cache, function() {
             $query = PrivacidadContenido::query();
             $query->orderby('codigo_privacidad_contenido','asc');
-            return $query->get(); 
+            return $query->get();
         });
-    }   
+    }
 }
