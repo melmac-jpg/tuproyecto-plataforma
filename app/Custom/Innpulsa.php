@@ -76,14 +76,6 @@ class Innpulsa
 		$report->data_commercial_management = self::getResultScoreCommercialManagement($answers);
 		$report->data_production_management = self::getResultScoreProductionManagement($answers);
 
-		// $data_radar_chart =[
-		// 	$data_admin_management->title => $data_admin_management->score,
-		// 	$data_human_management->title => $data_human_management->score,
-		// 	$data_financial_management->title => $data_financial_management->score,
-		// 	$data_commercial_management->title => $data_commercial_management->score,
-		// 	$data_production_management->title => $data_production_management->score
-		// ];
-
 		// Financiero
 		$report->cash_flow = self::getCashFlow($answers);
 		$report->ebita_2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer;
