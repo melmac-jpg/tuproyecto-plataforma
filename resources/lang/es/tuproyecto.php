@@ -18,10 +18,15 @@ return [
 		'description' => 'Descripción',
 		'mterms' => 'Para participar en esta convocatoria debes aceptar los términos y condiciones bajo los cuales confirmas que estás de acuerdo con los mecanismos empleados para recolectar información, su uso y los procesos establecidos para tratar dicha información.',
 		'terms' => 'Términos',
-		'attached' => 'Anexos'
+		'attached' => 'Anexos',
+		'step1' => 'Selección convocatoria',
+		'step2' => 'Aceptación de términos',
+		'step3' => 'Datos básicos',
+		'step4' => 'Información complementaria'
 	],
 
 	'entities' => [
 		'create' => 'Registro de entidad',
+		'submit' => 'Crear'
 	]
 ];

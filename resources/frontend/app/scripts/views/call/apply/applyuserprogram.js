@@ -12,6 +12,7 @@ app || (app = {});
 	app.ApplyUserProgramView = Backbone.View.extend({
 		el: '#apply-entity-program',
 		template: _.template( ($('#user-apply-program-tpl').html() || '') ),
+		templateInvalid: _.template( ($('#invalid-message-apply-program-user-tpl').html() || '') ),
 		events: {
 			//
 		},

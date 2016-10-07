@@ -1,6 +1,6 @@
 /**
 * Class ProjectProgramListView of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina
+* @author TuProyecto || Desarrollador : @xindykatalina, @krobing
 * @link http://TuProyecto.com
 */
 
@@ -9,160 +9,149 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.ProjectProgramListView = Backbone.View.extend({
+	app.ProjectProgramListView = Backbone.View.extend({
 
-        el: '#project-program',
-        events: {
-            //
-        },
-        parameters: {
-            dataFilter: {}
-        },
+		el: '#project-programs',
+		template: _.template( ($('#project-section-programs-tpl').html() || '') ),
+		events: {
+			//
+		},
+		parameters: {
+			entityModel: null,
+			dataFilter: {}
+		},
 
-        /**
-        * Constructor Method
-        */
-        initialize : function(opts){
-            _.bindAll(this, 'onLoadMore');
+		/**
+		* Constructor Method
+		*/
+		initialize : function(opts){
 
-            // extends parameters
-            if( opts !== undefined && _.isObject(opts.parameters) )
-                this.parameters = $.extend({},this.parameters, opts.parameters);
+			// extends parameters
+			if( opts !== undefined && _.isObject(opts.parameters) )
+				this.parameters = $.extend({},this.parameters, opts.parameters);
 
-            //Init Attributes
-            this.pageOld = this.collection.state.currentPage;
-            this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
+			//Init Attributes
 
-            // Events Listeners
-            this.listenTo( this.collection, 'add', this.addOne );
-            this.listenTo( this.collection, 'reset', this.addAll );
-            this.listenTo( this.collection, 'request', this.loadSpinner);
-            this.listenTo( this.collection, 'sync', this.responseServer);
-            this.on('getdata', this.getFirstData);
+			// Events Listeners
+			this.listenTo( this.collection, 'add', this.addOne );
+			this.listenTo( this.collection, 'reset', this.addAll );
+			this.listenTo( this.collection, 'request', this.loadSpinner);
+			this.listenTo( this.collection, 'sync', this.responseServer);
+			this.on('getdata', this.getFirstData);
+		},
 
-            $( window ).off("scroll");
-            $( window ).on("scroll", this.onLoadMore);
+		/*
+		* Render View Element
+		*/
+		render: function(){
 
-        },
+			var attributes = {},
+				_this = this;
 
-        /*
-        * Render View Element
-        */
-        render: function(){
+			this.$el.html( this.template(attributes) );
 
-            var attributes = {},
-                _this = this;
+			// initialize reference
+			this.$postsWrap = this.$('#project-program-list');
+			this.$noResults = this.$('.no-results-filter');
 
-            // initialize reference
-            this.$postsWrap = this.$('#project-program-list');
-            this.$noResults = this.$('.no-results-filter');
-        },
+			// fire when all already is loaded
+			this.ready();
 
-        /**
-        * get reset data
-        * @param dataFilter Object
-        * @param replace Boolean
-        */
-        getFirstData: function  (dataFilter, replace) {
+			return this;
+		},
 
-            dataFilter || (dataFilter = {});
-            replace || (replace = false);
+		/**
+		* fire libraries js
+		*/
+		ready: function () {
 
-            if(replace) {
-                this.parameters.dataFilter = dataFilter;
-            }else{
-                _.extend( this.parameters.dataFilter, dataFilter );
-            }
+			// reload plugin
+			if( _.has($.fn, 'foundation') ) {
+				$(document).foundation('tab', 'reflow');
+			}
 
-            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
-            this.pageOld = this.collection.state.currentPage;
-        },
+			$('.scrollspy').scrollSpy();
+		},
 
-        /**
-        * Render view comment by model
-        * @param Object callModel Model instance
-        */
-        addOne: function (callModel) {
+		/**
+		* get reset data
+		* @param dataFilter Object
+		* @param replace Boolean
+		*/
+		getFirstData: function  (dataFilter, replace) {
 
-           var view = new app.ProjectProgramItemView({
-                model: callModel,
-                attributes: this.dataFilter
-            });
+			dataFilter || (dataFilter = {});
+			replace || (replace = false);
 
-            this.$postsWrap.append( view.render().el );
-        },
+			if(replace) {
+				this.parameters.dataFilter = dataFilter;
+			}else{
+				_.extend( this.parameters.dataFilter, dataFilter );
+			}
 
-        /**
-        * Render all view Calls of the collection
-        */
-        addAll: function () {
+			this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+			this.pageOld = this.collection.state.currentPage;
+		},
 
-            this.$postsWrap.html('');
-            this.collection.forEach( this.addOne, this );
-        },
+		/**
+		* Render view comment by model
+		* @param Object callModel Model instance
+		*/
+		addOne: function (callModel) {
 
-        /**
-        * Load spinner on the request
-        */
-        loadSpinner: function ( target, xhr, opts ) {
+		   var view = new app.ProjectProgramItemView({
+				model: callModel,
+				parameters: {
+					'content-review': this.$('#content-review-program-project'),
+					'codigo_usuario': this.parameters.entityModel ? this.parameters.entityModel.get('codigo_usuario') : 0,
+					dataFilter: this.parameters.dataFilter
+				}
+			});
 
-            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
-                this.$spinnerPosts.appendTo( this.$el );
-                window.Misc.setSpinner( this.$spinnerPosts );
-            }
-        },
+			this.$postsWrap.append( view.render().el );
 
-        /**
-        * response of the server
-        */
-        responseServer: function ( target, resp, opts ) {
+			// show the first program review
+			if( this.collection.indexOf(callModel) == 0 ) {
+				view.$('.to-open-review').trigger('click');
+			}
 
-            if( target instanceof Backbone.Collection && !target.length ){
-                this.$noResults.fadeIn('fast');
-            }else {
-                this.$noResults.css('display', 'none');
-            }
+			// fire when all already is loaded
+			this.ready();
+		},
 
-            window.Misc.removeSpinner({
-                'wrap': this.$el,
-                'direct': false,
-                'callback': (function ($elSpinner) {
-                    return function () {
-                        $elSpinner.remove();
-                    };
-                })(this.$spinnerPosts)
-            });
+		/**
+		* Render all view Calls of the collection
+		*/
+		addAll: function () {
 
-            window.Misc.removeSpinner({'wrap': this.$postsWrap})
-        },
+			this.$postsWrap.html('');
+			this.collection.forEach( this.addOne, this );
+		},
 
+		/**
+		* Load spinner on the request
+		*/
+		loadSpinner: function ( target, xhr, opts ) {
 
-        /**
-        * load more posts
-        */
-        onLoadMore: function (e) {
+			window.Misc.setSpinner( this.$el );
+		},
 
-            e.preventDefault();
-            var _this = this;
+		/**
+		* response of the server
+		*/
+		responseServer: function ( target, resp, opts ) {
 
-            var scrollHeight = $(document).height();
-            var scrollPosition = $(window).height() + $(window).scrollTop();
+			if( target instanceof Backbone.Collection && !target.length ){
+				this.$noResults.fadeIn('fast');
+			}else {
+				this.$noResults.css('display', 'none');
+			}
 
-            if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
-
-                // when scroll to bottom of the page
-                if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
-
-                    this.collection.getNextPage({
-                        data: _.clone(this.parameters.dataFilter),
-                        wait: true,
-                        success: function (collection) {
-                            _this.pageOld = collection.state.currentPage;
-                        }
-                    });
-                }
-            }
-        }
+			window.Misc.removeSpinner({
+				'wrap': this.$el,
+				'direct': false
+			});
+		}
    });
 
 })(jQuery, this, this.document);

@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Collection;
 
 use Input, Auth, DB;
 
@@ -25,7 +26,7 @@ class AsignacionJurado extends Model
    	{
    		$projects = [];
 		$query = AsignacionJurado::query();
-		$query->select('asignacion_jurado.codigo_usuario', 'asignacion_jurado.seg_codigo_usuario', 'fecha_asignacion_jurado', 'imagen_usuario',DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"));
+		$query->select('asignacion_jurado.codigo_usuario','asignacion_jurado.codigo_convocatoria', 'convocatoria.url_convocatoria', 'asignacion_jurado.seg_codigo_usuario', 'fecha_asignacion_jurado', 'imagen_usuario',DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"));
 
 		// User project
 		$query->join('seguridad.usuario', 'asignacion_jurado.seg_codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -37,6 +38,8 @@ class AsignacionJurado extends Model
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 				// ->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
         });
+
+		$query->join('core.convocatoria', 'asignacion_jurado.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 
 		$query->where('asignacion_jurado.codigo_usuario', Auth::user()->codigo_usuario);
 		$query->where('asignacion_jurado.codigo_estado', Estado::getState('active'));
@@ -61,18 +64,167 @@ class AsignacionJurado extends Model
    		return $response;
    	}
 
+   	public static function getDataProject($nickname, $program)
+   	{
+   		$query = AsignacionJurado::query();
+		$query->select('convocatoria.codigo_evaluacion_emprendimiento','asignacion_jurado.codigo_convocatoria','convocatoria.url_convocatoria','asignacion_jurado.codigo_usuario', 'asignacion_jurado.seg_codigo_usuario', 'fecha_asignacion_jurado',DB::raw("(CASE person.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN person.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE person.nombre_usuario END) as nombre_usuario"), 'ciudad.nombre_ciudad', 'pais.nombre_pais', 'cityproject.nombre_ciudad as nombre_ciudad_proyecto', 'countryproject.nombre_pais as nombre_pais_proyecto', 'convocatoria.codigo_encuesta' );
+
+		// User project
+		$query->join('seguridad.usuario', 'asignacion_jurado.seg_codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+
+		$query->join('seguridad.usuario as person', 'asignacion_jurado.codigo_usuario', '=', 'person.codigo_usuario');
+
+		// User institution
+		$query->join('core.usuario_institucion', function($join) {
+			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+				// ->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+        });
+
+        $query->join('core.convocatoria', 'asignacion_jurado.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
+
+        // City / Country
+		$query->leftjoin('core.ciudad', 'person.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
+		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+
+		// City / Country
+		$query->leftjoin('core.ciudad as cityproject', 'usuario.codigo_ciudad', '=', 'cityproject.codigo_ciudad');
+		$query->leftjoin('core.pais as countryproject', 'cityproject.codigo_pais', '=', 'countryproject.codigo_pais');
+
+		$query->where('usuario.nickname_usuario', $nickname);
+		$query->where('convocatoria.url_convocatoria', $program);
+		$query->where('asignacion_jurado.codigo_estado', Estado::getState('active'));
+
+   		$query->orderBy('asignacion_jurado.seg_codigo_usuario','desc');
+
+		return $query->first();
+   	}
+
    	/**
 	* Build Projects Evaluation.
 	*/
-   	public static function buildProjectsEvaluation($project)
+   	public static function buildProjectsEvaluation($evaluation)
    	{
 		$object = new \stdClass();
-		$object->codigo_usuario = TuProyecto::encryptSrcParams([$project->codigo_usuario]);
-		$object->seg_codigo_usuario = TuProyecto::encryptSrcParams([$project->seg_codigo_usuario]);
-		$object->fecha_asignacion_jurado = $project->fecha_asignacion_jurado;
-		$object->imagen_usuario = $project->imagen_usuario;
-		$object->nombre_usuario = $project->nombre_usuario;
+		$object->codigo_usuario = TuProyecto::encryptSrcParams([$evaluation->codigo_usuario]);
+		$object->seg_codigo_usuario = TuProyecto::encryptSrcParams([$evaluation->seg_codigo_usuario]);
+		$object->id_proyecto = $evaluation->seg_codigo_usuario;
+		$object->fecha_asignacion_jurado = $evaluation->fecha_asignacion_jurado;
+		$object->nombre_usuario = $evaluation->nombre_usuario;
+		$object->url_profile = $evaluation->usuario->getProfileUrl();
+		$object->imagen_usuario = $evaluation->usuario->imagen_usuario;
+		$object->nombre_ciudad = $evaluation->nombre_ciudad;
+		$object->nombre_pais = $evaluation->nombre_pais;
+		$object->url_convocatoria = $evaluation->url_convocatoria;
+		$object->codigo_convocatoria = $evaluation->codigo_convocatoria;
+
+		$object->nombre_usuario_proyecto = $evaluation->proyecto->nombre_usuario;
+		$object->url_profile_proyecto = $evaluation->proyecto->getProfileUrl();
+		$object->biografia_usuario_proyecto = $evaluation->proyecto->biografia_usuario;
+		$object->imagen_usuario_proyecto = $evaluation->proyecto->imagen_usuario;
+		$object->nickname_usuario_proyecto = $evaluation->proyecto->nickname_usuario;
+		$object->nombre_ciudad_proyecto = $evaluation->nombre_ciudad_proyecto;
+		$object->nombre_pais_proyecto = $evaluation->nombre_pais_proyecto;
+		$object->codigo_tipo_evaluacion_item = $evaluation->codigo_tipo_evaluacion_item;
+
+		$object->codigo_evaluacion_emprendimiento = $evaluation->codigo_evaluacion_emprendimiento;
+
+		// Get Questions
+		$query = $evaluation->questions();
+		$query->select('tipo_campo_pregunta','item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta','item_evaluacion_emprendimiento.nombre_item_evaluacion','item_evaluacion_emprendimiento.codigo_item_evaluacion','item_evaluacion_emprendimiento.codigo_pregunta_encuesta', DB::raw('(CASE  WHEN item_evaluacion_emprendimiento.codigo_pregunta_encuesta IS NULL THEN item_evaluacion_emprendimiento.nombre_item_evaluacion ELSE pregunta_encuesta.texto_pregunta_encuesta END) as nombre_item'), 'codigo_tipo_evaluacion_item', 'pregunta_encuesta.tipo_pregunta_encuesta','clase_pregunta_encuesta'
+			);
+		$query->leftJoin('core.pregunta_encuesta', 'item_evaluacion_emprendimiento.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->leftJoin('core.grup_opc_eval_pregunta', 'item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta', '=', 'grup_opc_eval_pregunta.codigo_grup_opc_eval_pregunta');
+		$query->where('item_evaluacion_emprendimiento.codigo_estado', '=', Estado::getState('active'));
+		$arQuestions = $query->get();
+
+		// Get Answers
+		$query = RespuestaEncuesta::query();
+		$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta', 'respuesta_encuesta.cor_codigo_opcion_encuesta');
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->where('pregunta_encuesta.codigo_encuesta', $evaluation->codigo_encuesta);
+		$query->where('respuesta_encuesta.codigo_usuario', $evaluation->seg_codigo_usuario);
+		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+		$answers = $query->get();
+
+		$questions = [];
+		if($arQuestions->count() > 0) {
+			foreach ($arQuestions as $question) {
+				$item = new \stdClass();
+				$item->codigo_item_evaluacion = $question->codigo_item_evaluacion;
+				$item->nombre_item = $question->nombre_item;
+				$item->codigo_tipo_evaluacion_item = $question->codigo_tipo_evaluacion_item;
+				$item->tipo_campo_pregunta = $question->tipo_campo_pregunta;
+				$item->codigo_grup_opc_eval_pregunta = $question->codigo_grup_opc_eval_pregunta;
+				$item->tipo_pregunta_encuesta = $question->tipo_pregunta_encuesta;
+				$item->respuesta = [];
+				if($question->codigo_pregunta_encuesta != ''){
+					// Build answer
+					if($answers instanceof Collection) {
+						$item->respuesta = RespuestaEncuesta::buildAnswer($answers, $question->tipo_pregunta_encuesta, $question->codigo_pregunta_encuesta);
+					}
+				}
+				// Options questions closed, unique or mulplique answer (y-axis)
+				$options = [];
+				if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple'), PreguntaEncuesta::getType('matriz')])) {
+					// Choices closed questions
+					$arChoices = OpcionPreguntaEncuesta::where('codigo_pregunta_encuesta',$question->codigo_pregunta_encuesta)->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();
+					if($arChoices->count() > 0) {
+						foreach ($arChoices as $choice) {
+							$choiceItem = new \stdClass();
+							$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
+							$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
+							$choiceItem->calculado_opcion_encuesta = $choice->calculado_opcion_encuesta;
+							$choiceItem->referencia_opcion_encuesta = $choice->referencia_opcion_encuesta;
+							$choiceItem->tipo_campo_opcion = $choice->tipo_campo_opcion;
+							if($choice->calculado_opcion_encuesta == true){
+								$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
+							}
+							$options[] = $choiceItem;
+						}
+					}
+				}
+				$item->opciones = $options;
+				// Add item
+				$questions[] = $item;
+			}
+
+			// Options Evaluation
+			$query = OpcionEvaluacionPregunta::query();
+			$query->select('codigo_grup_opc_eval_pregunta','codigo_opc_eval_pregunta','nombre_opc_eval_pregunta', 'valor_opc_eval_pregunta');
+			$query->whereIn('codigo_grup_opc_eval_pregunta', $arQuestions->unique('codigo_grup_opc_eval_pregunta')->pluck('codigo_grup_opc_eval_pregunta')->all());
+			$query->where('codigo_estado', Estado::getState('active'));
+			$object->options = $query->get();	
+		}
+		
+		// Add questions
+		$object->preguntas = $questions;
 
 		return $object;
    	}
+
+   	/**
+	 * Defining Relations
+	*/
+
+	public function usuario()
+    {
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
+    }
+
+	public function proyecto()
+    {
+        return $this->hasOne('App\Usuario','codigo_usuario','seg_codigo_usuario');
+    }
+
+    public function questions()
+    {
+        return $this->hasMany('App\ItemEvaluacionEmprendimiento','codigo_evaluacion_emprendimiento','codigo_evaluacion_emprendimiento');
+    }
+
+ 	public function choices()
+    {
+        return $this->hasMany('App\OpcionPreguntaEncuesta', 'codigo_pregunta_encuesta', 'codigo_pregunta_encuesta');
+    }
 }

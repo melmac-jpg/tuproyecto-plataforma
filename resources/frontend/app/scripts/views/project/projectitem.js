@@ -15,7 +15,6 @@ app || (app = {});
         template: _.template( ($('#project-item-list-tpl').html() || '') ),
         events: {
             'click .show-user-likes': 'onShowUserLikes',
-            'click .link-edit-project': 'onShowEditProject',
             'click .on-remove-project': 'onRemove'
         },
         parameters: {
@@ -140,31 +139,6 @@ app || (app = {});
             this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
 
             this.$modalBase.foundation('reveal','open');
-        },
-
-        /**
-        * show form edit project
-        */
-        onShowEditProject: function (e) {
-            e.preventDefault();
-
-            var clase = this.model.get('codigo_clase_emprendimiento');
-
-             switch (clase) {
-                case window._tp.getClassEntrepreneurship['idea']:
-                    //Init Attributes Idea
-
-                break;
-                case window._tp.getClassEntrepreneurship['entrepreneurship']:
-                     window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'basico'}) );
-                break;
-                case window._tp.getClassEntrepreneurship['group']:
-                     //Init Attributes Group;
-                break;
-                case window._tp.getClassEntrepreneurship['company']:
-                    window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'basico'}) );
-                break;
-            }
         },
 
         /*

@@ -31,7 +31,7 @@
 	// @import "components/navbar";
 	// @import "components/roboto";
 	@import "components/typography";
-	// @import "components/cards";
+	@import "components/cards";
 	// @import "components/toast";
 	// @import "components/tabs";
 	// @import "components/tooltip";
@@ -152,6 +152,7 @@
 	@import "material/module/icons";
 	@import "material/module/images";
 	@import "material/module/panels";
+	@import "material/module/cards";
 	@import "material/module/breadcrumbs";
 	@import "material/module/paginations";
 	@import "material/module/alerts";

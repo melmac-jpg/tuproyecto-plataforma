@@ -9,233 +9,252 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.ProjectListView = Backbone.View.extend({
-        el: '#project-content',
-        template: _.template( ($('#project-list-tpl').html() || '') ),
-        events: {
-            //
-        },
-        parameters: {
-            dataFilter: {}
-        },
+	app.ProjectListView = Backbone.View.extend({
+		el: '#project-content',
+		template: _.template( ($('#project-list-tpl').html() || '') ),
+		events: {
+			//
+		},
+		parameters: {
+			dataFilter: {},
+            type: ''
+		},
 
-        /**
-        * Constructor Method
-        */
-        initialize: function (opts) {
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onLoadMore');
+		/**
+		* Constructor Method
+		*/
+		initialize: function (opts) {
+			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onLoadMore');
 
-            // extends parameters
-            if( opts !== undefined && _.isObject(opts.parameters) )
-                this.parameters = $.extend({},this.parameters, opts.parameters);
+			// extends parameters
+			if( opts !== undefined && _.isObject(opts.parameters) )
+				this.parameters = $.extend({},this.parameters, opts.parameters);
 
-            this.configAlert = {
-                'wrapper': this.$el,
-                'closeTime': 7000,
-                'speedOpen': 500,
-                'speedClose': 500
-            };
+			this.configAlert = {
+				'wrapper': this.$el,
+				'closeTime': 7000,
+				'speedOpen': 500,
+				'speedClose': 500
+			};
 
-            var _this = this;
+			var _this = this;
 
-            this.render = _.wrap(this.render, function(render) {
+			this.render = _.wrap(this.render, function(render) {
 
-                _this.trigger('beforeRender');
+				_this.trigger('beforeRender');
 
-                render();
+				render();
 
-                _this.trigger('afterRender');
+				_this.trigger('afterRender');
 
-                return _this;
-            });
+				return _this;
+			});
 
-             //Init Attributes
-            this.$spinnerProduct = $('<div>').attr('id','spinner-load-posts');
+			 //Init Attributes
+			this.$spinnerProduct = $('<div>').attr('id','spinner-load-posts');
 
-            // Events Listener
-            this.listenTo(this.collection, 'add', this.addOne);
-            this.listenTo(this.collection, 'reset', this.addAll);
-            this.listenTo(this.collection, 'request', this.loadSpinner);
-            this.listenTo(this.collection, 'sync', this.responseServer);
-            this.on( 'getdata', this.getFirstData );
+			// Events Listener
+			this.listenTo(this.collection, 'add', this.addOne);
+			this.listenTo(this.collection, 'reset', this.addAll);
+			this.listenTo(this.collection, 'request', this.loadSpinner);
+			this.listenTo(this.collection, 'sync', this.responseServer);
+			this.on( 'getdata', this.getFirstData );
 
-            this.on( 'beforeRender', this.beforeRender );
-            this.on( 'afterRender', this.afterRender );
+			this.on( 'beforeRender', this.beforeRender );
+			this.on( 'afterRender', this.afterRender );
 
-            $( window ).off("scroll");
-            $( window ).on("scroll", this.onLoadMore);
+			$( window ).off("scroll");
+			$( window ).on("scroll", this.onLoadMore);
 
-        },
+		},
 
-        /**
-        * Render View Element
-        */
-        render: function () {
+		/**
+		* Render View Element
+		*/
+		render: function () {
 
-            var attributes = {},
-                _this = this;
+			var attributes = {},
+				_this = this;
 
-            attributes.dataFilter = this.parameters['dataFilter'];
-            this.$el.html( this.template(attributes) );
+			attributes.dataFilter = this.parameters['dataFilter'];
+            attributes.type = this.parameters['type'];
 
-            // Initialize attributes
-            this.$noResults = this.$('#content-project-list .no-results-filter');
-            this.$wrapperData = this.$('.browse-list-projects');
+			this.$el.html( this.template(attributes) );
 
-            this.pageOld = this.collection.state.currentPage;
-            this.$blockFiltersMenu = $('.wrapper-side-nav');
+			// Initialize attributes
+			this.$noResults = this.$('#content-project-list .no-results-filter');
+			this.$wrapperData = this.$('.browse-list-projects');
+			this.pageOld = this.collection.state.currentPage;
+			this.$blockFiltersMenu = this.$('#side-menu-filter');
 
-            // set block filter
-            this.$blockFiltersMenu.each(function(index, el) {
-                var blockFilterMenu = new app.FilterData({
-                    el: el,
-                    collection: _this.collection,
-                    parameters: {
-                        'nameForm': '#form-filters-project',
-                        'callBackFilter': function (newDataFilter) {
-                            app.AppRouter.navigate( Route.route('proyecto.index', newDataFilter), {trigger: true, replace: true} );
-                            // _this.trigger('getdata', newDataFilter, true);
-                        },
-                        'dataFilter': _.extend({
+			// set block filter
+			this.$blockFiltersMenu.each(function(index, el) {
+				var blockFilterMenu = new app.FilterData({
+					el: el,
+					collection: _this.collection,
+					parameters: {
+						'nameForm': '#form-filters-project',
+						'callBackFilter': function (newDataFilter) {
+							app.AppRouter.navigate( Route.route('proyecto.index', newDataFilter), {trigger: false, replace: false} );
+							_this.trigger('getdata', newDataFilter, true);
+						},
+						'dataFilter': _.extend({
 
-                        }, _this.parameters.dataFilter)
-                    }
-                });
-            });
+						}, _this.parameters.dataFilter)
+					}
+				});
+			});
 
-        },
+		},
 
-        /**
-        * Fires before of run render function
-        */
-        beforeRender: function() {
-        },
+		/**
+		* Fires before of run render function
+		*/
+		beforeRender: function() {
+		},
 
-        /**
-        * Fires after of run render function
-        */
-        afterRender: function() {
-            this.ready();
-        },
+		/**
+		* Fires after of run render function
+		*/
+		afterRender: function() {
+			this.ready();
+		},
 
-        /**
-        * get reset data
-        */
-        getFirstData: function (dataFilter, replace) {
+		/**
+		* fires libraries js and functions
+		*/
+		ready: function () {
 
-            dataFilter || (dataFilter = {});
-            replace || (replace = false);
+			// reload plugins
+			if( _.has($.fn,'foundation') ) {
+				$(document).foundation('tab', 'reflow');
+			}
 
-            if(replace) {
-                this.parameters.dataFilter = dataFilter;
-            }else{
-                _.extend( this.parameters.dataFilter, dataFilter );
-            }
+			// trigger functions
+			if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
+				window.initComponent.chosenTrigger();
 
-            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
-            this.pageOld = this.collection.state.currentPage;
-        },
+			if( typeof window.initComponent.initConfigForm == 'function' )
+				window.initComponent.initConfigForm();
 
-        /**
-        * Render view event by model
-        * @param Object projectModel Model instance
-        */
-        addOne: function (projectModel) {
+			if( typeof window.initComponent.initTabs == 'function' )
+				window.initComponent.initTabs();
+		},
 
-            var nameViewClass = 'ProjectItemView';
+		/**
+		* get reset data
+		*/
+		getFirstData: function (dataFilter, replace) {
 
-            if( this.parameters.dataFilter.v !== undefined ){
+			dataFilter || (dataFilter = {});
+            dataFilter.type = this.parameters['type'];
 
-                if( this.parameters.dataFilter.v == 'list'){
-                    nameViewClass = 'ProjectItemRosterView';
-                }
-            }
+			replace || (replace = false);
 
-            var view = new app[nameViewClass]({
-                model: projectModel,
-                parameters: { dataFilter: this.parameters.dataFilter }
-            });
-            this.$wrapperData.append( view.render().el );
-        },
+			if(replace) {
+				this.parameters.dataFilter = dataFilter;
+			}else{
+				_.extend( this.parameters.dataFilter, dataFilter );
+			}
 
-        /**
-        * Render all event view of the collection
-        */
-        addAll: function () {
-            this.$wrapperData.html('');
-            this.collection.forEach(this.addOne, this);
-        },
+			this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+			this.pageOld = this.collection.state.currentPage;
+		},
 
-        /**
-        * Load spinner on the request
-        */
-        loadSpinner: function ( target, xhr, opts ) {
+		/**
+		* Render view event by model
+		* @param Object projectModel Model instance
+		*/
+		addOne: function (projectModel) {
 
-            this.$noResults.css('display', 'none');
+			var nameViewClass = 'ProjectItemView';
 
-            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
-                this.$spinnerProduct.appendTo( this.$wrapperData.parent() );
-            }else{
-                this.$spinnerProduct.prependTo( this.$wrapperData.parent() );
-            }
-            window.Misc.setSpinner( this.$spinnerProduct );
-        },
+			if( this.parameters.dataFilter.v !== undefined ){
 
-        /**
-        * response of the server
-        */
-        responseServer: function ( target, resp, opts ) {
+				if( this.parameters.dataFilter.v == 'list'){
+					nameViewClass = 'ProjectItemRosterView';
+				}
+			}
 
-            window.Misc.removeSpinner({
-                'wrap': this.$el,
-                'direct': false,
-                'callback': (function ($elSpinner) {
-                    return function () {
-                        $elSpinner.remove();
-                    };
-                })(this.$spinnerProduct)
-            });
-        },
+			var view = new app[nameViewClass]({
+				model: projectModel,
+				parameters: { dataFilter: this.parameters.dataFilter }
+			});
+			this.$wrapperData.append( view.render().el );
+		},
 
-        /**
-        * fires libraries js and functions
-        */
-        ready: function () {
+		/**
+		* Render all event view of the collection
+		*/
+		addAll: function () {
+			this.$wrapperData.html('');
+			this.collection.forEach(this.addOne, this);
+		},
 
-            // trigger functions
-            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
-                window.initComponent.chosenTrigger();
+		/**
+		* Load spinner on the request
+		*/
+		loadSpinner: function ( target, xhr, opts ) {
 
-            if( typeof window.initComponent.initConfigForm == 'function' )
-                window.initComponent.initConfigForm();
-        },
+			this.$noResults.css('display', 'none');
 
-        /**
-        * load more
-        */
-        onLoadMore: function (e) {
+			if( this.collection.state.currentPage === this.collection.state.firstPage ) {
+				window.Misc.setSpinner( this.$wrapperData.parent() );
+				return;
+			}else if( target instanceof Backbone.Collection ){
+				this.$spinnerProduct.appendTo( this.$wrapperData.parent() );
+			}else{
+				this.$spinnerProduct.prependTo( this.$wrapperData.parent() );
+			}
 
-            e.preventDefault();
+			window.Misc.setSpinner( this.$spinnerProduct );
+		},
 
-            var _this = this;
-            var scrollHeight = $(document).height();
-            var scrollPosition = $(window).height() + $(window).scrollTop();
+		/**
+		* response of the server
+		*/
+		responseServer: function ( target, resp, opts ) {
 
-            if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
+			if( !target.length && target instanceof Backbone.Collection )
+				this.$noResults.fadeIn('fast');
 
-                // when scroll to bottom of the page
-                if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
+			window.Misc.removeSpinner({
+				'wrap': this.$el,
+				'direct': false,
+				'callback': (function ($elSpinner) {
+					return function () {
+						$elSpinner.remove();
+					};
+				})(this.$spinnerProduct)
+			});
+		},
 
-                    this.collection.getNextPage({
-                        data: _.clone(this.parameters.dataFilter),
-                        wait: true,
-                        success: function (collection) {
-                            _this.pageOld = collection.state.currentPage;
-                        }
-                    });
-                }
-            }
-        }
-    });
+		/**
+		* load more
+		*/
+		onLoadMore: function (e) {
+
+			e.preventDefault();
+
+			var _this = this;
+			var scrollHeight = $(document).height();
+			var scrollPosition = $(window).height() + $(window).scrollTop();
+
+			if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
+
+				// when scroll to bottom of the page
+				if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
+
+					this.collection.getNextPage({
+						data: _.clone(this.parameters.dataFilter),
+						wait: true,
+						success: function (collection) {
+							_this.pageOld = collection.state.currentPage;
+						}
+					});
+				}
+			}
+		}
+	});
 
 })(jQuery, this, this.document);

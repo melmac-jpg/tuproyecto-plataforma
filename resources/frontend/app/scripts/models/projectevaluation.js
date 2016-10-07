@@ -19,7 +19,22 @@ app || (app = {});
         defaults: {
             'codigo_usuario': 0,
             'fecha_asignacion_jurado': '',
-            'imagen_usuario': ''
+            'nombre_usuario': '',
+            'url_profile': '',
+            'imagen_usuario': '',
+            'nombre_ciudad': '',
+            'nombre_pais': '',
+            'url_convocatoria': '',
+            'codigo_convocatoria': 0,
+            'nombre_usuario_proyecto': '',
+            'url_profile_proyecto': '',
+            'biografia_usuario_proyecto': '',
+            'imagen_usuario_proyecto': '',
+            'nickname_usuario_proyecto': '',
+            'nombre_ciudad_proyecto': '',
+            'nombre_pais_proyecto': '',
+            'codigo_evaluacion_emprendimiento': 0,
+            'preguntas': []
         },
 
         /**
@@ -36,12 +51,7 @@ app || (app = {});
         * @param Object. modified attributes model
         */
         validate: function (attrs) {
-            // var err = new Error();
-            // err.message = "Complete los campos obligatorios";
-
-            // if( !attrs.resumen_proyecto.length || attrs.codigo_categoria_proyecto < 1 ){
-            //     return err;
-            // }
+            //
         }
     });
 

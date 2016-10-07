@@ -15,25 +15,25 @@
 						<li class="tab-title">
 							<a title="" aria-controls="">
 								<div class="bullet"></div>
-								<label class="text-phase">Selección convocatoria</label>
+								<label class="text-phase">{{ transtp('programs.step1') }}</label>
 							</a>
 						</li>
 						<li class="tab-title <%- step == 'terminos' ? 'active': '' %>">
 							<a href="#apply-terms-program" title="" aria-controls="apply-terms-program" class="get-apply-terms-program">
 								<div class="bullet"></div>
-								<label class="text-phase">Aceptación de términos</label>
+								<label class="text-phase">{{ transtp('programs.step2') }}</label>
 							</a>
 						</li>
 						<li class="tab-title <%- step == 'entidad' ? 'active': '' %>">
 							<a href="#apply-terms-program" title="" aria-controls="apply-entity-program" class="get-apply-entity-program">
 								<div class="bullet"></div>
-								<label class="text-phase">Datos básicos</label>
+								<label class="text-phase">{{ transtp('programs.step3') }}</label>
 							</a>
 						</li>
 						<li class="tab-title <%- step == 'formulario' ? 'active': '' %>">
 							<a href="#apply-terms-program" title="" aria-controls="apply-survey-program" class="get-apply-survey-program">
 								<div class="bullet"></div>
-								<label class="text-phase">Información complementaria</label>
+								<label class="text-phase">{{ transtp('programs.step4') }}</label>
 							</a>
 						</li>
 					</ul>
@@ -98,7 +98,6 @@
 
 		<div class="gray-dark-text">
 			<p><%- resumen_convocatoria %></p>
-
 			<p>{{ transtp('programs.mterms') }}</p>
 		</div>
 
@@ -107,8 +106,12 @@
 				<div class="small-12 columns">
 					<div id="terms-content" class="terms-content text-left">
 						<input type="checkbox" name="terminos-convocatoria" id="terminos-convocatoria" value="yes" required class="validate" >
-						<label for="terminos-convocatoria" class="label-terms dark-text" data-error="Debes aceptar los Términos y Condiciones para continuar">
-							Acepto los <a href="" title="Términos" class="sky-blue-text bold-text" data-reveal-id="modal-base-terms-program">Términos y Condiciones</a> de esta convocatoria
+						<label for="terminos-convocatoria" class="label-terms dark-text" data-error="Debes aceptar los términos para continuar">
+							<% if(!_.isUndefined(contenido_aceptacion_terminos) && !_.isNull(contenido_aceptacion_terminos)) { %>
+								<%= contenido_aceptacion_terminos %>
+							<% }else{ %>
+								Acepto los <a href="" title="Términos" class="sky-blue-text bold-text" data-reveal-id="modal-base-terms-program">Términos y Condiciones</a> de esta convocatoria
+							<% } %>
 						</label>
 					</div>
 				</div>
@@ -233,6 +236,22 @@
 	<div class="">
 		<i class="mdi mdi-clipboard-check mdi-36 vcenter sky-blue"></i>
 		<span class="lighter-text gray-base-text">El proyecto <strong class="dark-text"><%- nombre_usuario %></strong> ya se encuentra inscrito en esta convocatoria.</span>
+	</div>
+	<div class="row">
+		<div class="small-12 columns save-section text-right">
+			<ul class="inline-list-items">
+				<li>
+					<a href="<%- Route.route('convocatoria.convocatoria', {'convocatoria': url_convocatoria}) %>" class="button xmedium white btn-shadow radius">Cancelar</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+</script>
+
+<script type="text/template" id="invalid-message-apply-program-user-tpl">
+	<div class="">
+		<i class="mdi mdi-clipboard-check mdi-36 vcenter sky-blue"></i>
+		<span class="lighter-text gray-base-text">Ya estas inscrito en esta convocatoria.</span>
 	</div>
 	<div class="row">
 		<div class="small-12 columns save-section text-right">

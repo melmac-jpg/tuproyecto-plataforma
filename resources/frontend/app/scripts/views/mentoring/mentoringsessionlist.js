@@ -66,13 +66,13 @@ app || (app = {});
                         data: _this.parameters.dataFilter
                     }
                 });
-                
+
                 $(el).html( pagination.render().el );
             });
 
             // set block filter
             this.$blockFilters.each(function(index, el) {
-                
+
                 var blockFilter = new app.FilterData({
                     el: el,
                     collection: _this.collection,
@@ -138,6 +138,7 @@ app || (app = {});
 
             if( !target.length && target instanceof Backbone.Collection )
                 this.$noResults.fadeIn('fast');
+
             window.Misc.removeSpinner({
                 'wrap': this.$el,
                 'direct': false

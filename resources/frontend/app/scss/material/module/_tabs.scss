@@ -8,13 +8,25 @@
 //
 $tabs-menu-height: rem-calc(50) !default;
 
+// Style for tabs content
+.tabs-content {
+	.content {
+		&:focus {
+			outline: none;
+		}
+	}
+}
+
 // Styles for base tabs navegation
-.tabs, .tabs-navigation, .tabs-sub-nav {
+.tabs, .tabs-navigation, .tabs-sub-nav, .tabs-sub-nav-alt {
 
 	overflow-x: auto;
   white-space: nowrap;
 
   dd, .tab-title {
+  	float: none;
+  	display: inline-block;
+  	vertical-align: middle;
 
     &:hover, &.active {
       > a {
@@ -28,9 +40,14 @@ $tabs-menu-height: rem-calc(50) !default;
       text-decoration: none;
     	text-align: center;
     	font: {
-    		weight: $font-weight-bold;
+    		weight: $font-weight-lighter;
     	}
   		border-bottom: 4px solid transparent;
+  		padding: {
+  			top: 0;
+  			bottom: 0;
+  		}
+  		line-height: #{(nth($tabs-navigation-padding, 1) * 2) + $tabs-navigation-font-size};
 
       &:hover{
         text-decoration: none;
@@ -43,14 +60,6 @@ $tabs-menu-height: rem-calc(50) !default;
       }
     }
   }
-}
-// Style for tabs content
-.tabs-content {
-	.content {
-		&:focus {
-			outline: none;
-		}
-	}
 }
 
 .tabs-navigation {
@@ -73,10 +82,28 @@ $tabs-menu-height: rem-calc(50) !default;
 			position: relative;
 			top: 0;
 			background-color: transparent;
-			font: {
-				weight: $font-weight-bold;
-			}
 			border-width: 2px;
+		}
+	}
+}
+
+.tabs-sub-nav-alt {
+	@extend .tabs !optional;
+
+	dd, .tab-title {
+
+		&:hover, &.active {
+			> a {
+				color: $white;
+				border-bottom-color: $white;
+			}
+		}
+
+		> a {
+			position: relative;
+			top: 0;
+			background-color: transparent;
+			color: $white;
 		}
 	}
 }
@@ -229,7 +256,6 @@ $tabs-menu-height: rem-calc(50) !default;
   margin: {
   	left: 0;
   }
-
 
   .bar {
 	  position: absolute;

@@ -283,10 +283,10 @@ ul.list-info-data {
 			}
 
 			.title-item-mask, .title-item-list {
-				margin: 0px;
-				height: rem-calc(38);
+				height: rem-calc(40);
+				overflow: hidden;
 				font: {
-					size: rem-calc(14);
+					size: rem-calc(16);
 					weight: bold;
 				}
 
@@ -972,60 +972,4 @@ ul.list-circles-entrepreneurship {
     }
     color: $gainsboro;
   }
-}
-
-// tags list styles
-ul.tags-icon-list {
-	margin: rem-calc(0 -2);
-	list-style: outside none none;
-
-	> li {
-		display: inline-block;
-		vertical-align: middle;
-		margin: rem-calc(0 2 8);
-
-		.tag-item {
-			position: relative;
-			display: inline-block;
-			background-color: $color-main-wrap-alt;
-			color: $oil;
-			padding: rem-calc(5 10);
-			line-height: 1;
-			font: {
-				weight: 300;
-				size: rem-calc(12);
-			}
-			@include border-radius(1500px);
-			@include box-shadow(2px 2px 4px $iron);
-
-			&:before {
-				content: "";
-				display: inline-block;
-				vertical-align: middle;
-				background-color: $iron;
-				color: $iron;
-				margin-right: rem-calc(5);
-				width: 5px;
-				height: 5px;
-				@include border-radius(50%);
-			}
-		}
-	}
-
-	&:not(.without-make) {
-
-		.tag-item {
-
-			&:hover, &.active {
-				background-color: $sky-blue;
-				color: $white;
-				@include box-shadow(2px 2px 1px $iron);
-
-				&:before {
-					color: $white;
-					background-color: $white;
-				}
-			}
-		}
-	}
 }

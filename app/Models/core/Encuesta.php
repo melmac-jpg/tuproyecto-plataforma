@@ -244,43 +244,10 @@ class Encuesta extends Model {
 							$item->upload_config = $config;
 						}
 
-						// Answers
+						// Build answer
 						$item->respuesta = [];
 						if($arAnswers instanceof Collection) {
-							switch ($question->tipo_pregunta_encuesta) {
-								case PreguntaEncuesta::getType('open'):
-									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
-									$item->respuesta = $filter['texto_respuesta_encuesta'];
-								break;
-
-								case PreguntaEncuesta::getType('single'):
-									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
-									$item->respuesta = $filter['codigo_opcion_encuesta'];
-								break;
-
-								case PreguntaEncuesta::getType('multiple'):
-									$answers = [];
-									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta);
-									foreach ($filter as $answer) {
-										$answers[] = $answer->codigo_opcion_encuesta;
-									}
-									$item->respuesta = $answers;
-								break;
-
-								case PreguntaEncuesta::getType('upload'):
-									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
-									$item->respuesta = $filter['texto_respuesta_encuesta'];
-								break;
-
-								case PreguntaEncuesta::getType('matriz'):
-									$answers = [];
-									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta);
-									foreach ($filter as $answer) {
-										$answers["{$answer->codigo_opcion_encuesta}_{$answer->cor_codigo_opcion_encuesta}"] = $answer->texto_respuesta_encuesta;
-									}
-									$item->respuesta = $answers;
-								break;
-							}
+							$item->respuesta = RespuestaEncuesta::buildAnswer($arAnswers, $question->tipo_pregunta_encuesta, $question->codigo_pregunta_encuesta);
 						}
 
 						// Add item
@@ -361,6 +328,10 @@ class Encuesta extends Model {
 			if(in_array($this->codigo_encuesta, [RedBavaria::$mujer, RedBavaria::$transicion, RedBavaria::$abierta, RedBavaria::$reto, RedBavaria::$climatica])) {
 				// Queue email RedBavaria
 				Queue::push('Custom\RedBavaria@notification', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution()]);
+
+			}elseif(in_array($this->codigo_encuesta, [Innpulsa::$challenge])){
+				// Queue email Innpulsa
+				Queue::push('Custom\Innpulsa@notificationChallenge', ['codigo_usuario' => $user->codigo_usuario, 'codigo_institucion' => RegistroSesion::getInstitution()]);
 			}
 		}
 
@@ -390,9 +361,6 @@ class Encuesta extends Model {
 				}
 			}
 
-		}elseif(in_array($this->codigo_encuesta, [Innpulsa::$challenge])){
-			// Queue email Innpulsa
-			Queue::push('Custom\Innpulsa@notificationChallenge', ['codigo_usuario' => $user->codigo_usuario, 'codigo_institucion' => RegistroSesion::getInstitution()]);
 		}
    	}
 

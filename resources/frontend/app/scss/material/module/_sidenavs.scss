@@ -8,11 +8,8 @@
 .wrapper-side-nav {
 	position: relative;
 	height: auto;
-	max-height: 80vh;
 	background-color: $white;
 	@include box-shadow($panel-shadow);
-	// overflow-y: auto;
-	// overflow-x: none;
 
 	&.radius { @include border-radius($global-radius); }
 	&.round { @include border-radius($global-rounded); }
@@ -26,7 +23,7 @@
 			weight: 200;
 		}
 		margin: 0;
-		padding: rem-calc(14 10);
+		padding: rem-calc(12 10);
 		color: $aluminum;
 	}
 
@@ -43,7 +40,7 @@
     width: 100%;
     line-height: rem-calc(44);
 
-    &:hover {
+    &:hover, &.focus {
     	text-decoration: none;
     }
 
@@ -53,13 +50,27 @@
 	}
 }
 
+.is-sticky {
+	.wrapper-side-nav {
+		max-height: 80vh;
+	}
+
+	.content-filters-sidemenu {
+		max-height: 70vh;
+	}
+}
+
 // content filters
 .content-filters-sidemenu {
 	width: rem-calc(240);
 	position: relative;
 	height: auto;
 	overflow-y: auto;
-	overflow-x: none;
+	overflow-x: visible;
+}
+
+.filter-slide-sidenav-left {
+	width: rem-calc(240);
 }
 
 // wrapper side of filters
@@ -75,6 +86,7 @@
   	top: 0px;
   	left: $column-gutter / 2;
   	right: auto;
+  	max-height: 80vh;
 
   	.title-side-nav {
   		display: none;
@@ -97,13 +109,19 @@
 	  		}
 	  	}
   	}
+
+  	.content-filters-sidemenu {
+  		max-height: 70vh;
+  	}
   }
 
 	@media #{$large-up} {
 		width: rem-calc(240);
+		margin-left: 0;
 		position: relative;
 		right: auto;
 		left: 0;
+		max-height: none;
 
 		.title-side-nav {
   		display: inline-block;
@@ -126,6 +144,7 @@
   	}
 
   	.content-filters-sidemenu {
+  		max-height: none;
   		background-color: $white;
   		@include box-shadow($panel-shadow);
   		@include border-radius($global-radius);
@@ -134,10 +153,12 @@
 
 	@media #{$screen} and (min-width: 112.5em) {
 		width: rem-calc(240);
-		position: absolute;
+		margin-left: rem-calc(-280);
+		position: relative;
 		top: 0px;
 		right: 100%;
 		left: auto;
+		max-height: none;
 
 		.wrapper-side-nav {
 			background-color: $white;
@@ -155,6 +176,7 @@
   	}
 
   	.content-filters-sidemenu {
+  		max-height: none;
   		background-color: transparent;
   		@include box-shadow(none);
   		@include border-radius(0px);
@@ -162,22 +184,22 @@
 	}
 }
 
-.filter-slide-sidenav-left {
-	width: rem-calc(240);
-}
-
 .side-nav-slide {
 	@include side-nav;
 	height: 100%;
 
 	> li {
-		padding: rem-calc(0);
+		padding: rem-calc(5 20);
 
-		&:not(.divider) {
-			margin: {
-				left: rem-calc(20);
-				right: rem-calc(20);
-			}
+		// &:not(.divider) {
+		// 	margin: {
+		// 		left: rem-calc(20);
+		// 		right: rem-calc(20);
+		// 	}
+		// }
+
+		&:hover {
+			background-color: $gray-light-alt;
 		}
 
 		&.active {

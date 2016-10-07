@@ -135,11 +135,11 @@
 
 /* App Components */
 	// migration base styles
+	@import "material/base/mixins";
 	@import "material/base/fonts";
 	@import "material/base/functions";
 	@import "material/base/vselectors";
 	@import "material/base/utilities";
-	@import "site/mixins";
 	@import "site/base";
 	@import "site/icons";
 	@import "site/sprite";

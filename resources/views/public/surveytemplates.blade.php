@@ -16,7 +16,7 @@
 								<% } %>
 							</div>
 							<div class="completed-survey">
-
+								{{-- Render completed message --}}
 							</div>
 							<div id="content-asked-questions" class="content-panels">
 								{{-- render question item --}}
@@ -119,7 +119,7 @@
 						<%- nombre_encuesta %>
 					</h4>
 					<% if(descripcion_encuesta) { %>
-						<p class="gray-dark-text description-survey"><%- descripcion_encuesta %></p>
+						<div class="gray-dark-text description-survey"><%= descripcion_encuesta %></div>
 					<% } %>
 				</div>
 				<div id="content-asked-questions" class="content-panels">

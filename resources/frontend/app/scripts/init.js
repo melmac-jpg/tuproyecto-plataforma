@@ -385,14 +385,16 @@ var app = app || {};
 					timepicker: true,
 					format: 'Y-m-d H:i',
 					step: 30,
-					mask: '9999-19-39 29:59'
+					mask: '9999-19-39 29:59',
+					scrollInput: false
 				},
 				'.datepk': {
 					lang: 'es',
 					timepicker: false,
 					format: 'Y-m-d',
 					step: 30,
-					mask: '9999-19-39'
+					mask: '9999-19-39',
+					scrollInput: false
 				}
 			}
 
@@ -1129,7 +1131,7 @@ var app = app || {};
 		*/
 		editingForm: function () {
 
-			$(document).on('dblclick', '.editable-item .field-for-edit > p, .editable-item .field-for-edit > .prepared-to-edit', function (event) {
+			$(document).on('dblclick', '.editable-item .field-for-edit > p, .editable-item .field-for-edit .prepared-to-edit', function (event) {
 				event.preventDefault();
 
 				var $fieldEditing = $(event.currentTarget);
@@ -1304,7 +1306,8 @@ var app = app || {};
 
 
 	        	Globalize.locale( locale );
-	        	window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 10 });
+	        	window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+	        	window.dolarCurrency = Globalize.currencyFormatter('USD', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 
 	        	// var formatter = Globalize.formatCurrency(69900.60, "COP", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 	        	// console.log( 'formatter', formatter, Globalize.numberParser()(formatter) );
@@ -1622,7 +1625,8 @@ var app = app || {};
 			var config = {
 				'.currency-mask-cop': {
 					radixPoint: ".",
-					alias: 'currencySubmit'
+					alias: 'currencySubmit',
+					digits: 0
 				},
 				'.currency-mask-usd': {
 					prefix: "USD ",

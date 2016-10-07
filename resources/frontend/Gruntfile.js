@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: false
+					drop_console: true
 				},
-				beautify: true,
-				mangle: false
+				beautify: false,
+				mangle: true
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -91,7 +91,10 @@ module.exports = function(grunt) {
 						 	'./app/libs/Materialize/js/buttons.js',
 						 	'./app/libs/Materialize/js/dropdown.js',
 						 	'./app/libs/Materialize/js/character_counter.js',
+						 	'./app/libs/Materialize/js/velocity.min.js',
 						 	'./app/libs/Materialize/js/forms.js',
+						 	'./app/libs/Materialize/js/cards.js',
+						 	'./app/libs/Materialize/js/scrollspy.js',
 						 	'./app/libs/foundation/js/foundation.js',
 						 	'./app/libs/underscore/underscore.js',
 						 	'./app/libs/backbone/backbone.js',
@@ -135,6 +138,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.numeric.extensions.js',
 						 	'./app/libs/jquery.inputmask/dist/inputmask/inputmask.phone.extensions.js',
 						 	'./app/libs/jquery.inputmask/dist/inputmask/jquery.inputmask.js',
+						 	'./app/libs/chart.js/dist/Chart.js',
 						 	'./app/scripts/helpers/events-priority.js',
 						 	'./app/scripts/helpers/routes.min.js'
 						],
@@ -211,6 +215,8 @@ module.exports = function(grunt) {
 							'./app/scripts/models/discussion.js',
 							'./app/scripts/models/discussionparticipant.js',
 							'./app/scripts/models/projectevaluation.js',
+							'./app/scripts/models/itemevaluation.js',
+							'./app/scripts/models/evaluationitementrepreneur.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',
@@ -272,6 +278,7 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/discussionadvices.js',
 							'./app/scripts/collections/discussionparticipants.js',
 							'./app/scripts/collections/projectevaluations.js',
+							'./app/scripts/collections/itemevaluations.js',
 							'./app/scripts/views/breadcrumb.js',
 							'./app/scripts/views/menufilter.js',
 							'./app/scripts/views/paginator.js',
@@ -360,6 +367,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/project/form/editproject.js',
 							'./app/scripts/views/project/form/projecteditname.js',
 							'./app/scripts/views/project/form/projecteditlocation.js',
+							'./app/scripts/views/project/form/projecteditindustry.js',
 							'./app/scripts/views/project/form/projectedittag.js',
 							'./app/scripts/views/project/form/projecteditvideo.js',
 							'./app/scripts/views/project/form/projecteditsocials.js',
@@ -536,6 +544,9 @@ module.exports = function(grunt) {
 							'./app/scripts/views/evaluator/evaluationprojectbase.js',
 							'./app/scripts/views/evaluator/evaluationprojectitem.js',
 							'./app/scripts/views/evaluator/evaluationprojectlist.js',
+							'./app/scripts/views/evaluator/evaluationdetail.js',
+							'./app/scripts/views/evaluator/evaluationitemlist.js',
+							'./app/scripts/views/evaluator/evaluationitem.js',
 							'./app/scripts/routers/routes.js',
 							'./app/scripts/init.js',
 							'./app/scripts/animated.js'
@@ -571,24 +582,24 @@ module.exports = function(grunt) {
 					],
 				},
 				files: {
-					// '../../public/css/app.css': './app/scss/app.scss',
+					'../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
+			},
+			landing: {
+				options: {
+					loadPath: [
+						'./app/libs/foundation/scss',
+						'./app/libs/Materialize/sass',
+						'./app/libs/fontawesome/scss',
+						'./app/libs/slick.js/slick',
+						'./app/libs/'
+					],
+				},
+				files: {
+					'../../public/css/landing.css': './app/scss/landing.scss'
+				}
 			}
-			// landing: {
-			// 	options: {
-			// 		loadPath: [
-			// 			'./app/libs/foundation/scss',
-			// 			'./app/libs/Materialize/sass',
-			// 			'./app/libs/fontawesome/scss',
-			// 			'./app/libs/slick.js/slick',
-			// 			'./app/libs/'
-			// 		],
-			// 	},
-			// 	files: {
-			// 		'../../public/css/landing.css': './app/scss/landing.scss'
-			// 	}
-			// }
 		},
 
 		//Minify css files
