@@ -80,6 +80,10 @@ var app = app || {};
 			        weekdaysMin : 'Do_Lu_Ma_Mi_Ju_Vi_Sá'.split('_')
 				});
 			}
+
+			// Chart global options
+			Chart.defaults.global.defaultFontFamily = '"San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif';
+			Chart.defaults.global.defaultFontSize = 14;
 		},
 
 		/**

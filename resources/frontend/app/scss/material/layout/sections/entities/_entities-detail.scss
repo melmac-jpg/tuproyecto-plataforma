@@ -235,6 +235,41 @@
 					}
 				}
 			}
+
+			.collapsible-table {
+				border: none;
+				margin: 0;
+				@include box-shadow(none);
+
+				.collapsible-header {
+					padding: 0;
+
+					table {
+						tr:last-of-type {
+							border-bottom: none;
+						}
+					}
+
+					&.hover, &.active {
+						color: #{$secondary-color};
+						* {
+							color: #{$secondary-color};
+						}
+					}
+				}
+
+				.collapsible-body {
+					p {
+						padding: initial;
+						margin: initial;
+					}
+
+					> ul.list-detail-program-review {
+						padding: rem-calc(15 50);
+						background-color: $gray-lighter;
+					}
+				}
+			}
 		}
 	}
 

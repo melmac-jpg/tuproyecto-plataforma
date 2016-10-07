@@ -69,6 +69,10 @@ app || (app = {});
 			if( _.has($.fn, 'foundation') ) {
 				$(document).foundation('tab', 'reflow');
 			}
+
+			$('.collapsible').collapsible({
+				accordion : true
+			});
         },
 
         /**
@@ -181,10 +185,11 @@ app || (app = {});
 					},
 					options: {
 						scale: {
-							reverse: false,
 							ticks: {
-								beginAtZero: true,
-								fontFamily: '"San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif'
+								beginAtZero: true
+							},
+							pointLabels: {
+								fontSize: 12
 							}
 						}
 					}

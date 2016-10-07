@@ -454,11 +454,9 @@
 								<div class="row">
 									<div class="tablet-3 columns">
 										<aside class="data-aside-left">
-											<div class="">
-												<div class="<%- owner ? 'editable' : '' %>">
-													<div id="project-video-container" class="editable-item clearfix ">
-														{{-- Render info video --}}
-													</div>
+											<div class="<%- owner ? 'editable' : '' %>">
+												<div id="project-video-container" class="editable-item clearfix ">
+													{{-- Render info video --}}
 												</div>
 											</div>
 										</aside>
