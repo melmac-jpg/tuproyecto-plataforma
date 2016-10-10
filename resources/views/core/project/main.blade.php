@@ -361,13 +361,19 @@
 							</div>
 
 							<div class="card-action project-action-detail">
-								<ul class="inline-list-grid">
+								<ul class="inline-list-grid align-center">
 									<li>
 										<span class="icon-circle-active card-title activator">
 											<i class="mdi mdi-settings"></i>
 										</span>
 									</li>
 									<li>
+										<div class="container-selection-text">
+											<i class="activator-selection mdi mdi-link mdi-24 gray-dark-text vcenter tip-top radius" data-tooltip aria-haspopup="true" title="Haz click para copiar vínculo del proyecto"></i>
+											<span class="selection-text text-sm gray-light-text">http://innpulsa.tuproyecto.com/proyecto/geek-pulse-dac-high-rez-desdsdadsadsadsadasdsadsa</span>
+										</div>
+									</li>
+									<li class="no-wrap">
 										<div id="project-socials-container" class="text-right" >
 											{{-- Render Socials Group --}}
 										</div>

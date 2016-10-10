@@ -32,7 +32,6 @@ app || (app = {});
 
             // Init Attributes
             this.itemEvaluationList = new app.ItemEvaluationList();
-            this.evalItemEntrepreneurModel = new app.EvalItemEntrepreneurModel();
             this.$contentQuestions = null;
 
             this.configAlert = {
@@ -56,6 +55,7 @@ app || (app = {});
 
             // Events Listener
             this.listenTo( this.model, 'change:id_proyecto', this.render );
+            this.listenTo( this.model, 'change:evaluation', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
             this.listenTo( this.itemEvaluationList, 'reset', this.addAll);
@@ -70,7 +70,6 @@ app || (app = {});
         */
         render: function() {
 
-
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
 
@@ -78,8 +77,11 @@ app || (app = {});
             
             // overwrite model id attribute
             if( this.model.changed.id_proyecto !== undefined ) {
-                this.itemEvaluationList.reset(this.model.get('preguntas'), { });
+                // Overwrite id attribute of the model                
+                this.model.idAttribute = 'nickname_usuario';
+                this.model.set({'nickname_usuario': this.model.get('nickname_usuario_proyecto')}, {'silent':true});
             }
+            this.itemEvaluationList.reset(this.model.get('preguntas'), { });
         },
 
         /**
@@ -107,17 +109,25 @@ app || (app = {});
             // trigger libraries
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
-                $(document).foundation('dropdown', 'reflow');
-                $(document).foundation('tab', 'reflow');
             }
 
             // reload plugins
             if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
                 window.initComponent.spinnerTrigger();
+
+            // reload plugins
+            if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') )
+                window.initComponent.chosenTrigger();
+
+            if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
+                window.initComponent.select2Trigger();
+
+            if( typeof window.initComponent.initConfigForm == 'function' )
+                window.initComponent.initConfigForm();
         },
 
         /**
-        * Load spinner on the request
+        * Load spinner on the request 
         */
         loadSpinner: function () {
              window.Misc.setSpinner( this.$el ); 
@@ -128,9 +138,45 @@ app || (app = {});
         */
         responseServer: function ( model, resp, opts ) {
 
+            // response success or error
+            var type = resp.success ? 'success' : 'alert',
+                text = resp.success ? 
+                    (resp.message !== undefined ? resp.message : '...')
+                    : resp.errors;
+
+            if( _.isObject( resp.errors ) ){
+
+                var listError = '<ul>';
+
+                $.each(resp.errors, function(field, item) {
+                     listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+
+                text = listError;
+            } 
+             
+            var config = {
+                'text': text,
+                'type': type
+            };
+            _.extend( this.configAlert, config );
+
+             //complete proccess
             window.Misc.removeSpinner({
                 'wrap': this.$el,
-                'direct': true
+                'direct': false,
+                'callback': (function (conf, re, _this) {
+                    return function () {
+                        if(re.success != undefined) {
+                            if( re.success ){
+                                window.Misc.showAlertBox( conf );
+                            }else{
+                                window.Misc.showAlertBox( conf );
+                            }
+                        }
+                    }
+                })(this.configAlert, resp, this)
             });
         },
 
@@ -153,7 +199,6 @@ app || (app = {});
 
             var view = new app.EvaluationItemView({
                 model: itemEvaluationModel,
-                id: itemEvaluationModel.get('codigo_pregunta_encuesta'),
                 parameters: {
                     renderTemplate: renderQuestion,
                     'options': options
@@ -173,17 +218,18 @@ app || (app = {});
         },
 
         /**
-        * Event Evaluation Project
+        * Event Evaluation Entrepreneurship
         */
         onStore: function (e) {
             e.preventDefault();
+            var _this = this;
             var data = window.Misc.formToJson( e.target );
 
             data.codigo_evaluacion_emprendimiento = this.model.get('codigo_evaluacion_emprendimiento');
             data.seg_codigo_usuario = this.model.get('seg_codigo_usuario');
             data.codigo_convocatoria = this.model.get('codigo_convocatoria');
 
-            this.evalItemEntrepreneurModel.save( data, {patch: true, wait:true} );
+            this.model.save( data, {patch: true, wait:true} );
         }
    });
 

@@ -48,23 +48,22 @@ app || (app = {});
 			this.listenTo( this.collection, 'change', this.render );
 			this.listenTo( this.collection, 'add', this.addOne );
 			this.listenTo( this.collection, 'reset', this.addAll );
-			// this.listenTo( this.collection, 'request', this.loadSpinner );
-			// this.listenTo( this.collection, 'sync', this.responseServer );
+			this.listenTo( this.collection, 'request', this.loadSpinner );
+			this.listenTo( this.collection, 'sync', this.responseServer );
 			this.on('getData', this.getFirstData);
 
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
-
-			this.render();
 		},
 
 		/**
 		* Render view element
 		*/
 		render: function () {
-			var attributes = {};
-
+			var attributes = {},
+				_this = this;
+			attributes.dataFilter = this.parameters['dataFilter'];
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
@@ -85,6 +84,26 @@ app || (app = {});
 				$(el).html( pagination.render().el );
 
 			}.bind(this));
+
+			this.$blockFiltersMenu = this.$('#side-menu-filter');
+
+			// set block filter
+			this.$blockFiltersMenu.each(function(index, el) {
+				var blockFilterMenu = new app.FilterData({
+					el: el,
+					collection: _this.collection,
+					parameters: {
+						'nameForm': '#form-filters-evaluation',
+						'callBackFilter': function (newDataFilter) {
+							app.AppRouter.navigate( Route.route('evaluacion.index', newDataFilter), {trigger: false, replace: true} );
+							_this.trigger('getData', newDataFilter, true);
+						},
+						'dataFilter': _.extend({
+
+						}, _this.parameters.dataFilter)
+					}
+				});
+			});
 
 			return this;
 		},
@@ -109,13 +128,24 @@ app || (app = {});
 		*/
 		ready: function () {
 			// trigger libraries
-			// if( _.has($.fn, 'foundation') ){
-			//     this.$el.foundation('abide');
-			// }
+			if( _.has($.fn, 'foundation') ){
+			    this.$el.foundation('abide');
+			}
 
 			// reload plugins
-			if( _.has($.fn, 'sticky') && typeof window.initComponent.configSticky == 'function' )
-				window.initComponent.configSticky();
+            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
+                window.initComponent.spinnerTrigger();
+
+            // reload plugins
+            if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') )
+                window.initComponent.chosenTrigger();
+
+            if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
+                window.initComponent.select2Trigger();
+
+            if( typeof window.initComponent.initConfigForm == 'function' )
+                window.initComponent.initConfigForm(); 
+
 		},
 
 		/**
@@ -134,7 +164,6 @@ app || (app = {});
 			}
 			
 			this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
-			// this.pageOld = this.collection.state.currentPage;
 		},
 
 		/**
@@ -159,6 +188,24 @@ app || (app = {});
 
 			this.$wrapperData.html('');
 			this.collection.forEach( this.addOne, this );
+		},
+
+		/**
+		* Load spinner on the request
+		*/
+		loadSpinner: function (target, xhr, opts) {
+			window.Misc.setSpinner( this.$wrapperData );
+		},
+
+		/**
+		* response of the server
+		*/
+		responseServer: function ( target, resp, opts ) {
+
+			window.Misc.removeSpinner({
+				'wrap': this.$el,
+				'direct': false
+			});
 		}
 	});
 

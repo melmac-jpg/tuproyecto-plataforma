@@ -56,6 +56,7 @@ var app = app || {};
 			this.configEllipsis();
 			this.openSocialWindow();
 			this.configInputMask();
+			this.copyingText();
 
 			window.wysiwygConfig = new window.WysiwygConfig();
 
@@ -1711,6 +1712,84 @@ var app = app || {};
 
 					$el.inputmask( config[selector] );
 				});
+			}
+		},
+
+		/**
+		* delegate event for copy text
+		*/
+		copyingText: function () {
+
+			var _this = this;
+
+			$(document).on('click', '.activator-selection', function(event) {
+
+				var $activator = $(this);
+				var copyTextarea = $activator.next();
+
+				// execute copying text
+				_this.selectElementContents( copyTextarea[0], function () {
+
+					if( $activator.data('tooltip') !== undefined && $activator.data('selector') !== undefined && $activator.hasClass('open') ) {
+
+						var $elTooltip = $('#'+ $activator.data('selector')),
+							oldTitle = $elTooltip.text();
+
+						$elTooltip.html('Vínculo copiado al portapapeles<span class="nub"></span>')
+								  .addClass('was-copied');
+
+						$activator.one('mouseleave.fndtn.tooltip', function (e) {
+
+							$(this).attr('title', oldTitle);
+
+							// remove previous tooltip element
+							Foundation.libs.tooltip.getTip($(this)).remove();
+
+							// create again the tooltip element
+							Foundation.libs.tooltip.create(Foundation.libs.tooltip.S(this));
+						});
+					}
+				});
+			});
+		},
+
+		/**
+		* method for select text for a element
+		* @param Object|element el
+		*/
+		selectElementContents: function(el, callback) {
+			// Copy textarea, pre, div, etc.
+			if (document.body.createTextRange) {
+				// IE
+				var textRange = document.body.createTextRange();
+				textRange.moveToElementText(el);
+				textRange.select();
+				textRange.execCommand("Copy");
+
+				// run callback
+				if( typeof callback == 'function' )
+						callback.call();
+
+			}else if (window.getSelection && document.createRange) {
+				// non-IE
+				var range = document.createRange();
+				range.selectNodeContents(el);
+				var sel = window.getSelection();
+				sel.removeAllRanges();
+				sel.addRange(range);
+
+				try {
+					var successful = document.execCommand('copy');
+					var msg = successful ? 'successful' : 'unsuccessful';
+					console.log('Copy command was ' + msg);
+
+					// run callback
+					if( typeof callback == 'function' )
+						callback.call();
+
+				} catch(err) {
+					console.log('Oops, unable to copy');
+				}
 			}
 		}
 	};

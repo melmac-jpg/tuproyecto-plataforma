@@ -11,7 +11,7 @@ app || (app = {});
 
     app.EvaluationItemView = Backbone.View.extend({
 
-        tagName: 'tr',
+        tagName: 'li',
         template: _.template( ($('#evaluation-item-tpl').html() || '') ),
         templateOpenQuestion: _.template( ($('#evaluation-open-question-tpl').html() || '') ),
         templateSingleQuestion: _.template( ($('#evaluation-single-answer-tpl').html() || '') ),
@@ -19,8 +19,8 @@ app || (app = {});
         events: {
         },
         parameters: {
-            renderTemplate: 'templateOpenQuestion',
-            options:  ''
+            renderTemplate: '',
+            options: []
         },
 
         /**
@@ -63,9 +63,8 @@ app || (app = {});
         */
         render: function(){
             var attributes = this.model.toJSON();
-
-            attributes.options = this.parameters['options'];
-
+            attributes.options = this.parameters['options']; 
+ 
             this.$el.html( this.template(attributes) )
                     .fadeIn('slow');
 
@@ -96,7 +95,6 @@ app || (app = {});
             // reflow foundation plugins
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
-                $(document).foundation('dropdown', 'reflow');
             }
 
             // reload plugins
@@ -105,6 +103,9 @@ app || (app = {});
 
             if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
                 window.initComponent.select2Trigger();
+
+            if( typeof window.initComponent.initConfigForm == 'function' )
+                window.initComponent.initConfigForm();
         },
 
         /*
