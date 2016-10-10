@@ -24,6 +24,7 @@ app || (app = {});
 		* Constructor Method
 		*/
 		initialize : function(opts) {
+			 _.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
 			// extends parameters
 			if( opts !== undefined && _.isObject(opts.parameters) )
@@ -31,6 +32,22 @@ app || (app = {});
 
 			// Init attributes
 			this.evaluationList = new app.ProjectEvaluationList();
+
+			var _this = this;
+            this.render = _.wrap(this.render, function(render) {
+
+                _this.trigger('beforeRender');
+
+                render();
+
+                _this.trigger('afterRender');
+
+                return _this;
+            });
+
+			// Events Listeners
+            this.on('beforeRender', this.beforeRender);
+            this.on('afterRender', this.afterRender);
 		},
 
 		/**
@@ -46,6 +63,44 @@ app || (app = {});
 
 			return this;
 		},
+
+        /**
+        * Fires before of run render function
+        */
+        beforeRender: function() {
+            // code goes here
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        afterRender: function() {
+
+            this.ready();
+        },
+
+        /**
+        * fires libraries js
+        */
+        ready: function () {
+            
+            var _this = this;
+
+			// trigger libraries
+			if( _.has($.fn, 'foundation') ){
+				this.$el.foundation('abide');
+			}
+
+			// reload plugins
+			if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
+				window.initComponent.chosenTrigger();
+
+			if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+				window.initComponent.select2Trigger();
+
+			if( typeof window.initComponent.initConfigForm == 'function' )
+				window.initComponent.initConfigForm();
+        },
 
 		/**
 		* reference to sections views mentoring
@@ -91,9 +146,10 @@ app || (app = {});
 			this.evaluationListView = new app.EvaluationProjectListView({
 				el: this.$('#evaluation-inner-content'),
 				collection: this.evaluationList,
-				parameters: {}
+				parameters: { dataFilter: this.parameters.dataFilter}
 			});
 			this.evaluationListView.trigger('getData');
+			this.evaluationListView.render();
 		}
 
 	});
