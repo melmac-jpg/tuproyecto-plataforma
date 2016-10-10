@@ -63,6 +63,15 @@ app || (app = {});
 			if( _.has($.fn, 'perfectScrollbar') && typeof window.initComponent.configScrollbar == 'function' )
 				window.initComponent.configScrollbar();
 
+            if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') )
+                window.initComponent.chosenTrigger();
+
+            if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
+                window.initComponent.select2Trigger();
+
+            if( typeof window.initComponent.initConfigForm == 'function' )
+                window.initComponent.initConfigForm(); 
+
 			return this;
 		},
 
@@ -199,6 +208,9 @@ app || (app = {});
 				},
 				evaluacion: function () {
 					var attributes = {
+						state: '',
+						industry: '',
+						program: '', 
 						dataFilter: ''
 					};
 

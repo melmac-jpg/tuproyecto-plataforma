@@ -61,7 +61,7 @@ app || (app = {});
 			'notificaciones(/)': 'getNotificationMain',
 			'discusion/:discusion': 'getDiscussion',
 			'evaluacion/:evaluacion(?*queryString)': 'getEvaluation',
-			'evaluacion(/)': 'getEvaluationProjectsMain'
+			'evaluacion(/)(?*queryString)': 'getEvaluationProjectsMain'
 		},
 
 		/**
@@ -1274,11 +1274,13 @@ app || (app = {});
 		/**
 		* show list evaluator
 		*/
-		getEvaluationProjectsMain: function () {
+		getEvaluationProjectsMain: function (queryString) {
+
+			var queries = this.parseQueryString(queryString);
 
 			var parameters = {
 				section: 'evaluationList',
-				dataFilter: {}
+				dataFilter: queries
 			};
 
 			this.evaluationProjectBase.parameters = _.extend({}, this.evaluationProjectBase.parameters, parameters);
