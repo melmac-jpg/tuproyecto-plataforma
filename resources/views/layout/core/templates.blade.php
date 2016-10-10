@@ -1026,9 +1026,9 @@
 	{{-- section Buttons Privacy --}}
 	<script type="text/template" id="buttons-privacy-project-tpl">
 		<li>
-			<a class="action-state-drop text-md gray-light-text" data-dropdown="drop-opts-privacy-<%- nickname_usuario %>" aria-controls="drop-opts-privacy-<%- nickname_usuario %>">
-				<i class="<%- icono_privacidad_contenido %> mdi-21 icon-drop icon-left"></i>
-				<span class="bold-text"><%- nombre_privacidad_contenido %></span>
+			<a class="action-state-drop text-md normal-text gray-dark-text" data-dropdown="drop-opts-privacy-<%- nickname_usuario %>" aria-controls="drop-opts-privacy-<%- nickname_usuario %>">
+				<i class="<%- icono_privacidad_contenido %> mdi-21 icon-drop icon-left gray-base-text"></i>
+				<%- nombre_privacidad_contenido %>
 				<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
 			</a>
 			<ul id="drop-opts-privacy-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown items-wrap items-checked small radius" aria-hidden="true">

@@ -379,9 +379,9 @@
 								<span class="card-title"><i class="mdi mdi-window-close right"></i></span>
 								<ul class="project-list-info">
 									<li>
-										<label class="label single bold-text dark-text">Descripción breve</label>
-										<div id="project-share-container" class="<%- owner ? 'editable' : '' %>">
-											<ul class="no-bullet">
+										<label class="label single bold-text dark-text">Ajustes</label>
+										<div id="project-share-container" class="project-top-info-item <%- owner ? 'editable' : '' %>">
+											<ul class="project-share-items no-bullet">
 												<% if(owner){ %>
 													<li class="clearfix">
 														<ul id="buttons-project-privacy-action" class="left no-bullet states-product-privacy">
@@ -391,9 +391,8 @@
 												<% } %>
 												<% if(creator){ %>
 							 						<li>
-														<a href="#" title="Eliminar" class="text-md gray-dark-text bold-text on-remove-project">
-							 								<i class="mdi mdi-delete-forever mdi-24 gray-light vcenter"></i>
-															Eliminar
+														<a href="#" title="Eliminar" class="text-sm gray-dark-text normal-text on-remove-project">
+							 								<i class="mdi mdi-delete-forever mdi-21 gray-base-text vcenter"></i>Eliminar emprendimiento
 														</a>
 													</li>
 												<% } %>
